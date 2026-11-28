@@ -21,6 +21,7 @@
 #include "tools/OgCorrectionTool.h"
 
 #include <QEvent>
+#include <QShowEvent>
 
 #include "calculations/Algorithms.h"
 #include "MainWindow.h"
@@ -86,6 +87,13 @@ void OgCorrectionTool::setRecipe(Recipe * rec) {
    return;
 }
 
+void OgCorrectionTool::showEvent(QShowEvent * event) {
+   // The recipe may have changed since we last calculated (see comment in calculate())
+   this->calculate();
+   QDialog::showEvent(event);
+   return;
+}
+
 void OgCorrectionTool::newlySelectedRecipe() {
    this->setRecipe(MainWindow::instance().currentRecipe());
    return;
@@ -126,6 +134,20 @@ void OgCorrectionTool::calculate() {
    auto const boil = this->m_recObs->boil();
    if (!boil) {
       showProblem(tr("Recipe \"%1\" has no boil.").arg(this->m_recObs->name()));
+      return;
+   }
+
+   //
+   // We read the target OG from the recipe each time, rather than once when the recipe is selected, as the recipe may
+   // have changed since then.  (Eg, if the user creates a new recipe, its OG starts out at 1.000 and only goes up once
+   // they add some fermentables.)
+   //
+   double const recipeOg = this->m_recObs->og();
+   this->value_targetOg->setQuantity(recipeOg);
+   if (recipeOg <= 1.0) {
+      showProblem(
+         tr("Recipe \"%1\" has no fermentables, so there is no OG to correct to.").arg(this->m_recObs->name())
+      );
       return;
    }
 

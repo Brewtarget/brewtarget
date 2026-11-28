@@ -40,6 +40,16 @@ Chapter 1 step by step and saves a screenshot at each point the manual has one. 
 images come out the same every time, so after re-running it, `git status` shows only the screenshots that have actually
 changed.
 
+For a translated manual, give the language as a two-letter code, eg:
+
+```bash
+scripts/takeScreenshots.py --language fr
+```
+
+This puts the screenshots in `fr/assets/screenshots`, with the program running in that language and with that
+language's number and date formats.  The program needs to have a translation for the language.  The ingredients,
+styles and so on in the example recipe keep their English names, as the default content isn't translated.
+
 To add a screenshot, add a step to `src/ScreenshotTaker.cpp` and an `image::screenshots/...png[]` line to the manual.
 If the code can't find something it needs (eg an item has been renamed in the default content), or something pops up a
 dialog, it says so in its output and exits with an error.

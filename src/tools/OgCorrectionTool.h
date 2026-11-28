@@ -73,6 +73,9 @@ protected:
     *        language.
     */
    void changeEvent(QEvent * event) override;
+
+   //! \brief Overrides \c QWidget::showEvent so that we recalculate (from the recipe as it is now) whenever we are shown
+   void showEvent(QShowEvent * event) override;
 };
 
 #endif

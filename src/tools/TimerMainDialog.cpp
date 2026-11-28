@@ -311,7 +311,7 @@ void TimerMainDialog::on_loadRecipesButton_clicked() {
    if (timersGenerated == 0 && duplicates == 0) {
       QMessageBox::warning(this,
                            tr("No Addition Timers"),
-                           tr("There are no boil addition, no timers generated."),
+                           tr("There are no boil additions, so no timers were generated."),
                            QMessageBox::Ok);
    }
    return;

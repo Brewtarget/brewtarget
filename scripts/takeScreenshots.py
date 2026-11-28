@@ -15,11 +15,15 @@
 # <http://www.gnu.org/licenses/>.
 #-----------------------------------------------------------------------------------------------------------------------
 #
-# Regenerates the screenshots for the user manual (in docs/manual/en/assets/screenshots) from a local build.
+# Regenerates the screenshots for the user manual (in docs/manual/<language>/assets/screenshots) from a local build.
 #
 # Usage, from the top of the repository, after building with Meson:
 #
-#    scripts/takeScreenshots.py [build directory]
+#    scripts/takeScreenshots.py [--language <code>] [build directory]
+#
+# The language is a two-letter code, eg fr for French, and defaults to en (English).  For a language other than
+# English, the program runs with that language and locale (so, eg, French screenshots have French number and date
+# formats), and the program must have a translation for it.
 #
 # The build directory defaults to mbuild.  The script does a staged install (`meson install --destdir`) of that build
 # into a temporary directory, because the program finds its data files relative to where it is installed, and runs it
@@ -32,6 +36,7 @@
 #
 # See src/ScreenshotTaker.cpp for what is in each screenshot.
 #
+import argparse
 import os
 import subprocess
 import sys
@@ -40,9 +45,20 @@ from pathlib import Path
 
 def main() -> int:
    repo_dir = Path(__file__).resolve().parent.parent
-   output_dir = repo_dir / "docs/manual/en/assets/screenshots"
 
-   build_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else repo_dir / "mbuild"
+   parser = argparse.ArgumentParser(description = "Regenerate the screenshots for the user manual")
+   parser.add_argument("--language",
+                       default = "en",
+                       help = "two-letter code of the language to take the screenshots in (default: en)")
+   parser.add_argument("build_dir",
+                       nargs = "?",
+                       default = str(repo_dir / "mbuild"),
+                       help = "Meson build directory (default: mbuild)")
+   args = parser.parse_args()
+
+   language = args.language
+   build_dir = Path(args.build_dir)
+   output_dir = repo_dir / "docs/manual" / language / "assets/screenshots"
 
    if not (build_dir / "build.ninja").is_file():
       print(
@@ -95,15 +111,17 @@ def main() -> int:
          "LANG": "C.UTF-8",
       })
 
-      subprocess.run(
-         [
-            str(executable),
-            "--user-dir", str(user_dir),
-            "--screenshots", str(output_dir),
-         ],
-         env=env,
-         check=True,
-      )
+      command = [
+         str(executable),
+         "--user-dir", str(user_dir),
+         "--screenshots", str(output_dir),
+      ]
+      # English is what the program runs in by default (with the C.UTF-8 locale above), so we only need to say if we
+      # want something else
+      if language != "en":
+         command += ["--screenshots-language", language]
+
+      subprocess.run(command, env=env, check=True)
 
    print(f"Screenshots are in {output_dir}")
    return 0

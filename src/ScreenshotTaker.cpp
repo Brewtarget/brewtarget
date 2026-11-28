@@ -31,6 +31,7 @@
 #include <QWidget>
 
 #include "BrewLogWidget.h"
+#include "Localization.h"
 #include "MainWindow.h"
 #include "StockWindow.h"
 #include "PersistentSettings.h"
@@ -56,6 +57,8 @@
 #include "model/Water.h"
 #include "model/Yeast.h"
 #include "utils/WindowDistributor.h"
+#include "tools/OgCorrectionTool.h"
+#include "tools/PitchDialog.h"
 #include "widgets/RecipeWaterWidget.h"
 
 namespace {
@@ -82,6 +85,8 @@ namespace {
    QDate   const recipeDate            {2026, 3,  1};
    QDate   const brewDate              {2026, 3, 14};
    QDate   const stockReceivedDate     {2026, 2, 20};
+   QDate   const yeastProductionDate   {2026, 1, 10};
+   int     const yeastViability_pct    {95};
    QString const stockSupplier         {"Local homebrew shop"};
 
    //
@@ -116,6 +121,18 @@ namespace {
             "(has the default content changed?)";
       }
       return result;
+   }
+
+   /**
+    * \brief Find a top-level window (eg a tool dialog) of the given class, or \c nullptr if there isn't one
+    */
+   template<class W> W * findTopLevel() {
+      for (QWidget * widget : QApplication::topLevelWidgets()) {
+         if (auto window = qobject_cast<W *>(widget); window) {
+            return window;
+         }
+      }
+      return nullptr;
    }
 
    template<class RA, class Ingr> std::shared_ptr<RA> addToRecipe(Recipe & recipe,
@@ -391,6 +408,43 @@ namespace {
             stockWindow.hide();
          }
 
+         //
+         // Chapter 3: tools.  We open them the same way as the user, from the Tools menu, so that they pick up the
+         // current recipe in the same way.
+         //
+         mw.actionOriginalGravityCorrectionTool->trigger();
+         settle();
+         if (auto tool = findTopLevel<OgCorrectionTool>(); tool) {
+            // A brew day where the pre-boil gravity has come in low (cf the brew log above)
+            tool->lineEdit_measuredSg   ->setQuantity(1.033);
+            tool->lineEdit_measuredTemp ->setQuantity(20.0);
+            tool->lineEdit_calTemp      ->setQuantity(20.0);
+            tool->lineEdit_preBoilVolume->setQuantity(30.0);
+            tool->calculate();
+            if (!this->shoot(*tool, "gravityCorrectionTool.png")) { return false; }
+            tool->hide();
+         } else {
+            qCritical() << Q_FUNC_INFO << "Could not find Gravity Correction Tool";
+            return false;
+         }
+
+         mw.actionPitch_Rate_Calculator->trigger();
+         settle();
+         if (auto tool = findTopLevel<PitchDialog>(); tool) {
+            // We set the viability directly, rather than working it out from the production date, as that would depend
+            // on today's date.  This also matches the dry yeast in the recipe better.
+            tool->checkBox_CalculateViability->setChecked(false);
+            tool->dateEdit_ProductionDate->setDate(yeastProductionDate);
+            tool->spinBox_Viability->setValue(yeastViability_pct);
+            tool->calculate();
+            tool->setFocus();
+            if (!this->shoot(*tool, "pitchRateCalculator.png")) { return false; }
+            tool->hide();
+         } else {
+            qCritical() << Q_FUNC_INFO << "Could not find Pitch Rate Calculator";
+            return false;
+         }
+
          return true;
       }
 
@@ -407,6 +461,19 @@ bool ScreenshotTaker::takeAll(MainWindow & mainWindow, QString const & directory
       return false;
    }
    qInfo().noquote() << Q_FUNC_INFO << "Taking screenshots in" << dir.absolutePath();
+
+   //
+   // If a language was requested (with --screenshots-language -- see main.cpp), check we actually got it, ie that the
+   // translation was found and loaded.  Otherwise we would silently produce English screenshots for a translation.
+   //
+   QString const requestedLanguage =
+      PersistentSettings::value_ck(PersistentSettings::Names::language, QString{}).toString();
+   if (!requestedLanguage.isEmpty() && Localization::getCurrentLanguage() != requestedLanguage) {
+      qCritical().noquote() <<
+         Q_FUNC_INFO << "Requested language" << requestedLanguage << "but the program is running in" <<
+         Localization::getCurrentLanguage() << "(is there a translation for" << requestedLanguage << "?)";
+      return false;
+   }
 
    //
    // Nobody is watching, so a modal dialog (eg a QMessageBox) would wait for ever.  The code above tries to avoid
