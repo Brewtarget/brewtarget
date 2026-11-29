@@ -214,15 +214,23 @@ int main(int argc, char **argv) {
       QApplication::setStyle("Fusion");
    }
 
-   PersistentSettings::initialise(parser.value(userDirectoryOption));
+   //
+   // When taking screenshots, we also keep the config file (and logs) in the user directory.  Otherwise, we would pick up
+   // the user's real settings (language, units, etc), so the screenshots would depend on who generated them, and
+   // anything we set below would change the user's real settings.
+   //
+   PersistentSettings::initialise(
+      parser.value(userDirectoryOption),
+      parser.isSet(screenshotsOption) ? parser.value(userDirectoryOption) : QString{}
+   );
    qDebug() << Q_FUNC_INFO << "Persistent Settings initialised";
 
    if (!screenshotsLanguage.isEmpty()) {
       //
-      // The user directory is new (see above), so these are not overwriting any real settings.  Setting them here,
-      // before Application::initialize() reads them, means the program starts in the requested language and locale, as
-      // if the user had chosen them.  (The forced locale is normally only set by editing the config file -- see
-      // Localization.cpp.)
+      // The user directory, and therefore the config file, is new (see above), so these are not overwriting any real
+      // settings.  Setting them here, before Application::initialize() reads them, means the program starts in the
+      // requested language and locale, as if the user had chosen them.  (The forced locale is normally only set by
+      // editing the config file -- see Localization.cpp.)
       //
       PersistentSettings::insert_ck(PersistentSettings::Names::language    , screenshotsLanguage);
       PersistentSettings::insert_ck(PersistentSettings::Names::forcedLocale, screenshotsLanguage);

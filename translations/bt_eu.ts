@@ -4628,6 +4628,10 @@ Maserazio honen kopia bat egin nahi duzu errezeta horrentzat, beste ezeri eragin
         <source>Extra wort you need to boil off to hit planned OG</source>
         <translation type="unfinished">Planifikatutako OG lortzeko lurrundu behar duzun most gehigarria</translation>
     </message>
+    <message>
+        <source>Recipe &quot;%1&quot; has no fermentables, so there is no OG to correct to.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>OptionDialog</name>
@@ -5279,11 +5283,11 @@ Egunkari-fitxategiak xehetasun gehiago izan ditzake.</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Calories per</source>
-        <translation type="unfinished">Bero-ahalmen espezifikoa: kaloria</translation>
+        <translation type="obsolete">Bero-ahalmen espezifikoa: kaloria</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Joules per</source>
-        <translation type="unfinished">Bero-ahalmen espezifikoa: joule</translation>
+        <translation type="obsolete">Bero-ahalmen espezifikoa: joule</translation>
     </message>
     <message>
         <source>c/g·C</source>
@@ -5623,11 +5627,11 @@ Programatik irtengo da orain.</translation>
     </message>
     <message>
         <source>Heat Capacity Kilocalories per</source>
-        <translation type="unfinished">Bero-ahalmena: kilokaloria</translation>
+        <translation type="obsolete">Bero-ahalmena: kilokaloria</translation>
     </message>
     <message>
         <source>Heat Capacity Joules per</source>
-        <translation type="unfinished">Bero-ahalmena: joule</translation>
+        <translation type="obsolete">Bero-ahalmena: joule</translation>
     </message>
     <message>
         <source>kc/C</source>
@@ -5890,11 +5894,27 @@ Programatik irtengo da orain.</translation>
         <translation type="unfinished">Izugarri uherra</translation>
     </message>
     <message>
-        <source>Specific Heat Capacity Btus per</source>
+        <source>Specific Heat Capacity Calories per ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Heat Capacity Btus per</source>
+        <source>Specific Heat Capacity Joules per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specific Heat Capacity BTUs per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity Kilocalories per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity Joules per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity BTUs per ...</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7681,7 +7701,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>There are no boil addition, no timers generated.</source>
-        <translation type="unfinished">Ez dago irakiteko gehiketarik; ez da tenporizadorerik sortu.</translation>
+        <translation type="obsolete">Ez dago irakiteko gehiketarik; ez da tenporizadorerik sortu.</translation>
+    </message>
+    <message>
+        <source>There are no boil additions, so no timers were generated.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -8300,7 +8324,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>is an descendant of</source>
-        <translation type="unfinished">honen ondorengoa da:</translation>
+        <translation type="obsolete">honen ondorengoa da:</translation>
     </message>
     <message>
         <source>Save changes</source>
@@ -8309,6 +8333,10 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message>
         <source>Discard and close</source>
         <translation type="unfinished">Baztertu eta itxi</translation>
+    </message>
+    <message>
+        <source>is a descendant of</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

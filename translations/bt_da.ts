@@ -5966,6 +5966,10 @@ Vil du lave en kopi af denne mæskning til den opskrift, så du kan gøre dette 
         <source>Extra wort you need to boil off to hit planned OG</source>
         <translation type="unfinished">Ekstra urt, du skal koge væk for at ramme den planlagte OG</translation>
     </message>
+    <message>
+        <source>Recipe &quot;%1&quot; has no fermentables, so there is no OG to correct to.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>OptionDialog</name>
@@ -6688,15 +6692,15 @@ Programmet lukkes nu.</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Calories per</source>
-        <translation>Specifik varmekapacitet kalorier pr.</translation>
+        <translation type="vanished">Specifik varmekapacitet kalorier pr.</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Joules per</source>
-        <translation>Specifik varmekapacitet Joule pr.</translation>
+        <translation type="vanished">Specifik varmekapacitet Joule pr.</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Btus per</source>
-        <translation>Specifik varmekapacitet BTU pr.</translation>
+        <translation type="vanished">Specifik varmekapacitet BTU pr.</translation>
     </message>
     <message>
         <source>kg</source>
@@ -7243,11 +7247,11 @@ Logfil indeholder evt. flere detaljer.</translation>
     </message>
     <message>
         <source>Heat Capacity Kilocalories per</source>
-        <translation type="unfinished">Varmekapacitet kilokalorier pr.</translation>
+        <translation type="obsolete">Varmekapacitet kilokalorier pr.</translation>
     </message>
     <message>
         <source>Heat Capacity Joules per</source>
-        <translation type="unfinished">Varmekapacitet joule pr.</translation>
+        <translation type="obsolete">Varmekapacitet joule pr.</translation>
     </message>
     <message>
         <source>kc/C</source>
@@ -7510,7 +7514,27 @@ Logfil indeholder evt. flere detaljer.</translation>
         <translation type="unfinished">Ekstremt uklar</translation>
     </message>
     <message>
-        <source>Heat Capacity Btus per</source>
+        <source>Specific Heat Capacity Calories per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specific Heat Capacity Joules per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specific Heat Capacity BTUs per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity Kilocalories per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity Joules per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity BTUs per ...</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9953,7 +9977,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>There are no boil addition, no timers generated.</source>
-        <translation>Der er ikke tilføjet kogetid, ingen timere startet.</translation>
+        <translation type="vanished">Der er ikke tilføjet kogetid, ingen timere startet.</translation>
+    </message>
+    <message>
+        <source>There are no boil additions, so no timers were generated.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -11025,7 +11053,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>is an descendant of</source>
-        <translation>er kopieret fra</translation>
+        <translation type="vanished">er kopieret fra</translation>
     </message>
     <message>
         <source>Save changes</source>
@@ -11034,6 +11062,10 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message>
         <source>Discard and close</source>
         <translation>Annuller og luk</translation>
+    </message>
+    <message>
+        <source>is a descendant of</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

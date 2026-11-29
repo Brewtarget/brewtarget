@@ -4627,6 +4627,10 @@ Kas soovite teha sellest mäskist selle retsepti jaoks koopia, et saaksite seda 
         <source>Extra wort you need to boil off to hit planned OG</source>
         <translation type="unfinished">Lisavirre, mis tuleb planeeritud OG saavutamiseks ära keeta</translation>
     </message>
+    <message>
+        <source>Recipe &quot;%1&quot; has no fermentables, so there is no OG to correct to.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>OptionDialog</name>
@@ -5278,11 +5282,11 @@ Logifail võib sisaldada rohkem üksikasju.</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Calories per</source>
-        <translation type="unfinished">Erisoojusmahtuvus, kalorites</translation>
+        <translation type="obsolete">Erisoojusmahtuvus, kalorites</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Joules per</source>
-        <translation type="unfinished">Erisoojusmahtuvus, džaulides</translation>
+        <translation type="obsolete">Erisoojusmahtuvus, džaulides</translation>
     </message>
     <message>
         <source>c/g·C</source>
@@ -5622,11 +5626,11 @@ Programm suletakse nüüd.</translation>
     </message>
     <message>
         <source>Heat Capacity Kilocalories per</source>
-        <translation type="unfinished">Soojusmahtuvus, kilokalorites</translation>
+        <translation type="obsolete">Soojusmahtuvus, kilokalorites</translation>
     </message>
     <message>
         <source>Heat Capacity Joules per</source>
-        <translation type="unfinished">Soojusmahtuvus, džaulides</translation>
+        <translation type="obsolete">Soojusmahtuvus, džaulides</translation>
     </message>
     <message>
         <source>kc/C</source>
@@ -5881,11 +5885,27 @@ Programm suletakse nüüd.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Specific Heat Capacity Btus per</source>
+        <source>Specific Heat Capacity Calories per ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Heat Capacity Btus per</source>
+        <source>Specific Heat Capacity Joules per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specific Heat Capacity BTUs per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity Kilocalories per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity Joules per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity BTUs per ...</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7645,7 +7665,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>There are no boil addition, no timers generated.</source>
+        <source>There are no boil additions, so no timers were generated.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8257,15 +8277,15 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>is an descendant of</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Save changes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Discard and close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>is a descendant of</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

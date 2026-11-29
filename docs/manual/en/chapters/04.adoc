@@ -1,0 +1,127 @@
+== Chapter 4: Options
+
+This chapter goes through the options dialog, menu:Edit[Options], one tab at a time.  Nothing you change takes effect
+until you click btn:[OK]; btn:[Cancel] throws your changes away.
+
+=== Units & Precision
+
+image::screenshots/optionsUnits.png["The Units & Precision tab of the options",pdfwidth=60%]
+
+There is one row for each kind of quantity -- weight, volume, temperature, colour, density and so on.  For each, you
+choose:
+
+* the *Units*, ie which system of measurement to show amounts in -- eg Metric, British Imperial or US Customary for
+  volume; SRM, EBC or Lovibond for colour; SG, Plato or Brix for density.  Where there is only one system (eg for
+  time), the box is greyed out.
+* the number of *Decimal places* to show.  *Default* leaves it to {app-name}, which uses a number suited to each
+  field, so it can vary from one field to another.
+
+These apply everywhere, unless you have chosen something different for a particular field by right-clicking its label
+(see *Units and Precision* in Chapter 2).  The choice for a field wins over the choice here.
+
+Changing units only changes how amounts are shown.  {app-name} stores everything in one set of units internally, so you
+can switch back and forth as often as you like without anything being rounded or converted for real.
+
+The last row, *Date*, sets the order of day, month and year when dates are shown as numbers.
+
+=== Formulas
+
+image::screenshots/optionsFormulas.png["The Formulas tab of the options",pdfwidth=60%]
+
+Estimating bitterness and colour is not an exact science, and several people have come up with formulas for each.
+None of them is "right"; what matters most is to pick one and stick with it, so that you can compare one recipe with
+another and with what came out of the fermenter.
+
+*IBU* is the formula for bitterness.  Click the small round *i* button next to it for a summary of each formula.  If you are not
+sure, Tinseth is the most widely used.  If you add hops after flameout (eg in the whirlpool), only mIBU and SMPH give
+them any bitterness, and they need the post-boil steps of the recipe's boil profile to do so.
+
+*Color* is the formula for converting the colour of the grains and other fermentables into the colour of the beer.
+All three start from the same figure (malt colour units, ie the colour of each fermentable times its weight, divided
+by the batch size):
+
+* *Morey's approximation* is the most widely used, and the one to choose if you are not sure;
+* *Daniel's approximation* and *Mosher's approximation* are simple straight-line formulas, from John Palmer's "How to
+  Brew".  They never give less than about 8 SRM (Daniel) or 5 SRM (Mosher), so are no use for pale beers.
+
+*IBU Adjustments* lets you say how much bitterness hops give when they are not boiled in the usual way, as a
+percentage of what they would give if added at the start of the boil:
+
+* *Mash Hop (%)* for hops added to the mash.  The default is 0%, ie no bitterness at all.
+* *First Wort (%)* for hops added to the kettle as the wort runs off, before the boil.  The default is 110%.
+
+These adjustments apply whichever IBU formula you choose.
+
+=== Language
+
+Choose the language for {app-name}'s menus, buttons and messages.  Most of the window changes as soon as you click
+btn:[OK]; if anything is still in the old language, restart {app-name}.
+
+Some of the translations are incomplete, or were done by machine.  If you can help improve one, or add a new one, see
+the link on this tab.
+
+=== Databases
+
+As explained in Chapter 2, everything you create in {app-name} is kept in a database.  This tab says which database,
+and how to look after it.
+
+*RDBMS Engine* is the type of database:
+
+* *SQLite (default)*: a single file on your own computer.  This is what most people want.
+* *PostgreSQL*: a database server, which you have to set up yourself.  It is mainly of interest if you want to share
+  one database between several computers.
+
+==== SQLite
+
+*Data Directory* is the folder that holds your database (a file called `database.sqlite`).  You might change this to
+keep your data in a folder that is backed up, or synchronised between computers.  If the new folder has no database in
+it, {app-name} copies your current one there.  If it does already have one, {app-name} uses that instead, and leaves
+your current one where it is.  Either way, you need to restart {app-name} afterwards.
+
+{app-name} also makes its own backups of the database, in the *Backup Directory*.  A backup is made when you quit
+the program, but not every time: *Frequency of Backups* says how often, eg 4 means every fourth time.  *Number of
+Backups* is how many to keep before the oldest is deleted; -1 means keep them all, and 0 means don't make any.
+
+You can also make a backup whenever you like, or restore one, with menu:File[Database > Backup Database] and
+menu:File[Database > Restore Database].
+
+==== PostgreSQL
+
+Enter the *Hostname*, *Port*, *Database*, *Schema*, *Username* and *Password* for your PostgreSQL server, and click
+btn:[Test Connection].  Whenever you change the engine or these details, you have to test the connection before
+clicking btn:[OK].  If you tick *Save password*, note that it is saved as plain text in {app-name}'s settings file.
+
+When you click btn:[OK] after switching from one engine to the other, {app-name} offers to copy all your data into
+the new database.  Say yes, unless the new database already has your data in it.  Then restart {app-name}.
+
+btn:[Restore defaults] puts back the default settings for whichever engine is selected.
+
+=== Logging
+
+{app-name} writes a log file as it runs.  You won't normally need it, but it's the first thing we will ask for if you
+report a problem.
+
+*Logging Level* says how much detail goes in the log.  *Normal* is fine most of the time.  If we are trying to track
+down a problem, we may ask you to switch to *Detailed (for debugging)*, then do whatever caused the problem, and send us
+the log.
+
+*Log file location*: by default, the log files are kept in the same folder as {app-name}'s settings.  Untick *Use
+Default location* to choose a different folder.
+
+=== Recipe Snapshots
+
+The options for snapshots, which are described in Chapter 2:
+
+* *Enable Automatic Snapshots*: whether to take a snapshot of a recipe the first time you change it after brewing it;
+* *Deleting a recipe*: whether this *Deletes all the snapshots too*, or *Deletes only the recipe*;
+* *Show snapshots by default*: whether to show snapshots in the recipe tree without having to ask.
+
+=== Default Values
+
+Values to start with when you create a new recipe: *Batch Size*, *Pre-Boil Size*, *Boil Time* and *Efficiency*.  They
+make no difference to existing recipes.  When you choose the equipment for a recipe, {app-name} offers to take the
+batch size and pre-boil size from the equipment instead (see Chapter 1).
+
+The tick box at the bottom says whether new recipes, and recipes you import, use the mash profile when estimating the
+final gravity.  If ticked, a mash at a higher temperature, which leaves more unfermentable sugars, gives a higher FG.
+You can change this for each recipe on its *Mash* tab.

@@ -36,4 +36,6 @@ include::chapters/02.adoc[]
 
 include::chapters/03.adoc[]
 
+include::chapters/04.adoc[]
+
 include::license.adoc[]

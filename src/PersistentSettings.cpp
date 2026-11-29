@@ -111,7 +111,7 @@ namespace {
    QString const nullMarker = QStringLiteral("default");
 }
 
-void PersistentSettings::initialise(QString const & customUserDataDir) {
+void PersistentSettings::initialise(QString const & customUserDataDir, QString const & customConfigDir) {
    // It's a programming error if this is called more than once.
    Q_ASSERT(!initialised);
 
@@ -140,6 +140,10 @@ void PersistentSettings::initialise(QString const & customUserDataDir) {
    qInfo() <<
       Q_FUNC_INFO << "Preferred writeable directory for user-specific configuration files is:" <<
       configDir.absolutePath();
+   if (!customConfigDir.isEmpty()) {
+      configDir.setPath(customConfigDir);
+      qInfo() << Q_FUNC_INFO << "Overriding config directory to:" << configDir.absolutePath();
+   }
 
    // Older versions of the software had a different, less descriptive, name for the .conf file.  If the old file is
    // present but the new one is not, we rename it.

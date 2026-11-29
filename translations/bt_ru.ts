@@ -6074,6 +6074,10 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
         <source>Extra wort you need to boil off to hit planned OG</source>
         <translation type="unfinished">Лишнее сусло, которое нужно выпарить для достижения плановой OG</translation>
     </message>
+    <message>
+        <source>Recipe &quot;%1&quot; has no fermentables, so there is no OG to correct to.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>OldInventory</name>
@@ -7040,11 +7044,11 @@ Log file may contain more details.</source>
     </message>
     <message>
         <source>Specific Heat Capacity Calories per</source>
-        <translation type="unfinished">Удельная теплоёмкость, калорий на</translation>
+        <translation type="obsolete">Удельная теплоёмкость, калорий на</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Joules per</source>
-        <translation type="unfinished">Удельная теплоёмкость, джоулей на</translation>
+        <translation type="obsolete">Удельная теплоёмкость, джоулей на</translation>
     </message>
     <message>
         <source>c/g·C</source>
@@ -7408,11 +7412,11 @@ Program will now exit.</source>
     </message>
     <message>
         <source>Heat Capacity Kilocalories per</source>
-        <translation type="unfinished">Теплоёмкость, килокалорий на</translation>
+        <translation type="obsolete">Теплоёмкость, килокалорий на</translation>
     </message>
     <message>
         <source>Heat Capacity Joules per</source>
-        <translation type="unfinished">Теплоёмкость, джоулей на</translation>
+        <translation type="obsolete">Теплоёмкость, джоулей на</translation>
     </message>
     <message>
         <source>kc/C</source>
@@ -7675,11 +7679,27 @@ Program will now exit.</source>
         <translation type="unfinished">Крайне мутное</translation>
     </message>
     <message>
-        <source>Specific Heat Capacity Btus per</source>
+        <source>Specific Heat Capacity Calories per ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Heat Capacity Btus per</source>
+        <source>Specific Heat Capacity Joules per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specific Heat Capacity BTUs per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity Kilocalories per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity Joules per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity BTUs per ...</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9901,7 +9921,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>There are no boil addition, no timers generated.</source>
-        <translation type="unfinished">Нет добавлений при кипячении, таймеры не созданы.</translation>
+        <translation type="obsolete">Нет добавлений при кипячении, таймеры не созданы.</translation>
+    </message>
+    <message>
+        <source>There are no boil additions, so no timers were generated.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10909,7 +10933,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>is an descendant of</source>
-        <translation type="unfinished">является потомком</translation>
+        <translation type="obsolete">является потомком</translation>
     </message>
     <message>
         <source>Save changes</source>
@@ -10918,6 +10942,10 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message>
         <source>Discard and close</source>
         <translation type="unfinished">Отменить и закрыть</translation>
+    </message>
+    <message>
+        <source>is a descendant of</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

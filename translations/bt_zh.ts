@@ -5828,6 +5828,10 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
         <source>Extra wort you need to boil off to hit planned OG</source>
         <translation type="unfinished">达到计划 OG 需要额外蒸发的麦汁量</translation>
     </message>
+    <message>
+        <source>Recipe &quot;%1&quot; has no fermentables, so there is no OG to correct to.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>OptionDialog</name>
@@ -6703,11 +6707,11 @@ Log file may contain more details.</source>
     </message>
     <message>
         <source>Specific Heat Capacity Calories per</source>
-        <translation type="unfinished">比热容（卡路里/</translation>
+        <translation type="obsolete">比热容（卡路里/</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Joules per</source>
-        <translation type="unfinished">比热容（焦耳/</translation>
+        <translation type="obsolete">比热容（焦耳/</translation>
     </message>
     <message>
         <source>c/g·C</source>
@@ -7071,11 +7075,11 @@ Program will now exit.</source>
     </message>
     <message>
         <source>Heat Capacity Kilocalories per</source>
-        <translation type="unfinished">热容（千卡/</translation>
+        <translation type="obsolete">热容（千卡/</translation>
     </message>
     <message>
         <source>Heat Capacity Joules per</source>
-        <translation type="unfinished">热容（焦耳/</translation>
+        <translation type="obsolete">热容（焦耳/</translation>
     </message>
     <message>
         <source>kc/C</source>
@@ -7338,11 +7342,27 @@ Program will now exit.</source>
         <translation type="unfinished">极其浑浊</translation>
     </message>
     <message>
-        <source>Specific Heat Capacity Btus per</source>
+        <source>Specific Heat Capacity Calories per ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Heat Capacity Btus per</source>
+        <source>Specific Heat Capacity Joules per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specific Heat Capacity BTUs per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity Kilocalories per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity Joules per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity BTUs per ...</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9406,7 +9426,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>There are no boil addition, no timers generated.</source>
-        <translation type="unfinished">没有煮沸添加，未生成计时器。</translation>
+        <translation type="obsolete">没有煮沸添加，未生成计时器。</translation>
+    </message>
+    <message>
+        <source>There are no boil additions, so no timers were generated.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10326,7 +10350,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>is an descendant of</source>
-        <translation type="unfinished">是以下项的后代</translation>
+        <translation type="obsolete">是以下项的后代</translation>
     </message>
     <message>
         <source>Save changes</source>
@@ -10335,6 +10359,10 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message>
         <source>Discard and close</source>
         <translation type="unfinished">放弃并关闭</translation>
+    </message>
+    <message>
+        <source>is a descendant of</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

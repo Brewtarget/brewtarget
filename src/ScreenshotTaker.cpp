@@ -26,6 +26,7 @@
 #include <QHeaderView>
 #include <QMessageBox>
 #include <QPixmap>
+#include <QTabBar>
 #include <QTimer>
 #include <QTreeView>
 #include <QWidget>
@@ -33,6 +34,7 @@
 #include "BrewLogWidget.h"
 #include "Localization.h"
 #include "MainWindow.h"
+#include "OptionDialog.h"
 #include "StockWindow.h"
 #include "PersistentSettings.h"
 #include "database/ObjectStoreWrapper.h"
@@ -442,6 +444,32 @@ namespace {
             tool->hide();
          } else {
             qCritical() << Q_FUNC_INFO << "Could not find Pitch Rate Calculator";
+            return false;
+         }
+
+         //
+         // Chapter 4: options.  We don't show the Databases or Logging tabs, as they would show the directories of
+         // this run (which we create afresh each time), rather than anything the reader would recognise.
+         //
+         mw.actionOptions->trigger();
+         settle();
+         if (auto options = findTopLevel<OptionDialog>(); options) {
+            // By default, the dialog is not quite wide enough to show all the tabs, so we widen it to fit them
+            int const wantedWidth =
+               options->tabWidget->tabBar()->sizeHint().width() + options->width() - options->tabWidget->width() + 8;
+            if (options->width() < wantedWidth) {
+               options->resize(wantedWidth, options->height());
+            }
+            options->tabWidget->setCurrentWidget(options->tab_units);
+            settle();
+            if (!this->shoot(*options, "optionsUnits.png")) { return false; }
+            options->tabWidget->setCurrentWidget(options->tab_formula);
+            settle();
+            if (!this->shoot(*options, "optionsFormulas.png")) { return false; }
+            // Same as clicking Cancel, so nothing is saved
+            options->reject();
+         } else {
+            qCritical() << Q_FUNC_INFO << "Could not find Options dialog";
             return false;
          }
 

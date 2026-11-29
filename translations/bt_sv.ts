@@ -6260,6 +6260,10 @@ Vill du göra en kopia av denna mäsk för det receptet, så att du kan göra de
         <source>Extra wort you need to boil off to hit planned OG</source>
         <translation type="unfinished">Extra vört du behöver koka bort för att nå planerad OG</translation>
     </message>
+    <message>
+        <source>Recipe &quot;%1&quot; has no fermentables, so there is no OG to correct to.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>OptionDialog</name>
@@ -7239,11 +7243,11 @@ Loggfilen kan innehålla mer information.</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Calories per</source>
-        <translation type="unfinished">Specifik värmekapacitet kalorier per</translation>
+        <translation type="obsolete">Specifik värmekapacitet kalorier per</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Joules per</source>
-        <translation type="unfinished">Specifik värmekapacitet joule per</translation>
+        <translation type="obsolete">Specifik värmekapacitet joule per</translation>
     </message>
     <message>
         <source>c/g·C</source>
@@ -7607,11 +7611,11 @@ Programmet avslutas nu.</translation>
     </message>
     <message>
         <source>Heat Capacity Kilocalories per</source>
-        <translation type="unfinished">Värmekapacitet kilokalorier per</translation>
+        <translation type="obsolete">Värmekapacitet kilokalorier per</translation>
     </message>
     <message>
         <source>Heat Capacity Joules per</source>
-        <translation type="unfinished">Värmekapacitet joule per</translation>
+        <translation type="obsolete">Värmekapacitet joule per</translation>
     </message>
     <message>
         <source>kc/C</source>
@@ -7874,11 +7878,27 @@ Programmet avslutas nu.</translation>
         <translation type="unfinished">Extremt grumlig</translation>
     </message>
     <message>
-        <source>Specific Heat Capacity Btus per</source>
+        <source>Specific Heat Capacity Calories per ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Heat Capacity Btus per</source>
+        <source>Specific Heat Capacity Joules per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specific Heat Capacity BTUs per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity Kilocalories per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity Joules per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity BTUs per ...</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -10128,7 +10148,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>There are no boil addition, no timers generated.</source>
-        <translation>Det finns inga koktillsatser, inga timers genererade.</translation>
+        <translation type="vanished">Det finns inga koktillsatser, inga timers genererade.</translation>
+    </message>
+    <message>
+        <source>There are no boil additions, so no timers were generated.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -11128,7 +11152,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>is an descendant of</source>
-        <translation type="unfinished">är en ättling till</translation>
+        <translation type="obsolete">är en ättling till</translation>
     </message>
     <message>
         <source>Save changes</source>
@@ -11137,6 +11161,10 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message>
         <source>Discard and close</source>
         <translation type="unfinished">Kassera och stäng</translation>
+    </message>
+    <message>
+        <source>is a descendant of</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

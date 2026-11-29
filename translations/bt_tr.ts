@@ -4623,6 +4623,10 @@ Başka hiçbir şeyi etkilemeden bunu yapabilmek için bu mayşenin o reçeteye 
         <source>Extra wort you need to boil off to hit planned OG</source>
         <translation type="unfinished">Planlanan OG&apos;ye ulaşmak için kaynatarak buharlaştırmanız gereken fazla şıra</translation>
     </message>
+    <message>
+        <source>Recipe &quot;%1&quot; has no fermentables, so there is no OG to correct to.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>OptionDialog</name>
@@ -5274,11 +5278,11 @@ Günlük dosyası daha fazla ayrıntı içerebilir.</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Calories per</source>
-        <translation type="unfinished">Özgül Isı Kapasitesi, Kalori /</translation>
+        <translation type="obsolete">Özgül Isı Kapasitesi, Kalori /</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Joules per</source>
-        <translation type="unfinished">Özgül Isı Kapasitesi, Joule /</translation>
+        <translation type="obsolete">Özgül Isı Kapasitesi, Joule /</translation>
     </message>
     <message>
         <source>c/g·C</source>
@@ -5618,11 +5622,11 @@ Program şimdi kapanacak.</translation>
     </message>
     <message>
         <source>Heat Capacity Kilocalories per</source>
-        <translation type="unfinished">Isı Kapasitesi, Kilokalori /</translation>
+        <translation type="obsolete">Isı Kapasitesi, Kilokalori /</translation>
     </message>
     <message>
         <source>Heat Capacity Joules per</source>
-        <translation type="unfinished">Isı Kapasitesi, Joule /</translation>
+        <translation type="obsolete">Isı Kapasitesi, Joule /</translation>
     </message>
     <message>
         <source>kc/C</source>
@@ -5877,11 +5881,27 @@ Program şimdi kapanacak.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Specific Heat Capacity Btus per</source>
+        <source>Specific Heat Capacity Calories per ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Heat Capacity Btus per</source>
+        <source>Specific Heat Capacity Joules per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specific Heat Capacity BTUs per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity Kilocalories per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity Joules per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity BTUs per ...</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7643,7 +7663,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>There are no boil addition, no timers generated.</source>
+        <source>There are no boil additions, so no timers were generated.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8255,15 +8275,15 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>is an descendant of</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Save changes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Discard and close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>is a descendant of</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

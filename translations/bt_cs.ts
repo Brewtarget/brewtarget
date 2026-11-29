@@ -6103,6 +6103,10 @@ Chcete vytvořit kopii tohoto rmutu pro tento recept, abyste to mohli udělat, a
         <source>Extra wort you need to boil off to hit planned OG</source>
         <translation type="unfinished">Mladina navíc, kterou musíte odpařit k dosažení plánované počáteční hustoty</translation>
     </message>
+    <message>
+        <source>Recipe &quot;%1&quot; has no fermentables, so there is no OG to correct to.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>OldInventory</name>
@@ -7053,11 +7057,11 @@ Soubor protokolu může obsahovat další podrobnosti.</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Calories per</source>
-        <translation type="unfinished">Měrná tepelná kapacita, kalorie na</translation>
+        <translation type="obsolete">Měrná tepelná kapacita, kalorie na</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Joules per</source>
-        <translation type="unfinished">Měrná tepelná kapacita, jouly na</translation>
+        <translation type="obsolete">Měrná tepelná kapacita, jouly na</translation>
     </message>
     <message>
         <source>c/g·C</source>
@@ -7421,11 +7425,11 @@ Program se nyní ukončí.</translation>
     </message>
     <message>
         <source>Heat Capacity Kilocalories per</source>
-        <translation type="unfinished">Tepelná kapacita, kilokalorie na</translation>
+        <translation type="obsolete">Tepelná kapacita, kilokalorie na</translation>
     </message>
     <message>
         <source>Heat Capacity Joules per</source>
-        <translation type="unfinished">Tepelná kapacita, jouly na</translation>
+        <translation type="obsolete">Tepelná kapacita, jouly na</translation>
     </message>
     <message>
         <source>kc/C</source>
@@ -7688,11 +7692,27 @@ Program se nyní ukončí.</translation>
         <translation type="unfinished">Extrémně zakalená</translation>
     </message>
     <message>
-        <source>Specific Heat Capacity Btus per</source>
+        <source>Specific Heat Capacity Calories per ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Heat Capacity Btus per</source>
+        <source>Specific Heat Capacity Joules per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specific Heat Capacity BTUs per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity Kilocalories per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity Joules per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity BTUs per ...</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9933,7 +9953,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>There are no boil addition, no timers generated.</source>
-        <translation type="unfinished">Nejsou žádné přídavky do chmelovaru, nebyly vytvořeny žádné časovače.</translation>
+        <translation type="obsolete">Nejsou žádné přídavky do chmelovaru, nebyly vytvořeny žádné časovače.</translation>
+    </message>
+    <message>
+        <source>There are no boil additions, so no timers were generated.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10937,7 +10961,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>is an descendant of</source>
-        <translation type="unfinished">je potomkem</translation>
+        <translation type="obsolete">je potomkem</translation>
     </message>
     <message>
         <source>Save changes</source>
@@ -10946,6 +10970,10 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message>
         <source>Discard and close</source>
         <translation type="unfinished">Zahodit a zavřít</translation>
+    </message>
+    <message>
+        <source>is a descendant of</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

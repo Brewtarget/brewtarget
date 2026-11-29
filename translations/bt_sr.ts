@@ -5895,6 +5895,10 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
         <source>Extra wort you need to boil off to hit planned OG</source>
         <translation type="unfinished">Додатна сладовина коју треба укувати да би се постигао планирани OG</translation>
     </message>
+    <message>
+        <source>Recipe &quot;%1&quot; has no fermentables, so there is no OG to correct to.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>OldInventory</name>
@@ -6793,11 +6797,11 @@ Log file may contain more details.</source>
     </message>
     <message>
         <source>Specific Heat Capacity Calories per</source>
-        <translation type="unfinished">Специфични топлотни капацитет, калорија по</translation>
+        <translation type="obsolete">Специфични топлотни капацитет, калорија по</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Joules per</source>
-        <translation type="unfinished">Специфични топлотни капацитет, џула по</translation>
+        <translation type="obsolete">Специфични топлотни капацитет, џула по</translation>
     </message>
     <message>
         <source>c/g·C</source>
@@ -7141,11 +7145,11 @@ Program will now exit.</source>
     </message>
     <message>
         <source>Heat Capacity Kilocalories per</source>
-        <translation type="unfinished">Топлотни капацитет, килокалорија по</translation>
+        <translation type="obsolete">Топлотни капацитет, килокалорија по</translation>
     </message>
     <message>
         <source>Heat Capacity Joules per</source>
-        <translation type="unfinished">Топлотни капацитет, џула по</translation>
+        <translation type="obsolete">Топлотни капацитет, џула по</translation>
     </message>
     <message>
         <source>kc/C</source>
@@ -7408,11 +7412,27 @@ Program will now exit.</source>
         <translation type="unfinished">Изузетно мутно</translation>
     </message>
     <message>
-        <source>Specific Heat Capacity Btus per</source>
+        <source>Specific Heat Capacity Calories per ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Heat Capacity Btus per</source>
+        <source>Specific Heat Capacity Joules per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specific Heat Capacity BTUs per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity Kilocalories per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity Joules per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity BTUs per ...</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9611,7 +9631,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>There are no boil addition, no timers generated.</source>
-        <translation type="unfinished">Нема додатака у кључању, тајмери нису направљени.</translation>
+        <translation type="obsolete">Нема додатака у кључању, тајмери нису направљени.</translation>
+    </message>
+    <message>
+        <source>There are no boil additions, so no timers were generated.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10524,7 +10548,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>is an descendant of</source>
-        <translation type="unfinished">је потомак од</translation>
+        <translation type="obsolete">је потомак од</translation>
     </message>
     <message>
         <source>Save changes</source>
@@ -10533,6 +10557,10 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message>
         <source>Discard and close</source>
         <translation type="unfinished">Одбаци и затвори</translation>
+    </message>
+    <message>
+        <source>is a descendant of</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

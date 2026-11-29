@@ -6245,6 +6245,10 @@ Voleu fer una còpia d&apos;aquesta maceració per a aquesta recepta, de manera 
         <source>Extra wort you need to boil off to hit planned OG</source>
         <translation type="unfinished">Most addicional que cal evaporar per assolir la DI prevista</translation>
     </message>
+    <message>
+        <source>Recipe &quot;%1&quot; has no fermentables, so there is no OG to correct to.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>OldInventory</name>
@@ -7207,11 +7211,11 @@ El fitxer de registre pot contenir més detalls.</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Calories per</source>
-        <translation type="unfinished">Capacitat calorífica específica en calories per</translation>
+        <translation type="obsolete">Capacitat calorífica específica en calories per</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Joules per</source>
-        <translation type="unfinished">Capacitat calorífica específica en joules per</translation>
+        <translation type="obsolete">Capacitat calorífica específica en joules per</translation>
     </message>
     <message>
         <source>c/g·C</source>
@@ -7575,11 +7579,11 @@ El programa es tancarà ara.</translation>
     </message>
     <message>
         <source>Heat Capacity Kilocalories per</source>
-        <translation type="unfinished">Capacitat calorífica en quilocalories per</translation>
+        <translation type="obsolete">Capacitat calorífica en quilocalories per</translation>
     </message>
     <message>
         <source>Heat Capacity Joules per</source>
-        <translation type="unfinished">Capacitat calorífica en joules per</translation>
+        <translation type="obsolete">Capacitat calorífica en joules per</translation>
     </message>
     <message>
         <source>kc/C</source>
@@ -7842,11 +7846,27 @@ El programa es tancarà ara.</translation>
         <translation type="unfinished">Extremadament tèrbola</translation>
     </message>
     <message>
-        <source>Specific Heat Capacity Btus per</source>
+        <source>Specific Heat Capacity Calories per ...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Heat Capacity Btus per</source>
+        <source>Specific Heat Capacity Joules per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specific Heat Capacity BTUs per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity Kilocalories per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity Joules per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity BTUs per ...</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -10145,7 +10165,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>There are no boil addition, no timers generated.</source>
-        <translation type="unfinished">No hi ha cap addició a l&apos;ebullició; no s&apos;han generat temporitzadors.</translation>
+        <translation type="obsolete">No hi ha cap addició a l&apos;ebullició; no s&apos;han generat temporitzadors.</translation>
+    </message>
+    <message>
+        <source>There are no boil additions, so no timers were generated.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -11173,7 +11197,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>is an descendant of</source>
-        <translation type="unfinished">és un descendent de</translation>
+        <translation type="obsolete">és un descendent de</translation>
     </message>
     <message>
         <source>Save changes</source>
@@ -11182,6 +11206,10 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message>
         <source>Discard and close</source>
         <translation type="unfinished">Descarta i tanca</translation>
+    </message>
+    <message>
+        <source>is a descendant of</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
