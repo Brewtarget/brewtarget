@@ -80,6 +80,7 @@
 #include "BtTabWidget.h"
 #include "HelpDialog.h"
 #include "Html.h"
+#include "Localization.h"
 #include "OptionDialog.h"
 #include "PersistentSettings.h"
 #include "PrintAndPreviewDialog.h"
@@ -1501,6 +1502,7 @@ void MainWindow::setupTriggers() {
    connect(actionWaters                    , &QAction::triggered, this->pimpl->m_waterCatalog.get()         , &QWidget::show                     ); // > View > Waters
    connect(actionInventory                 , &QAction::triggered, this->pimpl->m_stockWindow.get()          , &QWidget::show                     ); // > View > Inventory
    connect(actionManual                    , &QAction::triggered, this                                      , &MainWindow::openManual            ); // > About > Manual
+   connect(actionManualOnline              , &QAction::triggered, this                                      , &MainWindow::openOnlineManual      ); // > About > Manual (Online)
    connect(actionScale_Recipe              , &QAction::triggered, this->pimpl->m_recipeScaler.get()         , &QWidget::show                     ); // > Tools > Scale Recipe
    connect(action_recipeToTextClipboard    , &QAction::triggered, this->pimpl->m_recipeFormatter.get()      , &RecipeFormatter::toTextClipboard  ); // > Tools > Recipe to Clipboard as Text
    connect(actionUnitConversionTool        , &QAction::triggered, this->pimpl->m_unitConversionTool.get()   , &QWidget::show                     ); // > Tools > Unit Conversion Tool
@@ -2935,16 +2937,36 @@ void MainWindow::showPitchDialog() {
 void MainWindow::openManual() {
    //
    // The PDF manual is generated and installed by the Meson build if Asciidoctor PDF is available -- see meson.build.
+   // We look first for one in the current language (eg manual-fr.pdf), then fall back to English, then to the online
+   // manual.
    //
-   QString const localManual{Application::getResourceDir().canonicalPath() + "/manual/manual-en.pdf"};
-   if (QFileInfo::exists(localManual)) {
+   QString const manualDir{Application::getResourceDir().canonicalPath() + "/manual/"};
+   QStringList fileNames;
+   if (QString const language = Localization::getCurrentLanguage(); !language.isEmpty() && language != "en") {
+      fileNames << QString{"manual-%1.pdf"}.arg(language);
+   }
+   fileNames << "manual-en.pdf";
+
+   for (QString const & fileName : fileNames) {
+      QString const localManual{manualDir + fileName};
+      if (!QFileInfo::exists(localManual)) {
+         qDebug() << Q_FUNC_INFO << "No manual at" << localManual;
+         continue;
+      }
       qDebug() << Q_FUNC_INFO << "Opening" << localManual;
       if (QDesktopServices::openUrl(QUrl::fromLocalFile(localManual))) {
          return;
       }
+      // If we found a PDF but couldn't open it, there's probably no PDF viewer, so no point trying another PDF
       qWarning() << Q_FUNC_INFO << "Unable to open" << localManual << "- trying online manual instead";
+      break;
    }
 
+   this->openOnlineManual();
+   return;
+}
+
+void MainWindow::openOnlineManual() {
    QUrl const onlineManual{QString{CONFIG_MANUAL_URL}};
    qDebug() << Q_FUNC_INFO << "Opening" << onlineManual;
    if (!QDesktopServices::openUrl(onlineManual)) {

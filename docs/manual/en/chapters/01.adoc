@@ -224,8 +224,8 @@ from the recipe.  You can edit, add, remove and reorder the steps.
 
 To print the recipe or the brew day instructions, or save them as PDF or HTML, use menu:File[Print and preview].
 
-When you brew, click *Brew It!* at the right-hand end of the toolbar, or right-click the recipe in the tree and
-choose *Brew It!*.  This:
+When you brew, click *Brew It!* at the right-hand end of the toolbar, choose menu:Recipe[Brew It!], or right-click the
+recipe in the tree and choose *Brew It!*.  This:
 
 * creates a brew log for today, which opens as a new tab next to the Recipe tab and also appears under the recipe in
   the tree;

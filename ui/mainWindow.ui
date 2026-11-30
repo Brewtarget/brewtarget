@@ -1651,6 +1651,7 @@
      <string>&amp;About</string>
     </property>
     <addaction name="actionManual"/>
+    <addaction name="actionManualOnline"/>
     <addaction name="separator"/>
     <addaction name="actionHelp"/>
     <addaction name="separator"/>
@@ -1660,6 +1661,7 @@
    <addaction name="menuFile"/>
    <addaction name="menuEdit"/>
    <addaction name="menuView"/>
+   <addaction name="menuRecipe"/>
    <addaction name="menuTools"/>
    <addaction name="menuAbout"/>
   </widget>
@@ -1889,6 +1891,14 @@
    </property>
    <property name="text">
     <string>&amp;Manual</string>
+   </property>
+  </action>
+  <action name="actionManualOnline">
+   <property name="text">
+    <string>Manual (&amp;Online)</string>
+   </property>
+   <property name="toolTip">
+    <string>Open the online manual, which is for the latest release</string>
    </property>
   </action>
   <action name="actionScale_Recipe">

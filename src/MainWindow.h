@@ -189,6 +189,7 @@ public slots:
     *        version being run), otherwise the online version.
     */
    void openManual();
+   void openOnlineManual();
 
    /**
     * \brief Remove selected Hop addition(s) from the Recipe.

@@ -243,96 +243,96 @@ COLUMN_INFOS(
    TreeItemNode<StockPurchaseFermentable>,
    COLINFO_TREE_ITEM_NODE(StockPurchaseFermentable, Name           , PropertyPath{{PropertyNames::StockPurchaseFermentable::fermentable,
                                                                                    PropertyNames::NamedEntity::name}, 1}),
-   COLINFO_TREE_ITEM_NODE(StockPurchaseFermentable, DateOrdered    , PropertyNames::StockPurchase::dateOrdered ),
-   COLINFO_TREE_ITEM_NODE(StockPurchaseFermentable, Supplier       , PropertyNames::StockPurchase::supplier    ),
    COLINFO_TREE_ITEM_NODE(StockPurchaseFermentable, DateReceived   , PropertyNames::StockPurchase::dateReceived),
+   COLINFO_TREE_ITEM_NODE(StockPurchaseFermentable, Supplier       , PropertyNames::StockPurchase::supplier    ),
    COLINFO_TREE_ITEM_NODE(StockPurchaseFermentable, AmountReceived , PropertyNames::StockPurchaseBase::amountReceived ),
    COLINFO_TREE_ITEM_NODE(StockPurchaseFermentable, AmountRemaining, PropertyNames::StockPurchaseBase::amountRemaining),
    COLINFO_TREE_ITEM_NODE(StockPurchaseFermentable, Note           , PropertyNames::StockPurchase::note        ),
+   COLINFO_TREE_ITEM_NODE(StockPurchaseFermentable, DateOrdered    , PropertyNames::StockPurchase::dateOrdered ),
 )
 
 COLUMN_INFOS(
    TreeItemNode<StockUseFermentable>,
    COLINFO_TREE_ITEM_NODE(StockUseFermentable, Reason         , PropertyNames::StockUse::reason),
    COLINFO_TREE_ITEM_NODE(StockUseFermentable, Date           , PropertyNames::StockUse::date  ),
-   COLINFO_TREE_ITEM_NODE(StockUseFermentable, Comment        , PropertyNames::StockUse::comment),
    COLINFO_TREE_ITEM_NODE(StockUseFermentable, Recipe         , PropertyPath{{PropertyNames::StockUse::brewLog,
                                                                               PropertyNames::OwnedByRecipe::recipe,
                                                                               PropertyNames::NamedEntity::name}, 1}),
    COLINFO_TREE_ITEM_NODE(StockUseFermentable, AmountUsed     , PropertyNames::StockUseBase::amountUsed     ),
    COLINFO_TREE_ITEM_NODE(StockUseFermentable, AmountRemaining, PropertyNames::StockUseBase::amountRemaining),
+   COLINFO_TREE_ITEM_NODE(StockUseFermentable, Comment        , PropertyNames::StockUse::comment),
 )
 
 COLUMN_INFOS(
    TreeItemNode<StockPurchaseHop>,
    COLINFO_TREE_ITEM_NODE(StockPurchaseHop, Name           , PropertyPath{{PropertyNames::StockPurchaseHop::hop,
                                                                            PropertyNames::NamedEntity::name}, 1}),
-   COLINFO_TREE_ITEM_NODE(StockPurchaseHop, DateOrdered    , PropertyNames::StockPurchase::dateOrdered ),
-   COLINFO_TREE_ITEM_NODE(StockPurchaseHop, Supplier       , PropertyNames::StockPurchase::supplier    ),
    COLINFO_TREE_ITEM_NODE(StockPurchaseHop, DateReceived   , PropertyNames::StockPurchase::dateReceived),
+   COLINFO_TREE_ITEM_NODE(StockPurchaseHop, Supplier       , PropertyNames::StockPurchase::supplier    ),
    COLINFO_TREE_ITEM_NODE(StockPurchaseHop, AmountReceived , PropertyNames::StockPurchaseBase::amountReceived ),
    COLINFO_TREE_ITEM_NODE(StockPurchaseHop, AmountRemaining, PropertyNames::StockPurchaseBase::amountRemaining),
    COLINFO_TREE_ITEM_NODE(StockPurchaseHop, Note           , PropertyNames::StockPurchase::note        ),
+   COLINFO_TREE_ITEM_NODE(StockPurchaseHop, DateOrdered    , PropertyNames::StockPurchase::dateOrdered ),
 )
 
 COLUMN_INFOS(
    TreeItemNode<StockUseHop>,
    COLINFO_TREE_ITEM_NODE(StockUseHop, Reason         , PropertyNames::StockUse::reason),
    COLINFO_TREE_ITEM_NODE(StockUseHop, Date           , PropertyNames::StockUse::date  ),
-   COLINFO_TREE_ITEM_NODE(StockUseHop, Comment        , PropertyNames::StockUse::comment),
    COLINFO_TREE_ITEM_NODE(StockUseHop, Recipe         , PropertyPath{{PropertyNames::StockUse::brewLog,
                                                                       PropertyNames::OwnedByRecipe::recipe,
                                                                       PropertyNames::NamedEntity::name}, 1}),
    COLINFO_TREE_ITEM_NODE(StockUseHop, AmountUsed     , PropertyNames::StockUseBase::amountUsed     ),
    COLINFO_TREE_ITEM_NODE(StockUseHop, AmountRemaining, PropertyNames::StockUseBase::amountRemaining),
+   COLINFO_TREE_ITEM_NODE(StockUseHop, Comment        , PropertyNames::StockUse::comment),
 )
 
 COLUMN_INFOS(
    TreeItemNode<StockPurchaseMisc>,
    COLINFO_TREE_ITEM_NODE(StockPurchaseMisc, Name           , PropertyPath{{PropertyNames::StockPurchaseMisc::misc,
                                                                             PropertyNames::NamedEntity::name}, 1}),
-   COLINFO_TREE_ITEM_NODE(StockPurchaseMisc, DateOrdered    , PropertyNames::StockPurchase::dateOrdered ),
-   COLINFO_TREE_ITEM_NODE(StockPurchaseMisc, Supplier       , PropertyNames::StockPurchase::supplier    ),
    COLINFO_TREE_ITEM_NODE(StockPurchaseMisc, DateReceived   , PropertyNames::StockPurchase::dateReceived),
+   COLINFO_TREE_ITEM_NODE(StockPurchaseMisc, Supplier       , PropertyNames::StockPurchase::supplier    ),
    COLINFO_TREE_ITEM_NODE(StockPurchaseMisc, AmountReceived , PropertyNames::StockPurchaseBase::amountReceived ),
    COLINFO_TREE_ITEM_NODE(StockPurchaseMisc, AmountRemaining, PropertyNames::StockPurchaseBase::amountRemaining),
    COLINFO_TREE_ITEM_NODE(StockPurchaseMisc, Note           , PropertyNames::StockPurchase::note        ),
+   COLINFO_TREE_ITEM_NODE(StockPurchaseMisc, DateOrdered    , PropertyNames::StockPurchase::dateOrdered ),
 )
 
 COLUMN_INFOS(
    TreeItemNode<StockUseMisc>,
    COLINFO_TREE_ITEM_NODE(StockUseMisc, Reason         , PropertyNames::StockUse::reason),
    COLINFO_TREE_ITEM_NODE(StockUseMisc, Date           , PropertyNames::StockUse::date  ),
-   COLINFO_TREE_ITEM_NODE(StockUseMisc, Comment        , PropertyNames::StockUse::comment),
    COLINFO_TREE_ITEM_NODE(StockUseMisc, Recipe         , PropertyPath{{PropertyNames::StockUse::brewLog,
                                                                        PropertyNames::OwnedByRecipe::recipe,
                                                                        PropertyNames::NamedEntity::name}, 1}),
    COLINFO_TREE_ITEM_NODE(StockUseMisc, AmountUsed     , PropertyNames::StockUseBase::amountUsed     ),
    COLINFO_TREE_ITEM_NODE(StockUseMisc, AmountRemaining, PropertyNames::StockUseBase::amountRemaining),
+   COLINFO_TREE_ITEM_NODE(StockUseMisc, Comment        , PropertyNames::StockUse::comment),
 )
 
 COLUMN_INFOS(
    TreeItemNode<StockPurchaseYeast>,
    COLINFO_TREE_ITEM_NODE(StockPurchaseYeast, Name           , PropertyPath{{PropertyNames::StockPurchaseYeast::yeast,
                                                                              PropertyNames::NamedEntity::name}, 1}),
-   COLINFO_TREE_ITEM_NODE(StockPurchaseYeast, DateOrdered    , PropertyNames::StockPurchase::dateOrdered ),
-   COLINFO_TREE_ITEM_NODE(StockPurchaseYeast, Supplier       , PropertyNames::StockPurchase::supplier    ),
    COLINFO_TREE_ITEM_NODE(StockPurchaseYeast, DateReceived   , PropertyNames::StockPurchase::dateReceived),
+   COLINFO_TREE_ITEM_NODE(StockPurchaseYeast, Supplier       , PropertyNames::StockPurchase::supplier    ),
    COLINFO_TREE_ITEM_NODE(StockPurchaseYeast, AmountReceived , PropertyNames::StockPurchaseBase::amountReceived ),
    COLINFO_TREE_ITEM_NODE(StockPurchaseYeast, AmountRemaining, PropertyNames::StockPurchaseBase::amountRemaining),
    COLINFO_TREE_ITEM_NODE(StockPurchaseYeast, Note           , PropertyNames::StockPurchase::note        ),
+   COLINFO_TREE_ITEM_NODE(StockPurchaseYeast, DateOrdered    , PropertyNames::StockPurchase::dateOrdered ),
 )
 
 COLUMN_INFOS(
    TreeItemNode<StockUseYeast>,
    COLINFO_TREE_ITEM_NODE(StockUseYeast, Reason         , PropertyNames::StockUse::reason),
    COLINFO_TREE_ITEM_NODE(StockUseYeast, Date           , PropertyNames::StockUse::date  ),
-   COLINFO_TREE_ITEM_NODE(StockUseYeast, Comment        , PropertyNames::StockUse::comment),
    COLINFO_TREE_ITEM_NODE(StockUseYeast, Recipe         , PropertyPath{{PropertyNames::StockUse::brewLog,
                                                                         PropertyNames::OwnedByRecipe::recipe,
                                                                         PropertyNames::NamedEntity::name}, 1}),
    COLINFO_TREE_ITEM_NODE(StockUseYeast, AmountUsed     , PropertyNames::StockUseBase::amountUsed     ),
    COLINFO_TREE_ITEM_NODE(StockUseYeast, AmountRemaining, PropertyNames::StockUseBase::amountRemaining),
+   COLINFO_TREE_ITEM_NODE(StockUseYeast, Comment        , PropertyNames::StockUse::comment),
 )
 
 COLUMN_INFOS(
