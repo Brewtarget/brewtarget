@@ -142,6 +142,43 @@ namespace {
       return "NotSupported";
    }
 
+   /**
+    * \brief Returns a user-facing message explaining that the Qt SQL driver for the given DB type could not be loaded.
+    *
+    *        Typically this is because a plugin (eg qsqlpsql.dll / libqsqlpsql.so) is missing, or, more subtly, because
+    *        the plugin is present but the native client library it depends on (eg libpq for PostgreSQL) is not.  In the
+    *        latter case, QSqlDatabase::drivers() will still list the driver (because it only checks for the plugin), so
+    *        it can be confusing for users.  The generic Qt error text ("Driver not loaded") does not help much, so we
+    *        try to give some pointers.  See https://github.com/Brewtarget/brewtarget/issues/757.
+    */
+   QString driverNotLoadedMessage(Database::DbType const dbType, QString const & driverName) {
+      QString message{
+         QObject::tr("Could not load the %1 database driver (%2).").arg(getDbNativeName(displayableDbType, dbType),
+                                                                        driverName)
+      };
+      if (dbType == Database::DbType::PostgreSQL) {
+         message += "\n\n";
+#if defined(Q_OS_WIN)
+         message += QObject::tr(
+            "This usually means that the PostgreSQL client library (libpq.dll) or one of its dependencies is missing "
+            "from the folder where %1 is installed.  Try re-installing %1."
+         ).arg(CONFIG_APPLICATION_NAME_UC);
+#elif defined(Q_OS_MACOS)
+         message += QObject::tr(
+            "PostgreSQL support is not currently included in the Mac version of %1.  For now, you will need to build "
+            "%1 from source to use PostgreSQL."
+         ).arg(CONFIG_APPLICATION_NAME_UC);
+#else
+         message += QObject::tr(
+            "This usually means that Qt's PostgreSQL driver, or the PostgreSQL client library (libpq) on which it "
+            "depends, is not installed.  On Debian, Ubuntu and similar, try installing the libqt6sql6-psql package "
+            "(eg with 'sudo apt install libqt6sql6-psql').  On openSUSE, the package is qt6-sql-postgresql."
+         );
+#endif
+      }
+      return message;
+   }
+
    //
    // Each thread has its own connection to the database, and each connection has to have a unique name (otherwise,
    // calling QSqlDatabase::addDatabase() with the same name as an existing connection will replace that existing
@@ -696,10 +733,25 @@ QSqlDatabase Database::sqlDatabase() const {
    connection = QSqlDatabase::addDatabase(driverType, connectionName);
    if (!connection.isValid()) {
       //
-      // If the connection is not valid, it means the specified driver type is not available or could not be loaded
-      // Log an error here in the knowledge that we'll also throw an exception below
+      // If the connection is not valid, it means the specified driver type is not available or could not be loaded.
+      // There's no point trying to open the connection, as that will just give a generic "Driver not loaded" error, so
+      // we give the user a more helpful message instead.
       //
-      qCritical() << Q_FUNC_INFO << "Unable to load " << driverType << " database driver";
+      QString const errorMessage = driverNotLoadedMessage(this->pimpl->dbType, driverType);
+      qCritical() <<
+         Q_FUNC_INFO << errorMessage << "(Available drivers:" << QSqlDatabase::drivers() << ")";
+      if (Application::isInteractive()) {
+         QMessageBox::critical(nullptr,
+                               QObject::tr("Database Failure"),
+                               errorMessage);
+      }
+      // Remove the invalid connection from Qt's register, so we don't leave junk lying around.  (We reset our local
+      // copy first because QSqlDatabase::removeDatabase() warns if any QSqlDatabase objects still refer to the
+      // connection.)
+      connection = QSqlDatabase{};
+      QSqlDatabase::removeDatabase(connectionName);
+      // As below, if we can't talk to the DB, there's not much we can do to recover
+      throw errorMessage;
    }
 
    qDebug() << Q_FUNC_INFO << "Created connection of type" << connection.driver()->handle().typeName();
@@ -1110,11 +1162,23 @@ bool Database::verifyDbConnection(Database::DbType testDb,
             connDb.setDatabaseName(hostname);
       }
 
-      results = connDb.open();
+      if (!connDb.isValid()) {
+         //
+         // The driver itself could not be loaded, so there's no point trying to connect.  Give the user a more helpful
+         // message than Qt's generic "Driver not loaded".
+         //
+         QString const errorMessage = driverNotLoadedMessage(testDb, driverName);
+         qCritical() <<
+            Q_FUNC_INFO << errorMessage << "(Available drivers:" << QSqlDatabase::drivers() << ")";
+         QMessageBox::critical(nullptr, tr("Connection failed"), errorMessage);
+         results = false;
+      } else {
+         results = connDb.open();
+      }
 
       if (results) {
          connDb.close();
-      } else {
+      } else if (connDb.isValid()) {
          QMessageBox::critical(
             nullptr,
             tr("Connection failed"),

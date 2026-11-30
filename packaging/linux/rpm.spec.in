@@ -1,5 +1,5 @@
 #
-# packaging/linux/rpm.spec.in is part of Brewtarget, and is copyright the following authors 2023-2024:
+# packaging/linux/rpm.spec.in is part of Brewtarget, and is copyright the following authors 2023-2026:
 #   • Matt Young <mfsy@yahoo.com>
 #
 # Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -12,7 +12,7 @@
 #
 # You should have received a copy of the GNU General Public License along with this program.  If not, see
 # <http://www.gnu.org/licenses/>.
-#
+#-----------------------------------------------------------------------------------------------------------------------
 
 #
 # See comments in meson.build for how this file gets processed into mbuild/packaging/linux/rpm.spec.  Then see comments
@@ -67,6 +67,11 @@ BuildArch   : x86_64
 #    - glibc-devel : Gives rpmlint error "devel-dependency" = " "Your package has a dependency on a devel package but
 #                    it's not a devel package itself.
 #
+# As with the .deb package control file, we need the Qt SQL driver plugins as well as the Qt SQL module itself: the
+# SQLite one as a hard requirement (since it's our default DB), and the PostgreSQL one as a weak (Recommends) dependency,
+# since only users who choose PostgreSQL need it.  Also as with the .deb control file, we do not list libxml2 -- see
+# comments in packaging/linux/control.in for why.
+#
 # As with .deb package control file, we do our own line folding in the bt build script, so the backslash line
 # continuations are OK here!
 #
@@ -83,11 +88,13 @@ Requires    : \
    libQt6Network6        >= 6.2.4 , \
    libQt6PrintSupport6   >= 6.2.4 , \
    libQt6Sql6            >= 6.2.4 , \
+   qt6-sql-sqlite        >= 6.2.4 , \
    libqt6svg6            >= 6.2.4 , \
    libQt6Widgets6        >= 6.2.4 , \
-   libxalan-c112         >= 1.12  , \
-   libxerces-c-3_2       >= 3.2.3 , \
+   libopenssl3           >= 3.0.2 , \
    qt6-translations-l10n >= 6.2.4
+Recommends  : \
+   qt6-sql-postgresql    >= 6.2.4
 
 # Description is done in a different way, perhaps because it's a multi-line field
 %description
