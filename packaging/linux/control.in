@@ -78,21 +78,21 @@ Architecture: amd64
 #
 #       objdump -x myExecutable | grep NEEDED | sort
 #
-#    For our binary, this (as of 2024-10-22) gives
+#    For our binary, this (as of 2026-12-01) gives
 #       NEEDED               ld-linux-x86-64.so.2
+#       NEEDED               libcrypto.so.3
 #       NEEDED               libc.so.6
 #       NEEDED               libgcc_s.so.1
 #       NEEDED               libm.so.6
 #       NEEDED               libQt6Core.so.6
 #       NEEDED               libQt6Gui.so.6
 #       NEEDED               libQt6Multimedia.so.6
-#       NEEDED               libQt6Network.so.6
 #       NEEDED               libQt6PrintSupport.so.6
 #       NEEDED               libQt6Sql.so.6
 #       NEEDED               libQt6Widgets.so.6
+#       NEEDED               libssl.so.3
 #       NEEDED               libstdc++.so.6
-#       NEEDED               libxalan-c.so.112
-#       NEEDED               libxerces-c-3.2.so
+#       NEEDED               libxml2.so.16
 #
 #    We then need to find which packages provide these shared libraries.  Assuming we're on a system where all the
 #    dependencies are already installed (eg the one where we've just build the software), we can do this with dpkg, eg
@@ -169,7 +169,7 @@ Depends: \
    libqt6sql6-sqlite                            (>= 6.2.4 ), \
    libqt6svg6                                   (>= 6.2.4 ), \
    libqt6widgets6      | libqt6widgets6t64      (>= 6.2.4 ), \
-   libssl3             | libssl3t64             (>= 3.0.2 ), \
+   libssl              | libsslt64              (>= 3.0.2 ), \
    qt6-translations-l10n                        (>= 6.2.4 )
 Recommends: \
    libqt6sql6-psql                              (>= 6.2.4 )
@@ -201,3 +201,4 @@ Description: GUI beer brewing software
 # Homepage (Optional)
 #
 Homepage: @CONFIG_WEBSITE_URL@
+# Leave this comment as packaging will fail if the previous line does not end in a newline
