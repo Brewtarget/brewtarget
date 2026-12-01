@@ -39,6 +39,8 @@
 #include "PersistentSettings.h"
 #include "database/ObjectStoreWrapper.h"
 #include "editors/EquipmentEditor.h"
+#include "editors/FermentableEditor.h"
+#include "editors/HopEditor.h"
 #include "editors/MashEditor.h"
 #include "measurement/Unit.h"
 #include "model/BrewLog.h"
@@ -97,6 +99,7 @@ namespace {
    QSize const mainWindowSize     {1600, 1000};
    QSize const equipmentEditorSize{ 900,  540};
    QSize const mashEditorSize     { 960,  700};
+   QSize const ingredientEditorSize{ 900,  440};
    QSize const stockWindowSize    {1100,  360};
 
    /**
@@ -471,6 +474,33 @@ namespace {
          } else {
             qCritical() << Q_FUNC_INFO << "Could not find Options dialog";
             return false;
+         }
+
+         //
+         // Chapter 5: ingredient editors.  For the fermentable, we show the Extras tab, as that's where the yield is.
+         // We haven't changed anything, so we just hide each editor afterwards, as for the equipment editor above.
+         //
+         {
+            auto & editor = mw.getEditor<Fermentable>();
+            editor.setEditItem(paleMalt);
+            editor.resize(ingredientEditorSize);
+            editor.show();
+            editor.tabWidget_editor->setCurrentWidget(editor.tab_extras);
+            settle();
+            if (!this->shoot(editor, "fermentableEditor.png")) { return false; }
+            editor.hide();
+            settle();
+         }
+         {
+            auto & editor = mw.getEditor<Hop>();
+            editor.setEditItem(bitteringHop);
+            editor.resize(ingredientEditorSize);
+            editor.show();
+            editor.tabWidget_editor->setCurrentIndex(0);
+            settle();
+            if (!this->shoot(editor, "hopEditor.png")) { return false; }
+            editor.hide();
+            settle();
          }
 
          return true;

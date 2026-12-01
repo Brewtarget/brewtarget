@@ -1868,6 +1868,8 @@ if asciidoctorPdf.found()
       'docs/manual/en/chapters/02.adoc',
       'docs/manual/en/chapters/03.adoc',
       'docs/manual/en/chapters/04.adoc',
+      'docs/manual/en/chapters/05.adoc',
+      'docs/manual/en/chapters/appendix-calculations.adoc',
       'docs/manual/en/license.adoc',
    ])
    custom_target('manual',

@@ -3158,7 +3158,7 @@ Egin klik &apos;Ados&apos; botoian %2 amaitzeko, bertsio berriago batera egunera
     </message>
     <message>
         <source>WetLeaf</source>
-        <translation type="unfinished">Hosto hezea</translation>
+        <translation type="obsolete">Hosto hezea</translation>
     </message>
     <message>
         <source>Powder</source>
@@ -3295,6 +3295,10 @@ Egin klik &apos;Ados&apos; botoian %2 amaitzeko, bertsio berriago batera egunera
     <message>
         <source>Six Month Alpha Loss</source>
         <translation type="unfinished">Alfa-galera sei hilabetean</translation>
+    </message>
+    <message>
+        <source>Wet Leaf</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4339,7 +4343,7 @@ Maserazio honen kopia bat egin nahi duzu errezeta horrentzat, beste ezeri eragin
     </message>
     <message>
         <source>Phosphoric acid (H₃PO₄)</source>
-        <translation type="unfinished">Azido fosforikoa (H₃PO₄)</translation>
+        <translation type="obsolete">Azido fosforikoa (H₃PO₄)</translation>
     </message>
     <message>
         <source>Anhydrous Calcium Chloride (CaCl₂)</source>
@@ -4371,11 +4375,23 @@ Maserazio honen kopia bat egin nahi duzu errezeta horrentzat, beste ezeri eragin
     </message>
     <message>
         <source>sulfuric acid (H₂SO₄)</source>
-        <translation type="unfinished">azido sulfurikoa (H₂SO₄)</translation>
+        <translation type="obsolete">azido sulfurikoa (H₂SO₄)</translation>
     </message>
     <message>
         <source>hydrochloric acid (HCl)</source>
-        <translation type="unfinished">azido klorhidrikoa (HCl)</translation>
+        <translation type="obsolete">azido klorhidrikoa (HCl)</translation>
+    </message>
+    <message>
+        <source>Phosphoric Acid (H₃PO₄)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sulfuric Acid (H₂SO₄)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hydrochloric Acid (HCl)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5915,6 +5931,22 @@ Programatik irtengo da orain.</translation>
     </message>
     <message>
         <source>Heat Capacity BTUs per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not load the %1 database driver (%2).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This usually means that the PostgreSQL client library (libpq.dll) or one of its dependencies is missing from the folder where %1 is installed.  Try re-installing %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PostgreSQL support is not currently included in the Mac version of %1.  For now, you will need to build %1 from source to use PostgreSQL.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This usually means that Qt&apos;s PostgreSQL driver, or the PostgreSQL client library (libpq) on which it depends, is not installed.  On Debian, Ubuntu and similar, try installing the libqt6sql6-psql package (eg with &apos;sudo apt install libqt6sql6-psql&apos;).  On openSUSE, the package is qt6-sql-postgresql.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8794,7 +8826,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Evaporation Loss</source>
-        <translation type="unfinished">Lurruntze-galera</translation>
+        <translation type="obsolete">Lurruntze-galera</translation>
     </message>
     <message>
         <source>Weight</source>
@@ -9102,6 +9134,10 @@ fitxak</translation>
         <source>Beer left behind in the packaging vessel (eg bottling bucket), if you use one.  Reduces the packaged volume.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Aging Vessel Notes</source>
+        <translation type="unfinished">Heltze-ontziaren oharrak</translation>
+    </message>
 </context>
 <context>
     <name>fermentableEditor</name>
@@ -9231,7 +9267,7 @@ fitxak</translation>
     </message>
     <message>
         <source>Fermantable Grain Group</source>
-        <translation type="unfinished">Hartzigarriaren ale-taldea</translation>
+        <translation type="obsolete">Hartzigarriaren ale-taldea</translation>
     </message>
     <message>
         <source>Producer</source>
@@ -9275,7 +9311,7 @@ fitxak</translation>
     </message>
     <message>
         <source>Percentage of grain that is &quot;tine&quot;</source>
-        <translation type="unfinished">&quot;Mehea&quot; den alearen ehunekoa</translation>
+        <translation type="obsolete">&quot;Mehea&quot; den alearen ehunekoa</translation>
     </message>
     <message>
         <source>Friability</source>
@@ -9380,6 +9416,14 @@ fitxak</translation>
     <message>
         <source>Percentage of this ingredient&apos;s extract that brewing yeast can ferment.  Leave blank for 100%.  Set to 0 for lactose, or about 10 for maltodextrin.  Not normally needed for malts.</source>
         <translation type="unfinished">Osagai honen erauzkinaren zer ehuneko hartzi dezakeen garagardo-legamiak.  Utzi hutsik % 100erako.  Ezarri 0 laktosarako, edo 10 inguru maltodextrinarako.  Normalean ez da behar maltetarako.</translation>
+    </message>
+    <message>
+        <source>Fermentable Grain Group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Percentage of grain that is &quot;thin&quot;</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10468,6 +10512,14 @@ fitxak</translation>
     </message>
     <message>
         <source>Target pre-boil volume (which follows the target batch size) - See Boil tab below</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Manual (&amp;Online)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open the online manual, which is for the latest release</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -12059,15 +12111,15 @@ mIBU eta SMPH soilik ematen dituzte IBUak sua itzali ondoren gehitutako lupuluet
     </message>
     <message>
         <source>Color (SRM)</source>
-        <translation type="unfinished">Kolorea (SRM)</translation>
+        <translation type="obsolete">Kolorea (SRM)</translation>
     </message>
     <message>
         <source>Carb (vols)</source>
-        <translation type="unfinished">Karb. (bol.)</translation>
+        <translation type="obsolete">Karb. (bol.)</translation>
     </message>
     <message>
         <source>ABV (pct)</source>
-        <translation type="unfinished">ABV (%)</translation>
+        <translation type="obsolete">ABV (%)</translation>
     </message>
     <message>
         <source>Ingredients</source>
@@ -12144,6 +12196,18 @@ mIBU eta SMPH soilik ematen dituzte IBUak sua itzali ondoren gehitutako lupuluet
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
         <translation type="unfinished">Normalean ez ikusi egin diezaiokezu, baina batzuetan erabilgarria da arazketarako.</translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation type="unfinished">Kolorea</translation>
+    </message>
+    <message>
+        <source>Carbonation</source>
+        <translation type="unfinished">Karbonatazioa</translation>
+    </message>
+    <message>
+        <source>ABV (%)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

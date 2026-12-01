@@ -141,7 +141,7 @@
        <item row="5" column="2">
         <widget class="BtComboBoxEnum" name="comboBox_grainGroup">
          <property name="toolTip">
-          <string>Fermantable Grain Group</string>
+          <string>Fermentable Grain Group</string>
          </property>
         </widget>
        </item>
@@ -622,7 +622,7 @@
           <enum>Qt::CustomContextMenu</enum>
          </property>
          <property name="text">
-          <string>Percentage of grain that is "tine"</string>
+          <string>Percentage of grain that is "thin"</string>
          </property>
          <property name="buddy">
           <cstring>lineEdit_kernelSizePrpThin_pct</cstring>
@@ -632,7 +632,7 @@
        <item row="5" column="4">
         <widget class="SmartLineEdit" name="lineEdit_kernelSizePrpThin_pct">
          <property name="toolTip">
-          <string>Percentage of grain that is "tine"</string>
+          <string>Percentage of grain that is "thin"</string>
          </property>
         </widget>
        </item>

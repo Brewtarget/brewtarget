@@ -13,3 +13,9 @@ This chapter describes the individual tools available in {app-name}, explaining 
 
 Chapter 4: Options::
 This chapter is a reference for the Options dialog, where you set units, formulas, language, where your data is kept, and defaults for new recipes.
+
+Chapter 5: Ingredients and Profiles::
+This chapter goes through the editors for ingredients, styles, waters, and mash, boil and fermentation profiles, and says which fields affect the calculations.
+
+Appendix A: How the Numbers Are Worked Out::
+This appendix explains how {app-name} calculates volumes, gravities, alcohol, colour, bitterness, water chemistry and mash temperatures.

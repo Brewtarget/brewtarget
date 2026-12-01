@@ -3850,7 +3850,7 @@ Klik på &apos;OK&apos; for at afslutte %2, så du kan opgradere til en nyere ve
     </message>
     <message>
         <source>WetLeaf</source>
-        <translation>Friskhøstet</translation>
+        <translation type="vanished">Friskhøstet</translation>
     </message>
     <message>
         <source>Powder</source>
@@ -4011,6 +4011,10 @@ Klik på &apos;OK&apos; for at afslutte %2, så du kan opgradere til en nyere ve
     <message>
         <source>Six Month Alpha Loss</source>
         <translation type="unfinished">Alfatab over seks måneder</translation>
+    </message>
+    <message>
+        <source>Wet Leaf</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5555,7 +5559,7 @@ Vil du lave en kopi af denne mæskning til den opskrift, så du kan gøre dette 
     </message>
     <message>
         <source>Phosphoric acid (H₃PO₄)</source>
-        <translation type="unfinished">Fosforsyre (H₃PO₄)</translation>
+        <translation type="obsolete">Fosforsyre (H₃PO₄)</translation>
     </message>
     <message>
         <source>Anhydrous Calcium Chloride (CaCl₂)</source>
@@ -5587,11 +5591,23 @@ Vil du lave en kopi af denne mæskning til den opskrift, så du kan gøre dette 
     </message>
     <message>
         <source>sulfuric acid (H₂SO₄)</source>
-        <translation type="unfinished">svovlsyre (H₂SO₄)</translation>
+        <translation type="obsolete">svovlsyre (H₂SO₄)</translation>
     </message>
     <message>
         <source>hydrochloric acid (HCl)</source>
-        <translation type="unfinished">saltsyre (HCl)</translation>
+        <translation type="obsolete">saltsyre (HCl)</translation>
+    </message>
+    <message>
+        <source>Phosphoric Acid (H₃PO₄)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sulfuric Acid (H₂SO₄)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hydrochloric Acid (HCl)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -7535,6 +7551,22 @@ Logfil indeholder evt. flere detaljer.</translation>
     </message>
     <message>
         <source>Heat Capacity BTUs per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not load the %1 database driver (%2).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This usually means that the PostgreSQL client library (libpq.dll) or one of its dependencies is missing from the folder where %1 is installed.  Try re-installing %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PostgreSQL support is not currently included in the Mac version of %1.  For now, you will need to build %1 from source to use PostgreSQL.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This usually means that Qt&apos;s PostgreSQL driver, or the PostgreSQL client library (libpq) on which it depends, is not installed.  On Debian, Ubuntu and similar, try installing the libqt6sql6-psql package (eg with &apos;sudo apt install libqt6sql6-psql&apos;).  On openSUSE, the package is qt6-sql-postgresql.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -11745,7 +11777,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Evaporation Loss</source>
-        <translation>Fordampningstab</translation>
+        <translation type="vanished">Fordampningstab</translation>
     </message>
     <message>
         <source>Weight</source>
@@ -12093,6 +12125,10 @@ faner</translation>
         <source>Beer left behind in the packaging vessel (eg bottling bucket), if you use one.  Reduces the packaged volume.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Aging Vessel Notes</source>
+        <translation type="unfinished">Lagringsbeholder notater</translation>
+    </message>
 </context>
 <context>
     <name>fermentableEditor</name>
@@ -12234,7 +12270,7 @@ faner</translation>
     </message>
     <message>
         <source>Fermantable Grain Group</source>
-        <translation>Gærbar ingrediens malttype</translation>
+        <translation type="vanished">Gærbar ingrediens malttype</translation>
     </message>
     <message>
         <source>Whether the amount is weight or volume</source>
@@ -12318,7 +12354,7 @@ faner</translation>
     </message>
     <message>
         <source>Percentage of grain that is &quot;tine&quot;</source>
-        <translation>Procentdel af malten som er &quot;tine&quot;</translation>
+        <translation type="vanished">Procentdel af malten som er &quot;tine&quot;</translation>
     </message>
     <message>
         <source>Friability</source>
@@ -12415,6 +12451,14 @@ faner</translation>
     <message>
         <source>Percentage of this ingredient&apos;s extract that brewing yeast can ferment.  Leave blank for 100%.  Set to 0 for lactose, or about 10 for maltodextrin.  Not normally needed for malts.</source>
         <translation type="unfinished">Den procentdel af denne ingrediens&apos; ekstrakt, som ølgær kan forgære.  Lad feltet stå tomt for 100%.  Sæt til 0 for laktose eller ca. 10 for maltodextrin.  Normalt ikke nødvendigt for malt.</translation>
+    </message>
+    <message>
+        <source>Fermentable Grain Group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Percentage of grain that is &quot;thin&quot;</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -14126,6 +14170,14 @@ faner</translation>
     </message>
     <message>
         <source>Target pre-boil volume (which follows the target batch size) - See Boil tab below</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Manual (&amp;Online)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open the online manual, which is for the latest release</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -16524,15 +16576,15 @@ Kun mIBU og SMPH giver IBU for humle tilsat efter slukning af varmen (fx whirlpo
     </message>
     <message>
         <source>Color (SRM)</source>
-        <translation>Farve (SRM)</translation>
+        <translation type="vanished">Farve (SRM)</translation>
     </message>
     <message>
         <source>Carb (vols)</source>
-        <translation>Carbondioxidindhold (volumen)</translation>
+        <translation type="vanished">Carbondioxidindhold (volumen)</translation>
     </message>
     <message>
         <source>ABV (pct)</source>
-        <translation>Alkoholvolumenprocent (ABV)</translation>
+        <translation type="vanished">Alkoholvolumenprocent (ABV)</translation>
     </message>
     <message>
         <source>Ingredients</source>
@@ -16609,6 +16661,18 @@ Kun mIBU og SMPH giver IBU for humle tilsat efter slukning af varmen (fx whirlpo
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
         <translation type="unfinished">Du kan normalt ignorere dette, men det er nogle gange nyttigt til fejlfinding.</translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Carbonation</source>
+        <translation type="unfinished">Carbondioxidindhold</translation>
+    </message>
+    <message>
+        <source>ABV (%)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

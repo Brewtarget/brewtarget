@@ -3972,7 +3972,7 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
     </message>
     <message>
         <source>WetLeaf</source>
-        <translation type="unfinished">Свежие шишки</translation>
+        <translation type="obsolete">Свежие шишки</translation>
     </message>
     <message>
         <source>Powder</source>
@@ -4109,6 +4109,10 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
     <message>
         <source>Six Month Alpha Loss</source>
         <translation type="unfinished">Потеря альфа за полгода</translation>
+    </message>
+    <message>
+        <source>Wet Leaf</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5648,7 +5652,7 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     </message>
     <message>
         <source>Phosphoric acid (H₃PO₄)</source>
-        <translation type="unfinished">Фосфорная кислота (H₃PO₄)</translation>
+        <translation type="obsolete">Фосфорная кислота (H₃PO₄)</translation>
     </message>
     <message>
         <source>Anhydrous Calcium Chloride (CaCl₂)</source>
@@ -5680,11 +5684,23 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     </message>
     <message>
         <source>sulfuric acid (H₂SO₄)</source>
-        <translation type="unfinished">серная кислота (H₂SO₄)</translation>
+        <translation type="obsolete">серная кислота (H₂SO₄)</translation>
     </message>
     <message>
         <source>hydrochloric acid (HCl)</source>
-        <translation type="unfinished">соляная кислота (HCl)</translation>
+        <translation type="obsolete">соляная кислота (HCl)</translation>
+    </message>
+    <message>
+        <source>Phosphoric Acid (H₃PO₄)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sulfuric Acid (H₂SO₄)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hydrochloric Acid (HCl)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -7700,6 +7716,22 @@ Program will now exit.</source>
     </message>
     <message>
         <source>Heat Capacity BTUs per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not load the %1 database driver (%2).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This usually means that the PostgreSQL client library (libpq.dll) or one of its dependencies is missing from the folder where %1 is installed.  Try re-installing %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PostgreSQL support is not currently included in the Mac version of %1.  For now, you will need to build %1 from source to use PostgreSQL.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This usually means that Qt&apos;s PostgreSQL driver, or the PostgreSQL client library (libpq) on which it depends, is not installed.  On Debian, Ubuntu and similar, try installing the libqt6sql6-psql package (eg with &apos;sudo apt install libqt6sql6-psql&apos;).  On openSUSE, the package is qt6-sql-postgresql.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -11689,7 +11721,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Evaporation Loss</source>
-        <translation type="unfinished">Потери на испарение</translation>
+        <translation type="obsolete">Потери на испарение</translation>
     </message>
     <message>
         <source>Weight</source>
@@ -11993,6 +12025,10 @@ Tabs</source>
         <source>Beer left behind in the packaging vessel (eg bottling bucket), if you use one.  Reduces the packaged volume.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Aging Vessel Notes</source>
+        <translation type="unfinished">Примечания к ёмкости для созревания</translation>
+    </message>
 </context>
 <context>
     <name>fermentableEditor</name>
@@ -12194,7 +12230,7 @@ Tabs</source>
     </message>
     <message>
         <source>Fermantable Grain Group</source>
-        <translation type="unfinished">Группа солода</translation>
+        <translation type="obsolete">Группа солода</translation>
     </message>
     <message>
         <source>Producer</source>
@@ -12238,7 +12274,7 @@ Tabs</source>
     </message>
     <message>
         <source>Percentage of grain that is &quot;tine&quot;</source>
-        <translation type="unfinished">Доля «мелкого» зерна, %</translation>
+        <translation type="obsolete">Доля «мелкого» зерна, %</translation>
     </message>
     <message>
         <source>Friability</source>
@@ -12343,6 +12379,14 @@ Tabs</source>
     <message>
         <source>Percentage of this ingredient&apos;s extract that brewing yeast can ferment.  Leave blank for 100%.  Set to 0 for lactose, or about 10 for maltodextrin.  Not normally needed for malts.</source>
         <translation type="unfinished">Доля экстракта этого ингредиента, которую могут сбродить пивные дрожжи.  Оставьте пустым для 100%.  Укажите 0 для лактозы или около 10 для мальтодекстрина.  Для солодов обычно не требуется.</translation>
+    </message>
+    <message>
+        <source>Fermentable Grain Group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Percentage of grain that is &quot;thin&quot;</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -13942,6 +13986,14 @@ Tabs</source>
     </message>
     <message>
         <source>Target pre-boil volume (which follows the target batch size) - See Boil tab below</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Manual (&amp;Online)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open the online manual, which is for the latest release</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -16324,15 +16376,15 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Color (SRM)</source>
-        <translation>Цвет (SRM)</translation>
+        <translation type="vanished">Цвет (SRM)</translation>
     </message>
     <message>
         <source>Carb (vols)</source>
-        <translation>Карбонизация (об.)</translation>
+        <translation type="vanished">Карбонизация (об.)</translation>
     </message>
     <message>
         <source>ABV (pct)</source>
-        <translation>%алк.(об.)</translation>
+        <translation type="vanished">%алк.(об.)</translation>
     </message>
     <message>
         <source>Profile</source>
@@ -16413,6 +16465,18 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
         <translation type="unfinished">Обычно это можно игнорировать, но иногда полезно для отладки.</translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation type="unfinished">Цвет</translation>
+    </message>
+    <message>
+        <source>Carbonation</source>
+        <translation type="unfinished">Карбонизация</translation>
+    </message>
+    <message>
+        <source>ABV (%)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

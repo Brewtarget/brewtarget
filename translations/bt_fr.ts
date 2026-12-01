@@ -4085,7 +4085,7 @@ Cliquez sur « OK » pour quitter %2 afin de pouvoir passer à une version plus 
     </message>
     <message>
         <source>WetLeaf</source>
-        <translation type="unfinished">Cônes frais</translation>
+        <translation type="obsolete">Cônes frais</translation>
     </message>
     <message>
         <source>Powder</source>
@@ -4226,6 +4226,10 @@ Cliquez sur « OK » pour quitter %2 afin de pouvoir passer à une version plus 
     <message>
         <source>Six Month Alpha Loss</source>
         <translation type="unfinished">Perte d&apos;alpha sur six mois</translation>
+    </message>
+    <message>
+        <source>Wet Leaf</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5815,7 +5819,7 @@ Voulez-vous faire une copie de cet empâtage pour cette recette, afin de pouvoir
     </message>
     <message>
         <source>Phosphoric acid (H₃PO₄)</source>
-        <translation type="unfinished">Acide phosphorique (H₃PO₄)</translation>
+        <translation type="obsolete">Acide phosphorique (H₃PO₄)</translation>
     </message>
     <message>
         <source>Anhydrous Calcium Chloride (CaCl₂)</source>
@@ -5847,11 +5851,23 @@ Voulez-vous faire une copie de cet empâtage pour cette recette, afin de pouvoir
     </message>
     <message>
         <source>sulfuric acid (H₂SO₄)</source>
-        <translation type="unfinished">acide sulfurique (H₂SO₄)</translation>
+        <translation type="obsolete">acide sulfurique (H₂SO₄)</translation>
     </message>
     <message>
         <source>hydrochloric acid (HCl)</source>
-        <translation type="unfinished">acide chlorhydrique (HCl)</translation>
+        <translation type="obsolete">acide chlorhydrique (HCl)</translation>
+    </message>
+    <message>
+        <source>Phosphoric Acid (H₃PO₄)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sulfuric Acid (H₂SO₄)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hydrochloric Acid (HCl)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -7871,6 +7887,22 @@ Le programme va maintenant se fermer.</translation>
     </message>
     <message>
         <source>Heat Capacity BTUs per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not load the %1 database driver (%2).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This usually means that the PostgreSQL client library (libpq.dll) or one of its dependencies is missing from the folder where %1 is installed.  Try re-installing %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PostgreSQL support is not currently included in the Mac version of %1.  For now, you will need to build %1 from source to use PostgreSQL.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This usually means that Qt&apos;s PostgreSQL driver, or the PostgreSQL client library (libpq) on which it depends, is not installed.  On Debian, Ubuntu and similar, try installing the libqt6sql6-psql package (eg with &apos;sudo apt install libqt6sql6-psql&apos;).  On openSUSE, the package is qt6-sql-postgresql.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -11931,7 +11963,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Evaporation Loss</source>
-        <translation type="unfinished">Pertes par évaporation</translation>
+        <translation type="obsolete">Pertes par évaporation</translation>
     </message>
     <message>
         <source>Weight</source>
@@ -12235,6 +12267,10 @@ optionnelles</translation>
         <source>The wort or beer you typically lose with hop material, per weight of hops, when you transfer the liquid off the hops -- in addition to the kettle&apos;s (or fermentor&apos;s) own loss, which should therefore not include an allowance for hops.  This depends on your process (eg loose hops or a hop spider, whether you squeeze or drain the hops, whirlpooling) as well as the hops, so it is best measured, eg by weighing the wet hops left behind, or from the shortfall on a hoppy brew.  If left blank, typical values of about 7 ml per gram (6.7 fl oz per oz, or 3.4 qt per lb) for pellets and 5 ml per gram (4.8 fl oz per oz, or 2.4 qt per lb) for leaf hops are used.  (Right-click the field label to change the units shown.)  Wet (fresh) hops and hop extract are not counted.  Kettle hops increase the pre-boil volume a recipe needs; dry hops reduce the volume of beer you can package.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Aging Vessel Notes</source>
+        <translation type="unfinished">Notes sur la cuve de garde</translation>
+    </message>
 </context>
 <context>
     <name>fermentableEditor</name>
@@ -12440,7 +12476,7 @@ optionnelles</translation>
     </message>
     <message>
         <source>Fermantable Grain Group</source>
-        <translation type="unfinished">Groupe de grain du fermentescible</translation>
+        <translation type="obsolete">Groupe de grain du fermentescible</translation>
     </message>
     <message>
         <source>Producer</source>
@@ -12484,7 +12520,7 @@ optionnelles</translation>
     </message>
     <message>
         <source>Percentage of grain that is &quot;tine&quot;</source>
-        <translation type="unfinished">Pourcentage de grains « fins »</translation>
+        <translation type="obsolete">Pourcentage de grains « fins »</translation>
     </message>
     <message>
         <source>Friability</source>
@@ -12593,6 +12629,14 @@ optionnelles</translation>
     <message>
         <source>Percentage of this ingredient&apos;s extract that brewing yeast can ferment.  Leave blank for 100%.  Set to 0 for lactose, or about 10 for maltodextrin.  Not normally needed for malts.</source>
         <translation type="unfinished">Pourcentage de l&apos;extrait de cet ingrédient que la levure de brasserie peut fermenter.  Laissez vide pour 100%.  Mettez 0 pour le lactose, ou environ 10 pour la maltodextrine.  Normalement inutile pour les malts.</translation>
+    </message>
+    <message>
+        <source>Fermentable Grain Group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Percentage of grain that is &quot;thin&quot;</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -14252,6 +14296,14 @@ optionnelles</translation>
     </message>
     <message>
         <source>Target pre-boil volume (which follows the target batch size) - See Boil tab below</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Manual (&amp;Online)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open the online manual, which is for the latest release</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -16714,15 +16766,15 @@ Seuls mIBU et SMPH donnent des IBU pour les houblons ajoutés après l&apos;exti
     </message>
     <message>
         <source>Color (SRM)</source>
-        <translation>Couleur (SRM)</translation>
+        <translation type="vanished">Couleur (SRM)</translation>
     </message>
     <message>
         <source>Carb (vols)</source>
-        <translation>Carb (vols)</translation>
+        <translation type="vanished">Carb (vols)</translation>
     </message>
     <message>
         <source>ABV (pct)</source>
-        <translation>ABV (%)</translation>
+        <translation type="vanished">ABV (%)</translation>
     </message>
     <message>
         <source>Profile</source>
@@ -16803,6 +16855,18 @@ Seuls mIBU et SMPH donnent des IBU pour les houblons ajoutés après l&apos;exti
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
         <translation type="unfinished">Vous pouvez normalement l&apos;ignorer, mais c&apos;est parfois utile pour le débogage.</translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation type="unfinished">Couleur</translation>
+    </message>
+    <message>
+        <source>Carbonation</source>
+        <translation type="unfinished">Carbonatation</translation>
+    </message>
+    <message>
+        <source>ABV (%)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

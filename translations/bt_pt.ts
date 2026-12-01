@@ -4017,7 +4017,7 @@ Clique em &apos;OK&apos; para encerrar o %2 e poder atualizar para uma versão m
     </message>
     <message>
         <source>WetLeaf</source>
-        <translation type="unfinished">Folha Fresca</translation>
+        <translation type="obsolete">Folha Fresca</translation>
     </message>
     <message>
         <source>Powder</source>
@@ -4158,6 +4158,10 @@ Clique em &apos;OK&apos; para encerrar o %2 e poder atualizar para uma versão m
     <message>
         <source>Six Month Alpha Loss</source>
         <translation type="unfinished">Perda de Alfa em Seis Meses</translation>
+    </message>
+    <message>
+        <source>Wet Leaf</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5700,7 +5704,7 @@ Deseja fazer uma cópia desta mostura para essa receita, de modo a não afetar m
     </message>
     <message>
         <source>Phosphoric acid (H₃PO₄)</source>
-        <translation type="unfinished">Ácido fosfórico (H₃PO₄)</translation>
+        <translation type="obsolete">Ácido fosfórico (H₃PO₄)</translation>
     </message>
     <message>
         <source>Anhydrous Calcium Chloride (CaCl₂)</source>
@@ -5732,11 +5736,23 @@ Deseja fazer uma cópia desta mostura para essa receita, de modo a não afetar m
     </message>
     <message>
         <source>sulfuric acid (H₂SO₄)</source>
-        <translation type="unfinished">ácido sulfúrico (H₂SO₄)</translation>
+        <translation type="obsolete">ácido sulfúrico (H₂SO₄)</translation>
     </message>
     <message>
         <source>hydrochloric acid (HCl)</source>
-        <translation type="unfinished">ácido clorídrico (HCl)</translation>
+        <translation type="obsolete">ácido clorídrico (HCl)</translation>
+    </message>
+    <message>
+        <source>Phosphoric Acid (H₃PO₄)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sulfuric Acid (H₂SO₄)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hydrochloric Acid (HCl)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -7748,6 +7764,22 @@ O programa será encerrado.</translation>
     </message>
     <message>
         <source>Heat Capacity BTUs per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not load the %1 database driver (%2).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This usually means that the PostgreSQL client library (libpq.dll) or one of its dependencies is missing from the folder where %1 is installed.  Try re-installing %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PostgreSQL support is not currently included in the Mac version of %1.  For now, you will need to build %1 from source to use PostgreSQL.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This usually means that Qt&apos;s PostgreSQL driver, or the PostgreSQL client library (libpq) on which it depends, is not installed.  On Debian, Ubuntu and similar, try installing the libqt6sql6-psql package (eg with &apos;sudo apt install libqt6sql6-psql&apos;).  On openSUSE, the package is qt6-sql-postgresql.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -11798,7 +11830,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Evaporation Loss</source>
-        <translation type="unfinished">Perda por Evaporação</translation>
+        <translation type="obsolete">Perda por Evaporação</translation>
     </message>
     <message>
         <source>Weight</source>
@@ -12102,6 +12134,10 @@ Opcionais</translation>
         <source>Beer left behind in the packaging vessel (eg bottling bucket), if you use one.  Reduces the packaged volume.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Aging Vessel Notes</source>
+        <translation type="unfinished">Notas do Recipiente de Maturação</translation>
+    </message>
 </context>
 <context>
     <name>fermentableEditor</name>
@@ -12303,7 +12339,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>Fermantable Grain Group</source>
-        <translation type="unfinished">Grupo de Grãos do Fermentável</translation>
+        <translation type="obsolete">Grupo de Grãos do Fermentável</translation>
     </message>
     <message>
         <source>Producer</source>
@@ -12347,7 +12383,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>Percentage of grain that is &quot;tine&quot;</source>
-        <translation type="unfinished">Porcentagem de grãos &quot;finos&quot;</translation>
+        <translation type="obsolete">Porcentagem de grãos &quot;finos&quot;</translation>
     </message>
     <message>
         <source>Friability</source>
@@ -12456,6 +12492,14 @@ Opcionais</translation>
     <message>
         <source>Percentage of this ingredient&apos;s extract that brewing yeast can ferment.  Leave blank for 100%.  Set to 0 for lactose, or about 10 for maltodextrin.  Not normally needed for malts.</source>
         <translation type="unfinished">Porcentagem do extrato deste ingrediente que a levedura cervejeira consegue fermentar.  Deixe em branco para 100%.  Defina 0 para lactose ou cerca de 10 para maltodextrina.  Normalmente não é necessário para maltes.</translation>
+    </message>
+    <message>
+        <source>Fermentable Grain Group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Percentage of grain that is &quot;thin&quot;</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -14107,6 +14151,14 @@ Opcionais</translation>
     </message>
     <message>
         <source>Target pre-boil volume (which follows the target batch size) - See Boil tab below</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Manual (&amp;Online)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open the online manual, which is for the latest release</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -16569,15 +16621,15 @@ Apenas mIBU e SMPH dão IBUs para lúpulos adicionados após desligar o fogo (po
     </message>
     <message>
         <source>Color (SRM)</source>
-        <translation>Cor (SRM)</translation>
+        <translation type="vanished">Cor (SRM)</translation>
     </message>
     <message>
         <source>Carb (vols)</source>
-        <translation>Carb (vols)</translation>
+        <translation type="vanished">Carb (vols)</translation>
     </message>
     <message>
         <source>ABV (pct)</source>
-        <translation>ABV (pct)</translation>
+        <translation type="vanished">ABV (pct)</translation>
     </message>
     <message>
         <source>Profile</source>
@@ -16658,6 +16710,18 @@ Apenas mIBU e SMPH dão IBUs para lúpulos adicionados após desligar o fogo (po
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
         <translation type="unfinished">Normalmente pode ignorar isto, mas às vezes é útil para depuração.</translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation type="unfinished">Cor</translation>
+    </message>
+    <message>
+        <source>Carbonation</source>
+        <translation type="unfinished">Carbonatação</translation>
+    </message>
+    <message>
+        <source>ABV (%)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

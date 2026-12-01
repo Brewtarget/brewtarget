@@ -104,9 +104,9 @@ EnumDisplayNameMapping const Misc::waterAgentTypeDisplayNames {"Misc", {
    {Misc::WaterAgentType::SodiumChloride               , QT_TRANSLATE_NOOP("Misc", "Regular Salt"                   " (NaCl)"      )},
    {Misc::WaterAgentType::SodiumBicarbonate            , QT_TRANSLATE_NOOP("Misc", "Sodium Bicarbonate"             " (NaHCO₃)"    )},
    {Misc::WaterAgentType::LacticAcid                   , QT_TRANSLATE_NOOP("Misc", "Lactic Acid"                    " (C₃H₆O₃)"    )},
-   {Misc::WaterAgentType::PhosphoricAcid               , QT_TRANSLATE_NOOP("Misc", "Phosphoric acid"                " (H₃PO₄)"     )},
-   {Misc::WaterAgentType::SulfuricAcid                 , QT_TRANSLATE_NOOP("Misc", "sulfuric acid"                  " (H₂SO₄)"     )},
-   {Misc::WaterAgentType::HydrochloricAcid             , QT_TRANSLATE_NOOP("Misc", "hydrochloric acid"              " (HCl)"       )},
+   {Misc::WaterAgentType::PhosphoricAcid               , QT_TRANSLATE_NOOP("Misc", "Phosphoric Acid"                " (H₃PO₄)"     )},
+   {Misc::WaterAgentType::SulfuricAcid                 , QT_TRANSLATE_NOOP("Misc", "Sulfuric Acid"                  " (H₂SO₄)"     )},
+   {Misc::WaterAgentType::HydrochloricAcid             , QT_TRANSLATE_NOOP("Misc", "Hydrochloric Acid"              " (HCl)"       )},
    {Misc::WaterAgentType::Other                        , QT_TRANSLATE_NOOP("Misc", "Other")},
 }};
 

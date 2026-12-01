@@ -38,4 +38,8 @@ include::chapters/03.adoc[]
 
 include::chapters/04.adoc[]
 
+include::chapters/05.adoc[]
+
+include::chapters/appendix-calculations.adoc[]
+
 include::license.adoc[]
