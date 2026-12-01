@@ -11453,11 +11453,11 @@ Tabs</source>
     </message>
     <message>
         <source>Add After Boil</source>
-        <translation type="unfinished">Додај после кључања</translation>
+        <translation type="obsolete">Додај после кључања</translation>
     </message>
     <message>
         <source>This ingredient is added post boil.</source>
-        <translation type="unfinished">Овај састојак се додаје после кључања.</translation>
+        <translation type="obsolete">Овај састојак се додаје после кључања.</translation>
     </message>
     <message>
         <source>Origin</source>
@@ -11505,15 +11505,15 @@ Tabs</source>
     </message>
     <message>
         <source>Recommend this be mashed</source>
-        <translation type="unfinished">Препоручује се комљење</translation>
+        <translation type="obsolete">Препоручује се комљење</translation>
     </message>
     <message>
         <source>Is Mashed</source>
-        <translation type="unfinished">Комља се</translation>
+        <translation type="obsolete">Комља се</translation>
     </message>
     <message>
         <source>Checked if it is present in mash</source>
-        <translation type="unfinished">Означено ако је присутан у комини</translation>
+        <translation type="obsolete">Означено ако је присутан у комини</translation>
     </message>
     <message>
         <source>Bitterness (IBU*gal/lb)</source>
@@ -11725,6 +11725,10 @@ Tabs</source>
     </message>
     <message>
         <source>Percentage of grain that is &quot;thin&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Whether this needs to be mashed, rather than steeped.  For information only: whether it is actually mashed depends on the stage it is added at in the recipe.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

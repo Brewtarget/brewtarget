@@ -9535,14 +9535,6 @@ Tabs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Add After Boil</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>This ingredient is added post boil.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Origin</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9584,18 +9576,6 @@ Tabs</source>
     </message>
     <message>
         <source>Recommend Mash</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Recommend this be mashed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Is Mashed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Checked if it is present in mash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9800,6 +9780,10 @@ Tabs</source>
     </message>
     <message>
         <source>Percentage of grain that is &quot;thin&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Whether this needs to be mashed, rather than steeped.  For information only: whether it is actually mashed depends on the stage it is added at in the recipe.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

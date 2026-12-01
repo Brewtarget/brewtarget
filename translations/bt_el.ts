@@ -12014,11 +12014,11 @@ Tabs</source>
     </message>
     <message>
         <source>Add After Boil</source>
-        <translation>Προσθήκη μετά τον βρασμό</translation>
+        <translation type="vanished">Προσθήκη μετά τον βρασμό</translation>
     </message>
     <message>
         <source>This ingredient is added post boil.</source>
-        <translation>Αυτό το συστατικό προστίθεται μετά το βράσιμο</translation>
+        <translation type="vanished">Αυτό το συστατικό προστίθεται μετά το βράσιμο</translation>
     </message>
     <message>
         <source>Origin</source>
@@ -12074,15 +12074,15 @@ Tabs</source>
     </message>
     <message>
         <source>Recommend this be mashed</source>
-        <translation>Πρότείνεται να σακχαροποιήται</translation>
+        <translation type="vanished">Πρότείνεται να σακχαροποιήται</translation>
     </message>
     <message>
         <source>Is Mashed</source>
-        <translation>Σακχαροποιήται</translation>
+        <translation type="vanished">Σακχαροποιήται</translation>
     </message>
     <message>
         <source>Checked if it is present in mash</source>
-        <translation>Σημειώστε αν πρέπει να βρίσκεται κατά την σακχαροποίηση</translation>
+        <translation type="vanished">Σημειώστε αν πρέπει να βρίσκεται κατά την σακχαροποίηση</translation>
     </message>
     <message>
         <source>Bitterness (IBU*gal/lb)</source>
@@ -12318,6 +12318,10 @@ Tabs</source>
     </message>
     <message>
         <source>Percentage of grain that is &quot;thin&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Whether this needs to be mashed, rather than steeped.  For information only: whether it is actually mashed depends on the stage it is added at in the recipe.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

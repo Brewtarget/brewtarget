@@ -1854,41 +1854,52 @@ endif
 # Asciidoctor PDF is a Ruby program, so not every build environment will have it.  If it is not found, we just build
 # without the PDF manual, and About > Manual in the program falls back to opening the online version.
 #
-# The attributes we pass in on the command line override the defaults at the top of docs/manual/en/book.adoc.
+# There is one manual per language, each in its own directory (docs/manual/en, docs/manual/fr, etc), giving
+# manual-en.pdf, manual-fr.pdf, etc.  About > Manual opens the one for the current language if there is one, otherwise
+# the English one.
 #
-# Meson can't glob, so, if you add a new chapter, add it to manualSources so that edits to it trigger a rebuild.
+# The attributes we pass in on the command line override the defaults at the top of each language's book.adoc.
+#
+# Meson can't glob, so, if you add a new chapter, add it to manualFiles so that edits to it trigger a rebuild.
 # (Changing just an image will not trigger a rebuild; touch book.adoc or do a clean build.)
 #
 asciidoctorPdf = find_program('asciidoctor-pdf', required : false)
 if asciidoctorPdf.found()
    message('Generating PDF user manual with', asciidoctorPdf.full_path())
-   manualSources = files([
-      'docs/manual/en/README.adoc',
-      'docs/manual/en/chapters/01.adoc',
-      'docs/manual/en/chapters/02.adoc',
-      'docs/manual/en/chapters/03.adoc',
-      'docs/manual/en/chapters/04.adoc',
-      'docs/manual/en/chapters/05.adoc',
-      'docs/manual/en/chapters/appendix-calculations.adoc',
-      'docs/manual/en/license.adoc',
-   ])
-   custom_target('manual',
-                 input        : files('docs/manual/en/book.adoc'),
-                 output       : 'manual-en.pdf',
-                 depend_files : manualSources,
-                 command      : [asciidoctorPdf,
-                                 '--attribute', 'app-name=' + capitalisedProjectName,
-                                 '--attribute', 'app-version=' + meson.project_version(),
-                                 '--attribute', 'app-github-url=' + exportedVariables['CONFIG_GITHUB_URL'],
-                                 '--attribute', 'app-logo=' + (meson.current_source_dir() / 'images' / projectName + '.svg'),
-                                 '--out-file', '@OUTPUT@',
-                                 '@INPUT@'],
-                 build_by_default : true,
-                 install          : true,
-                 # NB: We put the manual with the data files rather than in installSubDir_doc because (a) the program
-                 # can find it via Application::getResourceDir() and (b) some Linux distros and container images strip
-                 # /usr/share/doc.
-                 install_dir      : installSubDir_data + '/manual')
+   # Each language has the same files, so we only need to list them once
+   manualFiles = [
+      'README.adoc',
+      'chapters/01.adoc',
+      'chapters/02.adoc',
+      'chapters/03.adoc',
+      'chapters/04.adoc',
+      'chapters/05.adoc',
+      'chapters/appendix-calculations.adoc',
+      'license.adoc',
+   ]
+   foreach manualLanguage : ['en', 'fr']
+      manualSources = []
+      foreach manualFile : manualFiles
+         manualSources += files('docs/manual' / manualLanguage / manualFile)
+      endforeach
+      custom_target('manual-' + manualLanguage,
+                    input        : files('docs/manual' / manualLanguage / 'book.adoc'),
+                    output       : 'manual-' + manualLanguage + '.pdf',
+                    depend_files : manualSources,
+                    command      : [asciidoctorPdf,
+                                    '--attribute', 'app-name=' + capitalisedProjectName,
+                                    '--attribute', 'app-version=' + meson.project_version(),
+                                    '--attribute', 'app-github-url=' + exportedVariables['CONFIG_GITHUB_URL'],
+                                    '--attribute', 'app-logo=' + (meson.current_source_dir() / 'images' / projectName + '.svg'),
+                                    '--out-file', '@OUTPUT@',
+                                    '@INPUT@'],
+                    build_by_default : true,
+                    install          : true,
+                    # NB: We put the manual with the data files rather than in installSubDir_doc because (a) the
+                    # program can find it via Application::getResourceDir() and (b) some Linux distros and container
+                    # images strip /usr/share/doc.
+                    install_dir      : installSubDir_data + '/manual')
+   endforeach
 else
    warning('asciidoctor-pdf not found - continuing without PDF user manual')
 endif

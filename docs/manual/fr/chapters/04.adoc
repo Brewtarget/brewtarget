@@ -1,0 +1,142 @@
+== Chapitre 4 : Options
+
+Ce chapitre passe en revue la boîte de dialogue des options, menu:Édition[Options], onglet par onglet.  Rien de ce que
+vous modifiez ne prend effet tant que vous n'avez pas cliqué sur btn:[OK] ; btn:[Annuler] abandonne vos modifications.
+
+=== Unités & précision
+
+image::screenshots/optionsUnits.png["L'onglet Unités & précision des options",pdfwidth=60%]
+
+Il y a une ligne pour chaque type de grandeur -- poids, volume, température, couleur, densité, etc.  Pour chacune, vous
+choisissez :
+
+* les *Unités*, c'est-à-dire le système de mesure dans lequel afficher les quantités -- par exemple Métrique, Impérial
+  britannique ou Unités américaines pour le volume ; SRM, EBC ou Lovibond pour la couleur ; densité, Plato ou Brix pour
+  la densité du moût.  Quand il n'existe qu'un seul système (par exemple pour le temps), la liste est grisée.
+* le nombre de *Décimales* à afficher.  *Par défaut* laisse {app-name} décider : il utilise un nombre adapté à chaque
+  champ, qui peut donc varier d'un champ à l'autre.
+
+Ces réglages s'appliquent partout, sauf si vous avez choisi autre chose pour un champ particulier en cliquant avec le
+bouton droit sur son libellé (voir *Unités et précision* au chapitre 2).  Le choix fait pour un champ l'emporte sur
+celui fait ici.
+
+Changer d'unités ne change que la façon dont les quantités sont affichées.  En interne, {app-name} enregistre tout dans
+un seul jeu d'unités : vous pouvez donc changer aussi souvent que vous le voulez sans que rien ne soit réellement arrondi
+ou converti.
+
+La dernière ligne, *Date*, fixe l'ordre du jour, du mois et de l'année quand les dates sont affichées sous forme de
+nombres.
+
+=== Formules
+
+image::screenshots/optionsFormulas.png["L'onglet Formules des options",pdfwidth=60%]
+
+L'estimation de l'amertume et de la couleur n'est pas une science exacte, et plusieurs personnes ont proposé des
+formules pour chacune.  Aucune n'est « la bonne » ; l'essentiel est d'en choisir une et de s'y tenir, pour pouvoir
+comparer une recette à une autre, et à ce qui sort du fermenteur.
+
+*IBU* est la formule d'amertume.  Cliquez sur le petit bouton rond *i* à côté pour obtenir un résumé de chaque formule.
+Si vous hésitez, Tinseth est la plus utilisée.  Si vous ajoutez des houblons après l'arrêt du feu (par exemple au
+whirlpool), seules mIBU et SMPH leur attribuent une amertume, et elles ont besoin pour cela des étapes post-ébullition
+du profil d'ébullition de la recette.
+
+*Couleur* est la formule qui convertit la couleur des grains et autres fermentescibles en couleur de la bière.  Les trois
+partent du même chiffre (les unités de couleur du malt, ou MCU, c'est-à-dire la couleur de chaque fermentescible
+multipliée par son poids, divisé par le volume du brassin) :
+
+* l'*Approximation de Morey* est la plus utilisée, et celle à choisir si vous hésitez ;
+* l'*Approximation de Daniel* et l'*Approximation de Mosher* sont de simples formules linéaires, tirées de « How to
+  Brew » de John Palmer.  Elles ne donnent jamais moins d'environ 8 SRM (Daniel) ou 5 SRM (Mosher) : elles ne
+  conviennent donc pas aux bières pâles.
+
+*Ajustements de l'IBU* vous permet d'indiquer l'amertume que donnent les houblons quand ils ne sont pas bouillis de la
+façon habituelle, en pourcentage de celle qu'ils donneraient s'ils étaient ajoutés au début de l'ébullition :
+
+* *Houblon à l'empâtage (%)* pour les houblons ajoutés à l'empâtage.  La valeur par défaut est 0 %, c'est-à-dire
+  aucune amertume.
+* *Premier moût (%)* pour les houblons ajoutés dans la chaudière pendant la filtration, avant l'ébullition.  La valeur
+  par défaut est 110 %.
+
+Ces ajustements s'appliquent quelle que soit la formule d'IBU choisie.
+
+=== Langue
+
+Choisissez la langue des menus, boutons et messages de {app-name}.  La plus grande partie de la fenêtre change dès que
+vous cliquez sur btn:[OK] ; si quelque chose est encore dans l'ancienne langue, redémarrez {app-name}.
+
+Certaines traductions sont incomplètes, ou ont été faites automatiquement.  Si vous pouvez aider à en améliorer une, ou
+à en ajouter une nouvelle, suivez le lien de cet onglet.
+
+=== Bases de données
+
+Comme expliqué au chapitre 2, tout ce que vous créez dans {app-name} est conservé dans une base de données.  Cet onglet
+indique laquelle, et comment l'entretenir.
+
+Le *Moteur de SGBD* est le type de base de données :
+
+* *SQLite (par défaut)* : un seul fichier sur votre propre ordinateur.  C'est ce que veulent la plupart des gens.
+* *PostgreSQL* : un serveur de base de données, que vous devez installer vous-même.  Il est surtout intéressant si vous
+  voulez partager une même base de données entre plusieurs ordinateurs.
+
+==== SQLite
+
+Le *Répertoire des données* est le dossier qui contient votre base de données (un fichier appelé `database.sqlite`).
+Vous pouvez le changer pour conserver vos données dans un dossier sauvegardé, ou synchronisé entre plusieurs
+ordinateurs.  Si le nouveau dossier ne contient pas de base de données, {app-name} y copie votre base actuelle.  S'il
+en contient déjà une, {app-name} utilise celle-ci à la place, et laisse votre base actuelle où elle est.  Dans les deux
+cas, vous devez ensuite redémarrer {app-name}.
+
+{app-name} fait aussi ses propres sauvegardes de la base de données, dans le *Répertoire des sauvegardes*.  Une
+sauvegarde est faite quand vous quittez le programme, mais pas à chaque fois : la *Fréquence des sauvegardes* indique
+tous les combien, par exemple 4 veut dire une fois sur quatre.  Le *Nombre de sauvegardes* est le nombre de sauvegardes
+à garder avant que la plus ancienne soit supprimée ; -1 veut dire toutes les garder, et 0 n'en faire aucune.
+
+Vous pouvez aussi faire une sauvegarde quand vous le voulez, ou en restaurer une, avec
+menu:Fichier[Base de données > Sauvegarder] et menu:Fichier[Base de données > Restaurer].
+
+==== PostgreSQL
+
+Saisissez le *Nom d'hôte*, le *Port*, la *Base de données*, le *Schéma*, le *Nom d'utilisateur* et le *Mot de passe*
+de votre serveur PostgreSQL, puis cliquez sur btn:[Tester la connexion].  Chaque fois que vous changez de moteur ou
+modifiez ces paramètres, vous devez tester la connexion avant de cliquer sur btn:[OK].  Si vous cochez
+*Enregistrer le mot de passe*, sachez qu'il est enregistré en clair dans le fichier de paramètres de {app-name}.
+
+Quand vous cliquez sur btn:[OK] après être passé d'un moteur à l'autre, {app-name} propose de copier toutes vos données
+dans la nouvelle base de données.  Répondez oui, sauf si la nouvelle base contient déjà vos données.  Redémarrez ensuite
+{app-name}.
+
+btn:[Rétablir les valeurs par défaut] remet les paramètres par défaut du moteur sélectionné.
+
+=== Journalisation
+
+{app-name} écrit un fichier journal pendant qu'il fonctionne.  Vous n'en aurez normalement pas besoin, mais c'est la
+première chose que nous vous demanderons si vous signalez un problème.
+
+Le *Niveau de journalisation* indique le niveau de détail du journal.  *Standard* convient la plupart du temps.  Si nous
+cherchons à cerner un problème, nous pourrons vous demander de passer à *Détaillé (pour le débogage)*, de refaire ce qui
+a provoqué le problème, puis de nous envoyer le journal.
+
+*Emplacement du fichier journal* : par défaut, les fichiers journaux sont conservés dans le même dossier que les
+paramètres de {app-name}.  Décochez *Utiliser l'emplacement par défaut* pour choisir un autre dossier.  Vous pouvez aussi
+voir où est enregistré le fichier journal avec menu:À propos[Aide].
+
+=== Instantanés de recette
+
+Les options des instantanés, décrits au chapitre 2 :
+
+* *Activer les instantanés automatiques* : s'il faut prendre un instantané d'une recette la première fois que vous la
+  modifiez après l'avoir brassée ;
+* *Suppression d'une recette* : si cela *Supprime aussi tous les instantanés*, ou *Supprime uniquement la recette* ;
+* *Afficher les instantanés par défaut* : s'il faut afficher les instantanés dans l'arborescence des recettes sans avoir
+  à le demander.
+
+=== Valeurs par défaut
+
+Les valeurs de départ d'une nouvelle recette : *Volume du brassin*, *Volume pré-ébullition*, *Durée d'ébullition* et
+*Efficacité*.  Elles n'ont aucun effet sur les recettes existantes.  Quand vous choisissez l'équipement d'une recette,
+{app-name} propose de reprendre plutôt le volume du brassin et le volume pré-ébullition de l'équipement (voir le
+chapitre 1).
+
+La case à cocher du bas indique si les nouvelles recettes, et celles que vous importez, utilisent le profil d'empâtage
+pour estimer la densité finale.  Si elle est cochée, un empâtage plus chaud, qui laisse plus de sucres non fermentescibles,
+donne une DF plus élevée.  Vous pouvez changer cela pour chaque recette, dans son onglet *Empâtage*.

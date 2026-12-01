@@ -2967,7 +2967,16 @@ void MainWindow::openManual() {
 }
 
 void MainWindow::openOnlineManual() {
-   QUrl const onlineManual{QString{CONFIG_MANUAL_URL}};
+   //
+   // The English manual is at the top level of the site, and translations are in subdirectories -- see
+   // .github/workflows/manual.yml.  If you add a translation there, add its language code here.
+   //
+   static QStringList const onlineTranslations{"fr"};
+   QString url{CONFIG_MANUAL_URL};
+   if (QString const language = Localization::getCurrentLanguage(); onlineTranslations.contains(language)) {
+      url += language + "/";
+   }
+   QUrl const onlineManual{url};
    qDebug() << Q_FUNC_INFO << "Opening" << onlineManual;
    if (!QDesktopServices::openUrl(onlineManual)) {
       QMessageBox::warning(

@@ -1,18 +1,63 @@
+//
+// Top-level file for the French user manual.
+//
+// This is a translation of the English manual (docs/manual/en), and has the same structure, so that the two are easy to
+// keep in step.  See the comments in docs/manual/en/book.adoc about the attributes.
+//
+:app-name: Brewtarget
+:app-version: 0.0.0
+:app-github-url: https://github.com/Brewtarget/brewtarget
+:app-logo: cover.jpg
+// manual-pdf-name is set only by the GitHub Pages build, to add a link to the PDF in the HTML version
 :doctype: book
+:lang: fr
+:toc: left
+:toclevels: 3
+:sectanchors:
+// Needed for the menu:, btn: and kbd: macros
+:experimental:
 :imagesdir: ./assets
-:title-logo-image: ./assets/cover.jpg
+:title-logo-image: image:{app-logo}[pdfwidth=40%,align=center]
+:revnumber: {app-version}
+// French versions of the text that Asciidoctor generates itself
+:appendix-caption: Annexe
+:appendix-refsig: Annexe
+:caution-caption: Attention
+:chapter-signifier: Chapitre
+:example-caption: Exemple
+:figure-caption: Figure
+:important-caption: Important
+:last-update-label: Dernière mise à jour
+:note-caption: Remarque
+:part-signifier: Partie
+:section-refsig: Section
+:table-caption: Tableau
+:tip-caption: Astuce
+:toc-title: Table des matières
+:untitled-label: Sans titre
+:version-label: Version
+:warning-caption: Avertissement
 
-= Brewtarget
-Par Philip G. Lee
-v3.0.3
+= Manuel d'utilisation de {app-name}
+L'équipe {app-name}
+
+ifdef::backend-html5+manual-pdf-name[]
+TIP: Ce manuel de {app-name} {app-version} est aussi disponible au format link:{manual-pdf-name}[PDF].
+This manual is also available link:../[in English].
+endif::[]
 
 include::README.adoc[]
 
-include::chapters/01/01.adoc[]
-include::chapters/01/option.adoc[]
-include::chapters/01/equip.adoc[]
-include::chapters/01/recipe.adoc[]
-include::chapters/01/mash.adoc[]
-include::chapters/01/brewday.adoc[]
+include::chapters/01.adoc[]
+
+include::chapters/02.adoc[]
+
+include::chapters/03.adoc[]
+
+include::chapters/04.adoc[]
+
+include::chapters/05.adoc[]
+
+include::chapters/appendix-calculations.adoc[]
 
 include::license.adoc[]

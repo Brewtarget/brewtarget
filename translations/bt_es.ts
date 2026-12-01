@@ -12184,11 +12184,11 @@ recipientes opcionales</translation>
     </message>
     <message>
         <source>Add After Boil</source>
-        <translation>Agregar despues de hervir</translation>
+        <translation type="vanished">Agregar despues de hervir</translation>
     </message>
     <message>
         <source>This ingredient is added post boil.</source>
-        <translation>El ingrediente se agrega despues de hervir.</translation>
+        <translation type="vanished">El ingrediente se agrega despues de hervir.</translation>
     </message>
     <message>
         <source>Origin</source>
@@ -12244,15 +12244,15 @@ recipientes opcionales</translation>
     </message>
     <message>
         <source>Recommend this be mashed</source>
-        <translation>Se recomienda que se macere</translation>
+        <translation type="vanished">Se recomienda que se macere</translation>
     </message>
     <message>
         <source>Is Mashed</source>
-        <translation>Macerado</translation>
+        <translation type="vanished">Macerado</translation>
     </message>
     <message>
         <source>Checked if it is present in mash</source>
-        <translation>Revisar si está en el macerado</translation>
+        <translation type="vanished">Revisar si está en el macerado</translation>
     </message>
     <message>
         <source>Bitterness (IBU*gal/lb)</source>
@@ -12488,6 +12488,10 @@ recipientes opcionales</translation>
     </message>
     <message>
         <source>Percentage of grain that is &quot;thin&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Whether this needs to be mashed, rather than steeped.  For information only: whether it is actually mashed depends on the stage it is added at in the recipe.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

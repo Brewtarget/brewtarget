@@ -12277,11 +12277,11 @@ facoltativi</translation>
     </message>
     <message>
         <source>Add After Boil</source>
-        <translation>Aggiungi dopo la bollitura</translation>
+        <translation type="vanished">Aggiungi dopo la bollitura</translation>
     </message>
     <message>
         <source>This ingredient is added post boil.</source>
-        <translation>Questo ingrediente è stato aggiunto dopo la bollitura.</translation>
+        <translation type="vanished">Questo ingrediente è stato aggiunto dopo la bollitura.</translation>
     </message>
     <message>
         <source>Origin</source>
@@ -12337,15 +12337,15 @@ facoltativi</translation>
     </message>
     <message>
         <source>Recommend this be mashed</source>
-        <translation>Raccomandato in ammostamento</translation>
+        <translation type="vanished">Raccomandato in ammostamento</translation>
     </message>
     <message>
         <source>Is Mashed</source>
-        <translation>Ammostato</translation>
+        <translation type="vanished">Ammostato</translation>
     </message>
     <message>
         <source>Checked if it is present in mash</source>
-        <translation>Controllato se presente nell&apos;ammostamento</translation>
+        <translation type="vanished">Controllato se presente nell&apos;ammostamento</translation>
     </message>
     <message>
         <source>Bitterness (IBU*gal/lb)</source>
@@ -12581,6 +12581,10 @@ facoltativi</translation>
     </message>
     <message>
         <source>Percentage of grain that is &quot;thin&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Whether this needs to be mashed, rather than steeped.  For information only: whether it is actually mashed depends on the stage it is added at in the recipe.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

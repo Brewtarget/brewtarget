@@ -11837,11 +11837,11 @@ naczyń</translation>
     </message>
     <message>
         <source>Add After Boil</source>
-        <translation>Dodawany po gotowaniu</translation>
+        <translation type="vanished">Dodawany po gotowaniu</translation>
     </message>
     <message>
         <source>This ingredient is added post boil.</source>
-        <translation>Ten składnik dodawany jest po gotowaniu.</translation>
+        <translation type="vanished">Ten składnik dodawany jest po gotowaniu.</translation>
     </message>
     <message>
         <source>Origin</source>
@@ -11897,15 +11897,15 @@ naczyń</translation>
     </message>
     <message>
         <source>Recommend this be mashed</source>
-        <translation>Zalecane jest aby składnik był poddany zacieraniu</translation>
+        <translation type="vanished">Zalecane jest aby składnik był poddany zacieraniu</translation>
     </message>
     <message>
         <source>Is Mashed</source>
-        <translation>Będzie zacierany</translation>
+        <translation type="vanished">Będzie zacierany</translation>
     </message>
     <message>
         <source>Checked if it is present in mash</source>
-        <translation>Zazanacz jeśli będzie obecny w zacierze</translation>
+        <translation type="vanished">Zazanacz jeśli będzie obecny w zacierze</translation>
     </message>
     <message>
         <source>Bitterness (IBU*gal/lb)</source>
@@ -12145,6 +12145,10 @@ naczyń</translation>
     </message>
     <message>
         <source>Percentage of grain that is &quot;thin&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Whether this needs to be mashed, rather than steeped.  For information only: whether it is actually mashed depends on the stage it is added at in the recipe.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

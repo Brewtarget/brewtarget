@@ -12086,11 +12086,11 @@ Tabs</source>
     </message>
     <message>
         <source>Add After Boil</source>
-        <translation>Добавить после кипячения</translation>
+        <translation type="vanished">Добавить после кипячения</translation>
     </message>
     <message>
         <source>This ingredient is added post boil.</source>
-        <translation>Этот ингредиент добавлен после кипячения</translation>
+        <translation type="vanished">Этот ингредиент добавлен после кипячения</translation>
     </message>
     <message>
         <source>Origin</source>
@@ -12146,15 +12146,15 @@ Tabs</source>
     </message>
     <message>
         <source>Recommend this be mashed</source>
-        <translation>Рекомендуется подвергнуть затиранию</translation>
+        <translation type="vanished">Рекомендуется подвергнуть затиранию</translation>
     </message>
     <message>
         <source>Is Mashed</source>
-        <translation>Затерто</translation>
+        <translation type="vanished">Затерто</translation>
     </message>
     <message>
         <source>Checked if it is present in mash</source>
-        <translation>Отмечено, если это присутствует в засыпи</translation>
+        <translation type="vanished">Отмечено, если это присутствует в засыпи</translation>
     </message>
     <message>
         <source>Bitterness (IBU*gal/lb)</source>
@@ -12386,6 +12386,10 @@ Tabs</source>
     </message>
     <message>
         <source>Percentage of grain that is &quot;thin&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Whether this needs to be mashed, rather than steeped.  For information only: whether it is actually mashed depends on the stage it is added at in the recipe.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

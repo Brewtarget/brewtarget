@@ -9159,11 +9159,11 @@ fitxak</translation>
     </message>
     <message>
         <source>Add After Boil</source>
-        <translation type="unfinished">Gehitu irakin ondoren</translation>
+        <translation type="obsolete">Gehitu irakin ondoren</translation>
     </message>
     <message>
         <source>This ingredient is added post boil.</source>
-        <translation type="unfinished">Osagai hau irakin ondoren gehitzen da.</translation>
+        <translation type="obsolete">Osagai hau irakin ondoren gehitzen da.</translation>
     </message>
     <message>
         <source>Origin</source>
@@ -9211,15 +9211,15 @@ fitxak</translation>
     </message>
     <message>
         <source>Recommend this be mashed</source>
-        <translation type="unfinished">Maseratzea gomendatzen da</translation>
+        <translation type="obsolete">Maseratzea gomendatzen da</translation>
     </message>
     <message>
         <source>Is Mashed</source>
-        <translation type="unfinished">Maseratua da</translation>
+        <translation type="obsolete">Maseratua da</translation>
     </message>
     <message>
         <source>Checked if it is present in mash</source>
-        <translation type="unfinished">Markatuta, maserazioan badago</translation>
+        <translation type="obsolete">Markatuta, maserazioan badago</translation>
     </message>
     <message>
         <source>Bitterness (IBU*gal/lb)</source>
@@ -9423,6 +9423,10 @@ fitxak</translation>
     </message>
     <message>
         <source>Percentage of grain that is &quot;thin&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Whether this needs to be mashed, rather than steeped.  For information only: whether it is actually mashed depends on the stage it is added at in the recipe.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

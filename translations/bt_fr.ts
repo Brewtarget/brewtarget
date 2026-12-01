@@ -960,7 +960,7 @@
     <name>BtTableModel</name>
     <message>
         <source>Columns</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Colonnes</translation>
     </message>
 </context>
 <context>
@@ -2865,11 +2865,11 @@ Cliquez sur « OK » pour quitter %2 afin de pouvoir passer à une version plus 
     <name>EditorBase</name>
     <message>
         <source>Unsaved Changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Modifications non enregistrées</translation>
     </message>
     <message>
         <source>You have made changes to %1 &quot;%2&quot; that have not been saved.  Discard them?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vous avez modifié %1 « %2 » sans enregistrer.  Abandonner les modifications ?</translation>
     </message>
 </context>
 <context>
@@ -3104,11 +3104,11 @@ Cliquez sur « OK » pour quitter %2 afin de pouvoir passer à une version plus 
     </message>
     <message>
         <source>Hop Absorption (Leaf)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Absorption des houblons (cônes)</translation>
     </message>
     <message>
         <source>Hop Absorption (Pellets)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Absorption des houblons (pellets)</translation>
     </message>
 </context>
 <context>
@@ -4229,7 +4229,7 @@ Cliquez sur « OK » pour quitter %2 afin de pouvoir passer à une version plus 
     </message>
     <message>
         <source>Wet Leaf</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cône frais</translation>
     </message>
 </context>
 <context>
@@ -5020,27 +5020,27 @@ Si vous avez besoin d&apos;aide, veuillez ouvrir un ticket sur %1</translation>
     </message>
     <message>
         <source>Edit %1…</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Modifier %1…</translation>
     </message>
     <message>
         <source>Remove from Recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Retirer de la recette</translation>
     </message>
     <message>
         <source>The mash in this recipe has %1 of water, but needs %2 to give the target pre-boil volume of %3 (allowing for grain absorption and losses in the mash tun).  So you would get less wort than the recipe expects.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">L&apos;empâtage de cette recette contient %1 d&apos;eau, mais il en faut %2 pour obtenir le volume pré-ébullition cible de %3 (en tenant compte de l&apos;absorption du grain et des pertes de la cuve matière).  Vous obtiendriez donc moins de moût que prévu par la recette.</translation>
     </message>
     <message>
         <source>The mash in this recipe has %1 of water, but only needs %2 to give the target pre-boil volume of %3 (allowing for grain absorption and losses in the mash tun).  So you would get more wort than the recipe expects.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">L&apos;empâtage de cette recette contient %1 d&apos;eau, mais il n&apos;en faut que %2 pour obtenir le volume pré-ébullition cible de %3 (en tenant compte de l&apos;absorption du grain et des pertes de la cuve matière).  Vous obtiendriez donc plus de moût que prévu par la recette.</translation>
     </message>
     <message>
         <source>Mash water does not match recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">L&apos;eau d&apos;empâtage ne correspond pas à la recette</translation>
     </message>
     <message>
         <source>You can fix this with Auto-Adjust in the mash editor.  Do you want to brew this recipe anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vous pouvez corriger cela avec Ajuster auto. dans l&apos;éditeur d&apos;empâtage.  Voulez-vous quand même brasser cette recette ?</translation>
     </message>
     <message>
         <source>Change Pre-Boil Size</source>
@@ -5048,19 +5048,19 @@ Si vous avez besoin d&apos;aide, veuillez ouvrir un ticket sur %1</translation>
     </message>
     <message>
         <source>Pre-boil size not changed to match the new batch size, because the boil is locked.  You can change it on the Boil tab.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Le volume pré-ébullition n&apos;a pas été ajusté au nouveau volume du brassin, car l&apos;ébullition est verrouillée.  Vous pouvez le modifier dans l&apos;onglet Ébullition.</translation>
     </message>
     <message>
         <source>Pre-boil size not changed to match the new batch size, because the boil is shared with other recipes.  You can change it on the Boil tab.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Le volume pré-ébullition n&apos;a pas été ajusté au nouveau volume du brassin, car l&apos;ébullition est partagée avec d&apos;autres recettes.  Vous pouvez le modifier dans l&apos;onglet Ébullition.</translation>
     </message>
     <message>
         <source>Unable to open manual</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Impossible d&apos;ouvrir le manuel</translation>
     </message>
     <message>
         <source>Could not open the user manual.  You can read it online at %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Impossible d&apos;ouvrir le manuel utilisateur.  Vous pouvez le consulter en ligne à l&apos;adresse %1</translation>
     </message>
 </context>
 <context>
@@ -5859,15 +5859,15 @@ Voulez-vous faire une copie de cet empâtage pour cette recette, afin de pouvoir
     </message>
     <message>
         <source>Phosphoric Acid (H₃PO₄)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Acide phosphorique (H₃PO₄)</translation>
     </message>
     <message>
         <source>Sulfuric Acid (H₂SO₄)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Acide sulfurique (H₂SO₄)</translation>
     </message>
     <message>
         <source>Hydrochloric Acid (HCl)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Acide chlorhydrique (HCl)</translation>
     </message>
 </context>
 <context>
@@ -6148,8 +6148,8 @@ Voulez-vous faire une copie de cet empâtage pour cette recette, afin de pouvoir
     <message numerus="yes">
         <source>Note that this includes %n locked recipe(s): %1.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Cela inclut %n recette verrouillée : %1.</numerusform>
+            <numerusform>Cela inclut %n recettes verrouillées : %1.</numerusform>
         </translation>
     </message>
 </context>
@@ -6263,7 +6263,7 @@ Voulez-vous faire une copie de cet empâtage pour cette recette, afin de pouvoir
     </message>
     <message>
         <source>Recipe &quot;%1&quot; has no fermentables, so there is no OG to correct to.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La recette « %1 » ne contient aucun fermentescible, il n&apos;y a donc pas de DI à corriger.</translation>
     </message>
 </context>
 <context>
@@ -7866,44 +7866,44 @@ Le programme va maintenant se fermer.</translation>
         <translation type="unfinished">Extrêmement trouble</translation>
     </message>
     <message>
-        <source>Specific Heat Capacity Calories per ...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Specific Heat Capacity Joules per ...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Specific Heat Capacity BTUs per ...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Heat Capacity Kilocalories per ...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Heat Capacity Joules per ...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Heat Capacity BTUs per ...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Could not load the %1 database driver (%2).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Impossible de charger le pilote de base de données %1 (%2).</translation>
     </message>
     <message>
         <source>This usually means that the PostgreSQL client library (libpq.dll) or one of its dependencies is missing from the folder where %1 is installed.  Try re-installing %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cela signifie généralement que la bibliothèque cliente PostgreSQL (libpq.dll), ou l&apos;une de ses dépendances, est absente du dossier où %1 est installé.  Essayez de réinstaller %1.</translation>
     </message>
     <message>
         <source>PostgreSQL support is not currently included in the Mac version of %1.  For now, you will need to build %1 from source to use PostgreSQL.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La prise en charge de PostgreSQL n&apos;est pas encore incluse dans la version Mac de %1.  Pour l&apos;instant, vous devrez compiler %1 à partir des sources pour utiliser PostgreSQL.</translation>
     </message>
     <message>
         <source>This usually means that Qt&apos;s PostgreSQL driver, or the PostgreSQL client library (libpq) on which it depends, is not installed.  On Debian, Ubuntu and similar, try installing the libqt6sql6-psql package (eg with &apos;sudo apt install libqt6sql6-psql&apos;).  On openSUSE, the package is qt6-sql-postgresql.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cela signifie généralement que le pilote PostgreSQL de Qt, ou la bibliothèque cliente PostgreSQL (libpq) dont il dépend, n&apos;est pas installé.  Sous Debian, Ubuntu et similaires, essayez d&apos;installer le paquet libqt6sql6-psql (par exemple avec « sudo apt install libqt6sql6-psql »).  Sous openSUSE, le paquet s&apos;appelle qt6-sql-postgresql.</translation>
+    </message>
+    <message>
+        <source>Specific Heat Capacity Calories per ...</source>
+        <translation type="unfinished">Capacité thermique massique Calories par ...</translation>
+    </message>
+    <message>
+        <source>Specific Heat Capacity Joules per ...</source>
+        <translation type="unfinished">Capacité thermique massique Joules par ...</translation>
+    </message>
+    <message>
+        <source>Specific Heat Capacity BTUs per ...</source>
+        <translation type="unfinished">Capacité thermique massique BTU par ...</translation>
+    </message>
+    <message>
+        <source>Heat Capacity Kilocalories per ...</source>
+        <translation type="unfinished">Capacité thermique Kilocalories par ...</translation>
+    </message>
+    <message>
+        <source>Heat Capacity Joules per ...</source>
+        <translation type="unfinished">Capacité thermique Joules par ...</translation>
+    </message>
+    <message>
+        <source>Heat Capacity BTUs per ...</source>
+        <translation type="unfinished">Capacité thermique BTU par ...</translation>
     </message>
 </context>
 <context>
@@ -8549,7 +8549,8 @@ Le volume final dans la cuve de fermentation est de %1.</translation>
     <message>
         <source>
 You anticipate losing %1 with the hops.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">
+Vous prévoyez de perdre %1 avec les houblons.</translation>
     </message>
     <message>
         <source>Packaged Volume</source>
@@ -8557,12 +8558,13 @@ You anticipate losing %1 with the hops.</source>
     </message>
     <message>
         <source>plus %1 extra, which will stay in the hot liquor tank</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">plus %1 supplémentaires, qui resteront dans la cuve d&apos;eau chaude</translation>
     </message>
     <message>
         <source>
 Allow for losing about %1 between the fermenter and packaging (what is left in the fermenter, including with any dry hops, and in any aging or packaging vessel).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">
+Prévoyez de perdre environ %1 entre le fermenteur et le conditionnement (ce qui reste dans le fermenteur, y compris avec le houblonnage à cru, et dans toute cuve de garde ou de conditionnement).</translation>
     </message>
 </context>
 <context>
@@ -8577,7 +8579,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Stage</source>
-        <translation type="unfinished">Étape</translation>
+        <translation type="unfinished">Phase</translation>
     </message>
     <message>
         <source>Step</source>
@@ -9170,7 +9172,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Stage</source>
-        <translation>Étape</translation>
+        <translation>Phase</translation>
     </message>
     <message>
         <source>Secondary</source>
@@ -9589,15 +9591,15 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>The recipe has been scaled.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La recette a été redimensionnée.</translation>
     </message>
     <message>
         <source>The mash is kept in sync with the recipe, so its water amounts and temperatures will be recalculated automatically.  Check the mash editor for any problems.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">L&apos;empâtage est synchronisé avec la recette : ses quantités d&apos;eau et ses températures seront donc recalculées automatiquement.  Vérifiez qu&apos;il n&apos;y a pas de problème dans l&apos;éditeur d&apos;empâtage.</translation>
     </message>
     <message>
         <source>The amounts of water in the mash have not been changed, so you will probably need to use Auto-Adjust in the mash editor to work out new ones.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Les quantités d&apos;eau de l&apos;empâtage n&apos;ont pas été modifiées : vous devrez donc probablement utiliser Ajuster auto. dans l&apos;éditeur d&apos;empâtage pour en calculer de nouvelles.</translation>
     </message>
 </context>
 <context>
@@ -10169,7 +10171,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>There are no boil additions, so no timers were generated.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Il n&apos;y a aucun ajout pendant l&apos;ébullition, aucun minuteur n&apos;a donc été créé.</translation>
     </message>
 </context>
 <context>
@@ -11209,7 +11211,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>is a descendant of</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">est un descendant de</translation>
     </message>
 </context>
 <context>
@@ -11327,7 +11329,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>End temp.</source>
-        <translation type="unfinished">Température finale.</translation>
+        <translation type="unfinished">Température finale</translation>
     </message>
     <message>
         <source>Final temp. of this step</source>
@@ -12233,39 +12235,39 @@ optionnelles</translation>
     </message>
     <message>
         <source>Hop absorption (pellets)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Absorption des houblons (pellets)</translation>
     </message>
     <message>
         <source>Wort or beer you typically lose with pellet (and powder) hops, per weight of hops, including dry hops</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Moût ou bière que vous perdez habituellement avec les houblons en pellets (et en poudre), par poids de houblon, houblonnage à cru compris</translation>
     </message>
     <message>
         <source>Hop absorption (leaf)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Absorption des houblons (cônes)</translation>
     </message>
     <message>
         <source>Wort or beer you typically lose with leaf (whole cone) and plug hops, per weight of hops, including dry hops</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Moût ou bière que vous perdez habituellement avec les houblons en cônes (entiers) et en plugs, par poids de houblon, houblonnage à cru compris</translation>
     </message>
     <message>
         <source>Beer left behind in the fermentor (yeast cake, trub, etc), not counting what dry hops hold (see Hop absorption on the General tab).  Reduces the packaged volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bière laissée dans le fermenteur (dépôt de levure, trub, etc.), sans compter celle retenue par le houblonnage à cru (voir Absorption des houblons dans l&apos;onglet Général).  Réduit le volume conditionné.</translation>
     </message>
     <message>
         <source>Beer left behind in the aging vessel, if you use one.  Reduces the packaged volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bière laissée dans la cuve de garde, si vous en utilisez une.  Réduit le volume conditionné.</translation>
     </message>
     <message>
         <source>Beer left behind in the packaging vessel (eg bottling bucket), if you use one.  Reduces the packaged volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bière laissée dans la cuve de conditionnement (par exemple le seau d&apos;embouteillage), si vous en utilisez une.  Réduit le volume conditionné.</translation>
     </message>
     <message>
         <source>Water left behind in the hot liquor tank, if you use one.  It is added to the water to heat in the brew day instructions.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eau laissée dans la cuve d&apos;eau chaude, si vous en utilisez une.  Elle est ajoutée à l&apos;eau à chauffer dans les instructions du jour de brassage.</translation>
     </message>
     <message>
         <source>The wort or beer you typically lose with hop material, per weight of hops, when you transfer the liquid off the hops -- in addition to the kettle&apos;s (or fermentor&apos;s) own loss, which should therefore not include an allowance for hops.  This depends on your process (eg loose hops or a hop spider, whether you squeeze or drain the hops, whirlpooling) as well as the hops, so it is best measured, eg by weighing the wet hops left behind, or from the shortfall on a hoppy brew.  If left blank, typical values of about 7 ml per gram (6.7 fl oz per oz, or 3.4 qt per lb) for pellets and 5 ml per gram (4.8 fl oz per oz, or 2.4 qt per lb) for leaf hops are used.  (Right-click the field label to change the units shown.)  Wet (fresh) hops and hop extract are not counted.  Kettle hops increase the pre-boil volume a recipe needs; dry hops reduce the volume of beer you can package.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Le moût ou la bière que vous perdez habituellement avec la matière houblonnée, par poids de houblon, lorsque vous soutirez le liquide des houblons -- en plus des pertes propres à la chaudière (ou au fermenteur), qui ne doivent donc pas inclure de marge pour les houblons.  Cela dépend de votre méthode (par exemple houblons libres ou panier à houblon, si vous pressez ou égouttez les houblons, whirlpool) ainsi que des houblons, il vaut donc mieux la mesurer, par exemple en pesant les houblons mouillés restants, ou d&apos;après le manque de volume lors d&apos;un brassin très houblonné.  Si le champ est vide, des valeurs typiques d&apos;environ 7 ml par gramme (6,7 fl oz par oz, ou 3,4 qt par lb) pour les pellets et 5 ml par gramme (4,8 fl oz par oz, ou 2,4 qt par lb) pour les cônes sont utilisées.  (Cliquez avec le bouton droit sur le libellé du champ pour changer les unités affichées.)  Les houblons frais (non séchés) et les extraits de houblon ne sont pas comptés.  Les houblons en chaudière augmentent le volume pré-ébullition nécessaire à une recette ; le houblonnage à cru réduit le volume de bière que vous pouvez conditionner.</translation>
     </message>
     <message>
         <source>Aging Vessel Notes</source>
@@ -12328,11 +12330,11 @@ optionnelles</translation>
     </message>
     <message>
         <source>Add After Boil</source>
-        <translation>Ajouter après l&apos;ébullition</translation>
+        <translation type="vanished">Ajouter après l&apos;ébullition</translation>
     </message>
     <message>
         <source>This ingredient is added post boil.</source>
-        <translation>Cet ingrédient est ajouté après l&apos;ébullition.</translation>
+        <translation type="vanished">Cet ingrédient est ajouté après l&apos;ébullition.</translation>
     </message>
     <message>
         <source>Origin</source>
@@ -12388,15 +12390,15 @@ optionnelles</translation>
     </message>
     <message>
         <source>Recommend this be mashed</source>
-        <translation>Cocher pour recommander d&apos;empâter cet ingrédient</translation>
+        <translation type="vanished">Cocher pour recommander d&apos;empâter cet ingrédient</translation>
     </message>
     <message>
         <source>Is Mashed</source>
-        <translation>Empâté</translation>
+        <translation type="vanished">Empâté</translation>
     </message>
     <message>
         <source>Checked if it is present in mash</source>
-        <translation>À cocher si cet ingrédient est empâté</translation>
+        <translation type="vanished">À cocher si cet ingrédient est empâté</translation>
     </message>
     <message>
         <source>Bitterness (IBU*gal/lb)</source>
@@ -12632,11 +12634,15 @@ optionnelles</translation>
     </message>
     <message>
         <source>Fermentable Grain Group</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Groupe de grain du fermentescible</translation>
     </message>
     <message>
         <source>Percentage of grain that is &quot;thin&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pourcentage de grain « fin »</translation>
+    </message>
+    <message>
+        <source>Whether this needs to be mashed, rather than steeped.  For information only: whether it is actually mashed depends on the stage it is added at in the recipe.</source>
+        <translation type="unfinished">Indique s&apos;il faut empâter ce fermentescible plutôt que l&apos;infuser.  À titre indicatif seulement : le fait qu&apos;il soit réellement empâté dépend de la phase à laquelle il est ajouté dans la recette.</translation>
     </message>
 </context>
 <context>
@@ -12722,7 +12728,7 @@ optionnelles</translation>
     </message>
     <message>
         <source>Target temp.</source>
-        <translation type="unfinished">Température cible.</translation>
+        <translation type="unfinished">Température cible</translation>
     </message>
     <message>
         <source>Target temp. of this step</source>
@@ -12758,7 +12764,7 @@ optionnelles</translation>
     </message>
     <message>
         <source>End temp.</source>
-        <translation type="unfinished">Température finale.</translation>
+        <translation type="unfinished">Température finale</translation>
     </message>
     <message>
         <source>Final temp. of this step</source>
@@ -13924,7 +13930,7 @@ optionnelles</translation>
     </message>
     <message>
         <source>Backup Database</source>
-        <translation>Sauvegarder la base de donnés</translation>
+        <translation>Sauvegarder la base de données</translation>
     </message>
     <message>
         <source>Restore Database</source>
@@ -14284,7 +14290,7 @@ optionnelles</translation>
     </message>
     <message>
         <source>Notes and taste notes for the recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Notes et notes de dégustation de la recette</translation>
     </message>
     <message>
         <source>Packaged</source>
@@ -14292,19 +14298,19 @@ optionnelles</translation>
     </message>
     <message>
         <source>Beer you can expect to package (bottle or keg): the target batch size, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bière que vous pouvez compter conditionner (en bouteille ou en fût) : le volume du brassin cible, moins ce qui reste dans le fermenteur (y compris avec le houblonnage à cru) et dans toute cuve de garde ou de conditionnement</translation>
     </message>
     <message>
         <source>Target pre-boil volume (which follows the target batch size) - See Boil tab below</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Volume pré-ébullition cible (qui suit le volume du brassin cible) - Voir l&apos;onglet Ébullition ci-dessous</translation>
     </message>
     <message>
         <source>Manual (&amp;Online)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Manuel (en &amp;ligne)</translation>
     </message>
     <message>
         <source>Open the online manual, which is for the latest release</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ouvrir le manuel en ligne, qui correspond à la dernière version</translation>
     </message>
 </context>
 <context>
@@ -14589,7 +14595,7 @@ optionnelles</translation>
     </message>
     <message>
         <source>Target temp.</source>
-        <translation>Température cible.</translation>
+        <translation>Température cible</translation>
     </message>
     <message>
         <source>Target temp. of this step</source>
@@ -14637,7 +14643,7 @@ optionnelles</translation>
     </message>
     <message>
         <source>End temp.</source>
-        <translation>Température finale.</translation>
+        <translation>Température finale</translation>
     </message>
     <message>
         <source>Final temp. of this step</source>
@@ -15662,7 +15668,7 @@ Seuls mIBU et SMPH donnent des IBU pour les houblons ajoutés après l&apos;exti
     </message>
     <message>
         <source>For ales, 0.75-1. For lagers, 1.5-2.</source>
-        <translation>Pour les ales : 0.75-1. Pour les lagers : 1.5-2.</translation>
+        <translation>Pour les ales : 0,75-1. Pour les lagers : 1,5-2.</translation>
     </message>
     <message>
         <source>Pitch Rate (M cells)/(mL*P)</source>
@@ -15738,7 +15744,7 @@ Seuls mIBU et SMPH donnent des IBU pour les houblons ajoutés après l&apos;exti
     </message>
     <message>
         <source>Starting gravity of the wort</source>
-        <translation>Densité Initial du moût</translation>
+        <translation>Densité initiale du moût</translation>
     </message>
     <message>
         <source>Aeration method</source>
@@ -15746,7 +15752,7 @@ Seuls mIBU et SMPH donnent des IBU pour les houblons ajoutés après l&apos;exti
     </message>
     <message>
         <source>Production date (Best By date less three months)</source>
-        <translation>Date de production (de préférence de moins de trois mois)</translation>
+        <translation>Date de production (date limite d&apos;utilisation moins trois mois)</translation>
     </message>
     <message>
         <source>Estimated viability of the yeast</source>
@@ -15821,7 +15827,7 @@ Seuls mIBU et SMPH donnent des IBU pour les houblons ajoutés après l&apos;exti
     </message>
     <message>
         <source>Sucrose (table sugar)</source>
-        <translation>Sucrose (sucre blanc de table)</translation>
+        <translation>Saccharose (sucre de table)</translation>
     </message>
     <message>
         <source>Dry Malt Extract</source>
@@ -15959,7 +15965,7 @@ Seuls mIBU et SMPH donnent des IBU pour les houblons ajoutés après l&apos;exti
     </message>
     <message>
         <source>General notes about the recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Notes générales sur la recette</translation>
     </message>
     <message>
         <source>Taste Notes</source>
@@ -15967,7 +15973,7 @@ Seuls mIBU et SMPH donnent des IBU pour les houblons ajoutés après l&apos;exti
     </message>
     <message>
         <source>How the finished beer tastes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Le goût de la bière finie</translation>
     </message>
 </context>
 <context>
@@ -16105,7 +16111,7 @@ Seuls mIBU et SMPH donnent des IBU pour les houblons ajoutés après l&apos;exti
     </message>
     <message>
         <source>Inputs</source>
-        <translation>Entées</translation>
+        <translation>Entrées</translation>
     </message>
     <message>
         <source>Original Plato</source>
@@ -16866,7 +16872,7 @@ Seuls mIBU et SMPH donnent des IBU pour les houblons ajoutés après l&apos;exti
     </message>
     <message>
         <source>ABV (%)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ABV (%)</translation>
     </message>
 </context>
 <context>

@@ -12418,11 +12418,11 @@ vaten</translation>
     </message>
     <message>
         <source>Add After Boil</source>
-        <translation>Toevoegen na het koken</translation>
+        <translation type="vanished">Toevoegen na het koken</translation>
     </message>
     <message>
         <source>This ingredient is added post boil.</source>
-        <translation>Dit ingrediënt is na het koken toegevoegd.</translation>
+        <translation type="vanished">Dit ingrediënt is na het koken toegevoegd.</translation>
     </message>
     <message>
         <source>Origin</source>
@@ -12470,15 +12470,15 @@ vaten</translation>
     </message>
     <message>
         <source>Recommend this be mashed</source>
-        <translation>Aanbevolen om te maischen</translation>
+        <translation type="vanished">Aanbevolen om te maischen</translation>
     </message>
     <message>
         <source>Is Mashed</source>
-        <translation>is gemaischt</translation>
+        <translation type="vanished">is gemaischt</translation>
     </message>
     <message>
         <source>Checked if it is present in mash</source>
-        <translation>Gecontroleerd op aanwezigheid in maisch</translation>
+        <translation type="vanished">Gecontroleerd op aanwezigheid in maisch</translation>
     </message>
     <message>
         <source>Bitterness (IBU*gal/lb)</source>
@@ -12714,6 +12714,10 @@ vaten</translation>
     </message>
     <message>
         <source>Percentage of grain that is &quot;thin&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Whether this needs to be mashed, rather than steeped.  For information only: whether it is actually mashed depends on the stage it is added at in the recipe.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

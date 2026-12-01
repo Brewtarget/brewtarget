@@ -1,15 +1,21 @@
 ## Introduction
 
-{app-name} aide les brasseurs amateurs à créer les bières qu'ils souhaitent brasser depuis de nombreuses années. Ce manuel vous présente l'application et vous explique comment tirer le meilleur parti de ses fonctionnalités. Il n'a pas vocation à être exhaustif ; il privilégie les exemples pratiques pour vous aider à prendre en main l'application. Si vous avez des questions ou si certains points ne sont pas clairs, n'hésitez pas à nous en faire part sur [notre gestionnaire de tickets](link:{app-github-url}/issues[notre gestionnaire de tickets]).
+{app-name} aide depuis longtemps les brasseurs amateurs et les microbrasseurs à créer les bières qu'ils veulent brasser. Ce manuel présente l'application et explique comment tirer le meilleur parti de ses fonctionnalités. Il ne se veut pas exhaustif ; il privilégie plutôt les exemples pratiques pour vous aider à démarrer. Si vous avez des questions ou si quelque chose n'est pas clair, faites-le-nous savoir sur link:{app-github-url}/issues[notre outil de suivi des tickets].
 
-### Chapitre 1 : Prise en main
+Chapitre 1 : Visite guidée::
+Le meilleur moyen de démarrer est de brasser une bière. Ce chapitre vous accompagne dans la création de votre première recette avec {app-name}, étape par étape.
 
-Pour commencer, rien de mieux que de brasser une bière. Ce chapitre vous guide pas à pas dans la création de votre première recette avec {app-name}.
+Chapitre 2 : Notions générales::
+Explique comment {app-name} organise les choses : la base de données, les recettes et ce qu'elles partagent, les dossiers, les journaux de brassage, les instantanés, l'inventaire, ainsi que l'importation et l'exportation.
 
-### Chapitre 2 : Concepts généraux
+Chapitre 3 : Outils::
+Décrit les différents outils de {app-name}, ce que fait chacun et comment s'en servir.
 
-Ce chapitre présente les principales fonctionnalités de {app-name}, notamment la gestion des recettes, le calcul des coûts, ainsi que l'importation et l'exportation des recettes. Il donne un aperçu des possibilités offertes par l'application et explique comment utiliser ses différentes fonctionnalités.
+Chapitre 4 : Options::
+Présente la boîte de dialogue des options, où vous réglez les unités, les formules, la langue, l'emplacement de vos données et les valeurs par défaut des nouvelles recettes.
 
-### Chapitre 3 : Outils
+Chapitre 5 : Ingrédients et profils::
+Passe en revue les éditeurs des ingrédients, des styles, des eaux et des profils d'empâtage, d'ébullition et de fermentation, et indique quels champs influent sur les calculs.
 
-Ce chapitre décrit les différents outils disponibles dans {app-name}, en expliquant leur rôle et leur utilisation.
+Annexe A : Comment les chiffres sont calculés::
+Explique comment {app-name} calcule les volumes, les densités, l'alcool, la couleur, l'amertume, la chimie de l'eau et les températures d'empâtage.

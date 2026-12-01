@@ -11491,11 +11491,11 @@ Tabs</source>
     </message>
     <message>
         <source>Add After Boil</source>
-        <translation>开锅后加入Add After Boil</translation>
+        <translation type="vanished">开锅后加入Add After Boil</translation>
     </message>
     <message>
         <source>This ingredient is added post boil.</source>
-        <translation>这种成分加入后烧开。This ingredient is added post boil.</translation>
+        <translation type="vanished">这种成分加入后烧开。This ingredient is added post boil.</translation>
     </message>
     <message>
         <source>Origin</source>
@@ -11551,15 +11551,15 @@ Tabs</source>
     </message>
     <message>
         <source>Recommend this be mashed</source>
-        <translation>推荐这捣碎Recommend this be mashed</translation>
+        <translation type="vanished">推荐这捣碎Recommend this be mashed</translation>
     </message>
     <message>
         <source>Is Mashed</source>
-        <translation>捣碎Is Mashed</translation>
+        <translation type="vanished">捣碎Is Mashed</translation>
     </message>
     <message>
         <source>Checked if it is present in mash</source>
-        <translation>检查，如果它是存在于麦芽浆中Checked if it is present in mash</translation>
+        <translation type="vanished">检查，如果它是存在于麦芽浆中Checked if it is present in mash</translation>
     </message>
     <message>
         <source>Bitterness (IBU*gal/lb)</source>
@@ -11787,6 +11787,10 @@ Tabs</source>
     </message>
     <message>
         <source>Percentage of grain that is &quot;thin&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Whether this needs to be mashed, rather than steeped.  For information only: whether it is actually mashed depends on the stage it is added at in the recipe.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

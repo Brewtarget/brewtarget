@@ -1,0 +1,270 @@
+== Chapitre 1 : Visite guidée
+
+Ce chapitre vous accompagne de la conception d'une recette jusqu'au jour du brassage.  L'exemple est une Best Bitter
+anglaise brassée sur un Grainfather G30, mais les étapes sont les mêmes quelle que soit la bière et quel que soit votre
+matériel.  Rien ici n'exige d'avoir tout juste du premier coup : chaque modification peut être annulée, et vous pouvez
+revenir sur n'importe quelle étape plus tard.
+
+image::screenshots/mainWindow.png["La fenêtre principale avec la recette d'exemple ouverte",pdfwidth=100%]
+
+=== La fenêtre principale
+
+La fenêtre principale comporte trois parties.
+
+* À gauche se trouvent des *arborescences*, une pour chaque type d'élément que {app-name} enregistre : recettes, styles,
+  équipements, profils d'empâtage, d'ébullition et de fermentation, fermentescibles, houblons, ingrédients divers,
+  levures et profils d'eau.  Les icônes sur le côté permettent de passer de l'une à l'autre (survolez une icône pour
+  savoir laquelle est laquelle).  Double-cliquez sur une recette pour l'ouvrir, ou sur tout autre élément pour le
+  modifier.  Vous pouvez aussi faire glisser des éléments sur la recette (à droite) pour les y utiliser.
+* En haut à droite se trouvent les onglets qui concernent la recette dans son ensemble : *Recette* (les principaux
+  chiffres), *Extras*, *Notes*, *Eau* et *Journée de brassage*.  Une fois une recette brassée, il y a aussi un onglet
+  pour chaque journal de brassage.
+* En bas à droite se trouvent les onglets pour les différentes parties de la recette : *Fermentescibles*, *Houblons*,
+  *Divers*, *Levures*, *Empâtage*, *Ébullition* et *Fermentation*.
+
+La fenêtre principale n'a pas de bouton d'enregistrement.  Les modifications d'une recette sont enregistrées au fur et à
+mesure, et menu:Édition[Annuler] et menu:Édition[Rétablir] permettent de revenir en arrière ou en avant.  Les éditeurs
+qui s'ouvrent dans leur propre fenêtre (pour les équipements, les houblons, les profils d'empâtage, etc.) fonctionnent
+autrement : ils ont des boutons btn:[Sauvegarder] et btn:[Annuler], et rien de ce que vous y modifiez n'est conservé tant
+que vous n'avez pas cliqué sur btn:[Sauvegarder].
+
+=== Unités
+
+En interne, {app-name} travaille en unités métriques, mais vous pouvez afficher la plupart des valeurs dans les unités
+de votre choix.  Allez dans menu:Édition[Options] et choisissez vos unités dans l'onglet *Unités & précision* -- par
+exemple litres ou gallons US pour les volumes, Celsius ou Fahrenheit pour les températures, densité ou degrés Plato pour
+la densité du moût.
+
+Pour changer les unités d'un seul champ, cliquez avec le bouton droit sur son libellé.  Vous pouvez aussi taper une
+unité après un nombre, et elle sera convertie -- par exemple, taper `5 gal` dans un champ de volume affiché en litres le
+convertit en litres.
+
+=== Équipement
+
+Une bonne partie de ce que calcule {app-name} -- la quantité d'eau nécessaire, le volume de moût qui arrive dans le
+fermenteur, la quantité de bière que vous pourrez conditionner -- dépend de votre équipement : mieux vaut donc le
+configurer avant toute chose.
+
+Ouvrez menu:Affichage[Équipements].  La liste montre les profils d'équipement de votre base de données, y compris des
+profils tout prêts pour plusieurs systèmes tout-en-un (Grainfather, BrewZilla, Braumeister et d'autres) et pour une
+installation simple avec une glacière comme cuve matière.  Si le vôtre y figure, sélectionnez-le et cliquez sur le
+bouton de modification ; sinon, créez-en un nouveau avec le bouton d'à côté.
+
+image::screenshots/equipmentEditor.png["L'onglet Général de l'éditeur d'équipement",pdfwidth=75%]
+
+L'éditeur comporte un onglet pour chaque cuve, plus un onglet *Général* et un onglet *Empâtage*.  La plupart des champs
+sont expliqués juste en dessous ; cette section ne présente donc que les plus importants.
+
+Onglet Général::
+Le *Volume du brassin par défaut* est le volume qui va dans le fermenteur, et le *Volume pré-ébullition par défaut* est
+ce que vous comptez avoir dans la chaudière avant l'ébullition.  Une nouvelle recette part de ces valeurs, que vous
+pouvez modifier recette par recette.  (Ce ne sont pas les capacités du fermenteur et de la chaudière, qui se règlent
+dans les onglets de ces cuves.)  Les cases à cocher en haut déterminent quels onglets de cuves facultatives sont
+affichés.  Si vous n'avez pas de cuve matière séparée, décochez *Cuve matière* : {app-name} considère alors que
+l'empâtage se fait dans la chaudière, comme sur un système tout-en-un ou pour le brassage en sac (BIAB).
+
+Onglet Empâtage::
+L'*Absorption du grain* est l'eau que retiennent les drêches.  L'*Eau sous faux-fond (récupérée)* est l'eau qui doit se
+trouver sous le faux-fond (ou le panier à malt) avant que le grain soit couvert, mais qui s'écoule avec le moût --
+environ 3,5 litres sur un Grainfather G30.
+
+Onglet Chaudière::
+Le *Taux d'évaporation par heure* et les *Pertes chaudière vers fermenteur* (le trub, et ce qui reste dans le
+refroidisseur et la tuyauterie) sont ce qui influe le plus sur vos volumes.
+
+Onglet Fermenteur::
+Les *Pertes en volume mort* sont ce qui reste avec la levure quand vous soutirez ou conditionnez la bière.
+
+Les valeurs des profils tout prêts sont celles des fabricants, ce qui constitue un point de départ raisonnable.  Après
+quelques brassins, les journaux de brassage vous diront dans quelle mesure vos propres valeurs diffèrent.
+
+Cochez *Définir par défaut* s'il s'agit de l'équipement que vous utilisez habituellement, pour que les nouvelles
+recettes le reprennent automatiquement, puis cliquez sur btn:[Sauvegarder].
+
+=== Créer la recette
+
+Choisissez menu:Fichier[Nouvelle recette] (ou appuyez sur kbd:[Ctrl+N]) et donnez un nom à la recette.  Elle apparaît
+dans l'arborescence des recettes et s'ouvre sur l'onglet Recette.
+
+image::screenshots/recipeTab.png["L'onglet Recette de la nouvelle recette, avant l'ajout des ingrédients",pdfwidth=100%]
+
+Si vous n'avez pas défini d'équipement par défaut, choisissez-le dans la liste déroulante *Équipement*.  {app-name} vous
+demande s'il faut reprendre le volume du brassin et le volume pré-ébullition de l'équipement ; répondez oui, sauf si
+vous brassez un volume inhabituel.
+
+Choisissez ensuite un *Style* -- ici, Best Bitter.  Le style est facultatif, mais grâce à lui les barres de couleur,
+d'amertume, de DI, de DF et d'ABV affichent la plage du style, ce qui vous permet de voir d'un coup d'œil si la recette
+y correspond.  Les styles fournis comprennent le guide BJCP 2021, et vous pouvez ajouter les vôtres avec
+menu:Affichage[Styles].
+
+L'*Efficacité* est l'efficacité de l'installation : la part de l'extrait potentiel du grain qui finit dans le
+fermenteur.  Si vous ne connaissez pas la vôtre, 70 % est une estimation raisonnable pour la plupart des systèmes ; le
+journal de brassage vous donnera le vrai chiffre après votre première journée de brassage.
+
+=== Fermentescibles
+
+Cliquez sur le bouton plus de l'onglet *Fermentescibles* pour ouvrir le catalogue des fermentescibles.  Tapez dans la
+zone de filtre pour réduire la liste, sélectionnez ce que vous voulez et cliquez sur btn:[Ajouter à la recette].  Vous
+pouvez ajouter plusieurs éléments avant de fermer le catalogue.  (Vous pouvez aussi faire glisser des fermentescibles de
+l'arborescence de gauche sur la recette.)
+
+Pour la Best Bitter, ajoutez du Maris Otter et un malt crystal moyen, par exemple *Caramel/Crystal Malt – 60L*.  Les
+nouveaux ajouts n'ont pas de quantité : double-cliquez dans la colonne *Quantité* pour en indiquer une.  À mesure que
+vous le faites, la DI, la couleur et l'ABV de l'onglet Recette se mettent à jour.  Visez quelque chose comme 92 % de
+malt pâle et 8 % de crystal en poids, et ajustez le total pour placer la DI au milieu de la plage du style.
+
+image::screenshots/fermentablesTab.png["L'onglet Fermentescibles",pdfwidth=100%]
+
+Si un ingrédient ne figure pas dans le catalogue, créez-le avec le bouton de nouvel élément en bas du catalogue.  Les
+champs les plus importants sont le rendement et la couleur, que vous trouverez généralement sur la fiche technique du
+malteur.
+
+=== Houblons
+
+Les houblons fonctionnent de la même façon : cliquez sur le bouton plus de l'onglet *Houblons*, choisissez les houblons
+et ajoutez-les à la recette.  Pour chaque ajout, indiquez :
+
+* la *Quantité* ;
+* la *Phase* -- Empâtage, Ébullition, Fermentation (pour le houblonnage à cru) ou Conditionnement ;
+* la *Durée*.  Pour l'ébullition, elle se compte à rebours jusqu'à la fin de l'ébullition, comme dans la plupart des
+  recettes : un ajout à 60 minutes se fait donc 60 minutes avant la fin.  Pour les autres phases, elle se compte depuis
+  le début : un houblonnage à cru à 3 jours se fait donc trois jours après le début de la fermentation.
+
+Pour la Best Bitter, ajoutez du Challenger à 60 minutes pour l'amertume et de l'East Kent Goldings à 15 minutes pour le
+goût et l'arôme, et ajustez les quantités pour obtenir environ 35 IBU.  L'échelle *IBU/GU* de l'onglet Recette montre
+l'amertume perçue de la bière par rapport à sa densité.
+
+Vérifiez la colonne *% alpha* par rapport au sachet, car elle varie d'une récolte à l'autre.  La teneur en acides alpha
+appartient au houblon plutôt qu'à la recette : la modifier -- ici ou dans l'éditeur du houblon -- la modifie donc pour
+toutes les recettes qui utilisent ce houblon.  Si vous voulez garder l'ancienne valeur pour les recettes plus anciennes,
+copiez d'abord le houblon (sélectionnez-le dans l'arborescence, puis
+menu:Édition[Copier le ou les éléments sélectionnés]) et utilisez la copie.
+
+Les valeurs d'IBU dépendent de la formule utilisée.  Par défaut, c'est Tinseth, et vous pouvez en choisir une autre
+dans l'onglet *Formules* de menu:Édition[Options].
+
+=== Levure et autres ingrédients
+
+Ajoutez une levure dans l'onglet *Levures* -- pour une Best Bitter, une levure ale anglaise comme la SafAle S-04.
+C'est l'atténuation de la levure que {app-name} utilise pour estimer la DF.
+
+L'onglet *Divers* sert pour tout le reste : clarifiants, épices, fruits, etc.  Le traitement de l'eau (sels et acides)
+y figure aussi, mais il est plus simple de laisser l'onglet Eau le calculer pour vous, comme décrit plus loin.
+
+=== L'empâtage
+
+Le profil d'empâtage décrit le déroulement de l'empâtage : les paliers et leurs températures, la quantité d'eau ajoutée
+à chaque étape, et la façon dont le grain est rincé.
+
+Dans l'onglet *Empâtage*, choisissez un profil dans la liste déroulante.  Les profils fournis couvrent les cas
+courants -- empâtages par infusion simple pour un corps léger, moyen ou plein, empâtages à paliers et empâtage par
+décoction -- et leur nom indique de quoi il s'agit.  Pour le Grainfather, choisissez
+*Single Infusion, Medium Body, Fly Sparge*.  (Les noms des profils fournis sont en anglais.)
+
+Les profils fournis ne contiennent ni quantités d'eau ni températures, car elles dépendent de la recette.  Pour les
+renseigner, cliquez sur le bouton de modification à côté de la liste déroulante pour ouvrir l'éditeur d'empâtage, puis :
+
+. Vérifiez la méthode de *Rinçage*.
+. Indiquez le *Ratio eau/grain cible* (le volume d'eau d'empâtage par poids de grain).  Grainfather conseille
+  2,7 L/kg ; de 2,5 à 3 L/kg environ est courant pour la plupart des systèmes.
+. Cliquez sur btn:[Ajuster auto.].
+
+image::screenshots/mashEditor.png["L'éditeur d'empâtage après Ajuster auto.",pdfwidth=75%]
+
+Les profils fournis sont verrouillés, pour rester disponibles pour d'autres recettes.  {app-name} vous demande s'il faut
+en faire une copie pour cette recette ; répondez oui, et c'est la copie qui est ajustée.  Le programme calcule l'eau
+d'empâtage, l'eau de rinçage et les températures à partir de votre liste de grains et de votre équipement, de façon à
+obtenir le volume pré-ébullition de la recette.  Si quelque chose ne colle pas -- par exemple si l'empâtage ne tient pas
+dans la cuve -- il vous le signale.
+
+Si vous cochez *Garder l'empâtage synchronisé avec la recette*, l'empâtage est réajusté chaque fois que quelque chose
+dont il dépend change, par exemple si vous ajoutez du grain ou changez le volume du brassin.  Ce n'est possible que pour
+un empâtage utilisé par une seule recette.
+
+Cliquez sur btn:[Sauvegarder] pour fermer l'éditeur d'empâtage.  De retour dans l'onglet Empâtage, la ligne à côté de
+la liste déroulante vous indique si l'empâtage est partagé avec d'autres recettes, et s'il est verrouillé.
+
+*Utiliser le profil d'empâtage dans le calcul de la DF*, dans l'onglet Empâtage, fait tenir compte des températures et
+du ratio eau/grain de l'empâtage dans l'estimation de la DF : par exemple, un empâtage plus chaud donne une DF plus
+élevée.  Sans cette option, la DF ne dépend que de l'atténuation de la levure.
+
+=== L'eau
+
+Vous pouvez passer cette section si vous ne corrigez pas votre eau de brassage.
+
+L'onglet *Eau* calcule les sels de brassage à ajouter, et la quantité d'acide, pour transformer l'eau dont vous disposez
+en l'eau que vous voulez.  Il a besoin des quantités d'eau de l'empâtage : c'est pourquoi il vient après l'empâtage dans
+cette visite guidée.
+
+. Choisissez le *Profil de base* : votre eau du robinet, ou l'eau avec laquelle vous brassez.  Il existe des profils pour
+  quelques villes, mais vous devrez probablement créer le vôtre à partir du rapport de votre fournisseur d'eau, avec
+  menu:Affichage[Eaux].  Si vous coupez votre eau avec de l'eau osmosée, indiquez la part d'eau osmosée pour l'empâtage
+  et pour le rinçage (*% osmosée dans l'empâtage* et *% osmosée dans le rinçage*).
+. Choisissez le *Profil cible*.  Il y en a un pour chaque grande famille de styles de bière ; pour la Best Bitter,
+  choisissez *Amber, Hoppy (Bitter, ESB, Amber Ale)*.
+. Si vous voulez ajouter de l'acide pour atteindre un pH d'empâtage précis, cochez
+  *Ajuster l'acide pour un pH d'empâtage de* et indiquez le pH -- 5,4 est une bonne valeur par défaut.
+. Cliquez sur btn:[Ajuster auto.].
+
+image::screenshots/waterTab.png["L'onglet Eau après Ajuster auto.",pdfwidth=100%]
+
+Les sels et l'acide choisis apparaissent dans le tableau *Agents de traitement de l'eau* et dans l'onglet Divers.  Les
+valeurs sous *Réel* montrent ce que vous obtiendrez, et le graphique les compare aux profils de base et cible.  Il est
+rarement possible d'atteindre exactement une cible : l'onglet *Notes d'ajustement automatique* explique donc les
+compromis éventuels.
+
+Comme pour l'empâtage, vous pouvez cocher la case qui garde les agents de traitement de l'eau synchronisés avec le reste
+de la recette.
+
+=== Ébullition et fermentation
+
+Une nouvelle recette part d'un profil d'ébullition standard : la montée jusqu'à l'ébullition, l'ébullition elle-même et
+le refroidissement.  Réglez la durée de l'ébullition dans l'étape d'ébullition de l'onglet *Ébullition*.  Si vous faites
+un hop stand ou un whirlpool, ajoutez une étape pour celui-ci après l'ébullition.  Seules certaines formules d'IBU
+(actuellement mIBU et SMPH) estiment l'amertume apportée par les houblons ajoutés après l'ébullition ; les autres
+considèrent qu'ils n'en apportent aucune.
+
+De même, une nouvelle recette part d'une seule étape de fermentation primaire.  Dans l'onglet *Fermentation*, réglez sa
+température et sa durée -- par exemple 19 °C pendant dix jours -- et ajoutez d'autres étapes si vous faites, par
+exemple, un repos diacétyle ou un cold crash.
+
+=== Vérifier la recette
+
+Revenez à l'onglet *Recette* et comparez les chiffres au style.  Les barres montrent la plage du style, avec un repère
+pour la valeur de la recette ; si une valeur sort de la plage, ajustez les ingrédients.
+
+image::screenshots/recipeTabDone.png["L'onglet Recette de la recette terminée",pdfwidth=100%]
+
+Sous *Volume du brassin*, *Cible* est le volume qui va dans le fermenteur, *Calculé* est ce que l'équipement et la
+recette vous donnent réellement, et *Conditionné* est ce que vous pouvez compter mettre en bouteille ou en fût une fois
+déduites les pertes du fermenteur et la part du houblonnage à cru.
+
+=== Le jour du brassage
+
+Dans l'onglet *Journée de brassage*, cliquez sur btn:[Générer les Instructions] pour obtenir la liste, étape par étape,
+de ce qu'il faut faire le jour J, calculée à partir de la recette.  Vous pouvez modifier, ajouter, supprimer et
+réordonner les étapes.
+
+Pour imprimer la recette ou les instructions de brassage, ou les enregistrer en PDF ou en HTML, utilisez
+menu:Fichier[Imprimer et aperçu].
+
+Quand vous brassez, cliquez sur *Brassons !* à l'extrémité droite de la barre d'outils, choisissez
+menu:Recette[Brassons !], ou cliquez avec le bouton droit sur la recette dans l'arborescence et choisissez *Brassons !*.
+Cela :
+
+* crée un journal de brassage pour aujourd'hui, qui s'ouvre dans un nouvel onglet à côté de l'onglet Recette et apparaît
+  aussi sous la recette dans l'arborescence ;
+* retire les ingrédients de votre inventaire, si vous en tenez un ;
+* vous avertit si l'eau d'empâtage ne correspond pas à la recette -- par exemple parce que vous avez modifié la liste
+  des grains après avoir ajusté l'empâtage, sans le garder synchronisé.
+
+image::screenshots/brewLog.png["Un journal de brassage",pdfwidth=100%]
+
+Pendant le brassage, remplissez le journal de brassage : les volumes et densités que vous mesurez, les températures
+d'empâtage, la date de fin de fermentation, etc.  Il calcule l'efficacité jusqu'à la chaudière, l'efficacité de
+l'installation et l'atténuation, et les affiche à côté des valeurs prévues par la recette.  Servez-vous de l'efficacité
+de l'installation pour corriger l'efficacité de la recette la prochaine fois, et de tout écart de volume pour corriger
+les pertes du profil d'équipement.
+
+Une fois une recette brassée, vous voudrez peut-être cocher *Recette verrouillée* dans l'onglet Recette, pour qu'elle ne
+puisse pas être modifiée par mégarde.  Pour brasser une variante, copiez-la et modifiez la copie.

@@ -17,8 +17,9 @@
 # Builds the user manual (docs/manual) as HTML and PDF and publishes it to GitHub Pages, via the gh-pages branch.
 #
 # We only publish one manual online: the one for the latest release.  (The PDF shipped with each release covers that
-# release.)  So each run replaces the whole site with index.html, the images it needs, and the PDF.  This is the URL
-# the program opens from About > Manual if it doesn't have a local PDF -- see CONFIG_MANUAL_URL in meson.build.
+# release.)  So each run replaces the whole site with index.html, the images it needs, and the PDF -- for English at the
+# top level, and for French in fr/.  This is the URL the program opens from About > Manual if it doesn't have a local
+# PDF -- see CONFIG_MANUAL_URL in meson.build and MainWindow::openOnlineManual().
 #
 # The workflow runs automatically when a release is published.  You can also run it by hand ("Run workflow" on the
 # Actions tab), eg to republish after fixing a mistake in the manual.  If you do, choose the release tag (or a branch
@@ -77,6 +78,7 @@ jobs:
             echo "appName=${appName}"
             echo "appVersion=${appVersion}"
             echo "pdfName=${appName}-manual.pdf"
+            echo "pdfNameFr=${appName}-manuel.pdf"
           } >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
 
@@ -89,12 +91,22 @@ jobs:
             --attribute "app-version=${{ steps.names.outputs.appVersion }}"
             --attribute "app-github-url=${{ github.server_url }}/${{ github.repository }}"
             --attribute "app-logo=${GITHUB_WORKSPACE}/images/${{ steps.names.outputs.projectName }}.svg"
-            --attribute "manual-pdf-name=${{ steps.names.outputs.pdfName }}"
           )
-          mkdir -p out
-          asciidoctor     "${attributes[@]}" --failure-level WARN --destination-dir out --out-file index.html docs/manual/en/book.adoc
+          #
+          # English is at the top level of the site, and other languages are in subdirectories (eg fr/).  The HTML
+          # version of each manual links to its PDF and to the other language(s) -- see the top of each book.adoc.
+          #
+          mkdir -p out/fr
+          asciidoctor     "${attributes[@]}" --attribute "manual-pdf-name=${{ steps.names.outputs.pdfName }}" \
+                          --failure-level WARN --destination-dir out --out-file index.html docs/manual/en/book.adoc
           cp -r docs/manual/en/assets out/
-          asciidoctor-pdf "${attributes[@]}" --failure-level WARN --out-file "out/${{ steps.names.outputs.pdfName }}" docs/manual/en/book.adoc
+          asciidoctor-pdf "${attributes[@]}" --failure-level WARN --out-file "out/${{ steps.names.outputs.pdfName }}" \
+                          docs/manual/en/book.adoc
+          asciidoctor     "${attributes[@]}" --attribute "manual-pdf-name=${{ steps.names.outputs.pdfNameFr }}" \
+                          --failure-level WARN --destination-dir out/fr --out-file index.html docs/manual/fr/book.adoc
+          cp -r docs/manual/fr/assets out/fr/
+          asciidoctor-pdf "${attributes[@]}" --failure-level WARN --out-file "out/fr/${{ steps.names.outputs.pdfNameFr }}" \
+                          docs/manual/fr/book.adoc
           ls -lR out
 
       - name: Publish

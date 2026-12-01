@@ -82,8 +82,8 @@ your current one where it is.  Either way, you need to restart {app-name} afterw
 the program, but not every time: *Frequency of Backups* says how often, eg 4 means every fourth time.  *Number of
 Backups* is how many to keep before the oldest is deleted; -1 means keep them all, and 0 means don't make any.
 
-You can also make a backup whenever you like, or restore one, with menu:File[Database > Backup Database] and
-menu:File[Database > Restore Database].
+You can also make a backup whenever you like, or restore one, with menu:File[Database > Backup] and
+menu:File[Database > Restore].
 
 ==== PostgreSQL
 
