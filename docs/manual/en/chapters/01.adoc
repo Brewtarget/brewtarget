@@ -14,7 +14,7 @@ The main window has three parts.
 * On the left is a set of *trees*, one for each kind of thing {app-name} stores: recipes, styles, equipment, mash,
   boil and fermentation profiles, fermentables, hops, miscellaneous ingredients, yeasts and water profiles.  The icons
   down the side switch between them (hover over an icon to see which is which).  Double-click a recipe to open it, or
-  any other item to edit it.  You can also drag items onto the recipe to use them there.
+  any other item to edit it.  You can also drag items onto the recipe (on the right) to use them there.
 * At the top right are tabs about the recipe as a whole: *Recipe* (the main figures), *Extras*, *Notes*, *Water* and
   *Brewday*.  Once you have brewed a recipe, there is also a tab for each brew log.
 * At the bottom right are tabs for the parts of the recipe: *Fermentables*, *Hops*, *Miscellaneous*, *Yeast*, *Mash*,

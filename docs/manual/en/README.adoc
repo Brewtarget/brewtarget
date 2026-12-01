@@ -1,21 +1,21 @@
 ## Introduction
 
-{app-name} has a long history of helping homebrewers create the beers they want to brew. This manual introduces the application and explains how to make the most of its features. It is not intended to be comprehensive; instead, it focuses on practical examples to help you get started. If you have any questions or find something unclear, please let us know via link:{app-github-url}/issues[our issue tracker].
+{app-name} has a long history of helping homebrewers and microbrewers create the beers they want to brew. This manual introduces the application and explains how to make the most of its features. It is not intended to be comprehensive; instead, it focuses on practical examples to help you get started. If you have any questions or find something unclear, please let us know via link:{app-github-url}/issues[our issue tracker].
 
 Chapter 1: A Walkthrough::
 The best way to get started is to brew a beer. This chapter takes you through the process of creating your first beer recipe using {app-name}, with a straightforward, step-by-step guide.
 
 Chapter 2: General Concepts::
-This chapter explains how {app-name} organises things: the database, what is shared between recipes, folders, brew logs, snapshots, inventory, and importing and exporting.
+Explains how {app-name} organises things: the database, recipes and what is shared between them, folders, brew logs, snapshots, inventory, and importing and exporting.
 
 Chapter 3: Tools::
-This chapter describes the individual tools available in {app-name}, explaining what each one does and how to use it.
+Describes the individual tools available in {app-name}, explaining what each one does and how to use it.
 
 Chapter 4: Options::
-This chapter is a reference for the Options dialog, where you set units, formulas, language, where your data is kept, and defaults for new recipes.
+Covers the Options dialog, where you set units, formulas, language, where your data is kept, and defaults for new recipes.
 
 Chapter 5: Ingredients and Profiles::
-This chapter goes through the editors for ingredients, styles, waters, and mash, boil and fermentation profiles, and says which fields affect the calculations.
+Goes through the editors for ingredients, styles, waters, and mash, boil and fermentation profiles, and says which fields affect the calculations.
 
 Appendix A: How the Numbers Are Worked Out::
-This appendix explains how {app-name} calculates volumes, gravities, alcohol, colour, bitterness, water chemistry and mash temperatures.
+Explains how {app-name} calculates volumes, gravities, alcohol, colour, bitterness, water chemistry and mash temperatures.

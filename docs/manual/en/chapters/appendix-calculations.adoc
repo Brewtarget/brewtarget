@@ -99,7 +99,7 @@ the adjusted attenuation is not allowed above 95% (unless the yeast's own figure
 === Alcohol
 
 The ABV is worked out from the OG and FG by the method that HM Revenue and Customs, the UK tax authority, tell UK
-breweries to use if they don't have a laboratory.  The difference between the OG and FG points is multiplied by a
+breweries to use if they don't have a laboratory.  (This is more accurate than the rule-of-thumb formulas often used in homebrew books and software.)  The difference between the OG and FG points is multiplied by a
 factor, from a table, that goes from 0.125 for very weak beers to 0.135 for strong ones.  For example, a beer going from
 1.048 to 1.012 has 36 points difference, and gets a factor of 0.129, giving 4.6% ABV.
 

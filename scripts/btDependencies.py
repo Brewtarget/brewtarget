@@ -1357,7 +1357,19 @@ def installAsciidoctorPdf():
 
    match platform.system():
       case 'Linux':
-         commands = [['sudo', 'apt', 'install', '-y', 'ruby-asciidoctor-pdf']]
+         #
+         # From Ubuntu 26.04, the asciidoctor-pdf command is in its own package (asciidoctor-pdf), and the
+         # ruby-asciidoctor-pdf package only has the Ruby library, so installing it on its own gives you no
+         # asciidoctor-pdf command.  On earlier releases, there is no asciidoctor-pdf package, and ruby-asciidoctor-pdf
+         # has both.  So we install asciidoctor-pdf if it exists, otherwise ruby-asciidoctor-pdf.
+         #
+         package = 'ruby-asciidoctor-pdf'
+         try:
+            if subprocess.run(['apt-cache', 'show', 'asciidoctor-pdf'], capture_output = True).returncode == 0:
+               package = 'asciidoctor-pdf'
+         except OSError as exception:
+            btLogger.log.debug('Could not run apt-cache: ' + str(exception))
+         commands = [['sudo', 'apt', 'install', '-y', package]]
       case 'Windows':
          commands = [
             ['pacman', '-S', '--needed', '--noconfirm', '--disable-download-timeout', 'mingw-w64-ucrt-x86_64-ruby'],
@@ -1374,16 +1386,25 @@ def installAsciidoctorPdf():
          commands = []
 
    btLogger.log.info('Installing asciidoctor-pdf (optional -- for PDF user manual)')
+   commandsSucceeded = True
    for command in commands:
       try:
          result = subprocess.run(command)
       except OSError as exception:
          btLogger.log.warning('Could not run ' + ' '.join(command) + ': ' + str(exception))
+         commandsSucceeded = False
          break
       if result.returncode != 0:
          btLogger.log.warning(' '.join(command) + ' failed with return code ' + str(result.returncode))
+         commandsSucceeded = False
          break
 
    if shutil.which('asciidoctor-pdf') is None:
+      if commandsSucceeded and commands:
+         # The install "worked" but didn't give us the command -- eg because the package that has it has changed name
+         btLogger.log.warning(
+            'Installed with ' + ' / '.join(' '.join(command) for command in commands) + ' but asciidoctor-pdf is ' +
+            'still not on the PATH'
+         )
       btLogger.log.warning('asciidoctor-pdf not available, so builds will not include the PDF user manual')
    return

@@ -106,7 +106,7 @@ down a problem, we may ask you to switch to *Detailed (for debugging)*, then do 
 the log.
 
 *Log file location*: by default, the log files are kept in the same folder as {app-name}'s settings.  Untick *Use
-Default location* to choose a different folder.
+Default location* to choose a different folder.  You can also see where the log file is stored by clicking menu:About[Help].
 
 === Recipe Snapshots
 
