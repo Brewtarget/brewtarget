@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * model/StepOwnerBase.h is part of Brewtarget, and is copyright the following authors 2023-2025:
+ * model/StepOwnerBase.h is part of Brewtarget, and is copyright the following authors 2023-2026:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -84,6 +84,7 @@ class StepOwner{};
  *        TBD: For the moment, we have \c OwnedSet as a member, with wrapper functions.  We could, instead, inherit from
  *             \c OwnedSet, and use its interface directly, at the cost of a bit of renaming.
  */
+class StepOwnerTranslations { Q_DECLARE_TR_FUNCTIONS(StepOwnerTranslations) };
 template<class Derived> class StepOwnerPhantom;
 template<class Derived, class DerivedStep>
 class StepOwnerBase : public CuriouslyRecurringTemplateBase<StepOwnerPhantom, Derived>, public StepOwner {
@@ -93,8 +94,8 @@ class StepOwnerBase : public CuriouslyRecurringTemplateBase<StepOwnerPhantom, De
    // This allows Derived to call our protected and private members
    friend Derived;
 
-   static QString localisedName_numSteps() { return Derived::tr("№ Steps"); }
-   static QString localisedName_steps   () { return Derived::tr("Steps"  ); }
+   static QString localisedName_numSteps() { return StepOwnerTranslations::tr("№ Steps"); }
+   static QString localisedName_steps   () { return StepOwnerTranslations::tr("Steps"  ); }
 
 private:
    //! Non-virtual equivalent of compareWith
