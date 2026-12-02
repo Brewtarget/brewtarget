@@ -40,7 +40,9 @@ on:
   push:
     branches:
       - main
-      - "stable/**"
+      # A long time ago, we used to maintain various `stable` branches for old releases, but, these days, we prefer to
+      # fix bugs in the latest release, rather than back-port them to old releases.
+      #- "stable/**"
   pull_request:
     branches:
       - main
@@ -166,25 +168,52 @@ jobs:
       # workflow_dispatch above).  This needs a repository secret called SNAPCRAFT_STORE_CREDENTIALS, created by running
       # the following on a machine where you are logged in to the store:
       #
-      #    snapcraft export-login --snaps=brewken --acls=package_access,package_push,package_update,package_release -
+      #    snapcraft export-login --snaps=brewtarget --acls=package_access,package_push,package_update,package_release -
       #
       # NB: Revisions can also be promoted between channels later (eg edge -> stable) via the web dashboard or with
       # `snapcraft release`, without rebuilding.
       #
       - name: Publish Snap to Snap Store
-        if: ${{ success() && matrix.app == 'snap' && github.event_name == 'workflow_dispatch' && inputs.snap_channel != 'none' }}
+        if: ${{ success() && matrix.app == 'snap' }}
         working-directory: ${{github.workspace}}
         shell: bash
         env:
           SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
-          SNAP_CHANNEL: ${{ inputs.snap_channel }}
+          SNAP_CHANNEL: ${{ inputs.snap_channel || 'edge' }}
+          # We can't call these GITHUB_XXX as GitHub reserves environment variables beginning with GITHUB_ and RUNNER_
+          GH_EVENT_NAME: ${{ github.event_name }}
+          GH_REF: ${{ github.ref }}
         run: |
+          if [[ "${SNAP_CHANNEL}" == "none" ]]; then
+             echo "Snap channel set to 'none', so not publishing to Snap Store"
+             exit 0
+          fi
+          if [[ "${GH_EVENT_NAME}" != "schedule" &&
+                "${GH_EVENT_NAME}" != "workflow_dispatch" &&
+                "${GH_EVENT_NAME}" != "push" ]]; then
+             echo "Event is ${GH_EVENT_NAME}, so not publishing to Snap Store"
+             exit 0
+          fi
+          if [[ "${GH_EVENT_NAME}" == "push" && "${GH_REF}" != 'refs/heads/main' ]]; then
+             echo "Push is to ${GH_REF}, so not publishing to Snap Store"
+             exit 0
+          fi
           if [[ -z "${SNAPCRAFT_STORE_CREDENTIALS}" ]]; then
              echo "SNAPCRAFT_STORE_CREDENTIALS not set, so not publishing to Snap Store"
              exit 0
           fi
+
           echo "Publishing from ${GITHUB_REF_NAME} to ${SNAP_CHANNEL} channel"
-          for snapFile in contAppPkgs/snap/brewken*.snap; do
+
+          shopt -s nullglob
+          snapFiles=(contAppPkgs/snap/brewtarget*.snap)
+
+          if (( ${#snapFiles[@]} == 0 )); then
+             echo "No Snap packages found, so nothing to publish"
+             exit 1
+          fi
+
+          for snapFile in "${snapFiles[@]}"; do
              snapcraft upload --release="${SNAP_CHANNEL}" "${snapFile}"
           done
 
