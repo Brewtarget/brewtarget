@@ -1,0 +1,225 @@
+== Chapitre 2 : Notions générales
+
+Le chapitre 1 a montré comment construire une recette.  Ce chapitre explique comment {app-name} organise ce que vous y
+mettez -- où les choses sont enregistrées, ce qui est partagé entre les recettes et ce qui ne l'est pas, et comment
+suivre votre stock -- ainsi que comment faire entrer et sortir des recettes du programme.
+
+=== La base de données
+
+Tout ce que connaît {app-name} -- recettes, ingrédients, profils, journaux de brassage, inventaire -- est conservé dans
+une seule base de données.  Par défaut, il s'agit d'un fichier SQLite appelé `database.sqlite`.  Pour savoir où il se
+trouve, ou pour le déplacer, allez dans l'onglet *Bases de données* de menu:Édition[Options] et regardez le
+*Répertoire des données*.
+
+==== Sauvegardes
+
+{app-name} fait des sauvegardes automatiques du fichier de base de données quand vous le fermez : par défaut, une fois
+sur quatre, en gardant les dix dernières.  Vous pouvez modifier cela dans l'onglet *Bases de données* : la *Fréquence
+des sauvegardes* est le nombre de fois que le programme doit être fermé avant une nouvelle sauvegarde (1 veut dire à
+chaque fois), et le *Nombre de sauvegardes* est le nombre de sauvegardes à garder (0 veut dire n'en faire aucune, et -1
+ne jamais supprimer les anciennes).  Les sauvegardes vont dans le *Répertoire des sauvegardes*.
+
+Pour faire une sauvegarde à la main, utilisez menu:Fichier[Base de données > Sauvegarder].
+menu:Fichier[Base de données > Restaurer] remplace votre base de données actuelle par une sauvegarde : tout ce que vous
+avez modifié depuis cette sauvegarde est donc perdu.  Vous devez ensuite redémarrer {app-name}.
+
+==== PostgreSQL
+
+Si vous voulez partager un même ensemble de recettes entre plusieurs ordinateurs, ou si vous préférez tout simplement un
+serveur de base de données, vous pouvez utiliser PostgreSQL au lieu de SQLite.  Dans l'onglet *Bases de données*, réglez
+le *Moteur de SGBD* sur PostgreSQL, renseignez les paramètres de connexion et cliquez sur btn:[Tester la connexion].
+Quand vous enregistrez, {app-name} propose de copier vos données existantes dans la nouvelle base de données, puis doit
+être redémarré.
+
+Les sauvegardes automatiques et manuelles décrites plus haut ne fonctionnent qu'avec SQLite.  Pour PostgreSQL, utilisez
+les outils de sauvegarde de la base de données elle-même.
+
+==== Nouveau contenu par défaut
+
+Chaque version de {app-name} est livrée avec un ensemble d'ingrédients, de styles, de profils et de recettes
+d'exemple.  Quand une nouvelle version en ajoute, elle vous demande si vous voulez les ajouter à votre base de données.
+Répondre oui ne modifie ni ne supprime rien de ce que vous avez déjà.
+
+=== Ingrédients, recettes et ce qui est partagé
+
+Les fermentescibles, houblons, ingrédients divers, levures, styles, équipements et profils d'eau sont enregistrés
+chacun une seule fois, et les recettes y font référence.  Ainsi, quand vous ajoutez du Maris Otter à une recette, la
+recette ne reçoit pas sa propre copie du Maris Otter : elle en reçoit un *ajout*.  L'ajout contient ce qui est propre à
+la recette -- la quantité, et le moment où il est ajouté -- tandis que tout le reste (rendement, couleur, acides alpha,
+etc.) appartient à l'ingrédient.
+
+Cela a deux conséquences :
+
+* Si vous modifiez un ingrédient, la modification s'applique à toutes les recettes qui l'utilisent.  Pour garder les
+  anciennes valeurs pour les recettes plus anciennes, sélectionnez l'ingrédient dans l'arborescence et utilisez
+  menu:Édition[Copier le ou les éléments sélectionnés], puis modifiez la copie et utilisez-la à la place.  (Un nom vous
+  sera demandé pour la copie.)
+* Vous ne pouvez pas supprimer un ingrédient utilisé par une recette.  {app-name} vous indique combien de recettes
+  l'utilisent.
+
+Il en va de même pour les styles et les équipements.  Leurs éditeurs indiquent quelles recettes les utilisent.
+
+Si vous vous retrouvez avec plusieurs entrées identiques pour le même ingrédient -- par exemple après avoir importé des
+recettes de sources différentes -- sélectionnez-les dans l'arborescence, cliquez avec le bouton droit et choisissez
+*Fusionner la sélection*.  Toutes les recettes utilisent alors l'une d'entre elles, et les autres sont supprimées.  Cette
+opération ne peut pas être annulée : faites d'abord une sauvegarde.
+
+==== Profils d'empâtage, d'ébullition et de fermentation
+
+Les profils d'empâtage, d'ébullition et de fermentation sont eux aussi enregistrés une seule fois et peuvent être
+partagés entre recettes, car beaucoup de brasseurs utilisent le même schéma d'empâtage ou de fermentation pour
+plusieurs recettes.  Une nouvelle recette reçoit son propre profil d'ébullition et de fermentation, et vous lui
+choisissez un profil d'empâtage (voir le chapitre 1).  Quand vous copiez une recette, la copie partage les profils de
+l'originale.
+
+La ligne à côté de la liste déroulante, dans les onglets Empâtage, Ébullition et Fermentation, indique combien de
+recettes utilisent le profil.  Si vous voulez modifier un profil pour une recette sans toucher aux autres, ouvrez-le
+dans son éditeur et cliquez sur btn:[Faire une copie pour cette recette].
+
+Un profil peut aussi être *verrouillé*, pour ne pas être modifié par mégarde.  Les profils d'exemple fournis avec
+{app-name} sont verrouillés, pour rester disponibles pour n'importe quelle recette.  Vous pouvez toujours utiliser un
+profil verrouillé dans une recette, ou le copier, et vous pouvez verrouiller ou déverrouiller vos propres profils avec
+les boutons btn:[Verrouiller] et btn:[Déverrouiller…] des éditeurs.
+
+Les fonctions qui modifient un profil automatiquement -- par exemple garder un empâtage synchronisé avec la recette --
+ne fonctionnent que sur un profil utilisé par une seule recette, sinon modifier une recette modifierait les autres sans
+que vous le sachiez.
+
+==== Recettes verrouillées
+
+Cocher *Recette verrouillée* dans l'onglet Recette empêche de modifier le style, l'équipement, le volume du brassin et
+l'efficacité de la recette, et empêche de la supprimer.  Ses profils d'empâtage, d'ébullition et de fermentation ne
+peuvent pas non plus être modifiés, même si d'autres recettes les partagent.
+
+=== Arborescences et dossiers
+
+Chaque arborescence, à gauche de la fenêtre principale, peut contenir des dossiers, et les dossiers peuvent contenir
+d'autres dossiers.  Cliquez avec le bouton droit dans une arborescence pour obtenir un menu de ce que vous pouvez y
+faire :
+
+* menu:Nouveau[Dossier] crée un nouveau dossier.  Vous pouvez aussi créer un nouvel élément du type que contient
+  l'arborescence.
+* *Renommer* et *Supprimer* fonctionnent sur les dossiers comme sur les éléments.  Supprimer un dossier supprime tout
+  ce qu'il contient, après vous avoir demandé confirmation.
+* *Copier* fait une copie des éléments sélectionnés (comme menu:Édition[Copier le ou les éléments sélectionnés]).
+* *Exporter (vers dotBeer, BeerXML ou BeerJSON)* et *Importer (depuis dotBeer, BeerXML ou BeerJSON)* sont décrits plus
+  loin, dans <<Importer et exporter>>.  Importer depuis le menu contextuel d'un dossier place ce que vous importez dans
+  ce dossier.
+
+Pour déplacer des éléments d'un dossier à l'autre, faites-les glisser.  Vous pouvez sélectionner plusieurs éléments avec
+kbd:[Ctrl] ou kbd:[Maj], comme d'habitude.
+
+=== Journaux de brassage
+
+Chaque fois que vous brassez une recette (voir le chapitre 1), {app-name} crée un journal de brassage, qui apparaît sous
+la recette dans l'arborescence des recettes.  Cliquez avec le bouton droit sur un journal de brassage pour obtenir ces
+options :
+
+* *Brasser à nouveau* crée un nouveau journal de brassage pour aujourd'hui, copié de celui qui est sélectionné, et
+  retire à nouveau les ingrédients de votre inventaire.  C'est plus rapide que Brassons ! quand vous brassez la même
+  recette de la même façon.
+* *Changer la date* change la date du journal de brassage.
+* *Supprimer* supprime le journal de brassage.
+
+=== Instantanés
+
+Une fois une recette brassée, ses journaux de brassage n'ont de sens que si vous savez ce qu'était la recette ce
+jour-là.  Si vous modifiez ensuite la recette -- par exemple pour ajuster les houblons la prochaine fois -- vous perdez
+cette information.  Les *instantanés* règlent ce problème.
+
+Les instantanés sont désactivés par défaut.  Pour les activer, allez dans l'onglet *Instantanés de recette* de
+menu:Édition[Options] et cochez *Activer les instantanés automatiques*.  Ensuite, la première fois que vous modifiez une
+recette après l'avoir brassée, {app-name} prend d'abord un instantané de la recette telle qu'elle était, et déplace les
+journaux de brassage vers l'instantané.  La recette que vous modifiez continue ensuite comme avant.  Les instantanés
+sont verrouillés, pour rester tels qu'ils ont été brassés.
+
+image::screenshots/recipeTree.png["L'arborescence des recettes, avec l'instantané d'une recette et son journal de brassage",pdfwidth=40%]
+
+Les instantanés sont masqués dans l'arborescence, sauf si vous choisissez de les voir : cliquez avec le bouton droit sur
+une recette et choisissez menu:Instantanés[Afficher les instantanés], ou cochez *Afficher les instantanés par défaut*
+dans les options.  Le même menu propose aussi :
+
+* *Prendre un instantané de la recette*, pour prendre vous-même un instantané, que vous ayez brassé la recette ou non ;
+* *Détacher la recette*, pour séparer une recette de son instantané le plus récent, qui devient alors une recette à part
+  entière (avec ses éventuels instantanés plus anciens toujours rattachés).
+
+Vous pouvez aussi relier des recettes existantes entre elles, l'une étant un instantané de l'autre, avec
+menu:Outils[Ancêtres].
+
+L'option *Suppression d'une recette*, dans le même onglet des options, indique si la suppression d'une recette supprime
+aussi ses instantanés.
+
+=== Inventaire
+
+{app-name} peut suivre votre stock d'ingrédients, pour que vous sachiez ce que vous avez, ce que vous devez acheter et ce
+qu'il faut écouler.  Vous n'êtes pas obligé de vous en servir : si vous ne saisissez jamais de stock, rien d'autre n'est
+affecté.
+
+Le stock est enregistré sous forme d'*achats de stock*.  Chaque achat porte sur un seul ingrédient, et comporte la
+quantité, les dates de commande et de réception, une date limite d'utilisation, le fournisseur, le prix, etc.  (La
+plupart sont facultatifs.)  Pour ajouter un achat, cliquez avec le bouton droit sur l'ingrédient dans son arborescence
+et choisissez menu:Nouveau[Achat de stock], ou utilisez la fenêtre d'inventaire, menu:Affichage[Inventaire].
+
+image::screenshots/stockWindow.png["La fenêtre Inventaire",pdfwidth=100%]
+
+Quand vous cliquez sur Brassons !, {app-name} retire de votre stock les ingrédients qu'utilise la recette, en commençant
+par l'achat à utiliser en premier -- d'après la date limite d'utilisation s'il y en a une, sinon d'après la date de
+réception, sinon d'après la date de commande.  Chaque fois que du stock est retiré d'un achat, c'est enregistré pour
+cet achat comme une *utilisation*, avec le journal de brassage concerné.  Les utilisations sont listées dans l'éditeur
+de l'achat, où vous pouvez aussi ajouter les vôtres, par exemple pour du stock renversé ou jeté.
+
+La colonne *Stock total* des tableaux d'ingrédients indique combien il vous reste de chaque ingrédient.
+
+Un stock mesuré en poids ne peut pas servir pour un ajout mesuré en volume, ni l'inverse, car {app-name} n'a aucun
+moyen de convertir l'un en l'autre.  Si, de ce fait, Brassons ! ne peut pas prendre dans le stock tout ce dont il a
+besoin, il vous le signale.
+
+=== Unités et précision
+
+Comme décrit au chapitre 1, vous pouvez choisir les unités qu'affiche {app-name} dans l'onglet *Unités & précision* de
+menu:Édition[Options], ou pour un seul champ en cliquant avec le bouton droit sur son libellé.  Le menu contextuel permet
+aussi de choisir l'*Échelle* (par exemple grammes ou kilogrammes) et le nombre de *Décimales* pour ce champ.
+
+Tout est enregistré en unités métriques, quoi que vous choisissiez d'afficher : changer d'unités ne modifie donc jamais
+vos données.
+
+=== Annuler et rétablir
+
+menu:Édition[Annuler] et menu:Édition[Rétablir] concernent les modifications faites dans la fenêtre principale, tant
+que {app-name} est ouvert.  Les modifications faites dans un éditeur (par exemple l'éditeur de houblon) ne sont
+conservées que quand vous cliquez sur btn:[Sauvegarder] dans l'éditeur.
+
+=== Importer et exporter
+
+{app-name} sait lire et écrire trois formats de fichier :
+
+dotBeer (`.beer`)::
+Le format propre à {app-name}, qui contient tout ce que {app-name} sait d'une recette ou d'un ingrédient.  Utilisez-le
+pour transférer des éléments entre des installations de {app-name}.  (Brewken et Brewtarget l'utilisent tous les deux :
+vous pouvez donc aussi vous en servir pour passer de l'un à l'autre.)
+
+BeerJSON (`.json`)::
+Un format standard plus récent, pris en charge par un nombre croissant de logiciels de brassage.
+
+BeerXML (`.xml`)::
+L'ancien format standard, pris en charge par la plupart des logiciels de brassage.  Il ne peut pas contenir une partie
+de ce qu'enregistre {app-name} -- par exemple les profils d'ébullition et de fermentation -- : ne l'utilisez donc que
+pour les logiciels qui ne lisent pas les deux autres.
+
+Pour importer, utilisez menu:Fichier[Importer depuis un fichier], ou cliquez avec le bouton droit sur un dossier dans une
+arborescence et choisissez *Importer (depuis dotBeer, BeerXML ou BeerJSON)* pour importer dans ce dossier.  Si un
+élément du fichier est identique à un élément déjà présent dans votre base de données, {app-name} utilise ce que vous
+avez déjà plutôt que de l'importer à nouveau.  Si un élément porte le même nom qu'un élément que vous avez déjà mais
+qu'il est différent, il est importé avec un numéro ajouté à son nom -- par exemple « Oatmeal Stout (1) ».
+
+Pour exporter, sélectionnez ce que vous voulez dans une arborescence (recettes, ingrédients, profils ou dossiers), puis
+utilisez menu:Fichier[Exporter vers un fichier], ou cliquez avec le bouton droit et choisissez
+*Exporter (vers dotBeer, BeerXML ou BeerJSON)*.  Exporter une recette exporte aussi tout ce qu'elle utilise.
+
+=== Partager et imprimer une recette
+
+menu:Édition[Copier la recette dans le presse papier en texte] copie la recette en cours sous forme de texte brut, prête
+à être collée dans un e-mail ou un message de forum.
+
+menu:Fichier[Imprimer et aperçu] imprime la recette, les instructions du jour de brassage ou votre inventaire, ou les
+enregistre dans un fichier PDF ou HTML.

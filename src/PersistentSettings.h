@@ -174,8 +174,11 @@ namespace PersistentSettings {
     *
     * \param customUserDataDir Used only for development/testing (via a command-line option) to override where user
     *                          data is stored
+    * \param customConfigDir Used only for development/testing to override where config files (including this one, and,
+    *                        by default, log files) are stored.  Eg, when generating screenshots, we don't want to read
+    *                        or write the user's real settings.
     */
-   void initialise(QString const & customUserDataDir = "");
+   void initialise(QString const & customUserDataDir = "", QString const & customConfigDir = "");
 
    [[nodiscard]] bool isInitialised();
 

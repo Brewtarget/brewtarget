@@ -53,6 +53,7 @@ FermentableEditor::FermentableEditor(QWidget* parent, QString const editorName) 
       EDITOR_FIELD_NORM(Fermentable, label_coarseFineDiff        , lineEdit_coarseFineDiff        , Fermentable::coarseFineDiff_pct    , 1),
       EDITOR_FIELD_NORM(Fermentable, label_ibuGalPerLb           , lineEdit_ibuGalPerLb           , Fermentable::ibuGalPerLb           , 0),
       EDITOR_FIELD_NORM(Fermentable, label_maxInBatch            , lineEdit_maxInBatch            , Fermentable::maxInBatch_pct        , 1),
+      EDITOR_FIELD_NORM(Fermentable, label_recommendMash         , boolCombo_recommendMash        , Fermentable::recommendMash            ),
       EDITOR_FIELD_NORM(Fermentable, label_moisture              , lineEdit_moisture              , Fermentable::moisture_pct          , 1),
       EDITOR_FIELD_NORM(Fermentable, label_protein               , lineEdit_protein               , Fermentable::protein_pct           , 1),
       EDITOR_FIELD_NORM(Fermentable, label_totalInventory        , display_totalInventory         , Ingredient::totalInventory         , 1, WhenToWriteField::Never),

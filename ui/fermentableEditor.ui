@@ -68,17 +68,14 @@
           <string>Recommend Mash</string>
          </property>
          <property name="buddy">
-          <cstring>checkBox_recommendMash</cstring>
+          <cstring>boolCombo_recommendMash</cstring>
          </property>
         </widget>
        </item>
        <item row="2" column="5">
-        <widget class="QCheckBox" name="checkBox_recommendMash">
+        <widget class="BtComboBoxBool" name="boolCombo_recommendMash">
          <property name="toolTip">
-          <string>Recommend this be mashed</string>
-         </property>
-         <property name="text">
-          <string/>
+          <string>Whether this needs to be mashed, rather than steeped.  For information only: whether it is actually mashed depends on the stage it is added at in the recipe.</string>
          </property>
         </widget>
        </item>
@@ -105,26 +102,6 @@
          </property>
         </widget>
        </item>
-       <item row="3" column="4">
-        <widget class="QLabel" name="label_isMashed">
-         <property name="text">
-          <string>Is Mashed</string>
-         </property>
-         <property name="buddy">
-          <cstring>checkBox_isMashed</cstring>
-         </property>
-        </widget>
-       </item>
-       <item row="3" column="5">
-        <widget class="QCheckBox" name="checkBox_isMashed">
-         <property name="toolTip">
-          <string>Checked if it is present in mash</string>
-         </property>
-         <property name="text">
-          <string/>
-         </property>
-        </widget>
-       </item>
        <item row="5" column="1">
         <widget class="QLabel" name="label_grainGroup">
          <property name="toolTip">
@@ -141,27 +118,7 @@
        <item row="5" column="2">
         <widget class="BtComboBoxEnum" name="comboBox_grainGroup">
          <property name="toolTip">
-          <string>Fermantable Grain Group</string>
-         </property>
-        </widget>
-       </item>
-       <item row="5" column="4">
-        <widget class="QLabel" name="label_addAfterBoil">
-         <property name="text">
-          <string>Add After Boil</string>
-         </property>
-         <property name="buddy">
-          <cstring>checkBox_addAfterBoil</cstring>
-         </property>
-        </widget>
-       </item>
-       <item row="5" column="5">
-        <widget class="QCheckBox" name="checkBox_addAfterBoil">
-         <property name="toolTip">
-          <string>This ingredient is added post boil.</string>
-         </property>
-         <property name="text">
-          <string/>
+          <string>Fermentable Grain Group</string>
          </property>
         </widget>
        </item>
@@ -622,7 +579,7 @@
           <enum>Qt::CustomContextMenu</enum>
          </property>
          <property name="text">
-          <string>Percentage of grain that is "tine"</string>
+          <string>Percentage of grain that is "thin"</string>
          </property>
          <property name="buddy">
           <cstring>lineEdit_kernelSizePrpThin_pct</cstring>
@@ -632,7 +589,7 @@
        <item row="5" column="4">
         <widget class="SmartLineEdit" name="lineEdit_kernelSizePrpThin_pct">
          <property name="toolTip">
-          <string>Percentage of grain that is "tine"</string>
+          <string>Percentage of grain that is "thin"</string>
          </property>
         </widget>
        </item>
@@ -898,6 +855,11 @@
  </widget>
  <customwidgets>
   <customwidget>
+   <class>BtComboBoxBool</class>
+   <extends>QComboBox</extends>
+   <header>widgets/BtComboBoxBool.h</header>
+  </customwidget>
+  <customwidget>
    <class>BtComboBoxEnum</class>
    <extends>QComboBox</extends>
    <header>widgets/BtComboBoxEnum.h</header>
@@ -944,9 +906,7 @@
   <tabstop>lineEdit_color</tabstop>
   <tabstop>lineEdit_fineGrindYield_pct</tabstop>
   <tabstop>display_totalInventory</tabstop>
-  <tabstop>checkBox_addAfterBoil</tabstop>
-  <tabstop>checkBox_recommendMash</tabstop>
-  <tabstop>checkBox_isMashed</tabstop>
+  <tabstop>boolCombo_recommendMash</tabstop>
   <tabstop>lineEdit_origin</tabstop>
   <tabstop>lineEdit_supplier</tabstop>
   <tabstop>lineEdit_moisture</tabstop>

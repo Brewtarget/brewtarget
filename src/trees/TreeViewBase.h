@@ -22,6 +22,7 @@
 #define TREES_TREEVIEWBASE_H
 #pragma once
 
+#include <QCoreApplication>
 #include <QDebug>
 #include <QEvent>
 #include <QInputDialog>
@@ -59,6 +60,8 @@
  *                 • a static \c ownedBy() member function that returns all the \c BrewLog objects owned by a given
  *                   \c Recipe or all the \c MashStep objects owned by a given \c Mash, etc.
  */
+// See "IMPORTANT NOTE ABOUT TRANSLATABLE STRINGS" in utils/CuriouslyRecurringTemplateBase.h
+class TreeViewTranslations { Q_DECLARE_TR_FUNCTIONS(TreeViewTranslations) };
 template<class Derived> class TreeViewPhantom;
 template<class Derived,
          class NeTreeModel,
@@ -299,10 +302,10 @@ public:
       QInputDialog copyConfirmationDialog;
 
       // Gotta build this hard, so we can say "cancel all"
-      copyConfirmationDialog.setWindowTitle(Derived::tr("Copy %1").arg(NE::localisedName().toStdString().c_str()));
-      copyConfirmationDialog.setLabelText(Derived::tr("Enter a unique name for the copy of %1.").arg(currentItemName));
-      copyConfirmationDialog.setToolTip(Derived::tr("An empty name will skip copying this %1.").arg(NE::localisedName().toStdString().c_str()));
-      copyConfirmationDialog.setCancelButtonText(Derived::tr("Cancel All"));
+      copyConfirmationDialog.setWindowTitle(TreeViewTranslations::tr("Copy %1").arg(NE::localisedName().toStdString().c_str()));
+      copyConfirmationDialog.setLabelText(TreeViewTranslations::tr("Enter a unique name for the copy of %1.").arg(currentItemName));
+      copyConfirmationDialog.setToolTip(TreeViewTranslations::tr("An empty name will skip copying this %1.").arg(NE::localisedName().toStdString().c_str()));
+      copyConfirmationDialog.setCancelButtonText(TreeViewTranslations::tr("Cancel All"));
 
       if (copyConfirmationDialog.exec() == QDialog::Accepted) {
          return copyConfirmationDialog.textValue();
@@ -322,7 +325,12 @@ public:
       // If the entire row is not selected, then (a) the selection will look a bit odd and (b) the row won't be
       // included in this->derived().selectionModel()->selectedRows(), which will break other things.
       //
-      this->derived().selectionModel()->select(viewIndex, QItemSelectionModel::Select | QItemSelectionModel::Rows);
+      // We clear any existing selection, so that this item is the only one selected.  Otherwise, eg, creating a new
+      // recipe while another recipe was selected in the tree would leave both selected, and actions that work on the
+      // selected recipe (eg Brew It!) would act on whichever of them came first, which might not be the one being shown.
+      //
+      this->derived().selectionModel()->select(viewIndex,
+                                               QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
       TreeNode const * treeNode = this->doTreeNode(viewIndex);
       if (QModelIndex parentIndex = this->parentIndex(viewIndex);
           treeNode->classifier() == TreeNodeClassifier::Folder && !this->derived().isExpanded(parentIndex)) {
@@ -562,7 +570,7 @@ public:
          //       StockUse subclass.  For soft delete, we maybe just need to update the UI to not show there is a
          //       BrewLog for that StockUse.  For hard delete, need to remove the BrewLog ID from the StockUse.
          //
-         QString confirmationMessage = Derived::tr("Delete %1 #%2 \"%3\"?").arg(
+         QString confirmationMessage = TreeViewTranslations::tr("Delete %1 #%2 \"%3\"?").arg(
                                           treeNode->localisedClassName()
                                        ).arg(
                                           treeNode->underlyingItemKey()
@@ -582,8 +590,8 @@ public:
                   );
                } else {
                   QMessageBox::warning(&this->derived(),
-                                       Derived::tr("%1 in use").arg(NE::localisedName()),
-                                       Derived::tr("Cannot delete this %1, as it is used in %n recipe(s)", "", numRecipesUsedIn).arg(NE::localisedName()),
+                                       TreeViewTranslations::tr("%1 in use").arg(NE::localisedName()),
+                                       TreeViewTranslations::tr("Cannot delete this %1, as it is used in %n recipe(s)", "", numRecipesUsedIn).arg(NE::localisedName()),
                                        QMessageBox::Ok);
                   // Skip the current item
                   continue;
@@ -597,7 +605,7 @@ public:
          if (confirmDelete != QMessageBox::YesToAll) {
             confirmDelete = QMessageBox::question(
                &this->derived(),
-               Derived::tr("Delete %1").arg(treeNode->localisedClassName()),
+               TreeViewTranslations::tr("Delete %1").arg(treeNode->localisedClassName()),
                confirmationMessage,
                QMessageBox::Yes | QMessageBox::YesToAll | QMessageBox::No | QMessageBox::Cancel,
                QMessageBox::No
@@ -715,8 +723,8 @@ public:
          while (requestNewName) {
             bool clickedOk = false;
             newName = QInputDialog::getText(&this->derived(),
-                                            Derived::tr("Folder name"),
-                                            Derived::tr("Folder name:"),
+                                            TreeViewTranslations::tr("Folder name"),
+                                            TreeViewTranslations::tr("Folder name:"),
                                             QLineEdit::Normal,
                                             newName,
                                             &clickedOk);
@@ -743,8 +751,8 @@ public:
             if (newName.isEmpty()) {
                QMessageBox messageBox;
                messageBox.setIcon(QMessageBox::Critical);
-               messageBox.setWindowTitle(Derived::tr("Invalid Name"));
-               messageBox.setText(Derived::tr("Folder name cannot be blank (and cannot contain '/')"));
+               messageBox.setWindowTitle(TreeViewTranslations::tr("Invalid Name"));
+               messageBox.setText(TreeViewTranslations::tr("Folder name cannot be blank (and cannot contain '/')"));
                messageBox.exec();
                continue;
             }
@@ -792,8 +800,8 @@ public:
       // place.
       //
       QString pathToCreate = QInputDialog::getText(&this->derived(),
-                                                   Derived::tr("Folder name"),
-                                                   Derived::tr("Folder name:"),
+                                                   TreeViewTranslations::tr("Folder name"),
+                                                   TreeViewTranslations::tr("Folder name:"),
                                                    QLineEdit::Normal);
       // Bail out if the user clicks cancel or does not specify a name
       if (pathToCreate.isEmpty()) {
@@ -806,8 +814,8 @@ public:
       pathToCreate = pathToCreate.simplified();
       if (pathToCreate.isEmpty()) {
          QMessageBox::critical(&this->derived(),
-                               Derived::tr("Bad Name"),
-                               Derived::tr("A folder name must have at least one non-whitespace character in it"));
+                               TreeViewTranslations::tr("Bad Name"),
+                               TreeViewTranslations::tr("A folder name must have at least one non-whitespace character in it"));
          return;
       }
 
@@ -818,8 +826,8 @@ public:
       auto const names = pathToCreate.split("/", Qt::SkipEmptyParts);
       if (names.isEmpty()) {
          QMessageBox::critical(&this->derived(),
-                               Derived::tr("Bad Name"),
-                               Derived::tr("A folder name must have at least one non-/ character in it"));
+                               TreeViewTranslations::tr("Bad Name"),
+                               TreeViewTranslations::tr("A folder name must have at least one non-/ character in it"));
          return;
       }
 

@@ -17,6 +17,7 @@
 #define UTILS_PROPERTYHELPER_H
 #pragma once
 
+#include <QCoreApplication>
 #include <Qt>
 #include <QVariant>
 
@@ -29,6 +30,8 @@
 #include "utils/PropertyPath.h"
 #include "utils/TypeInfo.h"
 
+// See "IMPORTANT NOTE ABOUT TRANSLATABLE STRINGS" in utils/CuriouslyRecurringTemplateBase.h
+class PropertyHelperTranslations { Q_DECLARE_TR_FUNCTIONS(PropertyHelperTranslations) };
 namespace PropertyHelper {
 
    /**
@@ -205,7 +208,7 @@ namespace PropertyHelper {
          propertyPath,
          typeInfo,
          processedValue,
-         NE::tr("Change %1 %2").arg(NE::staticMetaObject.className()).arg(typeInfo.localisedName())
+         PropertyHelperTranslations::tr("Change %1 %2").arg(NE::staticMetaObject.className()).arg(typeInfo.localisedName())
       );
 
       return true;

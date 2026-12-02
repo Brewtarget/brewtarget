@@ -28,6 +28,8 @@
 #include <QCommandLineParser>
 #include <QDate>
 #include <QDebug>
+#include <QDir>
+#include <QLocale>
 #include <QMessageBox>
 #include <QSharedMemory>
 
@@ -137,6 +139,34 @@ int main(int argc, char **argv) {
       QString()
    };
    parser.addOption(userDirectoryOption);
+   /*!
+    * \brief Generates the screenshots for the user manual into <directory>, then exits.
+    *
+    * This must be used with --user-dir pointing at an empty directory, so that the screenshots are taken from a fresh
+    * database with just the default content, rather than the user's own data.  See ScreenshotTaker and
+    * scripts/takeScreenshots.py.
+    */
+   QCommandLineOption const screenshotsOption{
+      "screenshots",
+      "Generate the screenshots for the user manual into <directory> and exit (requires --user-dir with no database)",
+      "directory",
+      QString()
+   };
+   parser.addOption(screenshotsOption);
+   /*!
+    * \brief Used with --screenshots, to take the screenshots in a particular language (eg for a translation of the
+    *        manual).  <language> is a two-letter language code, eg fr for French.  This sets both the language of the
+    *        UI and the locale (eg so that French screenshots have French number and date formats).  Without it, the
+    *        screenshots are in English, with whatever locale the program is run in (which scripts/takeScreenshots.py
+    *        sets to C.UTF-8).
+    */
+   QCommandLineOption const screenshotsLanguageOption{
+      "screenshots-language",
+      "With --screenshots, take the screenshots in <language> (a two-letter code, eg fr)",
+      "language",
+      QString()
+   };
+   parser.addOption(screenshotsLanguageOption);
    parser.addHelpOption();
    parser.addVersionOption();
    parser.process(app);
@@ -149,8 +179,62 @@ int main(int argc, char **argv) {
    // the former.  (We _can_ still log before Logging is initialised, it's just that such log messages will only go to
    // Qt's default logging location (eg console on Linux) and won't end up in our log file.)
    //
-   PersistentSettings::initialise(parser.value(userDirectoryOption));
+   QString screenshotsLanguage;
+   if (parser.isSet(screenshotsLanguageOption)) {
+      if (!parser.isSet(screenshotsOption)) {
+         qCritical().noquote() << "--screenshots-language can only be used with --screenshots";
+         return 1;
+      }
+      screenshotsLanguage = parser.value(screenshotsLanguageOption);
+      //
+      // We can only do a basic check here.  (We don't call Localization::languageInfo() as it should not be called
+      // before translations are loaded.)  ScreenshotTaker checks that the translation was actually loaded.
+      //
+      if (screenshotsLanguage.length() != 2 || QLocale{screenshotsLanguage}.language() == QLocale::C) {
+         qCritical().noquote() <<
+            screenshotsLanguage << "is not a two-letter language code (eg fr) for --screenshots-language";
+         return 1;
+      }
+   }
+
+   if (parser.isSet(screenshotsOption)) {
+      //
+      // Refuse to run against anything other than a fresh database, so that we never touch the user's real data (and so
+      // that the screenshots always come out the same).
+      //
+      QString const userDir = parser.value(userDirectoryOption);
+      if (userDir.isEmpty() || !QDir{userDir}.exists() || QDir{userDir}.exists(Database::sqliteDbFileName)) {
+         qCritical().noquote() <<
+            "--screenshots requires --user-dir to be set to an existing directory that does not contain a database";
+         return 1;
+      }
+      Application::setScreenshotDir(parser.value(screenshotsOption));
+      Application::setInteractive(false);
+      // Use the same widget style on every platform, so the screenshots look the same wherever they are generated
+      QApplication::setStyle("Fusion");
+   }
+
+   //
+   // When taking screenshots, we also keep the config file (and logs) in the user directory.  Otherwise, we would pick up
+   // the user's real settings (language, units, etc), so the screenshots would depend on who generated them, and
+   // anything we set below would change the user's real settings.
+   //
+   PersistentSettings::initialise(
+      parser.value(userDirectoryOption),
+      parser.isSet(screenshotsOption) ? parser.value(userDirectoryOption) : QString{}
+   );
    qDebug() << Q_FUNC_INFO << "Persistent Settings initialised";
+
+   if (!screenshotsLanguage.isEmpty()) {
+      //
+      // The user directory, and therefore the config file, is new (see above), so these are not overwriting any real
+      // settings.  Setting them here, before Application::initialize() reads them, means the program starts in the
+      // requested language and locale, as if the user had chosen them.  (The forced locale is normally only set by
+      // editing the config file -- see Localization.cpp.)
+      //
+      PersistentSettings::insert_ck(PersistentSettings::Names::language    , screenshotsLanguage);
+      PersistentSettings::insert_ck(PersistentSettings::Names::forcedLocale, screenshotsLanguage);
+   }
 
    //
    // And once we have config, we can initialise logging

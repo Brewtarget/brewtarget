@@ -26,6 +26,7 @@
 #include <QFontMetrics>
 #include <QLabel>
 #include <QLinearGradient>
+#include <QLocale>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPainterPath>
@@ -33,6 +34,8 @@
 #include <QPalette>
 #include <QRectF>
 #include <QToolTip>
+
+#include "Localization.h"
 
 #ifdef MANUALLY_INCLUDE_MOC
    // Explicitly doing this include reduces potential problems with AUTOMOC when compiling with CMake
@@ -89,7 +92,13 @@ void RangedSlider::setPreferredRange(double const min, double const max) {
    // Only show tooltips if the range has nonzero size.
    setMouseTracking(min < max);
 
-   this->m_tooltipText = QString("%1 - %2").arg(min, 0, 'f', this->m_prec).arg(max, 0, 'f', this->m_prec);
+   //
+   // NB: We use the locale (rather than, eg, QString::arg(double)) so that numbers are shown the same way as everywhere
+   // else, eg with a decimal comma in French.
+   //
+   QLocale const & locale = Localization::getLocale();
+   this->m_tooltipText = QString("%1 - %2").arg(locale.toString(min, 'f', this->m_prec),
+                                                locale.toString(max, 'f', this->m_prec));
 
    this->update();
    return;
@@ -114,7 +123,8 @@ void RangedSlider::setRange(QPair<double,double> minmax) {
 
 void RangedSlider::setValue(double const value) {
    this->m_val = value;
-   this->m_valText = QString("%1").arg(this->m_val, 0, 'f', this->m_prec);
+   // See comment in setPreferredRange about using the locale
+   this->m_valText = Localization::getLocale().toString(this->m_val, 'f', this->m_prec);
    update();
 
    // See comment in constructor for why we call this here

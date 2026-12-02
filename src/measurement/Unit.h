@@ -410,7 +410,7 @@ namespace Measurement {
       //
       // NOTE: This is one instance where our "canonical" unit is NOT the metric one.  Historically, the code has always
       //       used "calories per Celsius per gram" rather than "joules per Celsius per kilogram", including for storing
-      //       amounts in the DB.   Also the "calories" version is what is used by BeerXML.
+      //       amounts in the DB.   Also, the "calories" version is what is used by BeerXML.
       //
       // BeerJSON also offers us BTU / (lb × °F).  Note however, that, because a British Thermal Unit (BTU) is defined
       // as "the amount of heat required to raise the temperature of one pound of water by one degree Fahrenheit", we

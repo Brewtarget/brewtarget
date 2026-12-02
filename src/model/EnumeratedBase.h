@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * model/EnumeratedBase.h is part of Brewtarget, and is copyright the following authors 2023-2025:
+ * model/EnumeratedBase.h is part of Brewtarget, and is copyright the following authors 2023-2026:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -18,6 +18,8 @@
 #pragma once
 
 #include <type_traits>
+
+#include <QCoreApplication>
 
 #include "database/ObjectStoreWrapper.h"
 #include "model/NamedParameterBundle.h"
@@ -66,6 +68,7 @@ AddPropertyName(sequenceNumber)
  *        places (either their own macros for \c StepBase or in the header and implementation file respectively for
  *        \c Instruction).
  */
+class EnumeratedTranslations { Q_DECLARE_TR_FUNCTIONS(EnumeratedTranslations) };
 template<class Derived> class EnumeratedPhantom;
 template<class Derived, class Owner>
 class EnumeratedBase : public CuriouslyRecurringTemplateBase<EnumeratedPhantom, Derived> {
@@ -112,8 +115,8 @@ protected:
    ~EnumeratedBase() = default;
 
 public:
-   static QString localisedName_ownerId       () { return Derived::tr("Owner ID"); }
-   static QString localisedName_sequenceNumber() { return Derived::tr("Number"  ); }
+   static QString localisedName_ownerId       () { return EnumeratedTranslations::tr("Owner ID"); }
+   static QString localisedName_sequenceNumber() { return EnumeratedTranslations::tr("Number"  ); }
 
    int ownerId   () const { return this->m_ownerId   ; }
 

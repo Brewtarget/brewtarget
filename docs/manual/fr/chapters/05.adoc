@@ -1,0 +1,251 @@
+== Chapitre 5 : Ingrédients et profils
+
+Le chapitre 1 a montré comment utiliser les ingrédients et les profils dans une recette.  Ce chapitre passe en revue
+leurs éditeurs, et indique quels champs {app-name} utilise réellement dans ses calculs.  Beaucoup de champs sont là pour
+votre information, ou parce qu'ils font partie des formats BeerXML ou BeerJSON, et ne changent rien aux chiffres.
+(L'annexe A décrit les calculs eux-mêmes.)
+
+Chaque type d'ingrédient et de profil a une liste dans le menu menu:Affichage[], par exemple
+menu:Affichage[Fermentescibles] ou menu:Affichage[Profils d'empâtage], à partir de laquelle vous pouvez les créer, les
+modifier, les copier et les supprimer.  Vous pouvez aussi ouvrir un éditeur en double-cliquant sur un élément dans
+l'arborescence, à gauche de la fenêtre principale.
+
+Les éditeurs fonctionnent à peu près tous de la même façon :
+
+* La plupart comportent plusieurs onglets : les champs dont vous avez le plus souvent besoin dans le premier onglet (qui
+  porte le nom de l'élément), puis les moins courants, puis les notes.
+* Quelques champs, comme le nom, doivent être remplis.  La plupart des autres peuvent rester vides, ce qui n'est pas la
+  même chose que zéro : quand {app-name} a besoin d'une valeur pour un champ vide, il utilise une valeur par défaut
+  raisonnable.
+* *Stock total* indique combien vous en avez en stock, et btn:[Ajouter un achat] enregistre un nouvel achat (voir
+  *Inventaire* au chapitre 2).
+* *ID dans la base de données* ne vous intéresse que si vous signalez un problème.
+* btn:[Sauvegarder] conserve vos modifications et btn:[Annuler] les abandonne.
+
+N'oubliez pas que les ingrédients et les profils sont partagés entre les recettes (voir *Ingrédients, recettes et ce
+qui est partagé* au chapitre 2).  Si vous modifiez, par exemple, la teneur en acides alpha d'un houblon, toutes les
+recettes qui utilisent ce houblon changent aussi.
+
+=== Fermentescibles
+
+image::screenshots/fermentableEditor.png["L'onglet Extras de l'éditeur de fermentescible",pdfwidth=75%]
+
+Les champs les plus importants sont :
+
+*Type*::
+Si le fermentescible est un *Grain* (ce qui comprend les grains maltés et les adjuvants non maltés comme les flocons
+d'avoine), un *Autre adjuvant*, ou quelque chose qui est déjà du sucre : *Sucre*, *Extrait*, *Extrait sec*, *Fruit*,
+*Jus* ou *Miel*.  La différence compte, car l'efficacité de l'empâtage ne s'applique qu'aux grains et aux autres
+adjuvants, dont l'amidon doit être transformé en sucre pendant l'empâtage.  Les sucres, extraits, etc. donnent tout
+leur sucre quelle que soit votre efficacité.  Un grain infusé plutôt qu'empâté, c'est-à-dire ajouté à la recette à une
+autre phase que l'empâtage, est compté comme ne donnant que 60 % de son extrait habituel.
+
+*Couleur*::
+La couleur du fermentescible, telle que l'indique le malteur.  En Europe, les malteurs donnent généralement la couleur
+en EBC, et en Amérique du Nord en degrés Lovibond.  Vous pouvez saisir l'une ou l'autre : cliquez avec le bouton droit
+sur le libellé *Couleur* pour choisir les unités (voir *Unités et précision* au chapitre 2).
+
+*Rendement d'extrait sur sec, mouture fine* (dans l'onglet *Extras*)::
+La quantité d'extrait que donne le fermentescible, en pourcentage de son poids sec.  Les fiches techniques des malteurs
+l'indiquent sous la forme « extrait sur sec, mouture fine » ou approchant ; les valeurs typiques sont d'environ 80 %
+pour un malt pâle et de 100 % pour le sucre.  Si vous n'avez que la valeur en mouture grossière, saisissez-la, ainsi
+que la *Diff. Grossier/Fin (%)* (dans le premier onglet).  Si vous n'avez qu'un *Rendement potentiel* (la densité
+d'une livre dans un gallon US, par exemple 1,037), saisissez-le.  {app-name} utilise la première de ces valeurs qu'il
+trouve, dans cet ordre.
+
+*Humidité (%)*::
+Réduit le rendement, puisque celui-ci est exprimé par rapport au poids sec.  Généralement de 2 à 5 % pour le malt.
+
+*Pouvoir diastasique*::
+La quantité d'enzymes capables de convertir l'amidon que contient le fermentescible.  Il n'est utilisé que si la recette
+se sert du profil d'empâtage pour estimer la DF (voir l'annexe A).  Si un grain de l'empâtage n'a pas de valeur,
+{app-name} considère que l'empâtage contient autant d'enzymes qu'un empâtage fait uniquement d'un malt pâle courant.
+
+*% fermentescible par la levure* (dans l'onglet *Extras*)::
+La part de l'extrait que la levure peut fermenter.  Laissez-le vide pour presque tout, ce qui veut dire 100 %.
+Mettez-le à 0 pour le lactose, et à environ 10 pour la maltodextrine.  La part non fermentescible s'ajoute à la fois à
+la DI et à la DF.
+
+*% d'acide lactique (en poids)* (dans l'onglet *Extras*)::
+Pour le malt acide.  L'onglet Eau tient compte de l'acide qu'il apporte pour calculer le pH de l'empâtage.
+
+*Amertume (IBU*gal/lb)*::
+Pour les extraits houblonnés, l'amertume qu'ils apportent.
+
+Les autres champs sont là pour votre information.  En particulier, *Groupe de grain*, *Max dans le brassin (%)* et
+*Empâtage recommandé* n'ont aucun effet sur les calculs, et le fait qu'un fermentescible soit empâté, infusé ou ajouté
+après l'ébullition dépend de la phase à laquelle vous l'ajoutez dans la recette.
+
+=== Houblons
+
+image::screenshots/hopEditor.png["L'onglet principal de l'éditeur de houblon",pdfwidth=75%]
+
+*Acides alpha*::
+La valeur *Réel* est celle qui compte, et doit correspondre à ce qui est indiqué sur le sachet, car elle varie d'une
+récolte à l'autre.  La *Plage typique* est donnée à titre indicatif.
+
+*Format*::
+Cône, pellet, etc.  Le format joue à deux endroits :
++
+* L'amertume : les pellets donnent environ 10 % d'amertume de plus que les cônes, et les plugs environ 2 % de plus.
+  Certaines formules d'IBU en tiennent compte à leur façon ; pour les autres, {app-name} ajoute ces pourcentages.
+* Les volumes : les houblons absorbent du moût, et les pellets et les cônes n'en absorbent pas la même quantité.  La
+  quantité absorbée par chacun se règle dans l'onglet *Général* de l'éditeur d'équipement.
+
+*Acides bêta*, *Perte d'alpha sur 6 mois*, *% polyphénols* (dans l'onglet *Extras*)::
+Utilisés uniquement par la formule d'IBU SMPH.  La perte d'alpha est le pourcentage de ses acides alpha qu'un houblon
+perd quand il est conservé six mois à température ambiante.
+
+Le reste -- type, année, origine, les huiles de l'onglet *Extras* et l'onglet *Substituts* -- est là pour votre
+information.
+
+=== Levures
+
+*Atténuation min (%)* et *Atténuation max (%)*::
+La part du sucre que la levure devrait fermenter, telle que l'indique le laboratoire.  {app-name} prend la moyenne des
+deux pour estimer la DF.  Si une levure n'a pas de valeurs d'atténuation, {app-name} suppose 75 %.  Vous pouvez
+remplacer cette valeur pour une recette donnée dans la colonne *Atténuation* de l'onglet *Levures* de la recette, par
+exemple si vous savez d'expérience qu'une levure fermente vos bières plus loin que ce qu'annonce le laboratoire.
+
+*Floculation*::
+La facilité avec laquelle la levure se dépose une fois la fermentation terminée.  Utilisée uniquement par la formule
+d'IBU SMPH, car la levure qui reste en suspension emporte une partie de l'amertume quand elle finit par se déposer.
+
+Tout le reste -- type, format, laboratoire, plage de températures, tolérance à l'alcool, les propriétés oui/non de
+l'onglet *Extras* et l'onglet *Idéale pour* -- est là pour votre information.
+
+=== Divers
+
+Les ingrédients divers sont tout ce qui n'est ni un fermentescible, ni un houblon, ni une levure : épices, herbes,
+clarifiants, bois, etc.  Leur *Type* est surtout informatif, mais un type est particulier : *Agent d'eau*.
+
+Les agents de traitement de l'eau sont les sels et acides que l'onglet Eau utilise pour corriger votre eau de brassage.
+Pour ceux-ci, indiquez aussi le *Type* d'agent dans *Propriétés de l'agent de traitement de l'eau*, pour que
+{app-name} sache de quel sel ou acide il s'agit, et donc ce qu'il fait à l'eau.  Pour les acides, indiquez aussi le
+*Pourcentage d'acide*, c'est-à-dire la concentration de la solution, par exemple 80 % pour la plupart des acides
+lactiques vendus pour le brassage.  Les sels et acides courants font partie des ingrédients par défaut : vous n'avez
+donc besoin d'en créer un que si, par exemple, votre acide a une concentration différente.
+
+Vous n'êtes pas obligé d'ajouter vous-même des agents de traitement de l'eau à une recette.  Si une recette n'en a
+aucun, Ajuster auto. dans l'onglet Eau choisit parmi les plus courants.  Si vous voulez qu'il en utilise certains en
+particulier, par exemple parce que ce sont ceux que vous avez, ajoutez-les d'abord à la recette.
+
+L'onglet *Utilisé pour* sert à noter à quoi sert l'ingrédient.
+
+=== Styles
+
+Un style sert surtout de référence.  Son onglet *Plages* donne les plages de DI, de DF, d'amertume, de couleur, de
+carbonatation et d'ABV, auxquelles les barres de l'onglet Recette comparent la recette.  Les autres onglets contiennent
+les descriptions du guide de styles.
+
+Les styles fournis comprennent le guide BJCP 2021.  Si vous brassez selon un autre guide de styles, ou si vous voulez
+ajouter, par exemple, un style historique, créez-en un nouveau.
+
+=== Eaux
+
+Un profil d'eau décrit une source d'eau (par exemple votre eau du robinet) ou une cible (par exemple l'eau avec laquelle
+un style est traditionnellement brassé).  Les principales valeurs sont les six ions qui intéressent les brasseurs :
+calcium, magnésium, sodium, chlorure, sulfate et bicarbonate, en ppm (ce qui revient au même que des mg/L).  Vous
+pouvez les obtenir dans le rapport de votre fournisseur d'eau, ou avec un kit d'analyse d'eau.
+
+L'*Alcalinité* est nécessaire pour calculer le pH de l'empâtage.  Les rapports l'indiquent généralement soit en
+bicarbonate (HCO~3~), soit en carbonate de calcium (CaCO~3~) : réglez *Alcalinité mesurée en* en conséquence.
+
+Les autres valeurs (pH, potassium, fer, nitrate, etc.) sont là pour votre information.
+
+=== Profils d'empâtage
+
+Le chapitre 1 explique comment utiliser l'éditeur d'empâtage et btn:[Ajuster auto.] pour un empâtage par infusion
+simple.  Cette section détaille un peu plus les étapes.
+
+Les étapes sont listées dans l'onglet *Empâtage* de la recette, où vous pouvez les ajouter, les supprimer, les
+réordonner et les modifier.  Chaque étape a un *Type* :
+
+*Infusion*::
+De l'eau chaude ajoutée à l'empâtage.  La première étape d'un empâtage doit être une infusion : l'eau d'empâtage.
+
+*Température*::
+L'empâtage chauffé directement, par exemple sur un système tout-en-un.
+
+*Décoction*::
+Une partie de l'empâtage prélevée, portée à ébullition puis remise, pour faire monter la température du reste.
+
+*Rinçage normal (continu)* et *Rinçage par lots (vidange de la cuve matière)*::
+Le rinçage des drêches.  Ces étapes sont normalement ajoutées par Ajuster auto., selon la méthode de *Rinçage* choisie
+dans l'éditeur d'empâtage.  Un empâtage sans étape de rinçage est un empâtage sans rinçage (ou « full volume ») : toute
+l'eau est ajoutée par infusions.
+
+*Empâtage acide* et *Acidification du moût*::
+Pour les bières acides.  {app-name} les enregistre, mais ne s'en sert pas dans ses calculs.
+
+Les principaux champs d'une étape sont :
+
+*Température cible*, *Durée* et *Température finale*::
+La température à laquelle maintenir l'empâtage, et pendant combien de temps.  Indiquez la *Température finale* si
+l'empâtage refroidit sensiblement pendant l'étape ; sinon, laissez-la vide.
+
+*Temps de latence de la chauffe*::
+Le temps qu'il faut pour atteindre la température cible, par exemple quand on chauffe l'empâtage pour une étape de
+type Température.  Il est pris en compte pour estimer la DF à partir du profil d'empâtage.
+
+*Quantité* et *Température d'infusion*::
+Pour les infusions et les rinçages, la quantité d'eau et sa température.  Pour une décoction, la quantité est la part
+de l'empâtage à porter à ébullition.
+
+*Fixé*::
+Ajuster auto. calcule les quantités et les températures pour vous, mais ne modifie jamais une valeur que vous avez
+fixée : il calcule plutôt les autres en fonction de celle-ci.  Ainsi, par exemple, si vous savez que vous utilisez
+toujours 15 litres d'eau d'empâtage, fixez la quantité, et Ajuster auto. calcule à quelle température elle doit être.
+Si l'empâtage est synchronisé avec la recette, une valeur que vous saisissez est fixée automatiquement, pour ne pas être
+écrasée.
+
+Pour chaque infusion, si ni la quantité ni la température ne sont fixées, Ajuster auto. utilise le
+*Ratio eau/grain cible* pour l'eau d'empâtage.  Pour les infusions suivantes, il utilise de l'eau bouillante, ce qui
+demande le moins d'eau.  Il répartit ensuite le reste de l'eau nécessaire entre les étapes de rinçage.
+
+La *Temp. initiale du grain*, dans le premier onglet de l'éditeur d'empâtage, est la température du grain avant
+l'empâtage, c'est-à-dire en général la température ambiante.  Elle a un effet sensible sur la température de l'eau
+d'empâtage.  L'onglet *Hérité* contient des champs des anciennes versions de {app-name}, qui sont maintenant le plus
+souvent calculés à partir de l'équipement.
+
+=== Profils d'ébullition
+
+Un profil d'ébullition est une liste d'étapes, affichée dans l'onglet *Ébullition* de la recette.  Chaque étape est
+classée, d'après ses températures, dans l'une de ces catégories :
+
+* une étape pré-ébullition, par exemple la montée en température du moût jusqu'à l'ébullition ;
+* l'ébullition proprement dite, c'est-à-dire les étapes pendant lesquelles le moût bout ;
+* une étape post-ébullition, par exemple un whirlpool ou un hop stand, ou le refroidissement du moût.
+
+Une étape sans température de début ni de fin est considérée comme étant au point d'ébullition.  La durée d'ébullition
+est la durée totale de l'ébullition proprement dite.
+
+Les étapes post-ébullition comptent pour l'amertume.  Les houblons présents dans le moût chaud après la fin de
+l'ébullition continuent d'apporter de l'amertume, de plus en plus lentement à mesure que le moût refroidit, mais seules
+les formules mIBU et SMPH en tiennent compte.  Pour elles, les températures et les durées des étapes post-ébullition
+indiquent à quelle température est le moût, et pendant combien de temps :
+
+* Une étape qui commence à ébullition et se termine en dessous est considérée comme un refroidissement naturel du
+  moût, par exemple pendant un whirlpool.  La vitesse de refroidissement dépend du volume de moût et du diamètre et de
+  l'ouverture de la chaudière, réglés dans l'éditeur d'équipement.
+* Toute autre étape post-ébullition va en ligne droite de sa température de début à sa température de fin.  Pour un hop
+  stand à 80 °C, réglez les deux températures sur 80 °C, et indiquez dans *Temps de latence de la chauffe* le temps
+  qu'il faut pour refroidir le moût à 80 °C.
+
+Les houblons ajoutés à une étape post-ébullition sans durée sont ajoutés au début de l'étape (après l'éventuel temps de
+latence), et restent dans le moût jusqu'à la fin des étapes post-ébullition.
+
+Le *Volume pré-ébullition*, dans l'éditeur d'ébullition, est le volume pré-ébullition affiché dans l'onglet Recette.
+
+=== Profils de fermentation
+
+Un profil de fermentation est une liste d'étapes, par exemple la fermentation primaire, un repos diacétyle et un cold
+crash, affichée dans l'onglet *Fermentation* de la recette.  Pour chacune, indiquez la *Température cible* et la
+*Durée*, plus la *Température finale* si la température change pendant l'étape, et cochez *Montée libre* si vous
+laissez la température monter d'elle-même.  Le profil de fermentation est un relevé de ce que vous prévoyez de faire,
+et {app-name} ne s'en sert pas dans ses calculs.  (Le houblonnage à cru, par exemple, est compté à partir du début de
+la fermentation, quelles que soient les étapes.)
+
+La seule exception est le *Krausen*, dans l'éditeur de fermentation, qui indique ce que devient la mousse à la surface
+de la bière en fermentation.  Le krausen emporte une partie de l'amertume, ce dont tient compte la formule d'IBU SMPH.
+Si vous l'écumez, choisissez l'une des options *Expulsé*.

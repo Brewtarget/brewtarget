@@ -1340,5 +1340,71 @@ def installDependencies():
    btExecute.abortOnRunFail(subprocess.run(sudoIfNeeded + ['cmake', '--install', './build', '--config', 'Release', '--verbose', '--component', 'sourcemeta_blaze'    ]))
    btExecute.abortOnRunFail(subprocess.run(sudoIfNeeded + ['cmake', '--install', './build', '--config', 'Release', '--verbose', '--component', 'sourcemeta_blaze_dev']))
 
+   installAsciidoctorPdf()
+
    btLogger.log.info('*** Finished checking / installing dependencies ***')
+   return
+
+#-----------------------------------------------------------------------------------------------------------------------
+# Try to install Asciidoctor PDF, which we use to generate the PDF user manual from docs/manual.  This is optional: if
+# it's not installed, Meson builds without the PDF manual (and About > Manual opens the online version instead).  So we
+# only log a warning, rather than stopping, if something goes wrong here.
+#-----------------------------------------------------------------------------------------------------------------------
+def installAsciidoctorPdf():
+   if shutil.which('asciidoctor-pdf') is not None:
+      btLogger.log.debug('asciidoctor-pdf already installed')
+      return
+
+   match platform.system():
+      case 'Linux':
+         #
+         # From Ubuntu 26.04, the asciidoctor-pdf command is in its own package (asciidoctor-pdf), and the
+         # ruby-asciidoctor-pdf package only has the Ruby library, so installing it on its own gives you no
+         # asciidoctor-pdf command.  On earlier releases, there is no asciidoctor-pdf package, and ruby-asciidoctor-pdf
+         # has both.  So we install asciidoctor-pdf if it exists, otherwise ruby-asciidoctor-pdf.
+         #
+         package = 'ruby-asciidoctor-pdf'
+         try:
+            if subprocess.run(['apt-cache', 'show', 'asciidoctor-pdf'], capture_output = True).returncode == 0:
+               package = 'asciidoctor-pdf'
+         except OSError as exception:
+            btLogger.log.debug('Could not run apt-cache: ' + str(exception))
+         commands = [['sudo', 'apt', 'install', '-y', package]]
+      case 'Windows':
+         commands = [
+            ['pacman', '-S', '--needed', '--noconfirm', '--disable-download-timeout', 'mingw-w64-ucrt-x86_64-ruby'],
+            ['gem', 'install', '--no-document', 'asciidoctor-pdf'],
+         ]
+      case 'Darwin':
+         #
+         # On the GitHub runners, the Ruby on the PATH is a user-writable one, so gem install works without sudo.  On a
+         # Mac where the only Ruby is the system one, this will fail (and you would need to install Ruby from Homebrew
+         # first) but, as noted above, the PDF manual is optional.
+         #
+         commands = [['gem', 'install', '--no-document', 'asciidoctor-pdf']]
+      case _:
+         commands = []
+
+   btLogger.log.info('Installing asciidoctor-pdf (optional -- for PDF user manual)')
+   commandsSucceeded = True
+   for command in commands:
+      try:
+         result = subprocess.run(command)
+      except OSError as exception:
+         btLogger.log.warning('Could not run ' + ' '.join(command) + ': ' + str(exception))
+         commandsSucceeded = False
+         break
+      if result.returncode != 0:
+         btLogger.log.warning(' '.join(command) + ' failed with return code ' + str(result.returncode))
+         commandsSucceeded = False
+         break
+
+   if shutil.which('asciidoctor-pdf') is None:
+      if commandsSucceeded and commands:
+         # The install "worked" but didn't give us the command -- eg because the package that has it has changed name
+         btLogger.log.warning(
+            'Installed with ' + ' / '.join(' '.join(command) for command in commands) + ' but asciidoctor-pdf is ' +
+            'still not on the PATH'
+         )
+      btLogger.log.warning('asciidoctor-pdf not available, so builds will not include the PDF user manual')
    return

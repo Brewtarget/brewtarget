@@ -1,0 +1,124 @@
+== Chapitre 3 : Outils
+
+Le menu *Outils* propose une série de calculateurs pour le jour du brassage et pour la mise au point des recettes.  La
+plupart sont autonomes : vous leur donnez quelques valeurs, ils vous donnent une réponse, et rien ne change dans votre
+base de données.  Quand un outil part des valeurs de la recette en cours, c'est précisé ci-dessous.  Tous recalculent
+dès que vous modifiez une valeur : il n'y a donc pas de bouton Calculer.
+
+=== Outil de conversion d'unités
+
+Convertit une quantité d'une unité dans une autre.  Tapez la quantité et son unité sous *Entrée* (par exemple `5 gal`),
+et l'unité voulue sous *Unité de sortie* (par exemple `L`).
+
+Certaines unités portent le même nom dans plusieurs systèmes -- par exemple, la pinte impériale et la pinte US sont
+différentes.  L'outil utilise le système que vous avez choisi dans l'onglet *Unités & précision* des options.
+
+=== Outil de correction de densité
+
+Pour quand la densité avant l'ébullition n'est pas celle que vous attendiez, en général parce que votre efficacité a été
+plus élevée ou plus basse que ce que prévoyait la recette.  L'outil vous indique comment corriger le tir pour atteindre
+quand même la DI de la recette.
+
+image::screenshots/gravityCorrectionTool.png["L'outil de correction de densité",pdfwidth=75%]
+
+La *DI cible* vient de la recette en cours.  Saisissez la densité mesurée avant l'ébullition et le volume de moût dont
+vous disposez.  Si vous avez mesuré avec un densimètre et que le moût n'était pas à la température d'étalonnage du
+densimètre, saisissez les deux températures, et la lecture est corrigée.  (Les lectures en degrés Plato ou Brix sont
+utilisées telles quelles.)
+
+La *DI prévue* est ce que vous obtiendrez si vous continuez comme prévu.  En dessous figurent les solutions :
+
+* si la densité est trop élevée, la quantité d'eau à ajouter à l'ébullition ;
+* si elle est trop basse, la quantité d'eau supplémentaire à évaporer, ou la quantité de sucre ou d'extrait de malt sec
+  à ajouter.
+
+Dans les deux cas, l'outil indique aussi le volume final du brassin.  Il suppose que vous n'ajouterez pas d'eau après
+l'ébullition.
+
+=== Calculateur d'ensemencement
+
+Calcule la quantité de levure nécessaire.  Il part de la DI et du volume de la recette en cours.
+
+image::screenshots/pitchRateCalculator.png["Le calculateur d'ensemencement",pdfwidth=75%]
+
+Réglez le *Taux d'ensemencement* avec le curseur : de 0,75 à 1 million de cellules par millilitre et par degré Plato
+est courant pour les ales, et de 1,5 à 2 pour les lagers.  Pour une levure liquide, indiquez la *Viabilité de la
+levure*, ou cochez *Calculer la viabilité en fonction de la date* et saisissez la date de production de la levure.
+L'outil vous indique alors :
+
+* le nombre de cellules de levure nécessaires ;
+* le nombre de fioles ou de smack packs correspondant, sans starter ;
+* la quantité de levure sèche correspondante ;
+* ou, si vous faites un starter, son volume, compte tenu du nombre de fioles ou de packs que vous y mettez et de la façon
+  dont vous l'aérez.
+
+=== Calculateur de sucrage
+
+Calcule la quantité de sucre à ajouter à la mise en bouteille pour obtenir la carbonatation voulue.  Il part du volume
+conditionné de la recette en cours.
+
+Saisissez le volume de bière, sa température (qui influe sur la quantité de CO~2~ qu'elle contient déjà) et la
+carbonatation voulue, en volumes de CO~2~.  Choisissez ensuite ce avec quoi vous sucrez : sucre de maïs (glucose
+monohydrate), glucose anhydre, sucre de table (saccharose) ou extrait de malt sec.
+
+=== Outil pour réfractomètre
+
+Une fois la fermentation commencée, l'alcool fausse les lectures du réfractomètre.  Cet outil corrige cela.  Saisissez
+la densité initiale -- soit en degrés Plato, telle que lue au réfractomètre avant la fermentation, soit en densité -- et
+la lecture actuelle en degrés Plato.  Vous obtenez :
+
+* la densité actuelle réelle ;
+* l'ABV et l'ABW (alcool en poids) ;
+* l'indice de réfraction et l'extrait réel.
+
+L'outil n'applique pas de facteur de correction du moût.  Si votre réfractomètre en a besoin d'un, appliquez-le aux
+lectures avant de les saisir.
+
+=== Adapter la recette
+
+Adapte la recette en cours à un autre volume de brassin, à une autre efficacité, ou aux deux.  Ces valeurs sont prises
+dans un profil d'équipement : créez-en donc d'abord un avec le nouveau volume et la nouvelle efficacité si nécessaire.
+
+L'outil modifie la recette elle-même : copiez donc d'abord la recette
+(menu:Édition[Copier le ou les éléments sélectionnés]) si vous voulez garder l'originale.  Les fermentescibles, les
+houblons et les ingrédients divers sont mis à l'échelle.  La levure et la durée d'ébullition ne le sont pas.  Si
+l'empâtage est synchronisé avec la recette, ses quantités d'eau et ses températures sont recalculées ; sinon, ouvrez
+l'éditeur d'empâtage et cliquez sur btn:[Ajuster auto.].
+
+=== Correction de température du densimètre
+
+Les densimètres sont étalonnés pour être justes à une certaine température, en général 20 °C (ou, pour les plus
+anciens, 15,5 °C / 60 °F).  Pour corriger une lecture faite à une autre température, saisissez la lecture, la
+température du moût et la température d'étalonnage.
+
+=== Outil de taux d'alcool
+
+Calcule l'ABV à partir de la DI et de la DF, avec la formule du Laboratory of the Government Chemist britannique.
+Cochez *Mode avancé* pour corriger aussi les deux lectures en fonction de la température, comme dans l'outil densimètre.
+
+=== Calculateur d'eau d'empâtage
+
+La moitié supérieure calcule la température de l'eau d'empâtage.  Saisissez la température du grain, la température
+d'empâtage voulue, et les quantités de grain et d'eau.
+
+La moitié inférieure sert aux empâtages à paliers par infusion : à partir de la quantité d'eau déjà présente dans
+l'empâtage, de la quantité de grain, des températures d'empâtage actuelle et cible, et de la température de l'eau que
+vous ajoutez, elle calcule la quantité d'eau à ajouter.
+
+Les deux supposent que votre cuve matière a été préchauffée.  Pour un empâtage complet, il est plus simple d'utiliser
+btn:[Ajuster auto.] dans l'éditeur d'empâtage (voir le chapitre 1), qui fait ces calculs pour chaque étape.
+
+=== Ancêtres
+
+Relie deux recettes existantes, l'une étant un instantané de l'autre.  Voir *Instantanés* au chapitre 2.
+
+=== Minuteries
+
+Un ensemble de minuteries pour le jour du brassage.  Réglez la durée de l'ébullition, puis ajoutez vous-même des
+minuteries ou cliquez sur btn:[Charger la recette en cours] pour en ajouter une pour chaque ajout de houblon pendant
+l'ébullition de la recette en cours.  Cliquez sur btn:[Démarrer] quand l'ébullition commence : chaque minuterie sonne
+quand son ajout est dû.  Chaque minuterie peut avoir son propre son, et vous pouvez limiter la durée de la sonnerie.
+btn:[Masquer les minuteries] met les minuteries de côté sans les arrêter.
+
+Les minuteries comptent à rebours jusqu'à la fin de l'ébullition : les houblons de premier moût et les houblons ajoutés
+après l'ébullition (par exemple dans un whirlpool) n'ont donc pas de minuterie.

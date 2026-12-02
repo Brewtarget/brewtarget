@@ -1,0 +1,21 @@
+## Introduction
+
+{app-name} aide depuis longtemps les brasseurs amateurs et les microbrasseurs à créer les bières qu'ils veulent brasser. Ce manuel présente l'application et explique comment tirer le meilleur parti de ses fonctionnalités. Il ne se veut pas exhaustif ; il privilégie plutôt les exemples pratiques pour vous aider à démarrer. Si vous avez des questions ou si quelque chose n'est pas clair, faites-le-nous savoir sur link:{app-github-url}/issues[notre outil de suivi des tickets].
+
+Chapitre 1 : Visite guidée::
+Le meilleur moyen de démarrer est de brasser une bière. Ce chapitre vous accompagne dans la création de votre première recette avec {app-name}, étape par étape.
+
+Chapitre 2 : Notions générales::
+Explique comment {app-name} organise les choses : la base de données, les recettes et ce qu'elles partagent, les dossiers, les journaux de brassage, les instantanés, l'inventaire, ainsi que l'importation et l'exportation.
+
+Chapitre 3 : Outils::
+Décrit les différents outils de {app-name}, ce que fait chacun et comment s'en servir.
+
+Chapitre 4 : Options::
+Présente la boîte de dialogue des options, où vous réglez les unités, les formules, la langue, l'emplacement de vos données et les valeurs par défaut des nouvelles recettes.
+
+Chapitre 5 : Ingrédients et profils::
+Passe en revue les éditeurs des ingrédients, des styles, des eaux et des profils d'empâtage, d'ébullition et de fermentation, et indique quels champs influent sur les calculs.
+
+Annexe A : Comment les chiffres sont calculés::
+Explique comment {app-name} calcule les volumes, les densités, l'alcool, la couleur, l'amertume, la chimie de l'eau et les températures d'empâtage.

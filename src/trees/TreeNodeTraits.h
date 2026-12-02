@@ -226,12 +226,14 @@ template<> struct TreeNodeTraits<Hop, Hop> {
 
 template<> struct TreeNodeTraits<StockUseFermentable, StockPurchaseFermentable> {
    enum class ColumnIndex {
+      // NB: The order of these columns is chosen so that each lines up with the column of the same or similar meaning
+      //     in the parent StockPurchase row -- eg date used under date received, recipe under supplier.
       Reason         ,
       Date           ,
-      Comment        ,
       Recipe         ,
       AmountUsed     ,
       AmountRemaining,
+      Comment        ,
    };
    static constexpr TreeNodeClassifier NodeClassifier = TreeNodeClassifier::SecondaryItem;
 
@@ -243,13 +245,15 @@ template<> struct TreeNodeTraits<StockUseFermentable, StockPurchaseFermentable> 
 
 template<> struct TreeNodeTraits<StockPurchaseFermentable, StockPurchaseFermentable> {
    enum class ColumnIndex {
+      // NB: Date ordered comes last so that the columns of the child StockUse rows can line up with the others -- see
+      //     comment in StockUse ColumnIndex above.
       Name           ,
-      DateOrdered    ,
-      Supplier       ,
       DateReceived   ,
+      Supplier       ,
       AmountReceived ,
       AmountRemaining,
       Note           ,
+      DateOrdered    ,
    };
    static constexpr auto NodeClassifier = TreeNodeClassifier::PrimaryItem;
 
@@ -265,12 +269,14 @@ template<> struct TreeNodeTraits<StockPurchaseFermentable, StockPurchaseFermenta
 
 template<> struct TreeNodeTraits<StockUseHop, StockPurchaseHop> {
    enum class ColumnIndex {
+      // NB: The order of these columns is chosen so that each lines up with the column of the same or similar meaning
+      //     in the parent StockPurchase row -- eg date used under date received, recipe under supplier.
       Reason         ,
       Date           ,
-      Comment        ,
       Recipe         ,
       AmountUsed     ,
       AmountRemaining,
+      Comment        ,
    };
    static constexpr auto NodeClassifier = TreeNodeClassifier::SecondaryItem;
 
@@ -282,13 +288,15 @@ template<> struct TreeNodeTraits<StockUseHop, StockPurchaseHop> {
 
 template<> struct TreeNodeTraits<StockPurchaseHop, StockPurchaseHop> {
    enum class ColumnIndex {
+      // NB: Date ordered comes last so that the columns of the child StockUse rows can line up with the others -- see
+      //     comment in StockUse ColumnIndex above.
       Name           ,
-      DateOrdered    ,
-      Supplier       ,
       DateReceived   ,
+      Supplier       ,
       AmountReceived ,
       AmountRemaining,
       Note           ,
+      DateOrdered    ,
    };
    static constexpr auto NodeClassifier = TreeNodeClassifier::PrimaryItem;
 
@@ -303,12 +311,14 @@ template<> struct TreeNodeTraits<StockPurchaseHop, StockPurchaseHop> {
 
 template<> struct TreeNodeTraits<StockUseMisc, StockPurchaseMisc> {
    enum class ColumnIndex {
+      // NB: The order of these columns is chosen so that each lines up with the column of the same or similar meaning
+      //     in the parent StockPurchase row -- eg date used under date received, recipe under supplier.
       Reason         ,
       Date           ,
-      Comment        ,
       Recipe         ,
       AmountUsed     ,
       AmountRemaining,
+      Comment        ,
    };
    static constexpr auto NodeClassifier = TreeNodeClassifier::SecondaryItem;
 
@@ -320,13 +330,15 @@ template<> struct TreeNodeTraits<StockUseMisc, StockPurchaseMisc> {
 
 template<> struct TreeNodeTraits<StockPurchaseMisc, StockPurchaseMisc> {
    enum class ColumnIndex {
+      // NB: Date ordered comes last so that the columns of the child StockUse rows can line up with the others -- see
+      //     comment in StockUse ColumnIndex above.
       Name           ,
-      DateOrdered    ,
-      Supplier       ,
       DateReceived   ,
+      Supplier       ,
       AmountReceived ,
       AmountRemaining,
       Note           ,
+      DateOrdered    ,
    };
    static constexpr auto NodeClassifier = TreeNodeClassifier::PrimaryItem;
 
@@ -341,12 +353,14 @@ template<> struct TreeNodeTraits<StockPurchaseMisc, StockPurchaseMisc> {
 
 template<> struct TreeNodeTraits<StockUseYeast, StockPurchaseYeast> {
    enum class ColumnIndex {
+      // NB: The order of these columns is chosen so that each lines up with the column of the same or similar meaning
+      //     in the parent StockPurchase row -- eg date used under date received, recipe under supplier.
       Reason         ,
       Date           ,
-      Comment        ,
       Recipe         ,
       AmountUsed     ,
       AmountRemaining,
+      Comment        ,
    };
    static constexpr auto NodeClassifier = TreeNodeClassifier::SecondaryItem;
 
@@ -358,13 +372,15 @@ template<> struct TreeNodeTraits<StockUseYeast, StockPurchaseYeast> {
 
 template<> struct TreeNodeTraits<StockPurchaseYeast, StockPurchaseYeast> {
    enum class ColumnIndex {
+      // NB: Date ordered comes last so that the columns of the child StockUse rows can line up with the others -- see
+      //     comment in StockUse ColumnIndex above.
       Name           ,
-      DateOrdered    ,
-      Supplier       ,
       DateReceived   ,
+      Supplier       ,
       AmountReceived ,
       AmountRemaining,
       Note           ,
+      DateOrdered    ,
    };
    static constexpr auto NodeClassifier = TreeNodeClassifier::PrimaryItem;
 

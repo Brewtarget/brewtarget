@@ -262,7 +262,36 @@ public:
    static constexpr double default_hopUtilization_pct         = 100.0;
    static constexpr double default_kettleEvaporationPerHour_l = 4.0;
    static constexpr double default_grainAbsorption_LKg        = 1.086; // See also PhysicalConstants::grainAbsorption_Lkg
-   //! Typical net hop absorption (7 ml/g and 5 ml/g respectively) -- see dotBeer \c hop_absorption_rate
+   /**
+    * \brief Typical net hop absorption (7 ml/g and 5 ml/g respectively) -- see dotBeer \c hop_absorption_rate.
+    *
+    *        NB: It is intentional that the pellet figure is higher than the leaf one, even though it is a common belief
+    *        among homebrewers that leaf hops "soak up more wort".  Leaf hops are much bulkier, so spent leaf hops look
+    *        like they hold a lot, but the measured figures we could find suggest that, per gram as weighed, pellets
+    *        hold at least as much.  Pelleting pulverises the cones, and the resulting fine material swells to several
+    *        times its dry volume and settles as a sludge that is hard to drain or separate.  Figures vary widely,
+    *        but the ones we found are as follows:
+    *
+    *        Pellets:
+    *         - Swelling tests in water (BarthHaas, ASBC 2022 poster A-17, Paul-Pax et al): 10.3 - 14.1 l/kg (T45 and
+    *           T90 pellets).  BarthHaas elsewhere quotes "up to 14 liters" per kg, and John I. Haas reports a large
+    *           craft brewery losing 14 l/kg.  We treat these as upper bounds, since they are for fully swollen
+    *           pellets that are not drained.
+    *         - Typical commercial dry hopping, anecdotally: 5 - 7 l/kg (buildmeabrewery.com.au, "Dry Hopping").
+    *         - Homebrewers draining pellets in a bag report about 4 ml/g (Homebrew Talk forum).
+    *
+    *        Leaf:
+    *         - A homebrewer's measurement (Homebrew Talk, "Leaf hop absorption measured"): whole Cascade boiled for
+    *           20 minutes in a bag, then drained for 2 minutes without squeezing, held about 4.9 ml/g (0.146 qt/oz).
+    *           Brewer's Friend reportedly uses 5 ml/g.
+    *         - Forum rules of thumb (unmeasured) range from about 3.3 ml/g (0.1 qt/oz) up to 10 - 13 ml/g
+    *           (10 - 12 fl oz/oz or 0.1 gal/oz).
+    *
+    *        For pellets, 7 ml/g is at the top of the "typical commercial" range and well below the fully swollen
+    *        figures.  For leaf, 5 ml/g matches the one direct measurement we found.  Either way, the user can (and
+    *        should, ideally) override them with their own measured value -- see \c hopAbsorptionPellet_LKg and
+    *        \c hopAbsorptionLeaf_LKg.
+    */
    static constexpr double default_hopAbsorptionPellet_LKg    = 7.0;
    static constexpr double default_hopAbsorptionLeaf_LKg      = 5.0;
    static constexpr double default_mashTunSpecificHeat_calGC  = 0.0;

@@ -1,0 +1,245 @@
+[appendix]
+== How the Numbers Are Worked Out
+
+This appendix explains how {app-name} works out the figures it shows for a recipe.  You don't need to read it to use
+{app-name}, but it helps if a figure looks wrong, or doesn't match what you measure.
+
+Internally, {app-name} works in metric units (litres, kilograms, °C) and converts for display.  Some of the brewing
+formulas below were published in US units; where that's the case, {app-name} converts to and from them as needed.
+
+=== Volumes
+
+The volumes follow the wort from the mash to the packaged beer.  Everything depends on the equipment; if a recipe has
+no equipment, {app-name} assumes no losses.
+
+[cols="1,3",options="header"]
+|===
+|Volume |How it is worked out
+
+|Wort from the mash
+|All the water added in the mash (infusions and sparge), less what the grain absorbs (the equipment's *Grain
+absorption* times the weight of grain in the mash).
+
+|Pre-boil volume
+|The wort from the mash, less the *Mash Tun Loss* and *Lauter Tun Loss*, plus any *Kettle top-up water*, plus the
+volume of any sugars or extracts added in the mash.
+
+|Post-boil volume
+|The pre-boil volume, less the *Evaporation rate per hour* times the boil time.
+
+|Into the fermenter
+|The post-boil volume, plus any *final top-up water*, less the *Kettle to Fermentor Loss* and the wort absorbed by the
+hops in the kettle.
+
+|Packaged
+|The batch size, less the fermenter's *Deadspace Losses*, the beer absorbed by any dry hops, and the losses in the aging
+and packaging vessels (if you use them).
+|===
+
+The amount absorbed by hops is their weight times the equipment's *Hop absorption* figure for that form of hop.
+
+When the mash is adjusted (see *Mash Profiles* in Chapter 5), the calculation goes the other way.  {app-name} starts
+from the recipe's pre-boil volume and works out how much water the mash needs to give it.
+
+=== Original Gravity
+
+{app-name} works out how much sugar each fermentable adds:
+
+* The basic amount is the fermentable's weight times its yield (see *Fermentables* in Chapter 5), less its moisture.
+* For grains and other adjuncts, which have to be mashed, this is then multiplied by the recipe's *Efficiency*.  A
+  grain that is steeped rather than mashed is counted as giving 60% of what it would if mashed.
+* For sugars, extracts, fruit, juice and honey, the efficiency doesn't apply.  Instead, the amount is reduced in
+  proportion to the wort lost between the kettle and the fermenter.
+
+The efficiency is "brewhouse" efficiency: the share of the grain's potential extract that ends up in the fermenter.  It
+therefore already allows for the wort lost in the mash tun and the kettle.
+
+{app-name} then works out the concentration of the sugar, in °Plato (the percentage of sugar by weight), when dissolved
+in the batch size plus the kettle losses, ie in all the wort at the end of the boil.  This uses the fact that one
+kilogram of sucrose takes up about 0.63 litres in solution.  The concentration is then converted to specific gravity
+using the standard formula relating the two (strictly, for a solution of sucrose at 20°C).
+
+The pre-boil gravity on the Recipe tab is worked out the same way, for the sugar in the kettle at the start of the boil
+and the pre-boil volume.
+
+=== Final Gravity
+
+The final gravity is worked out from the OG and the yeast's attenuation (see *Yeasts* in Chapter 5):
+
+....
+FG points = fermentable OG points × (1 - attenuation) + unfermentable OG points
+....
+
+where OG points are (OG − 1) × 1000, eg 48 for an OG of 1.048, and the unfermentable points come from fermentables such
+as lactose.  If a recipe has more than one yeast, the one with the highest attenuation is used.
+
+==== Using the Mash Profile
+
+Yeast attenuation figures are measured on a "typical" wort.  If *Use mash profile in FG calculation* is ticked on the
+Mash tab, {app-name} adjusts the attenuation for how much more or less fermentable the recipe's mash makes the wort than
+that.
+
+To do this, it uses a model of how starch is broken down in the mash, published by Brandam et al. in 2003.  The model
+follows the two enzymes that break down starch (α- and β-amylase), each of which works best in its own temperature
+range and is destroyed by heat at its own rate.  It takes account of:
+
+* the temperature of each step, and how long it lasts, including any lag time;
+* the diastatic power of the grain, ie how much enzyme there is to start with;
+* the thickness of the mash, as a thinner mash dilutes the enzymes.
+
+{app-name} doesn't trust the model to predict the fermentability of a homebrew wort exactly, so it compares the mash
+with a reference mash: a single infusion of a typical pale malt at 66°C for 60 minutes, at 3 L/kg.  The yeast's
+attenuation is then
+multiplied by the ratio of the two.  For example, if the model says that the recipe's mash gives a wort 5% more
+fermentable than the reference, a yeast with 75% attenuation is taken to give 78.75%.
+
+To stop the model being pushed beyond what it was tested on, this multiplier is limited to between 0.81 and 1.20, and
+the adjusted attenuation is not allowed above 95% (unless the yeast's own figure is already higher).
+
+=== Alcohol
+
+The ABV is worked out from the OG and FG by the method that HM Revenue and Customs, the UK tax authority, tell UK
+breweries to use if they don't have a laboratory.  (This is more accurate than the rule-of-thumb formulas often used in homebrew books and software.)  The difference between the OG and FG points is multiplied by a
+factor, from a table, that goes from 0.125 for very weak beers to 0.135 for strong ones.  For example, a beer going from
+1.048 to 1.012 has 36 points difference, and gets a factor of 0.129, giving 4.6% ABV.
+
+The table only goes up to a difference of about 100 points (13.6% ABV).  Beyond that, {app-name} uses this widely
+used approximation:
+
+....
+ABV = 76.08 × (OG - FG) / (1.775 - OG) × FG / 0.794
+....
+
+=== Colour
+
+{app-name} first works out the malt colour units (MCU) of the recipe:
+
+....
+MCU = Σ (weight of each fermentable in lb × its colour in °L) / volume in US gallons
+....
+
+where the volume is the wort at the end of the boil (as for the OG).  MCUs are only a starting point, because colour
+does not add up in a straight line: a beer with twice as much crystal malt is not twice as dark.  So {app-name}
+converts the MCU to SRM using the formula chosen on the *Formulas* tab of the options:
+
+[cols="1,2",options="header"]
+|===
+|Formula |SRM
+
+|Morey's approximation
+|1.4922 × MCU^0.6859^
+
+|Daniel's approximation
+|0.2 × MCU + 8.4
+
+|Mosher's approximation
+|0.3 × MCU + 4.7
+|===
+
+To convert between units, EBC = SRM × 1.97, and SRM = 1.3546 × °L − 0.76.
+
+=== Bitterness
+
+For each hop addition, the IBUs are, broadly, the concentration of alpha acids that the hops add to the beer, times the
+*utilisation*: the share of those alpha acids that end up as bitterness.  The formulas differ in how they work out the
+utilisation, which mainly depends on how long the hops are boiled, and on the gravity of the wort (the higher the
+gravity, the lower the utilisation).
+
+[cols="1,3",options="header"]
+|===
+|Formula |Notes
+
+|Tinseth
+|The most widely used.  Utilisation = 1.65 × 0.000125^(G−1)^ × (1 − e^−0.04t^) / 4.15, where _t_ is the time in
+the boil in minutes and _G_ is the average gravity of the wort while the hops are in it.
+
+|Rager
+|Utilisation is a tanh curve of the boil time, reduced for wort gravities above 1.050.
+
+|Noonan
+|Utilisation is a polynomial of the boil time, reduced for wort gravities above 1.050.
+
+|Garetz
+|Utilisation from a table of boil times, with no bitterness from hops boiled for less than 10 minutes.  Corrections for
+the gravity of the wort, for hop form, and for very heavy hopping (which gives less bitterness per gram of hops).
+
+|Daniels
+|Utilisation from tables of boil times, one for pellets and one for leaf hops, with the same gravity correction as
+Rager and the same heavy-hopping correction as Garetz.
+
+|mIBU
+|By Mark Hosom.  As Tinseth, but also counts the bitterness from hops in the hot wort after the boil, eg while it
+cools or during a whirlpool or hop stand.
+
+|SMPH
+|By Mark Hosom.  A much more detailed model, which counts bitterness from compounds other than iso-alpha acids as well,
+and allows for: how much alpha acid can dissolve in the wort; the age of the hops; the pH of the wort; and the
+bitterness lost during fermentation, which depends on the yeast's flocculation, the clarity of the wort and what
+happens to the krausen.
+|===
+
+For all of the formulas:
+
+* The concentration is the weight of alpha acids in the hops, divided by the recipe's batch size.
+* The time is the time in the boil proper, not counting any post-boil steps (see *Boil Profiles* in Chapter 5).  For
+  mIBU and SMPH, hops added after the boil are counted separately, from how hot the wort is and for how long.
+* For formulas that don't have their own allowance for hop form, pellets get 10% more bitterness and plugs 2% more.
+* First wort hops and mash hops are counted as if boiled for the whole boil, then multiplied by the percentages on the
+  *Formulas* tab of the options.  Dry hops give no bitterness.
+* The total is multiplied by the equipment's *Hop % Utilization*, which you can use to fine-tune the results for your
+  own brewery.
+* Pre-hopped extracts add their own bitterness, worked out from their *Bitterness (IBU*gal/lb)* figure.
+
+The IBU/GU ratio on the Recipe tab is the IBUs divided by the OG points, eg 35 IBU in a beer of 1.048 gives 0.73.
+
+=== Water
+
+==== Salts
+
+Given a base water, a target water and the amounts of mash and sparge water, {app-name} looks for the amounts of salts
+that bring the six main ions (calcium, magnesium, sodium, chloride, sulphate and bicarbonate) closest to the target.
+As most salts add two ions in a fixed ratio (eg gypsum adds calcium and sulphate), and salts can only add ions, not
+take them away, the target can rarely be matched exactly.  "Closest" means the smallest total of the squared differences,
+measured as a percentage of the target for each ion, so that being 10 ppm out on magnesium counts for more than being
+10 ppm out on sulphate.  Amounts too small to weigh out are dropped.
+
+The salts are assumed to go into all the water, mash and sparge, and the *% RO* figures dilute the base water with
+reverse osmosis water before anything is added.
+
+==== Mash pH
+
+The mash pH is estimated using Kai Troester's model:
+
+....
+pH = pH(DI) + (RA × mash water in L - acid in mEq) / (50 × grain in kg)
+....
+
+where:
+
+* pH(DI) is what the mash pH would be with distilled water.  This is estimated from the colour and gravity of the
+  beer, and from how much of the colour comes from crystal and roasted malts, as dark malts are more acidic.
+* RA is the residual alkalinity of the mash water, in mEq/L, by Kolbach's formula: alkalinity − calcium/3.5 −
+  magnesium/7 (all in mEq/L).
+* The acid is from acid additions and acidulated malt.
+* 50 is how many milliequivalents of acid it takes to lower the pH of the mash by 1 per kg of grain (in reality, this
+  varies from about 30 to 60 depending on the malt).
+
+As the pH goes down in a straight line with the amount of acid, the amount of acid needed to reach a target pH follows
+directly.  If the pH is already below the target, no acid is added, and you are warned.
+
+=== Mash Temperatures
+
+To work out strike water and other infusion temperatures, {app-name} balances the heat in the mash: the heat lost by
+the hot water equals the heat gained by the grain and the mash tun.  It uses the heat capacity of each:
+
+* water: 1 kcal per kg per °C (and 1 litre of water is taken to weigh 1 kg);
+* grain: about 0.4 kcal per kg per °C;
+* the mash tun: its weight times its specific heat, from the equipment.  (If there is no separate mash tun, the mash is
+  in the kettle, and the kettle's heat capacity isn't counted.)
+
+The mash tun is taken to start at the same temperature as the grain (unless you set *Initial tun temp* on the *Legacy*
+tab of the mash editor), and, after the first step, to be at the same temperature as the mash.
+
+For a decoction, {app-name} works out how much of the mash has to be boiled and returned to raise the rest to the next
+step's temperature.  For a batch sparge, it works out how hot the water needs to be to bring the drained grain bed to
+the step temperature.

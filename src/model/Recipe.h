@@ -653,7 +653,7 @@ public:
    template<class T> static QString usedInRecipes(T const & var) {
       int const numRecipes = Recipe::numRecipesUsing(var);
 //      qDebug() << Q_FUNC_INFO << var << "is used in" << numRecipes << "recipes";
-      return T::tr("Used in %n recipe(s)", "", numRecipes);
+      return Recipe::tr("Used in %n recipe(s)", "", numRecipes);
    }
 
    //! \brief Automagically generate a list of instructions.

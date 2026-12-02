@@ -83,7 +83,7 @@ EnumDisplayNameMapping const Hop::formDisplayNames {"Hop", {
    {Hop::Form::Pellet , QT_TRANSLATE_NOOP("Hop", "Pellet" )},
    {Hop::Form::Plug   , QT_TRANSLATE_NOOP("Hop", "Plug"   )},
    {Hop::Form::Extract, QT_TRANSLATE_NOOP("Hop", "Extract")},
-   {Hop::Form::WetLeaf, QT_TRANSLATE_NOOP("Hop", "WetLeaf")},
+   {Hop::Form::WetLeaf, QT_TRANSLATE_NOOP("Hop", "Wet Leaf")},
    {Hop::Form::Powder , QT_TRANSLATE_NOOP("Hop", "Powder" )},
 }};
 

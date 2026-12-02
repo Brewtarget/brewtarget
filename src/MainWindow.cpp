@@ -45,9 +45,11 @@
 
 #include <QAction>
 #include <QBrush>
+#include <QDesktopServices>
 #include <QEvent>
 #include <QFile>
 #include <QFileDialog>
+#include <QFileInfo>
 #include <QIcon>
 #include <QInputDialog>
 #include <QIODevice>
@@ -78,6 +80,7 @@
 #include "BtTabWidget.h"
 #include "HelpDialog.h"
 #include "Html.h"
+#include "Localization.h"
 #include "OptionDialog.h"
 #include "PersistentSettings.h"
 #include "PrintAndPreviewDialog.h"
@@ -1498,7 +1501,8 @@ void MainWindow::setupTriggers() {
    connect(actionYeasts                    , &QAction::triggered, this->pimpl->m_yeastCatalog.get()         , &QWidget::show                     ); // > View > Yeasts
    connect(actionWaters                    , &QAction::triggered, this->pimpl->m_waterCatalog.get()         , &QWidget::show                     ); // > View > Waters
    connect(actionInventory                 , &QAction::triggered, this->pimpl->m_stockWindow.get()          , &QWidget::show                     ); // > View > Inventory
-//   connect( actionManual, &QAction::triggered, this, &MainWindow::openManual);                                               // > About > Manual
+   connect(actionManual                    , &QAction::triggered, this                                      , &MainWindow::openManual            ); // > About > Manual
+   connect(actionManualOnline              , &QAction::triggered, this                                      , &MainWindow::openOnlineManual      ); // > About > Manual (Online)
    connect(actionScale_Recipe              , &QAction::triggered, this->pimpl->m_recipeScaler.get()         , &QWidget::show                     ); // > Tools > Scale Recipe
    connect(action_recipeToTextClipboard    , &QAction::triggered, this->pimpl->m_recipeFormatter.get()      , &RecipeFormatter::toTextClipboard  ); // > Tools > Recipe to Clipboard as Text
    connect(actionUnitConversionTool        , &QAction::triggered, this->pimpl->m_unitConversionTool.get()   , &QWidget::show                     ); // > Tools > Unit Conversion Tool
@@ -1990,6 +1994,11 @@ void MainWindow::displayRangesEtcForCurrentRecipeStyle() {
 // updateRecipeFromSelected) and when they drag it onto the recipe (via droppedRecipeEquipment etc), so that the two
 // behave the same way.
 //
+//
+// NB: In this member template, lupdate files unqualified calls to tr() under the name of the template parameter (NE)
+//     rather than MainWindow, so we have to write MainWindow::tr() -- see "IMPORTANT NOTE ABOUT TRANSLATABLE
+//     STRINGS" in utils/CuriouslyRecurringTemplateBase.h.
+//
 template<class NE> void MainWindow::setForRecipe(std::shared_ptr<NE> val) {
    if (!val || !this->pimpl->m_recipeObs) {
       return;
@@ -2014,13 +2023,13 @@ template<class NE> void MainWindow::setForRecipe(std::shared_ptr<NE> val) {
          if (!otherRecipes.isEmpty()) {
             QMessageBox messageBox{this};
             messageBox.setIcon(QMessageBox::Question);
-            messageBox.setWindowTitle(tr("Use a copy of mash?"));
+            messageBox.setWindowTitle(MainWindow::tr("Use a copy of mash?"));
             messageBox.setText(
-               tr("The mash \"%1\" adjusts automatically to the recipe that uses it (\"%2\"), so it can't be shared "
+               MainWindow::tr("The mash \"%1\" adjusts automatically to the recipe that uses it (\"%2\"), so it can't be shared "
                   "with another recipe.").arg(val->name(), otherRecipes.first()->name())
             );
-            messageBox.setInformativeText(tr("Do you want to use a copy of it for this recipe?"));
-            QPushButton * copyButton = messageBox.addButton(tr("Use a copy"), QMessageBox::AcceptRole);
+            messageBox.setInformativeText(MainWindow::tr("Do you want to use a copy of it for this recipe?"));
+            QPushButton * copyButton = messageBox.addButton(MainWindow::tr("Use a copy"), QMessageBox::AcceptRole);
             messageBox.addButton(QMessageBox::Cancel);
             messageBox.setDefaultButton(copyButton);
             messageBox.exec();
@@ -2043,7 +2052,7 @@ template<class NE> void MainWindow::setForRecipe(std::shared_ptr<NE> val) {
       this->pimpl->m_recipeObs->get<NE>(),
       val,
       callbackFunctionFor<NE>(),
-      tr("Change %1 on %2 Recipe").arg(NE::localisedName()).arg(this->pimpl->m_recipeObs->name())
+      MainWindow::tr("Change %1 on %2 Recipe").arg(NE::localisedName()).arg(this->pimpl->m_recipeObs->name())
    );
 
    if constexpr (std::is_same_v<NE, Equipment>) {
@@ -2071,8 +2080,8 @@ template<class NE> void MainWindow::setForRecipe(std::shared_ptr<NE> val) {
       if (!batchSizeMatches || !preBoilSizeMatches) {
          QMessageBox::StandardButton const answer = QMessageBox::question(
             this,
-            tr("Use equipment sizes?"),
-            tr("Would you like to set the recipe's batch size to %1 and pre-boil size to %2, as specified by the "
+            MainWindow::tr("Use equipment sizes?"),
+            MainWindow::tr("Would you like to set the recipe's batch size to %1 and pre-boil size to %2, as specified by the "
                "equipment \"%3\"?").arg(
                Measurement::displayAmount(Measurement::Amount{newBatchSize_l  , Measurement::Units::liters}),
                Measurement::displayAmount(Measurement::Amount{newPreBoilSize_l, Measurement::Units::liters}),
@@ -2090,11 +2099,11 @@ template<class NE> void MainWindow::setForRecipe(std::shared_ptr<NE> val) {
             //
             if (!batchSizeMatches) {
                new SimpleUndoableUpdate(recipe, TYPE_INFO(Recipe, batchSize_l), newBatchSize_l,
-                                        tr("Change Batch Size"), update);
+                                        MainWindow::tr("Change Batch Size"), update);
             }
             if (!preBoilSizeMatches) {
                new SimpleUndoableUpdate(*recipe.nonOptBoil(), TYPE_INFO(Boil, preBoilSize_l), newPreBoilSize_l,
-                                        tr("Change Pre-Boil Size"), update);
+                                        MainWindow::tr("Change Pre-Boil Size"), update);
             }
          }
       }
@@ -2509,7 +2518,10 @@ std::shared_ptr<Recipe>  MainWindow::newRecipe() {
    if (name.isEmpty()) {
       return nullptr;
    }
+   return this->createRecipe(name);
+}
 
+std::shared_ptr<Recipe> MainWindow::createRecipe(QString const & name) {
    std::shared_ptr<Recipe> newRec = std::make_shared<Recipe>(name);
 
    // bad things happened -- let somebody know
@@ -2571,7 +2583,10 @@ std::shared_ptr<Recipe>  MainWindow::newRecipe() {
 
 std::shared_ptr<Recipe> MainWindow::newRecipeInFolder(Folder<Recipe> const * folder) {
    auto newRec = this->newRecipe();
-   newRec->setContainedInFolder(folder);
+   // newRec will be null if the user cancelled when asked for the recipe name
+   if (newRec) {
+      newRec->setContainedInFolder(folder);
+   }
    return newRec;
 }
 
@@ -2921,6 +2936,60 @@ void MainWindow::showPitchDialog() {
    }
 
    this->pimpl->m_pitchDialog->show();
+   return;
+}
+
+void MainWindow::openManual() {
+   //
+   // The PDF manual is generated and installed by the Meson build if Asciidoctor PDF is available -- see meson.build.
+   // We look first for one in the current language (eg manual-fr.pdf), then fall back to English, then to the online
+   // manual.
+   //
+   QString const manualDir{Application::getResourceDir().canonicalPath() + "/manual/"};
+   QStringList fileNames;
+   if (QString const language = Localization::getCurrentLanguage(); !language.isEmpty() && language != "en") {
+      fileNames << QString{"manual-%1.pdf"}.arg(language);
+   }
+   fileNames << "manual-en.pdf";
+
+   for (QString const & fileName : fileNames) {
+      QString const localManual{manualDir + fileName};
+      if (!QFileInfo::exists(localManual)) {
+         qDebug() << Q_FUNC_INFO << "No manual at" << localManual;
+         continue;
+      }
+      qDebug() << Q_FUNC_INFO << "Opening" << localManual;
+      if (QDesktopServices::openUrl(QUrl::fromLocalFile(localManual))) {
+         return;
+      }
+      // If we found a PDF but couldn't open it, there's probably no PDF viewer, so no point trying another PDF
+      qWarning() << Q_FUNC_INFO << "Unable to open" << localManual << "- trying online manual instead";
+      break;
+   }
+
+   this->openOnlineManual();
+   return;
+}
+
+void MainWindow::openOnlineManual() {
+   //
+   // The English manual is at the top level of the site, and translations are in subdirectories -- see
+   // .github/workflows/manual.yml.  If you add a translation there, add its language code here.
+   //
+   static QStringList const onlineTranslations{"fr"};
+   QString url{CONFIG_MANUAL_URL};
+   if (QString const language = Localization::getCurrentLanguage(); onlineTranslations.contains(language)) {
+      url += language + "/";
+   }
+   QUrl const onlineManual{url};
+   qDebug() << Q_FUNC_INFO << "Opening" << onlineManual;
+   if (!QDesktopServices::openUrl(onlineManual)) {
+      QMessageBox::warning(
+         this,
+         tr("Unable to open manual"),
+         tr("Could not open the user manual.  You can read it online at %1").arg(onlineManual.toString())
+      );
+   }
    return;
 }
 

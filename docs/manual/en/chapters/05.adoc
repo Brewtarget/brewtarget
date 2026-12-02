@@ -1,0 +1,238 @@
+== Chapter 5: Ingredients and Profiles
+
+Chapter 1 showed how to use ingredients and profiles in a recipe.  This chapter goes through their editors, and says
+which fields {app-name} actually uses in its calculations.  Many fields are there for your information, or because
+they are part of the BeerXML or BeerJSON formats, and make no difference to the numbers.  (Appendix A describes the
+calculations themselves.)
+
+Each kind of ingredient and profile has a list on the menu:View[] menu, eg menu:View[Fermentables] or
+menu:View[Mash Profiles], from which you can create, edit, copy and delete them.  You can also open an editor by
+double-clicking an item in the tree on the left of the main window.
+
+The editors work in much the same way:
+
+* Most of them have several tabs: the fields you need most often on the first tab (which is labelled with the item's
+  name), then the less common ones, then notes.
+* A few fields, such as the name, must be filled in.  Most of the others can be left empty, which is not the same as
+  zero: where {app-name} needs a value for an empty field, it uses a sensible default.
+* *Total Inventory* shows how much you have in stock, and btn:[Add Purchase] records a new purchase (see *Inventory*
+  in Chapter 2).
+* *ID in database* is only of interest if you are reporting a problem.
+* btn:[Save] keeps your changes and btn:[Cancel] throws them away.
+
+Remember that ingredients and profiles are shared between recipes (see *Ingredients, Recipes and What Is Shared* in
+Chapter 2).  If you change, say, a hop's alpha acid, every recipe that uses that hop changes too.
+
+=== Fermentables
+
+image::screenshots/fermentableEditor.png["The Extras tab of the Fermentable editor",pdfwidth=75%]
+
+The fields that matter most are:
+
+*Type*::
+Whether the fermentable is a *Grain* (which includes malted grain and unmalted adjuncts such as flaked oats), an
+*Other Adjunct*, or something that is already sugar: *Sugar*, *Extract*, *Dry Extract*, *Fruit*, *Juice* or *Honey*.
+The difference matters because mash efficiency only applies to grains and other adjuncts, whose starch has to be
+turned into sugar in the mash.  Sugars, extracts and so on give all their sugar whatever your efficiency.  A grain
+that is steeped rather than mashed, ie added to the recipe at a stage other than the mash, is counted as giving only
+60% of its usual extract.
+
+*Color*::
+The colour of the fermentable, as given by the maltster.  Maltsters in Europe usually quote EBC, and in North America
+°Lovibond.  You can enter either: right-click the *Color* label to choose the units (see *Units and Precision* in
+Chapter 2).
+
+*Extract Yield Dry Basis Fine Grind* (on the *Extras* tab)::
+How much extract the fermentable gives, as a percentage of its dry weight.  Maltsters' specification sheets give this
+as "extract, fine grind, dry basis" or similar, often abbreviated to DBFG; typical figures are around 80% for pale malt
+and 100% for sugar.  If you only have the coarse grind figure, enter that and the *Coarse/Fine Diff* (on the first
+tab) instead.  If you only have a *Potential yield* (the gravity of one pound in one US gallon, eg 1.037), enter that.
+{app-name} uses the first of these it finds, in that order.
+
+*Moisture (%)*::
+Reduces the yield, as the yield is per dry weight.  Usually 2--5% for malt.
+
+*Diastatic power*::
+How much starch-converting enzyme the fermentable has.  This is only used if the recipe uses the mash profile to
+estimate the FG (see Appendix A).  If any grain in the mash has no figure, {app-name} assumes the mash has as much
+enzyme as one made only from a typical pale malt.
+
+*% Fermentable by yeast* (on the *Extras* tab)::
+The share of the extract that yeast can ferment.  Leave it empty for almost everything, which means 100%.  Set it to 0
+for lactose, and about 10 for maltodextrin.  The unfermentable share adds to both the OG and the FG.
+
+*% Lactic Acid (by weight)* (on the *Extras* tab)::
+For acidulated malt.  The Water tab counts the acid it brings when working out the mash pH.
+
+*Bitterness (IBU*gal/lb)*::
+For pre-hopped extracts, the bitterness they add.
+
+The other fields are for your information.  In particular, *Grain Group*, *Max In Batch* and *Recommend Mash* have
+no effect on the calculations, and whether a fermentable is mashed, steeped or added after the boil depends on the
+stage you add it at in the recipe.
+
+=== Hops
+
+image::screenshots/hopEditor.png["The Main tab of the Hop editor",pdfwidth=75%]
+
+*Alpha Acid*::
+*Actual* is the figure that counts, and should be what is on the packet, as it varies from one crop to the next.  The
+*Typical Range* is for information.
+
+*Form*::
+Leaf, pellet and so on.  The form makes a difference in two places:
++
+* Bitterness: pellets give about 10% more bitterness than leaf hops, and plugs about 2% more.  Some IBU formulas have
+  their own way of allowing for this, and, for the others, {app-name} adds on these percentages.
+* Volumes: hops soak up wort, and pellets and leaf hops soak up different amounts.  How much each soaks up is set on
+  the *General* tab of the equipment editor.
+
+*Beta Acid*, *6 Month Alpha Loss*, *Polyphenols %* (on the *Extras* tab)::
+Only used by the SMPH IBU formula.  The alpha loss is the percentage of its alpha acids a hop loses when stored for
+six months at room temperature.
+
+The rest -- type, year, origin, the oils on the *Extras* tab and the *Substitutes* tab -- is for your information.
+
+=== Yeasts
+
+*Min Attenuation (%)* and *Max Attenuation (%)*::
+How much of the sugar the yeast is expected to ferment, as given by the yeast lab.  {app-name} takes the average of the
+two to estimate the FG.  If a yeast has no attenuation figures, {app-name} assumes 75%.  You can override the figure
+for a particular recipe in the *Attenuation* column of the recipe's *Yeast* tab, eg if you know from experience that a
+yeast ferments your beers further than the lab says.
+
+*Flocculation*::
+How well the yeast drops out once fermentation is over.  Only used by the SMPH IBU formula, as yeast that stays in
+suspension takes some bitterness with it when it does finally drop out.
+
+Everything else -- type, form, lab, the temperature range, alcohol tolerance and the yes/no properties on the *Extras*
+tab, and the *Best For* tab -- is for your information.
+
+=== Miscellaneous
+
+The miscellaneous ingredients are everything that is not a fermentable, hop or yeast: spices, herbs, finings, wood
+and so on.  Their *Type* is mostly for information, but one type is special: *Water Agent*.
+
+Water agents are the salts and acids that the Water tab uses to adjust your brewing water.  For these, also set the
+water agent *Type* in *Water Agent Properties*, so that {app-name} knows what the salt or acid is and so what it does
+to the water.  For acids, also set *Percent Acid*, the strength of the solution, eg 80% for most lactic acid sold for
+brewing.  The common salts and acids are in the default ingredients, so you only need to create one if, eg, your acid
+is a different strength.
+
+You don't have to add water agents to a recipe yourself.  If a recipe has none, Auto-Adjust on the Water tab chooses
+from the common ones.  If you want it to use particular ones, eg because those are what you have, add them to the
+recipe first.
+
+The *Use for* tab is for your notes on what the ingredient is used for.
+
+=== Styles
+
+A style is mostly there for reference.  Its *Ranges* tab gives the ranges for OG, FG, bitterness, colour,
+carbonation and ABV, which are what the bars on the Recipe tab compare the recipe with.  The other tabs hold the style
+guide's descriptions.
+
+The supplied styles include the BJCP 2021 guidelines.  If you brew to another style guide, or want to add, eg, a
+historical style, create a new one.
+
+=== Waters
+
+A water profile describes a source of water (eg your tap water) or a target (eg the water a style is traditionally
+brewed with).  The main figures are the six ions brewers care about: calcium, magnesium, sodium, chloride, sulphate and
+bicarbonate, in ppm (which is the same as mg/L).  You can get these from your water supplier's report, or from a water
+testing kit.
+
+*Alkalinity* is needed to work out the mash pH.  Reports usually give it either as bicarbonate (HCO~3~) or as calcium
+carbonate (CaCO~3~), so set *Alkalinity measured as* to match.
+
+The other figures (pH, potassium, iron, nitrate and so on) are for your information.
+
+=== Mash Profiles
+
+Chapter 1 explains how to use the mash editor and btn:[Auto-Adjust] for a single infusion mash.  This section covers
+the steps in a bit more detail.
+
+The steps are listed on the recipe's *Mash* tab, where you can add, remove, reorder and edit them.  Each step has a
+*Type*:
+
+*Infusion*::
+Hot water added to the mash.  The first step of a mash must be an infusion: the strike water.
+
+*Temperature*::
+The mash heated directly, eg on an all-in-one system.
+
+*Decoction*::
+Part of the mash taken out, boiled and returned, to raise the temperature of the rest.
+
+*Normal (Fly) Sparge* and *Batch Sparge (Drain Mash Tun)*::
+Rinsing the grain.  These are normally added by Auto-Adjust, according to the *Sparge* method you choose in the mash
+editor.  A mash with no sparge steps is a no-sparge (or full volume) mash: all the water goes in as infusions.
+
+*Souring Mash* and *Souring Wort*::
+For sour beers.  {app-name} records these, but does not do anything with them in its calculations.
+
+The main fields of a step are:
+
+*Target temp.*, *Time* and *End temp.*::
+The temperature to hold the mash at, and for how long.  Set *End temp.* if the mash cools noticeably during the step;
+otherwise leave it empty.
+
+*Temp. lag time*::
+How long it takes to get to the target temperature, eg when heating the mash for a temperature step.  It is taken into
+account when estimating the FG from the mash profile.
+
+*Amount* and *Infuse temp.*::
+For infusions and sparges, the amount of water and its temperature.  For a decoction, the amount is how much of the
+mash to boil.
+
+*Pinned*::
+Auto-Adjust works out amounts and temperatures for you, but never changes one you have pinned.  Instead, it works out
+the others around it.  So, eg, if you know you always use 15 litres of strike water, pin the amount, and Auto-Adjust
+works out how hot it needs to be.  If the mash is kept in sync with the recipe, a value you type in is pinned
+automatically, so that it doesn't get overwritten.
+
+For each infusion, if neither the amount nor the temperature is pinned, Auto-Adjust uses the *Target mash thickness*
+for the strike water.  For later infusions, it uses boiling water, which needs the least water.  It then splits the
+rest of the water needed between the sparge steps.
+
+*Initial grain temp*, on the first tab of the mash editor, is the temperature of the grain before you mash in, ie
+usually room temperature.  It makes a noticeable difference to the strike water temperature.  The *Legacy* tab holds
+fields from older versions of {app-name} which are now mostly worked out from the equipment.
+
+=== Boil Profiles
+
+A boil profile is a list of steps, shown on the recipe's *Boil* tab.  Each step is classified, from its temperatures,
+as one of:
+
+* a pre-boil step, eg heating the wort up to the boil;
+* the boil proper, ie steps where the wort is boiling;
+* a post-boil step, eg a whirlpool or hop stand, or cooling the wort.
+
+A step with no start or end temperature is assumed to be at boiling point.  The boil time is the total time of the
+boil proper.
+
+Post-boil steps matter for bitterness.  Hops in hot wort after the end of the boil keep adding bitterness, more slowly
+as the wort cools, but only the mIBU and SMPH formulas take account of this.  For them, the temperatures and times
+of the post-boil steps say how hot the wort is, and for how long:
+
+* A step that starts at boiling and ends below it is taken to be the wort cooling naturally, eg while you
+  whirlpool.  The rate depends on the volume of wort and the kettle's diameter and opening,
+  set in the equipment editor.
+* Any other post-boil step goes in a straight line from its start temperature to its end temperature.  For a hop stand
+  at 80°C, set both temperatures to 80°C, and use *Temp. lag time* for how long it takes to chill the wort to 80°C.
+
+Hops added to a post-boil step with no time are added at the start of the step (after any lag time), and stay in the
+wort until the end of the post-boil steps.
+
+*Pre-Boil Size*, in the boil editor, is the pre-boil volume shown on the Recipe tab.
+
+=== Fermentation Profiles
+
+A fermentation profile is a list of steps, eg primary fermentation, a diacetyl rest and a cold crash, shown on the
+recipe's *Fermentation* tab.  For each, set the *Target temp.* and *Time*, plus the *End temp.* if the temperature
+changes during the step, and tick *Free rise* if you let the temperature rise on its own.  The fermentation profile
+is a record of what you plan to do, and {app-name} doesn't use it in its calculations.  (Dry hops, for example, are
+timed from the start of fermentation regardless of the steps.)
+
+The one exception is *Krausen*, in the fermentation editor, which says what happens to the foam on top of the
+fermenting beer.  The krausen carries away some bitterness, and this is taken into account by the SMPH IBU formula.
+If you skim it off, choose one of the *Blown Off* options.

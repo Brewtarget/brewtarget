@@ -17,6 +17,7 @@
 #define MODEL_FOLDERPROPERTYBASE_H
 #pragma once
 
+#include <QCoreApplication>
 #include <QString>
 
 // NB: Derived class .cpp file needs to #include "database/ObjectStoreWrapper.h".  (We can't do that include in this
@@ -54,6 +55,7 @@ enum class IsFolder { Yes, No };
  *        not the ID (ie key) of myFolder itself.  The hope is that using the longer names makes it more obvious that,
  *        if folder \c bar is inside folder \c foo then bar.containedInFolderId() == foo.key().
  */
+class FolderPropertyTranslations { Q_DECLARE_TR_FUNCTIONS(FolderPropertyTranslations) };
 template<class Derived> class FolderPropertyBasePhantom;
 template<class Derived, IsFolder DerivedIsFolder = IsFolder::No>
 class FolderPropertyBase : public CuriouslyRecurringTemplateBase<FolderPropertyBasePhantom, Derived> {
@@ -147,9 +149,9 @@ public:
    void setContainedInFolder(std::shared_ptr<FolderType> const & val) { this->doSetContainedInFolderId(val ? val->key() : -1); }
    void setContainedInFolder(FolderType                  const & val) { this->doSetContainedInFolderId(val->key()); }
 
-   static QString localisedName_containedInFolder    () { return Derived::tr("Contained in Folder"   ); }
-   static QString localisedName_containedInFolderId  () { return Derived::tr("Contained in Folder ID"); }
-   static QString localisedName_containedInFolderPath() { return Derived::tr("Contained in Folder Path"); }
+   static QString localisedName_containedInFolder    () { return FolderPropertyTranslations::tr("Contained in Folder"   ); }
+   static QString localisedName_containedInFolderId  () { return FolderPropertyTranslations::tr("Contained in Folder ID"); }
+   static QString localisedName_containedInFolderPath() { return FolderPropertyTranslations::tr("Contained in Folder Path"); }
 
 protected:
    [[nodiscard]] int doContainedInFolderId() const {

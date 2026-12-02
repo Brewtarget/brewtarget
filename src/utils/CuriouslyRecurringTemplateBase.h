@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * utils/CuriouslyRecurringTemplateBase.h is part of Brewtarget, and is copyright the following authors 2023:
+ * utils/CuriouslyRecurringTemplateBase.h is part of Brewtarget, and is copyright the following authors 2023-2026:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -51,6 +51,25 @@
  *
  *        There is doubtless some more elegant way of doing this without the inheriting class having to declare phantom
  *        types, but I haven't discovered it yet.
+ *
+ *        **************************************************************************************************************
+ *        * IMPORTANT NOTE ABOUT TRANSLATABLE STRINGS                                                                  *
+ *        *                                                                                                            *
+ *        * In a CRTP base class, it is often tempting to write `Derived::tr("My translatable string");` but this is   *
+ *        * incorrect.  The lupdate tool will file the string against the name of the template parameter, ie           *
+ *        * "Derived", and the run-time call to Derived::tr (eg Mash::tr when Derived=Mash) will not find it when it   *
+ *        * does a look-up against the name of the actual class being substituted for Derived (eg Mash).               *
+ *        *                                                                                                            *
+ *        * Instead, you should declare another helper class in the CRTP base class's header, and use this for         *
+ *        * translations.  Eg, for a base class called StepOwnerBase (with phantom type StepOwnerPhantom), declare:    *
+ *        *                                                                                                            *
+ *        *    class StepOwnerTranslations { Q_DECLARE_TR_FUNCTIONS(StepOwnerTranslations) };                          *
+ *        *                                                                                                            *
+ *        * and call `StepOwnerTranslations::tr("My translatable string");`.                                           *
+ *        *                                                                                                            *
+ *        * There are several other non-CRTP template classes and functions where the above also applies, eg OwnedSet, *
+ *        * PropertyHelper::writeDataToProperty().                                                                     *
+ *        **************************************************************************************************************
  */
 template<template<typename> class PhantomType, class Derived>
 class CuriouslyRecurringTemplateBase {

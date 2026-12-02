@@ -1,0 +1,268 @@
+[appendix]
+== Comment les chiffres sont calculés
+
+Cette annexe explique comment {app-name} calcule les valeurs qu'il affiche pour une recette.  Vous n'avez pas besoin de
+la lire pour utiliser {app-name}, mais elle peut aider si une valeur semble fausse, ou ne correspond pas à ce que vous
+mesurez.
+
+En interne, {app-name} travaille en unités métriques (litres, kilogrammes, °C) et convertit pour l'affichage.
+Certaines des formules de brassage ci-dessous ont été publiées en unités américaines ; dans ce cas, {app-name} fait les
+conversions nécessaires.
+
+=== Volumes
+
+Les volumes suivent le moût depuis l'empâtage jusqu'à la bière conditionnée.  Tout dépend de l'équipement ; si une
+recette n'a pas d'équipement, {app-name} suppose qu'il n'y a aucune perte.
+
+[cols="1,3",options="header"]
+|===
+|Volume |Comment il est calculé
+
+|Moût issu de l'empâtage
+|Toute l'eau ajoutée pendant l'empâtage (infusions et rinçage), moins ce qu'absorbe le grain (l'*Absorption du grain*
+de l'équipement multipliée par le poids de grain empâté).
+
+|Volume pré-ébullition
+|Le moût issu de l'empâtage, moins les *Pertes de la cuve matière (non récupérées)* et les *Pertes de la cuve de
+filtration (non récupérées)*, plus l'éventuelle *Eau d'appoint en chaudière par défaut*, plus le volume des sucres ou
+extraits ajoutés à l'empâtage.
+
+|Volume post-ébullition
+|Le volume pré-ébullition, moins le *Taux d'évaporation par heure* multiplié par la durée d'ébullition.
+
+|Dans le fermenteur
+|Le volume post-ébullition, plus l'éventuelle *Eau d'appoint finale par défaut*, moins les *Pertes chaudière vers
+fermenteur* et le moût absorbé par les houblons dans la chaudière.
+
+|Conditionné
+|Le volume du brassin, moins les *Pertes en volume mort* du fermenteur, la bière absorbée par l'éventuel houblonnage à
+cru, et les pertes des cuves de garde et de conditionnement (si vous en utilisez).
+|===
+
+La quantité absorbée par les houblons est leur poids multiplié par la valeur d'*Absorption des houblons* de
+l'équipement pour ce format de houblon.
+
+Quand l'empâtage est ajusté (voir *Profils d'empâtage* au chapitre 5), le calcul se fait dans l'autre sens.
+{app-name} part du volume pré-ébullition de la recette et calcule la quantité d'eau dont l'empâtage a besoin pour
+l'obtenir.
+
+=== Densité initiale
+
+{app-name} calcule la quantité de sucre qu'apporte chaque fermentescible :
+
+* La quantité de base est le poids du fermentescible multiplié par son rendement (voir *Fermentescibles* au
+  chapitre 5), moins son humidité.
+* Pour les grains et les autres adjuvants, qui doivent être empâtés, elle est ensuite multipliée par l'*Efficacité* de
+  la recette.  Un grain infusé plutôt qu'empâté est compté comme donnant 60 % de ce qu'il donnerait s'il était empâté.
+* Pour les sucres, extraits, fruits, jus et miel, l'efficacité ne s'applique pas.  La quantité est plutôt réduite en
+  proportion du moût perdu entre la chaudière et le fermenteur.
+
+L'efficacité est l'efficacité « de l'installation » : la part de l'extrait potentiel du grain qui finit dans le
+fermenteur.  Elle tient donc déjà compte du moût perdu dans la cuve matière et dans la chaudière.
+
+{app-name} calcule ensuite la concentration du sucre, en degrés Plato (le pourcentage de sucre en poids), une fois
+dissous dans le volume du brassin plus les pertes de la chaudière, c'est-à-dire dans tout le moût présent en fin
+d'ébullition.  Le calcul s'appuie sur le fait qu'un kilogramme de saccharose occupe environ 0,63 litre en solution.  La
+concentration est ensuite convertie en densité avec la formule habituelle qui relie les deux (à strictement parler,
+pour une solution de saccharose à 20 °C).
+
+La densité pré-ébullition de l'onglet Recette est calculée de la même façon, pour le sucre présent dans la chaudière au
+début de l'ébullition et le volume pré-ébullition.
+
+=== Densité finale
+
+La densité finale est calculée à partir de la DI et de l'atténuation de la levure (voir *Levures* au chapitre 5) :
+
+....
+points de DF = points de DI fermentescibles × (1 - atténuation)
+              + points de DI non fermentescibles
+....
+
+où les points de DI valent (DI - 1) × 1000, soit par exemple 48 pour une DI de 1,048, et où les points non
+fermentescibles viennent de fermentescibles comme le lactose.  Si une recette a plusieurs levures, c'est celle dont
+l'atténuation est la plus élevée qui est utilisée.
+
+==== Utilisation du profil d'empâtage
+
+Les valeurs d'atténuation des levures sont mesurées sur un moût « typique ».  Si
+*Utiliser le profil d'empâtage dans le calcul de la DF* est coché dans l'onglet Empâtage, {app-name} ajuste
+l'atténuation selon que l'empâtage de la recette rend le moût plus ou moins fermentescible que celui-ci.
+
+Pour cela, il utilise un modèle de la dégradation de l'amidon pendant l'empâtage, publié par Brandam et al. en 2003.
+Le modèle suit les deux enzymes qui dégradent l'amidon (l'α- et la β-amylase), qui ont chacune leur plage de
+températures optimale et sont chacune détruites par la chaleur à leur propre rythme.  Il tient compte :
+
+* de la température de chaque étape et de sa durée, y compris l'éventuel temps de latence ;
+* du pouvoir diastasique du grain, c'est-à-dire de la quantité d'enzymes au départ ;
+* du ratio eau/grain de l'empâtage, car un empâtage plus dilué dilue aussi les enzymes.
+
+{app-name} ne compte pas sur le modèle pour prédire exactement la fermentescibilité d'un moût de brassage amateur : il
+compare donc l'empâtage à un empâtage de référence, une infusion simple d'un malt pâle courant à 66 °C pendant
+60 minutes, à 3 L/kg.  L'atténuation de la levure est ensuite multipliée par le rapport entre les deux.  Par exemple, si
+le modèle indique que l'empâtage de la recette donne un moût 5 % plus fermentescible que la référence, une levure à
+75 % d'atténuation est considérée comme donnant 78,75 %.
+
+Pour éviter de pousser le modèle au-delà de ce sur quoi il a été testé, ce multiplicateur est limité entre 0,81 et 1,20,
+et l'atténuation ajustée ne peut pas dépasser 95 % (sauf si la valeur propre de la levure est déjà plus élevée).
+
+=== Alcool
+
+L'ABV est calculé à partir de la DI et de la DF selon la méthode que l'administration fiscale britannique (HM Revenue
+and Customs) impose aux brasseries du Royaume-Uni qui n'ont pas de laboratoire.  (Elle est plus précise que les
+formules empiriques que l'on trouve souvent dans les livres et logiciels de brassage amateur.)  La différence entre les
+points de DI et de DF est multipliée par un facteur, tiré d'une table, qui va de 0,125 pour les bières très légères à
+0,135 pour les bières fortes.  Par exemple, une bière qui passe de 1,048 à 1,012 a une différence de 36 points, et
+reçoit un facteur de 0,129, ce qui donne 4,6 % d'ABV.
+
+La table ne va que jusqu'à une différence d'environ 100 points (13,6 % d'ABV).  Au-delà, {app-name} utilise cette
+approximation courante :
+
+....
+ABV = 76,08 × (DI - DF) / (1,775 - DI) × DF / 0,794
+....
+
+=== Couleur
+
+{app-name} calcule d'abord les unités de couleur du malt (MCU) de la recette :
+
+....
+MCU = Σ (poids de chaque fermentescible en lb × sa couleur en °L) / volume en gallons US
+....
+
+où le volume est celui du moût en fin d'ébullition (comme pour la DI).  Les MCU ne sont qu'un point de départ, car la
+couleur ne s'additionne pas de façon linéaire : une bière qui contient deux fois plus de malt crystal n'est pas deux
+fois plus foncée.  {app-name} convertit donc les MCU en SRM avec la formule choisie dans l'onglet *Formules* des
+options :
+
+[cols="1,2",options="header"]
+|===
+|Formule |SRM
+
+|Approximation de Morey
+|1,4922 × MCU^0,6859^
+
+|Approximation de Daniel
+|0,2 × MCU + 8,4
+
+|Approximation de Mosher
+|0,3 × MCU + 4,7
+|===
+
+Pour passer d'une unité à l'autre : EBC = SRM × 1,97, et SRM = 1,3546 × °L − 0,76.
+
+=== Amertume
+
+Pour chaque ajout de houblon, les IBU sont, en gros, la concentration d'acides alpha que les houblons apportent à la
+bière, multipliée par le *taux d'utilisation* : la part de ces acides alpha qui finit en amertume.  Les formules
+diffèrent par la façon dont elles calculent le taux d'utilisation, qui dépend surtout de la durée d'ébullition des
+houblons et de la densité du moût (plus la densité est élevée, plus le taux d'utilisation est faible).
+
+[cols="1,3",options="header"]
+|===
+|Formule |Remarques
+
+|Tinseth
+|La plus utilisée.  Taux d'utilisation = 1,65 × 0,000125^(G−1)^ × (1 − e^−0,04t^) / 4,15, où _t_ est la durée
+d'ébullition en minutes et _G_ la densité moyenne du moût pendant que les houblons y sont.
+
+|Rager
+|Le taux d'utilisation suit une courbe en tangente hyperbolique de la durée d'ébullition, réduite pour les densités de
+moût supérieures à 1,050.
+
+|Noonan
+|Le taux d'utilisation est un polynôme de la durée d'ébullition, réduit pour les densités de moût supérieures à 1,050.
+
+|Garetz
+|Taux d'utilisation tiré d'une table de durées d'ébullition, sans amertume pour les houblons bouillis moins de
+10 minutes.  Corrections pour la densité du moût, pour le format du houblon et pour les houblonnages très importants (qui
+donnent moins d'amertume par gramme de houblon).
+
+|Daniels
+|Taux d'utilisation tiré de tables de durées d'ébullition, une pour les pellets et une pour les cônes, avec la même
+correction de densité que Rager et la même correction pour les houblonnages importants que Garetz.
+
+|mIBU
+|De Mark Hosom.  Comme Tinseth, mais compte aussi l'amertume des houblons présents dans le moût chaud après
+l'ébullition, par exemple pendant qu'il refroidit, ou pendant un whirlpool ou un hop stand.
+
+|SMPH
+|De Mark Hosom.  Un modèle beaucoup plus détaillé, qui compte aussi l'amertume des composés autres que les acides
+iso-alpha, et qui tient compte de la quantité d'acides alpha qui peut se dissoudre dans le moût, de l'âge des houblons,
+du pH du moût, et de l'amertume perdue pendant la fermentation, qui dépend de la floculation de la levure, de la
+limpidité du moût et de ce que devient le krausen.
+|===
+
+Pour toutes les formules :
+
+* La concentration est le poids d'acides alpha contenus dans les houblons, divisé par le volume du brassin de la recette.
+* La durée est la durée de l'ébullition proprement dite, sans compter les étapes post-ébullition (voir *Profils
+  d'ébullition* au chapitre 5).  Pour mIBU et SMPH, les houblons ajoutés après l'ébullition sont comptés à part, en
+  fonction de la température du moût et de la durée.
+* Pour les formules qui ne tiennent pas compte elles-mêmes du format du houblon, les pellets reçoivent 10 %
+  d'amertume en plus et les plugs 2 %.
+* Les houblons de premier moût et les houblons à l'empâtage sont comptés comme s'ils bouillaient pendant toute
+  l'ébullition, puis multipliés par les pourcentages de l'onglet *Formules* des options.  Le houblonnage à cru n'apporte
+  aucune amertume.
+* Le total est multiplié par le *% d'utilisation du houblon* de l'équipement, qui vous permet d'affiner les résultats
+  pour votre propre installation.
+* Les extraits houblonnés apportent leur propre amertume, calculée à partir de leur valeur *Amertume (IBU*gal/lb)*.
+
+Le rapport IBU/GU de l'onglet Recette est le nombre d'IBU divisé par les points de DI : par exemple, 35 IBU dans une
+bière à 1,048 donnent 0,73.
+
+=== Eau
+
+==== Sels
+
+À partir d'une eau de base, d'une eau cible et des quantités d'eau d'empâtage et de rinçage, {app-name} cherche les
+quantités de sels qui rapprochent le plus les six principaux ions (calcium, magnésium, sodium, chlorure, sulfate et
+bicarbonate) de la cible.  Comme la plupart des sels apportent deux ions dans une proportion fixe (par exemple le gypse
+apporte du calcium et du sulfate), et que les sels ne peuvent qu'ajouter des ions, pas en retirer, la cible peut
+rarement être atteinte exactement.  « Le plus proche » veut dire la plus petite somme des carrés des écarts, mesurés en
+pourcentage de la cible pour chaque ion : être à 10 ppm de la cible pour le magnésium compte donc plus que l'être pour
+le sulfate.  Les quantités trop petites pour être pesées sont abandonnées.
+
+Les sels sont supposés aller dans toute l'eau, d'empâtage comme de rinçage, et les pourcentages d'eau osmosée
+(*% osmosée dans l'empâtage* et *% osmosée dans le rinçage*) diluent l'eau de base avec de l'eau osmosée avant tout
+ajout.
+
+==== pH de l'empâtage
+
+Le pH de l'empâtage est estimé avec le modèle de Kai Troester :
+
+....
+pH = pH(ED) + (RA × eau d'empâtage en L - acide en mEq) / (50 × grain en kg)
+....
+
+où :
+
+* pH(ED) est le pH qu'aurait l'empâtage avec de l'eau distillée.  Il est estimé à partir de la couleur et de la
+  densité de la bière, et de la part de la couleur qui vient des malts caramel et torréfiés, car les malts foncés sont
+  plus acides.
+* RA est l'alcalinité résiduelle de l'eau d'empâtage, en mEq/L, selon la formule de Kolbach : alcalinité −
+  calcium/3,5 − magnésium/7 (le tout en mEq/L).
+* L'acide vient des ajouts d'acide et du malt acide.
+* 50 est le nombre de milliéquivalents d'acide nécessaires pour faire baisser le pH de l'empâtage de 1 par kg de grain
+  (en réalité, il varie d'environ 30 à 60 selon le malt).
+
+Comme le pH baisse de façon linéaire avec la quantité d'acide, la quantité d'acide nécessaire pour atteindre un pH cible
+s'en déduit directement.  Si le pH est déjà en dessous de la cible, aucun acide n'est ajouté, et vous en êtes averti.
+
+=== Températures d'empâtage
+
+Pour calculer la température de l'eau d'empâtage et des autres infusions, {app-name} fait le bilan thermique de
+l'empâtage : la chaleur perdue par l'eau chaude est égale à la chaleur gagnée par le grain et la cuve matière.  Il
+utilise la capacité thermique de chacun :
+
+* l'eau : 1 kcal par kg et par °C (1 litre d'eau étant considéré comme pesant 1 kg) ;
+* le grain : environ 0,4 kcal par kg et par °C ;
+* la cuve matière : son poids multiplié par sa chaleur spécifique, tirés de l'équipement.  (S'il n'y a pas de cuve
+  matière séparée, l'empâtage se fait dans la chaudière, et la capacité thermique de la chaudière n'est pas comptée.)
+
+La cuve matière est considérée comme étant au départ à la même température que le grain (sauf si vous indiquez une
+*Température initiale* dans l'onglet *Hérité* de l'éditeur d'empâtage), puis, après la première étape, à la même
+température que l'empâtage.
+
+Pour une décoction, {app-name} calcule quelle part de l'empâtage doit être portée à ébullition puis remise pour faire
+monter le reste à la température de l'étape suivante.  Pour un rinçage par lots, il calcule à quelle température doit
+être l'eau pour amener le lit de drêches égoutté à la température de l'étape.

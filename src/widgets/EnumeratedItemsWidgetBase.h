@@ -18,6 +18,7 @@
 #pragma once
 
 #include <QAbstractButton>
+#include <QCoreApplication>
 #include <QEvent>
 #include <QItemSelectionModel>
 #include <QMenu>
@@ -32,6 +33,7 @@
 /**
  * \brief CRTP base class for \c EnumeratedItemsWidget subclasses
  */
+class EnumeratedItemsWidgetTranslations { Q_DECLARE_TR_FUNCTIONS(EnumeratedItemsWidgetTranslations) };
 template<class Derived> class EnumeratedItemsWidgetPhantom;
 template<class Derived, class Item>
 class EnumeratedItemsWidgetBase : public CuriouslyRecurringTemplateBase<EnumeratedItemsWidgetPhantom, Derived> {
@@ -266,7 +268,7 @@ public:
                                 &Item::EnumeratedItemOwnerClass::add,
                                 static_cast<void (*)(std::shared_ptr<Item>)>(nullptr),
                                 static_cast<void (*)(std::shared_ptr<Item>)>(nullptr),
-                                Derived::tr("Remove %1").arg(Item::localisedName()))
+                                EnumeratedItemsWidgetTranslations::tr("Remove %1").arg(Item::localisedName()))
       );
 
       return;
@@ -303,11 +305,11 @@ public:
 
    //! Set the button tool tips in the current language
    void setButtonToolTips() {
-      this->derived().m_pushButton_addItem     ->setToolTip(Item::tr("Add %1"               ).arg(Item::localisedName()));
-      this->derived().m_pushButton_removeItem  ->setToolTip(Item::tr("Remove selected %1"   ).arg(Item::localisedName()));
-      this->derived().m_pushButton_moveItemUp  ->setToolTip(Item::tr("Move selected %1 up"  ).arg(Item::localisedName()));
-      this->derived().m_pushButton_moveItemDown->setToolTip(Item::tr("Move selected %1 down").arg(Item::localisedName()));
-      this->derived().m_pushButton_editItem    ->setToolTip(Item::tr("Edit selected %1"     ).arg(Item::localisedName()));
+      this->derived().m_pushButton_addItem     ->setToolTip(EnumeratedItemsWidgetTranslations::tr("Add %1"               ).arg(Item::localisedName()));
+      this->derived().m_pushButton_removeItem  ->setToolTip(EnumeratedItemsWidgetTranslations::tr("Remove selected %1"   ).arg(Item::localisedName()));
+      this->derived().m_pushButton_moveItemUp  ->setToolTip(EnumeratedItemsWidgetTranslations::tr("Move selected %1 up"  ).arg(Item::localisedName()));
+      this->derived().m_pushButton_moveItemDown->setToolTip(EnumeratedItemsWidgetTranslations::tr("Move selected %1 down").arg(Item::localisedName()));
+      this->derived().m_pushButton_editItem    ->setToolTip(EnumeratedItemsWidgetTranslations::tr("Edit selected %1"     ).arg(Item::localisedName()));
       return;
    }
 

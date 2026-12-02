@@ -1,5 +1,5 @@
 #
-# packaging/linux/control.in is part of Brewtarget, and is copyright the following authors 2023-2024:
+# packaging/linux/control.in is part of Brewtarget, and is copyright the following authors 2023-2026:
 #   • Matt Young <mfsy@yahoo.com>
 #
 # Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -78,21 +78,21 @@ Architecture: amd64
 #
 #       objdump -x myExecutable | grep NEEDED | sort
 #
-#    For our binary, this (as of 2024-10-22) gives
+#    For our binary, this (as of 2026-12-01) gives
 #       NEEDED               ld-linux-x86-64.so.2
+#       NEEDED               libcrypto.so.3
 #       NEEDED               libc.so.6
 #       NEEDED               libgcc_s.so.1
 #       NEEDED               libm.so.6
 #       NEEDED               libQt6Core.so.6
 #       NEEDED               libQt6Gui.so.6
 #       NEEDED               libQt6Multimedia.so.6
-#       NEEDED               libQt6Network.so.6
 #       NEEDED               libQt6PrintSupport.so.6
 #       NEEDED               libQt6Sql.so.6
 #       NEEDED               libQt6Widgets.so.6
+#       NEEDED               libssl.so.3
 #       NEEDED               libstdc++.so.6
-#       NEEDED               libxalan-c.so.112
-#       NEEDED               libxerces-c-3.2.so
+#       NEEDED               libxml2.so.16
 #
 #    We then need to find which packages provide these shared libraries.  Assuming we're on a system where all the
 #    dependencies are already installed (eg the one where we've just build the software), we can do this with dpkg, eg
@@ -137,6 +137,21 @@ Architecture: amd64
 #    use a lot in icons) will not display (see
 #    https://stackoverflow.com/questions/76047551/icons-shown-in-qt5-not-showing-in-qt6)
 #
+#    Similarly, libqt6sql6 only provides the Qt SQL module itself, not the driver plugins for individual databases,
+#    which are in separate packages.  SQLite is our default DB, so we need its driver (libqt6sql6-sqlite).  The
+#    PostgreSQL driver (libqt6sql6-psql, which also pulls in libpq5, the PostgreSQL client library that the driver
+#    loads) is only needed by users who choose to use PostgreSQL, so we put it under Recommends rather than Depends.
+#    (By default, apt installs Recommends, so things should "just work", but users who want a minimal install can opt
+#    out.)  See https://github.com/Brewtarget/brewtarget/issues/757.
+#
+#    We use OpenSSL (via Boost.Asio) for https.  As with the Qt libraries, it has a "t64" variant.
+#
+#    We use libxml2 for BeerXML processing (previously Xerces-C++ and Xalan-C++), but we deliberately do NOT list it
+#    here.  meson.build asks for it to be linked statically, and, in any case, the runtime package was renamed from
+#    libxml2 to libxml2-16 in Ubuntu 26.04 (following the library's soname change), so a dependency on "libxml2" would
+#    make the package uninstallable there.  If you need to check whether the executable is dynamically linked to it,
+#    run `objdump -x brewken | grep NEEDED`.
+#
 Depends: \
    libc6        (>= 2.35  ), \
    libc6-dev    (>= 2.35  ), \
@@ -151,11 +166,13 @@ Depends: \
    libqt6network6      | libqt6network6t64      (>= 6.2.4 ), \
    libqt6printsupport6 | libqt6printsupport6t64 (>= 6.2.4 ), \
    libqt6sql6          | libqt6sql6t64          (>= 6.2.4 ), \
+   libqt6sql6-sqlite                            (>= 6.2.4 ), \
    libqt6svg6                                   (>= 6.2.4 ), \
    libqt6widgets6      | libqt6widgets6t64      (>= 6.2.4 ), \
-   libxalan-c112       | libxalan-c112t64       (>= 1.12  ), \
-   libxerces-c3.2      | libxerces-c3.2t64      (>= 3.2.3 ), \
+   libssl              | libsslt64              (>= 3.0.2 ), \
    qt6-translations-l10n                        (>= 6.2.4 )
+Recommends: \
+   libqt6sql6-psql                              (>= 6.2.4 )
 #
 # Installed-Size (Optional) : an estimate of the total amount of disk space required to install the named package
 #    The disk space is given as the integer value of the estimated installed size in bytes, divided by 1024 and rounded
@@ -184,3 +201,4 @@ Description: GUI beer brewing software
 # Homepage (Optional)
 #
 Homepage: @CONFIG_WEBSITE_URL@
+# Leave this comment as packaging will fail if the previous line does not end in a newline

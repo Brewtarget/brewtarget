@@ -1,0 +1,117 @@
+== Chapter 3: Tools
+
+The *Tools* menu has a set of calculators for brew day and for working on recipes.  Most of them are self-contained:
+you give them some figures and they give you an answer, and nothing in your database changes.  Where a tool starts from
+figures in the current recipe, this is mentioned below.  All of them recalculate as soon as you change an input, so
+there is no Calculate button.
+
+=== Unit Conversion Tool
+
+Converts an amount from one unit to another.  Type the amount and its unit under *Input* (eg `5 gal`), and the unit
+you want under *Output Units* (eg `L`).
+
+Some units have the same name in more than one system -- eg a pint is different in Imperial and US measures.  The tool
+uses whichever system you have chosen on the *Units & Precision* tab of the options.
+
+=== Gravity Correction Tool
+
+For when the gravity before the boil isn't what you expected, usually because your efficiency was higher or lower than
+the recipe assumed.  It tells you how to correct things so that you still hit the recipe's OG.
+
+image::screenshots/gravityCorrectionTool.png["The Gravity Correction Tool",pdfwidth=75%]
+
+The *Target OG* comes from the current recipe.  Enter the gravity you measured before the boil, and the volume of wort
+you have.  If you measured with a hydrometer, and the wort wasn't at the temperature the hydrometer is calibrated for,
+enter both temperatures and the reading is corrected.  (Readings in Plato or Brix are used as they are.)
+
+*Predicted OG* is what you will get if you carry on as planned.  Below it are the remedies:
+
+* if the gravity is too high, how much water to add to the boil;
+* if it is too low, how much more water to boil off, or how much sugar or dry malt extract to add.
+
+Either way, it also shows what your final batch size will be.  The tool assumes you won't add any water after the boil.
+
+=== Pitch Rate Calculator
+
+Works out how much yeast you need.  It starts with the OG and volume of the current recipe.
+
+image::screenshots/pitchRateCalculator.png["The Pitch Rate Calculator",pdfwidth=75%]
+
+Set the *Pitch Rate* with the slider: 0.75 to 1 million cells per millilitre per degree Plato is typical for ales, and
+1.5 to 2 for lagers.  For liquid yeast, set the *Yeast Viability*, or tick *Calculate Viability From Date* and enter
+the date the yeast was produced.  The tool then tells you:
+
+* the number of yeast cells you need;
+* how many vials or smack packs that is without a starter;
+* how much dry yeast that is;
+* or, if you are making a starter, how big it needs to be, given the number of vials or packs you put into it and how
+  you aerate it.
+
+=== Priming Calculator
+
+Works out how much sugar to add when bottling, to get the carbonation you want.  It starts with the packaged volume of
+the current recipe.
+
+Enter the volume of beer, its temperature (which affects how much CO~2~ is already in it), and the carbonation you want,
+in volumes of CO~2~.  Then choose what you are priming with: corn sugar (glucose monohydrate), anhydrous glucose, table
+sugar (sucrose) or dry malt extract.
+
+=== Refractometer Tools
+
+Once fermentation has started, the alcohol throws out a refractometer's readings.  This tool corrects for that.  Enter
+the original gravity -- either in Plato as you read it on the refractometer before fermentation, or as an SG -- and the
+current reading in Plato.  You get:
+
+* the actual current gravity;
+* the ABV and the ABW (alcohol by weight);
+* the refractive index and real extract.
+
+The tool doesn't apply a wort correction factor.  If your refractometer needs one, apply it to the readings before
+entering them.
+
+=== Scale Recipe
+
+Scales the current recipe to a different batch size, efficiency, or both.  It takes these from an equipment profile, so
+create one with the new batch size and efficiency first if you need to.
+
+The tool changes the recipe itself, so copy the recipe first (menu:Edit[Copy Selected Item(s)]) if you want to keep
+the original.  Fermentables, hops and miscellaneous ingredients are scaled.  The yeast and the boil time are not.  If
+the mash is kept in sync with the recipe, its water amounts and temperatures are recalculated; otherwise, open the mash
+editor and click btn:[Auto-Adjust].
+
+=== Hydrometer Temp Adjustment
+
+Hydrometers are calibrated to read correctly at one temperature, usually 20°C (or, for older ones, 15.5°C / 60°F).  To
+correct a reading taken at a different temperature, enter the reading, the temperature of the wort, and the calibration
+temperature.
+
+=== Alcohol Percentage Tool
+
+Works out the ABV from the OG and FG, using the UK Laboratory of the Government Chemist's formula.  Tick *Advanced
+Mode* to also correct the two readings for temperature, as in the hydrometer tool.
+
+=== Strike Water Calculator
+
+The top half works out the temperature of the strike water.  Enter the temperature of the grain, the mash temperature
+you want, and the amounts of grain and water.
+
+The bottom half is for step mashes by infusion: given how much water is already in the mash, the amount of grain, the
+current and target mash temperatures, and the temperature of the water you are adding, it works out how much water to
+add.
+
+Both assume your mash tun has been preheated.  For a whole mash, it is easier to use btn:[Auto-Adjust] in the mash
+editor (see Chapter 1), which does these calculations for every step.
+
+=== Ancestors
+
+Links two existing recipes, with one as a snapshot of the other.  See *Snapshots* in Chapter 2.
+
+=== Timers
+
+A set of brew-day timers.  Set the length of the boil, then either add timers yourself or click btn:[Load Current
+Recipe] to add one for each hop addition in the current recipe's boil.  Click btn:[Start] when the boil starts, and each
+timer sounds an alarm when its addition is due.  Each timer can have its own sound, and you can limit how long the
+alarms ring.  btn:[Hide Timers] puts the timers out of the way without stopping them.
+
+Timers count down to the end of the boil, so first wort hops and hops added after the boil (eg in a whirlpool) don't get
+timers.

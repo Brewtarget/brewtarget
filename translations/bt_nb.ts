@@ -859,7 +859,7 @@
     </message>
     <message>
         <source>Micelleneous</source>
-        <translation type="unfinished">Diverse</translation>
+        <translation type="obsolete">Diverse</translation>
     </message>
     <message>
         <source>Yeast</source>
@@ -912,6 +912,10 @@
     <message>
         <source>Print</source>
         <translation type="unfinished">Skriv ut</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation type="unfinished">Diverse</translation>
     </message>
 </context>
 <context>
@@ -1080,6 +1084,183 @@
     <message>
         <source>Enter a unique name for the copy of %1.</source>
         <translation type="vanished">Skriv inn et unikt navn for kopien av %1.</translation>
+    </message>
+</context>
+<context>
+    <name>CatalogTranslations</name>
+    <message>
+        <source>Show only non-zero inventory</source>
+        <translation type="unfinished">Vis bare beholdning som ikke er null</translation>
+    </message>
+</context>
+<context>
+    <name>CommonContextMenusTranslations</name>
+    <message>
+        <source>New</source>
+        <translation type="unfinished">Ny</translation>
+    </message>
+    <message>
+        <source>Folder</source>
+        <translation type="unfinished">Mappe</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation type="unfinished">Kopier</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation type="unfinished">Slett</translation>
+    </message>
+    <message>
+        <source>Copy %1</source>
+        <translation type="unfinished">Kopier %1</translation>
+    </message>
+    <message>
+        <source>Enter a unique name for the copy of %1.</source>
+        <translation type="unfinished">Skriv inn et unikt navn for kopien av %1.</translation>
+    </message>
+    <message>
+        <source>An empty name will skip copying this %1.</source>
+        <translation type="unfinished">Et tomt navn hopper over kopieringen av denne %1.</translation>
+    </message>
+    <message>
+        <source>Cancel All</source>
+        <translation type="unfinished">Avbryt alle</translation>
+    </message>
+    <message>
+        <source>Delete %1</source>
+        <translation type="unfinished">Slett %1</translation>
+    </message>
+    <message>
+        <source>Delete %1 #%2 &quot;%3&quot;?</source>
+        <translation type="unfinished">Slette %1 #%2 «%3»?</translation>
+    </message>
+    <message>
+        <source>%1 in use</source>
+        <translation type="unfinished">%1 i bruk</translation>
+    </message>
+    <message numerus="yes">
+        <source>Cannot delete this %1, as it is used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform>Kan ikke slette denne %1, siden den brukes i %n oppskrift</numerusform>
+            <numerusform>Kan ikke slette denne %1, siden den brukes i %n oppskrifter</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Merge %1 records</source>
+        <translation type="unfinished">Slå sammen %1-poster</translation>
+    </message>
+    <message>
+        <source>%1 records differ</source>
+        <translation type="unfinished">%1-poster er forskjellige</translation>
+    </message>
+    <message numerus="yes">
+        <source>WARNING: %1 records to be merged have %n difference(s).  Do you want to merge anyway?</source>
+        <comment>0</comment>
+        <translation type="unfinished">
+            <numerusform>ADVARSEL: %1-postene som skal slås sammen har %n forskjell.  Vil du slå dem sammen likevel?</numerusform>
+            <numerusform>ADVARSEL: %1-postene som skal slås sammen har %n forskjeller.  Vil du slå dem sammen likevel?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Attempt to merge %1 %2 records? (NOTE: &lt;b&gt;This action cannot be undone!&lt;/b&gt;  It is intended for use where the records are identical or as near as makes no difference.  Use on non-identical records risks data loss.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Please make sure you have a backup of your database file before using this function!&lt;/b&gt;</source>
+        <translation type="unfinished">Forsøke å slå sammen %1 %2-poster? (MERK: &lt;b&gt;Denne handlingen kan ikke angres!&lt;/b&gt;  Den er ment for tilfeller der postene er identiske eller så godt som like.  Bruk på ulike poster kan føre til tap av data.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Sørg for at du har en sikkerhetskopi av databasefilen før du bruker denne funksjonen!&lt;/b&gt;</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n field(s) differ between %1 #%2 and %1 #%3.  If you continue, %1 #%3 will be deleted and all uses of it will be replaced by %1 #%2.  This &lt;b&gt;cannot&lt;/b&gt; be undone.&lt;br&gt;&lt;br&gt;%4</source>
+        <comment>0</comment>
+        <translation type="unfinished">
+            <numerusform>%n felt er forskjellig mellom %1 #%2 og %1 #%3.  Hvis du fortsetter, blir %1 #%3 slettet, og all bruk av den erstattes med %1 #%2.  Dette kan &lt;b&gt;ikke&lt;/b&gt; angres.&lt;br&gt;&lt;br&gt;%4</numerusform>
+            <numerusform>%n felt er forskjellige mellom %1 #%2 og %1 #%3.  Hvis du fortsetter, blir %1 #%3 slettet, og all bruk av den erstattes med %1 #%2.  Dette kan &lt;b&gt;ikke&lt;/b&gt; angres.&lt;br&gt;&lt;br&gt;%4</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Stock Purchase</source>
+        <translation type="unfinished">Lagerinnkjøp</translation>
+    </message>
+    <message>
+        <source>Add to recipe</source>
+        <translation type="unfinished">Legg til i oppskrift</translation>
+    </message>
+    <message>
+        <source>Set for recipe</source>
+        <translation type="unfinished">Sett for oppskrift</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation type="unfinished">Rediger</translation>
+    </message>
+    <message>
+        <source>Show stock purchases</source>
+        <translation type="unfinished">Vis lagerinnkjøp</translation>
+    </message>
+    <message>
+        <source>Merge selected</source>
+        <translation type="unfinished">Slå sammen valgte</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation type="unfinished">Gi nytt navn</translation>
+    </message>
+    <message>
+        <source>%1 name</source>
+        <translation type="unfinished">%1-navn</translation>
+    </message>
+    <message>
+        <source>%1 name:</source>
+        <translation type="unfinished">%1-navn:</translation>
+    </message>
+    <message>
+        <source>Change %1 Name</source>
+        <translation type="unfinished">Endre %1-navn</translation>
+    </message>
+    <message>
+        <source>Snapshots</source>
+        <translation type="unfinished">Øyeblikksbilder</translation>
+    </message>
+    <message>
+        <source>Show Snapshots</source>
+        <translation type="unfinished">Vis øyeblikksbilder</translation>
+    </message>
+    <message>
+        <source>Hide Snapshots</source>
+        <translation type="unfinished">Skjul øyeblikksbilder</translation>
+    </message>
+    <message>
+        <source>Detach Recipe</source>
+        <translation type="unfinished">Koble fra oppskrift</translation>
+    </message>
+    <message>
+        <source>Snapshot Recipe</source>
+        <translation type="unfinished">Ta øyeblikksbilde av oppskrift</translation>
+    </message>
+    <message>
+        <source>Brew It!</source>
+        <translation type="unfinished">Start brygg!</translation>
+    </message>
+    <message>
+        <source>Brew again</source>
+        <translation type="unfinished">Brygg igjen</translation>
+    </message>
+    <message>
+        <source>Change date</source>
+        <translation type="unfinished">Forandre dato</translation>
+    </message>
+    <message>
+        <source>Nothing to Export</source>
+        <translation type="unfinished">Ingenting å eksportere</translation>
+    </message>
+    <message>
+        <source>Nothing is selected or none of the selected things can be exported</source>
+        <translation type="unfinished">Ingenting er valgt, eller ingen av de valgte elementene kan eksporteres</translation>
+    </message>
+    <message>
+        <source>Export (to dotBeer, BeerXML or BeerJSON)</source>
+        <translation type="unfinished">Eksporter (til dotBeer, BeerXML eller BeerJSON)</translation>
+    </message>
+    <message>
+        <source>Import (from dotBeer, BeerXML or BeerJSON)</source>
+        <translation type="unfinished">Importer (fra dotBeer, BeerXML eller BeerJSON)</translation>
     </message>
 </context>
 <context>
@@ -2500,22 +2681,6 @@ Klikk «OK» for å avslutte %2 slik at du kan oppgradere til en nyere versjon.
 <context>
     <name>Derived</name>
     <message>
-        <source>New</source>
-        <translation type="unfinished">Ny</translation>
-    </message>
-    <message>
-        <source>Folder</source>
-        <translation type="unfinished">Mappe</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="unfinished">Kopier</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation type="unfinished">Slett</translation>
-    </message>
-    <message>
         <source>Export</source>
         <translation type="obsolete">Eksportér</translation>
     </message>
@@ -2524,296 +2689,10 @@ Klikk «OK» for å avslutte %2 slik at du kan oppgradere til en nyere versjon.
         <translation type="obsolete">Importér</translation>
     </message>
     <message>
-        <source>Copy %1</source>
-        <translation type="unfinished">Kopier %1</translation>
-    </message>
-    <message>
-        <source>Enter a unique name for the copy of %1.</source>
-        <translation type="unfinished">Skriv inn et unikt navn for kopien av %1.</translation>
-    </message>
-    <message>
-        <source>An empty name will skip copying this %1.</source>
-        <translation type="unfinished">Et tomt navn hopper over kopieringen av denne %1.</translation>
-    </message>
-    <message>
-        <source>Cancel All</source>
-        <translation type="unfinished">Avbryt alle</translation>
-    </message>
-    <message>
-        <source>Delete %1</source>
-        <translation type="unfinished">Slett %1</translation>
-    </message>
-    <message>
         <source>Delete %1 %2?</source>
         <translation type="obsolete">Slett %1 %2?</translation>
     </message>
-    <message>
-        <source>Folder name</source>
-        <translation type="unfinished">Mappenavn</translation>
-    </message>
-    <message>
-        <source>Folder name:</source>
-        <translation type="unfinished">Mappenavn:</translation>
-    </message>
-    <message>
-        <source>Bad Name</source>
-        <translation type="unfinished">Dårlig navn</translation>
-    </message>
-    <message>
-        <source>A folder name must have at least one non-whitespace character in it</source>
-        <translation type="unfinished">Et mappenavn må inneholde minst ett tegn som ikke er mellomrom</translation>
-    </message>
-    <message>
-        <source>A folder name must have at least one non-/ character in it</source>
-        <translation type="unfinished">Et mappenavn må inneholde minst ett tegn som ikke er /</translation>
-    </message>
-    <message>
-        <source>Remove %1</source>
-        <translation type="unfinished">Fjern %1</translation>
-    </message>
-    <message>
-        <source>Delete %1 #%2 &quot;%3&quot;?</source>
-        <translation type="unfinished">Slette %1 #%2 «%3»?</translation>
-    </message>
-    <message>
-        <source>%1 in use</source>
-        <translation type="unfinished">%1 i bruk</translation>
-    </message>
-    <message numerus="yes">
-        <source>Cannot delete this %1, as it is used in %n recipe(s)</source>
-        <translation type="unfinished">
-            <numerusform>Kan ikke slette denne %1, siden den brukes i %n oppskrift</numerusform>
-            <numerusform>Kan ikke slette denne %1, siden den brukes i %n oppskrifter</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Invalid!</source>
-        <translation type="unfinished">Ugyldig!</translation>
-    </message>
-    <message>
-        <source>Merge %1 records</source>
-        <translation type="unfinished">Slå sammen %1-poster</translation>
-    </message>
-    <message>
-        <source>%1 records differ</source>
-        <translation type="unfinished">%1-poster er forskjellige</translation>
-    </message>
-    <message numerus="yes">
-        <source>WARNING: %1 records to be merged have %n difference(s).  Do you want to merge anyway?</source>
-        <comment>0</comment>
-        <translation type="unfinished">
-            <numerusform>ADVARSEL: %1-postene som skal slås sammen har %n forskjell.  Vil du slå dem sammen likevel?</numerusform>
-            <numerusform>ADVARSEL: %1-postene som skal slås sammen har %n forskjeller.  Vil du slå dem sammen likevel?</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Attempt to merge %1 %2 records? (NOTE: &lt;b&gt;This action cannot be undone!&lt;/b&gt;  It is intended for use where the records are identical or as near as makes no difference.  Use on non-identical records risks data loss.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Please make sure you have a backup of your database file before using this function!&lt;/b&gt;</source>
-        <translation type="unfinished">Forsøke å slå sammen %1 %2-poster? (MERK: &lt;b&gt;Denne handlingen kan ikke angres!&lt;/b&gt;  Den er ment for tilfeller der postene er identiske eller så godt som like.  Bruk på ulike poster kan føre til tap av data.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Sørg for at du har en sikkerhetskopi av databasefilen før du bruker denne funksjonen!&lt;/b&gt;</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n field(s) differ between %1 #%2 and %1 #%3.  If you continue, %1 #%3 will be deleted and all uses of it will be replaced by %1 #%2.  This &lt;b&gt;cannot&lt;/b&gt; be undone.&lt;br&gt;&lt;br&gt;%4</source>
-        <comment>0</comment>
-        <translation type="unfinished">
-            <numerusform>%n felt er forskjellig mellom %1 #%2 og %1 #%3.  Hvis du fortsetter, blir %1 #%3 slettet, og all bruk av den erstattes med %1 #%2.  Dette kan &lt;b&gt;ikke&lt;/b&gt; angres.&lt;br&gt;&lt;br&gt;%4</numerusform>
-            <numerusform>%n felt er forskjellige mellom %1 #%2 og %1 #%3.  Hvis du fortsetter, blir %1 #%3 slettet, og all bruk av den erstattes med %1 #%2.  Dette kan &lt;b&gt;ikke&lt;/b&gt; angres.&lt;br&gt;&lt;br&gt;%4</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Owner ID</source>
-        <translation type="unfinished">Eier-ID</translation>
-    </message>
-    <message>
-        <source>Amount</source>
-        <translation type="unfinished">Mengde</translation>
-    </message>
-    <message>
-        <source>Is Weight</source>
-        <translation type="unfinished">Er vekt</translation>
-    </message>
-    <message>
-        <source>Measure</source>
-        <translation type="unfinished">Mål</translation>
-    </message>
-    <message>
-        <source>Quantity</source>
-        <translation type="unfinished">Antall</translation>
-    </message>
-    <message>
-        <source>Unit</source>
-        <translation type="unfinished">Enhet</translation>
-    </message>
-    <message>
-        <source>Ramp Time</source>
-        <translation type="unfinished">Opptrappingstid</translation>
-    </message>
-    <message>
-        <source>Start Temperature</source>
-        <translation type="unfinished">Starttemperatur</translation>
-    </message>
-    <message>
-        <source>Step Time</source>
-        <translation type="unfinished">Trinntid</translation>
-    </message>
-    <message>
-        <source>№ Steps</source>
-        <translation type="unfinished">Ant. trinn</translation>
-    </message>
-    <message>
-        <source>Steps</source>
-        <translation type="unfinished">Trinn</translation>
-    </message>
-    <message>
-        <source>Ingredient ID</source>
-        <translation type="unfinished">Ingrediens-ID</translation>
-    </message>
-    <message>
-        <source>Amount Ordered</source>
-        <translation type="unfinished">Bestilt mengde</translation>
-    </message>
-    <message>
-        <source>Amount Received</source>
-        <translation type="unfinished">Mottatt mengde</translation>
-    </message>
-    <message>
-        <source>Amount Remaining</source>
-        <translation type="unfinished">Gjenværende mengde</translation>
-    </message>
-    <message>
-        <source>Amount Used</source>
-        <translation type="unfinished">Brukt mengde</translation>
-    </message>
-    <message>
-        <source>Number</source>
-        <translation type="unfinished">Nummer</translation>
-    </message>
-    <message>
-        <source>Quantity Remaining</source>
-        <translation type="unfinished">Gjenværende antall</translation>
-    </message>
-    <message>
-        <source>Show only non-zero inventory</source>
-        <translation type="unfinished">Vis bare beholdning som ikke er null</translation>
-    </message>
-    <message>
-        <source>Stock Purchase</source>
-        <translation type="unfinished">Lagerinnkjøp</translation>
-    </message>
-    <message>
-        <source>Add to recipe</source>
-        <translation type="unfinished">Legg til i oppskrift</translation>
-    </message>
-    <message>
-        <source>Set for recipe</source>
-        <translation type="unfinished">Sett for oppskrift</translation>
-    </message>
-    <message>
-        <source>Edit</source>
-        <translation type="unfinished">Rediger</translation>
-    </message>
-    <message>
-        <source>Show stock purchases</source>
-        <translation type="unfinished">Vis lagerinnkjøp</translation>
-    </message>
-    <message>
-        <source>Merge selected</source>
-        <translation type="unfinished">Slå sammen valgte</translation>
-    </message>
-    <message>
-        <source>Rename</source>
-        <translation type="unfinished">Gi nytt navn</translation>
-    </message>
-    <message>
-        <source>%1 name</source>
-        <translation type="unfinished">%1-navn</translation>
-    </message>
-    <message>
-        <source>%1 name:</source>
-        <translation type="unfinished">%1-navn:</translation>
-    </message>
-    <message>
-        <source>Change %1 Name</source>
-        <translation type="unfinished">Endre %1-navn</translation>
-    </message>
-    <message>
-        <source>Snapshots</source>
-        <translation type="unfinished">Øyeblikksbilder</translation>
-    </message>
-    <message>
-        <source>Show Snapshots</source>
-        <translation type="unfinished">Vis øyeblikksbilder</translation>
-    </message>
-    <message>
-        <source>Hide Snapshots</source>
-        <translation type="unfinished">Skjul øyeblikksbilder</translation>
-    </message>
-    <message>
-        <source>Detach Recipe</source>
-        <translation type="unfinished">Koble fra oppskrift</translation>
-    </message>
-    <message>
-        <source>Snapshot Recipe</source>
-        <translation type="unfinished">Ta øyeblikksbilde av oppskrift</translation>
-    </message>
-    <message>
-        <source>Brew It!</source>
-        <translation type="unfinished">Start brygg!</translation>
-    </message>
-    <message>
-        <source>Brew again</source>
-        <translation type="unfinished">Brygg igjen</translation>
-    </message>
-    <message>
-        <source>Change date</source>
-        <translation type="unfinished">Forandre dato</translation>
-    </message>
-    <message>
-        <source>Contained in Folder</source>
-        <translation type="unfinished">Ligger i mappe</translation>
-    </message>
-    <message>
-        <source>Contained in Folder ID</source>
-        <translation type="unfinished">Mappe-ID</translation>
-    </message>
-    <message>
-        <source>Invalid Name</source>
-        <translation type="unfinished">Ugyldig navn</translation>
-    </message>
-    <message>
-        <source>Folder name cannot be blank (and cannot contain &apos;/&apos;)</source>
-        <translation type="unfinished">Mappenavnet kan ikke være tomt (og kan ikke inneholde «/»)</translation>
-    </message>
-    <message>
-        <source>Nothing to Export</source>
-        <translation type="unfinished">Ingenting å eksportere</translation>
-    </message>
-    <message>
-        <source>Nothing is selected or none of the selected things can be exported</source>
-        <translation type="unfinished">Ingenting er valgt, eller ingen av de valgte elementene kan eksporteres</translation>
-    </message>
-    <message>
-        <source>Export (to dotBeer, BeerXML or BeerJSON)</source>
-        <translation type="unfinished">Eksporter (til dotBeer, BeerXML eller BeerJSON)</translation>
-    </message>
-    <message>
-        <source>Import (from dotBeer, BeerXML or BeerJSON)</source>
-        <translation type="unfinished">Importer (fra dotBeer, BeerXML eller BeerJSON)</translation>
-    </message>
-    <message>
-        <source>Contained in Folder Path</source>
-        <translation type="unfinished">Mappesti</translation>
-    </message>
-    <message>
-        <source>Locked</source>
-        <translation type="unfinished">Låst</translation>
-    </message>
-</context>
-<context>
-    <name>Derived::StockUseClass</name>
-    <message>
-        <source>Use of %1 in %2</source>
-        <translation type="unfinished">Bruk av %1 i %2</translation>
-    </message>
-</context>
+    </context>
 <context>
     <name>EditorBase</name>
     <message>
@@ -2823,6 +2702,87 @@ Klikk «OK» for å avslutte %2 slik at du kan oppgradere til en nyere versjon.
     <message>
         <source>You have made changes to %1 &quot;%2&quot; that have not been saved.  Discard them?</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>EditorTranslations</name>
+    <message>
+        <source>%1 #%2</source>
+        <translation type="unfinished">%1 #%2</translation>
+    </message>
+    <message>
+        <source>This new %1 will be used by this recipe when you click Save.</source>
+        <translation type="unfinished">Denne nye %1 blir brukt av denne oppskriften når du klikker Lagre.</translation>
+    </message>
+    <message>
+        <source>Unlock %1?</source>
+        <translation type="unfinished">Låse opp %1?</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to unlock &quot;%1&quot;?</source>
+        <translation type="unfinished">Er du sikker på at du vil låse opp «%1»?</translation>
+    </message>
+    <message>
+        <source>Locking is there to stop this %1 being changed by accident.  If you want to make changes for one recipe, it is usually better to make a copy for that recipe instead.
+
+%2</source>
+        <translation type="unfinished">Låsing hindrer at denne %1 endres ved et uhell.  Hvis du vil gjøre endringer for én oppskrift, er det vanligvis bedre å lage en kopi for den oppskriften i stedet.
+
+%2</translation>
+    </message>
+    <message>
+        <source>Unlock</source>
+        <translation type="unfinished">Lås opp</translation>
+    </message>
+    <message>
+        <source>Recipe is locked</source>
+        <translation type="unfinished">Oppskriften er låst</translation>
+    </message>
+    <message>
+        <source>This recipe is locked, so you cannot add a %1 to it.</source>
+        <translation type="unfinished">Denne oppskriften er låst, så du kan ikke legge til %1 i den.</translation>
+    </message>
+    <message>
+        <source>%1 for %2</source>
+        <translation type="unfinished">%1 for %2</translation>
+    </message>
+</context>
+<context>
+    <name>EnumeratedItemsWidgetTranslations</name>
+    <message>
+        <source>Remove %1</source>
+        <translation type="unfinished">Fjern %1</translation>
+    </message>
+    <message>
+        <source>Add %1</source>
+        <translation type="unfinished">Legg til %1</translation>
+    </message>
+    <message>
+        <source>Remove selected %1</source>
+        <translation type="unfinished">Fjern valgt %1</translation>
+    </message>
+    <message>
+        <source>Move selected %1 up</source>
+        <translation type="unfinished">Flytt valgt %1 opp</translation>
+    </message>
+    <message>
+        <source>Move selected %1 down</source>
+        <translation type="unfinished">Flytt valgt %1 ned</translation>
+    </message>
+    <message>
+        <source>Edit selected %1</source>
+        <translation type="unfinished">Rediger valgt %1</translation>
+    </message>
+</context>
+<context>
+    <name>EnumeratedTranslations</name>
+    <message>
+        <source>Owner ID</source>
+        <translation type="unfinished">Eier-ID</translation>
+    </message>
+    <message>
+        <source>Number</source>
+        <translation type="unfinished">Nummer</translation>
     </message>
 </context>
 <context>
@@ -3054,6 +3014,14 @@ Klikk «OK» for å avslutte %2 slik at du kan oppgradere til en nyere versjon.
     <message>
         <source>Batch Size</source>
         <translation type="unfinished">Bryggevolum</translation>
+    </message>
+    <message>
+        <source>Hop Absorption (Leaf)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hop Absorption (Pellets)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -3860,6 +3828,21 @@ Klikk «OK» for å avslutte %2 slik at du kan oppgradere til en nyere versjon.
     </message>
 </context>
 <context>
+    <name>FolderPropertyTranslations</name>
+    <message>
+        <source>Contained in Folder</source>
+        <translation type="unfinished">Ligger i mappe</translation>
+    </message>
+    <message>
+        <source>Contained in Folder ID</source>
+        <translation type="unfinished">Mappe-ID</translation>
+    </message>
+    <message>
+        <source>Contained in Folder Path</source>
+        <translation type="unfinished">Mappesti</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Online Help</source>
@@ -3990,7 +3973,7 @@ Klikk «OK» for å avslutte %2 slik at du kan oppgradere til en nyere versjon.
     </message>
     <message>
         <source>WetLeaf</source>
-        <translation type="unfinished">Våt blomst</translation>
+        <translation type="obsolete">Våt blomst</translation>
     </message>
     <message>
         <source>Powder</source>
@@ -4131,6 +4114,10 @@ Klikk «OK» for å avslutte %2 slik at du kan oppgradere til en nyere versjon.
     <message>
         <source>Six Month Alpha Loss</source>
         <translation type="unfinished">Alfatap over seks måneder</translation>
+    </message>
+    <message>
+        <source>Wet Leaf</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4443,10 +4430,34 @@ Klikk «OK» for å avslutte %2 slik at du kan oppgradere til en nyere versjon.
     </message>
 </context>
 <context>
-    <name>IngredientName</name>
+    <name>IngredientAmountTranslations</name>
     <message>
-        <source>Purchase of %1 </source>
-        <translation type="unfinished">Innkjøp av %1 </translation>
+        <source>Invalid!</source>
+        <translation type="unfinished">Ugyldig!</translation>
+    </message>
+    <message>
+        <source>Amount</source>
+        <translation type="unfinished">Mengde</translation>
+    </message>
+    <message>
+        <source>Is Weight</source>
+        <translation type="unfinished">Er vekt</translation>
+    </message>
+    <message>
+        <source>Measure</source>
+        <translation type="unfinished">Mål</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation type="unfinished">Antall</translation>
+    </message>
+    <message>
+        <source>Unit</source>
+        <translation type="unfinished">Enhet</translation>
+    </message>
+    <message>
+        <source>Ingredient ID</source>
+        <translation type="unfinished">Ingrediens-ID</translation>
     </message>
 </context>
 <context>
@@ -4526,29 +4537,6 @@ Klikk «OK» for å avslutte %2 slik at du kan oppgradere til en nyere versjon.
     </message>
 </context>
 <context>
-    <name>Item</name>
-    <message>
-        <source>Add %1</source>
-        <translation type="unfinished">Legg til %1</translation>
-    </message>
-    <message>
-        <source>Remove selected %1</source>
-        <translation type="unfinished">Fjern valgt %1</translation>
-    </message>
-    <message>
-        <source>Move selected %1 up</source>
-        <translation type="unfinished">Flytt valgt %1 opp</translation>
-    </message>
-    <message>
-        <source>Move selected %1 down</source>
-        <translation type="unfinished">Flytt valgt %1 ned</translation>
-    </message>
-    <message>
-        <source>Edit selected %1</source>
-        <translation type="unfinished">Rediger valgt %1</translation>
-    </message>
-</context>
-<context>
     <name>LockAndShareBar</name>
     <message>
         <source>Make a copy for this recipe</source>
@@ -4573,6 +4561,13 @@ Klikk «OK» for å avslutte %2 slik at du kan oppgradere til en nyere versjon.
     <message>
         <source>Prevent this from being changed.  You will still be able to use it in recipes, and to make copies of it.</source>
         <translation type="unfinished">Hindre at dette endres.  Du kan fortsatt bruke det i oppskrifter og lage kopier av det.</translation>
+    </message>
+</context>
+<context>
+    <name>LockablePropertyTranslations</name>
+    <message>
+        <source>Locked</source>
+        <translation type="unfinished">Låst</translation>
     </message>
 </context>
 <context>
@@ -4907,6 +4902,70 @@ Hvis du trenger hjelp, kan du opprette en sak på %1</translation>
     <message>
         <source>Remove from Recipe</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The mash in this recipe has %1 of water, but needs %2 to give the target pre-boil volume of %3 (allowing for grain absorption and losses in the mash tun).  So you would get less wort than the recipe expects.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The mash in this recipe has %1 of water, but only needs %2 to give the target pre-boil volume of %3 (allowing for grain absorption and losses in the mash tun).  So you would get more wort than the recipe expects.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mash water does not match recipe</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>You can fix this with Auto-Adjust in the mash editor.  Do you want to brew this recipe anyway?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Pre-Boil Size</source>
+        <translation type="unfinished">Endre volum før kok</translation>
+    </message>
+    <message>
+        <source>Pre-boil size not changed to match the new batch size, because the boil is locked.  You can change it on the Boil tab.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-boil size not changed to match the new batch size, because the boil is shared with other recipes.  You can change it on the Boil tab.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unable to open manual</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not open the user manual.  You can read it online at %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change %1 on %2 Recipe</source>
+        <translation type="unfinished">Endre %1 i oppskriften %2</translation>
+    </message>
+    <message>
+        <source>Use a copy of mash?</source>
+        <translation type="unfinished">Bruke en kopi av mesken?</translation>
+    </message>
+    <message>
+        <source>The mash &quot;%1&quot; adjusts automatically to the recipe that uses it (&quot;%2&quot;), so it can&apos;t be shared with another recipe.</source>
+        <translation type="unfinished">Mesken «%1» justeres automatisk etter oppskriften som bruker den («%2»), så den kan ikke deles med en annen oppskrift.</translation>
+    </message>
+    <message>
+        <source>Do you want to use a copy of it for this recipe?</source>
+        <translation type="unfinished">Vil du bruke en kopi av den for denne oppskriften?</translation>
+    </message>
+    <message>
+        <source>Use a copy</source>
+        <translation type="unfinished">Bruk en kopi</translation>
+    </message>
+    <message>
+        <source>Use equipment sizes?</source>
+        <translation type="unfinished">Bruke utstyrets størrelser?</translation>
+    </message>
+    <message>
+        <source>Would you like to set the recipe&apos;s batch size to %1 and pre-boil size to %2, as specified by the equipment &quot;%3&quot;?</source>
+        <translation type="unfinished">Vil du sette oppskriftens bryggevolum til %1 og volum før kok til %2, slik utstyret «%3» angir?</translation>
     </message>
 </context>
 <context>
@@ -5665,7 +5724,7 @@ Vil du lage en kopi av denne mesken for den oppskriften, slik at du kan gjøre d
     </message>
     <message>
         <source>Phosphoric acid (H₃PO₄)</source>
-        <translation type="unfinished">Fosforsyre (H₃PO₄)</translation>
+        <translation type="obsolete">Fosforsyre (H₃PO₄)</translation>
     </message>
     <message>
         <source>Anhydrous Calcium Chloride (CaCl₂)</source>
@@ -5697,11 +5756,23 @@ Vil du lage en kopi av denne mesken for den oppskriften, slik at du kan gjøre d
     </message>
     <message>
         <source>sulfuric acid (H₂SO₄)</source>
-        <translation type="unfinished">svovelsyre (H₂SO₄)</translation>
+        <translation type="obsolete">svovelsyre (H₂SO₄)</translation>
     </message>
     <message>
         <source>hydrochloric acid (HCl)</source>
-        <translation type="unfinished">saltsyre (HCl)</translation>
+        <translation type="obsolete">saltsyre (HCl)</translation>
+    </message>
+    <message>
+        <source>Phosphoric Acid (H₃PO₄)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sulfuric Acid (H₂SO₄)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hydrochloric Acid (HCl)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5851,142 +5922,10 @@ Vil du lage en kopi av denne mesken for den oppskriften, slik at du kan gjøre d
 <context>
     <name>NE</name>
     <message>
-        <source>Change %1 %2</source>
-        <translation type="unfinished">Endre %1 %2</translation>
-    </message>
-    <message>
-        <source>Change %1 on %2 Recipe</source>
-        <translation type="unfinished">Endre %1 i oppskriften %2</translation>
-    </message>
-    <message>
         <source>Name</source>
         <translation type="obsolete">Navn</translation>
     </message>
-    <message>
-        <source>%1 #%2</source>
-        <translation type="unfinished">%1 #%2</translation>
-    </message>
-    <message>
-        <source>This new %1 will be used by this recipe when you click Save.</source>
-        <translation type="unfinished">Denne nye %1 blir brukt av denne oppskriften når du klikker Lagre.</translation>
-    </message>
-    <message>
-        <source>Unlock %1?</source>
-        <translation type="unfinished">Låse opp %1?</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to unlock &quot;%1&quot;?</source>
-        <translation type="unfinished">Er du sikker på at du vil låse opp «%1»?</translation>
-    </message>
-    <message>
-        <source>Locking is there to stop this %1 being changed by accident.  If you want to make changes for one recipe, it is usually better to make a copy for that recipe instead.
-
-%2</source>
-        <translation type="unfinished">Låsing hindrer at denne %1 endres ved et uhell.  Hvis du vil gjøre endringer for én oppskrift, er det vanligvis bedre å lage en kopi for den oppskriften i stedet.
-
-%2</translation>
-    </message>
-    <message>
-        <source>Unlock</source>
-        <translation type="unfinished">Lås opp</translation>
-    </message>
-    <message>
-        <source>Recipe is locked</source>
-        <translation type="unfinished">Oppskriften er låst</translation>
-    </message>
-    <message>
-        <source>This recipe is locked, so you cannot add a %1 to it.</source>
-        <translation type="unfinished">Denne oppskriften er låst, så du kan ikke legge til %1 i den.</translation>
-    </message>
-    <message>
-        <source>%1 for %2</source>
-        <translation type="unfinished">%1 for %2</translation>
-    </message>
-    <message>
-        <source>%1 (copy for %2)</source>
-        <translation type="unfinished">%1 (kopi for %2)</translation>
-    </message>
-    <message>
-        <source>It is locked, so it cannot be changed.</source>
-        <translation type="unfinished">Den er låst, så den kan ikke endres.</translation>
-    </message>
-    <message numerus="yes">
-        <source>It cannot be changed because it is used by %n locked recipe(s): %1.</source>
-        <translation type="unfinished">
-            <numerusform>Den kan ikke endres fordi den brukes av %n låst oppskrift: %1.</numerusform>
-            <numerusform>Den kan ikke endres fordi den brukes av %n låste oppskrifter: %1.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Any changes you make here will affect all of them.</source>
-        <translation type="unfinished">Endringer du gjør her påvirker alle sammen.</translation>
-    </message>
-    <message>
-        <source>It cannot be changed because the recipe &quot;%1&quot; is locked.</source>
-        <translation type="unfinished">Den kan ikke endres fordi oppskriften «%1» er låst.</translation>
-    </message>
-    <message>
-        <source>Use a copy of mash?</source>
-        <translation type="unfinished">Bruke en kopi av mesken?</translation>
-    </message>
-    <message>
-        <source>The mash &quot;%1&quot; adjusts automatically to the recipe that uses it (&quot;%2&quot;), so it can&apos;t be shared with another recipe.</source>
-        <translation type="unfinished">Mesken «%1» justeres automatisk etter oppskriften som bruker den («%2»), så den kan ikke deles med en annen oppskrift.</translation>
-    </message>
-    <message>
-        <source>Do you want to use a copy of it for this recipe?</source>
-        <translation type="unfinished">Vil du bruke en kopi av den for denne oppskriften?</translation>
-    </message>
-    <message>
-        <source>Use a copy</source>
-        <translation type="unfinished">Bruk en kopi</translation>
-    </message>
-    <message>
-        <source>Use equipment sizes?</source>
-        <translation type="unfinished">Bruke utstyrets størrelser?</translation>
-    </message>
-    <message>
-        <source>Would you like to set the recipe&apos;s batch size to %1 and pre-boil size to %2, as specified by the equipment &quot;%3&quot;?</source>
-        <translation type="unfinished">Vil du sette oppskriftens bryggevolum til %1 og volum før kok til %2, slik utstyret «%3» angir?</translation>
-    </message>
-    <message>
-        <source>Change Batch Size</source>
-        <translation type="unfinished">Endre bryggevolum</translation>
-    </message>
-    <message>
-        <source>Change Pre-Boil Size</source>
-        <translation type="unfinished">Endre volum før kok</translation>
-    </message>
-    <message>
-        <source>%1 not used by any recipe.</source>
-        <translation type="unfinished">%1 brukes ikke av noen oppskrift.</translation>
-    </message>
-    <message>
-        <source>%1 used only by one recipe (%2)%3.</source>
-        <translation type="unfinished">%1 brukes bare av én oppskrift (%2)%3.</translation>
-    </message>
-    <message numerus="yes">
-        <source>%1 also used by %n other recipe(s): %2.</source>
-        <translation type="unfinished">
-            <numerusform>%1 brukes også av %n annen oppskrift: %2.</numerusform>
-            <numerusform>%1 brukes også av %n andre oppskrifter: %2.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>%1 used by %n recipe(s): %2.</source>
-        <translation type="unfinished">
-            <numerusform>%1 brukes av %n oppskrift: %2.</numerusform>
-            <numerusform>%1 brukes av %n oppskrifter: %2.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>Note that this includes %n locked recipe(s): %1.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
-    </message>
-</context>
+    </context>
 <context>
     <name>NamedEntity</name>
     <message>
@@ -6015,7 +5954,7 @@ Vil du lage en kopi av denne mesken for den oppskriften, slik at du kan gjøre d
     </message>
 </context>
 <context>
-    <name>ObjectStoreUtils::NE</name>
+    <name>ObjectStoreUtilsTranslations</name>
     <message>
         <source>Unnamed %1</source>
         <translation type="unfinished">Navnløs %1</translation>
@@ -6094,6 +6033,10 @@ Vil du lage en kopi av denne mesken for den oppskriften, slik at du kan gjøre d
     <message>
         <source>Extra wort you need to boil off to hit planned OG</source>
         <translation type="unfinished">Ekstra vørter du må koke bort for å nå planlagt OG</translation>
+    </message>
+    <message>
+        <source>Recipe &quot;%1&quot; has no fermentables, so there is no OG to correct to.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -6321,7 +6264,7 @@ Vil du lage en kopi av denne mesken for den oppskriften, slik at du kan gjøre d
     </message>
 </context>
 <context>
-    <name>Owner</name>
+    <name>OwnedSetTranslations</name>
     <message>
         <source>Items</source>
         <translation type="unfinished">Elementer</translation>
@@ -6352,6 +6295,13 @@ Vil du lage en kopi av denne mesken for den oppskriften, slik at du kan gjøre d
     <message>
         <source>File %1 filename could not be saved</source>
         <translation type="unfinished">Filen %1 kunne ikke lagres</translation>
+    </message>
+</context>
+<context>
+    <name>PropertyHelperTranslations</name>
+    <message>
+        <source>Change %1 %2</source>
+        <translation type="unfinished">Endre %1 %2</translation>
     </message>
 </context>
 <context>
@@ -7049,11 +6999,11 @@ Loggfilen kan inneholde flere detaljer.</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Calories per</source>
-        <translation type="unfinished">Spesifikk varmekapasitet kalorier per</translation>
+        <translation type="obsolete">Spesifikk varmekapasitet kalorier per</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Joules per</source>
-        <translation type="unfinished">Spesifikk varmekapasitet joule per</translation>
+        <translation type="obsolete">Spesifikk varmekapasitet joule per</translation>
     </message>
     <message>
         <source>c/g·C</source>
@@ -7417,11 +7367,11 @@ Programmet avsluttes nå.</translation>
     </message>
     <message>
         <source>Heat Capacity Kilocalories per</source>
-        <translation type="unfinished">Varmekapasitet kilokalorier per</translation>
+        <translation type="obsolete">Varmekapasitet kilokalorier per</translation>
     </message>
     <message>
         <source>Heat Capacity Joules per</source>
-        <translation type="unfinished">Varmekapasitet joule per</translation>
+        <translation type="obsolete">Varmekapasitet joule per</translation>
     </message>
     <message>
         <source>kc/C</source>
@@ -7633,11 +7583,11 @@ Programmet avsluttes nå.</translation>
     </message>
     <message>
         <source>Specific Heat Capacity BTUs per</source>
-        <translation type="unfinished">Spesifikk varmekapasitet BTU per</translation>
+        <translation type="obsolete">Spesifikk varmekapasitet BTU per</translation>
     </message>
     <message>
         <source>Heat Capacity BTUs per</source>
-        <translation type="unfinished">Varmekapasitet BTU per</translation>
+        <translation type="obsolete">Varmekapasitet BTU per</translation>
     </message>
     <message>
         <source>Garetz&apos;s approximation</source>
@@ -7682,6 +7632,46 @@ Programmet avsluttes nå.</translation>
     <message>
         <source>Extremely Cloudy</source>
         <translation type="unfinished">Ekstremt uklar</translation>
+    </message>
+    <message>
+        <source>Could not load the %1 database driver (%2).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This usually means that the PostgreSQL client library (libpq.dll) or one of its dependencies is missing from the folder where %1 is installed.  Try re-installing %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PostgreSQL support is not currently included in the Mac version of %1.  For now, you will need to build %1 from source to use PostgreSQL.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This usually means that Qt&apos;s PostgreSQL driver, or the PostgreSQL client library (libpq) on which it depends, is not installed.  On Debian, Ubuntu and similar, try installing the libqt6sql6-psql package (eg with &apos;sudo apt install libqt6sql6-psql&apos;).  On openSUSE, the package is qt6-sql-postgresql.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specific Heat Capacity Calories per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specific Heat Capacity Joules per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specific Heat Capacity BTUs per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity Kilocalories per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity Joules per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity BTUs per ...</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -8327,6 +8317,31 @@ Sluttvolumet i primærgjæringskaret er %1.</translation>
     <message>
         <source>Expected Wort Clarity</source>
         <translation type="unfinished">Forventet klarhet i vørter</translation>
+    </message>
+    <message>
+        <source>
+You anticipate losing %1 with the hops.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Packaged Volume</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>plus %1 extra, which will stay in the hot liquor tank</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>
+Allow for losing about %1 between the fermenter and packaging (what is left in the fermenter, including with any dry hops, and in any aging or packaging vessel).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>Used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform>Brukt i %n oppskrift</numerusform>
+            <numerusform>Brukt i %n oppskrifter</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -9158,6 +9173,61 @@ Sluttvolumet i primærgjæringskaret er %1.</translation>
     </message>
 </context>
 <context>
+    <name>RecipeUtilsTranslations</name>
+    <message>
+        <source>%1 (copy for %2)</source>
+        <translation type="unfinished">%1 (kopi for %2)</translation>
+    </message>
+    <message>
+        <source>It is locked, so it cannot be changed.</source>
+        <translation type="unfinished">Den er låst, så den kan ikke endres.</translation>
+    </message>
+    <message numerus="yes">
+        <source>It cannot be changed because it is used by %n locked recipe(s): %1.</source>
+        <translation type="unfinished">
+            <numerusform>Den kan ikke endres fordi den brukes av %n låst oppskrift: %1.</numerusform>
+            <numerusform>Den kan ikke endres fordi den brukes av %n låste oppskrifter: %1.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Any changes you make here will affect all of them.</source>
+        <translation type="unfinished">Endringer du gjør her påvirker alle sammen.</translation>
+    </message>
+    <message>
+        <source>It cannot be changed because the recipe &quot;%1&quot; is locked.</source>
+        <translation type="unfinished">Den kan ikke endres fordi oppskriften «%1» er låst.</translation>
+    </message>
+    <message>
+        <source>%1 not used by any recipe.</source>
+        <translation type="unfinished">%1 brukes ikke av noen oppskrift.</translation>
+    </message>
+    <message>
+        <source>%1 used only by one recipe (%2)%3.</source>
+        <translation type="unfinished">%1 brukes bare av én oppskrift (%2)%3.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 also used by %n other recipe(s): %2.</source>
+        <translation type="unfinished">
+            <numerusform>%1 brukes også av %n annen oppskrift: %2.</numerusform>
+            <numerusform>%1 brukes også av %n andre oppskrifter: %2.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 used by %n recipe(s): %2.</source>
+        <translation type="unfinished">
+            <numerusform>%1 brukes av %n oppskrift: %2.</numerusform>
+            <numerusform>%1 brukes av %n oppskrifter: %2.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Note that this includes %n locked recipe(s): %1.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>RecipeWaterWidget</name>
     <message>
         <source>Minimum expected concentration is %1 ppm</source>
@@ -9345,7 +9415,19 @@ Sluttvolumet i primærgjæringskaret er %1.</translation>
     </message>
     <message>
         <source>The equipment and mash have been reset due to the fact that mash temperatures do not scale easily. Please re-run the mash wizard.</source>
-        <translation>Utstyret og mesken har blitt resatt fordi mesketemperaturen ikke lar seg skalere enkelt. Vær vennlig og kjør meskeveillederen på nytt.</translation>
+        <translation type="vanished">Utstyret og mesken har blitt resatt fordi mesketemperaturen ikke lar seg skalere enkelt. Vær vennlig og kjør meskeveillederen på nytt.</translation>
+    </message>
+    <message>
+        <source>The recipe has been scaled.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The mash is kept in sync with the recipe, so its water amounts and temperatures will be recalculated automatically.  Check the mash editor for any problems.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The amounts of water in the mash have not been changed, so you will probably need to use Auto-Adjust in the mash editor to work out new ones.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -9399,6 +9481,32 @@ Sluttvolumet i primærgjæringskaret er %1.</translation>
     <message>
         <source>End Gravity</source>
         <translation type="unfinished">Tetthet slutt</translation>
+    </message>
+</context>
+<context>
+    <name>StepOwnerTranslations</name>
+    <message>
+        <source>№ Steps</source>
+        <translation type="unfinished">Ant. trinn</translation>
+    </message>
+    <message>
+        <source>Steps</source>
+        <translation type="unfinished">Trinn</translation>
+    </message>
+</context>
+<context>
+    <name>StepTranslations</name>
+    <message>
+        <source>Ramp Time</source>
+        <translation type="unfinished">Opptrappingstid</translation>
+    </message>
+    <message>
+        <source>Start Temperature</source>
+        <translation type="unfinished">Starttemperatur</translation>
+    </message>
+    <message>
+        <source>Step Time</source>
+        <translation type="unfinished">Trinntid</translation>
     </message>
 </context>
 <context>
@@ -9492,6 +9600,37 @@ Sluttvolumet i primærgjæringskaret er %1.</translation>
     </message>
 </context>
 <context>
+    <name>StockPurchaseTranslations</name>
+    <message>
+        <source>Amount Ordered</source>
+        <translation type="unfinished">Bestilt mengde</translation>
+    </message>
+    <message>
+        <source>Amount Received</source>
+        <translation type="unfinished">Mottatt mengde</translation>
+    </message>
+    <message>
+        <source>Amount Remaining</source>
+        <translation type="unfinished">Gjenværende mengde</translation>
+    </message>
+    <message>
+        <source>Quantity Remaining</source>
+        <translation type="unfinished">Gjenværende antall</translation>
+    </message>
+    <message>
+        <source>Use of %1 in %2</source>
+        <translation type="unfinished">Bruk av %1 i %2</translation>
+    </message>
+    <message>
+        <source>%1 Stock Purchase</source>
+        <translation type="unfinished">Lagerinnkjøp (%1)</translation>
+    </message>
+    <message>
+        <source>Purchase of %1 (%2)</source>
+        <translation type="unfinished">Innkjøp av %1 (%2)</translation>
+    </message>
+</context>
+<context>
     <name>StockPurchaseYeastEditor</name>
     <message>
         <source>Yeast Stock Purchase Editor</source>
@@ -9564,6 +9703,21 @@ Sluttvolumet i primærgjæringskaret er %1.</translation>
     <message>
         <source>%1 Stock Use Editor</source>
         <translation type="unfinished">Redigering av lagerbruk for %1</translation>
+    </message>
+</context>
+<context>
+    <name>StockUseTranslations</name>
+    <message>
+        <source>Amount Remaining</source>
+        <translation type="unfinished">Gjenværende mengde</translation>
+    </message>
+    <message>
+        <source>Amount Used</source>
+        <translation type="unfinished">Brukt mengde</translation>
+    </message>
+    <message>
+        <source>Quantity Remaining</source>
+        <translation type="unfinished">Gjenværende antall</translation>
     </message>
 </context>
 <context>
@@ -9747,16 +9901,6 @@ Sluttvolumet i primærgjæringskaret er %1.</translation>
     </message>
 </context>
 <context>
-    <name>T</name>
-    <message numerus="yes">
-        <source>Used in %n recipe(s)</source>
-        <translation type="unfinished">
-            <numerusform>Brukt i %n oppskrift</numerusform>
-            <numerusform>Brukt i %n oppskrifter</numerusform>
-        </translation>
-    </message>
-</context>
-<context>
     <name>TimerDialog</name>
     <message>
         <source>Addition Timer</source>
@@ -9902,7 +10046,11 @@ Sluttvolumet i primærgjæringskaret er %1.</translation>
     </message>
     <message>
         <source>There are no boil addition, no timers generated.</source>
-        <translation type="unfinished">Det er ingen tilsettinger i kokingen, så ingen tidtakere ble laget.</translation>
+        <translation type="obsolete">Det er ingen tilsettinger i kokingen, så ingen tidtakere ble laget.</translation>
+    </message>
+    <message>
+        <source>There are no boil additions, so no timers were generated.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10104,6 +10252,72 @@ Sluttvolumet i primærgjæringskaret er %1.</translation>
     <message>
         <source>BrewNote</source>
         <translation type="obsolete">Bryggenotat</translation>
+    </message>
+</context>
+<context>
+    <name>TreeViewTranslations</name>
+    <message>
+        <source>Copy %1</source>
+        <translation type="unfinished">Kopier %1</translation>
+    </message>
+    <message>
+        <source>Enter a unique name for the copy of %1.</source>
+        <translation type="unfinished">Skriv inn et unikt navn for kopien av %1.</translation>
+    </message>
+    <message>
+        <source>An empty name will skip copying this %1.</source>
+        <translation type="unfinished">Et tomt navn hopper over kopieringen av denne %1.</translation>
+    </message>
+    <message>
+        <source>Cancel All</source>
+        <translation type="unfinished">Avbryt alle</translation>
+    </message>
+    <message>
+        <source>Delete %1</source>
+        <translation type="unfinished">Slett %1</translation>
+    </message>
+    <message>
+        <source>Folder name</source>
+        <translation type="unfinished">Mappenavn</translation>
+    </message>
+    <message>
+        <source>Folder name:</source>
+        <translation type="unfinished">Mappenavn:</translation>
+    </message>
+    <message>
+        <source>Bad Name</source>
+        <translation type="unfinished">Dårlig navn</translation>
+    </message>
+    <message>
+        <source>A folder name must have at least one non-whitespace character in it</source>
+        <translation type="unfinished">Et mappenavn må inneholde minst ett tegn som ikke er mellomrom</translation>
+    </message>
+    <message>
+        <source>A folder name must have at least one non-/ character in it</source>
+        <translation type="unfinished">Et mappenavn må inneholde minst ett tegn som ikke er /</translation>
+    </message>
+    <message>
+        <source>Delete %1 #%2 &quot;%3&quot;?</source>
+        <translation type="unfinished">Slette %1 #%2 «%3»?</translation>
+    </message>
+    <message>
+        <source>%1 in use</source>
+        <translation type="unfinished">%1 i bruk</translation>
+    </message>
+    <message numerus="yes">
+        <source>Cannot delete this %1, as it is used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform>Kan ikke slette denne %1, siden den brukes i %n oppskrift</numerusform>
+            <numerusform>Kan ikke slette denne %1, siden den brukes i %n oppskrifter</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Invalid Name</source>
+        <translation type="unfinished">Ugyldig navn</translation>
+    </message>
+    <message>
+        <source>Folder name cannot be blank (and cannot contain &apos;/&apos;)</source>
+        <translation type="unfinished">Mappenavnet kan ikke være tomt (og kan ikke inneholde «/»)</translation>
     </message>
 </context>
 <context>
@@ -10915,7 +11129,7 @@ Sluttvolumet i primærgjæringskaret er %1.</translation>
     </message>
     <message>
         <source>is an descendant of</source>
-        <translation type="unfinished">er en etterkommer av</translation>
+        <translation type="obsolete">er en etterkommer av</translation>
     </message>
     <message>
         <source>Save changes</source>
@@ -10924,6 +11138,10 @@ Sluttvolumet i primærgjæringskaret er %1.</translation>
     <message>
         <source>Discard and close</source>
         <translation type="unfinished">Forkast og lukk</translation>
+    </message>
+    <message>
+        <source>is a descendant of</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -11663,7 +11881,7 @@ Sluttvolumet i primærgjæringskaret er %1.</translation>
     </message>
     <message>
         <source>Evaporation Loss</source>
-        <translation type="unfinished">Fordampningstap</translation>
+        <translation type="obsolete">Fordampningstap</translation>
     </message>
     <message>
         <source>Weight</source>
@@ -11931,6 +12149,46 @@ faner</translation>
         <source>Internal diameter of the opening in the kettle through which steam can escape -- eg the same as the internal diameter if the kettle is uncovered, or smaller if it is partly covered.  Used, along with the internal diameter and the volume of wort in the kettle, to estimate how quickly the wort cools naturally after flameout, for IBU formulae that model isomerization after flameout (eg mIBU and SMPH).  If not set, 45 cm (about 18 inches) is assumed.</source>
         <translation type="unfinished">Innvendig diameter på åpningen i kjelen som damp kan slippe ut gjennom -- f.eks. det samme som den innvendige diameteren hvis kjelen er uten lokk, eller mindre hvis den er delvis tildekket.  Brukes, sammen med den innvendige diameteren og vørtervolumet i kjelen, til å anslå hvor raskt vørteren kjøles naturlig etter kokeslutt, for IBU-formler som modellerer isomerisering etter kokeslutt (f.eks. mIBU og SMPH).  Hvis den ikke er angitt, antas 45 cm (omtrent 18 tommer).</translation>
     </message>
+    <message>
+        <source>Hop absorption (pellets)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Wort or beer you typically lose with pellet (and powder) hops, per weight of hops, including dry hops</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hop absorption (leaf)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Wort or beer you typically lose with leaf (whole cone) and plug hops, per weight of hops, including dry hops</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Beer left behind in the fermentor (yeast cake, trub, etc), not counting what dry hops hold (see Hop absorption on the General tab).  Reduces the packaged volume.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Beer left behind in the aging vessel, if you use one.  Reduces the packaged volume.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Beer left behind in the packaging vessel (eg bottling bucket), if you use one.  Reduces the packaged volume.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water left behind in the hot liquor tank, if you use one.  It is added to the water to heat in the brew day instructions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The wort or beer you typically lose with hop material, per weight of hops, when you transfer the liquid off the hops -- in addition to the kettle&apos;s (or fermentor&apos;s) own loss, which should therefore not include an allowance for hops.  This depends on your process (eg loose hops or a hop spider, whether you squeeze or drain the hops, whirlpooling) as well as the hops, so it is best measured, eg by weighing the wet hops left behind, or from the shortfall on a hoppy brew.  If left blank, typical values of about 7 ml per gram (6.7 fl oz per oz, or 3.4 qt per lb) for pellets and 5 ml per gram (4.8 fl oz per oz, or 2.4 qt per lb) for leaf hops are used.  (Right-click the field label to change the units shown.)  Wet (fresh) hops and hop extract are not counted.  Kettle hops increase the pre-boil volume a recipe needs; dry hops reduce the volume of beer you can package.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Aging Vessel Notes</source>
+        <translation type="unfinished">Notater om lagringskar</translation>
+    </message>
 </context>
 <context>
     <name>fermentableEditor</name>
@@ -11988,11 +12246,11 @@ faner</translation>
     </message>
     <message>
         <source>Add After Boil</source>
-        <translation>Legg til etter koking</translation>
+        <translation type="vanished">Legg til etter koking</translation>
     </message>
     <message>
         <source>This ingredient is added post boil.</source>
-        <translation>Denne ingrediensen legges til før koking</translation>
+        <translation type="vanished">Denne ingrediensen legges til før koking</translation>
     </message>
     <message>
         <source>Origin</source>
@@ -12048,15 +12306,15 @@ faner</translation>
     </message>
     <message>
         <source>Recommend this be mashed</source>
-        <translation>Anbefal dette til å bli mesket</translation>
+        <translation type="vanished">Anbefal dette til å bli mesket</translation>
     </message>
     <message>
         <source>Is Mashed</source>
-        <translation>Blir mesket</translation>
+        <translation type="vanished">Blir mesket</translation>
     </message>
     <message>
         <source>Checked if it is present in mash</source>
-        <translation>Sjekk om det er tilstede i mesk</translation>
+        <translation type="vanished">Sjekk om det er tilstede i mesk</translation>
     </message>
     <message>
         <source>Bitterness (IBU*gal/lb)</source>
@@ -12132,7 +12390,7 @@ faner</translation>
     </message>
     <message>
         <source>Fermantable Grain Group</source>
-        <translation type="unfinished">Korngruppe for gjærbar råvare</translation>
+        <translation type="obsolete">Korngruppe for gjærbar råvare</translation>
     </message>
     <message>
         <source>Producer</source>
@@ -12176,7 +12434,7 @@ faner</translation>
     </message>
     <message>
         <source>Percentage of grain that is &quot;tine&quot;</source>
-        <translation type="unfinished">Andel korn som er «tynt»</translation>
+        <translation type="obsolete">Andel korn som er «tynt»</translation>
     </message>
     <message>
         <source>Friability</source>
@@ -12285,6 +12543,18 @@ faner</translation>
     <message>
         <source>Percentage of this ingredient&apos;s extract that brewing yeast can ferment.  Leave blank for 100%.  Set to 0 for lactose, or about 10 for maltodextrin.  Not normally needed for malts.</source>
         <translation type="unfinished">Andelen av ekstraktet i denne ingrediensen som bryggegjær kan gjære.  La stå tomt for 100%.  Sett til 0 for laktose, eller omtrent 10 for maltodekstrin.  Normalt ikke nødvendig for malt.</translation>
+    </message>
+    <message>
+        <source>Fermentable Grain Group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Percentage of grain that is &quot;thin&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Whether this needs to be mashed, rather than steeped.  For information only: whether it is actually mashed depends on the stage it is added at in the recipe.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -13868,7 +14138,7 @@ faner</translation>
     </message>
     <message>
         <source>Calculated preboil volume - See Boil tab below</source>
-        <translation type="unfinished">Beregnet volum før kok - se fanen Kok nedenfor</translation>
+        <translation type="obsolete">Beregnet volum før kok - se fanen Kok nedenfor</translation>
     </message>
     <message>
         <source>Info about, and any problems with, this mash</source>
@@ -13896,6 +14166,26 @@ faner</translation>
     </message>
     <message>
         <source>Notes and taste notes for the recipe</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Packaged</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Beer you can expect to package (bottle or keg): the target batch size, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Target pre-boil volume (which follows the target batch size) - See Boil tab below</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Manual (&amp;Online)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open the online manual, which is for the latest release</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -16345,15 +16635,15 @@ Bare mIBU og SMPH gir IBU for humle tilsatt etter kokeslutt (f.eks. whirlpool), 
     </message>
     <message>
         <source>Color (SRM)</source>
-        <translation>Farge (SRM)</translation>
+        <translation type="vanished">Farge (SRM)</translation>
     </message>
     <message>
         <source>Carb (vols)</source>
-        <translation>Karb (Vols)</translation>
+        <translation type="vanished">Karb (Vols)</translation>
     </message>
     <message>
         <source>ABV (pct)</source>
-        <translation>ABV (pst)</translation>
+        <translation type="vanished">ABV (pst)</translation>
     </message>
     <message>
         <source>Profile</source>
@@ -16434,6 +16724,18 @@ Bare mIBU og SMPH gir IBU for humle tilsatt etter kokeslutt (f.eks. whirlpool), 
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
         <translation type="unfinished">Dette kan du vanligvis se bort fra, men det er noen ganger nyttig for feilsøking.</translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation type="unfinished">Farge</translation>
+    </message>
+    <message>
+        <source>Carbonation</source>
+        <translation type="unfinished">Karbonering</translation>
+    </message>
+    <message>
+        <source>ABV (%)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

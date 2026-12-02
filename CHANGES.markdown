@@ -42,10 +42,12 @@ Some new features from old issues.  Plus various bug fix release
 * Packaged volume: the recipe tab now shows the volume of beer you can expect to package (Packaged, under Batch Size), ie the batch size less the fermentor loss, what the dry hops hold, and the losses in any aging or packaging vessel (all set in the Equipment editor).  The priming calculator starts from this volume, and so does the final volume in a new brew log. [616](https://github.com/Brewtarget/brewtarget/issues/616)
 * Hot liquor tank loss: if your equipment has a hot liquor tank (ie its volume is set in the Equipment editor), the "Heat water" brew day instruction now includes the extra water to allow for its loss.
 * Missing translations filled in for all supported languages, so the user interface is now (almost) fully translated.  These new translations are machine-generated and marked for review, so corrections from native speakers are very welcome.
+* Manual is now merged into the main code branch instead of hosted in a separate repository
 
 ### Bug Fixes
 * Compile error with latest versions of Qt
 * Brew log volumes now match the recipe's target pre-boil volume and batch size, rather than showing less wort into the fermenter when the mash doesn't have enough water.  Instead, "Brew It" warns if the mash water won't give the target pre-boil volume, and Scale Recipe no longer empties the mash water. [534](https://github.com/Brewtarget/brewtarget/issues/534)
+* PostgreSQL Driver not loaded [757](https://github.com/Brewtarget/brewtarget/issues/757)
 * Batch size uses fermenter size not Target Batch Size [938](https://github.com/Brewtarget/brewtarget/issues/938)
 * Drop-down lists of types, forms, stages etc (eg yeast type, hop form), and Yes/No values, were always shown in English, regardless of the language setting.  They now also update straight away when you change the language. (Part of [1040](https://github.com/Brewtarget/brewtarget/issues/1040))
 * Changing the language now updates the whole user interface straight away, rather than only after a restart. [1040](https://github.com/Brewtarget/brewtarget/issues/1040)
@@ -55,7 +57,7 @@ Some new features from old issues.  Plus various bug fix release
 * Final volume was always shown as 0 for recipes without equipment.
 
 ### Release Timestamp
-Thu, 26 Nov 2026 05:03:02 +0100
+Wed, 2 Dec 2026 05:03:02 +0100
 
 ## v5.3.1
 Bug fix release

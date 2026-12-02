@@ -279,7 +279,7 @@
           <enum>Qt::CustomContextMenu</enum>
          </property>
          <property name="text">
-          <string>Color (SRM)</string>
+          <string>Color</string>
          </property>
         </widget>
        </item>
@@ -294,7 +294,7 @@
        <item row="5" column="0">
         <widget class="SmartLabel" name="label_carb">
          <property name="text">
-          <string>Carb (vols)</string>
+          <string>Carbonation</string>
          </property>
         </widget>
        </item>
@@ -312,7 +312,7 @@
           <enum>Qt::CustomContextMenu</enum>
          </property>
          <property name="text">
-          <string>ABV (pct)</string>
+          <string>ABV (%)</string>
          </property>
         </widget>
        </item>

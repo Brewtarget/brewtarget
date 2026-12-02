@@ -19,6 +19,7 @@
 
 #include <memory>
 
+#include <QCoreApplication>
 #include <QList>
 #include <QtNumeric>
 
@@ -74,6 +75,7 @@ struct StockReductionResult {
  * \param Derived = the derived class, eg \c StockPurchaseHop
  * \param IngredientClass = the ingredient class, eg \c Hop
  */
+class StockPurchaseTranslations { Q_DECLARE_TR_FUNCTIONS(StockPurchaseTranslations) };
 template<class Derived> class StockPurchasePhantom;
 template<class Derived, class IngredientClass, class StockUseClass>
 class StockPurchaseBase : public CuriouslyRecurringTemplateBase<StockPurchasePhantom, Derived> {
@@ -143,10 +145,10 @@ protected:
    }
 
 public:
-   static QString localisedName_amountOrdered    () { return Derived::tr("Amount Ordered"    ); }
-   static QString localisedName_amountReceived   () { return Derived::tr("Amount Received"   ); }
-   static QString localisedName_amountRemaining  () { return Derived::tr("Amount Remaining"  ); }
-   static QString localisedName_quantityRemaining() { return Derived::tr("Quantity Remaining"); }
+   static QString localisedName_amountOrdered    () { return StockPurchaseTranslations::tr("Amount Ordered"    ); }
+   static QString localisedName_amountReceived   () { return StockPurchaseTranslations::tr("Amount Received"   ); }
+   static QString localisedName_amountRemaining  () { return StockPurchaseTranslations::tr("Amount Remaining"  ); }
+   static QString localisedName_quantityRemaining() { return StockPurchaseTranslations::tr("Quantity Remaining"); }
 
    // Note that, because this is static, it cannot be initialised inside the class definition
    static TypeLookup const typeLookup;
@@ -442,7 +444,7 @@ public:
          stockUse->setBrewLogId(brewLog.key());
          stockUse->setReason(StockUse::Reason::Used);
          stockUse->setName(
-            Derived::StockUseClass::tr(
+            StockPurchaseTranslations::tr(
                "Use of %1 in %2"
             ).arg(purchase->ingredientRaw()->localisedName()).arg(brewLog.recipe()->name())
          );
@@ -604,16 +606,17 @@ private:                                                                        
 /**
  * \brief Subclasses of \c StockPurchaseBase should include this in their implementation file.
  *
- *        Note that #IngredientName will expand to "Fermentable"/"Hop"/etc and that
- *           "Fermentable" " StockPurchase"
- *        is treated by the compiler exactly the same as
- *           "Fermentable StockPurchase"
+ *        Note that we must not build translatable strings with the preprocessor (eg tr(#IngredientName " Stock
+ *        Purchase")), because lupdate only sees the literal part of the string, so the result would never be translated.
  *
  *        Note we have to be careful about comment formats in macro definitions
  */
 #define STOCK_PURCHASE_COMMON_CODE(IngredientName, LcIngredientName)               \
 QString StockPurchase##IngredientName::localisedName() {                           \
-   return tr(#IngredientName " Stock Purchase");                                   \
+   /* NB: lupdate can't see text added by the preprocessor, so we use %1 */        \
+   return StockPurchaseTranslations::tr("%1 Stock Purchase").arg(                  \
+      IngredientName::localisedName()                                              \
+   );                                                                              \
 }                                                                                  \
 QString StockPurchase##IngredientName::localisedName_##LcIngredientName() {        \
    return IngredientName::localisedName();                                         \
@@ -622,7 +625,10 @@ QString StockPurchase##IngredientName::localisedName_##LcIngredientName() {     
 QString StockPurchase##IngredientName::instanceNameTemplate() {                    \
    /* An acquisition is not necessarily a purchase, but purchase seems */          \
    /* a more natural word to use in this context.                      */          \
-   return tr("Purchase of %1 " #LcIngredientName);                                 \
+   /* NB: We fill in %2 now, but leave %1 for the caller to fill in */            \
+   return StockPurchaseTranslations::tr("Purchase of %1 (%2)").arg(                \
+      "%1", IngredientName::localisedName()                                        \
+   );                                                                              \
 }                                                                                  \
                                                                                    \
 IngredientName * StockPurchase##IngredientName::LcIngredientName() const {         \

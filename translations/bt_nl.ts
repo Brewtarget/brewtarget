@@ -894,7 +894,7 @@
     </message>
     <message>
         <source>Micelleneous</source>
-        <translation type="unfinished">Diversen</translation>
+        <translation type="obsolete">Diversen</translation>
     </message>
     <message>
         <source>Yeast</source>
@@ -947,6 +947,10 @@
     <message>
         <source>Print</source>
         <translation type="unfinished">Afdrukken</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation type="unfinished">Diversen</translation>
     </message>
 </context>
 <context>
@@ -1139,6 +1143,183 @@
     <message>
         <source>To HTML</source>
         <translation type="vanished">Naar HTML</translation>
+    </message>
+</context>
+<context>
+    <name>CatalogTranslations</name>
+    <message>
+        <source>Show only non-zero inventory</source>
+        <translation type="unfinished">Alleen voorraad groter dan nul tonen</translation>
+    </message>
+</context>
+<context>
+    <name>CommonContextMenusTranslations</name>
+    <message>
+        <source>New</source>
+        <translation type="unfinished">Nieuw</translation>
+    </message>
+    <message>
+        <source>Folder</source>
+        <translation type="unfinished">Map</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation type="unfinished">Kopiëren</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation type="unfinished">Verwijderen</translation>
+    </message>
+    <message>
+        <source>Copy %1</source>
+        <translation type="unfinished">Kopieer %1</translation>
+    </message>
+    <message>
+        <source>Enter a unique name for the copy of %1.</source>
+        <translation type="unfinished">Voer een unieke naam in voor de kopie van %1.</translation>
+    </message>
+    <message>
+        <source>An empty name will skip copying this %1.</source>
+        <translation type="unfinished">Met een lege naam wordt het kopiëren van deze %1 overgeslagen.</translation>
+    </message>
+    <message>
+        <source>Cancel All</source>
+        <translation type="unfinished">Alles annuleren</translation>
+    </message>
+    <message>
+        <source>Delete %1</source>
+        <translation type="unfinished">%1 verwijderen</translation>
+    </message>
+    <message>
+        <source>Delete %1 #%2 &quot;%3&quot;?</source>
+        <translation type="unfinished">%1 #%2 &quot;%3&quot; verwijderen?</translation>
+    </message>
+    <message>
+        <source>%1 in use</source>
+        <translation type="unfinished">%1 in gebruik</translation>
+    </message>
+    <message numerus="yes">
+        <source>Cannot delete this %1, as it is used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform>Kan deze %1 niet verwijderen, omdat deze in %n recept wordt gebruikt</numerusform>
+            <numerusform>Kan deze %1 niet verwijderen, omdat deze in %n recepten wordt gebruikt</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Merge %1 records</source>
+        <translation type="unfinished">%1-records samenvoegen</translation>
+    </message>
+    <message>
+        <source>%1 records differ</source>
+        <translation type="unfinished">%1-records verschillen</translation>
+    </message>
+    <message numerus="yes">
+        <source>WARNING: %1 records to be merged have %n difference(s).  Do you want to merge anyway?</source>
+        <comment>0</comment>
+        <translation type="unfinished">
+            <numerusform>WAARSCHUWING: de samen te voegen %1-records hebben %n verschil.  Wilt u ze toch samenvoegen?</numerusform>
+            <numerusform>WAARSCHUWING: de samen te voegen %1-records hebben %n verschillen.  Wilt u ze toch samenvoegen?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Attempt to merge %1 %2 records? (NOTE: &lt;b&gt;This action cannot be undone!&lt;/b&gt;  It is intended for use where the records are identical or as near as makes no difference.  Use on non-identical records risks data loss.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Please make sure you have a backup of your database file before using this function!&lt;/b&gt;</source>
+        <translation type="unfinished">Proberen %1 %2-records samen te voegen? (LET OP: &lt;b&gt;Deze actie kan niet ongedaan worden gemaakt!&lt;/b&gt;  Ze is bedoeld voor records die identiek zijn of vrijwel niet van elkaar verschillen.  Gebruik bij niet-identieke records kan tot gegevensverlies leiden.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Zorg ervoor dat u een back-up van uw databasebestand hebt voordat u deze functie gebruikt!&lt;/b&gt;</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n field(s) differ between %1 #%2 and %1 #%3.  If you continue, %1 #%3 will be deleted and all uses of it will be replaced by %1 #%2.  This &lt;b&gt;cannot&lt;/b&gt; be undone.&lt;br&gt;&lt;br&gt;%4</source>
+        <comment>0</comment>
+        <translation type="unfinished">
+            <numerusform>%n veld verschilt tussen %1 #%2 en %1 #%3.  Als u doorgaat, wordt %1 #%3 verwijderd en wordt elk gebruik ervan vervangen door %1 #%2.  Dit kan &lt;b&gt;niet&lt;/b&gt; ongedaan worden gemaakt.&lt;br&gt;&lt;br&gt;%4</numerusform>
+            <numerusform>%n velden verschillen tussen %1 #%2 en %1 #%3.  Als u doorgaat, wordt %1 #%3 verwijderd en wordt elk gebruik ervan vervangen door %1 #%2.  Dit kan &lt;b&gt;niet&lt;/b&gt; ongedaan worden gemaakt.&lt;br&gt;&lt;br&gt;%4</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Stock Purchase</source>
+        <translation type="unfinished">Voorraadaankoop</translation>
+    </message>
+    <message>
+        <source>Add to recipe</source>
+        <translation type="unfinished">Aan recept toevoegen</translation>
+    </message>
+    <message>
+        <source>Set for recipe</source>
+        <translation type="unfinished">Instellen voor recept</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation type="unfinished">Bewerken</translation>
+    </message>
+    <message>
+        <source>Show stock purchases</source>
+        <translation type="unfinished">Voorraadaankopen tonen</translation>
+    </message>
+    <message>
+        <source>Merge selected</source>
+        <translation type="unfinished">Selectie samenvoegen</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation type="unfinished">Hernoemen</translation>
+    </message>
+    <message>
+        <source>%1 name</source>
+        <translation type="unfinished">Naam %1</translation>
+    </message>
+    <message>
+        <source>%1 name:</source>
+        <translation type="unfinished">Naam %1:</translation>
+    </message>
+    <message>
+        <source>Change %1 Name</source>
+        <translation type="unfinished">Naam %1 wijzigen</translation>
+    </message>
+    <message>
+        <source>Snapshots</source>
+        <translation type="unfinished">Momentopnamen</translation>
+    </message>
+    <message>
+        <source>Show Snapshots</source>
+        <translation type="unfinished">Momentopnamen tonen</translation>
+    </message>
+    <message>
+        <source>Hide Snapshots</source>
+        <translation type="unfinished">Momentopnamen verbergen</translation>
+    </message>
+    <message>
+        <source>Detach Recipe</source>
+        <translation type="unfinished">Recept loskoppelen</translation>
+    </message>
+    <message>
+        <source>Snapshot Recipe</source>
+        <translation type="unfinished">Momentopname van recept</translation>
+    </message>
+    <message>
+        <source>Brew It!</source>
+        <translation type="unfinished">Brouwen!</translation>
+    </message>
+    <message>
+        <source>Brew again</source>
+        <translation type="unfinished">Opnieuw brouwen</translation>
+    </message>
+    <message>
+        <source>Change date</source>
+        <translation type="unfinished">Datum wijzigen</translation>
+    </message>
+    <message>
+        <source>Nothing to Export</source>
+        <translation type="unfinished">Niets te exporteren</translation>
+    </message>
+    <message>
+        <source>Nothing is selected or none of the selected things can be exported</source>
+        <translation type="unfinished">Er is niets geselecteerd of geen van de geselecteerde items kan worden geëxporteerd</translation>
+    </message>
+    <message>
+        <source>Export (to dotBeer, BeerXML or BeerJSON)</source>
+        <translation type="unfinished">Exporteren (naar dotBeer, BeerXML of BeerJSON)</translation>
+    </message>
+    <message>
+        <source>Import (from dotBeer, BeerXML or BeerJSON)</source>
+        <translation type="unfinished">Importeren (uit dotBeer, BeerXML of BeerJSON)</translation>
     </message>
 </context>
 <context>
@@ -2559,22 +2740,6 @@ Klik op &apos;OK&apos; om %2 af te sluiten, zodat u naar een nieuwere versie kun
 <context>
     <name>Derived</name>
     <message>
-        <source>New</source>
-        <translation type="unfinished">Nieuw</translation>
-    </message>
-    <message>
-        <source>Folder</source>
-        <translation type="unfinished">Map</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="unfinished">Kopiëren</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation type="unfinished">Verwijderen</translation>
-    </message>
-    <message>
         <source>Export</source>
         <translation type="obsolete">Exporteren</translation>
     </message>
@@ -2583,296 +2748,10 @@ Klik op &apos;OK&apos; om %2 af te sluiten, zodat u naar een nieuwere versie kun
         <translation type="obsolete">Importeren</translation>
     </message>
     <message>
-        <source>Copy %1</source>
-        <translation type="unfinished">Kopieer %1</translation>
-    </message>
-    <message>
-        <source>Enter a unique name for the copy of %1.</source>
-        <translation type="unfinished">Voer een unieke naam in voor de kopie van %1.</translation>
-    </message>
-    <message>
-        <source>An empty name will skip copying this %1.</source>
-        <translation type="unfinished">Met een lege naam wordt het kopiëren van deze %1 overgeslagen.</translation>
-    </message>
-    <message>
-        <source>Cancel All</source>
-        <translation type="unfinished">Alles annuleren</translation>
-    </message>
-    <message>
-        <source>Delete %1</source>
-        <translation type="unfinished">%1 verwijderen</translation>
-    </message>
-    <message>
         <source>Delete %1 %2?</source>
         <translation type="obsolete">%1 %2 Verwijderen?</translation>
     </message>
-    <message>
-        <source>Folder name</source>
-        <translation type="unfinished">Mapnaam</translation>
-    </message>
-    <message>
-        <source>Folder name:</source>
-        <translation type="unfinished">Mapnaam:</translation>
-    </message>
-    <message>
-        <source>Bad Name</source>
-        <translation type="unfinished">Ongeldige naam</translation>
-    </message>
-    <message>
-        <source>A folder name must have at least one non-whitespace character in it</source>
-        <translation type="unfinished">Een mapnaam moet ten minste één teken bevatten dat geen witruimte is</translation>
-    </message>
-    <message>
-        <source>A folder name must have at least one non-/ character in it</source>
-        <translation type="unfinished">Een mapnaam moet ten minste één ander teken dan / bevatten</translation>
-    </message>
-    <message>
-        <source>Remove %1</source>
-        <translation type="unfinished">%1 verwijderen</translation>
-    </message>
-    <message>
-        <source>Delete %1 #%2 &quot;%3&quot;?</source>
-        <translation type="unfinished">%1 #%2 &quot;%3&quot; verwijderen?</translation>
-    </message>
-    <message>
-        <source>%1 in use</source>
-        <translation type="unfinished">%1 in gebruik</translation>
-    </message>
-    <message numerus="yes">
-        <source>Cannot delete this %1, as it is used in %n recipe(s)</source>
-        <translation type="unfinished">
-            <numerusform>Kan deze %1 niet verwijderen, omdat deze in %n recept wordt gebruikt</numerusform>
-            <numerusform>Kan deze %1 niet verwijderen, omdat deze in %n recepten wordt gebruikt</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Invalid!</source>
-        <translation type="unfinished">Ongeldig!</translation>
-    </message>
-    <message>
-        <source>Merge %1 records</source>
-        <translation type="unfinished">%1-records samenvoegen</translation>
-    </message>
-    <message>
-        <source>%1 records differ</source>
-        <translation type="unfinished">%1-records verschillen</translation>
-    </message>
-    <message numerus="yes">
-        <source>WARNING: %1 records to be merged have %n difference(s).  Do you want to merge anyway?</source>
-        <comment>0</comment>
-        <translation type="unfinished">
-            <numerusform>WAARSCHUWING: de samen te voegen %1-records hebben %n verschil.  Wilt u ze toch samenvoegen?</numerusform>
-            <numerusform>WAARSCHUWING: de samen te voegen %1-records hebben %n verschillen.  Wilt u ze toch samenvoegen?</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Attempt to merge %1 %2 records? (NOTE: &lt;b&gt;This action cannot be undone!&lt;/b&gt;  It is intended for use where the records are identical or as near as makes no difference.  Use on non-identical records risks data loss.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Please make sure you have a backup of your database file before using this function!&lt;/b&gt;</source>
-        <translation type="unfinished">Proberen %1 %2-records samen te voegen? (LET OP: &lt;b&gt;Deze actie kan niet ongedaan worden gemaakt!&lt;/b&gt;  Ze is bedoeld voor records die identiek zijn of vrijwel niet van elkaar verschillen.  Gebruik bij niet-identieke records kan tot gegevensverlies leiden.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Zorg ervoor dat u een back-up van uw databasebestand hebt voordat u deze functie gebruikt!&lt;/b&gt;</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n field(s) differ between %1 #%2 and %1 #%3.  If you continue, %1 #%3 will be deleted and all uses of it will be replaced by %1 #%2.  This &lt;b&gt;cannot&lt;/b&gt; be undone.&lt;br&gt;&lt;br&gt;%4</source>
-        <comment>0</comment>
-        <translation type="unfinished">
-            <numerusform>%n veld verschilt tussen %1 #%2 en %1 #%3.  Als u doorgaat, wordt %1 #%3 verwijderd en wordt elk gebruik ervan vervangen door %1 #%2.  Dit kan &lt;b&gt;niet&lt;/b&gt; ongedaan worden gemaakt.&lt;br&gt;&lt;br&gt;%4</numerusform>
-            <numerusform>%n velden verschillen tussen %1 #%2 en %1 #%3.  Als u doorgaat, wordt %1 #%3 verwijderd en wordt elk gebruik ervan vervangen door %1 #%2.  Dit kan &lt;b&gt;niet&lt;/b&gt; ongedaan worden gemaakt.&lt;br&gt;&lt;br&gt;%4</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Owner ID</source>
-        <translation type="unfinished">Eigenaar-ID</translation>
-    </message>
-    <message>
-        <source>Amount</source>
-        <translation type="unfinished">Hoeveelheid</translation>
-    </message>
-    <message>
-        <source>Is Weight</source>
-        <translation type="unfinished">Is gewicht</translation>
-    </message>
-    <message>
-        <source>Measure</source>
-        <translation type="unfinished">Maat</translation>
-    </message>
-    <message>
-        <source>Quantity</source>
-        <translation type="unfinished">Hoeveelheid</translation>
-    </message>
-    <message>
-        <source>Unit</source>
-        <translation type="unfinished">Eenheid</translation>
-    </message>
-    <message>
-        <source>Ramp Time</source>
-        <translation type="unfinished">Overgangstijd</translation>
-    </message>
-    <message>
-        <source>Start Temperature</source>
-        <translation type="unfinished">Starttemperatuur</translation>
-    </message>
-    <message>
-        <source>Step Time</source>
-        <translation type="unfinished">Staptijd</translation>
-    </message>
-    <message>
-        <source>№ Steps</source>
-        <translation type="unfinished">Aantal stappen</translation>
-    </message>
-    <message>
-        <source>Steps</source>
-        <translation type="unfinished">Stappen</translation>
-    </message>
-    <message>
-        <source>Ingredient ID</source>
-        <translation type="unfinished">Ingrediënt-ID</translation>
-    </message>
-    <message>
-        <source>Amount Ordered</source>
-        <translation type="unfinished">Hoeveelheid besteld</translation>
-    </message>
-    <message>
-        <source>Amount Received</source>
-        <translation type="unfinished">Hoeveelheid ontvangen</translation>
-    </message>
-    <message>
-        <source>Amount Remaining</source>
-        <translation type="unfinished">Resterende hoeveelheid</translation>
-    </message>
-    <message>
-        <source>Amount Used</source>
-        <translation type="unfinished">Hoeveelheid gebruikt</translation>
-    </message>
-    <message>
-        <source>Number</source>
-        <translation type="unfinished">Nummer</translation>
-    </message>
-    <message>
-        <source>Quantity Remaining</source>
-        <translation type="unfinished">Resterende hoeveelheid</translation>
-    </message>
-    <message>
-        <source>Show only non-zero inventory</source>
-        <translation type="unfinished">Alleen voorraad groter dan nul tonen</translation>
-    </message>
-    <message>
-        <source>Stock Purchase</source>
-        <translation type="unfinished">Voorraadaankoop</translation>
-    </message>
-    <message>
-        <source>Add to recipe</source>
-        <translation type="unfinished">Aan recept toevoegen</translation>
-    </message>
-    <message>
-        <source>Set for recipe</source>
-        <translation type="unfinished">Instellen voor recept</translation>
-    </message>
-    <message>
-        <source>Edit</source>
-        <translation type="unfinished">Bewerken</translation>
-    </message>
-    <message>
-        <source>Show stock purchases</source>
-        <translation type="unfinished">Voorraadaankopen tonen</translation>
-    </message>
-    <message>
-        <source>Merge selected</source>
-        <translation type="unfinished">Selectie samenvoegen</translation>
-    </message>
-    <message>
-        <source>Rename</source>
-        <translation type="unfinished">Hernoemen</translation>
-    </message>
-    <message>
-        <source>%1 name</source>
-        <translation type="unfinished">Naam %1</translation>
-    </message>
-    <message>
-        <source>%1 name:</source>
-        <translation type="unfinished">Naam %1:</translation>
-    </message>
-    <message>
-        <source>Change %1 Name</source>
-        <translation type="unfinished">Naam %1 wijzigen</translation>
-    </message>
-    <message>
-        <source>Snapshots</source>
-        <translation type="unfinished">Momentopnamen</translation>
-    </message>
-    <message>
-        <source>Show Snapshots</source>
-        <translation type="unfinished">Momentopnamen tonen</translation>
-    </message>
-    <message>
-        <source>Hide Snapshots</source>
-        <translation type="unfinished">Momentopnamen verbergen</translation>
-    </message>
-    <message>
-        <source>Detach Recipe</source>
-        <translation type="unfinished">Recept loskoppelen</translation>
-    </message>
-    <message>
-        <source>Snapshot Recipe</source>
-        <translation type="unfinished">Momentopname van recept</translation>
-    </message>
-    <message>
-        <source>Brew It!</source>
-        <translation type="unfinished">Brouwen!</translation>
-    </message>
-    <message>
-        <source>Brew again</source>
-        <translation type="unfinished">Opnieuw brouwen</translation>
-    </message>
-    <message>
-        <source>Change date</source>
-        <translation type="unfinished">Datum wijzigen</translation>
-    </message>
-    <message>
-        <source>Contained in Folder</source>
-        <translation type="unfinished">In map</translation>
-    </message>
-    <message>
-        <source>Contained in Folder ID</source>
-        <translation type="unfinished">ID van bovenliggende map</translation>
-    </message>
-    <message>
-        <source>Invalid Name</source>
-        <translation type="unfinished">Ongeldige naam</translation>
-    </message>
-    <message>
-        <source>Folder name cannot be blank (and cannot contain &apos;/&apos;)</source>
-        <translation type="unfinished">Mapnaam mag niet leeg zijn (en mag geen &apos;/&apos; bevatten)</translation>
-    </message>
-    <message>
-        <source>Nothing to Export</source>
-        <translation type="unfinished">Niets te exporteren</translation>
-    </message>
-    <message>
-        <source>Nothing is selected or none of the selected things can be exported</source>
-        <translation type="unfinished">Er is niets geselecteerd of geen van de geselecteerde items kan worden geëxporteerd</translation>
-    </message>
-    <message>
-        <source>Export (to dotBeer, BeerXML or BeerJSON)</source>
-        <translation type="unfinished">Exporteren (naar dotBeer, BeerXML of BeerJSON)</translation>
-    </message>
-    <message>
-        <source>Import (from dotBeer, BeerXML or BeerJSON)</source>
-        <translation type="unfinished">Importeren (uit dotBeer, BeerXML of BeerJSON)</translation>
-    </message>
-    <message>
-        <source>Contained in Folder Path</source>
-        <translation type="unfinished">Pad van bovenliggende map</translation>
-    </message>
-    <message>
-        <source>Locked</source>
-        <translation type="unfinished">Vergrendeld</translation>
-    </message>
-</context>
-<context>
-    <name>Derived::StockUseClass</name>
-    <message>
-        <source>Use of %1 in %2</source>
-        <translation type="unfinished">Gebruik van %1 in %2</translation>
-    </message>
-</context>
+    </context>
 <context>
     <name>EditorBase</name>
     <message>
@@ -2882,6 +2761,87 @@ Klik op &apos;OK&apos; om %2 af te sluiten, zodat u naar een nieuwere versie kun
     <message>
         <source>You have made changes to %1 &quot;%2&quot; that have not been saved.  Discard them?</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>EditorTranslations</name>
+    <message>
+        <source>%1 #%2</source>
+        <translation type="unfinished">%1 #%2</translation>
+    </message>
+    <message>
+        <source>This new %1 will be used by this recipe when you click Save.</source>
+        <translation type="unfinished">Deze nieuwe %1 wordt door dit recept gebruikt wanneer u op Opslaan klikt.</translation>
+    </message>
+    <message>
+        <source>Unlock %1?</source>
+        <translation type="unfinished">%1 ontgrendelen?</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to unlock &quot;%1&quot;?</source>
+        <translation type="unfinished">Weet u zeker dat u &quot;%1&quot; wilt ontgrendelen?</translation>
+    </message>
+    <message>
+        <source>Locking is there to stop this %1 being changed by accident.  If you want to make changes for one recipe, it is usually better to make a copy for that recipe instead.
+
+%2</source>
+        <translation type="unfinished">Vergrendeling voorkomt dat deze %1 per ongeluk wordt gewijzigd.  Als u wijzigingen voor één recept wilt maken, is het meestal beter om in plaats daarvan een kopie voor dat recept te maken.
+
+%2</translation>
+    </message>
+    <message>
+        <source>Unlock</source>
+        <translation type="unfinished">Ontgrendelen</translation>
+    </message>
+    <message>
+        <source>Recipe is locked</source>
+        <translation type="unfinished">Recept is vergrendeld</translation>
+    </message>
+    <message>
+        <source>This recipe is locked, so you cannot add a %1 to it.</source>
+        <translation type="unfinished">Dit recept is vergrendeld, dus u kunt er geen %1 aan toevoegen.</translation>
+    </message>
+    <message>
+        <source>%1 for %2</source>
+        <translation type="unfinished">%1 voor %2</translation>
+    </message>
+</context>
+<context>
+    <name>EnumeratedItemsWidgetTranslations</name>
+    <message>
+        <source>Remove %1</source>
+        <translation type="unfinished">%1 verwijderen</translation>
+    </message>
+    <message>
+        <source>Add %1</source>
+        <translation type="unfinished">%1 toevoegen</translation>
+    </message>
+    <message>
+        <source>Remove selected %1</source>
+        <translation type="unfinished">Geselecteerde %1 verwijderen</translation>
+    </message>
+    <message>
+        <source>Move selected %1 up</source>
+        <translation type="unfinished">Geselecteerde %1 omhoog verplaatsen</translation>
+    </message>
+    <message>
+        <source>Move selected %1 down</source>
+        <translation type="unfinished">Geselecteerde %1 omlaag verplaatsen</translation>
+    </message>
+    <message>
+        <source>Edit selected %1</source>
+        <translation type="unfinished">Geselecteerde %1 bewerken</translation>
+    </message>
+</context>
+<context>
+    <name>EnumeratedTranslations</name>
+    <message>
+        <source>Owner ID</source>
+        <translation type="unfinished">Eigenaar-ID</translation>
+    </message>
+    <message>
+        <source>Number</source>
+        <translation type="unfinished">Nummer</translation>
     </message>
 </context>
 <context>
@@ -3109,6 +3069,14 @@ Klik op &apos;OK&apos; om %2 af te sluiten, zodat u naar een nieuwere versie kun
     <message>
         <source>Batch Size</source>
         <translation type="unfinished">Batchgrootte</translation>
+    </message>
+    <message>
+        <source>Hop Absorption (Leaf)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hop Absorption (Pellets)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -3931,6 +3899,21 @@ Klik op &apos;OK&apos; om %2 af te sluiten, zodat u naar een nieuwere versie kun
     </message>
 </context>
 <context>
+    <name>FolderPropertyTranslations</name>
+    <message>
+        <source>Contained in Folder</source>
+        <translation type="unfinished">In map</translation>
+    </message>
+    <message>
+        <source>Contained in Folder ID</source>
+        <translation type="unfinished">ID van bovenliggende map</translation>
+    </message>
+    <message>
+        <source>Contained in Folder Path</source>
+        <translation type="unfinished">Pad van bovenliggende map</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Online Help</source>
@@ -4061,7 +4044,7 @@ Klik op &apos;OK&apos; om %2 af te sluiten, zodat u naar een nieuwere versie kun
     </message>
     <message>
         <source>WetLeaf</source>
-        <translation type="unfinished">Natte hop</translation>
+        <translation type="obsolete">Natte hop</translation>
     </message>
     <message>
         <source>Powder</source>
@@ -4202,6 +4185,10 @@ Klik op &apos;OK&apos; om %2 af te sluiten, zodat u naar een nieuwere versie kun
     <message>
         <source>Six Month Alpha Loss</source>
         <translation type="unfinished">Alfaverlies na zes maanden</translation>
+    </message>
+    <message>
+        <source>Wet Leaf</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4530,10 +4517,34 @@ Klik op &apos;OK&apos; om %2 af te sluiten, zodat u naar een nieuwere versie kun
     </message>
 </context>
 <context>
-    <name>IngredientName</name>
+    <name>IngredientAmountTranslations</name>
     <message>
-        <source>Purchase of %1 </source>
-        <translation type="unfinished">Aankoop van %1 </translation>
+        <source>Invalid!</source>
+        <translation type="unfinished">Ongeldig!</translation>
+    </message>
+    <message>
+        <source>Amount</source>
+        <translation type="unfinished">Hoeveelheid</translation>
+    </message>
+    <message>
+        <source>Is Weight</source>
+        <translation type="unfinished">Is gewicht</translation>
+    </message>
+    <message>
+        <source>Measure</source>
+        <translation type="unfinished">Maat</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation type="unfinished">Hoeveelheid</translation>
+    </message>
+    <message>
+        <source>Unit</source>
+        <translation type="unfinished">Eenheid</translation>
+    </message>
+    <message>
+        <source>Ingredient ID</source>
+        <translation type="unfinished">Ingrediënt-ID</translation>
     </message>
 </context>
 <context>
@@ -4613,29 +4624,6 @@ Klik op &apos;OK&apos; om %2 af te sluiten, zodat u naar een nieuwere versie kun
     </message>
 </context>
 <context>
-    <name>Item</name>
-    <message>
-        <source>Add %1</source>
-        <translation type="unfinished">%1 toevoegen</translation>
-    </message>
-    <message>
-        <source>Remove selected %1</source>
-        <translation type="unfinished">Geselecteerde %1 verwijderen</translation>
-    </message>
-    <message>
-        <source>Move selected %1 up</source>
-        <translation type="unfinished">Geselecteerde %1 omhoog verplaatsen</translation>
-    </message>
-    <message>
-        <source>Move selected %1 down</source>
-        <translation type="unfinished">Geselecteerde %1 omlaag verplaatsen</translation>
-    </message>
-    <message>
-        <source>Edit selected %1</source>
-        <translation type="unfinished">Geselecteerde %1 bewerken</translation>
-    </message>
-</context>
-<context>
     <name>LockAndShareBar</name>
     <message>
         <source>Make a copy for this recipe</source>
@@ -4660,6 +4648,13 @@ Klik op &apos;OK&apos; om %2 af te sluiten, zodat u naar een nieuwere versie kun
     <message>
         <source>Prevent this from being changed.  You will still be able to use it in recipes, and to make copies of it.</source>
         <translation type="unfinished">Voorkom dat dit wordt gewijzigd.  U kunt het nog steeds in recepten gebruiken en er kopieën van maken.</translation>
+    </message>
+</context>
+<context>
+    <name>LockablePropertyTranslations</name>
+    <message>
+        <source>Locked</source>
+        <translation type="unfinished">Vergrendeld</translation>
     </message>
 </context>
 <context>
@@ -5002,6 +4997,70 @@ Als u hulp nodig hebt, meld dan een probleem op %1</translation>
     <message>
         <source>Remove from Recipe</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The mash in this recipe has %1 of water, but needs %2 to give the target pre-boil volume of %3 (allowing for grain absorption and losses in the mash tun).  So you would get less wort than the recipe expects.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The mash in this recipe has %1 of water, but only needs %2 to give the target pre-boil volume of %3 (allowing for grain absorption and losses in the mash tun).  So you would get more wort than the recipe expects.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mash water does not match recipe</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>You can fix this with Auto-Adjust in the mash editor.  Do you want to brew this recipe anyway?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Pre-Boil Size</source>
+        <translation type="unfinished">Volume vóór het koken wijzigen</translation>
+    </message>
+    <message>
+        <source>Pre-boil size not changed to match the new batch size, because the boil is locked.  You can change it on the Boil tab.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-boil size not changed to match the new batch size, because the boil is shared with other recipes.  You can change it on the Boil tab.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unable to open manual</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not open the user manual.  You can read it online at %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change %1 on %2 Recipe</source>
+        <translation type="unfinished">%1 wijzigen in recept %2</translation>
+    </message>
+    <message>
+        <source>Use a copy of mash?</source>
+        <translation type="unfinished">Kopie van maischschema gebruiken?</translation>
+    </message>
+    <message>
+        <source>The mash &quot;%1&quot; adjusts automatically to the recipe that uses it (&quot;%2&quot;), so it can&apos;t be shared with another recipe.</source>
+        <translation type="unfinished">Het maischschema &quot;%1&quot; past zich automatisch aan het recept aan dat het gebruikt (&quot;%2&quot;), dus het kan niet met een ander recept worden gedeeld.</translation>
+    </message>
+    <message>
+        <source>Do you want to use a copy of it for this recipe?</source>
+        <translation type="unfinished">Wilt u er een kopie van gebruiken voor dit recept?</translation>
+    </message>
+    <message>
+        <source>Use a copy</source>
+        <translation type="unfinished">Kopie gebruiken</translation>
+    </message>
+    <message>
+        <source>Use equipment sizes?</source>
+        <translation type="unfinished">Apparatuurgroottes gebruiken?</translation>
+    </message>
+    <message>
+        <source>Would you like to set the recipe&apos;s batch size to %1 and pre-boil size to %2, as specified by the equipment &quot;%3&quot;?</source>
+        <translation type="unfinished">Wilt u de batchgrootte van het recept instellen op %1 en het volume vóór het koken op %2, zoals opgegeven door de apparatuur &quot;%3&quot;?</translation>
     </message>
 </context>
 <context>
@@ -5783,7 +5842,7 @@ Wilt u een kopie van dit maischschema maken voor dat recept, zodat u dit kunt do
     </message>
     <message>
         <source>Phosphoric acid (H₃PO₄)</source>
-        <translation type="unfinished">Fosforzuur (H₃PO₄)</translation>
+        <translation type="obsolete">Fosforzuur (H₃PO₄)</translation>
     </message>
     <message>
         <source>Anhydrous Calcium Chloride (CaCl₂)</source>
@@ -5815,11 +5874,23 @@ Wilt u een kopie van dit maischschema maken voor dat recept, zodat u dit kunt do
     </message>
     <message>
         <source>sulfuric acid (H₂SO₄)</source>
-        <translation type="unfinished">zwavelzuur (H₂SO₄)</translation>
+        <translation type="obsolete">zwavelzuur (H₂SO₄)</translation>
     </message>
     <message>
         <source>hydrochloric acid (HCl)</source>
-        <translation type="unfinished">zoutzuur (HCl)</translation>
+        <translation type="obsolete">zoutzuur (HCl)</translation>
+    </message>
+    <message>
+        <source>Phosphoric Acid (H₃PO₄)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sulfuric Acid (H₂SO₄)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hydrochloric Acid (HCl)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5969,142 +6040,10 @@ Wilt u een kopie van dit maischschema maken voor dat recept, zodat u dit kunt do
 <context>
     <name>NE</name>
     <message>
-        <source>Change %1 %2</source>
-        <translation type="unfinished">%1 %2 wijzigen</translation>
-    </message>
-    <message>
-        <source>Change %1 on %2 Recipe</source>
-        <translation type="unfinished">%1 wijzigen in recept %2</translation>
-    </message>
-    <message>
         <source>Name</source>
         <translation type="obsolete">Naam</translation>
     </message>
-    <message>
-        <source>%1 #%2</source>
-        <translation type="unfinished">%1 #%2</translation>
-    </message>
-    <message>
-        <source>This new %1 will be used by this recipe when you click Save.</source>
-        <translation type="unfinished">Deze nieuwe %1 wordt door dit recept gebruikt wanneer u op Opslaan klikt.</translation>
-    </message>
-    <message>
-        <source>Unlock %1?</source>
-        <translation type="unfinished">%1 ontgrendelen?</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to unlock &quot;%1&quot;?</source>
-        <translation type="unfinished">Weet u zeker dat u &quot;%1&quot; wilt ontgrendelen?</translation>
-    </message>
-    <message>
-        <source>Locking is there to stop this %1 being changed by accident.  If you want to make changes for one recipe, it is usually better to make a copy for that recipe instead.
-
-%2</source>
-        <translation type="unfinished">Vergrendeling voorkomt dat deze %1 per ongeluk wordt gewijzigd.  Als u wijzigingen voor één recept wilt maken, is het meestal beter om in plaats daarvan een kopie voor dat recept te maken.
-
-%2</translation>
-    </message>
-    <message>
-        <source>Unlock</source>
-        <translation type="unfinished">Ontgrendelen</translation>
-    </message>
-    <message>
-        <source>Recipe is locked</source>
-        <translation type="unfinished">Recept is vergrendeld</translation>
-    </message>
-    <message>
-        <source>This recipe is locked, so you cannot add a %1 to it.</source>
-        <translation type="unfinished">Dit recept is vergrendeld, dus u kunt er geen %1 aan toevoegen.</translation>
-    </message>
-    <message>
-        <source>%1 for %2</source>
-        <translation type="unfinished">%1 voor %2</translation>
-    </message>
-    <message>
-        <source>%1 (copy for %2)</source>
-        <translation type="unfinished">%1 (kopie voor %2)</translation>
-    </message>
-    <message>
-        <source>It is locked, so it cannot be changed.</source>
-        <translation type="unfinished">Het is vergrendeld en kan dus niet worden gewijzigd.</translation>
-    </message>
-    <message numerus="yes">
-        <source>It cannot be changed because it is used by %n locked recipe(s): %1.</source>
-        <translation type="unfinished">
-            <numerusform>Het kan niet worden gewijzigd omdat het wordt gebruikt door %n vergrendeld recept: %1.</numerusform>
-            <numerusform>Het kan niet worden gewijzigd omdat het wordt gebruikt door %n vergrendelde recepten: %1.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Any changes you make here will affect all of them.</source>
-        <translation type="unfinished">Wijzigingen die u hier maakt, zijn op al deze recepten van invloed.</translation>
-    </message>
-    <message>
-        <source>It cannot be changed because the recipe &quot;%1&quot; is locked.</source>
-        <translation type="unfinished">Het kan niet worden gewijzigd omdat het recept &quot;%1&quot; vergrendeld is.</translation>
-    </message>
-    <message>
-        <source>Use a copy of mash?</source>
-        <translation type="unfinished">Kopie van maischschema gebruiken?</translation>
-    </message>
-    <message>
-        <source>The mash &quot;%1&quot; adjusts automatically to the recipe that uses it (&quot;%2&quot;), so it can&apos;t be shared with another recipe.</source>
-        <translation type="unfinished">Het maischschema &quot;%1&quot; past zich automatisch aan het recept aan dat het gebruikt (&quot;%2&quot;), dus het kan niet met een ander recept worden gedeeld.</translation>
-    </message>
-    <message>
-        <source>Do you want to use a copy of it for this recipe?</source>
-        <translation type="unfinished">Wilt u er een kopie van gebruiken voor dit recept?</translation>
-    </message>
-    <message>
-        <source>Use a copy</source>
-        <translation type="unfinished">Kopie gebruiken</translation>
-    </message>
-    <message>
-        <source>Use equipment sizes?</source>
-        <translation type="unfinished">Apparatuurgroottes gebruiken?</translation>
-    </message>
-    <message>
-        <source>Would you like to set the recipe&apos;s batch size to %1 and pre-boil size to %2, as specified by the equipment &quot;%3&quot;?</source>
-        <translation type="unfinished">Wilt u de batchgrootte van het recept instellen op %1 en het volume vóór het koken op %2, zoals opgegeven door de apparatuur &quot;%3&quot;?</translation>
-    </message>
-    <message>
-        <source>Change Batch Size</source>
-        <translation type="unfinished">Batchgrootte wijzigen</translation>
-    </message>
-    <message>
-        <source>Change Pre-Boil Size</source>
-        <translation type="unfinished">Volume vóór het koken wijzigen</translation>
-    </message>
-    <message>
-        <source>%1 not used by any recipe.</source>
-        <translation type="unfinished">%1 wordt door geen enkel recept gebruikt.</translation>
-    </message>
-    <message>
-        <source>%1 used only by one recipe (%2)%3.</source>
-        <translation type="unfinished">%1 wordt alleen door één recept gebruikt (%2)%3.</translation>
-    </message>
-    <message numerus="yes">
-        <source>%1 also used by %n other recipe(s): %2.</source>
-        <translation type="unfinished">
-            <numerusform>%1 wordt ook gebruikt door %n ander recept: %2.</numerusform>
-            <numerusform>%1 wordt ook gebruikt door %n andere recepten: %2.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>%1 used by %n recipe(s): %2.</source>
-        <translation type="unfinished">
-            <numerusform>%1 wordt gebruikt door %n recept: %2.</numerusform>
-            <numerusform>%1 wordt gebruikt door %n recepten: %2.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>Note that this includes %n locked recipe(s): %1.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
-    </message>
-</context>
+    </context>
 <context>
     <name>NamedEntity</name>
     <message>
@@ -6133,7 +6072,7 @@ Wilt u een kopie van dit maischschema maken voor dat recept, zodat u dit kunt do
     </message>
 </context>
 <context>
-    <name>ObjectStoreUtils::NE</name>
+    <name>ObjectStoreUtilsTranslations</name>
     <message>
         <source>Unnamed %1</source>
         <translation type="unfinished">Naamloze %1</translation>
@@ -6212,6 +6151,10 @@ Wilt u een kopie van dit maischschema maken voor dat recept, zodat u dit kunt do
     <message>
         <source>Extra wort you need to boil off to hit planned OG</source>
         <translation type="unfinished">Extra wort die u moet laten verdampen om het geplande begin-SG te halen</translation>
+    </message>
+    <message>
+        <source>Recipe &quot;%1&quot; has no fermentables, so there is no OG to correct to.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -6519,7 +6462,7 @@ Wilt u een kopie van dit maischschema maken voor dat recept, zodat u dit kunt do
     </message>
 </context>
 <context>
-    <name>Owner</name>
+    <name>OwnedSetTranslations</name>
     <message>
         <source>Items</source>
         <translation type="unfinished">Items</translation>
@@ -6550,6 +6493,13 @@ Wilt u een kopie van dit maischschema maken voor dat recept, zodat u dit kunt do
     <message>
         <source>File %1 filename could not be saved</source>
         <translation type="unfinished">Bestand %1 kon niet worden opgeslagen</translation>
+    </message>
+</context>
+<context>
+    <name>PropertyHelperTranslations</name>
+    <message>
+        <source>Change %1 %2</source>
+        <translation type="unfinished">%1 %2 wijzigen</translation>
     </message>
 </context>
 <context>
@@ -7223,11 +7173,11 @@ Het logbestand kan meer details bevatten.</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Calories per</source>
-        <translation type="unfinished">Soortelijke warmtecapaciteit calorieën per</translation>
+        <translation type="obsolete">Soortelijke warmtecapaciteit calorieën per</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Joules per</source>
-        <translation type="unfinished">Soortelijke warmtecapaciteit joule per</translation>
+        <translation type="obsolete">Soortelijke warmtecapaciteit joule per</translation>
     </message>
     <message>
         <source>c/g·C</source>
@@ -7583,11 +7533,11 @@ Het programma wordt nu afgesloten.</translation>
     </message>
     <message>
         <source>Heat Capacity Kilocalories per</source>
-        <translation type="unfinished">Warmtecapaciteit kilocalorieën per</translation>
+        <translation type="obsolete">Warmtecapaciteit kilocalorieën per</translation>
     </message>
     <message>
         <source>Heat Capacity Joules per</source>
-        <translation type="unfinished">Warmtecapaciteit joule per</translation>
+        <translation type="obsolete">Warmtecapaciteit joule per</translation>
     </message>
     <message>
         <source>kc/C</source>
@@ -7799,11 +7749,11 @@ Het programma wordt nu afgesloten.</translation>
     </message>
     <message>
         <source>Specific Heat Capacity BTUs per</source>
-        <translation type="unfinished">Soortelijke warmtecapaciteit BTU per</translation>
+        <translation type="obsolete">Soortelijke warmtecapaciteit BTU per</translation>
     </message>
     <message>
         <source>Heat Capacity BTUs per</source>
-        <translation type="unfinished">Warmtecapaciteit BTU per</translation>
+        <translation type="obsolete">Warmtecapaciteit BTU per</translation>
     </message>
     <message>
         <source>Garetz&apos;s approximation</source>
@@ -7848,6 +7798,46 @@ Het programma wordt nu afgesloten.</translation>
     <message>
         <source>Extremely Cloudy</source>
         <translation type="unfinished">Extreem troebel</translation>
+    </message>
+    <message>
+        <source>Could not load the %1 database driver (%2).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This usually means that the PostgreSQL client library (libpq.dll) or one of its dependencies is missing from the folder where %1 is installed.  Try re-installing %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PostgreSQL support is not currently included in the Mac version of %1.  For now, you will need to build %1 from source to use PostgreSQL.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This usually means that Qt&apos;s PostgreSQL driver, or the PostgreSQL client library (libpq) on which it depends, is not installed.  On Debian, Ubuntu and similar, try installing the libqt6sql6-psql package (eg with &apos;sudo apt install libqt6sql6-psql&apos;).  On openSUSE, the package is qt6-sql-postgresql.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specific Heat Capacity Calories per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specific Heat Capacity Joules per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specific Heat Capacity BTUs per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity Kilocalories per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity Joules per ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat Capacity BTUs per ...</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -8493,6 +8483,31 @@ Het uiteindelijke volume in de hoofdvergisting is %1.</translation>
     <message>
         <source>Expected Wort Clarity</source>
         <translation type="unfinished">Verwachte helderheid wort</translation>
+    </message>
+    <message>
+        <source>
+You anticipate losing %1 with the hops.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Packaged Volume</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>plus %1 extra, which will stay in the hot liquor tank</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>
+Allow for losing about %1 between the fermenter and packaging (what is left in the fermenter, including with any dry hops, and in any aging or packaging vessel).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>Used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform>Gebruikt in %n recept</numerusform>
+            <numerusform>Gebruikt in %n recepten</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -9368,6 +9383,61 @@ Het uiteindelijke volume in de hoofdvergisting is %1.</translation>
     </message>
 </context>
 <context>
+    <name>RecipeUtilsTranslations</name>
+    <message>
+        <source>%1 (copy for %2)</source>
+        <translation type="unfinished">%1 (kopie voor %2)</translation>
+    </message>
+    <message>
+        <source>It is locked, so it cannot be changed.</source>
+        <translation type="unfinished">Het is vergrendeld en kan dus niet worden gewijzigd.</translation>
+    </message>
+    <message numerus="yes">
+        <source>It cannot be changed because it is used by %n locked recipe(s): %1.</source>
+        <translation type="unfinished">
+            <numerusform>Het kan niet worden gewijzigd omdat het wordt gebruikt door %n vergrendeld recept: %1.</numerusform>
+            <numerusform>Het kan niet worden gewijzigd omdat het wordt gebruikt door %n vergrendelde recepten: %1.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Any changes you make here will affect all of them.</source>
+        <translation type="unfinished">Wijzigingen die u hier maakt, zijn op al deze recepten van invloed.</translation>
+    </message>
+    <message>
+        <source>It cannot be changed because the recipe &quot;%1&quot; is locked.</source>
+        <translation type="unfinished">Het kan niet worden gewijzigd omdat het recept &quot;%1&quot; vergrendeld is.</translation>
+    </message>
+    <message>
+        <source>%1 not used by any recipe.</source>
+        <translation type="unfinished">%1 wordt door geen enkel recept gebruikt.</translation>
+    </message>
+    <message>
+        <source>%1 used only by one recipe (%2)%3.</source>
+        <translation type="unfinished">%1 wordt alleen door één recept gebruikt (%2)%3.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 also used by %n other recipe(s): %2.</source>
+        <translation type="unfinished">
+            <numerusform>%1 wordt ook gebruikt door %n ander recept: %2.</numerusform>
+            <numerusform>%1 wordt ook gebruikt door %n andere recepten: %2.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 used by %n recipe(s): %2.</source>
+        <translation type="unfinished">
+            <numerusform>%1 wordt gebruikt door %n recept: %2.</numerusform>
+            <numerusform>%1 wordt gebruikt door %n recepten: %2.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Note that this includes %n locked recipe(s): %1.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>RecipeWaterWidget</name>
     <message>
         <source>Minimum expected concentration is %1 ppm</source>
@@ -9559,7 +9629,19 @@ Het uiteindelijke volume in de hoofdvergisting is %1.</translation>
     </message>
     <message>
         <source>The equipment and mash have been reset due to the fact that mash temperatures do not scale easily. Please re-run the mash wizard.</source>
-        <translation>Deapparatuur en maisch zijn gereset omdat de maisch temperatuur niet eenvoudig schaalt. Draai de maisch wizard opnieuw a.u.b.</translation>
+        <translation type="vanished">Deapparatuur en maisch zijn gereset omdat de maisch temperatuur niet eenvoudig schaalt. Draai de maisch wizard opnieuw a.u.b.</translation>
+    </message>
+    <message>
+        <source>The recipe has been scaled.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The mash is kept in sync with the recipe, so its water amounts and temperatures will be recalculated automatically.  Check the mash editor for any problems.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The amounts of water in the mash have not been changed, so you will probably need to use Auto-Adjust in the mash editor to work out new ones.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -9620,6 +9702,32 @@ Het uiteindelijke volume in de hoofdvergisting is %1.</translation>
     <message>
         <source>End Gravity</source>
         <translation type="unfinished">Eind-SG</translation>
+    </message>
+</context>
+<context>
+    <name>StepOwnerTranslations</name>
+    <message>
+        <source>№ Steps</source>
+        <translation type="unfinished">Aantal stappen</translation>
+    </message>
+    <message>
+        <source>Steps</source>
+        <translation type="unfinished">Stappen</translation>
+    </message>
+</context>
+<context>
+    <name>StepTranslations</name>
+    <message>
+        <source>Ramp Time</source>
+        <translation type="unfinished">Overgangstijd</translation>
+    </message>
+    <message>
+        <source>Start Temperature</source>
+        <translation type="unfinished">Starttemperatuur</translation>
+    </message>
+    <message>
+        <source>Step Time</source>
+        <translation type="unfinished">Staptijd</translation>
     </message>
 </context>
 <context>
@@ -9713,6 +9821,37 @@ Het uiteindelijke volume in de hoofdvergisting is %1.</translation>
     </message>
 </context>
 <context>
+    <name>StockPurchaseTranslations</name>
+    <message>
+        <source>Amount Ordered</source>
+        <translation type="unfinished">Hoeveelheid besteld</translation>
+    </message>
+    <message>
+        <source>Amount Received</source>
+        <translation type="unfinished">Hoeveelheid ontvangen</translation>
+    </message>
+    <message>
+        <source>Amount Remaining</source>
+        <translation type="unfinished">Resterende hoeveelheid</translation>
+    </message>
+    <message>
+        <source>Quantity Remaining</source>
+        <translation type="unfinished">Resterende hoeveelheid</translation>
+    </message>
+    <message>
+        <source>Use of %1 in %2</source>
+        <translation type="unfinished">Gebruik van %1 in %2</translation>
+    </message>
+    <message>
+        <source>%1 Stock Purchase</source>
+        <translation type="unfinished">Voorraadaankoop (%1)</translation>
+    </message>
+    <message>
+        <source>Purchase of %1 (%2)</source>
+        <translation type="unfinished">Aankoop van %1 (%2)</translation>
+    </message>
+</context>
+<context>
     <name>StockPurchaseYeastEditor</name>
     <message>
         <source>Yeast Stock Purchase Editor</source>
@@ -9785,6 +9924,21 @@ Het uiteindelijke volume in de hoofdvergisting is %1.</translation>
     <message>
         <source>%1 Stock Use Editor</source>
         <translation type="unfinished">Editor voorraadgebruik %1</translation>
+    </message>
+</context>
+<context>
+    <name>StockUseTranslations</name>
+    <message>
+        <source>Amount Remaining</source>
+        <translation type="unfinished">Resterende hoeveelheid</translation>
+    </message>
+    <message>
+        <source>Amount Used</source>
+        <translation type="unfinished">Hoeveelheid gebruikt</translation>
+    </message>
+    <message>
+        <source>Quantity Remaining</source>
+        <translation type="unfinished">Resterende hoeveelheid</translation>
     </message>
 </context>
 <context>
@@ -9972,16 +10126,6 @@ Het uiteindelijke volume in de hoofdvergisting is %1.</translation>
     </message>
 </context>
 <context>
-    <name>T</name>
-    <message numerus="yes">
-        <source>Used in %n recipe(s)</source>
-        <translation type="unfinished">
-            <numerusform>Gebruikt in %n recept</numerusform>
-            <numerusform>Gebruikt in %n recepten</numerusform>
-        </translation>
-    </message>
-</context>
-<context>
     <name>TimerDialog</name>
     <message>
         <source>Addition Timer</source>
@@ -10127,7 +10271,11 @@ Het uiteindelijke volume in de hoofdvergisting is %1.</translation>
     </message>
     <message>
         <source>There are no boil addition, no timers generated.</source>
-        <translation>Er zijn geen kook toevoegingen, geen timers gegeneerd.</translation>
+        <translation type="vanished">Er zijn geen kook toevoegingen, geen timers gegeneerd.</translation>
+    </message>
+    <message>
+        <source>There are no boil additions, so no timers were generated.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10317,6 +10465,72 @@ Het uiteindelijke volume in de hoofdvergisting is %1.</translation>
     <message>
         <source>BrewNote</source>
         <translation type="obsolete">BrouwAantekening</translation>
+    </message>
+</context>
+<context>
+    <name>TreeViewTranslations</name>
+    <message>
+        <source>Copy %1</source>
+        <translation type="unfinished">Kopieer %1</translation>
+    </message>
+    <message>
+        <source>Enter a unique name for the copy of %1.</source>
+        <translation type="unfinished">Voer een unieke naam in voor de kopie van %1.</translation>
+    </message>
+    <message>
+        <source>An empty name will skip copying this %1.</source>
+        <translation type="unfinished">Met een lege naam wordt het kopiëren van deze %1 overgeslagen.</translation>
+    </message>
+    <message>
+        <source>Cancel All</source>
+        <translation type="unfinished">Alles annuleren</translation>
+    </message>
+    <message>
+        <source>Delete %1</source>
+        <translation type="unfinished">%1 verwijderen</translation>
+    </message>
+    <message>
+        <source>Folder name</source>
+        <translation type="unfinished">Mapnaam</translation>
+    </message>
+    <message>
+        <source>Folder name:</source>
+        <translation type="unfinished">Mapnaam:</translation>
+    </message>
+    <message>
+        <source>Bad Name</source>
+        <translation type="unfinished">Ongeldige naam</translation>
+    </message>
+    <message>
+        <source>A folder name must have at least one non-whitespace character in it</source>
+        <translation type="unfinished">Een mapnaam moet ten minste één teken bevatten dat geen witruimte is</translation>
+    </message>
+    <message>
+        <source>A folder name must have at least one non-/ character in it</source>
+        <translation type="unfinished">Een mapnaam moet ten minste één ander teken dan / bevatten</translation>
+    </message>
+    <message>
+        <source>Delete %1 #%2 &quot;%3&quot;?</source>
+        <translation type="unfinished">%1 #%2 &quot;%3&quot; verwijderen?</translation>
+    </message>
+    <message>
+        <source>%1 in use</source>
+        <translation type="unfinished">%1 in gebruik</translation>
+    </message>
+    <message numerus="yes">
+        <source>Cannot delete this %1, as it is used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform>Kan deze %1 niet verwijderen, omdat deze in %n recept wordt gebruikt</numerusform>
+            <numerusform>Kan deze %1 niet verwijderen, omdat deze in %n recepten wordt gebruikt</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Invalid Name</source>
+        <translation type="unfinished">Ongeldige naam</translation>
+    </message>
+    <message>
+        <source>Folder name cannot be blank (and cannot contain &apos;/&apos;)</source>
+        <translation type="unfinished">Mapnaam mag niet leeg zijn (en mag geen &apos;/&apos; bevatten)</translation>
     </message>
 </context>
 <context>
@@ -11139,7 +11353,7 @@ Het uiteindelijke volume in de hoofdvergisting is %1.</translation>
     </message>
     <message>
         <source>is an descendant of</source>
-        <translation type="unfinished">is een afstammeling van</translation>
+        <translation type="obsolete">is een afstammeling van</translation>
     </message>
     <message>
         <source>Save changes</source>
@@ -11148,6 +11362,10 @@ Het uiteindelijke volume in de hoofdvergisting is %1.</translation>
     <message>
         <source>Discard and close</source>
         <translation type="unfinished">Verwerpen en sluiten</translation>
+    </message>
+    <message>
+        <source>is a descendant of</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -11903,7 +12121,7 @@ Het uiteindelijke volume in de hoofdvergisting is %1.</translation>
     </message>
     <message>
         <source>Evaporation Loss</source>
-        <translation type="unfinished">Verdampingsverlies</translation>
+        <translation type="obsolete">Verdampingsverlies</translation>
     </message>
     <message>
         <source>Weight</source>
@@ -12171,6 +12389,46 @@ vaten</translation>
         <source>Internal diameter of the opening in the kettle through which steam can escape -- eg the same as the internal diameter if the kettle is uncovered, or smaller if it is partly covered.  Used, along with the internal diameter and the volume of wort in the kettle, to estimate how quickly the wort cools naturally after flameout, for IBU formulae that model isomerization after flameout (eg mIBU and SMPH).  If not set, 45 cm (about 18 inches) is assumed.</source>
         <translation type="unfinished">Binnendiameter van de opening in de kookketel waardoor stoom kan ontsnappen -- bijv. gelijk aan de binnendiameter als de ketel open is, of kleiner als deze gedeeltelijk is afgedekt.  Wordt samen met de binnendiameter en het wortvolume in de ketel gebruikt om te schatten hoe snel de wort na vlam uit vanzelf afkoelt, voor IBU-formules die isomerisatie na vlam uit modelleren (bijv. mIBU en SMPH).  Als deze niet is ingesteld, wordt 45 cm (ongeveer 18 inch) aangenomen.</translation>
     </message>
+    <message>
+        <source>Hop absorption (pellets)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Wort or beer you typically lose with pellet (and powder) hops, per weight of hops, including dry hops</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hop absorption (leaf)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Wort or beer you typically lose with leaf (whole cone) and plug hops, per weight of hops, including dry hops</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Beer left behind in the fermentor (yeast cake, trub, etc), not counting what dry hops hold (see Hop absorption on the General tab).  Reduces the packaged volume.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Beer left behind in the aging vessel, if you use one.  Reduces the packaged volume.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Beer left behind in the packaging vessel (eg bottling bucket), if you use one.  Reduces the packaged volume.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water left behind in the hot liquor tank, if you use one.  It is added to the water to heat in the brew day instructions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The wort or beer you typically lose with hop material, per weight of hops, when you transfer the liquid off the hops -- in addition to the kettle&apos;s (or fermentor&apos;s) own loss, which should therefore not include an allowance for hops.  This depends on your process (eg loose hops or a hop spider, whether you squeeze or drain the hops, whirlpooling) as well as the hops, so it is best measured, eg by weighing the wet hops left behind, or from the shortfall on a hoppy brew.  If left blank, typical values of about 7 ml per gram (6.7 fl oz per oz, or 3.4 qt per lb) for pellets and 5 ml per gram (4.8 fl oz per oz, or 2.4 qt per lb) for leaf hops are used.  (Right-click the field label to change the units shown.)  Wet (fresh) hops and hop extract are not counted.  Kettle hops increase the pre-boil volume a recipe needs; dry hops reduce the volume of beer you can package.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Aging Vessel Notes</source>
+        <translation type="unfinished">Aantekeningen lagervat</translation>
+    </message>
 </context>
 <context>
     <name>fermentableEditor</name>
@@ -12228,11 +12486,11 @@ vaten</translation>
     </message>
     <message>
         <source>Add After Boil</source>
-        <translation>Toevoegen na het koken</translation>
+        <translation type="vanished">Toevoegen na het koken</translation>
     </message>
     <message>
         <source>This ingredient is added post boil.</source>
-        <translation>Dit ingrediënt is na het koken toegevoegd.</translation>
+        <translation type="vanished">Dit ingrediënt is na het koken toegevoegd.</translation>
     </message>
     <message>
         <source>Origin</source>
@@ -12280,15 +12538,15 @@ vaten</translation>
     </message>
     <message>
         <source>Recommend this be mashed</source>
-        <translation>Aanbevolen om te maischen</translation>
+        <translation type="vanished">Aanbevolen om te maischen</translation>
     </message>
     <message>
         <source>Is Mashed</source>
-        <translation>is gemaischt</translation>
+        <translation type="vanished">is gemaischt</translation>
     </message>
     <message>
         <source>Checked if it is present in mash</source>
-        <translation>Gecontroleerd op aanwezigheid in maisch</translation>
+        <translation type="vanished">Gecontroleerd op aanwezigheid in maisch</translation>
     </message>
     <message>
         <source>Bitterness (IBU*gal/lb)</source>
@@ -12364,7 +12622,7 @@ vaten</translation>
     </message>
     <message>
         <source>Fermantable Grain Group</source>
-        <translation type="unfinished">Graangroep vergistbaar ingrediënt</translation>
+        <translation type="obsolete">Graangroep vergistbaar ingrediënt</translation>
     </message>
     <message>
         <source>Producer</source>
@@ -12408,7 +12666,7 @@ vaten</translation>
     </message>
     <message>
         <source>Percentage of grain that is &quot;tine&quot;</source>
-        <translation type="unfinished">Percentage graan dat &quot;dun&quot; is</translation>
+        <translation type="obsolete">Percentage graan dat &quot;dun&quot; is</translation>
     </message>
     <message>
         <source>Friability</source>
@@ -12517,6 +12775,18 @@ vaten</translation>
     <message>
         <source>Percentage of this ingredient&apos;s extract that brewing yeast can ferment.  Leave blank for 100%.  Set to 0 for lactose, or about 10 for maltodextrin.  Not normally needed for malts.</source>
         <translation type="unfinished">Percentage van het extract van dit ingrediënt dat brouwgist kan vergisten.  Laat leeg voor 100%.  Stel in op 0 voor lactose, of op ongeveer 10 voor maltodextrine.  Normaal gesproken niet nodig voor mout.</translation>
+    </message>
+    <message>
+        <source>Fermentable Grain Group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Percentage of grain that is &quot;thin&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Whether this needs to be mashed, rather than steeped.  For information only: whether it is actually mashed depends on the stage it is added at in the recipe.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -14076,7 +14346,7 @@ vaten</translation>
     </message>
     <message>
         <source>Calculated preboil volume - See Boil tab below</source>
-        <translation type="unfinished">Berekend volume vóór het koken - zie tabblad Koken hieronder</translation>
+        <translation type="obsolete">Berekend volume vóór het koken - zie tabblad Koken hieronder</translation>
     </message>
     <message>
         <source>Info about, and any problems with, this mash</source>
@@ -14104,6 +14374,26 @@ vaten</translation>
     </message>
     <message>
         <source>Notes and taste notes for the recipe</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Packaged</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Beer you can expect to package (bottle or keg): the target batch size, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Target pre-boil volume (which follows the target batch size) - See Boil tab below</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Manual (&amp;Online)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open the online manual, which is for the latest release</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -16490,15 +16780,15 @@ Alleen mIBU en SMPH geven IBU&apos;s voor hop die na vlam uit wordt toegevoegd (
     </message>
     <message>
         <source>Color (SRM)</source>
-        <translation>Kleur (SRM)</translation>
+        <translation type="vanished">Kleur (SRM)</translation>
     </message>
     <message>
         <source>Carb (vols)</source>
-        <translation>Koolzuur (vol)</translation>
+        <translation type="vanished">Koolzuur (vol)</translation>
     </message>
     <message>
         <source>ABV (pct)</source>
-        <translation>ABV(%)</translation>
+        <translation type="vanished">ABV(%)</translation>
     </message>
     <message>
         <source>Profile</source>
@@ -16579,6 +16869,18 @@ Alleen mIBU en SMPH geven IBU&apos;s voor hop die na vlam uit wordt toegevoegd (
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
         <translation type="unfinished">U kunt dit normaal gesproken negeren, maar het is soms nuttig bij het debuggen.</translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation type="unfinished">Kleur</translation>
+    </message>
+    <message>
+        <source>Carbonation</source>
+        <translation type="unfinished">Koolzuur</translation>
+    </message>
+    <message>
+        <source>ABV (%)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
