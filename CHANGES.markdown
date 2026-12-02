@@ -57,7 +57,7 @@ Some new features from old issues.  Plus various bug fix release
 * Final volume was always shown as 0 for recipes without equipment.
 
 ### Release Timestamp
-Mon, 30 Nov 2026 05:03:02 +0100
+Wed, 2 Dec 2026 05:03:02 +0100
 
 ## v5.3.1
 Bug fix release
