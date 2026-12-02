@@ -1,8 +1,11 @@
-=== GNU Free Document License 1.3
+[appendix]
+== Licence de documentation libre GNU
+
+Ce manuel est publié sous la licence GNU Free Documentation License, dont le texte figure ci-dessous.  Seule la
+version anglaise de cette licence fait foi : les traductions qui en existent ne sont pas officielles.
+
 [listing]
 ----
-GNU Free Document License 1.3
-
                 GNU Free Documentation License
                  Version 1.3, 3 November 2008
 
