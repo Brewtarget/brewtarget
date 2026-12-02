@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * model/StepBase.h is part of Brewtarget, and is copyright the following authors 2023-2025:
+ * model/StepBase.h is part of Brewtarget, and is copyright the following authors 2023-2026:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -18,6 +18,8 @@
 #pragma once
 
 #include <optional>
+
+#include <QCoreApplication>
 
 #include "measurement/PhysicalConstants.h"
 #include "model/Recipe.h"
@@ -95,6 +97,7 @@ template <StepBaseOptions ebo> concept CONCEPT_FIX_UP RampTimeSupported = has_ra
  *        this.  If we inherited again, we'd end up with two (identical) implementations of this->derived() that the
  *        compiler can't disambiguate between.
  */
+class StepTranslations { Q_DECLARE_TR_FUNCTIONS(StepTranslations) };
 template<class Derived> class StepPhantom;
 template<class Derived, class Owner, StepBaseOptions stepBaseOptions>
 class StepBase : public EnumeratedBase<Derived, Owner> {
@@ -108,10 +111,10 @@ public:
    using StartTempType = std::conditional_t<StartTempRequired<stepBaseOptions>, double, std::optional<double>>;
    using  RampTimeType = std::conditional_t<RampTimeSupported<stepBaseOptions>, std::optional<double>, Empty >;
 
-   static QString localisedName_rampTime_mins() { return Derived::tr("Ramp Time"        ); }
-   static QString localisedName_startTemp_c  () { return Derived::tr("Start Temperature"); }
-   static QString localisedName_stepTime_days() { return Derived::tr("Step Time"        ); }
-   static QString localisedName_stepTime_mins() { return Derived::tr("Step Time"        ); }
+   static QString localisedName_rampTime_mins() { return StepTranslations::tr("Ramp Time"        ); }
+   static QString localisedName_startTemp_c  () { return StepTranslations::tr("Start Temperature"); }
+   static QString localisedName_stepTime_days() { return StepTranslations::tr("Step Time"        ); }
+   static QString localisedName_stepTime_mins() { return StepTranslations::tr("Step Time"        ); }
 
 protected:
    // Note that, because this is static, it cannot be initialised inside the class definition

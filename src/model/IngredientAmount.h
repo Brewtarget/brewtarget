@@ -19,6 +19,8 @@
 
 #include <type_traits>
 
+#include <QCoreApplication>
+
 #include "database/ObjectStoreWrapper.h"
 #include "measurement/Unit.h"
 #include "model/NamedParameterBundle.h"
@@ -109,6 +111,7 @@ AddPropertyName(unit    ) // Only quantity and unit should be used in database m
  *        \c validMeasures etc.  This would simplify some things, but be at the cost of making the class more generic
  *        than we want it to be.  Eg, we never want to measure ingredients by temperature!
  */
+class IngredientAmountTranslations { Q_DECLARE_TR_FUNCTIONS(IngredientAmountTranslations) };
 template<class Derived> class IngredientAmountPhantom;
 template<class Derived, class IngredientClass>
 class IngredientAmount : public CuriouslyRecurringTemplateBase<IngredientAmountPhantom, Derived> {
@@ -170,12 +173,12 @@ protected:
 
 public:
 
-   static QString localisedName_ingredientId() { return Derived::tr("Ingredient ID"); }
-   static QString localisedName_amount      () { return Derived::tr("Amount"       ); }
-   static QString localisedName_isWeight    () { return Derived::tr("Is Weight"    ); }
-   static QString localisedName_measure     () { return Derived::tr("Measure"      ); }
-   static QString localisedName_quantity    () { return Derived::tr("Quantity"     ); }
-   static QString localisedName_unit        () { return Derived::tr("Unit"         ); }
+   static QString localisedName_ingredientId() { return IngredientAmountTranslations::tr("Ingredient ID"); }
+   static QString localisedName_amount      () { return IngredientAmountTranslations::tr("Amount"       ); }
+   static QString localisedName_isWeight    () { return IngredientAmountTranslations::tr("Is Weight"    ); }
+   static QString localisedName_measure     () { return IngredientAmountTranslations::tr("Measure"      ); }
+   static QString localisedName_quantity    () { return IngredientAmountTranslations::tr("Quantity"     ); }
+   static QString localisedName_unit        () { return IngredientAmountTranslations::tr("Unit"         ); }
 
    /**
     * \brief This alias makes it easy for other classes to refer to the ingredient class.  Eg, in
@@ -286,7 +289,7 @@ public:
             Q_FUNC_INFO << "Null" << IngredientClass::staticMetaObject.className() << "set on " <<
             Derived::staticMetaObject.className() << " #" << this->derived().key();
          this->derived().setIngredientId(-1);
-         this->derived().setName(Derived::tr("Invalid!"));
+         this->derived().setName(IngredientAmountTranslations::tr("Invalid!"));
       }
       return;
    }

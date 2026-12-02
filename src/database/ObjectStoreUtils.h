@@ -17,6 +17,7 @@
 #define DATABASE_OBJECTSTOREUTILS_H
 #pragma once
 
+#include <QCoreApplication>
 #include <QDebug>
 
 #include "database/ObjectStoreWrapper.h"
@@ -24,6 +25,8 @@
 #include "model/NamedEntity.h"
 #include "model/OwnedByRecipe.h"
 
+// See "IMPORTANT NOTE ABOUT TRANSLATABLE STRINGS" in utils/CuriouslyRecurringTemplateBase.h
+class ObjectStoreUtilsTranslations { Q_DECLARE_TR_FUNCTIONS(ObjectStoreUtilsTranslations) };
 namespace ObjectStoreUtils {
 
    /**
@@ -46,7 +49,7 @@ namespace ObjectStoreUtils {
             Q_FUNC_INFO << "Setting default name on unnamed" << NE::staticMetaObject.className() << "record";
          // Note that tr() is a static member function of QObject.  We do not inherit from QObject, but NE does
          // (via NamedEntity).
-         normalisedName = QString{NE::tr("Unnamed %1")}.arg(NE::localisedName());
+         normalisedName = QString{ObjectStoreUtilsTranslations::tr("Unnamed %1")}.arg(NE::localisedName());
       }
 
       //

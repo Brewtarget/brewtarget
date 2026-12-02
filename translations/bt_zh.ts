@@ -973,6 +973,180 @@
     </message>
 </context>
 <context>
+    <name>CatalogTranslations</name>
+    <message>
+        <source>Show only non-zero inventory</source>
+        <translation type="unfinished">仅显示非零库存</translation>
+    </message>
+</context>
+<context>
+    <name>CommonContextMenusTranslations</name>
+    <message>
+        <source>New</source>
+        <translation type="unfinished">新建</translation>
+    </message>
+    <message>
+        <source>Folder</source>
+        <translation type="unfinished">文件夹</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation type="unfinished">复制</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation type="unfinished">删除</translation>
+    </message>
+    <message>
+        <source>Copy %1</source>
+        <translation type="unfinished">复制 %1</translation>
+    </message>
+    <message>
+        <source>Enter a unique name for the copy of %1.</source>
+        <translation type="unfinished">请为 %1 的副本输入一个唯一的名称。</translation>
+    </message>
+    <message>
+        <source>An empty name will skip copying this %1.</source>
+        <translation type="unfinished">名称留空将跳过复制此 %1。</translation>
+    </message>
+    <message>
+        <source>Cancel All</source>
+        <translation type="unfinished">全部取消</translation>
+    </message>
+    <message>
+        <source>Delete %1</source>
+        <translation type="unfinished">删除 %1</translation>
+    </message>
+    <message>
+        <source>Delete %1 #%2 &quot;%3&quot;?</source>
+        <translation type="unfinished">删除 %1 #%2“%3”？</translation>
+    </message>
+    <message>
+        <source>%1 in use</source>
+        <translation type="unfinished">%1 正在使用中</translation>
+    </message>
+    <message numerus="yes">
+        <source>Cannot delete this %1, as it is used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform>无法删除此 %1，因为它被 %n 个配方使用</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Merge %1 records</source>
+        <translation type="unfinished">合并 %1 记录</translation>
+    </message>
+    <message>
+        <source>%1 records differ</source>
+        <translation type="unfinished">%1 记录存在差异</translation>
+    </message>
+    <message numerus="yes">
+        <source>WARNING: %1 records to be merged have %n difference(s).  Do you want to merge anyway?</source>
+        <comment>0</comment>
+        <translation type="unfinished">
+            <numerusform>警告：要合并的 %1 记录存在 %n 处差异。是否仍要合并？</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Attempt to merge %1 %2 records? (NOTE: &lt;b&gt;This action cannot be undone!&lt;/b&gt;  It is intended for use where the records are identical or as near as makes no difference.  Use on non-identical records risks data loss.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Please make sure you have a backup of your database file before using this function!&lt;/b&gt;</source>
+        <translation type="unfinished">尝试合并 %1 条 %2 记录？（注意：&lt;b&gt;此操作无法撤销！&lt;/b&gt;它适用于记录完全相同或几乎没有差别的情况。对不同的记录使用此功能可能会导致数据丢失。）&lt;br&gt;&lt;br&gt;&lt;b&gt;使用此功能前，请确保您已备份数据库文件！&lt;/b&gt;</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n field(s) differ between %1 #%2 and %1 #%3.  If you continue, %1 #%3 will be deleted and all uses of it will be replaced by %1 #%2.  This &lt;b&gt;cannot&lt;/b&gt; be undone.&lt;br&gt;&lt;br&gt;%4</source>
+        <comment>0</comment>
+        <translation type="unfinished">
+            <numerusform>%1 #%2 和 %1 #%3 之间有 %n 个字段不同。如果继续，%1 #%3 将被删除，所有对它的使用都将替换为 %1 #%2。此操作&lt;b&gt;无法&lt;/b&gt;撤销。&lt;br&gt;&lt;br&gt;%4</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Stock Purchase</source>
+        <translation type="unfinished">库存采购</translation>
+    </message>
+    <message>
+        <source>Add to recipe</source>
+        <translation type="unfinished">添加到配方</translation>
+    </message>
+    <message>
+        <source>Set for recipe</source>
+        <translation type="unfinished">为配方设置</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation type="unfinished">编辑</translation>
+    </message>
+    <message>
+        <source>Show stock purchases</source>
+        <translation type="unfinished">显示库存采购</translation>
+    </message>
+    <message>
+        <source>Merge selected</source>
+        <translation type="unfinished">合并所选项</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation type="unfinished">重命名</translation>
+    </message>
+    <message>
+        <source>%1 name</source>
+        <translation type="unfinished">%1 名称</translation>
+    </message>
+    <message>
+        <source>%1 name:</source>
+        <translation type="unfinished">%1 名称：</translation>
+    </message>
+    <message>
+        <source>Change %1 Name</source>
+        <translation type="unfinished">更改 %1 名称</translation>
+    </message>
+    <message>
+        <source>Snapshots</source>
+        <translation type="unfinished">快照</translation>
+    </message>
+    <message>
+        <source>Show Snapshots</source>
+        <translation type="unfinished">显示快照</translation>
+    </message>
+    <message>
+        <source>Hide Snapshots</source>
+        <translation type="unfinished">隐藏快照</translation>
+    </message>
+    <message>
+        <source>Detach Recipe</source>
+        <translation type="unfinished">分离配方</translation>
+    </message>
+    <message>
+        <source>Snapshot Recipe</source>
+        <translation type="unfinished">为配方创建快照</translation>
+    </message>
+    <message>
+        <source>Brew It!</source>
+        <translation type="unfinished">开始酿造！</translation>
+    </message>
+    <message>
+        <source>Brew again</source>
+        <translation type="unfinished">再次酿造</translation>
+    </message>
+    <message>
+        <source>Change date</source>
+        <translation type="unfinished">更改日期</translation>
+    </message>
+    <message>
+        <source>Nothing to Export</source>
+        <translation type="unfinished">没有可导出的内容</translation>
+    </message>
+    <message>
+        <source>Nothing is selected or none of the selected things can be exported</source>
+        <translation type="unfinished">未选择任何内容，或所选内容都无法导出</translation>
+    </message>
+    <message>
+        <source>Export (to dotBeer, BeerXML or BeerJSON)</source>
+        <translation type="unfinished">导出（为 dotBeer、BeerXML 或 BeerJSON）</translation>
+    </message>
+    <message>
+        <source>Import (from dotBeer, BeerXML or BeerJSON)</source>
+        <translation type="unfinished">导入（自 dotBeer、BeerXML 或 BeerJSON）</translation>
+    </message>
+</context>
+<context>
     <name>ConverterTool</name>
     <message>
         <source>Converter Tool</source>
@@ -2388,312 +2562,6 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
     </message>
 </context>
 <context>
-    <name>Derived</name>
-    <message>
-        <source>New</source>
-        <translation type="unfinished">新建</translation>
-    </message>
-    <message>
-        <source>Folder</source>
-        <translation type="unfinished">文件夹</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="unfinished">复制</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation type="unfinished">删除</translation>
-    </message>
-    <message>
-        <source>Copy %1</source>
-        <translation type="unfinished">复制 %1</translation>
-    </message>
-    <message>
-        <source>Enter a unique name for the copy of %1.</source>
-        <translation type="unfinished">请为 %1 的副本输入一个唯一的名称。</translation>
-    </message>
-    <message>
-        <source>An empty name will skip copying this %1.</source>
-        <translation type="unfinished">名称留空将跳过复制此 %1。</translation>
-    </message>
-    <message>
-        <source>Cancel All</source>
-        <translation type="unfinished">全部取消</translation>
-    </message>
-    <message>
-        <source>Delete %1</source>
-        <translation type="unfinished">删除 %1</translation>
-    </message>
-    <message>
-        <source>Folder name</source>
-        <translation type="unfinished">文件夹名称</translation>
-    </message>
-    <message>
-        <source>Folder name:</source>
-        <translation type="unfinished">文件夹名称：</translation>
-    </message>
-    <message>
-        <source>Bad Name</source>
-        <translation type="unfinished">名称无效</translation>
-    </message>
-    <message>
-        <source>A folder name must have at least one non-whitespace character in it</source>
-        <translation type="unfinished">文件夹名称必须至少包含一个非空白字符</translation>
-    </message>
-    <message>
-        <source>A folder name must have at least one non-/ character in it</source>
-        <translation type="unfinished">文件夹名称必须至少包含一个非 / 字符</translation>
-    </message>
-    <message>
-        <source>Remove %1</source>
-        <translation type="unfinished">移除 %1</translation>
-    </message>
-    <message>
-        <source>Delete %1 #%2 &quot;%3&quot;?</source>
-        <translation type="unfinished">删除 %1 #%2“%3”？</translation>
-    </message>
-    <message>
-        <source>%1 in use</source>
-        <translation type="unfinished">%1 正在使用中</translation>
-    </message>
-    <message numerus="yes">
-        <source>Cannot delete this %1, as it is used in %n recipe(s)</source>
-        <translation type="unfinished">
-            <numerusform>无法删除此 %1，因为它被 %n 个配方使用</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Invalid!</source>
-        <translation type="unfinished">无效！</translation>
-    </message>
-    <message>
-        <source>Merge %1 records</source>
-        <translation type="unfinished">合并 %1 记录</translation>
-    </message>
-    <message>
-        <source>%1 records differ</source>
-        <translation type="unfinished">%1 记录存在差异</translation>
-    </message>
-    <message numerus="yes">
-        <source>WARNING: %1 records to be merged have %n difference(s).  Do you want to merge anyway?</source>
-        <comment>0</comment>
-        <translation type="unfinished">
-            <numerusform>警告：要合并的 %1 记录存在 %n 处差异。是否仍要合并？</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Attempt to merge %1 %2 records? (NOTE: &lt;b&gt;This action cannot be undone!&lt;/b&gt;  It is intended for use where the records are identical or as near as makes no difference.  Use on non-identical records risks data loss.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Please make sure you have a backup of your database file before using this function!&lt;/b&gt;</source>
-        <translation type="unfinished">尝试合并 %1 条 %2 记录？（注意：&lt;b&gt;此操作无法撤销！&lt;/b&gt;它适用于记录完全相同或几乎没有差别的情况。对不同的记录使用此功能可能会导致数据丢失。）&lt;br&gt;&lt;br&gt;&lt;b&gt;使用此功能前，请确保您已备份数据库文件！&lt;/b&gt;</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n field(s) differ between %1 #%2 and %1 #%3.  If you continue, %1 #%3 will be deleted and all uses of it will be replaced by %1 #%2.  This &lt;b&gt;cannot&lt;/b&gt; be undone.&lt;br&gt;&lt;br&gt;%4</source>
-        <comment>0</comment>
-        <translation type="unfinished">
-            <numerusform>%1 #%2 和 %1 #%3 之间有 %n 个字段不同。如果继续，%1 #%3 将被删除，所有对它的使用都将替换为 %1 #%2。此操作&lt;b&gt;无法&lt;/b&gt;撤销。&lt;br&gt;&lt;br&gt;%4</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Owner ID</source>
-        <translation type="unfinished">所有者 ID</translation>
-    </message>
-    <message>
-        <source>Amount</source>
-        <translation type="unfinished">数量</translation>
-    </message>
-    <message>
-        <source>Is Weight</source>
-        <translation type="unfinished">按重量</translation>
-    </message>
-    <message>
-        <source>Measure</source>
-        <translation type="unfinished">计量</translation>
-    </message>
-    <message>
-        <source>Quantity</source>
-        <translation type="unfinished">数量</translation>
-    </message>
-    <message>
-        <source>Unit</source>
-        <translation type="unfinished">单位</translation>
-    </message>
-    <message>
-        <source>Ramp Time</source>
-        <translation type="unfinished">升温时间</translation>
-    </message>
-    <message>
-        <source>Start Temperature</source>
-        <translation type="unfinished">起始温度</translation>
-    </message>
-    <message>
-        <source>Step Time</source>
-        <translation type="unfinished">步骤时间</translation>
-    </message>
-    <message>
-        <source>№ Steps</source>
-        <translation type="unfinished">步骤数</translation>
-    </message>
-    <message>
-        <source>Steps</source>
-        <translation type="unfinished">步骤</translation>
-    </message>
-    <message>
-        <source>Ingredient ID</source>
-        <translation type="unfinished">原料 ID</translation>
-    </message>
-    <message>
-        <source>Amount Ordered</source>
-        <translation type="unfinished">订购数量</translation>
-    </message>
-    <message>
-        <source>Amount Received</source>
-        <translation type="unfinished">收货数量</translation>
-    </message>
-    <message>
-        <source>Amount Remaining</source>
-        <translation type="unfinished">剩余数量</translation>
-    </message>
-    <message>
-        <source>Amount Used</source>
-        <translation type="unfinished">已用数量</translation>
-    </message>
-    <message>
-        <source>Number</source>
-        <translation type="unfinished">编号</translation>
-    </message>
-    <message>
-        <source>Quantity Remaining</source>
-        <translation type="unfinished">剩余数量</translation>
-    </message>
-    <message>
-        <source>Show only non-zero inventory</source>
-        <translation type="unfinished">仅显示非零库存</translation>
-    </message>
-    <message>
-        <source>Stock Purchase</source>
-        <translation type="unfinished">库存采购</translation>
-    </message>
-    <message>
-        <source>Add to recipe</source>
-        <translation type="unfinished">添加到配方</translation>
-    </message>
-    <message>
-        <source>Set for recipe</source>
-        <translation type="unfinished">为配方设置</translation>
-    </message>
-    <message>
-        <source>Edit</source>
-        <translation type="unfinished">编辑</translation>
-    </message>
-    <message>
-        <source>Show stock purchases</source>
-        <translation type="unfinished">显示库存采购</translation>
-    </message>
-    <message>
-        <source>Merge selected</source>
-        <translation type="unfinished">合并所选项</translation>
-    </message>
-    <message>
-        <source>Rename</source>
-        <translation type="unfinished">重命名</translation>
-    </message>
-    <message>
-        <source>%1 name</source>
-        <translation type="unfinished">%1 名称</translation>
-    </message>
-    <message>
-        <source>%1 name:</source>
-        <translation type="unfinished">%1 名称：</translation>
-    </message>
-    <message>
-        <source>Change %1 Name</source>
-        <translation type="unfinished">更改 %1 名称</translation>
-    </message>
-    <message>
-        <source>Snapshots</source>
-        <translation type="unfinished">快照</translation>
-    </message>
-    <message>
-        <source>Show Snapshots</source>
-        <translation type="unfinished">显示快照</translation>
-    </message>
-    <message>
-        <source>Hide Snapshots</source>
-        <translation type="unfinished">隐藏快照</translation>
-    </message>
-    <message>
-        <source>Detach Recipe</source>
-        <translation type="unfinished">分离配方</translation>
-    </message>
-    <message>
-        <source>Snapshot Recipe</source>
-        <translation type="unfinished">为配方创建快照</translation>
-    </message>
-    <message>
-        <source>Brew It!</source>
-        <translation type="unfinished">开始酿造！</translation>
-    </message>
-    <message>
-        <source>Brew again</source>
-        <translation type="unfinished">再次酿造</translation>
-    </message>
-    <message>
-        <source>Change date</source>
-        <translation type="unfinished">更改日期</translation>
-    </message>
-    <message>
-        <source>Contained in Folder</source>
-        <translation type="unfinished">所在文件夹</translation>
-    </message>
-    <message>
-        <source>Contained in Folder ID</source>
-        <translation type="unfinished">所在文件夹 ID</translation>
-    </message>
-    <message>
-        <source>Invalid Name</source>
-        <translation type="unfinished">名称无效</translation>
-    </message>
-    <message>
-        <source>Folder name cannot be blank (and cannot contain &apos;/&apos;)</source>
-        <translation type="unfinished">文件夹名称不能为空（且不能包含“/”）</translation>
-    </message>
-    <message>
-        <source>Nothing to Export</source>
-        <translation type="unfinished">没有可导出的内容</translation>
-    </message>
-    <message>
-        <source>Nothing is selected or none of the selected things can be exported</source>
-        <translation type="unfinished">未选择任何内容，或所选内容都无法导出</translation>
-    </message>
-    <message>
-        <source>Export (to dotBeer, BeerXML or BeerJSON)</source>
-        <translation type="unfinished">导出（为 dotBeer、BeerXML 或 BeerJSON）</translation>
-    </message>
-    <message>
-        <source>Import (from dotBeer, BeerXML or BeerJSON)</source>
-        <translation type="unfinished">导入（自 dotBeer、BeerXML 或 BeerJSON）</translation>
-    </message>
-    <message>
-        <source>Contained in Folder Path</source>
-        <translation type="unfinished">所在文件夹路径</translation>
-    </message>
-    <message>
-        <source>Locked</source>
-        <translation type="unfinished">已锁定</translation>
-    </message>
-    <message>
-        <source>Folder Path</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>Derived::StockUseClass</name>
-    <message>
-        <source>Use of %1 in %2</source>
-        <translation type="unfinished">%1 在 %2 中的使用</translation>
-    </message>
-</context>
-<context>
     <name>EditorBase</name>
     <message>
         <source>Unsaved Changes</source>
@@ -2702,6 +2570,87 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
     <message>
         <source>You have made changes to %1 &quot;%2&quot; that have not been saved.  Discard them?</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>EditorTranslations</name>
+    <message>
+        <source>%1 #%2</source>
+        <translation type="unfinished">%1 #%2</translation>
+    </message>
+    <message>
+        <source>This new %1 will be used by this recipe when you click Save.</source>
+        <translation type="unfinished">点击“保存”后，此配方将使用这个新的 %1。</translation>
+    </message>
+    <message>
+        <source>Unlock %1?</source>
+        <translation type="unfinished">解锁 %1？</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to unlock &quot;%1&quot;?</source>
+        <translation type="unfinished">确定要解锁“%1”吗？</translation>
+    </message>
+    <message>
+        <source>Locking is there to stop this %1 being changed by accident.  If you want to make changes for one recipe, it is usually better to make a copy for that recipe instead.
+
+%2</source>
+        <translation type="unfinished">锁定是为了防止此 %1 被意外更改。如果您想为某个配方做修改，通常更好的做法是为该配方制作一个副本。
+
+%2</translation>
+    </message>
+    <message>
+        <source>Unlock</source>
+        <translation type="unfinished">解锁</translation>
+    </message>
+    <message>
+        <source>Recipe is locked</source>
+        <translation type="unfinished">配方已锁定</translation>
+    </message>
+    <message>
+        <source>This recipe is locked, so you cannot add a %1 to it.</source>
+        <translation type="unfinished">此配方已锁定，因此无法向其中添加 %1。</translation>
+    </message>
+    <message>
+        <source>%1 for %2</source>
+        <translation type="unfinished">%2 的 %1</translation>
+    </message>
+</context>
+<context>
+    <name>EnumeratedItemsWidgetTranslations</name>
+    <message>
+        <source>Remove %1</source>
+        <translation type="unfinished">移除 %1</translation>
+    </message>
+    <message>
+        <source>Add %1</source>
+        <translation type="unfinished">添加 %1</translation>
+    </message>
+    <message>
+        <source>Remove selected %1</source>
+        <translation type="unfinished">移除所选 %1</translation>
+    </message>
+    <message>
+        <source>Move selected %1 up</source>
+        <translation type="unfinished">上移所选 %1</translation>
+    </message>
+    <message>
+        <source>Move selected %1 down</source>
+        <translation type="unfinished">下移所选 %1</translation>
+    </message>
+    <message>
+        <source>Edit selected %1</source>
+        <translation type="unfinished">编辑所选 %1</translation>
+    </message>
+</context>
+<context>
+    <name>EnumeratedTranslations</name>
+    <message>
+        <source>Owner ID</source>
+        <translation type="unfinished">所有者 ID</translation>
+    </message>
+    <message>
+        <source>Number</source>
+        <translation type="unfinished">编号</translation>
     </message>
 </context>
 <context>
@@ -3686,6 +3635,21 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
     </message>
 </context>
 <context>
+    <name>FolderPropertyTranslations</name>
+    <message>
+        <source>Contained in Folder</source>
+        <translation type="unfinished">所在文件夹</translation>
+    </message>
+    <message>
+        <source>Contained in Folder ID</source>
+        <translation type="unfinished">所在文件夹 ID</translation>
+    </message>
+    <message>
+        <source>Contained in Folder Path</source>
+        <translation type="unfinished">所在文件夹路径</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Online Help</source>
@@ -3693,7 +3657,7 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
     </message>
     <message>
         <source>&lt;em&gt;If it&apos;s Brewtarget, we can fix it...&lt;/em&gt;</source>
-        <translation type="obsolete">&lt;em&gt;只要是 Brewtarget 的问题，我们就能修好……&lt;/em&gt;</translation>
+        <translation type="unfinished">&lt;em&gt;只要是 Brewtarget 的问题，我们就能修好……&lt;/em&gt;</translation>
     </message>
     <message>
         <source>Your Data</source>
@@ -4225,10 +4189,34 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
     </message>
 </context>
 <context>
-    <name>IngredientName</name>
+    <name>IngredientAmountTranslations</name>
     <message>
-        <source>Purchase of %1 </source>
-        <translation type="unfinished">%1 的采购 </translation>
+        <source>Invalid!</source>
+        <translation type="unfinished">无效！</translation>
+    </message>
+    <message>
+        <source>Amount</source>
+        <translation type="unfinished">数量</translation>
+    </message>
+    <message>
+        <source>Is Weight</source>
+        <translation type="unfinished">按重量</translation>
+    </message>
+    <message>
+        <source>Measure</source>
+        <translation type="unfinished">计量</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation type="unfinished">数量</translation>
+    </message>
+    <message>
+        <source>Unit</source>
+        <translation type="unfinished">单位</translation>
+    </message>
+    <message>
+        <source>Ingredient ID</source>
+        <translation type="unfinished">原料 ID</translation>
     </message>
 </context>
 <context>
@@ -4299,29 +4287,6 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
     </message>
 </context>
 <context>
-    <name>Item</name>
-    <message>
-        <source>Add %1</source>
-        <translation type="unfinished">添加 %1</translation>
-    </message>
-    <message>
-        <source>Remove selected %1</source>
-        <translation type="unfinished">移除所选 %1</translation>
-    </message>
-    <message>
-        <source>Move selected %1 up</source>
-        <translation type="unfinished">上移所选 %1</translation>
-    </message>
-    <message>
-        <source>Move selected %1 down</source>
-        <translation type="unfinished">下移所选 %1</translation>
-    </message>
-    <message>
-        <source>Edit selected %1</source>
-        <translation type="unfinished">编辑所选 %1</translation>
-    </message>
-</context>
-<context>
     <name>LockAndShareBar</name>
     <message>
         <source>Make a copy for this recipe</source>
@@ -4346,6 +4311,13 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
     <message>
         <source>Prevent this from being changed.  You will still be able to use it in recipes, and to make copies of it.</source>
         <translation type="unfinished">禁止修改。您仍然可以在配方中使用它，也可以复制它。</translation>
+    </message>
+</context>
+<context>
+    <name>LockablePropertyTranslations</name>
+    <message>
+        <source>Locked</source>
+        <translation type="unfinished">已锁定</translation>
     </message>
 </context>
 <context>
@@ -4691,6 +4663,34 @@ If you need help, please open an issue at %1</source>
     <message>
         <source>Could not open the user manual.  You can read it online at %1</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change %1 on %2 Recipe</source>
+        <translation type="unfinished">更改 %2 配方的 %1</translation>
+    </message>
+    <message>
+        <source>Use a copy of mash?</source>
+        <translation type="unfinished">使用糖化的副本？</translation>
+    </message>
+    <message>
+        <source>The mash &quot;%1&quot; adjusts automatically to the recipe that uses it (&quot;%2&quot;), so it can&apos;t be shared with another recipe.</source>
+        <translation type="unfinished">糖化“%1”会根据使用它的配方（“%2”）自动调整，因此不能与其他配方共享。</translation>
+    </message>
+    <message>
+        <source>Do you want to use a copy of it for this recipe?</source>
+        <translation type="unfinished">是否要为此配方使用它的副本？</translation>
+    </message>
+    <message>
+        <source>Use a copy</source>
+        <translation type="unfinished">使用副本</translation>
+    </message>
+    <message>
+        <source>Use equipment sizes?</source>
+        <translation type="unfinished">使用设备尺寸？</translation>
+    </message>
+    <message>
+        <source>Would you like to set the recipe&apos;s batch size to %1 and pre-boil size to %2, as specified by the equipment &quot;%3&quot;?</source>
+        <translation type="unfinished">是否要按设备“%3”的规定，将配方的批次量设为 %1、煮沸前体积设为 %2？</translation>
     </message>
 </context>
 <context>
@@ -5606,137 +5606,6 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     </message>
 </context>
 <context>
-    <name>NE</name>
-    <message>
-        <source>Change %1 %2</source>
-        <translation type="unfinished">更改 %1 %2</translation>
-    </message>
-    <message>
-        <source>Change %1 on %2 Recipe</source>
-        <translation type="unfinished">更改 %2 配方的 %1</translation>
-    </message>
-    <message>
-        <source>%1 #%2</source>
-        <translation type="unfinished">%1 #%2</translation>
-    </message>
-    <message>
-        <source>This new %1 will be used by this recipe when you click Save.</source>
-        <translation type="unfinished">点击“保存”后，此配方将使用这个新的 %1。</translation>
-    </message>
-    <message>
-        <source>Unlock %1?</source>
-        <translation type="unfinished">解锁 %1？</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to unlock &quot;%1&quot;?</source>
-        <translation type="unfinished">确定要解锁“%1”吗？</translation>
-    </message>
-    <message>
-        <source>Locking is there to stop this %1 being changed by accident.  If you want to make changes for one recipe, it is usually better to make a copy for that recipe instead.
-
-%2</source>
-        <translation type="unfinished">锁定是为了防止此 %1 被意外更改。如果您想为某个配方做修改，通常更好的做法是为该配方制作一个副本。
-
-%2</translation>
-    </message>
-    <message>
-        <source>Unlock</source>
-        <translation type="unfinished">解锁</translation>
-    </message>
-    <message>
-        <source>Recipe is locked</source>
-        <translation type="unfinished">配方已锁定</translation>
-    </message>
-    <message>
-        <source>This recipe is locked, so you cannot add a %1 to it.</source>
-        <translation type="unfinished">此配方已锁定，因此无法向其中添加 %1。</translation>
-    </message>
-    <message>
-        <source>%1 for %2</source>
-        <translation type="unfinished">%2 的 %1</translation>
-    </message>
-    <message>
-        <source>%1 (copy for %2)</source>
-        <translation type="unfinished">%1（%2 的副本）</translation>
-    </message>
-    <message>
-        <source>It is locked, so it cannot be changed.</source>
-        <translation type="unfinished">它已锁定，因此无法更改。</translation>
-    </message>
-    <message numerus="yes">
-        <source>It cannot be changed because it is used by %n locked recipe(s): %1.</source>
-        <translation type="unfinished">
-            <numerusform>它无法更改，因为它被 %n 个已锁定的配方使用：%1。</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Any changes you make here will affect all of them.</source>
-        <translation type="unfinished">您在此处所做的任何更改都会影响所有这些配方。</translation>
-    </message>
-    <message>
-        <source>It cannot be changed because the recipe &quot;%1&quot; is locked.</source>
-        <translation type="unfinished">它无法更改，因为配方“%1”已锁定。</translation>
-    </message>
-    <message>
-        <source>Use a copy of mash?</source>
-        <translation type="unfinished">使用糖化的副本？</translation>
-    </message>
-    <message>
-        <source>The mash &quot;%1&quot; adjusts automatically to the recipe that uses it (&quot;%2&quot;), so it can&apos;t be shared with another recipe.</source>
-        <translation type="unfinished">糖化“%1”会根据使用它的配方（“%2”）自动调整，因此不能与其他配方共享。</translation>
-    </message>
-    <message>
-        <source>Do you want to use a copy of it for this recipe?</source>
-        <translation type="unfinished">是否要为此配方使用它的副本？</translation>
-    </message>
-    <message>
-        <source>Use a copy</source>
-        <translation type="unfinished">使用副本</translation>
-    </message>
-    <message>
-        <source>Use equipment sizes?</source>
-        <translation type="unfinished">使用设备尺寸？</translation>
-    </message>
-    <message>
-        <source>Would you like to set the recipe&apos;s batch size to %1 and pre-boil size to %2, as specified by the equipment &quot;%3&quot;?</source>
-        <translation type="unfinished">是否要按设备“%3”的规定，将配方的批次量设为 %1、煮沸前体积设为 %2？</translation>
-    </message>
-    <message>
-        <source>Change Batch Size</source>
-        <translation type="unfinished">更改批次量</translation>
-    </message>
-    <message>
-        <source>Change Pre-Boil Size</source>
-        <translation type="unfinished">更改煮沸前体积</translation>
-    </message>
-    <message>
-        <source>%1 not used by any recipe.</source>
-        <translation type="unfinished">%1 未被任何配方使用。</translation>
-    </message>
-    <message>
-        <source>%1 used only by one recipe (%2)%3.</source>
-        <translation type="unfinished">%1 仅被一个配方使用（%2）%3。</translation>
-    </message>
-    <message numerus="yes">
-        <source>%1 also used by %n other recipe(s): %2.</source>
-        <translation type="unfinished">
-            <numerusform>%1 还被其他 %n 个配方使用：%2。</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>%1 used by %n recipe(s): %2.</source>
-        <translation type="unfinished">
-            <numerusform>%1 被 %n 个配方使用：%2。</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>Note that this includes %n locked recipe(s): %1.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-        </translation>
-    </message>
-</context>
-<context>
     <name>NamedEntity</name>
     <message>
         <source>Named Entity</source>
@@ -5764,7 +5633,7 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     </message>
 </context>
 <context>
-    <name>ObjectStoreUtils::NE</name>
+    <name>ObjectStoreUtilsTranslations</name>
     <message>
         <source>Unnamed %1</source>
         <translation type="unfinished">未命名的 %1</translation>
@@ -6015,7 +5884,7 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     </message>
 </context>
 <context>
-    <name>Owner</name>
+    <name>OwnedSetTranslations</name>
     <message>
         <source>Items</source>
         <translation type="unfinished">项目</translation>
@@ -6046,6 +5915,13 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     <message>
         <source>File %1 filename could not be saved</source>
         <translation type="unfinished">文件 %1 无法保存</translation>
+    </message>
+</context>
+<context>
+    <name>PropertyHelperTranslations</name>
+    <message>
+        <source>Change %1 %2</source>
+        <translation type="unfinished">更改 %1 %2</translation>
     </message>
 </context>
 <context>
@@ -7358,6 +7234,22 @@ Program will now exit.</source>
         <translation type="unfinished">极其浑浊</translation>
     </message>
     <message>
+        <source>Could not load the %1 database driver (%2).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This usually means that the PostgreSQL client library (libpq.dll) or one of its dependencies is missing from the folder where %1 is installed.  Try re-installing %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PostgreSQL support is not currently included in the Mac version of %1.  For now, you will need to build %1 from source to use PostgreSQL.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This usually means that Qt&apos;s PostgreSQL driver, or the PostgreSQL client library (libpq) on which it depends, is not installed.  On Debian, Ubuntu and similar, try installing the libqt6sql6-psql package (eg with &apos;sudo apt install libqt6sql6-psql&apos;).  On openSUSE, the package is qt6-sql-postgresql.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Specific Heat Capacity Calories per ...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7379,22 +7271,6 @@ Program will now exit.</source>
     </message>
     <message>
         <source>Heat Capacity BTUs per ...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Could not load the %1 database driver (%2).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>This usually means that the PostgreSQL client library (libpq.dll) or one of its dependencies is missing from the folder where %1 is installed.  Try re-installing %1.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>PostgreSQL support is not currently included in the Mac version of %1.  For now, you will need to build %1 from source to use PostgreSQL.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>This usually means that Qt&apos;s PostgreSQL driver, or the PostgreSQL client library (libpq) on which it depends, is not installed.  On Debian, Ubuntu and similar, try installing the libqt6sql6-psql package (eg with &apos;sudo apt install libqt6sql6-psql&apos;).  On openSUSE, the package is qt6-sql-postgresql.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8040,17 +7916,23 @@ You anticipate losing %1 with the hops.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>
-Allow for losing about %1 between the fermenter and packaging (what is left in the fermenter, including with any dry hops, and in any aging or packaging vessel).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Packaged Volume</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>plus %1 extra, which will stay in the hot liquor tank</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>
+Allow for losing about %1 between the fermenter and packaging (what is left in the fermenter, including with any dry hops, and in any aging or packaging vessel).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>Used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform>用于 %n 个配方</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -8747,6 +8629,57 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
 </context>
 <context>
+    <name>RecipeUtilsTranslations</name>
+    <message>
+        <source>%1 (copy for %2)</source>
+        <translation type="unfinished">%1（%2 的副本）</translation>
+    </message>
+    <message>
+        <source>It is locked, so it cannot be changed.</source>
+        <translation type="unfinished">它已锁定，因此无法更改。</translation>
+    </message>
+    <message numerus="yes">
+        <source>It cannot be changed because it is used by %n locked recipe(s): %1.</source>
+        <translation type="unfinished">
+            <numerusform>它无法更改，因为它被 %n 个已锁定的配方使用：%1。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Any changes you make here will affect all of them.</source>
+        <translation type="unfinished">您在此处所做的任何更改都会影响所有这些配方。</translation>
+    </message>
+    <message>
+        <source>It cannot be changed because the recipe &quot;%1&quot; is locked.</source>
+        <translation type="unfinished">它无法更改，因为配方“%1”已锁定。</translation>
+    </message>
+    <message>
+        <source>%1 not used by any recipe.</source>
+        <translation type="unfinished">%1 未被任何配方使用。</translation>
+    </message>
+    <message>
+        <source>%1 used only by one recipe (%2)%3.</source>
+        <translation type="unfinished">%1 仅被一个配方使用（%2）%3。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 also used by %n other recipe(s): %2.</source>
+        <translation type="unfinished">
+            <numerusform>%1 还被其他 %n 个配方使用：%2。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 used by %n recipe(s): %2.</source>
+        <translation type="unfinished">
+            <numerusform>%1 被 %n 个配方使用：%2。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Note that this includes %n locked recipe(s): %1.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>RecipeWaterWidget</name>
     <message>
         <source>Minimum expected concentration is %1 ppm</source>
@@ -8967,6 +8900,32 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
 </context>
 <context>
+    <name>StepOwnerTranslations</name>
+    <message>
+        <source>№ Steps</source>
+        <translation type="unfinished">步骤数</translation>
+    </message>
+    <message>
+        <source>Steps</source>
+        <translation type="unfinished">步骤</translation>
+    </message>
+</context>
+<context>
+    <name>StepTranslations</name>
+    <message>
+        <source>Ramp Time</source>
+        <translation type="unfinished">升温时间</translation>
+    </message>
+    <message>
+        <source>Start Temperature</source>
+        <translation type="unfinished">起始温度</translation>
+    </message>
+    <message>
+        <source>Step Time</source>
+        <translation type="unfinished">步骤时间</translation>
+    </message>
+</context>
+<context>
     <name>StockPurchase</name>
     <message>
         <source>Date Ordered</source>
@@ -9057,6 +9016,37 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
 </context>
 <context>
+    <name>StockPurchaseTranslations</name>
+    <message>
+        <source>Amount Ordered</source>
+        <translation type="unfinished">订购数量</translation>
+    </message>
+    <message>
+        <source>Amount Received</source>
+        <translation type="unfinished">收货数量</translation>
+    </message>
+    <message>
+        <source>Amount Remaining</source>
+        <translation type="unfinished">剩余数量</translation>
+    </message>
+    <message>
+        <source>Quantity Remaining</source>
+        <translation type="unfinished">剩余数量</translation>
+    </message>
+    <message>
+        <source>Use of %1 in %2</source>
+        <translation type="unfinished">%1 在 %2 中的使用</translation>
+    </message>
+    <message>
+        <source>%1 Stock Purchase</source>
+        <translation type="unfinished">库存采购 (%1)</translation>
+    </message>
+    <message>
+        <source>Purchase of %1 (%2)</source>
+        <translation type="unfinished">%1 的采购 (%2)</translation>
+    </message>
+</context>
+<context>
     <name>StockPurchaseYeastEditor</name>
     <message>
         <source>Yeast Stock Purchase Editor</source>
@@ -9129,6 +9119,21 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message>
         <source>%1 Stock Use Editor</source>
         <translation type="unfinished">%1 库存使用编辑器</translation>
+    </message>
+</context>
+<context>
+    <name>StockUseTranslations</name>
+    <message>
+        <source>Amount Remaining</source>
+        <translation type="unfinished">剩余数量</translation>
+    </message>
+    <message>
+        <source>Amount Used</source>
+        <translation type="unfinished">已用数量</translation>
+    </message>
+    <message>
+        <source>Quantity Remaining</source>
+        <translation type="unfinished">剩余数量</translation>
     </message>
 </context>
 <context>
@@ -9301,15 +9306,6 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message>
         <source>Category</source>
         <translation type="obsolete">类别</translation>
-    </message>
-</context>
-<context>
-    <name>T</name>
-    <message numerus="yes">
-        <source>Used in %n recipe(s)</source>
-        <translation type="unfinished">
-            <numerusform>用于 %n 个配方</numerusform>
-        </translation>
     </message>
 </context>
 <context>
@@ -9588,6 +9584,71 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message>
         <source>Enter a unique name for the copy of %1.</source>
         <translation type="obsolete">输入一个唯一的名称为％1副本。Enter a unique name for the copy of %1.</translation>
+    </message>
+</context>
+<context>
+    <name>TreeViewTranslations</name>
+    <message>
+        <source>Copy %1</source>
+        <translation type="unfinished">复制 %1</translation>
+    </message>
+    <message>
+        <source>Enter a unique name for the copy of %1.</source>
+        <translation type="unfinished">请为 %1 的副本输入一个唯一的名称。</translation>
+    </message>
+    <message>
+        <source>An empty name will skip copying this %1.</source>
+        <translation type="unfinished">名称留空将跳过复制此 %1。</translation>
+    </message>
+    <message>
+        <source>Cancel All</source>
+        <translation type="unfinished">全部取消</translation>
+    </message>
+    <message>
+        <source>Delete %1</source>
+        <translation type="unfinished">删除 %1</translation>
+    </message>
+    <message>
+        <source>Folder name</source>
+        <translation type="unfinished">文件夹名称</translation>
+    </message>
+    <message>
+        <source>Folder name:</source>
+        <translation type="unfinished">文件夹名称：</translation>
+    </message>
+    <message>
+        <source>Bad Name</source>
+        <translation type="unfinished">名称无效</translation>
+    </message>
+    <message>
+        <source>A folder name must have at least one non-whitespace character in it</source>
+        <translation type="unfinished">文件夹名称必须至少包含一个非空白字符</translation>
+    </message>
+    <message>
+        <source>A folder name must have at least one non-/ character in it</source>
+        <translation type="unfinished">文件夹名称必须至少包含一个非 / 字符</translation>
+    </message>
+    <message>
+        <source>Delete %1 #%2 &quot;%3&quot;?</source>
+        <translation type="unfinished">删除 %1 #%2“%3”？</translation>
+    </message>
+    <message>
+        <source>%1 in use</source>
+        <translation type="unfinished">%1 正在使用中</translation>
+    </message>
+    <message numerus="yes">
+        <source>Cannot delete this %1, as it is used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform>无法删除此 %1，因为它被 %n 个配方使用</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Invalid Name</source>
+        <translation type="unfinished">名称无效</translation>
+    </message>
+    <message>
+        <source>Folder name cannot be blank (and cannot contain &apos;/&apos;)</source>
+        <translation type="unfinished">文件夹名称不能为空（且不能包含“/”）</translation>
     </message>
 </context>
 <context>
@@ -11411,14 +11472,6 @@ Tabs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>The wort or beer you typically lose with hop material, per weight of hops, when you transfer the liquid off the hops -- in addition to the kettle&apos;s (or fermentor&apos;s) own loss, which should therefore not include an allowance for hops.  This depends on your process (eg loose hops or a hop spider, whether you squeeze or drain the hops, whirlpooling) as well as the hops, so it is best measured, eg by weighing the wet hops left behind, or from the shortfall on a hoppy brew.  If left blank, typical values of about 7 ml per gram (6.7 fl oz per oz, or 3.4 qt per lb) for pellets and 5 ml per gram (4.8 fl oz per oz, or 2.4 qt per lb) for leaf hops are used.  (Right-click the field label to change the units shown.)  Wet (fresh) hops and hop extract are not counted.  Kettle hops increase the pre-boil volume a recipe needs; dry hops reduce the volume of beer you can package.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Water left behind in the hot liquor tank, if you use one.  It is added to the water to heat in the brew day instructions.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Beer left behind in the fermentor (yeast cake, trub, etc), not counting what dry hops hold (see Hop absorption on the General tab).  Reduces the packaged volume.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11428,6 +11481,14 @@ Tabs</source>
     </message>
     <message>
         <source>Beer left behind in the packaging vessel (eg bottling bucket), if you use one.  Reduces the packaged volume.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water left behind in the hot liquor tank, if you use one.  It is added to the water to heat in the brew day instructions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The wort or beer you typically lose with hop material, per weight of hops, when you transfer the liquid off the hops -- in addition to the kettle&apos;s (or fermentor&apos;s) own loss, which should therefore not include an allowance for hops.  This depends on your process (eg loose hops or a hop spider, whether you squeeze or drain the hops, whirlpooling) as well as the hops, so it is best measured, eg by weighing the wet hops left behind, or from the shortfall on a hoppy brew.  If left blank, typical values of about 7 ml per gram (6.7 fl oz per oz, or 3.4 qt per lb) for pellets and 5 ml per gram (4.8 fl oz per oz, or 2.4 qt per lb) for leaf hops are used.  (Right-click the field label to change the units shown.)  Wet (fresh) hops and hop extract are not counted.  Kettle hops increase the pre-boil volume a recipe needs; dry hops reduce the volume of beer you can package.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -12509,19 +12570,19 @@ Tabs</source>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">新New</translation>
+        <translation type="obsolete">新New</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">节省Save</translation>
+        <translation type="obsolete">节省Save</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">取消</translation>
+        <translation type="obsolete">取消</translation>
     </message>
     <message>
         <source>dd MMM yyyy</source>
-        <translation type="unfinished">dd MMM yyyy</translation>
+        <translation type="obsolete">dd MMM yyyy</translation>
     </message>
     <message>
         <source>Date</source>
@@ -12530,38 +12591,6 @@ Tabs</source>
     <message>
         <source>Supplier</source>
         <translation type="obsolete">提供者Supplier</translation>
-    </message>
-    <message>
-        <source>Fermentable Inventory Editor</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Main</source>
-        <translation type="unfinished">主要</translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Date Ordered</source>
-        <translation type="unfinished">订购日期</translation>
-    </message>
-    <message>
-        <source>ID in database</source>
-        <translation type="unfinished">数据库中的 ID</translation>
-    </message>
-    <message>
-        <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished">通常可以忽略此项，但有时对调试有用。</translation>
-    </message>
-    <message>
-        <source>Save and close</source>
-        <translation type="unfinished">保存并关闭</translation>
-    </message>
-    <message>
-        <source>Discard and close</source>
-        <translation type="unfinished">放弃并关闭</translation>
     </message>
 </context>
 <context>
@@ -12625,27 +12654,19 @@ Tabs</source>
     <name>inventoryWindow</name>
     <message>
         <source>Fermentables</source>
-        <translation type="unfinished">发酵物Fermentables</translation>
+        <translation type="obsolete">发酵物Fermentables</translation>
     </message>
     <message>
         <source>Hops</source>
-        <translation type="unfinished">酒花Hops</translation>
+        <translation type="obsolete">酒花Hops</translation>
     </message>
     <message>
         <source>Miscellaneous</source>
-        <translation type="unfinished">杂项Miscellaneous</translation>
+        <translation type="obsolete">杂项Miscellaneous</translation>
     </message>
     <message>
         <source>Yeasts</source>
-        <translation type="unfinished">酵母菌Yeasts</translation>
-    </message>
-    <message>
-        <source>Inventory</source>
-        <translation type="unfinished">库存</translation>
-    </message>
-    <message>
-        <source>Salts</source>
-        <translation type="unfinished"></translation>
+        <translation type="obsolete">酵母菌Yeasts</translation>
     </message>
 </context>
 <context>

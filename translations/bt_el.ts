@@ -1073,6 +1073,183 @@
     </message>
 </context>
 <context>
+    <name>CatalogTranslations</name>
+    <message>
+        <source>Show only non-zero inventory</source>
+        <translation type="unfinished">Εμφάνιση μόνο μη μηδενικού αποθέματος</translation>
+    </message>
+</context>
+<context>
+    <name>CommonContextMenusTranslations</name>
+    <message>
+        <source>New</source>
+        <translation type="unfinished">Νέο</translation>
+    </message>
+    <message>
+        <source>Folder</source>
+        <translation type="unfinished">Φάκελος</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation type="unfinished">Αντιγραφή</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation type="unfinished">Διαγραφή</translation>
+    </message>
+    <message>
+        <source>Copy %1</source>
+        <translation type="unfinished">Αντιγραφή %1</translation>
+    </message>
+    <message>
+        <source>Enter a unique name for the copy of %1.</source>
+        <translation type="unfinished">Εισάγετε ένα μοναδικό όνομα για το αντίγραφο του %1.</translation>
+    </message>
+    <message>
+        <source>An empty name will skip copying this %1.</source>
+        <translation type="unfinished">Με κενό όνομα θα παραλειφθεί η αντιγραφή αυτού του %1.</translation>
+    </message>
+    <message>
+        <source>Cancel All</source>
+        <translation type="unfinished">Ακύρωση όλων</translation>
+    </message>
+    <message>
+        <source>Delete %1</source>
+        <translation type="unfinished">Διαγραφή %1</translation>
+    </message>
+    <message>
+        <source>Delete %1 #%2 &quot;%3&quot;?</source>
+        <translation type="unfinished">Διαγραφή %1 #%2 &quot;%3&quot;;</translation>
+    </message>
+    <message>
+        <source>%1 in use</source>
+        <translation type="unfinished">%1 σε χρήση</translation>
+    </message>
+    <message numerus="yes">
+        <source>Cannot delete this %1, as it is used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform>Δεν είναι δυνατή η διαγραφή αυτού του %1, καθώς χρησιμοποιείται σε %n συνταγή</numerusform>
+            <numerusform>Δεν είναι δυνατή η διαγραφή αυτού του %1, καθώς χρησιμοποιείται σε %n συνταγές</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Merge %1 records</source>
+        <translation type="unfinished">Συγχώνευση εγγραφών %1</translation>
+    </message>
+    <message>
+        <source>%1 records differ</source>
+        <translation type="unfinished">Οι εγγραφές %1 διαφέρουν</translation>
+    </message>
+    <message numerus="yes">
+        <source>WARNING: %1 records to be merged have %n difference(s).  Do you want to merge anyway?</source>
+        <comment>0</comment>
+        <translation type="unfinished">
+            <numerusform>ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Οι εγγραφές %1 προς συγχώνευση έχουν %n διαφορά.  Θέλετε να γίνει η συγχώνευση παρ&apos; όλα αυτά;</numerusform>
+            <numerusform>ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Οι εγγραφές %1 προς συγχώνευση έχουν %n διαφορές.  Θέλετε να γίνει η συγχώνευση παρ&apos; όλα αυτά;</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Attempt to merge %1 %2 records? (NOTE: &lt;b&gt;This action cannot be undone!&lt;/b&gt;  It is intended for use where the records are identical or as near as makes no difference.  Use on non-identical records risks data loss.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Please make sure you have a backup of your database file before using this function!&lt;/b&gt;</source>
+        <translation type="unfinished">Να γίνει απόπειρα συγχώνευσης %1 εγγραφών %2; (ΣΗΜΕΙΩΣΗ: &lt;b&gt;Αυτή η ενέργεια δεν μπορεί να αναιρεθεί!&lt;/b&gt;  Προορίζεται για περιπτώσεις όπου οι εγγραφές είναι ίδιες ή σχεδόν ίδιες.  Η χρήση σε μη ίδιες εγγραφές ενέχει κίνδυνο απώλειας δεδομένων.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Βεβαιωθείτε ότι έχετε αντίγραφο ασφαλείας του αρχείου της βάσης δεδομένων πριν χρησιμοποιήσετε αυτή τη λειτουργία!&lt;/b&gt;</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n field(s) differ between %1 #%2 and %1 #%3.  If you continue, %1 #%3 will be deleted and all uses of it will be replaced by %1 #%2.  This &lt;b&gt;cannot&lt;/b&gt; be undone.&lt;br&gt;&lt;br&gt;%4</source>
+        <comment>0</comment>
+        <translation type="unfinished">
+            <numerusform>%n πεδίο διαφέρει μεταξύ %1 #%2 και %1 #%3.  Αν συνεχίσετε, το %1 #%3 θα διαγραφεί και όλες οι χρήσεις του θα αντικατασταθούν από το %1 #%2.  Αυτό &lt;b&gt;δεν&lt;/b&gt; μπορεί να αναιρεθεί.&lt;br&gt;&lt;br&gt;%4</numerusform>
+            <numerusform>%n πεδία διαφέρουν μεταξύ %1 #%2 και %1 #%3.  Αν συνεχίσετε, το %1 #%3 θα διαγραφεί και όλες οι χρήσεις του θα αντικατασταθούν από το %1 #%2.  Αυτό &lt;b&gt;δεν&lt;/b&gt; μπορεί να αναιρεθεί.&lt;br&gt;&lt;br&gt;%4</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Stock Purchase</source>
+        <translation type="unfinished">Αγορά αποθέματος</translation>
+    </message>
+    <message>
+        <source>Add to recipe</source>
+        <translation type="unfinished">Προσθήκη στη συνταγή</translation>
+    </message>
+    <message>
+        <source>Set for recipe</source>
+        <translation type="unfinished">Ορισμός για τη συνταγή</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation type="unfinished">Επεξεργασία</translation>
+    </message>
+    <message>
+        <source>Show stock purchases</source>
+        <translation type="unfinished">Εμφάνιση αγορών αποθέματος</translation>
+    </message>
+    <message>
+        <source>Merge selected</source>
+        <translation type="unfinished">Συγχώνευση επιλεγμένων</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation type="unfinished">Μετονομασία</translation>
+    </message>
+    <message>
+        <source>%1 name</source>
+        <translation type="unfinished">Όνομα %1</translation>
+    </message>
+    <message>
+        <source>%1 name:</source>
+        <translation type="unfinished">Όνομα %1:</translation>
+    </message>
+    <message>
+        <source>Change %1 Name</source>
+        <translation type="unfinished">Αλλαγή ονόματος %1</translation>
+    </message>
+    <message>
+        <source>Snapshots</source>
+        <translation type="unfinished">Στιγμιότυπα</translation>
+    </message>
+    <message>
+        <source>Show Snapshots</source>
+        <translation type="unfinished">Εμφάνιση στιγμιότυπων</translation>
+    </message>
+    <message>
+        <source>Hide Snapshots</source>
+        <translation type="unfinished">Απόκρυψη στιγμιότυπων</translation>
+    </message>
+    <message>
+        <source>Detach Recipe</source>
+        <translation type="unfinished">Αποσύνδεση συνταγής</translation>
+    </message>
+    <message>
+        <source>Snapshot Recipe</source>
+        <translation type="unfinished">Στιγμιότυπο συνταγής</translation>
+    </message>
+    <message>
+        <source>Brew It!</source>
+        <translation type="unfinished">Ζυθοποίηση!</translation>
+    </message>
+    <message>
+        <source>Brew again</source>
+        <translation type="unfinished">Νέα ζυθοποίηση</translation>
+    </message>
+    <message>
+        <source>Change date</source>
+        <translation type="unfinished">Αλλαγή ημερομηνίας</translation>
+    </message>
+    <message>
+        <source>Nothing to Export</source>
+        <translation type="unfinished">Τίποτα για εξαγωγή</translation>
+    </message>
+    <message>
+        <source>Nothing is selected or none of the selected things can be exported</source>
+        <translation type="unfinished">Δεν έχει επιλεγεί τίποτα ή κανένα από τα επιλεγμένα δεν μπορεί να εξαχθεί</translation>
+    </message>
+    <message>
+        <source>Export (to dotBeer, BeerXML or BeerJSON)</source>
+        <translation type="unfinished">Εξαγωγή (σε dotBeer, BeerXML ή BeerJSON)</translation>
+    </message>
+    <message>
+        <source>Import (from dotBeer, BeerXML or BeerJSON)</source>
+        <translation type="unfinished">Εισαγωγή (από dotBeer, BeerXML ή BeerJSON)</translation>
+    </message>
+</context>
+<context>
     <name>ConverterTool</name>
     <message>
         <source>Converter Tool</source>
@@ -2490,22 +2667,6 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
 <context>
     <name>Derived</name>
     <message>
-        <source>New</source>
-        <translation type="unfinished">Νέο</translation>
-    </message>
-    <message>
-        <source>Folder</source>
-        <translation type="unfinished">Φάκελος</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <translation type="unfinished">Αντιγραφή</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation type="unfinished">Διαγραφή</translation>
-    </message>
-    <message>
         <source>Export</source>
         <translation type="obsolete">Εξαγωγή</translation>
     </message>
@@ -2514,300 +2675,10 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
         <translation type="obsolete">Εισαγωγή</translation>
     </message>
     <message>
-        <source>Copy %1</source>
-        <translation type="unfinished">Αντιγραφή %1</translation>
-    </message>
-    <message>
-        <source>Enter a unique name for the copy of %1.</source>
-        <translation type="unfinished">Εισάγετε ένα μοναδικό όνομα για το αντίγραφο του %1.</translation>
-    </message>
-    <message>
-        <source>An empty name will skip copying this %1.</source>
-        <translation type="unfinished">Με κενό όνομα θα παραλειφθεί η αντιγραφή αυτού του %1.</translation>
-    </message>
-    <message>
-        <source>Cancel All</source>
-        <translation type="unfinished">Ακύρωση όλων</translation>
-    </message>
-    <message>
-        <source>Delete %1</source>
-        <translation type="unfinished">Διαγραφή %1</translation>
-    </message>
-    <message>
         <source>Delete %1 %2?</source>
         <translation type="obsolete">Διαγραφή %1 %2?</translation>
     </message>
-    <message>
-        <source>Folder name</source>
-        <translation type="unfinished">Όνομα φακέλου</translation>
-    </message>
-    <message>
-        <source>Folder name:</source>
-        <translation type="unfinished">Όνομα φακέλου:</translation>
-    </message>
-    <message>
-        <source>Bad Name</source>
-        <translation type="unfinished">Μη έγκυρο όνομα</translation>
-    </message>
-    <message>
-        <source>A folder name must have at least one non-whitespace character in it</source>
-        <translation type="unfinished">Το όνομα του φακέλου πρέπει να περιέχει τουλάχιστον έναν χαρακτήρα που δεν είναι κενό</translation>
-    </message>
-    <message>
-        <source>A folder name must have at least one non-/ character in it</source>
-        <translation type="unfinished">Το όνομα του φακέλου πρέπει να περιέχει τουλάχιστον έναν χαρακτήρα εκτός από /</translation>
-    </message>
-    <message>
-        <source>Remove %1</source>
-        <translation type="unfinished">Αφαίρεση %1</translation>
-    </message>
-    <message>
-        <source>Delete %1 #%2 &quot;%3&quot;?</source>
-        <translation type="unfinished">Διαγραφή %1 #%2 &quot;%3&quot;;</translation>
-    </message>
-    <message>
-        <source>%1 in use</source>
-        <translation type="unfinished">%1 σε χρήση</translation>
-    </message>
-    <message numerus="yes">
-        <source>Cannot delete this %1, as it is used in %n recipe(s)</source>
-        <translation type="unfinished">
-            <numerusform>Δεν είναι δυνατή η διαγραφή αυτού του %1, καθώς χρησιμοποιείται σε %n συνταγή</numerusform>
-            <numerusform>Δεν είναι δυνατή η διαγραφή αυτού του %1, καθώς χρησιμοποιείται σε %n συνταγές</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Invalid!</source>
-        <translation type="unfinished">Μη έγκυρο!</translation>
-    </message>
-    <message>
-        <source>Merge %1 records</source>
-        <translation type="unfinished">Συγχώνευση εγγραφών %1</translation>
-    </message>
-    <message>
-        <source>%1 records differ</source>
-        <translation type="unfinished">Οι εγγραφές %1 διαφέρουν</translation>
-    </message>
-    <message numerus="yes">
-        <source>WARNING: %1 records to be merged have %n difference(s).  Do you want to merge anyway?</source>
-        <comment>0</comment>
-        <translation type="unfinished">
-            <numerusform>ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Οι εγγραφές %1 προς συγχώνευση έχουν %n διαφορά.  Θέλετε να γίνει η συγχώνευση παρ&apos; όλα αυτά;</numerusform>
-            <numerusform>ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Οι εγγραφές %1 προς συγχώνευση έχουν %n διαφορές.  Θέλετε να γίνει η συγχώνευση παρ&apos; όλα αυτά;</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Attempt to merge %1 %2 records? (NOTE: &lt;b&gt;This action cannot be undone!&lt;/b&gt;  It is intended for use where the records are identical or as near as makes no difference.  Use on non-identical records risks data loss.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Please make sure you have a backup of your database file before using this function!&lt;/b&gt;</source>
-        <translation type="unfinished">Να γίνει απόπειρα συγχώνευσης %1 εγγραφών %2; (ΣΗΜΕΙΩΣΗ: &lt;b&gt;Αυτή η ενέργεια δεν μπορεί να αναιρεθεί!&lt;/b&gt;  Προορίζεται για περιπτώσεις όπου οι εγγραφές είναι ίδιες ή σχεδόν ίδιες.  Η χρήση σε μη ίδιες εγγραφές ενέχει κίνδυνο απώλειας δεδομένων.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Βεβαιωθείτε ότι έχετε αντίγραφο ασφαλείας του αρχείου της βάσης δεδομένων πριν χρησιμοποιήσετε αυτή τη λειτουργία!&lt;/b&gt;</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n field(s) differ between %1 #%2 and %1 #%3.  If you continue, %1 #%3 will be deleted and all uses of it will be replaced by %1 #%2.  This &lt;b&gt;cannot&lt;/b&gt; be undone.&lt;br&gt;&lt;br&gt;%4</source>
-        <comment>0</comment>
-        <translation type="unfinished">
-            <numerusform>%n πεδίο διαφέρει μεταξύ %1 #%2 και %1 #%3.  Αν συνεχίσετε, το %1 #%3 θα διαγραφεί και όλες οι χρήσεις του θα αντικατασταθούν από το %1 #%2.  Αυτό &lt;b&gt;δεν&lt;/b&gt; μπορεί να αναιρεθεί.&lt;br&gt;&lt;br&gt;%4</numerusform>
-            <numerusform>%n πεδία διαφέρουν μεταξύ %1 #%2 και %1 #%3.  Αν συνεχίσετε, το %1 #%3 θα διαγραφεί και όλες οι χρήσεις του θα αντικατασταθούν από το %1 #%2.  Αυτό &lt;b&gt;δεν&lt;/b&gt; μπορεί να αναιρεθεί.&lt;br&gt;&lt;br&gt;%4</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Owner ID</source>
-        <translation type="unfinished">ID κατόχου</translation>
-    </message>
-    <message>
-        <source>Amount</source>
-        <translation type="unfinished">Ποσότητα</translation>
-    </message>
-    <message>
-        <source>Is Weight</source>
-        <translation type="unfinished">Είναι βάρος</translation>
-    </message>
-    <message>
-        <source>Measure</source>
-        <translation type="unfinished">Μέτρο</translation>
-    </message>
-    <message>
-        <source>Quantity</source>
-        <translation type="unfinished">Ποσότητα</translation>
-    </message>
-    <message>
-        <source>Unit</source>
-        <translation type="unfinished">Μονάδα</translation>
-    </message>
-    <message>
-        <source>Ramp Time</source>
-        <translation type="unfinished">Χρόνος ανόδου</translation>
-    </message>
-    <message>
-        <source>Start Temperature</source>
-        <translation type="unfinished">Θερμοκρασία έναρξης</translation>
-    </message>
-    <message>
-        <source>Step Time</source>
-        <translation type="unfinished">Χρόνος βήματος</translation>
-    </message>
-    <message>
-        <source>№ Steps</source>
-        <translation type="unfinished">№ βημάτων</translation>
-    </message>
-    <message>
-        <source>Steps</source>
-        <translation type="unfinished">Βήματα</translation>
-    </message>
-    <message>
-        <source>Ingredient ID</source>
-        <translation type="unfinished">ID συστατικού</translation>
-    </message>
-    <message>
-        <source>Amount Ordered</source>
-        <translation type="unfinished">Ποσότητα παραγγελίας</translation>
-    </message>
-    <message>
-        <source>Amount Received</source>
-        <translation type="unfinished">Ποσότητα που παραλήφθηκε</translation>
-    </message>
-    <message>
-        <source>Amount Remaining</source>
-        <translation type="unfinished">Υπόλοιπη ποσότητα</translation>
-    </message>
-    <message>
-        <source>Amount Used</source>
-        <translation type="unfinished">Ποσότητα που χρησιμοποιήθηκε</translation>
-    </message>
-    <message>
-        <source>Number</source>
-        <translation type="unfinished">Αριθμός</translation>
-    </message>
-    <message>
-        <source>Quantity Remaining</source>
-        <translation type="unfinished">Υπόλοιπη ποσότητα</translation>
-    </message>
-    <message>
-        <source>Show only non-zero inventory</source>
-        <translation type="unfinished">Εμφάνιση μόνο μη μηδενικού αποθέματος</translation>
-    </message>
-    <message>
-        <source>Stock Purchase</source>
-        <translation type="unfinished">Αγορά αποθέματος</translation>
-    </message>
-    <message>
-        <source>Add to recipe</source>
-        <translation type="unfinished">Προσθήκη στη συνταγή</translation>
-    </message>
-    <message>
-        <source>Set for recipe</source>
-        <translation type="unfinished">Ορισμός για τη συνταγή</translation>
-    </message>
-    <message>
-        <source>Edit</source>
-        <translation type="unfinished">Επεξεργασία</translation>
-    </message>
-    <message>
-        <source>Show stock purchases</source>
-        <translation type="unfinished">Εμφάνιση αγορών αποθέματος</translation>
-    </message>
-    <message>
-        <source>Merge selected</source>
-        <translation type="unfinished">Συγχώνευση επιλεγμένων</translation>
-    </message>
-    <message>
-        <source>Rename</source>
-        <translation type="unfinished">Μετονομασία</translation>
-    </message>
-    <message>
-        <source>%1 name</source>
-        <translation type="unfinished">Όνομα %1</translation>
-    </message>
-    <message>
-        <source>%1 name:</source>
-        <translation type="unfinished">Όνομα %1:</translation>
-    </message>
-    <message>
-        <source>Change %1 Name</source>
-        <translation type="unfinished">Αλλαγή ονόματος %1</translation>
-    </message>
-    <message>
-        <source>Snapshots</source>
-        <translation type="unfinished">Στιγμιότυπα</translation>
-    </message>
-    <message>
-        <source>Show Snapshots</source>
-        <translation type="unfinished">Εμφάνιση στιγμιότυπων</translation>
-    </message>
-    <message>
-        <source>Hide Snapshots</source>
-        <translation type="unfinished">Απόκρυψη στιγμιότυπων</translation>
-    </message>
-    <message>
-        <source>Detach Recipe</source>
-        <translation type="unfinished">Αποσύνδεση συνταγής</translation>
-    </message>
-    <message>
-        <source>Snapshot Recipe</source>
-        <translation type="unfinished">Στιγμιότυπο συνταγής</translation>
-    </message>
-    <message>
-        <source>Brew It!</source>
-        <translation type="unfinished">Ζυθοποίηση!</translation>
-    </message>
-    <message>
-        <source>Brew again</source>
-        <translation type="unfinished">Νέα ζυθοποίηση</translation>
-    </message>
-    <message>
-        <source>Change date</source>
-        <translation type="unfinished">Αλλαγή ημερομηνίας</translation>
-    </message>
-    <message>
-        <source>Contained in Folder</source>
-        <translation type="unfinished">Περιέχεται στον φάκελο</translation>
-    </message>
-    <message>
-        <source>Contained in Folder ID</source>
-        <translation type="unfinished">ID φακέλου που περιέχει</translation>
-    </message>
-    <message>
-        <source>Invalid Name</source>
-        <translation type="unfinished">Μη έγκυρο όνομα</translation>
-    </message>
-    <message>
-        <source>Folder name cannot be blank (and cannot contain &apos;/&apos;)</source>
-        <translation type="unfinished">Το όνομα του φακέλου δεν μπορεί να είναι κενό (ούτε να περιέχει &apos;/&apos;)</translation>
-    </message>
-    <message>
-        <source>Nothing to Export</source>
-        <translation type="unfinished">Τίποτα για εξαγωγή</translation>
-    </message>
-    <message>
-        <source>Nothing is selected or none of the selected things can be exported</source>
-        <translation type="unfinished">Δεν έχει επιλεγεί τίποτα ή κανένα από τα επιλεγμένα δεν μπορεί να εξαχθεί</translation>
-    </message>
-    <message>
-        <source>Export (to dotBeer, BeerXML or BeerJSON)</source>
-        <translation type="unfinished">Εξαγωγή (σε dotBeer, BeerXML ή BeerJSON)</translation>
-    </message>
-    <message>
-        <source>Import (from dotBeer, BeerXML or BeerJSON)</source>
-        <translation type="unfinished">Εισαγωγή (από dotBeer, BeerXML ή BeerJSON)</translation>
-    </message>
-    <message>
-        <source>Contained in Folder Path</source>
-        <translation type="unfinished">Διαδρομή φακέλου που περιέχει</translation>
-    </message>
-    <message>
-        <source>Locked</source>
-        <translation type="unfinished">Κλειδωμένο</translation>
-    </message>
-    <message>
-        <source>Folder Path</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>Derived::StockUseClass</name>
-    <message>
-        <source>Use of %1 in %2</source>
-        <translation type="unfinished">Χρήση του %1 στο %2</translation>
-    </message>
-</context>
+    </context>
 <context>
     <name>EditorBase</name>
     <message>
@@ -2817,6 +2688,87 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
     <message>
         <source>You have made changes to %1 &quot;%2&quot; that have not been saved.  Discard them?</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>EditorTranslations</name>
+    <message>
+        <source>%1 #%2</source>
+        <translation type="unfinished">%1 #%2</translation>
+    </message>
+    <message>
+        <source>This new %1 will be used by this recipe when you click Save.</source>
+        <translation type="unfinished">Αυτό το νέο %1 θα χρησιμοποιηθεί από αυτή τη συνταγή όταν πατήσετε Αποθήκευση.</translation>
+    </message>
+    <message>
+        <source>Unlock %1?</source>
+        <translation type="unfinished">Ξεκλείδωμα %1;</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to unlock &quot;%1&quot;?</source>
+        <translation type="unfinished">Είστε βέβαιοι ότι θέλετε να ξεκλειδώσετε το &quot;%1&quot;;</translation>
+    </message>
+    <message>
+        <source>Locking is there to stop this %1 being changed by accident.  If you want to make changes for one recipe, it is usually better to make a copy for that recipe instead.
+
+%2</source>
+        <translation type="unfinished">Το κλείδωμα υπάρχει για να μην αλλάξει κατά λάθος αυτό το %1.  Αν θέλετε να κάνετε αλλαγές για μία συνταγή, συνήθως είναι καλύτερο να δημιουργήσετε ένα αντίγραφο για εκείνη τη συνταγή.
+
+%2</translation>
+    </message>
+    <message>
+        <source>Unlock</source>
+        <translation type="unfinished">Ξεκλείδωμα</translation>
+    </message>
+    <message>
+        <source>Recipe is locked</source>
+        <translation type="unfinished">Η συνταγή είναι κλειδωμένη</translation>
+    </message>
+    <message>
+        <source>This recipe is locked, so you cannot add a %1 to it.</source>
+        <translation type="unfinished">Αυτή η συνταγή είναι κλειδωμένη, οπότε δεν μπορείτε να της προσθέσετε %1.</translation>
+    </message>
+    <message>
+        <source>%1 for %2</source>
+        <translation type="unfinished">%1 για %2</translation>
+    </message>
+</context>
+<context>
+    <name>EnumeratedItemsWidgetTranslations</name>
+    <message>
+        <source>Remove %1</source>
+        <translation type="unfinished">Αφαίρεση %1</translation>
+    </message>
+    <message>
+        <source>Add %1</source>
+        <translation type="unfinished">Προσθήκη %1</translation>
+    </message>
+    <message>
+        <source>Remove selected %1</source>
+        <translation type="unfinished">Αφαίρεση επιλεγμένου %1</translation>
+    </message>
+    <message>
+        <source>Move selected %1 up</source>
+        <translation type="unfinished">Μετακίνηση επιλεγμένου %1 πάνω</translation>
+    </message>
+    <message>
+        <source>Move selected %1 down</source>
+        <translation type="unfinished">Μετακίνηση επιλεγμένου %1 κάτω</translation>
+    </message>
+    <message>
+        <source>Edit selected %1</source>
+        <translation type="unfinished">Επεξεργασία επιλεγμένου %1</translation>
+    </message>
+</context>
+<context>
+    <name>EnumeratedTranslations</name>
+    <message>
+        <source>Owner ID</source>
+        <translation type="unfinished">ID κατόχου</translation>
+    </message>
+    <message>
+        <source>Number</source>
+        <translation type="unfinished">Αριθμός</translation>
     </message>
 </context>
 <context>
@@ -3828,6 +3780,21 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
     </message>
 </context>
 <context>
+    <name>FolderPropertyTranslations</name>
+    <message>
+        <source>Contained in Folder</source>
+        <translation type="unfinished">Περιέχεται στον φάκελο</translation>
+    </message>
+    <message>
+        <source>Contained in Folder ID</source>
+        <translation type="unfinished">ID φακέλου που περιέχει</translation>
+    </message>
+    <message>
+        <source>Contained in Folder Path</source>
+        <translation type="unfinished">Διαδρομή φακέλου που περιέχει</translation>
+    </message>
+</context>
+<context>
     <name>HelpDialog</name>
     <message>
         <source>Online Help</source>
@@ -3835,7 +3802,7 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
     </message>
     <message>
         <source>&lt;em&gt;If it&apos;s Brewtarget, we can fix it...&lt;/em&gt;</source>
-        <translation type="obsolete">&lt;em&gt;Αν είναι Brewtarget, μπορούμε να το διορθώσουμε...&lt;/em&gt;</translation>
+        <translation type="unfinished">&lt;em&gt;Αν είναι Brewtarget, μπορούμε να το διορθώσουμε...&lt;/em&gt;</translation>
     </message>
     <message>
         <source>Your Data</source>
@@ -4419,10 +4386,34 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
     </message>
 </context>
 <context>
-    <name>IngredientName</name>
+    <name>IngredientAmountTranslations</name>
     <message>
-        <source>Purchase of %1 </source>
-        <translation type="unfinished">Αγορά %1 </translation>
+        <source>Invalid!</source>
+        <translation type="unfinished">Μη έγκυρο!</translation>
+    </message>
+    <message>
+        <source>Amount</source>
+        <translation type="unfinished">Ποσότητα</translation>
+    </message>
+    <message>
+        <source>Is Weight</source>
+        <translation type="unfinished">Είναι βάρος</translation>
+    </message>
+    <message>
+        <source>Measure</source>
+        <translation type="unfinished">Μέτρο</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation type="unfinished">Ποσότητα</translation>
+    </message>
+    <message>
+        <source>Unit</source>
+        <translation type="unfinished">Μονάδα</translation>
+    </message>
+    <message>
+        <source>Ingredient ID</source>
+        <translation type="unfinished">ID συστατικού</translation>
     </message>
 </context>
 <context>
@@ -4497,29 +4488,6 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
     </message>
 </context>
 <context>
-    <name>Item</name>
-    <message>
-        <source>Add %1</source>
-        <translation type="unfinished">Προσθήκη %1</translation>
-    </message>
-    <message>
-        <source>Remove selected %1</source>
-        <translation type="unfinished">Αφαίρεση επιλεγμένου %1</translation>
-    </message>
-    <message>
-        <source>Move selected %1 up</source>
-        <translation type="unfinished">Μετακίνηση επιλεγμένου %1 πάνω</translation>
-    </message>
-    <message>
-        <source>Move selected %1 down</source>
-        <translation type="unfinished">Μετακίνηση επιλεγμένου %1 κάτω</translation>
-    </message>
-    <message>
-        <source>Edit selected %1</source>
-        <translation type="unfinished">Επεξεργασία επιλεγμένου %1</translation>
-    </message>
-</context>
-<context>
     <name>LockAndShareBar</name>
     <message>
         <source>Make a copy for this recipe</source>
@@ -4544,6 +4512,13 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
     <message>
         <source>Prevent this from being changed.  You will still be able to use it in recipes, and to make copies of it.</source>
         <translation type="unfinished">Αποτροπή αλλαγών.  Θα μπορείτε ακόμα να το χρησιμοποιείτε σε συνταγές και να δημιουργείτε αντίγραφά του.</translation>
+    </message>
+</context>
+<context>
+    <name>LockablePropertyTranslations</name>
+    <message>
+        <source>Locked</source>
+        <translation type="unfinished">Κλειδωμένο</translation>
     </message>
 </context>
 <context>
@@ -4914,6 +4889,34 @@ If you need help, please open an issue at %1</source>
     <message>
         <source>Could not open the user manual.  You can read it online at %1</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change %1 on %2 Recipe</source>
+        <translation type="unfinished">Αλλαγή %1 στη συνταγή %2</translation>
+    </message>
+    <message>
+        <source>Use a copy of mash?</source>
+        <translation type="unfinished">Χρήση αντιγράφου της σακχαροποίησης;</translation>
+    </message>
+    <message>
+        <source>The mash &quot;%1&quot; adjusts automatically to the recipe that uses it (&quot;%2&quot;), so it can&apos;t be shared with another recipe.</source>
+        <translation type="unfinished">Η σακχαροποίηση &quot;%1&quot; προσαρμόζεται αυτόματα στη συνταγή που τη χρησιμοποιεί (&quot;%2&quot;), οπότε δεν μπορεί να μοιραστεί με άλλη συνταγή.</translation>
+    </message>
+    <message>
+        <source>Do you want to use a copy of it for this recipe?</source>
+        <translation type="unfinished">Θέλετε να χρησιμοποιήσετε ένα αντίγραφό της για αυτή τη συνταγή;</translation>
+    </message>
+    <message>
+        <source>Use a copy</source>
+        <translation type="unfinished">Χρήση αντιγράφου</translation>
+    </message>
+    <message>
+        <source>Use equipment sizes?</source>
+        <translation type="unfinished">Χρήση μεγεθών εξοπλισμού;</translation>
+    </message>
+    <message>
+        <source>Would you like to set the recipe&apos;s batch size to %1 and pre-boil size to %2, as specified by the equipment &quot;%3&quot;?</source>
+        <translation type="unfinished">Θέλετε να ορίσετε τον όγκο παρτίδας της συνταγής σε %1 και τον όγκο πριν τον βρασμό σε %2, όπως ορίζει ο εξοπλισμός &quot;%3&quot;;</translation>
     </message>
 </context>
 <context>
@@ -5849,141 +5852,6 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     </message>
 </context>
 <context>
-    <name>NE</name>
-    <message>
-        <source>Change %1 %2</source>
-        <translation type="unfinished">Αλλαγή %1 %2</translation>
-    </message>
-    <message>
-        <source>Change %1 on %2 Recipe</source>
-        <translation type="unfinished">Αλλαγή %1 στη συνταγή %2</translation>
-    </message>
-    <message>
-        <source>%1 #%2</source>
-        <translation type="unfinished">%1 #%2</translation>
-    </message>
-    <message>
-        <source>This new %1 will be used by this recipe when you click Save.</source>
-        <translation type="unfinished">Αυτό το νέο %1 θα χρησιμοποιηθεί από αυτή τη συνταγή όταν πατήσετε Αποθήκευση.</translation>
-    </message>
-    <message>
-        <source>Unlock %1?</source>
-        <translation type="unfinished">Ξεκλείδωμα %1;</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to unlock &quot;%1&quot;?</source>
-        <translation type="unfinished">Είστε βέβαιοι ότι θέλετε να ξεκλειδώσετε το &quot;%1&quot;;</translation>
-    </message>
-    <message>
-        <source>Locking is there to stop this %1 being changed by accident.  If you want to make changes for one recipe, it is usually better to make a copy for that recipe instead.
-
-%2</source>
-        <translation type="unfinished">Το κλείδωμα υπάρχει για να μην αλλάξει κατά λάθος αυτό το %1.  Αν θέλετε να κάνετε αλλαγές για μία συνταγή, συνήθως είναι καλύτερο να δημιουργήσετε ένα αντίγραφο για εκείνη τη συνταγή.
-
-%2</translation>
-    </message>
-    <message>
-        <source>Unlock</source>
-        <translation type="unfinished">Ξεκλείδωμα</translation>
-    </message>
-    <message>
-        <source>Recipe is locked</source>
-        <translation type="unfinished">Η συνταγή είναι κλειδωμένη</translation>
-    </message>
-    <message>
-        <source>This recipe is locked, so you cannot add a %1 to it.</source>
-        <translation type="unfinished">Αυτή η συνταγή είναι κλειδωμένη, οπότε δεν μπορείτε να της προσθέσετε %1.</translation>
-    </message>
-    <message>
-        <source>%1 for %2</source>
-        <translation type="unfinished">%1 για %2</translation>
-    </message>
-    <message>
-        <source>%1 (copy for %2)</source>
-        <translation type="unfinished">%1 (αντίγραφο για %2)</translation>
-    </message>
-    <message>
-        <source>It is locked, so it cannot be changed.</source>
-        <translation type="unfinished">Είναι κλειδωμένο, οπότε δεν μπορεί να αλλάξει.</translation>
-    </message>
-    <message numerus="yes">
-        <source>It cannot be changed because it is used by %n locked recipe(s): %1.</source>
-        <translation type="unfinished">
-            <numerusform>Δεν μπορεί να αλλάξει επειδή χρησιμοποιείται από %n κλειδωμένη συνταγή: %1.</numerusform>
-            <numerusform>Δεν μπορεί να αλλάξει επειδή χρησιμοποιείται από %n κλειδωμένες συνταγές: %1.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Any changes you make here will affect all of them.</source>
-        <translation type="unfinished">Όποιες αλλαγές κάνετε εδώ θα επηρεάσουν όλες.</translation>
-    </message>
-    <message>
-        <source>It cannot be changed because the recipe &quot;%1&quot; is locked.</source>
-        <translation type="unfinished">Δεν μπορεί να αλλάξει επειδή η συνταγή &quot;%1&quot; είναι κλειδωμένη.</translation>
-    </message>
-    <message>
-        <source>Use a copy of mash?</source>
-        <translation type="unfinished">Χρήση αντιγράφου της σακχαροποίησης;</translation>
-    </message>
-    <message>
-        <source>The mash &quot;%1&quot; adjusts automatically to the recipe that uses it (&quot;%2&quot;), so it can&apos;t be shared with another recipe.</source>
-        <translation type="unfinished">Η σακχαροποίηση &quot;%1&quot; προσαρμόζεται αυτόματα στη συνταγή που τη χρησιμοποιεί (&quot;%2&quot;), οπότε δεν μπορεί να μοιραστεί με άλλη συνταγή.</translation>
-    </message>
-    <message>
-        <source>Do you want to use a copy of it for this recipe?</source>
-        <translation type="unfinished">Θέλετε να χρησιμοποιήσετε ένα αντίγραφό της για αυτή τη συνταγή;</translation>
-    </message>
-    <message>
-        <source>Use a copy</source>
-        <translation type="unfinished">Χρήση αντιγράφου</translation>
-    </message>
-    <message>
-        <source>Use equipment sizes?</source>
-        <translation type="unfinished">Χρήση μεγεθών εξοπλισμού;</translation>
-    </message>
-    <message>
-        <source>Would you like to set the recipe&apos;s batch size to %1 and pre-boil size to %2, as specified by the equipment &quot;%3&quot;?</source>
-        <translation type="unfinished">Θέλετε να ορίσετε τον όγκο παρτίδας της συνταγής σε %1 και τον όγκο πριν τον βρασμό σε %2, όπως ορίζει ο εξοπλισμός &quot;%3&quot;;</translation>
-    </message>
-    <message>
-        <source>Change Batch Size</source>
-        <translation type="unfinished">Αλλαγή όγκου παρτίδας</translation>
-    </message>
-    <message>
-        <source>Change Pre-Boil Size</source>
-        <translation type="unfinished">Αλλαγή όγκου πριν τον βρασμό</translation>
-    </message>
-    <message>
-        <source>%1 not used by any recipe.</source>
-        <translation type="unfinished">%1 δεν χρησιμοποιείται από καμία συνταγή.</translation>
-    </message>
-    <message>
-        <source>%1 used only by one recipe (%2)%3.</source>
-        <translation type="unfinished">%1 χρησιμοποιείται μόνο από μία συνταγή (%2)%3.</translation>
-    </message>
-    <message numerus="yes">
-        <source>%1 also used by %n other recipe(s): %2.</source>
-        <translation type="unfinished">
-            <numerusform>%1 χρησιμοποιείται επίσης από %n άλλη συνταγή: %2.</numerusform>
-            <numerusform>%1 χρησιμοποιείται επίσης από %n άλλες συνταγές: %2.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>%1 used by %n recipe(s): %2.</source>
-        <translation type="unfinished">
-            <numerusform>%1 χρησιμοποιείται από %n συνταγή: %2.</numerusform>
-            <numerusform>%1 χρησιμοποιείται από %n συνταγές: %2.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>Note that this includes %n locked recipe(s): %1.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
-    </message>
-</context>
-<context>
     <name>NamedEntity</name>
     <message>
         <source>Named Entity</source>
@@ -6011,7 +5879,7 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     </message>
 </context>
 <context>
-    <name>ObjectStoreUtils::NE</name>
+    <name>ObjectStoreUtilsTranslations</name>
     <message>
         <source>Unnamed %1</source>
         <translation type="unfinished">%1 χωρίς όνομα</translation>
@@ -6321,7 +6189,7 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     </message>
 </context>
 <context>
-    <name>Owner</name>
+    <name>OwnedSetTranslations</name>
     <message>
         <source>Items</source>
         <translation type="unfinished">Στοιχεία</translation>
@@ -6352,6 +6220,13 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     <message>
         <source>File %1 filename could not be saved</source>
         <translation type="unfinished">Το αρχείο %1 δεν ήταν δυνατό να αποθηκευτεί</translation>
+    </message>
+</context>
+<context>
+    <name>PropertyHelperTranslations</name>
+    <message>
+        <source>Change %1 %2</source>
+        <translation type="unfinished">Αλλαγή %1 %2</translation>
     </message>
 </context>
 <context>
@@ -7676,6 +7551,22 @@ Program will now exit.</source>
         <translation type="unfinished">Εξαιρετικά θολό</translation>
     </message>
     <message>
+        <source>Could not load the %1 database driver (%2).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This usually means that the PostgreSQL client library (libpq.dll) or one of its dependencies is missing from the folder where %1 is installed.  Try re-installing %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PostgreSQL support is not currently included in the Mac version of %1.  For now, you will need to build %1 from source to use PostgreSQL.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This usually means that Qt&apos;s PostgreSQL driver, or the PostgreSQL client library (libpq) on which it depends, is not installed.  On Debian, Ubuntu and similar, try installing the libqt6sql6-psql package (eg with &apos;sudo apt install libqt6sql6-psql&apos;).  On openSUSE, the package is qt6-sql-postgresql.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Specific Heat Capacity Calories per ...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7697,22 +7588,6 @@ Program will now exit.</source>
     </message>
     <message>
         <source>Heat Capacity BTUs per ...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Could not load the %1 database driver (%2).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>This usually means that the PostgreSQL client library (libpq.dll) or one of its dependencies is missing from the folder where %1 is installed.  Try re-installing %1.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>PostgreSQL support is not currently included in the Mac version of %1.  For now, you will need to build %1 from source to use PostgreSQL.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>This usually means that Qt&apos;s PostgreSQL driver, or the PostgreSQL client library (libpq) on which it depends, is not installed.  On Debian, Ubuntu and similar, try installing the libqt6sql6-psql package (eg with &apos;sudo apt install libqt6sql6-psql&apos;).  On openSUSE, the package is qt6-sql-postgresql.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8362,17 +8237,24 @@ You anticipate losing %1 with the hops.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>
-Allow for losing about %1 between the fermenter and packaging (what is left in the fermenter, including with any dry hops, and in any aging or packaging vessel).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Packaged Volume</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>plus %1 extra, which will stay in the hot liquor tank</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>
+Allow for losing about %1 between the fermenter and packaging (what is left in the fermenter, including with any dry hops, and in any aging or packaging vessel).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>Used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform>Χρησιμοποιείται σε %n συνταγή</numerusform>
+            <numerusform>Χρησιμοποιείται σε %n συνταγές</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -9183,6 +9065,61 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
 </context>
 <context>
+    <name>RecipeUtilsTranslations</name>
+    <message>
+        <source>%1 (copy for %2)</source>
+        <translation type="unfinished">%1 (αντίγραφο για %2)</translation>
+    </message>
+    <message>
+        <source>It is locked, so it cannot be changed.</source>
+        <translation type="unfinished">Είναι κλειδωμένο, οπότε δεν μπορεί να αλλάξει.</translation>
+    </message>
+    <message numerus="yes">
+        <source>It cannot be changed because it is used by %n locked recipe(s): %1.</source>
+        <translation type="unfinished">
+            <numerusform>Δεν μπορεί να αλλάξει επειδή χρησιμοποιείται από %n κλειδωμένη συνταγή: %1.</numerusform>
+            <numerusform>Δεν μπορεί να αλλάξει επειδή χρησιμοποιείται από %n κλειδωμένες συνταγές: %1.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Any changes you make here will affect all of them.</source>
+        <translation type="unfinished">Όποιες αλλαγές κάνετε εδώ θα επηρεάσουν όλες.</translation>
+    </message>
+    <message>
+        <source>It cannot be changed because the recipe &quot;%1&quot; is locked.</source>
+        <translation type="unfinished">Δεν μπορεί να αλλάξει επειδή η συνταγή &quot;%1&quot; είναι κλειδωμένη.</translation>
+    </message>
+    <message>
+        <source>%1 not used by any recipe.</source>
+        <translation type="unfinished">%1 δεν χρησιμοποιείται από καμία συνταγή.</translation>
+    </message>
+    <message>
+        <source>%1 used only by one recipe (%2)%3.</source>
+        <translation type="unfinished">%1 χρησιμοποιείται μόνο από μία συνταγή (%2)%3.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 also used by %n other recipe(s): %2.</source>
+        <translation type="unfinished">
+            <numerusform>%1 χρησιμοποιείται επίσης από %n άλλη συνταγή: %2.</numerusform>
+            <numerusform>%1 χρησιμοποιείται επίσης από %n άλλες συνταγές: %2.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 used by %n recipe(s): %2.</source>
+        <translation type="unfinished">
+            <numerusform>%1 χρησιμοποιείται από %n συνταγή: %2.</numerusform>
+            <numerusform>%1 χρησιμοποιείται από %n συνταγές: %2.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Note that this includes %n locked recipe(s): %1.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>RecipeWaterWidget</name>
     <message>
         <source>Minimum expected concentration is %1 ppm</source>
@@ -9416,6 +9353,32 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
 </context>
 <context>
+    <name>StepOwnerTranslations</name>
+    <message>
+        <source>№ Steps</source>
+        <translation type="unfinished">№ βημάτων</translation>
+    </message>
+    <message>
+        <source>Steps</source>
+        <translation type="unfinished">Βήματα</translation>
+    </message>
+</context>
+<context>
+    <name>StepTranslations</name>
+    <message>
+        <source>Ramp Time</source>
+        <translation type="unfinished">Χρόνος ανόδου</translation>
+    </message>
+    <message>
+        <source>Start Temperature</source>
+        <translation type="unfinished">Θερμοκρασία έναρξης</translation>
+    </message>
+    <message>
+        <source>Step Time</source>
+        <translation type="unfinished">Χρόνος βήματος</translation>
+    </message>
+</context>
+<context>
     <name>StockPurchase</name>
     <message>
         <source>Date Ordered</source>
@@ -9506,6 +9469,37 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
 </context>
 <context>
+    <name>StockPurchaseTranslations</name>
+    <message>
+        <source>Amount Ordered</source>
+        <translation type="unfinished">Ποσότητα παραγγελίας</translation>
+    </message>
+    <message>
+        <source>Amount Received</source>
+        <translation type="unfinished">Ποσότητα που παραλήφθηκε</translation>
+    </message>
+    <message>
+        <source>Amount Remaining</source>
+        <translation type="unfinished">Υπόλοιπη ποσότητα</translation>
+    </message>
+    <message>
+        <source>Quantity Remaining</source>
+        <translation type="unfinished">Υπόλοιπη ποσότητα</translation>
+    </message>
+    <message>
+        <source>Use of %1 in %2</source>
+        <translation type="unfinished">Χρήση του %1 στο %2</translation>
+    </message>
+    <message>
+        <source>%1 Stock Purchase</source>
+        <translation type="unfinished">Αγορά αποθέματος (%1)</translation>
+    </message>
+    <message>
+        <source>Purchase of %1 (%2)</source>
+        <translation type="unfinished">Αγορά %1 (%2)</translation>
+    </message>
+</context>
+<context>
     <name>StockPurchaseYeastEditor</name>
     <message>
         <source>Yeast Stock Purchase Editor</source>
@@ -9578,6 +9572,21 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message>
         <source>%1 Stock Use Editor</source>
         <translation type="unfinished">Επεξεργασία χρήσης αποθέματος %1</translation>
+    </message>
+</context>
+<context>
+    <name>StockUseTranslations</name>
+    <message>
+        <source>Amount Remaining</source>
+        <translation type="unfinished">Υπόλοιπη ποσότητα</translation>
+    </message>
+    <message>
+        <source>Amount Used</source>
+        <translation type="unfinished">Ποσότητα που χρησιμοποιήθηκε</translation>
+    </message>
+    <message>
+        <source>Quantity Remaining</source>
+        <translation type="unfinished">Υπόλοιπη ποσότητα</translation>
     </message>
 </context>
 <context>
@@ -9750,16 +9759,6 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message>
         <source>Category</source>
         <translation type="obsolete">Κατηγορία</translation>
-    </message>
-</context>
-<context>
-    <name>T</name>
-    <message numerus="yes">
-        <source>Used in %n recipe(s)</source>
-        <translation type="unfinished">
-            <numerusform>Χρησιμοποιείται σε %n συνταγή</numerusform>
-            <numerusform>Χρησιμοποιείται σε %n συνταγές</numerusform>
-        </translation>
     </message>
 </context>
 <context>
@@ -10110,6 +10109,72 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message>
         <source>BrewNote</source>
         <translation type="obsolete">Σημείωσεις</translation>
+    </message>
+</context>
+<context>
+    <name>TreeViewTranslations</name>
+    <message>
+        <source>Copy %1</source>
+        <translation type="unfinished">Αντιγραφή %1</translation>
+    </message>
+    <message>
+        <source>Enter a unique name for the copy of %1.</source>
+        <translation type="unfinished">Εισάγετε ένα μοναδικό όνομα για το αντίγραφο του %1.</translation>
+    </message>
+    <message>
+        <source>An empty name will skip copying this %1.</source>
+        <translation type="unfinished">Με κενό όνομα θα παραλειφθεί η αντιγραφή αυτού του %1.</translation>
+    </message>
+    <message>
+        <source>Cancel All</source>
+        <translation type="unfinished">Ακύρωση όλων</translation>
+    </message>
+    <message>
+        <source>Delete %1</source>
+        <translation type="unfinished">Διαγραφή %1</translation>
+    </message>
+    <message>
+        <source>Folder name</source>
+        <translation type="unfinished">Όνομα φακέλου</translation>
+    </message>
+    <message>
+        <source>Folder name:</source>
+        <translation type="unfinished">Όνομα φακέλου:</translation>
+    </message>
+    <message>
+        <source>Bad Name</source>
+        <translation type="unfinished">Μη έγκυρο όνομα</translation>
+    </message>
+    <message>
+        <source>A folder name must have at least one non-whitespace character in it</source>
+        <translation type="unfinished">Το όνομα του φακέλου πρέπει να περιέχει τουλάχιστον έναν χαρακτήρα που δεν είναι κενό</translation>
+    </message>
+    <message>
+        <source>A folder name must have at least one non-/ character in it</source>
+        <translation type="unfinished">Το όνομα του φακέλου πρέπει να περιέχει τουλάχιστον έναν χαρακτήρα εκτός από /</translation>
+    </message>
+    <message>
+        <source>Delete %1 #%2 &quot;%3&quot;?</source>
+        <translation type="unfinished">Διαγραφή %1 #%2 &quot;%3&quot;;</translation>
+    </message>
+    <message>
+        <source>%1 in use</source>
+        <translation type="unfinished">%1 σε χρήση</translation>
+    </message>
+    <message numerus="yes">
+        <source>Cannot delete this %1, as it is used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform>Δεν είναι δυνατή η διαγραφή αυτού του %1, καθώς χρησιμοποιείται σε %n συνταγή</numerusform>
+            <numerusform>Δεν είναι δυνατή η διαγραφή αυτού του %1, καθώς χρησιμοποιείται σε %n συνταγές</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Invalid Name</source>
+        <translation type="unfinished">Μη έγκυρο όνομα</translation>
+    </message>
+    <message>
+        <source>Folder name cannot be blank (and cannot contain &apos;/&apos;)</source>
+        <translation type="unfinished">Το όνομα του φακέλου δεν μπορεί να είναι κενό (ούτε να περιέχει &apos;/&apos;)</translation>
     </message>
 </context>
 <context>
@@ -11934,14 +11999,6 @@ Tabs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>The wort or beer you typically lose with hop material, per weight of hops, when you transfer the liquid off the hops -- in addition to the kettle&apos;s (or fermentor&apos;s) own loss, which should therefore not include an allowance for hops.  This depends on your process (eg loose hops or a hop spider, whether you squeeze or drain the hops, whirlpooling) as well as the hops, so it is best measured, eg by weighing the wet hops left behind, or from the shortfall on a hoppy brew.  If left blank, typical values of about 7 ml per gram (6.7 fl oz per oz, or 3.4 qt per lb) for pellets and 5 ml per gram (4.8 fl oz per oz, or 2.4 qt per lb) for leaf hops are used.  (Right-click the field label to change the units shown.)  Wet (fresh) hops and hop extract are not counted.  Kettle hops increase the pre-boil volume a recipe needs; dry hops reduce the volume of beer you can package.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Water left behind in the hot liquor tank, if you use one.  It is added to the water to heat in the brew day instructions.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Beer left behind in the fermentor (yeast cake, trub, etc), not counting what dry hops hold (see Hop absorption on the General tab).  Reduces the packaged volume.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11951,6 +12008,14 @@ Tabs</source>
     </message>
     <message>
         <source>Beer left behind in the packaging vessel (eg bottling bucket), if you use one.  Reduces the packaged volume.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water left behind in the hot liquor tank, if you use one.  It is added to the water to heat in the brew day instructions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The wort or beer you typically lose with hop material, per weight of hops, when you transfer the liquid off the hops -- in addition to the kettle&apos;s (or fermentor&apos;s) own loss, which should therefore not include an allowance for hops.  This depends on your process (eg loose hops or a hop spider, whether you squeeze or drain the hops, whirlpooling) as well as the hops, so it is best measured, eg by weighing the wet hops left behind, or from the shortfall on a hoppy brew.  If left blank, typical values of about 7 ml per gram (6.7 fl oz per oz, or 3.4 qt per lb) for pellets and 5 ml per gram (4.8 fl oz per oz, or 2.4 qt per lb) for leaf hops are used.  (Right-click the field label to change the units shown.)  Wet (fresh) hops and hop extract are not counted.  Kettle hops increase the pre-boil volume a recipe needs; dry hops reduce the volume of beer you can package.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13044,15 +13109,15 @@ Tabs</source>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Αποθήκευση</translation>
+        <translation type="obsolete">Αποθήκευση</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Ακύρωση</translation>
+        <translation type="obsolete">Ακύρωση</translation>
     </message>
     <message>
         <source>dd MMM yyyy</source>
-        <translation type="unfinished">μμ ΜΜ ΕΕΕΕ</translation>
+        <translation type="obsolete">μμ ΜΜ ΕΕΕΕ</translation>
     </message>
     <message>
         <source>Date</source>
@@ -13065,42 +13130,6 @@ Tabs</source>
     <message>
         <source>Supplier</source>
         <translation type="obsolete">Προμηθευτής</translation>
-    </message>
-    <message>
-        <source>Fermentable Inventory Editor</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Main</source>
-        <translation type="unfinished">Κύρια</translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Date Ordered</source>
-        <translation type="unfinished">Ημερομηνία παραγγελίας</translation>
-    </message>
-    <message>
-        <source>ID in database</source>
-        <translation type="unfinished">ID στη βάση δεδομένων</translation>
-    </message>
-    <message>
-        <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished">Συνήθως μπορείτε να το αγνοήσετε, αλλά μερικές φορές είναι χρήσιμο για αποσφαλμάτωση.</translation>
-    </message>
-    <message>
-        <source>New</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Save and close</source>
-        <translation type="unfinished">Αποθήκευση και κλείσιμο</translation>
-    </message>
-    <message>
-        <source>Discard and close</source>
-        <translation type="unfinished">Απόρριψη και κλείσιμο</translation>
     </message>
 </context>
 <context>
@@ -13152,27 +13181,19 @@ Tabs</source>
     <name>inventoryWindow</name>
     <message>
         <source>Inventory</source>
-        <translation type="unfinished">Ευρετήριο ειδών</translation>
+        <translation type="obsolete">Ευρετήριο ειδών</translation>
     </message>
     <message>
         <source>Fermentables</source>
-        <translation type="unfinished">Ζυμώσιμα</translation>
+        <translation type="obsolete">Ζυμώσιμα</translation>
     </message>
     <message>
         <source>Miscellaneous</source>
-        <translation type="unfinished">Διάφορα</translation>
+        <translation type="obsolete">Διάφορα</translation>
     </message>
     <message>
         <source>Yeasts</source>
-        <translation type="unfinished">Μαγιές</translation>
-    </message>
-    <message>
-        <source>Hops</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Salts</source>
-        <translation type="unfinished"></translation>
+        <translation type="obsolete">Μαγιές</translation>
     </message>
 </context>
 <context>

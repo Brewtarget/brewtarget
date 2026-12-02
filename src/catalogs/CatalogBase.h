@@ -20,6 +20,7 @@
 #include <tuple>
 #include <utility>
 
+#include <QCoreApplication>
 #include <QHBoxLayout>
 #include <QItemSelectionModel>
 #include <QList>
@@ -100,6 +101,7 @@ template <CatalogBaseOptions cb> concept CONCEPT_FIX_UP IsOnePerRecipe = is_OneP
  *
  *        There is not much to the rest of the derived class (eg HopDialog).
  */
+class CatalogTranslations { Q_DECLARE_TR_FUNCTIONS(CatalogTranslations) };
 template<class Derived> class CatalogPhantom;
 template<class Derived,
          class NE,
@@ -272,7 +274,7 @@ public:
       this->derived().setWindowTitle(QString(QObject::tr("%1 Catalog / Database")).arg(NE::localisedName()));
 
       if constexpr (std::is_base_of_v<Ingredient, NE>) {
-         std::get<QLabel *>(this->m_inventoryFilter)->setText(Derived::tr("Show only non-zero inventory"));
+         std::get<QLabel *>(this->m_inventoryFilter)->setText(CatalogTranslations::tr("Show only non-zero inventory"));
       }
 
       if constexpr (CanHaveStockPurchase<NE>) {

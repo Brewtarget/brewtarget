@@ -19,6 +19,7 @@
 
 #include <concepts>
 
+#include <QCoreApplication>
 #include <QString>
 
 #include "model/NamedParameterBundle.h"
@@ -52,6 +53,7 @@ AddPropertyName(locked)
  *        Note that "locked" is about what the user can change via the UI.  The model does not stop code changing a
  *        locked item (eg when reading data in from the database or a file).
  */
+class LockablePropertyTranslations { Q_DECLARE_TR_FUNCTIONS(LockablePropertyTranslations) };
 template<class Derived> class LockablePropertyBasePhantom;
 template<class Derived>
 class LockablePropertyBase : public CuriouslyRecurringTemplateBase<LockablePropertyBasePhantom, Derived> {
@@ -90,7 +92,7 @@ private:
    ~LockablePropertyBase() = default;
 
 public:
-   static QString localisedName_locked() { return Derived::tr("Locked"); }
+   static QString localisedName_locked() { return LockablePropertyTranslations::tr("Locked"); }
 
 protected:
    [[nodiscard]] bool doLocked() const {

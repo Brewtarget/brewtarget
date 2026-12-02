@@ -17,6 +17,8 @@
 
 #include <type_traits>
 
+#include <QCoreApplication>
+
 #include "PersistentSettings.h"
 #include "database/ObjectStoreWrapper.h"
 #include "model/Boil.h"
@@ -181,6 +183,9 @@ RecipeUtils::SuspendRecipeCalcs::~SuspendRecipeCalcs() {
    return;
 }
 
+// See "IMPORTANT NOTE ABOUT TRANSLATABLE STRINGS" in utils/CuriouslyRecurringTemplateBase.h
+class RecipeUtilsTranslations { Q_DECLARE_TR_FUNCTIONS(RecipeUtilsTranslations) };
+
 template<class NE> QList<Recipe *> RecipeUtils::recipesUsing(NE const & item) {
    return ObjectStoreWrapper::findAllMatching<Recipe>(
       [&item](Recipe const * recipe) { return !recipe->deleted() && recipe->uses(item); }
@@ -206,7 +211,7 @@ template<class NE> std::shared_ptr<NE> RecipeUtils::useCopyFor(Recipe & recipe) 
    Q_ASSERT(!recipe.locked());
 
    std::shared_ptr<NE> copy = ObjectStoreWrapper::insertCopyOf(*original);
-   copy->setName(NE::tr("%1 (copy for %2)").arg(original->name(), recipe.name()));
+   copy->setName(RecipeUtilsTranslations::tr("%1 (copy for %2)").arg(original->name(), recipe.name()));
    qInfo() << Q_FUNC_INFO << "Recipe #" << recipe.key() << "now using" << *copy << "instead of" << *original;
    recipe.set<NE>(copy);
    return copy;
@@ -238,7 +243,7 @@ template<class NE> QString RecipeUtils::describeSharingAndLocking(NE const & ite
    QString const itemType = NE::localisedName();
    QStringList sentences;
    if (recipes.isEmpty()) {
-      sentences.append(NE::tr("%1 not used by any recipe.").arg(itemType));
+      sentences.append(RecipeUtilsTranslations::tr("%1 not used by any recipe.").arg(itemType));
    } else if (recipes.size() == 1) {
       QString const validationHighlightingEnabled = [] {
          if constexpr (std::is_same_v<NE, Mash>) {
@@ -247,20 +252,20 @@ template<class NE> QString RecipeUtils::describeSharingAndLocking(NE const & ite
          }
          return QString{""};
       }();
-      sentences.append(NE::tr("%1 used only by one recipe (%2)%3.").arg(
+      sentences.append(RecipeUtilsTranslations::tr("%1 used only by one recipe (%2)%3.").arg(
          itemType,
          recipes.first()->name(),
          validationHighlightingEnabled)
       );
    } else if (usedByCurrentRecipe) {
       sentences.append(
-         NE::tr("%1 also used by %n other recipe(s): %2.", "", otherRecipeNames.size()).arg(
+         RecipeUtilsTranslations::tr("%1 also used by %n other recipe(s): %2.", "", otherRecipeNames.size()).arg(
             itemType, otherRecipeNames.join(", ")
          )
       );
    } else {
       sentences.append(
-         NE::tr("%1 used by %n recipe(s): %2.", "", otherRecipeNames.size()).arg(
+         RecipeUtilsTranslations::tr("%1 used by %n recipe(s): %2.", "", otherRecipeNames.size()).arg(
             itemType, otherRecipeNames.join(", ")
          )
       );
@@ -272,7 +277,7 @@ template<class NE> QString RecipeUtils::describeSharingAndLocking(NE const & ite
    //
    if constexpr (!IsLockable<NE>) {
       if (recipes.size() > 1) {
-         sentences.append(NE::tr("Any changes you make here will affect all of them."));
+         sentences.append(RecipeUtilsTranslations::tr("Any changes you make here will affect all of them."));
       }
       QStringList lockedRecipeNames = otherLockedRecipeNames;
       if (currentRecipeLocked) {
@@ -280,23 +285,23 @@ template<class NE> QString RecipeUtils::describeSharingAndLocking(NE const & ite
       }
       if (!lockedRecipeNames.isEmpty()) {
          sentences.append(
-            NE::tr("Note that this includes %n locked recipe(s): %1.", "", lockedRecipeNames.size()).arg(
+            RecipeUtilsTranslations::tr("Note that this includes %n locked recipe(s): %1.", "", lockedRecipeNames.size()).arg(
                lockedRecipeNames.join(", ")
             )
          );
       }
    } else if (item.locked()) {
-      sentences.append(NE::tr("It is locked, so it cannot be changed."));
+      sentences.append(RecipeUtilsTranslations::tr("It is locked, so it cannot be changed."));
    } else if (currentRecipeLocked) {
-      sentences.append(NE::tr("It cannot be changed because the recipe \"%1\" is locked.").arg(currentRecipe->name()));
+      sentences.append(RecipeUtilsTranslations::tr("It cannot be changed because the recipe \"%1\" is locked.").arg(currentRecipe->name()));
    } else if (!otherLockedRecipeNames.isEmpty()) {
       sentences.append(
-         NE::tr("It cannot be changed because it is used by %n locked recipe(s): %1.", "", otherLockedRecipeNames.size()).arg(
+         RecipeUtilsTranslations::tr("It cannot be changed because it is used by %n locked recipe(s): %1.", "", otherLockedRecipeNames.size()).arg(
             otherLockedRecipeNames.join(", ")
          )
       );
    } else if (recipes.size() > 1) {
-      sentences.append(NE::tr("Any changes you make here will affect all of them."));
+      sentences.append(RecipeUtilsTranslations::tr("Any changes you make here will affect all of them."));
    }
 
    return sentences.join(" ");

@@ -57,6 +57,7 @@ class StepOwner;
  *        \c Boil, \c Fermentation, \c StockPurchaseFermentable, \c StockPurchaseHop, etc) when we click \b Save,
  *        because the steps (or stock uses) have no independent existence without their owner.
  */
+class EditorTranslations { Q_DECLARE_TR_FUNCTIONS(EditorTranslations) };
 template<class Derived> class EnumeratedItemEditorPhantom;
 template<class Derived, class NE>
 class EnumeratedItemEditorBase : public CuriouslyRecurringTemplateBase<EnumeratedItemEditorPhantom, Derived> {
@@ -568,7 +569,7 @@ public:
       if (this->m_newItemForRecipe == this->m_editItem) {
          // Special case where we created a new item that will be added to the current recipe when the user clicks Save
          bar.setState(
-            NE::tr("This new %1 will be used by this recipe when you click Save.").arg(NE::localisedName().toLower()),
+            EditorTranslations::tr("This new %1 will be used by this recipe when you click Save.").arg(NE::localisedName().toLower()),
             false,
             false,
             false
@@ -712,17 +713,17 @@ public:
       QString const itemType = NE::localisedName().toLower();
       QMessageBox messageBox{&this->derived()};
       messageBox.setIcon(QMessageBox::Warning);
-      messageBox.setWindowTitle(NE::tr("Unlock %1?").arg(itemType));
+      messageBox.setWindowTitle(EditorTranslations::tr("Unlock %1?").arg(itemType));
       messageBox.setText(
-         NE::tr("Are you sure you want to unlock \"%1\"?").arg(this->m_editItem->name())
+         EditorTranslations::tr("Are you sure you want to unlock \"%1\"?").arg(this->m_editItem->name())
       );
       messageBox.setInformativeText(
-         NE::tr("Locking is there to stop this %1 being changed by accident.  If you want to make changes for one "
+         EditorTranslations::tr("Locking is there to stop this %1 being changed by accident.  If you want to make changes for one "
                 "recipe, it is usually better to make a copy for that recipe instead.\n\n%2").arg(
             itemType, RecipeUtils::describeSharingAndLocking(*this->m_editItem, this->currentRecipeIfItUsesEditItem())
          )
       );
-      QPushButton * unlockButton = messageBox.addButton(NE::tr("Unlock"), QMessageBox::DestructiveRole);
+      QPushButton * unlockButton = messageBox.addButton(EditorTranslations::tr("Unlock"), QMessageBox::DestructiveRole);
       messageBox.addButton(QMessageBox::Cancel);
       messageBox.setDefaultButton(QMessageBox::Cancel);
       messageBox.exec();
@@ -938,7 +939,7 @@ public:
       // change it.
       //
       if (this->m_editItem->name().trimmed().isEmpty()) {
-         this->m_editItem->setName(NE::tr("%1 #%2").arg(NE::localisedName()).arg(this->m_editItem->key()));
+         this->m_editItem->setName(EditorTranslations::tr("%1 #%2").arg(NE::localisedName()).arg(this->m_editItem->key()));
       }
 
       this->derived().setVisible(false);
@@ -1183,12 +1184,12 @@ public:
          if (recipe->locked()) {
             QMessageBox::information(
                &this->derived(),
-               NE::tr("Recipe is locked"),
-               NE::tr("This recipe is locked, so you cannot add a %1 to it.").arg(NE::localisedName().toLower())
+               EditorTranslations::tr("Recipe is locked"),
+               EditorTranslations::tr("This recipe is locked, so you cannot add a %1 to it.").arg(NE::localisedName().toLower())
             );
             return;
          }
-         item = std::make_shared<NE>(NE::tr("%1 for %2").arg(NE::localisedName(), recipe->name()));
+         item = std::make_shared<NE>(EditorTranslations::tr("%1 for %2").arg(NE::localisedName(), recipe->name()));
          ObjectStoreWrapper::insert(item);
          qDebug() << Q_FUNC_INFO << "Created new" << NE::staticMetaObject.className() << "#" << item->key() << "for Recipe #" << recipe->key();
          // Note that we must call setEditItem _before_ setting m_newItemForRecipe, otherwise setEditItem would think a

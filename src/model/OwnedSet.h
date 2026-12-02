@@ -20,6 +20,7 @@
 #include <memory>
 #include <ranges>
 
+#include <QCoreApplication>
 #include <QDebug>
 #include <QMetaProperty>
 #include <QVector>
@@ -111,6 +112,8 @@ template <OwnedSetOptions os> concept CONCEPT_FIX_UP IsCopyable   = is_Copyable 
  *        call \c this->m_owner.sender(), as we'll always just get back \c nullptr.)
  * \param ownedSetOptions See \c OwnedSetOptions
  */
+// See "IMPORTANT NOTE ABOUT TRANSLATABLE STRINGS" in utils/CuriouslyRecurringTemplateBase.h
+class OwnedSetTranslations { Q_DECLARE_TR_FUNCTIONS(OwnedSetTranslations) };
 template<class Owner,
          class Item,
          BtStringConst const & propertyName,
@@ -127,7 +130,7 @@ public:
    // Note that, because this is static, it cannot be initialised inside the class definition
    static TypeLookup const typeLookup;
 
-   static QString localisedName_items() { return Owner::tr("Items"); }
+   static QString localisedName_items() { return OwnedSetTranslations::tr("Items"); }
 
    /**
     * \brief Minimal constructor.  Note that the reason we do not just initialise everything here is that the object

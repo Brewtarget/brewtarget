@@ -17,6 +17,8 @@
 #define MODEL_STOCKUSEBASE_H
 #pragma once
 
+#include <QCoreApplication>
+
 #include "database/ObjectStoreWrapper.h"
 #include "utils/CuriouslyRecurringTemplateBase.h"
 
@@ -38,6 +40,7 @@ AddPropertyName(quantityRemaining)
  * \param Derived            = the derived class, eg \c StockUseHop
  * \param StockPurchaseClass = the inventory class, eg \c StockPurchaseHop
  */
+class StockUseTranslations { Q_DECLARE_TR_FUNCTIONS(StockUseTranslations) };
 template<class Derived> class StockUsePhantom;
 template<class Derived, class StockPurchaseClass>
 class StockUseBase : public CuriouslyRecurringTemplateBase<StockUsePhantom, Derived> {
@@ -49,9 +52,9 @@ protected:
    ~StockUseBase() = default;
 
 public:
-   static QString localisedName_amountUsed       () { return Derived::tr("Amount Used"     ); }
-   static QString localisedName_amountRemaining  () { return Derived::tr("Amount Remaining"); }
-   static QString localisedName_quantityRemaining() { return Derived::tr("Quantity Remaining"); }
+   static QString localisedName_amountUsed       () { return StockUseTranslations::tr("Amount Used"     ); }
+   static QString localisedName_amountRemaining  () { return StockUseTranslations::tr("Amount Remaining"); }
+   static QString localisedName_quantityRemaining() { return StockUseTranslations::tr("Quantity Remaining"); }
 
    // Note that, because this is static, it cannot be initialised inside the class definition
    static TypeLookup const typeLookup;

@@ -1994,6 +1994,11 @@ void MainWindow::displayRangesEtcForCurrentRecipeStyle() {
 // updateRecipeFromSelected) and when they drag it onto the recipe (via droppedRecipeEquipment etc), so that the two
 // behave the same way.
 //
+//
+// NB: In this member template, lupdate files unqualified calls to tr() under the name of the template parameter (NE)
+//     rather than MainWindow, so we have to write MainWindow::tr() -- see "IMPORTANT NOTE ABOUT TRANSLATABLE
+//     STRINGS" in utils/CuriouslyRecurringTemplateBase.h.
+//
 template<class NE> void MainWindow::setForRecipe(std::shared_ptr<NE> val) {
    if (!val || !this->pimpl->m_recipeObs) {
       return;
@@ -2018,13 +2023,13 @@ template<class NE> void MainWindow::setForRecipe(std::shared_ptr<NE> val) {
          if (!otherRecipes.isEmpty()) {
             QMessageBox messageBox{this};
             messageBox.setIcon(QMessageBox::Question);
-            messageBox.setWindowTitle(tr("Use a copy of mash?"));
+            messageBox.setWindowTitle(MainWindow::tr("Use a copy of mash?"));
             messageBox.setText(
-               tr("The mash \"%1\" adjusts automatically to the recipe that uses it (\"%2\"), so it can't be shared "
+               MainWindow::tr("The mash \"%1\" adjusts automatically to the recipe that uses it (\"%2\"), so it can't be shared "
                   "with another recipe.").arg(val->name(), otherRecipes.first()->name())
             );
-            messageBox.setInformativeText(tr("Do you want to use a copy of it for this recipe?"));
-            QPushButton * copyButton = messageBox.addButton(tr("Use a copy"), QMessageBox::AcceptRole);
+            messageBox.setInformativeText(MainWindow::tr("Do you want to use a copy of it for this recipe?"));
+            QPushButton * copyButton = messageBox.addButton(MainWindow::tr("Use a copy"), QMessageBox::AcceptRole);
             messageBox.addButton(QMessageBox::Cancel);
             messageBox.setDefaultButton(copyButton);
             messageBox.exec();
@@ -2047,7 +2052,7 @@ template<class NE> void MainWindow::setForRecipe(std::shared_ptr<NE> val) {
       this->pimpl->m_recipeObs->get<NE>(),
       val,
       callbackFunctionFor<NE>(),
-      tr("Change %1 on %2 Recipe").arg(NE::localisedName()).arg(this->pimpl->m_recipeObs->name())
+      MainWindow::tr("Change %1 on %2 Recipe").arg(NE::localisedName()).arg(this->pimpl->m_recipeObs->name())
    );
 
    if constexpr (std::is_same_v<NE, Equipment>) {
@@ -2075,8 +2080,8 @@ template<class NE> void MainWindow::setForRecipe(std::shared_ptr<NE> val) {
       if (!batchSizeMatches || !preBoilSizeMatches) {
          QMessageBox::StandardButton const answer = QMessageBox::question(
             this,
-            tr("Use equipment sizes?"),
-            tr("Would you like to set the recipe's batch size to %1 and pre-boil size to %2, as specified by the "
+            MainWindow::tr("Use equipment sizes?"),
+            MainWindow::tr("Would you like to set the recipe's batch size to %1 and pre-boil size to %2, as specified by the "
                "equipment \"%3\"?").arg(
                Measurement::displayAmount(Measurement::Amount{newBatchSize_l  , Measurement::Units::liters}),
                Measurement::displayAmount(Measurement::Amount{newPreBoilSize_l, Measurement::Units::liters}),
@@ -2094,11 +2099,11 @@ template<class NE> void MainWindow::setForRecipe(std::shared_ptr<NE> val) {
             //
             if (!batchSizeMatches) {
                new SimpleUndoableUpdate(recipe, TYPE_INFO(Recipe, batchSize_l), newBatchSize_l,
-                                        tr("Change Batch Size"), update);
+                                        MainWindow::tr("Change Batch Size"), update);
             }
             if (!preBoilSizeMatches) {
                new SimpleUndoableUpdate(*recipe.nonOptBoil(), TYPE_INFO(Boil, preBoilSize_l), newPreBoilSize_l,
-                                        tr("Change Pre-Boil Size"), update);
+                                        MainWindow::tr("Change Pre-Boil Size"), update);
             }
          }
       }

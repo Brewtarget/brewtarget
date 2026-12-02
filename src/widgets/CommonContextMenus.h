@@ -21,6 +21,7 @@
 #include <type_traits>
 
 #include <QAction>
+#include <QCoreApplication>
 #include <QDialog>
 #include <QInputDialog>
 #include <QMenu>
@@ -70,6 +71,8 @@ namespace CommonContextMenuHelper {
  *                           \c std::derived_from<Derived, TreeView> but we can't use that as \c Derived is not a
  *                           complete type at this point
  */
+// See "IMPORTANT NOTE ABOUT TRANSLATABLE STRINGS" in utils/CuriouslyRecurringTemplateBase.h
+class CommonContextMenusTranslations { Q_DECLARE_TR_FUNCTIONS(CommonContextMenusTranslations) };
 template<class Derived, class NE, class SNE, bool showFolderOptions>
 struct CommonContextMenus {
 
@@ -173,57 +176,57 @@ public:
 
    void retranslateUi() {
 
-      this->m_menu_new.setTitle(Derived::tr("New"));
+      this->m_menu_new.setTitle(CommonContextMenusTranslations::tr("New"));
       this->m_action_newItem.setText(NE::localisedName());
       if constexpr (showFolderOptions) {
-         this->m_action_newFolder.setText(Derived::tr("Folder"));
+         this->m_action_newFolder.setText(CommonContextMenusTranslations::tr("Folder"));
       }
       if constexpr (std::derived_from<NE, Ingredient>) {
-         this->m_action_newStockPurchase.setText(Derived::tr("Stock Purchase"));
+         this->m_action_newStockPurchase.setText(CommonContextMenusTranslations::tr("Stock Purchase"));
       }
 
       if constexpr (!std::is_same_v<NE, Recipe>) {
          if constexpr (std::derived_from<NE, Ingredient>) {
-            this->m_action_addToRecipe.setText(Derived::tr("Add to recipe"));
+            this->m_action_addToRecipe.setText(CommonContextMenusTranslations::tr("Add to recipe"));
          } else {
-            this->m_action_addToRecipe.setText(Derived::tr("Set for recipe"));
+            this->m_action_addToRecipe.setText(CommonContextMenusTranslations::tr("Set for recipe"));
          }
       }
 
       if constexpr (!std::is_same_v<NE, Recipe>) {
-         this->m_action_edit.setText(Derived::tr("Edit"));
+         this->m_action_edit.setText(CommonContextMenusTranslations::tr("Edit"));
       }
-      this->m_action_copy.setText(Derived::tr("Copy"));
-      this->m_action_delete.setText(Derived::tr("Delete"));
-      this->m_action_rename.setText(Derived::tr("Rename"));
+      this->m_action_copy.setText(CommonContextMenusTranslations::tr("Copy"));
+      this->m_action_delete.setText(CommonContextMenusTranslations::tr("Delete"));
+      this->m_action_rename.setText(CommonContextMenusTranslations::tr("Rename"));
 
       if constexpr (std::derived_from<NE, Ingredient>) {
-         this->m_action_showStockPurchases.setText(Derived::tr("Show stock purchases"));
+         this->m_action_showStockPurchases.setText(CommonContextMenusTranslations::tr("Show stock purchases"));
       }
 
-      this->m_action_export.setText(Derived::tr("Export (to dotBeer, BeerXML or BeerJSON)"));
-      this->m_action_import.setText(Derived::tr("Import (from dotBeer, BeerXML or BeerJSON)"));
+      this->m_action_export.setText(CommonContextMenusTranslations::tr("Export (to dotBeer, BeerXML or BeerJSON)"));
+      this->m_action_import.setText(CommonContextMenusTranslations::tr("Import (from dotBeer, BeerXML or BeerJSON)"));
 
       if constexpr (!std::disjunction_v<std::is_same<NE, Recipe>, std::is_base_of<StockPurchase, NE>>) {
-         this->m_action_merge.setText(Derived::tr("Merge selected"));
+         this->m_action_merge.setText(CommonContextMenusTranslations::tr("Merge selected"));
       }
 
       if constexpr (std::is_same_v<NE, Recipe>) {
-         this->m_menu_versioning.setTitle(Derived::tr("Snapshots"));
-         this->m_action_showAncestors.setText(Derived::tr("Show Snapshots" ));
-         this->m_action_hideAncestors.setText(Derived::tr("Hide Snapshots" ));
-         this->m_action_orphanRecipe .setText(Derived::tr("Detach Recipe"  ));
-         this->m_action_spawnRecipe  .setText(Derived::tr("Snapshot Recipe"));
+         this->m_menu_versioning.setTitle(CommonContextMenusTranslations::tr("Snapshots"));
+         this->m_action_showAncestors.setText(CommonContextMenusTranslations::tr("Show Snapshots" ));
+         this->m_action_hideAncestors.setText(CommonContextMenusTranslations::tr("Hide Snapshots" ));
+         this->m_action_orphanRecipe .setText(CommonContextMenusTranslations::tr("Detach Recipe"  ));
+         this->m_action_spawnRecipe  .setText(CommonContextMenusTranslations::tr("Snapshot Recipe"));
 
-         this->m_action_brewIt.setText(Derived::tr("Brew It!"));
+         this->m_action_brewIt.setText(CommonContextMenusTranslations::tr("Brew It!"));
       }
 
       if constexpr (!IsVoid<SNE>) {
          if constexpr (std::is_same_v<SNE, BrewLog>) {
-            this->m_action_brewAgain       .setText(Derived::tr("Brew again" ));
-            this->m_action_changeBrewDate  .setText(Derived::tr("Change date"));
+            this->m_action_brewAgain       .setText(CommonContextMenusTranslations::tr("Brew again" ));
+            this->m_action_changeBrewDate  .setText(CommonContextMenusTranslations::tr("Change date"));
          }
-         this->m_action_deleteSecondary.setText(Derived::tr("Delete"));
+         this->m_action_deleteSecondary.setText(CommonContextMenusTranslations::tr("Delete"));
       }
 
       return;
@@ -372,10 +375,10 @@ public:
     */
    std::optional<QString> askCopyConfirmation(QString currentItemName) {
       QInputDialog copyConfirmationDialog;
-      copyConfirmationDialog.setWindowTitle(Derived::tr("Copy %1").arg(NE::localisedName()));
-      copyConfirmationDialog.setLabelText(Derived::tr("Enter a unique name for the copy of %1.").arg(currentItemName));
-      copyConfirmationDialog.setToolTip(Derived::tr("An empty name will skip copying this %1.").arg(NE::localisedName()));
-      copyConfirmationDialog.setCancelButtonText(Derived::tr("Cancel All"));
+      copyConfirmationDialog.setWindowTitle(CommonContextMenusTranslations::tr("Copy %1").arg(NE::localisedName()));
+      copyConfirmationDialog.setLabelText(CommonContextMenusTranslations::tr("Enter a unique name for the copy of %1.").arg(currentItemName));
+      copyConfirmationDialog.setToolTip(CommonContextMenusTranslations::tr("An empty name will skip copying this %1.").arg(NE::localisedName()));
+      copyConfirmationDialog.setCancelButtonText(CommonContextMenusTranslations::tr("Cancel All"));
 
       //
       // We already know how to generate a default new unique name, so we offer that to the user as a suggestion
@@ -449,8 +452,8 @@ public:
          // Ideally we should have greyed out export if there was nothing to export, but this is belt-and-braces
          QMessageBox nothingSelectedMessageBox;
          nothingSelectedMessageBox.setIcon(QMessageBox::Warning);
-         nothingSelectedMessageBox.setWindowTitle(Derived::tr("Nothing to Export"));
-         nothingSelectedMessageBox.setText(Derived::tr("Nothing is selected or none of the selected things can be exported"));
+         nothingSelectedMessageBox.setWindowTitle(CommonContextMenusTranslations::tr("Nothing to Export"));
+         nothingSelectedMessageBox.setText(CommonContextMenusTranslations::tr("Nothing is selected or none of the selected things can be exported"));
          nothingSelectedMessageBox.exec();
          return;
       }
@@ -498,7 +501,7 @@ public:
          //
          // TODO: We have similar logic in TreeViewBase which we should ideally unify somewhere.
          //
-         QString confirmationMessage = Derived::tr("Delete %1 #%2 \"%3\"?").arg(
+         QString confirmationMessage = CommonContextMenusTranslations::tr("Delete %1 #%2 \"%3\"?").arg(
                                           NE::localisedName()
                                        ).arg(
                                           item->key()
@@ -509,8 +512,8 @@ public:
             int const numRecipesUsedIn = item->numRecipesUsedIn();
             if (numRecipesUsedIn > 0) {
                QMessageBox::warning(&this->m_derived,
-                                    Derived::tr("%1 in use").arg(NE::localisedName()),
-                                    Derived::tr("Cannot delete this %1, as it is used in %n recipe(s)",
+                                    CommonContextMenusTranslations::tr("%1 in use").arg(NE::localisedName()),
+                                    CommonContextMenusTranslations::tr("Cannot delete this %1, as it is used in %n recipe(s)",
                                                 "",
                                                 numRecipesUsedIn).arg(NE::localisedName()),
                                     QMessageBox::Ok);
@@ -527,7 +530,7 @@ public:
          if (confirmDelete != QMessageBox::YesToAll) {
             confirmDelete = QMessageBox::question(
                &this->m_derived,
-               Derived::tr("Delete %1").arg(NE::localisedName()),
+               CommonContextMenusTranslations::tr("Delete %1").arg(NE::localisedName()),
                confirmationMessage,
                QMessageBox::Yes | QMessageBox::YesToAll | QMessageBox::No | QMessageBox::Cancel,
                QMessageBox::No
@@ -554,8 +557,8 @@ public:
 
    void renamePrimaryItem(NE & item) const {
       QString newName = QInputDialog::getText(&this->m_derived,
-                                              Derived::tr("%1 name").arg(NE::localisedName()),
-                                              Derived::tr("%1 name:").arg(NE::localisedName()),
+                                              CommonContextMenusTranslations::tr("%1 name").arg(NE::localisedName()),
+                                              CommonContextMenusTranslations::tr("%1 name:").arg(NE::localisedName()),
                                               QLineEdit::Normal,
                                               item.name()).simplified();
       if (newName.isEmpty()) {
@@ -565,7 +568,7 @@ public:
       Undoable::doOrRedoUpdate(item,
                                TYPE_INFO(NE, NamedEntity, name),
                                newName,
-                               Derived::tr("Change %1 Name").arg(NE::localisedName()));
+                               CommonContextMenusTranslations::tr("Change %1 Name").arg(NE::localisedName()));
       return;
    }
 
@@ -584,8 +587,8 @@ public:
          auto const confirmMerge = QMessageBox::question(
             &this->m_derived,
             // It's a bit of a cheat here to use "records" to avoid having to pluralise NE::localisedName()...
-            Derived::tr("Merge %1 records").arg(NE::localisedName()),
-            Derived::tr("Attempt to merge %1 %2 records? (NOTE: <b>This action cannot be undone!</b>  It is intended for "
+            CommonContextMenusTranslations::tr("Merge %1 records").arg(NE::localisedName()),
+            CommonContextMenusTranslations::tr("Attempt to merge %1 %2 records? (NOTE: <b>This action cannot be undone!</b>  It is intended for "
                         "use where the records are identical or as near as makes no difference.  "
                         "Use on non-identical records risks data loss.)"
                         "<br><br><b>Please make sure you have a backup of your database file before using this "
@@ -647,9 +650,9 @@ public:
                // So we have to use BtMessageBox instead. TODO Create that class and replace QMessageBox below!
                //
                QMessageBox diffsFoundMessageBox;
-               diffsFoundMessageBox.setWindowTitle(Derived::tr("%1 records differ").arg(NE::localisedName()));
+               diffsFoundMessageBox.setWindowTitle(CommonContextMenusTranslations::tr("%1 records differ").arg(NE::localisedName()));
                diffsFoundMessageBox.setText(
-                  Derived::tr("WARNING: %1 records to be merged have %n difference(s).  "
+                  CommonContextMenusTranslations::tr("WARNING: %1 records to be merged have %n difference(s).  "
                               "Do you want to merge anyway?", "0", numDifferences).arg(NE::localisedName())
                );
                BtStringStream detailedText;
@@ -684,7 +687,7 @@ public:
                detailedText << "</table>";
 
                diffsFoundMessageBox.setInformativeText(
-                  Derived::tr(
+                  CommonContextMenusTranslations::tr(
                      "%n field(s) differ between %1 #%2 and %1 #%3.  If you continue, %1 #%3 will be deleted "
                      "and all uses of it will be replaced by %1 #%2.  This <b>cannot</b> be undone.<br><br>%4",
                      "0",

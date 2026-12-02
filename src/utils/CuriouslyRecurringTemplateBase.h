@@ -65,7 +65,10 @@
  *        *                                                                                                            *
  *        *    class StepOwnerTranslations { Q_DECLARE_TR_FUNCTIONS(StepOwnerTranslations) };                          *
  *        *                                                                                                            *
- *        * and call `StepOwnerTranslations::tr("My translatable string");`                                            *
+ *        * and call `StepOwnerTranslations::tr("My translatable string");`.                                           *
+ *        *                                                                                                            *
+ *        * There are several other non-CRTP template classes and functions where the above also applies, eg OwnedSet, *
+ *        * PropertyHelper::writeDataToProperty().                                                                     *
  *        **************************************************************************************************************
  */
 template<template<typename> class PhantomType, class Derived>
