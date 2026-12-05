@@ -264,12 +264,12 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    //
    QVERIFY(runQuery(connection, "UPDATE recipe SET equipment_id = NULL, deleted = ?", {false}));
    QVERIFY(runQuery(connection, "UPDATE mash SET tun_weight_kg = NULL, tun_specific_heat_calgc = NULL"));
-   QList<int> const recipeIds    = firstIds(connection, "recipe"   , 8);
-   QList<int> const equipmentIds = firstIds(connection, "equipment", 6);
-   QList<int> const mashIds      = firstIds(connection, "mash"     , 6);
-   QCOMPARE(recipeIds   .size(), 8);
-   QCOMPARE(equipmentIds.size(), 6);
-   QCOMPARE(mashIds     .size(), 6);
+   QList<int> const recipeIds    = firstIds(connection, "recipe"   , 10);
+   QList<int> const equipmentIds = firstIds(connection, "equipment", 8);
+   QList<int> const mashIds      = firstIds(connection, "mash"     , 8);
+   QCOMPARE(recipeIds   .size(), 10);
+   QCOMPARE(equipmentIds.size(), 8);
+   QCOMPARE(mashIds     .size(), 8);
    auto setUpEquipment = [&](int const index, double const volume_l, QVariant const weight, QVariant const specificHeat) {
       return runQuery(
          connection,
@@ -314,6 +314,15 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    QVERIFY(setUpEquipment(5, 40.0, 0.0, notSet));
    QVERIFY(setUpMash(5, 4.0, 0.3));
    QVERIFY(setUpRecipe(7, 5, 5));
+   // Equipment with only one (non-zero) figure: was not being used, so should get both mash figures (as we previously
+   // used mash weight × mash specific heat in this case, rather than mixing equipment and mash figures)
+   QVERIFY(setUpEquipment(6, 40.0, 3.0, notSet));
+   QVERIFY(setUpMash(6, 5.0, 0.12));
+   QVERIFY(setUpRecipe(8, 6, 6));
+   // Equipment with only one figure, and mash with only the other: neither was being used, so equipment left alone
+   QVERIFY(setUpEquipment(7, 40.0, 3.0, notSet));
+   QVERIFY(setUpMash(7, notSet, 0.12));
+   QVERIFY(setUpRecipe(9, 7, 7));
 
    QVERIFY(DatabaseSchemaHelper::migrate(Database::instance(Database::DbType::SQLite),
                                          lastSchemaVersionWithMashTunFigures,
@@ -351,6 +360,16 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
       QVERIFY2(isValue(figures.weight, 4.0) && isValue(figures.specificHeat, 0.3),
                "Mash tun figures not used to fill zero / unset equipment figures");
    }
+   {
+      EquipmentTunFigures const figures = equipmentTunFigures(connection, equipmentIds.at(6));
+      QVERIFY2(isValue(figures.weight, 5.0) && isValue(figures.specificHeat, 0.12),
+               "Mash tun figures not used to replace incomplete equipment figures");
+   }
+   {
+      EquipmentTunFigures const figures = equipmentTunFigures(connection, equipmentIds.at(7));
+      QVERIFY2(isValue(figures.weight, 3.0) && isUnset(figures.specificHeat),
+               "Incomplete mash tun figures wrongly combined with incomplete equipment figures");
+   }
 
    //
    // Every table and column in a freshly-created database should be present in the upgraded one.  (We report all the
@@ -358,10 +377,7 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    //
    QMap<QString, QSet<QString>> const upgradedSchema = getSchema(connection);
    QStringList missing;
-   // (We don't use QMap::asKeyValueRange() as it needs Qt 6.4.)
-   for (auto ii = freshSchema.cbegin(); ii != freshSchema.cend(); ++ii) {
-      QString       const & tableName    = ii.key();
-      QSet<QString> const & freshColumns = ii.value();
+   for (auto const & [tableName, freshColumns] : freshSchema.asKeyValueRange()) {
       if (!upgradedSchema.contains(tableName)) {
          missing.append(QString{"table %1"}.arg(tableName));
          continue;

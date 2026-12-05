@@ -174,65 +174,53 @@ void XmlRecipeRecord::handleMashTunFigures(Recipe const & recipe, bool const rec
       return;
    }
 
-   bool const equipmentHasBothFigures = equipment->mashTunWeight_kg() && equipment->mashTunSpecificHeat_calGC();
+   //
+   // If the equipment has both figures, they are what would be used, so we ignore the ones on the MASH.
+   //
+   if (equipment->mashTunWeight_kg() && equipment->mashTunSpecificHeat_calGC()) {
+      auto differs = [](std::optional<double> const mashValue, double const equipmentValue) {
+         return mashValue &&
+                std::abs(equipmentValue - *mashValue) > 1e-9 * std::max(1.0, std::abs(*mashValue));
+      };
+      if (differs(mashTunWeight_kg         , *equipment->mashTunWeight_kg()         ) ||
+          differs(mashTunSpecificHeat_calGC, *equipment->mashTunSpecificHeat_calGC())) {
+         logIgnoringAll(
+            QString{"the recipe's equipment (%1) has both tun figures set, which we use instead"}.arg(equipment->name())
+         );
+      }
+      return;
+   }
+
+   //
+   // As in the database upgrade (see migrate_to_24 in DatabaseSchemaHelper.cpp), the MASH figures only mean anything
+   // as a pair (weight × specific heat), so we do not combine one of them with a figure from the equipment.  If the
+   // MASH only has one of them, it doesn't give us a heat capacity, so there is nothing to copy.  If it has both, they
+   // replace whatever single figure the equipment has (which, on its own, would not be used).
+   //
+   if (!mashTunWeight_kg || !mashTunSpecificHeat_calGC) {
+      logIgnoringAll("the MASH does not have both TUN_WEIGHT and TUN_SPECIFIC_HEAT");
+      return;
+   }
+
    bool const equipmentIsShared = !ObjectStoreWrapper::findAllMatching<Recipe>(
       [&recipe, &equipment](Recipe const * other) {
          return other->key() != recipe.key() && !other->deleted() && other->getEquipmentId() == equipment->key();
       }
    ).isEmpty();
-
-   auto handleFigure = [&](char const * const fieldName,
-                           std::optional<double> const mashValue,
-                           std::optional<double> const equipmentValue,
-                           auto setter) {
-      if (!mashValue) {
-         return;
-      }
-      if (equipmentValue && *equipmentValue > 0.0) {
-         if (std::abs(*equipmentValue - *mashValue) > 1e-9 * std::max(1.0, std::abs(*mashValue))) {
-            logIgnoring(
-               fieldName,
-               *mashValue,
-               QString{"the recipe's equipment (%1) has a different value (%2), which we use instead"}.arg(
-                  equipment->name(), QString::number(*equipmentValue)
-               )
-            );
-         }
-         return;
-      }
-      if (equipmentHasBothFigures) {
-         // The equipment has a zero value for this figure, but, because it has both figures, it's what we use
-         logIgnoring(
-            fieldName,
-            *mashValue,
-            QString{"the recipe's equipment (%1) has both tun figures set, which we use instead"}.arg(equipment->name())
-         );
-         return;
-      }
-      if (equipmentIsShared) {
-         logIgnoring(
-            fieldName,
-            *mashValue,
-            QString{"the recipe's equipment (%1), which has no value for this, is also used by other recipes"}.arg(
-               equipment->name()
-            )
-         );
-         return;
-      }
-      qInfo() <<
-         Q_FUNC_INFO << "Using" << fieldName << "of" << *mashValue << "from MASH in RECIPE" << recipe.name() <<
-         "on its equipment (" << equipment->name() << ")";
-      std::invoke(setter, *equipment, mashValue);
+   if (equipmentIsShared) {
+      logIgnoringAll(
+         QString{"the recipe's equipment (%1), which does not have both tun figures, is also used by other "
+                 "recipes"}.arg(equipment->name())
+      );
       return;
-   };
-   handleFigure("TUN_WEIGHT",
-                mashTunWeight_kg,
-                equipment->mashTunWeight_kg(),
-                &Equipment::setMashTunWeight_kg);
-   handleFigure("TUN_SPECIFIC_HEAT",
-                mashTunSpecificHeat_calGC,
-                equipment->mashTunSpecificHeat_calGC(),
-                &Equipment::setMashTunSpecificHeat_calGC);
+   }
+
+   qInfo() <<
+      Q_FUNC_INFO << "Using TUN_WEIGHT of" << *mashTunWeight_kg << "and TUN_SPECIFIC_HEAT of" <<
+      *mashTunSpecificHeat_calGC << "from MASH in RECIPE" << recipe.name() << "on its equipment (" <<
+      equipment->name() << ")";
+   equipment->setMashTunWeight_kg         (mashTunWeight_kg         );
+   equipment->setMashTunSpecificHeat_calGC(mashTunSpecificHeat_calGC);
    return;
 }
 

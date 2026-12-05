@@ -3564,11 +3564,18 @@ namespace {
       // drop the columns and do the other simpler updates.
       //
       // Previously, if a recipe's equipment had a (separate) mash tun but not both its weight and specific heat, we
-      // used the figures from the recipe's mash instead.  So, to avoid changing the strike temperatures of existing
-      // recipes, where we can, we use the mash figures to fill in the gaps in the equipment.  We can only do this where
-      // it won't change things for other recipes, ie where every (non-deleted) recipe using the equipment has the same
-      // mash tun figures.  Typically, this means the equipment is used by only one recipe, but it also covers, eg,
-      // several versions of a recipe that share a mash.
+      // used the tun heat capacity from the recipe's mash instead -- ie mash weight × mash specific heat, with either
+      // being missing counting as zero.  (We did NOT combine one figure from the equipment with one from the mash.)
+      // Now, with the figures only on the equipment, an equipment record without both figures gives a heat capacity
+      // of zero.
+      //
+      // So, to avoid changing the strike temperatures of existing recipes, where the equipment doesn't have both
+      // figures and the mash does, we copy both mash figures to the equipment (replacing any single figure already
+      // there, as it wasn't being used).  Where the mash doesn't have both figures, the heat capacity was zero before
+      // and will be zero after, so we leave the equipment alone.  We can only change the equipment where it won't
+      // change things for other recipes, ie where every (non-deleted) recipe using the equipment has the same
+      // (effective) mash tun figures.  Typically, this means the equipment is used by only one recipe, but it also
+      // covers, eg, several versions of a recipe that share a mash.
       //
       // Where the equipment already has both figures, they are what we have been using, so we leave the equipment
       // alone.  Similarly, where the mash happens in the kettle (ie the equipment has no separate mash tun), as we
@@ -3578,8 +3585,9 @@ namespace {
       // amount of user data.  (We don't however do this for deleted mashes or ones that are not used in any recipe,
       // because, in those cases, none of the data on the to-be-dropped columns is being used for anything.)
       //
-      // For the mash figures, and for "gaps" in the equipment, we treat zero the same as not set, as a zero weight or
-      // specific heat just means the tun gets ignored.
+      // For the mash figures, we treat zero the same as not set, as a zero weight or specific heat just means the tun
+      // gets ignored.  For the equipment, we need to distinguish zero from not set, because what matters is whether
+      // both figures were set (and therefore used).
       //
 
       struct TunFigures {
@@ -3756,12 +3764,16 @@ namespace {
       QVector<QueryAndParameters> updateQueries;
       for (auto const & [equipmentId, equipment] : equipments.asKeyValueRange()) {
          //
-         // Get the distinct sets of mash tun figures for the recipes using this equipment.  Note that "no figures"
-         // counts as a distinct set here, because a recipe whose mash has no tun figures will have been using whatever
-         // is (or isn't) on the equipment.
+         // Get the distinct sets of effective mash tun figures for the recipes using this equipment.  As explained
+         // above, a mash with only one figure gave the same (zero) heat capacity as a mash with none, so both count as
+         // "no figures" here.  And "no figures" counts as a distinct set, because a recipe whose mash has no tun
+         // figures will have been using whatever is (or isn't) on the equipment.
          //
          // We also make a note of the recipes whose mashes have figures, for logging.
          //
+         auto effectiveFigures = [](TunFigures const & figures) {
+            return (figures.weight_kg && figures.specificHeat_calGC) ? figures : TunFigures{};
+         };
          QList<TunFigures> distinctFigures;
          QStringList recipeDescriptions;
          for (int const recipeId : equipment.recipeIds) {
@@ -3770,10 +3782,11 @@ namespace {
             if (!figures.isEmpty()) {
                recipeDescriptions.append(describeRecipe(recipeId, recipe));
             }
+            TunFigures const effective = effectiveFigures(figures);
             if (std::none_of(distinctFigures.cbegin(),
                              distinctFigures.cend(),
-                             [&](TunFigures const & ff) { return sameFigures(ff, figures); })) {
-               distinctFigures.append(figures);
+                             [&](TunFigures const & ff) { return sameFigures(ff, effective); })) {
+               distinctFigures.append(effective);
             }
          }
 
@@ -3813,8 +3826,8 @@ namespace {
          }
 
          //
-         // We can only use the mash figures to fill in the gaps in the equipment if doing so does not change things
-         // for any of the recipes using the equipment.
+         // We can only copy the mash figures to the equipment if doing so does not change things for any of the
+         // recipes using the equipment.
          //
          if (distinctFigures.size() > 1) {
             logDiscarding(recipeDescriptions.join("; "),
@@ -3823,30 +3836,21 @@ namespace {
          }
 
          TunFigures const & figures = distinctFigures.first();
-         auto fillGap = [&](std::optional<double> const   equipmentValue,
-                            std::optional<double> const   mashValue,
-                            char                  const * columnName) {
-            if (!mashValue) {
-               return;
-            }
-            if (!equipmentValue || *equipmentValue <= 0.0) {
-               qInfo().noquote() <<
-                  Q_FUNC_INFO << "Setting" << columnName << "to" << *mashValue << "on" << equipmentDescription <<
-                  ", from mash tun figures for" << recipeDescriptions.join("; ");
-               updateQueries.append(
-                  {QString("UPDATE equipment SET %1 = ? WHERE id = ?").arg(columnName),
-                   {QVariant{*mashValue}, QVariant{equipmentId}}}
-               );
-            } else if (!Utils::AutoCompare(equipmentValue, mashValue)) {
-               logDiscarding(QString("%1 (%2 = %3)").arg(recipeDescriptions.join("; "),
-                                                         columnName,
-                                                         QString::number(*mashValue)),
-                             equipmentDescription + ", which we are keeping");
-            }
-            return;
-         };
-         fillGap(equipment.weight_kg         , figures.weight_kg         , "mash_tun_weight_kg"          );
-         fillGap(equipment.specificHeat_calGC, figures.specificHeat_calGC, "mash_tun_specific_heat_calgc");
+         if (figures.isEmpty()) {
+            // Mash(es) only have one of the two figures, so they weren't being used (and nor were the equipment ones)
+            logDiscarding(recipeDescriptions.join("; "),
+                          equipmentDescription + ", and the mash does not have both figures (so they were not being "
+                          "used)");
+            continue;
+         }
+
+         qInfo().noquote() << QString{"%1 Setting tun figures on %2 to %3, from mash tun figures for %4"}.arg(
+            Q_FUNC_INFO, equipmentDescription, figuresAsString(figures), recipeDescriptions.join("; ")
+         );
+         updateQueries.append(
+            {QString("UPDATE equipment SET mash_tun_weight_kg = ?, mash_tun_specific_heat_calgc = ? WHERE id = ?"),
+             {QVariant{*figures.weight_kg}, QVariant{*figures.specificHeat_calGC}, QVariant{equipmentId}}}
+         );
       }
 
       if (!updateQueries.isEmpty() && !executeSqlQueries(q, updateQueries)) {

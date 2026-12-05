@@ -911,6 +911,47 @@ void SerializationTests::testBeerXmlMashTunFigures() {
                fuzzyComp(*equipment->mashTunSpecificHeat_calGC(), 0.2, 0.0001),
                "Equipment's own TUN_SPECIFIC_HEAT overwritten");
    }
+
+   //
+   // Equipment with only one tun figure: on its own, it wouldn't be used, so both figures from the MASH should replace it
+   //
+   QVERIFY(importBeerXml(
+      "mashTunFiguresPartialEquipment.xml",
+      makeBeerXml("BeerXML Mash Tun Test Partial Equipment",
+                  "BeerXML Mash Tun Test Equipment Partial",
+                  40.0,
+                  "<TUN_WEIGHT>3</TUN_WEIGHT>",
+                  mashTunFields)
+   ));
+   {
+      auto const equipment = equipmentNamed("BeerXML Mash Tun Test Equipment Partial");
+      QVERIFY2(equipment, "Equipment not read in from BeerXML");
+      QVERIFY2(equipment->mashTunWeight_kg() && fuzzyComp(*equipment->mashTunWeight_kg(), 5.0, 0.0001),
+               "Equipment's lone TUN_WEIGHT not replaced by MASH one");
+      QVERIFY2(equipment->mashTunSpecificHeat_calGC() &&
+               fuzzyComp(*equipment->mashTunSpecificHeat_calGC(), 0.12, 0.0001),
+               "TUN_SPECIFIC_HEAT on MASH not copied to equipment with only TUN_WEIGHT");
+   }
+
+   //
+   // MASH with only one tun figure: doesn't give a heat capacity, so should not be combined with the equipment's
+   //
+   QVERIFY(importBeerXml(
+      "mashTunFiguresPartialMash.xml",
+      makeBeerXml("BeerXML Mash Tun Test Partial Mash",
+                  "BeerXML Mash Tun Test Equipment Partial Mash",
+                  40.0,
+                  "<TUN_WEIGHT>3</TUN_WEIGHT>",
+                  "<TUN_SPECIFIC_HEAT>0.12</TUN_SPECIFIC_HEAT>")
+   ));
+   {
+      auto const equipment = equipmentNamed("BeerXML Mash Tun Test Equipment Partial Mash");
+      QVERIFY2(equipment, "Equipment not read in from BeerXML");
+      QVERIFY2(equipment->mashTunWeight_kg() && fuzzyComp(*equipment->mashTunWeight_kg(), 3.0, 0.0001),
+               "Equipment's TUN_WEIGHT changed");
+      QVERIFY2(!equipment->mashTunSpecificHeat_calGC(),
+               "Lone TUN_SPECIFIC_HEAT on MASH wrongly combined with equipment's TUN_WEIGHT");
+   }
    return;
 }
 
