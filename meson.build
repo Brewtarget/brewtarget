@@ -614,11 +614,11 @@ backtraceDependency = compiler.find_library('backtrace',
 # names, look at https://cmake.org/cmake/help/latest/manual/cmake-modules.7.html
 #
 # libxml2 version 2.9.14 is the maximum available in Ubuntu 24.04 (Noble), which is the oldest version of Ubuntu we
-# support.
+# support.  However, on Mac, as at 2026-12-05, only 2.9.13 is available.
 #
 libxml2Dependency = dependency('LibXml2',
                                method : 'cmake',
-                               version : '>=2.9.14',
+                               version : '>=2.9.13',
                                required : true,
                                static : true)
 libxml2LibPaths = libxml2Dependency.get_variable(cmake : 'PACKAGE_LIBRARIES')
