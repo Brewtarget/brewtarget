@@ -223,19 +223,17 @@ class FolderCommon;
 /**
  *\brief It is useful to be able to constrain some template parameters as to whether or not they are folders.
  */
-template <typename T> concept CONCEPT_FIX_UP FolderClass    = std::is_base_of_v<FolderCommon, T>;
-template <typename T> concept CONCEPT_FIX_UP NonFolderClass = std::negation_v<std::is_base_of<FolderCommon, T>>;
+template <typename T> concept FolderClass    = std::is_base_of_v<FolderCommon, T>;
+template <typename T> concept NonFolderClass = std::negation_v<std::is_base_of<FolderCommon, T>>;
 
 /**
  * \brief For some templated functions, it's useful at compile time to have one version for NE classes with folders and
  *        one for those without.  We need to put the concepts here in the base class for them to be accessible.
- *
- *        See comment in utils/TypeTraits.h for definition of CONCEPT_FIX_UP (and why, for now, we need it).
  */
-template <typename T> concept CONCEPT_FIX_UP HasFolder   = (
+template <typename T> concept HasFolder   = (
    std::is_base_of_v<FolderCommon, T> || std::is_base_of_v<FolderPropertyBase<T>, T>
 );
-template <typename T> concept CONCEPT_FIX_UP HasNoFolder = (
+template <typename T> concept HasNoFolder = (
    std::negation_v<std::is_base_of<FolderCommon, T>> && std::negation_v<std::is_base_of<FolderPropertyBase<T, IsFolder::No>, T>>
 );
 
@@ -243,7 +241,7 @@ template <typename T> concept CONCEPT_FIX_UP HasNoFolder = (
 /**
  * \brief We sometimes need to combine these concepts
  */
-template <typename T> concept CONCEPT_FIX_UP ValidFolderType = (HasFolder<T> && NonFolderClass<T>);
+template <typename T> concept ValidFolderType = (HasFolder<T> && NonFolderClass<T>);
 
 
 /**

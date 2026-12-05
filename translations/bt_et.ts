@@ -3803,15 +3803,15 @@ Kui vajate abi, looge palun teema aadressil %1</translation>
     </message>
     <message>
         <source>Adjust For Equipment</source>
-        <translation type="unfinished">Korrigeeri varustuse järgi</translation>
+        <translation type="obsolete">Korrigeeri varustuse järgi</translation>
     </message>
     <message>
         <source>Mash Tun Specific Heat</source>
-        <translation type="unfinished">Mäskianuma erisoojus</translation>
+        <translation type="obsolete">Mäskianuma erisoojus</translation>
     </message>
     <message>
         <source>Mash Tun Weight</source>
-        <translation type="unfinished">Mäskianuma kaal</translation>
+        <translation type="obsolete">Mäskianuma kaal</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -10469,14 +10469,6 @@ Tabs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Tun mass</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tun specific heat (cal/(g*K))</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Main</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10486,10 +10478,6 @@ Tabs</source>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tun specific heat</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10530,10 +10518,6 @@ Tabs</source>
     </message>
     <message>
         <source>It is better to set this on the sparge step itself.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

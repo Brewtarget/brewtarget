@@ -2624,7 +2624,7 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
         <source>Delete %1 %2?</source>
         <translation type="obsolete">Обриши %1 %2?</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>EditorBase</name>
     <message>
@@ -4764,15 +4764,15 @@ If you need help, please open an issue at %1</source>
     </message>
     <message>
         <source>Adjust For Equipment</source>
-        <translation type="unfinished">Прилагоди опреми</translation>
+        <translation type="obsolete">Прилагоди опреми</translation>
     </message>
     <message>
         <source>Mash Tun Specific Heat</source>
-        <translation type="unfinished">Специфична топлота котла за комљење</translation>
+        <translation type="obsolete">Специфична топлота котла за комљење</translation>
     </message>
     <message>
         <source>Mash Tun Weight</source>
-        <translation type="unfinished">Тежина котла за комљење</translation>
+        <translation type="obsolete">Тежина котла за комљење</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -5669,7 +5669,7 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
         <source>Name</source>
         <translation type="obsolete">Назив</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>NamedEntity</name>
     <message>
@@ -13104,11 +13104,11 @@ Tabs</source>
     </message>
     <message>
         <source>Tun mass</source>
-        <translation type="unfinished">Маса котла</translation>
+        <translation type="obsolete">Маса котла</translation>
     </message>
     <message>
         <source>Tun specific heat (cal/(g*K))</source>
-        <translation type="unfinished">Специфична топлота котла (cal/(g*K))</translation>
+        <translation type="obsolete">Специфична топлота котла (cal/(g*K))</translation>
     </message>
     <message>
         <source>Main</source>
@@ -13124,7 +13124,7 @@ Tabs</source>
     </message>
     <message>
         <source>Tun specific heat</source>
-        <translation type="unfinished">Специфична топлота котла</translation>
+        <translation type="obsolete">Специфична топлота котла</translation>
     </message>
     <message>
         <source>New</source>
@@ -13168,7 +13168,7 @@ Tabs</source>
     </message>
     <message>
         <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
-        <translation type="unfinished">Боље је ово подесити у опреми (картица Котао за комљење).  Ова вредност се користи само ако опрема рецепта има котао за комљење без подешене тежине и специфичне топлоте.  Занемарује се ако опрема нема посебан котао за комљење (тј. комљење се обавља у котлу за кључање), јер се тада вода за укомљавање загрева у истој посуди у којој је комина.</translation>
+        <translation type="obsolete">Боље је ово подесити у опреми (картица Котао за комљење).  Ова вредност се користи само ако опрема рецепта има котао за комљење без подешене тежине и специфичне топлоте.  Занемарује се ако опрема нема посебан котао за комљење (тј. комљење се обавља у котлу за кључање), јер се тада вода за укомљавање загрева у истој посуди у којој је комина.</translation>
     </message>
     <message>
         <source>Sparge</source>

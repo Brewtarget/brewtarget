@@ -2655,7 +2655,7 @@ Klikněte na „OK“ pro ukončení %2, abyste mohli aktualizovat na novější
         <source>Delete %1 %2?</source>
         <translation type="obsolete">Smazat %1 %2?</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>EditorBase</name>
     <message>
@@ -4952,15 +4952,15 @@ Pokud potřebujete pomoc, založte prosím issue na %1</translation>
     </message>
     <message>
         <source>Adjust For Equipment</source>
-        <translation type="unfinished">Upravit podle vybavení</translation>
+        <translation type="obsolete">Upravit podle vybavení</translation>
     </message>
     <message>
         <source>Mash Tun Specific Heat</source>
-        <translation type="unfinished">Měrné teplo rmutovací pánve</translation>
+        <translation type="obsolete">Měrné teplo rmutovací pánve</translation>
     </message>
     <message>
         <source>Mash Tun Weight</source>
-        <translation type="unfinished">Hmotnost rmutovací pánve</translation>
+        <translation type="obsolete">Hmotnost rmutovací pánve</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -5877,7 +5877,7 @@ Chcete vytvořit kopii tohoto rmutu pro tento recept, abyste to mohli udělat, a
         <source>Name</source>
         <translation type="obsolete">Název</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>NamedEntity</name>
     <message>
@@ -14243,7 +14243,7 @@ nádob</translation>
     </message>
     <message>
         <source>Tun mass</source>
-        <translation>Hmotnost kádě</translation>
+        <translation type="vanished">Hmotnost kádě</translation>
     </message>
     <message>
         <source>Tun sp. heat</source>
@@ -14251,7 +14251,7 @@ nádob</translation>
     </message>
     <message>
         <source>Tun specific heat (cal/(g*K))</source>
-        <translation>Specifické teplo kádě (kalorií/(g*K))</translation>
+        <translation type="vanished">Specifické teplo kádě (kalorií/(g*K))</translation>
     </message>
     <message>
         <source>Main</source>
@@ -14267,7 +14267,7 @@ nádob</translation>
     </message>
     <message>
         <source>Tun specific heat</source>
-        <translation type="unfinished">Měrné teplo kádě</translation>
+        <translation type="obsolete">Měrné teplo kádě</translation>
     </message>
     <message>
         <source>New</source>
@@ -14311,7 +14311,7 @@ nádob</translation>
     </message>
     <message>
         <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
-        <translation type="unfinished">Je lepší toto nastavit ve Vybavení (karta Rmutovací pánev).  Tato hodnota se použije pouze tehdy, má-li vybavení receptu rmutovací pánev bez nastavené hmotnosti a měrného tepla.  Ignoruje se, pokud vybavení nemá samostatnou rmutovací pánev (tj. rmutuje se v mladinové pánvi), protože vystírací voda se pak ohřívá ve stejné nádobě jako rmut.</translation>
+        <translation type="obsolete">Je lepší toto nastavit ve Vybavení (karta Rmutovací pánev).  Tato hodnota se použije pouze tehdy, má-li vybavení receptu rmutovací pánev bez nastavené hmotnosti a měrného tepla.  Ignoruje se, pokud vybavení nemá samostatnou rmutovací pánev (tj. rmutuje se v mladinové pánvi), protože vystírací voda se pak ohřívá ve stejné nádobě jako rmut.</translation>
     </message>
     <message>
         <source>Sparge</source>

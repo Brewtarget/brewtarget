@@ -780,6 +780,140 @@ void SerializationTests::testBeerXmlFoundationVolume() {
    return;
 }
 
+void SerializationTests::testBeerXmlMashTunFigures() {
+   //
+   // Minimal BeerXML for a recipe with the supplied equipment and mash tun figures.  (Using the same equipment name and
+   // figures in two files means the equipment in the second will be found as a duplicate of the one in the first.)
+   //
+   auto makeBeerXml = [](QString const & recipeName,
+                         QString const & equipmentName,
+                         double  const   equipmentTunVolume_l,
+                         QString const & equipmentTunFields,
+                         QString const & mashTunFields) {
+      return QString{
+         "<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?>\n"
+         "<RECIPES>\n"
+         " <RECIPE>\n"
+         "  <NAME>%1</NAME><VERSION>1</VERSION><TYPE>All Grain</TYPE><BREWER>Test</BREWER>\n"
+         "  <BATCH_SIZE>20</BATCH_SIZE><BOIL_SIZE>25</BOIL_SIZE><BOIL_TIME>60</BOIL_TIME><EFFICIENCY>70</EFFICIENCY>\n"
+         "  <STYLE>\n"
+         "   <NAME>BeerXML Mash Tun Test Style</NAME><VERSION>1</VERSION><CATEGORY>Test</CATEGORY>\n"
+         "   <CATEGORY_NUMBER>1</CATEGORY_NUMBER><STYLE_LETTER>A</STYLE_LETTER><STYLE_GUIDE>Test</STYLE_GUIDE>\n"
+         "   <TYPE>Ale</TYPE><OG_MIN>1.040</OG_MIN><OG_MAX>1.060</OG_MAX><FG_MIN>1.008</FG_MIN><FG_MAX>1.014</FG_MAX>\n"
+         "   <IBU_MIN>20</IBU_MIN><IBU_MAX>40</IBU_MAX><COLOR_MIN>4</COLOR_MIN><COLOR_MAX>10</COLOR_MAX>\n"
+         "  </STYLE>\n"
+         "  <EQUIPMENT>\n"
+         "   <NAME>%2</NAME><VERSION>1</VERSION><BOIL_SIZE>25</BOIL_SIZE><BATCH_SIZE>20</BATCH_SIZE>\n"
+         "   <TUN_VOLUME>%3</TUN_VOLUME>%4\n"
+         "  </EQUIPMENT>\n"
+         "  <HOPS></HOPS><FERMENTABLES></FERMENTABLES><MISCS></MISCS><YEASTS></YEASTS><WATERS></WATERS>\n"
+         "  <MASH>\n"
+         "   <NAME>%1 Mash</NAME><VERSION>1</VERSION><GRAIN_TEMP>20</GRAIN_TEMP><MASH_STEPS></MASH_STEPS>%5\n"
+         "  </MASH>\n"
+         " </RECIPE>\n"
+         "</RECIPES>\n"
+      }.arg(recipeName, equipmentName, QString::number(equipmentTunVolume_l), equipmentTunFields, mashTunFields);
+   };
+   QString const mashTunFields{"<TUN_WEIGHT>5</TUN_WEIGHT><TUN_SPECIFIC_HEAT>0.12</TUN_SPECIFIC_HEAT>"};
+
+   auto importBeerXml = [](QString const & fileName, QString const & beerXml) {
+      QString const filePath = UnitTests::TestEnvironment::tempDir().filePath(fileName);
+      {
+         QFile beerXmlFile{filePath};
+         if (!beerXmlFile.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+            return false;
+         }
+         beerXmlFile.write(beerXml.toLatin1());
+      }
+      QString message;
+      QTextStream messageStream{&message};
+      bool const succeeded = BeerXML::getInstance().importFromXML("", filePath, messageStream);
+      if (!succeeded) {
+         qCritical() << Q_FUNC_INFO << "Import of" << fileName << "failed:" << message;
+      }
+      return succeeded;
+   };
+
+   //
+   // Equipment with a mash tun but no tun figures, used only by this recipe: should get the figures from the MASH
+   //
+   QVERIFY(importBeerXml(
+      "mashTunFiguresUnshared.xml",
+      makeBeerXml("BeerXML Mash Tun Test Unshared", "BeerXML Mash Tun Test Equipment Unshared", 40.0, "", mashTunFields)
+   ));
+   {
+      auto const equipment = equipmentNamed("BeerXML Mash Tun Test Equipment Unshared");
+      QVERIFY2(equipment, "Equipment not read in from BeerXML");
+      QVERIFY2(equipment->mashTunWeight_kg() && fuzzyComp(*equipment->mashTunWeight_kg(), 5.0, 0.0001),
+               "TUN_WEIGHT on MASH not copied to equipment");
+      QVERIFY2(equipment->mashTunSpecificHeat_calGC() &&
+               fuzzyComp(*equipment->mashTunSpecificHeat_calGC(), 0.12, 0.0001),
+               "TUN_SPECIFIC_HEAT on MASH not copied to equipment");
+      auto const recipe = ObjectStoreWrapper::findFirstMatching<Recipe>(
+         [](std::shared_ptr<Recipe> rec) { return rec->name() == "BeerXML Mash Tun Test Unshared"; }
+      );
+      QVERIFY2(recipe, "Recipe not read in from BeerXML");
+      QVERIFY(fuzzyComp(recipe->mashTunHeatCapacity_kcalC(), 5.0 * 0.12, 0.0001));
+   }
+
+   //
+   // Equipment already used by another recipe: should be left alone.  The first import here sets up the shared
+   // equipment (with a MASH that has no tun figures), and, in the second, the equipment is a duplicate of it.
+   //
+   QVERIFY(importBeerXml(
+      "mashTunFiguresShared1.xml",
+      makeBeerXml("BeerXML Mash Tun Test Shared 1", "BeerXML Mash Tun Test Equipment Shared", 40.0, "", "")
+   ));
+   QVERIFY(importBeerXml(
+      "mashTunFiguresShared2.xml",
+      makeBeerXml("BeerXML Mash Tun Test Shared 2", "BeerXML Mash Tun Test Equipment Shared", 40.0, "", mashTunFields)
+   ));
+   {
+      QList<std::shared_ptr<Equipment>> const equipments = ObjectStoreWrapper::findAllMatching<Equipment>(
+         [](std::shared_ptr<Equipment> eq) { return eq->name() == "BeerXML Mash Tun Test Equipment Shared"; }
+      );
+      QCOMPARE(equipments.size(), 1);
+      QVERIFY2(!equipments.first()->mashTunWeight_kg() && !equipments.first()->mashTunSpecificHeat_calGC(),
+               "Mash tun figures wrongly copied to shared equipment");
+   }
+
+   //
+   // Equipment with no separate mash tun (so the mash happens in the kettle): should be left alone
+   //
+   QVERIFY(importBeerXml(
+      "mashTunFiguresKettle.xml",
+      makeBeerXml("BeerXML Mash Tun Test Kettle", "BeerXML Mash Tun Test Equipment Kettle", 0.0, "", mashTunFields)
+   ));
+   {
+      auto const equipment = equipmentNamed("BeerXML Mash Tun Test Equipment Kettle");
+      QVERIFY2(equipment, "Equipment not read in from BeerXML");
+      QVERIFY2(!equipment->mashTunWeight_kg() && !equipment->mashTunSpecificHeat_calGC(),
+               "Mash tun figures wrongly copied to equipment with no mash tun");
+   }
+
+   //
+   // Equipment that has its own tun figures: these should be kept
+   //
+   QVERIFY(importBeerXml(
+      "mashTunFiguresOwn.xml",
+      makeBeerXml("BeerXML Mash Tun Test Own",
+                  "BeerXML Mash Tun Test Equipment Own",
+                  40.0,
+                  "<TUN_WEIGHT>3</TUN_WEIGHT><TUN_SPECIFIC_HEAT>0.2</TUN_SPECIFIC_HEAT>",
+                  mashTunFields)
+   ));
+   {
+      auto const equipment = equipmentNamed("BeerXML Mash Tun Test Equipment Own");
+      QVERIFY2(equipment, "Equipment not read in from BeerXML");
+      QVERIFY2(equipment->mashTunWeight_kg() && fuzzyComp(*equipment->mashTunWeight_kg(), 3.0, 0.0001),
+               "Equipment's own TUN_WEIGHT overwritten");
+      QVERIFY2(equipment->mashTunSpecificHeat_calGC() &&
+               fuzzyComp(*equipment->mashTunSpecificHeat_calGC(), 0.2, 0.0001),
+               "Equipment's own TUN_SPECIFIC_HEAT overwritten");
+   }
+   return;
+}
+
 void SerializationTests::testFolderPaths() {
    //
    // FolderCommon::subPath should work on path, not string, prefixes

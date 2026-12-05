@@ -26,14 +26,9 @@ QString FileSystemHelpers::toQString(std::filesystem::path const & path) {
    // std::filesystem::path::generic_u8string() guarantees to give us UTF-8 on any platform, but using the new
    // std::u8string / char8_t types which are a bit of a pain to work with.
    //
-   // In newer versions of Qt, a QString can be constructed directly from a null-terminated string of const char8_t*
+   // Fortunately, a QString can be constructed directly from a null-terminated string of const char8_t*
    //
-#if QT_VERSION < QT_VERSION_CHECK(6,1,0)
-   // See comment below in makePath() for why this reinterpret_cast is always valid
-   return QString::fromUtf8(QByteArray{reinterpret_cast<char const *>(path.generic_u8string().c_str())});
-#else
    return QString::fromUtf8(path.generic_u8string().c_str());
-#endif
 }
 
 std::filesystem::path FileSystemHelpers::makePath(QString const & val) {

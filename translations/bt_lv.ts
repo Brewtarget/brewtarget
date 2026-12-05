@@ -4016,18 +4016,6 @@ If you need help, please open an issue at %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Adjust For Equipment</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Mash Tun Specific Heat</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Mash Tun Weight</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Notes</source>
         <translation type="unfinished">Piezīmes</translation>
     </message>
@@ -4644,7 +4632,7 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
         <source>Name</source>
         <translation type="obsolete">Nosaukums</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>NamedEntity</name>
     <message>
@@ -11017,14 +11005,6 @@ Tabs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Tun mass</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tun specific heat (cal/(g*K))</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Main</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11034,10 +11014,6 @@ Tabs</source>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tun specific heat</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -11078,10 +11054,6 @@ Tabs</source>
     </message>
     <message>
         <source>It is better to set this on the sparge step itself.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

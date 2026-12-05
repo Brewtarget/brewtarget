@@ -2731,7 +2731,7 @@ Fai clic su &apos;OK&apos; per chiudere %2 e poter passare a una versione più r
         <source>Delete %1 %2?</source>
         <translation type="obsolete">Rimuovere %1 %2 ?</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>EditorBase</name>
     <message>
@@ -5062,15 +5062,15 @@ Se hai bisogno di aiuto, apri una segnalazione su %1</translation>
     </message>
     <message>
         <source>Adjust For Equipment</source>
-        <translation type="unfinished">Adatta all&apos;attrezzatura</translation>
+        <translation type="obsolete">Adatta all&apos;attrezzatura</translation>
     </message>
     <message>
         <source>Mash Tun Specific Heat</source>
-        <translation type="unfinished">Calore specifico tino di ammostamento</translation>
+        <translation type="obsolete">Calore specifico tino di ammostamento</translation>
     </message>
     <message>
         <source>Mash Tun Weight</source>
-        <translation type="unfinished">Peso tino di ammostamento</translation>
+        <translation type="obsolete">Peso tino di ammostamento</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -5987,7 +5987,7 @@ Vuoi creare una copia di questo ammostamento per quella ricetta, così da poterl
         <source>Name</source>
         <translation type="obsolete">Nome</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>NamedEntity</name>
     <message>
@@ -14347,7 +14347,7 @@ facoltativi</translation>
     </message>
     <message>
         <source>Tun mass</source>
-        <translation>Massa Tino</translation>
+        <translation type="vanished">Massa Tino</translation>
     </message>
     <message>
         <source>Tun sp. heat</source>
@@ -14355,7 +14355,7 @@ facoltativi</translation>
     </message>
     <message>
         <source>Tun specific heat (cal/(g*K))</source>
-        <translation>Calore specifico del tino(Cal/(g*K))</translation>
+        <translation type="vanished">Calore specifico del tino(Cal/(g*K))</translation>
     </message>
     <message>
         <source>Main</source>
@@ -14371,7 +14371,7 @@ facoltativi</translation>
     </message>
     <message>
         <source>Tun specific heat</source>
-        <translation type="unfinished">Calore specifico del tino</translation>
+        <translation type="obsolete">Calore specifico del tino</translation>
     </message>
     <message>
         <source>New</source>
@@ -14415,7 +14415,7 @@ facoltativi</translation>
     </message>
     <message>
         <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
-        <translation type="unfinished">È meglio impostarlo nell&apos;Attrezzatura (scheda Tino di ammostamento).  Questo valore viene usato solo se l&apos;attrezzatura della ricetta ha un tino di ammostamento senza peso e calore specifico impostati.  Viene ignorato se l&apos;attrezzatura non ha un tino di ammostamento separato (cioè l&apos;ammostamento avviene nel bollitore), perché in tal caso l&apos;acqua d&apos;ammostamento viene scaldata nello stesso contenitore dell&apos;ammostamento.</translation>
+        <translation type="obsolete">È meglio impostarlo nell&apos;Attrezzatura (scheda Tino di ammostamento).  Questo valore viene usato solo se l&apos;attrezzatura della ricetta ha un tino di ammostamento senza peso e calore specifico impostati.  Viene ignorato se l&apos;attrezzatura non ha un tino di ammostamento separato (cioè l&apos;ammostamento avviene nel bollitore), perché in tal caso l&apos;acqua d&apos;ammostamento viene scaldata nello stesso contenitore dell&apos;ammostamento.</translation>
     </message>
     <message>
         <source>Sparge</source>

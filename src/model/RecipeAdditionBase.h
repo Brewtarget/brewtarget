@@ -26,8 +26,7 @@ class RecipeAddition;
 //
 // See comment in qtModels/tableModels/TableModelBase.h about benefits (and limitations) of using concepts.
 //
-// See comment in utils/TypeTraits.h for definition of CONCEPT_FIX_UP (and why, for now, we need it)
-template <typename T> concept CONCEPT_FIX_UP IsRegularAddition = std::is_base_of_v<RecipeAddition, T>;
+template <typename T> concept IsRegularAddition = std::is_base_of_v<RecipeAddition, T>;
 
 /**
  * \brief Small CRTP base class to provide templated code for recipe addition classes: \c RecipeAdditionHop,

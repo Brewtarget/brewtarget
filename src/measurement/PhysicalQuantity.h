@@ -300,9 +300,8 @@ namespace Measurement {
    //
    // It's also useful to be able to template on "either PhysicalQuantity or ChoiceOfPhysicalQuantity".
    //
-   // See comment in utils/TypeTraits.h for definition of CONCEPT_FIX_UP (and why, for now, we need it)
    template <typename T>
-   concept CONCEPT_FIX_UP PhysicalQuantityTypes =
+   concept PhysicalQuantityTypes =
       std::same_as<T, Measurement::PhysicalQuantity> ||
       std::same_as<T, Measurement::ChoiceOfPhysicalQuantity>;
 

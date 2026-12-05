@@ -110,6 +110,13 @@ private slots:
    void testBeerXmlFoundationVolume();
 
    /**
+    * \brief Check that, on BeerXML import, TUN_WEIGHT and TUN_SPECIFIC_HEAT on a MASH are used to fill in missing
+    *        figures on the recipe's equipment, but only where that equipment is not shared with other recipes and has
+    *        a separate mash tun
+    */
+   void testBeerXmlMashTunFigures();
+
+   /**
     * \brief Check folder paths: dotBeer import into a folder other than the root; BeerXML export (relative to the
     *        folder being exported) and import (relative to the folder being imported into); and path prefixes.
     */

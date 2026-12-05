@@ -4717,15 +4717,15 @@ If you need help, please open an issue at %1</source>
     </message>
     <message>
         <source>Adjust For Equipment</source>
-        <translation type="unfinished">根据设备调整</translation>
+        <translation type="obsolete">根据设备调整</translation>
     </message>
     <message>
         <source>Mash Tun Specific Heat</source>
-        <translation type="unfinished">糖化锅比热容</translation>
+        <translation type="obsolete">糖化锅比热容</translation>
     </message>
     <message>
         <source>Mash Tun Weight</source>
-        <translation type="unfinished">糖化锅重量</translation>
+        <translation type="obsolete">糖化锅重量</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -13550,7 +13550,7 @@ Tabs</source>
     </message>
     <message>
         <source>Tun mass</source>
-        <translation>桶质量Tun mass</translation>
+        <translation type="vanished">桶质量Tun mass</translation>
     </message>
     <message>
         <source>Tun sp. heat</source>
@@ -13558,7 +13558,7 @@ Tabs</source>
     </message>
     <message>
         <source>Tun specific heat (cal/(g*K))</source>
-        <translation>桶比热(cal /(g * K))Tun specific heat (cal/(g*K))</translation>
+        <translation type="vanished">桶比热(cal /(g * K))Tun specific heat (cal/(g*K))</translation>
     </message>
     <message>
         <source>Main</source>
@@ -13574,7 +13574,7 @@ Tabs</source>
     </message>
     <message>
         <source>Tun specific heat</source>
-        <translation type="unfinished">糖化锅比热容</translation>
+        <translation type="obsolete">糖化锅比热容</translation>
     </message>
     <message>
         <source>New</source>
@@ -13618,7 +13618,7 @@ Tabs</source>
     </message>
     <message>
         <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
-        <translation type="unfinished">最好在设备（“糖化锅”选项卡）中设置此项。仅当配方的设备包含未设置重量和比热容的糖化锅时才使用此值。如果设备没有单独的糖化锅（即在煮沸锅中糖化），则忽略此值，因为此时投料水与糖化在同一容器中加热。</translation>
+        <translation type="obsolete">最好在设备（“糖化锅”选项卡）中设置此项。仅当配方的设备包含未设置重量和比热容的糖化锅时才使用此值。如果设备没有单独的糖化锅（即在煮沸锅中糖化），则忽略此值，因为此时投料水与糖化在同一容器中加热。</translation>
     </message>
     <message>
         <source>Sparge</source>

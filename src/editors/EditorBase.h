@@ -154,13 +154,12 @@ template <EditorBaseOptions eb> struct has_Recipe          : public std::integra
 template <EditorBaseOptions eb> struct has_IdDisplay       : public std::integral_constant<bool, eb.idDisplay      >{};
 template <EditorBaseOptions eb> struct has_NumRecipesUsing : public std::integral_constant<bool, eb.numRecipesUsing>{};
 template <EditorBaseOptions eb> struct has_SharingBar      : public std::integral_constant<bool, eb.sharingBar     >{};
-// See comment in utils/TypeTraits.h for definition of CONCEPT_FIX_UP (and why, for now, we need it)
-template <EditorBaseOptions eb> concept CONCEPT_FIX_UP HasLiveEditItem    = has_LiveEditItem   <eb>::value;
-template <EditorBaseOptions eb> concept CONCEPT_FIX_UP HasNameTab         = has_NameTab        <eb>::value;
-template <EditorBaseOptions eb> concept CONCEPT_FIX_UP HasRecipe          = has_Recipe         <eb>::value;
-template <EditorBaseOptions eb> concept CONCEPT_FIX_UP HasIdDisplay       = has_IdDisplay      <eb>::value;
-template <EditorBaseOptions eb> concept CONCEPT_FIX_UP HasNumRecipesUsing = has_NumRecipesUsing<eb>::value;
-template <EditorBaseOptions eb> concept CONCEPT_FIX_UP HasSharingBar      = has_SharingBar     <eb>::value;
+template <EditorBaseOptions eb> concept HasLiveEditItem    = has_LiveEditItem   <eb>::value;
+template <EditorBaseOptions eb> concept HasNameTab         = has_NameTab        <eb>::value;
+template <EditorBaseOptions eb> concept HasRecipe          = has_Recipe         <eb>::value;
+template <EditorBaseOptions eb> concept HasIdDisplay       = has_IdDisplay      <eb>::value;
+template <EditorBaseOptions eb> concept HasNumRecipesUsing = has_NumRecipesUsing<eb>::value;
+template <EditorBaseOptions eb> concept HasSharingBar      = has_SharingBar     <eb>::value;
 
 /**
  * \class EditorBase

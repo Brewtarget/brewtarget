@@ -2751,7 +2751,7 @@ Klik op &apos;OK&apos; om %2 af te sluiten, zodat u naar een nieuwere versie kun
         <source>Delete %1 %2?</source>
         <translation type="obsolete">%1 %2 Verwijderen?</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>EditorBase</name>
     <message>
@@ -5091,15 +5091,15 @@ Als u hulp nodig hebt, meld dan een probleem op %1</translation>
     </message>
     <message>
         <source>Adjust For Equipment</source>
-        <translation type="unfinished">Aanpassen aan apparatuur</translation>
+        <translation type="obsolete">Aanpassen aan apparatuur</translation>
     </message>
     <message>
         <source>Mash Tun Specific Heat</source>
-        <translation type="unfinished">Soortelijke warmte maischkuip</translation>
+        <translation type="obsolete">Soortelijke warmte maischkuip</translation>
     </message>
     <message>
         <source>Mash Tun Weight</source>
-        <translation type="unfinished">Gewicht maischkuip</translation>
+        <translation type="obsolete">Gewicht maischkuip</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -6043,7 +6043,7 @@ Wilt u een kopie van dit maischschema maken voor dat recept, zodat u dit kunt do
         <source>Name</source>
         <translation type="obsolete">Naam</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>NamedEntity</name>
     <message>
@@ -14516,7 +14516,7 @@ vaten</translation>
     </message>
     <message>
         <source>Tun mass</source>
-        <translation>Vat massa</translation>
+        <translation type="vanished">Vat massa</translation>
     </message>
     <message>
         <source>Tun sp. heat</source>
@@ -14524,7 +14524,7 @@ vaten</translation>
     </message>
     <message>
         <source>Tun specific heat (cal/(g*K))</source>
-        <translation>Vat specifieke hitte (cal/g*K)</translation>
+        <translation type="vanished">Vat specifieke hitte (cal/g*K)</translation>
     </message>
     <message>
         <source>Main</source>
@@ -14540,7 +14540,7 @@ vaten</translation>
     </message>
     <message>
         <source>Tun specific heat</source>
-        <translation type="unfinished">Soortelijke warmte kuip</translation>
+        <translation type="obsolete">Soortelijke warmte kuip</translation>
     </message>
     <message>
         <source>New</source>
@@ -14584,7 +14584,7 @@ vaten</translation>
     </message>
     <message>
         <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
-        <translation type="unfinished">Het is beter om dit bij de apparatuur in te stellen (tabblad Maischkuip).  Deze waarde wordt alleen gebruikt als de apparatuur van het recept een maischkuip heeft zonder ingesteld gewicht en soortelijke warmte.  Ze wordt genegeerd als de apparatuur geen aparte maischkuip heeft (d.w.z. als er in de kookketel wordt gemaischt), omdat het maischwater dan in hetzelfde vat wordt verwarmd als het beslag.</translation>
+        <translation type="obsolete">Het is beter om dit bij de apparatuur in te stellen (tabblad Maischkuip).  Deze waarde wordt alleen gebruikt als de apparatuur van het recept een maischkuip heeft zonder ingesteld gewicht en soortelijke warmte.  Ze wordt genegeerd als de apparatuur geen aparte maischkuip heeft (d.w.z. als er in de kookketel wordt gemaischt), omdat het maischwater dan in hetzelfde vat wordt verwarmd als het beslag.</translation>
     </message>
     <message>
         <source>Sparge</source>

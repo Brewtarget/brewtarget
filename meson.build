@@ -141,7 +141,7 @@
 #   - Meson 0.59.0 or newer to use qt.compile_resources, qt.compile_ui and qt.compile_moc
 #   - Meson 0.60.0 or newer to use + to append items to lists (aka 'list.<plus>' feature -- at least that's what the
 #     warning message says if you've specified a lower minimum version of Meson)
-#   - Meson 0.62.0 or newer for dep 'dl' custom lookup, but current version of Meson on Ubuntu 22.04 LTS is only 0.61.2
+#   - Meson 0.62.0 or newer for dep 'dl' custom lookup
 #   - Meson 0.63.0 or newer to correctly locate versions of Qt >= 6.1 -- see https://mesonbuild.com/Qt6-module.html
 #
 # NB: Per https://mesonbuild.com/Reference-manual_functions.html#project the default_options settings "are only used
@@ -438,11 +438,9 @@ sharedLibraryPaths = []
 # Note that if you change the minimum Qt version, you need to make corresponding changes to the .github/workflows/*.yml
 # files so that GitHub uses the appropriate version of Qt for the automated builds.
 #
-# As of 2024-09-30:
-#   - Qt 6.2.4 is the maximum available in Ubuntu 22.04 (Jammy).
-#   - Qt 6.4.2 is the maximum available in Ubuntu 24.04 (Noble).
+# Qt 6.4.2 is the maximum available in Ubuntu 24.04 (Noble), which is the oldest version of Ubuntu we support.
 #
-minVersionOfQt = '>=6.2.4'
+minVersionOfQt = '>=6.4.2'
 # Tell meson which Qt modules we need
 qtCommonDependencies = dependency('qt6',
                                   version : minVersionOfQt,
@@ -615,13 +613,12 @@ backtraceDependency = compiler.find_library('backtrace',
 # library rather than the Meson one.  (Eg 'xerces-c' = Meson name, 'XercesC' = CMake name.)  To find CMake module
 # names, look at https://cmake.org/cmake/help/latest/manual/cmake-modules.7.html
 #
-# As of 2026-07-18: the versions of libxml2 that ship with Ubuntu are:
-#   - libxml2 version 2.9.13 is the maximum available in Ubuntu 22.04 (Jammy).
-#   - libxml2 version 2.9.14 is the maximum available in Ubuntu 24.04 (Noble).
+# libxml2 version 2.9.14 is the maximum available in Ubuntu 24.04 (Noble), which is the oldest version of Ubuntu we
+# support.
 #
 libxml2Dependency = dependency('LibXml2',
                                method : 'cmake',
-                               version : '>=2.9.13',
+                               version : '>=2.9.14',
                                required : true,
                                static : true)
 libxml2LibPaths = libxml2Dependency.get_variable(cmake : 'PACKAGE_LIBRARIES')
@@ -633,11 +630,11 @@ sharedLibraryPaths += libxml2LibPaths
 #======================================================= OpenSSL =======================================================
 # This is needed for us to use https with Boost.Asio
 #
-# As of 2024-10-29, 3.0.2 is the most recent version of OpenSSL available on Ubuntu 22.04, so that's the minimum we
-# specify here.
+# 3.0.13 is the most recent version of OpenSSL available on Ubuntu 24.04, which is the oldest version of Ubuntu we
+# support, so that's the minimum we specify here.
 #
 openSslDependency = dependency('OpenSSL',
-                               version : '>=3.0.2',
+                               version : '>=3.0.13',
                                required : true ###,static : true
                                  )
 #openSslLibPaths = openSslDependency.get_variable(cmake : 'PACKAGE_LIBRARIES')
@@ -2117,6 +2114,7 @@ test('Test NullSentinel'                     , testRunner, args : ['Serializatio
 test('Test BeerJSON round trip'              , testRunner, args : ['SerializationTests', 'testBeerJsonRoundTrip'             ], suite : 'serialization')
 test('Test all-in-one equipment import'      , testRunner, args : ['SerializationTests', 'testAllInOneEquipmentImport'       ], suite : 'serialization')
 test('Test BeerXML foundation volume'        , testRunner, args : ['SerializationTests', 'testBeerXmlFoundationVolume'       ], suite : 'serialization')
+test('Test BeerXML mash tun figures'         , testRunner, args : ['SerializationTests', 'testBeerXmlMashTunFigures'         ], suite : 'serialization')
 test('Test folder paths'                     , testRunner, args : ['SerializationTests', 'testFolderPaths'                   ], suite : 'serialization')
 test('Test equipment comparison'             , testRunner, args : ['SerializationTests', 'testEquipmentComparison'           ], suite : 'serialization')
 test('Test equipment volumes'                , testRunner, args : ['SerializationTests', 'testEquipmentVolumes'              ], suite : 'serialization')

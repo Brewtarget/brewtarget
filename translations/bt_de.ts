@@ -2711,7 +2711,7 @@ Klicken Sie auf „OK“, um %2 zu beenden und auf eine neuere Version zu aktual
         <source>Delete %1 %2?</source>
         <translation type="obsolete">%1 %2 löschen?</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>EditorBase</name>
     <message>
@@ -5019,15 +5019,15 @@ Wenn Sie Hilfe benötigen, melden Sie bitte ein Issue unter %1</translation>
     </message>
     <message>
         <source>Adjust For Equipment</source>
-        <translation type="unfinished">An Ausstattung anpassen</translation>
+        <translation type="obsolete">An Ausstattung anpassen</translation>
     </message>
     <message>
         <source>Mash Tun Specific Heat</source>
-        <translation type="unfinished">Spez. Wärme Maischbottich</translation>
+        <translation type="obsolete">Spez. Wärme Maischbottich</translation>
     </message>
     <message>
         <source>Mash Tun Weight</source>
-        <translation type="unfinished">Gewicht Maischbottich</translation>
+        <translation type="obsolete">Gewicht Maischbottich</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -5948,7 +5948,7 @@ Möchten Sie eine Kopie dieser Maische für dieses Rezept erstellen, damit Sie d
         <source>Name</source>
         <translation type="obsolete">Name</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>NamedEntity</name>
     <message>
@@ -14302,7 +14302,7 @@ Behälter</translation>
     </message>
     <message>
         <source>Tun mass</source>
-        <translation>Bottichmasse</translation>
+        <translation type="vanished">Bottichmasse</translation>
     </message>
     <message>
         <source>Tun sp. heat</source>
@@ -14310,7 +14310,7 @@ Behälter</translation>
     </message>
     <message>
         <source>Tun specific heat (cal/(g*K))</source>
-        <translation>Maischbottich spez. Wärme (cal/(g*K))</translation>
+        <translation type="vanished">Maischbottich spez. Wärme (cal/(g*K))</translation>
     </message>
     <message>
         <source>Main</source>
@@ -14326,7 +14326,7 @@ Behälter</translation>
     </message>
     <message>
         <source>Tun specific heat</source>
-        <translation type="unfinished">Spez. Wärme Bottich</translation>
+        <translation type="obsolete">Spez. Wärme Bottich</translation>
     </message>
     <message>
         <source>New</source>
@@ -14370,7 +14370,7 @@ Behälter</translation>
     </message>
     <message>
         <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
-        <translation type="unfinished">Dies sollte besser in der Ausstattung (Reiter Maischbottich) eingestellt werden.  Dieser Wert wird nur verwendet, wenn die Ausstattung des Rezepts einen Maischbottich ohne gesetztes Gewicht und spezifische Wärme hat.  Er wird ignoriert, wenn die Ausstattung keinen separaten Maischbottich hat (d. h. in der Sudpfanne gemaischt wird), da das Einmaischwasser dann im selben Behälter wie die Maische erhitzt wird.</translation>
+        <translation type="obsolete">Dies sollte besser in der Ausstattung (Reiter Maischbottich) eingestellt werden.  Dieser Wert wird nur verwendet, wenn die Ausstattung des Rezepts einen Maischbottich ohne gesetztes Gewicht und spezifische Wärme hat.  Er wird ignoriert, wenn die Ausstattung keinen separaten Maischbottich hat (d. h. in der Sudpfanne gemaischt wird), da das Einmaischwasser dann im selben Behälter wie die Maische erhitzt wird.</translation>
     </message>
     <message>
         <source>Sparge</source>

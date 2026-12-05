@@ -2696,7 +2696,7 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
         <source>Delete %1 %2?</source>
         <translation type="obsolete">Удалить %1 %2?</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>EditorBase</name>
     <message>
@@ -4946,15 +4946,15 @@ If you need help, please open an issue at %1</source>
     </message>
     <message>
         <source>Adjust For Equipment</source>
-        <translation type="unfinished">Учитывать оборудование</translation>
+        <translation type="obsolete">Учитывать оборудование</translation>
     </message>
     <message>
         <source>Mash Tun Specific Heat</source>
-        <translation type="unfinished">Удельная теплоёмкость заторного чана</translation>
+        <translation type="obsolete">Удельная теплоёмкость заторного чана</translation>
     </message>
     <message>
         <source>Mash Tun Weight</source>
-        <translation type="unfinished">Вес заторного чана</translation>
+        <translation type="obsolete">Вес заторного чана</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -14150,7 +14150,7 @@ Tabs</source>
     </message>
     <message>
         <source>Tun mass</source>
-        <translation>Масса Заторника</translation>
+        <translation type="vanished">Масса Заторника</translation>
     </message>
     <message>
         <source>Tun sp. heat</source>
@@ -14158,7 +14158,7 @@ Tabs</source>
     </message>
     <message>
         <source>Tun specific heat (cal/(g*K))</source>
-        <translation>Теплоемкость Заторника (кал/(гр*С))</translation>
+        <translation type="vanished">Теплоемкость Заторника (кал/(гр*С))</translation>
     </message>
     <message>
         <source>Main</source>
@@ -14174,7 +14174,7 @@ Tabs</source>
     </message>
     <message>
         <source>Tun specific heat</source>
-        <translation type="unfinished">Удельная теплоёмкость чана</translation>
+        <translation type="obsolete">Удельная теплоёмкость чана</translation>
     </message>
     <message>
         <source>New</source>
@@ -14218,7 +14218,7 @@ Tabs</source>
     </message>
     <message>
         <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
-        <translation type="unfinished">Лучше задать это в оборудовании (вкладка «Заторный чан»).  Это значение используется, только если у оборудования рецепта есть заторный чан без заданного веса и удельной теплоёмкости.  Оно игнорируется, если у оборудования нет отдельного заторного чана (т. е. затирание происходит в котле), так как тогда вода для засыпи нагревается в той же ёмкости, что и затор.</translation>
+        <translation type="obsolete">Лучше задать это в оборудовании (вкладка «Заторный чан»).  Это значение используется, только если у оборудования рецепта есть заторный чан без заданного веса и удельной теплоёмкости.  Оно игнорируется, если у оборудования нет отдельного заторного чана (т. е. затирание происходит в котле), так как тогда вода для засыпи нагревается в той же ёмкости, что и затор.</translation>
     </message>
     <message>
         <source>Sparge</source>

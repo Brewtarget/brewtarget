@@ -614,9 +614,9 @@ namespace {
          {XmlRecordDefinition::FieldType::Double          , "TUN_TEMP"            , PropertyNames::Mash::initialTunTemp_c         },
          {XmlRecordDefinition::FieldType::Double          , "SPARGE_TEMP"         , PropertyNames::Mash::spargeTemp_c             },
          {XmlRecordDefinition::FieldType::Double          , "PH"                  , PropertyNames::Mash::ph                       },
-         {XmlRecordDefinition::FieldType::Double          , "TUN_WEIGHT"          , PropertyNames::Mash::tunWeight_kg             },
-         {XmlRecordDefinition::FieldType::Double          , "TUN_SPECIFIC_HEAT"   , PropertyNames::Mash::tunSpecificHeat_calGC    },
-         {XmlRecordDefinition::FieldType::Bool            , "EQUIP_ADJUST"        , PropertyNames::Mash::equipAdjust              },
+         // TUN_WEIGHT and TUN_SPECIFIC_HEAT are handled in XmlMashRecord and XmlRecipeRecord, as we hold these
+         // figures on Equipment rather than Mash.  EQUIP_ADJUST is ignored (as in BeerJSON) -- see comment on
+         // Recipe::mashTunHeatCapacity_kcalC.
          {XmlRecordDefinition::FieldType::String          , "DISPLAY_GRAIN_TEMP"  , BtString::NULL_STR                            }, // Extension tag
          {XmlRecordDefinition::FieldType::String          , "DISPLAY_TUN_TEMP"    , BtString::NULL_STR                            }, // Extension tag
          {XmlRecordDefinition::FieldType::String          , "DISPLAY_SPARGE_TEMP" , BtString::NULL_STR                            }, // Extension tag

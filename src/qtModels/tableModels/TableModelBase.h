@@ -55,10 +55,9 @@ class Style;
 //      terms of another
 //    - You cannot have explicit instantiations, explicit specializations, or partial specializations of concepts
 //
-// See comment in utils/TypeTraits.h for definition of CONCEPT_FIX_UP (and why, for now, we need it)
-template <typename T> concept CONCEPT_FIX_UP IsTableModel         = std::is_base_of_v<BtTableModel, T>;
-template <typename T> concept CONCEPT_FIX_UP ObservesRecipe       = std::is_base_of_v<BtTableModelRecipeObserver, T>;
-template <typename T> concept CONCEPT_FIX_UP DoesNotObserveRecipe = std::negation_v<std::is_base_of<BtTableModelRecipeObserver, T>>;
+template <typename T> concept IsTableModel         = std::is_base_of_v<BtTableModel, T>;
+template <typename T> concept ObservesRecipe       = std::is_base_of_v<BtTableModelRecipeObserver, T>;
+template <typename T> concept DoesNotObserveRecipe = std::negation_v<std::is_base_of<BtTableModelRecipeObserver, T>>;
 
 //
 // NOTE: At several places below in TableModelBase, we would like to have two versions of a member function depending on

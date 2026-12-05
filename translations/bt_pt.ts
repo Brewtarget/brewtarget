@@ -2703,7 +2703,7 @@ Clique em &apos;OK&apos; para encerrar o %2 e poder atualizar para uma versão m
         <source>Delete %1 %2?</source>
         <translation type="obsolete">Excluir %1 %2?</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>EditorBase</name>
     <message>
@@ -4983,15 +4983,15 @@ Se precisar de ajuda, abra um chamado em %1</translation>
     </message>
     <message>
         <source>Adjust For Equipment</source>
-        <translation type="unfinished">Ajustar ao Equipamento</translation>
+        <translation type="obsolete">Ajustar ao Equipamento</translation>
     </message>
     <message>
         <source>Mash Tun Specific Heat</source>
-        <translation type="unfinished">Calor Específico da Tina de Mostura</translation>
+        <translation type="obsolete">Calor Específico da Tina de Mostura</translation>
     </message>
     <message>
         <source>Mash Tun Weight</source>
-        <translation type="unfinished">Peso da Tina de Mostura</translation>
+        <translation type="obsolete">Peso da Tina de Mostura</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -5908,7 +5908,7 @@ Deseja fazer uma cópia desta mostura para essa receita, de modo a não afetar m
         <source>Name</source>
         <translation type="obsolete">Nome</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>NamedEntity</name>
     <message>
@@ -14321,7 +14321,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>Tun mass</source>
-        <translation>Massa da tina</translation>
+        <translation type="vanished">Massa da tina</translation>
     </message>
     <message>
         <source>Tun sp. heat</source>
@@ -14329,7 +14329,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>Tun specific heat (cal/(g*K))</source>
-        <translation>Calor específico da tina (cal/(g*K))</translation>
+        <translation type="vanished">Calor específico da tina (cal/(g*K))</translation>
     </message>
     <message>
         <source>Main</source>
@@ -14345,7 +14345,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>Tun specific heat</source>
-        <translation type="unfinished">Calor específico da tina</translation>
+        <translation type="obsolete">Calor específico da tina</translation>
     </message>
     <message>
         <source>New</source>
@@ -14389,7 +14389,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
-        <translation type="unfinished">É melhor definir isto no Equipamento (aba Tina de Mostura).  Este valor só é usado se a tina de mostura do equipamento da receita não tiver peso e calor específico definidos.  É ignorado se o equipamento não tiver uma tina de mostura separada (ou seja, se a mostura for feita na panela), pois nesse caso a água inicial é aquecida no mesmo recipiente que a mostura.</translation>
+        <translation type="obsolete">É melhor definir isto no Equipamento (aba Tina de Mostura).  Este valor só é usado se a tina de mostura do equipamento da receita não tiver peso e calor específico definidos.  É ignorado se o equipamento não tiver uma tina de mostura separada (ou seja, se a mostura for feita na panela), pois nesse caso a água inicial é aquecida no mesmo recipiente que a mostura.</translation>
     </message>
     <message>
         <source>Sparge</source>

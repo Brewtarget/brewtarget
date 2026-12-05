@@ -81,9 +81,8 @@ struct OwnedSetOptions {
 };
 template <OwnedSetOptions os> struct is_Enumerated : public std::integral_constant<bool, os.enumerated>{};
 template <OwnedSetOptions os> struct is_Copyable   : public std::integral_constant<bool, os.copyable  >{};
-// See comment in utils/TypeTraits.h for definition of CONCEPT_FIX_UP (and why, for now, we need it)
-template <OwnedSetOptions os> concept CONCEPT_FIX_UP IsEnumerated = is_Enumerated<os>::value;
-template <OwnedSetOptions os> concept CONCEPT_FIX_UP IsCopyable   = is_Copyable  <os>::value;
+template <OwnedSetOptions os> concept IsEnumerated = is_Enumerated<os>::value;
+template <OwnedSetOptions os> concept IsCopyable   = is_Copyable  <os>::value;
 
 /**
  * \brief Template class that handles ownership of either:

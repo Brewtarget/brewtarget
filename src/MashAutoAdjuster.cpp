@@ -139,17 +139,11 @@ namespace {
 MashAutoAdjuster::Inputs MashAutoAdjuster::Inputs::fromRecipe(Recipe const & recipe, Mash const & mash) {
    Inputs inputs = fromRecipe(recipe);
    //
-   // This mirrors Recipe::mashTunHeatCapacity_kcalC and Recipe::mashTunTemp_c, but for the supplied mash
+   // This mirrors Recipe::mashTunTemp_c, but for the supplied mash.  (The tun's heat capacity comes from the equipment
+   // -- see Recipe::mashTunHeatCapacity_kcalC -- so the call above has already set it correctly.)
    //
    inputs.grainTemp_c = mash.grainTemp_c();
    inputs.tunTemp_c   = mash.initialTunTemp_c().value_or(mash.grainTemp_c());
-   auto const equipment = recipe.equipment();
-   std::optional<double> const equipmentHeatCapacity_kcalC =
-      equipment ? equipment->mashVesselHeatCapacity_kcalC() : std::nullopt;
-   inputs.tunHeatCapacity_kcalC = equipmentHeatCapacity_kcalC.value_or(
-      // kg × cal/(g·°C) = kcal/°C
-      mash.tunWeight_kg().value_or(0.0) * mash.tunSpecificHeat_calGC().value_or(0.0)
-   );
    return inputs;
 }
 

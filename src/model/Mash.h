@@ -48,7 +48,6 @@ class MashTableModel;
 //========================================== Start of property name constants ==========================================
 // See comment in model/NamedEntity.h
 #define AddPropertyName(property) namespace PropertyNames::Mash { inline BtStringConst const property{#property}; }
-AddPropertyName(equipAdjust          )
 AddPropertyName(grainTemp_c          )
 AddPropertyName(initialTunTemp_c     )
 AddPropertyName(keptInSync           )
@@ -57,8 +56,6 @@ AddPropertyName(ph                   )
 AddPropertyName(spargeTemp_c         )
 AddPropertyName(totalMashWater_l     )
 AddPropertyName(totalTime_mins       )
-AddPropertyName(tunSpecificHeat_calGC)
-AddPropertyName(tunWeight_kg         )
 #undef AddPropertyName
 //=========================================== End of property name constants ===========================================
 //======================================================================================================================
@@ -93,7 +90,6 @@ public:
     * \brief See comment in model/NamedEntity.h
     */
    static QString localisedName();
-   static QString localisedName_equipAdjust          ();
    static QString localisedName_grainTemp_c          ();
    static QString localisedName_initialTunTemp_c     ();
    static QString localisedName_keptInSync           ();
@@ -102,8 +98,6 @@ public:
    static QString localisedName_spargeTemp_c         ();
    static QString localisedName_totalMashWater_l     ();
    static QString localisedName_totalTime_mins       ();
-   static QString localisedName_tunSpecificHeat_calGC();
-   static QString localisedName_tunWeight_kg         ();
 
    //
    // Aliases to make it easier to template various functions that are essentially the same across different NamedEntity
@@ -144,45 +138,16 @@ public:
     *        target temperature of the mash after the strike water has been added).
     *
     *        BeerJSON dropped this field, along with TUN_WEIGHT, TUN_SPECIFIC_HEAT and EQUIP_ADJUST, presumably because
-    *        they describe the equipment and how it is used on the day rather than the recipe.
+    *        they describe the equipment and how it is used on the day rather than the recipe.  We no longer store the
+    *        other three: the tun's weight and specific heat are on \c Equipment (\c Equipment::mashTunWeight_kg and
+    *        \c Equipment::mashTunSpecificHeat_calGC), and we always take account of the tun where we have figures for
+    *        it.  (See \c XmlRecipeRecord for how we handle these fields when reading BeerXML.)
     */
    Q_PROPERTY(std::optional<double> initialTunTemp_c          READ initialTunTemp_c          WRITE setInitialTunTemp_c)
    //! \brief The sparge temp in C.             ⮜⮜⮜ Optional in BeerXML.  Not part of BeerJSON. ⮞⮞⮞
    Q_PROPERTY(std::optional<double> spargeTemp_c              READ spargeTemp_c              WRITE setSpargeTemp_c  )
    //! \brief The pH of the sparge.             ⮜⮜⮜ Optional in BeerXML.  Not part of BeerJSON. ⮞⮞⮞
    Q_PROPERTY(std::optional<double> ph                        READ ph                        WRITE setPh  )
-   /**
-    * \brief DEPRECATED: Retained only for BeerXML support.  Use \c Equipment::mashTunWeight_kg instead.
-    *
-    *        The mass of the tun in kg.  ⮜⮜⮜ Optional in BeerXML.  Not part of BeerJSON. ⮞⮞⮞
-    *
-    *        The tun is part of the equipment, not the mash, and that's where BeerJSON and dotBeer put its weight.  We
-    *        keep this so that we can read and write the TUN_WEIGHT field of BeerXML MASH records, and, in calculations,
-    *        only use it as a fallback when the recipe's equipment has a mash tun but no weight for it -- see
-    *        \c Recipe::mashTunHeatCapacity_kcalC.
-    */
-   Q_PROPERTY(std::optional<double> tunWeight_kg          READ tunWeight_kg          WRITE setTunWeight_kg  )
-   /**
-    * \brief DEPRECATED: Retained only for BeerXML support.  Use \c Equipment::mashTunSpecificHeat_calGC instead.
-    *
-    *        The tun's specific heat in cal/(g·°C).   ⮜⮜⮜ Optional in BeerXML.  Not part of BeerJSON. ⮞⮞⮞
-    *
-    *        See comment on \c tunWeight_kg.
-    */
-   Q_PROPERTY(std::optional<double> tunSpecificHeat_calGC READ tunSpecificHeat_calGC WRITE setTunSpecificHeat_calGC  )
-   /**
-    * \brief DEPRECATED: Retained only for BeerXML support, and not used in calculations.
-    *
-    *        Whether to adjust strike temperatures to account for the tun.   ⮜⮜⮜ Optional in BeerXML.  Not part of
-    *        BeerJSON. ⮞⮞⮞
-    *
-    *        We always take account of the tun, where we have figures for it (and where the mash happens in a separate
-    *        mash tun -- see \c Recipe::mashTunHeatCapacity_kcalC).  Previously we ignored this flag for infusions but
-    *        honoured it for decoctions, which was inconsistent.
-    *
-    *        TODO: Since we don't use this field, I think we can drop it (here and from the database).
-    */
-   Q_PROPERTY(bool                  equipAdjust               READ equipAdjust               WRITE setEquipAdjust  )
 
    /**
     * \brief Whether the mash should be automatically adjusted (eg infusion amounts and temperatures recalculated) when
@@ -213,9 +178,6 @@ public:
    std::optional<double> initialTunTemp_c                () const;
    std::optional<double> spargeTemp_c             () const;
    std::optional<double> ph                       () const;
-   std::optional<double> tunWeight_kg         () const;
-   std::optional<double> tunSpecificHeat_calGC() const;
-   bool                  equipAdjust              () const;
    bool                  keptInSync               () const;
 
    //============================================ "SETTER" MEMBER FUNCTIONS ============================================
@@ -224,9 +186,6 @@ public:
    void setInitialTunTemp_c                (std::optional<double> const   val);
    void setSpargeTemp_c             (std::optional<double> const   val);
    void setPh                       (std::optional<double> const   val);
-   void setTunWeight_kg             (std::optional<double> const   val);
-   void setTunSpecificHeat_calGC(std::optional<double> const   val);
-   void setEquipAdjust              (bool                  const   val);
    void setKeptInSync               (bool                  const   val);
 
    // Calculated getters
@@ -256,9 +215,6 @@ private:
    std::optional<double> m_initialTunTemp_c     ;
    std::optional<double> m_spargeTemp_c         ;
    std::optional<double> m_ph                   ;
-   std::optional<double> m_tunWeight_kg         ;
-   std::optional<double> m_tunSpecificHeat_calGC;
-   bool                  m_equipAdjust          ;
    bool                  m_keptInSync           ;
 };
 
