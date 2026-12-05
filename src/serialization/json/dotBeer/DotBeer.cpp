@@ -882,6 +882,7 @@ namespace {
          // NB: Recipe::fgCalcUsesMash is also deliberately not stored in dotBeer, as it is a preference about how we
          //     calculate FG, not part of the recipe
          {JsonRecordDefinition::FieldType::SingleUnitValue     , "target_mash_pH"         , PropertyNames::Recipe::targetMashAcidity_pH, &DOT_BEER_ACIDITY_UNIT   },
+         {JsonRecordDefinition::FieldType::Bool                , "water_treated_separately", PropertyNames::Recipe::waterTreatedSeparately}, // Added in dotBeer 1.2.0
          {JsonRecordDefinition::FieldType::LocalId             , "mash_id"                , PropertyNames::Recipe::mashId        , &Mash::staticMetaObject},
          {JsonRecordDefinition::FieldType::String              , "notes"                  , PropertyNames::Recipe::notes         },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "original_gravity"       , PropertyNames::Recipe::og            , &DOT_BEER_DENSITY_UNIT_MAPPER},

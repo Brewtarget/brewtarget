@@ -90,6 +90,7 @@ class Recipe;
  *          - RA is the residual alkalinity (in mEq/L) of the mash water, using Kolbach's formula:
  *               RA = alkalinity − Ca²⁺/3.5 − Mg²⁺/7  (all in mEq/L)
  *          - acid mEq is the total acid (in milliequivalents) in the mash, from acid additions and acidulated malt
+ *          - (Mash water liters does not include the sparge water, as that doesn't go in the mash.)
  *          - B is the buffering capacity of the grist (see \c mashBufferCapacity_mEqPerKgPh)
  *
  *        NB: Previous versions of the code divided by mash thickness (L/kg) rather than grain mass, and got the units
@@ -101,6 +102,36 @@ class Recipe;
  *        the target, we don't add any, and warn the user.  We work out the salts first (as they don't depend on the
  *        acid) and then the acid (which does depend on the salts, as calcium and magnesium lower pH and bicarbonate
  *        raises it).
+ *
+ *        MASH AND SPARGE WATER
+ *        ---------------------
+ *
+ *        By default, we assume all the water (mash and sparge) is treated together at the start of the brew day, so
+ *        the salts are at the same concentration in the mash water as in all the water.
+ *
+ *        If \c Recipe::waterTreatedSeparately is set, each water agent addition goes into one lot of water (see the
+ *        comment on that property for how we tell which).  This makes no difference to the final water profile (all
+ *        the water ends up mixed in the kettle), but it does to the mash pH, which only depends on what is in the mash
+ *        water.  So:
+ *          - Water agents in the mash water count towards the mash pH at their concentration in the mash water
+ *            (\c Inputs::fixedMash_ppm), rather than at their concentration over all the water (\c Inputs::fixed_ppm).
+ *          - Water agents in the sparge water, or added later (eg to the boil), don't count towards the mash pH at all.
+ *            This includes acid, which brewers often add to sparge water to stop tannin extraction.
+ *          - When we calculate the salts, we split each one between the mash water and the sparge water in proportion
+ *            to their volumes.  This gives the same concentration in both, which is why, for the calculated salts, the
+ *            mash pH calculation can use their concentration over all the water.  Acid always goes in the mash water.
+ *
+ *        TODO: In separate mode, we could do cleverer things:
+ *              - Optimise the split of salts between mash, sparge and kettle, rather than splitting in proportion to
+ *                volume.  Eg a common approach is to put the calcium salts in the mash (for mash pH and enzymes) and
+ *                adjust the sulfate:chloride balance in the kettle.  This would need some way for the user to say
+ *                which salts can go where, and the mash pH would then depend on how the salts are split.
+ *              - Work out how much acid to add to the sparge water to get it to a target pH (typically somewhere
+ *                around 5.5 - 6.0).  This would need a new "target sparge pH" field on Recipe, and a model of the
+ *                alkalinity of the sparge water (base water diluted with \c Recipe::roWaterSparge_pct of RO, plus any
+ *                salts).
+ *              - Treat kettle top-up water (\c Equipment::topUpKettle_l) as another lot of water, both for dilution
+ *                and for additions to it.  At the moment it is ignored in both modes.
  */
 class WaterAutoAdjuster {
    Q_DECLARE_TR_FUNCTIONS(WaterAutoAdjuster)
@@ -234,11 +265,27 @@ public:
       double beerColor_srm = 0.0;
       //! The water in the mash itself (ie strike water and any other infusions, but not sparge water)
       double mashWater_l = 0.0;
+      //! The sparge water.  Only used to split salts between mash and sparge water when they are treated separately.
+      double spargeWater_l = 0.0;
       //! The fraction (0 to 1) of \c mashWater_l that is base water (rather than RO / distilled water)
       double mashBaseWaterFraction = 1.0;
       //! Alkalinity of the base water (undiluted) in mEq/L -- see \c Water::alkalinity_mEqPerL
       double baseAlkalinity_mEqPerL = 0.0;
-      //! Acid from things we are not changing (eg acidulated malt or another acid addition), in milliequivalents
+      /**
+       * \brief Whether the mash and sparge water are treated separately (see \c Recipe::waterTreatedSeparately).  If
+       *        so, the mash pH uses \c fixedMash_ppm instead of \c fixed_ppm for the additions we are not changing.
+       */
+      bool treatedSeparately = false;
+      /**
+       * \brief Only used if \c treatedSeparately is set.  Ions in the mash water from additions we are not changing,
+       *        already divided by \c mashWater_l.  Anything missing is taken as 0.  Like \c fixed_ppm, this can include
+       *        \c Water::MineralIon::Carbonate.
+       */
+      QMap<Water::MineralIon, double> fixedMash_ppm;
+      /**
+       * \brief Acid in the mash from things we are not changing (eg acidulated malt or another acid addition), in
+       *        milliequivalents.  If \c treatedSeparately is set, acid in the sparge water etc is not included.
+       */
       double fixedAcid_mEq = 0.0;
       //! The mash pH to aim for.  If not set, we don't work out any acid.
       std::optional<double> targetMash_pH = std::nullopt;
@@ -345,6 +392,11 @@ public:
     *        changed, but their effects are taken into account.  So is any acidulated malt.  If there is more than one
     *        addition of the same salt (or of the acid we are adjusting), we put the whole amount in the first one and
     *        zero the others.
+    *
+    *        If \c Recipe::waterTreatedSeparately is set, the above applies separately to the additions in the mash
+    *        water and those in the sparge water: each salt we calculate is split between the two in proportion to their
+    *        volumes, adding a mash or sparge addition where needed.  Salts added elsewhere (eg to the boil) are counted
+    *        but not changed.  Only acid in the mash water is adjusted, and acid elsewhere does not count towards mash pH.
     *
     *        Salts are only adjusted if the recipe has a target water profile, and acid only if it has a target mash pH.
     *        If it has neither, the result is an error.

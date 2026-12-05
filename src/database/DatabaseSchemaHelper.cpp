@@ -3557,6 +3557,9 @@ namespace {
     *        Drop the mash tun weight and specific heat, and the unused "adjust for equipment" flag, from mash.  Where
     *        possible (ie where equipment only used with one mash), we copy figures across to equipment records.
     *        (Previously these mash figures were overrides for the equipment ones.)
+    *
+    *        Add "water treated separately" flag to recipe (see Recipe::waterTreatedSeparately), which is false for
+    *        existing records.
     */
    bool migrate_to_24(Database & db, BtSqlQuery & q) {
       //
@@ -3878,6 +3881,12 @@ namespace {
          {QString("ALTER TABLE mash DROP COLUMN tun_weight_kg")},
          {QString("ALTER TABLE mash DROP COLUMN tun_specific_heat_calgc")},
          {QString("ALTER TABLE mash DROP COLUMN equip_adjust")},
+         //
+         // "Water treated separately" flag on recipe (see Recipe::waterTreatedSeparately).  Existing recipes have it off,
+         // ie all the water is treated together, which is what we always assumed before.
+         //
+         {QString("ALTER TABLE recipe ADD COLUMN water_treated_separately %1").arg(db.getDbNativeTypeName<bool>())},
+         {QString("UPDATE recipe SET water_treated_separately = ?"), {QVariant{false}}},
       };
       return executeSqlQueries(q, migrationQueries);
    }

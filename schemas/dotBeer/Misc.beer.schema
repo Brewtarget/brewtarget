@@ -41,7 +41,7 @@
       "type": "string"
     },
     "misc_type": {
-      "description": "If this is `water agent` then `water_agent_type` should also be set.",
+      "description": "If this is `water agent` then `water_agent_type` should also be set.  (See `water_treated_separately` in Recipe for how water agent additions in a recipe are interpreted.)",
       "enum": [
         "spice",
         "fining",
@@ -87,7 +87,7 @@
       ]
     },
     "water_agent_percent_acid": {
-      "description": "The strength of an acid, as a percentage by weight, eg 88% for typical lactic acid or 10% for a typical phosphoric acid solution.  Acids are sold at widely varying strengths, so this should always be set for an acid, as otherwise an amount of it is ambiguous.\n\nShould only be set if `misc_type` is `water agent` and `water_agent_type` is an acid (`lactic acid`, `phosphoric acid`, `sulfuric acid` or `hydrochloric acid`) or `other`.",
+      "description": "The strength of an acid, as a percentage by mass (w/w) -- ie grams of acid per 100 grams of solution -- eg 88% for typical lactic acid or 10% for a typical phosphoric acid solution.  This is how acids are sold and labelled.  It is *not* a percentage by volume, nor grams of acid per 100 mL of solution (w/v), which gives a different figure because acid solutions are denser than water.  (So, to work out how much acid is in an amount measured by volume, software needs the density of the solution at that strength.)  Acids are sold at widely varying strengths, so this should always be set for an acid, as otherwise an amount of it is ambiguous.\n\nShould only be set if `misc_type` is `water agent` and `water_agent_type` is an acid (`lactic acid`, `phosphoric acid`, `sulfuric acid` or `hydrochloric acid`) or `other`.",
       "$ref": "Measurement.beer.schema#/$defs/PercentageSimple"
     },
     "use_for": {

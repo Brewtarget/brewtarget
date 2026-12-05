@@ -60,6 +60,9 @@ private slots:
    //! \brief Mash pH model, checked against figures worked out by hand
    void testMashPh();
 
+   //! \brief When mash and sparge water are treated separately, only what's in the mash water affects the mash pH
+   void testMashPhTreatedSeparately();
+
    //! \brief Amount of acid needed to get a target mash pH
    void testAcidAmounts();
 

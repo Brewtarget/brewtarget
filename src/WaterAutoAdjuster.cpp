@@ -52,12 +52,12 @@ namespace {
    }
 
    /**
-    * \brief Concentration of \c ion from additions (both fixed ones and \c amounts_g), over all the water
+    * \brief Concentration of \c ion from the salts we are calculating (\c amounts_g), over all the water
     */
-   double addedPpm(WaterAutoAdjuster::Inputs const & inputs,
-                   QMap<Misc::WaterAgentType, double> const & amounts_g,
-                   Water::MineralIon const ion) {
-      double ppm = ppmOf(inputs.fixed_ppm, ion);
+   double calculatedPpm(WaterAutoAdjuster::Inputs const & inputs,
+                        QMap<Misc::WaterAgentType, double> const & amounts_g,
+                        Water::MineralIon const ion) {
+      double ppm = 0.0;
       if (inputs.totalWater_l > 0.0) {
          // NB: QMap::asKeyValueRange needs Qt 6.4, and we still support 6.2
          for (auto it = amounts_g.cbegin(); it != amounts_g.cend(); ++it) {
@@ -65,6 +65,29 @@ namespace {
          }
       }
       return ppm;
+   }
+
+   /**
+    * \brief Concentration of \c ion from additions (both fixed ones and \c amounts_g), over all the water
+    */
+   double addedPpm(WaterAutoAdjuster::Inputs const & inputs,
+                   QMap<Misc::WaterAgentType, double> const & amounts_g,
+                   Water::MineralIon const ion) {
+      return ppmOf(inputs.fixed_ppm, ion) + calculatedPpm(inputs, amounts_g, ion);
+   }
+
+   /**
+    * \brief Concentration of \c ion from additions (both fixed ones and \c amounts_g) in the mash water.
+    *
+    *        The salts we are calculating are at the same concentration in the mash water as over all the water: either
+    *        all the water is treated together, or we split the salts between mash and sparge water in proportion to
+    *        their volumes.  The fixed additions are different if the mash and sparge water are treated separately.
+    */
+   double mashAddedPpm(WaterAutoAdjuster::Inputs const & inputs,
+                       QMap<Misc::WaterAgentType, double> const & amounts_g,
+                       Water::MineralIon const ion) {
+      double const fixed_ppm = ppmOf(inputs.treatedSeparately ? inputs.fixedMash_ppm : inputs.fixed_ppm, ion);
+      return fixed_ppm + calculatedPpm(inputs, amounts_g, ion);
    }
 
    double totalGrain_kg(WaterAutoAdjuster::Inputs const & inputs) {
@@ -345,16 +368,79 @@ namespace {
    }
 
    /**
+    * \brief Which water a water agent addition goes into.  See comment on \c Recipe::waterTreatedSeparately.
+    */
+   enum class Destination {
+      //! All the water (mash and sparge), treated together.  This is the only destination if the water is not
+      //! treated separately.
+      AllWater,
+      //! The mash water (strike water and other infusions)
+      MashWater,
+      //! The sparge water
+      SpargeWater,
+      //! Somewhere else, eg the boil
+      Elsewhere,
+   };
+
+   /**
+    * \return The number (counting from 1, as for \c RecipeAddition::step) of the first sparge step of \c recipe's mash,
+    *         or \c std::nullopt if there isn't one.
+    */
+   std::optional<int> firstSpargeStep(Recipe const & recipe) {
+      auto const mash = recipe.mash();
+      if (!mash) {
+         return std::nullopt;
+      }
+      auto const mashSteps = mash->mashSteps();
+      for (int ii = 0; ii < mashSteps.size(); ++ii) {
+         if (mashSteps[ii]->isSparge()) {
+            return ii + 1;
+         }
+      }
+      return std::nullopt;
+   }
+
+   Destination destinationOf(Recipe const & recipe, RecipeAdditionMisc const & addition) {
+      if (!recipe.waterTreatedSeparately()) {
+         return Destination::AllWater;
+      }
+      if (addition.stage() != RecipeAddition::Stage::Mash) {
+         return Destination::Elsewhere;
+      }
+      auto const step = addition.step();
+      auto const mash = recipe.mash();
+      if (!step || !mash) {
+         return Destination::MashWater;
+      }
+      //
+      // TODO: This relies on the step number still pointing at the right mash step, which is not (yet) guaranteed if
+      //       the user reorders, inserts or deletes mash steps.  See comment on Recipe::waterTreatedSeparately.
+      //
+      auto const mashSteps = mash->mashSteps();
+      if (*step >= 1 && *step <= mashSteps.size() && mashSteps[*step - 1]->isSparge()) {
+         return Destination::SpargeWater;
+      }
+      return Destination::MashWater;
+   }
+
+   /**
     * \brief The recipe's water agent additions, sorted by what we do with them
     */
    struct Classified {
-      //! First addition of each salt we can calculate
+      /**
+       * \brief First addition of each salt we can calculate.  If the water is treated separately, this is only the ones
+       *        in the mash water.
+       */
       QMap<Misc::WaterAgentType, std::shared_ptr<RecipeAdditionMisc>> salts;
-      //! Subsequent additions of salts in \c salts
+      //! Only used if the water is treated separately: first addition in the sparge water of each salt we can calculate
+      QMap<Misc::WaterAgentType, std::shared_ptr<RecipeAdditionMisc>> spargeSalts;
+      //! Subsequent additions of salts in \c salts or \c spargeSalts (in the same water)
       QList<std::shared_ptr<RecipeAdditionMisc>> duplicateSalts;
-      //! All the acid additions, by type, in recipe order
+      //! All the acid additions (if the water is treated separately, only those in the mash water), by type, in recipe
+      //! order
       QMap<Misc::WaterAgentType, QList<std::shared_ptr<RecipeAdditionMisc>>> acids;
-      //! Everything else (chalk, pickling lime, "other")
+      //! Everything else (chalk, pickling lime, "other", and, if the water is treated separately, salts and acids that
+      //! are not in the water we are adjusting -- eg salts added to the boil, or acid in the sparge water)
       QList<std::shared_ptr<RecipeAdditionMisc>> others;
    };
 
@@ -369,14 +455,26 @@ namespace {
          if (!waterAgentType) {
             continue;
          }
+         Destination const destination = destinationOf(recipe, *addition);
          if (WaterAutoAdjuster::canCalculate(*waterAgentType)) {
-            if (classified.salts.contains(*waterAgentType)) {
+            if (destination == Destination::Elsewhere) {
+               classified.others.append(addition);
+               continue;
+            }
+            auto & salts = (destination == Destination::SpargeWater) ? classified.spargeSalts : classified.salts;
+            if (salts.contains(*waterAgentType)) {
                classified.duplicateSalts.append(addition);
             } else {
-               classified.salts.insert(*waterAgentType, addition);
+               salts.insert(*waterAgentType, addition);
             }
          } else if (WaterAutoAdjuster::isAcid(*waterAgentType)) {
-            classified.acids[*waterAgentType].append(addition);
+            if (destination == Destination::AllWater || destination == Destination::MashWater) {
+               classified.acids[*waterAgentType].append(addition);
+            } else {
+               // TODO: Acid in the sparge water doesn't affect the mash pH, but we could use it to work out the sparge
+               //       water pH.  See comment in WaterAutoAdjuster.h.
+               classified.others.append(addition);
+            }
          } else {
             classified.others.append(addition);
          }
@@ -385,13 +483,20 @@ namespace {
    }
 
    /**
-    * \brief Count \c addition as something we are not changing
+    * \brief Count \c addition (of \c recipe) as something we are not changing.  NB: \c readRecipe must already have been
+    *        called on \c inputs.
     */
-   void addFixed(WaterAutoAdjuster::Inputs & inputs, RecipeAdditionMisc const & addition) {
+   void addFixed(Recipe const & recipe, WaterAutoAdjuster::Inputs & inputs, RecipeAdditionMisc const & addition) {
       Misc const * const misc = addition.misc();
       Q_ASSERT(misc && misc->waterAgentType());
       Misc::WaterAgentType const waterAgentType = *misc->waterAgentType();
+      Destination const destination = destinationOf(recipe, addition);
+      bool const inMash = (destination == Destination::AllWater || destination == Destination::MashWater);
       if (WaterAutoAdjuster::isAcid(waterAgentType)) {
+         if (!inMash) {
+            // Acid that isn't in the mash doesn't affect the mash pH.  (See TODO in classify.)
+            return;
+         }
          double const strength_pct = acidStrength_pct(*misc, waterAgentType);
          inputs.fixedAcid_mEq +=
             acidAmount_ml(addition, waterAgentType, strength_pct) *
@@ -402,15 +507,27 @@ namespace {
          return;
       }
       double const amount_g = saltAmount_g(addition);
+      //
+      // Whichever water it goes in, it all ends up mixed together, so it counts towards the final water profile.
+      // Carbonate (eg from chalk) counts towards alkalinity.
+      //
+      // If the water is treated separately, only additions to the mash water count towards the mash pH, at their
+      // concentration in the mash water.
+      //
+      bool const inMashWater = (destination == Destination::MashWater && inputs.mashWater_l > 0.0);
+      auto addIon = [&](Water::MineralIon const ion) {
+         // ppm × liters
+         double const amount_ppmL = amount_g * WaterAutoAdjuster::concentrationPerGramPerLiter_ppm(ion, waterAgentType);
+         inputs.fixed_ppm[ion] += amount_ppmL / inputs.totalWater_l;
+         if (inMashWater) {
+            inputs.fixedMash_ppm[ion] += amount_ppmL / inputs.mashWater_l;
+         }
+         return;
+      };
       for (auto const ion : WaterAutoAdjuster::ions) {
-         inputs.fixed_ppm[ion] +=
-            amount_g * WaterAutoAdjuster::concentrationPerGramPerLiter_ppm(ion, waterAgentType) / inputs.totalWater_l;
+         addIon(ion);
       }
-      // Carbonate (eg from chalk) counts towards alkalinity
-      inputs.fixed_ppm[Water::MineralIon::Carbonate] +=
-         amount_g *
-         WaterAutoAdjuster::concentrationPerGramPerLiter_ppm(Water::MineralIon::Carbonate, waterAgentType) /
-         inputs.totalWater_l;
+      addIon(Water::MineralIon::Carbonate);
       return;
    }
 
@@ -429,8 +546,10 @@ namespace {
       auto const base   = recipe.waterBase();
       auto const target = recipe.waterTarget();
 
-      inputs.totalWater_l = totalWater_l;
-      inputs.mashWater_l  = infusion_l;
+      inputs.totalWater_l      = totalWater_l;
+      inputs.mashWater_l       = infusion_l;
+      inputs.spargeWater_l     = sparge_l;
+      inputs.treatedSeparately = recipe.waterTreatedSeparately();
       //
       // If no base water profile is specified then we assume it is RO water -- ie with no ions.  (This is what the
       // Water tab has always done.)
@@ -657,21 +776,20 @@ std::optional<double> WaterAutoAdjuster::mashPh(Inputs const & inputs,
    }
 
    //
-   // Composition of the mash water.  The salts are dissolved in all the water, so their concentration in the mash water
-   // is the same as over all the water.  The base water is diluted by the RO water in the mash.  The 2 is the valence of
-   // Ca²⁺, Mg²⁺ and CO₃²⁻, to convert from mmol/L to mEq/L.
+   // Composition of the mash water.  See mashAddedPpm for the salts.  The base water is diluted by the RO water in the
+   // mash.  The 2 is the valence of Ca²⁺, Mg²⁺ and CO₃²⁻, to convert from mmol/L to mEq/L.
    //
    double const baseFraction = std::clamp(inputs.mashBaseWaterFraction, 0.0, 1.0);
    double const calcium_mEqPerL =
       (baseFraction * ppmOf(inputs.base_ppm, Water::MineralIon::Calcium) +
-       addedPpm(inputs, amounts_g, Water::MineralIon::Calcium)) / MolarMass::Calcium * 2.0;
+       mashAddedPpm(inputs, amounts_g, Water::MineralIon::Calcium)) / MolarMass::Calcium * 2.0;
    double const magnesium_mEqPerL =
       (baseFraction * ppmOf(inputs.base_ppm, Water::MineralIon::Magnesium) +
-       addedPpm(inputs, amounts_g, Water::MineralIon::Magnesium)) / MolarMass::Magnesium * 2.0;
+       mashAddedPpm(inputs, amounts_g, Water::MineralIon::Magnesium)) / MolarMass::Magnesium * 2.0;
    double const alkalinity_mEqPerL =
       baseFraction * inputs.baseAlkalinity_mEqPerL +
-      addedPpm(inputs, amounts_g, Water::MineralIon::Bicarbonate) / MolarMass::Bicarbonate +
-      addedPpm(inputs, amounts_g, Water::MineralIon::Carbonate  ) / MolarMass::Carbonate * 2.0;
+      mashAddedPpm(inputs, amounts_g, Water::MineralIon::Bicarbonate) / MolarMass::Bicarbonate +
+      mashAddedPpm(inputs, amounts_g, Water::MineralIon::Carbonate  ) / MolarMass::Carbonate * 2.0;
 
    // Kolbach's residual alkalinity
    double const residualAlkalinity_mEqPerL = alkalinity_mEqPerL - calcium_mEqPerL / 3.5 - magnesium_mEqPerL / 7.0;
@@ -874,7 +992,7 @@ std::optional<WaterAutoAdjuster::Prediction> WaterAutoAdjuster::predict(Recipe c
    for (auto const & addition : recipe.miscAdditions()) {
       Misc const * const misc = addition->misc();
       if (misc && misc->type() == Misc::Type::WaterAgent && misc->waterAgentType()) {
-         addFixed(inputs, *addition);
+         addFixed(recipe, inputs, *addition);
       }
    }
    return Prediction{
@@ -930,8 +1048,13 @@ WaterAutoAdjuster::Preparation WaterAutoAdjuster::prepare(Recipe & recipe, QUndo
    //
    QMap<Misc::WaterAgentType, Misc *> saltsToAdd;
    if (adjustSalts) {
-      if (!classified.salts.isEmpty()) {
+      if (!classified.salts.isEmpty() || !classified.spargeSalts.isEmpty()) {
          inputs.salts = classified.salts.keys();
+         for (auto const salt : classified.spargeSalts.keys()) {
+            if (!inputs.salts.contains(salt)) {
+               inputs.salts.append(salt);
+            }
+         }
       } else {
          for (auto waterAgentType : defaultSalts) {
             Misc * misc = findWaterAgent(waterAgentType);
@@ -953,13 +1076,14 @@ WaterAutoAdjuster::Preparation WaterAutoAdjuster::prepare(Recipe & recipe, QUndo
          }
       }
    } else {
-      for (auto const & addition : classified.salts.values() + classified.duplicateSalts) {
-         addFixed(inputs, *addition);
+      for (auto const & addition :
+           classified.salts.values() + classified.spargeSalts.values() + classified.duplicateSalts) {
+         addFixed(recipe, inputs, *addition);
       }
       preparation.notes.append(tr("There is no target water profile, so only the acid has been adjusted."));
    }
    for (auto const & addition : classified.others) {
-      addFixed(inputs, *addition);
+      addFixed(recipe, inputs, *addition);
    }
 
    //
@@ -1010,7 +1134,7 @@ WaterAutoAdjuster::Preparation WaterAutoAdjuster::prepare(Recipe & recipe, QUndo
          continue;
       }
       for (auto const & addition : it.value()) {
-         addFixed(inputs, *addition);
+         addFixed(recipe, inputs, *addition);
       }
       if (inputs.acid) {
          preparation.notes.append(
@@ -1045,9 +1169,52 @@ WaterAutoAdjuster::Preparation WaterAutoAdjuster::prepare(Recipe & recipe, QUndo
    };
    Measurement::Amount const zero{0.0, Measurement::Units::kilograms};
 
+   QList<std::shared_ptr<RecipeAdditionMisc>> newAdditions;
+   auto addNew = [&recipe, &newAdditions](Misc & misc, Measurement::Amount const & amount, std::optional<int> const step) {
+      auto newAddition = std::make_shared<RecipeAdditionMisc>(recipe, misc);
+      newAddition->setStage(RecipeAddition::Stage::Mash);
+      newAddition->setStep(step);
+      newAddition->setAmount(amount);
+      newAdditions.append(newAddition);
+      return;
+   };
+
    if (adjustSalts) {
-      for (auto it = classified.salts.cbegin(); it != classified.salts.cend(); ++it) {
-         setAmount(*it.value(), saltAmountFor(result.amounts_g.value(it.key(), 0.0)));
+      //
+      // If the water is treated separately, we split each salt between the mash water and the sparge water in
+      // proportion to their volumes (see comment in header).  New mash water additions have no step (see comment on
+      // Recipe::waterTreatedSeparately) and new sparge water additions are on the first sparge step.  If there's no
+      // sparge step, it all goes in the mash.
+      //
+      // If the water is treated together, there is no split, and new additions go in the mash (or, strictly, in all the
+      // water, including the sparge water, before it's used).
+      //
+      // TODO: Something cleverer than splitting in proportion to volume -- see comment in header.
+      //
+      std::optional<int> const spargeStep = inputs.treatedSeparately ? firstSpargeStep(recipe) : std::nullopt;
+      double const spargeFraction = (spargeStep && inputs.totalWater_l > 0.0) ?
+         std::clamp(inputs.spargeWater_l / inputs.totalWater_l, 0.0, 1.0) : 0.0;
+      for (auto it = result.amounts_g.cbegin(); it != result.amounts_g.cend(); ++it) {
+         Misc::WaterAgentType const salt = it.key();
+         double const sparge_g = it.value() * spargeFraction;
+         double const mash_g   = it.value() - sparge_g;
+         auto const mashAddition   = classified.salts     .value(salt, nullptr);
+         auto const spargeAddition = classified.spargeSalts.value(salt, nullptr);
+         // The water agent to use for any new addition
+         Misc * misc = saltsToAdd.value(salt, nullptr);
+         if (!misc) {
+            misc = mashAddition ? mashAddition->misc() : (spargeAddition ? spargeAddition->misc() : nullptr);
+         }
+         if (mashAddition) {
+            setAmount(*mashAddition, saltAmountFor(mash_g));
+         } else if (misc && saltAmountFor(mash_g).quantity > 0.0) {
+            addNew(*misc, saltAmountFor(mash_g), std::nullopt);
+         }
+         if (spargeAddition) {
+            setAmount(*spargeAddition, saltAmountFor(sparge_g));
+         } else if (misc && saltAmountFor(sparge_g).quantity > 0.0) {
+            addNew(*misc, saltAmountFor(sparge_g), spargeStep);
+         }
       }
       for (auto const & duplicate : classified.duplicateSalts) {
          setAmount(*duplicate, zero);
@@ -1057,19 +1224,6 @@ WaterAutoAdjuster::Preparation WaterAutoAdjuster::prepare(Recipe & recipe, QUndo
             tr("Where the same salt was added more than once, the whole amount is now in the first addition.")
          );
       }
-   }
-
-   QList<std::shared_ptr<RecipeAdditionMisc>> newAdditions;
-   for (auto it = saltsToAdd.cbegin(); it != saltsToAdd.cend(); ++it) {
-      double const amount_g = result.amounts_g.value(it.key(), 0.0);
-      if (amount_g <= 0.0) {
-         continue;
-      }
-      auto newAddition = std::make_shared<RecipeAdditionMisc>(recipe, *it.value());
-      // Salts go in the mash (or, strictly, in all the water, including the sparge water, before it's used)
-      newAddition->setStage(RecipeAddition::Stage::Mash);
-      newAddition->setAmount(saltAmountFor(amount_g));
-      newAdditions.append(newAddition);
    }
 
    if (inputs.acid) {
@@ -1084,10 +1238,11 @@ WaterAutoAdjuster::Preparation WaterAutoAdjuster::prepare(Recipe & recipe, QUndo
             );
          }
       } else if (acidToAdd && result.acid_ml > 0.0) {
-         auto newAddition = std::make_shared<RecipeAdditionMisc>(recipe, *acidToAdd);
-         newAddition->setStage(RecipeAddition::Stage::Mash);
-         newAddition->setAmount(acidAmountFor(nullptr, result.acid_ml, *inputs.acid, inputs.acidStrength_pct));
-         newAdditions.append(newAddition);
+         // Acid always goes in the mash (water).  NB: No step, which means the mash water if the water is treated
+         // separately -- see comment on Recipe::waterTreatedSeparately.
+         addNew(*acidToAdd,
+                acidAmountFor(nullptr, result.acid_ml, *inputs.acid, inputs.acidStrength_pct),
+                std::nullopt);
       }
    }
 

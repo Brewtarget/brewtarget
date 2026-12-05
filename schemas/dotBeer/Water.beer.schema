@@ -15,7 +15,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://dotbeer.org/schema/1.2.0/Water.beer.schema",
   "type": "object",
-  "description": "Full definition of a brewing water profile.  NOTE that water is handled differently from other ingredients.  We don't model inventory of water, it doesn't have producers or product IDs, and the amounts needed in a recipe are already defined in its mash steps rather than by RecipeAddition amounts.",
+  "description": "Full definition of a brewing water profile.  NOTE that water is handled differently from other ingredients.  We don't model inventory of water, it doesn't have producers or product IDs, and the amounts needed in a recipe are already defined in its mash steps rather than by RecipeAddition amounts.\n\nA recipe refers to (up to) two water profiles: the brewer's starting water (`water_base_id`) and the water they are aiming for (`water_target_id`).  Anything added to the water to get from one to the other (brewing salts such as gypsum, and acids such as lactic acid) is recorded as a misc addition (in `misc_additions` of the recipe's `ingredients`) of a misc whose `misc_type` is `water agent`.  See `water_treated_separately` in Recipe for which water such an addition goes into.  Reverse-osmosis water used to dilute the starting water is given by `ro_water_mash` and `ro_water_sparge` in Recipe.",
   "properties": {
     "name": {
       "description": "Usually the source, eg city/region, or ‘RO’.",
