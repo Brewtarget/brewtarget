@@ -65,6 +65,13 @@ public slots:
    void updateRoWaterSparge_pct(int val);
 
    /**
+    * \brief Called when the user chooses whether the mash and sparge water are treated together or separately (see
+    *        \c Recipe::waterTreatedSeparately).  \c index is the index in \c comboBox_waterTreatment, where 0 is
+    *        together and 1 is separately.
+    */
+   void updateWaterTreatment(int const index);
+
+   /**
     * \brief Work out the amounts of brewing salts needed to get as close as possible to the target water profile (and,
     *        if a target mash pH is set, the amount of acid needed to get it) and update the recipe accordingly.  This is
     *        the water equivalent of \c MashEditor::autoAdjust.  See \c WaterAutoAdjuster::prepare for which water

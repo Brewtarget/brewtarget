@@ -470,6 +470,43 @@ void WaterAutoAdjusterTests::testMashPh() {
    return;
 }
 
+void WaterAutoAdjusterTests::testMashPhTreatedSeparately() {
+   //
+   // As in testMashPh, 3 g of calcium chloride flake in all 30 L of water is 27.2626 ppm calcium, which lowers the mash
+   // pH by 0.023322.  If, instead, the same 3 g all goes in the 15 L of mash water, that's 54.5252 ppm calcium in the
+   // mash, which lowers the pH by twice as much, ie 0.046644.  (The final water profile is the same either way.)
+   //
+   double constexpr calciumAllWater_ppm  = 27.2626;
+   double constexpr calciumMashWater_ppm = 54.5252;
+
+   // Treated together: fixedMash_ppm is ignored
+   WaterAutoAdjuster::Inputs inputs = simpleMash();
+   inputs.fixed_ppm    [Water::MineralIon::Calcium] = calciumAllWater_ppm;
+   inputs.fixedMash_ppm[Water::MineralIon::Calcium] = calciumMashWater_ppm;
+   QVERIFY(fuzzyComp(*WaterAutoAdjuster::mashPh(inputs, {}, 0.0), 5.495 - 0.023322, phTolerance));
+
+   // Treated separately, with the salt in the mash water
+   inputs.treatedSeparately = true;
+   QVERIFY(fuzzyComp(*WaterAutoAdjuster::mashPh(inputs, {}, 0.0), 5.495 - 0.046644, phTolerance));
+   QVERIFY(fuzzyComp(WaterAutoAdjuster::predict(inputs, {})[Water::MineralIon::Calcium], calciumAllWater_ppm, 0.0001));
+
+   // Treated separately, with the salt in the sparge water (or the boil), so it doesn't affect the mash pH
+   inputs.fixedMash_ppm.clear();
+   QVERIFY(fuzzyComp(*WaterAutoAdjuster::mashPh(inputs, {}, 0.0), 5.495, phTolerance));
+   QVERIFY(fuzzyComp(WaterAutoAdjuster::predict(inputs, {})[Water::MineralIon::Calcium], calciumAllWater_ppm, 0.0001));
+
+   //
+   // Salts we calculate are split between mash and sparge water in proportion to volume, so they are at the same
+   // concentration in the mash water as over all the water, just as when the water is treated together.
+   //
+   inputs = simpleMash();
+   inputs.treatedSeparately = true;
+   QVERIFY(fuzzyComp(*WaterAutoAdjuster::mashPh(inputs, {{Salt::CalciumChloride_Dihydrate, 3.0}}, 0.0),
+                     5.495 - 0.023322,
+                     phTolerance));
+   return;
+}
+
 void WaterAutoAdjusterTests::testAcidAmounts() {
    //
    // To get from 5.640714 to 5.4 we need (5.640714 − 5.4) × 50 × 5 = 60.1786 mEq of acid, which is

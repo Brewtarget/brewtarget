@@ -79,6 +79,30 @@
            </property>
           </widget>
          </item>
+         <item row="4" column="0">
+          <widget class="QLabel" name="label_waterTreatment">
+           <property name="text">
+            <string>Water Agents</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="1" colspan="4">
+          <widget class="QComboBox" name="comboBox_waterTreatment">
+           <property name="toolTip">
+            <string>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn't a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what's in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.</string>
+           </property>
+           <item>
+            <property name="text">
+             <string>Treat all water together at start of brew</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Treat mash and sparge water separately</string>
+            </property>
+           </item>
+          </widget>
+         </item>
 
          <item row="5" column="0">
           <widget class="QLabel" name="label_targetProfile">

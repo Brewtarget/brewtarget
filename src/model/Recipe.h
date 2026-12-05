@@ -106,6 +106,7 @@ AddPropertyName(roWaterMash_pct        )
 AddPropertyName(roWaterSparge_pct      )
 AddPropertyName(targetMashAcidity_pH   )
 AddPropertyName(waterKeptInSync        )
+AddPropertyName(waterTreatedSeparately )
 AddPropertyName(style                  )
 AddPropertyName(styleId                )
 AddPropertyName(tasteNotes             )
@@ -232,6 +233,7 @@ public:
    static QString localisedName_roWaterSparge_pct      ();
    static QString localisedName_targetMashAcidity_pH   ();
    static QString localisedName_waterKeptInSync        ();
+   static QString localisedName_waterTreatedSeparately ();
    static QString localisedName_style                  ();
    static QString localisedName_styleId                ();
    static QString localisedName_tasteNotes             ();
@@ -549,6 +551,30 @@ public:
     */
    Q_PROPERTY(bool waterKeptInSync READ waterKeptInSync WRITE setWaterKeptInSync)
    /**
+    * \brief How the brewer adds water agents (salts and acids) to the brewing water:
+    *           - \c false (the default): all the water (mash and sparge) is treated together, at the start of the
+    *             brew day, eg in the hot liquor tank.  Each water agent addition is dissolved in all the water, so its
+    *             \c RecipeAddition::step is ignored.
+    *           - \c true: each lot of water is treated separately.  Where a water agent addition goes is then given by
+    *             its \c RecipeAddition::stage and \c RecipeAddition::step:
+    *                - \c Stage::Mash with no step = the mash water (ie the strike water and any other infusions);
+    *                - \c Stage::Mash with a step that is not a sparge step = the mash water (we don't distinguish
+    *                  between different infusions);
+    *                - \c Stage::Mash with a step that is a sparge step = the sparge water (all of it, as we don't
+    *                  distinguish between different sparge steps);
+    *                - any other stage (eg \c Stage::Boil for salts added to the kettle) = not in the mash, so it
+    *                  counts towards the final water profile but not the mash pH.
+    *
+    *        Either way, the final water profile (what we compare with \c waterTarget) is that of all the water mixed
+    *        together.  What differs is the mash pH, which depends only on what is in the mash water.
+    *
+    *        This is stored in dotBeer (as \c water_treated_separately) but is not part of BeerXML or BeerJSON.
+    *
+    *        TODO: The mash editor does not yet renumber the \c step of additions when mash steps are reordered,
+    *              inserted or deleted, so a sparge water addition can end up pointing at the wrong step.
+    */
+   Q_PROPERTY(bool waterTreatedSeparately READ waterTreatedSeparately WRITE setWaterTreatedSeparately)
+   /**
     * \brief Whether the calculation of final gravity (and hence ABV etc) takes account of the mash profile, ie whether
     *        the temperatures and times of the mash steps make the wort more or less fermentable than the "typical"
     *        wort that yeast attenuation figures assume.  See \c MashFermentability for the details.  Shown on the
@@ -721,6 +747,7 @@ public:
    double roWaterSparge_pct() const;
    std::optional<double> targetMashAcidity_pH() const;
    bool waterKeptInSync() const;
+   bool waterTreatedSeparately() const;
    bool fgCalcUsesMash() const;
    std::optional<Measurement::Qualitative::WortClarity> wortClarity     () const;
    std::optional<int>                                   wortClarityAsInt() const;
@@ -978,6 +1005,7 @@ public:
    void setRoWaterSparge_pct(double const val);
    void setTargetMashAcidity_pH(std::optional<double> const val);
    void setWaterKeptInSync(bool const val);
+   void setWaterTreatedSeparately(bool const val);
    void setFgCalcUsesMash(bool const val);
    void setWortClarity     (std::optional<Measurement::Qualitative::WortClarity> const val);
    void setWortClarityAsInt(std::optional<int>                                   const val);
@@ -1257,6 +1285,7 @@ private:
    double m_roWaterSparge_pct   = 0.0;
    std::optional<double> m_targetMashAcidity_pH = std::nullopt;
    bool m_waterKeptInSync       = false;
+   bool m_waterTreatedSeparately = false;
    bool m_fgCalcUsesMash        = false;
    std::optional<Measurement::Qualitative::WortClarity> m_wortClarity = std::nullopt;
 

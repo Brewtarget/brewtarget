@@ -256,6 +256,13 @@ public:
     * \brief What percent is acid - valid only for acids (ie when \c waterAgentIsAcid() returns \c true) or for
     *        \c WaterAgentType::Other (eg a user-defined acid solution, such as citric acid, that we don't model
     *        explicitly).  This is the same rule as dotBeer uses.  See \c canHavePercentAcid.
+    *
+    *        This is the strength of the acid solution as a percentage BY MASS (w/w), ie grams of acid per 100 g of
+    *        solution, eg 88.0 for typical lactic acid or 10.0 for a typical phosphoric acid solution.  This is how
+    *        acids are sold and labelled.  (It is NOT percent by volume, nor grams per 100 mL of solution (w/v), which
+    *        is different because acid solutions are denser than water.)  To convert an amount of acid measured by
+    *        volume, \c WaterAutoAdjuster uses the density of the solution -- see
+    *        \c WaterAutoAdjuster::acidDensity_gPerMl.  Same as dotBeer's \c water_agent_percent_acid.
     */
    Q_PROPERTY(std::optional<double> waterAgentPercentAcid   READ waterAgentPercentAcid   WRITE setWaterAgentPercentAcid)
 

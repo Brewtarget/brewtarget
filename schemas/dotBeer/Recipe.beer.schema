@@ -154,6 +154,12 @@
       "x-since": "1.1.0",
       "$ref": "Measurement.beer.schema#/$defs/Acidity"
     },
+    // Not in BeerJSON
+    "water_treated_separately": {
+      "description": "How water agents (ie misc additions of miscs whose `misc_type` is `water agent` -- brewing salts and acids) are added to the brewing water, which determines which water each such addition goes into.\n\nIf `false` (or absent), all the brewing water (mash and sparge) is treated together, eg in the hot liquor tank at the start of the brew day.  Each water agent addition then goes into all of the water, and its `schedule` should be `add_to_mash` with no `step`.  (Readers should treat any water agent addition with `stage` `add_to_mash` as going into all the water, whatever its `step`.)\n\nIf `true`, each lot of water is treated separately, and the `schedule` of each water agent addition says which water it goes into:<ul><li>`add_to_mash` with no `step`: the mash water (ie the strike water and any other infusions)</li><li>`add_to_mash` with a `step` that is not a sparge step (ie whose `type` is not `sparge`): also the mash water.  (Software need not distinguish between different infusions.)</li><li>`add_to_mash` with a `step` that is a sparge step: the sparge water.  (Software need not distinguish between different sparge steps, eg where a batch sparge is done in two halves.)</li><li>`add_to_boil`: the kettle, eg for salts that only affect flavor, or for treating top-up water.</li></ul>A brewer who adds the same salt to both mash and sparge water therefore has two additions of it.\n\nEither way, all the water ends up mixed together in the kettle, so the final water profile (which is what should be compared with `water_target_id`) does not depend on this field.  What does depend on it is the mash pH, as only water agents in the mash water affect it.  In particular, acid added to the sparge water (eg to stop tannin extraction) does not affect the mash pH.\n\nNB: An addition's `step` refers to its mash step by position (see `step` in AdditionSchedule), so software that lets the user reorder, insert or delete mash steps should update the `step` of any water agent additions accordingly.",
+      "x-since": "1.2.0",
+      "type": "boolean"
+    },
     "mash_id": {
       "description": "Local ID of the mash procedure used in this recipe.  (Obviously the mash in question must be in the \"mashes\" section of the same dotBeer file.)",
       "x-refers-to": "/DotBeer/mashes",
@@ -477,7 +483,7 @@
     },
     "MiscRecipeAddition": {
       "type": "object",
-      "description": "Collects the attributes of each miscellaneous ingredient for use in a recipe.",
+      "description": "Collects the attributes of each miscellaneous ingredient for use in a recipe.\n\nThis includes water agents (ie miscs whose `misc_type` is `water agent` -- brewing salts and acids) added to the brewing water.  For these, see `water_treated_separately` in Recipe for how `schedule` says which water the addition goes into.",
       "properties": {
         "misc_id": {
           "description": "The Local ID of the misc in this addition.  (Obviously the misc in question must be in the \"miscs\" section of the same dotBeer file.)",

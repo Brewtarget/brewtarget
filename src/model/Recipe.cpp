@@ -2258,6 +2258,7 @@ QString Recipe::localisedName_roWaterMash_pct        () { return tr("Percentage 
 QString Recipe::localisedName_roWaterSparge_pct      () { return tr("Percentage reverse-osmosis water in sparge"); }
 QString Recipe::localisedName_targetMashAcidity_pH   () { return tr("Target Mash pH"         ); }
 QString Recipe::localisedName_waterKeptInSync        () { return tr("Keep Water in Sync"     ); }
+QString Recipe::localisedName_waterTreatedSeparately () { return tr("Treat Mash and Sparge Water Separately"); }
 QString Recipe::localisedName_fgCalcUsesMash         () { return tr("Use Mash Profile in FG Calculation"); }
 QString Recipe::localisedName_style                  () { return tr("Style"                  ); }
 QString Recipe::localisedName_styleId                () { return tr("Style ID"               ); }
@@ -2317,6 +2318,7 @@ bool Recipe::compareWith(NamedEntity const & other, QList<BtStringConst const *>
       AUTO_PROPERTY_COMPARE_ID(this, rhs, Water, m_waterBaseId  , PropertyNames::Recipe::waterBaseId  , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE_ID(this, rhs, Water, m_waterTargetId, PropertyNames::Recipe::waterTargetId, propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE   (this, rhs, m_wortClarity   , PropertyNames::Recipe::wortClarity   , propertiesThatDiffer) &&
+      AUTO_PROPERTY_COMPARE   (this, rhs, m_waterTreatedSeparately, PropertyNames::Recipe::waterTreatedSeparately, propertiesThatDiffer) &&
       //
       // We don't include any of the following in the equality test:
       //    - Calculated values such as m_og and m_fg, since, if everything else is the same, they should match
@@ -2416,6 +2418,7 @@ TypeLookup const Recipe::typeLookup {
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, roWaterSparge_pct      , m_roWaterSparge_pct,           NonPhysicalQuantity::Percentage        ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, targetMashAcidity_pH   , m_targetMashAcidity_pH, Measurement::PhysicalQuantity::Acidity      ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, waterKeptInSync        , m_waterKeptInSync  , BOOL_INFO_NO_YES                              ),
+      PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, waterTreatedSeparately , m_waterTreatedSeparately, BOOL_INFO_NO_YES                         ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, fgCalcUsesMash         , m_fgCalcUsesMash   , BOOL_INFO_NO_YES                              ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, wortClarity            , m_wortClarity      , ENUM_INFO(Measurement::Qualitative::wortClarity)),
 
@@ -2479,6 +2482,7 @@ Recipe::Recipe(NamedParameterBundle const & namedParameterBundle) :
    SET_REGULAR_FROM_NPB (m_roWaterSparge_pct      , namedParameterBundle, PropertyNames::Recipe::roWaterSparge_pct      , 0.0),
    SET_REGULAR_FROM_NPB (m_targetMashAcidity_pH   , namedParameterBundle, PropertyNames::Recipe::targetMashAcidity_pH   , std::nullopt),
    SET_REGULAR_FROM_NPB (m_waterKeptInSync        , namedParameterBundle, PropertyNames::Recipe::waterKeptInSync        , false),
+   SET_REGULAR_FROM_NPB (m_waterTreatedSeparately , namedParameterBundle, PropertyNames::Recipe::waterTreatedSeparately , false),
    // This will be in the bundle when we read from the database, but not when importing from a file (see comment on
    // Recipe::fgCalcUsesMash in model/Recipe.h)
    SET_REGULAR_FROM_NPB (m_fgCalcUsesMash         , namedParameterBundle, PropertyNames::Recipe::fgCalcUsesMash         , Recipe::defaultFgCalcUsesMash()),
@@ -2549,6 +2553,7 @@ Recipe::Recipe(Recipe const & other) :
    m_roWaterSparge_pct      {other.m_roWaterSparge_pct      },
    m_targetMashAcidity_pH   {other.m_targetMashAcidity_pH   },
    m_waterKeptInSync        {other.m_waterKeptInSync        },
+   m_waterTreatedSeparately {other.m_waterTreatedSeparately },
    m_fgCalcUsesMash         {other.m_fgCalcUsesMash         },
    m_wortClarity            {other.m_wortClarity            },
    // Owned sets need the correct owner, but otherwise can handle whatever deep copying is needed.
@@ -3221,6 +3226,7 @@ void Recipe::setRoWaterMash_pct  (double const val) { SET_AND_NOTIFY(PropertyNam
 void Recipe::setRoWaterSparge_pct(double const val) { SET_AND_NOTIFY(PropertyNames::Recipe::roWaterSparge_pct, this->m_roWaterSparge_pct, val); this->scheduleWaterAutoAdjust(); return; }
 void Recipe::setTargetMashAcidity_pH(std::optional<double> const val) { SET_AND_NOTIFY(PropertyNames::Recipe::targetMashAcidity_pH, this->m_targetMashAcidity_pH, val); this->scheduleWaterAutoAdjust(); return; }
 void Recipe::setWaterKeptInSync(bool const val) { SET_AND_NOTIFY(PropertyNames::Recipe::waterKeptInSync, this->m_waterKeptInSync, val); this->scheduleWaterAutoAdjust(); return; }
+void Recipe::setWaterTreatedSeparately(bool const val) { SET_AND_NOTIFY(PropertyNames::Recipe::waterTreatedSeparately, this->m_waterTreatedSeparately, val); this->scheduleWaterAutoAdjust(); return; }
 void Recipe::setFgCalcUsesMash(bool const val) {
    SET_AND_NOTIFY(PropertyNames::Recipe::fgCalcUsesMash, this->m_fgCalcUsesMash, val);
    // FG changes, and so do everything that depends on it (ABV, calories, etc)
@@ -3534,6 +3540,7 @@ double Recipe::roWaterMash_pct  () const { return m_roWaterMash_pct  ; }
 double Recipe::roWaterSparge_pct() const { return m_roWaterSparge_pct; }
 std::optional<double> Recipe::targetMashAcidity_pH() const { return m_targetMashAcidity_pH; }
 bool Recipe::waterKeptInSync() const { return m_waterKeptInSync; }
+bool Recipe::waterTreatedSeparately() const { return m_waterTreatedSeparately; }
 bool Recipe::fgCalcUsesMash () const { return m_fgCalcUsesMash ; }
 std::optional<Measurement::Qualitative::WortClarity> Recipe::wortClarity     () const { return m_wortClarity; }
 std::optional<int>                 Recipe::wortClarityAsInt() const { return Optional::toOptInt(m_wortClarity); }

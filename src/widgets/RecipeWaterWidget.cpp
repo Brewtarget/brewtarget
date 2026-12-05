@@ -320,7 +320,8 @@ RecipeWaterWidget::RecipeWaterWidget(QWidget* parent) :
    for (QWidget * widget : std::initializer_list<QWidget *>{this->pushButton_autoAdjust,
                                                             this->checkBox_keptInSync,
                                                             this->checkBox_targetMashPh,
-                                                            this->doubleSpinBox_targetMashPh}) {
+                                                            this->doubleSpinBox_targetMashPh,
+                                                            this->comboBox_waterTreatment}) {
       widget->setEnabled(false);
    }
 
@@ -360,6 +361,8 @@ void RecipeWaterWidget::init() {
    connect(combo_waterTarget, QOverload<int>::of(&QComboBox::activated)  , this, &RecipeWaterWidget::updateTargetProfile);
    connect(spinBox_mashRO   , QOverload<int>::of(&QSpinBox::valueChanged), this, &RecipeWaterWidget::updateRoWaterMash_pct  );
    connect(spinBox_spargeRO , QOverload<int>::of(&QSpinBox::valueChanged), this, &RecipeWaterWidget::updateRoWaterSparge_pct);
+   // NB: We use activated rather than currentIndexChanged so we only get called when the user changes the selection
+   connect(comboBox_waterTreatment, QOverload<int>::of(&QComboBox::activated), this, &RecipeWaterWidget::updateWaterTreatment);
 
    connect(pushButton_autoAdjust     , &QAbstractButton::clicked , this, &RecipeWaterWidget::autoAdjust        );
    connect(checkBox_keptInSync       , &QAbstractButton::toggled , this, &RecipeWaterWidget::keptInSyncToggled );
@@ -436,6 +439,24 @@ void RecipeWaterWidget::updateRoWaterSparge_pct(int const val) {
    this->pimpl->m_roWaterSparge_pct = val;
    if (this->pimpl->m_rec) {
       this->pimpl->m_rec->setRoWaterSparge_pct(this->pimpl->m_roWaterSparge_pct);
+   }
+   this->newTotals();
+   return;
+}
+
+void RecipeWaterWidget::updateWaterTreatment(int const index) {
+   Recipe * const recipe = this->pimpl->m_rec;
+   if (!recipe) {
+      // Combo box should have been disabled
+      return;
+   }
+   bool const separately = (index == 1);
+   if (separately != recipe->waterTreatedSeparately()) {
+      // If keep in sync is on, this will trigger an adjustment
+      Undoable::doOrRedoUpdate(*recipe,
+                               TYPE_INFO(Recipe, waterTreatedSeparately),
+                               separately,
+                               tr("Change how water agents are added"));
    }
    this->newTotals();
    return;
@@ -552,6 +573,7 @@ void RecipeWaterWidget::newTotals() {
 void RecipeWaterWidget::recipeChanged(QMetaProperty prop, [[maybe_unused]] QVariant val) {
    QString const propName = prop.name();
    if (propName == *PropertyNames::Recipe::waterKeptInSync ||
+       propName == *PropertyNames::Recipe::waterTreatedSeparately ||
        propName == *PropertyNames::Recipe::targetMashAcidity_pH) {
       this->refreshAutoAdjustControls();
    }
@@ -589,9 +611,12 @@ void RecipeWaterWidget::refreshAutoAdjustControls() {
    bool const enabled = recipe && !recipe->locked();
    for (QWidget * widget : std::initializer_list<QWidget *>{this->pushButton_autoAdjust,
                                                             this->checkBox_keptInSync,
-                                                            this->checkBox_targetMashPh}) {
+                                                            this->checkBox_targetMashPh,
+                                                            this->comboBox_waterTreatment}) {
       widget->setEnabled(enabled);
    }
+   // NB: Setting the index programmatically doesn't emit QComboBox::activated, so no need for a QSignalBlocker here
+   this->comboBox_waterTreatment->setCurrentIndex((recipe && recipe->waterTreatedSeparately()) ? 1 : 0);
 
    std::optional<double> const target_pH = recipe ? recipe->targetMashAcidity_pH() : std::nullopt;
    {
