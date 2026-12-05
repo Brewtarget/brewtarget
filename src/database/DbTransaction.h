@@ -60,7 +60,7 @@ private:
    // 'Unable to start database transaction: "cannot start a transaction within a transaction Unable to begin transaction"'
    QString const nameForLogging;
    bool committed;
-   int specialBehaviours;
+   SpecialBehaviours specialBehaviours;
 
    // RAII class shouldn't be getting copied or moved
    DbTransaction(DbTransaction const &) = delete;

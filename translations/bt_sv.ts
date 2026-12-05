@@ -2763,7 +2763,7 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
         <source>Delete %1 %2?</source>
         <translation type="obsolete">Ta bort %1 %2?</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>EditorBase</name>
     <message>
@@ -5090,15 +5090,15 @@ Om du behöver hjälp, skapa ett ärende på %1</translation>
     </message>
     <message>
         <source>Adjust For Equipment</source>
-        <translation type="unfinished">Justera för utrustning</translation>
+        <translation type="obsolete">Justera för utrustning</translation>
     </message>
     <message>
         <source>Mash Tun Specific Heat</source>
-        <translation type="unfinished">Mäskkärlets specifika värme</translation>
+        <translation type="obsolete">Mäskkärlets specifika värme</translation>
     </message>
     <message>
         <source>Mash Tun Weight</source>
-        <translation type="unfinished">Mäskkärlets vikt</translation>
+        <translation type="obsolete">Mäskkärlets vikt</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -6038,7 +6038,7 @@ Vill du göra en kopia av denna mäsk för det receptet, så att du kan göra de
         <source>Name</source>
         <translation type="obsolete">Namn</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>NamedEntity</name>
     <message>
@@ -14455,7 +14455,7 @@ kärl</translation>
     </message>
     <message>
         <source>Tun mass</source>
-        <translation>Tun mass</translation>
+        <translation type="vanished">Tun mass</translation>
     </message>
     <message>
         <source>Tun sp. heat</source>
@@ -14463,7 +14463,7 @@ kärl</translation>
     </message>
     <message>
         <source>Tun specific heat (cal/(g*K))</source>
-        <translation>Tun specifik värme (cal/(g*K))</translation>
+        <translation type="vanished">Tun specifik värme (cal/(g*K))</translation>
     </message>
     <message>
         <source>Main</source>
@@ -14479,7 +14479,7 @@ kärl</translation>
     </message>
     <message>
         <source>Tun specific heat</source>
-        <translation type="unfinished">Kärlets specifika värme</translation>
+        <translation type="obsolete">Kärlets specifika värme</translation>
     </message>
     <message>
         <source>New</source>
@@ -14523,7 +14523,7 @@ kärl</translation>
     </message>
     <message>
         <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
-        <translation type="unfinished">Det är bättre att ange detta i Utrustning (fliken Mäskkärl).  Värdet används bara om receptets utrustning har ett mäskkärl utan angiven vikt och specifik värme.  Det ignoreras om utrustningen inte har något separat mäskkärl (dvs mäskningen sker i kokkärlet), eftersom inmäskningsvattnet då värms i samma kärl som mäsken.</translation>
+        <translation type="obsolete">Det är bättre att ange detta i Utrustning (fliken Mäskkärl).  Värdet används bara om receptets utrustning har ett mäskkärl utan angiven vikt och specifik värme.  Det ignoreras om utrustningen inte har något separat mäskkärl (dvs mäskningen sker i kokkärlet), eftersom inmäskningsvattnet då värms i samma kärl som mäsken.</translation>
     </message>
     <message>
         <source>Sparge</source>

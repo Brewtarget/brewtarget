@@ -15,6 +15,8 @@
  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
 #include "serialization/xml/XmlRecipeRecord.h"
 
+#include <algorithm>
+#include <cmath>
 #include <cstring>
 #include <functional>
 
@@ -33,6 +35,7 @@
 #include "model/RecipeAdditionMisc.h"
 #include "model/RecipeAdditionYeast.h"
 #include "model/RecipeUtils.h"
+#include "serialization/xml/XmlMashRecord.h"
 
 XmlRecord::ProcessingResult XmlRecipeRecord::normaliseAndStoreInDb(QString const & targetFolderPath,
                                                                    std::shared_ptr<NamedEntity> const containingEntity,
@@ -60,6 +63,9 @@ XmlRecord::ProcessingResult XmlRecipeRecord::normaliseAndStoreInDb(QString const
       // See comment in JsonRecord::normaliseAndStoreInDb.  (BeerXML doesn't have steps for additions, but our STEP
       // extension tag does.)
       recipe->correctAdditionSteps();
+   }
+   if (XmlRecord::ProcessingResult::Failed != result) {
+      this->handleMashTunFigures(*recipe, XmlRecord::ProcessingResult::FoundDuplicate == result);
    }
    if (XmlRecord::ProcessingResult::FoundDuplicate == result) {
       //
@@ -113,6 +119,109 @@ XmlRecord::ProcessingResult XmlRecipeRecord::normaliseAndStoreInDb(QString const
       return XmlRecord::ProcessingResult::Failed;
    }
    return XmlRecord::ProcessingResult::Succeeded;
+}
+
+void XmlRecipeRecord::handleMashTunFigures(Recipe const & recipe, bool const recipeIsDuplicate) const {
+   //
+   // Find the MASH record, if any.  (There should be at most one, as enforced by the XSD.)
+   //
+   XmlMashRecord const * mashRecord = nullptr;
+   for (auto const & childRecordSet : this->m_childRecordSets) {
+      for (auto const & childRecord : childRecordSet.records) {
+         mashRecord = dynamic_cast<XmlMashRecord const *>(childRecord.get());
+         if (mashRecord) {
+            break;
+         }
+      }
+      if (mashRecord) {
+         break;
+      }
+   }
+   if (!mashRecord || !mashRecord->hasTunFigures()) {
+      return;
+   }
+
+   std::optional<double> const mashTunWeight_kg          = mashRecord->tunWeight_kg();
+   std::optional<double> const mashTunSpecificHeat_calGC = mashRecord->tunSpecificHeat_calGC();
+   auto logIgnoring = [&recipe](char const * const fieldName, double const value, QString const & reason) {
+      qInfo() <<
+         Q_FUNC_INFO << "Ignoring" << fieldName << "of" << value << "on MASH in RECIPE" << recipe.name() << "as" <<
+         reason;
+      return;
+   };
+   auto logIgnoringAll = [&](QString const & reason) {
+      if (mashTunWeight_kg) {
+         logIgnoring("TUN_WEIGHT", *mashTunWeight_kg, reason);
+      }
+      if (mashTunSpecificHeat_calGC) {
+         logIgnoring("TUN_SPECIFIC_HEAT", *mashTunSpecificHeat_calGC, reason);
+      }
+      return;
+   };
+
+   if (recipeIsDuplicate) {
+      logIgnoringAll("the recipe is a duplicate of one we already have");
+      return;
+   }
+
+   auto const equipment = recipe.equipment();
+   if (!equipment) {
+      logIgnoringAll("the recipe has no equipment on which to set it");
+      return;
+   }
+   if (equipment->mashesInKettle()) {
+      logIgnoringAll(QString{"the recipe's equipment (%1) has no separate mash tun"}.arg(equipment->name()));
+      return;
+   }
+
+   //
+   // If the equipment has both figures, they are what would be used, so we ignore the ones on the MASH.
+   //
+   if (equipment->mashTunWeight_kg() && equipment->mashTunSpecificHeat_calGC()) {
+      auto differs = [](std::optional<double> const mashValue, double const equipmentValue) {
+         return mashValue &&
+                std::abs(equipmentValue - *mashValue) > 1e-9 * std::max(1.0, std::abs(*mashValue));
+      };
+      if (differs(mashTunWeight_kg         , *equipment->mashTunWeight_kg()         ) ||
+          differs(mashTunSpecificHeat_calGC, *equipment->mashTunSpecificHeat_calGC())) {
+         logIgnoringAll(
+            QString{"the recipe's equipment (%1) has both tun figures set, which we use instead"}.arg(equipment->name())
+         );
+      }
+      return;
+   }
+
+   //
+   // As in the database upgrade (see migrate_to_24 in DatabaseSchemaHelper.cpp), the MASH figures only mean anything
+   // as a pair (weight × specific heat), so we do not combine one of them with a figure from the equipment.  If the
+   // MASH only has one of them, it doesn't give us a heat capacity, so there is nothing to copy.  If it has both, they
+   // replace whatever single figure the equipment has (which, on its own, would not be used).
+   //
+   if (!mashTunWeight_kg || !mashTunSpecificHeat_calGC) {
+      logIgnoringAll("the MASH does not have both TUN_WEIGHT and TUN_SPECIFIC_HEAT");
+      return;
+   }
+
+   bool const equipmentIsShared = !ObjectStoreWrapper::findAllMatching<Recipe>(
+      [&recipe, &equipment](Recipe const * other) {
+         return other->key() != recipe.key() && !other->deleted() && other->getEquipmentId() == equipment->key();
+      }
+   ).isEmpty();
+   if (equipmentIsShared) {
+      logIgnoringAll(
+         QString{"the recipe's equipment (%1), which does not have both tun figures, is also used by other "
+                 "recipes"}.arg(equipment->name())
+      );
+      return;
+   }
+
+   qInfo() <<
+      Q_FUNC_INFO << "Using TUN_WEIGHT of" << *mashTunWeight_kg << "and TUN_SPECIFIC_HEAT of" <<
+      *mashTunSpecificHeat_calGC << "from MASH in RECIPE" << recipe.name() << "on its equipment (" <<
+      equipment->name() << ")";
+   equipment->setMashTunWeight_kg         (mashTunWeight_kg         );
+   equipment->setMashTunSpecificHeat_calGC(mashTunSpecificHeat_calGC);
+   return;
 }
 
 bool XmlRecipeRecord::normaliseAndStoreChildRecordsInDb(QString const & targetFolderPath,

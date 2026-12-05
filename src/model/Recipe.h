@@ -843,14 +843,15 @@ public:
     * \brief The heat capacity (aka thermal mass) in kcal/°C of the vessel the mash happens in, for strike and infusion
     *        temperature calculations.
     *
-    *        We prefer the figures on the recipe's equipment (see \c Equipment::mashVesselHeatCapacity_kcalC), which,
-    *        in particular, give 0 when the mash happens in the kettle (because the strike water is heated in the same
-    *        vessel).  Only if there is no equipment, or it has a mash tun with no weight or specific heat, do we fall
-    *        back to the deprecated (BeerXML-only) TUN_WEIGHT and TUN_SPECIFIC_HEAT figures on the Mash.  If we don't
-    *        have figures from either, we return 0, ie we ignore the tun.
+    *        This comes from the recipe's equipment (see \c Equipment::mashVesselHeatCapacity_kcalC), which, in
+    *        particular, gives 0 when the mash happens in the kettle (because the strike water is heated in the same
+    *        vessel).  If there is no equipment, or it has a mash tun with no weight or specific heat, we return 0, ie we
+    *        ignore the tun.
     *
-    *        NB: Following BeerJSON (which dropped it), we ignore BeerXML's EQUIP_ADJUST flag (\c Mash::equipAdjust).
-    *        Previously we ignored it in some calculations but not others, which was inconsistent.
+    *        NB: Following BeerJSON (which dropped it), we ignore BeerXML's EQUIP_ADJUST flag.  (Previously we stored it
+    *        on the Mash, but ignored it in some calculations and not others, which was inconsistent.)  Similarly, we
+    *        no longer have tun weight and specific heat on the Mash -- see \c XmlRecipeRecord for how we handle
+    *        BeerXML's MASH TUN_WEIGHT and TUN_SPECIFIC_HEAT fields.
     */
    double mashTunHeatCapacity_kcalC() const;
 

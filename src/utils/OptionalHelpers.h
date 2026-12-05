@@ -110,7 +110,7 @@ namespace Optional {
    }
 
    /**
-    * \brief Create a possily null \c QVariant from a raw value, including the \c std::optional wrapper if needed
+    * \brief Create a possibly null \c QVariant from a raw value, including the \c std::optional wrapper if needed
     *
     *        This overload also takes the string input from which the raw value was obtained.
     *        How we deal with empty string input depends on the field type.  If the field is optional then we need to
@@ -157,7 +157,7 @@ namespace Optional {
    }
 
    /**
-    * \brief Create an \c std::optional wrapped type \c T (eg \c MassOrVolumeAmt or \c MassOrVolumeConcentrationAmt)
+    * \brief Create a \c std::optional wrapped type \c T (eg \c MassOrVolumeAmt or \c MassOrVolumeConcentrationAmt)
     *        from an optional \c double and a flag that chooses between two possibilities for the second parameter (of
     *        type \c U) to construct a \c T.  \c U is typically \c Measurement::Unit.
     *
@@ -241,6 +241,16 @@ namespace Optional {
       }
       return "NULL";
    }
+
+   /**
+    * \brief In a small number of places, we have a QVariant holding a raw type, and we want to directly convert this to
+    *        std::optional.
+    */
+   template <typename T>
+   std::optional<T> optFromRaw(QVariant const & val) {
+      return val.isNull() ? std::nullopt : std::optional<T>{val.value<T>()};
+   }
+
 }
 
 /**

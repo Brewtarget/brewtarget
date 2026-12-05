@@ -55,8 +55,6 @@ MashEditor::MashEditor(QWidget* parent, QString const editorName) :
       EDITOR_FIELD_NORM(Mash, label_spargeTemp    , lineEdit_spargeTemp , Mash::spargeTemp_c         , 1),
       EDITOR_FIELD_NORM(Mash, label_spargePh      , lineEdit_spargePh   , Mash::ph                   , 0),
       EDITOR_FIELD_NORM(Mash, label_tunTemp       , lineEdit_tunTemp    , Mash::initialTunTemp_c     , 1),
-      EDITOR_FIELD_NORM(Mash, label_tunMass       , lineEdit_tunMass    , Mash::tunWeight_kg            ),
-      EDITOR_FIELD_NORM(Mash, label_tunSpHeat     , lineEdit_tunSpHeat  , Mash::tunSpecificHeat_calGC, 1),
       EDITOR_FIELD_NORM(Mash, label_totalMashWater, value_totalMashWater, Mash::totalMashWater_l     , 1),
       EDITOR_FIELD_NORM(Mash, label_totalTime     , value_totalTime     , Mash::totalTime_mins       , 0),
       EDITOR_FIELD_NORM(Mash, tab_notes           , textEdit_notes      , Mash::notes                   ),

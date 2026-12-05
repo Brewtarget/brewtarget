@@ -43,6 +43,7 @@ Some new features from old issues.  Plus various bug fix release
 * Hot liquor tank loss: if your equipment has a hot liquor tank (ie its volume is set in the Equipment editor), the "Heat water" brew day instruction now includes the extra water to allow for its loss.
 * Missing translations filled in for all supported languages, so the user interface is now (almost) fully translated.  These new translations are machine-generated and marked for review, so corrections from native speakers are very welcome.
 * Manual is now merged into the main code branch instead of hosted in a separate repository
+* Mash tun weight and specific heat are now held only on equipment (Mash Tun tab of the Equipment editor), so they are no longer on the Legacy tab of the Mash editor.  When you upgrade, if a recipe's equipment has a mash tun but is missing these figures, they are filled in from the recipe's mash, provided this doesn't change things for other recipes using the same equipment.  (Any mash figures that can't be kept are listed in the log file.)  Importing a BeerXML recipe does the same with TUN_WEIGHT and TUN_SPECIFIC_HEAT on its MASH. [962](https://github.com/Brewtarget/brewtarget/issues/962)
 
 ### Bug Fixes
 * Compile error with latest versions of Qt

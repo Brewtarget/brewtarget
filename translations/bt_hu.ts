@@ -2740,7 +2740,7 @@ Kattints az &apos;OK&apos; gombra a(z) %2 bezárásához, hogy frissíthess egy 
         <source>Delete %1 %2?</source>
         <translation type="obsolete">Törlés °%1 %2?</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>EditorBase</name>
     <message>
@@ -5070,15 +5070,15 @@ Ha segítségre van szükséged, nyiss egy hibajegyet itt: %1</translation>
     </message>
     <message>
         <source>Adjust For Equipment</source>
-        <translation type="unfinished">Igazítás a felszereléshez</translation>
+        <translation type="obsolete">Igazítás a felszereléshez</translation>
     </message>
     <message>
         <source>Mash Tun Specific Heat</source>
-        <translation type="unfinished">Cefrézőedény fajhője</translation>
+        <translation type="obsolete">Cefrézőedény fajhője</translation>
     </message>
     <message>
         <source>Mash Tun Weight</source>
-        <translation type="unfinished">Cefrézőedény tömege</translation>
+        <translation type="obsolete">Cefrézőedény tömege</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -5995,7 +5995,7 @@ Készítesz másolatot erről a cefréről ehhez a recepthez, hogy ezt anélkül
         <source>Name</source>
         <translation type="obsolete">Név</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>NamedEntity</name>
     <message>
@@ -14135,14 +14135,6 @@ Tabs</source>
         <translation type="vanished">Felvenni a következő paramétereket, mint a recepthez társított felszerelés alapértékeat</translation>
     </message>
     <message>
-        <source>Tun mass</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tun specific heat (cal/(g*K))</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Main</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14152,10 +14144,6 @@ Tabs</source>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tun specific heat</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -14196,10 +14184,6 @@ Tabs</source>
     </message>
     <message>
         <source>It is better to set this on the sparge step itself.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

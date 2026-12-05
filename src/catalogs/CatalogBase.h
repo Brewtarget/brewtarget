@@ -62,8 +62,7 @@ struct CatalogBaseOptions {
    bool onePerRecipe = false;
 };
 template <CatalogBaseOptions cb> struct is_OnePerRecipe : public std::integral_constant<bool, cb.onePerRecipe>{};
-// See comment in utils/TypeTraits.h for definition of CONCEPT_FIX_UP (and why, for now, we need it)
-template <CatalogBaseOptions cb> concept CONCEPT_FIX_UP IsOnePerRecipe = is_OnePerRecipe<cb>::value;
+template <CatalogBaseOptions cb> concept IsOnePerRecipe = is_OnePerRecipe<cb>::value;
 
 /**
  * \class CatalogBase

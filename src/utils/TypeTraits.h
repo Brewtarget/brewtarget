@@ -68,24 +68,13 @@ template <typename T> struct is_optional_enum<std::optional<T>> : public std::is
 template <typename T> struct is_non_optional_enum : public std::is_enum<T>{};
 
 //
-// This bit requires C++20 or later.  It makes the specialisations of TypeInfo::construct() below a bit less clunky.
-// Older versions of GCC (eg as shipped with Ubuntu 20.04 LTS) have a sort of pre-release support for concepts so we
-// have to use non-standard syntax there.
+// These concepts make the specialisations of TypeInfo::construct() below a bit less clunky.
 //
-// Rather than define every concept twice - once for old compilers and once for new ones, we use the preprocessor to
-// add in the extra word ("bool") if and only if we're using an old compiler.
-//
-#if defined(__linux__ ) && defined(__GNUC__) && (__GNUC__ < 10)
-#define CONCEPT_FIX_UP bool
-#else
-#define CONCEPT_FIX_UP
-#endif
-
-template <typename T> concept CONCEPT_FIX_UP IsOptional      = is_optional<T>::value;
-template <typename T> concept CONCEPT_FIX_UP IsRequiredEnum  = std::is_enum_v<T>;
-template <typename T> concept CONCEPT_FIX_UP IsRequiredOther = !std::is_enum_v<T> && !is_optional<T>::value;
-template <typename T> concept CONCEPT_FIX_UP IsOptionalEnum  = is_optional_enum<T>::value;
-template <typename T> concept CONCEPT_FIX_UP IsOptionalOther = !is_optional_enum<T>::value && is_optional<T>::value;
+template <typename T> concept IsOptional      = is_optional<T>::value;
+template <typename T> concept IsRequiredEnum  = std::is_enum_v<T>;
+template <typename T> concept IsRequiredOther = !std::is_enum_v<T> && !is_optional<T>::value;
+template <typename T> concept IsOptionalEnum  = is_optional_enum<T>::value;
+template <typename T> concept IsOptionalOther = !is_optional_enum<T>::value && is_optional<T>::value;
 
 //
 // In a similar vein it's useful at compile time to be able to know if something is a raw pointer or a shared pointer.
@@ -95,8 +84,8 @@ template <typename T> concept CONCEPT_FIX_UP IsOptionalOther = !is_optional_enum
 template <typename T> struct is_shared_ptr : public std::false_type{};
 template <typename T> struct is_shared_ptr<std::shared_ptr<T>> : public std::true_type{};
 
-template <typename T> concept CONCEPT_FIX_UP IsRawPointer    = std::is_pointer_v<T>;
-template <typename T> concept CONCEPT_FIX_UP IsSharedPointer = is_shared_ptr  <T>::value;
+template <typename T> concept IsRawPointer    = std::is_pointer_v<T>;
+template <typename T> concept IsSharedPointer = is_shared_ptr  <T>::value;
 
 //
 // We currently only use this in one place (trees) but it's potentially useful in multiple places to have a concept for
@@ -110,8 +99,8 @@ template <typename... Ts> struct is_variant<std::variant<Ts...>> : public std::t
 
 template <typename T> struct is_null_variant : public std::false_type{};
 template <>           struct is_null_variant<std::variant<std::monostate>> : public std::true_type{};
-template <typename T> concept CONCEPT_FIX_UP IsNullVariant        = is_variant<T>::value && is_null_variant<T>::value;
-template <typename T> concept CONCEPT_FIX_UP IsSubstantiveVariant = is_variant<T>::value && !is_null_variant<T>::value;
+template <typename T> concept IsNullVariant        = is_variant<T>::value && is_null_variant<T>::value;
+template <typename T> concept IsSubstantiveVariant = is_variant<T>::value && !is_null_variant<T>::value;
 
 //
 // It's useful in AutoCompare at least to be able to tell if a type is QList<NE *> or QList<shared_ptr<NE>>
@@ -119,7 +108,7 @@ template <typename T> concept CONCEPT_FIX_UP IsSubstantiveVariant = is_variant<T
 template <typename T> struct is_qlist_of_ptr : public std::false_type{};
 template <typename T> struct is_qlist_of_ptr<QList<T *>> : public std::true_type{};
 template <typename T> struct is_qlist_of_ptr<QList<std::shared_ptr<T>>> : public std::true_type{};
-template <typename T> concept CONCEPT_FIX_UP IsQListOfPointer = is_qlist_of_ptr<T>::value;
+template <typename T> concept IsQListOfPointer = is_qlist_of_ptr<T>::value;
 
 //
 // It's useful to be able to tell whether class Derived inherits from class template Base.  This is a way to do that,
@@ -134,13 +123,13 @@ struct is_base_class_template_of {
 };
 
 template <template <typename...> typename BaseClassTemplate, typename DerivedClass>
-concept CONCEPT_FIX_UP IsBaseClassTemplateOf = is_base_class_template_of<BaseClassTemplate, DerivedClass>::value_type::value;
+concept IsBaseClassTemplateOf = is_base_class_template_of<BaseClassTemplate, DerivedClass>::value_type::value;
 
 //
 // Where we have optional template parameters (eg TreeModelBase) which default to void, it's useful to tell whether a
 // type is void.
 //
-template <typename T> concept CONCEPT_FIX_UP IsVoid  = std::is_void_v<T>;
+template <typename T> concept IsVoid  = std::is_void_v<T>;
 
 //
 // TODO: Sometimes, inside some template code, we want to know (at compile-time) whether a class has a particular member

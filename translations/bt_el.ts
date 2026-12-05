@@ -2678,7 +2678,7 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
         <source>Delete %1 %2?</source>
         <translation type="obsolete">Διαγραφή %1 %2?</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>EditorBase</name>
     <message>
@@ -4943,15 +4943,15 @@ If you need help, please open an issue at %1</source>
     </message>
     <message>
         <source>Adjust For Equipment</source>
-        <translation type="unfinished">Προσαρμογή στον εξοπλισμό</translation>
+        <translation type="obsolete">Προσαρμογή στον εξοπλισμό</translation>
     </message>
     <message>
         <source>Mash Tun Specific Heat</source>
-        <translation type="unfinished">Ειδική θερμότητα σκεύους σακχαροποίησης</translation>
+        <translation type="obsolete">Ειδική θερμότητα σκεύους σακχαροποίησης</translation>
     </message>
     <message>
         <source>Mash Tun Weight</source>
-        <translation type="unfinished">Βάρος σκεύους σακχαροποίησης</translation>
+        <translation type="obsolete">Βάρος σκεύους σακχαροποίησης</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -14077,7 +14077,7 @@ Tabs</source>
     </message>
     <message>
         <source>Tun mass</source>
-        <translation>μάζα σκεύους</translation>
+        <translation type="vanished">μάζα σκεύους</translation>
     </message>
     <message>
         <source>Tun sp. heat</source>
@@ -14085,7 +14085,7 @@ Tabs</source>
     </message>
     <message>
         <source>Tun specific heat (cal/(g*K))</source>
-        <translation>Συγκεκριμένη θερμοκρασία σκεύους (cal/(g*K))</translation>
+        <translation type="vanished">Συγκεκριμένη θερμοκρασία σκεύους (cal/(g*K))</translation>
     </message>
     <message>
         <source>Main</source>
@@ -14101,7 +14101,7 @@ Tabs</source>
     </message>
     <message>
         <source>Tun specific heat</source>
-        <translation type="unfinished">Ειδική θερμότητα σκεύους</translation>
+        <translation type="obsolete">Ειδική θερμότητα σκεύους</translation>
     </message>
     <message>
         <source>New</source>
@@ -14145,7 +14145,7 @@ Tabs</source>
     </message>
     <message>
         <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
-        <translation type="unfinished">Είναι προτιμότερο να το ορίσετε στον Εξοπλισμό (καρτέλα Σκεύος σακχαροποίησης).  Αυτή η τιμή χρησιμοποιείται μόνο αν ο εξοπλισμός της συνταγής έχει σκεύος σακχαροποίησης χωρίς ορισμένο βάρος και ειδική θερμότητα.  Αγνοείται αν ο εξοπλισμός δεν έχει ξεχωριστό σκεύος σακχαροποίησης (δηλ. η σακχαροποίηση γίνεται στη χύτρα), επειδή τότε το νερό έναρξης θερμαίνεται στο ίδιο δοχείο με τη σακχαροποίηση.</translation>
+        <translation type="obsolete">Είναι προτιμότερο να το ορίσετε στον Εξοπλισμό (καρτέλα Σκεύος σακχαροποίησης).  Αυτή η τιμή χρησιμοποιείται μόνο αν ο εξοπλισμός της συνταγής έχει σκεύος σακχαροποίησης χωρίς ορισμένο βάρος και ειδική θερμότητα.  Αγνοείται αν ο εξοπλισμός δεν έχει ξεχωριστό σκεύος σακχαροποίησης (δηλ. η σακχαροποίηση γίνεται στη χύτρα), επειδή τότε το νερό έναρξης θερμαίνεται στο ίδιο δοχείο με τη σακχαροποίηση.</translation>
     </message>
     <message>
         <source>Sparge</source>

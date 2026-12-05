@@ -2686,7 +2686,7 @@ Klik på &apos;OK&apos; for at afslutte %2, så du kan opgradere til en nyere ve
         <source>Add %1 to recipe</source>
         <translation type="obsolete">Føj %1 til opskrift</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>EditorBase</name>
     <message>
@@ -4786,15 +4786,15 @@ Hvis du har brug for hjælp, bedes du åbne en sag (issue) på %1</translation>
     </message>
     <message>
         <source>Adjust For Equipment</source>
-        <translation type="unfinished">Juster efter udstyr</translation>
+        <translation type="obsolete">Juster efter udstyr</translation>
     </message>
     <message>
         <source>Mash Tun Specific Heat</source>
-        <translation type="unfinished">Mæskekar specifik varme</translation>
+        <translation type="obsolete">Mæskekar specifik varme</translation>
     </message>
     <message>
         <source>Mash Tun Weight</source>
-        <translation type="unfinished">Mæskekar masse</translation>
+        <translation type="obsolete">Mæskekar masse</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -5744,7 +5744,7 @@ Vil du lave en kopi af denne mæskning til den opskrift, så du kan gøre dette 
         <source>Change Boil Size</source>
         <translation type="obsolete">Ændr kogevolumen</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>NamedEntity</name>
     <message>
@@ -14368,7 +14368,7 @@ faner</translation>
     </message>
     <message>
         <source>Tun mass</source>
-        <translation>Beholder masse</translation>
+        <translation type="vanished">Beholder masse</translation>
     </message>
     <message>
         <source>Tun sp. heat</source>
@@ -14376,7 +14376,7 @@ faner</translation>
     </message>
     <message>
         <source>Tun specific heat (cal/(g*K))</source>
-        <translation>Beholder specifiik varmefylde (cal/(kg·K))</translation>
+        <translation type="vanished">Beholder specifiik varmefylde (cal/(kg·K))</translation>
     </message>
     <message>
         <source>Main</source>
@@ -14396,7 +14396,7 @@ faner</translation>
     </message>
     <message>
         <source>Tun specific heat</source>
-        <translation type="unfinished">Karrets specifikke varme</translation>
+        <translation type="obsolete">Karrets specifikke varme</translation>
     </message>
     <message>
         <source>New</source>
@@ -14440,7 +14440,7 @@ faner</translation>
     </message>
     <message>
         <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
-        <translation type="unfinished">Det er bedre at angive dette på udstyret (fanen Mæskekar).  Denne værdi bruges kun, hvis opskriftens udstyr har et mæskekar uden angivet masse og specifik varme.  Den ignoreres, hvis udstyret ikke har et separat mæskekar (dvs. mæskningen foregår i kogekarret), fordi indmæskningsvandet så opvarmes i samme beholder som mæsken.</translation>
+        <translation type="obsolete">Det er bedre at angive dette på udstyret (fanen Mæskekar).  Denne værdi bruges kun, hvis opskriftens udstyr har et mæskekar uden angivet masse og specifik varme.  Den ignoreres, hvis udstyret ikke har et separat mæskekar (dvs. mæskningen foregår i kogekarret), fordi indmæskningsvandet så opvarmes i samme beholder som mæsken.</translation>
     </message>
     <message>
         <source>Sparge</source>

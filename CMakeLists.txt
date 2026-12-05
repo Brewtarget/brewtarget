@@ -337,7 +337,7 @@ if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$" AND NOT MSVC)
 endif()
 
 #
-# On Ubuntu 22.04, the packages for Qt6 differ from those for Qt5 in that they require you to build with the PIC option,
+# On Ubuntu, the packages for Qt6 differ from those for Qt5 in that they require you to build with the PIC option,
 # otherwise we'll get the error: "You must build your code with position independent code if Qt was built with
 # -reduce-relocations. " "Compile your code with -fPIC (and not with -fPIE)."
 #
@@ -409,16 +409,10 @@ message(STATUS "Doing ${CMAKE_BUILD_TYPE} build (DO_RELEASE_BUILD = ${DO_RELEASE
 # Note that if you change the minimum Qt version, you need to make corresponding changes to the .github/workflows/*.yml
 # files so that GitHub uses the appropriate version of Qt for the automated builds.
 #
-if(UNIX AND NOT APPLE)
-   execute_process(COMMAND lsb_release -rs OUTPUT_VARIABLE RELEASE_VERSION OUTPUT_STRIP_TRAILING_WHITESPACE)
-   # As of 2024-09-30:
-   #   - Qt 6.2.4 is the maximum available in Ubuntu 22.04 (Jammy).
-   #   - Qt 6.4.2 is the maximum available in Ubuntu 24.04 (Noble).
-   set(QT_MIN_VERSION 6.2.4)
-else()
-   # Windows and Mac may have newer versions, but we keep everything the same for now
-   set(QT_MIN_VERSION 6.2.4)
-endif()
+# Qt 6.4.2 is the maximum available in Ubuntu 24.04 (Noble), which is the oldest version of Ubuntu we support.  Windows
+# and Mac may have newer versions, but we keep everything the same for now.
+#
+set(QT_MIN_VERSION 6.4.2)
 
 if(APPLE)
    #
@@ -1194,6 +1188,7 @@ add_test(NAME SerializationTests.testNullSentinel                   COMMAND ./${
 add_test(NAME SerializationTests.testBeerJsonRoundTrip              COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerJsonRoundTrip             )
 add_test(NAME SerializationTests.testAllInOneEquipmentImport        COMMAND ./${fileName_unitTestRunner} SerializationTests testAllInOneEquipmentImport       )
 add_test(NAME SerializationTests.testBeerXmlFoundationVolume        COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerXmlFoundationVolume       )
+add_test(NAME SerializationTests.testBeerXmlMashTunFigures          COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerXmlMashTunFigures         )
 add_test(NAME SerializationTests.testFolderPaths                    COMMAND ./${fileName_unitTestRunner} SerializationTests testFolderPaths                   )
 add_test(NAME SerializationTests.testEquipmentComparison            COMMAND ./${fileName_unitTestRunner} SerializationTests testEquipmentComparison           )
 add_test(NAME SerializationTests.testEquipmentVolumes               COMMAND ./${fileName_unitTestRunner} SerializationTests testEquipmentVolumes              )

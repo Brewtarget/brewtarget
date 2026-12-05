@@ -53,9 +53,8 @@ AddPropertyName(supplier       )
 //
 // Only classes that derive from Ingredient have inventory.
 //
-// See comment in utils/TypeTraits.h for definition of CONCEPT_FIX_UP (and why, for now, we need it)
-template <typename NE> concept CONCEPT_FIX_UP    CanHaveStockPurchase = std::is_base_of_v<Ingredient, NE>;
-template <typename NE> concept CONCEPT_FIX_UP CannotHaveStockPurchase = std::negation_v<std::is_base_of<Ingredient, NE>>;
+template <typename NE> concept    CanHaveStockPurchase = std::is_base_of_v<Ingredient, NE>;
+template <typename NE> concept CannotHaveStockPurchase = std::negation_v<std::is_base_of<Ingredient, NE>>;
 
 /**
  * \brief Class representing the acquisition (eg purchase) of an ingredient (Hop/Fermentable/Yeast/Misc/WaterAdjustment).

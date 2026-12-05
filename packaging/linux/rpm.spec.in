@@ -82,19 +82,19 @@ Requires    : \
    libstdc++6-32bit      >= 12.2.0, \
    libgcc_s1             >= 12.2.0, \
    libstdc++6            >= 12.2.0, \
-   libQt6Core6           >= 6.2.4 , \
-   libQt6Gui6            >= 6.2.4 , \
-   libQt6Multimedia6     >= 6.2.4 , \
-   libQt6Network6        >= 6.2.4 , \
-   libQt6PrintSupport6   >= 6.2.4 , \
-   libQt6Sql6            >= 6.2.4 , \
-   qt6-sql-sqlite        >= 6.2.4 , \
-   libqt6svg6            >= 6.2.4 , \
-   libQt6Widgets6        >= 6.2.4 , \
-   libopenssl3           >= 3.0.2 , \
-   qt6-translations-l10n >= 6.2.4
+   libQt6Core6           >= 6.4.2 , \
+   libQt6Gui6            >= 6.4.2 , \
+   libQt6Multimedia6     >= 6.4.2 , \
+   libQt6Network6        >= 6.4.2 , \
+   libQt6PrintSupport6   >= 6.4.2 , \
+   libQt6Sql6            >= 6.4.2 , \
+   qt6-sql-sqlite        >= 6.4.2 , \
+   libqt6svg6            >= 6.4.2 , \
+   libQt6Widgets6        >= 6.4.2 , \
+   libopenssl3           >= 3.0.13, \
+   qt6-translations-l10n >= 6.4.2
 Recommends  : \
-   qt6-sql-postgresql    >= 6.2.4
+   qt6-sql-postgresql    >= 6.4.2
 
 # Description is done in a different way, perhaps because it's a multi-line field
 %description

@@ -62,6 +62,27 @@ protected:
 
 private:
    /**
+    * \brief BeerXML has TUN_WEIGHT and TUN_SPECIFIC_HEAT on both EQUIPMENT and MASH.  We only hold these figures on
+    *        \c Equipment (because the tun is part of the equipment), so \c XmlMashRecord holds on to any it reads in
+    *        from the MASH record, and here we use them, where we can, on the recipe's equipment.  This mirrors what we
+    *        do for existing recipes in the database upgrade that removed these fields from \c Mash (see
+    *        \c migrate_to_24 in \c DatabaseSchemaHelper.cpp).
+    *
+    *        We can only do this if:
+    *           - the recipe has equipment, and it has a separate mash tun (otherwise the figures would not be used);
+    *           - the equipment doesn't already have both tun figures (in which case those would be used);
+    *           - the MASH has both figures (as they only mean anything as a pair); and
+    *           - the equipment is not used by any other recipe (as we don't want to change things for other recipes).
+    *        If so, we set both figures on the equipment, replacing any single one it already had.
+    *        Where we have to ignore some or all of the figures from the MASH record, we log it.
+    *
+    * \param recipe The newly read-in recipe
+    * \param recipeIsDuplicate \c true if \c recipe turned out to be a duplicate of one we already have (and so is
+    *                          being discarded), in which case all we do is log that we're ignoring the figures.
+    */
+   void handleMashTunFigures(Recipe const & recipe, bool const recipeIsDuplicate) const;
+
+   /**
     * \brief Add to the recipe child (ie contained) objects of type CNE that have already been read in and stored
     */
    template<typename CNE> void addChildren();

@@ -3804,15 +3804,15 @@ Laguntza behar baduzu, ireki arazo-txosten bat hemen: %1</translation>
     </message>
     <message>
         <source>Adjust For Equipment</source>
-        <translation type="unfinished">Doitu ekipamendurako</translation>
+        <translation type="obsolete">Doitu ekipamendurako</translation>
     </message>
     <message>
         <source>Mash Tun Specific Heat</source>
-        <translation type="unfinished">Maserazio-upelaren bero espezifikoa</translation>
+        <translation type="obsolete">Maserazio-upelaren bero espezifikoa</translation>
     </message>
     <message>
         <source>Mash Tun Weight</source>
-        <translation type="unfinished">Maserazio-upelaren pisua</translation>
+        <translation type="obsolete">Maserazio-upelaren pisua</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -10557,11 +10557,11 @@ fitxak</translation>
     </message>
     <message>
         <source>Tun mass</source>
-        <translation type="unfinished">Upelaren masa</translation>
+        <translation type="obsolete">Upelaren masa</translation>
     </message>
     <message>
         <source>Tun specific heat (cal/(g*K))</source>
-        <translation type="unfinished">Upelaren bero espezifikoa (cal/(g*K))</translation>
+        <translation type="obsolete">Upelaren bero espezifikoa (cal/(g*K))</translation>
     </message>
     <message>
         <source>Main</source>
@@ -10577,7 +10577,7 @@ fitxak</translation>
     </message>
     <message>
         <source>Tun specific heat</source>
-        <translation type="unfinished">Upelaren bero espezifikoa</translation>
+        <translation type="obsolete">Upelaren bero espezifikoa</translation>
     </message>
     <message>
         <source>New</source>
@@ -10621,7 +10621,7 @@ fitxak</translation>
     </message>
     <message>
         <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
-        <translation type="unfinished">Hobe da hau Ekipamenduan ezartzea (Maserazio-upela fitxan).  Balio hau errezetaren ekipamenduak pisurik eta bero espezifikorik gabeko maserazio-upela badu soilik erabiltzen da.  Ez da kontuan hartzen ekipamenduak maserazio-upel bereizirik ez badu (hau da, maserazioa galdaran egiten bada), infusio-ura maserazioaren ontzi berean berotzen baita orduan.</translation>
+        <translation type="obsolete">Hobe da hau Ekipamenduan ezartzea (Maserazio-upela fitxan).  Balio hau errezetaren ekipamenduak pisurik eta bero espezifikorik gabeko maserazio-upela badu soilik erabiltzen da.  Ez da kontuan hartzen ekipamenduak maserazio-upel bereizirik ez badu (hau da, maserazioa galdaran egiten bada), infusio-ura maserazioaren ontzi berean berotzen baita orduan.</translation>
     </message>
     <message>
         <source>Sparge</source>

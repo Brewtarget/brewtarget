@@ -17,7 +17,8 @@
 
 #include <cstdlib>
 
-// Ubuntu 22.04 ships with an old version of GCC which doesn't have support for std::format
+// All the compilers we use on Linux and Windows support std::format, but we keep the feature test in case the standard
+// library on Mac does not (eg because of the macOS deployment target)
 #if defined(__cpp_lib_format) && __cpp_lib_format >= 201907L
    #include <format>
 #endif
@@ -1324,7 +1325,7 @@ namespace DotBeer {
                                       userMessage{userMessage},
                                       writtenToFile{false},
                                       outputDocument{} {
-         // Ubuntu 22.04 ships with an old version of GCC which doesn't have support for std::format
+         // See comment above about std::format
          std::string const outputBy{
 #if defined(__cpp_lib_format) && __cpp_lib_format >= 201907L
             std::format("{} v{}", CONFIG_APPLICATION_NAME_UC, CONFIG_VERSION_STRING)
