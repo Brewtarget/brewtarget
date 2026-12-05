@@ -39,11 +39,8 @@
 #endif
 
 QString Mash::localisedName() { return tr("Mash"); }
-QString Mash::localisedName_equipAdjust          () { return tr("Adjust For Equipment"     ); }
 QString Mash::localisedName_keptInSync           () { return tr("Automatically Adjust"     ); }
 QString Mash::localisedName_grainTemp_c          () { return tr("Initial Grain Temperature"); }
-QString Mash::localisedName_tunSpecificHeat_calGC() { return tr("Mash Tun Specific Heat"   ); }
-QString Mash::localisedName_tunWeight_kg         () { return tr("Mash Tun Weight"          ); }
 QString Mash::localisedName_notes                () { return tr("Notes"                    ); }
 QString Mash::localisedName_ph                   () { return tr("pH"                       ); }
 QString Mash::localisedName_spargeTemp_c         () { return tr("Sparge Temperature"       ); }
@@ -60,8 +57,6 @@ bool Mash::compareWith(NamedEntity const & other, QList<BtStringConst const *> *
       AUTO_PROPERTY_COMPARE(this, rhs, m_initialTunTemp_c     , PropertyNames::Mash::initialTunTemp_c     , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE(this, rhs, m_spargeTemp_c         , PropertyNames::Mash::spargeTemp_c         , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE(this, rhs, m_ph                   , PropertyNames::Mash::ph                   , propertiesThatDiffer) &&
-      AUTO_PROPERTY_COMPARE(this, rhs, m_tunWeight_kg         , PropertyNames::Mash::tunWeight_kg         , propertiesThatDiffer) &&
-      AUTO_PROPERTY_COMPARE(this, rhs, m_tunSpecificHeat_calGC, PropertyNames::Mash::tunSpecificHeat_calGC, propertiesThatDiffer) &&
       // Parent classes have to be equal too
       this->FolderPropertyBase<Mash>             ::doCompareWith(rhs, propertiesThatDiffer) &&
       this->LockablePropertyBase<Mash>::doCompareWith(rhs, propertiesThatDiffer) &&
@@ -77,14 +72,11 @@ TypeLookup const Mash::typeLookup {
    "Mash",
    {
       PROPERTY_TYPE_LOOKUP_ENTRY(Mash, keptInSync           , m_keptInSync           , BOOL_INFO_NO_YES                          ),
-      PROPERTY_TYPE_LOOKUP_ENTRY(Mash, equipAdjust          , m_equipAdjust          , BOOL_INFO_NO_YES                          ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Mash, grainTemp_c          , m_grainTemp_c          , Measurement::PhysicalQuantity::Temperature, DisplayInfo::Precision{1}),
       PROPERTY_TYPE_LOOKUP_ENTRY(Mash, notes                , m_notes                ,           NonPhysicalQuantity::String     ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Mash, ph                   , m_ph                   , Measurement::PhysicalQuantity::Acidity    ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Mash, spargeTemp_c         , m_spargeTemp_c         , Measurement::PhysicalQuantity::Temperature),
-      PROPERTY_TYPE_LOOKUP_ENTRY(Mash, tunSpecificHeat_calGC, m_tunSpecificHeat_calGC, Measurement::PhysicalQuantity::SpecificHeatCapacity),
       PROPERTY_TYPE_LOOKUP_ENTRY(Mash, initialTunTemp_c     , m_initialTunTemp_c     , Measurement::PhysicalQuantity::Temperature),
-      PROPERTY_TYPE_LOOKUP_ENTRY(Mash, tunWeight_kg         , m_tunWeight_kg         , Measurement::PhysicalQuantity::Mass       ),
       PROPERTY_TYPE_LOOKUP_NO_MV(Mash, totalMashWater_l     , totalMashWater_l       , Measurement::PhysicalQuantity::Volume     , DisplayInfo::Precision{1}), // Calculated, not in DB
       PROPERTY_TYPE_LOOKUP_NO_MV(Mash, totalTime_mins       , totalTime_mins         , Measurement::PhysicalQuantity::Time       , DisplayInfo::Precision{0}), // Calculated, not in DB
    },
@@ -108,10 +100,6 @@ Mash::Mash(QString name) :
    m_initialTunTemp_c     {std::nullopt},
    m_spargeTemp_c         {std::nullopt},
    m_ph                   {0.0 },
-   // Not set means use the figures from the equipment -- see Recipe::mashTunHeatCapacity_kcalC
-   m_tunWeight_kg         {std::nullopt},
-   m_tunSpecificHeat_calGC{std::nullopt},
-   m_equipAdjust          {true},
    m_keptInSync           {false} {
 
    CONSTRUCTOR_END
@@ -128,9 +116,6 @@ Mash::Mash(NamedParameterBundle const & namedParameterBundle) :
    SET_REGULAR_FROM_NPB(m_initialTunTemp_c     , namedParameterBundle, PropertyNames::Mash::initialTunTemp_c     ),
    SET_REGULAR_FROM_NPB(m_spargeTemp_c         , namedParameterBundle, PropertyNames::Mash::spargeTemp_c         ),
    SET_REGULAR_FROM_NPB(m_ph                   , namedParameterBundle, PropertyNames::Mash::ph                   ),
-   SET_REGULAR_FROM_NPB(m_tunWeight_kg         , namedParameterBundle, PropertyNames::Mash::tunWeight_kg         ),
-   SET_REGULAR_FROM_NPB(m_tunSpecificHeat_calGC, namedParameterBundle, PropertyNames::Mash::tunSpecificHeat_calGC),
-   SET_REGULAR_FROM_NPB(m_equipAdjust          , namedParameterBundle, PropertyNames::Mash::equipAdjust          ),
    SET_REGULAR_FROM_NPB(m_keptInSync           , namedParameterBundle, PropertyNames::Mash::keptInSync           , false) {
 
    //
@@ -158,9 +143,6 @@ Mash::Mash(Mash const & other) :
    m_initialTunTemp_c     {other.m_initialTunTemp_c     },
    m_spargeTemp_c         {other.m_spargeTemp_c         },
    m_ph                   {other.m_ph                   },
-   m_tunWeight_kg         {other.m_tunWeight_kg         },
-   m_tunSpecificHeat_calGC{other.m_tunSpecificHeat_calGC},
-   m_equipAdjust          {other.m_equipAdjust          },
    m_keptInSync           {other.m_keptInSync           } {
 
    CONSTRUCTOR_END
@@ -175,9 +157,6 @@ QString               Mash::notes                () const { return this->m_notes
 std::optional<double> Mash::initialTunTemp_c     () const { return this->m_initialTunTemp_c     ; }
 std::optional<double> Mash::spargeTemp_c         () const { return this->m_spargeTemp_c         ; }
 std::optional<double> Mash::ph                   () const { return this->m_ph                   ; }
-std::optional<double> Mash::tunWeight_kg         () const { return this->m_tunWeight_kg         ; }
-std::optional<double> Mash::tunSpecificHeat_calGC() const { return this->m_tunSpecificHeat_calGC; }
-bool                  Mash::equipAdjust          () const { return this->m_equipAdjust          ; }
 bool                  Mash::keptInSync               () const { return this->m_keptInSync              ; }
 
 //============================================= "SETTER" MEMBER FUNCTIONS ==============================================
@@ -186,9 +165,6 @@ void Mash::setNotes                (QString               const & val) { SET_AND
 void Mash::setInitialTunTemp_c     (std::optional<double> const   val) { SET_AND_NOTIFY(PropertyNames::Mash::initialTunTemp_c     , this->m_initialTunTemp_c     , val                                              ); return; }
 void Mash::setSpargeTemp_c         (std::optional<double> const   val) { SET_AND_NOTIFY(PropertyNames::Mash::spargeTemp_c         , this->m_spargeTemp_c         , val                                              ); return; }
 void Mash::setPh                   (std::optional<double> const   val) { SET_AND_NOTIFY(PropertyNames::Mash::ph                   , this->m_ph                   , this->enforceMinAndMax(val, "pH", 0.0, 14.0, 7.0)); return; }
-void Mash::setTunWeight_kg         (std::optional<double> const   val) { SET_AND_NOTIFY(PropertyNames::Mash::tunWeight_kg         , this->m_tunWeight_kg         , this->enforceMin(val, "tun weight")              ); return; }
-void Mash::setTunSpecificHeat_calGC(std::optional<double> const   val) { SET_AND_NOTIFY(PropertyNames::Mash::tunSpecificHeat_calGC, this->m_tunSpecificHeat_calGC, this->enforceMin(val, "specific heat")           ); return; }
-void Mash::setEquipAdjust          (bool                  const   val) { SET_AND_NOTIFY(PropertyNames::Mash::equipAdjust          , this->m_equipAdjust          , val                                              ); return; }
 void Mash::setKeptInSync               (bool                  const   val) { SET_AND_NOTIFY(PropertyNames::Mash::keptInSync           , this->m_keptInSync           , val                                              ); return; }
 
 // === other methods ===

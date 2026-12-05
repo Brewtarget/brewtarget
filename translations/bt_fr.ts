@@ -2731,7 +2731,7 @@ Cliquez sur « OK » pour quitter %2 afin de pouvoir passer à une version plus 
         <source>Delete %1 %2?</source>
         <translation type="obsolete">Supprimer %1 %2 ?</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>EditorBase</name>
     <message>
@@ -5094,15 +5094,15 @@ Si vous avez besoin d&apos;aide, veuillez ouvrir un ticket sur %1</translation>
     </message>
     <message>
         <source>Adjust For Equipment</source>
-        <translation type="unfinished">Ajuster selon l&apos;équipement</translation>
+        <translation type="obsolete">Ajuster selon l&apos;équipement</translation>
     </message>
     <message>
         <source>Mash Tun Specific Heat</source>
-        <translation type="unfinished">Chaleur spécifique de la cuve matière</translation>
+        <translation type="obsolete">Chaleur spécifique de la cuve matière</translation>
     </message>
     <message>
         <source>Mash Tun Weight</source>
-        <translation type="unfinished">Poids de la cuve matière</translation>
+        <translation type="obsolete">Poids de la cuve matière</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -6023,7 +6023,7 @@ Voulez-vous faire une copie de cet empâtage pour cette recette, afin de pouvoir
         <source>Name</source>
         <translation type="obsolete">Nom</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>NamedEntity</name>
     <message>
@@ -14472,7 +14472,7 @@ optionnelles</translation>
     </message>
     <message>
         <source>Tun mass</source>
-        <translation>Poids</translation>
+        <translation type="vanished">Poids</translation>
     </message>
     <message>
         <source>Tun sp. heat</source>
@@ -14480,7 +14480,7 @@ optionnelles</translation>
     </message>
     <message>
         <source>Tun specific heat (cal/(g*K))</source>
-        <translation>Chaleur spécifique de la cuve matière (cal/(g*K))</translation>
+        <translation type="vanished">Chaleur spécifique de la cuve matière (cal/(g*K))</translation>
     </message>
     <message>
         <source>Main</source>
@@ -14496,7 +14496,7 @@ optionnelles</translation>
     </message>
     <message>
         <source>Tun specific heat</source>
-        <translation type="unfinished">Chaleur spécifique de la cuve</translation>
+        <translation type="obsolete">Chaleur spécifique de la cuve</translation>
     </message>
     <message>
         <source>New</source>
@@ -14540,7 +14540,7 @@ optionnelles</translation>
     </message>
     <message>
         <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
-        <translation type="unfinished">Il est préférable de définir ceci dans l&apos;équipement (onglet Cuve matière).  Cette valeur n&apos;est utilisée que si l&apos;équipement de la recette a une cuve matière sans poids ni chaleur spécifique définis.  Elle est ignorée si l&apos;équipement n&apos;a pas de cuve matière séparée (c.-à-d. si l&apos;empâtage se fait dans la chaudière), car l&apos;eau d&apos;empâtage est alors chauffée dans la même cuve que la maische.</translation>
+        <translation type="obsolete">Il est préférable de définir ceci dans l&apos;équipement (onglet Cuve matière).  Cette valeur n&apos;est utilisée que si l&apos;équipement de la recette a une cuve matière sans poids ni chaleur spécifique définis.  Elle est ignorée si l&apos;équipement n&apos;a pas de cuve matière séparée (c.-à-d. si l&apos;empâtage se fait dans la chaudière), car l&apos;eau d&apos;empâtage est alors chauffée dans la même cuve que la maische.</translation>
     </message>
     <message>
         <source>Sparge</source>

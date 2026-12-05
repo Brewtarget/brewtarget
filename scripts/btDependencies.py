@@ -21,7 +21,6 @@
 #-----------------------------------------------------------------------------------------------------------------------
 # Python built-in modules we use
 #-----------------------------------------------------------------------------------------------------------------------
-from decimal import Decimal
 import getpass
 import os
 import packaging.version
@@ -111,7 +110,6 @@ def installDependencies():
          #  - To keep us on our toes, some of the package name formats change between Qt5 and Qt6.  Eg qtmultimedia5-dev
          #    becomes qt6-multimedia-dev, qtbase5-dev becomes qt6-base-dev.  Also libqt5multimedia5-plugins has no
          #    direct successor in Qt6.
-         #  - The package called 'libqt6svg6-dev' in Ubuntu 22.04, is renamed to 'qt6-svg-dev' from Ubuntu 24.04.
          #
          # I have struggled to find how to install a Qt6 version of lupdate.  Compilation on Ubuntu 24.04 seems to work
          # fine with the 5.15.13 version of lupdate, so we'll make sure that's installed.  Various other comments below
@@ -119,10 +117,6 @@ def installDependencies():
          #
          btLogger.log.info('Ensuring libraries and frameworks are installed')
          btExecute.abortOnRunFail(subprocess.run(['sudo', 'apt-get', 'update']))
-
-         qt6svgDevPackage = 'qt6-svg-dev'
-         if ('Ubuntu' == distroName and Decimal(distroRelease) < Decimal('24.04')):
-            qt6svgDevPackage = 'libqt6svg6-dev'
 
          #
          # We could install all these with a single command, but it's slightly easier to debug problems if we do the
@@ -165,7 +159,7 @@ def installDependencies():
             'qt6-multimedia-dev',
             'qt6-tools-dev',
             'qt6-translations-l10n', # Puts all the *.qm files in /usr/share/qt6/translations
-            qt6svgDevPackage,
+            'qt6-svg-dev',
             'qttools5-dev-tools', # For Qt5 version of lupdate, per comment above
             'qt6-tools-dev-tools',
             'doxygen',
@@ -192,39 +186,6 @@ def installDependencies():
                   ['sudo', 'apt', 'install', '-y', packageToInstall]
                )
             )
-
-         #
-         # Thanks to the build-essential package (installed if necessary above), we know there is now _some_ version of
-         # g++ on the system.  We actually need g++ 10 or newer because g++ 9 does not includes the <concepts> header.
-         # So, on older releases (eg Ubuntu 20.04), we need to install a newer g++ (which will sit alongside the system
-         # default one).
-         #
-         minGppVersion = packaging.version.parse('10.1.0')
-         gppVersionOutput = btExecute.abortOnRunFail(
-            subprocess.run(['g++', '--version'], encoding = "utf-8", capture_output = True)
-         )
-         # We only want the first line of the output from `g++ --version`.  The rest is just the copyright notice.
-         gppVersionLine = str(gppVersionOutput.stdout).split('\n', 1)[0]
-         btLogger.log.debug('"g++ --version" returned ' + str(gppVersionOutput.stdout))
-         # The version line will be something along the lines of "g++ (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0", so we
-         # split on spaces and take the last field.
-         gppVersionRaw = gppVersionLine.split(' ')[-1]
-         gppVersionFound = packaging.version.parse(gppVersionRaw)
-         btLogger.log.debug('Parsed as ' + str(gppVersionFound) + '.')
-         if (gppVersionFound < minGppVersion):
-            btLogger.log.info('Installing gcc/g++ 10 as current version is ' + str(gppVersionFound))
-            btExecute.abortOnRunFail(subprocess.run(['sudo', 'apt', 'install', '-y', 'gcc-10', 'g++-10']))
-            #
-            # Now we have to tell the system to use the version 10 compiler by default.  This is a little bit high-
-            # handed, but we need a way for the automated "old Linux" build to work and I can't find another way to make
-            # both Meson and CMake use the version 10 compiler rather than the system default one.
-            #
-            # This is relatively easily reversible for anyone setting up a local build.
-            #
-            btLogger.log.info('Running "update-alternatives" command to set gcc/g++ 10 as default compiler')
-            btExecute.abortOnRunFail(subprocess.run([
-               'sudo', 'update-alternatives', '--install', '/usr/bin/gcc', 'gcc', '/usr/bin/gcc-10', '60', '--slave', '/usr/bin/g++', 'g++', '/usr/bin/g++-10'
-            ]))
 
          #
          # We need a recent version of Boost, ie Boost 1.79 or newer, to use Boost.JSON.  For Windows and Mac this is
@@ -438,39 +399,6 @@ def installDependencies():
                      ['sudo', 'chmod', '--recursive', 'a+rw', tmpDirName]
                   )
                )
-
-         #
-         # Although Ubuntu 24.04 gives us Meson 1.3.2, Ubuntu 22.04 packages only have Meson 0.61.2.  We need Meson
-         # 0.63.0 or later.  In this case it means we have to install Meson via pip, which is not ideal on Linux.
-         #
-         # Specifically, as explained at https://mesonbuild.com/Getting-meson.html#installing-meson-with-pip, although
-         # using the pip3 install gets a newer version, we have to do the pip install as root (which is normally not
-         # recommended).  If we don't do this, then running `meson install` (or even `sudo meson install`) will barf on
-         # Linux (because we need to be able to install files into system directories).
-         #
-         # So, where a sufficiently recent version of Meson is available in the distro packages (eg
-         # `sudo apt install meson` on Ubuntu etc) it is much better to install this.   Installing via pip is a last
-         # resort.
-         #
-         # The distro ID we get from 'lsb_release -is' will be 'Ubuntu' for all the variants of Ubuntu (eg including
-         # Kubuntu).  Not sure what happens on derivatives such as Linux Mint though.
-         #
-         # ANOTHER problem on Ubuntu 22.04 is that lupdate doesn't work with Qt6, because it runs qtchooser which does
-         # not work with Qt6 on Ubuntu 22.04 because of the following "won't fix"
-         # bug: https://bugs.launchpad.net/ubuntu/+source/qtchooser/+bug/1964763.  The workaround suggested at
-         # https://askubuntu.com/questions/1460242/ubuntu-22-04-with-qt6-qmake-could-not-find-a-qt-installation-of is
-         # to run `sudo qtchooser -install qt6 $(which qmake6)`, so that's what we do here after sorting out the Meson
-         # install.
-         #
-         if ('Ubuntu' == distroName and Decimal(distroRelease) < Decimal('24.04')):
-            btLogger.log.info('Installing newer version of Meson the hard way')
-            btExecute.abortOnRunFail(subprocess.run(['sudo', 'apt', 'remove', '-y', 'meson']))
-            btExecute.abortOnRunFail(subprocess.run(['sudo', 'pip3', 'install', 'meson==1.10.2'])) # Temporary workaround for https://github.com/mesonbuild/meson/issues/15705
-            #
-            # Now fix lupdate
-            #
-            fullPath_qmake6 = shutil.which('qmake6')
-            btExecute.abortOnRunFail(subprocess.run(['sudo', 'qtchooser', '-install', 'qt6', fullPath_qmake6]))
 
       #-----------------------------------------------------------------------------------------------------------------
       #--------------------------------------------- Windows Dependencies ----------------------------------------------

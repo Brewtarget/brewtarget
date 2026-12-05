@@ -15,6 +15,8 @@
  =====================================================================================================================*/
 #include "unitTests/DatabaseTests.h"
 
+#include <cmath>
+
 #include <QDebug>
 #include <QDir>
 #include <QFile>
@@ -27,6 +29,7 @@
 #include <QSqlRecord>
 #include <QString>
 #include <QStringList>
+
 #include <QtTest/QtTest>
 
 #include "config.h"
@@ -56,6 +59,69 @@ namespace {
     *        \c DatabaseSchemaHelper::schemaVersion maps to 3.)
     */
    int constexpr brewtarget231SchemaVersion = 3;
+
+   /**
+    * \brief The last schema version in which \c mash had tun weight and specific heat columns.  We stop the upgrade
+    *        here to set up some data for testing the next migration (\c migrate_to_24 in DatabaseSchemaHelper.cpp).
+    */
+   int constexpr lastSchemaVersionWithMashTunFigures = 23;
+
+   /**
+    * \brief Run a query that we don't expect to fail, logging if it does
+    */
+   bool runQuery(QSqlDatabase const & connection, QString const & sql, QVariantList const & bindValues = {}) {
+      QSqlQuery query{connection};
+      query.prepare(sql);
+      for (QVariant const & bindValue : bindValues) {
+         query.addBindValue(bindValue);
+      }
+      if (!query.exec()) {
+         qCritical() << Q_FUNC_INFO << "Error running" << sql << ":" << query.lastError().text();
+         qDebug().noquote() << Q_FUNC_INFO << Logging::getStackTrace();
+         return false;
+      }
+      return true;
+   }
+
+   /**
+    * \return The first \c numIds IDs from \c tableName, or fewer if there aren't that many rows
+    */
+   QList<int> firstIds(QSqlDatabase const & connection, QString const & tableName, int const numIds) {
+      QList<int> ids;
+      QSqlQuery query{connection};
+      if (!query.exec(QString{"SELECT id FROM %1 ORDER BY id"}.arg(tableName))) {
+         qCritical() << Q_FUNC_INFO << "Error reading IDs from" << tableName << ":" << query.lastError().text();
+         return ids;
+      }
+      while (ids.size() < numIds && query.next()) {
+         ids.append(query.value(0).toInt());
+      }
+      return ids;
+   }
+
+   /**
+    * \brief Mash tun weight and specific heat of an equipment record, as raw values from the DB (so null QVariant for
+    *        NULL)
+    */
+   struct EquipmentTunFigures {
+      QVariant weight;
+      QVariant specificHeat;
+   };
+   EquipmentTunFigures equipmentTunFigures(QSqlDatabase const & connection, int const equipmentId) {
+      QSqlQuery query{connection};
+      query.prepare("SELECT mash_tun_weight_kg, mash_tun_specific_heat_calgc FROM equipment WHERE id = ?");
+      query.addBindValue(equipmentId);
+      if (!query.exec() || !query.next()) {
+         qCritical() << Q_FUNC_INFO << "Error reading equipment #" << equipmentId << ":" << query.lastError().text();
+         return {};
+      }
+      return {query.value(0), query.value(1)};
+   }
+
+   bool isUnset(QVariant const & value) { return value.isNull(); }
+   bool isValue(QVariant const & value, double const expected) {
+      return !value.isNull() && std::abs(value.toDouble() - expected) < 0.000001;
+   }
 
    /**
     * \brief RAII wrapper for a SQLite connection that we open just for the test.  It's important to remove the
@@ -184,13 +250,126 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    }
 
    //
-   // This is the main thing we are testing!
+   // This is the main thing we are testing!  We do it in two stages so that we can set up some data to test the
+   // migration that removes tun weight and specific heat from mash (and, where it can, copies them to equipment).
    //
    QVERIFY(DatabaseSchemaHelper::migrate(Database::instance(Database::DbType::SQLite),
                                          brewtarget231SchemaVersion,
+                                         lastSchemaVersionWithMashTunFigures,
+                                         connection));
+   QCOMPARE(DatabaseSchemaHelper::schemaVersion(connection), lastSchemaVersionWithMashTunFigures);
+
+   //
+   // Start with a clean slate: no recipe has equipment, and no mash has tun figures
+   //
+   QVERIFY(runQuery(connection, "UPDATE recipe SET equipment_id = NULL, deleted = ?", {false}));
+   QVERIFY(runQuery(connection, "UPDATE mash SET tun_weight_kg = NULL, tun_specific_heat_calgc = NULL"));
+   QList<int> const recipeIds    = firstIds(connection, "recipe"   , 10);
+   QList<int> const equipmentIds = firstIds(connection, "equipment", 8);
+   QList<int> const mashIds      = firstIds(connection, "mash"     , 8);
+   QCOMPARE(recipeIds   .size(), 10);
+   QCOMPARE(equipmentIds.size(), 8);
+   QCOMPARE(mashIds     .size(), 8);
+   auto setUpEquipment = [&](int const index, double const volume_l, QVariant const weight, QVariant const specificHeat) {
+      return runQuery(
+         connection,
+         "UPDATE equipment SET mash_tun_volume_l = ?, mash_tun_weight_kg = ?, mash_tun_specific_heat_calgc = ? "
+         "WHERE id = ?",
+         {volume_l, weight, specificHeat, equipmentIds.at(index)}
+      );
+   };
+   auto setUpMash = [&](int const index, QVariant const weight, QVariant const specificHeat) {
+      return runQuery(connection,
+                      "UPDATE mash SET tun_weight_kg = ?, tun_specific_heat_calgc = ? WHERE id = ?",
+                      {weight, specificHeat, mashIds.at(index)});
+   };
+   auto setUpRecipe = [&](int const index, int const equipmentIndex, int const mashIndex) {
+      return runQuery(connection,
+                      "UPDATE recipe SET equipment_id = ?, mash_id = ? WHERE id = ?",
+                      {equipmentIds.at(equipmentIndex), mashIds.at(mashIndex), recipeIds.at(index)});
+   };
+   QVariant const notSet{QMetaType::fromType<double>()};
+   // Equipment used by one recipe, with no tun figures: should get the mash ones
+   QVERIFY(setUpEquipment(0, 40.0, notSet, notSet));
+   QVERIFY(setUpMash(0, 5.0, 0.12));
+   QVERIFY(setUpRecipe(0, 0, 0));
+   // Equipment used by two recipes, only one of which has mash tun figures: should be left alone
+   QVERIFY(setUpEquipment(1, 40.0, notSet, notSet));
+   QVERIFY(setUpMash(1, 6.0, 0.2));
+   QVERIFY(setUpRecipe(1, 1, 1));
+   QVERIFY(setUpRecipe(2, 1, 2));
+   // Equipment used by two recipes (eg versions of the same recipe) that share a mash: should get the mash figures
+   QVERIFY(setUpEquipment(2, 40.0, notSet, notSet));
+   QVERIFY(setUpMash(3, 7.0, 0.25));
+   QVERIFY(setUpRecipe(3, 2, 3));
+   QVERIFY(setUpRecipe(4, 2, 3));
+   // Equipment that already has both tun figures (even if one is zero): should be left alone
+   QVERIFY(setUpEquipment(3, 40.0, 3.0, 0.0));
+   QVERIFY(setUpMash(4, 8.0, 0.4));
+   QVERIFY(setUpRecipe(5, 3, 4));
+   // Equipment where the mash happens in the kettle: should be left alone
+   QVERIFY(setUpEquipment(4, 0.0, notSet, notSet));
+   QVERIFY(setUpRecipe(6, 4, 4));
+   // Equipment with only one figure, which is zero: should get both mash figures
+   QVERIFY(setUpEquipment(5, 40.0, 0.0, notSet));
+   QVERIFY(setUpMash(5, 4.0, 0.3));
+   QVERIFY(setUpRecipe(7, 5, 5));
+   // Equipment with only one (non-zero) figure: was not being used, so should get both mash figures (as we previously
+   // used mash weight × mash specific heat in this case, rather than mixing equipment and mash figures)
+   QVERIFY(setUpEquipment(6, 40.0, 3.0, notSet));
+   QVERIFY(setUpMash(6, 5.0, 0.12));
+   QVERIFY(setUpRecipe(8, 6, 6));
+   // Equipment with only one figure, and mash with only the other: neither was being used, so equipment left alone
+   QVERIFY(setUpEquipment(7, 40.0, 3.0, notSet));
+   QVERIFY(setUpMash(7, notSet, 0.12));
+   QVERIFY(setUpRecipe(9, 7, 7));
+
+   QVERIFY(DatabaseSchemaHelper::migrate(Database::instance(Database::DbType::SQLite),
+                                         lastSchemaVersionWithMashTunFigures,
                                          DatabaseSchemaHelper::latestVersion,
                                          connection));
    QCOMPARE(DatabaseSchemaHelper::schemaVersion(connection), DatabaseSchemaHelper::latestVersion);
+
+   {
+      EquipmentTunFigures const figures = equipmentTunFigures(connection, equipmentIds.at(0));
+      QVERIFY2(isValue(figures.weight, 5.0) && isValue(figures.specificHeat, 0.12),
+               "Mash tun figures not copied to unshared equipment");
+   }
+   {
+      EquipmentTunFigures const figures = equipmentTunFigures(connection, equipmentIds.at(1));
+      QVERIFY2(isUnset(figures.weight) && isUnset(figures.specificHeat),
+               "Mash tun figures wrongly copied to equipment shared by recipes with different figures");
+   }
+   {
+      EquipmentTunFigures const figures = equipmentTunFigures(connection, equipmentIds.at(2));
+      QVERIFY2(isValue(figures.weight, 7.0) && isValue(figures.specificHeat, 0.25),
+               "Mash tun figures not copied to equipment shared by recipes with same figures");
+   }
+   {
+      EquipmentTunFigures const figures = equipmentTunFigures(connection, equipmentIds.at(3));
+      QVERIFY2(isValue(figures.weight, 3.0) && isValue(figures.specificHeat, 0.0),
+               "Equipment that already had tun figures was changed");
+   }
+   {
+      EquipmentTunFigures const figures = equipmentTunFigures(connection, equipmentIds.at(4));
+      QVERIFY2(isUnset(figures.weight) && isUnset(figures.specificHeat),
+               "Mash tun figures wrongly copied to equipment that mashes in the kettle");
+   }
+   {
+      EquipmentTunFigures const figures = equipmentTunFigures(connection, equipmentIds.at(5));
+      QVERIFY2(isValue(figures.weight, 4.0) && isValue(figures.specificHeat, 0.3),
+               "Mash tun figures not used to fill zero / unset equipment figures");
+   }
+   {
+      EquipmentTunFigures const figures = equipmentTunFigures(connection, equipmentIds.at(6));
+      QVERIFY2(isValue(figures.weight, 5.0) && isValue(figures.specificHeat, 0.12),
+               "Mash tun figures not used to replace incomplete equipment figures");
+   }
+   {
+      EquipmentTunFigures const figures = equipmentTunFigures(connection, equipmentIds.at(7));
+      QVERIFY2(isValue(figures.weight, 3.0) && isUnset(figures.specificHeat),
+               "Incomplete mash tun figures wrongly combined with incomplete equipment figures");
+   }
 
    //
    // Every table and column in a freshly-created database should be present in the upgraded one.  (We report all the
@@ -198,10 +377,7 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    //
    QMap<QString, QSet<QString>> const upgradedSchema = getSchema(connection);
    QStringList missing;
-   // (We don't use QMap::asKeyValueRange() as it needs Qt 6.4.)
-   for (auto ii = freshSchema.cbegin(); ii != freshSchema.cend(); ++ii) {
-      QString       const & tableName    = ii.key();
-      QSet<QString> const & freshColumns = ii.value();
+   for (auto const & [tableName, freshColumns] : freshSchema.asKeyValueRange()) {
       if (!upgradedSchema.contains(tableName)) {
          missing.append(QString{"table %1"}.arg(tableName));
          continue;
@@ -229,6 +405,14 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
       for (QString const & columnName : upgradedColumns - freshSchema.value(tableName)) {
          qWarning() << Q_FUNC_INFO << "Upgraded DB has extra column" << tableName << "." << columnName;
       }
+   }
+
+   //
+   // Specifically, we should have dropped the old mash tun columns
+   //
+   for (char const * const columnName : {"tun_weight_kg", "tun_specific_heat_calgc", "equip_adjust"}) {
+      QVERIFY2(!upgradedSchema.value("mash").contains(columnName),
+               qPrintable(QString{"Upgraded DB still has mash.%1"}.arg(columnName)));
    }
 
    //

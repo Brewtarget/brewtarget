@@ -2735,7 +2735,7 @@ Feu clic a «D&apos;acord» per tancar %2 i poder actualitzar a una versió més
         <source>Delete %1 %2?</source>
         <translation type="obsolete">Suprimeix %1 %2?</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>EditorBase</name>
     <message>
@@ -5094,15 +5094,15 @@ Si necessiteu ajuda, obriu una incidència a %1</translation>
     </message>
     <message>
         <source>Adjust For Equipment</source>
-        <translation type="unfinished">Ajusta segons l&apos;equip</translation>
+        <translation type="obsolete">Ajusta segons l&apos;equip</translation>
     </message>
     <message>
         <source>Mash Tun Specific Heat</source>
-        <translation type="unfinished">Calor específica del macerador</translation>
+        <translation type="obsolete">Calor específica del macerador</translation>
     </message>
     <message>
         <source>Mash Tun Weight</source>
-        <translation type="unfinished">Pes del macerador</translation>
+        <translation type="obsolete">Pes del macerador</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -6023,7 +6023,7 @@ Voleu fer una còpia d&apos;aquesta maceració per a aquesta recepta, de manera 
         <source>Name</source>
         <translation type="obsolete">Nom</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>NamedEntity</name>
     <message>
@@ -14480,7 +14480,7 @@ recipients opcionals</translation>
     </message>
     <message>
         <source>Tun mass</source>
-        <translation>Massa</translation>
+        <translation type="vanished">Massa</translation>
     </message>
     <message>
         <source>Tun sp. heat</source>
@@ -14488,7 +14488,7 @@ recipients opcionals</translation>
     </message>
     <message>
         <source>Tun specific heat (cal/(g*K))</source>
-        <translation>Calor específic del macerador (cal/(g*K))</translation>
+        <translation type="vanished">Calor específic del macerador (cal/(g*K))</translation>
     </message>
     <message>
         <source>Main</source>
@@ -14504,7 +14504,7 @@ recipients opcionals</translation>
     </message>
     <message>
         <source>Tun specific heat</source>
-        <translation type="unfinished">Calor específica del macerador</translation>
+        <translation type="obsolete">Calor específica del macerador</translation>
     </message>
     <message>
         <source>New</source>
@@ -14548,7 +14548,7 @@ recipients opcionals</translation>
     </message>
     <message>
         <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
-        <translation type="unfinished">És millor definir-ho a l&apos;equip (pestanya Macerador). Aquest valor només s&apos;utilitza si l&apos;equip de la recepta té un macerador sense pes ni calor específica definits. S&apos;ignora si l&apos;equip no té un macerador separat (és a dir, si la maceració es fa a l&apos;olla), perquè llavors l&apos;aigua d&apos;empastament s&apos;escalfa al mateix recipient que la maceració.</translation>
+        <translation type="obsolete">És millor definir-ho a l&apos;equip (pestanya Macerador). Aquest valor només s&apos;utilitza si l&apos;equip de la recepta té un macerador sense pes ni calor específica definits. S&apos;ignora si l&apos;equip no té un macerador separat (és a dir, si la maceració es fa a l&apos;olla), perquè llavors l&apos;aigua d&apos;empastament s&apos;escalfa al mateix recipient que la maceració.</translation>
     </message>
     <message>
         <source>Sparge</source>

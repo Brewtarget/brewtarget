@@ -130,7 +130,7 @@ TypeLookup const LockablePropertyBase<Derived>::typeLookup {
  * \brief Anything with a \c locked() member function -- ie classes inheriting from \c LockablePropertyBase, and
  *        \c Recipe.  Useful for things like disabling "Delete" for locked items in trees and catalogs.
  */
-template <typename T> concept CONCEPT_FIX_UP IsLockable = requires (T const & t) {
+template <typename T> concept IsLockable = requires (T const & t) {
    { t.locked() } -> std::convertible_to<bool>;
 };
 
@@ -138,7 +138,7 @@ template <typename T> concept CONCEPT_FIX_UP IsLockable = requires (T const & t)
  * \brief Classes inheriting from \c LockablePropertyBase -- ie things that can be shared between Recipes and locked.
  *        Used, eg, in \c EditorBase to decide whether to show a \c LockAndShareBar.
  */
-template <typename T> concept CONCEPT_FIX_UP HasLockablePropertyBase = std::is_base_of_v<LockablePropertyBase<T>, T>;
+template <typename T> concept HasLockablePropertyBase = std::is_base_of_v<LockablePropertyBase<T>, T>;
 
 /**
  * \brief Concrete derived classes should include this in their header file, right after Q_OBJECT.  They also need to

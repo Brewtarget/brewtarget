@@ -77,9 +77,9 @@ public:
     *
     * \return \b true if load succeeded, \b false if there was an error
     */
-   bool load(XmlDocument & document,
-             xmlNode     & rootNodeOfRecord,
-             QTextStream & userMessage);
+   virtual bool load(XmlDocument & document,
+                     xmlNode     & rootNodeOfRecord,
+                     QTextStream & userMessage);
 
    /**
     * \brief Export to XML

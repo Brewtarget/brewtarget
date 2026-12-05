@@ -3998,9 +3998,7 @@ void Recipe::acceptChangeToContainedObject(QMetaProperty prop, QVariant val) {
       if (propName == *PropertyNames::Mash::keptInSync            ||
           propName == *PropertyNames::Mash::grainTemp_c           ||
           propName == *PropertyNames::Mash::initialTunTemp_c      ||
-          propName == *PropertyNames::Mash::spargeTemp_c          ||
-          propName == *PropertyNames::Mash::tunWeight_kg          ||
-          propName == *PropertyNames::Mash::tunSpecificHeat_calGC) {
+          propName == *PropertyNames::Mash::spargeTemp_c) {
          this->scheduleMashAutoAdjust();
       } else if (propName == *PropertyNames::StepOwnerBase::steps && val.isValid() &&
                  !MashAutoAdjuster::isApplying()) {
@@ -4296,13 +4294,7 @@ std::optional<double> Recipe::mashThicknessForStrikeWater_LKg(double const strik
 
 double Recipe::mashTunHeatCapacity_kcalC() const {
    if (auto const equipment = this->equipment()) {
-      if (auto const heatCapacity_kcalC = equipment->mashVesselHeatCapacity_kcalC()) {
-         return *heatCapacity_kcalC;
-      }
-   }
-   if (auto const mash = this->mash()) {
-      // kg × cal/(g·°C) = kcal/°C
-      return mash->tunWeight_kg().value_or(0.0) * mash->tunSpecificHeat_calGC().value_or(0.0);
+      return equipment->mashVesselHeatCapacity_kcalC().value_or(0.0);
    }
    return 0.0;
 }

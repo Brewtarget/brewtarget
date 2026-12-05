@@ -86,8 +86,8 @@ namespace {
       return to;
    }
 
-   // TBD: It would be nice to be able to make these constexpr, but we need to wait for compilers to catch up.  Eg,
-   //      need GCC version 12 for this but, as of 2023-09-03, Ubuntu 22.04 is on GCC 11.4.0.
+   // NB: These can't be constexpr because, even in C++20, memory allocated by std::vector in a constant expression
+   //     must be freed within that same constant expression.
    std::vector<Measurement::PhysicalQuantity> const allOf_Mass_Volume      {Measurement::PhysicalQuantity::Mass, Measurement::PhysicalQuantity::Volume};
    std::vector<Measurement::PhysicalQuantity> const allOf_Mass_Volume_Count{Measurement::PhysicalQuantity::Mass, Measurement::PhysicalQuantity::Volume, Measurement::PhysicalQuantity::Count};
 

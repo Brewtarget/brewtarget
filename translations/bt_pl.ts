@@ -2641,7 +2641,7 @@ Kliknij &apos;OK&apos;, aby zamknąć %2 i zaktualizować program do nowszej wer
         <source>Delete %1 %2?</source>
         <translation type="obsolete">Usuń %1 %2?</translation>
     </message>
-    </context>
+</context>
 <context>
     <name>EditorBase</name>
     <message>
@@ -4857,15 +4857,15 @@ Jeśli potrzebujesz pomocy, zgłoś problem na %1</translation>
     </message>
     <message>
         <source>Adjust For Equipment</source>
-        <translation type="unfinished">Dostosuj do sprzętu</translation>
+        <translation type="obsolete">Dostosuj do sprzętu</translation>
     </message>
     <message>
         <source>Mash Tun Specific Heat</source>
-        <translation type="unfinished">Ciepło właściwe kadzi zaciernej</translation>
+        <translation type="obsolete">Ciepło właściwe kadzi zaciernej</translation>
     </message>
     <message>
         <source>Mash Tun Weight</source>
-        <translation type="unfinished">Masa kadzi zaciernej</translation>
+        <translation type="obsolete">Masa kadzi zaciernej</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -13953,7 +13953,7 @@ naczyń</translation>
     </message>
     <message>
         <source>Tun mass</source>
-        <translation>Masa kadzi</translation>
+        <translation type="vanished">Masa kadzi</translation>
     </message>
     <message>
         <source>Tun sp. heat</source>
@@ -13961,7 +13961,7 @@ naczyń</translation>
     </message>
     <message>
         <source>Tun specific heat (cal/(g*K))</source>
-        <translation>Ciepło właściwe kadzi (cal/(g*K))</translation>
+        <translation type="vanished">Ciepło właściwe kadzi (cal/(g*K))</translation>
     </message>
     <message>
         <source>Main</source>
@@ -13977,7 +13977,7 @@ naczyń</translation>
     </message>
     <message>
         <source>Tun specific heat</source>
-        <translation type="unfinished">Ciepło właściwe kadzi</translation>
+        <translation type="obsolete">Ciepło właściwe kadzi</translation>
     </message>
     <message>
         <source>New</source>
@@ -14021,7 +14021,7 @@ naczyń</translation>
     </message>
     <message>
         <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
-        <translation type="unfinished">Lepiej ustawić to w Sprzęcie (karta Kadź zacierna).  Ta wartość jest używana tylko wtedy, gdy sprzęt receptury ma kadź zacierną bez ustawionej masy i ciepła właściwego.  Jest ignorowana, jeśli sprzęt nie ma osobnej kadzi zaciernej (tzn. zacieranie odbywa się w kotle), ponieważ woda zacierna jest wtedy podgrzewana w tym samym naczyniu co zacier.</translation>
+        <translation type="obsolete">Lepiej ustawić to w Sprzęcie (karta Kadź zacierna).  Ta wartość jest używana tylko wtedy, gdy sprzęt receptury ma kadź zacierną bez ustawionej masy i ciepła właściwego.  Jest ignorowana, jeśli sprzęt nie ma osobnej kadzi zaciernej (tzn. zacieranie odbywa się w kotle), ponieważ woda zacierna jest wtedy podgrzewana w tym samym naczyniu co zacier.</translation>
     </message>
     <message>
         <source>Sparge</source>

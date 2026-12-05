@@ -2355,43 +2355,34 @@ void RecipeCalcTests::testMashTunHeatCapacity() {
       return recipe;
    };
 
-   // A new Mash has no tun figures, rather than a tun at 0°C
+   // A new Mash has no tun temperature, rather than a tun at 0°C
    {
       Mash const newMash{"New Mash"};
       QVERIFY2(!newMash.initialTunTemp_c(), "New Mash should not have a tun temperature");
-      QVERIFY(!newMash.tunWeight_kg());
-      QVERIFY(!newMash.tunSpecificHeat_calGC());
    }
 
-   // Mash tun with weight and specific heat on the equipment: these are used in preference to the Mash ones
+   // Mash tun with weight and specific heat on the equipment: these are what we use
    auto const withTunFigures = makeEquipment("Mash Tun With Figures", 40.0);
    withTunFigures->setMashTunWeight_kg(5.0);
    withTunFigures->setMashTunSpecificHeat_calGC(0.12);
    auto const recipeEquipmentFigures = makeRecipe("Tun heat capacity - equipment", withTunFigures);
-   recipeEquipmentFigures->mash()->setTunWeight_kg(10.0);
-   recipeEquipmentFigures->mash()->setTunSpecificHeat_calGC(0.3);
    QVERIFY(fuzzyComp(recipeEquipmentFigures->mashTunHeatCapacity_kcalC(), 5.0 * 0.12, 0.0001));
 
-   // Mash tun with no figures on the equipment: fall back to the Mash ones (eg from a BeerXML MASH record)
+   // Mash tun with no figures (or only one of them) on the equipment: tun is ignored
    auto const withoutTunFigures = makeEquipment("Mash Tun Without Figures", 40.0);
-   auto const recipeMashFigures = makeRecipe("Tun heat capacity - mash", withoutTunFigures);
-   recipeMashFigures->mash()->setTunWeight_kg(10.0);
-   recipeMashFigures->mash()->setTunSpecificHeat_calGC(0.3);
-   QVERIFY(fuzzyComp(recipeMashFigures->mashTunHeatCapacity_kcalC(), 10.0 * 0.3, 0.0001));
-
-   // No figures anywhere: tun is ignored
    auto const recipeNoFigures = makeRecipe("Tun heat capacity - none", withoutTunFigures);
    QVERIFY(fuzzyComp(recipeNoFigures->mashTunHeatCapacity_kcalC(), 0.0, 0.0001));
+   auto const withTunWeightOnly = makeEquipment("Mash Tun With Weight Only", 40.0);
+   withTunWeightOnly->setMashTunWeight_kg(5.0);
+   auto const recipeWeightOnly = makeRecipe("Tun heat capacity - weight only", withTunWeightOnly);
+   QVERIFY(fuzzyComp(recipeWeightOnly->mashTunHeatCapacity_kcalC(), 0.0, 0.0001));
 
-   // No equipment: use the Mash figures
+   // No equipment: tun is ignored
    auto const recipeNoEquipment = makeRecipe("Tun heat capacity - no equipment", nullptr);
-   recipeNoEquipment->mash()->setTunWeight_kg(10.0);
-   recipeNoEquipment->mash()->setTunSpecificHeat_calGC(0.3);
-   QVERIFY(fuzzyComp(recipeNoEquipment->mashTunHeatCapacity_kcalC(), 10.0 * 0.3, 0.0001));
+   QVERIFY(fuzzyComp(recipeNoEquipment->mashTunHeatCapacity_kcalC(), 0.0, 0.0001));
 
    //
-   // No mash tun, so the mash happens in the kettle, where the strike water is heated: no allowance for the vessel,
-   // even if the Mash has tun figures (eg from a BeerXML file).
+   // No mash tun, so the mash happens in the kettle, where the strike water is heated: no allowance for the vessel.
    //
    auto const allInOne = makeEquipment("All-in-one For Tun Heat Capacity", 0.0);
    allInOne->setKettleWeight_kg(29.0);
@@ -2399,8 +2390,6 @@ void RecipeCalcTests::testMashTunHeatCapacity() {
    QVERIFY(allInOne->mashesInKettle());
    QVERIFY(fuzzyComp(allInOne->mashVesselVolume_l(), 35.0, 0.0001));
    auto const recipeInKettle = makeRecipe("Tun heat capacity - kettle", allInOne);
-   recipeInKettle->mash()->setTunWeight_kg(10.0);
-   recipeInKettle->mash()->setTunSpecificHeat_calGC(0.3);
    QVERIFY(fuzzyComp(recipeInKettle->mashTunHeatCapacity_kcalC(), 0.0, 0.0001));
 
    // Tun temperature: grain temperature unless set
