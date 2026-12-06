@@ -947,15 +947,16 @@ EnumStringMapping const IbuMethods::formulaStringMapping {
 
 //
 // This is what we write to dotBeer files, so the values have to be in the enum for ibu_estimate_formula in
-// schemas/dotBeer/Recipe.beer.schema.  Note that the schema has "Daniel" rather than "Daniels" (Ray Daniels being the
-// person after whom the formula is named).
+// schemas/dotBeer/Recipe.beer.schema.
+//
+// TODO: Implement Mosher and Burch (see https://github.com/Brewtarget/brewtarget/issues/1213)
 //
 EnumStringMapping const IbuMethods::formulaStringMappingUc {
    {Ibu::Formula::Tinseth, "Tinseth"},
    {Ibu::Formula::Rager  , "Rager"  },
    {Ibu::Formula::Noonan , "Noonan" },
    {Ibu::Formula::Garetz , "Garetz" },
-   {Ibu::Formula::Daniels, "Daniel" },
+   {Ibu::Formula::Daniels, "Daniels"},
    {Ibu::Formula::mIbu   , "mIBU"   },
    {Ibu::Formula::Smph   , "SMPH"   },
 };
