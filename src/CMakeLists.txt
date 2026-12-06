@@ -301,6 +301,7 @@ set(unitTestFiles_cpp
     ${repoDir}/src/unitTests/MashFermentabilityTests.cpp
     ${repoDir}/src/unitTests/MeasurementTests.cpp
     ${repoDir}/src/unitTests/RecipeCalcTests.cpp
+    ${repoDir}/src/unitTests/RecipeExtrasWidgetTests.cpp
     ${repoDir}/src/unitTests/SerializationTests.cpp
     ${repoDir}/src/unitTests/TestClassBase.cpp
     ${repoDir}/src/unitTests/TestData.cpp

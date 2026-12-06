@@ -1193,6 +1193,7 @@ add_test(NAME SerializationTests.testFolderPaths                    COMMAND ./${
 add_test(NAME SerializationTests.testEquipmentComparison            COMMAND ./${fileName_unitTestRunner} SerializationTests testEquipmentComparison           )
 add_test(NAME SerializationTests.testEquipmentVolumes               COMMAND ./${fileName_unitTestRunner} SerializationTests testEquipmentVolumes              )
 add_test(NAME SerializationTests.testClearUnusedMashTun             COMMAND ./${fileName_unitTestRunner} SerializationTests testClearUnusedMashTun            )
+add_test(NAME RecipeExtrasWidgetTests.testDecimalTasteRating        COMMAND ./${fileName_unitTestRunner} RecipeExtrasWidgetTests testDecimalTasteRating       )
 add_test(NAME WaterAutoAdjusterTests.testSaltChemistry              COMMAND ./${fileName_unitTestRunner} WaterAutoAdjusterTests testSaltChemistry             )
 add_test(NAME WaterAutoAdjusterTests.testExactAmounts               COMMAND ./${fileName_unitTestRunner} WaterAutoAdjusterTests testExactAmounts              )
 add_test(NAME WaterAutoAdjusterTests.testDefaultSalts               COMMAND ./${fileName_unitTestRunner} WaterAutoAdjusterTests testDefaultSalts              )

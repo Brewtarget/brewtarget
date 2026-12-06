@@ -63,7 +63,7 @@ RecipeExtrasWidget::RecipeExtrasWidget(QWidget* parent) :
    connect(this->lineEdit_assistantBrewer, &SmartLineEdit::textModified               , this, &RecipeExtrasWidget::updateBrewerAsst   );
    connect(this->lineEdit_brewer         , &SmartLineEdit::textModified               , this, &RecipeExtrasWidget::updateBrewer       );
    connect(this->lineEdit_carbVols       , &SmartLineEdit::textModified               , this, &RecipeExtrasWidget::updateCarbonation  );
-   connect(this->spinBox_tasteRating     , QOverload<int>::of(&QSpinBox::valueChanged), this, &RecipeExtrasWidget::changeRatings      );
+   connect(this->spinBox_tasteRating     , QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, &RecipeExtrasWidget::changeRatings);
    connect(this->spinBox_tasteRating     , &QAbstractSpinBox::editingFinished         , this, &RecipeExtrasWidget::updateTasteRating  );
    connect(this->dateEdit_date           , &BtOptionalDateEdit::optionalDateChanged   , this, &RecipeExtrasWidget::updateDate         );
    connect(this->lineEdit_acidity        , &SmartLineEdit::textModified               , this, &RecipeExtrasWidget::updateAcidity      );
@@ -113,7 +113,7 @@ void RecipeExtrasWidget::updateRecipeWortClarity() {
    return;
 }
 
-void RecipeExtrasWidget::changeRatings([[maybe_unused]] int rating) { ratingChanged = true; }
+void RecipeExtrasWidget::changeRatings([[maybe_unused]] double rating) { ratingChanged = true; }
 
 void RecipeExtrasWidget::updateTasteRating() {
    if (!this->m_recipeObs) { return; }

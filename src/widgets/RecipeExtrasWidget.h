@@ -56,7 +56,7 @@ private slots:
    void updateAcidity();
    void updateAttenuation();
 
-   void changeRatings(int rating);
+   void changeRatings(double rating);
    void saveAll();
 
    void changed(QMetaProperty, QVariant);
