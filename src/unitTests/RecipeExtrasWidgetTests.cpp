@@ -24,6 +24,7 @@
 
 #include "model/Recipe.h"
 #include "unitTests/TestRegistry.h"
+#include "ui_recipeExtrasWidget.h"
 #include "widgets/RecipeExtrasWidget.h"
 
 REGISTER_TEST_CLASS(RecipeExtrasWidgetTests)
