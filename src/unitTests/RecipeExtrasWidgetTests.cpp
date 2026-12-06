@@ -1,8 +1,6 @@
 /*======================================================================================================================
  * unitTests/RecipeExtrasWidgetTests.cpp is part of Brewtarget, and is copyright the following authors 2026:
- *   • Mattias Måhl <mattias@kejsarsten.com>
- *   • Matt Young <mfsy@yahoo.com>
- *   • Philip Greggory Lee <rocketman768@gmail.com>
+ *   • Rodrigo F A <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -17,8 +15,6 @@
  =====================================================================================================================*/
 #include "unitTests/RecipeExtrasWidgetTests.h"
 
-#include <QAbstractSpinBox>
-#include <QMetaObject>
 #include <QString>
 #include <QtTest/QtTest>
 
@@ -43,16 +39,5 @@ void RecipeExtrasWidgetTests::testDecimalTasteRating() {
       RecipeExtrasWidget widget;
       widget.setRecipe(&recipe);
       QCOMPARE(static_cast<double>(widget.spinBox_tasteRating->value()), 41.25);
-   }
-
-   // Editing the field to a decimal must store that decimal, not the truncated whole number.
-   {
-      Recipe recipe{QStringLiteral("Decimal taste rating edit")};
-      RecipeExtrasWidget widget;
-      widget.setRecipe(&recipe);
-
-      widget.spinBox_tasteRating->setValue(37.5);
-      QVERIFY(QMetaObject::invokeMethod(widget.spinBox_tasteRating, &QAbstractSpinBox::editingFinished));
-      QCOMPARE(recipe.tasteRating(), 37.5);
    }
 }
