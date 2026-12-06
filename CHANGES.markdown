@@ -12,7 +12,13 @@ happens, so I'm now setting it to a slightly arbitrary time early in the morning
 * We'll list other new features here...
 
 ## v5.4.0
-Some new features from old issues.  Plus various bug fix release
+Some new features from old issues.  Plus various bug fixes.
+
+NOTE: There is one small breaking change in this release, but which we think does not affect many users.  If you have
+      saved a recipe in .beer format with an earlier version of the software, and if that recipe used the "Daniels" IBU
+      estimation method, then you will need to edit your file (in any text editor) to add an `s` to change
+      `"ibu_estimate_formula": "Daniel"` to `"ibu_estimate_formula": "Daniels"` for the file to be readable in the
+      current version of the software.
 
 ### New Features
 * Snap builds working with strict confinement, ready for the Snap Store
@@ -56,10 +62,11 @@ Some new features from old issues.  Plus various bug fix release
 * Logging level names on the Options dialog were always shown in English, regardless of the language setting.
 * On Windows, Brewtarget fails to start with an error about libz-1.dll not being found [1198](https://github.com/Brewtarget/brewtarget/issues/1198)
 * 5.3 Mac Version Crash [1201](https://github.com/Brewtarget/brewtarget/issues/1201)
+* In dotBeer files, the "Daniels" IBU method was incorrectly recorded as "Daniel"
 * Final volume was always shown as 0 for recipes without equipment.
 
 ### Release Timestamp
-Wed, 2 Dec 2026 05:03:02 +0100
+Sun, 6 Dec 2026 05:04:00 +0100
 
 ## v5.3.1
 Bug fix release

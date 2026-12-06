@@ -212,6 +212,27 @@
       // BeerJSON has only "Rager", "Tinseth", "Garetz" and "Other" (capitalised, unlike our other enum values), and asks
       // that "Other" be used if the formula is modified in any way, eg to support whirlpool/flameout additions.
       //
+      // We give the formulae their usual names, which are the names of the people who devised them (except for mIBU and
+      // SMPH, which are both John-Paul Hosom's), so:
+      //   - "Tinseth": Glenn Tinseth (1997)
+      //   - "Rager"  : Jackie Rager, Zymurgy (Special Issue 1990)
+      //   - "Noonan" : Greg Noonan, "New Brewing Lager Beer" (1996)
+      //   - "mIBU"   : John-Paul Hosom, Tinseth modified to model post-boil isomerization
+      //                (https://jphosom.github.io/alchemyoverlord/ibu_mIBU.html)
+      //   - "Garetz" : Mark Garetz, "Using Hops: The Complete Guide to Hops for the Craftbrewer" (1994)
+      //   - "SMPH"   : John-Paul Hosom (https://jphosom.github.io/alchemyoverlord/ibu_SMPH.html)
+      //   - "Daniels": Ray Daniels, "Designing Great Beers" (1996)
+      //   - "Mosher" : Randy Mosher, "The Brewer's Companion" (1994)
+      //   - "Burch"  : Byron Burch, "Brewing Quality Beers" (2nd ed, 1992)
+      //
+      // NB: Prior to version 1.2.0, the enum here had "Daniel" rather than "Daniels".  Strictly speaking, the
+      //     correction is a breaking change.  However, it's a small enough one, early enough in the life of the schema,
+      //     that we choose to live with it.  (In future instances, when we add a new value, we would retain the old one
+      //     as deprecated but valid.)
+      //
+      // As with BeerJSON, "other" should be used for any formula not listed here, including a listed formula that has
+      // been modified (eg a calculator that extends Tinseth with its own whirlpool/hop stand correction).
+      //
       "enum": [
         "Tinseth",
         "Rager",
@@ -219,7 +240,9 @@
         "mIBU",
         "Garetz",
         "SMPH",
-        "Daniel",
+        "Daniels",
+        "Mosher",
+        "Burch",
         "other"
       ]
     },
