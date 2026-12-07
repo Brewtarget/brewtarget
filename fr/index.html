@@ -1,0 +1,3026 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.20">
+<meta name="application-name" content="Brewtarget">
+<meta name="author" content="L&#8217;équipe Brewtarget">
+<title>Manuel d&#8217;utilisation de Brewtarget</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
+<style>
+/*! Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
+/* Uncomment the following line when using as a custom stylesheet */
+/* @import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700"; */
+html{font-family:sans-serif;-webkit-text-size-adjust:100%}
+a{background:none}
+a:focus{outline:thin dotted}
+a:active,a:hover{outline:0}
+h1{font-size:2em;margin:.67em 0}
+b,strong{font-weight:bold}
+abbr{font-size:.9em}
+abbr[title]{cursor:help;border-bottom:1px dotted #dddddf;text-decoration:none}
+dfn{font-style:italic}
+hr{height:0}
+mark{background:#ff0;color:#000}
+code,kbd,pre,samp{font-family:monospace;font-size:1em}
+pre{white-space:pre-wrap}
+q{quotes:"\201C" "\201D" "\2018" "\2019"}
+small{font-size:80%}
+sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}
+sup{top:-.5em}
+sub{bottom:-.25em}
+img{border:0}
+svg:not(:root){overflow:hidden}
+figure{margin:0}
+audio,video{display:inline-block}
+audio:not([controls]){display:none;height:0}
+fieldset{border:1px solid silver;margin:0 2px;padding:.35em .625em .75em}
+legend{border:0;padding:0}
+button,input,select,textarea{font-family:inherit;font-size:100%;margin:0}
+button,input{line-height:normal}
+button,select{text-transform:none}
+button,html input[type=button],input[type=reset],input[type=submit]{-webkit-appearance:button;cursor:pointer}
+button[disabled],html input[disabled]{cursor:default}
+input[type=checkbox],input[type=radio]{padding:0}
+button::-moz-focus-inner,input::-moz-focus-inner{border:0;padding:0}
+textarea{overflow:auto;vertical-align:top}
+table{border-collapse:collapse;border-spacing:0}
+*,::before,::after{box-sizing:border-box}
+html,body{font-size:100%}
+body{background:#fff;color:rgba(0,0,0,.8);padding:0;margin:0;font-family:"Noto Serif","DejaVu Serif",serif;line-height:1;position:relative;cursor:auto;-moz-tab-size:4;-o-tab-size:4;tab-size:4;word-wrap:anywhere;-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased}
+a:hover{cursor:pointer}
+img,object,embed{max-width:100%;height:auto}
+object,embed{height:100%}
+img{-ms-interpolation-mode:bicubic}
+.left{float:left!important}
+.right{float:right!important}
+.text-left{text-align:left!important}
+.text-right{text-align:right!important}
+.text-center{text-align:center!important}
+.text-justify{text-align:justify!important}
+.hide{display:none}
+img,object,svg{display:inline-block;vertical-align:middle}
+textarea{height:auto;min-height:50px}
+select{width:100%}
+.subheader,.admonitionblock td.content>.title,.audioblock>.title,.exampleblock>.title,.imageblock>.title,.listingblock>.title,.literalblock>.title,.stemblock>.title,.openblock>.title,.paragraph>.title,.quoteblock>.title,table.tableblock>.title,.verseblock>.title,.videoblock>.title,.dlist>.title,.olist>.title,.ulist>.title,.qlist>.title,.hdlist>.title{line-height:1.45;color:#7a2518;font-weight:400;margin-top:0;margin-bottom:.25em}
+div,dl,dt,dd,ul,ol,li,h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6,pre,form,p,blockquote,th,td{margin:0;padding:0}
+a{color:#2156a5;text-decoration:underline;line-height:inherit}
+a:hover,a:focus{color:#1d4b8f}
+a img{border:0}
+p{line-height:1.6;margin-bottom:1.25em;text-rendering:optimizeLegibility}
+p aside{font-size:.875em;line-height:1.35;font-style:italic}
+h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6{font-family:"Open Sans","DejaVu Sans",sans-serif;font-weight:300;font-style:normal;color:#ba3925;text-rendering:optimizeLegibility;margin-top:1em;margin-bottom:.5em;line-height:1.0125em}
+h1 small,h2 small,h3 small,#toctitle small,.sidebarblock>.content>.title small,h4 small,h5 small,h6 small{font-size:60%;color:#e99b8f;line-height:0}
+h1{font-size:2.125em}
+h2{font-size:1.6875em}
+h3,#toctitle,.sidebarblock>.content>.title{font-size:1.375em}
+h4,h5{font-size:1.125em}
+h6{font-size:1em}
+hr{border:solid #dddddf;border-width:1px 0 0;clear:both;margin:1.25em 0 1.1875em}
+em,i{font-style:italic;line-height:inherit}
+strong,b{font-weight:bold;line-height:inherit}
+small{font-size:60%;line-height:inherit}
+code{font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;font-weight:400;color:rgba(0,0,0,.9)}
+ul,ol,dl{line-height:1.6;margin-bottom:1.25em;list-style-position:outside;font-family:inherit}
+ul,ol{margin-left:1.5em}
+ul li ul,ul li ol{margin-left:1.25em;margin-bottom:0}
+ul.circle{list-style-type:circle}
+ul.disc{list-style-type:disc}
+ul.square{list-style-type:square}
+ul.circle ul:not([class]),ul.disc ul:not([class]),ul.square ul:not([class]){list-style:inherit}
+ol li ul,ol li ol{margin-left:1.25em;margin-bottom:0}
+dl dt{margin-bottom:.3125em;font-weight:bold}
+dl dd{margin-bottom:1.25em}
+blockquote{margin:0 0 1.25em;padding:.5625em 1.25em 0 1.1875em;border-left:1px solid #ddd}
+blockquote,blockquote p{line-height:1.6;color:rgba(0,0,0,.85)}
+@media screen and (min-width:768px){h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6{line-height:1.2}
+h1{font-size:2.75em}
+h2{font-size:2.3125em}
+h3,#toctitle,.sidebarblock>.content>.title{font-size:1.6875em}
+h4{font-size:1.4375em}}
+table{background:#fff;margin-bottom:1.25em;border:1px solid #dedede;word-wrap:normal}
+table thead,table tfoot{background:#f7f8f7}
+table thead tr th,table thead tr td,table tfoot tr th,table tfoot tr td{padding:.5em .625em .625em;font-size:inherit;color:rgba(0,0,0,.8);text-align:left}
+table tr th,table tr td{padding:.5625em .625em;font-size:inherit;color:rgba(0,0,0,.8)}
+table tr.even,table tr.alt{background:#f8f8f7}
+table thead tr th,table tfoot tr th,table tbody tr td,table tr td,table tfoot tr td{line-height:1.6}
+h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6{line-height:1.2;word-spacing:-.05em}
+h1 strong,h2 strong,h3 strong,#toctitle strong,.sidebarblock>.content>.title strong,h4 strong,h5 strong,h6 strong{font-weight:400}
+.center{margin-left:auto;margin-right:auto}
+.stretch{width:100%}
+.clearfix::before,.clearfix::after,.float-group::before,.float-group::after{content:" ";display:table}
+.clearfix::after,.float-group::after{clear:both}
+:not(pre).nobreak{word-wrap:normal}
+:not(pre).nowrap{white-space:nowrap}
+:not(pre).pre-wrap{white-space:pre-wrap}
+:not(pre):not([class^=L])>code{font-size:.9375em;font-style:normal!important;letter-spacing:0;padding:.1em .5ex;word-spacing:-.15em;background:#f7f7f8;border-radius:4px;line-height:1.45;text-rendering:optimizeSpeed}
+pre{color:rgba(0,0,0,.9);font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;line-height:1.45;text-rendering:optimizeSpeed}
+pre code,pre pre{color:inherit;font-size:inherit;line-height:inherit}
+pre>code{display:block}
+pre.nowrap,pre.nowrap pre{white-space:pre;word-wrap:normal}
+em em{font-style:normal}
+strong strong{font-weight:400}
+.keyseq{color:rgba(51,51,51,.8)}
+kbd{font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;display:inline-block;color:rgba(0,0,0,.8);font-size:.65em;line-height:1.45;background:#f7f7f7;border:1px solid #ccc;border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.2),inset 0 0 0 .1em #fff;margin:0 .15em;padding:.2em .5em;vertical-align:middle;position:relative;top:-.1em;white-space:nowrap}
+.keyseq kbd:first-child{margin-left:0}
+.keyseq kbd:last-child{margin-right:0}
+.menuseq,.menuref{color:#000}
+.menuseq b:not(.caret),.menuref{font-weight:inherit}
+.menuseq{word-spacing:-.02em}
+.menuseq b.caret{font-size:1.25em;line-height:.8}
+.menuseq i.caret{font-weight:bold;text-align:center;width:.45em}
+b.button::before,b.button::after{position:relative;top:-1px;font-weight:400}
+b.button::before{content:"[";padding:0 3px 0 2px}
+b.button::after{content:"]";padding:0 2px 0 3px}
+p a>code:hover{color:rgba(0,0,0,.9)}
+#header,#content,#footnotes,#footer{width:100%;margin:0 auto;max-width:62.5em;*zoom:1;position:relative;padding-left:.9375em;padding-right:.9375em}
+#header::before,#header::after,#content::before,#content::after,#footnotes::before,#footnotes::after,#footer::before,#footer::after{content:" ";display:table}
+#header::after,#content::after,#footnotes::after,#footer::after{clear:both}
+#content{margin-top:1.25em}
+#content::before{content:none}
+#header>h1:first-child{color:rgba(0,0,0,.85);margin-top:2.25rem;margin-bottom:0}
+#header>h1:first-child+#toc{margin-top:8px;border-top:1px solid #dddddf}
+#header>h1:only-child,body.toc2 #header>h1:nth-last-child(2){border-bottom:1px solid #dddddf;padding-bottom:8px}
+#header .details{border-bottom:1px solid #dddddf;line-height:1.45;padding-top:.25em;padding-bottom:.25em;padding-left:.25em;color:rgba(0,0,0,.6);display:flex;flex-flow:row wrap}
+#header .details span:first-child{margin-left:-.125em}
+#header .details span.email a{color:rgba(0,0,0,.85)}
+#header .details br{display:none}
+#header .details br+span::before{content:"\00a0\2013\00a0"}
+#header .details br+span.author::before{content:"\00a0\22c5\00a0";color:rgba(0,0,0,.85)}
+#header .details br+span#revremark::before{content:"\00a0|\00a0"}
+#header #revnumber{text-transform:capitalize}
+#header #revnumber::after{content:"\00a0"}
+#content>h1:first-child:not([class]){color:rgba(0,0,0,.85);border-bottom:1px solid #dddddf;padding-bottom:8px;margin-top:0;padding-top:1rem;margin-bottom:1.25rem}
+#toc{border-bottom:1px solid #e7e7e9;padding-bottom:.5em}
+#toc>ul{margin-left:.125em}
+#toc ul.sectlevel0>li>a{font-style:italic}
+#toc ul.sectlevel0 ul.sectlevel1{margin:.5em 0}
+#toc ul{font-family:"Open Sans","DejaVu Sans",sans-serif;list-style-type:none}
+#toc li{line-height:1.3334;margin-top:.3334em}
+#toc a{text-decoration:none}
+#toc a:active{text-decoration:underline}
+#toctitle{color:#7a2518;font-size:1.2em}
+@media screen and (min-width:768px){#toctitle{font-size:1.375em}
+body.toc2{padding-left:15em;padding-right:0}
+#toc.toc2{margin-top:0!important;background:#f8f8f7;position:fixed;width:15em;left:0;top:0;border-right:1px solid #e7e7e9;border-top-width:0!important;border-bottom-width:0!important;z-index:1000;padding:1.25em 1em;height:100%;overflow:auto}
+#toc.toc2 #toctitle{margin-top:0;margin-bottom:.8rem;font-size:1.2em}
+#toc.toc2>ul{font-size:.9em;margin-bottom:0}
+#toc.toc2 ul ul{margin-left:0;padding-left:1em}
+#toc.toc2 ul.sectlevel0 ul.sectlevel1{padding-left:0;margin-top:.5em;margin-bottom:.5em}
+body.toc2.toc-right{padding-left:0;padding-right:15em}
+body.toc2.toc-right #toc.toc2{border-right-width:0;border-left:1px solid #e7e7e9;left:auto;right:0}}
+@media screen and (min-width:1280px){body.toc2{padding-left:20em;padding-right:0}
+#toc.toc2{width:20em}
+#toc.toc2 #toctitle{font-size:1.375em}
+#toc.toc2>ul{font-size:.95em}
+#toc.toc2 ul ul{padding-left:1.25em}
+body.toc2.toc-right{padding-left:0;padding-right:20em}}
+#content #toc{border:1px solid #e0e0dc;margin-bottom:1.25em;padding:1.25em;background:#f8f8f7;border-radius:4px}
+#content #toc>:first-child{margin-top:0}
+#content #toc>:last-child{margin-bottom:0}
+#footer{max-width:none;background:rgba(0,0,0,.8);padding:1.25em}
+#footer-text{color:hsla(0,0%,100%,.8);line-height:1.44}
+#content{margin-bottom:.625em}
+.sect1{padding-bottom:.625em}
+@media screen and (min-width:768px){#content{margin-bottom:1.25em}
+.sect1{padding-bottom:1.25em}}
+.sect1:last-child{padding-bottom:0}
+.sect1+.sect1{border-top:1px solid #e7e7e9}
+#content h1>a.anchor,h2>a.anchor,h3>a.anchor,#toctitle>a.anchor,.sidebarblock>.content>.title>a.anchor,h4>a.anchor,h5>a.anchor,h6>a.anchor{position:absolute;z-index:1001;width:1.5ex;margin-left:-1.5ex;display:block;text-decoration:none!important;visibility:hidden;text-align:center;font-weight:400}
+#content h1>a.anchor::before,h2>a.anchor::before,h3>a.anchor::before,#toctitle>a.anchor::before,.sidebarblock>.content>.title>a.anchor::before,h4>a.anchor::before,h5>a.anchor::before,h6>a.anchor::before{content:"\00A7";font-size:.85em;display:block;padding-top:.1em}
+#content h1:hover>a.anchor,#content h1>a.anchor:hover,h2:hover>a.anchor,h2>a.anchor:hover,h3:hover>a.anchor,#toctitle:hover>a.anchor,.sidebarblock>.content>.title:hover>a.anchor,h3>a.anchor:hover,#toctitle>a.anchor:hover,.sidebarblock>.content>.title>a.anchor:hover,h4:hover>a.anchor,h4>a.anchor:hover,h5:hover>a.anchor,h5>a.anchor:hover,h6:hover>a.anchor,h6>a.anchor:hover{visibility:visible}
+#content h1>a.link,h2>a.link,h3>a.link,#toctitle>a.link,.sidebarblock>.content>.title>a.link,h4>a.link,h5>a.link,h6>a.link{color:#ba3925;text-decoration:none}
+#content h1>a.link:hover,h2>a.link:hover,h3>a.link:hover,#toctitle>a.link:hover,.sidebarblock>.content>.title>a.link:hover,h4>a.link:hover,h5>a.link:hover,h6>a.link:hover{color:#a53221}
+details,.audioblock,.imageblock,.literalblock,.listingblock,.stemblock,.videoblock{margin-bottom:1.25em}
+details{margin-left:1.25rem}
+details>summary{cursor:pointer;display:block;position:relative;line-height:1.6;margin-bottom:.625rem;outline:none;-webkit-tap-highlight-color:transparent}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";border:solid transparent;border-left:solid;border-width:.3em 0 .3em .5em;position:absolute;top:.5em;left:-1.25rem;transform:translateX(15%)}
+details[open]>summary::before{border:solid transparent;border-top:solid;border-width:.5em .3em 0;transform:translateY(15%)}
+details>summary::after{content:"";width:1.25rem;height:1em;position:absolute;top:.3em;left:-1.25rem}
+.admonitionblock td.content>.title,.audioblock>.title,.exampleblock>.title,.imageblock>.title,.listingblock>.title,.literalblock>.title,.stemblock>.title,.openblock>.title,.paragraph>.title,.quoteblock>.title,table.tableblock>.title,.verseblock>.title,.videoblock>.title,.dlist>.title,.olist>.title,.ulist>.title,.qlist>.title,.hdlist>.title{text-rendering:optimizeLegibility;text-align:left;font-family:"Noto Serif","DejaVu Serif",serif;font-size:1rem;font-style:italic}
+table.tableblock.fit-content>caption.title{white-space:nowrap;width:0}
+.paragraph.lead>p,#preamble>.sectionbody>[class=paragraph]:first-of-type p{font-size:1.21875em;line-height:1.6;color:rgba(0,0,0,.85)}
+.admonitionblock>table{border-collapse:separate;border:0;background:none;width:100%}
+.admonitionblock>table td.icon{text-align:center;width:80px}
+.admonitionblock>table td.icon img{max-width:none}
+.admonitionblock>table td.icon .title{font-weight:bold;font-family:"Open Sans","DejaVu Sans",sans-serif;text-transform:uppercase}
+.admonitionblock>table td.content{padding-left:1.125em;padding-right:1.25em;border-left:1px solid #dddddf;color:rgba(0,0,0,.6);word-wrap:anywhere}
+.admonitionblock>table td.content>:last-child>:last-child{margin-bottom:0}
+.exampleblock>.content{border:1px solid #e6e6e6;margin-bottom:1.25em;padding:1.25em;background:#fff;border-radius:4px}
+.sidebarblock{border:1px solid #dbdbd6;margin-bottom:1.25em;padding:1.25em;background:#f3f3f2;border-radius:4px}
+.sidebarblock>.content>.title{color:#7a2518;margin-top:0;text-align:center}
+.exampleblock>.content>:first-child,.sidebarblock>.content>:first-child{margin-top:0}
+.exampleblock>.content>:last-child,.exampleblock>.content>:last-child>:last-child,.exampleblock>.content .olist>ol>li:last-child>:last-child,.exampleblock>.content .ulist>ul>li:last-child>:last-child,.exampleblock>.content .qlist>ol>li:last-child>:last-child,.sidebarblock>.content>:last-child,.sidebarblock>.content>:last-child>:last-child,.sidebarblock>.content .olist>ol>li:last-child>:last-child,.sidebarblock>.content .ulist>ul>li:last-child>:last-child,.sidebarblock>.content .qlist>ol>li:last-child>:last-child{margin-bottom:0}
+.literalblock pre,.listingblock>.content>pre{border-radius:4px;overflow-x:auto;padding:1em;font-size:.8125em}
+@media screen and (min-width:768px){.literalblock pre,.listingblock>.content>pre{font-size:.90625em}}
+@media screen and (min-width:1280px){.literalblock pre,.listingblock>.content>pre{font-size:1em}}
+.literalblock pre,.listingblock>.content>pre:not(.highlight),.listingblock>.content>pre[class=highlight],.listingblock>.content>pre[class^="highlight "]{background:#f7f7f8}
+.literalblock.output pre{color:#f7f7f8;background:rgba(0,0,0,.9)}
+.listingblock>.content{position:relative}
+.listingblock code[data-lang]::before{display:none;content:attr(data-lang);position:absolute;font-size:.75em;top:.425rem;right:.5rem;line-height:1;text-transform:uppercase;color:inherit;opacity:.5}
+.listingblock:hover code[data-lang]::before{display:block}
+.listingblock.terminal pre .command::before{content:attr(data-prompt);padding-right:.5em;color:inherit;opacity:.5}
+.listingblock.terminal pre .command:not([data-prompt])::before{content:"$"}
+.listingblock pre.highlightjs{padding:0}
+.listingblock pre.highlightjs>code{padding:1em;border-radius:4px}
+.listingblock pre.prettyprint{border-width:0}
+.prettyprint{background:#f7f7f8}
+pre.prettyprint .linenums{line-height:1.45;margin-left:2em}
+pre.prettyprint li{background:none;list-style-type:inherit;padding-left:0}
+pre.prettyprint li code[data-lang]::before{opacity:1}
+pre.prettyprint li:not(:first-child) code[data-lang]::before{display:none}
+table.linenotable{border-collapse:separate;border:0;margin-bottom:0;background:none}
+table.linenotable td[class]{color:inherit;vertical-align:top;padding:0;line-height:inherit;white-space:normal}
+table.linenotable td.code{padding-left:.75em}
+table.linenotable td.linenos,pre.pygments .linenos{border-right:1px solid;opacity:.35;padding-right:.5em;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}
+pre.pygments span.linenos{display:inline-block;margin-right:.75em}
+.quoteblock{margin:0 1em 1.25em 1.5em;display:table}
+.quoteblock:not(.excerpt)>.title{margin-left:-1.5em;margin-bottom:.75em}
+.quoteblock blockquote,.quoteblock p{color:rgba(0,0,0,.85);font-size:1.15rem;line-height:1.75;word-spacing:.1em;letter-spacing:0;font-style:italic;text-align:justify}
+.quoteblock blockquote{margin:0;padding:0;border:0}
+.quoteblock blockquote::before{content:"\201c";float:left;font-size:2.75em;font-weight:bold;line-height:.6em;margin-left:-.6em;color:#7a2518;text-shadow:0 1px 2px rgba(0,0,0,.1)}
+.quoteblock blockquote>.paragraph:last-child p{margin-bottom:0}
+.quoteblock .attribution{margin-top:.75em;margin-right:.5ex;text-align:right}
+.verseblock{margin:0 1em 1.25em}
+.verseblock pre{font-family:"Open Sans","DejaVu Sans",sans-serif;font-size:1.15rem;color:rgba(0,0,0,.85);font-weight:300;text-rendering:optimizeLegibility}
+.verseblock pre strong{font-weight:400}
+.verseblock .attribution{margin-top:1.25rem;margin-left:.5ex}
+.quoteblock .attribution,.verseblock .attribution{font-size:.9375em;line-height:1.45;font-style:italic}
+.quoteblock .attribution br,.verseblock .attribution br{display:none}
+.quoteblock .attribution cite,.verseblock .attribution cite{display:block;letter-spacing:-.025em;color:rgba(0,0,0,.6)}
+.quoteblock.abstract blockquote::before,.quoteblock.excerpt blockquote::before,.quoteblock .quoteblock blockquote::before{display:none}
+.quoteblock.abstract blockquote,.quoteblock.abstract p,.quoteblock.excerpt blockquote,.quoteblock.excerpt p,.quoteblock .quoteblock blockquote,.quoteblock .quoteblock p{line-height:1.6;word-spacing:0}
+.quoteblock.abstract{margin:0 1em 1.25em;display:block}
+.quoteblock.abstract>.title{margin:0 0 .375em;font-size:1.15em;text-align:center}
+.quoteblock.excerpt>blockquote,.quoteblock .quoteblock{padding:0 0 .25em 1em;border-left:.25em solid #dddddf}
+.quoteblock.excerpt,.quoteblock .quoteblock{margin-left:0}
+.quoteblock.excerpt blockquote,.quoteblock.excerpt p,.quoteblock .quoteblock blockquote,.quoteblock .quoteblock p{color:inherit;font-size:1.0625rem}
+.quoteblock.excerpt .attribution,.quoteblock .quoteblock .attribution{color:inherit;font-size:.85rem;text-align:left;margin-right:0}
+p.tableblock:last-child{margin-bottom:0}
+td.tableblock>.content{margin-bottom:1.25em;word-wrap:anywhere}
+td.tableblock>.content>:last-child{margin-bottom:-1.25em}
+table.tableblock,th.tableblock,td.tableblock{border:0 solid #dedede}
+table.grid-all>*>tr>*{border-width:1px}
+table.grid-cols>*>tr>*{border-width:0 1px}
+table.grid-rows>*>tr>*{border-width:1px 0}
+table.frame-all{border-width:1px}
+table.frame-ends{border-width:1px 0}
+table.frame-sides{border-width:0 1px}
+table.frame-none>colgroup+*>:first-child>*,table.frame-sides>colgroup+*>:first-child>*{border-top-width:0}
+table.frame-none>:last-child>:last-child>*,table.frame-sides>:last-child>:last-child>*{border-bottom-width:0}
+table.frame-none>*>tr>:first-child,table.frame-ends>*>tr>:first-child{border-left-width:0}
+table.frame-none>*>tr>:last-child,table.frame-ends>*>tr>:last-child{border-right-width:0}
+table.stripes-all>*>tr,table.stripes-odd>*>tr:nth-of-type(odd),table.stripes-even>*>tr:nth-of-type(even),table.stripes-hover>*>tr:hover{background:#f8f8f7}
+th.halign-left,td.halign-left{text-align:left}
+th.halign-right,td.halign-right{text-align:right}
+th.halign-center,td.halign-center{text-align:center}
+th.valign-top,td.valign-top{vertical-align:top}
+th.valign-bottom,td.valign-bottom{vertical-align:bottom}
+th.valign-middle,td.valign-middle{vertical-align:middle}
+table thead th,table tfoot th{font-weight:bold}
+tbody tr th{background:#f7f8f7}
+tbody tr th,tbody tr th p,tfoot tr th,tfoot tr th p{color:rgba(0,0,0,.8);font-weight:bold}
+p.tableblock>code:only-child{background:none;padding:0}
+p.tableblock{font-size:1em}
+ol{margin-left:1.75em}
+ul li ol{margin-left:1.5em}
+dl dd{margin-left:1.125em}
+dl dd:last-child,dl dd:last-child>:last-child{margin-bottom:0}
+li p,ul dd,ol dd,.olist .olist,.ulist .ulist,.ulist .olist,.olist .ulist{margin-bottom:.625em}
+ul.checklist,ul.none,ol.none,ul.no-bullet,ol.no-bullet,ol.unnumbered,ul.unstyled,ol.unstyled{list-style-type:none}
+ul.no-bullet,ol.no-bullet,ol.unnumbered{margin-left:.625em}
+ul.unstyled,ol.unstyled{margin-left:0}
+li>p:empty:only-child::before{content:"";display:inline-block}
+ul.checklist>li>p:first-child{margin-left:-1em}
+ul.checklist>li>p:first-child>.fa-square-o:first-child,ul.checklist>li>p:first-child>.fa-check-square-o:first-child{width:1.25em;font-size:.8em;position:relative;bottom:.125em}
+ul.checklist>li>p:first-child>input[type=checkbox]:first-child{margin-right:.25em}
+ul.inline{display:flex;flex-flow:row wrap;list-style:none;margin:0 0 .625em -1.25em}
+ul.inline>li{margin-left:1.25em}
+.unstyled dl dt{font-weight:400;font-style:normal}
+ol.arabic{list-style-type:decimal}
+ol.decimal{list-style-type:decimal-leading-zero}
+ol.loweralpha{list-style-type:lower-alpha}
+ol.upperalpha{list-style-type:upper-alpha}
+ol.lowerroman{list-style-type:lower-roman}
+ol.upperroman{list-style-type:upper-roman}
+ol.lowergreek{list-style-type:lower-greek}
+.hdlist>table,.colist>table{border:0;background:none}
+.hdlist>table>tbody>tr,.colist>table>tbody>tr{background:none}
+td.hdlist1,td.hdlist2{vertical-align:top;padding:0 .625em}
+td.hdlist1{font-weight:bold;padding-bottom:1.25em}
+td.hdlist2{word-wrap:anywhere}
+.literalblock+.colist,.listingblock+.colist{margin-top:-.5em}
+.colist td:not([class]):first-child{padding:.4em .75em 0;line-height:1;vertical-align:top}
+.colist td:not([class]):first-child img{max-width:none}
+.colist td:not([class]):last-child{padding:.25em 0}
+.thumb,.th{line-height:0;display:inline-block;border:4px solid #fff;box-shadow:0 0 0 1px #ddd}
+.imageblock.left{margin:.25em .625em 1.25em 0}
+.imageblock.right{margin:.25em 0 1.25em .625em}
+.imageblock>.title{margin-bottom:0}
+.imageblock.thumb,.imageblock.th{border-width:6px}
+.imageblock.thumb>.title,.imageblock.th>.title{padding:0 .125em}
+.image.left,.image.right{margin-top:.25em;margin-bottom:.25em;display:inline-block;line-height:0}
+.image.left{margin-right:.625em}
+.image.right{margin-left:.625em}
+a.image{text-decoration:none;display:inline-block}
+a.image object{pointer-events:none}
+sup.footnote,sup.footnoteref{font-size:.875em;position:static;vertical-align:super}
+sup.footnote a,sup.footnoteref a{text-decoration:none}
+sup.footnote a:active,sup.footnoteref a:active{text-decoration:underline}
+#footnotes{padding-top:.75em;padding-bottom:.75em;margin-bottom:.625em}
+#footnotes hr{width:20%;min-width:6.25em;margin:-.25em 0 .75em;border-width:1px 0 0}
+#footnotes .footnote{padding:0 .375em 0 .225em;line-height:1.3334;font-size:.875em;margin-left:1.2em;margin-bottom:.2em}
+#footnotes .footnote a:first-of-type{font-weight:bold;text-decoration:none;margin-left:-1.05em}
+#footnotes .footnote:last-of-type{margin-bottom:0}
+#content #footnotes{margin-top:-.625em;margin-bottom:0;padding:.75em 0}
+div.unbreakable{page-break-inside:avoid}
+.big{font-size:larger}
+.small{font-size:smaller}
+.underline{text-decoration:underline}
+.overline{text-decoration:overline}
+.line-through{text-decoration:line-through}
+.aqua{color:#00bfbf}
+.aqua-background{background:#00fafa}
+.black{color:#000}
+.black-background{background:#000}
+.blue{color:#0000bf}
+.blue-background{background:#0000fa}
+.fuchsia{color:#bf00bf}
+.fuchsia-background{background:#fa00fa}
+.gray{color:#606060}
+.gray-background{background:#7d7d7d}
+.green{color:#006000}
+.green-background{background:#007d00}
+.lime{color:#00bf00}
+.lime-background{background:#00fa00}
+.maroon{color:#600000}
+.maroon-background{background:#7d0000}
+.navy{color:#000060}
+.navy-background{background:#00007d}
+.olive{color:#606000}
+.olive-background{background:#7d7d00}
+.purple{color:#600060}
+.purple-background{background:#7d007d}
+.red{color:#bf0000}
+.red-background{background:#fa0000}
+.silver{color:#909090}
+.silver-background{background:#bcbcbc}
+.teal{color:#006060}
+.teal-background{background:#007d7d}
+.white{color:#bfbfbf}
+.white-background{background:#fafafa}
+.yellow{color:#bfbf00}
+.yellow-background{background:#fafa00}
+span.icon>.fa{cursor:default}
+a span.icon>.fa{cursor:inherit}
+.admonitionblock td.icon [class^="fa icon-"]{font-size:2.5em;text-shadow:1px 1px 2px rgba(0,0,0,.5);cursor:default}
+.admonitionblock td.icon .icon-note::before{content:"\f05a";color:#19407c}
+.admonitionblock td.icon .icon-tip::before{content:"\f0eb";text-shadow:1px 1px 2px rgba(155,155,0,.8);color:#111}
+.admonitionblock td.icon .icon-warning::before{content:"\f071";color:#bf6900}
+.admonitionblock td.icon .icon-caution::before{content:"\f06d";color:#bf3400}
+.admonitionblock td.icon .icon-important::before{content:"\f06a";color:#bf0000}
+.conum[data-value]{display:inline-block;color:#fff!important;background:rgba(0,0,0,.8);border-radius:50%;text-align:center;font-size:.75em;width:1.67em;height:1.67em;line-height:1.67em;font-family:"Open Sans","DejaVu Sans",sans-serif;font-style:normal;font-weight:bold}
+.conum[data-value] *{color:#fff!important}
+.conum[data-value]+b{display:none}
+.conum[data-value]::after{content:attr(data-value)}
+pre .conum[data-value]{position:relative;top:-.125em}
+b.conum *{color:inherit!important}
+.conum:not([data-value]):empty{display:none}
+dt,th.tableblock,td.content,div.footnote{text-rendering:optimizeLegibility}
+h1,h2,p,td.content,span.alt,summary{letter-spacing:-.01em}
+p strong,td.content strong,div.footnote strong{letter-spacing:-.005em}
+p,blockquote,dt,td.content,td.hdlist1,span.alt,summary{font-size:1.0625rem}
+p{margin-bottom:1.25rem}
+.sidebarblock p,.sidebarblock dt,.sidebarblock td.content,p.tableblock{font-size:1em}
+.exampleblock>.content{background:#fffef7;border-color:#e0e0dc;box-shadow:0 1px 4px #e0e0dc}
+.print-only{display:none!important}
+@page{margin:1.25cm .75cm}
+@media print{*{box-shadow:none!important;text-shadow:none!important}
+html{font-size:80%}
+a{color:inherit!important;text-decoration:underline!important}
+a.bare,a[href^="#"],a[href^="mailto:"]{text-decoration:none!important}
+a[href^="http:"]:not(.bare)::after,a[href^="https:"]:not(.bare)::after{content:"(" attr(href) ")";display:inline-block;font-size:.875em;padding-left:.25em}
+abbr[title]{border-bottom:1px dotted}
+abbr[title]::after{content:" (" attr(title) ")"}
+pre,blockquote,tr,img,object,svg{page-break-inside:avoid}
+thead{display:table-header-group}
+svg{max-width:100%}
+p,blockquote,dt,td.content{font-size:1em;orphans:3;widows:3}
+h2,h3,#toctitle,.sidebarblock>.content>.title{page-break-after:avoid}
+#header,#content,#footnotes,#footer{max-width:none}
+#toc,.sidebarblock,.exampleblock>.content{background:none!important}
+#toc{border-bottom:1px solid #dddddf!important;padding-bottom:0!important}
+body.book #header{text-align:center}
+body.book #header>h1:first-child{border:0!important;margin:2.5em 0 1em}
+body.book #header .details{border:0!important;display:block;padding:0!important}
+body.book #header .details span:first-child{margin-left:0!important}
+body.book #header .details br{display:block}
+body.book #header .details br+span::before{content:none!important}
+body.book #toc{border:0!important;text-align:left!important;padding:0!important;margin:0!important}
+body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-break-before:always}
+.listingblock code[data-lang]::before{display:block}
+#footer{padding:0 .9375em}
+.hide-on-print{display:none!important}
+.print-only{display:block!important}
+.hide-for-print{display:none!important}
+.show-for-print{display:inherit!important}}
+@media amzn-kf8,print{#header>h1:first-child{margin-top:1.25rem}
+.sect1{padding:0!important}
+.sect1+.sect1{border:0}
+#footer{background:none}
+#footer-text{color:rgba(0,0,0,.6);font-size:.9em}}
+@media amzn-kf8{#header,#content,#footnotes,#footer{padding:0}}
+</style>
+</head>
+<body class="book toc2 toc-left">
+<div id="header">
+<h1>Manuel d&#8217;utilisation de Brewtarget</h1>
+<div class="details">
+<span id="author" class="author">L&#8217;équipe Brewtarget</span><br>
+<span id="revnumber">version 5.4.1</span>
+</div>
+<div id="toc" class="toc2">
+<div id="toctitle">Table des matières</div>
+<ul class="sectlevel1">
+<li><a href="#_introduction">Introduction</a></li>
+<li><a href="#_chapitre_1_visite_guidée">Chapitre 1 : Visite guidée</a>
+<ul class="sectlevel2">
+<li><a href="#_la_fenêtre_principale">La fenêtre principale</a></li>
+<li><a href="#_unités">Unités</a></li>
+<li><a href="#_équipement">Équipement</a></li>
+<li><a href="#_créer_la_recette">Créer la recette</a></li>
+<li><a href="#_fermentescibles">Fermentescibles</a></li>
+<li><a href="#_houblons">Houblons</a></li>
+<li><a href="#_levure_et_autres_ingrédients">Levure et autres ingrédients</a></li>
+<li><a href="#_lempâtage">L&#8217;empâtage</a></li>
+<li><a href="#_leau">L&#8217;eau</a></li>
+<li><a href="#_ébullition_et_fermentation">Ébullition et fermentation</a></li>
+<li><a href="#_vérifier_la_recette">Vérifier la recette</a></li>
+<li><a href="#_le_jour_du_brassage">Le jour du brassage</a></li>
+</ul>
+</li>
+<li><a href="#_chapitre_2_notions_générales">Chapitre 2 : Notions générales</a>
+<ul class="sectlevel2">
+<li><a href="#_la_base_de_données">La base de données</a>
+<ul class="sectlevel3">
+<li><a href="#_sauvegardes">Sauvegardes</a></li>
+<li><a href="#_postgresql">PostgreSQL</a></li>
+<li><a href="#_nouveau_contenu_par_défaut">Nouveau contenu par défaut</a></li>
+</ul>
+</li>
+<li><a href="#_ingrédients_recettes_et_ce_qui_est_partagé">Ingrédients, recettes et ce qui est partagé</a>
+<ul class="sectlevel3">
+<li><a href="#_profils_dempâtage_débullition_et_de_fermentation">Profils d&#8217;empâtage, d&#8217;ébullition et de fermentation</a></li>
+<li><a href="#_recettes_verrouillées">Recettes verrouillées</a></li>
+</ul>
+</li>
+<li><a href="#_arborescences_et_dossiers">Arborescences et dossiers</a></li>
+<li><a href="#_journaux_de_brassage">Journaux de brassage</a></li>
+<li><a href="#_instantanés">Instantanés</a></li>
+<li><a href="#_inventaire">Inventaire</a></li>
+<li><a href="#_unités_et_précision">Unités et précision</a></li>
+<li><a href="#_annuler_et_rétablir">Annuler et rétablir</a></li>
+<li><a href="#_importer_et_exporter">Importer et exporter</a></li>
+<li><a href="#_partager_et_imprimer_une_recette">Partager et imprimer une recette</a></li>
+</ul>
+</li>
+<li><a href="#_chapitre_3_outils">Chapitre 3 : Outils</a>
+<ul class="sectlevel2">
+<li><a href="#_outil_de_conversion_dunités">Outil de conversion d&#8217;unités</a></li>
+<li><a href="#_outil_de_correction_de_densité">Outil de correction de densité</a></li>
+<li><a href="#_calculateur_densemencement">Calculateur d&#8217;ensemencement</a></li>
+<li><a href="#_calculateur_de_sucrage">Calculateur de sucrage</a></li>
+<li><a href="#_outil_pour_réfractomètre">Outil pour réfractomètre</a></li>
+<li><a href="#_adapter_la_recette">Adapter la recette</a></li>
+<li><a href="#_correction_de_température_du_densimètre">Correction de température du densimètre</a></li>
+<li><a href="#_outil_de_taux_dalcool">Outil de taux d&#8217;alcool</a></li>
+<li><a href="#_calculateur_deau_dempâtage">Calculateur d&#8217;eau d&#8217;empâtage</a></li>
+<li><a href="#_ancêtres">Ancêtres</a></li>
+<li><a href="#_minuteries">Minuteries</a></li>
+</ul>
+</li>
+<li><a href="#_chapitre_4_options">Chapitre 4 : Options</a>
+<ul class="sectlevel2">
+<li><a href="#_unités_précision">Unités &amp; précision</a></li>
+<li><a href="#_formules">Formules</a></li>
+<li><a href="#_langue">Langue</a></li>
+<li><a href="#_bases_de_données">Bases de données</a>
+<ul class="sectlevel3">
+<li><a href="#_sqlite">SQLite</a></li>
+<li><a href="#_postgresql_2">PostgreSQL</a></li>
+</ul>
+</li>
+<li><a href="#_journalisation">Journalisation</a></li>
+<li><a href="#_instantanés_de_recette">Instantanés de recette</a></li>
+<li><a href="#_valeurs_par_défaut">Valeurs par défaut</a></li>
+</ul>
+</li>
+<li><a href="#_chapitre_5_ingrédients_et_profils">Chapitre 5 : Ingrédients et profils</a>
+<ul class="sectlevel2">
+<li><a href="#_fermentescibles_2">Fermentescibles</a></li>
+<li><a href="#_houblons_2">Houblons</a></li>
+<li><a href="#_levures">Levures</a></li>
+<li><a href="#_divers">Divers</a></li>
+<li><a href="#_styles">Styles</a></li>
+<li><a href="#_eaux">Eaux</a></li>
+<li><a href="#_profils_dempâtage">Profils d&#8217;empâtage</a></li>
+<li><a href="#_profils_débullition">Profils d&#8217;ébullition</a></li>
+<li><a href="#_profils_de_fermentation">Profils de fermentation</a></li>
+</ul>
+</li>
+<li><a href="#_comment_les_chiffres_sont_calculés">Annexe A: Comment les chiffres sont calculés</a>
+<ul class="sectlevel2">
+<li><a href="#_volumes">Volumes</a></li>
+<li><a href="#_densité_initiale">Densité initiale</a></li>
+<li><a href="#_densité_finale">Densité finale</a>
+<ul class="sectlevel3">
+<li><a href="#_utilisation_du_profil_dempâtage">Utilisation du profil d&#8217;empâtage</a></li>
+</ul>
+</li>
+<li><a href="#_alcool">Alcool</a></li>
+<li><a href="#_couleur">Couleur</a></li>
+<li><a href="#_amertume">Amertume</a></li>
+<li><a href="#_eau">Eau</a>
+<ul class="sectlevel3">
+<li><a href="#_sels">Sels</a></li>
+<li><a href="#_ph_de_lempâtage">pH de l&#8217;empâtage</a></li>
+</ul>
+</li>
+<li><a href="#_températures_dempâtage">Températures d&#8217;empâtage</a></li>
+</ul>
+</li>
+<li><a href="#_licence_de_documentation_libre_gnu">Annexe B: Licence de documentation libre GNU</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div id="preamble">
+<div class="sectionbody">
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Astuce</div>
+</td>
+<td class="content">
+Ce manuel de Brewtarget 5.4.1 est aussi disponible au format <a href="Brewtarget-manuel.pdf">PDF</a>.
+This manual is also available <a href="../">in English</a>.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_introduction"><a class="anchor" href="#_introduction"></a>Introduction</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Brewtarget aide depuis longtemps les brasseurs amateurs et les microbrasseurs à créer les bières qu&#8217;ils veulent brasser. Ce manuel présente l&#8217;application et explique comment tirer le meilleur parti de ses fonctionnalités. Il ne se veut pas exhaustif ; il privilégie plutôt les exemples pratiques pour vous aider à démarrer. Si vous avez des questions ou si quelque chose n&#8217;est pas clair, faites-le-nous savoir sur <a href="https://github.com/Brewtarget/brewtarget/issues">notre outil de suivi des tickets</a>.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Chapitre 1 : Visite guidée</dt>
+<dd>
+<p>Le meilleur moyen de démarrer est de brasser une bière. Ce chapitre vous accompagne dans la création de votre première recette avec Brewtarget, étape par étape.</p>
+</dd>
+<dt class="hdlist1">Chapitre 2 : Notions générales</dt>
+<dd>
+<p>Explique comment Brewtarget organise les choses : la base de données, les recettes et ce qu&#8217;elles partagent, les dossiers, les journaux de brassage, les instantanés, l&#8217;inventaire, ainsi que l&#8217;importation et l&#8217;exportation.</p>
+</dd>
+<dt class="hdlist1">Chapitre 3 : Outils</dt>
+<dd>
+<p>Décrit les différents outils de Brewtarget, ce que fait chacun et comment s&#8217;en servir.</p>
+</dd>
+<dt class="hdlist1">Chapitre 4 : Options</dt>
+<dd>
+<p>Présente la boîte de dialogue des options, où vous réglez les unités, les formules, la langue, l&#8217;emplacement de vos données et les valeurs par défaut des nouvelles recettes.</p>
+</dd>
+<dt class="hdlist1">Chapitre 5 : Ingrédients et profils</dt>
+<dd>
+<p>Passe en revue les éditeurs des ingrédients, des styles, des eaux et des profils d&#8217;empâtage, d&#8217;ébullition et de fermentation, et indique quels champs influent sur les calculs.</p>
+</dd>
+<dt class="hdlist1">Annexe A : Comment les chiffres sont calculés</dt>
+<dd>
+<p>Explique comment Brewtarget calcule les volumes, les densités, l&#8217;alcool, la couleur, l&#8217;amertume, la chimie de l&#8217;eau et les températures d&#8217;empâtage.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_chapitre_1_visite_guidée"><a class="anchor" href="#_chapitre_1_visite_guidée"></a>Chapitre 1 : Visite guidée</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Ce chapitre vous accompagne de la conception d&#8217;une recette jusqu&#8217;au jour du brassage.  L&#8217;exemple est une Best Bitter
+anglaise brassée sur un Grainfather G30, mais les étapes sont les mêmes quelle que soit la bière et quel que soit votre
+matériel.  Rien ici n&#8217;exige d&#8217;avoir tout juste du premier coup : chaque modification peut être annulée, et vous pouvez
+revenir sur n&#8217;importe quelle étape plus tard.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="./assets/screenshots/mainWindow.png" alt="La fenêtre principale avec la recette d&#8217;exemple ouverte">
+</div>
+</div>
+<div class="sect2">
+<h3 id="_la_fenêtre_principale"><a class="anchor" href="#_la_fenêtre_principale"></a>La fenêtre principale</h3>
+<div class="paragraph">
+<p>La fenêtre principale comporte trois parties.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>À gauche se trouvent des <strong>arborescences</strong>, une pour chaque type d&#8217;élément que Brewtarget enregistre : recettes, styles,
+équipements, profils d&#8217;empâtage, d&#8217;ébullition et de fermentation, fermentescibles, houblons, ingrédients divers,
+levures et profils d&#8217;eau.  Les icônes sur le côté permettent de passer de l&#8217;une à l&#8217;autre (survolez une icône pour
+savoir laquelle est laquelle).  Double-cliquez sur une recette pour l&#8217;ouvrir, ou sur tout autre élément pour le
+modifier.  Vous pouvez aussi faire glisser des éléments sur la recette (à droite) pour les y utiliser.</p>
+</li>
+<li>
+<p>En haut à droite se trouvent les onglets qui concernent la recette dans son ensemble : <strong>Recette</strong> (les principaux
+chiffres), <strong>Extras</strong>, <strong>Notes</strong>, <strong>Eau</strong> et <strong>Journée de brassage</strong>.  Une fois une recette brassée, il y a aussi un onglet
+pour chaque journal de brassage.</p>
+</li>
+<li>
+<p>En bas à droite se trouvent les onglets pour les différentes parties de la recette : <strong>Fermentescibles</strong>, <strong>Houblons</strong>,
+<strong>Divers</strong>, <strong>Levures</strong>, <strong>Empâtage</strong>, <strong>Ébullition</strong> et <strong>Fermentation</strong>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>La fenêtre principale n&#8217;a pas de bouton d&#8217;enregistrement.  Les modifications d&#8217;une recette sont enregistrées au fur et à
+mesure, et <span class="menuseq"><b class="menu">Édition</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Annuler</b></span> et <span class="menuseq"><b class="menu">Édition</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Rétablir</b></span> permettent de revenir en arrière ou en avant.  Les éditeurs
+qui s&#8217;ouvrent dans leur propre fenêtre (pour les équipements, les houblons, les profils d&#8217;empâtage, etc.) fonctionnent
+autrement : ils ont des boutons <b class="button">Sauvegarder</b> et <b class="button">Annuler</b>, et rien de ce que vous y modifiez n&#8217;est conservé tant
+que vous n&#8217;avez pas cliqué sur <b class="button">Sauvegarder</b>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_unités"><a class="anchor" href="#_unités"></a>Unités</h3>
+<div class="paragraph">
+<p>En interne, Brewtarget travaille en unités métriques, mais vous pouvez afficher la plupart des valeurs dans les unités
+de votre choix.  Allez dans <span class="menuseq"><b class="menu">Édition</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Options</b></span> et choisissez vos unités dans l&#8217;onglet <strong>Unités &amp; précision</strong>&#8201;&#8212;&#8201;par
+exemple litres ou gallons US pour les volumes, Celsius ou Fahrenheit pour les températures, densité ou degrés Plato pour
+la densité du moût.</p>
+</div>
+<div class="paragraph">
+<p>Pour changer les unités d&#8217;un seul champ, cliquez avec le bouton droit sur son libellé.  Vous pouvez aussi taper une
+unité après un nombre, et elle sera convertie&#8201;&#8212;&#8201;par exemple, taper <code>5 gal</code> dans un champ de volume affiché en litres le
+convertit en litres.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_équipement"><a class="anchor" href="#_équipement"></a>Équipement</h3>
+<div class="paragraph">
+<p>Une bonne partie de ce que calcule Brewtarget&#8201;&#8212;&#8201;la quantité d&#8217;eau nécessaire, le volume de moût qui arrive dans le
+fermenteur, la quantité de bière que vous pourrez conditionner&#8201;&#8212;&#8201;dépend de votre équipement : mieux vaut donc le
+configurer avant toute chose.</p>
+</div>
+<div class="paragraph">
+<p>Ouvrez <span class="menuseq"><b class="menu">Affichage</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Équipements</b></span>.  La liste montre les profils d&#8217;équipement de votre base de données, y compris des
+profils tout prêts pour plusieurs systèmes tout-en-un (Grainfather, BrewZilla, Braumeister et d&#8217;autres) et pour une
+installation simple avec une glacière comme cuve matière.  Si le vôtre y figure, sélectionnez-le et cliquez sur le
+bouton de modification ; sinon, créez-en un nouveau avec le bouton d&#8217;à côté.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="./assets/screenshots/equipmentEditor.png" alt="L&#8217;onglet Général de l&#8217;éditeur d&#8217;équipement">
+</div>
+</div>
+<div class="paragraph">
+<p>L&#8217;éditeur comporte un onglet pour chaque cuve, plus un onglet <strong>Général</strong> et un onglet <strong>Empâtage</strong>.  La plupart des champs
+sont expliqués juste en dessous ; cette section ne présente donc que les plus importants.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Onglet Général</dt>
+<dd>
+<p>Le <strong>Volume du brassin par défaut</strong> est le volume qui va dans le fermenteur, et le <strong>Volume pré-ébullition par défaut</strong> est
+ce que vous comptez avoir dans la chaudière avant l&#8217;ébullition.  Une nouvelle recette part de ces valeurs, que vous
+pouvez modifier recette par recette.  (Ce ne sont pas les capacités du fermenteur et de la chaudière, qui se règlent
+dans les onglets de ces cuves.)  Les cases à cocher en haut déterminent quels onglets de cuves facultatives sont
+affichés.  Si vous n&#8217;avez pas de cuve matière séparée, décochez <strong>Cuve matière</strong> : Brewtarget considère alors que
+l&#8217;empâtage se fait dans la chaudière, comme sur un système tout-en-un ou pour le brassage en sac (BIAB).</p>
+</dd>
+<dt class="hdlist1">Onglet Empâtage</dt>
+<dd>
+<p>L'<strong>Absorption du grain</strong> est l&#8217;eau que retiennent les drêches.  L'<strong>Eau sous faux-fond (récupérée)</strong> est l&#8217;eau qui doit se
+trouver sous le faux-fond (ou le panier à malt) avant que le grain soit couvert, mais qui s&#8217;écoule avec le moût&#8201;&#8212;&#8201;environ 3,5 litres sur un Grainfather G30.</p>
+</dd>
+<dt class="hdlist1">Onglet Chaudière</dt>
+<dd>
+<p>Le <strong>Taux d&#8217;évaporation par heure</strong> et les <strong>Pertes chaudière vers fermenteur</strong> (le trub, et ce qui reste dans le
+refroidisseur et la tuyauterie) sont ce qui influe le plus sur vos volumes.</p>
+</dd>
+<dt class="hdlist1">Onglet Fermenteur</dt>
+<dd>
+<p>Les <strong>Pertes en volume mort</strong> sont ce qui reste avec la levure quand vous soutirez ou conditionnez la bière.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>Les valeurs des profils tout prêts sont celles des fabricants, ce qui constitue un point de départ raisonnable.  Après
+quelques brassins, les journaux de brassage vous diront dans quelle mesure vos propres valeurs diffèrent.</p>
+</div>
+<div class="paragraph">
+<p>Cochez <strong>Définir par défaut</strong> s&#8217;il s&#8217;agit de l&#8217;équipement que vous utilisez habituellement, pour que les nouvelles
+recettes le reprennent automatiquement, puis cliquez sur <b class="button">Sauvegarder</b>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_créer_la_recette"><a class="anchor" href="#_créer_la_recette"></a>Créer la recette</h3>
+<div class="paragraph">
+<p>Choisissez <span class="menuseq"><b class="menu">Fichier</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Nouvelle recette</b></span> (ou appuyez sur <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>N</kbd></span>) et donnez un nom à la recette.  Elle apparaît
+dans l&#8217;arborescence des recettes et s&#8217;ouvre sur l&#8217;onglet Recette.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="./assets/screenshots/recipeTab.png" alt="L&#8217;onglet Recette de la nouvelle recette, avant l&#8217;ajout des ingrédients">
+</div>
+</div>
+<div class="paragraph">
+<p>Si vous n&#8217;avez pas défini d&#8217;équipement par défaut, choisissez-le dans la liste déroulante <strong>Équipement</strong>.  Brewtarget vous
+demande s&#8217;il faut reprendre le volume du brassin et le volume pré-ébullition de l&#8217;équipement ; répondez oui, sauf si
+vous brassez un volume inhabituel.</p>
+</div>
+<div class="paragraph">
+<p>Choisissez ensuite un <strong>Style</strong>&#8201;&#8212;&#8201;ici, Best Bitter.  Le style est facultatif, mais grâce à lui les barres de couleur,
+d&#8217;amertume, de DI, de DF et d&#8217;ABV affichent la plage du style, ce qui vous permet de voir d&#8217;un coup d&#8217;œil si la recette
+y correspond.  Les styles fournis comprennent le guide BJCP 2021, et vous pouvez ajouter les vôtres avec
+<span class="menuseq"><b class="menu">Affichage</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Styles</b></span>.</p>
+</div>
+<div class="paragraph">
+<p>L'<strong>Efficacité</strong> est l&#8217;efficacité de l&#8217;installation : la part de l&#8217;extrait potentiel du grain qui finit dans le
+fermenteur.  Si vous ne connaissez pas la vôtre, 70 % est une estimation raisonnable pour la plupart des systèmes ; le
+journal de brassage vous donnera le vrai chiffre après votre première journée de brassage.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_fermentescibles"><a class="anchor" href="#_fermentescibles"></a>Fermentescibles</h3>
+<div class="paragraph">
+<p>Cliquez sur le bouton plus de l&#8217;onglet <strong>Fermentescibles</strong> pour ouvrir le catalogue des fermentescibles.  Tapez dans la
+zone de filtre pour réduire la liste, sélectionnez ce que vous voulez et cliquez sur <b class="button">Ajouter à la recette</b>.  Vous
+pouvez ajouter plusieurs éléments avant de fermer le catalogue.  (Vous pouvez aussi faire glisser des fermentescibles de
+l&#8217;arborescence de gauche sur la recette.)</p>
+</div>
+<div class="paragraph">
+<p>Pour la Best Bitter, ajoutez du Maris Otter et un malt crystal moyen, par exemple <strong>Caramel/Crystal Malt – 60L</strong>.  Les
+nouveaux ajouts n&#8217;ont pas de quantité : double-cliquez dans la colonne <strong>Quantité</strong> pour en indiquer une.  À mesure que
+vous le faites, la DI, la couleur et l&#8217;ABV de l&#8217;onglet Recette se mettent à jour.  Visez quelque chose comme 92 % de
+malt pâle et 8 % de crystal en poids, et ajustez le total pour placer la DI au milieu de la plage du style.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="./assets/screenshots/fermentablesTab.png" alt="L&#8217;onglet Fermentescibles">
+</div>
+</div>
+<div class="paragraph">
+<p>Si un ingrédient ne figure pas dans le catalogue, créez-le avec le bouton de nouvel élément en bas du catalogue.  Les
+champs les plus importants sont le rendement et la couleur, que vous trouverez généralement sur la fiche technique du
+malteur.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_houblons"><a class="anchor" href="#_houblons"></a>Houblons</h3>
+<div class="paragraph">
+<p>Les houblons fonctionnent de la même façon : cliquez sur le bouton plus de l&#8217;onglet <strong>Houblons</strong>, choisissez les houblons
+et ajoutez-les à la recette.  Pour chaque ajout, indiquez :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>la <strong>Quantité</strong> ;</p>
+</li>
+<li>
+<p>la <strong>Phase</strong>&#8201;&#8212;&#8201;Empâtage, Ébullition, Fermentation (pour le houblonnage à cru) ou Conditionnement ;</p>
+</li>
+<li>
+<p>la <strong>Durée</strong>.  Pour l&#8217;ébullition, elle se compte à rebours jusqu&#8217;à la fin de l&#8217;ébullition, comme dans la plupart des
+recettes : un ajout à 60 minutes se fait donc 60 minutes avant la fin.  Pour les autres phases, elle se compte depuis
+le début : un houblonnage à cru à 3 jours se fait donc trois jours après le début de la fermentation.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Pour la Best Bitter, ajoutez du Challenger à 60 minutes pour l&#8217;amertume et de l&#8217;East Kent Goldings à 15 minutes pour le
+goût et l&#8217;arôme, et ajustez les quantités pour obtenir environ 35 IBU.  L&#8217;échelle <strong>IBU/GU</strong> de l&#8217;onglet Recette montre
+l&#8217;amertume perçue de la bière par rapport à sa densité.</p>
+</div>
+<div class="paragraph">
+<p>Vérifiez la colonne <strong>% alpha</strong> par rapport au sachet, car elle varie d&#8217;une récolte à l&#8217;autre.  La teneur en acides alpha
+appartient au houblon plutôt qu&#8217;à la recette : la modifier&#8201;&#8212;&#8201;ici ou dans l&#8217;éditeur du houblon&#8201;&#8212;&#8201;la modifie donc pour
+toutes les recettes qui utilisent ce houblon.  Si vous voulez garder l&#8217;ancienne valeur pour les recettes plus anciennes,
+copiez d&#8217;abord le houblon (sélectionnez-le dans l&#8217;arborescence, puis
+<span class="menuseq"><b class="menu">Édition</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Copier le ou les éléments sélectionnés</b></span>) et utilisez la copie.</p>
+</div>
+<div class="paragraph">
+<p>Les valeurs d&#8217;IBU dépendent de la formule utilisée.  Par défaut, c&#8217;est Tinseth, et vous pouvez en choisir une autre
+dans l&#8217;onglet <strong>Formules</strong> de <span class="menuseq"><b class="menu">Édition</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Options</b></span>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_levure_et_autres_ingrédients"><a class="anchor" href="#_levure_et_autres_ingrédients"></a>Levure et autres ingrédients</h3>
+<div class="paragraph">
+<p>Ajoutez une levure dans l&#8217;onglet <strong>Levures</strong>&#8201;&#8212;&#8201;pour une Best Bitter, une levure ale anglaise comme la SafAle S-04.
+C&#8217;est l&#8217;atténuation de la levure que Brewtarget utilise pour estimer la DF.</p>
+</div>
+<div class="paragraph">
+<p>L&#8217;onglet <strong>Divers</strong> sert pour tout le reste : clarifiants, épices, fruits, etc.  Le traitement de l&#8217;eau (sels et acides)
+y figure aussi, mais il est plus simple de laisser l&#8217;onglet Eau le calculer pour vous, comme décrit plus loin.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_lempâtage"><a class="anchor" href="#_lempâtage"></a>L&#8217;empâtage</h3>
+<div class="paragraph">
+<p>Le profil d&#8217;empâtage décrit le déroulement de l&#8217;empâtage : les paliers et leurs températures, la quantité d&#8217;eau ajoutée
+à chaque étape, et la façon dont le grain est rincé.</p>
+</div>
+<div class="paragraph">
+<p>Dans l&#8217;onglet <strong>Empâtage</strong>, choisissez un profil dans la liste déroulante.  Les profils fournis couvrent les cas
+courants&#8201;&#8212;&#8201;empâtages par infusion simple pour un corps léger, moyen ou plein, empâtages à paliers et empâtage par
+décoction&#8201;&#8212;&#8201;et leur nom indique de quoi il s&#8217;agit.  Pour le Grainfather, choisissez
+<strong>Single Infusion, Medium Body, Fly Sparge</strong>.  (Les noms des profils fournis sont en anglais.)</p>
+</div>
+<div class="paragraph">
+<p>Les profils fournis ne contiennent ni quantités d&#8217;eau ni températures, car elles dépendent de la recette.  Pour les
+renseigner, cliquez sur le bouton de modification à côté de la liste déroulante pour ouvrir l&#8217;éditeur d&#8217;empâtage, puis :</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Vérifiez la méthode de <strong>Rinçage</strong>.</p>
+</li>
+<li>
+<p>Indiquez le <strong>Ratio eau/grain cible</strong> (le volume d&#8217;eau d&#8217;empâtage par poids de grain).  Grainfather conseille
+2,7 L/kg ; de 2,5 à 3 L/kg environ est courant pour la plupart des systèmes.</p>
+</li>
+<li>
+<p>Cliquez sur <b class="button">Ajuster auto.</b>.</p>
+</li>
+</ol>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="./assets/screenshots/mashEditor.png" alt="L&#8217;éditeur d&#8217;empâtage après Ajuster auto.">
+</div>
+</div>
+<div class="paragraph">
+<p>Les profils fournis sont verrouillés, pour rester disponibles pour d&#8217;autres recettes.  Brewtarget vous demande s&#8217;il faut
+en faire une copie pour cette recette ; répondez oui, et c&#8217;est la copie qui est ajustée.  Le programme calcule l&#8217;eau
+d&#8217;empâtage, l&#8217;eau de rinçage et les températures à partir de votre liste de grains et de votre équipement, de façon à
+obtenir le volume pré-ébullition de la recette.  Si quelque chose ne colle pas&#8201;&#8212;&#8201;par exemple si l&#8217;empâtage ne tient pas
+dans la cuve&#8201;&#8212;&#8201;il vous le signale.</p>
+</div>
+<div class="paragraph">
+<p>Si vous cochez <strong>Garder l&#8217;empâtage synchronisé avec la recette</strong>, l&#8217;empâtage est réajusté chaque fois que quelque chose
+dont il dépend change, par exemple si vous ajoutez du grain ou changez le volume du brassin.  Ce n&#8217;est possible que pour
+un empâtage utilisé par une seule recette.</p>
+</div>
+<div class="paragraph">
+<p>Cliquez sur <b class="button">Sauvegarder</b> pour fermer l&#8217;éditeur d&#8217;empâtage.  De retour dans l&#8217;onglet Empâtage, la ligne à côté de
+la liste déroulante vous indique si l&#8217;empâtage est partagé avec d&#8217;autres recettes, et s&#8217;il est verrouillé.</p>
+</div>
+<div class="paragraph">
+<p><strong>Utiliser le profil d&#8217;empâtage dans le calcul de la DF</strong>, dans l&#8217;onglet Empâtage, fait tenir compte des températures et
+du ratio eau/grain de l&#8217;empâtage dans l&#8217;estimation de la DF : par exemple, un empâtage plus chaud donne une DF plus
+élevée.  Sans cette option, la DF ne dépend que de l&#8217;atténuation de la levure.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_leau"><a class="anchor" href="#_leau"></a>L&#8217;eau</h3>
+<div class="paragraph">
+<p>Vous pouvez passer cette section si vous ne corrigez pas votre eau de brassage.</p>
+</div>
+<div class="paragraph">
+<p>L&#8217;onglet <strong>Eau</strong> calcule les sels de brassage à ajouter, et la quantité d&#8217;acide, pour transformer l&#8217;eau dont vous disposez
+en l&#8217;eau que vous voulez.  Il a besoin des quantités d&#8217;eau de l&#8217;empâtage : c&#8217;est pourquoi il vient après l&#8217;empâtage dans
+cette visite guidée.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Choisissez le <strong>Profil de base</strong> : votre eau du robinet, ou l&#8217;eau avec laquelle vous brassez.  Il existe des profils pour
+quelques villes, mais vous devrez probablement créer le vôtre à partir du rapport de votre fournisseur d&#8217;eau, avec
+<span class="menuseq"><b class="menu">Affichage</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Eaux</b></span>.  Si vous coupez votre eau avec de l&#8217;eau osmosée, indiquez la part d&#8217;eau osmosée pour l&#8217;empâtage
+et pour le rinçage (<strong>% osmosée dans l&#8217;empâtage</strong> et <strong>% osmosée dans le rinçage</strong>).</p>
+</li>
+<li>
+<p>Choisissez le <strong>Profil cible</strong>.  Il y en a un pour chaque grande famille de styles de bière ; pour la Best Bitter,
+choisissez <strong>Amber, Hoppy (Bitter, ESB, Amber Ale)</strong>.</p>
+</li>
+<li>
+<p>Si vous voulez ajouter de l&#8217;acide pour atteindre un pH d&#8217;empâtage précis, cochez
+<strong>Ajuster l&#8217;acide pour un pH d&#8217;empâtage de</strong> et indiquez le pH&#8201;&#8212;&#8201;5,4 est une bonne valeur par défaut.</p>
+</li>
+<li>
+<p>Cliquez sur <b class="button">Ajuster auto.</b>.</p>
+</li>
+</ol>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="./assets/screenshots/waterTab.png" alt="L&#8217;onglet Eau après Ajuster auto.">
+</div>
+</div>
+<div class="paragraph">
+<p>Les sels et l&#8217;acide choisis apparaissent dans le tableau <strong>Agents de traitement de l&#8217;eau</strong> et dans l&#8217;onglet Divers.  Les
+valeurs sous <strong>Réel</strong> montrent ce que vous obtiendrez, et le graphique les compare aux profils de base et cible.  Il est
+rarement possible d&#8217;atteindre exactement une cible : l&#8217;onglet <strong>Notes d&#8217;ajustement automatique</strong> explique donc les
+compromis éventuels.</p>
+</div>
+<div class="paragraph">
+<p>Comme pour l&#8217;empâtage, vous pouvez cocher la case qui garde les agents de traitement de l&#8217;eau synchronisés avec le reste
+de la recette.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_ébullition_et_fermentation"><a class="anchor" href="#_ébullition_et_fermentation"></a>Ébullition et fermentation</h3>
+<div class="paragraph">
+<p>Une nouvelle recette part d&#8217;un profil d&#8217;ébullition standard : la montée jusqu&#8217;à l&#8217;ébullition, l&#8217;ébullition elle-même et
+le refroidissement.  Réglez la durée de l&#8217;ébullition dans l&#8217;étape d&#8217;ébullition de l&#8217;onglet <strong>Ébullition</strong>.  Si vous faites
+un hop stand ou un whirlpool, ajoutez une étape pour celui-ci après l&#8217;ébullition.  Seules certaines formules d&#8217;IBU
+(actuellement mIBU et SMPH) estiment l&#8217;amertume apportée par les houblons ajoutés après l&#8217;ébullition ; les autres
+considèrent qu&#8217;ils n&#8217;en apportent aucune.</p>
+</div>
+<div class="paragraph">
+<p>De même, une nouvelle recette part d&#8217;une seule étape de fermentation primaire.  Dans l&#8217;onglet <strong>Fermentation</strong>, réglez sa
+température et sa durée&#8201;&#8212;&#8201;par exemple 19 °C pendant dix jours&#8201;&#8212;&#8201;et ajoutez d&#8217;autres étapes si vous faites, par
+exemple, un repos diacétyle ou un cold crash.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_vérifier_la_recette"><a class="anchor" href="#_vérifier_la_recette"></a>Vérifier la recette</h3>
+<div class="paragraph">
+<p>Revenez à l&#8217;onglet <strong>Recette</strong> et comparez les chiffres au style.  Les barres montrent la plage du style, avec un repère
+pour la valeur de la recette ; si une valeur sort de la plage, ajustez les ingrédients.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="./assets/screenshots/recipeTabDone.png" alt="L&#8217;onglet Recette de la recette terminée">
+</div>
+</div>
+<div class="paragraph">
+<p>Sous <strong>Volume du brassin</strong>, <strong>Cible</strong> est le volume qui va dans le fermenteur, <strong>Calculé</strong> est ce que l&#8217;équipement et la
+recette vous donnent réellement, et <strong>Conditionné</strong> est ce que vous pouvez compter mettre en bouteille ou en fût une fois
+déduites les pertes du fermenteur et la part du houblonnage à cru.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_le_jour_du_brassage"><a class="anchor" href="#_le_jour_du_brassage"></a>Le jour du brassage</h3>
+<div class="paragraph">
+<p>Dans l&#8217;onglet <strong>Journée de brassage</strong>, cliquez sur <b class="button">Générer les Instructions</b> pour obtenir la liste, étape par étape,
+de ce qu&#8217;il faut faire le jour J, calculée à partir de la recette.  Vous pouvez modifier, ajouter, supprimer et
+réordonner les étapes.</p>
+</div>
+<div class="paragraph">
+<p>Pour imprimer la recette ou les instructions de brassage, ou les enregistrer en PDF ou en HTML, utilisez
+<span class="menuseq"><b class="menu">Fichier</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Imprimer et aperçu</b></span>.</p>
+</div>
+<div class="paragraph">
+<p>Quand vous brassez, cliquez sur <strong>Brassons !</strong> à l&#8217;extrémité droite de la barre d&#8217;outils, choisissez
+<span class="menuseq"><b class="menu">Recette</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Brassons !</b></span>, ou cliquez avec le bouton droit sur la recette dans l&#8217;arborescence et choisissez <strong>Brassons !</strong>.
+Cela :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>crée un journal de brassage pour aujourd&#8217;hui, qui s&#8217;ouvre dans un nouvel onglet à côté de l&#8217;onglet Recette et apparaît
+aussi sous la recette dans l&#8217;arborescence ;</p>
+</li>
+<li>
+<p>retire les ingrédients de votre inventaire, si vous en tenez un ;</p>
+</li>
+<li>
+<p>vous avertit si l&#8217;eau d&#8217;empâtage ne correspond pas à la recette&#8201;&#8212;&#8201;par exemple parce que vous avez modifié la liste
+des grains après avoir ajusté l&#8217;empâtage, sans le garder synchronisé.</p>
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="./assets/screenshots/brewLog.png" alt="Un journal de brassage">
+</div>
+</div>
+<div class="paragraph">
+<p>Pendant le brassage, remplissez le journal de brassage : les volumes et densités que vous mesurez, les températures
+d&#8217;empâtage, la date de fin de fermentation, etc.  Il calcule l&#8217;efficacité jusqu&#8217;à la chaudière, l&#8217;efficacité de
+l&#8217;installation et l&#8217;atténuation, et les affiche à côté des valeurs prévues par la recette.  Servez-vous de l&#8217;efficacité
+de l&#8217;installation pour corriger l&#8217;efficacité de la recette la prochaine fois, et de tout écart de volume pour corriger
+les pertes du profil d&#8217;équipement.</p>
+</div>
+<div class="paragraph">
+<p>Une fois une recette brassée, vous voudrez peut-être cocher <strong>Recette verrouillée</strong> dans l&#8217;onglet Recette, pour qu&#8217;elle ne
+puisse pas être modifiée par mégarde.  Pour brasser une variante, copiez-la et modifiez la copie.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_chapitre_2_notions_générales"><a class="anchor" href="#_chapitre_2_notions_générales"></a>Chapitre 2 : Notions générales</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Le chapitre 1 a montré comment construire une recette.  Ce chapitre explique comment Brewtarget organise ce que vous y
+mettez&#8201;&#8212;&#8201;où les choses sont enregistrées, ce qui est partagé entre les recettes et ce qui ne l&#8217;est pas, et comment
+suivre votre stock&#8201;&#8212;&#8201;ainsi que comment faire entrer et sortir des recettes du programme.</p>
+</div>
+<div class="sect2">
+<h3 id="_la_base_de_données"><a class="anchor" href="#_la_base_de_données"></a>La base de données</h3>
+<div class="paragraph">
+<p>Tout ce que connaît Brewtarget&#8201;&#8212;&#8201;recettes, ingrédients, profils, journaux de brassage, inventaire&#8201;&#8212;&#8201;est conservé dans
+une seule base de données.  Par défaut, il s&#8217;agit d&#8217;un fichier SQLite appelé <code>database.sqlite</code>.  Pour savoir où il se
+trouve, ou pour le déplacer, allez dans l&#8217;onglet <strong>Bases de données</strong> de <span class="menuseq"><b class="menu">Édition</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Options</b></span> et regardez le
+<strong>Répertoire des données</strong>.</p>
+</div>
+<div class="sect3">
+<h4 id="_sauvegardes"><a class="anchor" href="#_sauvegardes"></a>Sauvegardes</h4>
+<div class="paragraph">
+<p>Brewtarget fait des sauvegardes automatiques du fichier de base de données quand vous le fermez : par défaut, une fois
+sur quatre, en gardant les dix dernières.  Vous pouvez modifier cela dans l&#8217;onglet <strong>Bases de données</strong> : la <strong>Fréquence
+des sauvegardes</strong> est le nombre de fois que le programme doit être fermé avant une nouvelle sauvegarde (1 veut dire à
+chaque fois), et le <strong>Nombre de sauvegardes</strong> est le nombre de sauvegardes à garder (0 veut dire n&#8217;en faire aucune, et -1
+ne jamais supprimer les anciennes).  Les sauvegardes vont dans le <strong>Répertoire des sauvegardes</strong>.</p>
+</div>
+<div class="paragraph">
+<p>Pour faire une sauvegarde à la main, utilisez <span class="menuseq"><b class="menu">Fichier</b>&#160;<b class="caret">&#8250;</b> <b class="submenu">Base de données</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Sauvegarder</b></span>.
+<span class="menuseq"><b class="menu">Fichier</b>&#160;<b class="caret">&#8250;</b> <b class="submenu">Base de données</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Restaurer</b></span> remplace votre base de données actuelle par une sauvegarde : tout ce que vous
+avez modifié depuis cette sauvegarde est donc perdu.  Vous devez ensuite redémarrer Brewtarget.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_postgresql"><a class="anchor" href="#_postgresql"></a>PostgreSQL</h4>
+<div class="paragraph">
+<p>Si vous voulez partager un même ensemble de recettes entre plusieurs ordinateurs, ou si vous préférez tout simplement un
+serveur de base de données, vous pouvez utiliser PostgreSQL au lieu de SQLite.  Dans l&#8217;onglet <strong>Bases de données</strong>, réglez
+le <strong>Moteur de SGBD</strong> sur PostgreSQL, renseignez les paramètres de connexion et cliquez sur <b class="button">Tester la connexion</b>.
+Quand vous enregistrez, Brewtarget propose de copier vos données existantes dans la nouvelle base de données, puis doit
+être redémarré.</p>
+</div>
+<div class="paragraph">
+<p>Les sauvegardes automatiques et manuelles décrites plus haut ne fonctionnent qu&#8217;avec SQLite.  Pour PostgreSQL, utilisez
+les outils de sauvegarde de la base de données elle-même.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_nouveau_contenu_par_défaut"><a class="anchor" href="#_nouveau_contenu_par_défaut"></a>Nouveau contenu par défaut</h4>
+<div class="paragraph">
+<p>Chaque version de Brewtarget est livrée avec un ensemble d&#8217;ingrédients, de styles, de profils et de recettes
+d&#8217;exemple.  Quand une nouvelle version en ajoute, elle vous demande si vous voulez les ajouter à votre base de données.
+Répondre oui ne modifie ni ne supprime rien de ce que vous avez déjà.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_ingrédients_recettes_et_ce_qui_est_partagé"><a class="anchor" href="#_ingrédients_recettes_et_ce_qui_est_partagé"></a>Ingrédients, recettes et ce qui est partagé</h3>
+<div class="paragraph">
+<p>Les fermentescibles, houblons, ingrédients divers, levures, styles, équipements et profils d&#8217;eau sont enregistrés
+chacun une seule fois, et les recettes y font référence.  Ainsi, quand vous ajoutez du Maris Otter à une recette, la
+recette ne reçoit pas sa propre copie du Maris Otter : elle en reçoit un <strong>ajout</strong>.  L&#8217;ajout contient ce qui est propre à
+la recette&#8201;&#8212;&#8201;la quantité, et le moment où il est ajouté&#8201;&#8212;&#8201;tandis que tout le reste (rendement, couleur, acides alpha,
+etc.) appartient à l&#8217;ingrédient.</p>
+</div>
+<div class="paragraph">
+<p>Cela a deux conséquences :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Si vous modifiez un ingrédient, la modification s&#8217;applique à toutes les recettes qui l&#8217;utilisent.  Pour garder les
+anciennes valeurs pour les recettes plus anciennes, sélectionnez l&#8217;ingrédient dans l&#8217;arborescence et utilisez
+<span class="menuseq"><b class="menu">Édition</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Copier le ou les éléments sélectionnés</b></span>, puis modifiez la copie et utilisez-la à la place.  (Un nom vous
+sera demandé pour la copie.)</p>
+</li>
+<li>
+<p>Vous ne pouvez pas supprimer un ingrédient utilisé par une recette.  Brewtarget vous indique combien de recettes
+l&#8217;utilisent.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Il en va de même pour les styles et les équipements.  Leurs éditeurs indiquent quelles recettes les utilisent.</p>
+</div>
+<div class="paragraph">
+<p>Si vous vous retrouvez avec plusieurs entrées identiques pour le même ingrédient&#8201;&#8212;&#8201;par exemple après avoir importé des
+recettes de sources différentes&#8201;&#8212;&#8201;sélectionnez-les dans l&#8217;arborescence, cliquez avec le bouton droit et choisissez
+<strong>Fusionner la sélection</strong>.  Toutes les recettes utilisent alors l&#8217;une d&#8217;entre elles, et les autres sont supprimées.  Cette
+opération ne peut pas être annulée : faites d&#8217;abord une sauvegarde.</p>
+</div>
+<div class="sect3">
+<h4 id="_profils_dempâtage_débullition_et_de_fermentation"><a class="anchor" href="#_profils_dempâtage_débullition_et_de_fermentation"></a>Profils d&#8217;empâtage, d&#8217;ébullition et de fermentation</h4>
+<div class="paragraph">
+<p>Les profils d&#8217;empâtage, d&#8217;ébullition et de fermentation sont eux aussi enregistrés une seule fois et peuvent être
+partagés entre recettes, car beaucoup de brasseurs utilisent le même schéma d&#8217;empâtage ou de fermentation pour
+plusieurs recettes.  Une nouvelle recette reçoit son propre profil d&#8217;ébullition et de fermentation, et vous lui
+choisissez un profil d&#8217;empâtage (voir le chapitre 1).  Quand vous copiez une recette, la copie partage les profils de
+l&#8217;originale.</p>
+</div>
+<div class="paragraph">
+<p>La ligne à côté de la liste déroulante, dans les onglets Empâtage, Ébullition et Fermentation, indique combien de
+recettes utilisent le profil.  Si vous voulez modifier un profil pour une recette sans toucher aux autres, ouvrez-le
+dans son éditeur et cliquez sur <b class="button">Faire une copie pour cette recette</b>.</p>
+</div>
+<div class="paragraph">
+<p>Un profil peut aussi être <strong>verrouillé</strong>, pour ne pas être modifié par mégarde.  Les profils d&#8217;exemple fournis avec
+Brewtarget sont verrouillés, pour rester disponibles pour n&#8217;importe quelle recette.  Vous pouvez toujours utiliser un
+profil verrouillé dans une recette, ou le copier, et vous pouvez verrouiller ou déverrouiller vos propres profils avec
+les boutons <b class="button">Verrouiller</b> et <b class="button">Déverrouiller…</b> des éditeurs.</p>
+</div>
+<div class="paragraph">
+<p>Les fonctions qui modifient un profil automatiquement&#8201;&#8212;&#8201;par exemple garder un empâtage synchronisé avec la recette&#8201;&#8212;&#8201;ne fonctionnent que sur un profil utilisé par une seule recette, sinon modifier une recette modifierait les autres sans
+que vous le sachiez.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_recettes_verrouillées"><a class="anchor" href="#_recettes_verrouillées"></a>Recettes verrouillées</h4>
+<div class="paragraph">
+<p>Cocher <strong>Recette verrouillée</strong> dans l&#8217;onglet Recette empêche de modifier le style, l&#8217;équipement, le volume du brassin et
+l&#8217;efficacité de la recette, et empêche de la supprimer.  Ses profils d&#8217;empâtage, d&#8217;ébullition et de fermentation ne
+peuvent pas non plus être modifiés, même si d&#8217;autres recettes les partagent.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_arborescences_et_dossiers"><a class="anchor" href="#_arborescences_et_dossiers"></a>Arborescences et dossiers</h3>
+<div class="paragraph">
+<p>Chaque arborescence, à gauche de la fenêtre principale, peut contenir des dossiers, et les dossiers peuvent contenir
+d&#8217;autres dossiers.  Cliquez avec le bouton droit dans une arborescence pour obtenir un menu de ce que vous pouvez y
+faire :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><span class="menuseq"><b class="menu">Nouveau</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Dossier</b></span> crée un nouveau dossier.  Vous pouvez aussi créer un nouvel élément du type que contient
+l&#8217;arborescence.</p>
+</li>
+<li>
+<p><strong>Renommer</strong> et <strong>Supprimer</strong> fonctionnent sur les dossiers comme sur les éléments.  Supprimer un dossier supprime tout
+ce qu&#8217;il contient, après vous avoir demandé confirmation.</p>
+</li>
+<li>
+<p><strong>Copier</strong> fait une copie des éléments sélectionnés (comme <span class="menuseq"><b class="menu">Édition</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Copier le ou les éléments sélectionnés</b></span>).</p>
+</li>
+<li>
+<p><strong>Exporter (vers dotBeer, BeerXML ou BeerJSON)</strong> et <strong>Importer (depuis dotBeer, BeerXML ou BeerJSON)</strong> sont décrits plus
+loin, dans <a href="#_importer_et_exporter">Importer et exporter</a>.  Importer depuis le menu contextuel d&#8217;un dossier place ce que vous importez dans
+ce dossier.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Pour déplacer des éléments d&#8217;un dossier à l&#8217;autre, faites-les glisser.  Vous pouvez sélectionner plusieurs éléments avec
+<kbd>Ctrl</kbd> ou <kbd>Maj</kbd>, comme d&#8217;habitude.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_journaux_de_brassage"><a class="anchor" href="#_journaux_de_brassage"></a>Journaux de brassage</h3>
+<div class="paragraph">
+<p>Chaque fois que vous brassez une recette (voir le chapitre 1), Brewtarget crée un journal de brassage, qui apparaît sous
+la recette dans l&#8217;arborescence des recettes.  Cliquez avec le bouton droit sur un journal de brassage pour obtenir ces
+options :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Brasser à nouveau</strong> crée un nouveau journal de brassage pour aujourd&#8217;hui, copié de celui qui est sélectionné, et
+retire à nouveau les ingrédients de votre inventaire.  C&#8217;est plus rapide que Brassons ! quand vous brassez la même
+recette de la même façon.</p>
+</li>
+<li>
+<p><strong>Changer la date</strong> change la date du journal de brassage.</p>
+</li>
+<li>
+<p><strong>Supprimer</strong> supprime le journal de brassage.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_instantanés"><a class="anchor" href="#_instantanés"></a>Instantanés</h3>
+<div class="paragraph">
+<p>Une fois une recette brassée, ses journaux de brassage n&#8217;ont de sens que si vous savez ce qu&#8217;était la recette ce
+jour-là.  Si vous modifiez ensuite la recette&#8201;&#8212;&#8201;par exemple pour ajuster les houblons la prochaine fois&#8201;&#8212;&#8201;vous perdez
+cette information.  Les <strong>instantanés</strong> règlent ce problème.</p>
+</div>
+<div class="paragraph">
+<p>Les instantanés sont désactivés par défaut.  Pour les activer, allez dans l&#8217;onglet <strong>Instantanés de recette</strong> de
+<span class="menuseq"><b class="menu">Édition</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Options</b></span> et cochez <strong>Activer les instantanés automatiques</strong>.  Ensuite, la première fois que vous modifiez une
+recette après l&#8217;avoir brassée, Brewtarget prend d&#8217;abord un instantané de la recette telle qu&#8217;elle était, et déplace les
+journaux de brassage vers l&#8217;instantané.  La recette que vous modifiez continue ensuite comme avant.  Les instantanés
+sont verrouillés, pour rester tels qu&#8217;ils ont été brassés.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="./assets/screenshots/recipeTree.png" alt="L&#8217;arborescence des recettes, avec l&#8217;instantané d&#8217;une recette et son journal de brassage">
+</div>
+</div>
+<div class="paragraph">
+<p>Les instantanés sont masqués dans l&#8217;arborescence, sauf si vous choisissez de les voir : cliquez avec le bouton droit sur
+une recette et choisissez <span class="menuseq"><b class="menu">Instantanés</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Afficher les instantanés</b></span>, ou cochez <strong>Afficher les instantanés par défaut</strong>
+dans les options.  Le même menu propose aussi :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Prendre un instantané de la recette</strong>, pour prendre vous-même un instantané, que vous ayez brassé la recette ou non ;</p>
+</li>
+<li>
+<p><strong>Détacher la recette</strong>, pour séparer une recette de son instantané le plus récent, qui devient alors une recette à part
+entière (avec ses éventuels instantanés plus anciens toujours rattachés).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Vous pouvez aussi relier des recettes existantes entre elles, l&#8217;une étant un instantané de l&#8217;autre, avec
+<span class="menuseq"><b class="menu">Outils</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Ancêtres</b></span>.</p>
+</div>
+<div class="paragraph">
+<p>L&#8217;option <strong>Suppression d&#8217;une recette</strong>, dans le même onglet des options, indique si la suppression d&#8217;une recette supprime
+aussi ses instantanés.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_inventaire"><a class="anchor" href="#_inventaire"></a>Inventaire</h3>
+<div class="paragraph">
+<p>Brewtarget peut suivre votre stock d&#8217;ingrédients, pour que vous sachiez ce que vous avez, ce que vous devez acheter et ce
+qu&#8217;il faut écouler.  Vous n&#8217;êtes pas obligé de vous en servir : si vous ne saisissez jamais de stock, rien d&#8217;autre n&#8217;est
+affecté.</p>
+</div>
+<div class="paragraph">
+<p>Le stock est enregistré sous forme d'<strong>achats de stock</strong>.  Chaque achat porte sur un seul ingrédient, et comporte la
+quantité, les dates de commande et de réception, une date limite d&#8217;utilisation, le fournisseur, le prix, etc.  (La
+plupart sont facultatifs.)  Pour ajouter un achat, cliquez avec le bouton droit sur l&#8217;ingrédient dans son arborescence
+et choisissez <span class="menuseq"><b class="menu">Nouveau</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Achat de stock</b></span>, ou utilisez la fenêtre d&#8217;inventaire, <span class="menuseq"><b class="menu">Affichage</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Inventaire</b></span>.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="./assets/screenshots/stockWindow.png" alt="La fenêtre Inventaire">
+</div>
+</div>
+<div class="paragraph">
+<p>Quand vous cliquez sur Brassons !, Brewtarget retire de votre stock les ingrédients qu&#8217;utilise la recette, en commençant
+par l&#8217;achat à utiliser en premier&#8201;&#8212;&#8201;d&#8217;après la date limite d&#8217;utilisation s&#8217;il y en a une, sinon d&#8217;après la date de
+réception, sinon d&#8217;après la date de commande.  Chaque fois que du stock est retiré d&#8217;un achat, c&#8217;est enregistré pour
+cet achat comme une <strong>utilisation</strong>, avec le journal de brassage concerné.  Les utilisations sont listées dans l&#8217;éditeur
+de l&#8217;achat, où vous pouvez aussi ajouter les vôtres, par exemple pour du stock renversé ou jeté.</p>
+</div>
+<div class="paragraph">
+<p>La colonne <strong>Stock total</strong> des tableaux d&#8217;ingrédients indique combien il vous reste de chaque ingrédient.</p>
+</div>
+<div class="paragraph">
+<p>Un stock mesuré en poids ne peut pas servir pour un ajout mesuré en volume, ni l&#8217;inverse, car Brewtarget n&#8217;a aucun
+moyen de convertir l&#8217;un en l&#8217;autre.  Si, de ce fait, Brassons ! ne peut pas prendre dans le stock tout ce dont il a
+besoin, il vous le signale.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_unités_et_précision"><a class="anchor" href="#_unités_et_précision"></a>Unités et précision</h3>
+<div class="paragraph">
+<p>Comme décrit au chapitre 1, vous pouvez choisir les unités qu&#8217;affiche Brewtarget dans l&#8217;onglet <strong>Unités &amp; précision</strong> de
+<span class="menuseq"><b class="menu">Édition</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Options</b></span>, ou pour un seul champ en cliquant avec le bouton droit sur son libellé.  Le menu contextuel permet
+aussi de choisir l'<strong>Échelle</strong> (par exemple grammes ou kilogrammes) et le nombre de <strong>Décimales</strong> pour ce champ.</p>
+</div>
+<div class="paragraph">
+<p>Tout est enregistré en unités métriques, quoi que vous choisissiez d&#8217;afficher : changer d&#8217;unités ne modifie donc jamais
+vos données.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_annuler_et_rétablir"><a class="anchor" href="#_annuler_et_rétablir"></a>Annuler et rétablir</h3>
+<div class="paragraph">
+<p><span class="menuseq"><b class="menu">Édition</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Annuler</b></span> et <span class="menuseq"><b class="menu">Édition</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Rétablir</b></span> concernent les modifications faites dans la fenêtre principale, tant
+que Brewtarget est ouvert.  Les modifications faites dans un éditeur (par exemple l&#8217;éditeur de houblon) ne sont
+conservées que quand vous cliquez sur <b class="button">Sauvegarder</b> dans l&#8217;éditeur.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_importer_et_exporter"><a class="anchor" href="#_importer_et_exporter"></a>Importer et exporter</h3>
+<div class="paragraph">
+<p>Brewtarget sait lire et écrire trois formats de fichier :</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">dotBeer (<code>.beer</code>)</dt>
+<dd>
+<p>Le format propre à Brewtarget, qui contient tout ce que Brewtarget sait d&#8217;une recette ou d&#8217;un ingrédient.  Utilisez-le
+pour transférer des éléments entre des installations de Brewtarget.  (Brewken et Brewtarget l&#8217;utilisent tous les deux :
+vous pouvez donc aussi vous en servir pour passer de l&#8217;un à l&#8217;autre.)</p>
+</dd>
+<dt class="hdlist1">BeerJSON (<code>.json</code>)</dt>
+<dd>
+<p>Un format standard plus récent, pris en charge par un nombre croissant de logiciels de brassage.</p>
+</dd>
+<dt class="hdlist1">BeerXML (<code>.xml</code>)</dt>
+<dd>
+<p>L&#8217;ancien format standard, pris en charge par la plupart des logiciels de brassage.  Il ne peut pas contenir une partie
+de ce qu&#8217;enregistre Brewtarget&#8201;&#8212;&#8201;par exemple les profils d&#8217;ébullition et de fermentation -- : ne l&#8217;utilisez donc que
+pour les logiciels qui ne lisent pas les deux autres.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>Pour importer, utilisez <span class="menuseq"><b class="menu">Fichier</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Importer depuis un fichier</b></span>, ou cliquez avec le bouton droit sur un dossier dans une
+arborescence et choisissez <strong>Importer (depuis dotBeer, BeerXML ou BeerJSON)</strong> pour importer dans ce dossier.  Si un
+élément du fichier est identique à un élément déjà présent dans votre base de données, Brewtarget utilise ce que vous
+avez déjà plutôt que de l&#8217;importer à nouveau.  Si un élément porte le même nom qu&#8217;un élément que vous avez déjà mais
+qu&#8217;il est différent, il est importé avec un numéro ajouté à son nom&#8201;&#8212;&#8201;par exemple « Oatmeal Stout (1) ».</p>
+</div>
+<div class="paragraph">
+<p>Pour exporter, sélectionnez ce que vous voulez dans une arborescence (recettes, ingrédients, profils ou dossiers), puis
+utilisez <span class="menuseq"><b class="menu">Fichier</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Exporter vers un fichier</b></span>, ou cliquez avec le bouton droit et choisissez
+<strong>Exporter (vers dotBeer, BeerXML ou BeerJSON)</strong>.  Exporter une recette exporte aussi tout ce qu&#8217;elle utilise.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_partager_et_imprimer_une_recette"><a class="anchor" href="#_partager_et_imprimer_une_recette"></a>Partager et imprimer une recette</h3>
+<div class="paragraph">
+<p><span class="menuseq"><b class="menu">Édition</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Copier la recette dans le presse papier en texte</b></span> copie la recette en cours sous forme de texte brut, prête
+à être collée dans un e-mail ou un message de forum.</p>
+</div>
+<div class="paragraph">
+<p><span class="menuseq"><b class="menu">Fichier</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Imprimer et aperçu</b></span> imprime la recette, les instructions du jour de brassage ou votre inventaire, ou les
+enregistre dans un fichier PDF ou HTML.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_chapitre_3_outils"><a class="anchor" href="#_chapitre_3_outils"></a>Chapitre 3 : Outils</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Le menu <strong>Outils</strong> propose une série de calculateurs pour le jour du brassage et pour la mise au point des recettes.  La
+plupart sont autonomes : vous leur donnez quelques valeurs, ils vous donnent une réponse, et rien ne change dans votre
+base de données.  Quand un outil part des valeurs de la recette en cours, c&#8217;est précisé ci-dessous.  Tous recalculent
+dès que vous modifiez une valeur : il n&#8217;y a donc pas de bouton Calculer.</p>
+</div>
+<div class="sect2">
+<h3 id="_outil_de_conversion_dunités"><a class="anchor" href="#_outil_de_conversion_dunités"></a>Outil de conversion d&#8217;unités</h3>
+<div class="paragraph">
+<p>Convertit une quantité d&#8217;une unité dans une autre.  Tapez la quantité et son unité sous <strong>Entrée</strong> (par exemple <code>5 gal</code>),
+et l&#8217;unité voulue sous <strong>Unité de sortie</strong> (par exemple <code>L</code>).</p>
+</div>
+<div class="paragraph">
+<p>Certaines unités portent le même nom dans plusieurs systèmes&#8201;&#8212;&#8201;par exemple, la pinte impériale et la pinte US sont
+différentes.  L&#8217;outil utilise le système que vous avez choisi dans l&#8217;onglet <strong>Unités &amp; précision</strong> des options.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_outil_de_correction_de_densité"><a class="anchor" href="#_outil_de_correction_de_densité"></a>Outil de correction de densité</h3>
+<div class="paragraph">
+<p>Pour quand la densité avant l&#8217;ébullition n&#8217;est pas celle que vous attendiez, en général parce que votre efficacité a été
+plus élevée ou plus basse que ce que prévoyait la recette.  L&#8217;outil vous indique comment corriger le tir pour atteindre
+quand même la DI de la recette.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="./assets/screenshots/gravityCorrectionTool.png" alt="L&#8217;outil de correction de densité">
+</div>
+</div>
+<div class="paragraph">
+<p>La <strong>DI cible</strong> vient de la recette en cours.  Saisissez la densité mesurée avant l&#8217;ébullition et le volume de moût dont
+vous disposez.  Si vous avez mesuré avec un densimètre et que le moût n&#8217;était pas à la température d&#8217;étalonnage du
+densimètre, saisissez les deux températures, et la lecture est corrigée.  (Les lectures en degrés Plato ou Brix sont
+utilisées telles quelles.)</p>
+</div>
+<div class="paragraph">
+<p>La <strong>DI prévue</strong> est ce que vous obtiendrez si vous continuez comme prévu.  En dessous figurent les solutions :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>si la densité est trop élevée, la quantité d&#8217;eau à ajouter à l&#8217;ébullition ;</p>
+</li>
+<li>
+<p>si elle est trop basse, la quantité d&#8217;eau supplémentaire à évaporer, ou la quantité de sucre ou d&#8217;extrait de malt sec
+à ajouter.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Dans les deux cas, l&#8217;outil indique aussi le volume final du brassin.  Il suppose que vous n&#8217;ajouterez pas d&#8217;eau après
+l&#8217;ébullition.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_calculateur_densemencement"><a class="anchor" href="#_calculateur_densemencement"></a>Calculateur d&#8217;ensemencement</h3>
+<div class="paragraph">
+<p>Calcule la quantité de levure nécessaire.  Il part de la DI et du volume de la recette en cours.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="./assets/screenshots/pitchRateCalculator.png" alt="Le calculateur d&#8217;ensemencement">
+</div>
+</div>
+<div class="paragraph">
+<p>Réglez le <strong>Taux d&#8217;ensemencement</strong> avec le curseur : de 0,75 à 1 million de cellules par millilitre et par degré Plato
+est courant pour les ales, et de 1,5 à 2 pour les lagers.  Pour une levure liquide, indiquez la <strong>Viabilité de la
+levure</strong>, ou cochez <strong>Calculer la viabilité en fonction de la date</strong> et saisissez la date de production de la levure.
+L&#8217;outil vous indique alors :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>le nombre de cellules de levure nécessaires ;</p>
+</li>
+<li>
+<p>le nombre de fioles ou de smack packs correspondant, sans starter ;</p>
+</li>
+<li>
+<p>la quantité de levure sèche correspondante ;</p>
+</li>
+<li>
+<p>ou, si vous faites un starter, son volume, compte tenu du nombre de fioles ou de packs que vous y mettez et de la façon
+dont vous l&#8217;aérez.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_calculateur_de_sucrage"><a class="anchor" href="#_calculateur_de_sucrage"></a>Calculateur de sucrage</h3>
+<div class="paragraph">
+<p>Calcule la quantité de sucre à ajouter à la mise en bouteille pour obtenir la carbonatation voulue.  Il part du volume
+conditionné de la recette en cours.</p>
+</div>
+<div class="paragraph">
+<p>Saisissez le volume de bière, sa température (qui influe sur la quantité de CO<sub>2</sub> qu&#8217;elle contient déjà) et la
+carbonatation voulue, en volumes de CO<sub>2</sub>.  Choisissez ensuite ce avec quoi vous sucrez : sucre de maïs (glucose
+monohydrate), glucose anhydre, sucre de table (saccharose) ou extrait de malt sec.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_outil_pour_réfractomètre"><a class="anchor" href="#_outil_pour_réfractomètre"></a>Outil pour réfractomètre</h3>
+<div class="paragraph">
+<p>Une fois la fermentation commencée, l&#8217;alcool fausse les lectures du réfractomètre.  Cet outil corrige cela.  Saisissez
+la densité initiale&#8201;&#8212;&#8201;soit en degrés Plato, telle que lue au réfractomètre avant la fermentation, soit en densité&#8201;&#8212;&#8201;et
+la lecture actuelle en degrés Plato.  Vous obtenez :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>la densité actuelle réelle ;</p>
+</li>
+<li>
+<p>l&#8217;ABV et l&#8217;ABW (alcool en poids) ;</p>
+</li>
+<li>
+<p>l&#8217;indice de réfraction et l&#8217;extrait réel.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>L&#8217;outil n&#8217;applique pas de facteur de correction du moût.  Si votre réfractomètre en a besoin d&#8217;un, appliquez-le aux
+lectures avant de les saisir.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_adapter_la_recette"><a class="anchor" href="#_adapter_la_recette"></a>Adapter la recette</h3>
+<div class="paragraph">
+<p>Adapte la recette en cours à un autre volume de brassin, à une autre efficacité, ou aux deux.  Ces valeurs sont prises
+dans un profil d&#8217;équipement : créez-en donc d&#8217;abord un avec le nouveau volume et la nouvelle efficacité si nécessaire.</p>
+</div>
+<div class="paragraph">
+<p>L&#8217;outil modifie la recette elle-même : copiez donc d&#8217;abord la recette
+(<span class="menuseq"><b class="menu">Édition</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Copier le ou les éléments sélectionnés</b></span>) si vous voulez garder l&#8217;originale.  Les fermentescibles, les
+houblons et les ingrédients divers sont mis à l&#8217;échelle.  La levure et la durée d&#8217;ébullition ne le sont pas.  Si
+l&#8217;empâtage est synchronisé avec la recette, ses quantités d&#8217;eau et ses températures sont recalculées ; sinon, ouvrez
+l&#8217;éditeur d&#8217;empâtage et cliquez sur <b class="button">Ajuster auto.</b>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_correction_de_température_du_densimètre"><a class="anchor" href="#_correction_de_température_du_densimètre"></a>Correction de température du densimètre</h3>
+<div class="paragraph">
+<p>Les densimètres sont étalonnés pour être justes à une certaine température, en général 20 °C (ou, pour les plus
+anciens, 15,5 °C / 60 °F).  Pour corriger une lecture faite à une autre température, saisissez la lecture, la
+température du moût et la température d&#8217;étalonnage.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_outil_de_taux_dalcool"><a class="anchor" href="#_outil_de_taux_dalcool"></a>Outil de taux d&#8217;alcool</h3>
+<div class="paragraph">
+<p>Calcule l&#8217;ABV à partir de la DI et de la DF, avec la formule du Laboratory of the Government Chemist britannique.
+Cochez <strong>Mode avancé</strong> pour corriger aussi les deux lectures en fonction de la température, comme dans l&#8217;outil densimètre.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_calculateur_deau_dempâtage"><a class="anchor" href="#_calculateur_deau_dempâtage"></a>Calculateur d&#8217;eau d&#8217;empâtage</h3>
+<div class="paragraph">
+<p>La moitié supérieure calcule la température de l&#8217;eau d&#8217;empâtage.  Saisissez la température du grain, la température
+d&#8217;empâtage voulue, et les quantités de grain et d&#8217;eau.</p>
+</div>
+<div class="paragraph">
+<p>La moitié inférieure sert aux empâtages à paliers par infusion : à partir de la quantité d&#8217;eau déjà présente dans
+l&#8217;empâtage, de la quantité de grain, des températures d&#8217;empâtage actuelle et cible, et de la température de l&#8217;eau que
+vous ajoutez, elle calcule la quantité d&#8217;eau à ajouter.</p>
+</div>
+<div class="paragraph">
+<p>Les deux supposent que votre cuve matière a été préchauffée.  Pour un empâtage complet, il est plus simple d&#8217;utiliser
+<b class="button">Ajuster auto.</b> dans l&#8217;éditeur d&#8217;empâtage (voir le chapitre 1), qui fait ces calculs pour chaque étape.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_ancêtres"><a class="anchor" href="#_ancêtres"></a>Ancêtres</h3>
+<div class="paragraph">
+<p>Relie deux recettes existantes, l&#8217;une étant un instantané de l&#8217;autre.  Voir <strong>Instantanés</strong> au chapitre 2.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_minuteries"><a class="anchor" href="#_minuteries"></a>Minuteries</h3>
+<div class="paragraph">
+<p>Un ensemble de minuteries pour le jour du brassage.  Réglez la durée de l&#8217;ébullition, puis ajoutez vous-même des
+minuteries ou cliquez sur <b class="button">Charger la recette en cours</b> pour en ajouter une pour chaque ajout de houblon pendant
+l&#8217;ébullition de la recette en cours.  Cliquez sur <b class="button">Démarrer</b> quand l&#8217;ébullition commence : chaque minuterie sonne
+quand son ajout est dû.  Chaque minuterie peut avoir son propre son, et vous pouvez limiter la durée de la sonnerie.
+<b class="button">Masquer les minuteries</b> met les minuteries de côté sans les arrêter.</p>
+</div>
+<div class="paragraph">
+<p>Les minuteries comptent à rebours jusqu&#8217;à la fin de l&#8217;ébullition : les houblons de premier moût et les houblons ajoutés
+après l&#8217;ébullition (par exemple dans un whirlpool) n&#8217;ont donc pas de minuterie.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_chapitre_4_options"><a class="anchor" href="#_chapitre_4_options"></a>Chapitre 4 : Options</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Ce chapitre passe en revue la boîte de dialogue des options, <span class="menuseq"><b class="menu">Édition</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Options</b></span>, onglet par onglet.  Rien de ce que
+vous modifiez ne prend effet tant que vous n&#8217;avez pas cliqué sur <b class="button">OK</b> ; <b class="button">Annuler</b> abandonne vos modifications.</p>
+</div>
+<div class="sect2">
+<h3 id="_unités_précision"><a class="anchor" href="#_unités_précision"></a>Unités &amp; précision</h3>
+<div class="imageblock">
+<div class="content">
+<img src="./assets/screenshots/optionsUnits.png" alt="L&#8217;onglet Unités &amp; précision des options">
+</div>
+</div>
+<div class="paragraph">
+<p>Il y a une ligne pour chaque type de grandeur&#8201;&#8212;&#8201;poids, volume, température, couleur, densité, etc.  Pour chacune, vous
+choisissez :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>les <strong>Unités</strong>, c&#8217;est-à-dire le système de mesure dans lequel afficher les quantités&#8201;&#8212;&#8201;par exemple Métrique, Impérial
+britannique ou Unités américaines pour le volume ; SRM, EBC ou Lovibond pour la couleur ; densité, Plato ou Brix pour
+la densité du moût.  Quand il n&#8217;existe qu&#8217;un seul système (par exemple pour le temps), la liste est grisée.</p>
+</li>
+<li>
+<p>le nombre de <strong>Décimales</strong> à afficher.  <strong>Par défaut</strong> laisse Brewtarget décider : il utilise un nombre adapté à chaque
+champ, qui peut donc varier d&#8217;un champ à l&#8217;autre.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Ces réglages s&#8217;appliquent partout, sauf si vous avez choisi autre chose pour un champ particulier en cliquant avec le
+bouton droit sur son libellé (voir <strong>Unités et précision</strong> au chapitre 2).  Le choix fait pour un champ l&#8217;emporte sur
+celui fait ici.</p>
+</div>
+<div class="paragraph">
+<p>Changer d&#8217;unités ne change que la façon dont les quantités sont affichées.  En interne, Brewtarget enregistre tout dans
+un seul jeu d&#8217;unités : vous pouvez donc changer aussi souvent que vous le voulez sans que rien ne soit réellement arrondi
+ou converti.</p>
+</div>
+<div class="paragraph">
+<p>La dernière ligne, <strong>Date</strong>, fixe l&#8217;ordre du jour, du mois et de l&#8217;année quand les dates sont affichées sous forme de
+nombres.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_formules"><a class="anchor" href="#_formules"></a>Formules</h3>
+<div class="imageblock">
+<div class="content">
+<img src="./assets/screenshots/optionsFormulas.png" alt="L&#8217;onglet Formules des options">
+</div>
+</div>
+<div class="paragraph">
+<p>L&#8217;estimation de l&#8217;amertume et de la couleur n&#8217;est pas une science exacte, et plusieurs personnes ont proposé des
+formules pour chacune.  Aucune n&#8217;est « la bonne » ; l&#8217;essentiel est d&#8217;en choisir une et de s&#8217;y tenir, pour pouvoir
+comparer une recette à une autre, et à ce qui sort du fermenteur.</p>
+</div>
+<div class="paragraph">
+<p><strong>IBU</strong> est la formule d&#8217;amertume.  Cliquez sur le petit bouton rond <strong>i</strong> à côté pour obtenir un résumé de chaque formule.
+Si vous hésitez, Tinseth est la plus utilisée.  Si vous ajoutez des houblons après l&#8217;arrêt du feu (par exemple au
+whirlpool), seules mIBU et SMPH leur attribuent une amertume, et elles ont besoin pour cela des étapes post-ébullition
+du profil d&#8217;ébullition de la recette.</p>
+</div>
+<div class="paragraph">
+<p><strong>Couleur</strong> est la formule qui convertit la couleur des grains et autres fermentescibles en couleur de la bière.  Les trois
+partent du même chiffre (les unités de couleur du malt, ou MCU, c&#8217;est-à-dire la couleur de chaque fermentescible
+multipliée par son poids, divisé par le volume du brassin) :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>l'<strong>Approximation de Morey</strong> est la plus utilisée, et celle à choisir si vous hésitez ;</p>
+</li>
+<li>
+<p>l'<strong>Approximation de Daniel</strong> et l'<strong>Approximation de Mosher</strong> sont de simples formules linéaires, tirées de « How to
+Brew » de John Palmer.  Elles ne donnent jamais moins d&#8217;environ 8 SRM (Daniel) ou 5 SRM (Mosher) : elles ne
+conviennent donc pas aux bières pâles.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Ajustements de l&#8217;IBU</strong> vous permet d&#8217;indiquer l&#8217;amertume que donnent les houblons quand ils ne sont pas bouillis de la
+façon habituelle, en pourcentage de celle qu&#8217;ils donneraient s&#8217;ils étaient ajoutés au début de l&#8217;ébullition :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Houblon à l&#8217;empâtage (%)</strong> pour les houblons ajoutés à l&#8217;empâtage.  La valeur par défaut est 0 %, c&#8217;est-à-dire
+aucune amertume.</p>
+</li>
+<li>
+<p><strong>Premier moût (%)</strong> pour les houblons ajoutés dans la chaudière pendant la filtration, avant l&#8217;ébullition.  La valeur
+par défaut est 110 %.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Ces ajustements s&#8217;appliquent quelle que soit la formule d&#8217;IBU choisie.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_langue"><a class="anchor" href="#_langue"></a>Langue</h3>
+<div class="paragraph">
+<p>Choisissez la langue des menus, boutons et messages de Brewtarget.  La plus grande partie de la fenêtre change dès que
+vous cliquez sur <b class="button">OK</b> ; si quelque chose est encore dans l&#8217;ancienne langue, redémarrez Brewtarget.</p>
+</div>
+<div class="paragraph">
+<p>Certaines traductions sont incomplètes, ou ont été faites automatiquement.  Si vous pouvez aider à en améliorer une, ou
+à en ajouter une nouvelle, suivez le lien de cet onglet.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_bases_de_données"><a class="anchor" href="#_bases_de_données"></a>Bases de données</h3>
+<div class="paragraph">
+<p>Comme expliqué au chapitre 2, tout ce que vous créez dans Brewtarget est conservé dans une base de données.  Cet onglet
+indique laquelle, et comment l&#8217;entretenir.</p>
+</div>
+<div class="paragraph">
+<p>Le <strong>Moteur de SGBD</strong> est le type de base de données :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>SQLite (par défaut)</strong> : un seul fichier sur votre propre ordinateur.  C&#8217;est ce que veulent la plupart des gens.</p>
+</li>
+<li>
+<p><strong>PostgreSQL</strong> : un serveur de base de données, que vous devez installer vous-même.  Il est surtout intéressant si vous
+voulez partager une même base de données entre plusieurs ordinateurs.</p>
+</li>
+</ul>
+</div>
+<div class="sect3">
+<h4 id="_sqlite"><a class="anchor" href="#_sqlite"></a>SQLite</h4>
+<div class="paragraph">
+<p>Le <strong>Répertoire des données</strong> est le dossier qui contient votre base de données (un fichier appelé <code>database.sqlite</code>).
+Vous pouvez le changer pour conserver vos données dans un dossier sauvegardé, ou synchronisé entre plusieurs
+ordinateurs.  Si le nouveau dossier ne contient pas de base de données, Brewtarget y copie votre base actuelle.  S&#8217;il
+en contient déjà une, Brewtarget utilise celle-ci à la place, et laisse votre base actuelle où elle est.  Dans les deux
+cas, vous devez ensuite redémarrer Brewtarget.</p>
+</div>
+<div class="paragraph">
+<p>Brewtarget fait aussi ses propres sauvegardes de la base de données, dans le <strong>Répertoire des sauvegardes</strong>.  Une
+sauvegarde est faite quand vous quittez le programme, mais pas à chaque fois : la <strong>Fréquence des sauvegardes</strong> indique
+tous les combien, par exemple 4 veut dire une fois sur quatre.  Le <strong>Nombre de sauvegardes</strong> est le nombre de sauvegardes
+à garder avant que la plus ancienne soit supprimée ; -1 veut dire toutes les garder, et 0 n&#8217;en faire aucune.</p>
+</div>
+<div class="paragraph">
+<p>Vous pouvez aussi faire une sauvegarde quand vous le voulez, ou en restaurer une, avec
+<span class="menuseq"><b class="menu">Fichier</b>&#160;<b class="caret">&#8250;</b> <b class="submenu">Base de données</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Sauvegarder</b></span> et <span class="menuseq"><b class="menu">Fichier</b>&#160;<b class="caret">&#8250;</b> <b class="submenu">Base de données</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Restaurer</b></span>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_postgresql_2"><a class="anchor" href="#_postgresql_2"></a>PostgreSQL</h4>
+<div class="paragraph">
+<p>Saisissez le <strong>Nom d&#8217;hôte</strong>, le <strong>Port</strong>, la <strong>Base de données</strong>, le <strong>Schéma</strong>, le <strong>Nom d&#8217;utilisateur</strong> et le <strong>Mot de passe</strong>
+de votre serveur PostgreSQL, puis cliquez sur <b class="button">Tester la connexion</b>.  Chaque fois que vous changez de moteur ou
+modifiez ces paramètres, vous devez tester la connexion avant de cliquer sur <b class="button">OK</b>.  Si vous cochez
+<strong>Enregistrer le mot de passe</strong>, sachez qu&#8217;il est enregistré en clair dans le fichier de paramètres de Brewtarget.</p>
+</div>
+<div class="paragraph">
+<p>Quand vous cliquez sur <b class="button">OK</b> après être passé d&#8217;un moteur à l&#8217;autre, Brewtarget propose de copier toutes vos données
+dans la nouvelle base de données.  Répondez oui, sauf si la nouvelle base contient déjà vos données.  Redémarrez ensuite
+Brewtarget.</p>
+</div>
+<div class="paragraph">
+<p><b class="button">Rétablir les valeurs par défaut</b> remet les paramètres par défaut du moteur sélectionné.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_journalisation"><a class="anchor" href="#_journalisation"></a>Journalisation</h3>
+<div class="paragraph">
+<p>Brewtarget écrit un fichier journal pendant qu&#8217;il fonctionne.  Vous n&#8217;en aurez normalement pas besoin, mais c&#8217;est la
+première chose que nous vous demanderons si vous signalez un problème.</p>
+</div>
+<div class="paragraph">
+<p>Le <strong>Niveau de journalisation</strong> indique le niveau de détail du journal.  <strong>Standard</strong> convient la plupart du temps.  Si nous
+cherchons à cerner un problème, nous pourrons vous demander de passer à <strong>Détaillé (pour le débogage)</strong>, de refaire ce qui
+a provoqué le problème, puis de nous envoyer le journal.</p>
+</div>
+<div class="paragraph">
+<p><strong>Emplacement du fichier journal</strong> : par défaut, les fichiers journaux sont conservés dans le même dossier que les
+paramètres de Brewtarget.  Décochez <strong>Utiliser l&#8217;emplacement par défaut</strong> pour choisir un autre dossier.  Vous pouvez aussi
+voir où est enregistré le fichier journal avec <span class="menuseq"><b class="menu">À propos</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Aide</b></span>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_instantanés_de_recette"><a class="anchor" href="#_instantanés_de_recette"></a>Instantanés de recette</h3>
+<div class="paragraph">
+<p>Les options des instantanés, décrits au chapitre 2 :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Activer les instantanés automatiques</strong> : s&#8217;il faut prendre un instantané d&#8217;une recette la première fois que vous la
+modifiez après l&#8217;avoir brassée ;</p>
+</li>
+<li>
+<p><strong>Suppression d&#8217;une recette</strong> : si cela <strong>Supprime aussi tous les instantanés</strong>, ou <strong>Supprime uniquement la recette</strong> ;</p>
+</li>
+<li>
+<p><strong>Afficher les instantanés par défaut</strong> : s&#8217;il faut afficher les instantanés dans l&#8217;arborescence des recettes sans avoir
+à le demander.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_valeurs_par_défaut"><a class="anchor" href="#_valeurs_par_défaut"></a>Valeurs par défaut</h3>
+<div class="paragraph">
+<p>Les valeurs de départ d&#8217;une nouvelle recette : <strong>Volume du brassin</strong>, <strong>Volume pré-ébullition</strong>, <strong>Durée d&#8217;ébullition</strong> et
+<strong>Efficacité</strong>.  Elles n&#8217;ont aucun effet sur les recettes existantes.  Quand vous choisissez l&#8217;équipement d&#8217;une recette,
+Brewtarget propose de reprendre plutôt le volume du brassin et le volume pré-ébullition de l&#8217;équipement (voir le
+chapitre 1).</p>
+</div>
+<div class="paragraph">
+<p>La case à cocher du bas indique si les nouvelles recettes, et celles que vous importez, utilisent le profil d&#8217;empâtage
+pour estimer la densité finale.  Si elle est cochée, un empâtage plus chaud, qui laisse plus de sucres non fermentescibles,
+donne une DF plus élevée.  Vous pouvez changer cela pour chaque recette, dans son onglet <strong>Empâtage</strong>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_chapitre_5_ingrédients_et_profils"><a class="anchor" href="#_chapitre_5_ingrédients_et_profils"></a>Chapitre 5 : Ingrédients et profils</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Le chapitre 1 a montré comment utiliser les ingrédients et les profils dans une recette.  Ce chapitre passe en revue
+leurs éditeurs, et indique quels champs Brewtarget utilise réellement dans ses calculs.  Beaucoup de champs sont là pour
+votre information, ou parce qu&#8217;ils font partie des formats BeerXML ou BeerJSON, et ne changent rien aux chiffres.
+(L&#8217;annexe A décrit les calculs eux-mêmes.)</p>
+</div>
+<div class="paragraph">
+<p>Chaque type d&#8217;ingrédient et de profil a une liste dans le menu <b class="menuref">Affichage</b>, par exemple
+<span class="menuseq"><b class="menu">Affichage</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Fermentescibles</b></span> ou <span class="menuseq"><b class="menu">Affichage</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Profils d&#8217;empâtage</b></span>, à partir de laquelle vous pouvez les créer, les
+modifier, les copier et les supprimer.  Vous pouvez aussi ouvrir un éditeur en double-cliquant sur un élément dans
+l&#8217;arborescence, à gauche de la fenêtre principale.</p>
+</div>
+<div class="paragraph">
+<p>Les éditeurs fonctionnent à peu près tous de la même façon :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>La plupart comportent plusieurs onglets : les champs dont vous avez le plus souvent besoin dans le premier onglet (qui
+porte le nom de l&#8217;élément), puis les moins courants, puis les notes.</p>
+</li>
+<li>
+<p>Quelques champs, comme le nom, doivent être remplis.  La plupart des autres peuvent rester vides, ce qui n&#8217;est pas la
+même chose que zéro : quand Brewtarget a besoin d&#8217;une valeur pour un champ vide, il utilise une valeur par défaut
+raisonnable.</p>
+</li>
+<li>
+<p><strong>Stock total</strong> indique combien vous en avez en stock, et <b class="button">Ajouter un achat</b> enregistre un nouvel achat (voir
+<strong>Inventaire</strong> au chapitre 2).</p>
+</li>
+<li>
+<p><strong>ID dans la base de données</strong> ne vous intéresse que si vous signalez un problème.</p>
+</li>
+<li>
+<p><b class="button">Sauvegarder</b> conserve vos modifications et <b class="button">Annuler</b> les abandonne.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>N&#8217;oubliez pas que les ingrédients et les profils sont partagés entre les recettes (voir <strong>Ingrédients, recettes et ce
+qui est partagé</strong> au chapitre 2).  Si vous modifiez, par exemple, la teneur en acides alpha d&#8217;un houblon, toutes les
+recettes qui utilisent ce houblon changent aussi.</p>
+</div>
+<div class="sect2">
+<h3 id="_fermentescibles_2"><a class="anchor" href="#_fermentescibles_2"></a>Fermentescibles</h3>
+<div class="imageblock">
+<div class="content">
+<img src="./assets/screenshots/fermentableEditor.png" alt="L&#8217;onglet Extras de l&#8217;éditeur de fermentescible">
+</div>
+</div>
+<div class="paragraph">
+<p>Les champs les plus importants sont :</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><strong>Type</strong></dt>
+<dd>
+<p>Si le fermentescible est un <strong>Grain</strong> (ce qui comprend les grains maltés et les adjuvants non maltés comme les flocons
+d&#8217;avoine), un <strong>Autre adjuvant</strong>, ou quelque chose qui est déjà du sucre : <strong>Sucre</strong>, <strong>Extrait</strong>, <strong>Extrait sec</strong>, <strong>Fruit</strong>,
+<strong>Jus</strong> ou <strong>Miel</strong>.  La différence compte, car l&#8217;efficacité de l&#8217;empâtage ne s&#8217;applique qu&#8217;aux grains et aux autres
+adjuvants, dont l&#8217;amidon doit être transformé en sucre pendant l&#8217;empâtage.  Les sucres, extraits, etc. donnent tout
+leur sucre quelle que soit votre efficacité.  Un grain infusé plutôt qu&#8217;empâté, c&#8217;est-à-dire ajouté à la recette à une
+autre phase que l&#8217;empâtage, est compté comme ne donnant que 60 % de son extrait habituel.</p>
+</dd>
+<dt class="hdlist1"><strong>Couleur</strong></dt>
+<dd>
+<p>La couleur du fermentescible, telle que l&#8217;indique le malteur.  En Europe, les malteurs donnent généralement la couleur
+en EBC, et en Amérique du Nord en degrés Lovibond.  Vous pouvez saisir l&#8217;une ou l&#8217;autre : cliquez avec le bouton droit
+sur le libellé <strong>Couleur</strong> pour choisir les unités (voir <strong>Unités et précision</strong> au chapitre 2).</p>
+</dd>
+<dt class="hdlist1"><strong>Rendement d&#8217;extrait sur sec, mouture fine</strong> (dans l&#8217;onglet <strong>Extras</strong>)</dt>
+<dd>
+<p>La quantité d&#8217;extrait que donne le fermentescible, en pourcentage de son poids sec.  Les fiches techniques des malteurs
+l&#8217;indiquent sous la forme « extrait sur sec, mouture fine » ou approchant ; les valeurs typiques sont d&#8217;environ 80 %
+pour un malt pâle et de 100 % pour le sucre.  Si vous n&#8217;avez que la valeur en mouture grossière, saisissez-la, ainsi
+que la <strong>Diff. Grossier/Fin (%)</strong> (dans le premier onglet).  Si vous n&#8217;avez qu&#8217;un <strong>Rendement potentiel</strong> (la densité
+d&#8217;une livre dans un gallon US, par exemple 1,037), saisissez-le.  Brewtarget utilise la première de ces valeurs qu&#8217;il
+trouve, dans cet ordre.</p>
+</dd>
+<dt class="hdlist1"><strong>Humidité (%)</strong></dt>
+<dd>
+<p>Réduit le rendement, puisque celui-ci est exprimé par rapport au poids sec.  Généralement de 2 à 5 % pour le malt.</p>
+</dd>
+<dt class="hdlist1"><strong>Pouvoir diastasique</strong></dt>
+<dd>
+<p>La quantité d&#8217;enzymes capables de convertir l&#8217;amidon que contient le fermentescible.  Il n&#8217;est utilisé que si la recette
+se sert du profil d&#8217;empâtage pour estimer la DF (voir l&#8217;annexe A).  Si un grain de l&#8217;empâtage n&#8217;a pas de valeur,
+Brewtarget considère que l&#8217;empâtage contient autant d&#8217;enzymes qu&#8217;un empâtage fait uniquement d&#8217;un malt pâle courant.</p>
+</dd>
+<dt class="hdlist1"><strong>% fermentescible par la levure</strong> (dans l&#8217;onglet <strong>Extras</strong>)</dt>
+<dd>
+<p>La part de l&#8217;extrait que la levure peut fermenter.  Laissez-le vide pour presque tout, ce qui veut dire 100 %.
+Mettez-le à 0 pour le lactose, et à environ 10 pour la maltodextrine.  La part non fermentescible s&#8217;ajoute à la fois à
+la DI et à la DF.</p>
+</dd>
+<dt class="hdlist1"><strong>% d&#8217;acide lactique (en poids)</strong> (dans l&#8217;onglet <strong>Extras</strong>)</dt>
+<dd>
+<p>Pour le malt acide.  L&#8217;onglet Eau tient compte de l&#8217;acide qu&#8217;il apporte pour calculer le pH de l&#8217;empâtage.</p>
+</dd>
+<dt class="hdlist1"><strong>Amertume (IBU*gal/lb)</strong></dt>
+<dd>
+<p>Pour les extraits houblonnés, l&#8217;amertume qu&#8217;ils apportent.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>Les autres champs sont là pour votre information.  En particulier, <strong>Groupe de grain</strong>, <strong>Max dans le brassin (%)</strong> et
+<strong>Empâtage recommandé</strong> n&#8217;ont aucun effet sur les calculs, et le fait qu&#8217;un fermentescible soit empâté, infusé ou ajouté
+après l&#8217;ébullition dépend de la phase à laquelle vous l&#8217;ajoutez dans la recette.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_houblons_2"><a class="anchor" href="#_houblons_2"></a>Houblons</h3>
+<div class="imageblock">
+<div class="content">
+<img src="./assets/screenshots/hopEditor.png" alt="L&#8217;onglet principal de l&#8217;éditeur de houblon">
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><strong>Acides alpha</strong></dt>
+<dd>
+<p>La valeur <strong>Réel</strong> est celle qui compte, et doit correspondre à ce qui est indiqué sur le sachet, car elle varie d&#8217;une
+récolte à l&#8217;autre.  La <strong>Plage typique</strong> est donnée à titre indicatif.</p>
+</dd>
+<dt class="hdlist1"><strong>Format</strong></dt>
+<dd>
+<p>Cône, pellet, etc.  Le format joue à deux endroits :</p>
+<div class="ulist">
+<ul>
+<li>
+<p>L&#8217;amertume : les pellets donnent environ 10 % d&#8217;amertume de plus que les cônes, et les plugs environ 2 % de plus.
+Certaines formules d&#8217;IBU en tiennent compte à leur façon ; pour les autres, Brewtarget ajoute ces pourcentages.</p>
+</li>
+<li>
+<p>Les volumes : les houblons absorbent du moût, et les pellets et les cônes n&#8217;en absorbent pas la même quantité.  La
+quantité absorbée par chacun se règle dans l&#8217;onglet <strong>Général</strong> de l&#8217;éditeur d&#8217;équipement.</p>
+</li>
+</ul>
+</div>
+</dd>
+<dt class="hdlist1"><strong>Acides bêta</strong>, <strong>Perte d&#8217;alpha sur 6 mois</strong>, <strong>% polyphénols</strong> (dans l&#8217;onglet <strong>Extras</strong>)</dt>
+<dd>
+<p>Utilisés uniquement par la formule d&#8217;IBU SMPH.  La perte d&#8217;alpha est le pourcentage de ses acides alpha qu&#8217;un houblon
+perd quand il est conservé six mois à température ambiante.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>Le reste&#8201;&#8212;&#8201;type, année, origine, les huiles de l&#8217;onglet <strong>Extras</strong> et l&#8217;onglet <strong>Substituts</strong>&#8201;&#8212;&#8201;est là pour votre
+information.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_levures"><a class="anchor" href="#_levures"></a>Levures</h3>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><strong>Atténuation min (%)</strong> et <strong>Atténuation max (%)</strong></dt>
+<dd>
+<p>La part du sucre que la levure devrait fermenter, telle que l&#8217;indique le laboratoire.  Brewtarget prend la moyenne des
+deux pour estimer la DF.  Si une levure n&#8217;a pas de valeurs d&#8217;atténuation, Brewtarget suppose 75 %.  Vous pouvez
+remplacer cette valeur pour une recette donnée dans la colonne <strong>Atténuation</strong> de l&#8217;onglet <strong>Levures</strong> de la recette, par
+exemple si vous savez d&#8217;expérience qu&#8217;une levure fermente vos bières plus loin que ce qu&#8217;annonce le laboratoire.</p>
+</dd>
+<dt class="hdlist1"><strong>Floculation</strong></dt>
+<dd>
+<p>La facilité avec laquelle la levure se dépose une fois la fermentation terminée.  Utilisée uniquement par la formule
+d&#8217;IBU SMPH, car la levure qui reste en suspension emporte une partie de l&#8217;amertume quand elle finit par se déposer.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>Tout le reste&#8201;&#8212;&#8201;type, format, laboratoire, plage de températures, tolérance à l&#8217;alcool, les propriétés oui/non de
+l&#8217;onglet <strong>Extras</strong> et l&#8217;onglet <strong>Idéale pour</strong>&#8201;&#8212;&#8201;est là pour votre information.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_divers"><a class="anchor" href="#_divers"></a>Divers</h3>
+<div class="paragraph">
+<p>Les ingrédients divers sont tout ce qui n&#8217;est ni un fermentescible, ni un houblon, ni une levure : épices, herbes,
+clarifiants, bois, etc.  Leur <strong>Type</strong> est surtout informatif, mais un type est particulier : <strong>Agent d&#8217;eau</strong>.</p>
+</div>
+<div class="paragraph">
+<p>Les agents de traitement de l&#8217;eau sont les sels et acides que l&#8217;onglet Eau utilise pour corriger votre eau de brassage.
+Pour ceux-ci, indiquez aussi le <strong>Type</strong> d&#8217;agent dans <strong>Propriétés de l&#8217;agent de traitement de l&#8217;eau</strong>, pour que
+Brewtarget sache de quel sel ou acide il s&#8217;agit, et donc ce qu&#8217;il fait à l&#8217;eau.  Pour les acides, indiquez aussi le
+<strong>Pourcentage d&#8217;acide</strong>, c&#8217;est-à-dire la concentration de la solution, par exemple 80 % pour la plupart des acides
+lactiques vendus pour le brassage.  Les sels et acides courants font partie des ingrédients par défaut : vous n&#8217;avez
+donc besoin d&#8217;en créer un que si, par exemple, votre acide a une concentration différente.</p>
+</div>
+<div class="paragraph">
+<p>Vous n&#8217;êtes pas obligé d&#8217;ajouter vous-même des agents de traitement de l&#8217;eau à une recette.  Si une recette n&#8217;en a
+aucun, Ajuster auto. dans l&#8217;onglet Eau choisit parmi les plus courants.  Si vous voulez qu&#8217;il en utilise certains en
+particulier, par exemple parce que ce sont ceux que vous avez, ajoutez-les d&#8217;abord à la recette.</p>
+</div>
+<div class="paragraph">
+<p>L&#8217;onglet <strong>Utilisé pour</strong> sert à noter à quoi sert l&#8217;ingrédient.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_styles"><a class="anchor" href="#_styles"></a>Styles</h3>
+<div class="paragraph">
+<p>Un style sert surtout de référence.  Son onglet <strong>Plages</strong> donne les plages de DI, de DF, d&#8217;amertume, de couleur, de
+carbonatation et d&#8217;ABV, auxquelles les barres de l&#8217;onglet Recette comparent la recette.  Les autres onglets contiennent
+les descriptions du guide de styles.</p>
+</div>
+<div class="paragraph">
+<p>Les styles fournis comprennent le guide BJCP 2021.  Si vous brassez selon un autre guide de styles, ou si vous voulez
+ajouter, par exemple, un style historique, créez-en un nouveau.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_eaux"><a class="anchor" href="#_eaux"></a>Eaux</h3>
+<div class="paragraph">
+<p>Un profil d&#8217;eau décrit une source d&#8217;eau (par exemple votre eau du robinet) ou une cible (par exemple l&#8217;eau avec laquelle
+un style est traditionnellement brassé).  Les principales valeurs sont les six ions qui intéressent les brasseurs :
+calcium, magnésium, sodium, chlorure, sulfate et bicarbonate, en ppm (ce qui revient au même que des mg/L).  Vous
+pouvez les obtenir dans le rapport de votre fournisseur d&#8217;eau, ou avec un kit d&#8217;analyse d&#8217;eau.</p>
+</div>
+<div class="paragraph">
+<p>L'<strong>Alcalinité</strong> est nécessaire pour calculer le pH de l&#8217;empâtage.  Les rapports l&#8217;indiquent généralement soit en
+bicarbonate (HCO<sub>3</sub>), soit en carbonate de calcium (CaCO<sub>3</sub>) : réglez <strong>Alcalinité mesurée en</strong> en conséquence.</p>
+</div>
+<div class="paragraph">
+<p>Les autres valeurs (pH, potassium, fer, nitrate, etc.) sont là pour votre information.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_profils_dempâtage"><a class="anchor" href="#_profils_dempâtage"></a>Profils d&#8217;empâtage</h3>
+<div class="paragraph">
+<p>Le chapitre 1 explique comment utiliser l&#8217;éditeur d&#8217;empâtage et <b class="button">Ajuster auto.</b> pour un empâtage par infusion
+simple.  Cette section détaille un peu plus les étapes.</p>
+</div>
+<div class="paragraph">
+<p>Les étapes sont listées dans l&#8217;onglet <strong>Empâtage</strong> de la recette, où vous pouvez les ajouter, les supprimer, les
+réordonner et les modifier.  Chaque étape a un <strong>Type</strong> :</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><strong>Infusion</strong></dt>
+<dd>
+<p>De l&#8217;eau chaude ajoutée à l&#8217;empâtage.  La première étape d&#8217;un empâtage doit être une infusion : l&#8217;eau d&#8217;empâtage.</p>
+</dd>
+<dt class="hdlist1"><strong>Température</strong></dt>
+<dd>
+<p>L&#8217;empâtage chauffé directement, par exemple sur un système tout-en-un.</p>
+</dd>
+<dt class="hdlist1"><strong>Décoction</strong></dt>
+<dd>
+<p>Une partie de l&#8217;empâtage prélevée, portée à ébullition puis remise, pour faire monter la température du reste.</p>
+</dd>
+<dt class="hdlist1"><strong>Rinçage normal (continu)</strong> et <strong>Rinçage par lots (vidange de la cuve matière)</strong></dt>
+<dd>
+<p>Le rinçage des drêches.  Ces étapes sont normalement ajoutées par Ajuster auto., selon la méthode de <strong>Rinçage</strong> choisie
+dans l&#8217;éditeur d&#8217;empâtage.  Un empâtage sans étape de rinçage est un empâtage sans rinçage (ou « full volume ») : toute
+l&#8217;eau est ajoutée par infusions.</p>
+</dd>
+<dt class="hdlist1"><strong>Empâtage acide</strong> et <strong>Acidification du moût</strong></dt>
+<dd>
+<p>Pour les bières acides.  Brewtarget les enregistre, mais ne s&#8217;en sert pas dans ses calculs.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>Les principaux champs d&#8217;une étape sont :</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><strong>Température cible</strong>, <strong>Durée</strong> et <strong>Température finale</strong></dt>
+<dd>
+<p>La température à laquelle maintenir l&#8217;empâtage, et pendant combien de temps.  Indiquez la <strong>Température finale</strong> si
+l&#8217;empâtage refroidit sensiblement pendant l&#8217;étape ; sinon, laissez-la vide.</p>
+</dd>
+<dt class="hdlist1"><strong>Temps de latence de la chauffe</strong></dt>
+<dd>
+<p>Le temps qu&#8217;il faut pour atteindre la température cible, par exemple quand on chauffe l&#8217;empâtage pour une étape de
+type Température.  Il est pris en compte pour estimer la DF à partir du profil d&#8217;empâtage.</p>
+</dd>
+<dt class="hdlist1"><strong>Quantité</strong> et <strong>Température d&#8217;infusion</strong></dt>
+<dd>
+<p>Pour les infusions et les rinçages, la quantité d&#8217;eau et sa température.  Pour une décoction, la quantité est la part
+de l&#8217;empâtage à porter à ébullition.</p>
+</dd>
+<dt class="hdlist1"><strong>Fixé</strong></dt>
+<dd>
+<p>Ajuster auto. calcule les quantités et les températures pour vous, mais ne modifie jamais une valeur que vous avez
+fixée : il calcule plutôt les autres en fonction de celle-ci.  Ainsi, par exemple, si vous savez que vous utilisez
+toujours 15 litres d&#8217;eau d&#8217;empâtage, fixez la quantité, et Ajuster auto. calcule à quelle température elle doit être.
+Si l&#8217;empâtage est synchronisé avec la recette, une valeur que vous saisissez est fixée automatiquement, pour ne pas être
+écrasée.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>Pour chaque infusion, si ni la quantité ni la température ne sont fixées, Ajuster auto. utilise le
+<strong>Ratio eau/grain cible</strong> pour l&#8217;eau d&#8217;empâtage.  Pour les infusions suivantes, il utilise de l&#8217;eau bouillante, ce qui
+demande le moins d&#8217;eau.  Il répartit ensuite le reste de l&#8217;eau nécessaire entre les étapes de rinçage.</p>
+</div>
+<div class="paragraph">
+<p>La <strong>Temp. initiale du grain</strong>, dans le premier onglet de l&#8217;éditeur d&#8217;empâtage, est la température du grain avant
+l&#8217;empâtage, c&#8217;est-à-dire en général la température ambiante.  Elle a un effet sensible sur la température de l&#8217;eau
+d&#8217;empâtage.  L&#8217;onglet <strong>Hérité</strong> contient des champs des anciennes versions de Brewtarget, qui sont maintenant le plus
+souvent calculés à partir de l&#8217;équipement.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_profils_débullition"><a class="anchor" href="#_profils_débullition"></a>Profils d&#8217;ébullition</h3>
+<div class="paragraph">
+<p>Un profil d&#8217;ébullition est une liste d&#8217;étapes, affichée dans l&#8217;onglet <strong>Ébullition</strong> de la recette.  Chaque étape est
+classée, d&#8217;après ses températures, dans l&#8217;une de ces catégories :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>une étape pré-ébullition, par exemple la montée en température du moût jusqu&#8217;à l&#8217;ébullition ;</p>
+</li>
+<li>
+<p>l&#8217;ébullition proprement dite, c&#8217;est-à-dire les étapes pendant lesquelles le moût bout ;</p>
+</li>
+<li>
+<p>une étape post-ébullition, par exemple un whirlpool ou un hop stand, ou le refroidissement du moût.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Une étape sans température de début ni de fin est considérée comme étant au point d&#8217;ébullition.  La durée d&#8217;ébullition
+est la durée totale de l&#8217;ébullition proprement dite.</p>
+</div>
+<div class="paragraph">
+<p>Les étapes post-ébullition comptent pour l&#8217;amertume.  Les houblons présents dans le moût chaud après la fin de
+l&#8217;ébullition continuent d&#8217;apporter de l&#8217;amertume, de plus en plus lentement à mesure que le moût refroidit, mais seules
+les formules mIBU et SMPH en tiennent compte.  Pour elles, les températures et les durées des étapes post-ébullition
+indiquent à quelle température est le moût, et pendant combien de temps :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Une étape qui commence à ébullition et se termine en dessous est considérée comme un refroidissement naturel du
+moût, par exemple pendant un whirlpool.  La vitesse de refroidissement dépend du volume de moût et du diamètre et de
+l&#8217;ouverture de la chaudière, réglés dans l&#8217;éditeur d&#8217;équipement.</p>
+</li>
+<li>
+<p>Toute autre étape post-ébullition va en ligne droite de sa température de début à sa température de fin.  Pour un hop
+stand à 80 °C, réglez les deux températures sur 80 °C, et indiquez dans <strong>Temps de latence de la chauffe</strong> le temps
+qu&#8217;il faut pour refroidir le moût à 80 °C.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Les houblons ajoutés à une étape post-ébullition sans durée sont ajoutés au début de l&#8217;étape (après l&#8217;éventuel temps de
+latence), et restent dans le moût jusqu&#8217;à la fin des étapes post-ébullition.</p>
+</div>
+<div class="paragraph">
+<p>Le <strong>Volume pré-ébullition</strong>, dans l&#8217;éditeur d&#8217;ébullition, est le volume pré-ébullition affiché dans l&#8217;onglet Recette.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_profils_de_fermentation"><a class="anchor" href="#_profils_de_fermentation"></a>Profils de fermentation</h3>
+<div class="paragraph">
+<p>Un profil de fermentation est une liste d&#8217;étapes, par exemple la fermentation primaire, un repos diacétyle et un cold
+crash, affichée dans l&#8217;onglet <strong>Fermentation</strong> de la recette.  Pour chacune, indiquez la <strong>Température cible</strong> et la
+<strong>Durée</strong>, plus la <strong>Température finale</strong> si la température change pendant l&#8217;étape, et cochez <strong>Montée libre</strong> si vous
+laissez la température monter d&#8217;elle-même.  Le profil de fermentation est un relevé de ce que vous prévoyez de faire,
+et Brewtarget ne s&#8217;en sert pas dans ses calculs.  (Le houblonnage à cru, par exemple, est compté à partir du début de
+la fermentation, quelles que soient les étapes.)</p>
+</div>
+<div class="paragraph">
+<p>La seule exception est le <strong>Krausen</strong>, dans l&#8217;éditeur de fermentation, qui indique ce que devient la mousse à la surface
+de la bière en fermentation.  Le krausen emporte une partie de l&#8217;amertume, ce dont tient compte la formule d&#8217;IBU SMPH.
+Si vous l&#8217;écumez, choisissez l&#8217;une des options <strong>Expulsé</strong>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_comment_les_chiffres_sont_calculés"><a class="anchor" href="#_comment_les_chiffres_sont_calculés"></a>Annexe A: Comment les chiffres sont calculés</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Cette annexe explique comment Brewtarget calcule les valeurs qu&#8217;il affiche pour une recette.  Vous n&#8217;avez pas besoin de
+la lire pour utiliser Brewtarget, mais elle peut aider si une valeur semble fausse, ou ne correspond pas à ce que vous
+mesurez.</p>
+</div>
+<div class="paragraph">
+<p>En interne, Brewtarget travaille en unités métriques (litres, kilogrammes, °C) et convertit pour l&#8217;affichage.
+Certaines des formules de brassage ci-dessous ont été publiées en unités américaines ; dans ce cas, Brewtarget fait les
+conversions nécessaires.</p>
+</div>
+<div class="sect2">
+<h3 id="_volumes"><a class="anchor" href="#_volumes"></a>Volumes</h3>
+<div class="paragraph">
+<p>Les volumes suivent le moût depuis l&#8217;empâtage jusqu&#8217;à la bière conditionnée.  Tout dépend de l&#8217;équipement ; si une
+recette n&#8217;a pas d&#8217;équipement, Brewtarget suppose qu&#8217;il n&#8217;y a aucune perte.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Volume</th>
+<th class="tableblock halign-left valign-top">Comment il est calculé</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Moût issu de l&#8217;empâtage</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Toute l&#8217;eau ajoutée pendant l&#8217;empâtage (infusions et rinçage), moins ce qu&#8217;absorbe le grain (l'<strong>Absorption du grain</strong>
+de l&#8217;équipement multipliée par le poids de grain empâté).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Volume pré-ébullition</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Le moût issu de l&#8217;empâtage, moins les <strong>Pertes de la cuve matière (non récupérées)</strong> et les <strong>Pertes de la cuve de
+filtration (non récupérées)</strong>, plus l&#8217;éventuelle <strong>Eau d&#8217;appoint en chaudière par défaut</strong>, plus le volume des sucres ou
+extraits ajoutés à l&#8217;empâtage.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Volume post-ébullition</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Le volume pré-ébullition, moins le <strong>Taux d&#8217;évaporation par heure</strong> multiplié par la durée d&#8217;ébullition.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dans le fermenteur</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Le volume post-ébullition, plus l&#8217;éventuelle <strong>Eau d&#8217;appoint finale par défaut</strong>, moins les <strong>Pertes chaudière vers
+fermenteur</strong> et le moût absorbé par les houblons dans la chaudière.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Conditionné</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Le volume du brassin, moins les <strong>Pertes en volume mort</strong> du fermenteur, la bière absorbée par l&#8217;éventuel houblonnage à
+cru, et les pertes des cuves de garde et de conditionnement (si vous en utilisez).</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>La quantité absorbée par les houblons est leur poids multiplié par la valeur d'<strong>Absorption des houblons</strong> de
+l&#8217;équipement pour ce format de houblon.</p>
+</div>
+<div class="paragraph">
+<p>Quand l&#8217;empâtage est ajusté (voir <strong>Profils d&#8217;empâtage</strong> au chapitre 5), le calcul se fait dans l&#8217;autre sens.
+Brewtarget part du volume pré-ébullition de la recette et calcule la quantité d&#8217;eau dont l&#8217;empâtage a besoin pour
+l&#8217;obtenir.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_densité_initiale"><a class="anchor" href="#_densité_initiale"></a>Densité initiale</h3>
+<div class="paragraph">
+<p>Brewtarget calcule la quantité de sucre qu&#8217;apporte chaque fermentescible :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>La quantité de base est le poids du fermentescible multiplié par son rendement (voir <strong>Fermentescibles</strong> au
+chapitre 5), moins son humidité.</p>
+</li>
+<li>
+<p>Pour les grains et les autres adjuvants, qui doivent être empâtés, elle est ensuite multipliée par l'<strong>Efficacité</strong> de
+la recette.  Un grain infusé plutôt qu&#8217;empâté est compté comme donnant 60 % de ce qu&#8217;il donnerait s&#8217;il était empâté.</p>
+</li>
+<li>
+<p>Pour les sucres, extraits, fruits, jus et miel, l&#8217;efficacité ne s&#8217;applique pas.  La quantité est plutôt réduite en
+proportion du moût perdu entre la chaudière et le fermenteur.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>L&#8217;efficacité est l&#8217;efficacité « de l&#8217;installation » : la part de l&#8217;extrait potentiel du grain qui finit dans le
+fermenteur.  Elle tient donc déjà compte du moût perdu dans la cuve matière et dans la chaudière.</p>
+</div>
+<div class="paragraph">
+<p>Brewtarget calcule ensuite la concentration du sucre, en degrés Plato (le pourcentage de sucre en poids), une fois
+dissous dans le volume du brassin plus les pertes de la chaudière, c&#8217;est-à-dire dans tout le moût présent en fin
+d&#8217;ébullition.  Le calcul s&#8217;appuie sur le fait qu&#8217;un kilogramme de saccharose occupe environ 0,63 litre en solution.  La
+concentration est ensuite convertie en densité avec la formule habituelle qui relie les deux (à strictement parler,
+pour une solution de saccharose à 20 °C).</p>
+</div>
+<div class="paragraph">
+<p>La densité pré-ébullition de l&#8217;onglet Recette est calculée de la même façon, pour le sucre présent dans la chaudière au
+début de l&#8217;ébullition et le volume pré-ébullition.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_densité_finale"><a class="anchor" href="#_densité_finale"></a>Densité finale</h3>
+<div class="paragraph">
+<p>La densité finale est calculée à partir de la DI et de l&#8217;atténuation de la levure (voir <strong>Levures</strong> au chapitre 5) :</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>points de DF = points de DI fermentescibles × (1 - atténuation)
+              + points de DI non fermentescibles</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>où les points de DI valent (DI - 1) × 1000, soit par exemple 48 pour une DI de 1,048, et où les points non
+fermentescibles viennent de fermentescibles comme le lactose.  Si une recette a plusieurs levures, c&#8217;est celle dont
+l&#8217;atténuation est la plus élevée qui est utilisée.</p>
+</div>
+<div class="sect3">
+<h4 id="_utilisation_du_profil_dempâtage"><a class="anchor" href="#_utilisation_du_profil_dempâtage"></a>Utilisation du profil d&#8217;empâtage</h4>
+<div class="paragraph">
+<p>Les valeurs d&#8217;atténuation des levures sont mesurées sur un moût « typique ».  Si
+<strong>Utiliser le profil d&#8217;empâtage dans le calcul de la DF</strong> est coché dans l&#8217;onglet Empâtage, Brewtarget ajuste
+l&#8217;atténuation selon que l&#8217;empâtage de la recette rend le moût plus ou moins fermentescible que celui-ci.</p>
+</div>
+<div class="paragraph">
+<p>Pour cela, il utilise un modèle de la dégradation de l&#8217;amidon pendant l&#8217;empâtage, publié par Brandam et al. en 2003.
+Le modèle suit les deux enzymes qui dégradent l&#8217;amidon (l&#8217;α- et la β-amylase), qui ont chacune leur plage de
+températures optimale et sont chacune détruites par la chaleur à leur propre rythme.  Il tient compte :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>de la température de chaque étape et de sa durée, y compris l&#8217;éventuel temps de latence ;</p>
+</li>
+<li>
+<p>du pouvoir diastasique du grain, c&#8217;est-à-dire de la quantité d&#8217;enzymes au départ ;</p>
+</li>
+<li>
+<p>du ratio eau/grain de l&#8217;empâtage, car un empâtage plus dilué dilue aussi les enzymes.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Brewtarget ne compte pas sur le modèle pour prédire exactement la fermentescibilité d&#8217;un moût de brassage amateur : il
+compare donc l&#8217;empâtage à un empâtage de référence, une infusion simple d&#8217;un malt pâle courant à 66 °C pendant
+60 minutes, à 3 L/kg.  L&#8217;atténuation de la levure est ensuite multipliée par le rapport entre les deux.  Par exemple, si
+le modèle indique que l&#8217;empâtage de la recette donne un moût 5 % plus fermentescible que la référence, une levure à
+75 % d&#8217;atténuation est considérée comme donnant 78,75 %.</p>
+</div>
+<div class="paragraph">
+<p>Pour éviter de pousser le modèle au-delà de ce sur quoi il a été testé, ce multiplicateur est limité entre 0,81 et 1,20,
+et l&#8217;atténuation ajustée ne peut pas dépasser 95 % (sauf si la valeur propre de la levure est déjà plus élevée).</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_alcool"><a class="anchor" href="#_alcool"></a>Alcool</h3>
+<div class="paragraph">
+<p>L&#8217;ABV est calculé à partir de la DI et de la DF selon la méthode que l&#8217;administration fiscale britannique (HM Revenue
+and Customs) impose aux brasseries du Royaume-Uni qui n&#8217;ont pas de laboratoire.  (Elle est plus précise que les
+formules empiriques que l&#8217;on trouve souvent dans les livres et logiciels de brassage amateur.)  La différence entre les
+points de DI et de DF est multipliée par un facteur, tiré d&#8217;une table, qui va de 0,125 pour les bières très légères à
+0,135 pour les bières fortes.  Par exemple, une bière qui passe de 1,048 à 1,012 a une différence de 36 points, et
+reçoit un facteur de 0,129, ce qui donne 4,6 % d&#8217;ABV.</p>
+</div>
+<div class="paragraph">
+<p>La table ne va que jusqu&#8217;à une différence d&#8217;environ 100 points (13,6 % d&#8217;ABV).  Au-delà, Brewtarget utilise cette
+approximation courante :</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>ABV = 76,08 × (DI - DF) / (1,775 - DI) × DF / 0,794</pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_couleur"><a class="anchor" href="#_couleur"></a>Couleur</h3>
+<div class="paragraph">
+<p>Brewtarget calcule d&#8217;abord les unités de couleur du malt (MCU) de la recette :</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>MCU = Σ (poids de chaque fermentescible en lb × sa couleur en °L) / volume en gallons US</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>où le volume est celui du moût en fin d&#8217;ébullition (comme pour la DI).  Les MCU ne sont qu&#8217;un point de départ, car la
+couleur ne s&#8217;additionne pas de façon linéaire : une bière qui contient deux fois plus de malt crystal n&#8217;est pas deux
+fois plus foncée.  Brewtarget convertit donc les MCU en SRM avec la formule choisie dans l&#8217;onglet <strong>Formules</strong> des
+options :</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Formule</th>
+<th class="tableblock halign-left valign-top">SRM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Approximation de Morey</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1,4922 × MCU<sup>0,6859</sup></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Approximation de Daniel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0,2 × MCU + 8,4</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Approximation de Mosher</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0,3 × MCU + 4,7</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Pour passer d&#8217;une unité à l&#8217;autre : EBC = SRM × 1,97, et SRM = 1,3546 × °L − 0,76.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_amertume"><a class="anchor" href="#_amertume"></a>Amertume</h3>
+<div class="paragraph">
+<p>Pour chaque ajout de houblon, les IBU sont, en gros, la concentration d&#8217;acides alpha que les houblons apportent à la
+bière, multipliée par le <strong>taux d&#8217;utilisation</strong> : la part de ces acides alpha qui finit en amertume.  Les formules
+diffèrent par la façon dont elles calculent le taux d&#8217;utilisation, qui dépend surtout de la durée d&#8217;ébullition des
+houblons et de la densité du moût (plus la densité est élevée, plus le taux d&#8217;utilisation est faible).</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Formule</th>
+<th class="tableblock halign-left valign-top">Remarques</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tinseth</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">La plus utilisée.  Taux d&#8217;utilisation = 1,65 × 0,000125<sup>(G−1)</sup> × (1 − e<sup>−0,04t</sup>) / 4,15, où <em>t</em> est la durée
+d&#8217;ébullition en minutes et <em>G</em> la densité moyenne du moût pendant que les houblons y sont.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rager</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Le taux d&#8217;utilisation suit une courbe en tangente hyperbolique de la durée d&#8217;ébullition, réduite pour les densités de
+moût supérieures à 1,050.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Noonan</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Le taux d&#8217;utilisation est un polynôme de la durée d&#8217;ébullition, réduit pour les densités de moût supérieures à 1,050.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Garetz</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Taux d&#8217;utilisation tiré d&#8217;une table de durées d&#8217;ébullition, sans amertume pour les houblons bouillis moins de
+10 minutes.  Corrections pour la densité du moût, pour le format du houblon et pour les houblonnages très importants (qui
+donnent moins d&#8217;amertume par gramme de houblon).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Daniels</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Taux d&#8217;utilisation tiré de tables de durées d&#8217;ébullition, une pour les pellets et une pour les cônes, avec la même
+correction de densité que Rager et la même correction pour les houblonnages importants que Garetz.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mIBU</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">De Mark Hosom.  Comme Tinseth, mais compte aussi l&#8217;amertume des houblons présents dans le moût chaud après
+l&#8217;ébullition, par exemple pendant qu&#8217;il refroidit, ou pendant un whirlpool ou un hop stand.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SMPH</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">De Mark Hosom.  Un modèle beaucoup plus détaillé, qui compte aussi l&#8217;amertume des composés autres que les acides
+iso-alpha, et qui tient compte de la quantité d&#8217;acides alpha qui peut se dissoudre dans le moût, de l&#8217;âge des houblons,
+du pH du moût, et de l&#8217;amertume perdue pendant la fermentation, qui dépend de la floculation de la levure, de la
+limpidité du moût et de ce que devient le krausen.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Pour toutes les formules :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>La concentration est le poids d&#8217;acides alpha contenus dans les houblons, divisé par le volume du brassin de la recette.</p>
+</li>
+<li>
+<p>La durée est la durée de l&#8217;ébullition proprement dite, sans compter les étapes post-ébullition (voir <strong>Profils
+d&#8217;ébullition</strong> au chapitre 5).  Pour mIBU et SMPH, les houblons ajoutés après l&#8217;ébullition sont comptés à part, en
+fonction de la température du moût et de la durée.</p>
+</li>
+<li>
+<p>Pour les formules qui ne tiennent pas compte elles-mêmes du format du houblon, les pellets reçoivent 10 %
+d&#8217;amertume en plus et les plugs 2 %.</p>
+</li>
+<li>
+<p>Les houblons de premier moût et les houblons à l&#8217;empâtage sont comptés comme s&#8217;ils bouillaient pendant toute
+l&#8217;ébullition, puis multipliés par les pourcentages de l&#8217;onglet <strong>Formules</strong> des options.  Le houblonnage à cru n&#8217;apporte
+aucune amertume.</p>
+</li>
+<li>
+<p>Le total est multiplié par le <strong>% d&#8217;utilisation du houblon</strong> de l&#8217;équipement, qui vous permet d&#8217;affiner les résultats
+pour votre propre installation.</p>
+</li>
+<li>
+<p>Les extraits houblonnés apportent leur propre amertume, calculée à partir de leur valeur <strong>Amertume (IBU*gal/lb)</strong>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Le rapport IBU/GU de l&#8217;onglet Recette est le nombre d&#8217;IBU divisé par les points de DI : par exemple, 35 IBU dans une
+bière à 1,048 donnent 0,73.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_eau"><a class="anchor" href="#_eau"></a>Eau</h3>
+<div class="sect3">
+<h4 id="_sels"><a class="anchor" href="#_sels"></a>Sels</h4>
+<div class="paragraph">
+<p>À partir d&#8217;une eau de base, d&#8217;une eau cible et des quantités d&#8217;eau d&#8217;empâtage et de rinçage, Brewtarget cherche les
+quantités de sels qui rapprochent le plus les six principaux ions (calcium, magnésium, sodium, chlorure, sulfate et
+bicarbonate) de la cible.  Comme la plupart des sels apportent deux ions dans une proportion fixe (par exemple le gypse
+apporte du calcium et du sulfate), et que les sels ne peuvent qu&#8217;ajouter des ions, pas en retirer, la cible peut
+rarement être atteinte exactement.  « Le plus proche » veut dire la plus petite somme des carrés des écarts, mesurés en
+pourcentage de la cible pour chaque ion : être à 10 ppm de la cible pour le magnésium compte donc plus que l&#8217;être pour
+le sulfate.  Les quantités trop petites pour être pesées sont abandonnées.</p>
+</div>
+<div class="paragraph">
+<p>Les sels sont supposés aller dans toute l&#8217;eau, d&#8217;empâtage comme de rinçage, et les pourcentages d&#8217;eau osmosée
+(<strong>% osmosée dans l&#8217;empâtage</strong> et <strong>% osmosée dans le rinçage</strong>) diluent l&#8217;eau de base avec de l&#8217;eau osmosée avant tout
+ajout.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_ph_de_lempâtage"><a class="anchor" href="#_ph_de_lempâtage"></a>pH de l&#8217;empâtage</h4>
+<div class="paragraph">
+<p>Le pH de l&#8217;empâtage est estimé avec le modèle de Kai Troester :</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>pH = pH(ED) + (RA × eau d'empâtage en L - acide en mEq) / (50 × grain en kg)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>où :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>pH(ED) est le pH qu&#8217;aurait l&#8217;empâtage avec de l&#8217;eau distillée.  Il est estimé à partir de la couleur et de la
+densité de la bière, et de la part de la couleur qui vient des malts caramel et torréfiés, car les malts foncés sont
+plus acides.</p>
+</li>
+<li>
+<p>RA est l&#8217;alcalinité résiduelle de l&#8217;eau d&#8217;empâtage, en mEq/L, selon la formule de Kolbach : alcalinité −
+calcium/3,5 − magnésium/7 (le tout en mEq/L).</p>
+</li>
+<li>
+<p>L&#8217;acide vient des ajouts d&#8217;acide et du malt acide.</p>
+</li>
+<li>
+<p>50 est le nombre de milliéquivalents d&#8217;acide nécessaires pour faire baisser le pH de l&#8217;empâtage de 1 par kg de grain
+(en réalité, il varie d&#8217;environ 30 à 60 selon le malt).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Comme le pH baisse de façon linéaire avec la quantité d&#8217;acide, la quantité d&#8217;acide nécessaire pour atteindre un pH cible
+s&#8217;en déduit directement.  Si le pH est déjà en dessous de la cible, aucun acide n&#8217;est ajouté, et vous en êtes averti.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_températures_dempâtage"><a class="anchor" href="#_températures_dempâtage"></a>Températures d&#8217;empâtage</h3>
+<div class="paragraph">
+<p>Pour calculer la température de l&#8217;eau d&#8217;empâtage et des autres infusions, Brewtarget fait le bilan thermique de
+l&#8217;empâtage : la chaleur perdue par l&#8217;eau chaude est égale à la chaleur gagnée par le grain et la cuve matière.  Il
+utilise la capacité thermique de chacun :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>l&#8217;eau : 1 kcal par kg et par °C (1 litre d&#8217;eau étant considéré comme pesant 1 kg) ;</p>
+</li>
+<li>
+<p>le grain : environ 0,4 kcal par kg et par °C ;</p>
+</li>
+<li>
+<p>la cuve matière : son poids multiplié par sa chaleur spécifique, tirés de l&#8217;équipement.  (S&#8217;il n&#8217;y a pas de cuve
+matière séparée, l&#8217;empâtage se fait dans la chaudière, et la capacité thermique de la chaudière n&#8217;est pas comptée.)</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>La cuve matière est considérée comme étant au départ à la même température que le grain (sauf si vous indiquez une
+<strong>Température initiale</strong> dans l&#8217;onglet <strong>Hérité</strong> de l&#8217;éditeur d&#8217;empâtage), puis, après la première étape, à la même
+température que l&#8217;empâtage.</p>
+</div>
+<div class="paragraph">
+<p>Pour une décoction, Brewtarget calcule quelle part de l&#8217;empâtage doit être portée à ébullition puis remise pour faire
+monter le reste à la température de l&#8217;étape suivante.  Pour un rinçage par lots, il calcule à quelle température doit
+être l&#8217;eau pour amener le lit de drêches égoutté à la température de l&#8217;étape.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_licence_de_documentation_libre_gnu"><a class="anchor" href="#_licence_de_documentation_libre_gnu"></a>Annexe B: Licence de documentation libre GNU</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Ce manuel est publié sous la licence GNU Free Documentation License, dont le texte figure ci-dessous.  Seule la
+version anglaise de cette licence fait foi : les traductions qui en existent ne sont pas officielles.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>                GNU Free Documentation License
+                 Version 1.3, 3 November 2008
+
+
+ Copyright (C) 2000, 2001, 2002, 2007, 2008 Free Software Foundation, Inc.
+     &lt;http://fsf.org/&gt;
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+
+0. PREAMBLE
+
+The purpose of this License is to make a manual, textbook, or other
+functional and useful document "free" in the sense of freedom: to
+assure everyone the effective freedom to copy and redistribute it,
+with or without modifying it, either commercially or noncommercially.
+Secondarily, this License preserves for the author and publisher a way
+to get credit for their work, while not being considered responsible
+for modifications made by others.
+
+This License is a kind of "copyleft", which means that derivative
+works of the document must themselves be free in the same sense.  It
+complements the GNU General Public License, which is a copyleft
+license designed for free software.
+
+We have designed this License in order to use it for manuals for free
+software, because free software needs free documentation: a free
+program should come with manuals providing the same freedoms that the
+software does.  But this License is not limited to software manuals;
+it can be used for any textual work, regardless of subject matter or
+whether it is published as a printed book.  We recommend this License
+principally for works whose purpose is instruction or reference.
+
+
+1. APPLICABILITY AND DEFINITIONS
+
+This License applies to any manual or other work, in any medium, that
+contains a notice placed by the copyright holder saying it can be
+distributed under the terms of this License.  Such a notice grants a
+world-wide, royalty-free license, unlimited in duration, to use that
+work under the conditions stated herein.  The "Document", below,
+refers to any such manual or work.  Any member of the public is a
+licensee, and is addressed as "you".  You accept the license if you
+copy, modify or distribute the work in a way requiring permission
+under copyright law.
+
+A "Modified Version" of the Document means any work containing the
+Document or a portion of it, either copied verbatim, or with
+modifications and/or translated into another language.
+
+A "Secondary Section" is a named appendix or a front-matter section of
+the Document that deals exclusively with the relationship of the
+publishers or authors of the Document to the Document's overall
+subject (or to related matters) and contains nothing that could fall
+directly within that overall subject.  (Thus, if the Document is in
+part a textbook of mathematics, a Secondary Section may not explain
+any mathematics.)  The relationship could be a matter of historical
+connection with the subject or with related matters, or of legal,
+commercial, philosophical, ethical or political position regarding
+them.
+
+The "Invariant Sections" are certain Secondary Sections whose titles
+are designated, as being those of Invariant Sections, in the notice
+that says that the Document is released under this License.  If a
+section does not fit the above definition of Secondary then it is not
+allowed to be designated as Invariant.  The Document may contain zero
+Invariant Sections.  If the Document does not identify any Invariant
+Sections then there are none.
+
+The "Cover Texts" are certain short passages of text that are listed,
+as Front-Cover Texts or Back-Cover Texts, in the notice that says that
+the Document is released under this License.  A Front-Cover Text may
+be at most 5 words, and a Back-Cover Text may be at most 25 words.
+
+A "Transparent" copy of the Document means a machine-readable copy,
+represented in a format whose specification is available to the
+general public, that is suitable for revising the document
+straightforwardly with generic text editors or (for images composed of
+pixels) generic paint programs or (for drawings) some widely available
+drawing editor, and that is suitable for input to text formatters or
+for automatic translation to a variety of formats suitable for input
+to text formatters.  A copy made in an otherwise Transparent file
+format whose markup, or absence of markup, has been arranged to thwart
+or discourage subsequent modification by readers is not Transparent.
+An image format is not Transparent if used for any substantial amount
+of text.  A copy that is not "Transparent" is called "Opaque".
+
+Examples of suitable formats for Transparent copies include plain
+ASCII without markup, Texinfo input format, LaTeX input format, SGML
+or XML using a publicly available DTD, and standard-conforming simple
+HTML, PostScript or PDF designed for human modification.  Examples of
+transparent image formats include PNG, XCF and JPG.  Opaque formats
+include proprietary formats that can be read and edited only by
+proprietary word processors, SGML or XML for which the DTD and/or
+processing tools are not generally available, and the
+machine-generated HTML, PostScript or PDF produced by some word
+processors for output purposes only.
+
+The "Title Page" means, for a printed book, the title page itself,
+plus such following pages as are needed to hold, legibly, the material
+this License requires to appear in the title page.  For works in
+formats which do not have any title page as such, "Title Page" means
+the text near the most prominent appearance of the work's title,
+preceding the beginning of the body of the text.
+
+The "publisher" means any person or entity that distributes copies of
+the Document to the public.
+
+A section "Entitled XYZ" means a named subunit of the Document whose
+title either is precisely XYZ or contains XYZ in parentheses following
+text that translates XYZ in another language.  (Here XYZ stands for a
+specific section name mentioned below, such as "Acknowledgements",
+"Dedications", "Endorsements", or "History".)  To "Preserve the Title"
+of such a section when you modify the Document means that it remains a
+section "Entitled XYZ" according to this definition.
+
+The Document may include Warranty Disclaimers next to the notice which
+states that this License applies to the Document.  These Warranty
+Disclaimers are considered to be included by reference in this
+License, but only as regards disclaiming warranties: any other
+implication that these Warranty Disclaimers may have is void and has
+no effect on the meaning of this License.
+
+2. VERBATIM COPYING
+
+You may copy and distribute the Document in any medium, either
+commercially or noncommercially, provided that this License, the
+copyright notices, and the license notice saying this License applies
+to the Document are reproduced in all copies, and that you add no
+other conditions whatsoever to those of this License.  You may not use
+technical measures to obstruct or control the reading or further
+copying of the copies you make or distribute.  However, you may accept
+compensation in exchange for copies.  If you distribute a large enough
+number of copies you must also follow the conditions in section 3.
+
+You may also lend copies, under the same conditions stated above, and
+you may publicly display copies.
+
+
+3. COPYING IN QUANTITY
+
+If you publish printed copies (or copies in media that commonly have
+printed covers) of the Document, numbering more than 100, and the
+Document's license notice requires Cover Texts, you must enclose the
+copies in covers that carry, clearly and legibly, all these Cover
+Texts: Front-Cover Texts on the front cover, and Back-Cover Texts on
+the back cover.  Both covers must also clearly and legibly identify
+you as the publisher of these copies.  The front cover must present
+the full title with all words of the title equally prominent and
+visible.  You may add other material on the covers in addition.
+Copying with changes limited to the covers, as long as they preserve
+the title of the Document and satisfy these conditions, can be treated
+as verbatim copying in other respects.
+
+If the required texts for either cover are too voluminous to fit
+legibly, you should put the first ones listed (as many as fit
+reasonably) on the actual cover, and continue the rest onto adjacent
+pages.
+
+If you publish or distribute Opaque copies of the Document numbering
+more than 100, you must either include a machine-readable Transparent
+copy along with each Opaque copy, or state in or with each Opaque copy
+a computer-network location from which the general network-using
+public has access to download using public-standard network protocols
+a complete Transparent copy of the Document, free of added material.
+If you use the latter option, you must take reasonably prudent steps,
+when you begin distribution of Opaque copies in quantity, to ensure
+that this Transparent copy will remain thus accessible at the stated
+location until at least one year after the last time you distribute an
+Opaque copy (directly or through your agents or retailers) of that
+edition to the public.
+
+It is requested, but not required, that you contact the authors of the
+Document well before redistributing any large number of copies, to
+give them a chance to provide you with an updated version of the
+Document.
+
+
+4. MODIFICATIONS
+
+You may copy and distribute a Modified Version of the Document under
+the conditions of sections 2 and 3 above, provided that you release
+the Modified Version under precisely this License, with the Modified
+Version filling the role of the Document, thus licensing distribution
+and modification of the Modified Version to whoever possesses a copy
+of it.  In addition, you must do these things in the Modified Version:
+
+A. Use in the Title Page (and on the covers, if any) a title distinct
+   from that of the Document, and from those of previous versions
+   (which should, if there were any, be listed in the History section
+   of the Document).  You may use the same title as a previous version
+   if the original publisher of that version gives permission.
+B. List on the Title Page, as authors, one or more persons or entities
+   responsible for authorship of the modifications in the Modified
+   Version, together with at least five of the principal authors of the
+   Document (all of its principal authors, if it has fewer than five),
+   unless they release you from this requirement.
+C. State on the Title page the name of the publisher of the
+   Modified Version, as the publisher.
+D. Preserve all the copyright notices of the Document.
+E. Add an appropriate copyright notice for your modifications
+   adjacent to the other copyright notices.
+F. Include, immediately after the copyright notices, a license notice
+   giving the public permission to use the Modified Version under the
+   terms of this License, in the form shown in the Addendum below.
+G. Preserve in that license notice the full lists of Invariant Sections
+   and required Cover Texts given in the Document's license notice.
+H. Include an unaltered copy of this License.
+I. Preserve the section Entitled "History", Preserve its Title, and add
+   to it an item stating at least the title, year, new authors, and
+   publisher of the Modified Version as given on the Title Page.  If
+   there is no section Entitled "History" in the Document, create one
+   stating the title, year, authors, and publisher of the Document as
+   given on its Title Page, then add an item describing the Modified
+   Version as stated in the previous sentence.
+J. Preserve the network location, if any, given in the Document for
+   public access to a Transparent copy of the Document, and likewise
+   the network locations given in the Document for previous versions
+   it was based on.  These may be placed in the "History" section.
+   You may omit a network location for a work that was published at
+   least four years before the Document itself, or if the original
+   publisher of the version it refers to gives permission.
+K. For any section Entitled "Acknowledgements" or "Dedications",
+   Preserve the Title of the section, and preserve in the section all
+   the substance and tone of each of the contributor acknowledgements
+   and/or dedications given therein.
+L. Preserve all the Invariant Sections of the Document,
+   unaltered in their text and in their titles.  Section numbers
+   or the equivalent are not considered part of the section titles.
+M. Delete any section Entitled "Endorsements".  Such a section
+   may not be included in the Modified Version.
+N. Do not retitle any existing section to be Entitled "Endorsements"
+   or to conflict in title with any Invariant Section.
+O. Preserve any Warranty Disclaimers.
+
+If the Modified Version includes new front-matter sections or
+appendices that qualify as Secondary Sections and contain no material
+copied from the Document, you may at your option designate some or all
+of these sections as invariant.  To do this, add their titles to the
+list of Invariant Sections in the Modified Version's license notice.
+These titles must be distinct from any other section titles.
+
+You may add a section Entitled "Endorsements", provided it contains
+nothing but endorsements of your Modified Version by various
+parties--for example, statements of peer review or that the text has
+been approved by an organization as the authoritative definition of a
+standard.
+
+You may add a passage of up to five words as a Front-Cover Text, and a
+passage of up to 25 words as a Back-Cover Text, to the end of the list
+of Cover Texts in the Modified Version.  Only one passage of
+Front-Cover Text and one of Back-Cover Text may be added by (or
+through arrangements made by) any one entity.  If the Document already
+includes a cover text for the same cover, previously added by you or
+by arrangement made by the same entity you are acting on behalf of,
+you may not add another; but you may replace the old one, on explicit
+permission from the previous publisher that added the old one.
+
+The author(s) and publisher(s) of the Document do not by this License
+give permission to use their names for publicity for or to assert or
+imply endorsement of any Modified Version.
+
+
+5. COMBINING DOCUMENTS
+
+You may combine the Document with other documents released under this
+License, under the terms defined in section 4 above for modified
+versions, provided that you include in the combination all of the
+Invariant Sections of all of the original documents, unmodified, and
+list them all as Invariant Sections of your combined work in its
+license notice, and that you preserve all their Warranty Disclaimers.
+
+The combined work need only contain one copy of this License, and
+multiple identical Invariant Sections may be replaced with a single
+copy.  If there are multiple Invariant Sections with the same name but
+different contents, make the title of each such section unique by
+adding at the end of it, in parentheses, the name of the original
+author or publisher of that section if known, or else a unique number.
+Make the same adjustment to the section titles in the list of
+Invariant Sections in the license notice of the combined work.
+
+In the combination, you must combine any sections Entitled "History"
+in the various original documents, forming one section Entitled
+"History"; likewise combine any sections Entitled "Acknowledgements",
+and any sections Entitled "Dedications".  You must delete all sections
+Entitled "Endorsements".
+
+
+6. COLLECTIONS OF DOCUMENTS
+
+You may make a collection consisting of the Document and other
+documents released under this License, and replace the individual
+copies of this License in the various documents with a single copy
+that is included in the collection, provided that you follow the rules
+of this License for verbatim copying of each of the documents in all
+other respects.
+
+You may extract a single document from such a collection, and
+distribute it individually under this License, provided you insert a
+copy of this License into the extracted document, and follow this
+License in all other respects regarding verbatim copying of that
+document.
+
+
+7. AGGREGATION WITH INDEPENDENT WORKS
+
+A compilation of the Document or its derivatives with other separate
+and independent documents or works, in or on a volume of a storage or
+distribution medium, is called an "aggregate" if the copyright
+resulting from the compilation is not used to limit the legal rights
+of the compilation's users beyond what the individual works permit.
+When the Document is included in an aggregate, this License does not
+apply to the other works in the aggregate which are not themselves
+derivative works of the Document.
+
+If the Cover Text requirement of section 3 is applicable to these
+copies of the Document, then if the Document is less than one half of
+the entire aggregate, the Document's Cover Texts may be placed on
+covers that bracket the Document within the aggregate, or the
+electronic equivalent of covers if the Document is in electronic form.
+Otherwise they must appear on printed covers that bracket the whole
+aggregate.
+
+
+8. TRANSLATION
+
+Translation is considered a kind of modification, so you may
+distribute translations of the Document under the terms of section 4.
+Replacing Invariant Sections with translations requires special
+permission from their copyright holders, but you may include
+translations of some or all Invariant Sections in addition to the
+original versions of these Invariant Sections.  You may include a
+translation of this License, and all the license notices in the
+Document, and any Warranty Disclaimers, provided that you also include
+the original English version of this License and the original versions
+of those notices and disclaimers.  In case of a disagreement between
+the translation and the original version of this License or a notice
+or disclaimer, the original version will prevail.
+
+If a section in the Document is Entitled "Acknowledgements",
+"Dedications", or "History", the requirement (section 4) to Preserve
+its Title (section 1) will typically require changing the actual
+title.
+
+
+9. TERMINATION
+
+You may not copy, modify, sublicense, or distribute the Document
+except as expressly provided under this License.  Any attempt
+otherwise to copy, modify, sublicense, or distribute it is void, and
+will automatically terminate your rights under this License.
+
+However, if you cease all violation of this License, then your license
+from a particular copyright holder is reinstated (a) provisionally,
+unless and until the copyright holder explicitly and finally
+terminates your license, and (b) permanently, if the copyright holder
+fails to notify you of the violation by some reasonable means prior to
+60 days after the cessation.
+
+Moreover, your license from a particular copyright holder is
+reinstated permanently if the copyright holder notifies you of the
+violation by some reasonable means, this is the first time you have
+received notice of violation of this License (for any work) from that
+copyright holder, and you cure the violation prior to 30 days after
+your receipt of the notice.
+
+Termination of your rights under this section does not terminate the
+licenses of parties who have received copies or rights from you under
+this License.  If your rights have been terminated and not permanently
+reinstated, receipt of a copy of some or all of the same material does
+not give you any rights to use it.
+
+
+10. FUTURE REVISIONS OF THIS LICENSE
+
+The Free Software Foundation may publish new, revised versions of the
+GNU Free Documentation License from time to time.  Such new versions
+will be similar in spirit to the present version, but may differ in
+detail to address new problems or concerns.  See
+http://www.gnu.org/copyleft/.
+
+Each version of the License is given a distinguishing version number.
+If the Document specifies that a particular numbered version of this
+License "or any later version" applies to it, you have the option of
+following the terms and conditions either of that specified version or
+of any later version that has been published (not as a draft) by the
+Free Software Foundation.  If the Document does not specify a version
+number of this License, you may choose any version ever published (not
+as a draft) by the Free Software Foundation.  If the Document
+specifies that a proxy can decide which future versions of this
+License can be used, that proxy's public statement of acceptance of a
+version permanently authorizes you to choose that version for the
+Document.
+
+11. RELICENSING
+
+"Massive Multiauthor Collaboration Site" (or "MMC Site") means any
+World Wide Web server that publishes copyrightable works and also
+provides prominent facilities for anybody to edit those works.  A
+public wiki that anybody can edit is an example of such a server.  A
+"Massive Multiauthor Collaboration" (or "MMC") contained in the site
+means any set of copyrightable works thus published on the MMC site.
+
+"CC-BY-SA" means the Creative Commons Attribution-Share Alike 3.0
+license published by Creative Commons Corporation, a not-for-profit
+corporation with a principal place of business in San Francisco,
+California, as well as future copyleft versions of that license
+published by that same organization.
+
+"Incorporate" means to publish or republish a Document, in whole or in
+part, as part of another Document.
+
+An MMC is "eligible for relicensing" if it is licensed under this
+License, and if all works that were first published under this License
+somewhere other than this MMC, and subsequently incorporated in whole or
+in part into the MMC, (1) had no cover texts or invariant sections, and
+(2) were thus incorporated prior to November 1, 2008.
+
+The operator of an MMC Site may republish an MMC contained in the site
+under CC-BY-SA on the same site at any time before August 1, 2009,
+provided the MMC is eligible for relicensing.
+
+
+ADDENDUM: How to use this License for your documents
+
+To use this License in a document you have written, include a copy of
+the License in the document and put the following copyright and
+license notices just after the title page:
+
+    Copyright (c)  YEAR  YOUR NAME.
+    Permission is granted to copy, distribute and/or modify this document
+    under the terms of the GNU Free Documentation License, Version 1.3
+    or any later version published by the Free Software Foundation;
+    with no Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.
+    A copy of the license is included in the section entitled "GNU
+    Free Documentation License".
+
+If you have Invariant Sections, Front-Cover Texts and Back-Cover Texts,
+replace the "with...Texts." line with this:
+
+    with the Invariant Sections being LIST THEIR TITLES, with the
+    Front-Cover Texts being LIST, and with the Back-Cover Texts being LIST.
+
+If you have Invariant Sections without Cover Texts, or some other
+combination of the three, merge those two alternatives to suit the
+situation.
+
+If your document contains nontrivial examples of program code, we
+recommend releasing these examples in parallel under your choice of
+free software license, such as the GNU General Public License,
+to permit their use in free software.</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Version 5.4.1<br>
+Dernière mise à jour 2026-12-07 20:29:03 UTC
+</div>
+</div>
+</body>
+</html>
