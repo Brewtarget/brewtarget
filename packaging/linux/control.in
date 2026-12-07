@@ -144,7 +144,9 @@ Architecture: amd64
 #    (By default, apt installs Recommends, so things should "just work", but users who want a minimal install can opt
 #    out.)  See https://github.com/Brewtarget/brewtarget/issues/757.
 #
-#    We use OpenSSL (via Boost.Asio) for https.  As with the Qt libraries, it has a "t64" variant.
+#    We use OpenSSL (via Boost.Asio) for https.  As with the Qt libraries, it has a "t64" variant.  NB the package names
+#    include the soname version: eg libssl3 (Debian 12, Ubuntu 22.04) and libssl3t64 (Ubuntu 24.04 onwards) rather than
+#    "libssl" or "libsslt64" (neither of which exist as a package).
 #
 #    We use libxml2 for BeerXML processing (previously Xerces-C++ and Xalan-C++), but we deliberately do NOT list it
 #    here.  meson.build asks for it to be linked statically, and, in any case, the runtime package was renamed from
@@ -169,7 +171,7 @@ Depends: \
    libqt6sql6-sqlite                            (>= 6.4.2 ), \
    libqt6svg6                                   (>= 6.4.2 ), \
    libqt6widgets6      | libqt6widgets6t64      (>= 6.4.2 ), \
-   libssl              | libsslt64              (>= 3.0.13), \
+   libssl3             | libssl3t64             (>= 3.0.13), \
    qt6-translations-l10n                        (>= 6.4.2 )
 Recommends: \
    libqt6sql6-psql                              (>= 6.4.2 )
