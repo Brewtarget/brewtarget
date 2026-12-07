@@ -11,6 +11,18 @@ happens, so I'm now setting it to a slightly arbitrary time early in the morning
 * Shopping Lists
 * We'll list other new features here...
 
+## v5.4.1
+Bug fix release
+
+### New Features
+TBD
+
+### Bug Fixes
+* TBD
+
+### Release Timestamp
+Mon, 7 Dec 2026 05:04:01 +0100
+
 ## v5.4.0
 Some new features from old issues.  Plus various bug fixes.
 
