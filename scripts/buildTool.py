@@ -726,6 +726,18 @@ def doPackage():
             subprocess.run(['lintian', '--tag-display-limit', '0', debPackageName], capture_output=False)
          )
 
+         # Lintian checks the package is well-formed, but it does not check whether the packages named in the Depends
+         # field actually exist.  (Eg it was happy with "libssl | libsslt64", neither of which is a real package -- see
+         # https://github.com/Brewtarget/brewtarget/issues/1217.)  So we also ask apt to simulate installing the
+         # package, which resolves every dependency against this machine's package index, exactly as a user's install
+         # would.  The build machine is the same Ubuntu version that the package is for, so this is a good test.
+         # --simulate does not need root and does not change anything.  apt-get returns 100 if it cannot resolve the
+         # dependencies.
+         btLogger.log.info('Checking that apt can resolve all the dependencies of the deb package')
+         btExecute.abortOnRunFail(
+            subprocess.run(['apt-get', 'install', '--simulate', '--quiet', './' + debPackageName], capture_output=False)
+         )
+
          # Move the .deb file to the top-level directory
          shutil.move(debPackageName, btFileSystem.dir_packages_platform)
 

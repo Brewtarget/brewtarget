@@ -15,10 +15,10 @@ happens, so I'm now setting it to a slightly arbitrary time early in the morning
 Bug fix release
 
 ### New Features
-TBD
+None
 
 ### Bug Fixes
-* TBD
+* Unsatisfied dependency for Brewtarget update in ubuntu 26.04.1 [1217](https://github.com/Brewtarget/brewtarget/issues/1217)
 
 ### Release Timestamp
 Mon, 7 Dec 2026 05:04:01 +0100
