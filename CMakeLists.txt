@@ -1111,6 +1111,22 @@ add_executable(${fileName_unitTestRunner}
                $<TARGET_OBJECTS:btobjlib>)
 #set_target_properties(${fileName_unitTestRunner} PROPERTIES RUNTIME_OUTPUT_DIRECTORY bin)
 
+# Some unit tests include headers (eg widgets/RecipeExtrasWidget.h) that themselves include uic-generated ui_*.h files.
+# AUTOUIC generates those for btobjlib, in btobjlib's own autogen directory, which is not otherwise on the test runner's
+# include path.  (AUTOUIC on the test runner itself won't help, as it only looks at ui_*.h includes in the target's own
+# sources and their matching headers.)  Multi-config generators (eg Visual Studio, Xcode) put the files in a
+# per-configuration subdirectory.  Since we compile against these files, we also need to make sure they've been
+# generated before we compile the test sources.  (Depending on btobjlib_autogen, rather than btobjlib, means we don't
+# have to wait for all of btobjlib to compile first.)
+get_property(isMultiConfigGenerator GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
+if(isMultiConfigGenerator)
+   set(btobjlibUicIncludeDir ${CMAKE_CURRENT_BINARY_DIR}/btobjlib_autogen/include_$<CONFIG>)
+else()
+   set(btobjlibUicIncludeDir ${CMAKE_CURRENT_BINARY_DIR}/btobjlib_autogen/include)
+endif()
+target_include_directories(${fileName_unitTestRunner} PRIVATE ${btobjlibUicIncludeDir})
+add_dependencies(${fileName_unitTestRunner} btobjlib_autogen)
+
 # Test app needs all the same libraries as the main app, plus Qt6::Test
 target_link_libraries(${fileName_unitTestRunner} PRIVATE ${appAndTestCommonLibraries} Qt6::Test)
 
