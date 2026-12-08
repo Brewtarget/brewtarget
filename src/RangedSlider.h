@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * RangedSlider.h is part of Brewtarget, and is copyright the following authors 2009-2024:
+ * RangedSlider.h is part of Brewtarget, and is copyright the following authors 2009-2026:
  *   • Matt Young <mfsy@yahoo.com>
  *   • Mik Firestone <mikfire@gmail.com>
  *   • Philip Greggory Lee <rocketman768@gmail.com>
@@ -20,6 +20,7 @@
 #pragma once
 
 #include <QWidget>
+#include <QRectF>
 #include <QSize>
 #include <QString>
 #include <QBrush>
@@ -70,6 +71,23 @@ public:
    //! \brief Reimplemented from QWidget.
    virtual QSize sizeHint() const;
 
+   /**
+    * \brief The rectangle, in this widget's coordinates, occupied by the bar itself (ie excluding the indicator text
+    *        above it and the value text to its right).  Used by \c BeerColorWidget, which draws things that line up
+    *        with the bar.
+    */
+   QRectF graphicalArea() const;
+
+   /**
+    * \brief The x-coordinate, in this widget's coordinates, of the middle of the indicator for \c value, bounded to
+    *        lie within \c graphicalArea().
+    */
+   double xForValue(double value) const;
+
+signals:
+   //! \brief Emitted from \c setValue()
+   void valueChanged(double value);
+
 public slots:
 
    //! \brief Set the \c value for the indicator.
@@ -112,6 +130,12 @@ private:
     */
    void setSizes();
    void recalculateHeightInPixels() const;
+
+   //! \brief Width of the area, to the right of the bar, where we show the value text
+   int valueTextWidth() const;
+
+   //! \brief Height of the indicator text above the bar
+   double indicatorTextRectHeight() const;
 
    //! Minimum value the widget displays
    double  m_min;

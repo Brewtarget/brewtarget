@@ -119,7 +119,7 @@ endif()
 #=======================================================================================================================
 # It's simplest to keep the project name all lower-case as it means we can use a lot more of the default settings for
 # Linux packaging (where directory names etc are expected to be all lower-case).
-project(brewtarget VERSION 5.4.1 LANGUAGES CXX)
+project(brewtarget VERSION 5.5.0 LANGUAGES CXX)
 message(STATUS "Building ${PROJECT_NAME} version ${PROJECT_VERSION} with CMake ${CMAKE_VERSION}")
 message(STATUS "PROJECT_SOURCE_DIR is ${PROJECT_SOURCE_DIR}")
 
@@ -136,7 +136,7 @@ string(TOUPPER "${CMAKE_PROJECT_NAME}" CONFIG_APPLICATION_NAME_AC)
 set(CONFIG_GITHUB_URL "https://github.com/${CONFIG_APPLICATION_NAME_UC}/${projectName}")
 set(CONFIG_WEBSITE_URL "https://www.brewtarget.beer/")
 # NB: The CMake build does not generate the PDF user manual, so About > Manual always opens this online version
-set(CONFIG_MANUAL_URL "https://${projectName}.github.io/${projectName}/latest/")
+set(CONFIG_MANUAL_URL "https://${projectName}.github.io/${projectName}/${projectName}/")
 set(CONFIG_ORGANIZATION_DOMAIN "brewtarget.beer")
 
 #=======================================================================================================================

@@ -58,6 +58,9 @@ private slots:
 
    //! \brief Verify Log rotation is working
    void testLogRotation();
+
+   //! \brief Check \c ColorMethods::srmToDisplayColor against published reference values for deLange's model
+   void testSrmToDisplayColor();
 };
 
 #endif

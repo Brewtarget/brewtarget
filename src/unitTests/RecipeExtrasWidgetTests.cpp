@@ -1,6 +1,6 @@
 /*======================================================================================================================
  * unitTests/RecipeExtrasWidgetTests.cpp is part of Brewtarget, and is copyright the following authors 2026:
- *   • Rodrigo F A <rodrigoandriollo@gmail.com>
+ *   • Rodrigo F Andriollo <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -32,12 +32,11 @@ RecipeExtrasWidgetTests::~RecipeExtrasWidgetTests() = default;
 void RecipeExtrasWidgetTests::testDecimalTasteRating() {
    // A rating already stored on the recipe (for example an average of more than one judge) must come back with its
    // fractional part.  QSpinBox::setValue truncates this to 41.
-   {
-      Recipe recipe{QStringLiteral("Decimal taste rating display")};
-      recipe.setTasteRating(41.25);
+   Recipe recipe{QStringLiteral("Decimal taste rating display")};
+   recipe.setTasteRating(41.25);
 
-      RecipeExtrasWidget widget;
-      widget.setRecipe(&recipe);
-      QCOMPARE(static_cast<double>(widget.spinBox_tasteRating->value()), 41.25);
-   }
+   RecipeExtrasWidget widget;
+   widget.setRecipe(&recipe);
+   QCOMPARE(widget.spinBox_tasteRating->value(), 41.25);
+   return;
 }

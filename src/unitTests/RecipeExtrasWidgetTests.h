@@ -1,6 +1,6 @@
 /*======================================================================================================================
  * unitTests/RecipeExtrasWidgetTests.h is part of Brewtarget, and is copyright the following authors 2026:
- *   • Rodrigo F A <rodrigoandriollo@gmail.com>
+ *   • Rodrigo F Andriollo <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -29,13 +29,12 @@ class RecipeExtrasWidgetTests : public UnitTests::TestClassBase {
 
 public:
    RecipeExtrasWidgetTests();
-   virtual ~RecipeExtrasWidgetTests();
+   ~RecipeExtrasWidgetTests() override;
 
 private slots:
    /**
     * \brief Taste rating is a decimal on the BJCP 0-50 scale (an overall score can be an average of whole-number
-    *        judge scores).  The extras UI must show that fractional part.  See
-    *        https://github.com/Brewtarget/brewtarget/issues/1186
+    *        judge scores).  The extras UI must show that fractional part.
     */
    void testDecimalTasteRating();
 };

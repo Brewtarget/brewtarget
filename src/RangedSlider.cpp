@@ -129,6 +129,8 @@ void RangedSlider::setValue(double const value) {
 
    // See comment in constructor for why we call this here
    this->setSizes();
+
+   emit valueChanged(this->m_val);
    return;
 }
 
@@ -251,6 +253,48 @@ QSize RangedSlider::sizeHint() const {
    return QSize(4 * this->m_heightInPixels, this->m_heightInPixels);
 }
 
+int RangedSlider::valueTextWidth() const {
+   //
+   // We need to allow for the width of the text that displays to the right of the slider showing the current value.
+   // If there were just one slider, we might ask Qt for the width of this text with the following call:
+   //    const int valueTextWidth = valueTextFontMetrics.horizontalAdvance(m_valText);  // Since Qt 5.13
+   // However, we want all the sliders to have exact same width, so we choose some representative text to measure the
+   // width of.  We assume that all sliders show no more than 4 digits and a decimal point, and then add a space to
+   // ensure a gap between the value text and the graphical area.  (Note that digits are all the same width in the font
+   // we are using.
+   //
+   QFontMetrics const valueTextFontMetrics(this->m_valueTextFont);
+   return valueTextFontMetrics.horizontalAdvance(" 1.000");
+}
+
+double RangedSlider::indicatorTextRectHeight() const {
+   // This needs to give the same answer as the QPainter::boundingRect() call in paintEvent()
+   QFontMetricsF const indicatorTextFontMetrics(this->m_indicatorTextFont, this);
+   return indicatorTextFontMetrics.boundingRect(
+      QRectF(),
+      Qt::AlignCenter | Qt::AlignBottom,
+      this->m_markerTextIsValue ? this->m_valText : this->m_markerText
+   ).height();
+}
+
+QRectF RangedSlider::graphicalArea() const {
+   // This needs to be consistent with what we do in paintEvent()
+   QFontMetrics const indicatorTextFontMetrics(this->m_indicatorTextFont);
+   double const graphicalAreaWidth  = static_cast<double>(std::max(0, this->width() - this->valueTextWidth()));
+   double const graphicalAreaHeight =
+      static_cast<double>(std::max(0, this->height() - indicatorTextFontMetrics.lineSpacing()));
+   return QRectF(0.0, this->indicatorTextRectHeight(), graphicalAreaWidth, graphicalAreaHeight);
+}
+
+double RangedSlider::xForValue(double const value) const {
+   double const graphicalAreaWidth = this->graphicalArea().width();
+   double const range = this->m_max - this->m_min;
+   if (range <= 0.0) {
+      return 0.0;
+   }
+   return std::clamp(graphicalAreaWidth * ((value - this->m_min)/range), 0.0, graphicalAreaWidth);
+}
+
 void RangedSlider::mouseMoveEvent(QMouseEvent* event) {
    event->accept();
 
@@ -315,14 +359,8 @@ void RangedSlider::paintEvent([[maybe_unused]] QPaintEvent * event) {
    static constexpr QColor indicatorTextColor(0,0,0);
    static constexpr QColor valueTextColor(0,127,0);
 
-   // We need to allow for the width of the text that displays to the right of the slider showing the current value.
-   // If there were just one slider, we might ask Qt for the width of this text with the following call:
-   //    const int valueTextWidth = valueTextFontMetrics.horizontalAdvance(m_valText);  // Since Qt 5.13
-   // However, we want all the sliders to have exact same width, so we choose some representative text to measure the
-   // width of.  We assume that all sliders show no more than 4 digits and a decimal point, and then add a space to
-   // ensure a gap between the value text and the graphical area.  (Note that digits are all the same width in the font
-   // we are using.
-   int const valueTextWidth = valueTextFontMetrics.horizontalAdvance(" 1.000");
+   // See comment in valueTextWidth() for why all sliders use the same width for this
+   int const valueTextWidth = this->valueTextWidth();
 
    QLinearGradient glassGrad( QPointF(0, 0), QPointF(0, graphicalAreaHeight) );
    glassGrad.setColorAt(0, QColor(255, 255, 255, 127));
@@ -409,6 +447,7 @@ void RangedSlider::paintEvent([[maybe_unused]] QPaintEvent * event) {
                     this->m_valText );
 
    // All the rest of what we need to do is inside the graphical area, so move the origin to the top-left corner of it
+   // NB: graphicalArea() relies on this being the same as this->indicatorTextRectHeight()
    painter.translate(0, indicatorTextRect.height());
    painter.setPen(Qt::NoPen);
 

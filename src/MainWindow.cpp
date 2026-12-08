@@ -61,6 +61,7 @@
 #include <QPen>
 #include <QPixmap>
 #include <QScreen>
+#include <QSpacerItem>
 #include <QSize>
 #include <QString>
 #include <QTextStream>
@@ -75,6 +76,7 @@
 #include "AboutDialog.h"
 #include "Application.h"
 #include "BrewLogWidget.h"
+#include "BeerColorWidget.h"
 #include "BtDatePopup.h"
 #include "BtHorizontalTabs.h"
 #include "BtTabWidget.h"
@@ -234,6 +236,13 @@ namespace {
       return;
    }
 
+   //
+   // Range of colors, in SRM, shown on the color bar.  Note that the bar's background gradient (see
+   // MainWindow::impl::updateColorBarGradient) has to cover the same range.
+   //
+   double constexpr colorBarMin_srm =  1.0;
+   double constexpr colorBarMax_srm = 44.0;
+
    /**
     *
     */
@@ -242,7 +251,7 @@ namespace {
                           double const minCanonicalValue,
                           double const maxCanonicalValue) {
       slider.setPreferredRange(label.getRangeToDisplay(minCanonicalValue, maxCanonicalValue));
-      slider.setRange         (label.getRangeToDisplay(1                , 44               ));
+      slider.setRange         (label.getRangeToDisplay(colorBarMin_srm  , colorBarMax_srm  ));
 
       Measurement::UnitSystem const & displayUnitSystem = label.getDisplayUnitSystem();
       slider.setTickMarks(displayUnitSystem == Measurement::UnitSystems::color_StandardReferenceMethod ? 10 : 40, 2);
@@ -1001,8 +1010,30 @@ public:
    }
 
 
+   /**
+    * \brief (Re)generate the color bar's background for the glass width currently selected in m_beerColorWidget
+    */
+   void updateColorBarGradient() {
+      double const pathLength_cm =
+         this->m_beerColorWidget ? this->m_beerColorWidget->pathLength_cm() : ColorMethods::defaultPathLength_cm;
+      // Gradient stops are as a fraction of the bar's width
+      QLinearGradient gradient(0, 0, 1, 0);
+      gradient.setCoordinateMode(QGradient::ObjectBoundingMode);
+      int constexpr numStops = 64;
+      for (int ii = 0; ii < numStops; ++ii) {
+         double const fraction = static_cast<double>(ii) / static_cast<double>(numStops - 1);
+         double const srm = colorBarMin_srm + fraction * (colorBarMax_srm - colorBarMin_srm);
+         gradient.setColorAt(fraction, ColorMethods::srmToDisplayColor(srm, pathLength_cm));
+      }
+      m_self.styleRangeWidget_srm->setBackgroundBrush(gradient);
+      return;
+   }
+
    //================================================ MEMBER VARIABLES =================================================
    MainWindow & m_self;
+
+   //! Owned by Qt (as a child widget of recipe_range_bars).  Set up in MainWindow::setupRanges.
+   BeerColorWidget * m_beerColorWidget = nullptr;
 
    Recipe * m_recipeObs = nullptr;
 
@@ -1327,8 +1358,8 @@ void MainWindow::setupRanges() {
    //    FG
    //    ABV
    //    Bitterness (IBU)
-   //    Color
    //    IBU/GU
+   //    Color (with BeerColorWidget below it)
    //    Batch Size
    //    Boil Size
    //
@@ -1349,33 +1380,57 @@ void MainWindow::setupRanges() {
    styleRangeWidget_ibu->setPrecision(1);
    styleRangeWidget_ibu->setTickMarks(10, 2);
 
-   int constexpr srmMax = 50;
-   styleRangeWidget_srm->setRange(0.0, static_cast<double>(srmMax));
+   styleRangeWidget_srm->setRange(colorBarMin_srm, colorBarMax_srm);
    styleRangeWidget_srm->setPrecision(1);
    styleRangeWidget_srm->setTickMarks(10, 2);
    // Need to change appearance of color slider
    {
-      // The styleRangeWidget_srm should display beer color in the background
-      QLinearGradient grad( 0,0, 1,0 );
-      grad.setCoordinateMode(QGradient::ObjectBoundingMode);
-      for (int ii = 0; ii <= srmMax; ++ii) {
-         double const srm = ii;
-         grad.setColorAt( srm/static_cast<double>(srmMax), ColorMethods::srmToDisplayColor(srm));
-      }
-      styleRangeWidget_srm->setBackgroundBrush(grad);
-
       // The styleRangeWidget_srm should display a "window" to show acceptable colors for the style
       styleRangeWidget_srm->setPreferredRangeBrush(QColor(0,0,0,0));
       styleRangeWidget_srm->setPreferredRangePen(QPen(Qt::black, 3, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
 
-      // Half-height "tick" for color marker
-      grad = QLinearGradient( 0,0, 0,1 );
-      grad.setCoordinateMode(QGradient::ObjectBoundingMode);
-      grad.setColorAt( 0, QColor(255,255,255,255) );
-      grad.setColorAt( 0.49, QColor(255,255,255,255) );
-      grad.setColorAt( 0.50, QColor(255,255,255,0) );
-      grad.setColorAt( 1, QColor(255,255,255,0) );
-      styleRangeWidget_srm->setMarkerBrush(grad);
+      //
+      // Rather than a marker on the bar, which would obscure the color we are pointing to, the BeerColorWidget below
+      // the bar has an arrow pointing to the current color.
+      //
+      styleRangeWidget_srm->setMarkerBrush(QBrush(Qt::NoBrush));
+
+      //
+      // The BeerColorWidget shows the beer in a glass under the color bar, and lets the user choose the width of glass
+      // the colors on the bar are for.  See comments in BeerColorWidget.h for why we lay it out like this.
+      //
+      int const colorBarIndex = this->gridLayout_sliders->indexOf(this->styleRangeWidget_srm);
+      int colorBarRow = 0, colorBarColumn = 0, colorBarRowSpan = 0, colorBarColumnSpan = 0;
+      this->gridLayout_sliders->getItemPosition(colorBarIndex,
+                                                &colorBarRow,
+                                                &colorBarColumn,
+                                                &colorBarRowSpan,
+                                                &colorBarColumnSpan);
+      auto * beerColorWidget = new BeerColorWidget(this->recipe_range_bars);
+      this->pimpl->m_beerColorWidget = beerColorWidget;
+      this->gridLayout_sliders->addWidget(beerColorWidget, colorBarRow, 0, 2, this->gridLayout_sliders->columnCount());
+      this->gridLayout_sliders->addItem(
+         new QSpacerItem(0,
+                         std::max(0, beerColorWidget->heightBelowColorBar() - this->gridLayout_sliders->verticalSpacing()),
+                         QSizePolicy::Minimum,
+                         QSizePolicy::Fixed),
+         colorBarRow + 1,
+         colorBarColumn
+      );
+      beerColorWidget->lower();
+      beerColorWidget->setColorBar(this->styleRangeWidget_srm);
+      beerColorWidget->setPathLength_cm(
+         PersistentSettings::value_ck(PersistentSettings::Names::colorBarPathLength_cm,
+                                      ColorMethods::defaultPathLength_cm).toDouble()
+      );
+      connect(beerColorWidget, &BeerColorWidget::pathLengthChanged, this, [this](double const pathLength_cm) {
+         PersistentSettings::insert_ck(PersistentSettings::Names::colorBarPathLength_cm, pathLength_cm);
+         this->pimpl->updateColorBarGradient();
+         return;
+      });
+
+      // The styleRangeWidget_srm should display beer color in the background
+      this->pimpl->updateColorBarGradient();
    }
    return;
 }
@@ -1921,6 +1976,9 @@ void MainWindow::showChanges(QMetaProperty* prop) {
                         style->colorMax_srm());
    }
    this->styleRangeWidget_srm->setValue(this->label_color->getAmountToDisplay(this->pimpl->m_recipeObs->color_srm()));
+   if (this->pimpl->m_beerColorWidget) {
+      this->pimpl->m_beerColorWidget->setSrm(this->pimpl->m_recipeObs->color_srm());
+   }
 
    // In some, incomplete, recipes, OG is approximately 1.000, which then makes GU close to 0 and thus IBU/GU insanely
    // large.  Besides being meaningless, such a large number takes up a lot of space.  So, where gravity units are
