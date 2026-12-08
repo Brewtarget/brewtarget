@@ -5,6 +5,7 @@
  *   • Mik Firestone <mikfire@gmail.com>
  *   • Peter Buelow <goballstate@gmail.com>
  *   • Philip Greggory Lee <rocketman768@gmail.com>
+ *   • Rodrigo F A <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -63,7 +64,7 @@ RecipeExtrasWidget::RecipeExtrasWidget(QWidget* parent) :
    connect(this->lineEdit_assistantBrewer, &SmartLineEdit::textModified               , this, &RecipeExtrasWidget::updateBrewerAsst   );
    connect(this->lineEdit_brewer         , &SmartLineEdit::textModified               , this, &RecipeExtrasWidget::updateBrewer       );
    connect(this->lineEdit_carbVols       , &SmartLineEdit::textModified               , this, &RecipeExtrasWidget::updateCarbonation  );
-   connect(this->spinBox_tasteRating     , QOverload<int>::of(&QSpinBox::valueChanged), this, &RecipeExtrasWidget::changeRatings      );
+   connect(this->spinBox_tasteRating     , QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, &RecipeExtrasWidget::changeRatings);
    connect(this->spinBox_tasteRating     , &QAbstractSpinBox::editingFinished         , this, &RecipeExtrasWidget::updateTasteRating  );
    connect(this->dateEdit_date           , &BtOptionalDateEdit::optionalDateChanged   , this, &RecipeExtrasWidget::updateDate         );
    connect(this->lineEdit_acidity        , &SmartLineEdit::textModified               , this, &RecipeExtrasWidget::updateAcidity      );
@@ -113,7 +114,7 @@ void RecipeExtrasWidget::updateRecipeWortClarity() {
    return;
 }
 
-void RecipeExtrasWidget::changeRatings([[maybe_unused]] int rating) { ratingChanged = true; }
+void RecipeExtrasWidget::changeRatings([[maybe_unused]] double rating) { ratingChanged = true; }
 
 void RecipeExtrasWidget::updateTasteRating() {
    if (!this->m_recipeObs) { return; }

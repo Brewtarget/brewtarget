@@ -1075,6 +1075,7 @@ unitTestExtraSourceFiles = files([
    'src/unitTests/MashFermentabilityTests.cpp',
    'src/unitTests/MeasurementTests.cpp',
    'src/unitTests/RecipeCalcTests.cpp',
+   'src/unitTests/RecipeExtrasWidgetTests.cpp',
    'src/unitTests/SerializationTests.cpp',
    'src/unitTests/TestClassBase.cpp',
    'src/unitTests/TestData.cpp',
@@ -1281,6 +1282,7 @@ unitTestMocHeaders = files([
    'src/unitTests/MashFermentabilityTests.h',
    'src/unitTests/MeasurementTests.h',
    'src/unitTests/RecipeCalcTests.h',
+   'src/unitTests/RecipeExtrasWidgetTests.h',
    'src/unitTests/SerializationTests.h',
    'src/unitTests/TestClassBase.h',
    'src/unitTests/WaterAutoAdjusterTests.h',
@@ -2013,6 +2015,7 @@ mainExecutable = executable(mainExecutableTargetName,
 testRunner = executable(testRunnerTargetName,
                         unitTestExtraSourceFiles,
                         generatedFromQrc,
+                        generatedFromUi,
                         generatedFromMocForUnitTests,
                         include_directories : includeDirs,
                         dependencies : testRunnerDependencies,
@@ -2101,6 +2104,7 @@ test('Test water alkalinity'                 , testRunner, args : ['RecipeCalcTe
 test('Test late fermentable additions'       , testRunner, args : ['RecipeCalcTests', 'testLateFermentableAdditions'         ], suite : 'recipe')
 test('Test time-weighted boil gravity'       , testRunner, args : ['RecipeCalcTests', 'testTimeWeightedBoilGravity'          ], suite : 'recipe')
 test('Test recipe snapshots'                 , testRunner, args : ['RecipeCalcTests', 'testRecipeSnapshot'                   ], suite : 'recipe')
+test('Test decimal taste rating'             , testRunner, args : ['RecipeExtrasWidgetTests', 'testDecimalTasteRating'       ], suite : 'recipe')
 test('Test dotBeer imported recipe calcs'    , testRunner, args : ['SerializationTests', 'testDotBeerImportedRecipeCalcs'    ], suite : 'serialization')
 test('Test dotBeer addition step correction' , testRunner, args : ['SerializationTests', 'testDotBeerAdditionStepCorrection' ], suite : 'serialization')
 test('Test brew log calcs'                   , testRunner, args : ['SerializationTests', 'testBrewLogCalcs'                  ], suite : 'serialization')
