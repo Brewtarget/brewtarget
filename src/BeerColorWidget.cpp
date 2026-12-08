@@ -541,9 +541,7 @@ bool BeerColorWidget::event(QEvent * event) {
             helpEvent->globalPos(),
             tr("Color bar (above) is as seen through %1 of beer.\n"
                "Double-click for default (as used in BJCP color guide).\n"
-               "Right-click to choose units.").arg(
-               this->pimpl->widthText())
-            ),
+               "Right-click to choose units.").arg(this->pimpl->widthText()),
             this
          );
       } else {
