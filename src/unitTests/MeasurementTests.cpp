@@ -30,10 +30,13 @@
 #include "calculations/Algorithms.h"
 #include "Localization.h"
 #include "measurement/Measurement.h"
+#include "measurement/NonPhysicalQuantity.h"
 #include "measurement/Unit.h"
 #include "measurement/UnitSystem.h"
 #include "model/BrewLog.h"
 #include "model/Fermentable.h"
+#include "model/Hop.h"
+#include "model/Recipe.h"
 #include "unitTests/TestData.h"
 #include "unitTests/TestRegistry.h"
 #include "utils/TypeInfo.h"
@@ -481,6 +484,36 @@ void MeasurementTests::testPercentageDecimalPlaces() {
    emit label.changedPrecision();
    QVERIFY(!label.getForcedDecimalPlaces());
    QCOMPARE(field.text(), Measurement::displayQuantity(5.5, 1, NonPhysicalQuantity::Percentage));
+
+   return;
+}
+
+void MeasurementTests::testDimensionlessDecimalPlaces() {
+   //
+   // Plain (Dimensionless) double fields have a decimal places menu
+   //
+   QVERIFY( UnitAndScalePopUpMenu::isAvailableFor(Recipe::typeLookup.getType(PropertyNames::Recipe::tasteRating)));
+   QVERIFY( UnitAndScalePopUpMenu::isAvailableFor(   Hop::typeLookup.getType(PropertyNames::Hop::totalOil_mlPer100g)));
+   QVERIFY(GetUltimateDefaultDecimalPlaces(NonPhysicalQuantity::Dimensionless).has_value());
+
+   //
+   // Trailing zeroes after the decimal point are dropped, along with the decimal point itself if nothing is left after
+   // it.  We compare against the "fixed" display with the right number of decimal places, so as not to hard-code
+   // anything locale-specific.
+   //
+   auto const dimensionless = NonPhysicalQuantity::Dimensionless;
+   QCOMPARE(Measurement::displayQuantity(  41.25 , 2, dimensionless), Measurement::displayQuantity(  41.25 , 2));
+   QCOMPARE(Measurement::displayQuantity(  41.5  , 2, dimensionless), Measurement::displayQuantity(  41.5  , 1));
+   QCOMPARE(Measurement::displayQuantity(  41.0  , 2, dimensionless), Measurement::displayQuantity(  41.0  , 0));
+   QCOMPARE(Measurement::displayQuantity(   0.0  , 3, dimensionless), Measurement::displayQuantity(   0.0  , 0));
+   QCOMPARE(Measurement::displayQuantity(   1.0004, 3, dimensionless), Measurement::displayQuantity(  1.0   , 0));
+   QCOMPARE(Measurement::displayQuantity(   1.0204, 3, dimensionless), Measurement::displayQuantity(  1.02  , 2));
+   // Zeroes before the decimal point (or with no decimal point at all) must be left alone
+   QCOMPARE(Measurement::displayQuantity(1500.0  , 2, dimensionless), Measurement::displayQuantity(1500.0  , 0));
+   QCOMPARE(Measurement::displayQuantity( 410.0  , 0, dimensionless), Measurement::displayQuantity( 410.0  , 0));
+   // Other non-physical quantities are not affected
+   QCOMPARE(Measurement::displayQuantity(  41.5  , 2, NonPhysicalQuantity::Percentage),
+            Measurement::displayQuantity(  41.5  , 2) + " %");
 
    return;
 }

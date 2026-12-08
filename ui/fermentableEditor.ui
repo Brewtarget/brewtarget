@@ -299,7 +299,10 @@
         </widget>
        </item>
        <item row="10" column="4">
-        <widget class="QLabel" name="label_ibuGalPerLb">
+        <widget class="SmartLabel" name="label_ibuGalPerLb">
+         <property name="contextMenuPolicy">
+          <enum>Qt::CustomContextMenu</enum>
+         </property>
          <property name="text">
           <string>Bitterness (IBU*gal/lb)</string>
          </property>
@@ -457,7 +460,10 @@
         </widget>
        </item>
        <item row="2" column="3">
-        <widget class="QLabel" name="label_alphaAmylase_dextUnits">
+        <widget class="SmartLabel" name="label_alphaAmylase_dextUnits">
+         <property name="contextMenuPolicy">
+          <enum>Qt::CustomContextMenu</enum>
+         </property>
          <property name="text">
           <string>Total alpha-amylase in malted grain</string>
          </property>

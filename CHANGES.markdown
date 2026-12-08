@@ -11,6 +11,20 @@ happens, so I'm now setting it to a slightly arbitrary time early in the morning
 * Shopping Lists
 * We'll list other new features here...
 
+## v5.5.0
+Bug fixes and new features
+
+### New Features
+* Color bar now shows beer glass below, and is adjustable for glass width. [1175](https://github.com/Brewtarget/brewtarget/issues/1175)
+* Plain number fields (eg taste rating, total hop oil) no longer show unnecessary trailing zeroes, and you can choose the
+  maximum number of decimal places by right-clicking the field label (or column heading)
+
+### Bug Fixes
+* Recipe taste rating - UI does not allow decimals [1186](https://github.com/Brewtarget/brewtarget/issues/1186)
+
+### Release Timestamp
+Tue, 8 Dec 2026 05:05:00 +0100
+
 ## v5.4.1
 Bug fix release
 

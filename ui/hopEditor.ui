@@ -894,7 +894,10 @@
         </widget>
        </item>
        <item row="16" column="2">
-        <widget class="QLabel" name="label_totalOil_mlPer100g">
+        <widget class="SmartLabel" name="label_totalOil_mlPer100g">
+         <property name="contextMenuPolicy">
+          <enum>Qt::CustomContextMenu</enum>
+         </property>
          <property name="sizePolicy">
           <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
            <horstretch>0</horstretch>

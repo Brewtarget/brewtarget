@@ -27,7 +27,9 @@ std::optional<int> GetUltimateDefaultDecimalPlaces(NonPhysicalQuantity const non
       case NonPhysicalQuantity::Enum           : return std::nullopt;
       case NonPhysicalQuantity::OrdinalNumeral : return std::nullopt;
       case NonPhysicalQuantity::CardinalNumber : return std::nullopt;
-      case NonPhysicalQuantity::Dimensionless  : return std::nullopt;
+      // For Dimensionless, this is the maximum number of decimal places shown, as trailing zeroes are not shown -- see
+      // Measurement::displayQuantity.  (3 matches what we used to use as a default for every non-physical quantity.)
+      case NonPhysicalQuantity::Dimensionless  : return 3;
       case NonPhysicalQuantity::Currency       : return std::nullopt;
       case NonPhysicalQuantity::Objects        : return std::nullopt;
          // As usual, we don't want a default case here as we want the compiler to warn us if we missed a physical quantity

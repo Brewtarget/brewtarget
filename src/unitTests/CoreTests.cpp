@@ -27,6 +27,7 @@
 #include <QtTest/QtTest>
 
 #include "Logging.h"
+#include "calculations/ColorMethods.h"
 #include "model/Fermentable.h"
 #include "model/Hop.h"
 #include "model/NamedParameterBundle.h"
@@ -236,5 +237,32 @@ void CoreTests::testLogRotation() {
       //Here we test if the file is more than 10% bigger than the specified logFileSize", if so, fail.
       QVERIFY2(f.size() <= static_cast<int>(Logging::logFileSize * 1.1), "Wrong Sized file");
    }
+   return;
+}
+
+void CoreTests::testSrmToDisplayColor() {
+   //
+   // Reference values for a 5 cm path (the BJCP color guide glass width) are the published examples for two
+   // independent implementations of deLange's model: https://pypi.org/project/olfarve/ and
+   // https://atrakt.github.io/beer-color-rgb-demo.  The EBC examples are converted with SRM = EBC × 12.7 / 25 (ie
+   // both scales are multiples of the absorbance at 430 nm).
+   //
+   double constexpr srmPerEbc = 12.7 / 25.0;
+   QCOMPARE(ColorMethods::srmToDisplayColor(10.0           ).name(), QString{"#ba5b00"});
+   QCOMPARE(ColorMethods::srmToDisplayColor(20.0 * srmPerEbc).name(), QString{"#b95900"});
+   QCOMPARE(ColorMethods::srmToDisplayColor(10.0 * srmPerEbc).name(), QString{"#df9800"});
+   QCOMPARE(ColorMethods::srmToDisplayColor(15.0 * srmPerEbc).name(), QString{"#cc7500"});
+
+   // Water (and nonsensical negative values) should be white
+   QCOMPARE(ColorMethods::srmToDisplayColor( 0.0).name(), QString{"#ffffff"});
+   QCOMPARE(ColorMethods::srmToDisplayColor(-1.0).name(), QString{"#ffffff"});
+
+   // Per Beer-Lambert, only the product of SRM and path length matters
+   QCOMPARE(ColorMethods::srmToDisplayColor(10.0, 1.0), ColorMethods::srmToDisplayColor(2.0, 5.0));
+
+   // A wider glass, or a darker beer, should look darker
+   QVERIFY(ColorMethods::srmToDisplayColor(10.0, 7.5).lightness() < ColorMethods::srmToDisplayColor(10.0, 5.0).lightness());
+   QVERIFY(ColorMethods::srmToDisplayColor(40.0     ).lightness() < ColorMethods::srmToDisplayColor(20.0     ).lightness());
+
    return;
 }

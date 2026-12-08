@@ -37,7 +37,7 @@ AddPropertyName(formula)
 /*!
  * \namespace ColorMethods
  *
- * \brief Convert malt color units to SRM.
+ * \brief Convert malt color units to SRM, and SRM to on-screen color.
  */
 namespace ColorMethods {
    QString localisedName_formula();
@@ -76,10 +76,33 @@ namespace ColorMethods {
    //! Depending on selected algorithm, convert malt color units (MCU) to SRM.
    double mcuToSrm(double mcu);
 
-   /*!
-    * \brief Return the approximate color for a given SRM value
+   /**
+    * \brief Default optical path length, in cm, through which we assume the beer is viewed.  This is the "typical
+    *        sample glass width" used for the BJCP color guide
+    *        (https://www.bjcp.org/education-training/education-resources/color-guide).
     */
-   QColor srmToDisplayColor(double srm);
+   inline double constexpr defaultPathLength_cm = 5.0;
+
+   /**
+    * \brief Return the on-screen (sRGB) color of a beer with the given SRM, viewed through a given width of beer.
+    *
+    *        We use A. J. deLange's spectral model ("Color", in "Brewing Materials and Processes", Elsevier, 2016,
+    *        pp. 199-249), which was derived from spectral analysis of 99 beers and was the basis of the BJCP color
+    *        guide:
+    *          - The SRM gives absorbance at 430 nm, from which the transmission spectrum of a beer with "average"
+    *            spectral characteristics is approximated across the visible range;
+    *          - Beer-Lambert gives the transmittance through \c pathLength_cm of beer;
+    *          - The result is integrated against the CIE 1931 2° observer color matching functions under illuminant
+    *            D65 to give XYZ tristimulus values, which are then transformed to sRGB.
+    *
+    *        Note that, as a beer is darker in a wider glass, the same SRM gives a different display color for a
+    *        different path length.
+    *
+    * \param srm
+    * \param pathLength_cm Optical path length, ie the width of beer through which it is viewed (typically the width of
+    *                      the glass).
+    */
+   QColor srmToDisplayColor(double srm, double pathLength_cm = defaultPathLength_cm);
 
 }
 

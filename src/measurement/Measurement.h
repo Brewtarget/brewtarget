@@ -146,6 +146,11 @@ namespace Measurement {
     */
    QString displayQuantity(double quantity, int precision);
 
+   /*!
+    * \brief As above, but also handles any special display requirements of \c nonPhysicalQuantity -- eg we show a %
+    *        symbol after a \c NonPhysicalQuantity::Percentage and, for \c NonPhysicalQuantity::Dimensionless, we do not
+    *        show trailing zeroes after the decimal point (so \c precision is the maximum number of decimal places).
+    */
    QString displayQuantity(double quantity, int precision, NonPhysicalQuantity const nonPhysicalQuantity);
 
    /*!

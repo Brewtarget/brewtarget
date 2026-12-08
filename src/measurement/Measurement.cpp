@@ -21,6 +21,7 @@
 #include <cmath> // For std::isnan and std::isinf
 
 #include <QDebug>
+#include <QLocale>
 #include <QMap>
 #include <QString>
 
@@ -251,13 +252,34 @@ QString Measurement::displayQuantity(double quantity, int precision) {
 }
 
 QString Measurement::displayQuantity(double quantity, int precision, NonPhysicalQuantity const nonPhysicalQuantity) {
+   QString text = Measurement::displayQuantity(quantity, precision);
+
    // For percentages, we'd like to show the % symbol after the number
-   QString symbol{""};
    if (NonPhysicalQuantity::Percentage == nonPhysicalQuantity) {
-      symbol = " %";
+      return text + " %";
    }
 
-   return Measurement::displayQuantity(quantity, precision) + symbol;
+   //
+   // For a plain number (eg a taste rating), the number of decimal places is a maximum rather than a fixed number:
+   // with 2 decimal places, we want to show 41, 41.5 and 41.25 rather than 41.00, 41.50 and 41.25.  So we strip any
+   // trailing zeroes after the decimal point, and the decimal point itself if nothing is left after it.  NB: We have
+   // to use the same locale as QString::arg does for %L1 above, as some locales use a comma as the decimal point.
+   //
+   if (NonPhysicalQuantity::Dimensionless == nonPhysicalQuantity && precision > 0) {
+      QLocale const locale;
+      QString const decimalPoint = locale.decimalPoint();
+      if (text.contains(decimalPoint)) {
+         QString const zeroDigit = locale.zeroDigit();
+         while (text.endsWith(zeroDigit)) {
+            text.chop(zeroDigit.size());
+         }
+         if (text.endsWith(decimalPoint)) {
+            text.chop(decimalPoint.size());
+         }
+      }
+   }
+
+   return text;
 }
 
 QString Measurement::displayAmount(Measurement::Amount const & amount,
