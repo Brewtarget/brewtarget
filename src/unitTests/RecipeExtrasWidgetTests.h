@@ -34,7 +34,8 @@ public:
 private slots:
    /**
     * \brief Taste rating is a decimal on the BJCP 0-50 scale (an overall score can be an average of whole-number
-    *        judge scores).  The extras UI must show that fractional part.
+    *        judge scores).  The extras UI must show that fractional part (without unnecessary trailing zeroes), let the
+    *        user choose the number of decimal places, and not treat merely showing a recipe as an edit.
     */
    void testDecimalTasteRating();
 };

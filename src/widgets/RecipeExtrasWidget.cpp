@@ -38,8 +38,7 @@
 
 RecipeExtrasWidget::RecipeExtrasWidget(QWidget* parent) :
    QWidget(parent),
-   m_recipeObs(nullptr),
-   ratingChanged{false} {
+   m_recipeObs(nullptr) {
 
    this->setupUi(this);
 
@@ -52,6 +51,10 @@ RecipeExtrasWidget::RecipeExtrasWidget(QWidget* parent) :
    SMART_FIELD_INIT(RecipeExtrasWidget, label_carbVols   , lineEdit_carbVols   , Recipe, PropertyNames::Recipe::carbonation_vols    );
    SMART_FIELD_INIT(RecipeExtrasWidget, label_acidity    , lineEdit_acidity    , Recipe, PropertyNames::Recipe::beerAcidity_pH         , 1);
    SMART_FIELD_INIT(RecipeExtrasWidget, label_attenuation, lineEdit_attenuation, Recipe, PropertyNames::Recipe::apparentAttenuation_pct, 1);
+   // Taste rating is usually a whole number, but can be, eg, an average of several judges' scores.  Since it's
+   // Dimensionless, 2 decimal places here means "up to 2" -- ie we show 41, 41.5 or 41.25 as appropriate -- and the user
+   // can change it from the label's context menu.
+   SMART_FIELD_INIT(RecipeExtrasWidget, label_tasteRating, lineEdit_tasteRating, Recipe, PropertyNames::Recipe::tasteRating            , 2);
 
    BT_COMBO_BOX_INIT_EXT(MainWindow, comboBox_wortClarity, Measurement::Qualitative::wortClarity, Recipe, wortClarity);
 
@@ -64,8 +67,7 @@ RecipeExtrasWidget::RecipeExtrasWidget(QWidget* parent) :
    connect(this->lineEdit_assistantBrewer, &SmartLineEdit::textModified               , this, &RecipeExtrasWidget::updateBrewerAsst   );
    connect(this->lineEdit_brewer         , &SmartLineEdit::textModified               , this, &RecipeExtrasWidget::updateBrewer       );
    connect(this->lineEdit_carbVols       , &SmartLineEdit::textModified               , this, &RecipeExtrasWidget::updateCarbonation  );
-   connect(this->spinBox_tasteRating     , QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, &RecipeExtrasWidget::changeRatings);
-   connect(this->spinBox_tasteRating     , &QAbstractSpinBox::editingFinished         , this, &RecipeExtrasWidget::updateTasteRating  );
+   connect(this->lineEdit_tasteRating    , &SmartLineEdit::textModified               , this, &RecipeExtrasWidget::updateTasteRating  );
    connect(this->dateEdit_date           , &BtOptionalDateEdit::optionalDateChanged   , this, &RecipeExtrasWidget::updateDate         );
    connect(this->lineEdit_acidity        , &SmartLineEdit::textModified               , this, &RecipeExtrasWidget::updateAcidity      );
    connect(this->lineEdit_attenuation    , &SmartLineEdit::textModified               , this, &RecipeExtrasWidget::updateAttenuation  );
@@ -114,14 +116,16 @@ void RecipeExtrasWidget::updateRecipeWortClarity() {
    return;
 }
 
-void RecipeExtrasWidget::changeRatings([[maybe_unused]] double rating) { ratingChanged = true; }
-
 void RecipeExtrasWidget::updateTasteRating() {
    if (!this->m_recipeObs) { return; }
-   if ( ratingChanged )
-   {
-      Undoable::doOrRedoUpdate(*m_recipeObs, TYPE_INFO(Recipe, tasteRating), spinBox_tasteRating->value(), tr("Change Taste Rating"));
-      ratingChanged = false;
+   //
+   // Note that, if the user has not edited the field, getNonOptValue gives us the unrounded value we displayed, so we
+   // won't, eg, change 41.25 to 41.3 just because the field is showing 1 decimal place.  We also don't want to create an
+   // undo entry if nothing has changed (eg saveAll calls us regardless).
+   //
+   double const tasteRating = this->lineEdit_tasteRating->getNonOptValue<double>();
+   if (tasteRating != this->m_recipeObs->tasteRating()) {
+      Undoable::doOrRedoUpdate(*m_recipeObs, TYPE_INFO(Recipe, tasteRating), tasteRating, tr("Change Taste Rating"));
    }
    return;
 }
@@ -237,7 +241,7 @@ void RecipeExtrasWidget::showChanges(QMetaProperty* prop) {
    if (updateAll || propName == PropertyNames::Recipe::brewer          ) { this->lineEdit_brewer      ->setText     (m_recipeObs->brewer          ()); if (!updateAll) { return; } }
    if (updateAll || propName == PropertyNames::Recipe::carbonation_vols) { this->lineEdit_carbVols    ->setQuantity (m_recipeObs->carbonation_vols()); if (!updateAll) { return; } }
    if (updateAll || propName == PropertyNames::Recipe::wortClarity     ) { this->comboBox_wortClarity ->setValue    (m_recipeObs->wortClarity     ()); if (!updateAll) { return; } }
-   if (updateAll || propName == PropertyNames::Recipe::tasteRating     ) { this->spinBox_tasteRating  ->setValue       (m_recipeObs->tasteRating  ()); if (!updateAll) { return; } }
+   if (updateAll || propName == PropertyNames::Recipe::tasteRating     ) { this->lineEdit_tasteRating ->setQuantity    (m_recipeObs->tasteRating  ()); if (!updateAll) { return; } }
    if (updateAll || propName == PropertyNames::Recipe::date            ) { this->dateEdit_date        ->setOptionalDate(m_recipeObs->date         ()); if (!updateAll) { return; } }
    if (updateAll || propName == PropertyNames::Recipe::beerAcidity_pH  ) { this->lineEdit_acidity     ->setQuantity (m_recipeObs->beerAcidity_pH  ()); if (!updateAll) { return; } }
    if (updateAll || propName == PropertyNames::Recipe::apparentAttenuation_pct) { this->lineEdit_attenuation->setQuantity (m_recipeObs->apparentAttenuation_pct()); if (!updateAll) { return; } }

@@ -142,6 +142,29 @@ QVariant PropertyHelper::readDataFromPropertyValue(
          return QVariant(Measurement::displayQuantity(modelData.toDouble(), precision, nonPhysicalQuantity));
       }
 
+      if (nonPhysicalQuantity == NonPhysicalQuantity::Dimensionless &&
+          typeInfo.typeIndex == TypeInfo::Index::Double &&
+          role == Qt::DisplayRole) {
+         //
+         // Similar to percentages above, except that we only format for display.  For editing, we hand back the
+         // unrounded value (as we did before Dimensionless had decimal places), so that just opening and closing the
+         // editor does not change the stored value.  Note that Measurement::displayQuantity does not show trailing
+         // zeroes for Dimensionless, so this looks much the same as the "raw" display we used to have unless the user
+         // chooses a number of decimal places for the column.
+         //
+         std::optional<Measurement::NumDecimalPlaces> defaultForColumn;
+         if (typeInfo.displayAs) {
+            Q_ASSERT(std::holds_alternative<DisplayInfo::Precision>(*typeInfo.displayAs));
+            DisplayInfo::Precision const & precisionInfo = std::get<DisplayInfo::Precision>(*typeInfo.displayAs);
+            defaultForColumn = Measurement::NumDecimalPlaces{static_cast<int>(precisionInfo.precision)};
+         }
+         int const precision = Measurement::getNumDecimalPlaces(nonPhysicalQuantity,
+                                                                forcedDecimalPlaces,
+                                                                defaultForColumn).value();
+         Q_ASSERT(modelData.canConvert<double>());
+         return QVariant(Measurement::displayQuantity(modelData.toDouble(), precision, nonPhysicalQuantity));
+      }
+
       //
       // Other non-physical quantities can just be returned as-is (at the bottom of this function)
       //

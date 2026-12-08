@@ -63,31 +63,28 @@
           </widget>
          </item>
          <item row="4" column="0">
-          <widget class="QLabel" name="label_tasteRating">
+          <widget class="SmartLabel" name="label_tasteRating">
+           <property name="contextMenuPolicy">
+            <enum>Qt::CustomContextMenu</enum>
+           </property>
            <property name="text">
             <string>Taste Rating</string>
            </property>
            <property name="buddy">
-            <cstring>spinBox_tasteRating</cstring>
+            <cstring>lineEdit_tasteRating</cstring>
            </property>
           </widget>
          </item>
          <item row="4" column="1">
-          <widget class="QDoubleSpinBox" name="spinBox_tasteRating">
-           <property name="buttonSymbols">
-            <enum>QAbstractSpinBox::UpDownArrows</enum>
+          <widget class="SmartLineEdit" name="lineEdit_tasteRating">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
            </property>
-           <property name="decimals">
-            <number>1</number>
-           </property>
-           <property name="minimum">
-            <double>0.0</double>
-           </property>
-           <property name="maximum">
-            <double>50.0</double>
-           </property>
-           <property name="singleStep">
-            <double>0.1</double>
+           <property name="toolTip">
+            <string>0 to 50, as on a BJCP score sheet</string>
            </property>
           </widget>
          </item>
@@ -339,7 +336,7 @@
   <tabstop>scrollArea</tabstop>
   <tabstop>lineEdit_brewer</tabstop>
   <tabstop>lineEdit_assistantBrewer</tabstop>
-  <tabstop>spinBox_tasteRating</tabstop>
+  <tabstop>lineEdit_tasteRating</tabstop>
   <tabstop>lineEdit_age</tabstop>
   <tabstop>lineEdit_ageTemp</tabstop>
   <tabstop>dateEdit_date</tabstop>

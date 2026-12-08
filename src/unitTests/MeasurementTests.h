@@ -66,6 +66,12 @@ private slots:
     *        \c SmartLabel), and that showing a value rounded does not change the value we read back from the field.
     */
    void testPercentageDecimalPlaces();
+
+   /**
+    * \brief Verify that, for a \c NonPhysicalQuantity::Dimensionless number, the number of decimal places is a maximum
+    *        (ie we don't show trailing zeroes after the decimal point) and that the user can choose it.
+    */
+   void testDimensionlessDecimalPlaces();
 };
 
 #endif

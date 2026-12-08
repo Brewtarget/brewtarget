@@ -57,7 +57,6 @@ private slots:
    void updateAcidity();
    void updateAttenuation();
 
-   void changeRatings(double rating);
    void saveAll();
 
    void changed(QMetaProperty, QVariant);
@@ -71,7 +70,6 @@ protected:
 
 private:
    Recipe* m_recipeObs;
-   bool ratingChanged;
 
    void showChanges(QMetaProperty * prop = nullptr);
 

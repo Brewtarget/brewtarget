@@ -72,6 +72,9 @@ enum class NonPhysicalQuantity {
  *
  *        See also function with almost the same name (but NB different return type) for Measurement::PhysicalQuantity).
  *
+ *        For \c NonPhysicalQuantity::Dimensionless, the number of decimal places is a maximum, as we do not show
+ *        trailing zeroes after the decimal point (see \c Measurement::displayQuantity).
+ *
  * @param nonPhysicalQuantity
  * @return std::nullopt if it does not make sense for nonPhysicalQuantity to be shown with decimal places (which is the
  *         case for most values)
