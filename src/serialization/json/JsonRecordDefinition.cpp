@@ -1,6 +1,7 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * serialization/json/JsonRecordDefinition.cpp is part of Brewtarget, and is copyright the following authors 2020-2026:
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Rodrigo F A <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -45,12 +46,14 @@ JsonRecordDefinition::FieldDefinition::FieldDefinition(FieldType    const type,
                                                        JsonXPath    const xPath,
                                                        PropertyPath const propertyPath,
                                                        ValueDecoder const valueDecoder,
-                                                       std::optional<Serialization::NullSentinel> const nullSentinel) :
+                                                       std::optional<Serialization::NullSentinel> const nullSentinel,
+                                                       bool const requiredInFile) :
    type{type},
    xPath{xPath},
    propertyPath{propertyPath},
    valueDecoder{valueDecoder},
-   nullSentinel{nullSentinel} {
+   nullSentinel{nullSentinel},
+   requiredInFile{requiredInFile} {
    // We assert that nullSentinel can only be set for the types supported by Serialization::NullSentinel
    Q_ASSERT(!this->nullSentinel ||
             JsonRecordDefinition::FieldType::Double               == this->type ||

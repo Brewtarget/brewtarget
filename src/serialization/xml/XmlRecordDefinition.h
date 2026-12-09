@@ -1,6 +1,7 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * serialization/xml/XmlRecordDefinition.h is part of Brewtarget, and is copyright the following authors 2020-2026:
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Rodrigo F A <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -90,13 +91,20 @@ public:
        */
       std::optional<Serialization::NullSentinel> nullSentinel;
       /**
+       * \brief True when the schema requires this field to be present even though we have nothing stored for it.
+       *        An empty string or an empty list is then still written.  Numeric fields that are required in the file
+       *        but optional in our model use \c nullSentinel instead.
+       */
+      bool requiredInFile;
+      /**
        * Defining a constructor allows us to control the default value of valueDecoder and nullSentinel
        */
       FieldDefinition(FieldType    type,
                       QString      xPath,
                       PropertyPath propertyPath,
                       ValueDecoder valueDecoder = ValueDecoder{},
-                      std::optional<Serialization::NullSentinel> nullSentinel = std::nullopt);
+                      std::optional<Serialization::NullSentinel> nullSentinel = std::nullopt,
+                      bool requiredInFile = false);
    };
 
    /**

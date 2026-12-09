@@ -1,6 +1,7 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * serialization/xml/XmlRecordDefinition.cpp is part of Brewtarget, and is copyright the following authors 2020-2026:
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Rodrigo F A <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -39,12 +40,14 @@ XmlRecordDefinition::FieldDefinition::FieldDefinition(FieldType    const type,
                                                       QString      const xPath,
                                                       PropertyPath const propertyPath,
                                                       ValueDecoder const valueDecoder,
-                                                      std::optional<Serialization::NullSentinel> const nullSentinel) :
+                                                      std::optional<Serialization::NullSentinel> const nullSentinel,
+                                                      bool const requiredInFile) :
    type{type},
    xPath{xPath},
    propertyPath{propertyPath},
    valueDecoder{valueDecoder},
-   nullSentinel{nullSentinel} {
+   nullSentinel{nullSentinel},
+   requiredInFile{requiredInFile} {
    // An XmlRecordDefinition address should be in the valueDecoder if and only if the record type is Record or
    // ListOfRecords.  Otherwise there's a coding error in the mappings in BeerXML.cpp.  We assert this also when we're
    // processing an XML file, but the advantage of doing so here is that we'll get a start-up error, so bugs will be

@@ -1,6 +1,7 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * serialization/xml/XmlRecord.cpp is part of Brewtarget, and is copyright the following authors 2020-2026:
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Rodrigo F A <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -666,6 +667,18 @@ void XmlRecord::toXml(QString const & baseFolderPath,
          XmlRecordDefinition const & childRecordDefinition{
             *std::get<XmlRecordDefinition const *>(fieldDefinition.valueDecoder)
          };
+         // An empty list is left out unless the schema requires the wrapper (eg HOPS, FERMENTABLES, YEASTS).
+         if (XmlRecordDefinition::FieldType::ListOfRecords == fieldDefinition.type &&
+             !fieldDefinition.requiredInFile) {
+            QVariant const listValue = fieldDefinition.propertyPath.getValue(namedEntityToExport);
+            if (listValue.isValid()) {
+               Q_ASSERT(childRecordDefinition.m_upAndDownCasters.m_listDowncaster);
+               if (childRecordDefinition.m_upAndDownCasters.m_listDowncaster(listValue).isEmpty()) {
+                  qDebug() << Q_FUNC_INFO << "Not writing empty list" << fieldDefinition.xPath;
+                  continue;
+               }
+            }
+         }
          //
          // Some of the work is generic, so we do it here.  In particular, we can work out what tags are needed to
          // contain the record (from the XPath, if any, prior to the last slash), but also what type of XmlRecord(s) we
@@ -852,6 +865,11 @@ void XmlRecord::toXml(QString const & baseFolderPath,
                break;
 
             case XmlRecordDefinition::FieldType::Double:
+               // TASTE_RATING stores "not set" as 0, and the tag is optional, so a 0 is left out.  BeerJSON pairs this
+               // with taste notes; BeerXML does not.
+               if (fieldDefinition.xPath == "TASTE_RATING" && value.toDouble() == 0.0) {
+                  continue;
+               }
                if (Optional::removeOptionalWrapperIfPresent<double>(value, propertyIsOptional)) {
                   // QVariant knows how to convert a number to a string.  However, for a double, we want to have a bit
                   // more control over the conversion.  In particular, we want to avoid the number coming out in
@@ -927,14 +945,27 @@ void XmlRecord::toXml(QString const & baseFolderPath,
                }
                break;
 
-            // By default we assume it's a string
+            // By default we assume it's a string.  An empty or whitespace-only string is left out unless the schema
+            // requires the tag (requiredInFile), in which case it is written empty.
             case XmlRecordDefinition::FieldType::String:
             default:
                if (Optional::removeOptionalWrapperIfPresent<QString>(value, propertyIsOptional)) {
-                  // We use this to escape "&" to "&amp;" and so on in string content.  (Other data types should not
-                  // have anything in their string representation that needs escaping in XML.)
-                  QXmlStreamWriter qXmlStreamWriter(&valueAsText);
-                  qXmlStreamWriter.writeCharacters(value.toString());
+                  QString const asText = value.toString();
+                  if (asText.trimmed().isEmpty()) {
+                     // Same rule as JSON: whitespace-only is no value.  A required field is still written, empty.
+                     if (!fieldDefinition.requiredInFile) {
+                        continue;
+                     }
+                  } else {
+                     // We use this to escape "&" to "&amp;" and so on in string content.  (Other data types should not
+                     // have anything in their string representation that needs escaping in XML.)
+                     QXmlStreamWriter qXmlStreamWriter(&valueAsText);
+                     qXmlStreamWriter.writeCharacters(asText);
+                  }
+               } else if (fieldDefinition.requiredInFile) {
+                  // Unset optional string that the schema still requires.
+               } else {
+                  continue;
                }
                break;
          }
@@ -944,7 +975,7 @@ void XmlRecord::toXml(QString const & baseFolderPath,
          // case we will have written its null sentinel above.  (Before we checked for this here, the default value for
          // eg FERMENTABLE/YIELD was never actually written, so the output was not valid BeerXML.)
          //
-         if (propertyIsOptional && value.isNull() && !fieldDefinition.nullSentinel) {
+         if (propertyIsOptional && value.isNull() && !fieldDefinition.nullSentinel && !fieldDefinition.requiredInFile) {
             qDebug() <<
                Q_FUNC_INFO << "Not writing XPath" << fieldDefinition.xPath << "as property" <<
                fieldDefinition.propertyPath.asXPath() << "is unset, ie set to std::nullopt";

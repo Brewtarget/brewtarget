@@ -10,6 +10,7 @@
 #   • Mik Firestone <mikfire@gmail.com>
 #   • Philip Greggory Lee <rocketman768@gmail.com>
 #   • Robby Workman <rworkman@slackware.com>
+#   • Rodrigo F A <rodrigoandriollo@gmail.com>
 #   • Théophane Martin <theophane.m@gmail.com>
 #
 # Brewtarget is free software: you can redistribute it and/or modify
@@ -1203,6 +1204,7 @@ add_test(NAME SerializationTests.testClearUnusedOptionalVessels     COMMAND ./${
 add_test(NAME SerializationTests.testBeerXmlNullYield               COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerXmlNullYield              )
 add_test(NAME SerializationTests.testNullSentinel                   COMMAND ./${fileName_unitTestRunner} SerializationTests testNullSentinel                  )
 add_test(NAME SerializationTests.testBeerJsonRoundTrip              COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerJsonRoundTrip             )
+add_test(NAME SerializationTests.testOmitEmptyOptionalFields        COMMAND ./${fileName_unitTestRunner} SerializationTests testOmitEmptyOptionalFields        )
 add_test(NAME SerializationTests.testAllInOneEquipmentImport        COMMAND ./${fileName_unitTestRunner} SerializationTests testAllInOneEquipmentImport       )
 add_test(NAME SerializationTests.testBeerXmlFoundationVolume        COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerXmlFoundationVolume       )
 add_test(NAME SerializationTests.testBeerXmlMashTunFigures          COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerXmlMashTunFigures         )
