@@ -134,6 +134,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/model/Folder.cpp
     ${repoDir}/src/model/Hop.cpp
     ${repoDir}/src/model/Ingredient.cpp
+    ${repoDir}/src/model/IngredientRequirement.cpp
     ${repoDir}/src/model/Instruction.cpp
     ${repoDir}/src/model/Mash.cpp
     ${repoDir}/src/model/MashStep.cpp
@@ -194,6 +195,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/qtModels/tableModels/RecipeAdditionMiscTableModel.cpp
     ${repoDir}/src/qtModels/tableModels/RecipeAdditionYeastTableModel.cpp
     ${repoDir}/src/qtModels/tableModels/RecipeTableModel.cpp
+    ${repoDir}/src/qtModels/tableModels/StockCheckTableModel.cpp
     ${repoDir}/src/qtModels/tableModels/StockUseFermentableTableModel.cpp
     ${repoDir}/src/qtModels/tableModels/StockUseHopTableModel.cpp
     ${repoDir}/src/qtModels/tableModels/StockUseMiscTableModel.cpp
@@ -278,6 +280,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/widgets/RecipeNotesWidget.cpp
     ${repoDir}/src/widgets/RecipeWaterWidget.cpp
     ${repoDir}/src/widgets/SelectionControl.cpp
+    ${repoDir}/src/widgets/StockCheckWidget.cpp
     ${repoDir}/src/widgets/SmartAmountSettings.cpp
     ${repoDir}/src/widgets/SmartAmounts.cpp
     ${repoDir}/src/widgets/SmartDigitWidget.cpp

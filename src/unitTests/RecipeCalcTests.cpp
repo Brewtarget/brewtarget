@@ -43,15 +43,24 @@
 #include "model/Fermentation.h"
 #include "model/Fermentable.h"
 #include "model/Hop.h"
+#include "model/IngredientRequirement.h"
 #include "model/Instruction.h"
 #include "model/Mash.h"
 #include "model/MashStep.h"
+#include "model/Misc.h"
 #include "model/Recipe.h"
 #include "model/RecipeAdditionFermentable.h"
 #include "model/RecipeAdditionHop.h"
+#include "model/RecipeAdditionMisc.h"
+#include "model/RecipeAdditionYeast.h"
 #include "model/RecipeUtils.h"
+#include "model/StockPurchaseFermentable.h"
 #include "model/StockPurchaseHop.h"
+#include "model/StockPurchaseMisc.h"
+#include "model/StockPurchaseYeast.h"
 #include "model/Water.h"
+#include "model/Yeast.h"
+#include "qtModels/tableModels/StockCheckTableModel.h"
 #include "unitTests/TestData.h"
 #include "unitTests/TestRegistry.h"
 
@@ -1597,6 +1606,253 @@ void RecipeCalcTests::testInventory() {
    QVERIFY(fuzzyComp(matched.notTakenFromStock.quantity, 0.0, 0.00000001));
    inventory = this->pimpl->m_cascade_4pct->totalInventory();
    QVERIFY2(fuzzyComp(inventory.quantity, 123.0, 0.00000001), "Inventory not reduced");
+
+   return;
+}
+
+void RecipeCalcTests::testStockCheck() {
+   //
+   // We use our own ingredients here, rather than the shared ones in pimpl, so that stock purchases made in other tests
+   // (eg testInventory) don't affect the results.
+   //
+   QDate const asOf{2026, 6, 1};
+   QDate const longAgo{2025, 1, 1};
+   QDate const expiredDate{2026, 1, 1};
+   QDate const futureDate{2027, 1, 1};
+
+   auto marisOtter = std::make_shared<Fermentable>("Stock Check Maris Otter");
+   auto fuggles    = std::make_shared<Hop        >("Stock Check Fuggles"    );
+   auto gypsum     = std::make_shared<Misc       >("Stock Check Gypsum"     );
+   auto lacticAcid = std::make_shared<Misc       >("Stock Check Lactic Acid");
+   auto us05       = std::make_shared<Yeast      >("Stock Check US-05"      );
+   ObjectStoreWrapper::insert(marisOtter);
+   ObjectStoreWrapper::insert(fuggles   );
+   ObjectStoreWrapper::insert(gypsum    );
+   ObjectStoreWrapper::insert(lacticAcid);
+   ObjectStoreWrapper::insert(us05      );
+
+   //
+   // Stock
+   //
+   //    Maris Otter: 1 kg expired + 3 kg OK = 4 kg
+   //    Fuggles:     40 g received + 100 g not marked received = 140 g
+   //    Gypsum:      none
+   //    Lactic Acid: 100 g -- ie measured by mass, whereas the recipe will measure it by volume
+   //    US-05:       2 packets
+   //
+   auto makePurchase = []<class StockPurchaseClass, class IngredientClass>(IngredientClass & ingredient,
+                                                                           Measurement::Amount const & amount,
+                                                                           std::optional<QDate> const dateReceived,
+                                                                           std::optional<QDate> const dateBestBefore) {
+      auto purchase = std::make_shared<StockPurchaseClass>();
+      purchase->setIngredient(ingredient);
+      purchase->setAmount(amount);
+      purchase->setDateReceived(dateReceived);
+      purchase->setDateBestBefore(dateBestBefore);
+      ObjectStoreWrapper::insert(purchase);
+      return purchase;
+   };
+   makePurchase.template operator()<StockPurchaseFermentable>(
+      *marisOtter, Measurement::Amount{1.0, Measurement::Units::kilograms}, longAgo, expiredDate
+   );
+   makePurchase.template operator()<StockPurchaseFermentable>(
+      *marisOtter, Measurement::Amount{3.0, Measurement::Units::kilograms}, longAgo, futureDate
+   );
+   makePurchase.template operator()<StockPurchaseHop>(
+      *fuggles, Measurement::Amount{0.040, Measurement::Units::kilograms}, longAgo, futureDate
+   );
+   makePurchase.template operator()<StockPurchaseHop>(
+      *fuggles, Measurement::Amount{0.100, Measurement::Units::kilograms}, std::nullopt, futureDate
+   );
+   makePurchase.template operator()<StockPurchaseMisc>(
+      *lacticAcid, Measurement::Amount{0.100, Measurement::Units::kilograms}, longAgo, std::nullopt
+   );
+   makePurchase.template operator()<StockPurchaseYeast>(
+      *us05, Measurement::Amount{2.0, Measurement::Units::numberOf}, longAgo, futureDate
+   );
+
+   //
+   // Recipe
+   //
+   //    Maris Otter: 3 kg + 1.5 kg = 4.5 kg
+   //    Fuggles:     20 g + 20 g + 10 g = 50 g
+   //    Gypsum:      5 g
+   //    Lactic Acid: 5 mL
+   //    US-05:       1 packet
+   //
+   auto recipe = std::make_shared<Recipe>("Stock Check Test");
+   ObjectStoreWrapper::insert(recipe);
+   auto addToRecipe = [&]<class RecipeAdditionClass, class IngredientClass>(Recipe & rec,
+                                                                            IngredientClass & ingredient,
+                                                                            double const quantity,
+                                                                            Measurement::PhysicalQuantity const measure) {
+      auto addition = std::make_shared<RecipeAdditionClass>(rec, ingredient);
+      addition->setQuantity(quantity);
+      addition->setMeasure(measure);
+      rec.addAddition(addition);
+      return;
+   };
+   addToRecipe.template operator()<RecipeAdditionFermentable>(*recipe, *marisOtter, 3.0  , Measurement::PhysicalQuantity::Mass  );
+   addToRecipe.template operator()<RecipeAdditionFermentable>(*recipe, *marisOtter, 1.5  , Measurement::PhysicalQuantity::Mass  );
+   addToRecipe.template operator()<RecipeAdditionHop        >(*recipe, *fuggles   , 0.020, Measurement::PhysicalQuantity::Mass  );
+   addToRecipe.template operator()<RecipeAdditionHop        >(*recipe, *fuggles   , 0.020, Measurement::PhysicalQuantity::Mass  );
+   addToRecipe.template operator()<RecipeAdditionHop        >(*recipe, *fuggles   , 0.010, Measurement::PhysicalQuantity::Mass  );
+   addToRecipe.template operator()<RecipeAdditionMisc       >(*recipe, *gypsum    , 0.005, Measurement::PhysicalQuantity::Mass  );
+   addToRecipe.template operator()<RecipeAdditionMisc       >(*recipe, *lacticAcid, 0.005, Measurement::PhysicalQuantity::Volume);
+   addToRecipe.template operator()<RecipeAdditionYeast      >(*recipe, *us05      , 1.0  , Measurement::PhysicalQuantity::Count );
+
+   double const tolerance = 0.0000001;
+
+   //
+   // Fermentables: 4.5 kg needed, 4 kg in stock (of which 1 kg expired) => buy 0.5 kg
+   //
+   QList<IngredientRequirement> const fermentables = IngredientRequirement::calculate<Fermentable>(*recipe, 1.0, asOf);
+   QCOMPARE(fermentables.size(), 1);
+   IngredientRequirement const & malt = fermentables[0];
+   QVERIFY(malt.ingredient == marisOtter.get());
+   QVERIFY(malt.needed.unit == &Measurement::Units::kilograms);
+   QVERIFY(fuzzyComp(malt.needed.quantity           , 4.5, tolerance));
+   QVERIFY(fuzzyComp(malt.stock.total.quantity      , 4.0, tolerance));
+   QVERIFY(fuzzyComp(malt.stock.expired.quantity    , 1.0, tolerance));
+   QVERIFY(fuzzyComp(malt.stock.notReceived.quantity, 0.0, tolerance));
+   QVERIFY(malt.stockInOtherMeasures.isEmpty());
+   QVERIFY(malt.canCompare());
+   QVERIFY(malt.minimumToBuy());
+   QVERIFY(fuzzyComp(malt.minimumToBuy()->quantity, 0.5, tolerance));
+
+   // Double batch => buy 5 kg
+   QList<IngredientRequirement> const fermentablesX2 = IngredientRequirement::calculate<Fermentable>(*recipe, 2.0, asOf);
+   QCOMPARE(fermentablesX2.size(), 1);
+   QVERIFY(fuzzyComp(fermentablesX2[0].needed.quantity        , 9.0, tolerance));
+   QVERIFY(fuzzyComp(fermentablesX2[0].minimumToBuy()->quantity, 5.0, tolerance));
+
+   // Two recipes: this one plus another using 2 kg of the same malt => buy 2.5 kg
+   auto otherRecipe = std::make_shared<Recipe>("Stock Check Test 2");
+   ObjectStoreWrapper::insert(otherRecipe);
+   addToRecipe.template operator()<RecipeAdditionFermentable>(*otherRecipe, *marisOtter, 2.0, Measurement::PhysicalQuantity::Mass);
+   QList<IngredientRequirement> const fermentablesBoth = IngredientRequirement::calculate<Fermentable>(
+      QList<RecipeMultiple>{{recipe.get(), 1.0}, {otherRecipe.get(), 1.0}}, asOf
+   );
+   QCOMPARE(fermentablesBoth.size(), 1);
+   QVERIFY(fuzzyComp(fermentablesBoth[0].needed.quantity        , 6.5, tolerance));
+   QVERIFY(fuzzyComp(fermentablesBoth[0].minimumToBuy()->quantity, 2.5, tolerance));
+
+   // Stock that's expired now wasn't expired a year earlier
+   QList<IngredientRequirement> const fermentablesLastYear =
+      IngredientRequirement::calculate<Fermentable>(*recipe, 1.0, asOf.addYears(-1));
+   QVERIFY(fuzzyComp(fermentablesLastYear[0].stock.expired.quantity, 0.0, tolerance));
+
+   //
+   // Hops: three additions totalling 50 g needed; 140 g in stock (of which 100 g not marked received) => buy nothing
+   //
+   QList<IngredientRequirement> const hops = IngredientRequirement::calculate<Hop>(*recipe, 1.0, asOf);
+   QCOMPARE(hops.size(), 1);
+   IngredientRequirement const & hop = hops[0];
+   QVERIFY(hop.ingredient == fuggles.get());
+   QVERIFY(fuzzyComp(hop.needed.quantity           , 0.050, tolerance));
+   QVERIFY(fuzzyComp(hop.stock.total.quantity      , 0.140, tolerance));
+   QVERIFY(fuzzyComp(hop.stock.expired.quantity    , 0.0  , tolerance));
+   QVERIFY(fuzzyComp(hop.stock.notReceived.quantity, 0.100, tolerance));
+   QVERIFY(hop.canCompare());
+   QVERIFY(fuzzyComp(hop.minimumToBuy()->quantity, 0.0, tolerance));
+
+   //
+   // Miscs (sorted by name, so Gypsum then Lactic Acid):
+   //    - Gypsum: none in stock => buy all 5 g
+   //    - Lactic Acid: recipe is by volume but stock is by mass => can't compare
+   //
+   QList<IngredientRequirement> const miscs = IngredientRequirement::calculate<Misc>(*recipe, 1.0, asOf);
+   QCOMPARE(miscs.size(), 2);
+   IngredientRequirement const & gypsumReq = miscs[0];
+   IngredientRequirement const & lacticReq = miscs[1];
+   QVERIFY(gypsumReq.ingredient == gypsum.get());
+   QVERIFY(lacticReq.ingredient == lacticAcid.get());
+   QVERIFY(fuzzyComp(gypsumReq.stock.total.quantity, 0.0, tolerance));
+   QVERIFY(gypsumReq.canCompare());
+   QVERIFY(fuzzyComp(gypsumReq.minimumToBuy()->quantity, 0.005, tolerance));
+   QVERIFY(lacticReq.needed.unit == &Measurement::Units::liters);
+   QVERIFY(fuzzyComp(lacticReq.stock.total.quantity, 0.0, tolerance));
+   QCOMPARE(lacticReq.stockInOtherMeasures.size(), 1);
+   QVERIFY(lacticReq.stockInOtherMeasures[0].unit == &Measurement::Units::kilograms);
+   QVERIFY(fuzzyComp(lacticReq.stockInOtherMeasures[0].quantity, 0.100, tolerance));
+   QVERIFY(!lacticReq.canCompare());
+   QVERIFY(!lacticReq.minimumToBuy());
+
+   //
+   // Once we have enough lactic acid measured by volume, it no longer matters that we also have some measured by mass.
+   // Also, the overall inventory figure should be for the measure of the oldest stock (mass) rather than a meaningless
+   // sum of mass and volume.
+   //
+   makePurchase.template operator()<StockPurchaseMisc>(
+      *lacticAcid, Measurement::Amount{0.25, Measurement::Units::liters}, asOf, std::nullopt
+   );
+   QList<IngredientRequirement> const miscsAfter = IngredientRequirement::calculate<Misc>(*recipe, 1.0, asOf);
+   QCOMPARE(miscsAfter.size(), 2);
+   QVERIFY(miscsAfter[1].canCompare());
+   QVERIFY(fuzzyComp(miscsAfter[1].minimumToBuy()->quantity, 0.0, tolerance));
+   Measurement::Amount const lacticInventory = lacticAcid->totalInventory();
+   QVERIFY(lacticInventory.unit == &Measurement::Units::kilograms);
+   QVERIFY(fuzzyComp(lacticInventory.quantity, 0.100, tolerance));
+   Measurement::Amount const lacticInventoryByVolume =
+      StockPurchaseMisc::getTotalInventory(*lacticAcid, Measurement::PhysicalQuantity::Volume);
+   QVERIFY(lacticInventoryByVolume.unit == &Measurement::Units::liters);
+   QVERIFY(fuzzyComp(lacticInventoryByVolume.quantity, 0.25, tolerance));
+
+   //
+   // Yeast: 1 packet needed, 2 in stock => buy nothing
+   //
+   QList<IngredientRequirement> const yeasts = IngredientRequirement::calculate<Yeast>(*recipe, 1.0, asOf);
+   QCOMPARE(yeasts.size(), 1);
+   QVERIFY(yeasts[0].needed.unit == &Measurement::Units::numberOf);
+   QVERIFY(fuzzyComp(yeasts[0].needed.quantity     , 1.0, tolerance));
+   QVERIFY(fuzzyComp(yeasts[0].stock.total.quantity, 2.0, tolerance));
+   QVERIFY(fuzzyComp(yeasts[0].minimumToBuy()->quantity, 0.0, tolerance));
+
+   //
+   // Finally, check the table model for the Stock Check tab: rows grouped by type (fermentables, hops, miscs, yeasts),
+   // and optionally hiding rows where we already have enough.  At this point, we need to buy some Maris Otter and some
+   // Gypsum, but have enough of everything else.
+   //
+   StockCheckTableModel model;
+   QCOMPARE(model.hasRecipe(), false);
+   model.setRecipe(recipe.get());
+   model.refresh();
+   QCOMPARE(model.hasRecipe()     , true);
+   QCOMPARE(model.rowCount()      , 5);
+   QCOMPARE(model.numIngredients(), 5);
+   QCOMPARE(model.numToBuy()      , 2);
+   QCOMPARE(model.numCantCompare(), 0);
+   auto cellText = [&model](int const row, StockCheckTableModel::Column const column) {
+      return model.data(model.index(row, static_cast<int>(column))).toString();
+   };
+   QCOMPARE(cellText(0, StockCheckTableModel::Column::Ingredient), QString{"Stock Check Maris Otter"});
+   QCOMPARE(cellText(1, StockCheckTableModel::Column::Ingredient), QString{"Stock Check Fuggles"    });
+   QCOMPARE(cellText(2, StockCheckTableModel::Column::Ingredient), QString{"Stock Check Gypsum"     });
+   QCOMPARE(cellText(3, StockCheckTableModel::Column::Ingredient), QString{"Stock Check Lactic Acid"});
+   QCOMPARE(cellText(4, StockCheckTableModel::Column::Ingredient), QString{"Stock Check US-05"      });
+   QCOMPARE(cellText(0, StockCheckTableModel::Column::Type), Fermentable::localisedName());
+   QCOMPARE(cellText(4, StockCheckTableModel::Column::Type), Yeast::localisedName());
+   // Expired malt and not-received hops get a note.  (Exact text depends on the user's units, so we don't check it.)
+   QVERIFY(!cellText(0, StockCheckTableModel::Column::Notes).isEmpty());
+   QVERIFY(!cellText(1, StockCheckTableModel::Column::Notes).isEmpty());
+   QVERIFY( cellText(4, StockCheckTableModel::Column::Notes).isEmpty());
+
+   model.setOnlyShowItemsToBuy(true);
+   model.refresh();
+   QCOMPARE(model.rowCount()      , 2);
+   QCOMPARE(model.numIngredients(), 5);
+   QCOMPARE(cellText(0, StockCheckTableModel::Column::Ingredient), QString{"Stock Check Maris Otter"});
+   QCOMPARE(cellText(1, StockCheckTableModel::Column::Ingredient), QString{"Stock Check Gypsum"     });
+
+   // With half a batch, we have enough malt
+   model.setBatchMultiplier(0.5);
+   model.refresh();
+   QCOMPARE(model.rowCount(), 1);
+   QCOMPARE(cellText(0, StockCheckTableModel::Column::Ingredient), QString{"Stock Check Gypsum"});
+
+   model.setRecipe(nullptr);
+   model.refresh();
+   QCOMPARE(model.rowCount(), 0);
 
    return;
 }

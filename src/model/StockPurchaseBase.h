@@ -20,7 +20,9 @@
 #include <memory>
 
 #include <QCoreApplication>
+#include <QDate>
 #include <QList>
+#include <QMap>
 #include <QtNumeric>
 
 #include "utils/CuriouslyRecurringTemplateBase.h"
@@ -66,6 +68,30 @@ struct StockReductionResult {
     *            to warn the user about, even if there is also some stock measured in a different way.
     */
    std::optional<Measurement::PhysicalQuantity> mismatchedStockMeasure = std::nullopt;
+};
+
+/**
+ * \brief Returned by \c StockPurchaseBase::getStockByMeasure to summarise the stock on hand of one ingredient in one
+ *        physical quantity (eg Mass).  All amounts are in the canonical units for that physical quantity.
+ *
+ *        Note that \c expired and \c notReceived are _included_ in \c total (and may overlap with each other).  They
+ *        are there so that we can tell the brewer about stock that is (a) past its best before date or (b) recorded as
+ *        purchased but not yet marked as received, and let her/him decide what to do about it.
+ */
+struct StockSummary {
+   explicit StockSummary(Measurement::PhysicalQuantity const physicalQuantity = Measurement::PhysicalQuantity::Mass) :
+      total      {physicalQuantity, 0.0},
+      expired    {physicalQuantity, 0.0},
+      notReceived{physicalQuantity, 0.0} {
+      return;
+   }
+
+   //! \brief Everything on hand
+   Measurement::Amount total;
+   //! \brief Of which, past its best before date
+   Measurement::Amount expired;
+   //! \brief Of which, not yet marked as received
+   Measurement::Amount notReceived;
 };
 
 /**
@@ -342,30 +368,65 @@ public:
     */
    static Measurement::Amount getTotalInventory(IngredientClass const & ingredient) {
       //
-      // Get all the non-deleted non-zero StockPurchase objects for the supplied ingredient
+      // It is possible, though unusual, for stock of one ingredient to be held in more than one physical quantity (eg
+      // some purchases of an ingredient measured by volume and some by mass).  We can't meaningfully add these together
+      // (see comment on StockReductionResult), so we just give the total for the measure of the oldest purchase, as
+      // that is also what getBestMeasure() returns.  Callers who need to know about all measures should use
+      // getStockByMeasure().
       //
-      int const ingredientKey = ingredient.key();
-      auto purchases = ObjectStoreWrapper::findAllMatching<Derived>(
-         [ingredientKey](Derived const * sp) {
-            return !sp->deleted() &&
-                   (ingredientKey == sp->ingredientId()) &&
-                   !qFuzzyIsNull(sp->amountRemaining().quantity);
-         }
-      );
-
-      if (purchases.size() == 0) {
+      std::optional<Measurement::PhysicalQuantity> const bestMeasure = getBestMeasure(ingredient);
+      if (!bestMeasure) {
          return Measurement::Amount{Derived::defaultMeasure, 0.0};
       }
+      return getTotalInventory(ingredient, *bestMeasure);
+   }
 
-      //
-      // We assume every purchase is stored in the same physical quantity as the first.  If that's not true (eg some
-      // are Volume and some are Mass) then Measurement::Amount::operator+ will log a warning but otherwise carry on, so
-      // we'll get a result but it might not be hugely meaningful.
-      //
-      return std::accumulate(purchases.cbegin(),
-                             purchases.cend(),
-                             Measurement::Amount{purchases[0]->measure(), 0.0},
-                             [](Measurement::Amount sum, Derived const * sp) { return sum + sp->amountRemaining(); });
+   /**
+    * \brief For a given ingredient, get the total amount we have on hand, measured in the supplied physical quantity.
+    *        Stock held in any other physical quantity is ignored.
+    *
+    * \return Amount in canonical units for \c physicalQuantity (eg kilograms for mass)
+    */
+   static Measurement::Amount getTotalInventory(IngredientClass const & ingredient,
+                                                Measurement::PhysicalQuantity const physicalQuantity) {
+      auto const stockByMeasure = getStockByMeasure(ingredient);
+      if (stockByMeasure.contains(physicalQuantity)) {
+         return stockByMeasure.value(physicalQuantity).total;
+      }
+      return Measurement::Amount{physicalQuantity, 0.0};
+   }
+
+   /**
+    * \brief For a given ingredient, get a summary of the stock on hand, broken down by the physical quantity (eg Mass,
+    *        Volume, Count) in which it is measured.  Only physical quantities in which there is non-zero stock are
+    *        included in the result.
+    *
+    * \param ingredient
+    * \param asOf The date at which we decide whether stock is past its best before date.  (This is a parameter mainly
+    *             to make testing easier.)
+    */
+   static QMap<Measurement::PhysicalQuantity, StockSummary> getStockByMeasure(
+      IngredientClass const & ingredient,
+      QDate const & asOf = QDate::currentDate()
+   ) {
+      QMap<Measurement::PhysicalQuantity, StockSummary> result;
+      for (Derived const * purchase : getUnexhaustedPurchases(ingredient)) {
+         Measurement::Amount const remaining = purchase->amountRemaining().toCanonical();
+         Measurement::PhysicalQuantity const physicalQuantity = remaining.unit->getPhysicalQuantity();
+         if (!result.contains(physicalQuantity)) {
+            result.insert(physicalQuantity, StockSummary{physicalQuantity});
+         }
+         StockSummary & summary = result[physicalQuantity];
+         summary.total.quantity += remaining.quantity;
+         std::optional<QDate> const bestBefore = purchase->dateBestBefore();
+         if (bestBefore && *bestBefore < asOf) {
+            summary.expired.quantity += remaining.quantity;
+         }
+         if (!purchase->dateReceived()) {
+            summary.notReceived.quantity += remaining.quantity;
+         }
+      }
+      return result;
    }
 
    /**

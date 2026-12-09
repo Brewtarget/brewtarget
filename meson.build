@@ -903,6 +903,7 @@ commonSourceFiles = files([
    'src/model/Folder.cpp',
    'src/model/Hop.cpp',
    'src/model/Ingredient.cpp',
+   'src/model/IngredientRequirement.cpp',
    'src/model/Instruction.cpp',
    'src/model/Mash.cpp',
    'src/model/MashStep.cpp',
@@ -963,6 +964,7 @@ commonSourceFiles = files([
    'src/qtModels/tableModels/RecipeAdditionMiscTableModel.cpp',
    'src/qtModels/tableModels/RecipeAdditionYeastTableModel.cpp',
    'src/qtModels/tableModels/RecipeTableModel.cpp',
+   'src/qtModels/tableModels/StockCheckTableModel.cpp',
    'src/qtModels/tableModels/StockUseFermentableTableModel.cpp',
    'src/qtModels/tableModels/StockUseHopTableModel.cpp',
    'src/qtModels/tableModels/StockUseMiscTableModel.cpp',
@@ -1047,6 +1049,7 @@ commonSourceFiles = files([
    'src/widgets/RecipeNotesWidget.cpp',
    'src/widgets/RecipeWaterWidget.cpp',
    'src/widgets/SelectionControl.cpp',
+   'src/widgets/StockCheckWidget.cpp',
    'src/widgets/SmartAmountSettings.cpp',
    'src/widgets/SmartAmounts.cpp',
    'src/widgets/SmartDigitWidget.cpp',
@@ -1227,6 +1230,7 @@ mocHeaders = files([
    'src/qtModels/tableModels/RecipeAdditionMiscTableModel.h',
    'src/qtModels/tableModels/RecipeAdditionYeastTableModel.h',
    'src/qtModels/tableModels/RecipeTableModel.h',
+   'src/qtModels/tableModels/StockCheckTableModel.h',
    'src/qtModels/tableModels/StockUseFermentableTableModel.h',
    'src/qtModels/tableModels/StockUseHopTableModel.h',
    'src/qtModels/tableModels/StockUseMiscTableModel.h',
@@ -1267,6 +1271,7 @@ mocHeaders = files([
    'src/widgets/RecipeNotesWidget.h',
    'src/widgets/RecipeWaterWidget.h',
    'src/widgets/SelectionControl.h',
+   'src/widgets/StockCheckWidget.h',
    'src/widgets/SmartDigitWidget.h',
    'src/widgets/SmartLabel.h',
    'src/widgets/SmartLineEdit.h',
@@ -1318,6 +1323,7 @@ uiFiles = files([
    'ui/recipeNotesWidget.ui',
    'ui/recipeWaterWidget.ui',
    'ui/refractoDialog.ui',
+   'ui/stockCheckWidget.ui',
    'ui/stockPurchaseIngredientEditor.ui',
    'ui/stockUseIngredientEditor.ui',
    'ui/strikeWaterDialog.ui',
@@ -2093,6 +2099,7 @@ test('Test post-boil IBUs'                   , testRunner, args : ['RecipeCalcTe
 test('Test post-boil ramp time'              , testRunner, args : ['RecipeCalcTests', 'testPostBoilRampTime'                 ], suite : 'recipe')
 test('Test IBU formulas'                     , testRunner, args : ['RecipeCalcTests', 'testIbuFormulas'                      ], suite : 'recipe')
 test('Test inventory'                        , testRunner, args : ['RecipeCalcTests', 'testInventory'                        ], suite : 'recipe')
+test('Test stock check'                      , testRunner, args : ['RecipeCalcTests', 'testStockCheck'                       ], suite : 'recipe')
 test('Test mash water volumes'               , testRunner, args : ['RecipeCalcTests', 'testMashWaterVolumes'                 ], suite : 'recipe')
 test('Test brew log volumes'                 , testRunner, args : ['RecipeCalcTests', 'testBrewLogVolumes'                   ], suite : 'recipe')
 test('Test kettle hop absorption'            , testRunner, args : ['RecipeCalcTests', 'testKettleHopAbsorption'              ], suite : 'recipe')
