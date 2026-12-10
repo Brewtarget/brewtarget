@@ -1746,6 +1746,7 @@ void MainWindow::setRecipe(Recipe * recipe) {
    this->recipeExtrasWidget->setRecipe(recipe);
    this->recipeNotesWidget->setRecipe(recipe);
    this->recipeWaterWidget->setRecipe(recipe);
+   this->stockCheckWidget->setRecipe(recipe);
    this->equipmentComboBox->setItem(recipe->equipment());
    if (recipe->equipment()) {
       this->pimpl->m_equipmentEditor->setEditItem(recipe->equipment());

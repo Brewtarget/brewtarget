@@ -1,5 +1,5 @@
 /*======================================================================================================================
- * StockFormatter.h is part of Brewtarget, and is copyright the following authors 2016-2025:
+ * StockFormatter.h is part of Brewtarget, and is copyright the following authors 2016-2026:
  *   • Mattias Måhl <mattias@kejsarsten.com>
  *   • Mark de Wever <koraq@xs4all.nl>
  *   • Matt Young <mfsy@yahoo.com>
@@ -24,6 +24,7 @@
 #include <QFlags> // For Q_DECLARE_FLAGS
 
 class QString;
+class Recipe;
 
 namespace StockFormatter {
 
@@ -42,6 +43,22 @@ namespace StockFormatter {
     * @return QString containing the HTML code for the inventory tables.
     */
    QString createStockHtml(HtmlGenerationFlags flags);
+
+   /**
+    * \brief Create the HTML for the stock check of a recipe (ie what's needed, what's in stock, what to buy -- the same
+    *        as the Stock Check tab on the recipe -- see \c StockCheckTableModel), without the HTML header and footer,
+    *        so that it can be included in a recipe printout.
+    *
+    * \param recipe
+    * \param batchMultiplier How many batches of the recipe the brewer wants to brew
+    * \param onlyShowItemsToBuy If \c true, omit ingredients of which there is already enough in stock
+    */
+   QString createStockCheckHtmlBody(Recipe const & recipe, double batchMultiplier, bool onlyShowItemsToBuy);
+
+   /**
+    * \brief As \c createStockCheckHtmlBody, but as a complete HTML document
+    */
+   QString createStockCheckHtml(Recipe const & recipe, double batchMultiplier, bool onlyShowItemsToBuy);
 
 }
 

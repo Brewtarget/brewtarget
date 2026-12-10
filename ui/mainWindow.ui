@@ -933,6 +933,19 @@
               </item>
              </layout>
             </widget>
+            <widget class="QWidget" name="tab_stockCheck">
+             <attribute name="title">
+              <string>Stock Check</string>
+             </attribute>
+             <attribute name="toolTip">
+              <string>What you have in stock of the ingredients for this recipe, and what you would need to buy to brew it</string>
+             </attribute>
+             <layout class="QVBoxLayout" name="verticalLayout_stockCheck">
+              <item>
+               <widget class="StockCheckWidget" name="stockCheckWidget" native="true"/>
+              </item>
+             </layout>
+            </widget>
             <widget class="QWidget" name="tab_brewday">
              <attribute name="title">
               <string>Brewday</string>
@@ -2246,6 +2259,11 @@
    <class>RecipeWaterWidget</class>
    <extends>QWidget</extends>
    <header>widgets/RecipeWaterWidget.h</header>
+  </customwidget>
+  <customwidget>
+   <class>StockCheckWidget</class>
+   <extends>QWidget</extends>
+   <header>widgets/StockCheckWidget.h</header>
   </customwidget>
   <customwidget>
    <class>BtComboBoxEquipment</class>

@@ -71,6 +71,7 @@ public slots:
    void resetAndClose(bool checked);
    void checkBoxRecipe_toggle(bool checked);
    void checkBoxBrewday_toggle(bool checked);
+   void checkBoxStockCheck_toggle(bool checked);
    void checkBoxInventoryAll_toggle(bool checked);
    void checkBoxInventoryIngredient_toggle(bool checked);
    void verticalTabWidget_currentChanged(int index);
@@ -81,6 +82,19 @@ private:
     * @brief Sets allt signal connections for the controls in this Dialog
     */
    void setupConnections();
+
+   /**
+    * \brief We always need to have something to print, so the Recipe checkbox is only enabled if at least one of the
+    *        other things on the Recipe tab (Brewday Instructions, Stock Check) is checked.  Otherwise, it is checked and
+    *        disabled.
+    */
+   void updateRecipeCheckBox();
+
+   /**
+    * \brief The stock check HTML (without header or footer) for the current recipe, using the settings from the Stock
+    *        Check tab on the main window.  Empty string if there is no current recipe.
+    */
+   QString stockCheckHtmlBody() const;
 
    /**
     * @brief Adds the Preview controls to the Dialog including QPrintPreviewWidgen as well as QTextBrowser for HTML

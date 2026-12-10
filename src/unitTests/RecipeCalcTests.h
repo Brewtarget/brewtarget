@@ -100,6 +100,13 @@ private slots:
    void testInventory();
 
    /**
+    * \brief Check the "Stock Check" calculations (see \c IngredientRequirement): adding up multiple additions of the
+    *        same ingredient, batch multipliers and multiple recipes, expired and not-yet-received stock, and stock
+    *        measured differently from the recipe (eg by mass rather than volume).
+    */
+   void testStockCheck();
+
+   /**
     * \brief Check the water volume calculations for the mash, in particular that:
     *          - mash tun foundation volume (eg space below the malt pipe in an all-in-one system) is added to the strike
     *            water, but is recovered (ie does not reduce the wort that reaches the boil, nor change the total water)

@@ -27,6 +27,7 @@
 #include "OptionDialog.h"
 
 #include <algorithm>
+#include <array>
 #include <optional>
 #include <vector>
 
@@ -55,18 +56,54 @@
 #include "database/Database.h"
 #include "measurement/Measurement.h"
 #include "measurement/Unit.h"
+#include "measurement/SystemOfMeasurement.h"
 #include "measurement/UnitSystem.h"
 #include "model/RecipeUtils.h"
+#include "widgets/ToggleSwitch.h"
 
 #ifdef MANUALLY_INCLUDE_MOC
    // Explicitly doing this include reduces potential problems with AUTOMOC when compiling with CMake
    #include "moc_OptionDialog.cpp"
 #endif
 
+// Settings we only use in this file under the PersistentSettings::Sections::optionsDialog section
+#define AddSettingName(name) namespace { BtStringConst const name{#name}; }
+AddSettingName(unitsTabAdvancedMode)
+#undef AddSettingName
+
 //
 // Anonymous namespace for constants, global variables and functions used only in this file
 //
 namespace {
+
+   /**
+    * \brief The choices offered for units in the simple mode of the "Units & Precision" tab
+    */
+   std::array<Measurement::SystemOfMeasurement, 2> constexpr simpleModeSystemsOfMeasurement {
+      Measurement::SystemOfMeasurement::Metric,
+      Measurement::SystemOfMeasurement::UsCustomary,
+   };
+
+   /**
+    * \brief Whether the simple mode of the "Units & Precision" tab sets the units for \c physicalQuantity.  This is the
+    *        case for physical quantities that can be measured in each of the systems in
+    *        \c simpleModeSystemsOfMeasurement (eg Mass, Volume, Temperature), but not for those where the choices are
+    *        not really about Metric vs US Customary (eg SRM vs EBC for Color, or SG vs Plato for Gravity).
+    */
+   bool simpleModeSetsUnitsFor(Measurement::PhysicalQuantity const physicalQuantity) {
+      auto const unitSystems = Measurement::UnitSystem::getUnitSystems(physicalQuantity);
+      return std::all_of(
+         simpleModeSystemsOfMeasurement.cbegin(),
+         simpleModeSystemsOfMeasurement.cend(),
+         [&unitSystems](Measurement::SystemOfMeasurement const systemOfMeasurement) {
+            return std::any_of(unitSystems.cbegin(),
+                               unitSystems.cend(),
+                               [systemOfMeasurement](Measurement::UnitSystem const * unitSystem) {
+                                  return unitSystem->systemOfMeasurement == systemOfMeasurement;
+                               });
+         }
+      );
+   }
 
    enum DbConnectionTestStates {
       NO_CHANGE,
@@ -259,8 +296,53 @@ public:
       // box, but we still show the row because the user can choose the number of decimal places.  Finally we move the
       // Date row (defined in the .ui file because date format isn't a PhysicalQuantity) below all the generated rows.
       //
+      //
+      // Above the rows described above, we add a toggle between simple and advanced modes, and the controls for simple
+      // mode.  So the layout is:
+      //    Row 0:     Advanced mode toggle
+      //    Row 1:     Simple mode units (Metric / US Customary)          } Only shown in simple mode
+      //    Row 2:     Simple mode decimal places                         }
+      //    Row 3:     Column headings                                    }
+      //    Row 4...:  One row per PhysicalQuantity                       } Only shown in advanced mode
+      //    Last row:  Date
+      //
+      // In simple mode, the user chooses units and decimal places for all relevant PhysicalQuantity values at once.
+      // Nothing about simple mode is stored: choosing something in simple mode just sets the advanced mode combo boxes
+      // (which are what get saved), and the simple mode combo boxes just reflect what the advanced mode ones are set
+      // to (or are blank, showing "Mixed", if the advanced settings don't all agree).
+      //
       QGridLayout & layout = *this->m_self.gridLayout_units;
-      int row = 1;
+
+      this->m_unitsAdvancedModeSwitch = new ToggleSwitch{this->m_self.tab_units};
+      layout.addWidget(this->m_unitsAdvancedModeSwitch, 0, 0, 1, 3, Qt::AlignLeft);
+
+      this->m_simpleUnitsLabel    = new QLabel   {this->m_self.tab_units};
+      this->m_simpleUnitsComboBox = new QComboBox{this->m_self.tab_units};
+      for (auto const systemOfMeasurement : simpleModeSystemsOfMeasurement) {
+         // Text is set in retranslateUnitsTab
+         this->m_simpleUnitsComboBox->addItem("", QVariant::fromValue(static_cast<int>(systemOfMeasurement)));
+      }
+      this->m_simpleUnitsLabel->setBuddy(this->m_simpleUnitsComboBox);
+      layout.addWidget(this->m_simpleUnitsLabel   , 1, 0);
+      layout.addWidget(this->m_simpleUnitsComboBox, 1, 1);
+
+      this->m_simpleDecimalPlacesLabel    = new QLabel   {this->m_self.tab_units};
+      this->m_simpleDecimalPlacesComboBox = new QComboBox{this->m_self.tab_units};
+      this->m_simpleDecimalPlacesComboBox->addItem(tr("Default"), QVariant(decimalPlacesDefault));
+      for (int numDecimalPlaces = 0; numDecimalPlaces <= Measurement::NumDecimalPlaces::maxValue; ++numDecimalPlaces) {
+         this->m_simpleDecimalPlacesComboBox->addItem(QString::number(numDecimalPlaces), QVariant(numDecimalPlaces));
+      }
+      this->m_simpleDecimalPlacesLabel->setBuddy(this->m_simpleDecimalPlacesComboBox);
+      layout.addWidget(this->m_simpleDecimalPlacesLabel   , 2, 0);
+      layout.addWidget(this->m_simpleDecimalPlacesComboBox, 2, 1);
+
+      // Move the column headings down from row 0 (where they are in the .ui file)
+      layout.removeWidget(this->m_self.label_unitSystemHeading   );
+      layout.removeWidget(this->m_self.label_decimalPlacesHeading);
+      layout.addWidget(this->m_self.label_unitSystemHeading   , 3, 1);
+      layout.addWidget(this->m_self.label_decimalPlacesHeading, 3, 2);
+
+      int row = 4;
       for (auto const & ii : Measurement::physicalQuantityStringMapping) {
          auto const physicalQuantity = static_cast<Measurement::PhysicalQuantity>(ii.key);
 
@@ -288,9 +370,44 @@ public:
          layout.addWidget(label                , row, 0);
          layout.addWidget(unitSystemComboBox   , row, 1);
          layout.addWidget(decimalPlacesComboBox, row, 2);
-         this->m_physicalQuantityRows.push_back({physicalQuantity, unitSystemComboBox, decimalPlacesComboBox});
+         this->m_physicalQuantityRows.push_back({physicalQuantity, label, unitSystemComboBox, decimalPlacesComboBox});
          ++row;
+
+         // Keep the simple mode controls in step with the advanced ones, however the latter get changed
+         QObject::connect(unitSystemComboBox   , &QComboBox::currentIndexChanged, &this->m_self, [this]() {
+            this->updateSimpleModeControls();
+            return;
+         });
+         QObject::connect(decimalPlacesComboBox, &QComboBox::currentIndexChanged, &this->m_self, [this]() {
+            this->updateSimpleModeControls();
+            return;
+         });
       }
+
+      //
+      // We use QComboBox::activated (rather than currentIndexChanged) for the simple mode controls, as it is only
+      // emitted when the user makes a choice, and not when we set the current index in updateSimpleModeControls.
+      //
+      QObject::connect(this->m_simpleUnitsComboBox        , &QComboBox::activated, &this->m_self, [this]() {
+         this->applySimpleModeUnits();
+         return;
+      });
+      QObject::connect(this->m_simpleDecimalPlacesComboBox, &QComboBox::activated, &this->m_self, [this]() {
+         this->applySimpleModeDecimalPlaces();
+         return;
+      });
+      QObject::connect(this->m_unitsAdvancedModeSwitch, &QAbstractButton::toggled, &this->m_self, [this]() {
+         this->showOrHideAdvancedUnitsControls();
+         return;
+      });
+      // We only remember the mode if the user chose it (hence QAbstractButton::clicked rather than toggled), so that,
+      // until they do, setUnitsTabMode can pick the most suitable mode for their current settings.
+      QObject::connect(this->m_unitsAdvancedModeSwitch, &QAbstractButton::clicked, &this->m_self, [this]() {
+         PersistentSettings::insert_ck(unitsTabAdvancedMode,
+                                       this->m_unitsAdvancedModeSwitch->isChecked(),
+                                       PersistentSettings::Sections::optionsDialog);
+         return;
+      });
 
       // Removing the widgets before re-adding them avoids a "moved to new layout" warning from Qt
       layout.removeWidget(this->m_self.dateLabel);
@@ -307,6 +424,134 @@ public:
       // Stop the grid spreading its rows out over the full height of the tab
       layout.setRowStretch(row, 1);
 
+      // Which mode we start in depends on the user's current settings, so is set in setUnitsTabMode, called from
+      // showChanges.
+      return;
+   }
+
+   /**
+    * \brief Set whether the "Units & Precision" tab is in simple or advanced mode.  If the user has used the toggle
+    *        before, we go with what they chose last time.  Otherwise, we start in simple mode, unless their current
+    *        settings can't be shown in simple mode (eg because they have chosen Metric for some things and US
+    *        Customary for others).
+    *
+    *        This needs to be called after the advanced mode combo boxes have been set to the user's current settings.
+    */
+   void setUnitsTabMode() {
+      this->updateSimpleModeControls();
+      bool const currentSettingsAreSimple = this->m_simpleUnitsComboBox        ->currentIndex() >= 0 &&
+                                            this->m_simpleDecimalPlacesComboBox->currentIndex() >= 0;
+      this->m_unitsAdvancedModeSwitch->setChecked(
+         PersistentSettings::value_ck(unitsTabAdvancedMode,
+                                      !currentSettingsAreSimple,
+                                      PersistentSettings::Sections::optionsDialog).toBool()
+      );
+      // We need to call this explicitly in case setChecked didn't change anything (and so didn't emit a signal)
+      this->showOrHideAdvancedUnitsControls();
+      return;
+   }
+
+   /**
+    * \brief Show the simple or advanced controls on the "Units & Precision" tab, depending on the toggle
+    */
+   void showOrHideAdvancedUnitsControls() {
+      bool const advanced = this->m_unitsAdvancedModeSwitch->isChecked();
+      this->m_simpleUnitsLabel           ->setVisible(!advanced);
+      this->m_simpleUnitsComboBox        ->setVisible(!advanced);
+      this->m_simpleDecimalPlacesLabel   ->setVisible(!advanced);
+      this->m_simpleDecimalPlacesComboBox->setVisible(!advanced);
+      this->m_self.label_unitSystemHeading   ->setVisible(advanced);
+      this->m_self.label_decimalPlacesHeading->setVisible(advanced);
+      for (auto const & [physicalQuantity, label, unitSystemComboBox, decimalPlacesComboBox] : this->m_physicalQuantityRows) {
+         label                ->setVisible(advanced);
+         unitSystemComboBox   ->setVisible(advanced);
+         decimalPlacesComboBox->setVisible(advanced);
+      }
+      return;
+   }
+
+   /**
+    * \brief Set the simple mode combo boxes to reflect the advanced mode ones.  If the advanced ones don't all agree,
+    *        the corresponding simple one is set to no selection (which shows "Mixed").
+    */
+   void updateSimpleModeControls() {
+      // We get called while the advanced mode rows are being created, before the simple mode controls exist
+      if (!this->m_simpleUnitsComboBox || !this->m_simpleDecimalPlacesComboBox) {
+         return;
+      }
+
+      std::optional<Measurement::SystemOfMeasurement> commonSystemOfMeasurement;
+      bool unitsAgree = true;
+      std::optional<int> commonDecimalPlaces;
+      bool decimalPlacesAgree = true;
+      for (auto const & [physicalQuantity, label, unitSystemComboBox, decimalPlacesComboBox] : this->m_physicalQuantityRows) {
+         if (simpleModeSetsUnitsFor(physicalQuantity)) {
+            QString const uniqueName = unitSystemComboBox->currentData().toString();
+            auto const unitSystems = Measurement::UnitSystem::getUnitSystems(physicalQuantity);
+            auto const match = std::find_if(unitSystems.cbegin(),
+                                            unitSystems.cend(),
+                                            [&uniqueName](Measurement::UnitSystem const * unitSystem) {
+                                               return unitSystem->uniqueName == uniqueName;
+                                            });
+            if (match == unitSystems.cend()) {
+               unitsAgree = false;
+            } else if (!commonSystemOfMeasurement) {
+               commonSystemOfMeasurement = (*match)->systemOfMeasurement;
+            } else if (*commonSystemOfMeasurement != (*match)->systemOfMeasurement) {
+               unitsAgree = false;
+            }
+         }
+
+         int const decimalPlaces = decimalPlacesComboBox->currentData().toInt();
+         if (!commonDecimalPlaces) {
+            commonDecimalPlaces = decimalPlaces;
+         } else if (*commonDecimalPlaces != decimalPlaces) {
+            decimalPlacesAgree = false;
+         }
+      }
+
+      // Note that findData returns -1 if not found, which is what we want if, eg, everything is Imperial
+      this->m_simpleUnitsComboBox->setCurrentIndex(
+         (unitsAgree && commonSystemOfMeasurement) ?
+            this->m_simpleUnitsComboBox->findData(QVariant::fromValue(static_cast<int>(*commonSystemOfMeasurement))) : -1
+      );
+      this->m_simpleDecimalPlacesComboBox->setCurrentIndex(
+         (decimalPlacesAgree && commonDecimalPlaces) ?
+            this->m_simpleDecimalPlacesComboBox->findData(QVariant(*commonDecimalPlaces)) : -1
+      );
+      return;
+   }
+
+   /**
+    * \brief The user has chosen units in simple mode, so set the advanced mode combo boxes accordingly
+    */
+   void applySimpleModeUnits() {
+      QVariant const selected = this->m_simpleUnitsComboBox->currentData();
+      if (!selected.isValid()) {
+         return;
+      }
+      auto const systemOfMeasurement = static_cast<Measurement::SystemOfMeasurement>(selected.toInt());
+      for (auto const & [physicalQuantity, label, unitSystemComboBox, decimalPlacesComboBox] : this->m_physicalQuantityRows) {
+         if (simpleModeSetsUnitsFor(physicalQuantity)) {
+            Measurement::UnitSystem const & unitSystem =
+               Measurement::UnitSystem::getInstance(systemOfMeasurement, physicalQuantity);
+            unitSystemComboBox->setCurrentIndex(unitSystemComboBox->findData(unitSystem.uniqueName));
+         }
+      }
+      return;
+   }
+
+   /**
+    * \brief The user has chosen decimal places in simple mode, so set the advanced mode combo boxes accordingly
+    */
+   void applySimpleModeDecimalPlaces() {
+      QVariant const selected = this->m_simpleDecimalPlacesComboBox->currentData();
+      if (!selected.isValid()) {
+         return;
+      }
+      for (auto const & [physicalQuantity, label, unitSystemComboBox, decimalPlacesComboBox] : this->m_physicalQuantityRows) {
+         decimalPlacesComboBox->setCurrentIndex(decimalPlacesComboBox->findData(selected));
+      }
       return;
    }
 
@@ -492,7 +737,7 @@ public:
       for (auto const & [physicalQuantity, label] : this->m_physicalQuantityLabels) {
          label->setText(Measurement::physicalQuantityDisplayNames[physicalQuantity]);
       }
-      for (auto const & [physicalQuantity, unitSystemComboBox, decimalPlacesComboBox] : this->m_physicalQuantityRows) {
+      for (auto const & [physicalQuantity, label, unitSystemComboBox, decimalPlacesComboBox] : this->m_physicalQuantityRows) {
          // Same order as in configure_unitCombos
          auto unitSystems = Measurement::UnitSystem::getUnitSystems(physicalQuantity);
          std::reverse(unitSystems.begin(), unitSystems.end());
@@ -501,6 +746,28 @@ public:
          }
          decimalPlacesComboBox->setItemText(0, tr("Default"));
       }
+      this->m_unitsAdvancedModeSwitch->setText(tr("Advanced Mode"));
+      this->m_unitsAdvancedModeSwitch->setToolTip(
+         tr("In advanced mode, you can choose units and decimal places separately for each type of measurement")
+      );
+      this->m_simpleUnitsLabel        ->setText(tr("Units"));
+      this->m_simpleDecimalPlacesLabel->setText(tr("Decimal places"));
+      for (int ii = 0; ii < this->m_simpleUnitsComboBox->count(); ++ii) {
+         this->m_simpleUnitsComboBox->setItemText(
+            ii,
+            Measurement::getDisplayName(
+               static_cast<Measurement::SystemOfMeasurement>(this->m_simpleUnitsComboBox->itemData(ii).toInt())
+            )
+         );
+      }
+      this->m_simpleUnitsComboBox->setPlaceholderText(tr("Mixed"));
+      this->m_simpleUnitsComboBox->setToolTip(
+         tr("Sets the units for weight, volume, length, temperature and other measurements that can be Metric or US "
+            "Customary.  Units for color, gravity, etc can be set in advanced mode.")
+      );
+      this->m_simpleDecimalPlacesComboBox->setItemText(0, tr("Default"));
+      this->m_simpleDecimalPlacesComboBox->setPlaceholderText(tr("Mixed"));
+      this->m_simpleDecimalPlacesComboBox->setToolTip(tr("Sets the number of decimal places for all measurements"));
       this->m_self.dateComboBox->setItemText(0, tr("mm-dd-YYYY"));
       this->m_self.dateComboBox->setItemText(1, tr("dd-mm-YYYY"));
       this->m_self.dateComboBox->setItemText(2, tr("YYYY-mm-dd"));
@@ -556,7 +823,7 @@ public:
          this->m_self.comboBox_lang->setCurrentIndex(index);
       }
 
-      for (auto const & [physicalQuantity, unitSystemComboBox, decimalPlacesComboBox] : this->m_physicalQuantityRows) {
+      for (auto const & [physicalQuantity, label, unitSystemComboBox, decimalPlacesComboBox] : this->m_physicalQuantityRows) {
          unitSystemComboBox->setCurrentIndex(
             unitSystemComboBox->findData(Measurement::getDisplayUnitSystem(physicalQuantity).uniqueName)
          );
@@ -567,6 +834,7 @@ public:
          );
       }
       this->m_self.dateComboBox->setCurrentIndex(this->m_self.dateComboBox->findData(Localization::getDateFormat()));
+      this->setUnitsTabMode();
 
       this->m_self.colorFormulaComboBox->setValue(ColorMethods::formula);
       this->m_self.  ibuFormulaComboBox->setValue(  IbuMethods::formula);
@@ -717,6 +985,7 @@ public:
     */
    struct PhysicalQuantityRow {
       Measurement::PhysicalQuantity physicalQuantity;
+      QLabel *                      label;
       QComboBox *                   unitSystemComboBox;
       QComboBox *                   decimalPlacesComboBox;
    };
@@ -724,6 +993,15 @@ public:
 
    //! The labels for the rows in \c m_physicalQuantityRows -- see \c retranslateUnitsTab
    std::vector<std::pair<Measurement::PhysicalQuantity, QLabel *>> m_physicalQuantityLabels;
+
+   //! \name Simple/advanced mode controls on the "Units & Precision" tab.  (All owned by their Qt parent.)
+   //! @{
+   ToggleSwitch * m_unitsAdvancedModeSwitch     = nullptr;
+   QLabel *       m_simpleUnitsLabel            = nullptr;
+   QComboBox *    m_simpleUnitsComboBox         = nullptr;
+   QLabel *       m_simpleDecimalPlacesLabel    = nullptr;
+   QComboBox *    m_simpleDecimalPlacesComboBox = nullptr;
+   //! @}
 
 };
 
@@ -993,7 +1271,7 @@ void OptionDialog::saveAndClose() {
 bool OptionDialog::saveDefaultUnits() {
    bool okay = true;
 
-   for (auto const & [physicalQuantity, unitSystemComboBox, decimalPlacesComboBox] : this->pimpl->m_physicalQuantityRows) {
+   for (auto const & [physicalQuantity, label, unitSystemComboBox, decimalPlacesComboBox] : this->pimpl->m_physicalQuantityRows) {
       okay &= saveComboBoxChoiceOfUnitSystem(*unitSystemComboBox, physicalQuantity);
       okay &= saveComboBoxChoiceOfDecimalPlaces(*decimalPlacesComboBox, physicalQuantity);
    }
