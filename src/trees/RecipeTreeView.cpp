@@ -17,6 +17,7 @@
 #include "trees/RecipeTreeView.h"
 
 #include "MainWindow.h"
+#include "model/RecipeUtils.h"
 
 #ifdef MANUALLY_INCLUDE_MOC
    // Explicitly doing this include reduces potential problems with AUTOMOC when compiling with CMake
@@ -31,9 +32,11 @@ void RecipeTreeView::init(AncestorDialog & ancestorDialog, OptionDialog & option
    return;
 }
 
-bool RecipeTreeView::ancestorsAreShowing(QModelIndex ndx) {
-   QModelIndex translated = m_treeSortFilterProxy.mapToSource(ndx);
-   return this->m_model.showChild(translated);
+void RecipeTreeView::ensureShown(Recipe const & recipe) {
+   if (!this->m_model.findElement(&recipe).isValid()) {
+      this->m_model.showAncestors(this->m_model.findElement(RecipeUtils::latestVersion(recipe).get()));
+   }
+   return;
 }
 
 void RecipeTreeView::versionedRecipe(Recipe * descendant) {
@@ -76,7 +79,14 @@ void RecipeTreeView::spawnRecipe() {
    return;
 }
 
-void RecipeTreeView::brewItHelper   () { MainWindow::instance().brewItHelper   (); return; }
+void RecipeTreeView::brewItHelper() {
+   if (auto const recipe = this->getFirstSelectedPrimary()) {
+      MainWindow::instance().setRecipe(recipe.get());
+      MainWindow::instance().brewItHelper();
+   }
+   return;
+}
+
 void RecipeTreeView::brewAgainHelper() { MainWindow::instance().brewAgainHelper(); return; }
 void RecipeTreeView::changeBrewDate () { MainWindow::instance().changeBrewDate (); return; }
 

@@ -40,6 +40,7 @@
 #include <QMessageBox>
 
 #include "database/ObjectStoreWrapper.h"
+#include "model/RecipeUtils.h"
 #include "trees/TreeNode.h"
 #include "trees/TreeModel.h"
 #include "trees/TreeModelChangeGuard.h"
@@ -928,7 +929,17 @@ public:
       //
       std::shared_ptr<NE> const owner = sne->owner();
 
-      QModelIndex const ownerIndex = this->findElement(owner.get());
+      QModelIndex ownerIndex = owner ? this->findElement(owner.get()) : QModelIndex{};
+      if constexpr (std::same_as<NE, Recipe>) {
+         // If a Recipe's ancestors are not being shown, then their BrewLogs are shown directly under the Recipe
+         if (owner && !ownerIndex.isValid()) {
+            ownerIndex = this->findElement(RecipeUtils::latestVersion(*owner).get());
+         }
+      }
+      if (!ownerIndex.isValid()) {
+         return {};
+      }
+
       //
       // Secondary elements can only be stored inside of primary ones (eg BrewLog cannot live directly in a folder or
       // in another BrewLog), so this cast is safe.

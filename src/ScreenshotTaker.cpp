@@ -333,11 +333,7 @@ namespace {
             ObjectStoreWrapper::insert(crystalMaltPurchase);
          }
 
-         //
-         // NB: Brew It! acts on the recipe selected in the tree, so we make sure that is our recipe.
-         //
-         mw.treeView_recipe->setSelected(mw.treeView_recipe->findElement(recipe.get()));
-         settle();
+         // NB: Brew It! acts on the current recipe, which is ours because MainWindow::createRecipe made it so
          mw.brewItHelper();
          settle();
          //

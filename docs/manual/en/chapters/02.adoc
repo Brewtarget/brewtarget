@@ -97,7 +97,12 @@ To move things between folders, drag them.  You can select several items with kb
 === Brew Logs
 
 Each time you brew a recipe (see Chapter 1), {app-name} creates a brew log, which appears under the recipe in the
-recipe tree.  Right-click a brew log for these options:
+recipe tree.  To open a brew log, double-click it in the tree, or choose it from menu:Recipe[Past Brews], which lists
+all the brew logs for the current recipe, most recent first.  If the brew log is for a different recipe from the one
+that is open, or for a snapshot of it (see below), then {app-name} also opens that recipe or snapshot, so that you see
+what you brewed.
+
+Right-click a brew log in the tree for these options:
 
 * *Brew again* makes a new brew log for today, copied from the selected one, and takes the ingredients out of your
   inventory again.  This is quicker than Brew It! when you brew the same recipe the same way.
@@ -112,7 +117,8 @@ change the recipe -- eg to tweak the hops for next time -- you would lose that. 
 Snapshots are off by default.  To turn them on, go to the *Recipe Snapshots* tab of menu:Edit[Options] and tick *Enable
 Automatic Snapshots*.  Then, the first time you change a recipe after brewing it, {app-name} first takes a snapshot of
 the recipe as it was, and moves the brew logs to the snapshot.  The recipe you are editing then carries on as before.
-Snapshots are locked, so that they stay as they were brewed.
+Snapshots are locked, so that they stay as they were brewed.  You can still brew a snapshot, but {app-name} asks you to
+confirm, in case you meant to brew the latest version of the recipe.
 
 image::screenshots/recipeTree.png["The recipe tree, showing a snapshot of a recipe with its brew log",pdfwidth=40%]
 

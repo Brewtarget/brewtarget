@@ -42,6 +42,7 @@
 #include <cmath>
 #include <memory>
 #include <mutex> // For std::once_flag etc
+#include <tuple>
 
 #include <QAction>
 #include <QBrush>
@@ -57,6 +58,7 @@
 #include <QLineEdit>
 #include <QList>
 #include <QMainWindow>
+#include <QMenu>
 #include <QMessageBox>
 #include <QPen>
 #include <QPixmap>
@@ -646,16 +648,18 @@ public:
       return nullptr;
    }
 
+   //! \brief The text we use for a brew log, both on its tab and on the "> Recipe > Past Brews" menu
+   [[nodiscard]] static QString getBrewLogText(BrewLog const & brewLog) {
+      QString const batchNumber{brewLog.name().simplified()};
+      // Show batch number if and only if it is set
+      return batchNumber.isEmpty() ?
+         brewLog.brewDate_short() :
+         QString{"%1 - %2"}.arg(brewLog.brewDate_short(), batchNumber);
+   }
+
    void updateBrewLogTabText(BrewLog const & brewLog, BrewLogWidget const & widget) const {
       auto const tabIndex = this->m_self.tabWidget_recipeView->indexOf(&widget);
-      QString const batchNumber{brewLog.name().simplified()};
-      QString const tabText{
-         // Show batch number if and only if it is set
-         batchNumber.isEmpty() ?
-            brewLog.brewDate_short() :
-            QString{"%1 - %2"}.arg(brewLog.brewDate_short(), batchNumber)
-      };
-      this->m_self.tabWidget_recipeView->setTabText(tabIndex, tabText);
+      this->m_self.tabWidget_recipeView->setTabText(tabIndex, getBrewLogText(brewLog));
       this->m_self.tabWidget_recipeView->setTabToolTip(
          tabIndex,
          tr("Brew Log #%1 for brew on %2").arg(brewLog.key()).arg(brewLog.brewDate_short())
@@ -782,61 +786,121 @@ public:
       return;
    }
 
-   void setBrewLogByIndex(QModelIndex const & index) const {
+   /**
+    * \brief Open a brew log in a tab (or switch to its tab if it is already open) and select it in the recipe tree.
+    *
+    *        If the brew log does not belong to the current recipe, we first switch to the recipe it does belong to, so
+    *        that the recipe shown in the main window is always the one that was brewed.  NB: With versioning, this can
+    *        mean switching to an ancestor (aka snapshot) of the current recipe.
+    */
+   void openBrewLog(BrewLog & brewLog) {
+      RecipeTreeView & treeView = *this->m_self.treeView_recipe;
+      if (auto const recipe = brewLog.recipe()) {
+         if (recipe.get() != this->m_recipeObs) {
+            // Note that this closes any brew log tabs that are open for the previous recipe
+            this->m_self.setRecipe(recipe.get());
+         }
+         // Usually setRecipe will already have done this, but not if the recipe was already the current one
+         treeView.ensureShown(*recipe);
+      } else {
+         // This shouldn't happen, but we can still show the brew log
+         qWarning() << Q_FUNC_INFO << "No recipe for" << brewLog;
+      }
 
-      auto bNote = this->m_self.treeView_recipe->getItem<BrewLog>(index);
-      if (!bNote) {
+      this->setBrewLog(brewLog);
+      this->m_self.setTreeSelection(treeView.findElement(&brewLog));
+      return;
+   }
+
+   void setBrewLogByIndex(QModelIndex const & index) {
+      // NB: index might not be valid after the call to openBrewLog, as that can change the structure of the tree
+      if (auto const brewLog = this->m_self.treeView_recipe->getItem<BrewLog>(index)) {
+         this->openBrewLog(*brewLog);
+      }
+      return;
+   }
+
+   /**
+    * \brief Fill in the "> Recipe > Past Brews" sub-menu with the brew logs of all versions of the current recipe, most
+    *        recent first.
+    *
+    *        We do this each time the Recipe menu is about to be shown.  This is simpler than trying to update the
+    *        sub-menu every time the current recipe changes, or a brew log is added, deleted, modified, etc.
+    */
+   void populatePastBrewsMenu() {
+      QMenu & menu = *this->m_self.menuPastBrews;
+      menu.clear();
+
+      //
+      // With versioning, BrewLogs belong to the version of the Recipe that was brewed, so we need to include those of
+      // other versions of the current Recipe.  We start from the latest version because opening a BrewLog can make an
+      // older version the current Recipe (see openBrewLog), and that should not make more recent brews disappear from
+      // the menu.
+      //
+      QList<std::shared_ptr<BrewLog>> brewLogs;
+      if (this->m_recipeObs) {
+         brewLogs = RecipeUtils::brewLogsForRecipeAndAncestors(*RecipeUtils::latestVersion(*this->m_recipeObs));
+      }
+      std::sort(brewLogs.begin(),
+                brewLogs.end(),
+                [](std::shared_ptr<BrewLog> const & lhs, std::shared_ptr<BrewLog> const & rhs) {
+                   // For two brews on the same day, assume the one with the higher ID is more recent
+                   return std::make_tuple(lhs->brewDate(), lhs->key()) > std::make_tuple(rhs->brewDate(), rhs->key());
+                });
+
+      for (auto const & brewLog : brewLogs) {
+         // Batch number is free text, so we have to stop Qt treating any ampersand in it as marking a keyboard shortcut
+         QAction * action = menu.addAction(getBrewLogText(*brewLog).replace("&", "&&"));
+         // The action lives until the next time we populate the menu, so it should not keep a deleted BrewLog alive
+         std::weak_ptr<BrewLog> const weakBrewLog{brewLog};
+         this->m_self.connect(action, &QAction::triggered, &this->m_self, [this, weakBrewLog]() {
+            if (auto const selectedBrewLog = weakBrewLog.lock()) {
+               this->openBrewLog(*selectedBrewLog);
+            }
+         });
+      }
+
+      menu.setEnabled(!brewLogs.isEmpty());
+      return;
+   }
+
+   /**
+    * \brief If the current recipe has been deleted, switch to another one, so that the main window does not carry on
+    *        showing (and Brew It! etc do not act on) a recipe that no longer exists.
+    */
+   void replaceDeletedCurrentRecipe() {
+      if (!this->m_recipeObs || !this->m_recipeObs->deleted()) {
          return;
       }
 
-      Recipe* parent  = ObjectStoreWrapper::getByIdRaw<Recipe>(bNote->recipeId());
-      QModelIndex pNdx = this->m_self.treeView_recipe->parentIndex(index);
-
-      // This gets complex. Versioning means we can't just clear the open brewLog tabs out.
-      if (parent != this->m_recipeObs) {
-         if (!this->m_recipeObs->isMyAncestor(*parent)) {
-            this->m_self.setRecipe(parent);
-         } else if (this->m_self.treeView_recipe->ancestorsAreShowing(pNdx)) {
-            this->closeAllBrewLogTabs();
-
-            this->m_self.setRecipe(parent);
-         }
+      // After a deletion, the tree normally selects an adjacent item.  If that's a Recipe then it's the obvious choice.
+      std::shared_ptr<Recipe> replacement = this->m_self.treeView_recipe->getFirstSelectedPrimary();
+      if (!replacement || replacement->deleted()) {
+         auto const recipes = ObjectStoreWrapper::getAllDisplayable<Recipe>();
+         replacement = recipes.isEmpty() ? nullptr : recipes.first();
       }
-
-      this->setBrewLog(*bNote);
+      if (replacement) {
+         this->m_self.setRecipe(replacement.get());
+      }
       return;
    }
+
    /**
-    * \brief Gets the first selected Recipe
+    * \brief Gets the first selected BrewLog
     */
-   std::shared_ptr<Recipe> getSelectedRecipe() {
+   std::shared_ptr<BrewLog> getSelectedBrewLog() {
       for (QModelIndex selected : this->m_self.treeView_recipe->selectionModel()->selectedRows()) {
-         if (auto recipe = this->m_self.treeView_recipe->getItem<Recipe>(selected)) {
-            return recipe;
+         if (auto brewLog = this->m_self.treeView_recipe->getItem<BrewLog>(selected)) {
+            return brewLog;
          }
       }
       return nullptr;
    }
 
-   /**
-    * \brief Gets the first selected BrewLog and its Recipe
-    */
-   std::tuple<std::shared_ptr<BrewLog>, std::shared_ptr<Recipe>> getSelectedBrewLogAndRecipe() {
-      for (QModelIndex selected : this->m_self.treeView_recipe->selectionModel()->selectedRows()) {
-         QModelIndex parent = this->m_self.treeView_recipe->parentIndex(selected);
-         auto brewLog = this->m_self.treeView_recipe->getItem<BrewLog>(selected);
-         auto recipe  = this->m_self.treeView_recipe->getItem<Recipe  >(parent  );
-         if (brewLog && recipe) {
-            return {brewLog, recipe};
-         }
-      }
-      return {nullptr, nullptr};
-   }
-
    //! \brief copies an existing brewLog to a new brewday
    BrewLog * copySelectedBrewLog() {
-      auto [selectedBrewLog, recipe] = this->getSelectedBrewLogAndRecipe();
-      if (!selectedBrewLog || !recipe) {
+      auto const selectedBrewLog = this->getSelectedBrewLog();
+      if (!selectedBrewLog) {
          return nullptr;
       }
 
@@ -844,15 +908,36 @@ public:
       newBrewLog->setBrewDate();
       ObjectStoreWrapper::insert(newBrewLog);
 
-      if (recipe.get() != this->m_recipeObs) {
-         this->m_self.setRecipe(recipe.get());
-      }
-
-      this->setBrewLog(*newBrewLog);
-
-      this->m_self.setTreeSelection(this->m_self.treeView_recipe->findElement(newBrewLog.get()));
+      this->openBrewLog(*newBrewLog);
 
       return newBrewLog.get();
+   }
+
+   /**
+    * \brief If the recipe is a snapshot (aka ancestor), rather than the latest version, tell the user and ask whether
+    *        to go ahead anyway.  Opening an old brew log makes the snapshot that was brewed the current recipe (see
+    *        \c openBrewLog), and a snapshot usually has the same name as the latest version, so it would otherwise be
+    *        easy to brew an old version by accident.
+    *
+    * \return \c true if we should go ahead and create the brew log, \c false otherwise
+    */
+   bool confirmSnapshotForBrewing(Recipe const & recipe) {
+      auto const latestVersion = RecipeUtils::latestVersion(recipe);
+      if (latestVersion->key() == recipe.key()) {
+         return true;
+      }
+
+      QMessageBox::StandardButton const answer = QMessageBox::question(
+         &this->m_self,
+         MainWindow::tr("Recipe is a snapshot"),
+         MainWindow::tr("This is a snapshot of an earlier version of \"%1\", not the latest version of the "
+                        "recipe.").arg(latestVersion->name()) + "\n\n" +
+            MainWindow::tr("To brew the latest version, open it from the recipe tree first.  Do you want to brew this "
+                           "snapshot anyway?"),
+         QMessageBox::Yes | QMessageBox::No,
+         QMessageBox::No
+      );
+      return answer == QMessageBox::Yes;
    }
 
    /**
@@ -902,24 +987,21 @@ public:
    }
 
    /**
-    * \brief Creates a new BrewLog.  Called from MainWindow::brewItHelper().
+    * \brief Creates a new BrewLog for the current Recipe.  Called from MainWindow::brewItHelper().
     */
    BrewLog * createBrewLog() {
       //
-      // Note that we can be invoked in two ways:
-      //    - If the user right-clicks on the Recipe tree and selects "Brew It" then we first need to set the current
-      //      Recipe to the one chosen in the tree
-      //    - If the user clicks on the "Grain 2 Glass" icon, we just use the current recipe
+      // We always brew the Recipe shown in the main window, regardless of what is selected in the tree.  (If the user
+      // right-clicks on a Recipe in the tree and selects "Brew It!" then RecipeTreeView::brewItHelper will already have
+      // made that the current Recipe.)
       //
-      Recipe * recipe = this->getSelectedRecipe().get();
-      if (!recipe) {
-         recipe = this->m_recipeObs;
-      } else if (recipe != this->m_recipeObs) {
-         this->m_self.setRecipe(recipe);
+      Recipe * const recipe = this->m_recipeObs;
+      if (!recipe || recipe->deleted()) {
+         // I think this is only possible if there are no Recipes at all, but we might as well cover all the bases.
+         return nullptr;
       }
 
-      if (!recipe) {
-         // I think this is only possible if there are no Recipes at all, but we might as well cover al the bases.
+      if (!this->confirmSnapshotForBrewing(*recipe)) {
          return nullptr;
       }
 
@@ -932,14 +1014,7 @@ public:
       brewLog->setBrewDate();
       ObjectStoreWrapper::insert(brewLog);
 
-      this->setBrewLog(*brewLog);
-
-      QModelIndex brewLogIndex = this->m_self.treeView_recipe->findElement(brewLog.get());
-      if (brewLogIndex.isValid()) {
-         this->m_self.setTreeSelection(brewLogIndex);
-      } else {
-         qWarning() << Q_FUNC_INFO << "Unable to find newly created BrewLog in Recipe tree";
-      }
+      this->openBrewLog(*brewLog);
 
       return brewLog.get();
    }
@@ -1258,6 +1333,13 @@ void MainWindow::initialiseAndMakeVisible() {
            this,
            &MainWindow::brewLogDeleted);
 
+   // We use a queued connection so that, by the time we are called, the recipe tree has finished updating itself
+   connect(&ObjectStoreTyped<Recipe>::getInstance(),
+           &ObjectStoreTyped<Recipe>::signalObjectDeleted,
+           this,
+           [this]() { this->pimpl->replaceDeletedCurrentRecipe(); },
+           Qt::QueuedConnection);
+
    //
    // Read in any new ingredients, styles, example recipes etc
    //
@@ -1533,7 +1615,7 @@ void MainWindow::restoreSavedState() {
 void MainWindow::setupTriggers() {
    // Connect actions defined in *.ui files to methods in code
    connect(actionExit                      , &QAction::triggered, this                                      , &QWidget::close                    ); // > File > Exit
-   connect(actionAbout                     , &QAction::triggered, this->pimpl->m_aboutDialog.get()          , &QWidget::show                     ); // > About > About Brewken
+   connect(actionAbout                     , &QAction::triggered, this->pimpl->m_aboutDialog.get()          , &QWidget::show                     ); // > About > About Brewtarget
    connect(actionHelp                      , &QAction::triggered, this->pimpl->m_helpDialog.get()           , &QWidget::show                     ); // > About > Help
 
    connect(actionNewRecipe                 , &QAction::triggered, this                                      , &MainWindow::newRecipe             ); // > File > New Recipe
@@ -1578,6 +1660,7 @@ void MainWindow::setupTriggers() {
    connect(actionAncestors                 , &QAction::triggered, this                                      , &MainWindow::setAncestor           ); // > Tools > Ancestors
    connect(actionDeleteSelected            , &QAction::triggered, this                                      , &MainWindow::deleteSelected        );
    connect(action_brewit                   , &QAction::triggered, this                                      , &MainWindow::brewItHelper          );
+   connect(menuRecipe                      , &QMenu::aboutToShow  , this, [this]() { this->pimpl->populatePastBrewsMenu(); }); // > Recipe > Past Brews
    //One Dialog to rule them all, at least all printing and export.
    connect(actionPrint                     , &QAction::triggered, this->pimpl->m_printAndPreviewDialog.get(), &QWidget::show                     ); // > File > Print and Preview
 
@@ -1794,6 +1877,7 @@ void MainWindow::setRecipe(Recipe * recipe) {
       connect(boil.get(), &NamedEntity::changed, this, &MainWindow::recipeChanged);
    }
 
+   treeView_recipe->ensureShown(*this->pimpl->m_recipeObs);
    QModelIndex const rIdx = treeView_recipe->findElement(this->pimpl->m_recipeObs);
    this->setTreeSelection(rIdx);
 
@@ -2657,18 +2741,8 @@ void MainWindow::setTreeSelection(QModelIndex index) {
       return;
    }
 
-   TreeView *activeTreeView = this->getActiveTreeView();
-   if (!activeTreeView) {
-      activeTreeView = qobject_cast<TreeView*>(treeView_recipe);
-   }
-
-   // Couldn't cast the activeTreeView index to a TreeView
-   if (!activeTreeView) {
-      qDebug() << Q_FUNC_INFO << "Couldn't cast the activeTreeView index to a TreeView";
-      return;
-   }
-
-   activeTreeView->setSelected(index);
+   // We are only ever called with an index from the recipe tree, which is not necessarily the tree that's being shown
+   this->treeView_recipe->setSelected(index);
 
    return;
 }
@@ -3097,8 +3171,9 @@ void MainWindow::brewLogDeleted([[maybe_unused]] int brewLogId, std::shared_ptr<
 
    //
    // We don't check whether the BrewLog belongs to the current Recipe, because, with versioning, BrewLogs belong to
-   // the version of the Recipe that was brewed -- ie, often, one of the current Recipe's ancestors -- and those can
-   // also be open in tabs (see setBrewLogByIndex).  If the BrewLog isn't open in a tab, closeBrewLogTab does nothing.
+   // the version of the Recipe that was brewed.  Eg, if the current Recipe is versioned while one of its BrewLogs is
+   // open in a tab, that BrewLog will now belong to the current Recipe's ancestor.  If the BrewLog isn't open in a tab,
+   // closeBrewLogTab does nothing.
    //
    this->pimpl->closeBrewLogTab(*deletedBrewLog);
 
