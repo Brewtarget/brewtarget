@@ -1,6 +1,7 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * serialization/json/JsonMeasureableUnitsMapping.cpp is part of Brewtarget, and is copyright the following authors 2023-2024:
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Rodrigo F A <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -23,14 +24,20 @@
 
 JsonMeasureableUnitsMapping::JsonMeasureableUnitsMapping(std::initializer_list<decltype(nameToUnit)::value_type> init,
                                                          JsonXPath const unitField,
-                                                         JsonXPath const valueField) :
+                                                         JsonXPath const valueField,
+                                                         bool const integerValues) :
    nameToUnit{init},
    unitField{unitField},
-   valueField{valueField} {
+   valueField{valueField},
+   m_integerValues{integerValues} {
    return;
 }
 
 JsonMeasureableUnitsMapping::~JsonMeasureableUnitsMapping() = default;
+
+bool JsonMeasureableUnitsMapping::valuesAreIntegers() const {
+   return this->m_integerValues;
+}
 
 std::string_view JsonMeasureableUnitsMapping::getNameForUnit(Measurement::Unit const & unitToMatch) const {
    // We could use std::find_if here with a lambda, but a loop with structured bindings is more concise in this instance

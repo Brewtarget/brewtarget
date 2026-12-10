@@ -1,6 +1,7 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * serialization/json/JsonRecord.cpp is part of Brewtarget, and is copyright the following authors 2020-2026:
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Rodrigo F A <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -16,8 +17,10 @@
 #include "serialization/json/JsonRecord.h"
 
 #include <cmath>
+#include <cstdint>
 #include <optional>
 #include <string_view>
+#include <utility>
 #include <system_error>
 
 #include <QDate>
@@ -316,6 +319,35 @@ namespace {
             *recordDefinition.m_namedEntityClassName << "as value" << value << "is not finite";
       }
       return valueIsFinite;
+   }
+
+   /**
+    * \brief BeerJSON requires an integer time.  A whole number of canonical minutes stays in minutes.  Anything else
+    *        is the nearest number of seconds, which is the finest unit the schema allows.
+    *
+    * \return The unit and integer to write, or \c std::nullopt when this mapping does not require integers.
+    */
+   std::optional<std::pair<Measurement::Unit const *, std::int64_t>> integerQuantity(
+      JsonMeasureableUnitsMapping const & unitsMapping,
+      Measurement::Unit const & canonicalUnit,
+      double const canonicalQuantity
+   ) {
+      if (!unitsMapping.valuesAreIntegers()) {
+         return std::nullopt;
+      }
+      auto const isWhole = [](double const number) {
+         return std::abs(number - std::round(number)) < 1e-4;
+      };
+      if (isWhole(canonicalQuantity)) {
+         return std::pair{&canonicalUnit, static_cast<std::int64_t>(std::llround(canonicalQuantity))};
+      }
+      Measurement::Unit const * const seconds = unitsMapping.findUnit(
+         "sec",
+         JsonMeasureableUnitsMapping::MatchType::CaseSensitive
+      );
+      Q_ASSERT(seconds);
+      double const inSeconds = seconds->fromCanonical(canonicalQuantity);
+      return std::pair{seconds, static_cast<std::int64_t>(std::llround(inSeconds))};
    }
 
 
@@ -1171,13 +1203,20 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
             }
             qDebug() << Q_FUNC_INFO << canonicalUnit;
 
-            // Now we found canonical units, we need to find the right string to represent them
-            auto unitName = unitsMapping->getNameForUnit(canonicalUnit);
-            qDebug() << Q_FUNC_INFO << std::string(unitName).c_str();
+            // Now we found canonical units, we need to find the right string to represent them.  BeerJSON time values
+            // have to be integers, so a fractional number of minutes is written as seconds instead.
             recordDataAsObject[key].emplace_object();
             auto & measurementWithUnits = recordDataAsObject[key].as_object();
-            measurementWithUnits.emplace(unitsMapping->unitField.asKey(),  unitName);
-            measurementWithUnits.emplace(unitsMapping->valueField.asKey(), value.toDouble());
+            if (auto const asInteger = integerQuantity(*unitsMapping, canonicalUnit, value.toDouble())) {
+               auto const unitName = unitsMapping->getNameForUnit(*asInteger->first);
+               measurementWithUnits.emplace(unitsMapping->unitField.asKey(),  unitName);
+               measurementWithUnits.emplace(unitsMapping->valueField.asKey(), asInteger->second);
+            } else {
+               auto unitName = unitsMapping->getNameForUnit(canonicalUnit);
+               qDebug() << Q_FUNC_INFO << std::string(unitName).c_str();
+               measurementWithUnits.emplace(unitsMapping->unitField.asKey(),  unitName);
+               measurementWithUnits.emplace(unitsMapping->valueField.asKey(), value.toDouble());
+            }
          }
          break;
 

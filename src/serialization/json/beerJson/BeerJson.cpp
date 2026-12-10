@@ -1,6 +1,7 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * serialization/json/beerJson/BeerJson.cpp is part of Brewtarget, and is copyright the following authors 2021-2026:
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Rodrigo F A <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -186,12 +187,15 @@ namespace {
    JsonSingleUnitSpecifier const BEER_JSON_ACIDITY_UNIT{{"pH"}};
 
    JsonMeasureableUnitsMapping const BEER_JSON_TIME_UNIT_MAPPER {
-      // TimeUnitType in measurable_units.json in BeerJSON schema
+      // TimeUnitType in measurable_units.json in BeerJSON schema.  value is an integer, unlike dotBeer.
       {{"sec" , &Measurement::Units::seconds},
        {"min" , &Measurement::Units::minutes},
        {"hr"  , &Measurement::Units::hours  },
        {"day" , &Measurement::Units::days   },
-       {"week", &Measurement::Units::weeks  }}
+       {"week", &Measurement::Units::weeks  }},
+      JsonXPath{"unit"},
+      JsonXPath{"value"},
+      true
    };
 
    JsonMeasureableUnitsMapping const BEER_JSON_VISCOSITY_UNIT_MAPPER {

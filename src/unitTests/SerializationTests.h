@@ -1,6 +1,7 @@
 /*======================================================================================================================
  * unitTests/SerializationTests.h is part of Brewtarget, and is copyright the following authors 2009-2026:
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Rodrigo F A <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -139,6 +140,12 @@ private slots:
     * \brief Check \c Equipment::clearUnusedOptionalVessels treats the mash tun as an optional vessel
     */
    void testClearUnusedMashTun();
+
+   /**
+    * \brief BeerJSON time values are integers.  A whole number of minutes stays in minutes; any other duration is
+    *        written as the nearest number of seconds.  dotBeer still writes a fractional number of minutes.
+    */
+   void testBeerJsonIntegerTimes();
 };
 
 #endif
