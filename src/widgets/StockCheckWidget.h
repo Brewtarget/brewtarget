@@ -63,6 +63,12 @@ public slots:
    void scheduleRefresh();
 
 private slots:
+   /**
+    * \brief Pops up the menu for choosing units and decimal places when the user right-clicks the header of an amount
+    *        column -- as for other tables (see \c BtTableModel::contextMenu)
+    */
+   void headerContextMenu(QPoint const & point);
+
    void batchMultiplierChanged(double value);
    void onlyToBuyToggled(bool checked);
    void refresh();

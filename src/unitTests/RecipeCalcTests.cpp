@@ -1838,6 +1838,34 @@ void RecipeCalcTests::testStockCheck() {
    QVERIFY(!cellText(1, StockCheckTableModel::Column::Notes).isEmpty());
    QVERIFY( cellText(4, StockCheckTableModel::Column::Notes).isEmpty());
 
+   //
+   // The user can choose units and decimal places for the amount columns, as for other tables.  Here we force US
+   // Customary with no decimal places for the Needed column and check the other amount columns are unaffected.
+   //
+   QVERIFY( StockCheckTableModel::hasDisplaySettings(StockCheckTableModel::Column::Needed));
+   QVERIFY(!StockCheckTableModel::hasDisplaySettings(StockCheckTableModel::Column::Notes ));
+   {
+      StockCheckTableModel::ColumnDisplaySettings const neededSettings{StockCheckTableModel::Column::Needed};
+      neededSettings.setForcedSystemOfMeasurement(Measurement::SystemOfMeasurement::UsCustomary);
+      neededSettings.setForcedDecimalPlaces(Measurement::NumDecimalPlaces{0});
+      model.displaySettingsChanged(StockCheckTableModel::Column::Needed);
+      Measurement::Amount const maltNeeded{4.5, Measurement::Units::kilograms};
+      QCOMPARE(cellText(0, StockCheckTableModel::Column::Needed),
+               Measurement::displayAmount(maltNeeded,
+                                          std::nullopt,
+                                          Measurement::SystemOfMeasurement::UsCustomary,
+                                          std::nullopt,
+                                          Measurement::NumDecimalPlaces{0}));
+      QCOMPARE(cellText(0, StockCheckTableModel::Column::InStock),
+               Measurement::displayAmount(Measurement::Amount{4.0, Measurement::Units::kilograms}));
+      // Yeast is measured by count, which has only one unit system, so forcing US Customary must not cause a problem
+      QVERIFY(!cellText(4, StockCheckTableModel::Column::Needed).isEmpty());
+      // Put things back as they were so we don't affect other tests
+      neededSettings.setForcedSystemOfMeasurement(std::nullopt);
+      neededSettings.setForcedDecimalPlaces(std::nullopt);
+      QCOMPARE(cellText(0, StockCheckTableModel::Column::Needed), Measurement::displayAmount(maltNeeded));
+   }
+
    model.setOnlyShowItemsToBuy(true);
    model.refresh();
    QCOMPARE(model.rowCount()      , 2);

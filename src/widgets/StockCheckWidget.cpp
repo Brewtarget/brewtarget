@@ -31,6 +31,7 @@
 #include "model/StockUseIngredient.h"
 #include "model/Yeast.h"
 #include "qtModels/tableModels/StockCheckTableModel.h"
+#include "widgets/UnitAndScalePopUpMenu.h"
 
 #ifdef MANUALLY_INCLUDE_MOC
    // Explicitly doing this include reduces potential problems with AUTOMOC when compiling with CMake
@@ -47,6 +48,9 @@ StockCheckWidget::StockCheckWidget(QWidget * parent) :
    this->tableView_stockCheck->setModel(this->m_model);
    this->tableView_stockCheck->verticalHeader()->setVisible(false);
    this->tableView_stockCheck->horizontalHeader()->setStretchLastSection(true);
+   this->tableView_stockCheck->horizontalHeader()->setContextMenuPolicy(Qt::CustomContextMenu);
+   connect(this->tableView_stockCheck->horizontalHeader(), &QHeaderView::customContextMenuRequested,
+           this, &StockCheckWidget::headerContextMenu);
 
    //
    // A zero-interval single-shot timer means we recalculate once control returns to the event loop, however many
@@ -136,6 +140,38 @@ void StockCheckWidget::scheduleRefresh() {
    if (this->isVisible()) {
       this->m_refreshTimer.start();
    }
+   return;
+}
+
+void StockCheckWidget::headerContextMenu(QPoint const & point) {
+   QHeaderView * header = this->tableView_stockCheck->horizontalHeader();
+   int const section = header->logicalIndexAt(point);
+   if (section < 0) {
+      return;
+   }
+   auto const column = static_cast<StockCheckTableModel::Column>(section);
+   if (!StockCheckTableModel::hasDisplaySettings(column)) {
+      return;
+   }
+
+   StockCheckTableModel::ColumnDisplaySettings settings{column};
+   //
+   // Amounts in the table can be by mass, volume or count, so we pass Mass_Volume_Count, which means the menu offers
+   // a choice of system of measurement (eg Metric vs US Customary) and decimal places, but not scale.
+   //
+   std::unique_ptr<QMenu> menu = UnitAndScalePopUpMenu::create(this->tableView_stockCheck,
+                                                               Measurement::ChoiceOfPhysicalQuantity::Mass_Volume_Count,
+                                                               settings.getForcedSystemOfMeasurement(),
+                                                               std::nullopt,
+                                                               settings.getForcedDecimalPlaces());
+   std::optional<UnitAndScalePopUpMenu::Selection> const selection =
+      UnitAndScalePopUpMenu::exec(*menu, header->mapToGlobal(point));
+   if (!selection) {
+      return;
+   }
+   UnitAndScalePopUpMenu::applySelection(*selection, settings);
+   this->m_model->displaySettingsChanged(column);
+   this->tableView_stockCheck->resizeColumnsToContents();
    return;
 }
 

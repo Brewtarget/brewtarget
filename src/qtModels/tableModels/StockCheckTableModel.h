@@ -17,11 +17,15 @@
 #define QTMODELS_TABLEMODELS_STOCKCHECKTABLEMODEL_H
 #pragma once
 
+#include <optional>
+
 #include <QAbstractTableModel>
 #include <QList>
 #include <QPointer>
 #include <QString>
 
+#include "measurement/Measurement.h"
+#include "measurement/SystemOfMeasurement.h"
 #include "model/IngredientRequirement.h"
 
 // Forward declarations
@@ -38,6 +42,13 @@ class Recipe;
  *
  *        The model does not listen for changes itself; the owner calls \c refresh() when something has changed (see
  *        \c StockCheckWidget).
+ *
+ *        As with other tables, the user can right-click on the header of an amount column (Needed, In Stock, To Buy) to
+ *        choose the system of measurement (eg Metric vs US Customary) and number of decimal places for that column.
+ *        (Because a column can contain a mix of amounts measured by mass, volume and count, there is no choice of scale
+ *        -- just as for amount columns in \c RecipeAdditionMiscTableModel etc.)  These settings are stored via
+ *        \c SmartAmounts in the same way as for other tables.  Amounts in the Notes column follow the settings for the
+ *        In Stock column, since they are all about stock.
  */
 class StockCheckTableModel : public QAbstractTableModel {
    Q_OBJECT
@@ -100,6 +111,38 @@ public:
    //! \brief Whether we are hiding rows where there is already enough in stock
    bool onlyShowItemsToBuy() const;
 
+   /**
+    * \brief Whether the user can choose units and decimal places for the given column (ie whether it is one of the
+    *        amount columns)
+    */
+   static bool hasDisplaySettings(Column const column);
+
+   /**
+    * \brief The user's display settings for an amount column.  This has the setters that
+    *        \c UnitAndScalePopUpMenu::applySelection needs, so the caller can pass the result of the pop-up menu
+    *        straight in.  There is no scale setting, so \c setForcedRelativeScale does nothing.
+    */
+   class ColumnDisplaySettings {
+   public:
+      explicit ColumnDisplaySettings(Column const column);
+
+      std::optional<Measurement::SystemOfMeasurement> getForcedSystemOfMeasurement() const;
+      std::optional<Measurement::NumDecimalPlaces   > getForcedDecimalPlaces      () const;
+
+      void setForcedSystemOfMeasurement(std::optional<Measurement::SystemOfMeasurement      > forcedSystemOfMeasurement) const;
+      void setForcedRelativeScale      (std::optional<Measurement::UnitSystem::RelativeScale> forcedScale              ) const;
+      void setForcedDecimalPlaces      (std::optional<Measurement::NumDecimalPlaces         > forcedDecimalPlaces      ) const;
+
+   private:
+      char const * m_columnName;
+   };
+
+   /**
+    * \brief Call after changing a \c ColumnDisplaySettings, to get the view to redisplay the column (and, for In
+    *        Stock, the Notes column too)
+    */
+   void displaySettingsChanged(Column const column);
+
    //! \name Reimplemented from QAbstractTableModel
    //! @{
    int rowCount   (QModelIndex const & parent = QModelIndex()) const override;
@@ -122,6 +165,9 @@ private:
    };
 
    QString notes(Row const & row) const;
+
+   //! \brief Display \c amount using the user's settings, if any, for \c column
+   static QString displayAmount(Measurement::Amount const & amount, Column const column);
 
    QPointer<Recipe const> m_recipe;
    double                 m_batchMultiplier    = 1.0;
