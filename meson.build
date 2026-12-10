@@ -2118,7 +2118,7 @@ test('Test clear unused optional vessels'    , testRunner, args : ['Serializatio
 test('Test BeerXML null yield'               , testRunner, args : ['SerializationTests', 'testBeerXmlNullYield'              ], suite : 'serialization')
 test('Test NullSentinel'                     , testRunner, args : ['SerializationTests', 'testNullSentinel'                  ], suite : 'serialization')
 test('Test BeerJSON round trip'              , testRunner, args : ['SerializationTests', 'testBeerJsonRoundTrip'             ], suite : 'serialization')
-test('Test omit empty optional fields'       , testRunner, args : ['SerializationTests', 'testOmitEmptyOptionalFields'        ], suite : 'serialization')
+test('Test omit empty optional fields'       , testRunner, args : ['SerializationTests', 'testOmitEmptyOptionalFields'       ], suite : 'serialization')
 test('Test all-in-one equipment import'      , testRunner, args : ['SerializationTests', 'testAllInOneEquipmentImport'       ], suite : 'serialization')
 test('Test BeerXML foundation volume'        , testRunner, args : ['SerializationTests', 'testBeerXmlFoundationVolume'       ], suite : 'serialization')
 test('Test BeerXML mash tun figures'         , testRunner, args : ['SerializationTests', 'testBeerXmlMashTunFigures'         ], suite : 'serialization')

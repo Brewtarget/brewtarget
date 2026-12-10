@@ -17,6 +17,7 @@
 #include "serialization/xml/XmlRecordDefinition.h"
 
 #include <QDebug>
+#include <QVariant>
 
 #include "utils/EnumStringMapping.h"
 #include "serialization/xml/XmlRecord.h"
@@ -40,14 +41,12 @@ XmlRecordDefinition::FieldDefinition::FieldDefinition(FieldType    const type,
                                                       QString      const xPath,
                                                       PropertyPath const propertyPath,
                                                       ValueDecoder const valueDecoder,
-                                                      std::optional<Serialization::NullSentinel> const nullSentinel,
-                                                      bool const requiredInFile) :
+                                                      std::optional<Serialization::NullSentinel> const nullSentinel) :
    type{type},
    xPath{xPath},
    propertyPath{propertyPath},
    valueDecoder{valueDecoder},
-   nullSentinel{nullSentinel},
-   requiredInFile{requiredInFile} {
+   nullSentinel{nullSentinel} {
    // An XmlRecordDefinition address should be in the valueDecoder if and only if the record type is Record or
    // ListOfRecords.  Otherwise there's a coding error in the mappings in BeerXML.cpp.  We assert this also when we're
    // processing an XML file, but the advantage of doing so here is that we'll get a start-up error, so bugs will be
@@ -58,11 +57,30 @@ XmlRecordDefinition::FieldDefinition::FieldDefinition(FieldType    const type,
    Q_ASSERT((XmlRecordDefinition::FieldType::Record        == this->type ||
              XmlRecordDefinition::FieldType::ListOfRecords == this->type) ==
             std::holds_alternative<XmlRecordDefinition const *>(this->valueDecoder));
-   // We assert that nullSentinel can only be set for the types supported by Serialization::NullSentinel
-   Q_ASSERT(!this->nullSentinel ||
-            XmlRecordDefinition::FieldType::Double == this->type ||
-            XmlRecordDefinition::FieldType::Int    == this->type ||
-            XmlRecordDefinition::FieldType::UInt   == this->type);
+   // nullSentinel's QVariant type has to match the field.
+   if (this->nullSentinel) {
+      QMetaType const sentinelType = this->nullSentinel->m_value.metaType();
+      switch (this->type) {
+         case XmlRecordDefinition::FieldType::String:
+            Q_ASSERT(sentinelType == QMetaType::fromType<QString>());
+            break;
+         case XmlRecordDefinition::FieldType::ListOfRecords:
+            Q_ASSERT(sentinelType == QMetaType::fromType<QVariantList>());
+            break;
+         case XmlRecordDefinition::FieldType::Int:
+            Q_ASSERT(sentinelType == QMetaType::fromType<int>());
+            break;
+         case XmlRecordDefinition::FieldType::UInt:
+            Q_ASSERT(sentinelType == QMetaType::fromType<unsigned int>());
+            break;
+         case XmlRecordDefinition::FieldType::Double:
+            Q_ASSERT(sentinelType == QMetaType::fromType<double>());
+            break;
+         default:
+            Q_ASSERT(false);
+            break;
+      }
+   }
    return;
 }
 

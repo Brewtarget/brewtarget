@@ -364,18 +364,12 @@ public:
                       StringOutputValidator                     >; // FieldType::String
       ValueDecoder valueDecoder;
       /**
-       * \brief For fields that are required in the JSON but optional in our internal data model, this is what to
-       *        write if the property is not set (and, depending on \c Serialization::NullSentinel::mode, what to treat
-       *        as "not set" when reading).  See \c Serialization::NullSentinel.  Only supported for Double, Int, UInt,
-       *        MeasurementWithUnits and SingleUnitValue fields.
+       * \brief For fields that are required in the JSON but have no value stored, this is what to write (and,
+       *        depending on \c Serialization::NullSentinel::mode, what to treat as "not set" when reading).  See
+       *        \c Serialization::NullSentinel.  Supported for Double, Int, UInt, MeasurementWithUnits, SingleUnitValue,
+       *        String and ListOfRecords fields.  The sentinel's \c QVariant type must match the field.
        */
       std::optional<Serialization::NullSentinel> nullSentinel;
-      /**
-       * \brief True when the schema requires this field to be present even though we have nothing stored for it.
-       *        An empty string or an empty list is then still written.  Numeric fields that are required in the file
-       *        but optional in our model use \c nullSentinel instead.
-       */
-      bool requiredInFile;
       /**
        * \brief Trivial constructor allows us to default \c valueDecoder and saves us having to put & before every
        *        property name!
@@ -384,8 +378,7 @@ public:
                       JsonXPath xPath,
                       PropertyPath propertyPath,
                       ValueDecoder valueDecoder = ValueDecoder{},
-                      std::optional<Serialization::NullSentinel> nullSentinel = std::nullopt,
-                      bool requiredInFile = false);
+                      std::optional<Serialization::NullSentinel> nullSentinel = std::nullopt);
    };
 
    /**

@@ -319,29 +319,6 @@ namespace {
       return valueIsFinite;
    }
 
-   /**
-    * \brief BeerJSON and dotBeer require both \c notes and \c rating when \c taste is present, and neither field when
-    *        it is absent.  A rating of 0 and blank notes are how "not set" is stored, so if only one of them was
-    *        written, fill in the other.
-    */
-   void completeTasteObject(boost::json::value & recordData) {
-      if (!recordData.is_object()) {
-         return;
-      }
-      auto & record = recordData.as_object();
-      if (!record.contains("taste") || !record.at("taste").is_object()) {
-         return;
-      }
-      auto & taste = record.at("taste").as_object();
-      bool const hasNotes = taste.contains("notes");
-      bool const hasRating = taste.contains("rating");
-      if (hasRating && !hasNotes) {
-         taste.emplace("notes", "");
-      } else if (hasNotes && !hasRating) {
-         taste.emplace("rating", 0.0);
-      }
-      return;
-   }
 
 }
 
@@ -1072,7 +1049,8 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
             valueReplaced = fieldDefinition.nullSentinel->replaceNullWithSentinel<double>(value);
             break;
          default:
-            // It's a coding error to have a nullSentinel for other field types -- see JsonRecordDefinition.cpp
+            // String and list sentinels are not substituted here.  Those properties are not std::optional; blank
+            // strings and empty lists are handled in their own write paths below.
             break;
       }
       if (valueReplaced) {
@@ -1100,42 +1078,40 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
          break;
 
       case JsonRecordDefinition::FieldType::Double:
-         // taste/rating stores "not set" as 0.  BeerJSON and dotBeer then require taste/notes as well, which
-         // completeTasteObject fills in, or they drop the whole taste object when neither field is written.
          if (Optional::removeOptionalWrapperIfPresent<double>(value, propertyIsOptional) &&
-             okToWrite(this->m_recordDefinition, key, value.toDouble()) &&
-             !(std::string_view{fieldDefinition.xPath.asXPath_c_str()} == "taste/rating" &&
-               value.toDouble() == 0.0)) {
+             okToWrite(this->m_recordDefinition, key, value.toDouble())) {
             recordDataAsObject.emplace(key, value.toDouble());
          }
          break;
 
       case JsonRecordDefinition::FieldType::String:
-         // We mostly don't bother making string fields optional because empty string will suffice for a string value
-         // that is not specified.  An empty string is left out, unless the schema requires the field (requiredInFile)
-         // or a StringOutputValidator returned a value to write (including an empty one).  A validator that returns
-         // std::nullopt means the field must not be written, as for style_letter.
+         // An empty string means we have no value.  Leave the field out unless a null sentinel says the schema
+         // requires it (then write the sentinel).  A StringOutputValidator that returns std::nullopt, such as the
+         // style-letter validators, means the field must not be written.
          if (Optional::removeOptionalWrapperIfPresent<QString>(value, propertyIsOptional)) {
             //
             // Note that valueDecoder is usually not set for String fields, but, if it is set, it's a coding error for
             // it to be anything other than JsonRecordDefinition::StringOutputValidator.
             //
             std::optional<QString> valueAsQString = value.toString().trimmed();
-            bool const validatorRan = !std::holds_alternative<std::monostate>(fieldDefinition.valueDecoder);
-            if (validatorRan) {
+            if (!std::holds_alternative<std::monostate>(fieldDefinition.valueDecoder)) {
                Q_ASSERT(std::holds_alternative<JsonRecordDefinition::StringOutputValidator>(fieldDefinition.valueDecoder));
                auto const stringOutputValidator = std::get<JsonRecordDefinition::StringOutputValidator>(fieldDefinition.valueDecoder);
                valueAsQString = stringOutputValidator(*valueAsQString);
             }
 
-            if (valueAsQString &&
-                (!valueAsQString->isEmpty() || fieldDefinition.requiredInFile || validatorRan)) {
-               std::string valueAsStdString = valueAsQString->toStdString();
-               recordDataAsObject.emplace(key, valueAsStdString);
+            if (!valueAsQString) {
+               break;
             }
-
-         } else if (fieldDefinition.requiredInFile) {
-            recordDataAsObject.emplace(key, "");
+            if (valueAsQString->isEmpty()) {
+               if (!fieldDefinition.nullSentinel) {
+                  break;
+               }
+               valueAsQString = fieldDefinition.nullSentinel->m_value.toString();
+            }
+            recordDataAsObject.emplace(key, valueAsQString->toStdString());
+         } else if (fieldDefinition.nullSentinel) {
+            recordDataAsObject.emplace(key, fieldDefinition.nullSentinel->m_value.toString().toStdString());
          }
          break;
 
@@ -1601,11 +1577,12 @@ bool JsonRecord::toJson(QString const & baseFolderPath,
             qDebug() << Q_FUNC_INFO << "value (" << value << ") gives" << objectsToWrite.size() << "objects";
 
             //
-            // An empty list is left out unless the schema requires it (requiredInFile).  fermentable_additions is
-            // required even when a recipe has no fermentables; hop_additions is not.
+            // An empty list is omitted unless a null sentinel says the schema requires the field (eg
+            // fermentable_additions, which may contain nothing).  mash_steps, fermentation_steps and dotBeer
+            // boil_steps have minItems: 1, so an empty list would still be invalid; those fields have no sentinel.
             //
             JsonRecord::listToJson(baseFolderPath, objectsToWrite, outputArray, this->m_coding, childRecordDefinition);
-            if (!outputArray.empty() || fieldDefinition.requiredInFile) {
+            if (!outputArray.empty() || fieldDefinition.nullSentinel) {
                valuePointer->get_object().emplace(key, outputArray);
             }
          }
@@ -1619,6 +1596,5 @@ bool JsonRecord::toJson(QString const & baseFolderPath,
       }
    }
 
-   completeTasteObject(this->m_recordData);
    return true;
 }
