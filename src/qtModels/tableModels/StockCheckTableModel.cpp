@@ -147,6 +147,41 @@ int StockCheckTableModel::numCantCompare() const {
    return std::ranges::count_if(this->m_allRows, [](Row const & row) { return !row.requirement.canCompare(); });
 }
 
+QString StockCheckTableModel::summaryText() const {
+   if (!this->hasRecipe()) {
+      return tr("No recipe selected.");
+   }
+   if (this->numIngredients() == 0) {
+      return tr("This recipe does not have any ingredients yet.");
+   }
+
+   int const numToBuy       = this->numToBuy();
+   int const numCantCompare = this->numCantCompare();
+   if (numToBuy == 0 && numCantCompare == 0) {
+      return tr("You have enough of everything in stock to brew this.");
+   }
+
+   QStringList parts;
+   if (numToBuy > 0) {
+      parts.append(tr("%n ingredient(s) to buy.", nullptr, numToBuy));
+   }
+   if (numCantCompare > 0) {
+      parts.append(
+         tr("For %n ingredient(s), some stock is measured differently from the recipe.", nullptr, numCantCompare)
+      );
+      parts.append(tr("You need to check these yourself."));
+   }
+   return parts.join(QStringLiteral("  "));
+}
+
+double StockCheckTableModel::batchMultiplier() const {
+   return this->m_batchMultiplier;
+}
+
+bool StockCheckTableModel::onlyShowItemsToBuy() const {
+   return this->m_onlyShowItemsToBuy;
+}
+
 int StockCheckTableModel::rowCount(QModelIndex const & parent) const {
    if (parent.isValid()) {
       return 0;

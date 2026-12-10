@@ -29,6 +29,7 @@
 #include <QTextBrowser>
 
 #include "StockFormatter.h"
+#include "widgets/StockCheckWidget.h"
 
 #ifdef MANUALLY_INCLUDE_MOC
    // Explicitly doing this include reduces potential problems with AUTOMOC when compiling with CMake
@@ -204,6 +205,7 @@ void PrintAndPreviewDialog::setupConnections() {
    // Connect the Recipe and BrewInstructions checkboxes to update the preview when toggled
    connect(checkBox_Recipe,                &QCheckBox::toggled,         this, &PrintAndPreviewDialog::checkBoxRecipe_toggle);
    connect(checkBox_BrewdayInstructions,   &QCheckBox::toggled,         this, &PrintAndPreviewDialog::checkBoxBrewday_toggle);
+   connect(checkBox_StockCheck,            &QCheckBox::toggled,         this, &PrintAndPreviewDialog::checkBoxStockCheck_toggle);
 
    connect(checkBox_inventoryAll,          &QCheckBox::toggled,         this, &PrintAndPreviewDialog::checkBoxInventoryAll_toggle);
    connect(checkBox_inventoryFermentables, &QCheckBox::toggled,         this, &PrintAndPreviewDialog::checkBoxInventoryIngredient_toggle);
@@ -231,16 +233,42 @@ void PrintAndPreviewDialog::checkBoxRecipe_toggle([[maybe_unused]] bool checked)
  * @param checked
  */
 void PrintAndPreviewDialog::checkBoxBrewday_toggle([[maybe_unused]] bool checked) {
-   // First off, we always need to have something to export/print, so if brewday instructions is unchecked the recipe
-   // will automatically be selected.
-   checkBox_Recipe->setChecked( (checkBox_BrewdayInstructions->isChecked()) ? checkBox_Recipe->isChecked() : true );
-
-   // We enable the Recipe checkbox only if the brewday checkbox is checked.
-   checkBox_Recipe->setEnabled( checkBox_BrewdayInstructions->isChecked() );
-
-   // Update the view accordingly
-   updatePreview();
+   this->updateRecipeCheckBox();
+   this->updatePreview();
    return;
+}
+
+/**
+ * @brief handles the stock check checkbox toggle action
+ *
+ * @param checked
+ */
+void PrintAndPreviewDialog::checkBoxStockCheck_toggle([[maybe_unused]] bool checked) {
+   this->updateRecipeCheckBox();
+   this->updatePreview();
+   return;
+}
+
+void PrintAndPreviewDialog::updateRecipeCheckBox() {
+   bool const somethingElseChecked = this->checkBox_BrewdayInstructions->isChecked() ||
+                                     this->checkBox_StockCheck         ->isChecked();
+   // We always need to have something to export/print, so if nothing else is checked, the recipe has to be.
+   if (!somethingElseChecked) {
+      this->checkBox_Recipe->setChecked(true);
+   }
+   this->checkBox_Recipe->setEnabled(somethingElseChecked);
+   return;
+}
+
+QString PrintAndPreviewDialog::stockCheckHtmlBody() const {
+   Recipe const * recipe = this->mainWindow->currentRecipe();
+   if (!recipe) {
+      return QString{};
+   }
+   StockCheckWidget const * stockCheckWidget = this->mainWindow->stockCheckWidget;
+   return StockFormatter::createStockCheckHtmlBody(*recipe,
+                                                   stockCheckWidget->batchMultiplier(),
+                                                   stockCheckWidget->onlyShowItemsToBuy());
 }
 
 /**
@@ -340,6 +368,27 @@ void PrintAndPreviewDialog::updatePreview() {
          }
          if ( chkBDI && !chkRec ) {
             pDoc += brewDayFormatter->buildHtml();
+         }
+         if (checkBox_StockCheck->isChecked()) {
+            if (pDoc.isEmpty()) {
+               if (Recipe const * recipe = mainWindow->currentRecipe(); recipe) {
+                  pDoc = StockFormatter::createStockCheckHtml(*recipe,
+                                                              mainWindow->stockCheckWidget->batchMultiplier(),
+                                                              mainWindow->stockCheckWidget->onlyShowItemsToBuy());
+               }
+            } else {
+               //
+               // The other formatters give us a complete HTML document, so we put the stock check just before the
+               // end of the body.
+               //
+               QString const stockCheckHtml = this->stockCheckHtmlBody();
+               qsizetype const endOfBody = pDoc.lastIndexOf(QStringLiteral("</body>"), -1, Qt::CaseInsensitive);
+               if (endOfBody >= 0) {
+                  pDoc.insert(endOfBody, stockCheckHtml);
+               } else {
+                  pDoc += stockCheckHtml;
+               }
+            }
          }
       } else if (verticalTabWidget->currentIndex() == 1) {
          StockFormatter::HtmlGenerationFlags flags;
@@ -509,6 +558,10 @@ void PrintAndPreviewDialog::printDocument(QPrinter * printer) {
 
       if (checkBox_BrewdayInstructions->isChecked()) {
          hDoc += brewDayFormatter->buildInstructionHtml();
+      }
+
+      if (checkBox_StockCheck->isChecked()) {
+         hDoc += this->stockCheckHtmlBody();
       }
 
       hDoc += recipeFormatter->buildHtmlFooter();

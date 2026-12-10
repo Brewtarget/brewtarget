@@ -164,36 +164,16 @@ void StockCheckWidget::refresh() {
 }
 
 void StockCheckWidget::updateSummary() {
-   QString summary;
-   if (!this->m_model->hasRecipe()) {
-      summary = tr("No recipe selected.");
-   } else if (this->m_model->numIngredients() == 0) {
-      summary = tr("This recipe does not have any ingredients yet.");
-   } else {
-      int const numToBuy       = this->m_model->numToBuy();
-      int const numCantCompare = this->m_model->numCantCompare();
-      if (numToBuy == 0 && numCantCompare == 0) {
-         summary = tr("You have enough of everything in stock to brew this.");
-      } else {
-         QStringList parts;
-         if (numToBuy > 0) {
-            parts.append(tr("%n ingredient(s) to buy.", nullptr, numToBuy));
-         }
-         if (numCantCompare > 0) {
-            parts.append(
-               tr("For %n ingredient(s), some stock is measured differently from the recipe.",
-                  nullptr,
-                  numCantCompare)
-            );
-            parts.append(
-               tr("You need to check these yourself.")
-            );
-         }
-         summary = parts.join(QStringLiteral("  "));
-      }
-   }
-   this->label_summary->setText(summary);
+   this->label_summary->setText(this->m_model->summaryText());
    return;
+}
+
+double StockCheckWidget::batchMultiplier() const {
+   return this->m_model->batchMultiplier();
+}
+
+bool StockCheckWidget::onlyShowItemsToBuy() const {
+   return this->m_model->onlyShowItemsToBuy();
 }
 
 void StockCheckWidget::showEvent(QShowEvent * event) {

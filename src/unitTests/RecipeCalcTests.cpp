@@ -61,6 +61,7 @@
 #include "model/Water.h"
 #include "model/Yeast.h"
 #include "qtModels/tableModels/StockCheckTableModel.h"
+#include "StockFormatter.h"
 #include "unitTests/TestData.h"
 #include "unitTests/TestRegistry.h"
 
@@ -1853,6 +1854,35 @@ void RecipeCalcTests::testStockCheck() {
    model.setRecipe(nullptr);
    model.refresh();
    QCOMPARE(model.rowCount(), 0);
+
+   //
+   // The printout uses the same model, so we just check that it picks up the right rows and the summary
+   //
+   QString const html = StockFormatter::createStockCheckHtml(*recipe, 1.0, true);
+   QVERIFY( html.contains("Stock Check Maris Otter"));
+   QVERIFY( html.contains("Stock Check Gypsum"));
+   QVERIFY(!html.contains("Stock Check Fuggles"));
+   QVERIFY( html.contains("</table>"));
+   QVERIFY( html.startsWith("<!DOCTYPE"));
+   QString const htmlAll = StockFormatter::createStockCheckHtmlBody(*recipe, 1.0, false);
+   QVERIFY( htmlAll.contains("Stock Check Fuggles"));
+   QVERIFY(!htmlAll.contains("<html>"));
+
+   //
+   // The inventory printout should have one row per ingredient (not per purchase), with what is left
+   //
+   QString const inventoryHtml = StockFormatter::createStockHtml(StockFormatter::HtmlGenerationFlag::FERMENTABLES |
+                                                                 StockFormatter::HtmlGenerationFlag::HOPS         |
+                                                                 StockFormatter::HtmlGenerationFlag::MISCELLANEOUS|
+                                                                 StockFormatter::HtmlGenerationFlag::YEAST);
+   // Check we picked up the stylesheet (which is inlined from the resource file)
+   QVERIFY(inventoryHtml.contains("#yeast"));
+   QCOMPARE(inventoryHtml.count("Stock Check Maris Otter"), 1);
+   QCOMPARE(inventoryHtml.count("Stock Check Fuggles"    ), 1);
+   QCOMPARE(inventoryHtml.count("Stock Check Gypsum"     ), 0);
+   // Lactic acid has stock by mass and by volume, so it gets two rows
+   QCOMPARE(inventoryHtml.count("Stock Check Lactic Acid"), 2);
+   QVERIFY(inventoryHtml.contains(Measurement::displayAmount(Measurement::Amount{4.0, Measurement::Units::kilograms})));
 
    return;
 }

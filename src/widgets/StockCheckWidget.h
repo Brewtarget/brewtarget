@@ -49,6 +49,12 @@ public:
    //! \brief Set the recipe to check.  This also resets the number of batches to 1.
    void setRecipe(Recipe * recipe);
 
+   //! \brief How many batches the user has asked for (so that printing can use the same setting)
+   double batchMultiplier() const;
+
+   //! \brief Whether the user has asked to hide rows where there is enough in stock (so printing can do the same)
+   bool onlyShowItemsToBuy() const;
+
 public slots:
    /**
     * \brief Something has changed that might affect the stock check.  Recalculate (soon) if we're visible, otherwise

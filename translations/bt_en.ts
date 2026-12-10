@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
-<TS version="2.1">
+<TS version="2.1" language="en">
 <context>
     <name>AboutDialog</name>
     <message>
@@ -60,6 +60,19 @@
     </message>
     <message>
         <source>Calculated according to the formula set by the UK Laboratory of the Government Chemist</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>BeerColorWidget</name>
+    <message>
+        <source>Glass Width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Color bar (above) is as seen through %1 of beer.
+Double-click for default (as used in BJCP color guide).
+Right-click to choose units.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -608,6 +621,14 @@
         <source>Miscellaneous</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>What you have in stock of the ingredients for this recipe, and what you would need to buy to brew it.  This uses the number of batches and other settings from the Stock Check tab.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stock Check</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>BtSplashScreen</name>
@@ -678,8 +699,9 @@
     </message>
     <message numerus="yes">
         <source>Cannot delete this %1, as it is used in %n recipe(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Cannot delete this %1, as it is used in %n recipe</numerusform>
+            <numerusform>Cannot delete this %1, as it is used in %n recipes</numerusform>
         </translation>
     </message>
     <message>
@@ -693,8 +715,9 @@
     <message numerus="yes">
         <source>WARNING: %1 records to be merged have %n difference(s).  Do you want to merge anyway?</source>
         <comment>0</comment>
-        <translation type="unfinished">
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>WARNING: %1 records to be merged have %n difference.  Do you want to merge anyway?</numerusform>
+            <numerusform>WARNING: %1 records to be merged have %n differences.  Do you want to merge anyway?</numerusform>
         </translation>
     </message>
     <message>
@@ -704,8 +727,9 @@
     <message numerus="yes">
         <source>%n field(s) differ between %1 #%2 and %1 #%3.  If you continue, %1 #%3 will be deleted and all uses of it will be replaced by %1 #%2.  This &lt;b&gt;cannot&lt;/b&gt; be undone.&lt;br&gt;&lt;br&gt;%4</source>
         <comment>0</comment>
-        <translation type="unfinished">
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n field differs between %1 #%2 and %1 #%3.  If you continue, %1 #%3 will be deleted and all uses of it will be replaced by %1 #%2.  This &lt;b&gt;cannot&lt;/b&gt; be undone.&lt;br&gt;&lt;br&gt;%4</numerusform>
+            <numerusform>%n fields differ between %1 #%2 and %1 #%3.  If you continue, %1 #%3 will be deleted and all uses of it will be replaced by %1 #%2.  This &lt;b&gt;cannot&lt;/b&gt; be undone.&lt;br&gt;&lt;br&gt;%4</numerusform>
         </translation>
     </message>
     <message>
@@ -3537,8 +3561,9 @@ If you need help, please open an issue at %1</source>
     </message>
     <message numerus="yes">
         <source>Shared with %n other recipe(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Shared with %n other recipe</numerusform>
+            <numerusform>Shared with %n other recipes</numerusform>
         </translation>
     </message>
     <message>
@@ -6124,9 +6149,14 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message numerus="yes">
         <source>Used in %n recipe(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Used in %n recipe</numerusform>
+            <numerusform>Used in %n recipes</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Treat Mash and Sparge Water Separately</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -6635,8 +6665,9 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message numerus="yes">
         <source>It cannot be changed because it is used by %n locked recipe(s): %1.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>It cannot be changed because it is used by %n locked recipe: %1.</numerusform>
+            <numerusform>It cannot be changed because it is used by %n locked recipes: %1.</numerusform>
         </translation>
     </message>
     <message>
@@ -6657,20 +6688,23 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message numerus="yes">
         <source>%1 also used by %n other recipe(s): %2.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%1 also used by %n other recipe: %2.</numerusform>
+            <numerusform>%1 also used by %n other recipes: %2.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%1 used by %n recipe(s): %2.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%1 used by %n recipe: %2.</numerusform>
+            <numerusform>%1 used by %n recipes: %2.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>Note that this includes %n locked recipe(s): %1.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Note that this includes %n locked recipe: %1.</numerusform>
+            <numerusform>Note that this includes %n locked recipes: %1.</numerusform>
         </translation>
     </message>
 </context>
@@ -6706,8 +6740,9 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message numerus="yes">
         <source>See the &lt;i&gt;Auto-Adjust Notes&lt;/i&gt; tab below for details (%n item(s)).</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>See the &lt;i&gt;Auto-Adjust Notes&lt;/i&gt; tab below for details (%n item).</numerusform>
+            <numerusform>See the &lt;i&gt;Auto-Adjust Notes&lt;/i&gt; tab below for details (%n items).</numerusform>
         </translation>
     </message>
     <message>
@@ -6756,6 +6791,10 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Predicted mash pH is %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change how water agents are added</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6891,6 +6930,99 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Step Time</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>StockCheckTableModel</name>
+    <message>
+        <source>%1 past best before date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 not yet marked as received</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Also %1 in stock, measured differently</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Can&apos;t compare</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Some of the stock of this ingredient is measured differently from the way it is measured in the recipe (eg by volume rather than by weight), so we can&apos;t tell how much more you need.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ingredient</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Needed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In Stock</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>To Buy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No recipe selected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This recipe does not have any ingredients yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>You have enough of everything in stock to brew this.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n ingredient(s) to buy.</source>
+        <translation>
+            <numerusform>%n ingredient to buy.</numerusform>
+            <numerusform>%n ingredients to buy.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>For %n ingredient(s), some stock is measured differently from the recipe.</source>
+        <translation>
+            <numerusform>For %n ingredient, some stock is measured differently from the recipe.</numerusform>
+            <numerusform>For %n ingredients, some stock is measured differently from the recipe.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>You need to check these yourself.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stock Check</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Number of batches: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Only showing what needs to be bought</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7483,8 +7615,9 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message numerus="yes">
         <source>Cannot delete this %1, as it is used in %n recipe(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Cannot delete this %1, as it is used in %n recipe</numerusform>
+            <numerusform>Cannot delete this %1, as it is used in %n recipes</numerusform>
         </translation>
     </message>
     <message>
@@ -10049,6 +10182,14 @@ Tabs</source>
         <source>Open the online manual, which is for the latest release</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Stock Check</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What you have in stock of the ingredients for this recipe, and what you would need to buy to brew it</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>mashEditor</name>
@@ -11035,6 +11176,10 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
         <source>&lt;p&gt;How clear you expect the wort to be when it goes into the fermenter (eg depending on whether you use kettle finings or whirlpool).&lt;/p&gt;&lt;p&gt;Cloudier wort loses more bitterness during fermentation.&lt;/p&gt;&lt;p&gt;Only used by the SMPH IBU formula.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>0 to 50, as on a BJCP score sheet</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>recipeNotesWidget</name>
@@ -11185,6 +11330,18 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
         <source>Things to check after the last Auto-Adjust, eg ions that couldn&apos;t be brought close to the target, and why</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Treat all water together at start of brew</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Treat mash and sparge water separately</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>refractoDialog</name>
@@ -11246,6 +11403,29 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Current measured plato</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>stockCheckWidget</name>
+    <message>
+        <source>Form</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Number of batches</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How many batches of this recipe you want to brew.  Use 2 for a double batch, 0.5 for a half batch, etc.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hide ingredients of which you already have enough in stock</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Only show what I need to buy</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

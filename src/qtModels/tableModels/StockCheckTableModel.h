@@ -88,6 +88,18 @@ public:
    //! \brief Number of ingredients where we can't tell whether we need to buy something
    int numCantCompare() const;
 
+   /**
+    * \brief One or two sentences summarising the results (eg how many ingredients need buying).  Used both on the
+    *        Stock Check tab and when printing.
+    */
+   QString summaryText() const;
+
+   //! \brief Current batch multiplier
+   double batchMultiplier() const;
+
+   //! \brief Whether we are hiding rows where there is already enough in stock
+   bool onlyShowItemsToBuy() const;
+
    //! \name Reimplemented from QAbstractTableModel
    //! @{
    int rowCount   (QModelIndex const & parent = QModelIndex()) const override;

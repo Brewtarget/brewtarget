@@ -99,6 +99,16 @@
                        </property>
                       </widget>
                      </item>
+                     <item>
+                      <widget class="QCheckBox" name="checkBox_StockCheck">
+                       <property name="toolTip">
+                        <string>What you have in stock of the ingredients for this recipe, and what you would need to buy to brew it.  This uses the number of batches and other settings from the Stock Check tab.</string>
+                       </property>
+                       <property name="text">
+                        <string>Stock Check</string>
+                       </property>
+                      </widget>
+                     </item>
                     </layout>
                    </widget>
                   </item>
