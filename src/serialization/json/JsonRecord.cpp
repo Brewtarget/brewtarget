@@ -1086,13 +1086,16 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
 
       case JsonRecordDefinition::FieldType::String:
          // An empty string means we have no value.  Leave the field out unless a null sentinel says the schema
-         // requires it (then write the sentinel).  A StringOutputValidator that returns std::nullopt, such as the
-         // style-letter validators, means the field must not be written.
-         if (Optional::removeOptionalWrapperIfPresent<QString>(value, propertyIsOptional)) {
-            //
-            // Note that valueDecoder is usually not set for String fields, but, if it is set, it's a coding error for
-            // it to be anything other than JsonRecordDefinition::StringOutputValidator.
-            //
+         // requires it (then write the sentinel).  The return value of removeOptionalWrapperIfPresent is ignored: an
+         // unset optional becomes a null QVariant, and toString() on that is "", so one blank check covers unset and
+         // blank.  A StringOutputValidator that returns std::nullopt, such as the style-letter validators, means the
+         // field must not be written.
+         //
+         // Note that valueDecoder is usually not set for String fields, but, if it is set, it's a coding error for
+         // it to be anything other than JsonRecordDefinition::StringOutputValidator.
+         //
+         (void)Optional::removeOptionalWrapperIfPresent<QString>(value, propertyIsOptional);
+         {
             std::optional<QString> valueAsQString = value.toString().trimmed();
             if (!std::holds_alternative<std::monostate>(fieldDefinition.valueDecoder)) {
                Q_ASSERT(std::holds_alternative<JsonRecordDefinition::StringOutputValidator>(fieldDefinition.valueDecoder));
@@ -1110,8 +1113,6 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
                valueAsQString = fieldDefinition.nullSentinel->m_value.toString();
             }
             recordDataAsObject.emplace(key, valueAsQString->toStdString());
-         } else if (fieldDefinition.nullSentinel) {
-            recordDataAsObject.emplace(key, fieldDefinition.nullSentinel->m_value.toString().toStdString());
          }
          break;
 

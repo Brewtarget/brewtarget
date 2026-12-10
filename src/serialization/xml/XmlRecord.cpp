@@ -942,10 +942,13 @@ void XmlRecord::toXml(QString const & baseFolderPath,
                break;
 
             // By default we assume it's a string.  A blank string (after trimming) is left out unless a null sentinel
-            // says the schema requires the tag, in which case the sentinel is written.
+            // says the schema requires the tag, in which case the sentinel is written.  The return value of
+            // removeOptionalWrapperIfPresent is ignored: an unset optional becomes a null QVariant, and toString()
+            // on that is "", so one blank check covers unset and blank.
             case XmlRecordDefinition::FieldType::String:
             default:
-               if (Optional::removeOptionalWrapperIfPresent<QString>(value, propertyIsOptional)) {
+               (void)Optional::removeOptionalWrapperIfPresent<QString>(value, propertyIsOptional);
+               {
                   QString const asText = value.toString();
                   if (asText.trimmed().isEmpty()) {
                      if (!fieldDefinition.nullSentinel) {
@@ -962,14 +965,6 @@ void XmlRecord::toXml(QString const & baseFolderPath,
                      QXmlStreamWriter qXmlStreamWriter(&valueAsText);
                      qXmlStreamWriter.writeCharacters(asText);
                   }
-               } else if (fieldDefinition.nullSentinel) {
-                  QString const sentinelText = fieldDefinition.nullSentinel->m_value.toString();
-                  if (!sentinelText.isEmpty()) {
-                     QXmlStreamWriter qXmlStreamWriter(&valueAsText);
-                     qXmlStreamWriter.writeCharacters(sentinelText);
-                  }
-               } else {
-                  continue;
                }
                break;
          }

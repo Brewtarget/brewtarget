@@ -101,8 +101,8 @@ private slots:
 
    /**
     * \brief Empty optional strings and lists are left out of BeerJSON, dotBeer and BeerXML.  A field the schema
-    *        requires is still written when we have no value, including the BeerJSON/dotBeer taste pair (both members
-    *        if either is set, neither if both are unset).
+    *        requires is still written when we have no value.  JSON always writes taste.notes (possibly "") and
+    *        taste.rating (including 0).  BeerXML writes TASTE_RATING even at 0 and omits a blank TASTE_NOTES.
     */
    void testOmitEmptyOptionalFields();
 

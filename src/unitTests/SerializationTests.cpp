@@ -43,6 +43,7 @@
 #include "model/Hop.h"
 #include "model/Instruction.h"
 #include "model/Mash.h"
+#include "model/MashStep.h"
 #include "model/Misc.h"
 #include "model/RecipeAdditionMisc.h"
 #include "model/Recipe.h"
@@ -1618,6 +1619,14 @@ void SerializationTests::testOmitEmptyOptionalFields() {
       BeerXML::getInstance().toXml("", QList<Style const *>{style.get()}, beerXmlFile);
       // MASH_STEPS is required even when the mash has no steps.
       BeerXML::getInstance().toXml("", QList<Mash const *>{mash.get()}, beerXmlFile);
+      // Mash and mash step NAME are required BeerXML elements, and empty text is valid for both.
+      auto unnamedMash = std::make_shared<Mash>("");
+      ObjectStoreWrapper::insert(unnamedMash);
+      auto unnamedStep = std::make_shared<MashStep>("");
+      unnamedStep->setStartTemp_c(65.0);
+      unnamedStep->setStepTime_mins(60.0);
+      unnamedMash->add(unnamedStep);
+      BeerXML::getInstance().toXml("", QList<Mash const *>{unnamedMash.get()}, beerXmlFile);
    }
    QString const beerXml = readFile(beerXmlFilePath);
    QVERIFY2(!beerXml.isEmpty(), "BeerXML export was empty");
@@ -1678,6 +1687,11 @@ void SerializationTests::testOmitEmptyOptionalFields() {
    QVERIFY2(instructionXml.contains("<timervalue></timervalue>"), qPrintable(instructionXml));
    QString const mashXml = namedXmlRecord(beerXml, "MASH", "Mash Without Steps");
    QVERIFY2(mashXml.contains("<MASH_STEPS>"), qPrintable(mashXml));
+   QString const unnamedMashXml = namedXmlRecord(beerXml, "MASH", "");
+   QVERIFY2(unnamedMashXml.contains("<NAME></NAME>"), qPrintable(unnamedMashXml));
+   int const unnamedStepAt = unnamedMashXml.indexOf("<MASH_STEP>");
+   QVERIFY2(unnamedStepAt >= 0 && unnamedMashXml.mid(unnamedStepAt).contains("<NAME></NAME>"),
+            qPrintable(unnamedMashXml));
 
    // Rename before re-import so the records are not treated as duplicates of the ones this test just stored.
    auto const renameForReimport = [](QString const & fileName) {

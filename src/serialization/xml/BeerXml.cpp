@@ -574,7 +574,7 @@ namespace {
       XmlRecordDefinition::create<XmlNamedEntityRecord<MashStep>>,
       {
          // Type                                            XPath                        Q_PROPERTY                                       Value Decoder
-         {XmlRecordDefinition::FieldType::String          , "NAME"                     , PropertyNames::NamedEntity::name               },
+         {XmlRecordDefinition::FieldType::String          , "NAME"                     , PropertyNames::NamedEntity::name               , {}, Serialization::emptyString()},
          {XmlRecordDefinition::FieldType::RequiredConstant, "VERSION"                  , VERSION1                                       },
          {XmlRecordDefinition::FieldType::Enum            , "TYPE"                     , PropertyNames::MashStep::type                  , &BEER_XML_MASH_STEP_TYPE_MAPPER},
          {XmlRecordDefinition::FieldType::Double          , "INFUSE_AMOUNT"            , PropertyNames::MashStep::infuseAmount_l        }, // Should not be supplied if TYPE is "Decoction"
@@ -606,7 +606,7 @@ namespace {
       XmlRecordDefinition::create<XmlMashRecord>,
       {
          // Type                                            XPath                   Q_PROPERTY                                      Value Decoder
-         {XmlRecordDefinition::FieldType::String          , "NAME"                , PropertyNames::NamedEntity::name              },
+         {XmlRecordDefinition::FieldType::String          , "NAME"                , PropertyNames::NamedEntity::name              , {}, Serialization::emptyString()},
          {XmlRecordDefinition::FieldType::RequiredConstant, "VERSION"             , VERSION1                                      },
          {XmlRecordDefinition::FieldType::FolderPath      , "FOLDER_PATH"         , PropertyNames::FolderPropertyBase::containedInFolderPath}, // Extension tag
          {XmlRecordDefinition::FieldType::Double          , "GRAIN_TEMP"          , PropertyNames::Mash::grainTemp_c              },
