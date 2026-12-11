@@ -18,6 +18,10 @@ Bug fixes and new features
 * Color bar now shows beer glass below, and is adjustable for glass width. [1175](https://github.com/Brewtarget/brewtarget/issues/1175)
 * Plain number fields (eg taste rating, total hop oil) no longer show unnecessary trailing zeroes, and you can choose the
   maximum number of decimal places by right-clicking the field label (or column heading)
+* New "Past Brews" sub-menu on the Recipe menu lists all the brew logs for the current recipe
+* "Brew It!" on the toolbar and Recipe menu now always brews the recipe shown in the main window
+* "Brew It!" now asks for confirmation if the recipe is a snapshot rather than the latest version
+* Opening a brew log now always switches to the recipe (or recipe snapshot) that was brewed
 
 ### Bug Fixes
 * Recipe taste rating - UI does not allow decimals [1186](https://github.com/Brewtarget/brewtarget/issues/1186)

@@ -254,6 +254,7 @@ public slots:
    //! \brief Restore the database.
    void restoreFromBackup();
 
+   //! \brief Brew the current recipe (ie the one shown in the main window)
    void brewItHelper();
    void brewAgainHelper();
    void changeBrewDate();
