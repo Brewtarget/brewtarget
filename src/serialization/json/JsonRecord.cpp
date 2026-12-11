@@ -1,6 +1,7 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * serialization/json/JsonRecord.cpp is part of Brewtarget, and is copyright the following authors 2020-2026:
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Rodrigo F A <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -1048,7 +1049,8 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
             valueReplaced = fieldDefinition.nullSentinel->replaceNullWithSentinel<double>(value);
             break;
          default:
-            // It's a coding error to have a nullSentinel for other field types -- see JsonRecordDefinition.cpp
+            // String and list sentinels are not substituted here.  Those properties are not std::optional; blank
+            // strings and empty lists are handled in their own write paths below.
             break;
       }
       if (valueReplaced) {
@@ -1083,19 +1085,17 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
          break;
 
       case JsonRecordDefinition::FieldType::String:
-         // We mostly don't bother making string fields optional because empty string will suffice for a string value
-         // that is not specified.  But we keep the logic consistent here anyway.
-         if (Optional::removeOptionalWrapperIfPresent<QString>(value, propertyIsOptional)) {
-
-            //
-            // You might think there's no benefit in writing out a field for which we don't have a value.  However, some
-            // string fields are required in the BeerJSON schema, which means a file won't validate if they are not
-            // present.  So, this is the default behaviour.  However, we sometimes need to override this (where an empty
-            // field should not be present) or do other validation.
-            //
-            // Note that valueDecoder is usually not set for String fields, but, if it is set, it's a coding error for
-            // it to be anything other than JsonRecordDefinition::StringOutputValidator.
-            //
+         // An empty string means we have no value.  Leave the field out unless a null sentinel says the schema
+         // requires it (then write the sentinel).  The return value of removeOptionalWrapperIfPresent is ignored: an
+         // unset optional becomes a null QVariant, and toString() on that is "", so one blank check covers unset and
+         // blank.  A StringOutputValidator that returns std::nullopt, such as the style-letter validators, means the
+         // field must not be written.
+         //
+         // Note that valueDecoder is usually not set for String fields, but, if it is set, it's a coding error for
+         // it to be anything other than JsonRecordDefinition::StringOutputValidator.
+         //
+         (void)Optional::removeOptionalWrapperIfPresent<QString>(value, propertyIsOptional);
+         {
             std::optional<QString> valueAsQString = value.toString().trimmed();
             if (!std::holds_alternative<std::monostate>(fieldDefinition.valueDecoder)) {
                Q_ASSERT(std::holds_alternative<JsonRecordDefinition::StringOutputValidator>(fieldDefinition.valueDecoder));
@@ -1103,11 +1103,16 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
                valueAsQString = stringOutputValidator(*valueAsQString);
             }
 
-            if (valueAsQString) {
-               std::string valueAsStdString = valueAsQString->toStdString();
-               recordDataAsObject.emplace(key, valueAsStdString);
+            if (!valueAsQString) {
+               break;
             }
-
+            if (valueAsQString->isEmpty()) {
+               if (!fieldDefinition.nullSentinel) {
+                  break;
+               }
+               valueAsQString = fieldDefinition.nullSentinel->m_value.toString();
+            }
+            recordDataAsObject.emplace(key, valueAsQString->toStdString());
          }
          break;
 
@@ -1573,13 +1578,14 @@ bool JsonRecord::toJson(QString const & baseFolderPath,
             qDebug() << Q_FUNC_INFO << "value (" << value << ") gives" << objectsToWrite.size() << "objects";
 
             //
-            // In theory we could add some logic here to decide whether to write the array out if it is of zero length.
-            // However, we would need to know whether the field is optional or required in the JSON schema and we do not
-            // currently record this.  For now, we write out all arrays, even if they are empty, as some of them are
-            // required fields (eg recipe/ingredients/fermentable_additions in BeerJSON).
+            // An empty list is omitted unless a null sentinel says the schema requires the field (eg
+            // fermentable_additions, which may contain nothing).  mash_steps, fermentation_steps and dotBeer
+            // boil_steps have minItems: 1, so an empty list would still be invalid; those fields have no sentinel.
             //
             JsonRecord::listToJson(baseFolderPath, objectsToWrite, outputArray, this->m_coding, childRecordDefinition);
-            valuePointer->get_object().emplace(key, outputArray);
+            if (!outputArray.empty() || fieldDefinition.nullSentinel) {
+               valuePointer->get_object().emplace(key, outputArray);
+            }
          }
 
       } else {

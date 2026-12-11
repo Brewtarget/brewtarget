@@ -1,6 +1,7 @@
 /*======================================================================================================================
  * serialization/json/dotBeer/DotBeer.cpp is part of Brewtarget, and is copyright the following authors 2021-2026:
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Rodrigo F A <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -317,7 +318,7 @@ namespace {
    //»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»
    std::initializer_list<JsonRecordDefinition::FieldDefinition> const DotBeer_CrossReferencableBase {
       // Type                                       XPath          Q_PROPERTY                                                Value Decoder
-      {JsonRecordDefinition::FieldType::String    , "name"       , PropertyNames::NamedEntity::name                        , },
+      {JsonRecordDefinition::FieldType::String    , "name"       , PropertyNames::NamedEntity::name                        , {}, Serialization::emptyString()},
       {JsonRecordDefinition::FieldType::LocalId   , "local_id"   , BtString::NULL_STR                                      , },
       {JsonRecordDefinition::FieldType::FolderPath, "folder_path", PropertyNames::FolderPropertyBase::containedInFolderPath, },
    };
@@ -497,11 +498,11 @@ namespace {
    //»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»
    std::initializer_list<JsonRecordDefinition::FieldDefinition> const DotBeer_Style_ExclBase {
       // Type                                                 XPath                                     Q_PROPERTY                              Value Decoder
-      {JsonRecordDefinition::FieldType::String              , "category"                              , PropertyNames::Style::category         },
+      {JsonRecordDefinition::FieldType::String              , "category"                              , PropertyNames::Style::category         , {}, Serialization::emptyString()},
       // See comment in model/Style.h for why "category number" is actually a string
       {JsonRecordDefinition::FieldType::String              , "category_number"                       , PropertyNames::Style::categoryNumber   },
       {JsonRecordDefinition::FieldType::String              , "style_letter"                          , PropertyNames::Style::styleLetter      , &DOT_BEER_STYLE_LETTER_VALIDATOR},
-      {JsonRecordDefinition::FieldType::String              , "style_guide"                           , PropertyNames::Style::styleGuide       },
+      {JsonRecordDefinition::FieldType::String              , "style_guide"                           , PropertyNames::Style::styleGuide       , {}, Serialization::emptyString()},
       {JsonRecordDefinition::FieldType::Enum                , "style_type"                            , PropertyNames::Style::type             , &Style::typeStringMapping},
       {JsonRecordDefinition::FieldType::MeasurementWithUnits, "original_gravity/minimum"              , PropertyNames::Style::ogMin            , &DOT_BEER_DENSITY_UNIT_MAPPER},
       {JsonRecordDefinition::FieldType::MeasurementWithUnits, "original_gravity/maximum"              , PropertyNames::Style::ogMax            , &DOT_BEER_DENSITY_UNIT_MAPPER},
@@ -538,7 +539,7 @@ namespace {
       "mash_steps", // DotBeer record name (not actually used as MashStep always part of a Mash
       {
          // Type                                                 XPath                 Q_PROPERTY                                       Value Decoder
-         {JsonRecordDefinition::FieldType::String              , "name"              , PropertyNames::NamedEntity::name               },
+         {JsonRecordDefinition::FieldType::String              , "name"              , PropertyNames::NamedEntity::name               , {}, Serialization::emptyString()},
          {JsonRecordDefinition::FieldType::Enum                , "step_type"         , PropertyNames::MashStep::type                  , &MashStep::typeStringMapping          },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "amount"            , PropertyNames::MashStep::amount_l              , &DOT_BEER_VOLUME_UNIT_MAPPER         },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "start_temperature" , PropertyNames::StepBase::startTemp_c           , &DOT_BEER_TEMPERATURE_UNIT_MAPPER    },
@@ -561,7 +562,8 @@ namespace {
       {JsonRecordDefinition::FieldType::Bool                , "locked"           , PropertyNames::LockablePropertyBase::locked},  // Added in dotBeer 1.1.0
       {JsonRecordDefinition::FieldType::MeasurementWithUnits, "grain_temperature", PropertyNames::Mash::grainTemp_c, &DOT_BEER_TEMPERATURE_UNIT_MAPPER},
       {JsonRecordDefinition::FieldType::String              , "notes"            , PropertyNames::Mash::notes      },
-      {JsonRecordDefinition::FieldType::ListOfRecords       , "mash_steps"       , PropertyNames::StepOwnerBase::steps, &DOT_BEER_RECORD_DEFN<MashStep>  },
+      // mash_steps has minItems: 1, so an empty list would still not validate.  No sentinel; omitted when empty.
+      {JsonRecordDefinition::FieldType::ListOfRecords       , "mash_steps"       , PropertyNames::StepOwnerBase::steps, &DOT_BEER_RECORD_DEFN<MashStep>},
    };
    template<> JsonRecordDefinition const DOT_BEER_RECORD_DEFN<Mash> {
       std::in_place_type_t<Mash>{},
@@ -580,7 +582,7 @@ namespace {
       "fermentation_steps", // DotBeer record name
       {
          // Type                                                 XPath                Q_PROPERTY                                    Value Decoder
-         {JsonRecordDefinition::FieldType::String              , "name"             , PropertyNames::NamedEntity::name            },
+         {JsonRecordDefinition::FieldType::String              , "name"             , PropertyNames::NamedEntity::name            , {}, Serialization::emptyString()},
          {JsonRecordDefinition::FieldType::String              , "step_description" , PropertyNames::Step::description            },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "start_temperature", PropertyNames::    StepBase::startTemp_c    , &DOT_BEER_TEMPERATURE_UNIT_MAPPER},
          {JsonRecordDefinition::FieldType::MeasurementWithUnits,   "end_temperature", PropertyNames::        Step::  endTemp_c    , &DOT_BEER_TEMPERATURE_UNIT_MAPPER},
@@ -603,6 +605,7 @@ namespace {
       {JsonRecordDefinition::FieldType::String       , "fermentation_description", PropertyNames::Fermentation::description},
       {JsonRecordDefinition::FieldType::String       , "notes"                   , PropertyNames::Fermentation::notes      },
       {JsonRecordDefinition::FieldType::Enum         , "krausen_handling"        , PropertyNames::Fermentation::krausenHandling, &Fermentation::krausenHandlingStringMapping},  // Added in dotBeer 1.1.0
+      // fermentation_steps has minItems: 1, so an empty list would still not validate.  No sentinel; omitted when empty.
       {JsonRecordDefinition::FieldType::ListOfRecords, "fermentation_steps"      , PropertyNames::StepOwnerBase::steps     , &DOT_BEER_RECORD_DEFN<FermentationStep>},
    };
    template<> JsonRecordDefinition const DOT_BEER_RECORD_DEFN<Fermentation> {
@@ -756,7 +759,7 @@ namespace {
       "boil_steps", // DotBeer record name (not actually used as BoilStep always part of a Boil)
       {
          // Type                                                 XPath                Q_PROPERTY                                    Value Decoder
-         {JsonRecordDefinition::FieldType::String              , "name"             , PropertyNames:: NamedEntity::name           },
+         {JsonRecordDefinition::FieldType::String              , "name"             , PropertyNames:: NamedEntity::name           , {}, Serialization::emptyString()},
          {JsonRecordDefinition::FieldType::String              , "step_description" , PropertyNames::        Step::description    },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "start_temperature", PropertyNames::    StepBase::startTemp_c    , &DOT_BEER_TEMPERATURE_UNIT_MAPPER  },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "end_temperature"  , PropertyNames::        Step::endTemp_c      , &DOT_BEER_TEMPERATURE_UNIT_MAPPER  },
@@ -780,7 +783,8 @@ namespace {
       {JsonRecordDefinition::FieldType::String              , "notes"           , PropertyNames::Boil::notes         },
       {JsonRecordDefinition::FieldType::MeasurementWithUnits, "pre_boil_size"   , PropertyNames::Boil::preBoilSize_l , &DOT_BEER_VOLUME_UNIT_MAPPER   },
       // Per comments in Boil.beer.schema, we don't store boil_time in dotBeer as it's calculated from the boil_steps
-      // (by logic in Boil::boilTime_mins()).
+      // (by logic in Boil::boilTime_mins()).  boil_steps has minItems: 1, so an empty list would still not validate.
+      // No sentinel; omitted when empty.
       {JsonRecordDefinition::FieldType::ListOfRecords       , "boil_steps"      , PropertyNames::StepOwnerBase::steps, &DOT_BEER_RECORD_DEFN<BoilStep>},
    };
    template<> JsonRecordDefinition const DOT_BEER_RECORD_DEFN<Boil> {
@@ -797,8 +801,8 @@ namespace {
       "instructions", // DotBeer record name (not actually used as Instruction always part of a Recipe
       {
          // Type                                   XPath         Q_PROPERTY                                 Value Decoder
-         {JsonRecordDefinition::FieldType::String, "name"      , PropertyNames::NamedEntity::name           },
-         {JsonRecordDefinition::FieldType::String, "directions", PropertyNames::Instruction::directions     },
+         {JsonRecordDefinition::FieldType::String, "name"      , PropertyNames::NamedEntity::name           , {}, Serialization::emptyString()},
+         {JsonRecordDefinition::FieldType::String, "directions", PropertyNames::Instruction::directions     , {}, Serialization::emptyString()},
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "duration", PropertyNames::Instruction::interval_mins, &DOT_BEER_TIME_UNIT_MAPPER},
       }
    };
@@ -811,7 +815,7 @@ namespace {
       "brew_logs", // DotBeer record name (not actually used as BrewLog always part of a Recipe
       {
          // Type                                                 XPath                              Q_PROPERTY                                             Value Decoder
-         {JsonRecordDefinition::FieldType::String              , "batch_number"                   , PropertyNames::NamedEntity::name                     },
+         {JsonRecordDefinition::FieldType::String              , "batch_number"                   , PropertyNames::NamedEntity::name                     , {}, Serialization::emptyString()},
          {JsonRecordDefinition::FieldType::Date                , "brew_date"                      , PropertyNames::BrewLog::brewDate                     },
          {JsonRecordDefinition::FieldType::Date                , "ferment_date"                   , PropertyNames::BrewLog::fermentDate                  },
          {JsonRecordDefinition::FieldType::String              , "notes"                          , PropertyNames::BrewLog::notes                        },
@@ -852,10 +856,10 @@ namespace {
       "recipes", // DotBeer record name
       {
          // Type                                                 XPath                      Q_PROPERTY                                Value Decoder
-         {JsonRecordDefinition::FieldType::String              , "name"                   , PropertyNames::NamedEntity::name        },
+         {JsonRecordDefinition::FieldType::String              , "name"                   , PropertyNames::NamedEntity::name        , {}, Serialization::emptyString()},
          {JsonRecordDefinition::FieldType::FolderPath          , "folder_path"            , PropertyNames::FolderPropertyBase::containedInFolderPath},
          {JsonRecordDefinition::FieldType::Enum                , "recipe_type"            , PropertyNames::Recipe::type             , &Recipe::typeStringMapping},
-         {JsonRecordDefinition::FieldType::String              , "author"                 , PropertyNames::Recipe::brewer           },
+         {JsonRecordDefinition::FieldType::String              , "author"                 , PropertyNames::Recipe::brewer           , {}, Serialization::emptyString()},
          {JsonRecordDefinition::FieldType::String              , "coauthor"               , PropertyNames::Recipe::assistantBrewer  },
          {JsonRecordDefinition::FieldType::DateOrDateTimeLocal , "created"                , PropertyNames::Recipe::date             },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "batch_size"             , PropertyNames::Recipe::batchSize_l      , &DOT_BEER_VOLUME_UNIT_MAPPER},
@@ -864,7 +868,8 @@ namespace {
          {JsonRecordDefinition::FieldType::LocalId             , "equipment_id"           , PropertyNames::Recipe::equipmentId      , &Equipment::staticMetaObject},
          {JsonRecordDefinition::FieldType::ListOfRecords       , "ingredients/"
                                                                  "fermentable_additions"  , PropertyNames::Recipe::fermentableAdditions,
-                                                                                            &DOT_BEER_RECORD_DEFN<RecipeAdditionFermentable>},
+                                                                                            &DOT_BEER_RECORD_DEFN<RecipeAdditionFermentable>,
+                                                                                            Serialization::emptyList()},
          {JsonRecordDefinition::FieldType::ListOfRecords       , "ingredients/"
                                                                  "hop_additions"          , PropertyNames::Recipe::hopAdditions,
                                                                                             &DOT_BEER_RECORD_DEFN<RecipeAdditionHop>},
@@ -903,7 +908,7 @@ namespace {
                                                                                             &DOT_BEER_PERCENT_UNIT                       },
          {JsonRecordDefinition::FieldType::LocalId             , "fermentation_id"        , PropertyNames::Recipe::fermentationId, &Fermentation::staticMetaObject},
          {JsonRecordDefinition::FieldType::LocalId             , "boil_id"                , PropertyNames::Recipe::boilId        , &Boil::staticMetaObject},
-         {JsonRecordDefinition::FieldType::String              , "taste/notes"            , PropertyNames::Recipe::tasteNotes},
+         {JsonRecordDefinition::FieldType::String              , "taste/notes"            , PropertyNames::Recipe::tasteNotes, {}, Serialization::emptyString()},
          {JsonRecordDefinition::FieldType::Double              , "taste/rating"           , PropertyNames::Recipe::tasteRating},
          // Note that we write this out but ignore it on reading in (by dint of the Recipe constructor not looking for
          // it in the NamedParameterBundle -- per comments in JsonRecord::load and XmlRecord::load).

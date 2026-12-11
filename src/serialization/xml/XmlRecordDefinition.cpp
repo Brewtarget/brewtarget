@@ -1,6 +1,7 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * serialization/xml/XmlRecordDefinition.cpp is part of Brewtarget, and is copyright the following authors 2020-2026:
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Rodrigo F A <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -16,6 +17,7 @@
 #include "serialization/xml/XmlRecordDefinition.h"
 
 #include <QDebug>
+#include <QVariant>
 
 #include "utils/EnumStringMapping.h"
 #include "serialization/xml/XmlRecord.h"
@@ -55,11 +57,30 @@ XmlRecordDefinition::FieldDefinition::FieldDefinition(FieldType    const type,
    Q_ASSERT((XmlRecordDefinition::FieldType::Record        == this->type ||
              XmlRecordDefinition::FieldType::ListOfRecords == this->type) ==
             std::holds_alternative<XmlRecordDefinition const *>(this->valueDecoder));
-   // We assert that nullSentinel can only be set for the types supported by Serialization::NullSentinel
-   Q_ASSERT(!this->nullSentinel ||
-            XmlRecordDefinition::FieldType::Double == this->type ||
-            XmlRecordDefinition::FieldType::Int    == this->type ||
-            XmlRecordDefinition::FieldType::UInt   == this->type);
+   // nullSentinel's QVariant type has to match the field.
+   if (this->nullSentinel) {
+      QMetaType const sentinelType = this->nullSentinel->m_value.metaType();
+      switch (this->type) {
+         case XmlRecordDefinition::FieldType::String:
+            Q_ASSERT(sentinelType == QMetaType::fromType<QString>());
+            break;
+         case XmlRecordDefinition::FieldType::ListOfRecords:
+            Q_ASSERT(sentinelType == QMetaType::fromType<QVariantList>());
+            break;
+         case XmlRecordDefinition::FieldType::Int:
+            Q_ASSERT(sentinelType == QMetaType::fromType<int>());
+            break;
+         case XmlRecordDefinition::FieldType::UInt:
+            Q_ASSERT(sentinelType == QMetaType::fromType<unsigned int>());
+            break;
+         case XmlRecordDefinition::FieldType::Double:
+            Q_ASSERT(sentinelType == QMetaType::fromType<double>());
+            break;
+         default:
+            Q_ASSERT(false);
+            break;
+      }
+   }
    return;
 }
 

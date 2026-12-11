@@ -1,6 +1,7 @@
 /*======================================================================================================================
  * unitTests/SerializationTests.h is part of Brewtarget, and is copyright the following authors 2009-2026:
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Rodrigo F A <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -97,6 +98,13 @@ private slots:
     *        against the BeerJSON schema).  Set environment variable BEERJSON_EXPORT_FILE to keep the exported file.
     */
    void testBeerJsonRoundTrip();
+
+   /**
+    * \brief Empty optional strings and lists are left out of BeerJSON, dotBeer and BeerXML.  A field the schema
+    *        requires is still written when we have no value.  JSON always writes taste.notes (possibly "") and
+    *        taste.rating (including 0).  BeerXML writes TASTE_RATING even at 0 and omits a blank TASTE_NOTES.
+    */
+   void testOmitEmptyOptionalFields();
 
    /**
     * \brief Check the equipment profiles in the dotBeer AllInOneBrewingSystems.beer example are read correctly,
