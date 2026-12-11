@@ -35,7 +35,6 @@
 #include "model/NamedParameterBundle.h"
 #include "model/OutlineableNamedEntity.h"
 #include "model/Recipe.h"
-#include "model/RecipeUtils.h"
 #include "utils/ErrorCodeToStream.h"
 #include "utils/ImportRecordCount.h"
 #include "utils/OptionalHelpers.h"
@@ -409,11 +408,7 @@ SerializationRecordDefinition const & JsonRecord::recordDefinition() const {
 
          } else if (JsonRecordDefinition::FieldType::Record        == fieldDefinition.type ||
                     JsonRecordDefinition::FieldType::ListOfRecords == fieldDefinition.type) {
-            Q_ASSERT(std::holds_alternative<JsonRecordDefinition const *>(fieldDefinition.valueDecoder));
-            Q_ASSERT(std::get              <JsonRecordDefinition const *>(fieldDefinition.valueDecoder));
-            JsonRecordDefinition const & childRecordDefinition{
-               *std::get<JsonRecordDefinition const *>(fieldDefinition.valueDecoder)
-            };
+            JsonRecordDefinition const & childRecordDefinition{JsonRecord::getChildRecordDefinition(fieldDefinition)};
             if (JsonRecordDefinition::FieldType::Record == fieldDefinition.type) {
                //
                // Note that the call to JsonXPath::followPathFrom does the "right thing" in the event that we are
@@ -460,19 +455,8 @@ SerializationRecordDefinition const & JsonRecord::recordDefinition() const {
             bool parsedValueOk = false;
             QVariant parsedValue;
 
-            //
-            // As per the equivalent point in XmlRecord, we're going to need to know whether this field is "optional" in
-            // our internal data model.  If it is, then, for whatever underlying type T it is, we need the parsedValue
-            // QVariant to hold std::optional<T> instead of just T.
-            //
-            // NB: propertyPath is not actually a property path when fieldType is RequiredConstant.
-            //
-            bool const propertyIsOptional {
-               (fieldDefinition.type == JsonRecordDefinition::FieldType::RequiredConstant ||
-                fieldDefinition.propertyPath.isNull()) ?
-                  false :
-                  fieldDefinition.propertyPath.getTypeInfo(*this->m_recordDefinition.m_typeLookup).isOptional()
-            };
+            // See comment in SerializationRecord::isPropertyOptional
+            bool const propertyIsOptional{this->isPropertyOptional(fieldDefinition)};
 
             //
             // JSON Schema validation should have ensured this field really is what we're expecting, so it's a coding
@@ -543,27 +527,11 @@ SerializationRecordDefinition const & JsonRecord::recordDefinition() const {
                   break;
 
                case JsonRecordDefinition::FieldType::Enum:
-                  // It's definitely a coding error if there is no stringToEnum mapping for a field declared as Enum!
-                  Q_ASSERT(std::holds_alternative<EnumStringMapping const *>(fieldDefinition.valueDecoder));
-                  Q_ASSERT(std::get              <EnumStringMapping const *>(fieldDefinition.valueDecoder));
-                  {
-                     Q_ASSERT(container->is_string());
-                     QString value{container->get_string().c_str()};
-
-                     auto match =
-                        std::get<EnumStringMapping const *>(fieldDefinition.valueDecoder)->stringToEnumAsInt(value);
-                     if (!match) {
-                        // This is probably a coding error as the JSON Schema should already have verified that the
-                        // value is one of the expected ones.
-                        qWarning() <<
-                           Q_FUNC_INFO << "Ignoring " << this->m_recordDefinition.m_namedEntityClassName << " node " <<
-                           fieldDefinition.xPath << "=" << value << " as value not recognised";
-                     } else {
-                        auto rawValue = match.value();
-                        parsedValue = Optional::variantFromRaw(rawValue, propertyIsOptional);
-                        parsedValueOk = true;
-                     }
-                  }
+                  Q_ASSERT(container->is_string());
+                  parsedValueOk = this->parseEnum(fieldDefinition,
+                                                  QString{container->get_string().c_str()},
+                                                  propertyIsOptional,
+                                                  parsedValue);
                   break;
 
                case JsonRecordDefinition::FieldType::Record:
@@ -810,34 +778,13 @@ SerializationRecordDefinition const & JsonRecord::recordDefinition() const {
                // JsonRecordDefinition::FieldType values.  This is one of the benefits of strongly-typed enums
             }
 
-            //
-            // What we do if we couldn't parse the value depends.  If it was a value that we didn't need to set on
-            // the supplied Hop/Yeast/Recipe/Etc object, then we can just ignore the problem and carry on processing.
-            // But, if this was a field we were expecting to use, then it's a problem that we couldn't parse it and
-            // we should bail.
-            //
-            if (!parsedValueOk && !fieldDefinition.propertyPath.isNull()) {
-               userMessage <<
-                  "Could not parse " << this->m_recordDefinition.m_namedEntityClassName << " node " <<
-                  fieldDefinition.xPath << "=" << *container << " into " << fieldDefinition.propertyPath.asXPath();
+            if (!this->storeParsedValue(fieldDefinition,
+                                        propertyIsOptional,
+                                        parsedValueOk,
+                                        parsedValue,
+                                        *container,
+                                        userMessage)) {
                return false;
-            }
-
-            //
-            // So we've either parsed the value OK or we don't need it (or both)
-            //
-            // If we do need it, we now store the value
-            //
-            if (!fieldDefinition.propertyPath.isNull()) {
-               // See comment in serialization/NullSentinel.h
-               if (Serialization::applyNullSentinelOnRead(fieldDefinition.nullSentinel,
-                                                          propertyIsOptional,
-                                                          parsedValue)) {
-                  qInfo() <<
-                     Q_FUNC_INFO << "Treating" << this->m_recordDefinition.m_namedEntityClassName << "node" <<
-                     fieldDefinition.xPath << "value" << parsedValue << "as \"not set\"";
-               }
-               this->m_namedParameterBundle.insert(fieldDefinition.propertyPath, parsedValue);
             }
          }
       }
@@ -885,18 +832,7 @@ SerializationRecordDefinition const & JsonRecord::recordDefinition() const {
    QTextStream & userMessage,
    ImportRecordCount & stats
 ) {
-   //
-   // If this is a Recipe, we need to turn its calculations off until we have stored and linked all its child objects
-   // (ingredient additions, mash, boil, etc).  Otherwise, when storing the Recipe in the database reads its calculated
-   // properties (OG, IBU, etc), they get calculated -- and cached -- for a recipe with no ingredients.  (See comment
-   // in model/RecipeUtils.h.  This is the same as we do for BeerXML in XmlRecipeRecord::normaliseAndStoreInDb.)
-   //
-   std::optional<RecipeUtils::SuspendRecipeCalcs> suspendRecipeCalcs;
-   if (auto recipe = std::dynamic_pointer_cast<Recipe>(this->m_namedEntity); recipe) {
-      suspendRecipeCalcs.emplace(recipe);
-   }
-
-   // Most of the work is done in the base class
+   // Most of the work (including the Recipe-specific bits common to JSON and XML) is done in the base class
    auto const processingResult = this->SerializationRecord::normaliseAndStoreInDb(targetFolderPath,
                                                                                   containingEntity,
                                                                                   userMessage,
@@ -912,17 +848,6 @@ SerializationRecordDefinition const & JsonRecord::recordDefinition() const {
       // we can't cast the newly created object to OutlineableNamedEntity.
       auto createdFromOutline = static_pointer_cast<OutlineableNamedEntity>(this->m_namedEntity);
       createdFromOutline->setOutline(false);
-   }
-
-   //
-   // For a recipe, we can't rely on the steps of ingredient additions in a file making sense (eg a JSON schema can't
-   // check that an addition to mash step 3 is in a recipe whose mash has at least 3 steps).  So, now the Recipe and all
-   // its contents are stored, we correct any that don't.  (Recipe::correctAdditionSteps logs a warning for each one.)
-   //
-   // (Since suspendRecipeCalcs is only set above for recipes, we use it to check here whether we are reading a recipe.)
-   //
-   if (JsonRecord::ProcessingResult::Succeeded == processingResult && suspendRecipeCalcs) {
-      std::static_pointer_cast<Recipe>(this->m_namedEntity)->correctAdditionSteps();
    }
 
    //
@@ -955,14 +880,11 @@ SerializationRecordDefinition const & JsonRecord::recordDefinition() const {
                                                QTextStream & userMessage,
                                                ImportRecordCount & stats) {
    qDebug() << Q_FUNC_INFO;
-   // TODO: We could move these 3 lines to the caller to save duplication with loadChildRecords
-   auto constructorWrapper = childRecordDefinition.jsonRecordConstructorWrapper;
-   this->m_childRecordSets.push_back(JsonRecord::ChildRecordSet{&parentFieldDefinition, {}});
-   JsonRecord::ChildRecordSet & childRecordSet = this->m_childRecordSets.back();
+   JsonRecord::ChildRecordSet & childRecordSet = this->addChildRecordSet(parentFieldDefinition);
 
    Q_ASSERT(childRecordData.is_object());
    std::unique_ptr<JsonRecord> childRecord{
-      constructorWrapper(this->m_localIdToDbId, this->m_coding, childRecordData, childRecordDefinition)
+      childRecordDefinition.makeRecord(this->m_localIdToDbId, this->m_coding, childRecordData)
    };
    if (!childRecord->load(targetFolderPath, this, userMessage, stats)) {
       return false;
@@ -984,15 +906,13 @@ SerializationRecordDefinition const & JsonRecord::recordDefinition() const {
    // recipe).  Either way, we need to loop though these "child" records and read each one in with an JsonRecord object
    // of the relevant type.
    //
-   auto constructorWrapper = childRecordDefinition.jsonRecordConstructorWrapper;
-   this->m_childRecordSets.push_back(JsonRecord::ChildRecordSet{&parentFieldDefinition, {}});
-   JsonRecord::ChildRecordSet & childRecordSet = this->m_childRecordSets.back();
+   JsonRecord::ChildRecordSet & childRecordSet = this->addChildRecordSet(parentFieldDefinition);
    for (auto & recordData : childRecordsData) {
       // Iterating through an array gives us boost::json::value objects
       // We assert that these are boost::json::object key:value containers (because we don't use arrays of other types)
       Q_ASSERT(recordData.is_object());
       std::unique_ptr<JsonRecord> childRecord{
-         constructorWrapper(this->m_localIdToDbId, this->m_coding, recordData, childRecordDefinition)
+         childRecordDefinition.makeRecord(this->m_localIdToDbId, this->m_coding, recordData)
       };
       if (!childRecord->load(targetFolderPath, this, userMessage, stats)) {
          return false;
@@ -1015,47 +935,18 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
    //
    // If the Qt property is an optional value, we need to unwrap it from std::optional and then, if it's null, skip
    // writing it out.  Strong typing of std::optional makes this a bit more work here (but it helps us in other ways
-   // elsewhere).
+   // elsewhere).  See also comment in SerializationRecord::isPropertyOptional.
    //
-   // NB: propertyPath is not actually a property path when fieldType is RequiredConstant
-   //
-   //     propertyPath will be BtString::NULL_STR for a Local ID definition (but not for a Local ID reference).  In
-   //     practice, the fields on our objects associated with a Local ID are never optional because we already use -1
-   //     as a special value for "not set".
-   //
-   bool const propertyIsOptional {
-      (fieldDefinition.type == JsonRecordDefinition::FieldType::RequiredConstant ||
-       fieldDefinition.type == JsonRecordDefinition::FieldType::LocalId) ?
-         false : fieldDefinition.propertyPath.getTypeInfo(*this->m_recordDefinition.m_typeLookup).isOptional()
-   };
+   bool const propertyIsOptional{this->isPropertyOptional(fieldDefinition)};
 
    //
    // For fields that are required in the JSON but optional in our model, if the property is not set, we write the
    // null sentinel instead.  (See comment in serialization/NullSentinel.h.)  The simplest way to do this is to
    // substitute it here, so the code below writes it out in the normal way.
    //
-   if (fieldDefinition.nullSentinel && propertyIsOptional) {
-      bool valueReplaced = false;
-      switch (fieldDefinition.type) {
-         case JsonRecordDefinition::FieldType::Int :
-            valueReplaced = fieldDefinition.nullSentinel->replaceNullWithSentinel<int>(value);
-            break;
-         case JsonRecordDefinition::FieldType::UInt:
-            valueReplaced = fieldDefinition.nullSentinel->replaceNullWithSentinel<unsigned int>(value);
-            break;
-         case JsonRecordDefinition::FieldType::Double:
-         case JsonRecordDefinition::FieldType::MeasurementWithUnits:
-         case JsonRecordDefinition::FieldType::SingleUnitValue:
-            valueReplaced = fieldDefinition.nullSentinel->replaceNullWithSentinel<double>(value);
-            break;
-         default:
-            // String and list sentinels are not substituted here.  Those properties are not std::optional; blank
-            // strings and empty lists are handled in their own write paths below.
-            break;
-      }
-      if (valueReplaced) {
-         qInfo() << Q_FUNC_INFO << "Writing" << value << "for unset" << std::string(key).c_str();
-      }
+   if (fieldDefinition.nullSentinel && propertyIsOptional &&
+       fieldDefinition.nullSentinel->replaceNullWithSentinel(value)) {
+      qInfo() << Q_FUNC_INFO << "Writing" << value << "for unset" << std::string(key).c_str();
    }
 
    switch(fieldDefinition.type) {
@@ -1085,49 +976,44 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
          break;
 
       case JsonRecordDefinition::FieldType::String:
-         // As noted elsewhere, strings are never optional (because empty string suffices for "unset").  So, no call to
-         // removeOptionalWrapperIfPresent.
-         Q_ASSERT(!propertyIsOptional);
-         //
-         // An empty string means we have no value.  Leave the field out unless a null sentinel says the schema
-         // requires it (then write the sentinel).  The return value of removeOptionalWrapperIfPresent is ignored: an
-         // unset optional becomes a null QVariant, and toString() on that is "", so one blank check covers unset and
-         // blank.  A StringOutputValidator that returns std::nullopt, such as the style-letter validators, means the
-         // field must not be written.
-         //
-         // Note that valueDecoder is usually not set for String fields, but, if it is set, it's a coding error for
-         // it to be anything other than JsonRecordDefinition::StringOutputValidator.
-         //
-         std::optional<QString> valueAsQString = value.toString().trimmed();
-         if (!std::holds_alternative<std::monostate>(fieldDefinition.valueDecoder)) {
-            Q_ASSERT(std::holds_alternative<JsonRecordDefinition::StringOutputValidator>(fieldDefinition.valueDecoder));
-            auto const stringOutputValidator = std::get<JsonRecordDefinition::StringOutputValidator>(fieldDefinition.valueDecoder);
-            valueAsQString = stringOutputValidator(*valueAsQString);
-         }
+         {
+            // As noted elsewhere, strings are never optional (because empty string suffices for "unset").  So, no call
+            // to removeOptionalWrapperIfPresent.
+            Q_ASSERT(!propertyIsOptional);
+            //
+            // An empty string means we have no value.  Leave the field out unless a null sentinel says the schema
+            // requires it (then write the sentinel).  The return value of removeOptionalWrapperIfPresent is ignored: an
+            // unset optional becomes a null QVariant, and toString() on that is "", so one blank check covers unset and
+            // blank.  A StringOutputValidator that returns std::nullopt, such as the style-letter validators, means the
+            // field must not be written.
+            //
+            // Note that valueDecoder is usually not set for String fields, but, if it is set, it's a coding error for
+            // it to be anything other than JsonRecordDefinition::StringOutputValidator.
+            //
+            std::optional<QString> valueAsQString = value.toString().trimmed();
+            if (!std::holds_alternative<std::monostate>(fieldDefinition.valueDecoder)) {
+               using StringOutputValidator = JsonRecordDefinition::StringOutputValidator;
+               Q_ASSERT(std::holds_alternative<StringOutputValidator>(fieldDefinition.valueDecoder));
+               auto const stringOutputValidator = std::get<StringOutputValidator>(fieldDefinition.valueDecoder);
+               valueAsQString = stringOutputValidator(*valueAsQString);
+            }
 
-         if (!valueAsQString) {
-            break;
-         }
-         if (valueAsQString->isEmpty()) {
-            if (!fieldDefinition.nullSentinel) {
+            if (!valueAsQString) {
                break;
             }
-            valueAsQString = fieldDefinition.nullSentinel->m_value.toString();
+            if (valueAsQString->isEmpty()) {
+               if (!fieldDefinition.nullSentinel) {
+                  break;
+               }
+               valueAsQString = fieldDefinition.nullSentinel->m_value.toString();
+            }
+            recordDataAsObject.emplace(key, valueAsQString->toStdString());
          }
-         recordDataAsObject.emplace(key, valueAsQString->toStdString());
          break;
 
       case JsonRecordDefinition::FieldType::Enum:
-         // It's definitely a coding error if there is no stringToEnum mapping for a field declared as Enum!
-         Q_ASSERT(nullptr != std::get<EnumStringMapping const *>(fieldDefinition.valueDecoder));
-         // A non-optional enum should always be convertible to an int; and we always ensure that an optional one is
-         // returned as std::optional<int> when accessed via the Qt property system.
-         if (Optional::removeOptionalWrapperIfPresent<int>(value, propertyIsOptional)) {
-            auto const match =
-               std::get<EnumStringMapping const *>(fieldDefinition.valueDecoder)->enumAsIntToValue(value.toInt());
-            // It's a coding error if we couldn't find a string representation for the enum
-            Q_ASSERT(match);
-            recordDataAsObject.emplace(key, match->toStdString());
+         if (auto const enumAsString = this->enumToString(fieldDefinition, value, propertyIsOptional); enumAsString) {
+            recordDataAsObject.emplace(key, enumAsString->toStdString());
          }
          break;
 
@@ -1238,12 +1124,6 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
             auto & measurementWithUnits = recordDataAsObject[key].as_object();
             measurementWithUnits.emplace(jsonSingleUnitSpecifier->unitField.asKey(),  jsonSingleUnitSpecifier->validUnits[0]);
             measurementWithUnits.emplace(jsonSingleUnitSpecifier->valueField.asKey(), value.toDouble());
-         }
-         break;
-
-         if (Optional::removeOptionalWrapperIfPresent<QDate>(value, propertyIsOptional)) {
-            std::string formattedDate = value.toDate().toString(Qt::ISODate).toStdString();
-            recordDataAsObject.emplace(key, formattedDate);
          }
          break;
 
@@ -1474,51 +1354,12 @@ bool JsonRecord::toJson(QString const & baseFolderPath,
 
       if (JsonRecordDefinition::FieldType::Record        == fieldDefinition.type ||
           JsonRecordDefinition::FieldType::ListOfRecords == fieldDefinition.type) {
-         // Comments from the relevant part of JsonRecord::load apply equally here
-         Q_ASSERT(std::holds_alternative<JsonRecordDefinition const *>(fieldDefinition.valueDecoder));
-         Q_ASSERT(std::get              <JsonRecordDefinition const *>(fieldDefinition.valueDecoder));
-         JsonRecordDefinition const & childRecordDefinition{
-            *std::get<JsonRecordDefinition const *>(fieldDefinition.valueDecoder)
-         };
+         JsonRecordDefinition const & childRecordDefinition{JsonRecord::getChildRecordDefinition(fieldDefinition)};
 
          if (JsonRecordDefinition::FieldType::Record == fieldDefinition.type) {
-            //
-            // Things get a bit tricky here because we want a pointer to the child entity (call it of class ChildEntity
-            // for the sake of argument) and moreover we need to be able to cast that pointer to a pointer to
-            // NamedEntity.  However, the pointer we get back could be any of the following forms:
-            //    ChildEntity *                               -- eg Equipment *
-            //    std::shared_ptr<ChildEntity>                -- eg std::shared_ptr<Mash>
-            //    std::optional<std::shared_ptr<ChildEntity>> -- eg std::optional<std::shared_ptr<Boil>>
-            //
-            // So we need to handle each possibility.
-            //
-            // First we assert that they type is _some_ sort of pointer, otherwise it's a coding error.
-            //
-            auto const & typeInfo = fieldDefinition.propertyPath.getTypeInfo(*this->m_recordDefinition.m_typeLookup);
-            Q_ASSERT(typeInfo.pointerType != TypeInfo::PointerType::NotPointer);
-            QVariant childNamedEntityVariant = fieldDefinition.propertyPath.getValue(namedEntityToExport);
-
-            // Normally leave this log statement commented out to avoid cluttering the logs
-            qDebug() <<
-               Q_FUNC_INFO << "childNamedEntityVariant:" << childNamedEntityVariant << ", childRecordDefinition:" <<
-               childRecordDefinition;
-
-            std::shared_ptr<NamedEntity> childNamedEntitySp{};
-            NamedEntity * childNamedEntity{};
-            if (typeInfo.pointerType == TypeInfo::PointerType::RawPointer) {
-               // For a raw pointer, the cast is simple as it can happen during the extraction from QVariant
-               childNamedEntity = childNamedEntityVariant.value<NamedEntity *>();
-            } else {
-               // Should be the only possibility left
-               Q_ASSERT(typeInfo.pointerType == TypeInfo::PointerType::SharedPointer);
-               // For a shared pointer it's a bit more tricky as we can't directly extract the uncast pointer from the
-               // QVariant, so we need a little help to apply std::static_pointer_cast.
-               Q_ASSERT(childRecordDefinition.m_upAndDownCasters.m_pointerDowncaster);
-               childNamedEntitySp =
-                  childRecordDefinition.m_upAndDownCasters.m_pointerDowncaster(childNamedEntityVariant);
-               childNamedEntity = childNamedEntitySp.get();
-            }
-
+            std::shared_ptr<NamedEntity> const childNamedEntity{
+               this->getChildNamedEntity(fieldDefinition, childRecordDefinition, namedEntityToExport)
+            };
             if (childNamedEntity) {
                //
                // We can share more code with the "empty XPath" case if we get any JSON object creation and insertion
@@ -1564,18 +1405,9 @@ bool JsonRecord::toJson(QString const & baseFolderPath,
             // JsonRecordDefinition::FieldType::ListOfRecords
             boost::json::array outputArray;
 
-            //
-            // We have to be careful about how we get the list of objects we want to write out.  Accessing lists of
-            // objects via the Qt Property system, we'd get a bunch of different things inside the returned QVariant
-            // (QList<std::shared_ptr<BrewLog>>, QList<std::shared_ptr<RecipeAdditionHop>> etc) that have no common
-            // base class.  So we would not normally be able to easily extract from the QVariant in generic code here.
-            // However, we have a pointer to the relevant instantiation of NamedEntity::downcastListFromVariant, which
-            // will correctly convert the QVariant to QList<std::shared_ptr<NamedEntity>>.
-            //
-            qDebug() << Q_FUNC_INFO << "value: " << value;
-            Q_ASSERT(childRecordDefinition.m_upAndDownCasters.m_listDowncaster);
+            // See comment in SerializationRecord::getChildNamedEntities
             QList< std::shared_ptr<NamedEntity> > objectsToWrite =
-               childRecordDefinition.m_upAndDownCasters.m_listDowncaster(value);
+               JsonRecord::getChildNamedEntities(childRecordDefinition, value);
             qDebug() << Q_FUNC_INFO << "value (" << value << ") gives" << objectsToWrite.size() << "objects";
 
             //

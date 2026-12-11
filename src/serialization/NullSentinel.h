@@ -80,6 +80,24 @@ namespace Serialization {
          value = QVariant::fromValue(std::optional<T>{this->m_value.value<T>()});
          return true;
       }
+
+      /**
+       * \brief As above, but working out \c T from the type of \c m_value, which the \c FieldDefinition constructors
+       *        (in \c XmlRecordDefinition and \c JsonRecordDefinition) assert matches the field.  Only numeric
+       *        sentinels are substituted: string and list properties are not \c std::optional, so blank strings and
+       *        empty lists are handled in their own write paths.
+       *
+       *        Caller is responsible for only calling this when the property is optional.
+       *
+       * \return \c true if a substitution was made, \c false otherwise
+       */
+      bool replaceNullWithSentinel(QVariant & value) const {
+         QMetaType const sentinelType = this->m_value.metaType();
+         if (sentinelType == QMetaType::fromType<int         >()) { return this->replaceNullWithSentinel<int>(value); }
+         if (sentinelType == QMetaType::fromType<unsigned int>()) { return this->replaceNullWithSentinel<uint>(value); }
+         if (sentinelType == QMetaType::fromType<double      >()) { return this->replaceNullWithSentinel<double>(value); }
+         return false;
+      }
    };
 
    /**

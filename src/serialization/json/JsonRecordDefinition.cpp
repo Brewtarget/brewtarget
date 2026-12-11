@@ -106,18 +106,8 @@ JsonRecordDefinition::JsonRecordDefinition(
 ) :
    SerializationRecordDefinition{recordName, typeLookup, namedEntityClassName, localisedEntityName, upAndDownCasters},
    jsonRecordConstructorWrapper{jsonRecordConstructorWrapper},
-   fieldDefinitions{},
+   fieldDefinitions{Serialization::flattenFieldDefinitions(fieldDefinitionLists)},
    isOutlineRecord{recordType == RecordType::Outline} {
-   // This is a bit clunky, but it works and the inefficiency is a one-off cost at start-up
-   for (auto const & list : fieldDefinitionLists) {
-      // After you've initialised a const, you can't modify it, even in the constructor, unless you cast away the
-      // constness (is that a word?) via a pointer or reference to tell the compiler you really do want to modify the
-      // member variable.
-      std::vector<JsonRecordDefinition::FieldDefinition> & myFieldDefinitions =
-         const_cast<std::vector<JsonRecordDefinition::FieldDefinition> &>(this->fieldDefinitions);
-      // You can't do the following with QVector, which is why we're using std::vector here
-      myFieldDefinitions.insert(myFieldDefinitions.end(), list.begin(), list.end());
-   }
    return;
 }
 

@@ -29,24 +29,6 @@
 // Variables and constant definitions that we need only in this file
 //
 namespace {
-   // See https://apache.github.io/xalan-c/api/XalanNode_8hpp_source.html for possible indexes into this array
-   char const * const XALAN_NODE_TYPES[] {
-      "UNKNOWN_NODE",                 // = 0,
-      "ELEMENT_NODE",                 // = 1,
-      "ATTRIBUTE_NODE",               // = 2,
-      "TEXT_NODE",                    // = 3,
-      "CDATA_SECTION_NODE",           // = 4,
-      "ENTITY_REFERENCE_NODE",        // = 5,
-      "ENTITY_NODE",                  // = 6,
-      "PROCESSING_INSTRUCTION_NODE",  // = 7,
-      "COMMENT_NODE",                 // = 8,
-      "DOCUMENT_NODE",                // = 9,
-      "DOCUMENT_TYPE_NODE",           // = 10,
-      "DOCUMENT_FRAGMENT_NODE",       // = 11,
-      "NOTATION_NODE",                // = 12
-      "UNRECOGNISED!"
-   };
-
    /**
     * \brief Helper function for writing multiple indents
     */
@@ -150,11 +132,7 @@ bool XmlRecord::load(XmlDocument & document,
          // a Recipe might have multiple Hops, but it only has one Equipment).  We don't really have to worry about that
          // here though as any rules should have been enforced in the XSD.
          //
-         Q_ASSERT(std::holds_alternative<XmlRecordDefinition const *>(fieldDefinition.valueDecoder));
-         Q_ASSERT(std::get              <XmlRecordDefinition const *>(fieldDefinition.valueDecoder));
-         XmlRecordDefinition const & childRecordDefinition{
-            *std::get<XmlRecordDefinition const *>(fieldDefinition.valueDecoder)
-         };
+         XmlRecordDefinition const & childRecordDefinition{XmlRecord::getChildRecordDefinition(fieldDefinition)};
          if (!this->loadChildRecords(document,
                                      fieldDefinition,
                                      childRecordDefinition,
@@ -218,27 +196,8 @@ bool XmlRecord::load(XmlDocument & document,
                Q_ASSERT((XmlRecordDefinition::FieldType::Unit == fieldDefinition.type) ==
                         std::holds_alternative<Measurement::UnitStringMapping const *>(fieldDefinition.valueDecoder));
 
-               //
-               // We're going to need to know whether this field is "optional" in our internal data model.  If it is,
-               // then, for whatever underlying type T it is, we need the parsedValue QVariant to hold std::optional<T>
-               // instead of just T.
-               //
-               // (Note we can't do this mapping inside NamedParameterBundle, as we don't have the type information
-               // there.  We could conceivably do it in the constructors that take a NamedParameterBundle parameter, but
-               // I think it gets messy to have different types there than on the QProperty setters.  It's not much
-               // overhead to do things here IMHO.)
-               //
-               // Note that:
-               //    - propertyName is not actually a property name when fieldType is RequiredConstant
-               //    - when propertyName is not set, there is nothing to look up (because this is a field we don't
-               //      support, usually an "Extension tag")
-               //
-               bool const propertyIsOptional {
-                  (fieldDefinition.type == XmlRecordDefinition::FieldType::RequiredConstant ||
-                   fieldDefinition.propertyPath.isNull()) ?
-                     false :
-                     fieldDefinition.propertyPath.getTypeInfo(*this->m_recordDefinition.m_typeLookup).isOptional()
-               };
+               // See comment in SerializationRecord::isPropertyOptional
+               bool const propertyIsOptional{this->isPropertyOptional(fieldDefinition)};
 
                // Normally keep this log statement commented out otherwise it generates too many lines in the log file
                qDebug() << Q_FUNC_INFO << "Value " << value << "; optional=" << (propertyIsOptional ? "true" : "false");
@@ -409,24 +368,7 @@ bool XmlRecord::load(XmlDocument & document,
                      break;
 
                   case XmlRecordDefinition::FieldType::Enum:
-                     // It's definitely a coding error if there is no stringToEnum mapping for a field declared as Enum!
-                     Q_ASSERT(std::holds_alternative<EnumStringMapping const *>(fieldDefinition.valueDecoder));
-                     Q_ASSERT(std::get              <EnumStringMapping const *>(fieldDefinition.valueDecoder));
-                     {
-                        auto match =
-                           std::get<EnumStringMapping const *>(fieldDefinition.valueDecoder)->stringToEnumAsInt(value);
-                        if (!match) {
-                           // This is probably a coding error as the XSD parsing should already have verified that the
-                           // contents of the node are one of the expected values.
-                           qWarning() <<
-                              Q_FUNC_INFO << "Ignoring " << this->m_recordDefinition.m_namedEntityClassName << " node " <<
-                              fieldDefinition.xPath << "=" << value << " as value not recognised";
-                        } else {
-                           auto const rawValue = match.value();
-                           parsedValue = Optional::variantFromRaw(rawValue, propertyIsOptional);
-                           parsedValueOk = true;
-                        }
-                     }
+                     parsedValueOk = this->parseEnum(fieldDefinition, value, propertyIsOptional, parsedValue);
                      break;
 
                   case XmlRecordDefinition::FieldType::Unit:
@@ -504,35 +446,13 @@ bool XmlRecord::load(XmlDocument & document,
                   Q_FUNC_INFO << "parsedValue:" << parsedValue << "; parsedValueOk:" << parsedValueOk <<
                   "; fieldDefinition.propertyPath:" << fieldDefinition.propertyPath;
 
-               //
-               // What we do if we couldn't parse the value depends.  If it was a value that we didn't need to set on
-               // the supplied Hop/Yeast/Recipe/Etc object, then we can just ignore the problem and carry on processing.
-               // But, if this was a field we were expecting to use, then it's a problem that we couldn't parse it and
-               // we should bail.
-               //
-               if (!parsedValueOk && !fieldDefinition.propertyPath.isNull()) {
-                  userMessage <<
-                     "Could not parse " << this->m_recordDefinition.m_namedEntityClassName << " node " <<
-                     fieldDefinition.xPath << "=" << value << " into " << fieldDefinition.propertyPath.asXPath();
+               if (!this->storeParsedValue(fieldDefinition,
+                                           propertyIsOptional,
+                                           parsedValueOk,
+                                           parsedValue,
+                                           value,
+                                           userMessage)) {
                   return false;
-               }
-
-               //
-               // So we've either parsed the value OK or we don't need it (or both)
-               //
-               // If we do need it, we now store the value
-               //
-               if (!fieldDefinition.propertyPath.isNull()) {
-                  // If this is a field that is required in BeerXML but optional for us, then the null sentinel for
-                  // the field means the property should be unset.  See comment in serialization/NullSentinel.h.
-                  if (Serialization::applyNullSentinelOnRead(fieldDefinition.nullSentinel,
-                                                             propertyIsOptional,
-                                                             parsedValue)) {
-                     qDebug() <<
-                        Q_FUNC_INFO << "Treating" << this->m_recordDefinition.m_namedEntityClassName << "node" <<
-                        fieldDefinition.xPath << "=" << value << "as not set";
-                  }
-                  this->m_namedParameterBundle.insert(fieldDefinition.propertyPath, parsedValue);
                }
             }
          }
@@ -577,12 +497,10 @@ bool XmlRecord::load(XmlDocument & document,
    // having a list of all the <HOP>...</HOP> nodes without having to explicitly parse the <HOPS>...</HOPS>
    // node.
    //
-   auto constructorWrapper = childRecordDefinition.xmlRecordConstructorWrapper;
-   this->m_childRecordSets.push_back(XmlRecord::ChildRecordSet{&parentFieldDefinition, {}});
+   XmlRecord::ChildRecordSet & childRecordSet = this->addChildRecordSet(parentFieldDefinition);
    qDebug() <<
       Q_FUNC_INFO << "childRecordDefinition" << childRecordDefinition << ". m_childRecordSets for" <<
       this->m_recordDefinition << "has" << this->m_childRecordSets.size() << "entries";
-   XmlRecord::ChildRecordSet & childRecordSet = this->m_childRecordSets.back();
    for (auto childRecordNode : nodesForCurrentXPath) {
       //
       // It's a coding error if we don't recognise the type of node that we've been configured (via
@@ -604,9 +522,7 @@ bool XmlRecord::load(XmlDocument & document,
       // Normally keep this log statement commented out otherwise it generates too many lines in the log file
 //      qDebug() << Q_FUNC_INFO << childRecordName;
 
-      std::unique_ptr<XmlRecord> childRecord{
-         constructorWrapper(this->m_coding, childRecordDefinition)
-      };
+      std::unique_ptr<XmlRecord> childRecord{childRecordDefinition.makeRecord(this->m_coding)};
 
       qDebug() <<
          Q_FUNC_INFO << "Loading child record" << childRecordName << "for" <<
@@ -657,27 +573,26 @@ void XmlRecord::toXml(QString const & baseFolderPath,
          continue;
       }
 
-      // Nested record fields are of two types.  XmlRecord::Record can be handled generically.
-      // XmlRecord::ListOfRecords need to be handled in part by subclasses.
+      // Nested record fields (XmlRecord::Record and XmlRecord::ListOfRecords) are handled generically, as in
+      // JsonRecord::toJson.
       if (XmlRecordDefinition::FieldType::Record  == fieldDefinition.type ||
           XmlRecordDefinition::FieldType::ListOfRecords == fieldDefinition.type) {
-         // Comments from the relevant part of JsonRecord::load apply equally here
-         Q_ASSERT(std::holds_alternative<XmlRecordDefinition const *>(fieldDefinition.valueDecoder));
-         Q_ASSERT(std::get              <XmlRecordDefinition const *>(fieldDefinition.valueDecoder));
-         XmlRecordDefinition const & childRecordDefinition{
-            *std::get<XmlRecordDefinition const *>(fieldDefinition.valueDecoder)
-         };
-         // An empty list is left out unless a null sentinel says the schema requires the wrapper (eg HOPS,
-         // FERMENTABLES, YEASTS, MASH_STEPS).
-         if (XmlRecordDefinition::FieldType::ListOfRecords == fieldDefinition.type &&
-             !fieldDefinition.nullSentinel) {
-            QVariant const listValue = fieldDefinition.propertyPath.getValue(namedEntityToExport);
-            if (listValue.isValid()) {
-               Q_ASSERT(childRecordDefinition.m_upAndDownCasters.m_listDowncaster);
-               if (childRecordDefinition.m_upAndDownCasters.m_listDowncaster(listValue).isEmpty()) {
-                  qDebug() << Q_FUNC_INFO << "Not writing empty list" << fieldDefinition.xPath;
-                  continue;
-               }
+         XmlRecordDefinition const & childRecordDefinition{XmlRecord::getChildRecordDefinition(fieldDefinition)};
+
+         //
+         // For a list, we need the child objects now, so we can check whether there are any.  An empty list is left
+         // out unless a null sentinel says the schema requires the wrapper (eg HOPS, FERMENTABLES, YEASTS,
+         // MASH_STEPS).
+         //
+         QList<std::shared_ptr<NamedEntity>> childNamedEntities;
+         if (XmlRecordDefinition::FieldType::ListOfRecords == fieldDefinition.type) {
+            childNamedEntities = XmlRecord::getChildNamedEntities(
+               childRecordDefinition,
+               fieldDefinition.propertyPath.getValue(namedEntityToExport)
+            );
+            if (childNamedEntities.isEmpty() && !fieldDefinition.nullSentinel) {
+               qDebug() << Q_FUNC_INFO << "Not writing empty list" << fieldDefinition.xPath;
+               continue;
             }
          }
          //
@@ -708,38 +623,9 @@ void XmlRecord::toXml(QString const & baseFolderPath,
          std::unique_ptr<XmlRecord> subRecord{childRecordDefinition.makeRecord(this->m_coding)};
 
          if (XmlRecordDefinition::FieldType::Record == fieldDefinition.type) {
-            //
-            // Things get a bit tricky here because we want a pointer to the child entity (call it of class ChildEntity
-            // for the sake of argument) and moreover we need to be able to cast that pointer to a pointer to
-            // NamedEntity.  However, the pointer we get back could be any of the following
-            // of the following forms:
-            //    ChildEntity *                               -- eg Equipment *
-            //    std::shared_ptr<ChildEntity>                -- eg std::shared_ptr<Mash>
-            //    std::optional<std::shared_ptr<ChildEntity>> -- eg std::optional<std::shared_ptr<Boil>>
-            //
-            // So we need to handle each possibility.
-            //
-            // First we assert that they type is _some_ sort of pointer, otherwise it's a coding error.
-            //
-            auto const & typeInfo = fieldDefinition.propertyPath.getTypeInfo(*this->m_recordDefinition.m_typeLookup);
-            Q_ASSERT(typeInfo.pointerType != TypeInfo::PointerType::NotPointer);
-            QVariant childNamedEntityVariant = fieldDefinition.propertyPath.getValue(namedEntityToExport);
-
-            std::shared_ptr<NamedEntity> childNamedEntitySp{};
-            NamedEntity * childNamedEntity{};
-            if (typeInfo.pointerType == TypeInfo::PointerType::RawPointer) {
-               // For a raw pointer, the cast is simple as it can happen during the extraction from QVariant
-               childNamedEntity = childNamedEntityVariant.value<NamedEntity *>();
-            } else {
-               // Should be the only possibility left
-               Q_ASSERT(typeInfo.pointerType == TypeInfo::PointerType::SharedPointer);
-               // For a shared pointer it's a bit more tricky as we can't directly extract the uncast pointer from the
-               // QVariant, so we need a little help to apply std::static_pointer_cast.
-               childNamedEntitySp =
-                  childRecordDefinition.m_upAndDownCasters.m_pointerDowncaster(childNamedEntityVariant);
-               childNamedEntity = childNamedEntitySp.get();
-            }
-
+            std::shared_ptr<NamedEntity> const childNamedEntity{
+               this->getChildNamedEntity(fieldDefinition, childRecordDefinition, namedEntityToExport)
+            };
             if (childNamedEntity) {
                // For a "base record", having numContainingTags == -1 means the fourth parameter here is still correct!
                subRecord->toXml(baseFolderPath,
@@ -751,21 +637,14 @@ void XmlRecord::toXml(QString const & baseFolderPath,
             } else {
                this->writeNone(*subRecord, namedEntityToExport, out, indentLevel + numContainingTags + 1, indentString);
             }
+         } else if (childNamedEntities.isEmpty()) {
+            // We only get here if there is a null sentinel, so we've written the containing tag(s) and now just note
+            // there's nothing inside.
+            this->writeNone(*subRecord, namedEntityToExport, out, indentLevel + numContainingTags + 1, indentString);
          } else {
-            //
-            // In theory we could get a list of the contained records via the Qt Property system.  However, the
-            // different things we would get back inside the QVariant (QList<BrewLog *>, QList<Hop *> etc) have no
-            // common base class, so we can't safely treat them as, or upcast them to, QList<NamedEntity *>.
-            //
-            // Instead, we get the subclass of this class (eg XmlRecipeRecord) to do the work
-            //
-            this->subRecordToXml(baseFolderPath,
-                                 fieldDefinition,
-                                 *subRecord,
-                                 namedEntityToExport,
-                                 out,
-                                 indentLevel + numContainingTags + 1,
-                                 indentString);
+            for (auto const & child : childNamedEntities) {
+               subRecord->toXml(baseFolderPath, *child, out, true, indentLevel + numContainingTags + 1, indentString);
+            }
          }
 
          // Obviously closing tags need to be written out in reverse order
@@ -825,17 +704,21 @@ void XmlRecord::toXml(QString const & baseFolderPath,
          //
          // If the Qt property is an optional value, we need to unwrap it from std::optional and then, if it's null,
          // skip writing it out.  Strong typing of std::optional makes this a bit more work here (but it helps us in
-         // other ways elsewhere).
+         // other ways elsewhere).  See also comment in SerializationRecord::isPropertyOptional.
          //
-         // Note that:
-         //    - propertyName is not actually a property name when fieldType is RequiredConstant
-         //    - when propertyName is not set, there is nothing to look up (because this is a field we don't support,
-         //      usually an "Extension tag")
+         bool const propertyIsOptional{this->isPropertyOptional(fieldDefinition)};
+
          //
-         bool const propertyIsOptional {
-            (fieldDefinition.type == XmlRecordDefinition::FieldType::RequiredConstant) ?
-               false : fieldDefinition.propertyPath.getTypeInfo(*this->m_recordDefinition.m_typeLookup).isOptional()
-         };
+         // There are some fields (eg FERMENTABLE/YIELD) that are required in BeerXML but optional in our internal
+         // data model.  In such a case, if our internal field is not set, we have to have a default value to write
+         // out for the output BeerXML to be valid.  The simplest way to do this is to substitute it here, so the code
+         // below writes it out in the normal way.  (See comment in serialization/NullSentinel.h.)
+         //
+         if (fieldDefinition.nullSentinel && propertyIsOptional &&
+             fieldDefinition.nullSentinel->replaceNullWithSentinel(value)) {
+            qInfo() << Q_FUNC_INFO << "Writing" << value << "for unset" << fieldDefinition.xPath;
+         }
+
          switch (fieldDefinition.type) {
 
             case XmlRecordDefinition::FieldType::Bool:
@@ -849,9 +732,6 @@ void XmlRecord::toXml(QString const & baseFolderPath,
                if (Optional::removeOptionalWrapperIfPresent<int>(value, propertyIsOptional)) {
                   // QVariant knows how to convert a number to a string
                   valueAsText = value.toString();
-               } else if (fieldDefinition.nullSentinel) {
-                  // See comment for Double below
-                  valueAsText = fieldDefinition.nullSentinel->m_value.toString();
                }
                break;
 
@@ -859,9 +739,6 @@ void XmlRecord::toXml(QString const & baseFolderPath,
                if (Optional::removeOptionalWrapperIfPresent<unsigned int>(value, propertyIsOptional)) {
                   // QVariant knows how to convert a number to a string
                   valueAsText = value.toString();
-               } else if (fieldDefinition.nullSentinel) {
-                  // See comment for Double below
-                  valueAsText = fieldDefinition.nullSentinel->m_value.toString();
                }
                break;
 
@@ -870,15 +747,7 @@ void XmlRecord::toXml(QString const & baseFolderPath,
                   // QVariant knows how to convert a number to a string.  However, for a double, we want to have a bit
                   // more control over the conversion.  In particular, we want to avoid the number coming out in
                   // scientific notation.
-
                   valueAsText = QString::number(value.toDouble(), 'f', QLocale::FloatingPointShortest);
-               } else if (fieldDefinition.nullSentinel) {
-                  // There are some fields (eg FERMENTABLE/YIELD) that are required in BeerXML but optional in our
-                  // internal data model.  In such a case, if our internal field is not set, we have to have a default
-                  // value to write out for the output BeerXML to be valid.
-                  valueAsText = QString::number(fieldDefinition.nullSentinel->m_value.toDouble(),
-                                                'f',
-                                                QLocale::FloatingPointShortest);
                }
                break;
 
@@ -890,17 +759,9 @@ void XmlRecord::toXml(QString const & baseFolderPath,
                break;
 
             case XmlRecordDefinition::FieldType::Enum:
-               // It's definitely a coding error if there is no enumMapping for a field declared as Enum!
-               Q_ASSERT(std::holds_alternative<EnumStringMapping const *>(fieldDefinition.valueDecoder));
-               Q_ASSERT(std::get              <EnumStringMapping const *>(fieldDefinition.valueDecoder));
-               // A non-optional enum should always be convertible to an int; and we always ensure that an optional one is
-               // returned as std::optional<int> when accessed via the Qt property system.
-               if (Optional::removeOptionalWrapperIfPresent<int>(value, propertyIsOptional)) {
-                  auto match =
-                     std::get<EnumStringMapping const *>(fieldDefinition.valueDecoder)->enumAsIntToValue(value.toInt());
-                  // It's a coding error if we couldn't find a string representation for the enum
-                  Q_ASSERT(match && !match->isEmpty());
-                  valueAsText = *match;
+               if (auto const enumAsString = this->enumToString(fieldDefinition, value, propertyIsOptional);
+                   enumAsString) {
+                  valueAsText = *enumAsString;
                }
                break;
 
@@ -989,24 +850,6 @@ void XmlRecord::toXml(QString const & baseFolderPath,
       writeIndents(out, indentLevel, indentString);
       out << "</" << this->m_recordDefinition.m_recordName << ">\n";
    }
-   return;
-}
-
-void XmlRecord::subRecordToXml([[maybe_unused]] QString const & baseFolderPath,
-                               XmlRecordDefinition::FieldDefinition const & fieldDefinition,
-                               [[maybe_unused]] XmlRecord const & subRecord,
-                               NamedEntity const & namedEntityToExport,
-                               [[maybe_unused]] QTextStream & out,
-                               [[maybe_unused]] int indentLevel,
-                               [[maybe_unused]] char const * const indentString) const {
-   // Base class does not know how to handle nested records
-   // It's a coding error if we get here as this virtual member function should be overridden classes that have nested
-   // records.
-   qCritical() << Q_FUNC_INFO <<
-      "Coding error: cannot export" << namedEntityToExport.metaObject()->className() << "(" <<
-      this->m_recordDefinition.m_namedEntityClassName << ") property" << fieldDefinition.propertyPath.asXPath() <<
-      "to <" << fieldDefinition.xPath << "> from base class XmlRecord";
-   Q_ASSERT(false);
    return;
 }
 

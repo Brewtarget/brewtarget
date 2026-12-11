@@ -30,10 +30,9 @@ public:
 
 protected:
    /**
-    * \brief We override \c XmlRecord::normaliseAndStoreInDb because we need to be able to store multiple instances of
-    *        some child records (Hops, Fermentables, Instructions, etc) and accessing these generically via Qt
-    *        properties is hard unless you make the getters and setters all use the same list type, eg QList<QVariant>
-    *        instead of QList<Hop *>, QList<Fermentable *>, QList<Instruction *>, etc.
+    * \brief We override \c XmlRecord::normaliseAndStoreInDb to deal with the mash tun figures from the MASH record
+    *        (see \c handleMashTunFigures) and, if the Recipe turns out to be a duplicate, to clean up the Boil and
+    *        Fermentation we created for it in \c normaliseAndStoreChildRecordsInDb.
     */
    [[nodiscard]] XmlRecord::ProcessingResult normaliseAndStoreInDb(QString const & targetFolderPath,
                                                                    std::shared_ptr<NamedEntity> const containingEntity,
@@ -47,18 +46,6 @@ protected:
    [[nodiscard]] virtual bool normaliseAndStoreChildRecordsInDb(QString const & targetFolderPath,
                                                                 QTextStream & userMessage,
                                                                 ImportRecordCount & stats) override;
-
-   /**
-    * \brief We need to override \c XmlRecord::propertiesToXml for similar reasons that we override
-    *        \c normaliseAndStoreInDb()
-    */
-   virtual void subRecordToXml(QString const & baseFolderPath,
-                               XmlRecordDefinition::FieldDefinition const & fieldDefinition,
-                               XmlRecord const & subRecord,
-                               NamedEntity const & namedEntityToExport,
-                               QTextStream & out,
-                               int indentLevel,
-                               char const * const indentString) const override;
 
 private:
    /**
@@ -81,29 +68,5 @@ private:
     *                          being discarded), in which case all we do is log that we're ignoring the figures.
     */
    void handleMashTunFigures(Recipe const & recipe, bool const recipeIsDuplicate) const;
-
-   /**
-    * \brief Add to the recipe child (ie contained) objects of type CNE that have already been read in and stored
-    */
-   template<typename CNE> void addChildren();
-
-   // As of C++ we have the moral equivalent of templated typdefs, which, here, helps make pointers to member functions
-   // on Recipe less ugly
-   template <typename CNE> using RecipeChildGetterRaw    = QList<                CNE *> (Recipe::*)() const;
-   template <typename CNE> using RecipeChildGetterShared = QList<std::shared_ptr<CNE> > (Recipe::*)() const;
-
-   /**
-    * \brief If the supplied property names match, write all the corresponding type to XML
-    */
-   template<typename RecipeChildGetter>
-   bool childrenToXml(QString const & baseFolderPath,
-                      XmlRecordDefinition::FieldDefinition const & fieldDefinition,
-                      XmlRecord const & subRecord,
-                      Recipe const & recipe,
-                      QTextStream & out,
-                      int indentLevel,
-                      char const * const indentString,
-                      BtStringConst const & propertyNameForGetter,
-                      RecipeChildGetter getter) const;
 };
 #endif

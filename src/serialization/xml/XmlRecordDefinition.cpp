@@ -34,6 +34,8 @@ namespace {
       {XmlRecordDefinition::FieldType::RequiredConstant, QObject::tr("RequiredConstant")},
       {XmlRecordDefinition::FieldType::Record          , QObject::tr("Record"          )},
       {XmlRecordDefinition::FieldType::ListOfRecords   , QObject::tr("ListOfRecords"   )},
+      {XmlRecordDefinition::FieldType::Unit            , QObject::tr("Unit"            )},
+      {XmlRecordDefinition::FieldType::FolderPath      , QObject::tr("FolderPath"      )},
    };
 }
 
@@ -103,17 +105,7 @@ XmlRecordDefinition::XmlRecordDefinition(
 ) :
    SerializationRecordDefinition{recordName, typeLookup, namedEntityClassName, localisedEntityName, upAndDownCasters},
    xmlRecordConstructorWrapper{xmlRecordConstructorWrapper},
-   fieldDefinitions{} {
-   // This is a bit clunky, but it works and the inefficiency is a one-off cost at start-up
-   for (auto const & list : fieldDefinitionLists) {
-      // After you've initialised a const, you can't modify it, even in the constructor, unless you cast away the
-      // constness (is that a word?) via a pointer or reference to tell the compiler you really do want to modify the
-      // member variable.
-      std::vector<XmlRecordDefinition::FieldDefinition> & myFieldDefinitions =
-         const_cast<std::vector<XmlRecordDefinition::FieldDefinition> &>(this->fieldDefinitions);
-      // You can't do the following with QVector, which is why we're using std::vector here
-      myFieldDefinitions.insert(myFieldDefinitions.end(), list.begin(), list.end());
-   }
+   fieldDefinitions{Serialization::flattenFieldDefinitions(fieldDefinitionLists)} {
    return;
 }
 
