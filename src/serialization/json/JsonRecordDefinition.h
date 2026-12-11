@@ -1,6 +1,7 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * serialization/json/JsonRecordDefinition.h is part of Brewtarget, and is copyright the following authors 2020-2026:
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Rodrigo F A <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -363,10 +364,10 @@ public:
                       StringOutputValidator                     >; // FieldType::String
       ValueDecoder valueDecoder;
       /**
-       * \brief For fields that are required in the JSON but optional in our internal data model, this is what to
-       *        write if the property is not set (and, depending on \c Serialization::NullSentinel::mode, what to treat
-       *        as "not set" when reading).  See \c Serialization::NullSentinel.  Only supported for Double, Int, UInt,
-       *        MeasurementWithUnits and SingleUnitValue fields.
+       * \brief For fields that are required in the JSON but have no value stored, this is what to write (and,
+       *        depending on \c Serialization::NullSentinel::mode, what to treat as "not set" when reading).  See
+       *        \c Serialization::NullSentinel.  Supported for Double, Int, UInt, MeasurementWithUnits, SingleUnitValue,
+       *        String and ListOfRecords fields.  The sentinel's \c QVariant type must match the field.
        */
       std::optional<Serialization::NullSentinel> nullSentinel;
       /**

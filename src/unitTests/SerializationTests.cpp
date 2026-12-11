@@ -41,9 +41,11 @@
 #include "model/FermentationStep.h"
 #include "model/Folder.h"
 #include "model/Hop.h"
+#include "model/Instruction.h"
 #include "model/Mash.h"
 #include "model/MashStep.h"
 #include "model/Misc.h"
+#include "model/RecipeAdditionMisc.h"
 #include "model/Recipe.h"
 #include "model/RecipeAdditionFermentable.h"
 #include "model/RecipeAdditionHop.h"
@@ -122,6 +124,139 @@ namespace {
          }
       }
       return nullptr;
+   }
+
+   //! \brief The exported record named \c name, or a message saying it is missing
+   boost::json::object const * exportedNamed(boost::json::object const & root,
+                                             char const * const listName,
+                                             QString const & name,
+                                             QString & error) {
+      if (!root.contains(listName)) {
+         error = QString{"Missing list %1"}.arg(listName);
+         return nullptr;
+      }
+      auto const * const record = findExported(root, listName, name);
+      if (!record) {
+         error = QString{"%1 not exported"}.arg(name);
+      }
+      return record;
+   }
+
+   //! \brief Check one BeerJSON or dotBeer document exported from the empty-optional fixture
+   QString checkOmitEmptyJson(boost::json::object const & root,
+                               char const * const hopListName,
+                               char const * const miscListName) {
+      QString error;
+      auto const * const hopWithNotes = exportedNamed(root, hopListName, "Hop With Real Notes", error);
+      if (!hopWithNotes) {
+         return error;
+      }
+      if (!hopWithNotes->contains("notes") || hopWithNotes->at("notes").as_string() != "kept hop note") {
+         return "Hop notes that are set were not written";
+      }
+      auto const * const hopBlank = exportedNamed(root, hopListName, "Hop With Blank Notes", error);
+      if (!hopBlank) {
+         return error;
+      }
+      if (hopBlank->contains("notes")) {
+         return "Blank hop notes were written";
+      }
+      auto const * const hopWhitespace = exportedNamed(root, hopListName, "Hop With Whitespace Notes", error);
+      if (!hopWhitespace) {
+         return error;
+      }
+      if (hopWhitespace->contains("notes")) {
+         return "Whitespace-only hop notes were written";
+      }
+      auto const * const hopWithoutName = exportedNamed(root, hopListName, "", error);
+      if (!hopWithoutName) {
+         return "Hop with a blank name was not exported";
+      }
+      if (!hopWithoutName->contains("name") || hopWithoutName->at("name").as_string() != "") {
+         return "Blank required name was not written";
+      }
+
+      auto const * const unrated = exportedNamed(root, "recipes", "Unrated Empty Optionals", error);
+      if (!unrated) {
+         return error;
+      }
+      if (unrated->contains("notes") || unrated->contains("coauthor")) {
+         return "Unset recipe notes or coauthor were written";
+      }
+      // taste/rating is a plain double, so 0 is written, and taste/notes is required whenever taste is present.
+      if (!unrated->contains("taste")) {
+         return "Taste was omitted when the rating is 0 and the notes are blank";
+      }
+      auto const & unratedTaste = unrated->at("taste").as_object();
+      if (!unratedTaste.contains("notes") || unratedTaste.at("notes").as_string() != "" ||
+          !unratedTaste.contains("rating") || unratedTaste.at("rating").to_number<double>() != 0.0) {
+         return "Taste with a blank notes and rating 0 was not written";
+      }
+      if (!unrated->contains("author") || unrated->at("author").as_string() != "") {
+         return "Blank author was not written";
+      }
+      if (!unrated->contains("ingredients")) {
+         return "Recipe ingredients were not written";
+      }
+      auto const & unratedIngredients = unrated->at("ingredients").as_object();
+      if (unratedIngredients.contains("hop_additions")) {
+         return "Empty hop additions were written";
+      }
+      if (!unratedIngredients.contains("fermentable_additions") ||
+          !unratedIngredients.at("fermentable_additions").as_array().empty()) {
+         return "Empty fermentable additions were not written";
+      }
+      if (!unratedIngredients.contains(miscListName) ||
+          unratedIngredients.at(miscListName).as_array().size() != 1) {
+         return "Non-empty misc additions were not written";
+      }
+
+      auto const * const rated = exportedNamed(root, "recipes", "Rated With Blank Taste Notes", error);
+      if (!rated) {
+         return error;
+      }
+      if (rated->contains("notes")) {
+         return "Whitespace-only recipe notes were written";
+      }
+      if (!rated->contains("taste")) {
+         return "Taste was omitted when a rating is set";
+      }
+      auto const & ratedTaste = rated->at("taste").as_object();
+      if (!ratedTaste.contains("notes") || ratedTaste.at("notes").as_string() != "" ||
+          !ratedTaste.contains("rating") || ratedTaste.at("rating").to_number<double>() != 35.0) {
+         return "Taste with a rating and blank notes was not written as notes \"\" and rating 35";
+      }
+
+      auto const * const noted = exportedNamed(root, "recipes", "Noted With Unset Rating", error);
+      if (!noted) {
+         return error;
+      }
+      if (!noted->contains("taste")) {
+         return "Taste was omitted when notes are set";
+      }
+      auto const & notedTaste = noted->at("taste").as_object();
+      if (!notedTaste.contains("notes") || notedTaste.at("notes").as_string() != "clean" ||
+          !notedTaste.contains("rating") || notedTaste.at("rating").to_number<double>() != 0.0) {
+         return "Taste with notes and an unset rating was not written as notes and rating 0";
+      }
+      return {};
+   }
+
+   //! \brief The <\c recordTag> element whose NAME is \c name
+   QString namedXmlRecord(QString const & xml, QString const & recordTag, QString const & name) {
+      QString const nameMarker = QString{"<NAME>%1</NAME>"}.arg(name);
+      int const nameAt = xml.indexOf(nameMarker);
+      if (nameAt < 0) {
+         return {};
+      }
+      QString const open = QString{"<%1>"}.arg(recordTag);
+      QString const close = QString{"</%1>"}.arg(recordTag);
+      int const start = xml.lastIndexOf(open, nameAt);
+      int const end = xml.indexOf(close, nameAt);
+      if (start < 0 || end < 0) {
+         return {};
+      }
+      return xml.mid(start, end + close.size() - start);
    }
 }
 
@@ -1338,6 +1473,280 @@ void SerializationTests::testDotBeerTargetMashPh() {
    QVERIFY(!withoutTarget->targetMashAcidity_pH());
 
    // Writing it out is checked in testDotBeerExport
+   return;
+}
+
+void SerializationTests::testOmitEmptyOptionalFields() {
+   auto hopWithNotes = std::make_shared<Hop>("Hop With Real Notes");
+   hopWithNotes->setAlpha_pct(5.0);
+   hopWithNotes->setNotes("kept hop note");
+   auto hopBlank = std::make_shared<Hop>("Hop With Blank Notes");
+   hopBlank->setAlpha_pct(5.0);
+   hopBlank->setNotes("");
+   auto hopWhitespace = std::make_shared<Hop>("Hop With Whitespace Notes");
+   hopWhitespace->setAlpha_pct(5.0);
+   hopWhitespace->setNotes("   ");
+   // BeerJSON and dotBeer accept name: "".  BeerXML NAME is a NonBlankString, so this hop is left out of that file.
+   auto hopWithoutName = std::make_shared<Hop>("");
+   hopWithoutName->setAlpha_pct(5.0);
+   ObjectStoreWrapper::insert(hopWithNotes);
+   ObjectStoreWrapper::insert(hopBlank);
+   ObjectStoreWrapper::insert(hopWhitespace);
+   ObjectStoreWrapper::insert(hopWithoutName);
+
+   auto unrated = std::make_shared<Recipe>("Unrated Empty Optionals");
+   // Whitespace-only is the same as blank for a required string: the field stays, with an empty value.
+   unrated->setBrewer("   ");
+   unrated->setAssistantBrewer("");
+   unrated->setNotes("");
+   unrated->setTasteNotes("");
+   unrated->setTasteRating(0.0);
+
+   auto rated = std::make_shared<Recipe>("Rated With Blank Taste Notes");
+   rated->setBrewer("");
+   rated->setAssistantBrewer("");
+   rated->setNotes("   ");
+   rated->setTasteNotes("");
+   rated->setTasteRating(35.0);
+
+   auto noted = std::make_shared<Recipe>("Noted With Unset Rating");
+   noted->setBrewer("");
+   noted->setAssistantBrewer("");
+   noted->setNotes("");
+   noted->setTasteNotes("clean");
+   noted->setTasteRating(0.0);
+
+   ObjectStoreWrapper::insert(unrated);
+   ObjectStoreWrapper::insert(rated);
+   ObjectStoreWrapper::insert(noted);
+
+   // A non-empty optional list must still be written.  This recipe's hop list stays empty, so the required HOPS
+   // wrapper and the optional MISCS list are checked on the same record.
+   auto coriander = std::make_shared<Misc>("Coriander");
+   ObjectStoreWrapper::insert(coriander);
+   // TIME is required on a BeerXML MISC.  An unset time is omitted, and the schema then rejects the record.
+   auto const corianderAddition = std::make_shared<RecipeAdditionMisc>(*unrated, *coriander);
+   corianderAddition->setAddAtTime_mins(5.0);
+   unrated->addAddition(corianderAddition);
+
+   QList<Hop const *> const hops{hopWithNotes.get(), hopBlank.get(), hopWhitespace.get(), hopWithoutName.get()};
+   // BeerXML cannot round-trip a hop with no name, so that hop stays in the JSON exports only.
+   QList<Hop const *> const beerXmlHops{hopWithNotes.get(), hopBlank.get(), hopWhitespace.get()};
+   QList<Recipe const *> const recipes{unrated.get(), rated.get(), noted.get()};
+
+   auto const readJsonExport = [](QString const & fileName) {
+      QString const filePath = UnitTests::TestEnvironment::tempDir().filePath(fileName);
+      QFile exportedFile{filePath};
+      if (!exportedFile.open(QIODevice::ReadOnly)) {
+         return boost::json::value{};
+      }
+      return boost::json::parse(exportedFile.readAll().toStdString());
+   };
+
+   {
+      QFile outFile{UnitTests::TestEnvironment::tempDir().filePath("omitEmpty.beerjson")};
+      QVERIFY(outFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+      QString userMessage;
+      QTextStream userMessageAsStream{&userMessage};
+      BeerJson::Exporter exporter{outFile, userMessageAsStream};
+      exporter.add(hops);
+      // The recipe's misc addition refers to this record by id, so it has to be in the file for re-import.
+      exporter.add(QList<Misc const *>{coriander.get()});
+      exporter.add(recipes);
+      exporter.close();
+   }
+   boost::json::value const beerJson = readJsonExport("omitEmpty.beerjson");
+   QVERIFY2(beerJson.is_object(), "BeerJSON export did not parse");
+   QString const beerJsonError = checkOmitEmptyJson(beerJson.as_object().at("beerjson").as_object(),
+                                                    "hop_varieties",
+                                                    "miscellaneous_additions");
+   QVERIFY2(beerJsonError.isEmpty(), qPrintable(beerJsonError));
+
+   {
+      QFile outFile{UnitTests::TestEnvironment::tempDir().filePath("omitEmpty.beer")};
+      QVERIFY(outFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+      QString userMessage;
+      QTextStream userMessageAsStream{&userMessage};
+      DotBeer::Exporter exporter{outFile, userMessageAsStream};
+      exporter.add("", hops);
+      // The recipe's misc addition refers to this record by id, so it has to be in the file for re-import.
+      exporter.add("", QList<Misc const *>{coriander.get()});
+      exporter.add("", recipes);
+      exporter.close();
+   }
+   boost::json::value const dotBeer = readJsonExport("omitEmpty.beer");
+   QVERIFY2(dotBeer.is_object(), "dotBeer export did not parse");
+   QString const dotBeerError = checkOmitEmptyJson(dotBeer.as_object().at("DotBeer").as_object(),
+                                                   "hops",
+                                                   "misc_additions");
+   QVERIFY2(dotBeerError.isEmpty(), qPrintable(dotBeerError));
+
+   QString const beerXmlFilePath = UnitTests::TestEnvironment::tempDir().filePath("omitEmpty.xml");
+   {
+      QFile beerXmlFile{beerXmlFilePath};
+      QVERIFY(beerXmlFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+      BeerXML::getInstance().createXmlFile(beerXmlFile);
+      BeerXML::getInstance().toXml("", beerXmlHops, beerXmlFile);
+      // STYLE, BOIL_SIZE, BOIL_TIME and MASH are required on a BeerXML recipe.  They are attached after the JSON
+      // exports: a mash with no steps is valid BeerXML, and BeerJSON mash_steps has minItems 1.
+      auto style = std::make_shared<Style>("Style With Blank Letter");
+      style->setCategory("Test");
+      style->setStyleGuide("Test");
+      // Specific gravity below 0.90 is rejected by the BeerXML schema.  Category number and style letter stay blank.
+      style->setOgMin(1.040);
+      style->setOgMax(1.050);
+      style->setFgMin(1.008);
+      style->setFgMax(1.012);
+      ObjectStoreWrapper::insert(style);
+      auto boil = std::make_shared<Boil>("Boil For Omit Empty");
+      boil->setPreBoilSize_l(20.0);
+      ObjectStoreWrapper::insert(boil);
+      auto mash = std::make_shared<Mash>("Mash Without Steps");
+      ObjectStoreWrapper::insert(mash);
+      // timervalue is required, and blank when the instruction has no timer.  A freestanding INSTRUCTION is not valid
+      // BeerXML, so it lives on a recipe.
+      auto instruction = std::make_shared<Instruction>("Instruction With Blank Timer");
+      instruction->setDirections("Heat the water");
+      ObjectStoreWrapper::insert(instruction);
+      noted->add(instruction);
+      for (auto const & recipe : {unrated, rated, noted}) {
+         recipe->setStyle(style);
+         recipe->setBoil(boil);
+         recipe->setMash(mash);
+      }
+      BeerXML::getInstance().toXml("", recipes, beerXmlFile);
+      // CATEGORY_NUMBER and STYLE_LETTER are required BeerXML elements even when blank.
+      BeerXML::getInstance().toXml("", QList<Style const *>{style.get()}, beerXmlFile);
+      // MASH_STEPS is required even when the mash has no steps.
+      BeerXML::getInstance().toXml("", QList<Mash const *>{mash.get()}, beerXmlFile);
+      // Mash and mash step NAME are required BeerXML elements, and empty text is valid for both.
+      auto unnamedMash = std::make_shared<Mash>("");
+      ObjectStoreWrapper::insert(unnamedMash);
+      auto unnamedStep = std::make_shared<MashStep>("");
+      unnamedStep->setStartTemp_c(65.0);
+      unnamedStep->setStepTime_mins(60.0);
+      unnamedMash->add(unnamedStep);
+      BeerXML::getInstance().toXml("", QList<Mash const *>{unnamedMash.get()}, beerXmlFile);
+   }
+   QString const beerXml = readFile(beerXmlFilePath);
+   QVERIFY2(!beerXml.isEmpty(), "BeerXML export was empty");
+
+   QString const hopWithNotesXml = namedXmlRecord(beerXml, "HOP", "Hop With Real Notes");
+   QVERIFY2(hopWithNotesXml.contains("<NOTES>kept hop note</NOTES>"), qPrintable(hopWithNotesXml));
+   QString const hopBlankXml = namedXmlRecord(beerXml, "HOP", "Hop With Blank Notes");
+   QVERIFY2(!hopBlankXml.contains("<NOTES"), qPrintable(hopBlankXml));
+   QString const hopWhitespaceXml = namedXmlRecord(beerXml, "HOP", "Hop With Whitespace Notes");
+   QVERIFY2(!hopWhitespaceXml.contains("<NOTES"), qPrintable(hopWhitespaceXml));
+   QVERIFY2(namedXmlRecord(beerXml, "HOP", "").isEmpty(), "Hop with a blank name was written to BeerXML");
+
+   auto const recipeXmlError = [](QString const & recipeXml,
+                                  QString const & expectedTasteRating,
+                                  bool const expectTasteNotes,
+                                  bool const expectMiscs) {
+      if (recipeXml.isEmpty()) {
+         return QString{"Recipe was not exported"};
+      }
+      if (recipeXml.contains("<NOTES")) {
+         return QString{"Recipe notes were written: %1"}.arg(recipeXml);
+      }
+      if (recipeXml.contains("<ASST_BREWER")) {
+         return QString{"Blank assistant brewer was written: %1"}.arg(recipeXml);
+      }
+      if (!recipeXml.contains("<BREWER></BREWER>")) {
+         return QString{"Blank brewer was not written: %1"}.arg(recipeXml);
+      }
+      if (recipeXml.contains("<MISCS>") != expectMiscs) {
+         return QString{"Miscs list was %1: %2"}.arg(expectMiscs ? "omitted" : "written for an empty list", recipeXml);
+      }
+      if (expectMiscs && !recipeXml.contains("<NAME>Coriander</NAME>")) {
+         return QString{"Misc addition was not written: %1"}.arg(recipeXml);
+      }
+      if (!recipeXml.contains("<HOPS>") || !recipeXml.contains("<FERMENTABLES>") || !recipeXml.contains("<YEASTS>")) {
+         return QString{"A required empty ingredient list was omitted: %1"}.arg(recipeXml);
+      }
+      if (!recipeXml.contains(QString{"<TASTE_RATING>%1</TASTE_RATING>"}.arg(expectedTasteRating)) ||
+          recipeXml.contains("<TASTE_NOTES>") != expectTasteNotes) {
+         return QString{"Taste tags were wrong: %1"}.arg(recipeXml);
+      }
+      if (expectTasteNotes && !recipeXml.contains("<TASTE_NOTES>clean</TASTE_NOTES>")) {
+         return QString{"Taste notes were not written: %1"}.arg(recipeXml);
+      }
+      return QString{};
+   };
+   QString const unratedXmlError = recipeXmlError(namedXmlRecord(beerXml, "RECIPE", "Unrated Empty Optionals"), "0", false, true);
+   QVERIFY2(unratedXmlError.isEmpty(), qPrintable(unratedXmlError));
+   QString const ratedXmlError = recipeXmlError(namedXmlRecord(beerXml, "RECIPE", "Rated With Blank Taste Notes"), "35", false, false);
+   QVERIFY2(ratedXmlError.isEmpty(), qPrintable(ratedXmlError));
+   QString const notedXmlError = recipeXmlError(namedXmlRecord(beerXml, "RECIPE", "Noted With Unset Rating"), "0", true, false);
+   QVERIFY2(notedXmlError.isEmpty(), qPrintable(notedXmlError));
+
+   QString const styleXml = namedXmlRecord(beerXml, "STYLE", "Style With Blank Letter");
+   QVERIFY2(styleXml.contains("<CATEGORY_NUMBER></CATEGORY_NUMBER>"), qPrintable(styleXml));
+   QVERIFY2(styleXml.contains("<STYLE_LETTER></STYLE_LETTER>"), qPrintable(styleXml));
+   QString const instructionXml = namedXmlRecord(beerXml, "INSTRUCTION", "Instruction With Blank Timer");
+   QVERIFY2(instructionXml.contains("<timervalue></timervalue>"), qPrintable(instructionXml));
+   QString const mashXml = namedXmlRecord(beerXml, "MASH", "Mash Without Steps");
+   QVERIFY2(mashXml.contains("<MASH_STEPS>"), qPrintable(mashXml));
+   QString const unnamedMashXml = namedXmlRecord(beerXml, "MASH", "");
+   QVERIFY2(unnamedMashXml.contains("<NAME></NAME>"), qPrintable(unnamedMashXml));
+   int const unnamedStepAt = unnamedMashXml.indexOf("<MASH_STEP>");
+   QVERIFY2(unnamedStepAt >= 0 && unnamedMashXml.mid(unnamedStepAt).contains("<NAME></NAME>"),
+            qPrintable(unnamedMashXml));
+
+   // Rename before re-import so the records are not treated as duplicates of the ones this test just stored.
+   auto const renameForReimport = [](QString const & fileName) {
+      QString const filePath = UnitTests::TestEnvironment::tempDir().filePath(fileName);
+      QString contents = readFile(filePath);
+      for (QString const & name : {
+              QString{"Hop With Real Notes"},
+              QString{"Hop With Blank Notes"},
+              QString{"Hop With Whitespace Notes"},
+              QString{"Unrated Empty Optionals"},
+              QString{"Rated With Blank Taste Notes"},
+              QString{"Noted With Unset Rating"},
+              QString{"Style With Blank Letter"},
+              QString{"Instruction With Blank Timer"},
+              QString{"Mash Without Steps"},
+              QString{"Coriander"},
+           }) {
+         contents.replace(name, name + " Reread");
+      }
+      // The nameless hop is only in the JSON files.  Give it a name so it is not a duplicate of the stored one.
+      contents.replace(QString{"\"name\": \"\""}, QString{"\"name\": \"Nameless Hop Reread\""});
+      QFile file{filePath};
+      if (!file.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+         return QString{"Could not rewrite %1"}.arg(fileName);
+      }
+      file.write(contents.toUtf8());
+      return QString{};
+   };
+   auto const reimportFile = [&renameForReimport](QString const & fileName, auto const & importFile) {
+      QString const rewriteError = renameForReimport(fileName);
+      if (!rewriteError.isEmpty()) {
+         return rewriteError;
+      }
+      QString message;
+      QTextStream messageStream{&message};
+      QString const filePath = UnitTests::TestEnvironment::tempDir().filePath(fileName);
+      if (!importFile(filePath, messageStream)) {
+         messageStream.flush();
+         return QString{"Could not re-import %1: %2"}.arg(fileName, message);
+      }
+      return QString{};
+   };
+
+   QString const beerJsonReimport = reimportFile("omitEmpty.beerjson", [](QString const & filePath, QTextStream & message) {
+      return BeerJson::import("", filePath, message);
+   });
+   QVERIFY2(beerJsonReimport.isEmpty(), qPrintable(beerJsonReimport));
+   QString const dotBeerReimport = reimportFile("omitEmpty.beer", [](QString const & filePath, QTextStream & message) {
+      return DotBeer::import("", filePath, message);
+   });
+   QVERIFY2(dotBeerReimport.isEmpty(), qPrintable(dotBeerReimport));
+   QString const beerXmlReimport = reimportFile("omitEmpty.xml", [](QString const & filePath, QTextStream & message) {
+      return BeerXML::getInstance().importFromXML("", filePath, message);
+   });
+   QVERIFY2(beerXmlReimport.isEmpty(), qPrintable(beerXmlReimport));
    return;
 }
 

@@ -100,6 +100,13 @@ private slots:
    void testBeerJsonRoundTrip();
 
    /**
+    * \brief Empty optional strings and lists are left out of BeerJSON, dotBeer and BeerXML.  A field the schema
+    *        requires is still written when we have no value.  JSON always writes taste.notes (possibly "") and
+    *        taste.rating (including 0).  BeerXML writes TASTE_RATING even at 0 and omits a blank TASTE_NOTES.
+    */
+   void testOmitEmptyOptionalFields();
+
+   /**
     * \brief Check the equipment profiles in the dotBeer AllInOneBrewingSystems.beer example are read correctly,
     *        including mash tun foundation volume and folder paths.
     */

@@ -1,8 +1,9 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * serialization/xml/BeerXml.cpp is part of Brewtarget, and is copyright the following authors 2020-2026:
- *   • Mattias Måhl <mattias@kejsarsten.com>
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Mattias Måhl <mattias@kejsarsten.com>
  *   • Mik Firestone <mikfire@gmail.com>
+ *   • Rodrigo F A <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -504,12 +505,12 @@ namespace {
       {
          // Type                                            XPath                 Q_PROPERTY                               Value Decoder
          {XmlRecordDefinition::FieldType::String          , "NAME"              , PropertyNames::NamedEntity::name       },
-         {XmlRecordDefinition::FieldType::String          , "CATEGORY"          , PropertyNames::Style::category         },
+         {XmlRecordDefinition::FieldType::String          , "CATEGORY"          , PropertyNames::Style::category         , {}, Serialization::emptyString()},
          {XmlRecordDefinition::FieldType::RequiredConstant, "VERSION"           , VERSION1                               },
          {XmlRecordDefinition::FieldType::FolderPath      , "FOLDER_PATH"       , PropertyNames::FolderPropertyBase::containedInFolderPath}, // Extension tag
-         {XmlRecordDefinition::FieldType::String          , "CATEGORY_NUMBER"   , PropertyNames::Style::categoryNumber   }, // NB: Despite the name, this is specified as Text in the BeerXML 1.0 standard
-         {XmlRecordDefinition::FieldType::String          , "STYLE_LETTER"      , PropertyNames::Style::styleLetter      },
-         {XmlRecordDefinition::FieldType::String          , "STYLE_GUIDE"       , PropertyNames::Style::styleGuide       },
+         {XmlRecordDefinition::FieldType::String          , "CATEGORY_NUMBER"   , PropertyNames::Style::categoryNumber   , {}, Serialization::emptyString()}, // NB: Despite the name, this is specified as Text in the BeerXML 1.0 standard
+         {XmlRecordDefinition::FieldType::String          , "STYLE_LETTER"      , PropertyNames::Style::styleLetter      , {}, Serialization::emptyString()},
+         {XmlRecordDefinition::FieldType::String          , "STYLE_GUIDE"       , PropertyNames::Style::styleGuide       , {}, Serialization::emptyString()},
          {XmlRecordDefinition::FieldType::Enum            , "TYPE"              , PropertyNames::Style::type             , &BEER_XML_STYLE_TYPE_MAPPER},
          {XmlRecordDefinition::FieldType::Double          , "OG_MIN"            , PropertyNames::Style::ogMin            },
          {XmlRecordDefinition::FieldType::Double          , "OG_MAX"            , PropertyNames::Style::ogMax            },
@@ -573,7 +574,7 @@ namespace {
       XmlRecordDefinition::create<XmlNamedEntityRecord<MashStep>>,
       {
          // Type                                            XPath                        Q_PROPERTY                                       Value Decoder
-         {XmlRecordDefinition::FieldType::String          , "NAME"                     , PropertyNames::NamedEntity::name               },
+         {XmlRecordDefinition::FieldType::String          , "NAME"                     , PropertyNames::NamedEntity::name               , {}, Serialization::emptyString()},
          {XmlRecordDefinition::FieldType::RequiredConstant, "VERSION"                  , VERSION1                                       },
          {XmlRecordDefinition::FieldType::Enum            , "TYPE"                     , PropertyNames::MashStep::type                  , &BEER_XML_MASH_STEP_TYPE_MAPPER},
          {XmlRecordDefinition::FieldType::Double          , "INFUSE_AMOUNT"            , PropertyNames::MashStep::infuseAmount_l        }, // Should not be supplied if TYPE is "Decoction"
@@ -605,11 +606,11 @@ namespace {
       XmlRecordDefinition::create<XmlMashRecord>,
       {
          // Type                                            XPath                   Q_PROPERTY                                      Value Decoder
-         {XmlRecordDefinition::FieldType::String          , "NAME"                , PropertyNames::NamedEntity::name              },
+         {XmlRecordDefinition::FieldType::String          , "NAME"                , PropertyNames::NamedEntity::name              , {}, Serialization::emptyString()},
          {XmlRecordDefinition::FieldType::RequiredConstant, "VERSION"             , VERSION1                                      },
          {XmlRecordDefinition::FieldType::FolderPath      , "FOLDER_PATH"         , PropertyNames::FolderPropertyBase::containedInFolderPath}, // Extension tag
          {XmlRecordDefinition::FieldType::Double          , "GRAIN_TEMP"          , PropertyNames::Mash::grainTemp_c              },
-         {XmlRecordDefinition::FieldType::ListOfRecords   , "MASH_STEPS/MASH_STEP", PropertyNames::StepOwnerBase::steps           , &BEER_XML_RECORD_DEFN<MashStep>}, // Additional logic for "MASH-STEPS" is handled in code
+         {XmlRecordDefinition::FieldType::ListOfRecords   , "MASH_STEPS/MASH_STEP", PropertyNames::StepOwnerBase::steps           , &BEER_XML_RECORD_DEFN<MashStep>, Serialization::emptyList()}, // Additional logic for "MASH-STEPS" is handled in code
          {XmlRecordDefinition::FieldType::String          , "NOTES"               , PropertyNames::Mash::notes                    },
          {XmlRecordDefinition::FieldType::Double          , "TUN_TEMP"            , PropertyNames::Mash::initialTunTemp_c         },
          {XmlRecordDefinition::FieldType::Double          , "SPARGE_TEMP"         , PropertyNames::Mash::spargeTemp_c             },
@@ -832,9 +833,9 @@ namespace {
          // Type                                            XPath         Q_PROPERTY                               Value Decoder
          {XmlRecordDefinition::FieldType::String          , "NAME"      , PropertyNames::NamedEntity::name         },
          {XmlRecordDefinition::FieldType::RequiredConstant, "VERSION"   , VERSION1                                 },
-         {XmlRecordDefinition::FieldType::String          , "directions", PropertyNames::Instruction::directions   },
+         {XmlRecordDefinition::FieldType::String          , "directions", PropertyNames::Instruction::directions   , {}, Serialization::emptyString()},
          {XmlRecordDefinition::FieldType::Bool            , "hasTimer"  , PropertyNames::Instruction::hasTimer     },
-         {XmlRecordDefinition::FieldType::String          , "timervalue", PropertyNames::Instruction::timerValue   }, // NB XPath is lowercase and property is camelCase
+         {XmlRecordDefinition::FieldType::String          , "timervalue", PropertyNames::Instruction::timerValue   , {}, Serialization::emptyString()}, // NB XPath is lowercase and property is camelCase
          {XmlRecordDefinition::FieldType::Bool            , "completed" , PropertyNames::Instruction::completed    },
          {XmlRecordDefinition::FieldType::Double          , "interval"  , PropertyNames::Instruction::interval_mins},
       }
@@ -859,7 +860,7 @@ namespace {
          {XmlRecordDefinition::FieldType::RequiredConstant, "VERSION"                , VERSION1                                 },
          {XmlRecordDefinition::FieldType::Date            , "BREWDATE"               , PropertyNames::BrewLog::brewDate         },
          {XmlRecordDefinition::FieldType::Date            , "DATE_FERMENTED_OUT"     , PropertyNames::BrewLog::fermentDate      },
-         {XmlRecordDefinition::FieldType::String          , "NOTES"                  , PropertyNames::BrewLog::notes            },
+         {XmlRecordDefinition::FieldType::String          , "NOTES"                  , PropertyNames::BrewLog::notes            , {}, Serialization::emptyString()},
          {XmlRecordDefinition::FieldType::Double          , "SG"                     , PropertyNames::BrewLog::measuredPreBoilGravity_sg    },
          {XmlRecordDefinition::FieldType::Double          , "ACTUAL_ABV"             , PropertyNames::BrewLog::computedAlcoholByVolume_pct  },
          {XmlRecordDefinition::FieldType::Double          , "EFF_INTO_BK"            , PropertyNames::BrewLog::computedPreBoilEfficiency_pct},
@@ -1096,7 +1097,7 @@ namespace {
          {XmlRecordDefinition::FieldType::Enum            , "TYPE"                    , PropertyNames::Recipe::type              , &BEER_XML_RECIPE_STEP_TYPE_MAPPER},
          {XmlRecordDefinition::FieldType::Record          , "STYLE"                   , PropertyNames::Recipe::style             , &BEER_XML_RECORD_DEFN<Style>},
          {XmlRecordDefinition::FieldType::Record          , "EQUIPMENT"               , PropertyNames::Recipe::equipment         , &BEER_XML_RECORD_DEFN<Equipment>},
-         {XmlRecordDefinition::FieldType::String          , "BREWER"                  , PropertyNames::Recipe::brewer            },
+         {XmlRecordDefinition::FieldType::String          , "BREWER"                  , PropertyNames::Recipe::brewer            , {}, Serialization::emptyString()},
          {XmlRecordDefinition::FieldType::String          , "ASST_BREWER"             , PropertyNames::Recipe::assistantBrewer        },
          {XmlRecordDefinition::FieldType::Double          , "BATCH_SIZE"              , PropertyNames::Recipe::batchSize_l       },
          {XmlRecordDefinition::FieldType::Double          , "BOIL_SIZE"               , {PropertyNames::Recipe::boil,
@@ -1104,10 +1105,10 @@ namespace {
          {XmlRecordDefinition::FieldType::Double          , "BOIL_TIME"               , {PropertyNames::Recipe::boil,
                                                                                          PropertyNames::Boil::boilTime_mins}     },
          {XmlRecordDefinition::FieldType::Double          , "EFFICIENCY"              , PropertyNames::Recipe::efficiency_pct    },
-         {XmlRecordDefinition::FieldType::ListOfRecords   , "HOPS/HOP"                , PropertyNames::Recipe::hopAdditions      , &BEER_XML_RECORD_DEFN<RecipeAdditionHop>  }, // Additional logic for "HOPS" is handled in xml/XmlRecipeRecord.cpp
-         {XmlRecordDefinition::FieldType::ListOfRecords   , "FERMENTABLES/FERMENTABLE", PropertyNames::Recipe::fermentableAdditions, &BEER_XML_RECORD_DEFN<RecipeAdditionFermentable>}, // Additional logic for "FERMENTABLES" is handled in xml/XmlRecipeRecord.cpp
+         {XmlRecordDefinition::FieldType::ListOfRecords   , "HOPS/HOP"                , PropertyNames::Recipe::hopAdditions      , &BEER_XML_RECORD_DEFN<RecipeAdditionHop>  , Serialization::emptyList()}, // Additional logic for "HOPS" is handled in xml/XmlRecipeRecord.cpp
+         {XmlRecordDefinition::FieldType::ListOfRecords   , "FERMENTABLES/FERMENTABLE", PropertyNames::Recipe::fermentableAdditions, &BEER_XML_RECORD_DEFN<RecipeAdditionFermentable>, Serialization::emptyList()}, // Additional logic for "FERMENTABLES" is handled in xml/XmlRecipeRecord.cpp
          {XmlRecordDefinition::FieldType::ListOfRecords   , "MISCS/MISC"              , PropertyNames::Recipe::miscAdditions     , &BEER_XML_RECORD_DEFN<RecipeAdditionMisc> }, // Additional logic for "MISCS" is handled in xml/XmlRecipeRecord.cpp
-         {XmlRecordDefinition::FieldType::ListOfRecords   , "YEASTS/YEAST"            , PropertyNames::Recipe::yeastAdditions    , &BEER_XML_RECORD_DEFN<RecipeAdditionYeast>}, // Additional logic for "YEASTS" is handled in xml/XmlRecipeRecord.cpp
+         {XmlRecordDefinition::FieldType::ListOfRecords   , "YEASTS/YEAST"            , PropertyNames::Recipe::yeastAdditions    , &BEER_XML_RECORD_DEFN<RecipeAdditionYeast>, Serialization::emptyList()}, // Additional logic for "YEASTS" is handled in xml/XmlRecipeRecord.cpp
          // NOTE that, per comments elsewhere, we no longer support the ingredients/water_additions array.  It feels
          // like it's a slightly incomplete part of both BeerXML and BeerJSON.
          {XmlRecordDefinition::FieldType::Record          , "MASH"                    , PropertyNames::Recipe::mash              , &BEER_XML_RECORD_DEFN<Mash>             },

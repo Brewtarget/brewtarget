@@ -351,7 +351,7 @@ namespace {
    //»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»
    std::initializer_list<JsonRecordDefinition::FieldDefinition> const BeerJson_FermentableBase {
       // Type                                                 XPath                           Q_PROPERTY                                        Value Decoder
-      {JsonRecordDefinition::FieldType::String              , "name"                        , PropertyNames::NamedEntity::name                ,                                      },
+      {JsonRecordDefinition::FieldType::String              , "name"                        , PropertyNames::NamedEntity::name                , {}, Serialization::emptyString()},
       {JsonRecordDefinition::FieldType::Enum                , "type"                        , PropertyNames::Fermentable::type                , &Fermentable::typeStringMapping      },
       {JsonRecordDefinition::FieldType::String              , "origin"                      , PropertyNames::Fermentable::origin              ,                                      },
       {JsonRecordDefinition::FieldType::String              , "producer"                    , PropertyNames::Fermentable::producer            ,                                      },
@@ -403,7 +403,7 @@ namespace {
    //»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»
    std::initializer_list<JsonRecordDefinition::FieldDefinition> const BeerJson_HopBase {
       // Type                                            XPath         Q_PROPERTY                        Value Decoder
-      {JsonRecordDefinition::FieldType::String         , "name"      , PropertyNames::NamedEntity::name},
+      {JsonRecordDefinition::FieldType::String         , "name"      , PropertyNames::NamedEntity::name, {}, Serialization::emptyString()},
       {JsonRecordDefinition::FieldType::String         , "producer"  , PropertyNames::Hop::producer    },
       {JsonRecordDefinition::FieldType::String         , "product_id", PropertyNames::Hop::productId   },
       {JsonRecordDefinition::FieldType::String         , "origin"    , PropertyNames::Hop::origin      },
@@ -445,7 +445,7 @@ namespace {
    //»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»
    std::initializer_list<JsonRecordDefinition::FieldDefinition> const BeerJson_MiscBase {
       // Type                                   XPath         Q_PROPERTY                        Value Decoder
-      {JsonRecordDefinition::FieldType::String, "name"      , PropertyNames::NamedEntity::name},
+      {JsonRecordDefinition::FieldType::String, "name"      , PropertyNames::NamedEntity::name, {}, Serialization::emptyString()},
       {JsonRecordDefinition::FieldType::String, "producer"  , PropertyNames::Misc::producer   },
       {JsonRecordDefinition::FieldType::String, "product_id", PropertyNames::Misc::productId  },
       {JsonRecordDefinition::FieldType::Enum  , "type"      , PropertyNames::Misc::type       , &Misc::typeStringMapping},
@@ -467,7 +467,7 @@ namespace {
    //»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»
    std::initializer_list<JsonRecordDefinition::FieldDefinition> const BeerJson_YeastBase {
       // Type                                   XPath         Q_PROPERTY                        Value Decoder
-      {JsonRecordDefinition::FieldType::String, "name"      , PropertyNames::NamedEntity::name},
+      {JsonRecordDefinition::FieldType::String, "name"      , PropertyNames::NamedEntity::name, {}, Serialization::emptyString()},
       {JsonRecordDefinition::FieldType::Enum  , "type"      , PropertyNames::Yeast::type      , &Yeast::typeStringMapping},
       {JsonRecordDefinition::FieldType::Enum  , "form"      , PropertyNames::Yeast::form      , &Yeast::formStringMapping},
       {JsonRecordDefinition::FieldType::String, "producer"  , PropertyNames::Yeast::laboratory},
@@ -510,7 +510,7 @@ namespace {
    //»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»
    std::initializer_list<JsonRecordDefinition::FieldDefinition> const BeerJson_WaterBase {
       // Type                                                 XPath          Q_PROPERTY                             Value Decoder
-      {JsonRecordDefinition::FieldType::String              , "name"       , PropertyNames::NamedEntity::name     },
+      {JsonRecordDefinition::FieldType::String              , "name"       , PropertyNames::NamedEntity::name     , {}, Serialization::emptyString()},
       {JsonRecordDefinition::FieldType::String              , "producer"   , BtString::NULL_STR                   }, // Not supported as not sure what this means for water...
       {JsonRecordDefinition::FieldType::MeasurementWithUnits, "calcium"    , PropertyNames::Water::calcium_ppm    , &BEER_JSON_MASS_FRACT_OR_CONC_UNIT_MAPPER},
       {JsonRecordDefinition::FieldType::MeasurementWithUnits, "bicarbonate", PropertyNames::Water::bicarbonate_ppm, &BEER_JSON_MASS_FRACT_OR_CONC_UNIT_MAPPER},
@@ -546,11 +546,11 @@ namespace {
    //»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»
    std::initializer_list<JsonRecordDefinition::FieldDefinition> const BeerJson_StyleBase {
       // Type                                   XPath              Q_PROPERTY                           Value Decoder
-      {JsonRecordDefinition::FieldType::String, "name"           , PropertyNames::NamedEntity::name    },
-      {JsonRecordDefinition::FieldType::String, "category"       , PropertyNames::Style::category      },
+      {JsonRecordDefinition::FieldType::String, "name"           , PropertyNames::NamedEntity::name    , {}, Serialization::emptyString()},
+      {JsonRecordDefinition::FieldType::String, "category"       , PropertyNames::Style::category      , {}, Serialization::emptyString()},
       {JsonRecordDefinition::FieldType::Int   , "category_number", PropertyNames::Style::categoryNumber},
       {JsonRecordDefinition::FieldType::String, "style_letter"   , PropertyNames::Style::styleLetter   , &BEER_JSON_STYLE_LETTER_VALIDATOR},
-      {JsonRecordDefinition::FieldType::String, "style_guide"    , PropertyNames::Style::styleGuide    },
+      {JsonRecordDefinition::FieldType::String, "style_guide"    , PropertyNames::Style::styleGuide    , {}, Serialization::emptyString()},
       {JsonRecordDefinition::FieldType::Enum  , "type"           , PropertyNames::Style::type          , &Style::typeStringMapping},
    };
    std::initializer_list<JsonRecordDefinition::FieldDefinition> const BeerJson_StyleType_ExclBase {
@@ -597,7 +597,7 @@ namespace {
       "mash_steps", // JSON record name (not actually used as MashStep always part of a Mash
       {
          // Type                                                 XPath                 Q_PROPERTY                                       Value Decoder
-         {JsonRecordDefinition::FieldType::String              , "name"              , PropertyNames::NamedEntity::name               },
+         {JsonRecordDefinition::FieldType::String              , "name"              , PropertyNames::NamedEntity::name               , {}, Serialization::emptyString()},
          {JsonRecordDefinition::FieldType::Enum                , "type"              , PropertyNames::MashStep::type                  , &MashStep::typeStringMapping          },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "amount"            , PropertyNames::MashStep::amount_l              , &BEER_JSON_VOLUME_UNIT_MAPPER         },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "step_temperature"  , PropertyNames::StepBase::startTemp_c           , &BEER_JSON_TEMPERATURE_UNIT_MAPPER    },
@@ -620,10 +620,11 @@ namespace {
       "mashes", // JSON record name
       {
          // Type                                                 XPath                Q_PROPERTY                        Value Decoder
-         {JsonRecordDefinition::FieldType::String              , "name"             , PropertyNames::NamedEntity::name},
+         {JsonRecordDefinition::FieldType::String              , "name"             , PropertyNames::NamedEntity::name, {}, Serialization::emptyString()},
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "grain_temperature", PropertyNames::Mash::grainTemp_c, &BEER_JSON_TEMPERATURE_UNIT_MAPPER},
          {JsonRecordDefinition::FieldType::String              , "notes"            , PropertyNames::Mash::notes      },
-         {JsonRecordDefinition::FieldType::ListOfRecords       , "mash_steps"       , PropertyNames::StepOwnerBase::steps, &BEER_JSON_RECORD_DEFN<MashStep>  },
+         // mash_steps has minItems: 1, so an empty list would still not validate.  No sentinel; omitted when empty.
+         {JsonRecordDefinition::FieldType::ListOfRecords       , "mash_steps"       , PropertyNames::StepOwnerBase::steps, &BEER_JSON_RECORD_DEFN<MashStep>},
       }
    };
 
@@ -639,7 +640,7 @@ namespace {
       "fermentation_steps", // JSON record name
       {
          // Type                                                 XPath                Q_PROPERTY                                    Value Decoder
-         {JsonRecordDefinition::FieldType::String              , "name"             , PropertyNames::NamedEntity::name            },
+         {JsonRecordDefinition::FieldType::String              , "name"             , PropertyNames::NamedEntity::name            , {}, Serialization::emptyString()},
          {JsonRecordDefinition::FieldType::String              , "description"      , PropertyNames::Step::description            },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "start_temperature", PropertyNames::    StepBase::startTemp_c    , &BEER_JSON_TEMPERATURE_UNIT_MAPPER},
          {JsonRecordDefinition::FieldType::MeasurementWithUnits,   "end_temperature", PropertyNames::        Step::  endTemp_c    , &BEER_JSON_TEMPERATURE_UNIT_MAPPER},
@@ -661,9 +662,10 @@ namespace {
       "fermentations", // JSON record name
       {
          // Type                                          XPath                 Q_PROPERTY                                      Value Decoder
-         {JsonRecordDefinition::FieldType::String       , "name"              , PropertyNames::NamedEntity::name              },
+         {JsonRecordDefinition::FieldType::String       , "name"              , PropertyNames::NamedEntity::name              , {}, Serialization::emptyString()},
          {JsonRecordDefinition::FieldType::String       , "description"       , PropertyNames::Fermentation::description      },
          {JsonRecordDefinition::FieldType::String       , "notes"             , PropertyNames::Fermentation::notes            },
+         // fermentation_steps has minItems: 1, so an empty list would still not validate.  No sentinel; omitted when empty.
          {JsonRecordDefinition::FieldType::ListOfRecords, "fermentation_steps", PropertyNames::StepOwnerBase::steps, &BEER_JSON_RECORD_DEFN<FermentationStep>},
       }
    };
@@ -725,7 +727,7 @@ namespace {
 
          // Type                                                 XPath / Q_PROPERTY / Value Decoder
          {JsonRecordDefinition::FieldType::String              , "name"                                               ,
-                                                                 PropertyNames::NamedEntity::name                     },
+                                                                 PropertyNames::NamedEntity::name                     , {}, Serialization::emptyString()},
          {JsonRecordDefinition::FieldType::RequiredConstant    , "equipment_items[form=\"HLT\"]/name"                 , nameForHlt},
          {JsonRecordDefinition::FieldType::String              , "equipment_items[form=\"HLT\"]/type"                 ,
                                                                  PropertyNames::Equipment::hltType                    },
@@ -1047,7 +1049,7 @@ namespace {
       "boil_steps", // JSON record name (not actually used as BoilStep always part of a Boil)
       {
          // Type                                                 XPath                Q_PROPERTY                                    Value Decoder
-         {JsonRecordDefinition::FieldType::String              , "name"             , PropertyNames:: NamedEntity::name           },
+         {JsonRecordDefinition::FieldType::String              , "name"             , PropertyNames:: NamedEntity::name           , {}, Serialization::emptyString()},
          {JsonRecordDefinition::FieldType::String              , "description"      , PropertyNames::        Step::description    },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "start_temperature", PropertyNames::    StepBase::startTemp_c    , &BEER_JSON_TEMPERATURE_UNIT_MAPPER  },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "end_temperature"  , PropertyNames::        Step::endTemp_c      , &BEER_JSON_TEMPERATURE_UNIT_MAPPER  },
@@ -1069,6 +1071,7 @@ namespace {
       "boil", // JSON record name.  Note that it's singular (for some unexplained reason)
       {
          // Type                                                 XPath            Q_PROPERTY                          Value Decoder
+         // name is not required on a BeerJSON boil; only boil_time is.
          {JsonRecordDefinition::FieldType::String              , "name"         , PropertyNames::NamedEntity::name  },
          {JsonRecordDefinition::FieldType::String              , "description"  , PropertyNames::Boil::description  },
          {JsonRecordDefinition::FieldType::String              , "notes"        , PropertyNames::Boil::notes        },
@@ -1106,9 +1109,9 @@ namespace {
       "recipes", // JSON record name
       {
          // Type                                                 XPath                      Q_PROPERTY                                Value Decoder
-         {JsonRecordDefinition::FieldType::String              , "name"                   , PropertyNames::NamedEntity::name        },
+         {JsonRecordDefinition::FieldType::String              , "name"                   , PropertyNames::NamedEntity::name        , {}, Serialization::emptyString()},
          {JsonRecordDefinition::FieldType::Enum                , "type"                   , PropertyNames::Recipe::type             , &Recipe::typeStringMapping},
-         {JsonRecordDefinition::FieldType::String              , "author"                 , PropertyNames::Recipe::brewer           },
+         {JsonRecordDefinition::FieldType::String              , "author"                 , PropertyNames::Recipe::brewer           , {}, Serialization::emptyString()},
          {JsonRecordDefinition::FieldType::String              , "coauthor"               , PropertyNames::Recipe::assistantBrewer       },
          {JsonRecordDefinition::FieldType::DateOrDateTimeLocal                , "created"                , PropertyNames::Recipe::date             },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "batch_size"             , PropertyNames::Recipe::batchSize_l      , &BEER_JSON_VOLUME_UNIT_MAPPER},
@@ -1120,7 +1123,8 @@ namespace {
                                                                                             &BEER_JSON_RECORD_DEFN_STYLE_IN_RECIPE},
          {JsonRecordDefinition::FieldType::ListOfRecords       , "ingredients/"
                                                                  "fermentable_additions"  , PropertyNames::Recipe::fermentableAdditions,
-                                                                                            &BEER_JSON_RECORD_DEFN<RecipeAdditionFermentable>},
+                                                                                            &BEER_JSON_RECORD_DEFN<RecipeAdditionFermentable>,
+                                                                                            Serialization::emptyList()},
          {JsonRecordDefinition::FieldType::ListOfRecords       , "ingredients/"
                                                                  "hop_additions"          , PropertyNames::Recipe::hopAdditions,
                                                                                             &BEER_JSON_RECORD_DEFN<RecipeAdditionHop>},
@@ -1160,7 +1164,7 @@ namespace {
          {JsonRecordDefinition::FieldType::Record              , "packaging"              , BtString::NULL_STR                }, // .:TODO:. We should add support for this
          {JsonRecordDefinition::FieldType::Record              , "boil"                   , PropertyNames::Recipe::boil       ,
                                                                                             &BEER_JSON_RECORD_DEFN<Boil>},
-         {JsonRecordDefinition::FieldType::String              , "taste/notes"            , PropertyNames::Recipe::tasteNotes},
+         {JsonRecordDefinition::FieldType::String              , "taste/notes"            , PropertyNames::Recipe::tasteNotes, {}, Serialization::emptyString()},
          {JsonRecordDefinition::FieldType::Double              , "taste/rating"           , PropertyNames::Recipe::tasteRating},
          // BeerJSON and BeerXML don't say explicitly, but it's reasonable to assume this is a US pint
          // Note that we write this out but ignore it on reading in (by dint of the Recipe constructor not looking for

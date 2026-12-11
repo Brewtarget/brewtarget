@@ -45,8 +45,11 @@ public:
    using TreeViewBase::init;
    void init(AncestorDialog & ancestorDialog, OptionDialog & optionDialog);
 
-   //! \brief returns true if the recipe at ndx is showing its ancestors
-   bool ancestorsAreShowing(QModelIndex ndx);
+   /**
+    * \brief If \c recipe is an ancestor (aka snapshot) that is not currently in the tree, because ancestors are hidden,
+    *        then show the ancestors of the latest version of that recipe.
+    */
+   void ensureShown(Recipe const & recipe);
 
 public slots:
    void versionedRecipe(Recipe * descendant);
@@ -57,6 +60,7 @@ public slots:
    void orphanRecipe();
    void spawnRecipe();
 
+   //! \brief Make the selected recipe the current one in the main window, and brew it
    void brewItHelper();
    void brewAgainHelper();
    void changeBrewDate();

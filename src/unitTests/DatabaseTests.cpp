@@ -613,5 +613,12 @@ void DatabaseTests::testAutomaticVersioning() {
    QCOMPARE(firstVersion->brewLogs().size(), 1);
    QCOMPARE(RecipeUtils::brewLogsForRecipeAndAncestors(*recipe).size(), 2);
 
+   //
+   // Whichever version we start from, we should be able to find the latest one
+   //
+   QCOMPARE(RecipeUtils::latestVersion(*recipe       )->key(), recipe->key());
+   QCOMPARE(RecipeUtils::latestVersion(*secondVersion)->key(), recipe->key());
+   QCOMPARE(RecipeUtils::latestVersion(*firstVersion )->key(), recipe->key());
+
    return;
 }

@@ -1657,7 +1657,14 @@
     <property name="title">
      <string>&amp;Recipe</string>
     </property>
+    <!-- The contents of this sub-menu depend on the current recipe, so they are filled in by MainWindow -->
+    <widget class="QMenu" name="menuPastBrews">
+     <property name="title">
+      <string>Past Brews</string>
+     </property>
+    </widget>
     <addaction name="action_brewit"/>
+    <addaction name="menuPastBrews"/>
    </widget>
    <widget class="QMenu" name="menuAbout">
     <property name="title">

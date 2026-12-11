@@ -35,6 +35,24 @@ QList<std::shared_ptr<BrewLog>> RecipeUtils::brewLogsForRecipeAndAncestors(Recip
    return brewLogs;
 }
 
+std::shared_ptr<Recipe> RecipeUtils::latestVersion(Recipe const & recipe) {
+   std::shared_ptr<Recipe> latest = ObjectStoreWrapper::getShared(recipe);
+   while (true) {
+      // NB: A Recipe can be its own ancestor, which just means it doesn't have any ancestors
+      auto const descendant = ObjectStoreWrapper::findFirstMatching<Recipe>(
+         [&latest](std::shared_ptr<Recipe> candidate) {
+            return candidate->key() != latest->key() &&
+                   candidate->getAncestorId() == latest->key() &&
+                   !candidate->deleted();
+         }
+      );
+      if (!descendant) {
+         return latest;
+      }
+      latest = descendant;
+   }
+}
+
 void RecipeUtils::prepareForPropertyChange(NamedEntity & ne, BtStringConst const & propertyName) {
 
    //

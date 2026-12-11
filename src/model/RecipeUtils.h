@@ -32,6 +32,14 @@ namespace RecipeUtils {
    QList<std::shared_ptr<BrewLog>> brewLogsForRecipeAndAncestors(Recipe const & recipe);
 
    /**
+    * \brief Gets the latest version of a Recipe -- ie, if the Recipe is an ancestor (aka snapshot) of some other
+    *        Recipe, follow the chain of descendants to the end.
+    *
+    * \return The supplied Recipe if it has no descendants
+    */
+   std::shared_ptr<Recipe> latestVersion(Recipe const & recipe);
+
+   /**
     * \brief Turn automatic versioning on or off
     */
    void setAutomaticVersioningEnabled(bool enabled);

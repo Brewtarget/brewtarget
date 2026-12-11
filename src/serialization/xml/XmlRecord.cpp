@@ -1,6 +1,7 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * serialization/xml/XmlRecord.cpp is part of Brewtarget, and is copyright the following authors 2020-2026:
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Rodrigo F A <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -666,6 +667,19 @@ void XmlRecord::toXml(QString const & baseFolderPath,
          XmlRecordDefinition const & childRecordDefinition{
             *std::get<XmlRecordDefinition const *>(fieldDefinition.valueDecoder)
          };
+         // An empty list is left out unless a null sentinel says the schema requires the wrapper (eg HOPS,
+         // FERMENTABLES, YEASTS, MASH_STEPS).
+         if (XmlRecordDefinition::FieldType::ListOfRecords == fieldDefinition.type &&
+             !fieldDefinition.nullSentinel) {
+            QVariant const listValue = fieldDefinition.propertyPath.getValue(namedEntityToExport);
+            if (listValue.isValid()) {
+               Q_ASSERT(childRecordDefinition.m_upAndDownCasters.m_listDowncaster);
+               if (childRecordDefinition.m_upAndDownCasters.m_listDowncaster(listValue).isEmpty()) {
+                  qDebug() << Q_FUNC_INFO << "Not writing empty list" << fieldDefinition.xPath;
+                  continue;
+               }
+            }
+         }
          //
          // Some of the work is generic, so we do it here.  In particular, we can work out what tags are needed to
          // contain the record (from the XPath, if any, prior to the last slash), but also what type of XmlRecord(s) we
@@ -927,14 +941,30 @@ void XmlRecord::toXml(QString const & baseFolderPath,
                }
                break;
 
-            // By default we assume it's a string
+            // By default we assume it's a string.  A blank string (after trimming) is left out unless a null sentinel
+            // says the schema requires the tag, in which case the sentinel is written.  The return value of
+            // removeOptionalWrapperIfPresent is ignored: an unset optional becomes a null QVariant, and toString()
+            // on that is "", so one blank check covers unset and blank.
             case XmlRecordDefinition::FieldType::String:
             default:
-               if (Optional::removeOptionalWrapperIfPresent<QString>(value, propertyIsOptional)) {
-                  // We use this to escape "&" to "&amp;" and so on in string content.  (Other data types should not
-                  // have anything in their string representation that needs escaping in XML.)
-                  QXmlStreamWriter qXmlStreamWriter(&valueAsText);
-                  qXmlStreamWriter.writeCharacters(value.toString());
+               (void)Optional::removeOptionalWrapperIfPresent<QString>(value, propertyIsOptional);
+               {
+                  QString const asText = value.toString();
+                  if (asText.trimmed().isEmpty()) {
+                     if (!fieldDefinition.nullSentinel) {
+                        continue;
+                     }
+                     QString const sentinelText = fieldDefinition.nullSentinel->m_value.toString();
+                     if (!sentinelText.isEmpty()) {
+                        QXmlStreamWriter qXmlStreamWriter(&valueAsText);
+                        qXmlStreamWriter.writeCharacters(sentinelText);
+                     }
+                  } else {
+                     // We use this to escape "&" to "&amp;" and so on in string content.  (Other data types should not
+                     // have anything in their string representation that needs escaping in XML.)
+                     QXmlStreamWriter qXmlStreamWriter(&valueAsText);
+                     qXmlStreamWriter.writeCharacters(asText);
+                  }
                }
                break;
          }
