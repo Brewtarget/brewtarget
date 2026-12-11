@@ -1,7 +1,7 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * serialization/xml/XmlRecord.cpp is part of Brewtarget, and is copyright the following authors 2020-2026:
  *   • Matt Young <mfsy@yahoo.com>
- *   • Rodrigo F A <rodrigoandriollo@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -947,24 +947,23 @@ void XmlRecord::toXml(QString const & baseFolderPath,
             // on that is "", so one blank check covers unset and blank.
             case XmlRecordDefinition::FieldType::String:
             default:
-               (void)Optional::removeOptionalWrapperIfPresent<QString>(value, propertyIsOptional);
-               {
-                  QString const asText = value.toString();
-                  if (asText.trimmed().isEmpty()) {
-                     if (!fieldDefinition.nullSentinel) {
-                        continue;
-                     }
-                     QString const sentinelText = fieldDefinition.nullSentinel->m_value.toString();
-                     if (!sentinelText.isEmpty()) {
-                        QXmlStreamWriter qXmlStreamWriter(&valueAsText);
-                        qXmlStreamWriter.writeCharacters(sentinelText);
-                     }
-                  } else {
-                     // We use this to escape "&" to "&amp;" and so on in string content.  (Other data types should not
-                     // have anything in their string representation that needs escaping in XML.)
-                     QXmlStreamWriter qXmlStreamWriter(&valueAsText);
-                     qXmlStreamWriter.writeCharacters(asText);
+               // As noted elsewhere, strings are never optional (because empty string suffices for "unset").  So, no call to
+               // removeOptionalWrapperIfPresent.
+               Q_ASSERT(!propertyIsOptional);
+               if (QString const asText = value.toString(); asText.trimmed().isEmpty()) {
+                  if (!fieldDefinition.nullSentinel) {
+                     continue;
                   }
+                  QString const sentinelText = fieldDefinition.nullSentinel->m_value.toString();
+                  if (!sentinelText.isEmpty()) {
+                     QXmlStreamWriter qXmlStreamWriter(&valueAsText);
+                     qXmlStreamWriter.writeCharacters(sentinelText);
+                  }
+               } else {
+                  // We use this to escape "&" to "&amp;" and so on in string content.  (Other data types should not
+                  // have anything in their string representation that needs escaping in XML.)
+                  QXmlStreamWriter qXmlStreamWriter(&valueAsText);
+                  qXmlStreamWriter.writeCharacters(asText);
                }
                break;
          }

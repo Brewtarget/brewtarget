@@ -1,7 +1,7 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * serialization/xml/XmlRecordDefinition.cpp is part of Brewtarget, and is copyright the following authors 2020-2026:
  *   • Matt Young <mfsy@yahoo.com>
- *   • Rodrigo F A <rodrigoandriollo@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -58,29 +58,22 @@ XmlRecordDefinition::FieldDefinition::FieldDefinition(FieldType    const type,
              XmlRecordDefinition::FieldType::ListOfRecords == this->type) ==
             std::holds_alternative<XmlRecordDefinition const *>(this->valueDecoder));
    // nullSentinel's QVariant type has to match the field.
-   if (this->nullSentinel) {
-      QMetaType const sentinelType = this->nullSentinel->m_value.metaType();
-      switch (this->type) {
-         case XmlRecordDefinition::FieldType::String:
-            Q_ASSERT(sentinelType == QMetaType::fromType<QString>());
-            break;
-         case XmlRecordDefinition::FieldType::ListOfRecords:
-            Q_ASSERT(sentinelType == QMetaType::fromType<QVariantList>());
-            break;
-         case XmlRecordDefinition::FieldType::Int:
-            Q_ASSERT(sentinelType == QMetaType::fromType<int>());
-            break;
-         case XmlRecordDefinition::FieldType::UInt:
-            Q_ASSERT(sentinelType == QMetaType::fromType<unsigned int>());
-            break;
-         case XmlRecordDefinition::FieldType::Double:
-            Q_ASSERT(sentinelType == QMetaType::fromType<double>());
-            break;
-         default:
-            Q_ASSERT(false);
-            break;
-      }
-   }
+   //
+   // Note that extra parentheses here are an extra bit of safety here.  Q_ASSERT is a macro, and the preprocessor only
+   // treats parentheses as grouping, not braces, so any comma in the lambda body would split the macro argument.
+   Q_ASSERT((
+      !this->nullSentinel || [this]() {
+         QMetaType const sentinelType = this->nullSentinel->m_value.metaType();
+         switch (this->type) {
+            case XmlRecordDefinition::FieldType::String        : return sentinelType == QMetaType::fromType<QString     >();
+            case XmlRecordDefinition::FieldType::ListOfRecords : return sentinelType == QMetaType::fromType<QVariantList>();
+            case XmlRecordDefinition::FieldType::Int           : return sentinelType == QMetaType::fromType<int         >();
+            case XmlRecordDefinition::FieldType::UInt          : return sentinelType == QMetaType::fromType<unsigned int>();
+            case XmlRecordDefinition::FieldType::Double        : return sentinelType == QMetaType::fromType<double      >();
+            default                                            : return false;
+         }
+      }()
+   ));
    return;
 }
 

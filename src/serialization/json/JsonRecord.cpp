@@ -1,7 +1,7 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * serialization/json/JsonRecord.cpp is part of Brewtarget, and is copyright the following authors 2020-2026:
  *   • Matt Young <mfsy@yahoo.com>
- *   • Rodrigo F A <rodrigoandriollo@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -1085,6 +1085,10 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
          break;
 
       case JsonRecordDefinition::FieldType::String:
+         // As noted elsewhere, strings are never optional (because empty string suffices for "unset").  So, no call to
+         // removeOptionalWrapperIfPresent.
+         Q_ASSERT(!propertyIsOptional);
+         //
          // An empty string means we have no value.  Leave the field out unless a null sentinel says the schema
          // requires it (then write the sentinel).  The return value of removeOptionalWrapperIfPresent is ignored: an
          // unset optional becomes a null QVariant, and toString() on that is "", so one blank check covers unset and
@@ -1094,26 +1098,23 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
          // Note that valueDecoder is usually not set for String fields, but, if it is set, it's a coding error for
          // it to be anything other than JsonRecordDefinition::StringOutputValidator.
          //
-         (void)Optional::removeOptionalWrapperIfPresent<QString>(value, propertyIsOptional);
-         {
-            std::optional<QString> valueAsQString = value.toString().trimmed();
-            if (!std::holds_alternative<std::monostate>(fieldDefinition.valueDecoder)) {
-               Q_ASSERT(std::holds_alternative<JsonRecordDefinition::StringOutputValidator>(fieldDefinition.valueDecoder));
-               auto const stringOutputValidator = std::get<JsonRecordDefinition::StringOutputValidator>(fieldDefinition.valueDecoder);
-               valueAsQString = stringOutputValidator(*valueAsQString);
-            }
+         std::optional<QString> valueAsQString = value.toString().trimmed();
+         if (!std::holds_alternative<std::monostate>(fieldDefinition.valueDecoder)) {
+            Q_ASSERT(std::holds_alternative<JsonRecordDefinition::StringOutputValidator>(fieldDefinition.valueDecoder));
+            auto const stringOutputValidator = std::get<JsonRecordDefinition::StringOutputValidator>(fieldDefinition.valueDecoder);
+            valueAsQString = stringOutputValidator(*valueAsQString);
+         }
 
-            if (!valueAsQString) {
+         if (!valueAsQString) {
+            break;
+         }
+         if (valueAsQString->isEmpty()) {
+            if (!fieldDefinition.nullSentinel) {
                break;
             }
-            if (valueAsQString->isEmpty()) {
-               if (!fieldDefinition.nullSentinel) {
-                  break;
-               }
-               valueAsQString = fieldDefinition.nullSentinel->m_value.toString();
-            }
-            recordDataAsObject.emplace(key, valueAsQString->toStdString());
+            valueAsQString = fieldDefinition.nullSentinel->m_value.toString();
          }
+         recordDataAsObject.emplace(key, valueAsQString->toStdString());
          break;
 
       case JsonRecordDefinition::FieldType::Enum:

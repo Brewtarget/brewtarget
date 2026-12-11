@@ -1,7 +1,7 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * serialization/json/JsonRecordDefinition.cpp is part of Brewtarget, and is copyright the following authors 2020-2026:
  *   • Matt Young <mfsy@yahoo.com>
- *   • Rodrigo F A <rodrigoandriollo@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -55,31 +55,25 @@ JsonRecordDefinition::FieldDefinition::FieldDefinition(FieldType    const type,
    nullSentinel{nullSentinel} {
    // nullSentinel's QVariant type has to match the field.  A string sentinel is a blank string, a list sentinel is an
    // empty list, and a numeric sentinel is the number we write for an unset optional.
-   if (this->nullSentinel) {
-      QMetaType const sentinelType = this->nullSentinel->m_value.metaType();
-      switch (this->type) {
-         case JsonRecordDefinition::FieldType::String:
-            Q_ASSERT(sentinelType == QMetaType::fromType<QString>());
-            break;
-         case JsonRecordDefinition::FieldType::ListOfRecords:
-            Q_ASSERT(sentinelType == QMetaType::fromType<QVariantList>());
-            break;
-         case JsonRecordDefinition::FieldType::Int:
-            Q_ASSERT(sentinelType == QMetaType::fromType<int>());
-            break;
-         case JsonRecordDefinition::FieldType::UInt:
-            Q_ASSERT(sentinelType == QMetaType::fromType<unsigned int>());
-            break;
-         case JsonRecordDefinition::FieldType::Double:
-         case JsonRecordDefinition::FieldType::MeasurementWithUnits:
-         case JsonRecordDefinition::FieldType::SingleUnitValue:
-            Q_ASSERT(sentinelType == QMetaType::fromType<double>());
-            break;
-         default:
-            Q_ASSERT(false);
-            break;
-      }
-   }
+   //
+   // Note that extra parentheses here are an extra bit of safety here.  Q_ASSERT is a macro, and the preprocessor only
+   // treats parentheses as grouping, not braces, so any comma in the lambda body would split the macro argument.
+   Q_ASSERT((
+      !this->nullSentinel || [this]() {
+         QMetaType const sentinelType = this->nullSentinel->m_value.metaType();
+         switch (this->type) {
+            case JsonRecordDefinition::FieldType::String               : return sentinelType == QMetaType::fromType<QString     >();
+            case JsonRecordDefinition::FieldType::ListOfRecords        : return sentinelType == QMetaType::fromType<QVariantList>();
+            case JsonRecordDefinition::FieldType::Int                  : return sentinelType == QMetaType::fromType<int         >();
+            case JsonRecordDefinition::FieldType::UInt                 : return sentinelType == QMetaType::fromType<unsigned int>();
+            case JsonRecordDefinition::FieldType::Double               :
+            case JsonRecordDefinition::FieldType::MeasurementWithUnits :
+            case JsonRecordDefinition::FieldType::SingleUnitValue      : return sentinelType == QMetaType::fromType<double      >();
+            default                                                    : return false;
+         }
+      }()
+   ));
+
    return;
 }
 

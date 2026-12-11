@@ -1,7 +1,7 @@
 /*======================================================================================================================
  * serialization/NullSentinel.h is part of Brewtarget, and is copyright the following authors 2026:
  *   • Matt Young <mfsy@yahoo.com>
- *   • Rodrigo F A <rodrigoandriollo@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -34,10 +34,10 @@ namespace Serialization {
     *        FERMENTABLE/YIELD is required in BeerXML, but \c Fermentable::fineGrindYield_pct is optional (because a
     *        fermentable might instead have \c coarseGrindYield_pct or \c potentialYield_sg).
     *
-    *        \c value is what we write out if the property is unset, so that the output is valid.  For a number, unset
-    *        means \c std::nullopt.  For a string, it means blank after trimming.  For a list, it means empty.  String
-    *        and list properties in the model are not \c std::optional: an empty string or an empty list is how "no
-    *        value" is stored.
+    *        \c value is what we write out if the property is "unset", so that the output is valid.  Note that "unset"
+    *        is not just \c std::nullopt: for a string, it means "blank after trimming"; for a list, it means "empty".
+    *        This is because we don't use \c std::optional for string or list properties in the model because it would
+    *        just make things unnecessarily complicated.
     *
     *        If \c mode is \c Mode::ReadAndWrite (the default), then, when reading a file, we also treat \c value as
     *        meaning "not set" -- ie we set the property to \c std::nullopt.  This makes round-tripping consistent.
