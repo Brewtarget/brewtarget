@@ -363,9 +363,10 @@ public:
     *        average of two or three judges’ scores.  Equally, a brewer who tastes a batch several times might also want
     *        to record an average.
     *
-    *         .:TODO:. We need to fix the UI, which constrains this to an unsigned int and doesn't cap it.
+    *        ⮜⮜⮜ Optional in BeerXML, BeerJSON and dotBeer.  (In BeerJSON and dotBeer, \c taste is optional, but,
+    *            if present, requires both \c notes and \c rating.) ⮞⮞⮞
     */
-   Q_PROPERTY(double  tasteRating        READ tasteRating        WRITE setTasteRating      )
+   Q_PROPERTY(std::optional<double> tasteRating        READ tasteRating        WRITE setTasteRating      )
    /**
     * \brief The number of days to age the beer after bottling.  This is an optional field in BeerXML, but is not
     *        directly part of BeerJSON. .:TBD:. We should probably map this and ageTemp_c to the BeerJSON equivalent --
@@ -399,14 +400,21 @@ public:
    Q_PROPERTY(QString primingSugarName   READ primingSugarName   WRITE setPrimingSugarName )
    /**
     * \brief The temperature in °C while carbonating.  NB: This is part of BeerXML, but not BeerJSON.
+    *        ⮜⮜⮜ Optional in BeerXML ⮞⮞⮞
     *
     *        TBD: This is not currently exposed in the UI.
     */
-   Q_PROPERTY(double  carbonationTemp_c  READ carbonationTemp_c  WRITE setCarbonationTemp_c)
-   //! \brief The factor required to convert this priming agent to an equivalent amount of glucose monohyrate.
-   Q_PROPERTY(double  primingSugarEquiv  READ primingSugarEquiv  WRITE setPrimingSugarEquiv)
-   //! \brief The factor required to convert the amount of sugar required for bottles to keg (usually about 0.5).
-   Q_PROPERTY(double  kegPrimingFactor   READ kegPrimingFactor   WRITE setKegPrimingFactor )
+   Q_PROPERTY(std::optional<double> carbonationTemp_c  READ carbonationTemp_c  WRITE setCarbonationTemp_c)
+   /**
+    * \brief The factor required to convert this priming agent to an equivalent amount of glucose monohyrate.
+    *        NB: This is part of BeerXML, but not BeerJSON.  ⮜⮜⮜ Optional in BeerXML ⮞⮞⮞
+    */
+   Q_PROPERTY(std::optional<double> primingSugarEquiv  READ primingSugarEquiv  WRITE setPrimingSugarEquiv)
+   /**
+    * \brief The factor required to convert the amount of sugar required for bottles to keg (usually about 0.5).
+    *        NB: This is part of BeerXML, but not BeerJSON.  ⮜⮜⮜ Optional in BeerXML ⮞⮞⮞
+    */
+   Q_PROPERTY(std::optional<double> kegPrimingFactor   READ kegPrimingFactor   WRITE setKegPrimingFactor )
    //! \brief Whether the recipe is locked against changes
    Q_PROPERTY(bool    locked             READ locked             WRITE setLocked           )
 
@@ -725,7 +733,7 @@ public:
    QString assistantBrewer        () const;
    QString notes             () const;
    QString tasteNotes        () const;
-   double  tasteRating       () const;
+   std::optional<double> tasteRating       () const;
    double  og                () const;
    double  fg                () const;
    std::optional<double>  age_days          () const;
@@ -734,9 +742,9 @@ public:
    std::optional<double>  carbonation_vols  () const;
    bool    forcedCarbonation () const;
    QString primingSugarName  () const;
-   double  carbonationTemp_c () const;
-   double  primingSugarEquiv () const;
-   double  kegPrimingFactor  () const;
+   std::optional<double> carbonationTemp_c () const;
+   std::optional<double> primingSugarEquiv () const;
+   std::optional<double> kegPrimingFactor  () const;
    bool    locked            () const;
    bool    calcsEnabled      () const;
    // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞
@@ -1160,7 +1168,7 @@ public:
    void setAssistantBrewer        (QString const & val);
    void setNotes             (QString const & val);
    void setTasteNotes        (QString const & val);
-   void setTasteRating       (double  const   val);
+   void setTasteRating       (std::optional<double>  const   val);
    void setOg                (double  const   val);
    void setFg                (double  const   val);
    void setAge_days          (std::optional<double>  const   val);
@@ -1169,9 +1177,9 @@ public:
    void setCarbonation_vols  (std::optional<double>  const   val);
    void setForcedCarbonation (bool    const   val);
    void setPrimingSugarName  (QString const & val);
-   void setCarbonationTemp_c (double  const   val);
-   void setPrimingSugarEquiv (double  const   val);
-   void setKegPrimingFactor  (double  const   val);
+   void setCarbonationTemp_c (std::optional<double>  const   val);
+   void setPrimingSugarEquiv (std::optional<double>  const   val);
+   void setKegPrimingFactor  (std::optional<double>  const   val);
    void setLocked            (bool    const   val);
    void setCalcsEnabled      (bool    const   val);
    void setHasDescendants    (bool    const   val);
@@ -1264,12 +1272,12 @@ private:
    std::optional<double> m_carbonation_vols       = std::nullopt;
    bool                  m_forcedCarbonation      = false;
    QString               m_primingSugarName       = "";
-   double                m_carbonationTemp_c      = 0.0; // Not a great default, but we don't use this field
-   double                m_primingSugarEquiv      = 0.0;
-   double                m_kegPrimingFactor       = 0.0;
+   std::optional<double> m_carbonationTemp_c      = std::nullopt;
+   std::optional<double> m_primingSugarEquiv      = std::nullopt;
+   std::optional<double> m_kegPrimingFactor       = std::nullopt;
    QString               m_notes                  = "";
    QString               m_tasteNotes             = "";
-   double                m_tasteRating            = 0.0;
+   std::optional<double> m_tasteRating            = std::nullopt;
 
    int                   m_styleId                = -1;
    int                   m_equipmentId            = -1;

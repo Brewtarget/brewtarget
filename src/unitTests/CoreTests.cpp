@@ -21,9 +21,11 @@
 #include <vector>
 
 #include <QDebug>
+#include <QDir>
 #include <QFile>
 #include <QRandomGenerator>
 #include <QString>
+#include <QTextStream>
 #include <QtTest/QtTest>
 
 #include "Logging.h"
@@ -228,7 +230,21 @@ void CoreTests::testLogRotation() {
    qDebug() << Q_FUNC_INFO << "Logging::getLogFileList() has" << fileList.size() << "entries";
    qDebug() << Q_FUNC_INFO << "Logging::logFileCount =" << Logging::logFileCount;
    // There is always a "logFileCount" number of old files + 1 current file
-   QCOMPARE(fileList.size(), Logging::logFileCount + 1);
+   //
+   // Note that, if this fails, the qDebug() output above goes to a log file in the temporary directory, which gets
+   // deleted when the test finishes.  So, to help diagnose things, we include in the failure message where we were
+   // logging and what was actually in that directory.
+   //
+   if (fileList.size() != Logging::logFileCount + 1) {
+      QDir const logDir = Logging::getDirectory();
+      QString diagnostics;
+      QTextStream{&diagnostics} <<
+         "Expected " << (Logging::logFileCount + 1) << " log files but found " << fileList.size() << ".  "
+         "Log directory: " << logDir.absolutePath() << " (canonical: \"" << logDir.canonicalPath() << "\", exists: " <<
+         (logDir.exists() ? "yes" : "no") << ").  Contents: " <<
+         logDir.entryList(QDir::Files | QDir::Hidden).join(", ");
+      QFAIL(qPrintable(diagnostics));
+   }
 
    qDebug() << Q_FUNC_INFO << "Logging::logFileSize =" << Logging::logFileSize;
    for (int i = 0; i < fileList.size(); i++) {

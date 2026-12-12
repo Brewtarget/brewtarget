@@ -200,22 +200,22 @@ public:
    Q_PROPERTY(QString styleGuide                     READ styleGuide         WRITE setStyleGuide       )
    //! \brief The \c Type.
    Q_PROPERTY(Type type                              READ type               WRITE setType             )
-   //! \brief The minimum og.  ⮜⮜⮜ Required in BeerXML, optional in BeerJSON. ⮞⮞⮞
-   Q_PROPERTY(double ogMin                           READ ogMin              WRITE setOgMin            )
-   //! \brief The maximum og.  ⮜⮜⮜ Required in BeerXML, optional in BeerJSON. ⮞⮞⮞
-   Q_PROPERTY(double ogMax                           READ ogMax              WRITE setOgMax            )
-   //! \brief The minimum fg.  ⮜⮜⮜ Required in BeerXML, optional in BeerJSON. ⮞⮞⮞
-   Q_PROPERTY(double fgMin                           READ fgMin              WRITE setFgMin            )
-   //! \brief The maximum fg.  ⮜⮜⮜ Required in BeerXML, optional in BeerJSON. ⮞⮞⮞
-   Q_PROPERTY(double fgMax                           READ fgMax              WRITE setFgMax            )
-   //! \brief The minimum ibus.  ⮜⮜⮜ Required in BeerXML, optional in BeerJSON. ⮞⮞⮞
-   Q_PROPERTY(double ibuMin                          READ ibuMin             WRITE setIbuMin           )
-   //! \brief The maximum ibus.  ⮜⮜⮜ Required in BeerXML, optional in BeerJSON. ⮞⮞⮞
-   Q_PROPERTY(double ibuMax                          READ ibuMax             WRITE setIbuMax           )
-   //! \brief The minimum color in SRM.  ⮜⮜⮜ Required in BeerXML, optional in BeerJSON. ⮞⮞⮞
-   Q_PROPERTY(double colorMin_srm                    READ colorMin_srm       WRITE setColorMin_srm     )
-   //! \brief The maximum color in SRM.  ⮜⮜⮜ Required in BeerXML, optional in BeerJSON. ⮞⮞⮞
-   Q_PROPERTY(double colorMax_srm                    READ colorMax_srm       WRITE setColorMax_srm     )
+   //! \brief The minimum og.  ⮜⮜⮜ Required in BeerXML, optional in BeerJSON and dotBeer. ⮞⮞⮞
+   Q_PROPERTY(std::optional<double> ogMin            READ ogMin              WRITE setOgMin            )
+   //! \brief The maximum og.  ⮜⮜⮜ Required in BeerXML, optional in BeerJSON and dotBeer. ⮞⮞⮞
+   Q_PROPERTY(std::optional<double> ogMax            READ ogMax              WRITE setOgMax            )
+   //! \brief The minimum fg.  ⮜⮜⮜ Required in BeerXML, optional in BeerJSON and dotBeer. ⮞⮞⮞
+   Q_PROPERTY(std::optional<double> fgMin            READ fgMin              WRITE setFgMin            )
+   //! \brief The maximum fg.  ⮜⮜⮜ Required in BeerXML, optional in BeerJSON and dotBeer. ⮞⮞⮞
+   Q_PROPERTY(std::optional<double> fgMax            READ fgMax              WRITE setFgMax            )
+   //! \brief The minimum ibus.  ⮜⮜⮜ Required in BeerXML, optional in BeerJSON and dotBeer. ⮞⮞⮞
+   Q_PROPERTY(std::optional<double> ibuMin           READ ibuMin             WRITE setIbuMin           )
+   //! \brief The maximum ibus.  ⮜⮜⮜ Required in BeerXML, optional in BeerJSON and dotBeer. ⮞⮞⮞
+   Q_PROPERTY(std::optional<double> ibuMax           READ ibuMax             WRITE setIbuMax           )
+   //! \brief The minimum color in SRM.  ⮜⮜⮜ Required in BeerXML, optional in BeerJSON and dotBeer. ⮞⮞⮞
+   Q_PROPERTY(std::optional<double> colorMin_srm     READ colorMin_srm       WRITE setColorMin_srm     )
+   //! \brief The maximum color in SRM.  ⮜⮜⮜ Required in BeerXML, optional in BeerJSON and dotBeer. ⮞⮞⮞
+   Q_PROPERTY(std::optional<double> colorMax_srm     READ colorMax_srm       WRITE setColorMax_srm     )
    //! \brief The minimum carbonation in volumes at STP.   ⮜⮜⮜ Optional in BeerXML ⮞⮞⮞
    Q_PROPERTY(std::optional<double> carbMin_vol      READ carbMin_vol        WRITE setCarbMin_vol      )
    //! \brief The maximum carbonation in volumes at STP.   ⮜⮜⮜ Optional in BeerXML ⮞⮞⮞
@@ -245,14 +245,14 @@ public:
    QString               styleLetter      () const;
    QString               styleGuide       () const;
    Type                  type             () const;
-   double                ogMin            () const;
-   double                ogMax            () const;
-   double                fgMin            () const;
-   double                fgMax            () const;
-   double                ibuMin           () const;
-   double                ibuMax           () const;
-   double                colorMin_srm     () const;
-   double                colorMax_srm     () const;
+   std::optional<double> ogMin            () const;
+   std::optional<double> ogMax            () const;
+   std::optional<double> fgMin            () const;
+   std::optional<double> fgMax            () const;
+   std::optional<double> ibuMin           () const;
+   std::optional<double> ibuMax           () const;
+   std::optional<double> colorMin_srm     () const;
+   std::optional<double> colorMax_srm     () const;
    std::optional<double> carbMin_vol      () const;
    std::optional<double> carbMax_vol      () const;
    std::optional<double> abvMin_pct       () const;
@@ -273,14 +273,14 @@ public:
    void setStyleLetter      (QString               const & val);
    void setStyleGuide       (QString               const & val);
    void setType             (Type                  const   val);
-   void setOgMin            (double                const   val);
-   void setOgMax            (double                const   val);
-   void setFgMin            (double                const   val);
-   void setFgMax            (double                const   val);
-   void setIbuMin           (double                const   val);
-   void setIbuMax           (double                const   val);
-   void setColorMin_srm     (double                const   val);
-   void setColorMax_srm     (double                const   val);
+   void setOgMin            (std::optional<double> const   val);
+   void setOgMax            (std::optional<double> const   val);
+   void setFgMin            (std::optional<double> const   val);
+   void setFgMax            (std::optional<double> const   val);
+   void setIbuMin           (std::optional<double> const   val);
+   void setIbuMax           (std::optional<double> const   val);
+   void setColorMin_srm     (std::optional<double> const   val);
+   void setColorMax_srm     (std::optional<double> const   val);
    void setCarbMin_vol      (std::optional<double> const   val);
    void setCarbMax_vol      (std::optional<double> const   val);
    void setAbvMin_pct       (std::optional<double> const   val);
@@ -307,14 +307,14 @@ private:
    QString               m_styleLetter      ;
    QString               m_styleGuide       ;
    Type                  m_type             ;
-   double                m_ogMin            ;
-   double                m_ogMax            ;
-   double                m_fgMin            ;
-   double                m_fgMax            ;
-   double                m_ibuMin           ;
-   double                m_ibuMax           ;
-   double                m_colorMin_srm     ;
-   double                m_colorMax_srm     ;
+   std::optional<double> m_ogMin            ;
+   std::optional<double> m_ogMax            ;
+   std::optional<double> m_fgMin            ;
+   std::optional<double> m_fgMax            ;
+   std::optional<double> m_ibuMin           ;
+   std::optional<double> m_ibuMax           ;
+   std::optional<double> m_colorMin_srm     ;
+   std::optional<double> m_colorMax_srm     ;
    std::optional<double> m_carbMin_vol      ;
    std::optional<double> m_carbMax_vol      ;
    std::optional<double> m_abvMin_pct       ;

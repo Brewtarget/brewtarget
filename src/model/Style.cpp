@@ -162,14 +162,14 @@ Style::Style(QString name) :
    m_styleLetter      {""               },
    m_styleGuide       {""               },
    m_type             {Style::Type::Beer},
-   m_ogMin            {0.0              },
-   m_ogMax            {0.0              },
-   m_fgMin            {0.0              },
-   m_fgMax            {0.0              },
-   m_ibuMin           {0.0              },
-   m_ibuMax           {0.0              },
-   m_colorMin_srm     {0.0              },
-   m_colorMax_srm     {0.0              },
+   m_ogMin            {std::nullopt     },
+   m_ogMax            {std::nullopt     },
+   m_fgMin            {std::nullopt     },
+   m_fgMax            {std::nullopt     },
+   m_ibuMin           {std::nullopt     },
+   m_ibuMax           {std::nullopt     },
+   m_colorMin_srm     {std::nullopt     },
+   m_colorMax_srm     {std::nullopt     },
    m_carbMin_vol      {std::nullopt     },
    m_carbMax_vol      {std::nullopt     },
    m_abvMin_pct       {std::nullopt     },
@@ -196,14 +196,14 @@ Style::Style(NamedParameterBundle const & namedParameterBundle) :
    SET_REGULAR_FROM_NPB (m_styleLetter      , namedParameterBundle, PropertyNames::Style::styleLetter      ),
    SET_REGULAR_FROM_NPB (m_styleGuide       , namedParameterBundle, PropertyNames::Style::styleGuide       ),
    SET_REGULAR_FROM_NPB (m_type             , namedParameterBundle, PropertyNames::Style::type             ),
-   SET_REGULAR_FROM_NPB (m_ogMin            , namedParameterBundle, PropertyNames::Style::ogMin            ),
-   SET_REGULAR_FROM_NPB (m_ogMax            , namedParameterBundle, PropertyNames::Style::ogMax            ),
-   SET_REGULAR_FROM_NPB (m_fgMin            , namedParameterBundle, PropertyNames::Style::fgMin            ),
-   SET_REGULAR_FROM_NPB (m_fgMax            , namedParameterBundle, PropertyNames::Style::fgMax            ),
-   SET_REGULAR_FROM_NPB (m_ibuMin           , namedParameterBundle, PropertyNames::Style::ibuMin           ),
-   SET_REGULAR_FROM_NPB (m_ibuMax           , namedParameterBundle, PropertyNames::Style::ibuMax           ),
-   SET_REGULAR_FROM_NPB (m_colorMin_srm     , namedParameterBundle, PropertyNames::Style::colorMin_srm     ),
-   SET_REGULAR_FROM_NPB (m_colorMax_srm     , namedParameterBundle, PropertyNames::Style::colorMax_srm     ),
+   SET_REGULAR_FROM_NPB (m_ogMin            , namedParameterBundle, PropertyNames::Style::ogMin            , std::nullopt),
+   SET_REGULAR_FROM_NPB (m_ogMax            , namedParameterBundle, PropertyNames::Style::ogMax            , std::nullopt),
+   SET_REGULAR_FROM_NPB (m_fgMin            , namedParameterBundle, PropertyNames::Style::fgMin            , std::nullopt),
+   SET_REGULAR_FROM_NPB (m_fgMax            , namedParameterBundle, PropertyNames::Style::fgMax            , std::nullopt),
+   SET_REGULAR_FROM_NPB (m_ibuMin           , namedParameterBundle, PropertyNames::Style::ibuMin           , std::nullopt),
+   SET_REGULAR_FROM_NPB (m_ibuMax           , namedParameterBundle, PropertyNames::Style::ibuMax           , std::nullopt),
+   SET_REGULAR_FROM_NPB (m_colorMin_srm     , namedParameterBundle, PropertyNames::Style::colorMin_srm     , std::nullopt),
+   SET_REGULAR_FROM_NPB (m_colorMax_srm     , namedParameterBundle, PropertyNames::Style::colorMax_srm     , std::nullopt),
    SET_REGULAR_FROM_NPB (m_carbMin_vol      , namedParameterBundle, PropertyNames::Style::carbMin_vol      , std::nullopt),
    SET_REGULAR_FROM_NPB (m_carbMax_vol      , namedParameterBundle, PropertyNames::Style::carbMax_vol      , std::nullopt),
    SET_REGULAR_FROM_NPB (m_abvMin_pct       , namedParameterBundle, PropertyNames::Style::abvMin_pct       , std::nullopt),
@@ -264,14 +264,14 @@ QString               Style::categoryNumber   () const { return m_categoryNumber
 QString               Style::styleLetter      () const { return m_styleLetter      ; }
 QString               Style::styleGuide       () const { return m_styleGuide       ; }
 Style::Type           Style::type             () const { return m_type             ; }
-double                Style::ogMin            () const { return m_ogMin            ; }
-double                Style::ogMax            () const { return m_ogMax            ; }
-double                Style::fgMin            () const { return m_fgMin            ; }
-double                Style::fgMax            () const { return m_fgMax            ; }
-double                Style::ibuMin           () const { return m_ibuMin           ; }
-double                Style::ibuMax           () const { return m_ibuMax           ; }
-double                Style::colorMin_srm     () const { return m_colorMin_srm     ; }
-double                Style::colorMax_srm     () const { return m_colorMax_srm     ; }
+std::optional<double> Style::ogMin            () const { return m_ogMin            ; }
+std::optional<double> Style::ogMax            () const { return m_ogMax            ; }
+std::optional<double> Style::fgMin            () const { return m_fgMin            ; }
+std::optional<double> Style::fgMax            () const { return m_fgMax            ; }
+std::optional<double> Style::ibuMin           () const { return m_ibuMin           ; }
+std::optional<double> Style::ibuMax           () const { return m_ibuMax           ; }
+std::optional<double> Style::colorMin_srm     () const { return m_colorMin_srm     ; }
+std::optional<double> Style::colorMax_srm     () const { return m_colorMax_srm     ; }
 std::optional<double> Style::carbMin_vol      () const { return m_carbMin_vol      ; }
 std::optional<double> Style::carbMax_vol      () const { return m_carbMax_vol      ; }
 std::optional<double> Style::abvMin_pct       () const { return m_abvMin_pct       ; }
@@ -292,14 +292,14 @@ void Style::setCategoryNumber   (QString               const & val) { SET_AND_NO
 void Style::setStyleLetter      (QString               const & val) { SET_AND_NOTIFY(PropertyNames::Style::styleLetter      , this->m_styleLetter      , val); }
 void Style::setStyleGuide       (QString               const & val) { SET_AND_NOTIFY(PropertyNames::Style::styleGuide       , this->m_styleGuide       , val); }
 void Style::setType             (Type                  const   val) { SET_AND_NOTIFY(PropertyNames::Style::type             , this->m_type             , val); }
-void Style::setOgMin            (double                const   val) { SET_AND_NOTIFY(PropertyNames::Style::ogMin            , this->m_ogMin            , this->enforceMin(val, "og min"      )); }
-void Style::setOgMax            (double                const   val) { SET_AND_NOTIFY(PropertyNames::Style::ogMax            , this->m_ogMax            , this->enforceMin(val, "og max"      )); }
-void Style::setFgMin            (double                const   val) { SET_AND_NOTIFY(PropertyNames::Style::fgMin            , this->m_fgMin            , this->enforceMin(val, "fg min"      )); }
-void Style::setFgMax            (double                const   val) { SET_AND_NOTIFY(PropertyNames::Style::fgMax            , this->m_fgMax            , this->enforceMin(val, "fg max"      )); }
-void Style::setIbuMin           (double                const   val) { SET_AND_NOTIFY(PropertyNames::Style::ibuMin           , this->m_ibuMin           , this->enforceMin(val, "ibu min"     )); }
-void Style::setIbuMax           (double                const   val) { SET_AND_NOTIFY(PropertyNames::Style::ibuMax           , this->m_ibuMax           , this->enforceMin(val, "ibu max"     )); }
-void Style::setColorMin_srm     (double                const   val) { SET_AND_NOTIFY(PropertyNames::Style::colorMin_srm     , this->m_colorMin_srm     , this->enforceMin(val, "color min"   )); }
-void Style::setColorMax_srm     (double                const   val) { SET_AND_NOTIFY(PropertyNames::Style::colorMax_srm     , this->m_colorMax_srm     , this->enforceMin(val, "color max"   )); }
+void Style::setOgMin            (std::optional<double> const   val) { SET_AND_NOTIFY(PropertyNames::Style::ogMin            , this->m_ogMin            , this->enforceMin(val, "og min"      )); }
+void Style::setOgMax            (std::optional<double> const   val) { SET_AND_NOTIFY(PropertyNames::Style::ogMax            , this->m_ogMax            , this->enforceMin(val, "og max"      )); }
+void Style::setFgMin            (std::optional<double> const   val) { SET_AND_NOTIFY(PropertyNames::Style::fgMin            , this->m_fgMin            , this->enforceMin(val, "fg min"      )); }
+void Style::setFgMax            (std::optional<double> const   val) { SET_AND_NOTIFY(PropertyNames::Style::fgMax            , this->m_fgMax            , this->enforceMin(val, "fg max"      )); }
+void Style::setIbuMin           (std::optional<double> const   val) { SET_AND_NOTIFY(PropertyNames::Style::ibuMin           , this->m_ibuMin           , this->enforceMin(val, "ibu min"     )); }
+void Style::setIbuMax           (std::optional<double> const   val) { SET_AND_NOTIFY(PropertyNames::Style::ibuMax           , this->m_ibuMax           , this->enforceMin(val, "ibu max"     )); }
+void Style::setColorMin_srm     (std::optional<double> const   val) { SET_AND_NOTIFY(PropertyNames::Style::colorMin_srm     , this->m_colorMin_srm     , this->enforceMin(val, "color min"   )); }
+void Style::setColorMax_srm     (std::optional<double> const   val) { SET_AND_NOTIFY(PropertyNames::Style::colorMax_srm     , this->m_colorMax_srm     , this->enforceMin(val, "color max"   )); }
 void Style::setCarbMin_vol      (std::optional<double> const   val) { SET_AND_NOTIFY(PropertyNames::Style::carbMin_vol      , this->m_carbMin_vol      , this->enforceMin(val, "carb vol min")); }
 void Style::setCarbMax_vol      (std::optional<double> const   val) { SET_AND_NOTIFY(PropertyNames::Style::carbMax_vol      , this->m_carbMax_vol      , this->enforceMin(val, "carb vol max")); }
 void Style::setAbvMin_pct       (std::optional<double> const   val) { SET_AND_NOTIFY(PropertyNames::Style::abvMin_pct       , this->m_abvMin_pct       , this->enforceMinAndMax(val, "min abv pct", 0.0, 100.0)); }

@@ -183,14 +183,15 @@ namespace {
       if (unrated->contains("notes") || unrated->contains("coauthor")) {
          return "Unset recipe notes or coauthor were written";
       }
-      // taste/rating is a plain double, so 0 is written, and taste/notes is required whenever taste is present.
+      // taste/notes is always written, and, when taste is present, rating is required, so an unset rating is written
+      // as its null sentinel (0).
       if (!unrated->contains("taste")) {
-         return "Taste was omitted when the rating is 0 and the notes are blank";
+         return "Taste was omitted when the rating is unset and the notes are blank";
       }
       auto const & unratedTaste = unrated->at("taste").as_object();
       if (!unratedTaste.contains("notes") || unratedTaste.at("notes").as_string() != "" ||
           !unratedTaste.contains("rating") || unratedTaste.at("rating").to_number<double>() != 0.0) {
-         return "Taste with a blank notes and rating 0 was not written";
+         return "Taste with a blank notes and unset rating was not written as notes \"\" and rating 0";
       }
       if (!unrated->contains("author") || unrated->at("author").as_string() != "") {
          return "Blank author was not written";
@@ -1500,7 +1501,7 @@ void SerializationTests::testOmitEmptyOptionalFields() {
    unrated->setAssistantBrewer("");
    unrated->setNotes("");
    unrated->setTasteNotes("");
-   unrated->setTasteRating(0.0);
+   unrated->setTasteRating(std::nullopt);
 
    auto rated = std::make_shared<Recipe>("Rated With Blank Taste Notes");
    rated->setBrewer("");
@@ -1514,7 +1515,7 @@ void SerializationTests::testOmitEmptyOptionalFields() {
    noted->setAssistantBrewer("");
    noted->setNotes("");
    noted->setTasteNotes("clean");
-   noted->setTasteRating(0.0);
+   noted->setTasteRating(std::nullopt);
 
    ObjectStoreWrapper::insert(unrated);
    ObjectStoreWrapper::insert(rated);
@@ -1592,11 +1593,10 @@ void SerializationTests::testOmitEmptyOptionalFields() {
       auto style = std::make_shared<Style>("Style With Blank Letter");
       style->setCategory("Test");
       style->setStyleGuide("Test");
-      // Specific gravity below 0.90 is rejected by the BeerXML schema.  Category number and style letter stay blank.
+      // Category number and style letter stay blank.  OG range is set; FG, IBU and color ranges are not set, so their
+      // null sentinels should be written.  (Specific gravity below 0.90 is rejected by the BeerXML schema.)
       style->setOgMin(1.040);
       style->setOgMax(1.050);
-      style->setFgMin(1.008);
-      style->setFgMax(1.012);
       ObjectStoreWrapper::insert(style);
       auto boil = std::make_shared<Boil>("Boil For Omit Empty");
       boil->setPreBoilSize_l(20.0);
@@ -1639,6 +1639,7 @@ void SerializationTests::testOmitEmptyOptionalFields() {
    QVERIFY2(!hopWhitespaceXml.contains("<NOTES"), qPrintable(hopWhitespaceXml));
    QVERIFY2(namedXmlRecord(beerXml, "HOP", "").isEmpty(), "Hop with a blank name was written to BeerXML");
 
+   // An empty expectedTasteRating means TASTE_RATING (which is optional in BeerXML) should not be written
    auto const recipeXmlError = [](QString const & recipeXml,
                                   QString const & expectedTasteRating,
                                   bool const expectTasteNotes,
@@ -1664,8 +1665,10 @@ void SerializationTests::testOmitEmptyOptionalFields() {
       if (!recipeXml.contains("<HOPS>") || !recipeXml.contains("<FERMENTABLES>") || !recipeXml.contains("<YEASTS>")) {
          return QString{"A required empty ingredient list was omitted: %1"}.arg(recipeXml);
       }
-      if (!recipeXml.contains(QString{"<TASTE_RATING>%1</TASTE_RATING>"}.arg(expectedTasteRating)) ||
-          recipeXml.contains("<TASTE_NOTES>") != expectTasteNotes) {
+      bool const tasteRatingOk = expectedTasteRating.isEmpty() ?
+         !recipeXml.contains("<TASTE_RATING>") :
+         recipeXml.contains(QString{"<TASTE_RATING>%1</TASTE_RATING>"}.arg(expectedTasteRating));
+      if (!tasteRatingOk || recipeXml.contains("<TASTE_NOTES>") != expectTasteNotes) {
          return QString{"Taste tags were wrong: %1"}.arg(recipeXml);
       }
       if (expectTasteNotes && !recipeXml.contains("<TASTE_NOTES>clean</TASTE_NOTES>")) {
@@ -1673,16 +1676,20 @@ void SerializationTests::testOmitEmptyOptionalFields() {
       }
       return QString{};
    };
-   QString const unratedXmlError = recipeXmlError(namedXmlRecord(beerXml, "RECIPE", "Unrated Empty Optionals"), "0", false, true);
+   QString const unratedXmlError = recipeXmlError(namedXmlRecord(beerXml, "RECIPE", "Unrated Empty Optionals"), "", false, true);
    QVERIFY2(unratedXmlError.isEmpty(), qPrintable(unratedXmlError));
    QString const ratedXmlError = recipeXmlError(namedXmlRecord(beerXml, "RECIPE", "Rated With Blank Taste Notes"), "35", false, false);
    QVERIFY2(ratedXmlError.isEmpty(), qPrintable(ratedXmlError));
-   QString const notedXmlError = recipeXmlError(namedXmlRecord(beerXml, "RECIPE", "Noted With Unset Rating"), "0", true, false);
+   QString const notedXmlError = recipeXmlError(namedXmlRecord(beerXml, "RECIPE", "Noted With Unset Rating"), "", true, false);
    QVERIFY2(notedXmlError.isEmpty(), qPrintable(notedXmlError));
 
    QString const styleXml = namedXmlRecord(beerXml, "STYLE", "Style With Blank Letter");
    QVERIFY2(styleXml.contains("<CATEGORY_NUMBER></CATEGORY_NUMBER>"), qPrintable(styleXml));
    QVERIFY2(styleXml.contains("<STYLE_LETTER></STYLE_LETTER>"), qPrintable(styleXml));
+   QVERIFY2(styleXml.contains("<OG_MIN>1.04</OG_MIN>") && styleXml.contains("<OG_MAX>1.05</OG_MAX>"), qPrintable(styleXml));
+   QVERIFY2(styleXml.contains("<FG_MIN>1</FG_MIN>"   ) && styleXml.contains("<FG_MAX>1</FG_MAX>"   ), qPrintable(styleXml));
+   QVERIFY2(styleXml.contains("<IBU_MIN>0</IBU_MIN>" ) && styleXml.contains("<IBU_MAX>0</IBU_MAX>" ), qPrintable(styleXml));
+   QVERIFY2(styleXml.contains("<COLOR_MIN>0</COLOR_MIN>") && styleXml.contains("<COLOR_MAX>0</COLOR_MAX>"), qPrintable(styleXml));
    QString const instructionXml = namedXmlRecord(beerXml, "INSTRUCTION", "Instruction With Blank Timer");
    QVERIFY2(instructionXml.contains("<timervalue></timervalue>"), qPrintable(instructionXml));
    QString const mashXml = namedXmlRecord(beerXml, "MASH", "Mash Without Steps");
