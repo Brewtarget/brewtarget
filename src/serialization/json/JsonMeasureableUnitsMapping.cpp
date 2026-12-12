@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * serialization/json/JsonMeasureableUnitsMapping.cpp is part of Brewtarget, and is copyright the following authors 2023-2024:
+ * serialization/json/JsonMeasureableUnitsMapping.cpp is part of Brewtarget, and is copyright the following authors 2023-2026:
  *   • Matt Young <mfsy@yahoo.com>
  *   • Rodrigo F A <rodrigoandriollo@gmail.com>
  *
@@ -17,6 +17,7 @@
 #include "serialization/json/JsonMeasureableUnitsMapping.h"
 
 #include <stdexcept>
+#include <vector>
 
 #include <boost/algorithm/string/predicate.hpp>
 
@@ -24,19 +25,22 @@
 
 JsonMeasureableUnitsMapping::JsonMeasureableUnitsMapping(std::initializer_list<decltype(nameToUnit)::value_type> init,
                                                          JsonXPath const unitField,
-                                                         JsonXPath const valueField,
-                                                         bool const integerValues) :
+                                                         JsonXPath const valueField) :
    nameToUnit{init},
    unitField{unitField},
-   valueField{valueField},
-   m_integerValues{integerValues} {
+   valueField{valueField} {
    return;
 }
 
 JsonMeasureableUnitsMapping::~JsonMeasureableUnitsMapping() = default;
 
-bool JsonMeasureableUnitsMapping::valuesAreIntegers() const {
-   return this->m_integerValues;
+std::vector<Measurement::Unit const *> JsonMeasureableUnitsMapping::units() const {
+   std::vector<Measurement::Unit const *> result;
+   result.reserve(this->nameToUnit.size());
+   for (auto const & [unitName, unit] : this->nameToUnit) {
+      result.push_back(unit);
+   }
+   return result;
 }
 
 std::string_view JsonMeasureableUnitsMapping::getNameForUnit(Measurement::Unit const & unitToMatch) const {

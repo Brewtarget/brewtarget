@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * serialization/json/JsonMeasureableUnitsMapping.h is part of Brewtarget, and is copyright the following authors 2022-2024:
+ * serialization/json/JsonMeasureableUnitsMapping.h is part of Brewtarget, and is copyright the following authors 2022-2026:
  *   • Matt Young <mfsy@yahoo.com>
  *   • Rodrigo F A <rodrigoandriollo@gmail.com>
  *
@@ -20,6 +20,7 @@
 
 #include <map>
 #include <string_view>
+#include <vector>
 
 #include "serialization/json/JsonXPath.h"
 #include "measurement/Unit.h"
@@ -51,21 +52,19 @@ private:
 public:
    JsonXPath const  unitField;
    JsonXPath const valueField;
-   bool const m_integerValues;
 
 public:
    JsonMeasureableUnitsMapping(std::initializer_list<decltype(nameToUnit)::value_type> init,
                                JsonXPath const unitField  = JsonXPath{"unit"},
-                               JsonXPath const valueField = JsonXPath{"value"},
-                               bool const integerValues = false);
+                               JsonXPath const valueField = JsonXPath{"value"});
    ~JsonMeasureableUnitsMapping();
 
-   /**
-    * \brief True when the file format requires \c value to be an integer, as BeerJSON does for time.
-    */
-   bool valuesAreIntegers() const;
-
    Measurement::PhysicalQuantity getPhysicalQuantity() const;
+
+   /**
+    * \return Every unit in this mapping, in map order.  Callers that write a whole-number quantity choose among these.
+    */
+   std::vector<Measurement::Unit const *> units() const;
 
    /**
     * \brief For a given \c Measurement::Unit, return the name.  Caller's responsibility to ensure this mapping holds

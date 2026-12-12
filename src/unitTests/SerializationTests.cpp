@@ -1,7 +1,7 @@
 /*======================================================================================================================
  * unitTests/SerializationTests.cpp is part of Brewtarget, and is copyright the following authors 2009-2026:
  *   • Matt Young <mfsy@yahoo.com>
- *   • Rodrigo F A <rodrigoandriollo@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -1750,7 +1750,34 @@ void SerializationTests::testOmitEmptyOptionalFields() {
    return;
 }
 
+void SerializationTests::testBeerJsonIntegerTimes_data() {
+   QTest::addColumn<double>("stepTime_mins");
+   QTest::addColumn<QString>("expectedUnit");
+   QTest::addColumn<int>("expectedValue");
+
+   QTest::newRow("zero")                 << 0.0                 << QString{"min"}  << 0;
+   QTest::newRow("half-minute")          << 0.5                 << QString{"sec"}  << 30;
+   QTest::newRow("one-minute")           << 1.0                 << QString{"min"}  << 1;
+   QTest::newRow("fractional-minutes")   << 7.5                 << QString{"sec"}  << 450;
+   QTest::newRow("round-to-second")      << 7.01                << QString{"sec"}  << 421;
+   QTest::newRow("subsecond-round-up")   << 0.01                << QString{"sec"}  << 1;
+   QTest::newRow("one-hour")             << 60.0                << QString{"hr"}   << 1;
+   QTest::newRow("ninety-minutes")       << 90.0                << QString{"min"}  << 90;
+   QTest::newRow("one-day")              << 1440.0              << QString{"day"}  << 1;
+   QTest::newRow("one-week")             << 10080.0             << QString{"week"} << 1;
+   QTest::newRow("minute-before-week")   << 10079.0             << QString{"min"}  << 10079;
+   QTest::newRow("minute-after-week")    << 10081.0             << QString{"min"}  << 10081;
+   QTest::newRow("second-before-week")   << 10080.0 - 1.0 / 60.0 << QString{"sec"}  << 604799;
+   QTest::newRow("second-after-week")    << 10080.0 + 1.0 / 60.0 << QString{"sec"}  << 604801;
+   QTest::newRow("floating-point-noise") << 60.0 + 1e-6          << QString{"hr"}   << 1;
+   return;
+}
+
 void SerializationTests::testBeerJsonIntegerTimes() {
+   QFETCH(double, stepTime_mins);
+   QFETCH(QString, expectedUnit);
+   QFETCH(int, expectedValue);
+
    auto makeMash = [](QString const & name, double const stepTime_mins) {
       auto mash = std::make_shared<Mash>(name);
       mash->setGrainTemp_c(20.0);
@@ -1762,9 +1789,9 @@ void SerializationTests::testBeerJsonIntegerTimes() {
       mash->add(step);
       return mash;
    };
-   auto const whole = makeMash("Whole Minute Mash", 60.0);
-   auto const fractional = makeMash("Fractional Minute Mash", 7.5);
-   QList<Mash const *> const mashes{whole.get(), fractional.get()};
+   QString const mashName = QString{"Integer Time Mash %1"}.arg(QTest::currentDataTag());
+   auto const mash = makeMash(mashName, stepTime_mins);
+   QList<Mash const *> const mashes{mash.get()};
 
    auto const stepTime = [](boost::json::object const & root,
                             QString const & mashName) -> boost::json::value const * {
@@ -1802,16 +1829,11 @@ void SerializationTests::testBeerJsonIntegerTimes() {
    }
    QVERIFY2(beerJson.is_object(), "BeerJSON export did not parse");
    auto const & beerJsonRoot = beerJson.as_object().at("beerjson").as_object();
-   auto const * const wholeTime = stepTime(beerJsonRoot, "Whole Minute Mash");
-   QVERIFY2(wholeTime && wholeTime->is_object(), "Whole minute step time missing");
-   QVERIFY(wholeTime->as_object().at("unit").as_string() == "min");
-   QVERIFY2(wholeTime->as_object().at("value").is_int64(), "Whole minutes were not written as an integer");
-   QCOMPARE(wholeTime->as_object().at("value").to_number<int>(), 60);
-   auto const * const fractionalTime = stepTime(beerJsonRoot, "Fractional Minute Mash");
-   QVERIFY2(fractionalTime && fractionalTime->is_object(), "Fractional step time missing");
-   QVERIFY(fractionalTime->as_object().at("unit").as_string() == "sec");
-   QVERIFY2(fractionalTime->as_object().at("value").is_int64(), "Fractional minutes were not written as integer seconds");
-   QCOMPARE(fractionalTime->as_object().at("value").to_number<int>(), 450);
+   auto const * const beerJsonTime = stepTime(beerJsonRoot, mashName);
+   QVERIFY2(beerJsonTime && beerJsonTime->is_object(), "BeerJSON step time missing");
+   QCOMPARE(QString::fromStdString(std::string{beerJsonTime->as_object().at("unit").as_string()}), expectedUnit);
+   QVERIFY2(beerJsonTime->as_object().at("value").is_int64(), "BeerJSON time was not written as an integer");
+   QCOMPARE(beerJsonTime->as_object().at("value").to_number<int>(), expectedValue);
 
    {
       QFile outFile{UnitTests::TestEnvironment::tempDir().filePath("integerTimes.beer")};
@@ -1829,10 +1851,10 @@ void SerializationTests::testBeerJsonIntegerTimes() {
       dotBeer = boost::json::parse(exportedFile.readAll().toStdString());
    }
    QVERIFY2(dotBeer.is_object(), "dotBeer export did not parse");
-   auto const * const dotBeerTime = stepTime(dotBeer.as_object().at("DotBeer").as_object(), "Fractional Minute Mash");
-   QVERIFY2(dotBeerTime && dotBeerTime->is_object(), "dotBeer fractional step time missing");
+   auto const * const dotBeerTime = stepTime(dotBeer.as_object().at("DotBeer").as_object(), mashName);
+   QVERIFY2(dotBeerTime && dotBeerTime->is_object(), "dotBeer step time missing");
    QVERIFY(dotBeerTime->as_object().at("unit").as_string() == "min");
-   QVERIFY(fuzzyComp(dotBeerTime->as_object().at("value").to_number<double>(), 7.5, 0.0001));
+   QCOMPARE(dotBeerTime->as_object().at("value").to_number<double>(), stepTime_mins);
 
    QString beerJsonText;
    {
@@ -1840,8 +1862,8 @@ void SerializationTests::testBeerJsonIntegerTimes() {
       QVERIFY(exportedFile.open(QIODevice::ReadOnly));
       beerJsonText = QString::fromUtf8(exportedFile.readAll());
    }
-   beerJsonText.replace("Whole Minute Mash", "Whole Minute Mash Reread");
-   beerJsonText.replace("Fractional Minute Mash", "Fractional Minute Mash Reread");
+   QString const rereadName = mashName + " Reread";
+   beerJsonText.replace(mashName, rereadName);
    QString const rereadPath = UnitTests::TestEnvironment::tempDir().filePath("integerTimesReread.beerjson");
    {
       QFile rereadFile{rereadPath};
@@ -1851,8 +1873,8 @@ void SerializationTests::testBeerJsonIntegerTimes() {
    QString message;
    QTextStream messageStream{&message};
    QVERIFY2(BeerJson::import("", rereadPath, messageStream), qPrintable(message));
-   auto const reread = UnitTests::findByName<Mash>("Fractional Minute Mash Reread");
-   QVERIFY2(reread && !reread->mashSteps().isEmpty(), "Fractional mash not read back");
-   QVERIFY(fuzzyComp(reread->mashSteps().first()->stepTime_mins(), 7.5, 0.0001));
+   auto const reread = UnitTests::findByName<Mash>(rereadName);
+   QVERIFY2(reread && !reread->mashSteps().isEmpty(), "Mash not read back");
+   QVERIFY(fuzzyComp(reread->mashSteps().first()->stepTime_mins(), std::round(stepTime_mins * 60.0) / 60.0, 0.0001));
    return;
 }

@@ -1,7 +1,7 @@
 /*======================================================================================================================
  * unitTests/SerializationTests.h is part of Brewtarget, and is copyright the following authors 2009-2026:
  *   • Matt Young <mfsy@yahoo.com>
- *   • Rodrigo F A <rodrigoandriollo@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -149,9 +149,11 @@ private slots:
    void testClearUnusedMashTun();
 
    /**
-    * \brief BeerJSON time values are integers.  A whole number of minutes stays in minutes; any other duration is
-    *        written as the nearest number of seconds.  dotBeer still writes a fractional number of minutes.
+    * \brief BeerJSON time values are integers, written in the largest unit (seconds through weeks) for which the
+    *        duration is a whole number.  60 minutes is therefore 1 hour; 90 minutes stays 90 minutes; 7.5 minutes is
+    *        450 seconds.  dotBeer still writes a fractional number of minutes.
     */
+   void testBeerJsonIntegerTimes_data();
    void testBeerJsonIntegerTimes();
 };
 

@@ -16,11 +16,13 @@
  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
 #include "serialization/json/JsonRecord.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <optional>
 #include <string_view>
 #include <utility>
+#include <vector>
 #include <system_error>
 
 #include <QDate>
@@ -322,32 +324,53 @@ namespace {
    }
 
    /**
-    * \brief BeerJSON requires an integer time.  A whole number of canonical minutes stays in minutes.  Anything else
-    *        is the nearest number of seconds, which is the finest unit the schema allows.
+    * \brief Pick the unit and integer to write for a \c WholeValueWithUnits field.
     *
-    * \return The unit and integer to write, or \c std::nullopt when this mapping does not require integers.
+    *        Among the mapping's units that belong to the canonical unit's \c UnitSystem, use the largest one for which
+    *        the quantity is a whole number (within 1e-4).  If none is that close, use the smallest unit and round.
+    *        Zero is a whole number in every unit, so it is written in the canonical unit.  Otherwise a zero duration
+    *        would come out as 0 weeks.
     */
-   std::optional<std::pair<Measurement::Unit const *, std::int64_t>> integerQuantity(
+   std::pair<Measurement::Unit const *, std::int64_t> wholeQuantity(
       JsonMeasureableUnitsMapping const & unitsMapping,
       Measurement::Unit const & canonicalUnit,
       double const canonicalQuantity
    ) {
-      if (!unitsMapping.valuesAreIntegers()) {
-         return std::nullopt;
-      }
       auto const isWhole = [](double const number) {
          return std::abs(number - std::round(number)) < 1e-4;
       };
-      if (isWhole(canonicalQuantity)) {
+      if (qFuzzyIsNull(canonicalQuantity)) {
+         return std::pair{&canonicalUnit, std::int64_t{0}};
+      }
+
+      struct Candidate {
+         Measurement::Unit const * unit;
+         double size;
+      };
+      std::vector<Candidate> candidates;
+      for (Measurement::Unit const * const unit : unitsMapping.units()) {
+         if (&unit->getUnitSystem() != &canonicalUnit.getUnitSystem()) {
+            continue;
+         }
+         candidates.push_back(Candidate{unit, unit->toCanonical(1.0).quantity});
+      }
+      // A mapping with no unit in the canonical system cannot represent this quantity.
+      if (candidates.empty()) {
+         Q_ASSERT(false);
          return std::pair{&canonicalUnit, static_cast<std::int64_t>(std::llround(canonicalQuantity))};
       }
-      Measurement::Unit const * const seconds = unitsMapping.findUnit(
-         "sec",
-         JsonMeasureableUnitsMapping::MatchType::CaseSensitive
-      );
-      Q_ASSERT(seconds);
-      double const inSeconds = seconds->fromCanonical(canonicalQuantity);
-      return std::pair{seconds, static_cast<std::int64_t>(std::llround(inSeconds))};
+      std::sort(candidates.begin(), candidates.end(), [](Candidate const & lhs, Candidate const & rhs) {
+         return lhs.size > rhs.size;
+      });
+      for (Candidate const & candidate : candidates) {
+         double const converted = candidate.unit->fromCanonical(canonicalQuantity);
+         if (isWhole(converted)) {
+            return std::pair{candidate.unit, static_cast<std::int64_t>(std::llround(converted))};
+         }
+      }
+      Candidate const & smallest = candidates.back();
+      return std::pair{smallest.unit,
+                       static_cast<std::int64_t>(std::llround(smallest.unit->fromCanonical(canonicalQuantity)))};
    }
 
 
@@ -605,6 +628,7 @@ SerializationRecordDefinition const & JsonRecord::recordDefinition() const {
                   Q_UNREACHABLE();
                   break;
 
+               case JsonRecordDefinition::FieldType::WholeValueWithUnits:
                case JsonRecordDefinition::FieldType::MeasurementWithUnits:
                   // It's definitely a coding error if there is no unit decoder mapping for a field declared to require
                   // one
@@ -1076,6 +1100,7 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
             break;
          case JsonRecordDefinition::FieldType::Double:
          case JsonRecordDefinition::FieldType::MeasurementWithUnits:
+         case JsonRecordDefinition::FieldType::WholeValueWithUnits:
          case JsonRecordDefinition::FieldType::SingleUnitValue:
             valueReplaced = fieldDefinition.nullSentinel->replaceNullWithSentinel<double>(value);
             break;
@@ -1169,6 +1194,7 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
          Q_UNREACHABLE();
          break;
 
+      case JsonRecordDefinition::FieldType::WholeValueWithUnits:
       case JsonRecordDefinition::FieldType::MeasurementWithUnits:
          //
          // Ideally, value would be something we could convert to Measurement::Amount, which would give us units.
@@ -1207,14 +1233,15 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
             }
             qDebug() << Q_FUNC_INFO << canonicalUnit;
 
-            // Now we found canonical units, we need to find the right string to represent them.  BeerJSON time values
-            // have to be integers, so a fractional number of minutes is written as seconds instead.
+            // Now we found canonical units, we need to find the right string to represent them.  A whole-value field
+            // (BeerJSON time) is written as an integer in the largest unit that keeps it whole.
             recordDataAsObject[key].emplace_object();
             auto & measurementWithUnits = recordDataAsObject[key].as_object();
-            if (auto const asInteger = integerQuantity(*unitsMapping, canonicalUnit, value.toDouble())) {
-               auto const unitName = unitsMapping->getNameForUnit(*asInteger->first);
+            if (fieldDefinition.type == JsonRecordDefinition::FieldType::WholeValueWithUnits) {
+               auto const asInteger = wholeQuantity(*unitsMapping, canonicalUnit, value.toDouble());
+               auto const unitName = unitsMapping->getNameForUnit(*asInteger.first);
                measurementWithUnits.emplace(unitsMapping->unitField.asKey(),  unitName);
-               measurementWithUnits.emplace(unitsMapping->valueField.asKey(), asInteger->second);
+               measurementWithUnits.emplace(unitsMapping->valueField.asKey(), asInteger.second);
             } else {
                auto unitName = unitsMapping->getNameForUnit(canonicalUnit);
                qDebug() << Q_FUNC_INFO << std::string(unitName).c_str();
