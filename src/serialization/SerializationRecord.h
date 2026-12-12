@@ -19,11 +19,22 @@
 
 #include <memory>
 #include <optional>
+#include <variant>
+
+#include <QDebug>
+#include <QList>
+#include <QTextStream>
+#include <QVariant>
 
 #include "model/NamedEntity.h"
 #include "model/NamedParameterBundle.h"
+#include "model/Recipe.h"
+#include "model/RecipeUtils.h"
+#include "serialization/NullSentinel.h"
 #include "utils/CuriouslyRecurringTemplateBase.h"
+#include "utils/EnumStringMapping.h"
 #include "utils/ImportRecordCount.h"
+#include "utils/OptionalHelpers.h"
 
 class SerializationRecordDefinition;
 
@@ -92,6 +103,196 @@ public:
 
 protected:
    virtual SerializationRecordDefinition const & recordDefinition() const = 0;
+
+   //==================================================================================================================
+   // Helper functions shared by XmlRecord and JsonRecord.  These rely on XmlRecordDefinition and JsonRecordDefinition
+   // having FieldDefinition structs with the same member names (type, xPath, propertyPath, valueDecoder, nullSentinel)
+   // and FieldType enums that share the names of the "common" field types (RequiredConstant, Enum, etc).
+   //==================================================================================================================
+   using FieldDefinition = typename RecordDefinitionType::FieldDefinition;
+   using FieldType       = typename RecordDefinitionType::FieldType;
+
+   /**
+    * \brief For a \c Record or \c ListOfRecords field, get the definition of the contained record(s).  It's a coding
+    *        error to call this for any other type of field.
+    */
+   [[nodiscard]] static RecordDefinitionType const & getChildRecordDefinition(FieldDefinition const & fieldDefinition) {
+      Q_ASSERT(std::holds_alternative<RecordDefinitionType const *>(fieldDefinition.valueDecoder));
+      Q_ASSERT(std::get              <RecordDefinitionType const *>(fieldDefinition.valueDecoder));
+      return *std::get<RecordDefinitionType const *>(fieldDefinition.valueDecoder);
+   }
+
+   /**
+    * \brief Whether the field is "optional" in our internal data model.  If it is, then, for whatever underlying type T
+    *        it is, the property is accessed via a \c QVariant holding \c std::optional<T> rather than \c T.
+    *
+    *        (Note we can't do this mapping inside NamedParameterBundle, as we don't have the type information there.
+    *        We could conceivably do it in the constructors that take a NamedParameterBundle parameter, but it gets
+    *        messy to have different types there than on the Q_PROPERTY setters.)
+    *
+    *        Note that:
+    *          - propertyPath is not actually a property path when the field type is RequiredConstant
+    *          - when propertyPath is not set, there is nothing to look up (because this is a field we don't support,
+    *            usually an "extension tag", or, in JSON, it's the definition of a Local ID).  In practice, the fields
+    *            on our objects associated with a Local ID are never optional because we already use -1 as a special
+    *            value for "not set".
+    */
+   [[nodiscard]] bool isPropertyOptional(FieldDefinition const & fieldDefinition) const {
+      if (fieldDefinition.type == FieldType::RequiredConstant || fieldDefinition.propertyPath.isNull()) {
+         return false;
+      }
+      return fieldDefinition.propertyPath.getTypeInfo(*this->m_recordDefinition.m_typeLookup).isOptional();
+   }
+
+   /**
+    * \brief When reading, convert the string for an enum field to the corresponding enum value
+    *
+    * \param parsedValue Where the value is returned (wrapped in \c std::optional if \c propertyIsOptional is set)
+    * \return \c true if the value was recognised, \c false otherwise
+    */
+   [[nodiscard]] bool parseEnum(FieldDefinition const & fieldDefinition,
+                                QString const & value,
+                                bool const propertyIsOptional,
+                                QVariant & parsedValue) const {
+      // It's definitely a coding error if there is no mapping for a field declared as Enum!
+      Q_ASSERT(std::holds_alternative<EnumStringMapping const *>(fieldDefinition.valueDecoder));
+      Q_ASSERT(std::get              <EnumStringMapping const *>(fieldDefinition.valueDecoder));
+      auto const match = std::get<EnumStringMapping const *>(fieldDefinition.valueDecoder)->stringToEnumAsInt(value);
+      if (!match) {
+         // This is probably a coding error as the schema validation should already have verified that the value is
+         // one of the expected ones.
+         qWarning() <<
+            Q_FUNC_INFO << "Ignoring " << this->m_recordDefinition.m_namedEntityClassName << " node " <<
+            fieldDefinition.xPath << "=" << value << " as value not recognised";
+         return false;
+      }
+      parsedValue = Optional::variantFromRaw(*match, propertyIsOptional);
+      return true;
+   }
+
+   /**
+    * \brief When writing, convert the value of an enum property to its string representation
+    *
+    *        A non-optional enum should always be convertible to an int; and we always ensure that an optional one is
+    *        returned as std::optional<int> when accessed via the Qt property system.
+    *
+    * \param value The property value.  NB: Will be modified (to remove any \c std::optional wrapper).
+    * \return The string to write, or \c std::nullopt if the property is optional and not set
+    */
+   [[nodiscard]] std::optional<QString> enumToString(FieldDefinition const & fieldDefinition,
+                                                     QVariant & value,
+                                                     bool const propertyIsOptional) const {
+      // It's definitely a coding error if there is no mapping for a field declared as Enum!
+      Q_ASSERT(std::holds_alternative<EnumStringMapping const *>(fieldDefinition.valueDecoder));
+      Q_ASSERT(std::get              <EnumStringMapping const *>(fieldDefinition.valueDecoder));
+      if (!Optional::removeOptionalWrapperIfPresent<int>(value, propertyIsOptional)) {
+         return std::nullopt;
+      }
+      auto const match =
+         std::get<EnumStringMapping const *>(fieldDefinition.valueDecoder)->enumAsIntToValue(value.toInt());
+      // It's a coding error if we couldn't find a string representation for the enum
+      Q_ASSERT(match && !match->isEmpty());
+      return match;
+   }
+
+   /**
+    * \brief When reading, this does the common final steps once we have tried to parse a non-record field: bail if we
+    *        couldn't parse something we need; apply any null sentinel; store the value in \c m_namedParameterBundle.
+    *
+    *        What we do if we couldn't parse the value depends.  If it was a value that we didn't need to set on the
+    *        Hop/Yeast/Recipe/Etc object, then we can just ignore the problem and carry on processing.  But, if this was
+    *        a field we were expecting to use, then it's a problem that we couldn't parse it and we should bail.
+    *
+    * \param valueForLogging The raw value from the file (\c QString for XML, \c boost::json::value for JSON).  Only
+    *                        used for logging and error messages.
+    *
+    * \return \c false if there was a problem and we should stop reading, \c true otherwise
+    */
+   template<class V>
+   [[nodiscard]] bool storeParsedValue(FieldDefinition const & fieldDefinition,
+                                       bool const propertyIsOptional,
+                                       bool const parsedValueOk,
+                                       QVariant & parsedValue,
+                                       V const & valueForLogging,
+                                       QTextStream & userMessage) {
+      if (fieldDefinition.propertyPath.isNull()) {
+         // This is a field we don't use, so we don't care whether we were able to parse it
+         return true;
+      }
+
+      if (!parsedValueOk) {
+         userMessage <<
+            "Could not parse " << this->m_recordDefinition.m_namedEntityClassName << " node " <<
+            fieldDefinition.xPath << "=" << valueForLogging << " into " << fieldDefinition.propertyPath.asXPath();
+         return false;
+      }
+
+      // If this is a field that is required in the file format but optional for us, then the null sentinel for the
+      // field means the property should be unset.  See comment in serialization/NullSentinel.h.
+      if (Serialization::applyNullSentinelOnRead(fieldDefinition.nullSentinel, propertyIsOptional, parsedValue)) {
+         qInfo() <<
+            Q_FUNC_INFO << "Treating" << this->m_recordDefinition.m_namedEntityClassName << "node" <<
+            fieldDefinition.xPath << "=" << valueForLogging << "as \"not set\"";
+      }
+      this->m_namedParameterBundle.insert(fieldDefinition.propertyPath, parsedValue);
+      return true;
+   }
+
+   /**
+    * \brief When writing, for a \c Record field, get the child entity.
+    *
+    *        Things get a bit tricky here because we want a pointer to the child entity (call it of class ChildEntity
+    *        for the sake of argument) and moreover we need to be able to cast that pointer to a pointer to
+    *        NamedEntity.  However, the property could be any of the following forms:
+    *           ChildEntity *                               -- eg Equipment *
+    *           std::shared_ptr<ChildEntity>                -- eg std::shared_ptr<Mash>
+    *           std::optional<std::shared_ptr<ChildEntity>> -- eg std::optional<std::shared_ptr<Boil>>
+    *
+    *        So we need to handle each possibility.
+    *
+    * \return The child entity, or null if there isn't one.  NB: In the raw pointer case, the returned shared pointer
+    *         is non-owning (constructed with the aliasing constructor and an empty owner).  This is fine because the
+    *         caller only uses it while writing out \c namedEntityToExport.
+    */
+   [[nodiscard]] std::shared_ptr<NamedEntity> getChildNamedEntity(FieldDefinition const & fieldDefinition,
+                                                                  RecordDefinitionType const & childRecordDefinition,
+                                                                  NamedEntity const & namedEntityToExport) const {
+      // It's a coding error if the type is not _some_ sort of pointer
+      auto const & typeInfo = fieldDefinition.propertyPath.getTypeInfo(*this->m_recordDefinition.m_typeLookup);
+      Q_ASSERT(typeInfo.pointerType != TypeInfo::PointerType::NotPointer);
+      QVariant const childNamedEntityVariant = fieldDefinition.propertyPath.getValue(namedEntityToExport);
+
+      if (typeInfo.pointerType == TypeInfo::PointerType::RawPointer) {
+         // For a raw pointer, the cast is simple as it can happen during the extraction from QVariant
+         return std::shared_ptr<NamedEntity>{std::shared_ptr<NamedEntity>{},
+                                             childNamedEntityVariant.value<NamedEntity *>()};
+      }
+
+      // Should be the only possibility left
+      Q_ASSERT(typeInfo.pointerType == TypeInfo::PointerType::SharedPointer);
+      // For a shared pointer it's a bit more tricky as we can't directly extract the uncast pointer from the QVariant,
+      // so we need a little help to apply std::static_pointer_cast.
+      Q_ASSERT(childRecordDefinition.m_upAndDownCasters.m_pointerDowncaster);
+      return childRecordDefinition.m_upAndDownCasters.m_pointerDowncaster(childNamedEntityVariant);
+   }
+
+   /**
+    * \brief When writing, for a \c ListOfRecords field, get the child entities.
+    *
+    *        Accessing lists of objects via the Qt Property system, we get a bunch of different things inside the
+    *        returned QVariant (QList<std::shared_ptr<BrewLog>>, QList<std::shared_ptr<RecipeAdditionHop>> etc) that
+    *        have no common base class.  So we would not normally be able to easily extract from the QVariant in generic
+    *        code.  However, the child record definition has a pointer to the relevant instantiation of
+    *        \c NamedEntityCasters::downcastList, which will correctly convert the QVariant to
+    *        QList<std::shared_ptr<NamedEntity>>.
+    */
+   [[nodiscard]] static QList<std::shared_ptr<NamedEntity>> getChildNamedEntities(
+      RecordDefinitionType const & childRecordDefinition,
+      QVariant const & propertyValue
+   ) {
+      Q_ASSERT(childRecordDefinition.m_upAndDownCasters.m_listDowncaster);
+      return childRecordDefinition.m_upAndDownCasters.m_listDowncaster(propertyValue);
+   }
 
    /**
     * \brief Subclasses need to implement this to populate this->namedEntity with a suitably-constructed object using
@@ -182,6 +383,21 @@ public:
                                                                 std::shared_ptr<NamedEntity> const containingEntity,
                                                                 QTextStream & userMessage,
                                                                 ImportRecordCount & stats) {
+      //
+      // If this is a Recipe, we need to turn its calculations off until we have stored and linked all its child objects
+      // (ingredient additions, mash, boil, etc).  Otherwise, when storing the Recipe in the database reads its
+      // calculated properties (OG, IBU, etc), they get calculated -- and cached -- for a recipe with no ingredients.
+      // (See comment in model/RecipeUtils.h.)
+      //
+      // Note that we hold on to our own pointer to the Recipe as, if it turns out to be a duplicate,
+      // this->m_namedEntity will get changed to point to the existing Recipe of which it is a duplicate.
+      //
+      std::shared_ptr<Recipe> const recipe = std::dynamic_pointer_cast<Recipe>(this->m_namedEntity);
+      std::optional<RecipeUtils::SuspendRecipeCalcs> suspendRecipeCalcs;
+      if (recipe) {
+         suspendRecipeCalcs.emplace(recipe);
+      }
+
       if (this->m_namedEntity) {
          qDebug() <<
             Q_FUNC_INFO << "Normalise and store " << this->recordDefinition().m_namedEntityClassName << "(" <<
@@ -296,6 +512,16 @@ public:
                "as failed to read all child records";
             this->deleteNamedEntityFromDb();
          }
+      }
+
+      //
+      // For a recipe, we can't rely on the steps of ingredient additions in a file making sense (eg a JSON schema can't
+      // check that an addition to mash step 3 is in a recipe whose mash has at least 3 steps).  So, now the Recipe and
+      // all its contents are stored, we correct any that don't.  (Recipe::correctAdditionSteps logs a warning for each
+      // one.)  For BeerXML, there are no steps for additions in the standard, but our STEP extension tag provides them.
+      //
+      if (recipe && SerializationRecord::ProcessingResult::Succeeded == processingResult) {
+         recipe->correctAdditionSteps();
       }
 
       return processingResult;
@@ -555,6 +781,16 @@ protected:
    };
 
    std::vector<ChildRecordSet> m_childRecordSets;
+
+   /**
+    * \brief When reading, add a new (empty) \c ChildRecordSet to \c m_childRecordSets for the supplied field
+    *
+    * \return Reference to the new \c ChildRecordSet
+    */
+   ChildRecordSet & addChildRecordSet(FieldDefinition const & parentFieldDefinition) {
+      this->m_childRecordSets.push_back(ChildRecordSet{&parentFieldDefinition, {}});
+      return this->m_childRecordSets.back();
+   }
 
 };
 

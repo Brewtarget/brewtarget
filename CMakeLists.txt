@@ -10,7 +10,7 @@
 #   • Mik Firestone <mikfire@gmail.com>
 #   • Philip Greggory Lee <rocketman768@gmail.com>
 #   • Robby Workman <rworkman@slackware.com>
-#   • Rodrigo F A <rodrigoandriollo@gmail.com>
+#   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
 #   • Théophane Martin <theophane.m@gmail.com>
 #
 # Brewtarget is free software: you can redistribute it and/or modify
