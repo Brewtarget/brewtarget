@@ -41,7 +41,7 @@
 #include "database/ObjectStoreTyped.h"
 #include "utils/AutoCompare.h"
 
-int constexpr DatabaseSchemaHelper::latestVersion = 24;
+int constexpr DatabaseSchemaHelper::latestVersion = 25;
 
 // Default namespace hides functions from everything outside this file.
 namespace {
@@ -3891,6 +3891,39 @@ namespace {
       return executeSqlQueries(q, migrationQueries);
    }
 
+   /**
+    * \brief Some numeric fields that used to default to 0 are now optional (ie can be "not set"):
+    *          - Recipe::tasteRating, Recipe::carbonationTemp_c, Recipe::primingSugarEquiv, Recipe::kegPrimingFactor
+    *          - Style::ogMin, Style::ogMax, Style::fgMin, Style::fgMax, Style::ibuMin, Style::ibuMax,
+    *            Style::colorMin_srm, Style::colorMax_srm
+    *
+    *        The columns are already nullable, so we just need to convert the existing zeroes (which, in practice, mean
+    *        "not set") to NULL.
+    *
+    *        For specific gravity, priming sugar equivalent and keg priming factor, 0 is not a meaningful value, so we
+    *        can treat it as "not set" without further checks.  Similarly, a taste rating of 0 is, in practice, never a
+    *        real score.  A carbonation temperature of 0°C is conceivable, but the field is not shown in the UI, so the
+    *        only way it gets a value other than the default 0 is from importing a BeerXML file.
+    *
+    *        For IBU and color, a minimum of 0 is (at least for IBU) a legitimate value (eg BJCP gives 0-10 IBUs for
+    *        Lambic), so we only treat the range as "not set" when both ends are 0.
+    */
+   bool migrate_to_25([[maybe_unused]] Database & db, BtSqlQuery & q) {
+      QVector<QueryAndParameters> const migrationQueries{
+         {QString("UPDATE recipe SET taste_rating        = NULL WHERE taste_rating        = 0")},
+         {QString("UPDATE recipe SET carbonationtemp_c   = NULL WHERE carbonationtemp_c   = 0")},
+         {QString("UPDATE recipe SET priming_sugar_equiv = NULL WHERE priming_sugar_equiv = 0")},
+         {QString("UPDATE recipe SET keg_priming_factor  = NULL WHERE keg_priming_factor  = 0")},
+         {QString("UPDATE style SET og_min = NULL WHERE og_min <= 0")},
+         {QString("UPDATE style SET og_max = NULL WHERE og_max <= 0")},
+         {QString("UPDATE style SET fg_min = NULL WHERE fg_min <= 0")},
+         {QString("UPDATE style SET fg_max = NULL WHERE fg_max <= 0")},
+         {QString("UPDATE style SET ibu_min   = NULL, ibu_max   = NULL WHERE ibu_min   = 0 AND ibu_max   = 0")},
+         {QString("UPDATE style SET color_min = NULL, color_max = NULL WHERE color_min = 0 AND color_max = 0")},
+      };
+      return executeSqlQueries(q, migrationQueries);
+   }
+
    //
    // At some future point:
    //   - maybe fix remaining issues listed in ObjectStore legacyBadTypes
@@ -3930,6 +3963,7 @@ namespace {
          case 21: ret &= migrate_to_22 (database, sqlQuery); break;
          case 22: ret &= migrate_to_23 (database, sqlQuery); break;
          case 23: ret &= migrate_to_24 (database, sqlQuery); break;
+         case 24: ret &= migrate_to_25 (database, sqlQuery); break;
          default:
             qCritical() << QString("Unknown version %1").arg(oldVersion);
             return false;

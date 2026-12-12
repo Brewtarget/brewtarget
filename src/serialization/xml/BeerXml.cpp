@@ -511,14 +511,24 @@ namespace {
          {XmlRecordDefinition::FieldType::String          , "STYLE_LETTER"      , PropertyNames::Style::styleLetter      , {}, Serialization::emptyString()},
          {XmlRecordDefinition::FieldType::String          , "STYLE_GUIDE"       , PropertyNames::Style::styleGuide       , {}, Serialization::emptyString()},
          {XmlRecordDefinition::FieldType::Enum            , "TYPE"              , PropertyNames::Style::type             , &BEER_XML_STYLE_TYPE_MAPPER},
-         {XmlRecordDefinition::FieldType::Double          , "OG_MIN"            , PropertyNames::Style::ogMin            },
-         {XmlRecordDefinition::FieldType::Double          , "OG_MAX"            , PropertyNames::Style::ogMax            },
-         {XmlRecordDefinition::FieldType::Double          , "FG_MIN"            , PropertyNames::Style::fgMin            },
-         {XmlRecordDefinition::FieldType::Double          , "FG_MAX"            , PropertyNames::Style::fgMax            },
-         {XmlRecordDefinition::FieldType::Double          , "IBU_MIN"           , PropertyNames::Style::ibuMin           },
-         {XmlRecordDefinition::FieldType::Double          , "IBU_MAX"           , PropertyNames::Style::ibuMax           },
-         {XmlRecordDefinition::FieldType::Double          , "COLOR_MIN"         , PropertyNames::Style::colorMin_srm     },
-         {XmlRecordDefinition::FieldType::Double          , "COLOR_MAX"         , PropertyNames::Style::colorMax_srm     },
+         //
+         // The OG, FG, IBU and color ranges are required in BeerXML but optional for us (and in BeerJSON and dotBeer),
+         // because some styles (eg BJCP specialty styles) do not have meaningful ranges.  So we need null sentinels:
+         //  - For OG and FG, our schema (per the BeerXML spec) does not allow a specific gravity of 0, so we write
+         //    1.000.  Since that is a plausible real value (particularly for FG -- eg for ciders and meads), it is
+         //    write-only.
+         //  - For IBU and color, we write 0.  This is not a meaningful color, and, for IBU, an unset minimum is shown
+         //    the same way as 0 (see MainWindow).  Also, older versions of Brewtarget wrote 0 for both ends of these
+         //    ranges when they were not set.  So, on reading, we treat 0 as "not set".
+         //
+         {XmlRecordDefinition::FieldType::Double          , "OG_MIN"            , PropertyNames::Style::ogMin            , {}, Serialization::NullSentinel{1.0, Serialization::NullSentinel::Mode::WriteOnly}},
+         {XmlRecordDefinition::FieldType::Double          , "OG_MAX"            , PropertyNames::Style::ogMax            , {}, Serialization::NullSentinel{1.0, Serialization::NullSentinel::Mode::WriteOnly}},
+         {XmlRecordDefinition::FieldType::Double          , "FG_MIN"            , PropertyNames::Style::fgMin            , {}, Serialization::NullSentinel{1.0, Serialization::NullSentinel::Mode::WriteOnly}},
+         {XmlRecordDefinition::FieldType::Double          , "FG_MAX"            , PropertyNames::Style::fgMax            , {}, Serialization::NullSentinel{1.0, Serialization::NullSentinel::Mode::WriteOnly}},
+         {XmlRecordDefinition::FieldType::Double          , "IBU_MIN"           , PropertyNames::Style::ibuMin           , {}, Serialization::NullSentinel{0.0}},
+         {XmlRecordDefinition::FieldType::Double          , "IBU_MAX"           , PropertyNames::Style::ibuMax           , {}, Serialization::NullSentinel{0.0}},
+         {XmlRecordDefinition::FieldType::Double          , "COLOR_MIN"         , PropertyNames::Style::colorMin_srm     , {}, Serialization::NullSentinel{0.0}},
+         {XmlRecordDefinition::FieldType::Double          , "COLOR_MAX"         , PropertyNames::Style::colorMax_srm     , {}, Serialization::NullSentinel{0.0}},
          {XmlRecordDefinition::FieldType::Double          , "CARB_MIN"          , PropertyNames::Style::carbMin_vol      },
          {XmlRecordDefinition::FieldType::Double          , "CARB_MAX"          , PropertyNames::Style::carbMax_vol      },
          {XmlRecordDefinition::FieldType::Double          , "ABV_MIN"           , PropertyNames::Style::abvMin_pct       },

@@ -119,11 +119,11 @@ void RecipeExtrasWidget::updateRecipeWortClarity() {
 void RecipeExtrasWidget::updateTasteRating() {
    if (!this->m_recipeObs) { return; }
    //
-   // Note that, if the user has not edited the field, getNonOptValue gives us the unrounded value we displayed, so we
+   // Note that, if the user has not edited the field, getOptValue gives us the unrounded value we displayed, so we
    // won't, eg, change 41.25 to 41.3 just because the field is showing 1 decimal place.  We also don't want to create an
-   // undo entry if nothing has changed (eg saveAll calls us regardless).
+   // undo entry if nothing has changed (eg saveAll calls us regardless).  A blank field means "not rated".
    //
-   double const tasteRating = this->lineEdit_tasteRating->getNonOptValue<double>();
+   std::optional<double> const tasteRating = this->lineEdit_tasteRating->getOptValue<double>();
    if (tasteRating != this->m_recipeObs->tasteRating()) {
       Undoable::doOrRedoUpdate(*m_recipeObs, TYPE_INFO(Recipe, tasteRating), tasteRating, tr("Change Taste Rating"));
    }
@@ -132,12 +132,12 @@ void RecipeExtrasWidget::updateTasteRating() {
 
 void RecipeExtrasWidget::updateAge() {
    if (!this->m_recipeObs) { return; }
-   Undoable::doOrRedoUpdate(*m_recipeObs, TYPE_INFO(Recipe, age_days), lineEdit_age->getNonOptValue<double>(), tr("Change Age"));
+   Undoable::doOrRedoUpdate(*m_recipeObs, TYPE_INFO(Recipe, age_days), lineEdit_age->getOptValue<double>(), tr("Change Age"));
 }
 
 void RecipeExtrasWidget::updateAgeTemp() {
    if (!this->m_recipeObs) { return; }
-   Undoable::doOrRedoUpdate(*m_recipeObs, TYPE_INFO(Recipe, ageTemp_c), lineEdit_ageTemp->getNonOptCanonicalQty(), tr("Change Age Temp"));
+   Undoable::doOrRedoUpdate(*m_recipeObs, TYPE_INFO(Recipe, ageTemp_c), lineEdit_ageTemp->getOptCanonicalQty(), tr("Change Age Temp"));
 }
 
 void RecipeExtrasWidget::updateDate(std::optional<QDate> const date) {

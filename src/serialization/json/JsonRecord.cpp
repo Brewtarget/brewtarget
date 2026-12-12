@@ -1052,8 +1052,8 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
             Measurement::Unit const * const aUnit = unitsMapping->defaultUnit();
             Measurement::Unit const & canonicalUnit = aUnit->getCanonical();
             //
-            // A number of non-optional gravity properties (eg BrewLog::measuredOriginalGravity_sg, Style::ogMin) use
-            // 0.0 to mean "not set".  Since a specific gravity of 0 is physically meaningless (and is rejected by the
+            // A number of non-optional gravity properties (eg BrewLog::measuredOriginalGravity_sg) use 0.0 to mean
+            // "not set".  Since a specific gravity of 0 is physically meaningless (and is rejected by the
             // dotBeer and BeerJSON schemas), we don't write it out.
             //
             if (canonicalUnit.getPhysicalQuantity() == Measurement::PhysicalQuantity::Gravity &&

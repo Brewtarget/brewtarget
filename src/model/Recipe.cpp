@@ -2462,12 +2462,12 @@ Recipe::Recipe(NamedParameterBundle const & namedParameterBundle) :
    SET_REGULAR_FROM_NPB (m_carbonation_vols       , namedParameterBundle, PropertyNames::Recipe::carbonation_vols       ),
    SET_REGULAR_FROM_NPB (m_forcedCarbonation      , namedParameterBundle, PropertyNames::Recipe::forcedCarbonation      ),
    SET_REGULAR_FROM_NPB (m_primingSugarName       , namedParameterBundle, PropertyNames::Recipe::primingSugarName       , ""),
-   SET_REGULAR_FROM_NPB (m_carbonationTemp_c      , namedParameterBundle, PropertyNames::Recipe::carbonationTemp_c      ),
-   SET_REGULAR_FROM_NPB (m_primingSugarEquiv      , namedParameterBundle, PropertyNames::Recipe::primingSugarEquiv      ),
-   SET_REGULAR_FROM_NPB (m_kegPrimingFactor       , namedParameterBundle, PropertyNames::Recipe::kegPrimingFactor       ),
+   SET_REGULAR_FROM_NPB (m_carbonationTemp_c      , namedParameterBundle, PropertyNames::Recipe::carbonationTemp_c      , std::nullopt),
+   SET_REGULAR_FROM_NPB (m_primingSugarEquiv      , namedParameterBundle, PropertyNames::Recipe::primingSugarEquiv      , std::nullopt),
+   SET_REGULAR_FROM_NPB (m_kegPrimingFactor       , namedParameterBundle, PropertyNames::Recipe::kegPrimingFactor       , std::nullopt),
    SET_REGULAR_FROM_NPB (m_notes                  , namedParameterBundle, PropertyNames::Recipe::notes                  , ""),
    SET_REGULAR_FROM_NPB (m_tasteNotes             , namedParameterBundle, PropertyNames::Recipe::tasteNotes             , ""),
-   SET_REGULAR_FROM_NPB (m_tasteRating            , namedParameterBundle, PropertyNames::Recipe::tasteRating            ),
+   SET_REGULAR_FROM_NPB (m_tasteRating            , namedParameterBundle, PropertyNames::Recipe::tasteRating            , std::nullopt),
    // Although some of these IDs are not really optional, we need default values for them for when reading from BeerXML or BeerJSON
    SET_REGULAR_FROM_NPB (m_styleId                , namedParameterBundle, PropertyNames::Recipe::styleId                , -1),
    SET_REGULAR_FROM_NPB (m_equipmentId            , namedParameterBundle, PropertyNames::Recipe::equipmentId            , -1),
@@ -3160,8 +3160,8 @@ void Recipe::setTasteNotes(const QString & val) {
    return;
 }
 
-void Recipe::setTasteRating(double val) {
-   SET_AND_NOTIFY(PropertyNames::Recipe::tasteRating, this->m_tasteRating, this->enforceMinAndMax(val, "taste rating", 0.0, 50.0, 0.0));
+void Recipe::setTasteRating(std::optional<double> val) {
+   SET_AND_NOTIFY(PropertyNames::Recipe::tasteRating, this->m_tasteRating, this->enforceMinAndMax(val, "taste rating", 0.0, 50.0));
    return;
 }
 
@@ -3205,17 +3205,17 @@ void Recipe::setPrimingSugarName(const QString & val) {
    return;
 }
 
-void Recipe::setCarbonationTemp_c(double val) {
+void Recipe::setCarbonationTemp_c(std::optional<double> val) {
    SET_AND_NOTIFY(PropertyNames::Recipe::carbonationTemp_c, this->m_carbonationTemp_c, val);
    return;
 }
 
-void Recipe::setPrimingSugarEquiv(double val) {
+void Recipe::setPrimingSugarEquiv(std::optional<double> val) {
    SET_AND_NOTIFY(PropertyNames::Recipe::primingSugarEquiv, this->m_primingSugarEquiv, this->enforceMin(val, "priming sugar equiv", 0.0, 1.0));
    return;
 }
 
-void Recipe::setKegPrimingFactor(double val) {
+void Recipe::setKegPrimingFactor(std::optional<double> val) {
    SET_AND_NOTIFY(PropertyNames::Recipe::kegPrimingFactor, this->m_kegPrimingFactor, this->enforceMin(val, "keg priming factor", 0.0, 1.0));
    return;
 }
@@ -3521,12 +3521,12 @@ QString                Recipe::primingSugarName () const { return m_primingSugar
 bool                   Recipe::forcedCarbonation() const { return m_forcedCarbonation; }
 double                 Recipe::batchSize_l      () const { return m_batchSize_l      ; }
 double                 Recipe::efficiency_pct   () const { return m_efficiency_pct   ; }
-double                 Recipe::tasteRating      () const { return m_tasteRating      ; }
+std::optional<double>  Recipe::tasteRating      () const { return m_tasteRating      ; }
 std::optional<double>  Recipe::age_days         () const { return m_age_days         ; }
 std::optional<double>  Recipe::ageTemp_c        () const { return m_ageTemp_c        ; }
-double                 Recipe::carbonationTemp_c() const { return m_carbonationTemp_c; }
-double                 Recipe::primingSugarEquiv() const { return m_primingSugarEquiv; }
-double                 Recipe::kegPrimingFactor () const { return m_kegPrimingFactor ; }
+std::optional<double>  Recipe::carbonationTemp_c() const { return m_carbonationTemp_c; }
+std::optional<double>  Recipe::primingSugarEquiv() const { return m_primingSugarEquiv; }
+std::optional<double>  Recipe::kegPrimingFactor () const { return m_kegPrimingFactor ; }
 std::optional<QDate>   Recipe::date             () const { return m_date             ; }
 std::optional<double>  Recipe::carbonation_vols () const { return m_carbonation_vols ; }
 bool                   Recipe::locked           () const { return m_locked           ; }
