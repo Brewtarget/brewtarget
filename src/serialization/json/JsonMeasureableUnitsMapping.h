@@ -1,6 +1,7 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * serialization/json/JsonMeasureableUnitsMapping.h is part of Brewtarget, and is copyright the following authors 2022-2024:
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Rodrigo F A <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -50,12 +51,19 @@ private:
 public:
    JsonXPath const  unitField;
    JsonXPath const valueField;
+   bool const m_integerValues;
 
 public:
    JsonMeasureableUnitsMapping(std::initializer_list<decltype(nameToUnit)::value_type> init,
                                JsonXPath const unitField  = JsonXPath{"unit"},
-                               JsonXPath const valueField = JsonXPath{"value"});
+                               JsonXPath const valueField = JsonXPath{"value"},
+                               bool const integerValues = false);
    ~JsonMeasureableUnitsMapping();
+
+   /**
+    * \brief True when the file format requires \c value to be an integer, as BeerJSON does for time.
+    */
+   bool valuesAreIntegers() const;
 
    Measurement::PhysicalQuantity getPhysicalQuantity() const;
 

@@ -147,6 +147,12 @@ private slots:
     * \brief Check \c Equipment::clearUnusedOptionalVessels treats the mash tun as an optional vessel
     */
    void testClearUnusedMashTun();
+
+   /**
+    * \brief BeerJSON time values are integers.  A whole number of minutes stays in minutes; any other duration is
+    *        written as the nearest number of seconds.  dotBeer still writes a fractional number of minutes.
+    */
+   void testBeerJsonIntegerTimes();
 };
 
 #endif

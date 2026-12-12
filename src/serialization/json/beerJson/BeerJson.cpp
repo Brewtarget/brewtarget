@@ -187,12 +187,15 @@ namespace {
    JsonSingleUnitSpecifier const BEER_JSON_ACIDITY_UNIT{{"pH"}};
 
    JsonMeasureableUnitsMapping const BEER_JSON_TIME_UNIT_MAPPER {
-      // TimeUnitType in measurable_units.json in BeerJSON schema
+      // TimeUnitType in measurable_units.json in BeerJSON schema.  value is an integer, unlike dotBeer.
       {{"sec" , &Measurement::Units::seconds},
        {"min" , &Measurement::Units::minutes},
        {"hr"  , &Measurement::Units::hours  },
        {"day" , &Measurement::Units::days   },
-       {"week", &Measurement::Units::weeks  }}
+       {"week", &Measurement::Units::weeks  }},
+      JsonXPath{"unit"},
+      JsonXPath{"value"},
+      true
    };
 
    JsonMeasureableUnitsMapping const BEER_JSON_VISCOSITY_UNIT_MAPPER {

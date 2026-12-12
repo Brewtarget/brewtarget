@@ -1749,3 +1749,110 @@ void SerializationTests::testOmitEmptyOptionalFields() {
    QVERIFY2(beerXmlReimport.isEmpty(), qPrintable(beerXmlReimport));
    return;
 }
+
+void SerializationTests::testBeerJsonIntegerTimes() {
+   auto makeMash = [](QString const & name, double const stepTime_mins) {
+      auto mash = std::make_shared<Mash>(name);
+      mash->setGrainTemp_c(20.0);
+      ObjectStoreWrapper::insert(mash);
+      auto step = std::make_shared<MashStep>(name + " step");
+      step->setType(MashStep::Type::Infusion);
+      step->setStartTemp_c(65.0);
+      step->setStepTime_mins(stepTime_mins);
+      mash->add(step);
+      return mash;
+   };
+   auto const whole = makeMash("Whole Minute Mash", 60.0);
+   auto const fractional = makeMash("Fractional Minute Mash", 7.5);
+   QList<Mash const *> const mashes{whole.get(), fractional.get()};
+
+   auto const stepTime = [](boost::json::object const & root,
+                            QString const & mashName) -> boost::json::value const * {
+      if (!root.contains("mashes")) {
+         return nullptr;
+      }
+      for (auto const & mash : root.at("mashes").as_array()) {
+         if (mash.at("name").as_string() != mashName.toStdString()) {
+            continue;
+         }
+         auto const & steps = mash.at("mash_steps").as_array();
+         if (steps.empty() || !steps.front().as_object().contains("step_time")) {
+            return nullptr;
+         }
+         return &steps.front().at("step_time");
+      }
+      return nullptr;
+   };
+
+   QString const beerJsonPath = UnitTests::TestEnvironment::tempDir().filePath("integerTimes.beerjson");
+   {
+      QFile outFile{beerJsonPath};
+      QVERIFY(outFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+      QString userMessage;
+      QTextStream userMessageAsStream{&userMessage};
+      BeerJson::Exporter exporter{outFile, userMessageAsStream};
+      exporter.add(mashes);
+      exporter.close();
+   }
+   boost::json::value beerJson;
+   {
+      QFile exportedFile{beerJsonPath};
+      QVERIFY(exportedFile.open(QIODevice::ReadOnly));
+      beerJson = boost::json::parse(exportedFile.readAll().toStdString());
+   }
+   QVERIFY2(beerJson.is_object(), "BeerJSON export did not parse");
+   auto const & beerJsonRoot = beerJson.as_object().at("beerjson").as_object();
+   auto const * const wholeTime = stepTime(beerJsonRoot, "Whole Minute Mash");
+   QVERIFY2(wholeTime && wholeTime->is_object(), "Whole minute step time missing");
+   QVERIFY(wholeTime->as_object().at("unit").as_string() == "min");
+   QVERIFY2(wholeTime->as_object().at("value").is_int64(), "Whole minutes were not written as an integer");
+   QCOMPARE(wholeTime->as_object().at("value").to_number<int>(), 60);
+   auto const * const fractionalTime = stepTime(beerJsonRoot, "Fractional Minute Mash");
+   QVERIFY2(fractionalTime && fractionalTime->is_object(), "Fractional step time missing");
+   QVERIFY(fractionalTime->as_object().at("unit").as_string() == "sec");
+   QVERIFY2(fractionalTime->as_object().at("value").is_int64(), "Fractional minutes were not written as integer seconds");
+   QCOMPARE(fractionalTime->as_object().at("value").to_number<int>(), 450);
+
+   {
+      QFile outFile{UnitTests::TestEnvironment::tempDir().filePath("integerTimes.beer")};
+      QVERIFY(outFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+      QString userMessage;
+      QTextStream userMessageAsStream{&userMessage};
+      DotBeer::Exporter exporter{outFile, userMessageAsStream};
+      exporter.add("", mashes);
+      exporter.close();
+   }
+   boost::json::value dotBeer;
+   {
+      QFile exportedFile{UnitTests::TestEnvironment::tempDir().filePath("integerTimes.beer")};
+      QVERIFY(exportedFile.open(QIODevice::ReadOnly));
+      dotBeer = boost::json::parse(exportedFile.readAll().toStdString());
+   }
+   QVERIFY2(dotBeer.is_object(), "dotBeer export did not parse");
+   auto const * const dotBeerTime = stepTime(dotBeer.as_object().at("DotBeer").as_object(), "Fractional Minute Mash");
+   QVERIFY2(dotBeerTime && dotBeerTime->is_object(), "dotBeer fractional step time missing");
+   QVERIFY(dotBeerTime->as_object().at("unit").as_string() == "min");
+   QVERIFY(fuzzyComp(dotBeerTime->as_object().at("value").to_number<double>(), 7.5, 0.0001));
+
+   QString beerJsonText;
+   {
+      QFile exportedFile{beerJsonPath};
+      QVERIFY(exportedFile.open(QIODevice::ReadOnly));
+      beerJsonText = QString::fromUtf8(exportedFile.readAll());
+   }
+   beerJsonText.replace("Whole Minute Mash", "Whole Minute Mash Reread");
+   beerJsonText.replace("Fractional Minute Mash", "Fractional Minute Mash Reread");
+   QString const rereadPath = UnitTests::TestEnvironment::tempDir().filePath("integerTimesReread.beerjson");
+   {
+      QFile rereadFile{rereadPath};
+      QVERIFY(rereadFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+      rereadFile.write(beerJsonText.toUtf8());
+   }
+   QString message;
+   QTextStream messageStream{&message};
+   QVERIFY2(BeerJson::import("", rereadPath, messageStream), qPrintable(message));
+   auto const reread = UnitTests::findByName<Mash>("Fractional Minute Mash Reread");
+   QVERIFY2(reread && !reread->mashSteps().isEmpty(), "Fractional mash not read back");
+   QVERIFY(fuzzyComp(reread->mashSteps().first()->stepTime_mins(), 7.5, 0.0001));
+   return;
+}
