@@ -67,7 +67,7 @@ void RecipeExtrasWidgetTests::testDecimalTasteRating() {
    recipe.setTasteRating(41.25);
    widget.setRecipe(&recipe);
    QCOMPARE(field.text(), Measurement::displayQuantity(41.25, 2));
-   QCOMPARE(field.getNonOptValue<double>(), 41.25);
+   QCOMPARE(field.getOptValue<double>().value_or(-1.0), 41.25);
 
    recipe.setTasteRating(41.5);
    QCOMPARE(field.text(), Measurement::displayQuantity(41.5, 1));
@@ -95,11 +95,11 @@ void RecipeExtrasWidgetTests::testDecimalTasteRating() {
    recipe.setTasteRating(41.25);
    chooseDecimalPlaces(label, Measurement::NumDecimalPlaces{1});
    QCOMPARE(field.text(), Measurement::displayQuantity(41.25, 1));
-   QCOMPARE(field.getNonOptValue<double>(), 41.25);
+   QCOMPARE(field.getOptValue<double>().value_or(-1.0), 41.25);
 
    // If the user types a new value, that's what we read back
    field.setText(Measurement::displayQuantity(37.5, 1));
-   QCOMPARE(field.getNonOptValue<double>(), 37.5);
+   QCOMPARE(field.getOptValue<double>().value_or(-1.0), 37.5);
 
    // Going back to "Default" removes the setting
    chooseDecimalPlaces(label, std::nullopt);
