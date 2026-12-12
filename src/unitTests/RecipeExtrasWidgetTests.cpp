@@ -74,6 +74,12 @@ void RecipeExtrasWidgetTests::testDecimalTasteRating() {
    recipe.setTasteRating(41.0);
    QCOMPARE(field.text(), Measurement::displayQuantity(41.0, 0));
 
+   // Taste rating is optional, so "not rated" is shown as a blank field (rather than 0) and reads back as unset
+   recipe.setTasteRating(std::nullopt);
+   QVERIFY(field.text().isEmpty());
+   QVERIFY(!field.getOptValue<double>());
+   recipe.setTasteRating(41.0);
+
    //
    // Showing the recipe must not, by itself, look like a user edit.  (With the old spin box, setting the value from the
    // recipe set a "rating changed" flag, so merely moving focus through the field created an undo entry.)  Losing focus

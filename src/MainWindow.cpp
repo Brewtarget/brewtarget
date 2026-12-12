@@ -219,13 +219,41 @@ namespace {
    /**
     *
     */
+   //
+   // Lower end of the OG and FG sliders.  (Note that we also use this as the lower end of the "preferred" range when
+   // the Style doesn't specify a minimum.)
+   //
+   double constexpr densitySliderMin_sg = 1.000;
+   double constexpr ogSliderMax_sg      = 1.120;
+   double constexpr fgSliderMax_sg      = 1.030;
+
+   //! Range of the IBU slider
+   double constexpr ibuSliderMin =   0.0;
+   double constexpr ibuSliderMax = 120.0;
+
+   /**
+    * \brief Where a Style does not specify one or both ends of a range (eg because there is no meaningful OG range for
+    *        a specialty style), we use the corresponding end(s) of the slider as the end(s) of the "preferred" range.
+    *        This is the same approach as for ABV in \c MainWindow::displayRangesEtcForCurrentRecipeStyle.
+    */
+   QPair<double, double> rangeOrSliderLimits(std::optional<double> const minValue,
+                                             std::optional<double> const maxValue,
+                                             double const sliderMin,
+                                             double const sliderMax) {
+      return {minValue.value_or(sliderMin), maxValue.value_or(sliderMax)};
+   }
+
    void updateDensitySlider(RangedSlider & slider,
                             SmartLabel const & label,
-                            double const minCanonicalValue,
-                            double const maxCanonicalValue,
+                            std::optional<double> const minCanonicalValue,
+                            std::optional<double> const maxCanonicalValue,
                             double const maxPossibleCanonicalValue) {
-      slider.setPreferredRange(label.getRangeToDisplay(minCanonicalValue, maxCanonicalValue        ));
-      slider.setRange         (label.getRangeToDisplay(1.000            , maxPossibleCanonicalValue));
+      auto const [preferredMin, preferredMax] = rangeOrSliderLimits(minCanonicalValue,
+                                                                    maxCanonicalValue,
+                                                                    densitySliderMin_sg,
+                                                                    maxPossibleCanonicalValue);
+      slider.setPreferredRange(label.getRangeToDisplay(preferredMin       , preferredMax             ));
+      slider.setRange         (label.getRangeToDisplay(densitySliderMin_sg, maxPossibleCanonicalValue));
 
       Measurement::UnitSystem const & displayUnitSystem = label.getDisplayUnitSystem();
       if (displayUnitSystem == Measurement::UnitSystems::density_Plato) {
@@ -250,10 +278,14 @@ namespace {
     */
    void updateColorSlider(RangedSlider & slider,
                           SmartLabel const & label,
-                          double const minCanonicalValue,
-                          double const maxCanonicalValue) {
-      slider.setPreferredRange(label.getRangeToDisplay(minCanonicalValue, maxCanonicalValue));
-      slider.setRange         (label.getRangeToDisplay(colorBarMin_srm  , colorBarMax_srm  ));
+                          std::optional<double> const minCanonicalValue,
+                          std::optional<double> const maxCanonicalValue) {
+      auto const [preferredMin, preferredMax] = rangeOrSliderLimits(minCanonicalValue,
+                                                                    maxCanonicalValue,
+                                                                    colorBarMin_srm,
+                                                                    colorBarMax_srm);
+      slider.setPreferredRange(label.getRangeToDisplay(preferredMin   , preferredMax   ));
+      slider.setRange         (label.getRangeToDisplay(colorBarMin_srm, colorBarMax_srm));
 
       Measurement::UnitSystem const & displayUnitSystem = label.getDisplayUnitSystem();
       slider.setTickMarks(displayUnitSystem == Measurement::UnitSystems::color_StandardReferenceMethod ? 10 : 40, 2);
@@ -1458,7 +1490,7 @@ void MainWindow::setupRanges() {
    styleRangeWidget_abv->setPrecision(1);
    styleRangeWidget_abv->setTickMarks(1, 2);
 
-   styleRangeWidget_ibu->setRange(0.0, 120.0);
+   styleRangeWidget_ibu->setRange(ibuSliderMin, ibuSliderMax);
    styleRangeWidget_ibu->setPrecision(1);
    styleRangeWidget_ibu->setTickMarks(10, 2);
 
@@ -1615,7 +1647,7 @@ void MainWindow::restoreSavedState() {
 void MainWindow::setupTriggers() {
    // Connect actions defined in *.ui files to methods in code
    connect(actionExit                      , &QAction::triggered, this                                      , &QWidget::close                    ); // > File > Exit
-   connect(actionAbout                     , &QAction::triggered, this->pimpl->m_aboutDialog.get()          , &QWidget::show                     ); // > About > About Brewtarget
+   connect(actionAbout                     , &QAction::triggered, this->pimpl->m_aboutDialog.get()          , &QWidget::show                     ); // > About > About Brewken
    connect(actionHelp                      , &QAction::triggered, this->pimpl->m_helpDialog.get()           , &QWidget::show                     ); // > About > Help
 
    connect(actionNewRecipe                 , &QAction::triggered, this                                      , &MainWindow::newRecipe             ); // > File > New Recipe
@@ -2036,12 +2068,12 @@ void MainWindow::showChanges(QMetaProperty* prop) {
 
    auto const style = this->pimpl->m_recipeObs->style();
    if (style) {
-      updateDensitySlider(*this->styleRangeWidget_og, *this->label_og, style->ogMin(), style->ogMax(), 1.120);
+      updateDensitySlider(*this->styleRangeWidget_og, *this->label_og, style->ogMin(), style->ogMax(), ogSliderMax_sg);
    }
    this->styleRangeWidget_og->setValue(this->label_og->getAmountToDisplay(this->pimpl->m_recipeObs->og()));
 
    if (style) {
-      updateDensitySlider(*this->styleRangeWidget_fg, *this->label_fg, style->fgMin(), style->fgMax(), 1.030);
+      updateDensitySlider(*this->styleRangeWidget_fg, *this->label_fg, style->fgMin(), style->fgMax(), fgSliderMax_sg);
    }
    this->styleRangeWidget_fg->setValue(this->label_fg->getAmountToDisplay(this->pimpl->m_recipeObs->fg()));
 
@@ -2118,15 +2150,26 @@ void MainWindow::displayRangesEtcForCurrentRecipeStyle() {
 
    auto const style = this->pimpl->m_recipeObs->style();
    if (style) {
-      this->styleRangeWidget_og->setPreferredRange(this->label_og->getRangeToDisplay(style->ogMin(), style->ogMax()));
+      //
+      // If min and/or max of a range is not set on the Style, then use some sensible outer limit(s).  See comment in
+      // rangeOrSliderLimits.
+      //
+      auto const [ogMin, ogMax] =
+         rangeOrSliderLimits(style->ogMin(), style->ogMax(), densitySliderMin_sg, ogSliderMax_sg);
+      this->styleRangeWidget_og->setPreferredRange(this->label_og->getRangeToDisplay(ogMin, ogMax));
 
-      this->styleRangeWidget_fg->setPreferredRange(this->label_fg->getRangeToDisplay(style->ogMin(), style->ogMax()));
+      auto const [fgMin, fgMax] =
+         rangeOrSliderLimits(style->fgMin(), style->fgMax(), densitySliderMin_sg, fgSliderMax_sg);
+      this->styleRangeWidget_fg->setPreferredRange(this->label_fg->getRangeToDisplay(fgMin, fgMax));
 
-      // If min and/or max ABV is not set on the Style, then use some sensible outer limit(s)
       this->styleRangeWidget_abv->setPreferredRange(style->abvMin_pct().value_or(0.0), style->abvMax_pct().value_or(50.0));
-      this->styleRangeWidget_ibu->setPreferredRange(style->ibuMin(), style->ibuMax());
-      this->styleRangeWidget_srm->setPreferredRange(this->label_color->getRangeToDisplay(style->colorMin_srm(),
-                                                                                           style->colorMax_srm()));
+      this->styleRangeWidget_ibu->setPreferredRange(
+         rangeOrSliderLimits(style->ibuMin(), style->ibuMax(), ibuSliderMin, ibuSliderMax)
+      );
+
+      auto const [colorMin, colorMax] =
+         rangeOrSliderLimits(style->colorMin_srm(), style->colorMax_srm(), colorBarMin_srm, colorBarMax_srm);
+      this->styleRangeWidget_srm->setPreferredRange(this->label_color->getRangeToDisplay(colorMin, colorMax));
    }
 
    return;
