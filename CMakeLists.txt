@@ -10,7 +10,7 @@
 #   • Mik Firestone <mikfire@gmail.com>
 #   • Philip Greggory Lee <rocketman768@gmail.com>
 #   • Robby Workman <rworkman@slackware.com>
-#   • Rodrigo F A <rodrigoandriollo@gmail.com>
+#   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
 #   • Théophane Martin <theophane.m@gmail.com>
 #
 # Brewtarget is free software: you can redistribute it and/or modify
@@ -1194,6 +1194,7 @@ add_test(NAME RecipeCalcTests.testWaterAlkalinity                   COMMAND ./${
 add_test(NAME RecipeCalcTests.testLateFermentableAdditions          COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testLateFermentableAdditions         )
 add_test(NAME RecipeCalcTests.testTimeWeightedBoilGravity           COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testTimeWeightedBoilGravity          )
 add_test(NAME RecipeCalcTests.testRecipeSnapshot                    COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testRecipeSnapshot                   )
+add_test(NAME RecipeCalcTests.testKettleGravityAveragingInterval    COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testKettleGravityAveragingInterval   )
 add_test(NAME SerializationTests.testDotBeerImportedRecipeCalcs     COMMAND ./${fileName_unitTestRunner} SerializationTests testDotBeerImportedRecipeCalcs    )
 add_test(NAME SerializationTests.testDotBeerAdditionStepCorrection  COMMAND ./${fileName_unitTestRunner} SerializationTests testDotBeerAdditionStepCorrection )
 add_test(NAME SerializationTests.testBrewLogCalcs                   COMMAND ./${fileName_unitTestRunner} SerializationTests testBrewLogCalcs                  )

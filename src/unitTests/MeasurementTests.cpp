@@ -3,6 +3,7 @@
  *   • Mattias Måhl <mattias@kejsarsten.com>
  *   • Matt Young <mfsy@yahoo.com>
  *   • Philip Greggory Lee <rocketman768@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -312,6 +313,34 @@ void MeasurementTests::testUnitConversions() {
                 1),
       "Unit conversion error (EBC to SRM)"
    );
+
+   // Plurals parse as the BeerJSON unit.  Display keeps that spelling.  Ninety minutes stays in minutes, and a
+   // single hour stays in minutes because hours are only used from 2 hr up.
+   auto const & time = Measurement::UnitSystems::time_CoordinatedUniversalTime;
+   constexpr double day_mins = 24.0 * 60.0;
+   constexpr double week_mins = 7.0 * day_mins;
+   QVERIFY2(fuzzyComp(time.qstringToSI("1 min"  , Measurement::Units::minutes).quantity, 1.0      , 0.001),
+            "1 min should be 1 minute");
+   QVERIFY2(fuzzyComp(time.qstringToSI("1 mins" , Measurement::Units::minutes).quantity, 1.0      , 0.001),
+            "1 mins should be 1 minute");
+   QVERIFY2(fuzzyComp(time.qstringToSI("1 hr"   , Measurement::Units::minutes).quantity, 60.0     , 0.001),
+            "1 hr should be 60 minutes");
+   QVERIFY2(fuzzyComp(time.qstringToSI("2 hrs"  , Measurement::Units::minutes).quantity, 120.0    , 0.001),
+            "2 hrs should be 120 minutes");
+   QVERIFY2(fuzzyComp(time.qstringToSI("1 day"  , Measurement::Units::minutes).quantity, day_mins , 0.001),
+            "1 day should be 1440 minutes");
+   QVERIFY2(fuzzyComp(time.qstringToSI("1 days" , Measurement::Units::minutes).quantity, day_mins , 0.001),
+            "1 days should be 1440 minutes");
+   QVERIFY2(fuzzyComp(time.qstringToSI("1 week" , Measurement::Units::minutes).quantity, week_mins, 0.001),
+            "1 week should be 10080 minutes");
+   QVERIFY2(fuzzyComp(time.qstringToSI("1 weeks", Measurement::Units::minutes).quantity, week_mins, 0.001),
+            "1 weeks should be 10080 minutes");
+   QCOMPARE(Measurement::displayAmount(Measurement::Amount{1.0         , Measurement::Units::minutes}, 0), QString("1 min"));
+   QCOMPARE(Measurement::displayAmount(Measurement::Amount{120.0       , Measurement::Units::minutes}, 0), QString("2 hr"));
+   QCOMPARE(Measurement::displayAmount(Measurement::Amount{day_mins    , Measurement::Units::minutes}, 0), QString("1 day"));
+   QCOMPARE(Measurement::displayAmount(Measurement::Amount{6.0 * day_mins, Measurement::Units::minutes}, 0), QString("6 day"));
+   QCOMPARE(Measurement::displayAmount(Measurement::Amount{week_mins   , Measurement::Units::minutes}, 0), QString("1 week"));
+   QCOMPARE(Measurement::displayAmount(Measurement::Amount{90.0        , Measurement::Units::minutes}, 0), QString("90 min"));
 
    return;
 }

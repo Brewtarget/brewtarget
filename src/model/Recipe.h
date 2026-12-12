@@ -8,6 +8,7 @@
  *   • Matt Young <mfsy@yahoo.com>
  *   • Mik Firestone <mikfire@gmail.com>
  *   • Philip Greggory Lee <rocketman768@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *   • Théophane Martin <theophane.m@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -1016,6 +1017,16 @@ public:
    bool hasDescendants() const;
 
    // Helpers
+   /**
+    * \brief Minutes of the boil to integrate when averaging kettle gravity for a hop addition.
+    *
+    *        Hops only see wort that is boiling, so this is \c minutesBeforeFlameout capped at \c boilTime_mins.
+    *        Zero, negative, and non-finite inputs return 0, which means "use the gravity at flameout" and must not
+    *        start the 0.1-minute integration.  A multi-week addition time therefore costs the same as one boil.
+    */
+   static double kettleGravityAveragingInterval_mins(double const minutesBeforeFlameout,
+                                                      double const boilTime_mins);
+
    //! \brief Get the IBUs from a given \c hop addition.
    double ibuFromHopAddition(RecipeAdditionHop const & hopAddition) const;
 

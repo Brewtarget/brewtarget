@@ -5,6 +5,7 @@
  *   • Mik Firestone <mikfire@gmail.com>
  *   • Philip Greggory Lee <rocketman768@gmail.com>
  *   • Rob Taylor <robtaylor@floopily.org>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -679,13 +680,15 @@ namespace Measurement::Units {
                          &celsius};
 
    // === Time ===
-   // Added weeks because BeerJSON has it
-   // TBD I've put days and weeks in plural here, because in practice it looks jarring to have them in singular, but
-   //     maybe we should decide on abbreviations for them.
-   Unit const minutes{Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("min"  )}, defaultSanitiser};
-   Unit const weeks  {Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("weeks")}, defaultSanitiser, (7.0*24.0*60.0), &minutes};
-   Unit const days   {Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("days" )}, defaultSanitiser, (24.0*60.0)    , &minutes};
-   Unit const hours  {Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("hr"   )}, defaultSanitiser, 60.0           , &minutes,  2.0};
+   // The first abbreviation is the BeerJSON spelling and the one we display.  The plural is accepted on input.
+   Unit const minutes{Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("min" ),
+                                                                                QObject::tr("mins")}, defaultSanitiser};
+   Unit const weeks  {Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("week" ),
+                                                                                QObject::tr("weeks")}, defaultSanitiser, (7.0*24.0*60.0), &minutes};
+   Unit const days   {Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("day" ),
+                                                                                QObject::tr("days")}, defaultSanitiser, (24.0*60.0)    , &minutes};
+   Unit const hours  {Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("hr"  ),
+                                                                                QObject::tr("hrs" )}, defaultSanitiser, 60.0           , &minutes,  2.0};
    Unit const seconds{Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("s"    )}, defaultSanitiser, (1.0/60.0)     , &minutes, 90.0};
 
    // === Color ===

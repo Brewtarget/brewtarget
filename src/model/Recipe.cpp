@@ -9,6 +9,7 @@
  *   • Matt Young <mfsy@yahoo.com>
  *   • Mik Firestone <mikfire@gmail.com>
  *   • Philip Greggory Lee <rocketman768@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *   • Théophane Martin <theophane.m@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -203,6 +204,15 @@ template<> BtStringConst const & Recipe::propertyNameFor<RecipeAdditionFermentab
 template<> BtStringConst const & Recipe::propertyNameFor<RecipeAdditionHop        >() { return PropertyNames::Recipe::hopAdditions        ; }
 template<> BtStringConst const & Recipe::propertyNameFor<RecipeAdditionMisc       >() { return PropertyNames::Recipe::miscAdditions       ; }
 template<> BtStringConst const & Recipe::propertyNameFor<RecipeAdditionYeast      >() { return PropertyNames::Recipe::yeastAdditions      ; }
+
+double Recipe::kettleGravityAveragingInterval_mins(double const minutesBeforeFlameout,
+                                                    double const boilTime_mins) {
+   if (!std::isfinite(minutesBeforeFlameout) || !std::isfinite(boilTime_mins) ||
+       minutesBeforeFlameout <= 0.0 || boilTime_mins <= 0.0) {
+      return 0.0;
+   }
+   return std::min(minutesBeforeFlameout, boilTime_mins);
+}
 
 // This private implementation class holds all private non-virtual members of Recipe
 class Recipe::impl {
@@ -1624,11 +1634,15 @@ public:
     *        added, so the midpoint rule with steps of (at most) 0.1 minutes is plenty accurate.
     */
    double averageKettleGravity_sg(IbuContext const & context, double const minutesBeforeFlameout) const {
-      if (minutesBeforeFlameout <= 0.0) {
+      double const boilTime_mins = this->m_self.boil() ? this->m_self.boil()->boilTime_mins() : Boil::default_boilTime_mins;
+      double const interval_mins = Recipe::kettleGravityAveragingInterval_mins(minutesBeforeFlameout, boilTime_mins);
+      if (interval_mins <= 0.0) {
          return this->kettleGravity_sg(context, 0.0);
       }
-      int    const numSteps = std::max(1, static_cast<int>(std::ceil(minutesBeforeFlameout / 0.1)));
-      double const stepSize = minutesBeforeFlameout / numSteps;
+      // The gravity is a smooth function of time apart from steps when fermentables are added, so the midpoint rule
+      // with steps of (at most) 0.1 minutes is plenty accurate.  The interval is already capped at the boil length.
+      int    const numSteps = std::max(1, static_cast<int>(std::ceil(interval_mins / 0.1)));
+      double const stepSize = interval_mins / numSteps;
       double total = 0.0;
       for (int ii = 0; ii < numSteps; ++ii) {
          total += this->kettleGravity_sg(context, (ii + 0.5) * stepSize);

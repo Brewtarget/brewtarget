@@ -3,6 +3,7 @@
  *   • Mattias Måhl <mattias@kejsarsten.com>
  *   • Matt Young <mfsy@yahoo.com>
  *   • Philip Greggory Lee <rocketman768@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -203,6 +204,13 @@ private slots:
     *          - The same is true when the snapshot is made by automatic versioning
     */
    void testRecipeSnapshot();
+
+   /**
+    * \brief The kettle-gravity average only covers the boil.  A longer addition time, including one entered in weeks,
+    *        must not expand the integration.  Zero, negative, and non-finite inputs do not start it.
+    */
+   void testKettleGravityAveragingInterval_data();
+   void testKettleGravityAveragingInterval();
 };
 
 #endif
