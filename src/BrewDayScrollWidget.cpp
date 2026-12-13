@@ -420,7 +420,9 @@ QString BrewDayScrollWidget::buildTitleTable(bool includeImage) {
    // third row: pre-Boil Volume and Preboil Gravity
    body += QString("<tr><td class=\"left\">%1</td><td class=\"value\">%2</td><td class=\"right\">%3</td><td class=\"value\">%4</td></tr>")
             .arg(tr("Boil Volume"))
-            .arg(Measurement::displayAmount(Measurement::Amount{m_recObs->boilVolume_l(), Measurement::Units::liters}, 2))
+            .arg(Measurement::displayAmount(
+               Measurement::Amount{m_recObs->calculatedPreBoilVolume_l(), Measurement::Units::liters}, 2
+            ))
             .arg(tr("Preboil Gravity"))
             .arg(Measurement::displayAmount(Measurement::Amount{m_recObs->boilGrav(), Measurement::Units::specificGravity}, 3));
 

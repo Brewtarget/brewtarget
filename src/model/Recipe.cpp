@@ -233,7 +233,7 @@ public:
       m_ibuFormula           {other.pimpl->m_ibuFormula           },
       m_ibus                 {other.pimpl->m_ibus                 },
       m_wortFromMash_l       {other.pimpl->m_wortFromMash_l       },
-      m_boilVolume_l         {other.pimpl->m_boilVolume_l         },
+      m_calculatedPreBoilVolume_l{other.pimpl->m_calculatedPreBoilVolume_l},
       m_postBoilVolume_l     {other.pimpl->m_postBoilVolume_l     },
       m_finalVolume_l        {other.pimpl->m_finalVolume_l        },
       m_packagedVolume_l     {other.pimpl->m_packagedVolume_l     },
@@ -907,7 +907,8 @@ public:
 
 
    /**
-    * Emits changed(wortFromMash_l), changed(boilVolume_l), changed(finalVolume_l), changed(postBoilVolume_l).
+    * Emits changed(wortFromMash_l), changed(calculatedPreBoilVolume_l), changed(finalVolume_l),
+    * changed(postBoilVolume_l).
     * Depends on: m_grainsInMash_kg
     */
    void recalcVolumeEstimates() {
@@ -928,7 +929,7 @@ public:
          calculatedWortFromMash_l = (waterAdded_l - absorption_lKg * this->m_grainsInMash_kg);
       }
 
-      // boilVolume_l ==============================
+      // calculatedPreBoilVolume_l =================
 
       double tmp = 0.0;
       if (equipment) {
@@ -990,19 +991,19 @@ public:
       }
 
       //
-      // Note that m_boilVolume_l is the pre-boil volume we calculate from what comes out of the mash (plus any top-up
-      // and extract volume), which is not necessarily the same as the planned pre-boil size (Boil::preBoilSize_l).
+      // Note that m_calculatedPreBoilVolume_l is the pre-boil volume we calculate from what comes out of the mash
+      // (plus any top-up and extract volume), which is not necessarily the same as the planned pre-boil size
+      // (Boil::preBoilSize_l).  (It used to be called m_boilVolume_l.)
       //
-      // TODO: m_boilVolume_l is not the greatest name for this -- maybe we should rename it m_calculatedPreBoilVolume_l?
-      //
-      if (!qFuzzyCompare(calculatedBoilVolume_l, this->m_boilVolume_l)) {
+      if (!qFuzzyCompare(calculatedBoilVolume_l, this->m_calculatedPreBoilVolume_l)) {
 //         qDebug() <<
 //            Q_FUNC_INFO << "Recipe #" << this->m_self.key() << "(" << this->m_self.name() << ") "
-//            "Calculated boil volume: " << calculatedBoilVolume_l << ", stored: " << this->m_boilVolume_l;
-         this->m_boilVolume_l = calculatedBoilVolume_l;
+//            "Calculated boil volume: " << calculatedBoilVolume_l << ", stored: " <<
+//            this->m_calculatedPreBoilVolume_l;
+         this->m_calculatedPreBoilVolume_l = calculatedBoilVolume_l;
          if (!this->m_self.m_uninitializedCalcs) {
-            emit this->m_self.changed(this->m_self.metaProperty(*PropertyNames::Recipe::boilVolume_l),
-                                      this->m_boilVolume_l);
+            emit this->m_self.changed(this->m_self.metaProperty(*PropertyNames::Recipe::calculatedPreBoilVolume_l),
+                                      this->m_calculatedPreBoilVolume_l);
          }
       }
 
@@ -1914,15 +1915,12 @@ public:
       // Note which formula we used
       this->m_ibuFormula = IbuMethods::formula;
 
-      // Bitterness due to hopped extracts...
-      for (auto const & fermentableAddition : this->m_self.fermentableAdditions()) {
-         // Conversion factor for lb/gal to kg/l = 8.34538.  For something measured by volume (eg hopped liquid
-         // extract), mass_kg() gives us the estimated mass.
-         calculatedIbu +=
-            fermentableAddition->fermentable()->ibuGalPerLb().value_or(0.0) *
-            (fermentableAddition->mass_kg() / this->m_self.batchSize_l()) / 8.34538;
-      }
-      qDebug() << Q_FUNC_INFO << "Calculated IBU from hops and fermentables" << calculatedIbu;
+      //
+      // NB: We used to add bitterness from pre-hopped extracts here, using the BeerXML IBU_GAL_PER_LB field.  That
+      //     field was dropped in BeerJSON, was rarely (if ever) used, and was confusing to enter (since kit makers
+      //     give the IBUs of the finished beer, not "IBUs per pound per gallon").  Users with a pre-hopped kit can
+      //     instead add a notional hop addition to the recipe that gives the bitterness stated on the kit.
+      //
 
       if (!qFuzzyCompare(calculatedIbu, this->m_IBU)) {
          qDebug() <<
@@ -2165,7 +2163,7 @@ public:
    Ibu::Formula m_ibuFormula{IbuMethods::formula};
    QList<double> m_ibus                 {};
    double        m_wortFromMash_l       {0.0};
-   double        m_boilVolume_l         {0.0};
+   double        m_calculatedPreBoilVolume_l{0.0};
    double        m_postBoilVolume_l     {0.0};
    double        m_finalVolume_l        {0.0};
    double        m_packagedVolume_l     {0.0};
@@ -2245,7 +2243,7 @@ QString Recipe::localisedName_beerAcidity_pH         () { return tr("Beer Acidit
 QString Recipe::localisedName_boil                   () { return tr("Boil"                   ); }
 QString Recipe::localisedName_boilGrav               () { return tr("Boil Gravity"           ); }
 QString Recipe::localisedName_boilId                 () { return tr("Boil ID"                ); }
-QString Recipe::localisedName_boilVolume_l           () { return tr("Boil Volume"            ); }
+QString Recipe::localisedName_calculatedPreBoilVolume_l() { return tr("Boil Volume"            ); }
 QString Recipe::localisedName_brewer                 () { return tr("Brewer"                 ); }
 QString Recipe::localisedName_brewLogs               () { return tr("Brew Logs"              ); }
 QString Recipe::localisedName_calcsEnabled           () { return tr("Calculations Enabled"   ); }
@@ -2415,7 +2413,7 @@ TypeLookup const Recipe::typeLookup {
       PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, numAncestors       , numAncestors        ,        NonPhysicalQuantity::CardinalNumber),
       PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, ABV_pct            , ABV_pct             ,           NonPhysicalQuantity::Percentage   ), // Calculated, not in DB
       PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, boilGrav           , boilGrav            , Measurement::PhysicalQuantity::Gravity      ), // Calculated, not in DB
-      PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, boilVolume_l       , boilVolume_l        , Measurement::PhysicalQuantity::Volume       ), // Calculated, not in DB
+      PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, calculatedPreBoilVolume_l, calculatedPreBoilVolume_l, Measurement::PhysicalQuantity::Volume), // Calculated, not in DB
       PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, energyContent_kcalL, energyContent_kcalL , Measurement::PhysicalQuantity::EnergyPerVolume), // Calculated, not in DB
       // Only used for BeerJSON -- see comment in model/Recipe.h
       PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, caloriesPerUsPint  , caloriesPerUsPint,         NonPhysicalQuantity::Dimensionless),
@@ -3463,7 +3461,7 @@ double        Recipe::caloriesPerServing_kcal(bool const metric) const {
    return unit.fromCanonical(this->energyContent_kcalL());
 }
 double        Recipe::wortFromMash_l  () const { return this->pimpl->getCalculated(this->pimpl->m_wortFromMash_l  );}
-double        Recipe::boilVolume_l    () const { return this->pimpl->getCalculated(this->pimpl->m_boilVolume_l    );}
+double        Recipe::calculatedPreBoilVolume_l() const { return this->pimpl->getCalculated(this->pimpl->m_calculatedPreBoilVolume_l);}
 double        Recipe::postBoilVolume_l() const { return this->pimpl->getCalculated(this->pimpl->m_postBoilVolume_l);}
 double        Recipe::finalVolume_l   () const { return this->pimpl->getCalculated(this->pimpl->m_finalVolume_l   );}
 double        Recipe::packagedVolume_l() const { return this->pimpl->getCalculated(this->pimpl->m_packagedVolume_l);}

@@ -35,8 +35,6 @@
 #include "measurement/PhysicalQuantity.h"
 #include "utils/ObjectAddressStringMapping.h"
 
-// TODO: implement ibuGalPerLb,
-
 namespace Measurement {
    class UnitSystem;
 

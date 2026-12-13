@@ -62,7 +62,7 @@ AddPropertyName(beerAcidity_pH         )
 AddPropertyName(boil                   )
 AddPropertyName(boilGrav               )
 AddPropertyName(boilId                 )
-AddPropertyName(boilVolume_l           )
+AddPropertyName(calculatedPreBoilVolume_l)
 AddPropertyName(brewLogs               )
 AddPropertyName(brewer                 )
 AddPropertyName(calcsEnabled           )
@@ -187,7 +187,7 @@ public:
    static QString localisedName_boil                   ();
    static QString localisedName_boilGrav               ();
    static QString localisedName_boilId                 ();
-   static QString localisedName_boilVolume_l           ();
+   static QString localisedName_calculatedPreBoilVolume_l();
    static QString localisedName_brewLogs               ();
    static QString localisedName_brewer                 ();
    static QString localisedName_calcsEnabled           ();
@@ -472,7 +472,7 @@ public:
    //! \brief The calculated wort coming from the mash in liters.
    Q_PROPERTY(double  wortFromMash_l      READ wortFromMash_l      STORED false)
    //! \brief The calculated preboil volume in liters.
-   Q_PROPERTY(double  boilVolume_l        READ boilVolume_l        STORED false)
+   Q_PROPERTY(double  calculatedPreBoilVolume_l READ calculatedPreBoilVolume_l STORED false)
    //! \brief The calculated postboil volume in liters.
    Q_PROPERTY(double  postBoilVolume_l    READ postBoilVolume_l    STORED false)
    //! \brief The calculated final volume into the primary in liters.
@@ -896,7 +896,7 @@ public:
    double mashTunTemp_c() const;
 
    double        wortFromMash_l          () const;
-   double        boilVolume_l            () const;
+   double        calculatedPreBoilVolume_l() const;
    double        postBoilVolume_l        () const;
    double        finalVolume_l           () const;
    double        packagedVolume_l        () const;

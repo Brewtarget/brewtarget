@@ -2058,12 +2058,15 @@ void MainWindow::showChanges(QMetaProperty* prop) {
    else
       lineEdit_calcBatchSize->setStyleSheet(this->pimpl->highSS);
 
-   if( 0.95*this->pimpl->m_recipeObs->boilSize_l() <= this->pimpl->m_recipeObs->boilVolume_l() && this->pimpl->m_recipeObs->boilVolume_l() <= 1.05*this->pimpl->m_recipeObs->boilSize_l() )
+   double const plannedBoilSize_l          = this->pimpl->m_recipeObs->boilSize_l();
+   double const calculatedPreBoilVolume_l = this->pimpl->m_recipeObs->calculatedPreBoilVolume_l();
+   if (0.95 * plannedBoilSize_l <= calculatedPreBoilVolume_l && calculatedPreBoilVolume_l <= 1.05 * plannedBoilSize_l) {
       lineEdit_calcBoilSize->setStyleSheet(this->pimpl->goodSS);
-   else if( this->pimpl->m_recipeObs->boilVolume_l() < 0.95* this->pimpl->m_recipeObs->boilSize_l() )
+   } else if (calculatedPreBoilVolume_l < 0.95 * plannedBoilSize_l) {
       lineEdit_calcBoilSize->setStyleSheet(this->pimpl->lowSS);
-   else
+   } else {
       lineEdit_calcBoilSize->setStyleSheet(this->pimpl->highSS);
+   }
 */
 
    auto const style = this->pimpl->m_recipeObs->style();

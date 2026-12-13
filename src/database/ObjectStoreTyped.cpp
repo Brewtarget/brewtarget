@@ -208,7 +208,6 @@ namespace {
          {ObjectStore::FieldType::Double, {"color_lovibond"           }, PropertyNames::Fermentable::color_lovibond            },
          {ObjectStore::FieldType::Double, {"diastatic_power"          }, PropertyNames::Fermentable::diastaticPower_lintner    },
          {ObjectStore::FieldType::Enum  , {"ftype"                    }, PropertyNames::Fermentable::type                      , &Fermentable::typeStringMapping},
-         {ObjectStore::FieldType::Double, {"ibu_gal_per_lb"           }, PropertyNames::Fermentable::ibuGalPerLb               },
          {ObjectStore::FieldType::Double, {"max_in_batch"             }, PropertyNames::Fermentable::maxInBatch_pct            },
          {ObjectStore::FieldType::Double, {"moisture"                 }, PropertyNames::Fermentable::moisture_pct              },
          {ObjectStore::FieldType::String, {"notes"                    }, PropertyNames::Fermentable::notes                     },

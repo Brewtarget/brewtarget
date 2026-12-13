@@ -184,7 +184,8 @@ void RecipeCalcTests::recipeCalcTest_allGrain() {
       / rec->batchSize_l();
 
    // Verify calculated recipe parameters within some tolerance.
-   QVERIFY2( fuzzyComp(rec->boilVolume_l(),  rec->boil()->preBoilSize_l().value_or(0.0),  0.1),     "Wrong boil volume calculation" );
+   QVERIFY2(fuzzyComp(rec->calculatedPreBoilVolume_l(), rec->boil()->preBoilSize_l().value_or(0.0), 0.1),
+            "Wrong boil volume calculation");
    QVERIFY2( fuzzyComp(rec->finalVolume_l(), rec->batchSize_l(), 0.1),     "Wrong final volume calculation" );
    QVERIFY2( fuzzyComp(rec->og(),            og,                 0.002),   "Wrong OG calculation" );
    QVERIFY2( fuzzyComp(rec->IBU(),           ibus,               5.0),     "Wrong IBU calculation" );
@@ -259,8 +260,10 @@ void RecipeCalcTests::postBoilLossOgTest() {
    recLoss->setMash(singleConversion);
 
    // Verify we hit the right boil/final volumes (that the test is sane)
-   QVERIFY2(fuzzyComp(recNoLoss->boilVolume_l(),  *recNoLoss->nonOptBoil()->preBoilSize_l(), 0.1), "Wrong boil volume calculation (recNoLoss)");
-   QVERIFY2(fuzzyComp(  recLoss->boilVolume_l(),    *recLoss->nonOptBoil()->preBoilSize_l(), 0.1), "Wrong boil volume calculation (recLoss)"  );
+   QVERIFY2(fuzzyComp(recNoLoss->calculatedPreBoilVolume_l(), *recNoLoss->nonOptBoil()->preBoilSize_l(), 0.1),
+            "Wrong boil volume calculation (recNoLoss)");
+   QVERIFY2(fuzzyComp(recLoss->calculatedPreBoilVolume_l(), *recLoss->nonOptBoil()->preBoilSize_l(), 0.1),
+            "Wrong boil volume calculation (recLoss)");
    QVERIFY2(fuzzyComp(recNoLoss->finalVolume_l(), recNoLoss->batchSize_l(), 0.1), "Wrong final volume calculation (recNoLoss)");
    QVERIFY2(fuzzyComp(  recLoss->finalVolume_l(),   recLoss->batchSize_l(), 0.1), "Wrong final volume calculation (recLoss)"  );
 
@@ -2058,14 +2061,14 @@ void RecipeCalcTests::testMashWaterVolumes() {
    for (auto const & recipe : {recipeNoFoundation, recipeFoundation, recipeThreeVessel}) {
       qDebug() <<
          Q_FUNC_INFO << recipe->name() << ": total mash water" << recipe->mash()->totalMashWater_l() <<
-         ", wort from mash" << recipe->wortFromMash_l() << ", boil volume" << recipe->boilVolume_l();
+         ", wort from mash" << recipe->wortFromMash_l() << ", boil volume" << recipe->calculatedPreBoilVolume_l();
       QVERIFY2(fuzzyComp(recipe->mash()->totalMashWater_l(), recipe->targetTotalMashVol_l(), 0.0001),
                qPrintable(recipe->name()));
       QVERIFY2(fuzzyComp(recipe->wortFromMash_l(),
                          recipe->targetTotalMashVol_l() - absorption_LKg * grain_kg,
                          0.0001),
                qPrintable(recipe->name() + ": wort from mash should be total water less grain absorption"));
-      QVERIFY2(fuzzyComp(recipe->boilVolume_l(), preBoil_l, 0.0001),
+      QVERIFY2(fuzzyComp(recipe->calculatedPreBoilVolume_l(), preBoil_l, 0.0001),
                qPrintable(recipe->name() + ": did not hit pre-boil volume"));
    }
 
@@ -2146,7 +2149,7 @@ void RecipeCalcTests::testBrewLogVolumes() {
    std::optional<double> const shortfall_l = recipe->mashWaterShortfall_l();
    QVERIFY(shortfall_l);
    QVERIFY2(fuzzyComp(*shortfall_l, shortBy_l, 0.0001), "Mash water shortfall not reported correctly");
-   qDebug() << Q_FUNC_INFO << "Calculated boil volume:" << recipe->boilVolume_l() << ", final volume:" <<
+   qDebug() << Q_FUNC_INFO << "Calculated boil volume:" << recipe->calculatedPreBoilVolume_l() << ", final volume:" <<
       recipe->finalVolume_l();
    QVERIFY2(recipe->finalVolume_l() < batchSize_l - 1.0, "Test set-up should give less wort than the batch size");
 

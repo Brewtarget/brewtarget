@@ -3910,7 +3910,8 @@ namespace {
     *
     *        Similarly, Instruction::interval_mins is now optional, with 0 (which is not displayed) becoming NULL.
     *
-    *        Also, drop the unused has_timer, timer_value and completed columns from instruction.
+    *        Also, drop the unused has_timer, timer_value and completed columns from instruction, and the
+    *        ibu_gal_per_lb column (bitterness of pre-hopped extracts, which we no longer support) from fermentable.
     */
    bool migrate_to_25([[maybe_unused]] Database & db, BtSqlQuery & q) {
       QVector<QueryAndParameters> const migrationQueries{
@@ -3928,6 +3929,7 @@ namespace {
          {QString("ALTER TABLE instruction DROP COLUMN has_timer")},
          {QString("ALTER TABLE instruction DROP COLUMN timer_value")},
          {QString("ALTER TABLE instruction DROP COLUMN completed")},
+         {QString("ALTER TABLE fermentable DROP COLUMN ibu_gal_per_lb")},
       };
       return executeSqlQueries(q, migrationQueries);
    }

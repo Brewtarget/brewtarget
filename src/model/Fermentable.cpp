@@ -60,7 +60,6 @@ QString Fermentable::localisedName_grainGroup            () { return tr("Grain G
 QString Fermentable::localisedName_hardnessPrpGlassy_pct () { return tr("Hardness Proportion Glassy"    ); }
 QString Fermentable::localisedName_hardnessPrpHalf_pct   () { return tr("Hardness Proportion Half"      ); }
 QString Fermentable::localisedName_hardnessPrpMealy_pct  () { return tr("Hardness Proportion Mealy"     ); }
-QString Fermentable::localisedName_ibuGalPerLb           () { return tr("IBU Gal Per Lb"                ); }
 QString Fermentable::localisedName_kernelSizePrpPlump_pct() { return tr("Kernel Size Proportion Plump"  ); }
 QString Fermentable::localisedName_kernelSizePrpThin_pct () { return tr("Kernel Size Proportion Thin"   ); }
 QString Fermentable::localisedName_kolbachIndex_pct      () { return tr("Kolbach Index"                 ); }
@@ -205,7 +204,6 @@ TypeLookup const Fermentable::typeLookup {
       PROPERTY_TYPE_LOOKUP_ENTRY(Fermentable, protein_pct           , m_protein_pct           ,           NonPhysicalQuantity::Percentage    ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Fermentable, maxInBatch_pct        , m_maxInBatch_pct        ,           NonPhysicalQuantity::Percentage    ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Fermentable, recommendMash         , m_recommendMash         ,           NonPhysicalQuantity::Bool          ),
-      PROPERTY_TYPE_LOOKUP_ENTRY(Fermentable, ibuGalPerLb           , m_ibuGalPerLb           ,           NonPhysicalQuantity::Dimensionless ), // Not really dimensionless...
       // ⮜⮜⮜ All below_ENTRYd for BeerJSON support ⮞⮞⮞
       PROPERTY_TYPE_LOOKUP_ENTRY(Fermentable, grainGroup            , m_grainGroup            , ENUM_INFO(Fermentable::grainGroup)           ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Fermentable, producer              , m_producer              ,           NonPhysicalQuantity::String        ),
@@ -261,7 +259,6 @@ Fermentable::Fermentable(NamedParameterBundle const & namedParameterBundle) :
    SET_REGULAR_FROM_NPB (m_protein_pct                        , namedParameterBundle, PropertyNames::Fermentable::protein_pct                      ),
    SET_REGULAR_FROM_NPB (m_maxInBatch_pct                     , namedParameterBundle, PropertyNames::Fermentable::maxInBatch_pct                   ),
    SET_REGULAR_FROM_NPB (m_recommendMash                      , namedParameterBundle, PropertyNames::Fermentable::recommendMash                    ),
-   SET_REGULAR_FROM_NPB (m_ibuGalPerLb                        , namedParameterBundle, PropertyNames::Fermentable::ibuGalPerLb                      ),
    // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞
    SET_OPT_ENUM_FROM_NPB(m_grainGroup, Fermentable::GrainGroup, namedParameterBundle, PropertyNames::Fermentable::grainGroup            ),
    SET_REGULAR_FROM_NPB (m_producer                           , namedParameterBundle, PropertyNames::Fermentable::producer              , QString()   ),
@@ -328,7 +325,6 @@ Fermentable::Fermentable(Fermentable const & other) :
    m_protein_pct           {other.m_protein_pct           },
    m_maxInBatch_pct        {other.m_maxInBatch_pct        },
    m_recommendMash         {other.m_recommendMash         },
-   m_ibuGalPerLb           {other.m_ibuGalPerLb           },
    // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞
    m_grainGroup            {other.m_grainGroup            },
    m_producer              {other.m_producer              },
@@ -376,7 +372,6 @@ std::optional<double>                  Fermentable::diastaticPower_lintner   () 
 std::optional<double>                  Fermentable::protein_pct              () const { return                    this->m_protein_pct              ; }
 std::optional<double>                  Fermentable::maxInBatch_pct           () const { return                    this->m_maxInBatch_pct           ; }
 std::optional<bool>                    Fermentable::recommendMash            () const { return                    this->m_recommendMash            ; }
-std::optional<double>                  Fermentable::ibuGalPerLb              () const { return                    this->m_ibuGalPerLb              ; }
 // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞
 //
 // Grain group is only meaningful for grains (and dotBeer only allows it when the type is grain).  As with the water
@@ -484,7 +479,6 @@ void Fermentable::setOrigin                   (QString                   const &
 void Fermentable::setSupplier                 (QString                   const & val) { SET_AND_NOTIFY(PropertyNames::Fermentable::supplier                 , this->m_supplier                 , val); return; }
 void Fermentable::setNotes                    (QString                   const & val) { SET_AND_NOTIFY(PropertyNames::Fermentable::notes                    , this->m_notes                    , val); return; }
 void Fermentable::setRecommendMash            (std::optional<bool>       const   val) { SET_AND_NOTIFY(PropertyNames::Fermentable::recommendMash            , this->m_recommendMash            , val); return; }
-void Fermentable::setIbuGalPerLb              (std::optional<double>     const   val) { SET_AND_NOTIFY(PropertyNames::Fermentable::ibuGalPerLb              , this->m_ibuGalPerLb              , val); return; }
 void Fermentable::setColor_lovibond           (double                    const   val) { SET_AND_NOTIFY(PropertyNames::Fermentable::color_lovibond           , this->m_color_lovibond           , this->enforceMin      (val, "color"));                      return; }
 
 void Fermentable::setColor_srm                (double                    const   val) {

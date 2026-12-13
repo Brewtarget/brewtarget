@@ -649,8 +649,10 @@
          <xs:element name="MAX_IN_BATCH" type="SimplePercentage" minOccurs="0" maxOccurs="1"/>
          <xs:element name="RECOMMEND_MASH" type="RobustBoolean" minOccurs="0" maxOccurs="1"/>
 
-         <!-- The next field is only appropriate for a "Extract" type, otherwise its value is ignored -->
-         <xs:element name="IBU_GAL_PER_LB" type="xs:decimal" minOccurs="0" maxOccurs="1"/> <!-- The BeerXML standard does not say why this field is not in a metric measurement -->
+         <!-- IBU_GAL_PER_LB (bitterness of a pre-hopped extract) is no longer supported by Brewken/Brewtarget (and is
+              not in BeerJSON), so is not written.  We still allow it (but ignore it) so that files from other software
+              or older versions can be read. -->
+         <xs:element name="IBU_GAL_PER_LB" type="xs:decimal" minOccurs="0" maxOccurs="1"/>
 
          <!-- The next four fields are listed under "Fermentable Extensions" in the BeerXML 1.0 standard -->
          <xs:element name="DISPLAY_AMOUNT" type="xs:string" minOccurs="0" maxOccurs="1"/>

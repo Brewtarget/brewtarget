@@ -320,7 +320,9 @@ public:
                      "<td class=\"value\">%2</td>"
                      "</tr>")
             .arg(tr("Pre-Boil Size"))
-            .arg(Measurement::displayAmount(Measurement::Amount{rec->boilVolume_l(), Measurement::Units::liters}));
+            .arg(Measurement::displayAmount(
+               Measurement::Amount{rec->calculatedPreBoilVolume_l(), Measurement::Units::liters}
+            ));
       // Second row: Boil Time and Efficiency
       body += QString("<tr>"
                      "<td align=\"left\" class=\"left\">%1</td>"
@@ -393,7 +395,7 @@ public:
       value.append(QString("%1").arg(Measurement::displayAmount(Measurement::Amount{rec->finalVolume_l(),
                                                                                     Measurement::Units::liters})));
       entry.append(tr("Pre-Boil Size"));
-      value.append(QString("%1").arg(Measurement::displayAmount(Measurement::Amount{rec->boilVolume_l(),
+      value.append(QString("%1").arg(Measurement::displayAmount(Measurement::Amount{rec->calculatedPreBoilVolume_l(),
                                                                                     Measurement::Units::liters})));
       entry.append(tr("Boil Time"));
       value.append(

@@ -65,13 +65,13 @@ AddPropertyName(totalTime_mins       )
  *
  * \brief Model class for a mash record in the database.
  *
- *        Mashes have a freestanding existence and can be shared between Recipes, so they should have names.  When the
- *        user saves a Mash in the editor without a name, \c EditorBase gives it a default one, and a Mash that a Recipe
- *        creates for itself (see \c Recipe::nonOptMash) is named after the Recipe.  However, a Mash read in from a
- *        BeerXML file can still have an empty name, since that is valid BeerXML.
- *
- *        TODO: We should ensure that a Mash read in from a BeerXML file without a name is assigned a generated unique
- *              name.  (Otherwise it looks a bit naff in the UI when you list all known mashes.)
+ *        Mashes have a freestanding existence and can be shared between Recipes, so they should have names:
+ *          - When the user saves a Mash in the editor without a name, \c EditorBase gives it a default one.
+ *          - A Mash that a Recipe creates for itself (see \c Recipe::nonOptMash) is named after the Recipe.
+ *          - A Mash read in from a file without a name (which is valid in BeerXML) is named after the Recipe it is in
+ *            (see \c SerializationRecord::nameAfterContainingRecipeIfNeeded) or, if it is not in a Recipe, gets a
+ *            default name (see \c ObjectStoreUtils::normaliseName).  Either way, \c ObjectStoreUtils::normaliseName
+ *            ensures the name does not clash with an existing one.
  */
 class Mash : public NamedEntity,
              public FolderPropertyBase<Mash>,
