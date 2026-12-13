@@ -649,8 +649,10 @@
          <xs:element name="MAX_IN_BATCH" type="SimplePercentage" minOccurs="0" maxOccurs="1"/>
          <xs:element name="RECOMMEND_MASH" type="RobustBoolean" minOccurs="0" maxOccurs="1"/>
 
-         <!-- The next field is only appropriate for a "Extract" type, otherwise its value is ignored -->
-         <xs:element name="IBU_GAL_PER_LB" type="xs:decimal" minOccurs="0" maxOccurs="1"/> <!-- The BeerXML standard does not say why this field is not in a metric measurement -->
+         <!-- IBU_GAL_PER_LB (bitterness of a pre-hopped extract) is no longer supported by Brewken/Brewtarget (and is
+              not in BeerJSON), so is not written.  We still allow it (but ignore it) so that files from other software
+              or older versions can be read. -->
+         <xs:element name="IBU_GAL_PER_LB" type="xs:decimal" minOccurs="0" maxOccurs="1"/>
 
          <!-- The next four fields are listed under "Fermentable Extensions" in the BeerXML 1.0 standard -->
          <xs:element name="DISPLAY_AMOUNT" type="xs:string" minOccurs="0" maxOccurs="1"/>
@@ -1028,10 +1030,15 @@
          <xs:element name="NAME" type="NonBlankString"/>
          <xs:element name="VERSION" type="xs:nonNegativeInteger" minOccurs="0" maxOccurs="1"/>
          <xs:element name="directions" type="xs:string"/>
-         <xs:element name="hasTimer" type="RobustBoolean"/>
-         <xs:element name="timervalue" type="xs:string"/> <!-- NB lowercase not camelCase. AFAICT this is a display-only value and should be blank if hasTimer is FALSE -->
-         <xs:element name="completed" type="RobustBoolean"/>
-         <xs:element name="interval" type="DurationInMinutes"/>
+         <!-- hasTimer, timervalue and completed were never used by Brewken/Brewtarget, and are no longer written.  We
+              still allow them (but ignore them) so that files written by older versions can be read. -->
+         <xs:element name="hasTimer" type="RobustBoolean" minOccurs="0" maxOccurs="1"/>
+         <!-- NB lowercase not camelCase -->
+         <xs:element name="timervalue" type="xs:string" minOccurs="0" maxOccurs="1"/>
+         <xs:element name="completed" type="RobustBoolean" minOccurs="0" maxOccurs="1"/>
+         <!-- Time before the end of the stage (eg boil) in minutes.  Not written if the instruction is not tied to a
+              time. -->
+         <xs:element name="interval" type="DurationInMinutes" minOccurs="0" maxOccurs="1"/>
       </xs:all>
    </xs:complexType>
 

@@ -62,13 +62,11 @@ AddPropertyName(beerAcidity_pH         )
 AddPropertyName(boil                   )
 AddPropertyName(boilGrav               )
 AddPropertyName(boilId                 )
-AddPropertyName(boilVolume_l           )
+AddPropertyName(calculatedPreBoilVolume_l)
 AddPropertyName(brewLogs               )
 AddPropertyName(brewer                 )
 AddPropertyName(calcsEnabled           )
-AddPropertyName(caloriesPer33cl        )
 AddPropertyName(energyContent_kcalL    )
-AddPropertyName(caloriesPerUs12oz      )
 AddPropertyName(caloriesPerUsPint      )
 AddPropertyName(carbonationTemp_c      )
 AddPropertyName(carbonation_vols       )
@@ -189,13 +187,11 @@ public:
    static QString localisedName_boil                   ();
    static QString localisedName_boilGrav               ();
    static QString localisedName_boilId                 ();
-   static QString localisedName_boilVolume_l           ();
+   static QString localisedName_calculatedPreBoilVolume_l();
    static QString localisedName_brewLogs               ();
    static QString localisedName_brewer                 ();
    static QString localisedName_calcsEnabled           ();
-   static QString localisedName_caloriesPer33cl        ();
    static QString localisedName_energyContent_kcalL    ();
-   static QString localisedName_caloriesPerUs12oz      ();
    static QString localisedName_caloriesPerUsPint      ();
    static QString localisedName_carbonationTemp_c      ();
    static QString localisedName_carbonation_vols       ();
@@ -476,7 +472,7 @@ public:
    //! \brief The calculated wort coming from the mash in liters.
    Q_PROPERTY(double  wortFromMash_l      READ wortFromMash_l      STORED false)
    //! \brief The calculated preboil volume in liters.
-   Q_PROPERTY(double  boilVolume_l        READ boilVolume_l        STORED false)
+   Q_PROPERTY(double  calculatedPreBoilVolume_l READ calculatedPreBoilVolume_l STORED false)
    //! \brief The calculated postboil volume in liters.
    Q_PROPERTY(double  postBoilVolume_l    READ postBoilVolume_l    STORED false)
    //! \brief The calculated final volume into the primary in liters.
@@ -494,11 +490,13 @@ public:
    Q_PROPERTY(double  packagedVolume_l    READ packagedVolume_l    STORED false)
    //! \brief The calculated energy content, in kiloalories per liter. (kcal/L).
    Q_PROPERTY(double  energyContent_kcalL READ energyContent_kcalL STORED false)
-   //! \brief The calculated Calories per 33cl. (kcal). TODO: Remove this and use Measurement::Units::kilocaloriesPer33cl to convert from energyContent_kcalL
-   Q_PROPERTY(double  caloriesPer33cl     READ caloriesPer33cl     STORED false)
-   //! \brief The calculated Calories per (US) 12 oz. (kcal). TODO: Remove this and use Measurement::Units::kilocaloriesPer12us_floz to convert from energyContent_kcalL
-   Q_PROPERTY(double  caloriesPerUs12oz   READ caloriesPerUs12oz   STORED false)
-   //! \brief The calculated Calories per US pint (16 US fl oz). (kcal). TODO: Remove this and use Measurement::Units::kilocaloriesPer16us_floz to convert from energyContent_kcalL
+   /**
+    * \brief The calculated Calories per US pint (16 US fl oz). (kcal).
+    *
+    *        For display, use \c caloriesPerServing_kcal, or \c energyContent_kcalL and the relevant unit (eg
+    *        \c Measurement::Units::kilocaloriesPer33cl) to convert.  This property only exists because BeerJSON's
+    *        \c calories_per_pint is a plain number rather than a measurement with units.
+    */
    Q_PROPERTY(double  caloriesPerUsPint   READ caloriesPerUsPint   STORED false)
    //! \brief The amount of grains in the mash in kg.
    Q_PROPERTY(double  grainsInMash_kg     READ grainsInMash_kg     STORED false)
@@ -578,8 +576,8 @@ public:
     *
     *        This is stored in dotBeer (as \c water_treated_separately) but is not part of BeerXML or BeerJSON.
     *
-    *        TODO: The mash editor does not yet renumber the \c step of additions when mash steps are reordered,
-    *              inserted or deleted, so a sparge water addition can end up pointing at the wrong step.
+    *        When mash steps are reordered, inserted or deleted, the \c step of additions is updated accordingly (see
+    *        \c Recipe::renumberAdditionSteps).
     */
    Q_PROPERTY(bool waterTreatedSeparately READ waterTreatedSeparately WRITE setWaterTreatedSeparately)
    /**
@@ -898,14 +896,17 @@ public:
    double mashTunTemp_c() const;
 
    double        wortFromMash_l          () const;
-   double        boilVolume_l            () const;
+   double        calculatedPreBoilVolume_l() const;
    double        postBoilVolume_l        () const;
    double        finalVolume_l           () const;
    double        packagedVolume_l        () const;
-   double        caloriesPer33cl         () const;
    double        energyContent_kcalL     () const;
-   double        caloriesPerUs12oz       () const;
    double        caloriesPerUsPint       () const;
+   /**
+    * \brief For display: Calories (kcal) per typical serving, which is 33cl if \c metric is \c true, or 12 US fl oz
+    *        otherwise.
+    */
+   double        caloriesPerServing_kcal(bool const metric) const;
    double        grainsInMash_kg         () const;
    double        grains_kg               () const;
    QList<double> IBUs                    () const;
@@ -1101,6 +1102,19 @@ public:
     * \return The number of additions that were corrected
     */
    int correctAdditionSteps();
+
+   /**
+    * \brief Called (via \c StepRenumbering::stepsRenumbered) when the steps of this Recipe's Mash, Boil or
+    *        Fermentation have been inserted, removed or reordered, to update the step numbers of the additions at the
+    *        corresponding stage.
+    *
+    * \tparam StepOwnerClass \c Mash, \c Boil or \c Fermentation
+    * \param oldToNew See \c OwnedSetHelper::oldToNewPositions
+    *
+    * \return The number of additions that were changed
+    */
+   template<class StepOwnerClass>
+   int renumberAdditionSteps(QVector<std::optional<int>> const & oldToNew);
 
    /**
     * \brief Get names and amounts of fermentables added to the mash

@@ -393,7 +393,25 @@ void Misc::setWaterAgentPercentAcid(std::optional<double> const val) {
 // million.  The caller typically needs to do it again to go from kilograms to grams.)
 //
 template<Water::MineralIon ion> double Misc::concentrationPerGramPerLiter_massConcPpm(Misc::WaterAgentType const waterAgentType) {
-   // TODO: This is a placeholder.  Ultimately, we should have a specialisation for each ion
+   //
+   // There are specialisations below for each ion that one of our water agents can supply.  For the others (copper,
+   // iron, manganese, nitrate, nitrite, phosphate, potassium and zinc -- see the explicit instantiations below), none
+   // of our water agents contains any, so the answer is always zero.
+   //
+   // We have looked at whether it's worth adding water agents that supply these ions, and concluded not, because
+   // brewers don't add them to adjust water chemistry.  The nearest candidates are:
+   //    - Potassium metabisulfite (Campden tablets), used to remove chlorine/chloramine.  At the usual dose (about one
+   //      tablet per 75 liters), it adds only around 1-2 ppm of potassium.
+   //    - Zinc (eg zinc sulfate) as a yeast nutrient.  The amounts are a fraction of a ppm.
+   //    - Phosphoric acid, which does add phosphate.  However, in the mash, most of this precipitates out with calcium,
+   //      so water calculators (eg Bru'n Water) don't track it.
+   //
+   // Note, however, that the acids are a separate question.  They are handled as a strength-dependent volume of
+   // solution (see WaterAutoAdjuster) rather than per gram, which is why the specialisations below return 0 for them.
+   // TODO: Sulfuric and hydrochloric acid do add sulfate and chloride respectively, which ought to count towards the
+   //       final water profile (eg the sulfate:chloride ratio).  At the moment, WaterAutoAdjuster only counts acid
+   //       additions towards mash pH.
+   //
    qDebug() << Q_FUNC_INFO << ion << waterAgentType;
    return 0.0;
 }

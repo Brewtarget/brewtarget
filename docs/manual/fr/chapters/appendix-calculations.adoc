@@ -205,7 +205,8 @@ Pour toutes les formules :
   aucune amertume.
 * Le total est multiplié par le *% d'utilisation du houblon* de l'équipement, qui vous permet d'affiner les résultats
   pour votre propre installation.
-* Les extraits houblonnés apportent leur propre amertume, calculée à partir de leur valeur *Amertume (IBU*gal/lb)*.
+* Les extraits houblonnés ne sont pas pris en compte.  Pour inclure l'amertume d'un kit houblonné, ajoutez un houblon
+  à la recette et ajustez sa quantité jusqu'à obtenir les IBU indiqués sur le kit.
 
 Le rapport IBU/GU de l'onglet Recette est le nombre d'IBU divisé par les points de DI : par exemple, 35 IBU dans une
 bière à 1,048 donnent 0,73.

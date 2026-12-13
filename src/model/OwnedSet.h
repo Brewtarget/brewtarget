@@ -17,7 +17,9 @@
 #define MODEL_OWNEDSET_H
 #pragma once
 
+#include <algorithm>
 #include <memory>
+#include <optional>
 #include <ranges>
 
 #include <QCoreApplication>
@@ -28,6 +30,7 @@
 #include "database/ObjectStoreWrapper.h"
 #include "utils/AutoCompare.h"
 #include "utils/BtStringConst.h"
+#include "utils/NoCopy.h"
 #include "utils/TypeTraits.h"
 
 
@@ -83,6 +86,78 @@ template <OwnedSetOptions os> struct is_Enumerated : public std::integral_consta
 template <OwnedSetOptions os> struct is_Copyable   : public std::integral_constant<bool, os.copyable  >{};
 template <OwnedSetOptions os> concept IsEnumerated = is_Enumerated<os>::value;
 template <OwnedSetOptions os> concept IsCopyable   = is_Copyable  <os>::value;
+
+/**
+ * \brief An owner of an enumerated \c OwnedSet satisfies this concept if it wants to be told when the positions of
+ *        existing items change -- see \c OwnedSet::RenumberingGuard.  (Currently this is \c Mash, \c Boil and
+ *        \c Fermentation, via \c StepOwnerBase, because a \c RecipeAddition can refer to a step by its number.)
+ */
+template <typename Owner>
+concept WantsRenumberingNotifications = requires(Owner & owner, QVector<std::optional<int>> const & oldToNew) {
+   owner.ownedItemsRenumbered(oldToNew);
+};
+
+namespace OwnedSetHelper {
+   /**
+    * \brief Given the items of an enumerated set before and after a change, work out, for each old position, the new
+    *        position that something referring to that old position should now refer to.
+    *
+    *        For an item that is still in the set, this is just its new position.  For an item that has been removed,
+    *        it is the position just after wherever the last surviving item before it has ended up (clamped to the size
+    *        of the set).  So:
+    *          - if step 2 of 4 is deleted, anything referring to step 2 now refers to the new step 2 (ie what was
+    *            step 3)
+    *          - if the last step is deleted, anything referring to it now refers to the new last step
+    *          - if step 2 is replaced (eg by \c OwnedSet::setAt), anything referring to step 2 now refers to the new
+    *            step 2
+    *        If none of the old items survives (eg because the whole set was replaced by \c OwnedSet::setAll), we just
+    *        keep the same position, clamped to the size of the set.  If the set is now empty, the answer is
+    *        \c std::nullopt.
+    *
+    * \return Old position (counted from 1, so element 0 is for position 1) to new position (counted from 1).  An empty
+    *         vector means nothing has moved.
+    */
+   template<class Item>
+   QVector<std::optional<int>> oldToNewPositions(QList<std::shared_ptr<Item>> const & before,
+                                                 QList<std::shared_ptr<Item>> const & after) {
+      int const newSize = static_cast<int>(after.size());
+      QVector<std::optional<int>> oldToNew(before.size());
+      bool anySurvivors = false;
+      for (int ii = 0; ii < before.size(); ++ii) {
+         auto const match = std::ranges::find_if(
+            after,
+            [&](auto const & item) { return item.get() == before[ii].get(); }
+         );
+         if (match != after.end()) {
+            oldToNew[ii] = static_cast<int>(std::distance(after.begin(), match)) + 1;
+            anySurvivors = true;
+         }
+      }
+
+      int newPositionOfLastSurvivor = 0;
+      bool anythingMoved = false;
+      for (int ii = 0; ii < before.size(); ++ii) {
+         if (oldToNew[ii]) {
+            newPositionOfLastSurvivor = *oldToNew[ii];
+         } else if (newSize == 0) {
+            // Nothing left to refer to
+            oldToNew[ii] = std::nullopt;
+         } else if (!anySurvivors) {
+            oldToNew[ii] = std::min(ii + 1, newSize);
+         } else {
+            oldToNew[ii] = std::clamp(newPositionOfLastSurvivor + 1, 1, newSize);
+         }
+         if (oldToNew[ii] != ii + 1) {
+            anythingMoved = true;
+         }
+      }
+
+      if (!anythingMoved) {
+         oldToNew.clear();
+      }
+      return oldToNew;
+   }
+}
 
 /**
  * \brief Template class that handles ownership of either:
@@ -230,6 +305,45 @@ public:
    }
 
 private:
+   /**
+    * \brief Mini RAII class used by the member functions that change the positions of items in an enumerated set (ie
+    *        \c insert, \c remove, \c removeAll, \c setAll, \c swap and \c setAt), so that, if \c Owner wants to know
+    *        (see \c WantsRenumberingNotifications), we can tell it where the existing items have moved to.
+    *
+    *        Because some of these functions call others (eg \c setAll calls \c removeAll and then \c add, which calls
+    *        \c insert), only the outermost guard does anything.  Otherwise, eg, \c setAll would look like "remove
+    *        everything" followed by a series of appends.
+    */
+   class RenumberingGuard {
+   public:
+      RenumberingGuard(OwnedSet & ownedSet) : m_ownedSet{ownedSet}, m_outermost{ownedSet.m_renumberingDepth++ == 0} {
+         if constexpr (IsEnumerated<ownedSetOptions> && WantsRenumberingNotifications<Owner>) {
+            if (this->m_outermost) {
+               this->m_itemsBefore = this->m_ownedSet.items();
+            }
+         }
+         return;
+      }
+      ~RenumberingGuard() {
+         --this->m_ownedSet.m_renumberingDepth;
+         if constexpr (IsEnumerated<ownedSetOptions> && WantsRenumberingNotifications<Owner>) {
+            if (this->m_outermost && !this->m_itemsBefore.isEmpty()) {
+               auto const oldToNew = OwnedSetHelper::oldToNewPositions(this->m_itemsBefore, this->m_ownedSet.items());
+               if (!oldToNew.isEmpty()) {
+                  this->m_ownedSet.m_owner.ownedItemsRenumbered(oldToNew);
+               }
+            }
+         }
+         return;
+      }
+   private:
+      OwnedSet & m_ownedSet;
+      bool const m_outermost;
+      QList<std::shared_ptr<Item>> m_itemsBefore = {};
+      // RAII class shouldn't be getting copied or moved
+      NO_COPY_DECLARATIONS(RenumberingGuard)
+   };
+
    /**
     * \brief Connect an item's "changed" signal to us.
     *
@@ -501,6 +615,7 @@ public:
     */
    std::shared_ptr<Item> insert(std::shared_ptr<Item> item,
                                 int seqNum) requires (IsEnumerated<ownedSetOptions>) {
+      RenumberingGuard renumberingGuard{*this};
       auto existingItems = this->items();
 
       // We'll treat any out of range sequence number as meaning "append to the end"
@@ -538,6 +653,7 @@ public:
     * \return Pointer to the removed item (which caller now owns)
     */
    std::shared_ptr<Item> remove(std::shared_ptr<Item> item) {
+      RenumberingGuard renumberingGuard{*this};
       // It's a coding error if we try to remove an item that didn't belong to the owner
       if (item->ownerId() != this->m_owner.key()) {
          qCritical() <<
@@ -591,6 +707,7 @@ public:
     * \brief Remove all items from the set and delete them from the DB
     */
    void removeAll() {
+      RenumberingGuard renumberingGuard{*this};
       auto items = this->items();
       qDebug() <<
          Q_FUNC_INFO << "Removing" << items.size() << Item::staticMetaObject.className() << "objects from" <<
@@ -612,6 +729,7 @@ public:
     * \brief Sets all the items (in the supplied order if this is an enumerated set)
     */
    void setAll(QList<std::shared_ptr<Item>> const & val) {
+      RenumberingGuard renumberingGuard{*this};
       this->removeAll();
       for (auto item : val) {
          this->add(item);
@@ -623,6 +741,7 @@ public:
     * \brief Swap the positions of Items \c lhs and \c rhs in an enumerated set
     */
    void swap(Item & lhs, Item & rhs) requires (IsEnumerated<ownedSetOptions>) {
+      RenumberingGuard renumberingGuard{*this};
       // It's a coding error if either of the items does not belong to this set
       Q_ASSERT(lhs.ownerId() == this->m_owner.key());
       Q_ASSERT(rhs.ownerId() == this->m_owner.key());
@@ -718,6 +837,7 @@ public:
     * \param seqNum
     */
    void setAt(std::shared_ptr<Item> item, int const seqNum) {
+      RenumberingGuard renumberingGuard{*this};
       Q_ASSERT(seqNum > 0);
       auto items = this->items();
       if (items.size() >= seqNum) {
@@ -804,6 +924,8 @@ private:
    Owner & m_owner;
    //! Note that this list is not in any particular order (see comments in \c items member function)
    QVector<int> m_itemIds = {};
+   //! See \c RenumberingGuard
+   int m_renumberingDepth = 0;
 };
 
 template<class Owner,

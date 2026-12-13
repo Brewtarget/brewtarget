@@ -26,6 +26,9 @@
 #include <QTextStream>
 #include <QVariant>
 
+#include "model/Boil.h"
+#include "model/Fermentation.h"
+#include "model/Mash.h"
 #include "model/NamedEntity.h"
 #include "model/NamedParameterBundle.h"
 #include "model/Recipe.h"
@@ -422,6 +425,7 @@ public:
             return SerializationRecord::ProcessingResult::FoundDuplicate;
          }
 
+         this->nameAfterContainingRecipeIfNeeded(containingEntity);
          this->normaliseName();
 
          // Some classes of object are owned by their containing entity and can't sensibly be saved without knowing what
@@ -781,6 +785,33 @@ protected:
    };
 
    std::vector<ChildRecordSet> m_childRecordSets;
+
+   /**
+    * \brief A Mash, Boil or Fermentation can be shared between Recipes, so it's helpful for it to have a meaningful
+    *        name.  If one that we read in as part of a Recipe has no name (which is valid in BeerXML, for instance), we
+    *        name it after the Recipe, in the same way as \c Recipe::nonOptionalItem does for ones created in the app,
+    *        eg "Mash for Oatmeal Stout".  (Otherwise \c normaliseName would call it something like "Unnamed Mash".)
+    *
+    *        Note that \c normaliseName (which is called afterwards) will still deal with any name clash, eg if the same
+    *        file has two recipes with the same name.
+    */
+   void nameAfterContainingRecipeIfNeeded(std::shared_ptr<NamedEntity> const & containingEntity) {
+      if (!this->m_namedEntity || !this->m_namedEntity->name().trimmed().isEmpty()) {
+         return;
+      }
+      auto const recipe = std::dynamic_pointer_cast<Recipe>(containingEntity);
+      if (!recipe) {
+         return;
+      }
+      NamedEntity * const namedEntity = this->m_namedEntity.get();
+      if (dynamic_cast<Mash *>(namedEntity) || dynamic_cast<Boil *>(namedEntity) ||
+          dynamic_cast<Fermentation *>(namedEntity)) {
+         namedEntity->setName(
+            Recipe::tr("%1 for %2").arg(this->recordDefinition().m_localisedEntityName, recipe->name())
+         );
+      }
+      return;
+   }
 
    /**
     * \brief When reading, add a new (empty) \c ChildRecordSet to \c m_childRecordSets for the supplied field

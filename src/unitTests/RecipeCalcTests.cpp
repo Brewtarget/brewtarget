@@ -184,7 +184,8 @@ void RecipeCalcTests::recipeCalcTest_allGrain() {
       / rec->batchSize_l();
 
    // Verify calculated recipe parameters within some tolerance.
-   QVERIFY2( fuzzyComp(rec->boilVolume_l(),  rec->boil()->preBoilSize_l().value_or(0.0),  0.1),     "Wrong boil volume calculation" );
+   QVERIFY2(fuzzyComp(rec->calculatedPreBoilVolume_l(), rec->boil()->preBoilSize_l().value_or(0.0), 0.1),
+            "Wrong boil volume calculation");
    QVERIFY2( fuzzyComp(rec->finalVolume_l(), rec->batchSize_l(), 0.1),     "Wrong final volume calculation" );
    QVERIFY2( fuzzyComp(rec->og(),            og,                 0.002),   "Wrong OG calculation" );
    QVERIFY2( fuzzyComp(rec->IBU(),           ibus,               5.0),     "Wrong IBU calculation" );
@@ -259,8 +260,10 @@ void RecipeCalcTests::postBoilLossOgTest() {
    recLoss->setMash(singleConversion);
 
    // Verify we hit the right boil/final volumes (that the test is sane)
-   QVERIFY2(fuzzyComp(recNoLoss->boilVolume_l(),  *recNoLoss->nonOptBoil()->preBoilSize_l(), 0.1), "Wrong boil volume calculation (recNoLoss)");
-   QVERIFY2(fuzzyComp(  recLoss->boilVolume_l(),    *recLoss->nonOptBoil()->preBoilSize_l(), 0.1), "Wrong boil volume calculation (recLoss)"  );
+   QVERIFY2(fuzzyComp(recNoLoss->calculatedPreBoilVolume_l(), *recNoLoss->nonOptBoil()->preBoilSize_l(), 0.1),
+            "Wrong boil volume calculation (recNoLoss)");
+   QVERIFY2(fuzzyComp(recLoss->calculatedPreBoilVolume_l(), *recLoss->nonOptBoil()->preBoilSize_l(), 0.1),
+            "Wrong boil volume calculation (recLoss)");
    QVERIFY2(fuzzyComp(recNoLoss->finalVolume_l(), recNoLoss->batchSize_l(), 0.1), "Wrong final volume calculation (recNoLoss)");
    QVERIFY2(fuzzyComp(  recLoss->finalVolume_l(),   recLoss->batchSize_l(), 0.1), "Wrong final volume calculation (recLoss)"  );
 
@@ -366,7 +369,9 @@ void RecipeCalcTests::testBoilAdditionTiming() {
    QStringList summary;
    int flameoutIndex = -1;
    for (int ii = 0; ii < instructions.size(); ++ii) {
-      summary.append(QString("%1 (%2)").arg(instructions[ii]->name()).arg(instructions[ii]->interval_mins()));
+      summary.append(
+         QString("%1 (%2)").arg(instructions[ii]->name()).arg(instructions[ii]->interval_mins().value_or(-1.0))
+      );
       if (instructions[ii]->name() == Recipe::tr("Flameout")) {
          flameoutIndex = ii;
       }
@@ -375,15 +380,15 @@ void RecipeCalcTests::testBoilAdditionTiming() {
    QVERIFY2(flameoutIndex >= 0, "No flameout instruction");
    QVERIFY(flameoutIndex + 3 < instructions.size());
    // Post-boil additions sorted by time remaining: whirlpool start (30 mins), whirlpool 20, BeerXML aroma 15
-   QVERIFY2(fuzzyComp(instructions[flameoutIndex + 1]->interval_mins(), 30.0, 0.001), "Wrong post-boil step-start addition");
-   QVERIFY2(fuzzyComp(instructions[flameoutIndex + 2]->interval_mins(), 20.0, 0.001), "Wrong whirlpool addition");
-   QVERIFY2(fuzzyComp(instructions[flameoutIndex + 3]->interval_mins(), 15.0, 0.001), "Wrong aroma addition");
+   QVERIFY2(fuzzyComp(instructions[flameoutIndex + 1]->interval_mins().value_or(0.0), 30.0, 0.001), "Wrong post-boil step-start addition");
+   QVERIFY2(fuzzyComp(instructions[flameoutIndex + 2]->interval_mins().value_or(0.0), 20.0, 0.001), "Wrong whirlpool addition");
+   QVERIFY2(fuzzyComp(instructions[flameoutIndex + 3]->interval_mins().value_or(0.0), 15.0, 0.001), "Wrong aroma addition");
    // Before flameout, the 15 minute addition with no step should come after the 20 minute one, and nothing should have
    // the bogus durations we used to calculate (60 - (30 - 20) = 50 for the whirlpool addition).
    int boil20Index = -1;
    int noStep15Index = -1;
    for (int ii = 0; ii < flameoutIndex; ++ii) {
-      double const interval = instructions[ii]->interval_mins();
+      double const interval = instructions[ii]->interval_mins().value_or(0.0);
       QVERIFY2(!fuzzyComp(interval, 50.0, 0.001), "Whirlpool addition time treated as boil time");
       if (fuzzyComp(interval, 20.0, 0.001)) { boil20Index   = ii; }
       if (fuzzyComp(interval, 15.0, 0.001)) { noStep15Index = ii; }
@@ -2056,14 +2061,14 @@ void RecipeCalcTests::testMashWaterVolumes() {
    for (auto const & recipe : {recipeNoFoundation, recipeFoundation, recipeThreeVessel}) {
       qDebug() <<
          Q_FUNC_INFO << recipe->name() << ": total mash water" << recipe->mash()->totalMashWater_l() <<
-         ", wort from mash" << recipe->wortFromMash_l() << ", boil volume" << recipe->boilVolume_l();
+         ", wort from mash" << recipe->wortFromMash_l() << ", boil volume" << recipe->calculatedPreBoilVolume_l();
       QVERIFY2(fuzzyComp(recipe->mash()->totalMashWater_l(), recipe->targetTotalMashVol_l(), 0.0001),
                qPrintable(recipe->name()));
       QVERIFY2(fuzzyComp(recipe->wortFromMash_l(),
                          recipe->targetTotalMashVol_l() - absorption_LKg * grain_kg,
                          0.0001),
                qPrintable(recipe->name() + ": wort from mash should be total water less grain absorption"));
-      QVERIFY2(fuzzyComp(recipe->boilVolume_l(), preBoil_l, 0.0001),
+      QVERIFY2(fuzzyComp(recipe->calculatedPreBoilVolume_l(), preBoil_l, 0.0001),
                qPrintable(recipe->name() + ": did not hit pre-boil volume"));
    }
 
@@ -2144,7 +2149,7 @@ void RecipeCalcTests::testBrewLogVolumes() {
    std::optional<double> const shortfall_l = recipe->mashWaterShortfall_l();
    QVERIFY(shortfall_l);
    QVERIFY2(fuzzyComp(*shortfall_l, shortBy_l, 0.0001), "Mash water shortfall not reported correctly");
-   qDebug() << Q_FUNC_INFO << "Calculated boil volume:" << recipe->boilVolume_l() << ", final volume:" <<
+   qDebug() << Q_FUNC_INFO << "Calculated boil volume:" << recipe->calculatedPreBoilVolume_l() << ", final volume:" <<
       recipe->finalVolume_l();
    QVERIFY2(recipe->finalVolume_l() < batchSize_l - 1.0, "Test set-up should give less wort than the batch size");
 
@@ -3210,6 +3215,130 @@ void RecipeCalcTests::testRecipeSnapshot() {
             "Calculated values of automatic version differ from recipe before change");
    snapshot->recalcAll();
    QVERIFY2(snapshot->IBU() > beforeVersioningValues.ibu, "Change to first wort addition did not change IBUs");
+
+   return;
+}
+
+void RecipeCalcTests::testAdditionStepsFollowStepChanges() {
+   //
+   // First, the mapping on its own
+   //
+   {
+      auto a = std::make_shared<int>(1);
+      auto b = std::make_shared<int>(2);
+      auto c = std::make_shared<int>(3);
+      auto d = std::make_shared<int>(4);
+      using Positions = QVector<std::optional<int>>;
+      // Appending moves nothing
+      QCOMPARE(OwnedSetHelper::oldToNewPositions<int>({a, b, c}, {a, b, c, d}), Positions{});
+      // Swap
+      QCOMPARE(OwnedSetHelper::oldToNewPositions<int>({a, b, c}, {b, a, c}), (Positions{2, 1, 3}));
+      // Insert at the start
+      QCOMPARE(OwnedSetHelper::oldToNewPositions<int>({a, b, c}, {d, a, b, c}), (Positions{2, 3, 4}));
+      // Delete from the middle: things on the deleted step move to the next one
+      QCOMPARE(OwnedSetHelper::oldToNewPositions<int>({a, b, c, d}, {a, c, d}), (Positions{1, 2, 2, 3}));
+      // Delete the last step: things on it move to the new last step
+      QCOMPARE(OwnedSetHelper::oldToNewPositions<int>({a, b, c}, {a, b}), (Positions{1, 2, 2}));
+      QCOMPARE(OwnedSetHelper::oldToNewPositions<int>({a, b, c, d}, {a, b, c}), (Positions{1, 2, 3, 3}));
+      QCOMPARE(OwnedSetHelper::oldToNewPositions<int>({a, b, c, d}, {b, c}), (Positions{1, 1, 2, 2}));
+      // Replace a step: things on it stay at the same position
+      QCOMPARE(OwnedSetHelper::oldToNewPositions<int>({a, b, c}, {a, d, c}), Positions{});
+      // Replace everything: keep the same positions, as far as possible
+      QCOMPARE(OwnedSetHelper::oldToNewPositions<int>({a, b, c}, {d}), (Positions{1, 1, 1}));
+      // Delete everything
+      QCOMPARE(OwnedSetHelper::oldToNewPositions<int>({a, b}, {}), (Positions{std::nullopt, std::nullopt}));
+   }
+
+   //
+   // Now a real mash
+   //
+   auto recipe = std::make_shared<Recipe>("Addition Steps Follow Step Changes");
+   ObjectStoreWrapper::insert(recipe);
+   auto mash = std::make_shared<Mash>("Mash For Step Renumbering");
+   ObjectStoreWrapper::insert(mash);
+   recipe->setMash(mash);
+   auto const makeStep = [&](QString const & name) {
+      auto step = std::make_shared<MashStep>(name);
+      step->setStartTemp_c(65.0);
+      step->setStepTime_mins(20.0);
+      return mash->add(step);
+   };
+   auto const step1 = makeStep("Step 1");
+   auto const step2 = makeStep("Step 2");
+   auto const step3 = makeStep("Step 3");
+
+   auto const makeAddition = [&](QString const & name, int const step) {
+      // Mash hops are a bit unusual, but they are a perfectly valid sort of mash addition
+      auto addition = std::make_shared<RecipeAdditionHop>(name);
+      addition->setHop(this->pimpl->m_cascade_4pct.get());
+      addition->setStage(RecipeAddition::Stage::Mash);
+      addition->setStep(step);
+      addition->setQuantity(0.010);
+      addition->setMeasure(Measurement::PhysicalQuantity::Mass);
+      return recipe->addAddition(addition);
+   };
+   auto const onStep1 = makeAddition("On step 1", 1);
+   auto const onStep2 = makeAddition("On step 2", 2);
+   auto const onStep3 = makeAddition("On step 3", 3);
+   auto const steps = [&]() {
+      return std::tuple{onStep1->step(), onStep2->step(), onStep3->step()};
+   };
+
+   // Swap steps 1 and 2
+   mash->swapOrder(*step1, *step2);
+   QCOMPARE(steps(), (std::tuple{std::optional<int>{2}, std::optional<int>{1}, std::optional<int>{3}}));
+
+   // Insert a new first step
+   auto const newFirst = std::make_shared<MashStep>("New first step");
+   newFirst->setStartTemp_c(50.0);
+   newFirst->setStepTime_mins(10.0);
+   mash->insert(newFirst, 1);
+   QCOMPARE(steps(), (std::tuple{std::optional<int>{3}, std::optional<int>{2}, std::optional<int>{4}}));
+
+   // Delete the original step 2 (now at position 2), so the addition on it moves to the step after it
+   mash->remove(step2);
+   QCOMPARE(steps(), (std::tuple{std::optional<int>{2}, std::optional<int>{2}, std::optional<int>{3}}));
+
+   // Delete everything
+   mash->removeAllSteps();
+   QCOMPARE(steps(), (std::tuple{std::optional<int>{}, std::optional<int>{}, std::optional<int>{}}));
+
+   return;
+}
+
+void RecipeCalcTests::testMashFinalRestTemp() {
+   auto mash = std::make_shared<Mash>("Mash For Final Rest Temp");
+   ObjectStoreWrapper::insert(mash);
+   QVERIFY(!mash->finalRestTemp_c());
+
+   auto const addStep = [&](QString const & name,
+                            MashStep::Type const type,
+                            double const startTemp_c,
+                            std::optional<double> const endTemp_c = std::nullopt) {
+      auto step = std::make_shared<MashStep>(name);
+      step->setType(type);
+      step->setStartTemp_c(startTemp_c);
+      step->setEndTemp_c(endTemp_c);
+      step->setStepTime_mins(20.0);
+      return mash->add(step);
+   };
+
+   // A single rest
+   addStep("Saccharification", MashStep::Type::Infusion, 66.0, 64.5);
+   QVERIFY(fuzzyComp(mash->finalRestTemp_c().value_or(0.0), 64.5, 0.001));
+
+   // A second rest (eg after a protein rest) is not a mash-out
+   addStep("Second rest", MashStep::Type::Temperature, 70.0);
+   QVERIFY(fuzzyComp(mash->finalRestTemp_c().value_or(0.0), 70.0, 0.001));
+
+   // A mash-out is ignored
+   addStep("Mash out", MashStep::Type::Temperature, 76.0);
+   QVERIFY(fuzzyComp(mash->finalRestTemp_c().value_or(0.0), 70.0, 0.001));
+
+   // As are sparge steps, which come after the mash proper.  (Previously we used the second-last step, which here
+   // would have been the mash-out.)
+   addStep("Sparge", MashStep::Type::FlySparge, 77.0);
+   QVERIFY(fuzzyComp(mash->finalRestTemp_c().value_or(0.0), 70.0, 0.001));
 
    return;
 }

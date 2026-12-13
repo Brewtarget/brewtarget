@@ -233,7 +233,7 @@ public:
       m_ibuFormula           {other.pimpl->m_ibuFormula           },
       m_ibus                 {other.pimpl->m_ibus                 },
       m_wortFromMash_l       {other.pimpl->m_wortFromMash_l       },
-      m_boilVolume_l         {other.pimpl->m_boilVolume_l         },
+      m_calculatedPreBoilVolume_l{other.pimpl->m_calculatedPreBoilVolume_l},
       m_postBoilVolume_l     {other.pimpl->m_postBoilVolume_l     },
       m_finalVolume_l        {other.pimpl->m_finalVolume_l        },
       m_packagedVolume_l     {other.pimpl->m_packagedVolume_l     },
@@ -623,7 +623,13 @@ public:
    template<class T>
    std::shared_ptr<T> nonOptionalItem(int & itemId) {
       if (itemId < 0) {
-         std::shared_ptr<T> item{std::make_shared<T>()};
+         //
+         // Mashes (and, in principle, Boils and Fermentations) have a freestanding existence and can be shared between
+         // Recipes, so it's helpful to give a newly-created one a name.  (The user can change it in the editor.)
+         //
+         std::shared_ptr<T> item{
+            std::make_shared<T>(Recipe::tr("%1 for %2").arg(T::localisedName(), this->m_self.name()))
+         };
          BtStringConst const & propertyName = Recipe::propertyNameFor<T>();
          this->m_self.setAndNotify(propertyName, itemId, ObjectStoreWrapper::insert(item));
          //
@@ -679,9 +685,17 @@ public:
 
       if (foundPostBoilFermentables) {
          str += tr("to the boil at knockout.");
+         //
+         // Knockout is the end of the boil proper, so we use the same step and time as the "Flameout" instruction in
+         // Recipe::generateInstructions.  (If we used std::nullopt for the step, this instruction would get sorted
+         // before all the other boil instructions.)  If there's no boil, there are no boil steps to sort among.
+         //
+         auto const boil = this->m_self.boil();
+         std::optional<int> const knockoutStep =
+            boil ? std::optional<int>{boil->boilProperSteps().second} : std::nullopt;
          preInstructions.push_back(
             PreInstruction(RecipeAddition::Stage::Boil,
-                           std::nullopt, // TBD: this->m_self.boil()->numSteps()
+                           knockoutStep,
                            0.0,
                            tr("Knockout additions"),
                            str)
@@ -857,16 +871,11 @@ public:
          qDebug() << Q_FUNC_INFO << "fermentableAddition:" << *fermentableAddition;
          if (fermentableAddition->fermentable() &&
              fermentableAddition->fermentable()->type() == Fermentable::Type::Grain) {
-            // I wouldn't have thought you would want to measure grain by volume, but best to check
-            if (fermentableAddition->amountIsWeight()) {
-               calculatedGrains_kg += fermentableAddition->amount().quantity;
-               if (fermentableAddition->stage() == RecipeAddition::Stage::Mash) {
-                  calculatedGrainsInMash_kg += fermentableAddition->amount().quantity;
-               }
-            } else {
-               qWarning() <<
-                  Q_FUNC_INFO << "Ignoring grain fermentable addition #" << fermentableAddition->key() << "(" <<
-                  fermentableAddition->name() << ") as measured by volume";
+            // I wouldn't have thought you would want to measure grain by volume, but, if someone does, mass_kg() copes
+            double const mass_kg = fermentableAddition->mass_kg();
+            calculatedGrains_kg += mass_kg;
+            if (fermentableAddition->stage() == RecipeAddition::Stage::Mash) {
+               calculatedGrainsInMash_kg += mass_kg;
             }
          }
       }
@@ -898,7 +907,8 @@ public:
 
 
    /**
-    * Emits changed(wortFromMash_l), changed(boilVolume_l), changed(finalVolume_l), changed(postBoilVolume_l).
+    * Emits changed(wortFromMash_l), changed(calculatedPreBoilVolume_l), changed(finalVolume_l),
+    * changed(postBoilVolume_l).
     * Depends on: m_grainsInMash_kg
     */
    void recalcVolumeEstimates() {
@@ -919,7 +929,7 @@ public:
          calculatedWortFromMash_l = (waterAdded_l - absorption_lKg * this->m_grainsInMash_kg);
       }
 
-      // boilVolume_l ==============================
+      // calculatedPreBoilVolume_l =================
 
       double tmp = 0.0;
       if (equipment) {
@@ -980,15 +990,20 @@ public:
          }
       }
 
-      // TODO: Still need to get rid of m_boilVolume_l
-      if (!qFuzzyCompare(calculatedBoilVolume_l, this->m_boilVolume_l)) {
+      //
+      // Note that m_calculatedPreBoilVolume_l is the pre-boil volume we calculate from what comes out of the mash
+      // (plus any top-up and extract volume), which is not necessarily the same as the planned pre-boil size
+      // (Boil::preBoilSize_l).  (It used to be called m_boilVolume_l.)
+      //
+      if (!qFuzzyCompare(calculatedBoilVolume_l, this->m_calculatedPreBoilVolume_l)) {
 //         qDebug() <<
 //            Q_FUNC_INFO << "Recipe #" << this->m_self.key() << "(" << this->m_self.name() << ") "
-//            "Calculated boil volume: " << calculatedBoilVolume_l << ", stored: " << this->m_boilVolume_l;
-         this->m_boilVolume_l = calculatedBoilVolume_l;
+//            "Calculated boil volume: " << calculatedBoilVolume_l << ", stored: " <<
+//            this->m_calculatedPreBoilVolume_l;
+         this->m_calculatedPreBoilVolume_l = calculatedBoilVolume_l;
          if (!this->m_self.m_uninitializedCalcs) {
-            emit this->m_self.changed(this->m_self.metaProperty(*PropertyNames::Recipe::boilVolume_l),
-                                      this->m_boilVolume_l);
+            emit this->m_self.changed(this->m_self.metaProperty(*PropertyNames::Recipe::calculatedPreBoilVolume_l),
+                                      this->m_calculatedPreBoilVolume_l);
          }
       }
 
@@ -1078,18 +1093,11 @@ public:
       double calculatedColor_mcu = 0.0;
 
       for (auto const & fermentableAddition : this->m_self.fermentableAdditions()) {
-         if (fermentableAddition->amountIsWeight()) {
-            // Conversion factor for lb/gal to kg/l = 8.34538.
-            calculatedColor_mcu +=
-               fermentableAddition->amount().quantity *
-               fermentableAddition->fermentable()->color_lovibond() *
-               commonMultiplier;
-         } else {
-            // .:TBD:. What do do about liquids - eg liquid extracts
-            qWarning() <<
-               Q_FUNC_INFO << "Unimplemented branch for handling color of liquid fermentables - #" <<
-               fermentableAddition->fermentable()->key() << ":" << fermentableAddition->name();
-         }
+         // Color is per unit mass, so, for something measured by volume (eg liquid extract), we need its mass
+         calculatedColor_mcu +=
+            fermentableAddition->mass_kg() *
+            fermentableAddition->fermentable()->color_lovibond() *
+            commonMultiplier;
       }
 
       if (!qFuzzyCompare(this->m_color_mcu, calculatedColor_mcu)) {
@@ -1137,7 +1145,7 @@ public:
       double totalMass_kg = 0.0;
       double totalDiastaticPowerTimesMass = 0.0;
       for (auto const & fermentableAddition : this->m_self.fermentableAdditions()) {
-         if (fermentableAddition->stage() != RecipeAddition::Stage::Mash || !fermentableAddition->amountIsWeight()) {
+         if (fermentableAddition->stage() != RecipeAddition::Stage::Mash) {
             continue;
          }
          auto const fermentable = fermentableAddition->fermentable();
@@ -1150,7 +1158,7 @@ public:
                Q_FUNC_INFO << "No diastatic power for" << fermentable->name() << "so assuming typical enzyme levels";
             return std::nullopt;
          }
-         double const mass_kg = fermentableAddition->amount().quantity;
+         double const mass_kg = fermentableAddition->mass_kg();
          totalMass_kg += mass_kg;
          totalDiastaticPowerTimesMass += mass_kg * diastaticPower_lintner.value_or(0.0);
       }
@@ -1907,19 +1915,12 @@ public:
       // Note which formula we used
       this->m_ibuFormula = IbuMethods::formula;
 
-      // Bitterness due to hopped extracts...
-      for (auto const & fermentableAddition : this->m_self.fermentableAdditions()) {
-         if (fermentableAddition->amountIsWeight()) {
-            // Conversion factor for lb/gal to kg/l = 8.34538.
-            calculatedIbu += fermentableAddition->fermentable()->ibuGalPerLb().value_or(0.0) * (fermentableAddition->amount().quantity / this->m_self.batchSize_l()) / 8.34538;
-         } else {
-            // .:TBD:. What to do about liquids
-            qWarning() <<
-               Q_FUNC_INFO << "Unimplemented branch for handling IBU of liquid fermentables - #" <<
-               fermentableAddition->fermentable()->key() << ":" << fermentableAddition->name();
-         }
-      }
-      qDebug() << Q_FUNC_INFO << "Calculated IBU from hops and fermentables" << calculatedIbu;
+      //
+      // NB: We used to add bitterness from pre-hopped extracts here, using the BeerXML IBU_GAL_PER_LB field.  That
+      //     field was dropped in BeerJSON, was rarely (if ever) used, and was confusing to enter (since kit makers
+      //     give the IBUs of the finished beer, not "IBUs per pound per gallon").  Users with a pre-hopped kit can
+      //     instead add a notional hop addition to the recipe that gives the bitterness stated on the kit.
+      //
 
       if (!qFuzzyCompare(calculatedIbu, this->m_IBU)) {
          qDebug() <<
@@ -2097,6 +2098,35 @@ public:
    }
 
    /**
+    * \brief Does the substantive work for Recipe::renumberAdditionSteps for an individual addition type
+    */
+   template<class Additions>
+   int renumberStepsFor(Additions const & additions,
+                        RecipeAddition::Stage const stage,
+                        QVector<std::optional<int>> const & oldToNew) {
+      int numChanged = 0;
+      for (auto const & addition : additions) {
+         if (addition->stage() != stage) {
+            continue;
+         }
+         std::optional<int> const step = addition->step();
+         // Steps that were already out of range are left for correctAdditionSteps to deal with
+         if (!step || *step < 1 || *step > oldToNew.size()) {
+            continue;
+         }
+         std::optional<int> const newStep = oldToNew[*step - 1];
+         if (newStep != step) {
+            qInfo() <<
+               Q_FUNC_INFO << "Recipe #" << this->m_self.key() << "(" << this->m_self.name() << "):" << *addition <<
+               "moving from step" << *step << "to" << newStep << "of" << RecipeAddition::stageStringMapping[stage];
+            addition->setStep(newStep);
+            ++numChanged;
+         }
+      }
+      return numChanged;
+   }
+
+   /**
     * \brief Volume absorbed by hop additions (measured by weight) at the given stage -- see
     *        \c Recipe::kettleHopAbsorption_l and \c Recipe::dryHopAbsorption_l
     *
@@ -2133,7 +2163,7 @@ public:
    Ibu::Formula m_ibuFormula{IbuMethods::formula};
    QList<double> m_ibus                 {};
    double        m_wortFromMash_l       {0.0};
-   double        m_boilVolume_l         {0.0};
+   double        m_calculatedPreBoilVolume_l{0.0};
    double        m_postBoilVolume_l     {0.0};
    double        m_finalVolume_l        {0.0};
    double        m_packagedVolume_l     {0.0};
@@ -2213,13 +2243,11 @@ QString Recipe::localisedName_beerAcidity_pH         () { return tr("Beer Acidit
 QString Recipe::localisedName_boil                   () { return tr("Boil"                   ); }
 QString Recipe::localisedName_boilGrav               () { return tr("Boil Gravity"           ); }
 QString Recipe::localisedName_boilId                 () { return tr("Boil ID"                ); }
-QString Recipe::localisedName_boilVolume_l           () { return tr("Boil Volume"            ); }
+QString Recipe::localisedName_calculatedPreBoilVolume_l() { return tr("Boil Volume"            ); }
 QString Recipe::localisedName_brewer                 () { return tr("Brewer"                 ); }
 QString Recipe::localisedName_brewLogs               () { return tr("Brew Logs"              ); }
 QString Recipe::localisedName_calcsEnabled           () { return tr("Calculations Enabled"   ); }
-QString Recipe::localisedName_caloriesPer33cl        () { return tr("Calories Per 33cl"      ); }
 QString Recipe::localisedName_energyContent_kcalL    () { return tr("Calories Per Liter"     ); }
-QString Recipe::localisedName_caloriesPerUs12oz      () { return tr("Calories Per US 12oz"   ); }
 QString Recipe::localisedName_caloriesPerUsPint      () { return tr("Calories Per US Pint"   ); }
 QString Recipe::localisedName_carbonationTemp_c      () { return tr("Carbonation Temperature"); }
 QString Recipe::localisedName_carbonation_vols       () { return tr("Carbonation"            ); }
@@ -2385,10 +2413,10 @@ TypeLookup const Recipe::typeLookup {
       PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, numAncestors       , numAncestors        ,        NonPhysicalQuantity::CardinalNumber),
       PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, ABV_pct            , ABV_pct             ,           NonPhysicalQuantity::Percentage   ), // Calculated, not in DB
       PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, boilGrav           , boilGrav            , Measurement::PhysicalQuantity::Gravity      ), // Calculated, not in DB
-      PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, boilVolume_l       , boilVolume_l        , Measurement::PhysicalQuantity::Volume       ), // Calculated, not in DB
+      PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, calculatedPreBoilVolume_l, calculatedPreBoilVolume_l, Measurement::PhysicalQuantity::Volume), // Calculated, not in DB
       PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, energyContent_kcalL, energyContent_kcalL , Measurement::PhysicalQuantity::EnergyPerVolume), // Calculated, not in DB
-      PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, caloriesPerUs12oz  , caloriesPerUs12oz,         NonPhysicalQuantity::Dimensionless), // TODO: Remove this
-      PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, caloriesPerUsPint  , caloriesPerUsPint,         NonPhysicalQuantity::Dimensionless), // TODO: Remove this
+      // Only used for BeerJSON -- see comment in model/Recipe.h
+      PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, caloriesPerUsPint  , caloriesPerUsPint,         NonPhysicalQuantity::Dimensionless),
       PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, color_srm          , color_srm         , Measurement::PhysicalQuantity::Color     ), // Calculated, not in DB
       PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, finalVolume_l      , finalVolume_l     , Measurement::PhysicalQuantity::Volume    ), // Calculated, not in DB
       PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, packagedVolume_l   , packagedVolume_l  , Measurement::PhysicalQuantity::Volume    ), // Calculated, not in DB
@@ -3425,17 +3453,15 @@ Ibu::Formula  Recipe::ibuFormula() const { return this->pimpl->getCalculated(thi
 QList<double> Recipe::IBUs             () const { return this->pimpl->getCalculated(this->pimpl->m_ibus            ); }
 double        Recipe::boilGrav         () const { return this->pimpl->getCalculated(this->pimpl->m_boilGrav        ); }
 double        Recipe::energyContent_kcalL() const { return this->pimpl->getCalculated(this->pimpl->m_caloriesPerLiter); }
-double        Recipe::caloriesPer33cl  () const { return this->energyContent_kcalL() * 0.33          ; }
-double        Recipe::caloriesPerUs12oz() const {
-   static double const us12ozInLiters = Measurement::Units::us_fluidOunces.toCanonical(12.0).quantity;
-   return this->energyContent_kcalL() * us12ozInLiters;
-}
 double        Recipe::caloriesPerUsPint() const {
-   static double const usPintInLiters = Measurement::Units::us_fluidOunces.toCanonical(16.0).quantity;
-   return this->energyContent_kcalL() * usPintInLiters;
+   return Measurement::Units::kilocaloriesPer16us_floz.fromCanonical(this->energyContent_kcalL());
+}
+double        Recipe::caloriesPerServing_kcal(bool const metric) const {
+   auto const & unit = metric ? Measurement::Units::kilocaloriesPer33cl : Measurement::Units::kilocaloriesPer12us_floz;
+   return unit.fromCanonical(this->energyContent_kcalL());
 }
 double        Recipe::wortFromMash_l  () const { return this->pimpl->getCalculated(this->pimpl->m_wortFromMash_l  );}
-double        Recipe::boilVolume_l    () const { return this->pimpl->getCalculated(this->pimpl->m_boilVolume_l    );}
+double        Recipe::calculatedPreBoilVolume_l() const { return this->pimpl->getCalculated(this->pimpl->m_calculatedPreBoilVolume_l);}
 double        Recipe::postBoilVolume_l() const { return this->pimpl->getCalculated(this->pimpl->m_postBoilVolume_l);}
 double        Recipe::finalVolume_l   () const { return this->pimpl->getCalculated(this->pimpl->m_finalVolume_l   );}
 double        Recipe::packagedVolume_l() const { return this->pimpl->getCalculated(this->pimpl->m_packagedVolume_l);}
@@ -3739,6 +3765,55 @@ Recipe::Sugars Recipe::sugarTotals() const {
 
 
 //====================================Helpers===========================================
+
+template<class StepOwnerClass>
+int Recipe::renumberAdditionSteps(QVector<std::optional<int>> const & oldToNew) {
+   RecipeAddition::Stage stage;
+   if constexpr (std::is_same_v<StepOwnerClass, Mash>) {
+      stage = RecipeAddition::Stage::Mash;
+   } else if constexpr (std::is_same_v<StepOwnerClass, Boil>) {
+      stage = RecipeAddition::Stage::Boil;
+   } else {
+      static_assert(std::is_same_v<StepOwnerClass, Fermentation>);
+      stage = RecipeAddition::Stage::Fermentation;
+   }
+
+   // As for correctAdditionSteps, this should not create a new version of the Recipe (and the change to the steps that
+   // caused it will already have done so if it needed to)
+   RecipeUtils::SuspendRecipeVersioning suspendRecipeVersioning;
+
+   return this->pimpl->renumberStepsFor(this->fermentableAdditions(), stage, oldToNew) +
+          this->pimpl->renumberStepsFor(this->hopAdditions        (), stage, oldToNew) +
+          this->pimpl->renumberStepsFor(this->miscAdditions       (), stage, oldToNew) +
+          this->pimpl->renumberStepsFor(this->yeastAdditions      (), stage, oldToNew);
+}
+
+template<class StepOwnerClass>
+void StepRenumbering::stepsRenumbered(int const stepOwnerId, QVector<std::optional<int>> const & oldToNew) {
+   // If the step owner isn't stored in the DB yet, no Recipe can be using it
+   if (stepOwnerId <= 0) {
+      return;
+   }
+
+   std::function<bool(Recipe *)> usesStepOwner;
+   if constexpr (std::is_same_v<StepOwnerClass, Mash>) {
+      usesStepOwner = [stepOwnerId](Recipe * recipe) { return recipe->getMashId() == stepOwnerId; };
+   } else if constexpr (std::is_same_v<StepOwnerClass, Boil>) {
+      usesStepOwner = [stepOwnerId](Recipe * recipe) { return recipe->getBoilId() == stepOwnerId; };
+   } else {
+      static_assert(std::is_same_v<StepOwnerClass, Fermentation>);
+      usesStepOwner = [stepOwnerId](Recipe * recipe) { return recipe->getFermentationId() == stepOwnerId; };
+   }
+
+   // A Mash (and, in principle, a Boil or Fermentation) can be shared between Recipes, so we need to check them all
+   for (auto recipe : ObjectStoreWrapper::findAllMatching<Recipe>(usesStepOwner)) {
+      recipe->renumberAdditionSteps<StepOwnerClass>(oldToNew);
+   }
+   return;
+}
+template void StepRenumbering::stepsRenumbered<Mash        >(int const stepOwnerId, QVector<std::optional<int>> const & oldToNew);
+template void StepRenumbering::stepsRenumbered<Boil        >(int const stepOwnerId, QVector<std::optional<int>> const & oldToNew);
+template void StepRenumbering::stepsRenumbered<Fermentation>(int const stepOwnerId, QVector<std::optional<int>> const & oldToNew);
 
 int Recipe::correctAdditionSteps() {
    // Correcting a step should not create a new version of the Recipe
@@ -4062,32 +4137,17 @@ double Recipe::postMashAdditionVolume_l() const {
          continue;
       }
 
-      // .:TODO:. Assumptions below about liquids are almost certainly wrong, also TBD what other cases we have to cover
-      auto const & fermentable = fermentableAddition->fermentable();
-      switch (fermentable->type()) {
+      //
+      // The volume an addition adds is its mass divided by its density.  For something measured by volume (eg liquid
+      // extract in liters), this is just the volume, since RecipeAdditionFermentable::mass_kg() uses the same density
+      // to get from volume to mass.
+      //
+      switch (auto const & fermentable = fermentableAddition->fermentable();
+              fermentable->type()) {
          case Fermentable::Type::Extract:
-            if (fermentableAddition->amountIsWeight()) {
-               postMashAdditionVolume_l += fermentableAddition->amount().quantity / PhysicalConstants::liquidExtractDensity_kgL;
-            } else {
-               // .:TBD:. This is probably incorrect!
-               postMashAdditionVolume_l += fermentableAddition->amount().quantity;
-            }
-            break;
          case Fermentable::Type::Sugar:
-            if (fermentableAddition->amountIsWeight()) {
-               postMashAdditionVolume_l += fermentableAddition->amount().quantity / PhysicalConstants::sucroseDensity_kgL;
-            } else {
-               // .:TBD:. This is probably incorrect!
-               postMashAdditionVolume_l += fermentableAddition->amount().quantity;
-            }
-            break;
          case Fermentable::Type::Dry_Extract:
-            if (fermentableAddition->amountIsWeight()) {
-               postMashAdditionVolume_l += fermentableAddition->amount().quantity / PhysicalConstants::dryExtractDensity_kgL;
-            } else {
-               // .:TBD:. This is probably incorrect!
-               postMashAdditionVolume_l += fermentableAddition->amount().quantity;
-            }
+            postMashAdditionVolume_l += fermentableAddition->mass_kg() / fermentable->typicalDensity_kgL();
             break;
 
          // .:TBD:. For other types of Fermentable, we assume there is nothing to do, but maybe we should look again at

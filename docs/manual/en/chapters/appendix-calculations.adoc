@@ -188,7 +188,8 @@ For all of the formulas:
   *Formulas* tab of the options.  Dry hops give no bitterness.
 * The total is multiplied by the equipment's *Hop % Utilization*, which you can use to fine-tune the results for your
   own brewery.
-* Pre-hopped extracts add their own bitterness, worked out from their *Bitterness (IBU*gal/lb)* figure.
+* Pre-hopped extracts are not counted.  To include the bitterness of a pre-hopped kit, add a hop to the recipe and
+  adjust its amount until it gives the IBUs stated on the kit.
 
 The IBU/GU ratio on the Recipe tab is the IBUs divided by the OG points, eg 35 IBU in a beer of 1.048 gives 0.73.
 

@@ -918,7 +918,7 @@ namespace {
          {JsonRecordDefinition::FieldType::Double              , "taste/rating"           , PropertyNames::Recipe::tasteRating, {}, Serialization::NullSentinel{0.0}},
          // Note that we write this out but ignore it on reading in (by dint of the Recipe constructor not looking for
          // it in the NamedParameterBundle -- per comments in JsonRecord::load and XmlRecord::load).
-         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "energy_content"         , PropertyNames::Recipe::caloriesPerUsPint, &DOT_BEER_ENERGY_PER_VOLUME_UNIT_MAPPER},
+         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "energy_content"         , PropertyNames::Recipe::energyContent_kcalL, &DOT_BEER_ENERGY_PER_VOLUME_UNIT_MAPPER},
          {JsonRecordDefinition::FieldType::ListOfRecords       , "instructions"           , PropertyNames::Recipe::instructions, &DOT_BEER_RECORD_DEFN<Instruction>},
          {JsonRecordDefinition::FieldType::ListOfRecords       , "brew_logs"              , PropertyNames::Recipe::brewLogs    , &DOT_BEER_RECORD_DEFN<BrewLog>    },
       }

@@ -45,6 +45,22 @@ AddPropertyName(steps   )
  */
 class StepOwner{};
 
+namespace StepRenumbering {
+   /**
+    * \brief Called (via \c StepOwnerBase::ownedItemsRenumbered) when the steps of a \c Mash, \c Boil or
+    *        \c Fermentation are inserted, removed or reordered, so that we can update the step numbers of recipe
+    *        additions (\c RecipeAddition::step) that refer to them, in all the recipes that use the step owner.
+    *
+    *        Implemented in \c model/Recipe.cpp (and explicitly instantiated there for \c Mash, \c Boil and
+    *        \c Fermentation), because we can't include \c model/Recipe.h here.
+    *
+    * \param stepOwnerId The DB ID of the \c Mash, \c Boil or \c Fermentation
+    * \param oldToNew See \c OwnedSetHelper::oldToNewPositions
+    */
+   template<class StepOwnerClass>
+   void stepsRenumbered(int const stepOwnerId, QVector<std::optional<int>> const & oldToNew);
+}
+
 #define StepOwnerBaseOptions OwnedSetOptions{ .enumerated = true }
 /**
  * \brief Templated base class for \c Mash, \c Boil and \c Fermentation to handle manipulation of their component steps
@@ -218,6 +234,15 @@ public:
 
    void removeAllSteps() {
       this->m_stepSet.removeAll();
+      return;
+   }
+
+   /**
+    * \brief Called by \c OwnedSet when steps have been inserted, removed or reordered.  See
+    *        \c WantsRenumberingNotifications.
+    */
+   void ownedItemsRenumbered(QVector<std::optional<int>> const & oldToNew) {
+      StepRenumbering::stepsRenumbered<Derived>(this->derived().key(), oldToNew);
       return;
    }
 

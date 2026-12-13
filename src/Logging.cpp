@@ -25,6 +25,7 @@
 
 #include <QApplication>
 #include <QDebug>
+#include <QFileInfo>
 #include <QMutex>
 #include <QMutexLocker>
 #include <QObject>
@@ -415,7 +416,7 @@ bool Logging::setDirectory(std::optional<QDir> newDirectory, Logging::PersistNew
    if (errorReason.isEmpty()) {
       if (!logDirectory.isReadable()) {
          errorReason = QObject::tr("Could not read new log file directory");
-      } else if (!logDirectory.isReadable()) {
+      } else if (!QFileInfo{logDirectory.absolutePath()}.isWritable()) {
          errorReason = QObject::tr("Could not write to new log file directory");
       }
    }
@@ -437,6 +438,12 @@ bool Logging::setDirectory(std::optional<QDir> newDirectory, Logging::PersistNew
    // If we are already writing to a log file in the old directory, it needs to be closed and moved to the new one
    //
    // NB: This only moves the current Logfile, the older ones will be left behind.
+   //
+   // If the move fails, we still carry on and open a (new) log file in the new directory below.  Otherwise, we would
+   // end up with no file logging at all, because we've already closed the old log file.  (Besides the cases noted
+   // below, the move can fail if the file is moved or deleted by someone else in the meantime.  This happens, eg, when
+   // unit tests run in parallel, as each one starts logging in the same config directory and then moves the log file
+   // to its own temporary directory.)
    //
    if (stream && logDirectory.canonicalPath() != oldDirectory.canonicalPath()) {
 
@@ -466,19 +473,20 @@ bool Logging::setDirectory(std::optional<QDir> newDirectory, Logging::PersistNew
          //
          // Make a reasonable effort to move out the way anything we might otherwise be about to stomp on
          //
+         bool okToMove = true;
          if (logDirectory.exists(fileName)) {
             if (!renameLogFileWithTimestamp(logDirectory)) {
                errStream <<
                   Q_FUNC_INFO << "Unable to rename " << fileName << " in directory " << logDirectory.absolutePath() <<
-                  Qt::endl;
-               return false;
+                  ", so leaving old log file in " << oldDirectory.absolutePath() << Qt::endl;
+               // Don't try to move the old file over the one we couldn't get out of the way
+               okToMove = false;
             }
          }
-         if (!logFile.rename(logDirectory.filePath(fileName))) {
+         if (okToMove && !logFile.rename(logDirectory.filePath(fileName))) {
             errStream <<
                Q_FUNC_INFO << "Unable to move " << fileName << " from " << oldDirectory.absolutePath() << " to " <<
-               logDirectory.absolutePath() << Qt::endl;
-            return false;
+               logDirectory.absolutePath() << ", so starting new log file there" << Qt::endl;
          }
       }
    }

@@ -3907,6 +3907,11 @@ namespace {
     *
     *        For IBU and color, a minimum of 0 is (at least for IBU) a legitimate value (eg BJCP gives 0-10 IBUs for
     *        Lambic), so we only treat the range as "not set" when both ends are 0.
+    *
+    *        Similarly, Instruction::interval_mins is now optional, with 0 (which is not displayed) becoming NULL.
+    *
+    *        Also, drop the unused has_timer, timer_value and completed columns from instruction, and the
+    *        ibu_gal_per_lb column (bitterness of pre-hopped extracts, which we no longer support) from fermentable.
     */
    bool migrate_to_25([[maybe_unused]] Database & db, BtSqlQuery & q) {
       QVector<QueryAndParameters> const migrationQueries{
@@ -3920,6 +3925,11 @@ namespace {
          {QString("UPDATE style SET fg_max = NULL WHERE fg_max <= 0")},
          {QString("UPDATE style SET ibu_min   = NULL, ibu_max   = NULL WHERE ibu_min   = 0 AND ibu_max   = 0")},
          {QString("UPDATE style SET color_min = NULL, color_max = NULL WHERE color_min = 0 AND color_max = 0")},
+         {QString("UPDATE instruction SET interval_mins = NULL WHERE interval_mins = 0")},
+         {QString("ALTER TABLE instruction DROP COLUMN has_timer")},
+         {QString("ALTER TABLE instruction DROP COLUMN timer_value")},
+         {QString("ALTER TABLE instruction DROP COLUMN completed")},
+         {QString("ALTER TABLE fermentable DROP COLUMN ibu_gal_per_lb")},
       };
       return executeSqlQueries(q, migrationQueries);
    }
