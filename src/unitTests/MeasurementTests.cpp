@@ -341,6 +341,17 @@ void MeasurementTests::testUnitConversions() {
    QCOMPARE(Measurement::displayAmount(Measurement::Amount{6.0 * day_mins, Measurement::Units::minutes}, 0), QString("6 day"));
    QCOMPARE(Measurement::displayAmount(Measurement::Amount{week_mins   , Measurement::Units::minutes}, 0), QString("1 week"));
    QCOMPARE(Measurement::displayAmount(Measurement::Amount{90.0        , Measurement::Units::minutes}, 0), QString("90 min"));
+   for (QString const suffix : {QString{" min"}, QString{" mins"}}) {
+      auto const parsed = time.qstringToSI("5" + decimalSeparator + "5" + suffix, Measurement::Units::minutes);
+      QCOMPARE(parsed.quantity, 5.5);
+      QCOMPARE(Measurement::displayAmount(parsed, 0), QString("330 s"));
+   }
+   auto const fractionalWeeks = time.qstringToSI("1" + decimalSeparator + "5 weeks", Measurement::Units::minutes);
+   QCOMPARE(Measurement::displayAmount(fractionalWeeks, 0), QString("252 hr")); // 10.5 days
+   auto const fractionalHours = time.qstringToSI("2" + decimalSeparator + "125 hrs", Measurement::Units::minutes);
+   QCOMPARE(Measurement::displayAmount(fractionalHours, 0), QString("%L1 s").arg(7650)); // 127.5 minutes
+   // If the field allows a decimal place, the value already fits in minutes.
+   QCOMPARE(time.displayAmount({5.5, Measurement::Units::minutes}, 1), QString("%L1 min").arg(5.5));
 
    return;
 }

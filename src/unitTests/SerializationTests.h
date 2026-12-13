@@ -155,6 +155,8 @@ private slots:
     */
    void testBeerJsonIntegerTimes_data();
    void testBeerJsonIntegerTimes();
+   //! Verify BeerJSON hop additions export the addition time and duration independently.
+   void testBeerJsonHopAdditionTiming();
 };
 
 #endif

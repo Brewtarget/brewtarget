@@ -20,6 +20,8 @@
  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
 #include "measurement/UnitSystem.h"
 
+#include <cmath>
+
 #include <QApplication>
 #include <QDebug>
 
@@ -105,16 +107,16 @@ public:
    /**
     * \brief This does most of the work for displayAmount() and quantityOfDisplayAmount()
     *
-    *        Note that decimal places are handled higher up the call chain.
-    *
     * \param amount the amount to display
     * \param forcedScale  if specified, the \c RelativeScale from this \c UnitSystem to use for displaying
+    * \param wholeTime  prefer a scale that preserves the duration when displaying zero decimal places
     *
     * \return A pair consisting of a quantity (eg 1.23) and a displayable abbreviation of the units of that quantity (eg
     *         "gal")
     */
    std::pair<double, QString> displayableAmount(Measurement::Amount const & amount,
-                                                std::optional<Measurement::UnitSystem::RelativeScale> const forcedScale) const {
+                                                std::optional<Measurement::UnitSystem::RelativeScale> const forcedScale,
+                                                bool const wholeTime = false) const {
       // Special cases
       if (amount.unit->getPhysicalQuantity() != this->physicalQuantity) {
          return std::pair(amount.quantity, "");
@@ -154,6 +156,7 @@ public:
       // QMap guarantees that we iterate in the order of its keys, thus here we'll loop from smallest to largest scale
       // (e.g., mg, g, kg).
       Measurement::Unit const * last  = nullptr;
+      Measurement::Unit const * wholeTimeUnit = nullptr;
       for (auto it : this->scaleToUnit) {
          if (last) {
             if (qAbs(siAmount.quantity) < it->toCanonical(it->boundary()).quantity) {
@@ -172,8 +175,19 @@ public:
             }
          }
          last = it;
+         if (wholeTime) {
+            double const rounded = std::round(it->fromCanonical(siAmount.quantity));
+            if (std::abs(it->toCanonical(rounded).quantity - siAmount.quantity) < 1e-4) {
+               wholeTimeUnit = it;
+            }
+         }
       }
 
+      // For example, 5.5 minutes fits exactly in seconds. If even seconds are fractional,
+      // round in the smallest unit available.
+      if (wholeTime) {
+         last = wholeTimeUnit ? wholeTimeUnit : this->scaleToUnit.first();
+      }
       // It is a programming error if the map was empty (ie we didn't go through the loop at all)
       return std::pair(last->fromCanonical(siAmount.quantity), last->getDisplayAbbreviation());
    }
@@ -260,7 +274,8 @@ Measurement::Amount Measurement::UnitSystem::qstringToSI(QString qstr, Unit cons
    int precision,
    std::optional<Measurement::UnitSystem::RelativeScale> const forcedScale
 ) const {
-   auto const [quantity, abbreviation] = this->pimpl->displayableAmount(amount, forcedScale);
+   bool const wholeTime = precision == 0 && this->getPhysicalQuantity() == PhysicalQuantity::Time;
+   auto const [quantity, abbreviation] = this->pimpl->displayableAmount(amount, forcedScale, wholeTime);
    if (abbreviation.isEmpty()) {
       return QString("%L1").arg(this->quantityOfDisplayAmount(Measurement::Amount{quantity, *amount.unit}, forcedScale),
                                 fieldWidth,

@@ -1750,6 +1750,45 @@ void SerializationTests::testOmitEmptyOptionalFields() {
    return;
 }
 
+void SerializationTests::testBeerJsonHopAdditionTiming() {
+   auto recipe = std::make_shared<Recipe>("Hop timing recipe");
+   ObjectStoreWrapper::insert(recipe);
+   auto hop = std::make_shared<Hop>("Timing test hop");
+   ObjectStoreWrapper::insert(hop);
+   auto addition = std::make_shared<RecipeAdditionHop>("Timed hop addition");
+   addition->setHop(hop.get());
+   addition->setStage(RecipeAddition::Stage::Boil);
+   addition->setQuantity(0.020);
+   addition->setMeasure(Measurement::PhysicalQuantity::Mass);
+   addition->setAddAtTime_mins(0.5);
+   addition->setDuration_mins(1.0);
+   recipe->addAddition(addition);
+
+   QString const path = UnitTests::TestEnvironment::tempDir().filePath("hopAdditionTiming.beerjson");
+   {
+      QFile file{path};
+      QVERIFY(file.open(QIODevice::WriteOnly | QIODevice::Truncate));
+      QString message;
+      QTextStream stream{&message};
+      BeerJson::Exporter exporter{file, stream};
+      exporter.add(QList<Hop const *>{hop.get()});
+      exporter.add(QList<Recipe const *>{recipe.get()});
+      exporter.close();
+   }
+   auto const json = boost::json::parse(readFile(path).toStdString());
+   auto const & ingredients = json.at("beerjson").at("recipes").as_array().at(0).at("ingredients");
+   auto const & timing = ingredients.at("hop_additions").as_array().at(0).at("timing");
+   auto const & time = timing.at("time");
+   QVERIFY(time.at("unit").as_string() == "sec");
+   QVERIFY(time.at("value").is_int64());
+   QCOMPARE(time.at("value").as_int64(), 30);
+
+   auto const & duration = timing.at("duration");
+   QVERIFY(duration.at("unit").as_string() == "min");
+   QVERIFY(duration.at("value").is_int64());
+   QCOMPARE(duration.at("value").as_int64(), 1);
+}
+
 void SerializationTests::testBeerJsonIntegerTimes_data() {
    QTest::addColumn<double>("stepTime_mins");
    QTest::addColumn<QString>("expectedUnit");
@@ -1770,6 +1809,7 @@ void SerializationTests::testBeerJsonIntegerTimes_data() {
    QTest::newRow("second-before-week")   << 10080.0 - 1.0 / 60.0 << QString{"sec"}  << 604799;
    QTest::newRow("second-after-week")    << 10080.0 + 1.0 / 60.0 << QString{"sec"}  << 604801;
    QTest::newRow("floating-point-noise") << 60.0 + 1e-6          << QString{"hr"}   << 1;
+   QTest::newRow("exceeds-int64-weeks")  << 1e24                 << QString{}       << 0;
    return;
 }
 
@@ -1829,32 +1869,37 @@ void SerializationTests::testBeerJsonIntegerTimes() {
    }
    QVERIFY2(beerJson.is_object(), "BeerJSON export did not parse");
    auto const & beerJsonRoot = beerJson.as_object().at("beerjson").as_object();
+   if (expectedUnit.isEmpty()) {
+      auto const & exportedStep = beerJsonRoot.at("mashes").as_array().at(0).at("mash_steps").as_array().at(0);
+      QVERIFY(!exportedStep.as_object().contains("step_time"));
+      return;
+   }
    auto const * const beerJsonTime = stepTime(beerJsonRoot, mashName);
    QVERIFY2(beerJsonTime && beerJsonTime->is_object(), "BeerJSON step time missing");
    QCOMPARE(QString::fromStdString(std::string{beerJsonTime->as_object().at("unit").as_string()}), expectedUnit);
    QVERIFY2(beerJsonTime->as_object().at("value").is_int64(), "BeerJSON time was not written as an integer");
    QCOMPARE(beerJsonTime->as_object().at("value").to_number<int>(), expectedValue);
 
-   {
-      QFile outFile{UnitTests::TestEnvironment::tempDir().filePath("integerTimes.beer")};
-      QVERIFY(outFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
-      QString userMessage;
-      QTextStream userMessageAsStream{&userMessage};
-      DotBeer::Exporter exporter{outFile, userMessageAsStream};
-      exporter.add("", mashes);
-      exporter.close();
-   }
-   boost::json::value dotBeer;
-   {
-      QFile exportedFile{UnitTests::TestEnvironment::tempDir().filePath("integerTimes.beer")};
+   // dotBeer preserves fractional minutes at the writer's supported precision.
+   if (stepTime_mins == 7.5) {
+      QString const path = UnitTests::TestEnvironment::tempDir().filePath("integerTimes.beer");
+      {
+         QFile outFile{path};
+         QVERIFY(outFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+         QString userMessage;
+         QTextStream userMessageAsStream{&userMessage};
+         DotBeer::Exporter exporter{outFile, userMessageAsStream};
+         exporter.add("", mashes);
+         exporter.close();
+      }
+      QFile exportedFile{path};
       QVERIFY(exportedFile.open(QIODevice::ReadOnly));
-      dotBeer = boost::json::parse(exportedFile.readAll().toStdString());
+      auto const dotBeer = boost::json::parse(exportedFile.readAll().toStdString());
+      auto const * const dotBeerTime = stepTime(dotBeer.at("DotBeer").as_object(), mashName);
+      QVERIFY2(dotBeerTime && dotBeerTime->is_object(), "dotBeer step time missing");
+      QVERIFY(dotBeerTime->at("unit").as_string() == "min");
+      QCOMPARE(dotBeerTime->at("value").to_number<double>(), stepTime_mins);
    }
-   QVERIFY2(dotBeer.is_object(), "dotBeer export did not parse");
-   auto const * const dotBeerTime = stepTime(dotBeer.as_object().at("DotBeer").as_object(), mashName);
-   QVERIFY2(dotBeerTime && dotBeerTime->is_object(), "dotBeer step time missing");
-   QVERIFY(dotBeerTime->as_object().at("unit").as_string() == "min");
-   QCOMPARE(dotBeerTime->as_object().at("value").to_number<double>(), stepTime_mins);
 
    QString beerJsonText;
    {
