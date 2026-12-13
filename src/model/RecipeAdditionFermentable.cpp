@@ -134,15 +134,24 @@ bool RecipeAdditionFermentable::addAfterBoil() const {
    return true;
 }
 
-double RecipeAdditionFermentable::equivSucrose_kg() const {
-   // .:TBD:. Not clear what we should return (or whether we should even be called) if amount is a volume
-   auto const & amount = this->amount();
-   if (amount.unit != &Measurement::Units::kilograms) {
-      qWarning() << Q_FUNC_INFO << "Trying to calculate equivSucrose_kg for Fermentable amount of" << amount;
+double RecipeAdditionFermentable::mass_kg() const {
+   if (this->amountIsWeight()) {
+      return this->quantity();
    }
    auto const & fermentable = this->fermentable();
+   if (!fermentable) {
+      // Without a Fermentable, we have no idea of density, but this shouldn't happen
+      qWarning() << Q_FUNC_INFO << "No Fermentable for" << *this << ", so treating volume as mass";
+      return this->quantity();
+   }
+   // Note that, for a volume, we store liters
+   return this->quantity() * fermentable->typicalDensity_kgL();
+}
+
+double RecipeAdditionFermentable::equivSucrose_kg() const {
+   auto const & fermentable = this->fermentable();
    double const ret =
-      amount.quantity * fermentable->effectiveFineGrindYield_pct().value_or(0.0) *
+      this->mass_kg() * fermentable->effectiveFineGrindYield_pct().value_or(0.0) *
       (1.0 - fermentable->moisture_pct().value_or(0.0) / 100.0) / 100.0;
 
    // If this is a steeped grain...

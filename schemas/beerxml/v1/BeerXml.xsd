@@ -1028,10 +1028,15 @@
          <xs:element name="NAME" type="NonBlankString"/>
          <xs:element name="VERSION" type="xs:nonNegativeInteger" minOccurs="0" maxOccurs="1"/>
          <xs:element name="directions" type="xs:string"/>
-         <xs:element name="hasTimer" type="RobustBoolean"/>
-         <xs:element name="timervalue" type="xs:string"/> <!-- NB lowercase not camelCase. AFAICT this is a display-only value and should be blank if hasTimer is FALSE -->
-         <xs:element name="completed" type="RobustBoolean"/>
-         <xs:element name="interval" type="DurationInMinutes"/>
+         <!-- hasTimer, timervalue and completed were never used by Brewken/Brewtarget, and are no longer written.  We
+              still allow them (but ignore them) so that files written by older versions can be read. -->
+         <xs:element name="hasTimer" type="RobustBoolean" minOccurs="0" maxOccurs="1"/>
+         <!-- NB lowercase not camelCase -->
+         <xs:element name="timervalue" type="xs:string" minOccurs="0" maxOccurs="1"/>
+         <xs:element name="completed" type="RobustBoolean" minOccurs="0" maxOccurs="1"/>
+         <!-- Time before the end of the stage (eg boil) in minutes.  Not written if the instruction is not tied to a
+              time. -->
+         <xs:element name="interval" type="DurationInMinutes" minOccurs="0" maxOccurs="1"/>
       </xs:all>
    </xs:complexType>
 

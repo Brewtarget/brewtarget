@@ -117,6 +117,15 @@ namespace PhysicalConstants {
    double constexpr liquidExtractDensity_kgL = 1.412;
    //! \brief Dry extract density in kg per L.
    double constexpr dryExtractDensity_kgL = sucroseDensity_kgL;
+   //! \brief Typical density of honey in kg per L.  (Varies with water content, but is generally 1.38–1.45.)
+   double constexpr honeyDensity_kgL = 1.42;
+   /**
+    * \brief Typical density of fruit juice in kg per L.  (Most unconcentrated juices are in the range 1.04–1.06, eg
+    *        apple juice is typically around SG 1.045–1.050.)
+    */
+   double constexpr juiceDensity_kgL = 1.05;
+   //! \brief Density of water in kg per L.  (Used as a rough estimate for fermentables we don't otherwise know about.)
+   double constexpr waterDensity_kgL = 1.0;
 
    //! \brief How many liters of water get absorbed by 1 kg of grain.
    double constexpr grainAbsorption_Lkg = 1.085;

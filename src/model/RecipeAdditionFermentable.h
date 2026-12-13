@@ -103,6 +103,16 @@ public:
    //! \brief The maximum kg of equivalent glucose that will come from this Fermentable addition.
    double equivSucrose_kg() const;
 
+   /**
+    * \brief The mass of this addition in kg.  If the addition is measured by volume (eg liquid extract, honey or juice
+    *        measured in liters), this is estimated from the typical density of that type of fermentable (see
+    *        \c Fermentable::typicalDensity_kgL).
+    *
+    *        Calculations that work in terms of mass (eg gravity, color, IBUs from hopped extract) should use this
+    *        rather than \c amount().quantity.
+    */
+   double mass_kg() const;
+
    virtual NamedEntity * ensureExists(BtStringConst const & property) override;
 
 protected:

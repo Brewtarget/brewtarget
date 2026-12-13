@@ -393,7 +393,12 @@ void Misc::setWaterAgentPercentAcid(std::optional<double> const val) {
 // million.  The caller typically needs to do it again to go from kilograms to grams.)
 //
 template<Water::MineralIon ion> double Misc::concentrationPerGramPerLiter_massConcPpm(Misc::WaterAgentType const waterAgentType) {
-   // TODO: This is a placeholder.  Ultimately, we should have a specialisation for each ion
+   //
+   // There are specialisations below for each ion that one of our water agents can supply.  For the others (copper,
+   // iron, manganese and nitrate), none of our water agents contains any, so the answer is always zero.
+   //
+   // TBD: We should have a look at whether we want to add any water agents that have these other ions...
+   //
    qDebug() << Q_FUNC_INFO << ion << waterAgentType;
    return 0.0;
 }

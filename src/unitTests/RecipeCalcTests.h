@@ -191,6 +191,19 @@ private slots:
    void testTimeWeightedBoilGravity();
 
    /**
+    * \brief Verify that, when mash (or boil or fermentation) steps are reordered, inserted, deleted or replaced, the
+    *        step numbers of the recipe additions that refer to them are updated to match.  Also tests
+    *        \c OwnedSetHelper::oldToNewPositions directly.
+    */
+   void testAdditionStepsFollowStepChanges();
+
+   /**
+    * \brief Verify that \c Mash::finalRestTemp_c (used for the brew log's final mash temperature) ignores sparge steps
+    *        and any mash-out.
+    */
+   void testMashFinalRestTemp();
+
+   /**
     * \brief Verify that taking a snapshot of a recipe (ie copying it and making the copy the original's ancestor, as
     *        the "Snapshot Recipe" context menu action and automatic versioning both do) works for a recipe with first
     *        wort, boil and post-boil hop additions.  In particular:

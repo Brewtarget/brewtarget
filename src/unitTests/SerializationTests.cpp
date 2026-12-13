@@ -1603,8 +1603,8 @@ void SerializationTests::testOmitEmptyOptionalFields() {
       ObjectStoreWrapper::insert(boil);
       auto mash = std::make_shared<Mash>("Mash Without Steps");
       ObjectStoreWrapper::insert(mash);
-      // timervalue is required, and blank when the instruction has no timer.  A freestanding INSTRUCTION is not valid
-      // BeerXML, so it lives on a recipe.
+      // An instruction with no interval.  We no longer write the unused hasTimer, timervalue and completed fields, and
+      // interval is optional.  A freestanding INSTRUCTION is not valid BeerXML, so it lives on a recipe.
       auto instruction = std::make_shared<Instruction>("Instruction With Blank Timer");
       instruction->setDirections("Heat the water");
       ObjectStoreWrapper::insert(instruction);
@@ -1691,7 +1691,9 @@ void SerializationTests::testOmitEmptyOptionalFields() {
    QVERIFY2(styleXml.contains("<IBU_MIN>0</IBU_MIN>" ) && styleXml.contains("<IBU_MAX>0</IBU_MAX>" ), qPrintable(styleXml));
    QVERIFY2(styleXml.contains("<COLOR_MIN>0</COLOR_MIN>") && styleXml.contains("<COLOR_MAX>0</COLOR_MAX>"), qPrintable(styleXml));
    QString const instructionXml = namedXmlRecord(beerXml, "INSTRUCTION", "Instruction With Blank Timer");
-   QVERIFY2(instructionXml.contains("<timervalue></timervalue>"), qPrintable(instructionXml));
+   QVERIFY2(instructionXml.contains("<directions>Heat the water</directions>"), qPrintable(instructionXml));
+   QVERIFY2(!instructionXml.contains("<timervalue") && !instructionXml.contains("<hasTimer") &&
+            !instructionXml.contains("<completed") && !instructionXml.contains("<interval"), qPrintable(instructionXml));
    QString const mashXml = namedXmlRecord(beerXml, "MASH", "Mash Without Steps");
    QVERIFY2(mashXml.contains("<MASH_STEPS>"), qPrintable(mashXml));
    QString const unnamedMashXml = namedXmlRecord(beerXml, "MASH", "");

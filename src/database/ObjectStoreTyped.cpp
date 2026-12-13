@@ -750,9 +750,6 @@ namespace {
          {ObjectStore::FieldType::Int   , {"recipe_id"    }, PropertyNames::EnumeratedBase::ownerId   , &PRIMARY_TABLE<Recipe>},
          {ObjectStore::FieldType::Int   , {"step_number"  }, PropertyNames::EnumeratedBase::sequenceNumber},
          {ObjectStore::FieldType::String, {"directions"   }, PropertyNames::Instruction::directions   },
-         {ObjectStore::FieldType::Bool  , {"has_timer"    }, PropertyNames::Instruction::hasTimer     },
-         {ObjectStore::FieldType::String, {"timer_value"  }, PropertyNames::Instruction::timerValue   },
-         {ObjectStore::FieldType::Bool  , {"completed"    }, PropertyNames::Instruction::completed    },
          {ObjectStore::FieldType::Double, {"interval_mins"}, PropertyNames::Instruction::interval_mins},
       },
       {&NAMED_ENTITY_COMMON_FIELDS}

@@ -603,6 +603,12 @@ public:
     */
    bool    isExistingSugar       () const;
 
+   /**
+    * \brief The typical density, in kg per liter, of this type of \c Fermentable.  Used to convert between mass and
+    *        volume.
+    */
+   double typicalDensity_kgL() const;
+
    //============================================ "SETTER" MEMBER FUNCTIONS ============================================
    void setType                     (Type                      const   val);
    void setColor_lovibond           (double                    const   val);

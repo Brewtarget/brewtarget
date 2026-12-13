@@ -1,5 +1,6 @@
-/*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+/*======================================================================================================================
  * serialization/xml/BeerXml.cpp is part of Brewtarget, and is copyright the following authors 2020-2026:
+ *   • Mattias Måhl <mattias@kejsarsten.com>
  *   • Matt Young <mfsy@yahoo.com>
  *   • Mik Firestone <mikfire@gmail.com>
  *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
@@ -843,9 +844,11 @@ namespace {
          {XmlRecordDefinition::FieldType::String          , "NAME"      , PropertyNames::NamedEntity::name         },
          {XmlRecordDefinition::FieldType::RequiredConstant, "VERSION"   , VERSION1                                 },
          {XmlRecordDefinition::FieldType::String          , "directions", PropertyNames::Instruction::directions   , {}, Serialization::emptyString()},
-         {XmlRecordDefinition::FieldType::Bool            , "hasTimer"  , PropertyNames::Instruction::hasTimer     },
-         {XmlRecordDefinition::FieldType::String          , "timervalue", PropertyNames::Instruction::timerValue   , {}, Serialization::emptyString()}, // NB XPath is lowercase and property is camelCase
-         {XmlRecordDefinition::FieldType::Bool            , "completed" , PropertyNames::Instruction::completed    },
+         // Older versions of Brewken/Brewtarget wrote these three fields, but they were never used, so we ignore them
+         // on reading and no longer write them
+         {XmlRecordDefinition::FieldType::Bool            , "hasTimer"  , BtString::NULL_STR                       },
+         {XmlRecordDefinition::FieldType::String          , "timervalue", BtString::NULL_STR                       },
+         {XmlRecordDefinition::FieldType::Bool            , "completed" , BtString::NULL_STR                       },
          {XmlRecordDefinition::FieldType::Double          , "interval"  , PropertyNames::Instruction::interval_mins},
       }
    };

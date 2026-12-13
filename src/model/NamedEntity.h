@@ -32,6 +32,7 @@
 #include <QMetaProperty>
 #include <QObject>
 #include <QRegularExpression>
+#include <QString>
 #include <QVariant>
 
 #include "model/NamedEntityCasters.h"
@@ -737,22 +738,19 @@ S & operator<<(S & stream, std::shared_ptr<NamedEntity> const namedEntity) {
 }
 
 /**
- * \brief Convenience function for logging, including coping with null pointers
+ * \brief Convenience function for logging pointers to subclasses of \c NamedEntity, including coping with null
+ *        pointers.  Unlike the \c NamedEntity \c const \c * version above, for a null pointer, this tells you what sort
+ *        of object it would have pointed to.
  *
- *        std::is_base_of<NamedEntity, NE>::value is \c true if NE is \c NamedEntity or a subclass thereof
- *        std::enable_if_t<condition> is only defined if condition is true
- *        Thus std::enable_if_t<std::is_base_of<NamedEntity, NE>::value> is only defined if NE is \c NamedEntity or a
- *        subclass thereof.  This means this template should not be instantiated for any other classes.
- *
- *        .:TODO:. This isn't quite working yet!
+ *        (\c NamedEntity itself is excluded, as it is handled by the version above.)
  */
-template<class S, class NE,
-         std::enable_if_t<std::is_base_of_v<NamedEntity, NE>>>
+template<class S, class NE>
+requires (std::is_base_of_v<NamedEntity, NE> && !std::is_same_v<NE, NamedEntity>)
 S & operator<<(S & stream, NE const * namedEntity) {
    if (namedEntity) {
       stream << *namedEntity;
    } else {
-      stream << "Null " << NE::staticMetaObject.metaObject()->className();
+      stream << QString{"Null %1"}.arg(NE::staticMetaObject.className());
    }
    return stream;
 }

@@ -259,7 +259,7 @@ void RecipeExtrasWidget::updateCalories() {
    volumesAreMetric ? tr("Calories/33cl") : tr("Calories/12oz")
    );
    this->label_calories->setText(
-      QString("%1").arg(volumesAreMetric ? this->m_recipeObs->caloriesPer33cl() : this->m_recipeObs->caloriesPerUs12oz(),
+      QString("%1").arg(this->m_recipeObs->caloriesPerServing_kcal(volumesAreMetric),
                         0,
                         'f',
                         0)

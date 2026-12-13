@@ -447,7 +447,7 @@ QString BrewDayScrollWidget::buildTitleTable(bool includeImage) {
             .arg(tr("ABV"))
             .arg(Measurement::displayQuantity(m_recObs->ABV_pct(), 1) )
             .arg(metricVolume ? tr("Estimated calories (per 33 cl)") : tr("Estimated calories (per 12 oz)"))
-            .arg(Measurement::displayQuantity(metricVolume ? this->m_recObs->caloriesPer33cl() : this->m_recObs->caloriesPerUs12oz(), 0) );
+            .arg(Measurement::displayQuantity(this->m_recObs->caloriesPerServing_kcal(metricVolume), 0) );
 
    body += "</table>";
 
@@ -469,8 +469,8 @@ QString BrewDayScrollWidget::buildInstructionTable() {
       auto instruction = instructions[ii];
 
       QString stepTime;
-      if (instruction->interval_mins() > 0.0 ) {
-         stepTime = Measurement::displayAmount(Measurement::Amount{instruction->interval_mins(), Measurement::Units::minutes}, 0);
+      if (auto const interval_mins = instruction->interval_mins(); interval_mins && *interval_mins > 0.0) {
+         stepTime = Measurement::displayAmount(Measurement::Amount{*interval_mins, Measurement::Units::minutes}, 0);
       } else {
          stepTime = "--";
       }

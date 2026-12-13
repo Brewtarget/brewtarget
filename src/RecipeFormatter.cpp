@@ -372,7 +372,7 @@ public:
       body += QString("<td align=\"right\" class=\"right\">%1</td>"
                      "<td class=\"value\">%2</td></tr>")
             .arg(displayMetricVolumes ? tr("Estimated calories (per 33 cl)") : tr("Estimated calories (per 12 oz)"))
-            .arg(Measurement::displayQuantity(displayMetricVolumes ? rec->caloriesPer33cl() : rec->caloriesPerUs12oz(), 0) );
+            .arg(Measurement::displayQuantity(rec->caloriesPerServing_kcal(displayMetricVolumes), 0) );
 
       body += "</table>";
 

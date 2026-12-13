@@ -178,7 +178,11 @@ protected:
    virtual void swap(NamedEntity & other) noexcept override;
 
 public:
-   // .:TODO:. On a base or target profile, bicarbonate and alkalinity cannot both be used. I'm gonna have fun figuring that out
+   //
+   // Note that bicarbonate (plus carbonate) and alkalinity are two ways of expressing the same thing, so, where both
+   // are set, we need a rule for which to use.  In \c alkalinity_mEqPerL, \c alkalinity_ppm takes precedence when it
+   // is set; otherwise we use \c bicarbonate_ppm and \c carbonate_ppm.
+   //
 
    //=================================================== PROPERTIES ====================================================
    //! \brief The ppm of calcium.  Required in BeerXML and BeerJSON.
