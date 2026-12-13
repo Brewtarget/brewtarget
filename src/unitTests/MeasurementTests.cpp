@@ -19,6 +19,7 @@
 
 #include <cmath>
 #include <utility>
+#include <vector>
 
 #include <QDebug>
 #include <QString>
@@ -28,6 +29,7 @@
 #include <QWidget>
 
 #include "calculations/Algorithms.h"
+#include "calculations/RefractometerMethods.h"
 #include "Localization.h"
 #include "measurement/Measurement.h"
 #include "measurement/NonPhysicalQuantity.h"
@@ -420,6 +422,138 @@ void MeasurementTests::testAlgorithms() {
          "Error converting Specific Gravity to Brix"
       );
    }
+   return;
+}
+
+void MeasurementTests::testRefractometer() {
+   using RefractometerMethods::RefractometerFormula;
+
+   // The tests below change the (global) formula and wort correction factor, so remember the current values in order
+   // to put them back at the end.
+   auto   const savedFormula = RefractometerMethods::formula;
+   double const savedWcf     = RefractometerMethods::wortCorrectionFactor;
+
+   std::vector<RefractometerFormula> const allFormulae{
+      RefractometerFormula::NovotnyQuadratic,
+      RefractometerFormula::NovotnyLinear   ,
+      RefractometerFormula::TerrillCubic    ,
+      RefractometerFormula::TerrillLinear   ,
+   };
+
+   //
+   // Every formula should have a serialisation string and a display name, and the string should map back to the
+   // formula.
+   //
+   for (auto const formula : allFormulae) {
+      QString const serialised = RefractometerMethods::formulaStringMapping[formula];
+      QVERIFY(!serialised.isEmpty());
+      QVERIFY(!RefractometerMethods::formulaDisplayNames[formula].isEmpty());
+      QVERIFY(RefractometerMethods::formulaStringMapping.stringToEnum<RefractometerFormula>(serialised) == formula);
+   }
+
+   //
+   // Check each formula against values calculated by hand from the published coefficients.  This is mostly to catch
+   // typos in the coefficients (or getting the formulae mixed up).
+   //
+   // With the WCF set to 1.0, the current reading is used as is.
+   //
+   struct RefractometerTestCase {
+      RefractometerFormula formula;
+      double originalExtract_plato;
+      double currentReading_brix;
+      double expectedSg;
+   };
+   std::vector<RefractometerTestCase> const testCases{
+      {RefractometerFormula::NovotnyQuadratic, 12.0, 6.0, 1.008902},
+      {RefractometerFormula::NovotnyLinear   , 12.0, 6.0, 1.009468},
+      {RefractometerFormula::TerrillCubic    , 12.0, 6.0, 1.011679},
+      {RefractometerFormula::TerrillLinear   , 12.0, 6.0, 1.010683},
+      {RefractometerFormula::NovotnyQuadratic, 20.0, 9.0, 1.009423},
+      {RefractometerFormula::NovotnyLinear   , 20.0, 9.0, 1.009504},
+      {RefractometerFormula::TerrillCubic    , 20.0, 9.0, 1.011197},
+      {RefractometerFormula::TerrillLinear   , 20.0, 9.0, 1.014310},
+   };
+   RefractometerMethods::wortCorrectionFactor = 1.0;
+   for (auto const & testCase : testCases) {
+      RefractometerMethods::formula = testCase.formula;
+      double const sg = RefractometerMethods::apparentSg(testCase.originalExtract_plato, testCase.currentReading_brix);
+      qDebug() <<
+         Q_FUNC_INFO << RefractometerMethods::formulaStringMapping[testCase.formula] << "OE" <<
+         testCase.originalExtract_plato << "°P, current" << testCase.currentReading_brix << "Brix -> SG" << sg <<
+         "(expected" << testCase.expectedSg << ")";
+      QVERIFY(fuzzyComp(sg, testCase.expectedSg, 0.000001));
+   }
+
+   //
+   // The wort correction factor should be applied to the current reading (but not the original extract, which the
+   // caller is expected to have corrected already).  So, with a WCF of 1.04, a current reading of 6.24 Brix should give
+   // the same result as a reading of 6.0 with a WCF of 1.0.
+   //
+   for (auto const formula : allFormulae) {
+      RefractometerMethods::formula = formula;
+      RefractometerMethods::wortCorrectionFactor = 1.0;
+      double const uncorrected = RefractometerMethods::apparentSg(12.0, 6.0);
+      RefractometerMethods::wortCorrectionFactor = 1.04;
+      double const corrected = RefractometerMethods::apparentSg(12.0, 6.24);
+      QVERIFY(fuzzyComp(corrected, uncorrected, 0.0000001));
+   }
+
+   //
+   // For a given original extract, a lower current reading means more sugar has been fermented, so should always give
+   // a lower gravity.  We check this over a typical range of beers, from about half to about 90% apparent
+   // attenuation.  (We don't check the formulae agree with each other, as they don't particularly!)
+   //
+   RefractometerMethods::wortCorrectionFactor = 1.0;
+   for (auto const formula : allFormulae) {
+      RefractometerMethods::formula = formula;
+      for (double originalExtract_plato = 8.0; originalExtract_plato <= 22.0; originalExtract_plato += 2.0) {
+         double previousSg = 0.0;
+         for (double fraction = 0.35; fraction <= 0.75; fraction += 0.05) {
+            double const sg = RefractometerMethods::apparentSg(originalExtract_plato,
+                                                               originalExtract_plato * fraction);
+            QVERIFY2(sg > previousSg, qPrintable(
+               QString("%1: SG not increasing with current reading at OE %2°P, current %3 Brix").arg(
+                  RefractometerMethods::formulaStringMapping[formula]
+               ).arg(originalExtract_plato).arg(originalExtract_plato * fraction)
+            ));
+            // Should also be a plausible final or current gravity for beer
+            QVERIFY(0.990 < sg && sg < Algorithms::PlatoToSG_20C20C(originalExtract_plato));
+            previousSg = sg;
+         }
+      }
+   }
+
+   //
+   // An implausible WCF should never be used -- we fall back to the default.
+   //
+   RefractometerMethods::formula = RefractometerFormula::NovotnyLinear;
+   RefractometerMethods::wortCorrectionFactor = RefractometerMethods::default_wortCorrectionFactor;
+   double const sgWithDefaultWcf = RefractometerMethods::apparentSg(12.0, 6.0);
+   RefractometerMethods::wortCorrectionFactor = 0.0;
+   QVERIFY(fuzzyComp(RefractometerMethods::apparentSg(12.0, 6.0), sgWithDefaultWcf, 0.0000001));
+
+   QVERIFY( RefractometerMethods::isPlausibleWortCorrectionFactor(1.0 ));
+   QVERIFY( RefractometerMethods::isPlausibleWortCorrectionFactor(1.04));
+   QVERIFY(!RefractometerMethods::isPlausibleWortCorrectionFactor(0.0 ));
+   QVERIFY(!RefractometerMethods::isPlausibleWortCorrectionFactor(0.5 ));
+   QVERIFY(!RefractometerMethods::isPlausibleWortCorrectionFactor(1.5 ));
+   QVERIFY(!RefractometerMethods::isPlausibleWortCorrectionFactor(104.0)); // Eg user entered a percentage
+
+   //
+   // Working out the WCF from a refractometer reading and a hydrometer reading of the same wort.  A wort of 12°P that
+   // reads 12.48 Brix on the refractometer implies a WCF of 1.04.
+   //
+   auto const impliedWcf = RefractometerMethods::impliedWortCorrectionFactor(12.48, Algorithms::PlatoToSG_20C20C(12.0));
+   QVERIFY(impliedWcf.has_value());
+   qDebug() << Q_FUNC_INFO << "Implied WCF" << *impliedWcf;
+   QVERIFY(fuzzyComp(*impliedWcf, 1.04, 0.001));
+   // Nonsense inputs should give no answer rather than, eg, dividing by zero
+   QVERIFY(!RefractometerMethods::impliedWortCorrectionFactor(12.0, 1.000).has_value());
+   QVERIFY(!RefractometerMethods::impliedWortCorrectionFactor(12.0, 0.995).has_value());
+   QVERIFY(!RefractometerMethods::impliedWortCorrectionFactor( 0.0, 1.048).has_value());
+
+   RefractometerMethods::formula              = savedFormula;
+   RefractometerMethods::wortCorrectionFactor = savedWcf;
    return;
 }
 

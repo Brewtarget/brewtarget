@@ -13,15 +13,19 @@ happens, so I'm now setting it to a slightly arbitrary time early in the morning
 
 ## v5.5.0
 Bug fixes and new features
+Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that is more confusing than helpful.
 
 ### New Features
 * Color bar now shows beer glass below, and is adjustable for glass width. [1175](https://github.com/Brewtarget/brewtarget/issues/1175)
-* Plain number fields (eg taste rating, total hop oil) no longer show unnecessary trailing zeroes, and you can choose the
-  maximum number of decimal places by right-clicking the field label (or column heading)
+* Plain number fields (eg taste rating, total hop oil) no longer show unnecessary trailing zeroes, and you can choose
+  the maximum number of decimal places by right-clicking the field label (or column heading)
 * New "Past Brews" sub-menu on the Recipe menu lists all the brew logs for the current recipe
-* "Brew It!" on the toolbar and Recipe menu now always brews the recipe shown in the main window
-* "Brew It!" now asks for confirmation if the recipe is a snapshot rather than the latest version
+* "Brew It!" on the toolbar and Recipe menu now always brews the recipe shown in the main window.  It also now asks for
+  confirmation if the recipe is a snapshot rather than the latest version
 * Opening a brew log now always switches to the recipe (or recipe snapshot) that was brewed
+* Refractometer tool now applies a wort correction factor, which it can measure from a hydrometer reading, and offers a
+  choice of Novotný and Terrill formulas for correcting readings during fermentation
+  [1228](https://github.com/Brewtarget/brewtarget/issues/1228)
 
 ### Bug Fixes
 * Recipe taste rating - UI does not allow decimals [1186](https://github.com/Brewtarget/brewtarget/issues/1186)

@@ -59,15 +59,31 @@ sugar (sucrose) or dry malt extract.
 === Refractometer Tools
 
 Once fermentation has started, the alcohol throws out a refractometer's readings.  This tool corrects for that.  Enter
-the original gravity -- either in Plato as you read it on the refractometer before fermentation, or as an SG -- and the
-current reading in Plato.  You get:
+the original gravity -- either as you read it on the refractometer (in Brix) before fermentation, or as an SG measured
+with a hydrometer -- and the current refractometer reading.  You get:
 
 * the actual current gravity;
 * the ABV and the ABW (alcohol by weight);
 * the refractive index and real extract.
 
-The tool doesn't apply a wort correction factor.  If your refractometer needs one, apply it to the readings before
-entering them.
+Enter the readings exactly as you read them off the refractometer: the tool applies the *wort correction factor*
+(WCF) itself.  A refractometer is calibrated for pure sugar solutions, so its Brix reading of wort is typically a few
+percent higher than the true value a hydrometer would give.  The WCF is the ratio between the two.  It varies from one
+refractometer to another; 1.04 is typical, and is the default.  To measure yours, take a refractometer reading and a
+hydrometer reading of the same unfermented wort, and enter both as the original gravity.  The tool shows the WCF they
+imply, with a button to use it.  (When you give both, the calculations use the hydrometer reading.)  The WCF and the
+formula are remembered for next time.
+
+There are several formulas for correcting a refractometer reading for alcohol, and brewers don't agree on which is
+best.  You can choose between:
+
+* *Novotný* (quadratic or linear), from Petr Novotný's 2017 article in Zymurgy.  These are intended to work at any
+  point during fermentation.  The quadratic one, which is the default, is said to be slightly more precise.
+* *Terrill* (cubic or linear), from Sean Terrill's 2011 work.  These were fitted to well-fermented beers, so are less
+  reliable early in fermentation.
+
+If you have a hydrometer, comparing its reading at the end of a few fermentations with the tool's results is the best
+way to decide which formula suits your beers and your refractometer.
 
 === Scale Recipe
 

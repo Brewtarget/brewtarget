@@ -62,6 +62,11 @@ private slots:
    void testAlgorithms();
 
    /**
+    * \brief Verify the refractometer formulae and wort correction factor handling in \c RefractometerMethods
+    */
+   void testRefractometer();
+
+   /**
     * \brief Verify that the user can choose the number of decimal places for a percentage field (via its
     *        \c SmartLabel), and that showing a value rounded does not change the value we read back from the field.
     */

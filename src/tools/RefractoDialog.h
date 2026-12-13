@@ -18,6 +18,8 @@
 #define TOOLS_REFRACTODIALOG_H
 #pragma once
 
+#include <optional>
+
 #include <QDialog>
 #include <QWidget>
 #include "ui_refractoDialog.h"
@@ -26,6 +28,8 @@
  * \class RefractoDialog
  *
  * \brief Dialog for calculating refractometer stuff.
+ *
+ *        See \c RefractometerMethods for the formulae and the wort correction factor.
  */
 class RefractoDialog : public QDialog, public Ui::refractoDialog {
    Q_OBJECT
@@ -35,9 +39,19 @@ public:
 
 private slots:
    void calculate();
+   //! \brief Called when the user picks a different formula
+   void formulaChanged();
+   //! \brief Sets the wort correction factor to the value implied by the original reading and hydrometer OG
+   void useImpliedWcf();
 
 private:
    void clearOutputFields();
+
+   /**
+    * \brief If the user has given us both an original refractometer reading and a hydrometer OG, this is the wort
+    *        correction factor that they imply.
+    */
+   std::optional<double> m_impliedWcf = std::nullopt;
 protected:
    /**
     * \brief Overrides \c QWidget::changeEvent so that, on \c QEvent::LanguageChange, we update our text to the new

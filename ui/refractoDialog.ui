@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>434</width>
-    <height>256</height>
+    <width>560</width>
+    <height>320</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -23,11 +23,62 @@
        </property>
        <layout class="QVBoxLayout" name="verticalLayout_2">
         <item>
+         <layout class="QFormLayout" name="formLayout_settings">
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_wcf">
+            <property name="text">
+             <string>Wort correction factor</string>
+            </property>
+            <property name="buddy">
+             <cstring>lineEdit_wcf</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="SmartLineEdit" name="lineEdit_wcf">
+            <property name="maximumSize">
+             <size>
+              <width>128</width>
+              <height>16777215</height>
+             </size>
+            </property>
+            <property name="toolTip">
+             <string>Your refractometer's wort correction factor (WCF): its Brix reading of unfermented wort divided by the true Plato value (eg from a hydrometer).  Typically about 1.04.  To measure it, enter both an original reading and a hydrometer OG below.</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_formula">
+            <property name="text">
+             <string>Formula</string>
+            </property>
+            <property name="buddy">
+             <cstring>comboBox_formula</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="BtComboBoxEnum" name="comboBox_formula">
+            <property name="toolTip">
+             <string>Formula for estimating gravity once fermentation has started.  Novotný's formulae are intended to work throughout fermentation; Terrill's were fitted to well-fermented beer.</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="Line" name="line_settings">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+         </widget>
+        </item>
+        <item>
          <layout class="QFormLayout" name="formLayout">
           <item row="0" column="0">
            <widget class="QLabel" name="label_op">
             <property name="text">
-             <string>Original Plato</string>
+             <string>Original reading (Brix)</string>
             </property>
             <property name="buddy">
              <cstring>lineEdit_op</cstring>
@@ -46,14 +97,14 @@
              <bool>true</bool>
             </property>
             <property name="toolTip">
-             <string>Measured original plato</string>
+             <string>Refractometer reading of the unfermented wort, as read off the instrument (ie before applying the wort correction factor)</string>
             </property>
            </widget>
           </item>
           <item row="1" column="0">
            <widget class="QLabel" name="label_inputOG">
             <property name="text">
-             <string>OG (20 C)</string>
+             <string>or hydrometer OG (20°C)</string>
             </property>
             <property name="buddy">
              <cstring>lineEdit_inputOG</cstring>
@@ -69,7 +120,7 @@
              </size>
             </property>
             <property name="toolTip">
-             <string>Measured original gravity</string>
+             <string>Original gravity measured with a hydrometer.  If you give this as well as the original refractometer reading, it is used in preference, and we show the wort correction factor that the two readings imply.</string>
             </property>
            </widget>
           </item>
@@ -87,7 +138,7 @@
           <item row="0" column="0">
            <widget class="QLabel" name="label_cp">
             <property name="text">
-             <string>Current Plato</string>
+             <string>Current reading (Brix)</string>
             </property>
             <property name="buddy">
              <cstring>lineEdit_cp</cstring>
@@ -103,7 +154,7 @@
              </size>
             </property>
             <property name="toolTip">
-             <string>Current measured plato</string>
+             <string>Current refractometer reading, as read off the instrument</string>
             </property>
            </widget>
           </item>
@@ -134,10 +185,21 @@
         <number>0</number>
        </property>
        <item>
-        <!-- Shown if the original gravity and original Plato that the user entered don't agree -->
+        <!-- Shown if the user has entered both an original refractometer reading and a hydrometer OG -->
         <widget class="QLabel" name="label_warning">
          <property name="wordWrap">
           <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <!-- Shown if the user has entered both an original refractometer reading and a hydrometer OG -->
+        <widget class="QPushButton" name="pushButton_useImpliedWcf">
+         <property name="text">
+          <string>Use this factor</string>
+         </property>
+         <property name="toolTip">
+          <string>Set the wort correction factor to the value implied by your original refractometer reading and hydrometer OG</string>
          </property>
         </widget>
        </item>
@@ -302,6 +364,11 @@
  </widget>
  <customwidgets>
   <customwidget>
+   <class>BtComboBoxEnum</class>
+   <extends>QComboBox</extends>
+   <header>widgets/BtComboBoxEnum.h</header>
+  </customwidget>
+  <customwidget>
    <class>SmartLabel</class>
    <extends>QLabel</extends>
    <header>widgets/SmartLabel.h</header>
@@ -316,6 +383,8 @@
   </customwidget>
  </customwidgets>
  <tabstops>
+  <tabstop>lineEdit_wcf</tabstop>
+  <tabstop>comboBox_formula</tabstop>
   <tabstop>lineEdit_op</tabstop>
   <tabstop>lineEdit_inputOG</tabstop>
   <tabstop>lineEdit_cp</tabstop>

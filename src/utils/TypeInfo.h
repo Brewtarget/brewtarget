@@ -143,6 +143,7 @@ struct TypeInfo {
       RecipeAdditionMiscUse               ,  // RecipeAdditionMisc::Use
       RecipeAdditionStage                 ,  // RecipeAddition::Stage
       RecipeType                          ,  // Recipe::Type
+      RefractometerFormula                ,  // RefractometerMethods::RefractometerFormula
       SptrBoil                            ,  // std::shared_ptr<Boil            >
       SptrBrewLog                         ,  // std::shared_ptr<BrewLog         >
       SptrEquipment                       ,  // std::shared_ptr<Equipment       >

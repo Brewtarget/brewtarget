@@ -17,6 +17,7 @@
 
 #include "calculations/ColorMethods.h"
 #include "calculations/IbuMethods.h"
+#include "calculations/RefractometerMethods.h"
 #include "model/BoilStep.h"
 #include "model/Fermentable.h"
 #include "model/Fermentation.h"
@@ -87,6 +88,7 @@ template<> TypeInfo::Index TypeInfo::indexOf<Recipe::Type                       
 template<> TypeInfo::Index TypeInfo::indexOf<RecipeAddition::Stage                            >() { return Index::RecipeAdditionStage                 ; }
 template<> TypeInfo::Index TypeInfo::indexOf<RecipeAdditionHop::Use                           >() { return Index::RecipeAdditionHopUse                ; }
 template<> TypeInfo::Index TypeInfo::indexOf<RecipeAdditionMisc::Use                          >() { return Index::RecipeAdditionMiscUse               ; }
+template<> TypeInfo::Index TypeInfo::indexOf<RefractometerMethods::RefractometerFormula       >() { return Index::RefractometerFormula                ; }
 template<> TypeInfo::Index TypeInfo::indexOf<StockUse::Reason                                 >() { return Index::StockUseReason                      ; }
 template<> TypeInfo::Index TypeInfo::indexOf<Style::Type                                      >() { return Index::StyleType                           ; }
 template<> TypeInfo::Index TypeInfo::indexOf<Yeast *                                          >() { return Index::YeastPtr                            ; }
@@ -143,6 +145,7 @@ QString TypeInfo::indexName(Index const index) {
       case TypeInfo::Index::RecipeAdditionMiscUse               : return "RecipeAdditionMiscUse"               ;
       case TypeInfo::Index::RecipeAdditionStage                 : return "RecipeAdditionStage"                 ;
       case TypeInfo::Index::RecipeType                          : return "RecipeType"                          ;
+      case TypeInfo::Index::RefractometerFormula                : return "RefractometerFormula"                ;
       case TypeInfo::Index::SptrBoil                            : return "SptrBoil"                            ;
       case TypeInfo::Index::SptrBrewLog                         : return "SptrBrewLog"                         ;
       case TypeInfo::Index::SptrEquipment                       : return "SptrEquipment"                       ;

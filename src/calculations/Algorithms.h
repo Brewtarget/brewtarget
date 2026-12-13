@@ -116,16 +116,9 @@ namespace Algorithms {
     * \param wort_l liters of wort
     */
    double platoFromSugarMassAndWortVolume( double sugar_kg, double wort_l );
-   //! \brief Gets ABV by using current gravity reading and brix reading.
-   double getABVBySGPlato( double sg, double plato );
-   //! \brief Gets ABW from current gravity and plato.
-   double getABWBySGPlato( double sg, double plato );
-   //! \brief Gives you the SG from the starting plato and current plato.
-   double sgByStartingPlato( double startingPlato, double currentPlato );
-   //! \brief Returns the refractive index from plato.
+   //! \brief Returns the refractive index from plato.  (For converting refractometer readings to SG, see
+   //!        \c RefractometerMethods.)
    double refractiveIndex( double plato );
-   //! \brief Corrects the apparent extract 'plato' to the real extract using current gravity 'sg'.
-   double realExtract( double sg, double plato );
    //! \brief Calculate ABV from OG and FG
    double abvFromOgAndFg(double og, double fg);
    //! \brief Correct specific gravity reading for the temperature at which it was taken
