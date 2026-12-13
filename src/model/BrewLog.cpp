@@ -289,31 +289,17 @@ void BrewLog::populateNote(Recipe * recipe) {
    if (recipe->mash()) {
       if (auto const steps = recipe->mash()->mashSteps();
           !steps.isEmpty()) {
-         auto mStep = steps.at(0);
-
-         //
-         // TODO: Need a slightly more sophisticated way to obtain final temperature prior to mash out (if any).
-         //       Probably should be delegated to Mash.
-         //
-         if (mStep) {
-            double const strikeTemp = mStep->infuseTemp_c().value_or(mStep->startTemp_c());
+         if (auto const firstStep = steps.at(0); firstStep) {
+            double const strikeTemp = firstStep->infuseTemp_c().value_or(firstStep->startTemp_c());
             this->setMeasuredStrikeTemp_c(strikeTemp);
             this->setExpectedStrikeTemp_c(strikeTemp);
-
-            double const endTemp = mStep->endTemp_c().value_or(mStep->startTemp_c());
-            this->setMeasuredMashFinalTemp_c(endTemp);
-            this->setExpectedMashFinalTemp_c(endTemp);
          }
+      }
 
-         if (steps.size() > 2) {
-            // NOTE: Qt will complain that steps.size()-2 is always positive,
-            // and therefore the internal assert that the index is positive is
-            // bunk. This is OK, as we just checked that we will not underflow.
-            mStep = steps.at(steps.size() - 2);
-            double const endTemp = mStep->endTemp_c().value_or(mStep->startTemp_c());
-            this->setMeasuredMashFinalTemp_c(endTemp);
-            this->setExpectedMashFinalTemp_c(endTemp);
-         }
+      // Final temperature of the mash proper, ie before any mash-out or sparge
+      if (std::optional<double> const finalRestTemp_c = recipe->mash()->finalRestTemp_c(); finalRestTemp_c) {
+         this->setMeasuredMashFinalTemp_c(*finalRestTemp_c);
+         this->setExpectedMashFinalTemp_c(*finalRestTemp_c);
       }
    }
 

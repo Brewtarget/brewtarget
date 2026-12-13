@@ -64,9 +64,6 @@ for lactose, and about 10 for maltodextrin.  The unfermentable share adds to bot
 *% Lactic Acid (by weight)* (on the *Extras* tab)::
 For acidulated malt.  The Water tab counts the acid it brings when working out the mash pH.
 
-*Bitterness (IBU*gal/lb)*::
-For pre-hopped extracts, the bitterness they add.
-
 The other fields are for your information.  In particular, *Grain Group*, *Max In Batch* and *Recommend Mash* have
 no effect on the calculations, and whether a fermentable is mashed, steeped or added after the boil depends on the
 stage you add it at in the recipe.

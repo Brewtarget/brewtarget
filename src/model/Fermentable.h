@@ -73,7 +73,6 @@ AddPropertyName(grainGroup            )
 AddPropertyName(hardnessPrpGlassy_pct )
 AddPropertyName(hardnessPrpHalf_pct   )
 AddPropertyName(hardnessPrpMealy_pct  )
-AddPropertyName(ibuGalPerLb           )
 AddPropertyName(kernelSizePrpPlump_pct)
 AddPropertyName(kernelSizePrpThin_pct )
 AddPropertyName(kolbachIndex_pct      )
@@ -133,7 +132,6 @@ public:
    static QString localisedName_hardnessPrpGlassy_pct ();
    static QString localisedName_hardnessPrpHalf_pct   ();
    static QString localisedName_hardnessPrpMealy_pct  ();
-   static QString localisedName_ibuGalPerLb           ();
    static QString localisedName_kernelSizePrpPlump_pct();
    static QString localisedName_kernelSizePrpThin_pct ();
    static QString localisedName_kolbachIndex_pct      ();
@@ -300,7 +298,6 @@ public:
     *
     *        .:TBD:. If we care about this, then it would be more consistent to store in internally as a metric measure.
     */
-   Q_PROPERTY(std::optional<double> ibuGalPerLb            READ ibuGalPerLb            WRITE setIbuGalPerLb                        )
    //! \brief Whether this fermentable is an extract.
    Q_PROPERTY(bool           isExtract              READ isExtract                                              STORED false)
    //! \brief Whether this fermentable is a sugar. Somewhat redundant, but it makes for nice symmetry elsewhere
@@ -555,7 +552,6 @@ public:
    std::optional<double>     protein_pct              () const;
    std::optional<double>     maxInBatch_pct           () const;
    std::optional<bool>       recommendMash            () const;
-   std::optional<double>     ibuGalPerLb              () const;
    // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞
    std::optional<GrainGroup> grainGroup               () const;
    std::optional<int>        grainGroupAsInt          () const;
@@ -603,6 +599,12 @@ public:
     */
    bool    isExistingSugar       () const;
 
+   /**
+    * \brief The typical density, in kg per liter, of this type of \c Fermentable.  Used to convert between mass and
+    *        volume.
+    */
+   double typicalDensity_kgL() const;
+
    //============================================ "SETTER" MEMBER FUNCTIONS ============================================
    void setType                     (Type                      const   val);
    void setColor_lovibond           (double                    const   val);
@@ -616,7 +618,6 @@ public:
    void setProtein_pct              (std::optional<double>     const   val);
    void setMaxInBatch_pct           (std::optional<double>     const   val);
    void setRecommendMash            (std::optional<bool>       const   val);
-   void setIbuGalPerLb              (std::optional<double>     const   val);
    // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞
    void setGrainGroup               (std::optional<GrainGroup> const   val);
    void setGrainGroupAsInt          (std::optional<int>        const   val);
@@ -659,7 +660,6 @@ private:
    std::optional<double>     m_protein_pct            = std::nullopt;
    std::optional<double>     m_maxInBatch_pct         = std::nullopt;
    std::optional<bool>       m_recommendMash          = std::nullopt;
-   std::optional<double>     m_ibuGalPerLb            = std::nullopt;
    // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞
    std::optional<GrainGroup> m_grainGroup             = std::nullopt;
    QString                   m_producer               = "";

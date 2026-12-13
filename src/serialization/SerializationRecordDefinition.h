@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * serialization/SerializationRecordDefinition.h is part of Brewtarget, and is copyright the following authors 2020-2024:
+ * serialization/SerializationRecordDefinition.h is part of Brewtarget, and is copyright the following authors 2020-2026:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -17,7 +17,9 @@
 #define SERIALIZATION_SERIALIZATIONRECORDDEFINITION_H
 #pragma once
 
+#include <initializer_list>
 #include <memory>
+#include <vector>
 
 #include <QList>
 #include <QString>
@@ -71,6 +73,23 @@ public:
    NamedEntityCasters const m_upAndDownCasters;
 
 };
+
+namespace Serialization {
+   /**
+    * \brief Used by the \c XmlRecordDefinition and \c JsonRecordDefinition constructors that take a list of lists of
+    *        field definitions (see comments in BeerXml.cpp for why we want those).  Just concatenates the lists.
+    */
+   template<class FieldDefinition>
+   std::vector<FieldDefinition> flattenFieldDefinitions(
+      std::initializer_list< std::initializer_list<FieldDefinition> > fieldDefinitionLists
+   ) {
+      std::vector<FieldDefinition> fieldDefinitions;
+      for (auto const & list : fieldDefinitionLists) {
+         fieldDefinitions.insert(fieldDefinitions.end(), list.begin(), list.end());
+      }
+      return fieldDefinitions;
+   }
+}
 
 /**
  * \brief Convenience function for logging

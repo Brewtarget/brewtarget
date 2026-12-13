@@ -61,18 +61,6 @@ public:
                                                                    QTextStream & userMessage,
                                                                    ImportRecordCount & stats) override;
 
-protected:
-   /**
-    * \brief We need to override \c XmlRecord::propertiesToXml for similar reasons that \c XmlRecipeRecord does.
-    */
-   virtual void subRecordToXml(QString const & baseFolderPath,
-                               XmlRecordDefinition::FieldDefinition const & fieldDefinition,
-                               XmlRecord const & subRecord,
-                               NamedEntity const & namedEntityToExport,
-                               QTextStream & out,
-                               int indentLevel,
-                               char const * const indentString) const;
-
 private:
    std::optional<double> m_tunWeight_kg          = std::nullopt;
    std::optional<double> m_tunSpecificHeat_calGC = std::nullopt;

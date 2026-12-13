@@ -113,25 +113,6 @@ private:
 
 protected:
    /**
-    * \brief Called by \c toXml to write out any fields that are themselves records.
-    *        Subclasses should provide the obvious recursive implementation.
-    * \param baseFolderPath See \c toXml
-    * \param fieldDefinition Which of the fields we're trying to export.  It will be of type \c XmlRecord::Record
-    * \param subRecord A suitably constructed subclass of \c XmlRecord that can do the export.  (Note that because
-    *                  exporting to XML is const on \c XmlRecord, we only need one of these even if there are multiple
-    *                  records to export.)
-    * \param namedEntityToExport The object containing (or referencing) the data we want to export to XML
-    * \param out Where to write the XML
-    */
-   virtual void subRecordToXml(QString const & baseFolderPath,
-                               XmlRecordDefinition::FieldDefinition const & fieldDefinition,
-                               XmlRecord const & subRecord,
-                               NamedEntity const & namedEntityToExport,
-                               QTextStream & out,
-                               int indentLevel,
-                               char const * const indentString) const;
-
-   /**
     * \brief Writes a comment to the XML output when there is no contained record to output (to make it explicit that
     *        the omission was not by accident.
     */

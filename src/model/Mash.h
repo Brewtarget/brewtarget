@@ -65,8 +65,13 @@ AddPropertyName(totalTime_mins       )
  *
  * \brief Model class for a mash record in the database.
  *
- *        .:TBD:. Mashes have a freestanding existence and can be shared between Recipes but the UI does
- *        not currently enforce them having non-empty names.
+ *        Mashes have a freestanding existence and can be shared between Recipes, so they should have names:
+ *          - When the user saves a Mash in the editor without a name, \c EditorBase gives it a default one.
+ *          - A Mash that a Recipe creates for itself (see \c Recipe::nonOptMash) is named after the Recipe.
+ *          - A Mash read in from a file without a name (which is valid in BeerXML) is named after the Recipe it is in
+ *            (see \c SerializationRecord::nameAfterContainingRecipeIfNeeded) or, if it is not in a Recipe, gets a
+ *            default name (see \c ObjectStoreUtils::normaliseName).  Either way, \c ObjectStoreUtils::normaliseName
+ *            ensures the name does not clash with an existing one.
  */
 class Mash : public NamedEntity,
              public FolderPropertyBase<Mash>,
@@ -197,6 +202,25 @@ public:
    double totalTime_mins() const;
 
    bool hasSparge() const;
+
+   /**
+    * \brief The temperature at the end of the last rest of the mash, ie before any mash-out or sparge.  This is what
+    *        \c BrewLog records as the (expected) final mash temperature.
+    *
+    *        Sparge steps come after the mash proper, so we ignore them (and anything after them).  Then, if there is
+    *        more than one remaining step and the last one is at or above \c mashOutMinTemp_c, we take it to be a
+    *        mash-out and use the step before it.
+    *
+    * \return \c std::nullopt if there are no (non-sparge) steps
+    */
+   std::optional<double> finalRestTemp_c() const;
+
+   /**
+    * \brief The lowest temperature we treat as a mash-out (rather than a saccharification rest) in
+    *        \c finalRestTemp_c.  Saccharification rests are usually no higher than about 72°C, whereas a mash-out is
+    *        typically 76–78°C.
+    */
+   static constexpr double mashOutMinTemp_c = 75.0;
 
 public slots:
    void acceptSetMemberChange(QMetaProperty, QVariant);

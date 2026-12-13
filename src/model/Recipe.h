@@ -63,13 +63,11 @@ AddPropertyName(beerAcidity_pH         )
 AddPropertyName(boil                   )
 AddPropertyName(boilGrav               )
 AddPropertyName(boilId                 )
-AddPropertyName(boilVolume_l           )
+AddPropertyName(calculatedPreBoilVolume_l)
 AddPropertyName(brewLogs               )
 AddPropertyName(brewer                 )
 AddPropertyName(calcsEnabled           )
-AddPropertyName(caloriesPer33cl        )
 AddPropertyName(energyContent_kcalL    )
-AddPropertyName(caloriesPerUs12oz      )
 AddPropertyName(caloriesPerUsPint      )
 AddPropertyName(carbonationTemp_c      )
 AddPropertyName(carbonation_vols       )
@@ -190,13 +188,11 @@ public:
    static QString localisedName_boil                   ();
    static QString localisedName_boilGrav               ();
    static QString localisedName_boilId                 ();
-   static QString localisedName_boilVolume_l           ();
+   static QString localisedName_calculatedPreBoilVolume_l();
    static QString localisedName_brewLogs               ();
    static QString localisedName_brewer                 ();
    static QString localisedName_calcsEnabled           ();
-   static QString localisedName_caloriesPer33cl        ();
    static QString localisedName_energyContent_kcalL    ();
-   static QString localisedName_caloriesPerUs12oz      ();
    static QString localisedName_caloriesPerUsPint      ();
    static QString localisedName_carbonationTemp_c      ();
    static QString localisedName_carbonation_vols       ();
@@ -364,9 +360,10 @@ public:
     *        average of two or three judges’ scores.  Equally, a brewer who tastes a batch several times might also want
     *        to record an average.
     *
-    *         .:TODO:. We need to fix the UI, which constrains this to an unsigned int and doesn't cap it.
+    *        ⮜⮜⮜ Optional in BeerXML, BeerJSON and dotBeer.  (In BeerJSON and dotBeer, \c taste is optional, but,
+    *            if present, requires both \c notes and \c rating.) ⮞⮞⮞
     */
-   Q_PROPERTY(double  tasteRating        READ tasteRating        WRITE setTasteRating      )
+   Q_PROPERTY(std::optional<double> tasteRating        READ tasteRating        WRITE setTasteRating      )
    /**
     * \brief The number of days to age the beer after bottling.  This is an optional field in BeerXML, but is not
     *        directly part of BeerJSON. .:TBD:. We should probably map this and ageTemp_c to the BeerJSON equivalent --
@@ -400,14 +397,21 @@ public:
    Q_PROPERTY(QString primingSugarName   READ primingSugarName   WRITE setPrimingSugarName )
    /**
     * \brief The temperature in °C while carbonating.  NB: This is part of BeerXML, but not BeerJSON.
+    *        ⮜⮜⮜ Optional in BeerXML ⮞⮞⮞
     *
     *        TBD: This is not currently exposed in the UI.
     */
-   Q_PROPERTY(double  carbonationTemp_c  READ carbonationTemp_c  WRITE setCarbonationTemp_c)
-   //! \brief The factor required to convert this priming agent to an equivalent amount of glucose monohyrate.
-   Q_PROPERTY(double  primingSugarEquiv  READ primingSugarEquiv  WRITE setPrimingSugarEquiv)
-   //! \brief The factor required to convert the amount of sugar required for bottles to keg (usually about 0.5).
-   Q_PROPERTY(double  kegPrimingFactor   READ kegPrimingFactor   WRITE setKegPrimingFactor )
+   Q_PROPERTY(std::optional<double> carbonationTemp_c  READ carbonationTemp_c  WRITE setCarbonationTemp_c)
+   /**
+    * \brief The factor required to convert this priming agent to an equivalent amount of glucose monohyrate.
+    *        NB: This is part of BeerXML, but not BeerJSON.  ⮜⮜⮜ Optional in BeerXML ⮞⮞⮞
+    */
+   Q_PROPERTY(std::optional<double> primingSugarEquiv  READ primingSugarEquiv  WRITE setPrimingSugarEquiv)
+   /**
+    * \brief The factor required to convert the amount of sugar required for bottles to keg (usually about 0.5).
+    *        NB: This is part of BeerXML, but not BeerJSON.  ⮜⮜⮜ Optional in BeerXML ⮞⮞⮞
+    */
+   Q_PROPERTY(std::optional<double> kegPrimingFactor   READ kegPrimingFactor   WRITE setKegPrimingFactor )
    //! \brief Whether the recipe is locked against changes
    Q_PROPERTY(bool    locked             READ locked             WRITE setLocked           )
 
@@ -469,7 +473,7 @@ public:
    //! \brief The calculated wort coming from the mash in liters.
    Q_PROPERTY(double  wortFromMash_l      READ wortFromMash_l      STORED false)
    //! \brief The calculated preboil volume in liters.
-   Q_PROPERTY(double  boilVolume_l        READ boilVolume_l        STORED false)
+   Q_PROPERTY(double  calculatedPreBoilVolume_l READ calculatedPreBoilVolume_l STORED false)
    //! \brief The calculated postboil volume in liters.
    Q_PROPERTY(double  postBoilVolume_l    READ postBoilVolume_l    STORED false)
    //! \brief The calculated final volume into the primary in liters.
@@ -487,11 +491,13 @@ public:
    Q_PROPERTY(double  packagedVolume_l    READ packagedVolume_l    STORED false)
    //! \brief The calculated energy content, in kiloalories per liter. (kcal/L).
    Q_PROPERTY(double  energyContent_kcalL READ energyContent_kcalL STORED false)
-   //! \brief The calculated Calories per 33cl. (kcal). TODO: Remove this and use Measurement::Units::kilocaloriesPer33cl to convert from energyContent_kcalL
-   Q_PROPERTY(double  caloriesPer33cl     READ caloriesPer33cl     STORED false)
-   //! \brief The calculated Calories per (US) 12 oz. (kcal). TODO: Remove this and use Measurement::Units::kilocaloriesPer12us_floz to convert from energyContent_kcalL
-   Q_PROPERTY(double  caloriesPerUs12oz   READ caloriesPerUs12oz   STORED false)
-   //! \brief The calculated Calories per US pint (16 US fl oz). (kcal). TODO: Remove this and use Measurement::Units::kilocaloriesPer16us_floz to convert from energyContent_kcalL
+   /**
+    * \brief The calculated Calories per US pint (16 US fl oz). (kcal).
+    *
+    *        For display, use \c caloriesPerServing_kcal, or \c energyContent_kcalL and the relevant unit (eg
+    *        \c Measurement::Units::kilocaloriesPer33cl) to convert.  This property only exists because BeerJSON's
+    *        \c calories_per_pint is a plain number rather than a measurement with units.
+    */
    Q_PROPERTY(double  caloriesPerUsPint   READ caloriesPerUsPint   STORED false)
    //! \brief The amount of grains in the mash in kg.
    Q_PROPERTY(double  grainsInMash_kg     READ grainsInMash_kg     STORED false)
@@ -571,8 +577,8 @@ public:
     *
     *        This is stored in dotBeer (as \c water_treated_separately) but is not part of BeerXML or BeerJSON.
     *
-    *        TODO: The mash editor does not yet renumber the \c step of additions when mash steps are reordered,
-    *              inserted or deleted, so a sparge water addition can end up pointing at the wrong step.
+    *        When mash steps are reordered, inserted or deleted, the \c step of additions is updated accordingly (see
+    *        \c Recipe::renumberAdditionSteps).
     */
    Q_PROPERTY(bool waterTreatedSeparately READ waterTreatedSeparately WRITE setWaterTreatedSeparately)
    /**
@@ -726,7 +732,7 @@ public:
    QString assistantBrewer        () const;
    QString notes             () const;
    QString tasteNotes        () const;
-   double  tasteRating       () const;
+   std::optional<double> tasteRating       () const;
    double  og                () const;
    double  fg                () const;
    std::optional<double>  age_days          () const;
@@ -735,9 +741,9 @@ public:
    std::optional<double>  carbonation_vols  () const;
    bool    forcedCarbonation () const;
    QString primingSugarName  () const;
-   double  carbonationTemp_c () const;
-   double  primingSugarEquiv () const;
-   double  kegPrimingFactor  () const;
+   std::optional<double> carbonationTemp_c () const;
+   std::optional<double> primingSugarEquiv () const;
+   std::optional<double> kegPrimingFactor  () const;
    bool    locked            () const;
    bool    calcsEnabled      () const;
    // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞
@@ -891,14 +897,17 @@ public:
    double mashTunTemp_c() const;
 
    double        wortFromMash_l          () const;
-   double        boilVolume_l            () const;
+   double        calculatedPreBoilVolume_l() const;
    double        postBoilVolume_l        () const;
    double        finalVolume_l           () const;
    double        packagedVolume_l        () const;
-   double        caloriesPer33cl         () const;
    double        energyContent_kcalL     () const;
-   double        caloriesPerUs12oz       () const;
    double        caloriesPerUsPint       () const;
+   /**
+    * \brief For display: Calories (kcal) per typical serving, which is 33cl if \c metric is \c true, or 12 US fl oz
+    *        otherwise.
+    */
+   double        caloriesPerServing_kcal(bool const metric) const;
    double        grainsInMash_kg         () const;
    double        grains_kg               () const;
    QList<double> IBUs                    () const;
@@ -1106,6 +1115,19 @@ public:
    int correctAdditionSteps();
 
    /**
+    * \brief Called (via \c StepRenumbering::stepsRenumbered) when the steps of this Recipe's Mash, Boil or
+    *        Fermentation have been inserted, removed or reordered, to update the step numbers of the additions at the
+    *        corresponding stage.
+    *
+    * \tparam StepOwnerClass \c Mash, \c Boil or \c Fermentation
+    * \param oldToNew See \c OwnedSetHelper::oldToNewPositions
+    *
+    * \return The number of additions that were changed
+    */
+   template<class StepOwnerClass>
+   int renumberAdditionSteps(QVector<std::optional<int>> const & oldToNew);
+
+   /**
     * \brief Get names and amounts of fermentables added to the mash
     */
    QList<QString> getFermentableAdditionNameAndAmounts() const;
@@ -1171,7 +1193,7 @@ public:
    void setAssistantBrewer        (QString const & val);
    void setNotes             (QString const & val);
    void setTasteNotes        (QString const & val);
-   void setTasteRating       (double  const   val);
+   void setTasteRating       (std::optional<double>  const   val);
    void setOg                (double  const   val);
    void setFg                (double  const   val);
    void setAge_days          (std::optional<double>  const   val);
@@ -1180,9 +1202,9 @@ public:
    void setCarbonation_vols  (std::optional<double>  const   val);
    void setForcedCarbonation (bool    const   val);
    void setPrimingSugarName  (QString const & val);
-   void setCarbonationTemp_c (double  const   val);
-   void setPrimingSugarEquiv (double  const   val);
-   void setKegPrimingFactor  (double  const   val);
+   void setCarbonationTemp_c (std::optional<double>  const   val);
+   void setPrimingSugarEquiv (std::optional<double>  const   val);
+   void setKegPrimingFactor  (std::optional<double>  const   val);
    void setLocked            (bool    const   val);
    void setCalcsEnabled      (bool    const   val);
    void setHasDescendants    (bool    const   val);
@@ -1275,12 +1297,12 @@ private:
    std::optional<double> m_carbonation_vols       = std::nullopt;
    bool                  m_forcedCarbonation      = false;
    QString               m_primingSugarName       = "";
-   double                m_carbonationTemp_c      = 0.0; // Not a great default, but we don't use this field
-   double                m_primingSugarEquiv      = 0.0;
-   double                m_kegPrimingFactor       = 0.0;
+   std::optional<double> m_carbonationTemp_c      = std::nullopt;
+   std::optional<double> m_primingSugarEquiv      = std::nullopt;
+   std::optional<double> m_kegPrimingFactor       = std::nullopt;
    QString               m_notes                  = "";
    QString               m_tasteNotes             = "";
-   double                m_tasteRating            = 0.0;
+   std::optional<double> m_tasteRating            = std::nullopt;
 
    int                   m_styleId                = -1;
    int                   m_equipmentId            = -1;

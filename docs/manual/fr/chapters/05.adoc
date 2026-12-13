@@ -69,9 +69,6 @@ la DI et à la DF.
 *% d'acide lactique (en poids)* (dans l'onglet *Extras*)::
 Pour le malt acide.  L'onglet Eau tient compte de l'acide qu'il apporte pour calculer le pH de l'empâtage.
 
-*Amertume (IBU*gal/lb)*::
-Pour les extraits houblonnés, l'amertume qu'ils apportent.
-
 Les autres champs sont là pour votre information.  En particulier, *Groupe de grain*, *Max dans le brassin (%)* et
 *Empâtage recommandé* n'ont aucun effet sur les calculs, et le fait qu'un fermentescible soit empâté, infusé ou ajouté
 après l'ébullition dépend de la phase à laquelle vous l'ajoutez dans la recette.

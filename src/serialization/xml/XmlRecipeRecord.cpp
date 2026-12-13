@@ -45,25 +45,20 @@ XmlRecord::ProcessingResult XmlRecipeRecord::normaliseAndStoreInDb(QString const
    auto const recipe = static_pointer_cast<Recipe>(this->m_namedEntity);
 
    //
-   // We need to turn the Recipe's calculations off temporarily.  They are not meaningful until we have stored all the
-   // child objects such as ingredient additions, mash, boil etc, and trying to run them before all these things are
-   // set causes crashes.
+   // The base class (SerializationRecord::normaliseAndStoreInDb) turns the Recipe's calculations off while it stores
+   // the Recipe and its child objects, but we also want them off for the extra processing we do below.
    //
    RecipeUtils::SuspendRecipeCalcs suspendRecipeCalcs{recipe};
 
    //
    // This call to the base class function will store the Recipe and all the objects it contains (via call to
-   // normaliseAndStoreChildRecordsInDb), as well as link the Recipe to its Style and Equipment.
+   // normaliseAndStoreChildRecordsInDb), as well as link the Recipe to its Style and Equipment, and correct any
+   // addition steps that don't make sense.
    //
    XmlRecord::ProcessingResult result = XmlRecord::normaliseAndStoreInDb(targetFolderPath,
                                                                          containingEntity,
                                                                          userMessage,
                                                                          stats);
-   if (XmlRecord::ProcessingResult::Succeeded == result) {
-      // See comment in JsonRecord::normaliseAndStoreInDb.  (BeerXML doesn't have steps for additions, but our STEP
-      // extension tag does.)
-      recipe->correctAdditionSteps();
-   }
    if (XmlRecord::ProcessingResult::Failed != result) {
       this->handleMashTunFigures(*recipe, XmlRecord::ProcessingResult::FoundDuplicate == result);
    }
@@ -310,54 +305,4 @@ bool XmlRecipeRecord::normaliseAndStoreChildRecordsInDb(QString const & targetFo
    }
 
    return true;
-}
-
-template<typename RecipeChildGetter>
-bool XmlRecipeRecord::childrenToXml(QString const & baseFolderPath,
-                                    XmlRecordDefinition::FieldDefinition const & fieldDefinition,
-                                    XmlRecord const & subRecord,
-                                    Recipe const & recipe,
-                                    QTextStream & out,
-                                    int const indentLevel,
-                                    char const * const indentString,
-                                    BtStringConst const & propertyNameForGetter,
-                                    RecipeChildGetter getter) const {
-   if (fieldDefinition.propertyPath.asXPath() != propertyNameForGetter) {
-      return false;
-   }
-   auto children = std::invoke(getter, recipe);
-   if (children.size() == 0) {
-      this->writeNone(subRecord, recipe, out, indentLevel, indentString);
-   } else {
-      for (auto child : children) {
-         subRecord.toXml(baseFolderPath, *child, out, true, indentLevel, indentString);
-      }
-   }
-   return true;
-}
-
-void XmlRecipeRecord::subRecordToXml(QString const & baseFolderPath,
-                                     XmlRecordDefinition::FieldDefinition const & fieldDefinition,
-                                     XmlRecord const & subRecord,
-                                     NamedEntity const & namedEntityToExport,
-                                     QTextStream & out,
-                                     int indentLevel,
-                                     char const * const indentString) const {
-   //
-   // This cast should be safe because Recipe & should be what's passed to XmlRecipeRecord::toXml() (which invokes the
-   // base class member function which ultimately calls this one with the same parameter).
-   //
-   Recipe const & recipe = static_cast<Recipe const &>(namedEntityToExport);
-
-   if (this->childrenToXml(baseFolderPath, fieldDefinition, subRecord, recipe, out, indentLevel, indentString, PropertyNames::Recipe::hopAdditions        , &Recipe::hopAdditions        )) { return; }
-   if (this->childrenToXml(baseFolderPath, fieldDefinition, subRecord, recipe, out, indentLevel, indentString, PropertyNames::Recipe::fermentableAdditions, &Recipe::fermentableAdditions)) { return; }
-   if (this->childrenToXml(baseFolderPath, fieldDefinition, subRecord, recipe, out, indentLevel, indentString, PropertyNames::Recipe::miscAdditions       , &Recipe::miscAdditions       )) { return; }
-   if (this->childrenToXml(baseFolderPath, fieldDefinition, subRecord, recipe, out, indentLevel, indentString, PropertyNames::Recipe::yeastAdditions      , &Recipe::yeastAdditions      )) { return; }
-   if (this->childrenToXml(baseFolderPath, fieldDefinition, subRecord, recipe, out, indentLevel, indentString, PropertyNames::Recipe::instructions        , &Recipe::instructions        )) { return; }
-   if (this->childrenToXml(baseFolderPath, fieldDefinition, subRecord, recipe, out, indentLevel, indentString, PropertyNames::Recipe::brewLogs            , &Recipe::brewLogs            )) { return; }
-
-   // It's a coding error if we get here
-   qCritical() << Q_FUNC_INFO << "Don't know how to export Recipe property " << fieldDefinition.propertyPath.asXPath();
-   Q_ASSERT(false); // Stop in a debug build
-   return;          // Soldier on in a production build
 }

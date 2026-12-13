@@ -221,6 +221,25 @@ bool Mash::hasSparge() const {
    return false;
 }
 
+std::optional<double> Mash::finalRestTemp_c() const {
+   QList<std::shared_ptr<MashStep>> restSteps;
+   for (auto const & step : this->mashSteps()) {
+      if (step->isSparge()) {
+         break;
+      }
+      restSteps.append(step);
+   }
+   if (restSteps.isEmpty()) {
+      return std::nullopt;
+   }
+
+   if (restSteps.size() > 1 && restSteps.last()->startTemp_c() >= Mash::mashOutMinTemp_c) {
+      restSteps.removeLast();
+   }
+   MashStep const & lastStep = *restSteps.last();
+   return lastStep.endTemp_c().value_or(lastStep.startTemp_c());
+}
+
 void Mash::acceptSetMemberChange(QMetaProperty prop, QVariant val) {
    QObject * const signalSender = this->sender();
    this->doAcceptSetMemberChange(signalSender, prop, val);

@@ -32,11 +32,8 @@
 //========================================== Start of property name constants ==========================================
 // See comment in model/NamedEntity.h
 #define AddPropertyName(property) namespace PropertyNames::Instruction { inline BtStringConst const property{#property}; }
-AddPropertyName(completed    )
 AddPropertyName(directions   )
-AddPropertyName(hasTimer     )
 AddPropertyName(interval_mins)
-AddPropertyName(timerValue   )
 #undef AddPropertyName
 //=========================================== End of property name constants ===========================================
 //======================================================================================================================
@@ -70,11 +67,8 @@ public:
     * \brief See comment in model/NamedEntity.h
     */
    static QString localisedName();
-   static QString localisedName_completed    ();
    static QString localisedName_directions   ();
-   static QString localisedName_hasTimer     ();
    static QString localisedName_interval_mins();
-   static QString localisedName_timerValue   ();
 
    using OwnerClass = Recipe;
 
@@ -93,36 +87,30 @@ public:
 
    //=================================================== PROPERTIES ====================================================
    Q_PROPERTY(QString        directions        READ directions         WRITE setDirections   )
-   // TODO: As far as I can tell, none of the next three properties is used anywhere.  We should confirm and then drop
-   //       them.
-   Q_PROPERTY(bool           hasTimer          READ hasTimer           WRITE setHasTimer     )
-   Q_PROPERTY(QString        timerValue        READ timerValue         WRITE setTimerValue   )
-   Q_PROPERTY(bool           completed         READ completed          WRITE setCompleted    )
    /**
     * I think this is time before end of stage -- eg for adding a Hop 15 mins after the start of a 75 min boil, this
-    * would be 60.0.
+    * would be 60.0.  Not set if the instruction is not tied to a time.
     *
-    * TODO: We should make this optional instead of having 0.0 mean "unset/unused".  Also, "duration" would be a better
-    *       name than "interval" IMHO.
+    *        ⮜⮜⮜ Optional in BeerXML and dotBeer ⮞⮞⮞
+    *
+    *        TODO: we should rename this to duration_mins, which is arguably a better name, and which corresponds with
+    *        dotBeer's \c duration.
+    *
+    *        NB: Previously there were also \c hasTimer, \c timerValue and \c completed properties, but these were not
+    *        used anywhere, so we dropped them.
     */
-   Q_PROPERTY(double         interval_mins     READ interval_mins      WRITE setInterval_mins)
+   Q_PROPERTY(std::optional<double> interval_mins     READ interval_mins      WRITE setInterval_mins)
    Q_PROPERTY(QList<QString> reagents          READ reagents           STORED false          )
 
    //============================================ "GETTER" MEMBER FUNCTIONS ============================================
    QString directions   () const;
-   bool    hasTimer     () const;
-   QString timerValue   () const;
-   bool    completed    () const;
-   double  interval_mins() const;
+   std::optional<double> interval_mins() const;
    //! This is a non-stored temporary in-memory set.
    QList<QString> reagents() const;
 
    //============================================ "SETTER" MEMBER FUNCTIONS ============================================
    void setDirections   (QString const & val);
-   void setHasTimer     (bool    const   val);
-   void setTimerValue   (QString const & val);
-   void setCompleted    (bool    const   val);
-   void setInterval_mins(double  const   val);
+   void setInterval_mins(std::optional<double> const val);
    void addReagent      (QString const & val);
 
 signals:
@@ -132,10 +120,7 @@ protected:
 
 private:
    QString m_directions;
-   bool    m_hasTimer;
-   QString m_timerValue;
-   bool    m_completed;
-   double  m_interval_mins;
+   std::optional<double> m_interval_mins;
 
    QList<QString> m_reagents;
 };

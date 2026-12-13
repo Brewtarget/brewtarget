@@ -25,9 +25,10 @@ Bug fixes and new features
 
 ### Bug Fixes
 * Recipe taste rating - UI does not allow decimals [1186](https://github.com/Brewtarget/brewtarget/issues/1186)
+* Recipe::tasteRating should be an optional field [1222](https://github.com/Brewtarget/brewtarget/issues/1222)
 
 ### Release Timestamp
-Tue, 8 Dec 2026 05:05:00 +0100
+Sun, 13 Dec 2026 05:05:00 +0100
 
 ## v5.4.1
 Bug fix release

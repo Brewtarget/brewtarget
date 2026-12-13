@@ -85,30 +85,3 @@ XmlRecord::ProcessingResult XmlMashRecord::normaliseAndStoreInDb(QString const &
                                                                  userMessage,
                                                                  stats);
 }
-
-void XmlMashRecord::subRecordToXml(QString const & baseFolderPath,
-                                   XmlRecordDefinition::FieldDefinition const & fieldDefinition,
-                                   XmlRecord const & subRecord,
-                                   NamedEntity const & namedEntityToExport,
-                                   QTextStream & out,
-                                   int indentLevel,
-                                   char const * const indentString) const {
-   //
-   // This cast should be safe because Mash & should be what's passed to XmlRecipeRecord::toXml() (which invokes the
-   // base class member function which ultimately calls this one with the same parameter).
-   //
-   Mash const & mash = static_cast<Mash const &>(namedEntityToExport);
-
-   // We assert that MashStep is the only complex record inside a Mash
-   Q_ASSERT(fieldDefinition.propertyPath.asXPath() == PropertyNames::StepOwnerBase::steps);
-
-   auto children = mash.mashSteps();
-   if (children.empty()) {
-      this->writeNone(subRecord, mash, out, indentLevel, indentString);
-   } else {
-      for (auto child : children) {
-         subRecord.toXml(baseFolderPath, *child, out, true, indentLevel, indentString);
-      }
-   }
-   return;
-}

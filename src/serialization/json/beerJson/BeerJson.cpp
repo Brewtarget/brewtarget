@@ -1,7 +1,7 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * serialization/json/beerJson/BeerJson.cpp is part of Brewtarget, and is copyright the following authors 2021-2026:
  *   • Matt Young <mfsy@yahoo.com>
- *   • Rodrigo F A <rodrigoandriollo@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -1163,7 +1163,13 @@ namespace {
          {JsonRecordDefinition::FieldType::Record              , "boil"                   , PropertyNames::Recipe::boil       ,
                                                                                             &BEER_JSON_RECORD_DEFN<Boil>},
          {JsonRecordDefinition::FieldType::String              , "taste/notes"            , PropertyNames::Recipe::tasteNotes, {}, Serialization::emptyString()},
-         {JsonRecordDefinition::FieldType::Double              , "taste/rating"           , PropertyNames::Recipe::tasteRating},
+         //
+         // The taste rating is optional for us, but, if the (optional) taste object is present, it requires a
+         // rating.  Since taste/notes is always written (see above), we write 0 for an unset rating.  A rating of 0 is
+         // not realistic (even "Problematic" beers typically score more than that), so, on reading, we treat 0 as "not
+         // set".
+         //
+         {JsonRecordDefinition::FieldType::Double              , "taste/rating"           , PropertyNames::Recipe::tasteRating, {}, Serialization::NullSentinel{0.0}},
          // BeerJSON and BeerXML don't say explicitly, but it's reasonable to assume this is a US pint
          // Note that we write this out but ignore it on reading in (by dint of the Recipe constructor not looking for
          // it in the NamedParameterBundle -- per comments in JsonRecord::load and XmlRecord::load).
