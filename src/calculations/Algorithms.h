@@ -121,6 +121,44 @@ namespace Algorithms {
    double refractiveIndex( double plato );
    //! \brief Calculate ABV from OG and FG
    double abvFromOgAndFg(double og, double fg);
+
+   /**
+    * \brief Balling's formulae for what happens to extract during fermentation.
+    *
+    *        Balling found that 2.0665 g of extract ferments to 1 g of ethanol, 0.9565 g of CO₂ and 0.11 g of yeast.
+    *        From this, plus his measurements, come formulae for real extract and alcohol by weight.  (These are widely
+    *        reproduced, eg at http://hbd.org/ensmingr/.)
+    *
+    *        Throughout, OE is original extract, AE is apparent extract (ie what a hydrometer reading of the fermented
+    *        beer corresponds to, ignoring the effect of the alcohol), and RE is real extract (what is actually left
+    *        unfermented), all in Plato.
+    */
+   namespace Balling {
+      //! \brief Grams of CO₂ produced per gram of ethanol produced
+      inline constexpr double co2PerEthanol   = 0.9565;
+      //! \brief Grams of yeast produced per gram of ethanol produced
+      inline constexpr double yeastPerEthanol = 0.11;
+      //! \brief Grams of extract fermented per gram of ethanol produced: 1 + 0.9565 + 0.11 = 2.0665
+      inline constexpr double extractPerEthanol = 1.0 + co2PerEthanol + yeastPerEthanol;
+
+      /**
+       * \brief Real extract (in Plato) from original and apparent extract (in Plato):
+       *
+       *           RE = 0.1808 × OE + 0.8192 × AE
+       */
+      double realExtract_plato(double originalExtract_plato, double apparentExtract_plato);
+
+      /**
+       * \brief Alcohol by weight (as a percentage, ie grams of ethanol per 100 g of beer) from original and real extract
+       *        (in Plato):
+       *
+       *           ABW = (OE - RE) / (2.0665 - 0.010665 × OE)
+       *
+       *        (The 0.010665 is (0.9565 + 0.11) / 100, ie it accounts for the mass of CO₂ and yeast lost from each
+       *        100 g of wort.)
+       */
+      double alcoholByWeight_pct(double originalExtract_plato, double realExtract_plato);
+   }
    //! \brief Correct specific gravity reading for the temperature at which it was taken
    double correctSgForTemperature(double measuredGravity_sg, double readingTemp_c, double calibrationTemp_c);
 

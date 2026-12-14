@@ -397,6 +397,16 @@ double Algorithms::refractiveIndex(double plato) {
    return 1.33302 + 0.001427193*plato + 0.000005791157*plato*plato;
 }
 
+double Algorithms::Balling::realExtract_plato(double const originalExtract_plato, double const apparentExtract_plato) {
+   return (0.1808 * originalExtract_plato) + (0.8192 * apparentExtract_plato);
+}
+
+double Algorithms::Balling::alcoholByWeight_pct(double const originalExtract_plato, double const realExtract_plato) {
+   double constexpr massLostPer100gOfWort = (Balling::co2PerEthanol + Balling::yeastPerEthanol) / 100.0;
+   return (originalExtract_plato - realExtract_plato) /
+          (Balling::extractPerEthanol - (massLostPer100gOfWort * originalExtract_plato));
+}
+
 double Algorithms::abvFromOgAndFg(double og, double fg) {
    // Assert the parameters were supplied in the right order by checking that FG cannot by higher than OG
    Q_ASSERT(og >= fg);

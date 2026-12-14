@@ -174,12 +174,13 @@ void RefractoDialog::calculate() {
       og : RefractometerMethods::apparentSg(originalExtract_plato, currentReading_brix);
 
    //
-   // Real extract and alcohol by weight from Balling's formulae (as also used in Recipe), and ABV via
-   // Algorithms::abvFromOgAndFg, so that results here are consistent with those shown elsewhere in the program.
+   // Real extract and alcohol by weight from Balling's formulae, and ABV via Algorithms::abvFromOgAndFg, so that
+   // results here are consistent with those shown elsewhere in the program.
    //
    double const apparentExtract_plato = Algorithms::SG_20C20C_toPlato(sg);
-   double const realExtract_plato = (0.1808 * originalExtract_plato) + (0.8192 * apparentExtract_plato);
-   double const abw = (originalExtract_plato - realExtract_plato) / (2.0665 - (0.010665 * originalExtract_plato));
+   double const realExtract_plato =
+      Algorithms::Balling::realExtract_plato(originalExtract_plato, apparentExtract_plato);
+   double const abw = Algorithms::Balling::alcoholByWeight_pct(originalExtract_plato, realExtract_plato);
    double const abv = (og > sg) ? Algorithms::abvFromOgAndFg(og, sg) : 0.0;
 
    this->lineEdit_og->setQuantity(og);

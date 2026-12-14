@@ -1966,10 +1966,8 @@ public:
       double const startPlato  = Measurement::Units::plato.fromCanonical(this->m_self.m_og);
       double const finishPlato = Measurement::Units::plato.fromCanonical(this->m_self.m_fg);
 
-      double const realExtract = (0.1808 * startPlato) + (0.8192 * finishPlato);
-
-      // Alcohol by weight?
-      double const abw = (startPlato - realExtract) / (2.0665 - (0.010665 * startPlato));
+      double const realExtract = Algorithms::Balling::realExtract_plato  (startPlato, finishPlato);
+      double const abw         = Algorithms::Balling::alcoholByWeight_pct(startPlato, realExtract);
 
       // The final results of this formula are calories per 100 ml.
       // The 10.0 puts it in terms of liters.
