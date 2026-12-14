@@ -90,15 +90,24 @@ namespace Algorithms {
 
    //===================Beer-related stuff=====================
 
-   //! \returns plato of \b sg
-   double SG_20C20C_toPlato( double sg );
-   //! \returns sg of \b plato
-   double PlatoToSG_20C20C( double plato );
+   /**
+    * \brief Convert specific gravity (20°C/20°C) to degrees Plato.
+    *
+    *        This is the same conversion as \c SgAt20CToBrix (see comments in the implementation for why).  For SG below
+    *        1.000, it returns a negative value (the "apparent extract" of well-fermented beer).
+    */
+   double SG_20C20C_toPlato(double sg);
 
-   //! \brief Convert Specific Gravity (measured at 20°C) to Brix
+   //! \brief Convert degrees Plato to specific gravity (20°C/20°C).  Exact inverse of \c SG_20C20C_toPlato.
+   double PlatoToSG_20C20C(double plato);
+
+   /**
+    * \brief Convert specific gravity (20°C/20°C) to degrees Brix, by interpolating the USDA sucrose conversion table
+    *        (see \c Measurement::sucroseConversions).  For SG below 1.000, we extrapolate, giving negative values.
+    */
    double SgAt20CToBrix(double sg);
 
-   //! \brief Convert Brix to Specific Gravity (measured at 20°C)
+   //! \brief Convert degrees Brix to specific gravity (20°C/20°C).  Exact inverse of \c SgAt20CToBrix.
    double BrixToSgAt20C(double brix);
 
    //! \returns water density in kg/L at temperature \b celsius

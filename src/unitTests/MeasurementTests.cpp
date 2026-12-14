@@ -97,16 +97,16 @@ namespace {
       //                Error Margins
       // SG    Brix   SG->Brix  Brix->SG
       {1.00156,  0.4, 0.00001, 0.00001},
-      {0.990,  0.00,  0.005,    0.0110},  // ===========================================================================
-      {0.991,  0.00,  0.005,    0.0100},  //
-      {0.992,  0.00,  0.005,    0.0090},  // For SG < 1.0, the conversion between Brix and SG is not very meaningful:
-      {0.993,  0.00,  0.005,    0.0080},  //  - SG to Brix will always give 0
-      {0.994,  0.00,  0.005,    0.0070},  //  - Brix to SG will always give 1.0
-      {0.995,  0.00,  0.005,    0.0060},  //
-      {0.996,  0.00,  0.005,    0.0050},  // We leave these test cases in for now, but with larger error bars then the
-      {0.997,  0.00,  0.005,    0.0040},  // more meaningful conversions below
-      {0.998,  0.00,  0.005,    0.0030},  //
-      {0.999,  0.00,  0.005,    0.0020},  // ===========================================================================
+      {0.990, -2.564,  0.001,   0.00001},  // ===========================================================================
+      {0.991, -2.308,  0.001,   0.00001},  //
+      {0.992, -2.051,  0.001,   0.00001},  // For SG < 1.0, there is no sugar, but fermented beer has a negative
+      {0.993, -1.795,  0.001,   0.00001},  // "apparent extract", so we extrapolate linearly from the start of the
+      {0.994, -1.538,  0.001,   0.00001},  // sucrose conversion table, at 0.2564°Bx per gravity point.  (These
+      {0.995, -1.282,  0.001,   0.00001},  // expected values come from that, rather than from the source of the
+      {0.996, -1.026,  0.001,   0.00001},  // other values.)
+      {0.997, -0.769,  0.001,   0.00001},  //
+      {0.998, -0.513,  0.001,   0.00001},  //
+      {0.999, -0.256,  0.001,   0.00001},  // ===========================================================================
       {1.000,  0.00,  0.005,    0.0002},
       {1.001,  0.26,  0.010,    0.0002},
       {1.002,  0.51,  0.010,    0.0002},
@@ -426,6 +426,60 @@ void MeasurementTests::testAlgorithms() {
    return;
 }
 
+void MeasurementTests::testPlatoAndBrix() {
+   //
+   // Plato and Brix use the same conversion (see comment in Algorithms::SG_20C20C_toPlato)
+   //
+   for (double sg = 0.985; sg <= 1.200; sg += 0.0007) {
+      QCOMPARE(Algorithms::SG_20C20C_toPlato(sg), Algorithms::SgAt20CToBrix(sg));
+   }
+   for (double plato = -4.0; plato <= 45.0; plato += 0.037) {
+      QCOMPARE(Algorithms::PlatoToSG_20C20C(plato), Algorithms::BrixToSgAt20C(plato));
+   }
+
+   //
+   // Exact points in the table come back exactly, and conversions are exact inverses of each other, including in the
+   // extrapolated region below SG 1.000.  We use steps that don't line up with the table rows so that we're mostly
+   // testing interpolated values.
+   //
+   QCOMPARE(Algorithms::SG_20C20C_toPlato(1.00000),  0.0);
+   QCOMPARE(Algorithms::SG_20C20C_toPlato(1.01016),  2.6);
+   QCOMPARE(Algorithms::PlatoToSG_20C20C(2.6)     ,  1.01016);
+   for (double sg = 0.985; sg <= 1.200; sg += 0.00037) {
+      double const roundTrip = Algorithms::PlatoToSG_20C20C(Algorithms::SG_20C20C_toPlato(sg));
+      QVERIFY2(fuzzyComp(roundTrip, sg, 1e-12), qPrintable(QString("SG %1 -> %2").arg(sg, 0, 'f', 6).arg(roundTrip, 0, 'f', 9)));
+   }
+   for (double plato = -4.0; plato <= 45.0; plato += 0.013) {
+      double const roundTrip = Algorithms::SG_20C20C_toPlato(Algorithms::PlatoToSG_20C20C(plato));
+      QVERIFY2(fuzzyComp(roundTrip, plato, 1e-9), qPrintable(QString("°P %1 -> %2").arg(plato, 0, 'f', 6).arg(roundTrip, 0, 'f', 9)));
+   }
+
+   //
+   // Strictly increasing everywhere, including across SG 1.000 where we switch from extrapolation to the table
+   //
+   double previousPlato = -999.0;
+   for (double sg = 0.985; sg <= 1.200; sg += 0.0001) {
+      double const plato = Algorithms::SG_20C20C_toPlato(sg);
+      QVERIFY(plato > previousPlato);
+      previousPlato = plato;
+   }
+
+   //
+   // Below SG 1.000 we extrapolate at 0.2564°P per gravity point, so there's no jump at 1.000 and dry beers get the
+   // usual small negative apparent extract.
+   //
+   QVERIFY(fuzzyComp(Algorithms::SG_20C20C_toPlato(0.996), -1.026, 0.001));
+   QVERIFY(fuzzyComp(Algorithms::SG_20C20C_toPlato(0.99999), Algorithms::SG_20C20C_toPlato(1.00001), 0.006));
+   QVERIFY(fuzzyComp(Algorithms::PlatoToSG_20C20C(-1.0), 0.9961, 0.0001));
+
+   //
+   // Sanity check against well-known values.  12°P is often quoted as 1.048 and 1.050 as 12.4°P.
+   //
+   QVERIFY(fuzzyComp(Algorithms::PlatoToSG_20C20C(12.0), 1.0484, 0.0001));
+   QVERIFY(fuzzyComp(Algorithms::SG_20C20C_toPlato(1.050), 12.39, 0.01));
+   return;
+}
+
 void MeasurementTests::testRefractometer() {
    using RefractometerMethods::RefractometerFormula;
 
@@ -596,7 +650,7 @@ void MeasurementTests::testPriming() {
    //
    // Extract fermented via Balling.  Nothing is fermented if the final gravity isn't lower than the start gravity.
    //
-   QVERIFY(fuzzyComp(Priming::extractFermented_gPer100g(1.048, 1.010), 7.832443, 0.00001));
+   QVERIFY(fuzzyComp(Priming::extractFermented_gPer100g(1.048, 1.010), 7.833744, 0.00001));
    QCOMPARE(Priming::extractFermented_gPer100g(1.010, 1.010), 0.0);
    QCOMPARE(Priming::extractFermented_gPer100g(1.010, 1.048), 0.0);
 
@@ -605,7 +659,7 @@ void MeasurementTests::testPriming() {
    // which is the old rule of thumb.
    //
    double const dmeYield = Priming::dryMaltExtractCo2Yield_gPerG(1.050, 1.010);
-   QVERIFY(fuzzyComp(dmeYield, 0.298449, 0.000001));
+   QVERIFY(fuzzyComp(dmeYield, 0.298504, 0.000001));
    double const dmeVsGlucose = dmeYield / Priming::sugarCo2Yield_gPerG(Priming::Agent::Glucose);
    QVERIFY(0.55 < dmeVsGlucose && dmeVsGlucose < 0.65);
    // A more attenuated beer means more of the malt extract gets fermented
@@ -617,7 +671,7 @@ void MeasurementTests::testPriming() {
    // Speise: 1.048 wort fermenting down to 1.010
    //
    double const speiseYield_gPerL = Priming::liquidCo2Yield_gPerL(1.048, 1.010);
-   QVERIFY(fuzzyComp(speiseYield_gPerL, 37.925276, 0.00001));
+   QVERIFY(fuzzyComp(speiseYield_gPerL, 37.931575, 0.00001));
 
    std::optional<double> const speise_l = Priming::primingLiquidVolume_l({
       .beer_l              = 20.0,
@@ -627,7 +681,7 @@ void MeasurementTests::testPriming() {
       .liquidResidual_vols = 0.0,
    });
    QVERIFY(speise_l.has_value());
-   QVERIFY(fuzzyComp(*speise_l, 1.860467, 0.00001));
+   QVERIFY(fuzzyComp(*speise_l, 1.860114, 0.00001));
 
    //
    // Whatever the inputs, the answer should balance: the CO₂ from the priming liquid plus the CO₂ already dissolved in

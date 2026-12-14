@@ -1170,6 +1170,7 @@ add_test(NAME MeasurementTests.testUnitInverses                     COMMAND ./${
 add_test(NAME MeasurementTests.testNumberDisplayAndParsing          COMMAND ./${fileName_unitTestRunner} MeasurementTests testNumberDisplayAndParsing         )
 add_test(NAME MeasurementTests.testAlgorithms                       COMMAND ./${fileName_unitTestRunner} MeasurementTests testAlgorithms                      )
 add_test(NAME MeasurementTests.testRefractometer                    COMMAND ./${fileName_unitTestRunner} MeasurementTests testRefractometer                   )
+add_test(NAME MeasurementTests.testPlatoAndBrix                     COMMAND ./${fileName_unitTestRunner} MeasurementTests testPlatoAndBrix                    )
 add_test(NAME MeasurementTests.testPriming                          COMMAND ./${fileName_unitTestRunner} MeasurementTests testPriming                         )
 add_test(NAME MeasurementTests.testPercentageDecimalPlaces          COMMAND ./${fileName_unitTestRunner} MeasurementTests testPercentageDecimalPlaces         )
 add_test(NAME MeasurementTests.testDimensionlessDecimalPlaces       COMMAND ./${fileName_unitTestRunner} MeasurementTests testDimensionlessDecimalPlaces      )

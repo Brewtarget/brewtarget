@@ -67,6 +67,11 @@ private slots:
    void testRefractometer();
 
    /**
+    * \brief Verify conversions between specific gravity and Plato/Brix, including below SG 1.000
+    */
+   void testPlatoAndBrix();
+
+   /**
     * \brief Verify the priming calculations in \c Priming (residual CO2, sugar, dry malt extract, speise and krausen)
     */
    void testPriming();

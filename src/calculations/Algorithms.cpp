@@ -31,9 +31,6 @@ namespace {
 
    double constexpr ROOT_PRECISION = 0.0000001;
 
-   double constexpr minPlausibleSpecificGravity = 0.900;
-   double constexpr maxPlausibleSpecificGravity = 1.150;
-
    /**
     * \brief returns base^pow for the special case when pow is a positive integer
     *        (The more general case is already covered by pow() in the standard library.)
@@ -45,13 +42,6 @@ namespace {
       }
       return ret;
    }
-
-   // This is the cubic fit to get Plato from specific gravity, measured at 20°C
-   // relative to density of water at 20C.
-   // P = -616.868 + 1111.14(SG) - 630.272(SG)^2 + 135.997(SG)^3
-   Polynomial const platoFromSG_20C20C {
-      Polynomial() << -616.868 << 1111.14 << -630.272 << 135.997
-   };
 
    // Water density polynomial, given in kg/L as a function of degrees C.
    // 1.80544064e-8*x^3 - 6.268385468e-6*x^2 + 3.113930471e-5*x + 0.999924134
@@ -88,6 +78,25 @@ namespace {
    };
 
    /**
+    * \brief Below the start of the sucrose conversion table (0°Bx = SG 1.00000), we extrapolate linearly, using the
+    *        slope of the first part of the table.  We take the slope over the first 2°Bx (20 rows) rather than just the
+    *        first row, because the table's specific gravities are rounded to 5 decimal places, which makes the slope
+    *        of any single 0.1°Bx step noticeably imprecise.  Over 2°Bx, the curvature of the relationship is
+    *        negligible.
+    *
+    *        This gives 0.2564°Bx per "gravity point" (0.001 SG).  (The cubic formula we used to use for Plato gives
+    *        similar values in this region: at SG 0.990 the two differ by about 0.05°P.)
+    */
+   double sucroseTableExtrapolationSlope_brixPerSg() {
+      static double const slope = [](){
+         Measurement::SucroseConversion const & first = Measurement::sucroseConversions[0];
+         Measurement::SucroseConversion const & other = Measurement::sucroseConversions[20];
+         return (other.degreesBrix - first.degreesBrix) / (other.apparentSgAt2020C - first.apparentSgAt2020C);
+      }();
+      return slope;
+   }
+
+   /**
     * \brief Extension of std::lower_bound to find an interpolated conversion in a sorted range
     *
     * \param first As \c std::lower_bound, first \c T in the sorted range
@@ -97,6 +106,15 @@ namespace {
     * \param getTo Lambda to extract the "to" value from a struct of the type \c T
     * \param whatFrom Description for logging of what we're converting from
     * \param whatTo   Description for logging of what we're converting from
+    *
+    *        We use straight-line interpolation between neighbouring points.  For the sucrose conversion table, this is
+    *        far more accurate than the table itself: with points every 0.1°Bx, the error from interpolating linearly is
+    *        of the order of 10⁻⁸ SG, whereas the table's specific gravities are rounded to 5 decimal places (ie ±5×10⁻⁶
+    *        SG).  A higher-order interpolation would mostly just reproduce the rounding noise.  It is also how such
+    *        tables were constructed in the first place: eg National Bureau of Standards Letter Circular LC 770
+    *        (https://nvlpubs.nist.gov/nistpubs/Legacy/LC/nbslettercircular770.pdf) says that, in its table, "the values
+    *        for the fractional degrees Brix were obtained by straight-line interpolation between the computed values
+    *        for whole degrees".
     */
    template<class ForwardIt, class T, class GetFrom, class GetTo>
    double interpolatedConversion(ForwardIt first,
@@ -147,12 +165,9 @@ namespace {
       // lastSmaller and firstLarger.  Eg 0.5 would mean it was exactly half-way between the two.
       Q_ASSERT(getFrom(*lastSmaller) < getFrom(*firstLarger));
 
+      // NB: No logging here, as this is called a lot (eg for every SG <-> Plato conversion)
       double const positionInRange =
          (getFrom(value) - getFrom(*lastSmaller)) / (getFrom(*firstLarger) - getFrom(*lastSmaller));
-      qDebug() <<
-         Q_FUNC_INFO << "Supplied value" << getFrom(value) << whatFrom << " lies" << (100 * positionInRange) << "% "
-         "between" << getFrom(*lastSmaller) << whatFrom << "(=" << getTo(*lastSmaller) << whatTo << ") and" <<
-         getFrom(*firstLarger) << whatFrom << "(=" << getTo(*firstLarger) << whatTo << ")";
 
       Q_ASSERT(positionInRange >= 0.0);
       Q_ASSERT(positionInRange <= 1.0);
@@ -238,26 +253,38 @@ double Algorithms::round(double const value, int const precision) {
    return std::round(value * powerOfTen) / powerOfTen;
 }
 
-double Algorithms::SG_20C20C_toPlato(double sg) {
-   return platoFromSG_20C20C.eval(sg);
+double Algorithms::SG_20C20C_toPlato(double const sg) {
+   //
+   // Degrees Plato and degrees Brix are both percent sucrose by mass.  The difference is only in which published table
+   // of sucrose solution densities you use, and the Brix tables we use were themselves built from Plato's density
+   // measurements -- see eg National Bureau of Standards Letter Circular LC 770
+   // (https://nvlpubs.nist.gov/nistpubs/Legacy/LC/nbslettercircular770.pdf), which says the table there is "based on
+   // the density values of Plato, which are considered the most reliable of those available", and
+   // https://en.wikipedia.org/wiki/Brix for the history of the various tables.
+   //
+   // So we use the same conversion, based on the USDA sucrose conversion table, for both.  (We used to use a cubic
+   // best-fit formula for Plato.  This agreed with the table to within about 0.005°P between SG 1.000 and 1.100, but
+   // diverged by up to 0.07°P at higher gravities.)
+   //
+   return Algorithms::SgAt20CToBrix(sg);
 }
 
-double Algorithms::PlatoToSG_20C20C(double plato) {
-   // Copy the polynomial, cuz we need to alter it.
-   Polynomial poly(platoFromSG_20C20C);
-
-   // After this, finding the root of the polynomial will be finding the SG.
-   poly[0] -= plato;
-
-   return poly.rootFind(minPlausibleSpecificGravity, maxPlausibleSpecificGravity);
+double Algorithms::PlatoToSG_20C20C(double const plato) {
+   // See comment in SG_20C20C_toPlato above
+   return Algorithms::BrixToSgAt20C(plato);
 }
 
-double Algorithms::SgAt20CToBrix(double sg) {
-   // Since Brix is "the sugar content of an aqueous solution", there isn't really a meaningful conversion for SG below
-   // 1.000, so we just always return 0 brix in this case.
-   if (sg <= 1.0) {
-      qWarning() << Q_FUNC_INFO << "Specific gravity" << sg << "does not have a meaningful conversion to Brix";
-      return 0.0;
+double Algorithms::SgAt20CToBrix(double const sg) {
+   //
+   // Strictly, Brix (or Plato) is "the sugar content of an aqueous solution", so a specific gravity below 1.000 does not
+   // correspond to any amount of sugar.  However, fully-fermented beer often has an apparent specific gravity below
+   // 1.000 (because alcohol is less dense than water), and brewers (and formulae such as Balling's) use the
+   // corresponding negative "apparent extract".  So, below the start of the table, we extrapolate -- see
+   // sucroseTableExtrapolationSlope_brixPerSg.
+   //
+   Measurement::SucroseConversion const & firstRow = Measurement::sucroseConversions[0];
+   if (sg < firstRow.apparentSgAt2020C) {
+      return firstRow.degreesBrix + (sg - firstRow.apparentSgAt2020C) * sucroseTableExtrapolationSlope_brixPerSg();
    }
 
    //
@@ -307,7 +334,7 @@ double Algorithms::SgAt20CToBrix(double sg) {
    );
 }
 
-double Algorithms::BrixToSgAt20C(double brix) {
+double Algorithms::BrixToSgAt20C(double const brix) {
    //
    // Converting Brix to Specific Gravity is "just" the inverse of SgAt20CToBrix()
    //
@@ -336,8 +363,17 @@ double Algorithms::BrixToSgAt20C(double brix) {
    //    sgToBrixFormula[0] -= brix;
    //    return sgToBrixFormula.rootFind(minPlausibleSpecificGravity, maxPlausibleSpecificGravity);
    //
-   // However, instead, we use the same approach as in SgAt20CToBrix of interpolating the USDA observed data.
+   // However, instead, we use the same approach as in SgAt20CToBrix of interpolating the USDA observed data.  Because
+   // we interpolate linearly between the same pairs of points in both directions, the two functions are exact inverses
+   // of each other (to within floating-point rounding).
    //
+   // As in SgAt20CToBrix, we extrapolate below the start of the table, which here means negative Brix.
+   //
+   Measurement::SucroseConversion const & firstRow = Measurement::sucroseConversions[0];
+   if (brix < firstRow.degreesBrix) {
+      return firstRow.apparentSgAt2020C + (brix - firstRow.degreesBrix) / sucroseTableExtrapolationSlope_brixPerSg();
+   }
+
    Measurement::SucroseConversion const searchingFor{0, brix, 0};
 
    return interpolatedConversion(
