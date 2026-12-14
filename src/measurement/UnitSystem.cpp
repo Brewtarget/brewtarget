@@ -109,14 +109,19 @@ public:
     *
     * \param amount the amount to display
     * \param forcedScale  if specified, the \c RelativeScale from this \c UnitSystem to use for displaying
-    * \param wholeTime  prefer a scale that preserves the duration when displaying zero decimal places
+    * \param precision    decimal places the abbreviation's plural is chosen from
     *
     * \return A pair consisting of a quantity (eg 1.23) and a displayable abbreviation of the units of that quantity (eg
     *         "gal")
     */
    std::pair<double, QString> displayableAmount(Measurement::Amount const & amount,
                                                 std::optional<Measurement::UnitSystem::RelativeScale> const forcedScale,
-                                                bool const wholeTime = false) const {
+                                                int const precision) const {
+      auto const shown = [precision](Measurement::Unit const & unit, double const canonicalQuantity) {
+         double const quantity = unit.fromCanonical(canonicalQuantity);
+         return std::pair{quantity, unit.getDisplayAbbreviation(quantity, precision)};
+      };
+
       // Special cases
       if (amount.unit->getPhysicalQuantity() != this->physicalQuantity) {
          return std::pair(amount.quantity, "");
@@ -127,7 +132,7 @@ public:
       // If there is only one unit in this unit system, then the scale to unit mapping will be empty as there's nothing
       // to choose from
       if (this->scaleToUnit.size() == 0) {
-         return std::pair(this->defaultUnit->fromCanonical(siAmount.quantity), this->defaultUnit->getDisplayAbbreviation());
+         return shown(*this->defaultUnit, siAmount.quantity);
       }
 
       // Conversely, if we have a non-empty mapping then it's a coding error if it only has one entry!
@@ -138,7 +143,7 @@ public:
          // It's a coding error to specify a forced scale that is not in the UnitSystem
          Q_ASSERT(this->scaleToUnit.contains(*forcedScale));
          Measurement::Unit const * bb = this->scaleToUnit.value(*forcedScale);
-         return std::pair(bb->fromCanonical(siAmount.quantity), bb->getDisplayAbbreviation());
+         return shown(*bb, siAmount.quantity);
       }
 
       //
@@ -149,14 +154,13 @@ public:
       // fermentation times.
       //
       if (qFuzzyIsNull(siAmount.quantity)) {
-         return std::pair(this->defaultUnit->fromCanonical(siAmount.quantity), this->defaultUnit->getDisplayAbbreviation());
+         return shown(*this->defaultUnit, siAmount.quantity);
       }
 
       // Search for the smallest measure in this system that's not too big to show the supplied value
       // QMap guarantees that we iterate in the order of its keys, thus here we'll loop from smallest to largest scale
       // (e.g., mg, g, kg).
       Measurement::Unit const * last  = nullptr;
-      Measurement::Unit const * wholeTimeUnit = nullptr;
       for (auto it : this->scaleToUnit) {
          if (last) {
             if (qAbs(siAmount.quantity) < it->toCanonical(it->boundary()).quantity) {
@@ -175,21 +179,10 @@ public:
             }
          }
          last = it;
-         if (wholeTime) {
-            double const rounded = std::round(it->fromCanonical(siAmount.quantity));
-            if (std::abs(it->toCanonical(rounded).quantity - siAmount.quantity) < 1e-4) {
-               wholeTimeUnit = it;
-            }
-         }
       }
 
-      // For example, 5.5 minutes fits exactly in seconds. If even seconds are fractional,
-      // round in the smallest unit available.
-      if (wholeTime) {
-         last = wholeTimeUnit ? wholeTimeUnit : this->scaleToUnit.first();
-      }
       // It is a programming error if the map was empty (ie we didn't go through the loop at all)
-      return std::pair(last->fromCanonical(siAmount.quantity), last->getDisplayAbbreviation());
+      return shown(*last, siAmount.quantity);
    }
 
    //============================================ Member variables for impl ============================================
@@ -274,8 +267,10 @@ Measurement::Amount Measurement::UnitSystem::qstringToSI(QString qstr, Unit cons
    int precision,
    std::optional<Measurement::UnitSystem::RelativeScale> const forcedScale
 ) const {
-   bool const wholeTime = precision == 0 && this->getPhysicalQuantity() == PhysicalQuantity::Time;
-   auto const [quantity, abbreviation] = this->pimpl->displayableAmount(amount, forcedScale, wholeTime);
+   // Zero decimal places rounds in the scale the boundaries already chose.  Switching to a finer unit
+   // would turn 5.5 min into 330 s, and 1.5 kg into 1500 g: the user asked for rounding, not a new scale.
+   // BeerJSON integer times use largestScaleWhereWhole() instead, for every quantity that needs an integer.
+   auto const [quantity, abbreviation] = this->pimpl->displayableAmount(amount, forcedScale, precision);
    if (abbreviation.isEmpty()) {
       return QString("%L1").arg(this->quantityOfDisplayAmount(Measurement::Amount{quantity, *amount.unit}, forcedScale),
                                 fieldWidth,
@@ -290,8 +285,53 @@ double Measurement::UnitSystem::quantityOfDisplayAmount(
    Measurement::Amount const & amount,
    std::optional<Measurement::UnitSystem::RelativeScale> const forcedScale
 ) const {
-   // Essentially we're just returning the numeric part of the displayable amount
-   return this->pimpl->displayableAmount(amount, forcedScale).first;
+   // Essentially we're just returning the numeric part of the displayable amount.  The precision only affects the
+   // abbreviation, which we discard, so the number matches displayAmount() in the same scale.
+   return this->pimpl->displayableAmount(amount, forcedScale, 0).first;
+}
+
+std::optional<Measurement::UnitSystem::RelativeScale> Measurement::UnitSystem::largestScaleWhereWhole(
+   Measurement::Amount const & amount,
+   double const tolerance
+) const {
+   if (amount.unit == nullptr || amount.unit->getPhysicalQuantity() != this->getPhysicalQuantity()) {
+      return std::nullopt;
+   }
+   if (this->pimpl->scaleToUnit.isEmpty()) {
+      return std::nullopt;
+   }
+
+   auto const canonical = amount.unit->toCanonical(amount.quantity);
+   // Zero is whole in every unit.  The default scale keeps "0 min" from becoming "0 week".
+   if (qFuzzyIsNull(canonical.quantity)) {
+      for (auto ii = this->pimpl->scaleToUnit.cbegin(); ii != this->pimpl->scaleToUnit.cend(); ++ii) {
+         if (ii.value() == this->unit()) {
+            return ii.key();
+         }
+      }
+      return this->pimpl->scaleToUnit.firstKey();
+   }
+
+   Measurement::Unit const * const smallest = this->pimpl->scaleToUnit.first();
+   auto const scales = this->pimpl->scaleToUnit.keys();
+   std::optional<Measurement::UnitSystem::RelativeScale> smallestScale;
+   for (int ii = scales.size() - 1; ii >= 0; --ii) {
+      Measurement::Unit const * const unit = this->pimpl->scaleToUnit.value(scales.at(ii));
+      double const rounded = std::round(unit->fromCanonical(canonical.quantity));
+      bool const isSmallest = unit == smallest;
+      if (!isSmallest && rounded == 0.0) {
+         continue;
+      }
+      if (isSmallest) {
+         smallestScale = scales.at(ii);
+      }
+      double const error = unit->toCanonical(rounded).quantity - canonical.quantity;
+      if (std::abs(error) < tolerance) {
+         return scales.at(ii);
+      }
+   }
+   // Nothing is within tolerance.  Round in the smallest unit (for time, the nearest second).
+   return smallestScale;
 }
 
 QList<Measurement::UnitSystem::RelativeScale> Measurement::UnitSystem::getRelativeScales() const {

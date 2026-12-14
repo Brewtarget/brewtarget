@@ -16,13 +16,10 @@
  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
 #include "serialization/json/JsonRecord.h"
 
-#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <optional>
 #include <string_view>
-#include <utility>
-#include <vector>
 #include <system_error>
 
 #include <QDate>
@@ -33,6 +30,7 @@
 #include "serialization/json/JsonCoding.h"
 #include "serialization/json/JsonRecordDefinition.h"
 #include "serialization/json/JsonUtils.h"
+#include "measurement/UnitSystem.h"
 #include "model/Folder.h"
 #include "model/Hop.h"  // Only needed for workaround/hack for Hop year property
 #include "model/NamedEntity.h"
@@ -321,58 +319,6 @@ namespace {
       }
       return valueIsFinite;
    }
-
-   /**
-    * \brief Pick the unit and integer to write for a \c WholeValueWithUnits field.
-    *
-    *        Among the mapping's units that belong to the canonical unit's \c UnitSystem, use the largest one for which
-    *        rounding changes the quantity by less than 1e-4 canonical units. Otherwise round in the smallest unit.
-    *        Return std::nullopt if the integer cannot be represented.
-    *        Zero is a whole number in every unit, so it is written in the canonical unit.  Otherwise a zero duration
-    *        would come out as 0 weeks.
-    */
-   std::optional<std::pair<Measurement::Unit const *, std::int64_t>> wholeQuantity(
-      JsonMeasureableUnitsMapping const & unitsMapping,
-      Measurement::Unit const & canonicalUnit,
-      double const canonicalQuantity
-   ) {
-      if (qFuzzyIsNull(canonicalQuantity)) {
-         return std::pair{&canonicalUnit, std::int64_t{0}};
-      }
-
-      struct Candidate {
-         Measurement::Unit const * unit;
-         double size;
-      };
-      std::vector<Candidate> candidates;
-      for (Measurement::Unit const * const unit : unitsMapping.units()) {
-         if (&unit->getUnitSystem() != &canonicalUnit.getUnitSystem()) {
-            continue;
-         }
-         candidates.push_back(Candidate{unit, unit->toCanonical(1.0).quantity});
-      }
-      // A mapping with no unit in the canonical system cannot represent this quantity.
-      if (candidates.empty()) {
-         Q_ASSERT(false);
-         return std::nullopt;
-      }
-      std::sort(candidates.begin(), candidates.end(), [](Candidate const & lhs, Candidate const & rhs) {
-         return lhs.size > rhs.size;
-      });
-      for (Candidate const & candidate : candidates) {
-         double const rounded = std::round(candidate.unit->fromCanonical(canonicalQuantity));
-         // The upper bound is exclusive: INT64_MAX rounds up to 2^63 as a double.
-         if (!(rounded >= -0x1p63 && rounded < 0x1p63)) {
-            continue;
-         }
-         double const error = candidate.unit->toCanonical(rounded).quantity - canonicalQuantity;
-         if (candidate.unit == candidates.back().unit || (rounded != 0.0 && std::abs(error) < 1e-4)) {
-            return std::pair{candidate.unit, static_cast<std::int64_t>(rounded)};
-         }
-      }
-      return std::nullopt;
-   }
-
 
 }
 
@@ -1121,18 +1067,24 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
             qDebug() << Q_FUNC_INFO << canonicalUnit;
 
             // Now we found canonical units, we need to find the right string to represent them.  A whole-value field
-            // (BeerJSON time) is written as an integer in the largest unit that keeps it whole.
+            // (BeerJSON time) is an integer in the largest unit of the canonical unit system that keeps it whole.
             if (fieldDefinition.type == JsonRecordDefinition::FieldType::WholeValueWithUnits) {
-               auto const asInteger = wholeQuantity(*unitsMapping, canonicalUnit, value.toDouble());
-               if (!asInteger) {
+               Measurement::Amount const amount{value.toDouble(), canonicalUnit};
+               auto const scale = canonicalUnit.getUnitSystem().largestScaleWhereWhole(amount, 1e-4);
+               Measurement::Unit const * const unit = scale ? canonicalUnit.getUnitSystem().scaleUnit(*scale) : nullptr;
+               double const rounded = unit ? std::round(unit->fromCanonical(amount.quantity)) : 0.0;
+               // The upper bound is exclusive: INT64_MAX rounds up to 2^63 as a double.  A smaller unit is a larger
+               // integer, so if this one does not fit, none will.
+               bool const fits = unit && rounded >= -0x1p63 && rounded < 0x1p63;
+               if (!fits) {
                   qWarning() << Q_FUNC_INFO << "Skipping" << fieldDefinition.xPath << "because" << value.toDouble()
                              << canonicalUnit << "cannot be represented as a 64-bit integer in the permitted units";
                   break;
                }
-               auto const unitName = unitsMapping->getNameForUnit(*asInteger->first);
+               auto const unitName = unitsMapping->getNameForUnit(*unit);
                auto & measurementWithUnits = recordDataAsObject[key].emplace_object();
                measurementWithUnits.emplace(unitsMapping->unitField.asKey(),  unitName);
-               measurementWithUnits.emplace(unitsMapping->valueField.asKey(), asInteger->second);
+               measurementWithUnits.emplace(unitsMapping->valueField.asKey(), static_cast<std::int64_t>(rounded));
             } else {
                auto unitName = unitsMapping->getNameForUnit(canonicalUnit);
                qDebug() << Q_FUNC_INFO << std::string(unitName).c_str();

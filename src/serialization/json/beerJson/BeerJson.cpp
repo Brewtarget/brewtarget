@@ -599,8 +599,8 @@ namespace {
          {JsonRecordDefinition::FieldType::Enum                , "type"              , PropertyNames::MashStep::type                  , &MashStep::typeStringMapping          },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "amount"            , PropertyNames::MashStep::amount_l              , &BEER_JSON_VOLUME_UNIT_MAPPER         },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "step_temperature"  , PropertyNames::StepBase::startTemp_c           , &BEER_JSON_TEMPERATURE_UNIT_MAPPER    },
-         {JsonRecordDefinition::FieldType::WholeValueWithUnits, "step_time"         , PropertyNames::StepBase::stepTime_mins          , &BEER_JSON_TIME_UNIT_MAPPER           },
-         {JsonRecordDefinition::FieldType::WholeValueWithUnits, "ramp_time"         , PropertyNames::StepBase::rampTime_mins          , &BEER_JSON_TIME_UNIT_MAPPER           },
+         {JsonRecordDefinition::FieldType::WholeValueWithUnits  , "step_time"         , PropertyNames::StepBase::stepTime_mins         , &BEER_JSON_TIME_UNIT_MAPPER           },
+         {JsonRecordDefinition::FieldType::WholeValueWithUnits  , "ramp_time"         , PropertyNames::StepBase::rampTime_mins         , &BEER_JSON_TIME_UNIT_MAPPER           },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "end_temperature"   , PropertyNames::    Step::endTemp_c             , &BEER_JSON_TEMPERATURE_UNIT_MAPPER    },
          {JsonRecordDefinition::FieldType::String              , "description"       , PropertyNames::    Step::description           },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "water_grain_ratio" , PropertyNames::MashStep::liquorToGristRatio_lKg, &BEER_JSON_SPECIFIC_VOLUME_UNIT_MAPPER},
@@ -638,17 +638,17 @@ namespace {
       "fermentation_steps", // JSON record name
       {
          // Type                                                 XPath                Q_PROPERTY                                    Value Decoder
-         {JsonRecordDefinition::FieldType::String              , "name"             , PropertyNames::NamedEntity::name            , {}, Serialization::emptyString()  },
-         {JsonRecordDefinition::FieldType::String              , "description"      , PropertyNames::Step::description                                                },
-         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "start_temperature", PropertyNames::StepBase::startTemp_c        , &BEER_JSON_TEMPERATURE_UNIT_MAPPER},
-         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "end_temperature"  , PropertyNames::Step::endTemp_c              , &BEER_JSON_TEMPERATURE_UNIT_MAPPER},
-         {JsonRecordDefinition::FieldType::WholeValueWithUnits , "step_time"        , PropertyNames::StepBase::stepTime_mins      , &BEER_JSON_TIME_UNIT_MAPPER       },
-         {JsonRecordDefinition::FieldType::Bool                , "free_rise"        , PropertyNames::FermentationStep::freeRise                                       },
-         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "start_gravity"    , PropertyNames::StepExtended::startGravity_sg, &BEER_JSON_DENSITY_UNIT_MAPPER    },
-         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "end_gravity"      , PropertyNames::StepExtended::endGravity_sg  , &BEER_JSON_DENSITY_UNIT_MAPPER    },
-         {JsonRecordDefinition::FieldType::SingleUnitValue     , "start_ph"         , PropertyNames::Step::startAcidity_pH        , &BEER_JSON_ACIDITY_UNIT           },
-         {JsonRecordDefinition::FieldType::SingleUnitValue     , "end_ph"           , PropertyNames::Step::endAcidity_pH          , &BEER_JSON_ACIDITY_UNIT           },
-         {JsonRecordDefinition::FieldType::String              , "vessel"           , PropertyNames::FermentationStep::vessel                                         },
+         {JsonRecordDefinition::FieldType::String              , "name"             , PropertyNames::NamedEntity::name            , {}, Serialization::emptyString()},
+         {JsonRecordDefinition::FieldType::String              , "description"      , PropertyNames::Step::description            },
+         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "start_temperature", PropertyNames::    StepBase::startTemp_c    , &BEER_JSON_TEMPERATURE_UNIT_MAPPER},
+         {JsonRecordDefinition::FieldType::MeasurementWithUnits,   "end_temperature", PropertyNames::        Step::  endTemp_c    , &BEER_JSON_TEMPERATURE_UNIT_MAPPER},
+         {JsonRecordDefinition::FieldType::WholeValueWithUnits  , "step_time"        , PropertyNames::StepBase::stepTime_mins      , &BEER_JSON_TIME_UNIT_MAPPER       },
+         {JsonRecordDefinition::FieldType::Bool                , "free_rise"        , PropertyNames::FermentationStep::freeRise   },
+         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "start_gravity"    , PropertyNames::StepExtended::startGravity_sg,  &BEER_JSON_DENSITY_UNIT_MAPPER   },
+         {JsonRecordDefinition::FieldType::MeasurementWithUnits,   "end_gravity"    , PropertyNames::StepExtended::  endGravity_sg,  &BEER_JSON_DENSITY_UNIT_MAPPER   },
+         {JsonRecordDefinition::FieldType::SingleUnitValue     , "start_ph"         , PropertyNames::Step::startAcidity_pH        ,  &BEER_JSON_ACIDITY_UNIT          },
+         {JsonRecordDefinition::FieldType::SingleUnitValue     ,   "end_ph"         , PropertyNames::Step::  endAcidity_pH        ,  &BEER_JSON_ACIDITY_UNIT          },
+         {JsonRecordDefinition::FieldType::String              , "vessel"           , PropertyNames::FermentationStep::vessel     },
       }
    };
 
@@ -978,8 +978,8 @@ namespace {
    // The timing bit is the same across Fermentable, Hop, Misc and Yeast
    std::initializer_list<JsonRecordDefinition::FieldDefinition> const BeerJson_IngredientAdditionType_Timing {
       // Type                                                       XPath                      Q_PROPERTY                                       Value Decoder
-      {JsonRecordDefinition::FieldType::WholeValueWithUnits       , "timing/time"            , PropertyNames::RecipeAddition::addAtTime_mins ,  &BEER_JSON_TIME_UNIT_MAPPER          },
-      {JsonRecordDefinition::FieldType::WholeValueWithUnits       , "timing/duration"        , PropertyNames::RecipeAddition::duration_mins  ,  &BEER_JSON_TIME_UNIT_MAPPER          },
+      {JsonRecordDefinition::FieldType::WholeValueWithUnits        , "timing/time"            , PropertyNames::RecipeAddition::addAtTime_mins ,  &BEER_JSON_TIME_UNIT_MAPPER          },
+      {JsonRecordDefinition::FieldType::WholeValueWithUnits        , "timing/duration"        , PropertyNames::RecipeAddition::duration_mins  ,  &BEER_JSON_TIME_UNIT_MAPPER          },
       {JsonRecordDefinition::FieldType::Bool                      , "timing/continuous"      , BtString::NULL_STR                            }, // Not supported -- see comment in model/RecipeAddition.h
       {JsonRecordDefinition::FieldType::MeasurementWithUnits      , "timing/specific_gravity", PropertyNames::RecipeAddition::addAtGravity_sg,  &BEER_JSON_DENSITY_UNIT_MAPPER       },
       {JsonRecordDefinition::FieldType::SingleUnitValue           , "timing/pH"              , PropertyNames::RecipeAddition::addAtAcidity_pH,  &BEER_JSON_ACIDITY_UNIT              },
@@ -1051,8 +1051,8 @@ namespace {
          {JsonRecordDefinition::FieldType::String              , "description"      , PropertyNames::        Step::description    },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "start_temperature", PropertyNames::    StepBase::startTemp_c    , &BEER_JSON_TEMPERATURE_UNIT_MAPPER  },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "end_temperature"  , PropertyNames::        Step::endTemp_c      , &BEER_JSON_TEMPERATURE_UNIT_MAPPER  },
-         {JsonRecordDefinition::FieldType::WholeValueWithUnits , "ramp_time"        , PropertyNames::    StepBase::rampTime_mins  , &BEER_JSON_TIME_UNIT_MAPPER         },
-         {JsonRecordDefinition::FieldType::WholeValueWithUnits , "step_time"        , PropertyNames::    StepBase::stepTime_mins  , &BEER_JSON_TIME_UNIT_MAPPER         },
+         {JsonRecordDefinition::FieldType::WholeValueWithUnits  , "ramp_time"        , PropertyNames::    StepBase::rampTime_mins  , &BEER_JSON_TIME_UNIT_MAPPER         },
+         {JsonRecordDefinition::FieldType::WholeValueWithUnits  , "step_time"        , PropertyNames::    StepBase::stepTime_mins  , &BEER_JSON_TIME_UNIT_MAPPER         },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "start_gravity"    , PropertyNames::StepExtended::startGravity_sg, &BEER_JSON_DENSITY_UNIT_MAPPER      },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "end_gravity"      , PropertyNames::StepExtended::  endGravity_sg, &BEER_JSON_DENSITY_UNIT_MAPPER      },
          {JsonRecordDefinition::FieldType::SingleUnitValue     , "start_ph"         , PropertyNames::        Step::startAcidity_pH, &BEER_JSON_ACIDITY_UNIT             },
@@ -1074,7 +1074,7 @@ namespace {
          {JsonRecordDefinition::FieldType::String              , "description"  , PropertyNames::Boil::description  },
          {JsonRecordDefinition::FieldType::String              , "notes"        , PropertyNames::Boil::notes        },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "pre_boil_size", PropertyNames::Boil::preBoilSize_l, &BEER_JSON_VOLUME_UNIT_MAPPER   },
-         {JsonRecordDefinition::FieldType::WholeValueWithUnits , "boil_time"    , PropertyNames::Boil::boilTime_mins, &BEER_JSON_TIME_UNIT_MAPPER     },
+         {JsonRecordDefinition::FieldType::WholeValueWithUnits  , "boil_time"    , PropertyNames::Boil::boilTime_mins, &BEER_JSON_TIME_UNIT_MAPPER     },
          {JsonRecordDefinition::FieldType::ListOfRecords       , "boil_steps"   , PropertyNames::StepOwnerBase::steps, &BEER_JSON_RECORD_DEFN<BoilStep>},
       }
    };

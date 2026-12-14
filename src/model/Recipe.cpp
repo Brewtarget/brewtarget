@@ -25,6 +25,7 @@
  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
 #include "model/Recipe.h"
 
+#include <algorithm>
 #include <cmath> // For pow/log and std::isnan
 #include <compare>
 #include <tuple>
@@ -204,15 +205,6 @@ template<> BtStringConst const & Recipe::propertyNameFor<RecipeAdditionFermentab
 template<> BtStringConst const & Recipe::propertyNameFor<RecipeAdditionHop        >() { return PropertyNames::Recipe::hopAdditions        ; }
 template<> BtStringConst const & Recipe::propertyNameFor<RecipeAdditionMisc       >() { return PropertyNames::Recipe::miscAdditions       ; }
 template<> BtStringConst const & Recipe::propertyNameFor<RecipeAdditionYeast      >() { return PropertyNames::Recipe::yeastAdditions      ; }
-
-double Recipe::kettleGravityAveragingInterval_mins(double const minutesBeforeFlameout,
-                                                    double const boilTime_mins) {
-   if (!std::isfinite(minutesBeforeFlameout) || !std::isfinite(boilTime_mins) ||
-       minutesBeforeFlameout <= 0.0 || boilTime_mins <= 0.0) {
-      return 0.0;
-   }
-   return std::min(minutesBeforeFlameout, boilTime_mins);
-}
 
 // This private implementation class holds all private non-virtual members of Recipe
 class Recipe::impl {
@@ -1642,13 +1634,14 @@ public:
     *        added, so the midpoint rule with steps of (at most) 0.1 minutes is plenty accurate.
     */
    double averageKettleGravity_sg(IbuContext const & context, double const minutesBeforeFlameout) const {
-      double const boilTime_mins = this->m_self.boil() ? this->m_self.boil()->boilTime_mins() : Boil::default_boilTime_mins;
-      double const interval_mins = Recipe::kettleGravityAveragingInterval_mins(minutesBeforeFlameout, boilTime_mins);
-      if (interval_mins <= 0.0) {
+      // boilAdditionTiming() already limits a boil addition to [0, boilTime].  Anything that is not a positive finite
+      // interval, including a post-boil addition, is the gravity at flameout and must not start the integration.
+      if (!std::isfinite(minutesBeforeFlameout) || minutesBeforeFlameout <= 0.0) {
          return this->kettleGravity_sg(context, 0.0);
       }
+      double const interval_mins = minutesBeforeFlameout;
       // The gravity is a smooth function of time apart from steps when fermentables are added, so the midpoint rule
-      // with steps of (at most) 0.1 minutes is plenty accurate.  The interval is already capped at the boil length.
+      // with steps of (at most) 0.1 minutes is plenty accurate.
       int    const numSteps = std::max(1, static_cast<int>(std::ceil(interval_mins / 0.1)));
       double const stepSize = interval_mins / numSteps;
       double total = 0.0;
@@ -3859,8 +3852,16 @@ Recipe::BoilAdditionTiming Recipe::boilAdditionTiming(RecipeAddition const & add
    // If we can't relate the addition to a step of the boil, the best we can do is to assume it's in the boil proper,
    // with addAtTime_mins measured back from the end of the boil, and no time meaning the start of the boil.
    //
+   // A multi-week addAtTime is not time spent in the boil, and +infinity is the whole boil rather than "gravity at
+   // flameout".  NaN and a non-positive boil contribute nothing.
+   auto const minutesInBoil = [&](double const requested) {
+      if (std::isnan(requested) || !std::isfinite(boilTime_mins) || boilTime_mins <= 0.0) {
+         return 0.0;
+      }
+      return std::clamp(requested, 0.0, boilTime_mins);
+   };
    auto const boilProperOnly = [&]() {
-      timing.boilProper_mins = addAtTime_mins.value_or(boilTime_mins);
+      timing.boilProper_mins = minutesInBoil(addAtTime_mins.value_or(boilTime_mins));
       return timing;
    };
 
@@ -3963,11 +3964,12 @@ Recipe::BoilAdditionTiming Recipe::boilAdditionTiming(RecipeAddition const & add
       }
    }
    if (phases[stepIndex] == Boil::StepPhase::BoilProper) {
-      timing.boilProper_mins =
+      timing.boilProper_mins = minutesInBoil(
          // No time means start of the step
-         addAtTime_mins.value_or(stepLength_mins.value_or(0.0)) + subsequentBoilProper_mins;
+         addAtTime_mins.value_or(stepLength_mins.value_or(0.0)) + subsequentBoilProper_mins
+      );
    } else {
-      timing.boilProper_mins = subsequentBoilProper_mins;
+      timing.boilProper_mins = minutesInBoil(subsequentBoilProper_mins);
    }
    return timing;
 }

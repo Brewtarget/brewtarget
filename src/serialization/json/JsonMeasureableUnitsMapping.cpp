@@ -1,7 +1,7 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * serialization/json/JsonMeasureableUnitsMapping.cpp is part of Brewtarget, and is copyright the following authors 2023-2026:
  *   • Matt Young <mfsy@yahoo.com>
- *   • Rodrigo F A <rodrigoandriollo@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -17,7 +17,6 @@
 #include "serialization/json/JsonMeasureableUnitsMapping.h"
 
 #include <stdexcept>
-#include <vector>
 
 #include <boost/algorithm/string/predicate.hpp>
 
@@ -33,15 +32,6 @@ JsonMeasureableUnitsMapping::JsonMeasureableUnitsMapping(std::initializer_list<d
 }
 
 JsonMeasureableUnitsMapping::~JsonMeasureableUnitsMapping() = default;
-
-std::vector<Measurement::Unit const *> JsonMeasureableUnitsMapping::units() const {
-   std::vector<Measurement::Unit const *> result;
-   result.reserve(this->nameToUnit.size());
-   for (auto const & [unitName, unit] : this->nameToUnit) {
-      result.push_back(unit);
-   }
-   return result;
-}
 
 std::string_view JsonMeasureableUnitsMapping::getNameForUnit(Measurement::Unit const & unitToMatch) const {
    // We could use std::find_if here with a lambda, but a loop with structured bindings is more concise in this instance

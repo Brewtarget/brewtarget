@@ -1,7 +1,7 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * serialization/json/JsonMeasureableUnitsMapping.h is part of Brewtarget, and is copyright the following authors 2022-2026:
  *   • Matt Young <mfsy@yahoo.com>
- *   • Rodrigo F A <rodrigoandriollo@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -20,7 +20,6 @@
 
 #include <map>
 #include <string_view>
-#include <vector>
 
 #include "serialization/json/JsonXPath.h"
 #include "measurement/Unit.h"
@@ -60,11 +59,6 @@ public:
    ~JsonMeasureableUnitsMapping();
 
    Measurement::PhysicalQuantity getPhysicalQuantity() const;
-
-   /**
-    * \return Every unit in this mapping, in map order.  Callers that write a whole-number quantity choose among these.
-    */
-   std::vector<Measurement::Unit const *> units() const;
 
    /**
     * \brief For a given \c Measurement::Unit, return the name.  Caller's responsibility to ensure this mapping holds

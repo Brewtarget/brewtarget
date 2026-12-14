@@ -314,8 +314,9 @@ void MeasurementTests::testUnitConversions() {
       "Unit conversion error (EBC to SRM)"
    );
 
-   // Plurals parse as the BeerJSON unit.  Display keeps that spelling.  Ninety minutes stays in minutes, and a
-   // single hour stays in minutes because hours are only used from 2 hr up.
+   // Plurals parse as the same unit.  Display uses a plural for days and weeks, and leaves min/hr/s alone.
+   // Ninety minutes stays in minutes.  A single hour stays in minutes, and a single week stays in days, because
+   // those larger units are only used from 2 up.  Zero decimal places rounds; it does not switch to seconds.
    auto const & time = Measurement::UnitSystems::time_CoordinatedUniversalTime;
    constexpr double day_mins = 24.0 * 60.0;
    constexpr double week_mins = 7.0 * day_mins;
@@ -338,18 +339,23 @@ void MeasurementTests::testUnitConversions() {
    QCOMPARE(Measurement::displayAmount(Measurement::Amount{1.0         , Measurement::Units::minutes}, 0), QString("1 min"));
    QCOMPARE(Measurement::displayAmount(Measurement::Amount{120.0       , Measurement::Units::minutes}, 0), QString("2 hr"));
    QCOMPARE(Measurement::displayAmount(Measurement::Amount{day_mins    , Measurement::Units::minutes}, 0), QString("1 day"));
-   QCOMPARE(Measurement::displayAmount(Measurement::Amount{6.0 * day_mins, Measurement::Units::minutes}, 0), QString("6 day"));
-   QCOMPARE(Measurement::displayAmount(Measurement::Amount{week_mins   , Measurement::Units::minutes}, 0), QString("1 week"));
+   QCOMPARE(Measurement::displayAmount(Measurement::Amount{6.0 * day_mins, Measurement::Units::minutes}, 0), QString("6 days"));
+   QCOMPARE(Measurement::displayAmount(Measurement::Amount{week_mins   , Measurement::Units::minutes}, 0), QString("7 days"));
+   QCOMPARE(Measurement::displayAmount(Measurement::Amount{2.0 * week_mins, Measurement::Units::minutes}, 0), QString("2 weeks"));
+   QCOMPARE(Measurement::displayAmount(Measurement::Amount{10.0 * day_mins, Measurement::Units::minutes}, 1),
+            QString("%L1 days").arg(10.0, 0, 'f', 1));
    QCOMPARE(Measurement::displayAmount(Measurement::Amount{90.0        , Measurement::Units::minutes}, 0), QString("90 min"));
+   QCOMPARE(Measurement::displayAmount(Measurement::Amount{1e-5        , Measurement::Units::minutes}, 0), QString("0 s"));
    for (QString const suffix : {QString{" min"}, QString{" mins"}}) {
       auto const parsed = time.qstringToSI("5" + decimalSeparator + "5" + suffix, Measurement::Units::minutes);
       QCOMPARE(parsed.quantity, 5.5);
-      QCOMPARE(Measurement::displayAmount(parsed, 0), QString("330 s"));
+      QCOMPARE(Measurement::displayAmount(parsed, 0), QString("6 min"));
+      QCOMPARE(time.quantityOfDisplayAmount(parsed), 5.5);
    }
    auto const fractionalWeeks = time.qstringToSI("1" + decimalSeparator + "5 weeks", Measurement::Units::minutes);
-   QCOMPARE(Measurement::displayAmount(fractionalWeeks, 0), QString("252 hr")); // 10.5 days
+   QCOMPARE(Measurement::displayAmount(fractionalWeeks, 0), QString("11 days")); // 10.5 days, rounded
    auto const fractionalHours = time.qstringToSI("2" + decimalSeparator + "125 hrs", Measurement::Units::minutes);
-   QCOMPARE(Measurement::displayAmount(fractionalHours, 0), QString("%L1 s").arg(7650)); // 127.5 minutes
+   QCOMPARE(Measurement::displayAmount(fractionalHours, 0), QString("2 hr")); // 2.125 hours
    // If the field allows a decimal place, the value already fits in minutes.
    QCOMPARE(time.displayAmount({5.5, Measurement::Units::minutes}, 1), QString("%L1 min").arg(5.5));
 

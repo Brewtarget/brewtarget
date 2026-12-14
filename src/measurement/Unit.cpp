@@ -20,6 +20,8 @@
  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
 #include "measurement/Unit.h"
 
+#include <cmath>
+
 #include <iostream>
 #include <mutex>    // For std::once_flag etc
 #include <string>
@@ -378,6 +380,34 @@ QString Measurement::Unit::getDisplayAbbreviation() const {
    return this->pimpl->m_abbreviations[0];
 }
 
+QString Measurement::Unit::getDisplayAbbreviation(double const quantity, int const precision) const {
+   // Days and weeks are words.  Everything else we display ("min", "hr", "s") does not take a plural.
+   bool const hasPlural = this == &Measurement::Units::days || this == &Measurement::Units::weeks;
+   if (!hasPlural) {
+      return this->getDisplayAbbreviation();
+   }
+
+   double const places = std::pow(10.0, precision);
+   double const shown = std::round(quantity * places) / places;
+   // Qt's %n selects the plural form.  Pass 1 only when the rounded value actually displayed is 1, so "1.4 days"
+   // stays plural.  Without a translation, the source text is "1 day(s)"; use the singular or plural word instead.
+   int const n = std::abs(std::abs(shown) - 1.0) < 1e-6 ? 1 : 2;
+   QString const translated = this == &Measurement::Units::days ? QObject::tr("%n day(s)", nullptr, n) :
+                                                                  QObject::tr("%n week(s)", nullptr, n);
+   QString const untranslated = (this == &Measurement::Units::days ? QStringLiteral("%n day(s)") :
+                                                                     QStringLiteral("%n week(s)"))
+                                   .replace(QStringLiteral("%n"), QString::number(n));
+   if (translated == untranslated) {
+      if (n != 1 && this->pimpl->m_abbreviations.size() > 1) {
+         return this->pimpl->m_abbreviations[1];
+      }
+      return this->pimpl->m_abbreviations[0];
+   }
+   QString word = translated;
+   word.replace(QString::number(n), QString{});
+   return word.trimmed();
+}
+
 //! \return \c true if the Unit has the supplied abbreviation
 bool Measurement::Unit::hasAbbreviation(QString const & abbreviation) const {
    return this->pimpl->m_abbreviations.contains(abbreviation);
@@ -680,11 +710,15 @@ namespace Measurement::Units {
                          &celsius};
 
    // === Time ===
-   // The first abbreviation is the BeerJSON spelling and the one we display.  The plural is accepted on input.
+   // These are translated display strings.  BeerJSON's names live in BEER_JSON_TIME_UNIT_MAPPER; seconds already
+   // display as "s", not "sec".  The extra spellings are accepted on input.  Days and weeks pick a plural from the
+   // rounded quantity actually shown.  Weeks are not used for display until the duration is at least 2 weeks, so a
+   // 10-day fermentation stays in days.  An exact number of weeks can still be written to BeerJSON, which does not
+   // use this boundary.
    Unit const minutes{Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("min" ),
                                                                                 QObject::tr("mins")}, defaultSanitiser};
    Unit const weeks  {Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("week" ),
-                                                                                QObject::tr("weeks")}, defaultSanitiser, (7.0*24.0*60.0), &minutes};
+                                                                                QObject::tr("weeks")}, defaultSanitiser, (7.0*24.0*60.0), &minutes, 2.0};
    Unit const days   {Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("day" ),
                                                                                 QObject::tr("days")}, defaultSanitiser, (24.0*60.0)    , &minutes};
    Unit const hours  {Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("hr"  ),

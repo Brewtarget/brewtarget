@@ -3243,7 +3243,7 @@ void RecipeCalcTests::testKettleGravityAveragingInterval_data() {
    QTest::newRow("1287 weeks")            << (1287.0 * week_mins)   <<  60.0 << 60.0;
    QTest::newRow("not a number")          << std::numeric_limits<double>::quiet_NaN() << 60.0 << 0.0;
    QTest::newRow("boil not a number")     << 15.0 << std::numeric_limits<double>::quiet_NaN() << 0.0;
-   QTest::newRow("positive infinity")     << std::numeric_limits<double>::infinity()  << 60.0 << 0.0;
+   QTest::newRow("positive infinity")     << std::numeric_limits<double>::infinity()  << 60.0 << 60.0;
    QTest::newRow("negative infinity")     << -std::numeric_limits<double>::infinity() << 60.0 << 0.0;
    return;
 }
@@ -3252,7 +3252,26 @@ void RecipeCalcTests::testKettleGravityAveragingInterval() {
    QFETCH(double, minutesBeforeFlameout);
    QFETCH(double, boilTime_mins);
    QFETCH(double, expected_mins);
-   QCOMPARE(Recipe::kettleGravityAveragingInterval_mins(minutesBeforeFlameout, boilTime_mins), expected_mins);
+
+   auto recipe = std::make_shared<Recipe>(QString{"Boil cap %1"}.arg(QTest::currentDataTag()));
+   ObjectStoreWrapper::insert(recipe);
+   auto boil = std::make_shared<Boil>("Boil for addition cap");
+   boil->setBoilTime_mins(boilTime_mins);
+   ObjectStoreWrapper::insert(boil);
+   recipe->setBoil(boil);
+   auto hop = std::make_shared<Hop>("Hop for addition cap");
+   ObjectStoreWrapper::insert(hop);
+   auto addition = std::make_shared<RecipeAdditionHop>("Capped hop addition");
+   addition->setHop(hop.get());
+   addition->setStage(RecipeAddition::Stage::Boil);
+   addition->setQuantity(0.020);
+   addition->setMeasure(Measurement::PhysicalQuantity::Mass);
+   addition->setAddAtTime_mins(minutesBeforeFlameout);
+   recipe->addAddition(addition);
+
+   auto const timing = recipe->boilAdditionTiming(*addition);
+   QVERIFY(!timing.postBoil);
+   QCOMPARE(timing.boilProper_mins, expected_mins);
    return;
 }
 

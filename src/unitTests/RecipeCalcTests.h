@@ -219,8 +219,8 @@ private slots:
    void testRecipeSnapshot();
 
    /**
-    * \brief The kettle-gravity average only covers the boil.  A longer addition time, including one entered in weeks,
-    *        must not expand the integration.  Zero, negative, and non-finite inputs do not start it.
+    * \brief Time in the boil is limited to the boil.  A longer addition time, including one entered in weeks or as
+    *        +infinity, is the whole boil.  Zero, negative, and NaN do not start the kettle-gravity integration.
     */
    void testKettleGravityAveragingInterval_data();
    void testKettleGravityAveragingInterval();
