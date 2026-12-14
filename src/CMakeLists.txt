@@ -78,6 +78,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/calculations/ColorMethods.cpp
     ${repoDir}/src/calculations/IbuMethods.cpp
     ${repoDir}/src/calculations/MashFermentability.cpp
+    ${repoDir}/src/calculations/RefractometerMethods.cpp
     ${repoDir}/src/catalogs/BoilCatalog.cpp
     ${repoDir}/src/catalogs/EquipmentCatalog.cpp
     ${repoDir}/src/catalogs/FermentableCatalog.cpp

@@ -99,6 +99,8 @@ AddSettingName(       yeastAdditionTable_headerState)  // MainWindow section
 AddSettingName(maximum)                          // backups section
 AddSettingName(productionDate)
 AddSettingName(recipeKey)
+AddSettingName(refractometer_formula)
+AddSettingName(refractometer_wortCorrectionFactor)
 AddSettingName(showsnapshots)
 AddSettingName(splitter_horizontal_State)        // MainWindow section
 AddSettingName(splitter_vertical_State  )        // MainWindow section

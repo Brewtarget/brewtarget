@@ -55,6 +55,7 @@
 #include "calculations/Algorithms.h"
 #include "calculations/ColorMethods.h"
 #include "calculations/IbuMethods.h"
+#include "calculations/RefractometerMethods.h"
 #include "config.h"
 #include "database/Database.h"
 #include "measurement/Measurement.h"
@@ -496,6 +497,7 @@ void Application::readSystemOptions() {
 
      IbuMethods::loadFormula();
    ColorMethods::loadFormula();
+   RefractometerMethods::loadSettings();
 
    //=======================Language & Date format===================
    Localization::loadSettings();
@@ -512,6 +514,7 @@ void Application::saveSystemOptions() {
 
      IbuMethods::saveFormula();
    ColorMethods::saveFormula();
+   RefractometerMethods::saveSettings();
 
    Measurement::saveMeasurementDisplayPreferences();
 
