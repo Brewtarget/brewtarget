@@ -459,15 +459,15 @@ bool Fermentable::isExistingSugar() const {
 
 double Fermentable::typicalDensity_kgL() const {
    switch (this->type()) {
-      case Fermentable::Type::Grain        : return PhysicalConstants::grainDensity_kgL        ;
-      case Fermentable::Type::Sugar        : return PhysicalConstants::sucroseDensity_kgL      ;
-      case Fermentable::Type::Extract      : return PhysicalConstants::liquidExtractDensity_kgL;
-      case Fermentable::Type::Dry_Extract  : return PhysicalConstants::dryExtractDensity_kgL   ;
-      case Fermentable::Type::Honey        : return PhysicalConstants::honeyDensity_kgL        ;
-      case Fermentable::Type::Juice        : return PhysicalConstants::juiceDensity_kgL        ;
+      case Fermentable::Type::Grain        : return PhysicalConstants::Density::grain_kgL        ;
+      case Fermentable::Type::Sugar        : return PhysicalConstants::Density::sucrose_kgL      ;
+      case Fermentable::Type::Extract      : return PhysicalConstants::Density::liquidExtract_kgL;
+      case Fermentable::Type::Dry_Extract  : return PhysicalConstants::Density::dryExtract_kgL   ;
+      case Fermentable::Type::Honey        : return PhysicalConstants::Density::honey_kgL        ;
+      case Fermentable::Type::Juice        : return PhysicalConstants::Density::juice_kgL        ;
          // For these, we don't have anything better than "about the same as water"
       case Fermentable::Type::Other_Adjunct:
-      case Fermentable::Type::Fruit        : return PhysicalConstants::waterDensity_kgL        ;
+      case Fermentable::Type::Fruit        : return PhysicalConstants::Density::water_kgL        ;
          // No default case as we want the compiler to warn us if we missed a case above
    }
    Q_UNREACHABLE();

@@ -18,16 +18,22 @@
 #define TOOLS_PRIMINGDIALOG_H
 #pragma once
 
+#include <optional>
+
 #include <QDialog>
 #include "ui_primingDialog.h"
 
+#include "calculations/Priming.h"
+
 class QButtonGroup;
 class QWidget;
+class Recipe;
 
 /*!
  * \class PrimingDialog
  *
- * \brief Dialog to calculate priming sugar amounts
+ * \brief Dialog to calculate how much sugar, dry malt extract, speise (unfermented wort) or krausen (fermenting beer)
+ *        to add at packaging to carbonate beer.  See \c Priming for the calculations.
  */
 class PrimingDialog : public QDialog, public Ui::primingDialog {
    Q_OBJECT
@@ -36,14 +42,27 @@ public:
    ~PrimingDialog() override;
 
    /**
-    * \brief Set the volume of beer to prime (eg to the current recipe's packaged volume) and recalculate
+    * \brief Fill in what inputs we can from the supplied recipe (packaged volume, carbonation, OG and FG) and
+    *        recalculate.  The user can still change any of them.
     */
-   void setBeerVolume_l(double const beer_l);
+   void setFromRecipe(Recipe const & recipe);
 
 public slots:
    void calculate();
 
 private:
+   //! \brief Which priming agent the user has selected, if any
+   std::optional<Priming::Agent> selectedAgent() const;
+
+   //! \brief Show only the inputs and outputs relevant to the selected priming agent
+   void updateVisibility();
+
+   //! \brief Clear outputs (except residual CO₂)
+   void clearOutputs();
+
+   //! \brief Show a message about the result (or why there isn't one).  Empty string hides the message.
+   void showMessage(QString const & message);
+
    QButtonGroup * sugarGroup;
 protected:
    /**

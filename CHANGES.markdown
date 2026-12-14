@@ -26,6 +26,9 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 * Refractometer tool now applies a wort correction factor, which it can measure from a hydrometer reading, and offers a
   choice of Novotný and Terrill formulas for correcting readings during fermentation
   [1228](https://github.com/Brewtarget/brewtarget/issues/1228)
+* Priming calculator can now prime with speise (unfermented wort) or krausen, takes its starting values from the current
+  recipe, and uses more accurate formulas for residual CO₂ and dry malt extract
+  [1229](https://github.com/Brewtarget/brewtarget/issues/1229)
 
 ### Bug Fixes
 * Recipe taste rating - UI does not allow decimals [1186](https://github.com/Brewtarget/brewtarget/issues/1186)

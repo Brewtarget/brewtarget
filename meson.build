@@ -848,6 +848,7 @@ commonSourceFiles = files([
    'src/calculations/ColorMethods.cpp',
    'src/calculations/IbuMethods.cpp',
    'src/calculations/MashFermentability.cpp',
+   'src/calculations/Priming.cpp',
    'src/calculations/RefractometerMethods.cpp',
    'src/catalogs/BoilCatalog.cpp',
    'src/catalogs/EquipmentCatalog.cpp',
@@ -2090,6 +2091,7 @@ test('Test unit inverses'                    , testRunner, args : ['MeasurementT
 test('Test number display and parsing'       , testRunner, args : ['MeasurementTests', 'testNumberDisplayAndParsing'         ], suite : 'measurement')
 test('Test algorithms'                       , testRunner, args : ['MeasurementTests', 'testAlgorithms'                      ], suite : 'measurement')
 test('Test refractometer'                    , testRunner, args : ['MeasurementTests', 'testRefractometer'                   ], suite : 'measurement')
+test('Test priming'                          , testRunner, args : ['MeasurementTests', 'testPriming'                         ], suite : 'measurement')
 test('Test percentage decimal places'        , testRunner, args : ['MeasurementTests', 'testPercentageDecimalPlaces'         ], suite : 'measurement')
 test('Test dimensionless decimal places'     , testRunner, args : ['MeasurementTests', 'testDimensionlessDecimalPlaces'      ], suite : 'measurement')
 test('Test recipe calculations - all grain'  , testRunner, args : ['RecipeCalcTests', 'recipeCalcTest_allGrain'              ], suite : 'recipe')

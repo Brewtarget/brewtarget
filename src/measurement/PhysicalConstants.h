@@ -85,6 +85,7 @@ namespace MolarMass {
 
    // ======== Molecules ========
    double constexpr Water             = 2 * Hydrogen + Oxygen   ; // <- H₂O
+   double constexpr CarbonDioxide     = Carbon + 2 * Oxygen     ; // <- CO₂
    double constexpr CalciumChloride_Anhydrous   = Calcium + 2 * Chloride                 ; // <- CaCl₂
    double constexpr CalciumChloride_Dihydrate   = CalciumChloride_Anhydrous + 2 * Water  ; // <- CaCl₂·2H₂O
    double constexpr CalciumCarbonate  = Calcium + Carbonate     ; // <- CaCO₃
@@ -102,6 +103,11 @@ namespace MolarMass {
    double constexpr CalciumSulfate_Dihydrate      = CalciumSulfate    + 2 * Water; // <- CaSO₄·2H₂O = gypsum
    double constexpr MagnesiumSulfate_Heptahydrate = MagnesiumSulfate  + 7 * Water; // <- MgSO₄·7H₂O = Epsom Salt
    double constexpr MagnesiumChloride_Hexahydrate = MagnesiumChloride + 6 * Water; // <- MgCl₂·6H₂O
+
+   // ======== Sugars ========
+   double constexpr Glucose            = 6 * Carbon + 12 * Hydrogen + 6 * Oxygen ; // <- C₆H₁₂O₆ (aka dextrose)
+   double constexpr GlucoseMonohydrate = Glucose + Water                         ; // <- C₆H₁₂O₆·H₂O (aka corn sugar)
+   double constexpr Sucrose            = 12 * Carbon + 22 * Hydrogen + 11 * Oxygen; // <- C₁₂H₂₂O₁₁ (aka table sugar)
 }
 
 
@@ -109,23 +115,42 @@ namespace MolarMass {
  * \brief Collection of other physical constants like density of materials.
  */
 namespace PhysicalConstants {
-   //! \brief Sucrose density in kg per L.
-   double constexpr sucroseDensity_kgL = 1.587;
-   //! \brief This estimate for grain density is from my own (Philip G. Lee) experiments.
-   double constexpr grainDensity_kgL = 0.963;
-   //! \brief Liquid extract density in kg per L.
-   double constexpr liquidExtractDensity_kgL = 1.412;
-   //! \brief Dry extract density in kg per L.
-   double constexpr dryExtractDensity_kgL = sucroseDensity_kgL;
-   //! \brief Typical density of honey in kg per L.  (Varies with water content, but is generally 1.38–1.45.)
-   double constexpr honeyDensity_kgL = 1.42;
+
    /**
-    * \brief Typical density of fruit juice in kg per L.  (Most unconcentrated juices are in the range 1.04–1.06, eg
-    *        apple juice is typically around SG 1.045–1.050.)
+    * \brief Densities of materials, in kg per L.
+    *
+    *        Where a density varies significantly with temperature, the comment says which temperature it is for.  (For
+    *        water at other temperatures, see \c Algorithms::getWaterDensity_kgL.)
     */
-   double constexpr juiceDensity_kgL = 1.05;
-   //! \brief Density of water in kg per L.  (Used as a rough estimate for fermentables we don't otherwise know about.)
-   double constexpr waterDensity_kgL = 1.0;
+   namespace Density {
+      //! \brief Sucrose (solid)
+      double constexpr sucrose_kgL = 1.587;
+      //! \brief This estimate for grain density is from my own (Philip G. Lee) experiments.
+      double constexpr grain_kgL = 0.963;
+      //! \brief Liquid malt extract
+      double constexpr liquidExtract_kgL = 1.412;
+      //! \brief Dry malt extract
+      double constexpr dryExtract_kgL = sucrose_kgL;
+      //! \brief Typical density of honey.  (Varies with water content, but is generally 1.38–1.45.)
+      double constexpr honey_kgL = 1.42;
+      /**
+       * \brief Typical density of fruit juice.  (Most unconcentrated juices are in the range 1.04–1.06, eg apple juice
+       *        is typically around SG 1.045–1.050.)
+       */
+      double constexpr juice_kgL = 1.05;
+      /**
+       * \brief Water (air-free, at 1 atm) at 20°C, which is the reference temperature for our specific gravities (ie
+       *        we use SG 20°C/20°C).  Value is from Tanaka et al, "Recommended table for the density of water between
+       *        0 °C and 40 °C based on recent experimental reports", Metrologia 38 (2001).
+       */
+      double constexpr water_kgL = 0.9982071;
+      /**
+       * \brief CO₂ gas at 0°C and 1 atm (ie "standard temperature and pressure" as used to define volumes of CO₂ for
+       *        carbonation).  Note that this is the measured density, which is slightly higher than the ideal gas value
+       *        of MolarMass::CarbonDioxide / 22.414 = 1.9635 g/L.
+       */
+      double constexpr carbonDioxideAtStp_kgL = 0.001977;
+   }
 
    //! \brief How many liters of water get absorbed by 1 kg of grain.
    double constexpr grainAbsorption_Lkg = 1.085;

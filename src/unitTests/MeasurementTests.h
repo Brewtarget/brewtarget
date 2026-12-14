@@ -67,6 +67,11 @@ private slots:
    void testRefractometer();
 
    /**
+    * \brief Verify the priming calculations in \c Priming (residual CO2, sugar, dry malt extract, speise and krausen)
+    */
+   void testPriming();
+
+   /**
     * \brief Verify that the user can choose the number of decimal places for a percentage field (via its
     *        \c SmartLabel), and that showing a value rounded does not change the value we read back from the field.
     */

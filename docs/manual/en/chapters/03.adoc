@@ -49,12 +49,31 @@ the date the yeast was produced.  The tool then tells you:
 
 === Priming Calculator
 
-Works out how much sugar to add when bottling, to get the carbonation you want.  It starts with the packaged volume of
-the current recipe.
+Works out how much to add when bottling or kegging, to get the carbonation you want.  It starts with the packaged
+volume, carbonation, OG and FG of the current recipe, all of which you can change.
 
-Enter the volume of beer, its temperature (which affects how much CO~2~ is already in it), and the carbonation you want,
-in volumes of CO~2~.  Then choose what you are priming with: corn sugar (glucose monohydrate), anhydrous glucose, table
-sugar (sucrose) or dry malt extract.
+Enter the volume of beer, the carbonation you want (in volumes of CO~2~), and the highest temperature the beer has
+reached since fermentation finished.  Beer is saturated with CO~2~ at the end of fermentation, but warming it drives some
+out, so this temperature tells the tool how much CO~2~ is already in the beer.  (It uses A.J. deLange's formula, which
+is fitted to the ASBC tables of CO~2~ dissolved in beer.)  The tool shows this as *Residual CO~2~*.
+
+Then choose what you are priming with:
+
+* *Corn sugar (glucose monohydrate)*, *anhydrous glucose* or *table sugar (sucrose)*.  The tool gives the weight to add.
+* *Dry malt extract*.  Malt extract is not fully fermentable: it ferments about as far as the beer did.  So the tool
+  also needs the beer's OG and FG, and gives the weight to add.
+* *Speise* (also called *gyle*): unfermented wort, usually set aside on brew day and kept cold or frozen until it's
+  needed.  Enter its gravity (for wort from the same batch, the recipe's OG) and the gravity it will ferment down to
+  (normally the beer's FG).  The tool gives the volume to add.  Because you can work this out from the recipe before
+  you brew, it also tells you how much wort to set aside.
+* *Krausen*: actively fermenting beer, usually from a later batch, added to the finished beer.  Enter its current
+  gravity and the gravity it will ferment down to.  The tool gives the volume to add.  If you measure the krausen with
+  a refractometer, correct the reading with the Refractometer tool first, since the krausen already contains alcohol.
+
+For speise and krausen, the tool allows for the fact that the liquid you add also needs carbonating, and shows the
+amount of table sugar that would give the same carbonation, for comparison.  If the answer is more than a quarter of
+the volume of beer, it warns you: small errors in measuring the gravities then make a big difference.  If the speise or
+krausen is too weak to reach the carbonation you want at all, it says so.
 
 === Refractometer Tools
 

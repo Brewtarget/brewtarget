@@ -450,7 +450,7 @@ MashAutoAdjuster::Result MashAutoAdjuster::calculate(Inputs const & inputs,
    }
 
    double const grainHeatCapacity_kcalC = inputs.grain_kg * cG;
-   double const grainVolume_l           = inputs.grain_kg / PhysicalConstants::grainDensity_kgL;
+   double const grainVolume_l           = inputs.grain_kg / PhysicalConstants::Density::grain_kgL;
 
    double water_l           = 0.0; // Water in the mash so far (not counting sparge water)
    double priorTemp_c       = 0.0; // Final temperature of the previous step

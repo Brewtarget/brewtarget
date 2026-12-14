@@ -29,6 +29,7 @@
 #include <QWidget>
 
 #include "calculations/Algorithms.h"
+#include "calculations/Priming.h"
 #include "calculations/RefractometerMethods.h"
 #include "Localization.h"
 #include "measurement/Measurement.h"
@@ -554,6 +555,131 @@ void MeasurementTests::testRefractometer() {
 
    RefractometerMethods::formula              = savedFormula;
    RefractometerMethods::wortCorrectionFactor = savedWcf;
+   return;
+}
+
+void MeasurementTests::testPriming() {
+   //
+   // Residual CO₂.  Reference values are from deLange's formula, worked out by hand.  As a sanity check, the value at
+   // 0°C should be a bit less than the solubility of CO₂ in pure water at 0°C and 1 atm (about 1.7 volumes), and the
+   // value at 20°C should be a bit less than the 0.88 volumes for pure water.
+   //
+   QVERIFY(fuzzyComp(Priming::residualCo2_vols( 0.0), 1.588494, 0.000001));
+   QVERIFY(fuzzyComp(Priming::residualCo2_vols(20.0), 0.838766, 0.000001));
+   QVERIFY(fuzzyComp(Priming::residualCo2_vols(25.0), 0.730518, 0.000001));
+   // Warmer beer always holds less CO₂, and never a negative amount
+   double previousResidual = 999.0;
+   for (double temp_c = 0.0; temp_c <= 40.0; temp_c += 1.0) {
+      double const residual = Priming::residualCo2_vols(temp_c);
+      QVERIFY(residual < previousResidual);
+      QVERIFY(residual > 0.0);
+      previousResidual = residual;
+   }
+   QVERIFY(Priming::residualCo2_vols(100.0) >= 0.0);
+
+   //
+   // Pure sugars, from the chemistry
+   //
+   QVERIFY(fuzzyComp(Priming::sugarCo2Yield_gPerG(Priming::Agent::GlucoseMonohydrate), 0.444151, 0.000001));
+   QVERIFY(fuzzyComp(Priming::sugarCo2Yield_gPerG(Priming::Agent::Glucose           ), 0.488564, 0.000001));
+   QVERIFY(fuzzyComp(Priming::sugarCo2Yield_gPerG(Priming::Agent::Sucrose           ), 0.514277, 0.000001));
+
+   //
+   // Priming 20 litres of beer to 2.4 volumes, when it has been at 20°C, takes about 120g of table sugar.  (The rule of
+   // thumb used by many online calculators -- 15.195 g of sucrose per US gallon per volume of CO₂ -- gives 124g, but
+   // with a slightly different residual CO₂ formula and the ideal gas value for the density of CO₂.)
+   //
+   double const residual20C = Priming::residualCo2_vols(20.0);
+   double const co2Needed_g = Priming::co2PerVolume_gPerL * (2.4 - residual20C) * 20.0;
+   QVERIFY(fuzzyComp(co2Needed_g / Priming::sugarCo2Yield_gPerG(Priming::Agent::Sucrose), 120.034849, 0.0001));
+
+   //
+   // Extract fermented via Balling.  Nothing is fermented if the final gravity isn't lower than the start gravity.
+   //
+   QVERIFY(fuzzyComp(Priming::extractFermented_gPer100g(1.048, 1.010), 7.832443, 0.00001));
+   QCOMPARE(Priming::extractFermented_gPer100g(1.010, 1.010), 0.0);
+   QCOMPARE(Priming::extractFermented_gPer100g(1.010, 1.048), 0.0);
+
+   //
+   // Dry malt extract in a 1.050 -> 1.010 beer.  As a sanity check, this should be about 60% as effective as glucose,
+   // which is the old rule of thumb.
+   //
+   double const dmeYield = Priming::dryMaltExtractCo2Yield_gPerG(1.050, 1.010);
+   QVERIFY(fuzzyComp(dmeYield, 0.298449, 0.000001));
+   double const dmeVsGlucose = dmeYield / Priming::sugarCo2Yield_gPerG(Priming::Agent::Glucose);
+   QVERIFY(0.55 < dmeVsGlucose && dmeVsGlucose < 0.65);
+   // A more attenuated beer means more of the malt extract gets fermented
+   QVERIFY(Priming::dryMaltExtractCo2Yield_gPerG(1.050, 1.005) > dmeYield);
+   // Nonsense inputs give no CO₂ rather than a crash or a negative number
+   QCOMPARE(Priming::dryMaltExtractCo2Yield_gPerG(1.010, 1.050), 0.0);
+
+   //
+   // Speise: 1.048 wort fermenting down to 1.010
+   //
+   double const speiseYield_gPerL = Priming::liquidCo2Yield_gPerL(1.048, 1.010);
+   QVERIFY(fuzzyComp(speiseYield_gPerL, 37.925276, 0.00001));
+
+   std::optional<double> const speise_l = Priming::primingLiquidVolume_l({
+      .beer_l              = 20.0,
+      .desired_vols        = 2.4,
+      .residual_vols       = residual20C,
+      .liquidYield_gPerL   = speiseYield_gPerL,
+      .liquidResidual_vols = 0.0,
+   });
+   QVERIFY(speise_l.has_value());
+   QVERIFY(fuzzyComp(*speise_l, 1.860467, 0.00001));
+
+   //
+   // Whatever the inputs, the answer should balance: the CO₂ from the priming liquid plus the CO₂ already dissolved in
+   // the beer and the liquid should equal the CO₂ needed to carbonate the combined volume.
+   //
+   auto checkCo2Balance = [](Priming::PrimingLiquidInputs const & inputs) {
+      std::optional<double> const liquid_l = Priming::primingLiquidVolume_l(inputs);
+      QVERIFY(liquid_l.has_value());
+      double const co2Produced_g = inputs.liquidYield_gPerL * (*liquid_l);
+      double const co2AlreadyThere_g =
+         Priming::co2PerVolume_gPerL * ((inputs.residual_vols * inputs.beer_l) +
+                                        (inputs.liquidResidual_vols * (*liquid_l)));
+      double const co2Wanted_g = Priming::co2PerVolume_gPerL * inputs.desired_vols * (inputs.beer_l + (*liquid_l));
+      QVERIFY(fuzzyComp(co2Produced_g + co2AlreadyThere_g, co2Wanted_g, 0.000001));
+   };
+   // Speise
+   checkCo2Balance({.beer_l = 20.0, .desired_vols = 2.4, .residual_vols = residual20C,
+                    .liquidYield_gPerL = speiseYield_gPerL, .liquidResidual_vols = 0.0        });
+   // Krausen
+   checkCo2Balance({.beer_l = 20.0, .desired_vols = 2.4, .residual_vols = residual20C,
+                    .liquidYield_gPerL = speiseYield_gPerL, .liquidResidual_vols = residual20C});
+   // Highly carbonated, strong speise
+   checkCo2Balance({.beer_l = 50.0, .desired_vols = 4.0, .residual_vols = 0.7,
+                    .liquidYield_gPerL = 60.0             , .liquidResidual_vols = 0.0        });
+   // Lightly carbonated, weak krausen
+   checkCo2Balance({.beer_l =  5.0, .desired_vols = 1.8, .residual_vols = 1.1,
+                    .liquidYield_gPerL = 15.0             , .liquidResidual_vols = 1.1        });
+
+   // Krausen already has some CO₂ in it, so we need a bit less of it than speise of the same strength
+   std::optional<double> const krausen_l = Priming::primingLiquidVolume_l({
+      .beer_l              = 20.0,
+      .desired_vols        = 2.4,
+      .residual_vols       = residual20C,
+      .liquidYield_gPerL   = speiseYield_gPerL,
+      .liquidResidual_vols = residual20C,
+   });
+   QVERIFY(krausen_l.has_value());
+   QVERIFY(*krausen_l < *speise_l);
+
+   // If the beer already has enough CO₂, we need nothing
+   QCOMPARE(*Priming::primingLiquidVolume_l({.beer_l = 20.0, .desired_vols = 0.8, .residual_vols = residual20C,
+                                             .liquidYield_gPerL = speiseYield_gPerL}), 0.0);
+
+   //
+   // If each litre of priming liquid can't even produce enough CO₂ to carbonate itself, there is no answer.  2.4
+   // volumes is 4.74 g/L of CO₂, so speise producing 4 g/L can never get there.
+   //
+   QVERIFY(!Priming::primingLiquidVolume_l({.beer_l = 20.0, .desired_vols = 2.4, .residual_vols = residual20C,
+                                            .liquidYield_gPerL = 4.0}).has_value());
+   QVERIFY(!Priming::primingLiquidVolume_l({.beer_l = 20.0, .desired_vols = 2.4, .residual_vols = residual20C,
+                                            .liquidYield_gPerL = 0.0}).has_value());
+
    return;
 }
 
