@@ -2116,6 +2116,9 @@ void RecipeCalcTests::testBrewLogVolumes() {
    auto recipe = std::make_shared<Recipe>("Brew log volumes");
    ObjectStoreWrapper::insert(recipe);
    recipe->setBatchSize_l(batchSize_l);
+   // A newly-constructed Recipe has 0% efficiency, which would mean no sugar from the grain, and so no meaningful
+   // gravities to check below
+   recipe->setEfficiency_pct(70.0);
    recipe->setEquipment(equipment);
    auto boil = recipe->nonOptBoil();
    boil->setPreBoilSize_l(preBoil_l);
@@ -2171,7 +2174,8 @@ void RecipeCalcTests::testBrewLogVolumes() {
    QVERIFY(fuzzyComp(brewLog->measuredVolumeIntoFv_l (), batchSize_l              , 0.0001));
    QVERIFY(fuzzyComp(brewLog->measuredFinalVolume_l  (), batchSize_l              , 0.0001));
    // With the measured values the same as the expected ones, we should get the efficiency into the boil kettle and
-   // the OG that the recipe expects
+   // the OG that the recipe expects.  (Make sure there is some sugar in the wort, otherwise the efficiency is 0 / 0.)
+   QVERIFY2(brewLog->expectedPreBoilGravity_sg() > 1.010, "Test set-up should give a real pre-boil gravity");
    QVERIFY(fuzzyComp(brewLog->calculateEffIntoBK_pct(), 100.0       , 0.0001));
    QVERIFY(fuzzyComp(brewLog->calculateOg()           , recipe->og(), 0.001 ));
 

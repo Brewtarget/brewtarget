@@ -58,6 +58,12 @@ jobs:
 
       - name: Install Asciidoctor
         run: |
+          #
+          # GitHub's Ubuntu runner images have packages.microsoft.com configured as an apt source.  We don't need anything
+          # from it, and, when it misbehaves (eg returning 403 Forbidden, as happened in Dec 2026), it makes
+          # `apt-get update` fail.  So we remove it.
+          #
+          grep -l 'packages\.microsoft\.com' /etc/apt/sources.list.d/* 2>/dev/null | xargs -r sudo rm -fv
           sudo apt-get update
           sudo apt-get install -y asciidoctor ruby-asciidoctor-pdf
 

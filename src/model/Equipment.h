@@ -27,6 +27,7 @@
 #include <QDomNode>
 #include <QSqlRecord>
 
+#include "measurement/PhysicalConstants.h"
 #include "model/FolderPropertyBase.h"
 #include "model/Hop.h"
 #include "model/NamedEntity.h"
@@ -261,7 +262,7 @@ public:
    //! @{
    static constexpr double default_hopUtilization_pct         = 100.0;
    static constexpr double default_kettleEvaporationPerHour_l = 4.0;
-   static constexpr double default_grainAbsorption_LKg        = 1.086; // See also PhysicalConstants::grainAbsorption_Lkg
+   static constexpr double default_grainAbsorption_LKg        = PhysicalConstants::grainAbsorption_Lkg;
    /**
     * \brief Typical net hop absorption (7 ml/g and 5 ml/g respectively) -- see dotBeer \c hop_absorption_rate.
     *

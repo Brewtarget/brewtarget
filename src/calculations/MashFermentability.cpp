@@ -14,6 +14,7 @@
  * <http://www.gnu.org/licenses/>.
  =====================================================================================================================*/
 #include "calculations/MashFermentability.h"
+#include "measurement/PhysicalConstants.h"
 
 #include <algorithm>
 #include <array>
@@ -43,7 +44,7 @@ namespace {
     */
    double constexpr R = 8.31;
 
-   double constexpr kelvinOffset = 273.15;
+   double constexpr kelvinOffset = -PhysicalConstants::absoluteZero;
 
    /**
     * \brief The "Arrhenius equation", used throughout the paper for how the speed of a reaction depends on temperature:

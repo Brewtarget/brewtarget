@@ -216,19 +216,15 @@ void OgCorrectionTool::calculate() {
 
    double const evapRate_lHr = equipment->kettleEvaporationPerHour_l().value_or(Equipment::default_kettleEvaporationPerHour_l);
 
-   // Calculate intermediate parameters.
-   double const plato = Measurement::Units::plato.fromCanonical(startGravityAt20C_sg);
-   double const sugar_kg = startGravityAt20C_sg * Algorithms::getWaterDensity_kgL(20.0) * wort_l * plato/100.0;
-   double const water_kg = startGravityAt20C_sg * Algorithms::getWaterDensity_kgL(20.0) * wort_l * (1.0 - plato/100.0);
+   // What's in the kettle now
+   auto const preBoilWort = Algorithms::WortComposition::fromSgAndVolume(startGravityAt20C_sg, wort_l);
 
-   // Calculate OG w/o correction.
+   // Calculate OG w/o correction: the boil evaporates water but leaves the extract
    double const boilTime_mins = boil->boilTime_mins();
    double finalVolume_l = equipment->wortEndOfBoil_l(wort_l, boilTime_mins);
-   double const finalWater_kg =
-      water_kg - boilTime_mins/60.0 * evapRate_lHr * Algorithms::getWaterDensity_kgL(20.0);
-   double const finalPlato = 100.0 * sugar_kg / (sugar_kg + finalWater_kg);
+   auto const postBoilWort = preBoilWort.withWaterAdded(-boilTime_mins/60.0 * evapRate_lHr);
 
-   double const finalUncorrectedSg_20C = Algorithms::PlatoToSG_20C20C(finalPlato);
+   double const finalUncorrectedSg_20C = postBoilWort.sg();
    this->value_noActionOg       ->setQuantity(finalUncorrectedSg_20C);
 
    double const targetOg = this->value_targetOg->getNonOptCanonicalQty();
@@ -272,13 +268,13 @@ void OgCorrectionTool::calculate() {
    this->label_finalBatchSize->setStyleSheet(style_blue);
    this->value_finalBatchSize->setStyleSheet(style_blue);
 
+   //
    // Calculate volume to add to boil
-   double const targetFinalPlato = Algorithms::SG_20C20C_toPlato(targetOg); // This is bad. This assumes the post-boil gravity = og. Need account for post-boil water additions.
-   // postBoilWater_kg = batchSize - topUpWater;
-   // postBoilSugar_kg = Algorithms::SG_20C20C_toPlato( recObs->getOG() ) / 100.0 * batchSize * recObs->getOG() * Algorithms::getWaterDensity_kgL(20);
-   // targetFinalPlato = 100 * postBoilSugar_kg / ( postBoilSugar_kg + postBoilWater_kg );
-   double const waterToAdd_kg = 100.0 * sugar_kg / targetFinalPlato - sugar_kg - finalWater_kg;
-   double const waterToAdd_l = waterToAdd_kg / Algorithms::getWaterDensity_kgL(20.0);
+   //
+   // TODO: This assumes the post-boil gravity = OG, ie it does not account for post-boil water additions (top-up
+   //       water).
+   //
+   double const waterToAdd_l = postBoilWort.waterToAddForSg_l(targetOg);
 
    // Calculate final batch size.
    finalVolume_l += waterToAdd_l;

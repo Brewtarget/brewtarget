@@ -85,6 +85,7 @@ namespace MolarMass {
 
    // ======== Molecules ========
    double constexpr Water             = 2 * Hydrogen + Oxygen   ; // <- H₂O
+   double constexpr CarbonDioxide     = Carbon + 2 * Oxygen     ; // <- CO₂
    double constexpr CalciumChloride_Anhydrous   = Calcium + 2 * Chloride                 ; // <- CaCl₂
    double constexpr CalciumChloride_Dihydrate   = CalciumChloride_Anhydrous + 2 * Water  ; // <- CaCl₂·2H₂O
    double constexpr CalciumCarbonate  = Calcium + Carbonate     ; // <- CaCO₃
@@ -102,6 +103,11 @@ namespace MolarMass {
    double constexpr CalciumSulfate_Dihydrate      = CalciumSulfate    + 2 * Water; // <- CaSO₄·2H₂O = gypsum
    double constexpr MagnesiumSulfate_Heptahydrate = MagnesiumSulfate  + 7 * Water; // <- MgSO₄·7H₂O = Epsom Salt
    double constexpr MagnesiumChloride_Hexahydrate = MagnesiumChloride + 6 * Water; // <- MgCl₂·6H₂O
+
+   // ======== Sugars ========
+   double constexpr Glucose            = 6 * Carbon + 12 * Hydrogen + 6 * Oxygen ; // <- C₆H₁₂O₆ (aka dextrose)
+   double constexpr GlucoseMonohydrate = Glucose + Water                         ; // <- C₆H₁₂O₆·H₂O (aka corn sugar)
+   double constexpr Sucrose            = 12 * Carbon + 22 * Hydrogen + 11 * Oxygen; // <- C₁₂H₂₂O₁₁ (aka table sugar)
 }
 
 
@@ -109,26 +115,87 @@ namespace MolarMass {
  * \brief Collection of other physical constants like density of materials.
  */
 namespace PhysicalConstants {
-   //! \brief Sucrose density in kg per L.
-   double constexpr sucroseDensity_kgL = 1.587;
-   //! \brief This estimate for grain density is from my own (Philip G. Lee) experiments.
-   double constexpr grainDensity_kgL = 0.963;
-   //! \brief Liquid extract density in kg per L.
-   double constexpr liquidExtractDensity_kgL = 1.412;
-   //! \brief Dry extract density in kg per L.
-   double constexpr dryExtractDensity_kgL = sucroseDensity_kgL;
-   //! \brief Typical density of honey in kg per L.  (Varies with water content, but is generally 1.38–1.45.)
-   double constexpr honeyDensity_kgL = 1.42;
-   /**
-    * \brief Typical density of fruit juice in kg per L.  (Most unconcentrated juices are in the range 1.04–1.06, eg
-    *        apple juice is typically around SG 1.045–1.050.)
-    */
-   double constexpr juiceDensity_kgL = 1.05;
-   //! \brief Density of water in kg per L.  (Used as a rough estimate for fermentables we don't otherwise know about.)
-   double constexpr waterDensity_kgL = 1.0;
 
-   //! \brief How many liters of water get absorbed by 1 kg of grain.
-   double constexpr grainAbsorption_Lkg = 1.085;
+   /**
+    * \brief Densities of materials, in kg per L.
+    *
+    *        Where a density varies significantly with temperature, the comment says which temperature it is for.  (For
+    *        water at other temperatures, see \c waterAt_kgL.)
+    */
+   namespace Density {
+      //! \brief Sucrose (solid)
+      double constexpr sucrose_kgL = 1.587;
+      //! \brief This estimate for grain density is from my own (Philip G. Lee) experiments.
+      double constexpr grain_kgL = 0.963;
+      //! \brief Liquid malt extract
+      double constexpr liquidExtract_kgL = 1.412;
+      //! \brief Dry malt extract
+      double constexpr dryExtract_kgL = sucrose_kgL;
+      //! \brief Typical density of honey.  (Varies with water content, but is generally 1.38–1.45.)
+      double constexpr honey_kgL = 1.42;
+      /**
+       * \brief Typical density of fruit juice.  (Most unconcentrated juices are in the range 1.04–1.06, eg apple juice
+       *        is typically around SG 1.045–1.050.)
+       */
+      double constexpr juice_kgL = 1.05;
+      /**
+       * \brief Density of (air-free) water at 1 atm, as a function of temperature.
+       *
+       *        This is the formula from Tanaka et al, "Recommended table for the density of water between 0 °C and
+       *        40 °C based on recent experimental reports", Metrologia 38 (2001), pp 301-309
+       *        (https://doi.org/10.1088/0026-1394/38/4/3), which is the formula recommended by the CIPM (International
+       *        Committee for Weights and Measures) for metrological use.  Its stated uncertainty over 0 °C to 40 °C is
+       *        about 1 part per million.
+       *
+       *        Outside that range, it is still close to the published figures: eg at 60 °C, 80 °C and 100 °C it gives
+       *        983.2, 971.7 and 958.1 kg/m³ respectively, against 983.2, 971.8 and 958.4 in the table at
+       *        https://openstax.org/books/chemistry/pages/e-water-properties.  So it is fine for brewing purposes up to
+       *        boiling point.
+       *
+       *        (We previously used a 5th-order polynomial whose source is unknown, and which was out by as much as
+       *        1.3×10⁻⁴ kg/L -- eg giving a density above 1 kg/L at 4 °C.)
+       *
+       * \param celsius Temperature in °C
+       *
+       * \return Density in kg/L
+       */
+      constexpr double waterAt_kgL(double const celsius) {
+         double constexpr a1 =     -3.983035; // °C
+         double constexpr a2 =    301.797   ; // °C
+         double constexpr a3 = 522528.9     ; // °C²
+         double constexpr a4 =     69.34881 ; // °C
+         double constexpr a5 =    999.974950; // kg/m³
+         double const t = celsius;
+         return a5 * (1.0 - ((t + a1) * (t + a1) * (t + a2)) / (a3 * (t + a4))) / 1000.0;
+      }
+
+      /**
+       * \brief Water at 20°C, which is the reference temperature for our specific gravities (ie we use SG 20°C/20°C).
+       *        ≈ 0.9982067 kg/L.
+       */
+      double constexpr water_kgL = waterAt_kgL(20.0);
+      /**
+       * \brief CO₂ gas at 0°C and 1 atm (ie "standard temperature and pressure" as used to define volumes of CO₂ for
+       *        carbonation).  Note that this is the measured density, which is slightly higher than the ideal gas value
+       *        of MolarMass::CarbonDioxide / 22.414 = 1.9635 g/L.
+       */
+      double constexpr carbonDioxideAtStp_kgL = 0.001977;
+   }
+
+   /**
+    * \brief Typical value for how many liters of water get absorbed by 1 kg of grain in the mash (and so are not
+    *        recovered with the wort).  The actual figure varies with the grain bill, the crush and the equipment (eg
+    *        brew-in-a-bag, especially with squeezing, gives lower values), which is why it can be set per
+    *        \c Equipment.
+    *
+    *        We use 0.5 US quarts per pound, which is the figure given in "Calculating Water Usage" in Brew Your Own
+    *        magazine (https://byo.com/articles/calculating-water-usage/) as "a very reasonable assumption in most
+    *        cases", and the figure most commonly used in homebrewing calculators.  (Our previous figure of 1.085 L/kg
+    *        corresponds to 0.13 US gallons per pound, for which we have not found a source.)
+    *
+    *        0.5 US quarts = 0.5 × 0.946352946 L (exactly); 1 lb = 0.45359237 kg (exactly).
+    */
+   double constexpr grainAbsorption_Lkg = 0.5 * 0.946352946 / 0.45359237; // ≈ 1.0432 L/kg
 
    double constexpr absoluteZero = -273.15;
 

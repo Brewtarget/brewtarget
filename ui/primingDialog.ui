@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>569</width>
-    <height>260</height>
+    <width>680</width>
+    <height>420</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -39,7 +39,7 @@
          <widget class="SmartLineEdit" name="lineEdit_beerVol">
           <property name="minimumSize">
            <size>
-            <width>40</width>
+            <width>80</width>
             <height>0</height>
            </size>
           </property>
@@ -56,8 +56,11 @@
         </item>
         <item row="1" column="0">
          <widget class="SmartLabel" name="label_temp">
+          <property name="contextMenuPolicy">
+           <enum>Qt::CustomContextMenu</enum>
+          </property>
           <property name="text">
-           <string>Beer Temperature</string>
+           <string>Max Post-Fermentation Temp</string>
           </property>
           <property name="buddy">
            <cstring>lineEdit_temp</cstring>
@@ -68,7 +71,7 @@
          <widget class="SmartLineEdit" name="lineEdit_temp">
           <property name="minimumSize">
            <size>
-            <width>40</width>
+            <width>80</width>
             <height>0</height>
            </size>
           </property>
@@ -79,12 +82,15 @@
            </size>
           </property>
           <property name="toolTip">
-           <string>Temp of the beer</string>
+           <string>The highest temperature the beer has reached since fermentation finished.  This determines how much CO₂ is still dissolved in it.</string>
           </property>
          </widget>
         </item>
         <item row="2" column="0">
          <widget class="SmartLabel" name="label_vols">
+          <property name="contextMenuPolicy">
+           <enum>Qt::CustomContextMenu</enum>
+          </property>
           <property name="text">
            <string>Desired Volumes</string>
           </property>
@@ -97,7 +103,7 @@
          <widget class="SmartLineEdit" name="lineEdit_vols">
           <property name="minimumSize">
            <size>
-            <width>40</width>
+            <width>80</width>
             <height>0</height>
            </size>
           </property>
@@ -108,16 +114,26 @@
            </size>
           </property>
           <property name="toolTip">
-           <string>How many volumes of CO2 you want (1 L CO2 @ STP per L beer)</string>
+           <string>How many volumes of CO₂ you want (1 L CO₂ @ STP per L beer)</string>
           </property>
          </widget>
         </item>
        </layout>
       </item>
       <item>
+       <widget class="QLabel" name="label_primeWith">
+        <property name="text">
+         <string>Prime with:</string>
+        </property>
+       </widget>
+      </item>
+      <item>
        <widget class="QRadioButton" name="radioButton_glucMono">
         <property name="text">
          <string>Glucose Monohydrate (corn sugar)</string>
+        </property>
+        <property name="toolTip">
+         <string>Dextrose / corn sugar as usually sold for brewing</string>
         </property>
        </widget>
       </item>
@@ -126,12 +142,18 @@
         <property name="text">
          <string>Anhydrous Glucose</string>
         </property>
+        <property name="toolTip">
+         <string>Pure glucose with no water of crystallisation</string>
+        </property>
        </widget>
       </item>
       <item>
        <widget class="QRadioButton" name="radioButton_sucrose">
         <property name="text">
          <string>Sucrose (table sugar)</string>
+        </property>
+        <property name="toolTip">
+         <string>Ordinary white sugar</string>
         </property>
        </widget>
       </item>
@@ -140,7 +162,166 @@
         <property name="text">
          <string>Dry Malt Extract</string>
         </property>
+        <property name="toolTip">
+         <string>Dry malt extract.  This ferments about as far as the beer did, so we need the beer's OG and FG.</string>
+        </property>
        </widget>
+      </item>
+      <item>
+       <widget class="QRadioButton" name="radioButton_speise">
+        <property name="text">
+         <string>Speise / Gyle (unfermented wort)</string>
+        </property>
+        <property name="toolTip">
+         <string>Wort set aside on brew day (or made up from malt extract) and added at packaging</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QRadioButton" name="radioButton_krausen">
+        <property name="text">
+         <string>Krausen (fermenting beer)</string>
+        </property>
+        <property name="toolTip">
+         <string>Actively fermenting beer, usually from a later batch, added at packaging</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QFormLayout" name="formLayout_beerGravities">
+        <item row="0" column="0">
+         <widget class="SmartLabel" name="label_beerOg">
+          <property name="contextMenuPolicy">
+           <enum>Qt::CustomContextMenu</enum>
+          </property>
+          <property name="text">
+           <string>Beer OG</string>
+          </property>
+          <property name="buddy">
+           <cstring>lineEdit_beerOg</cstring>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="SmartLineEdit" name="lineEdit_beerOg">
+          <property name="minimumSize">
+           <size>
+            <width>80</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>128</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <property name="toolTip">
+           <string>Original gravity of the beer being primed</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="SmartLabel" name="label_beerFg">
+          <property name="contextMenuPolicy">
+           <enum>Qt::CustomContextMenu</enum>
+          </property>
+          <property name="text">
+           <string>Beer FG</string>
+          </property>
+          <property name="buddy">
+           <cstring>lineEdit_beerFg</cstring>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="SmartLineEdit" name="lineEdit_beerFg">
+          <property name="minimumSize">
+           <size>
+            <width>80</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>128</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <property name="toolTip">
+           <string>Final gravity of the beer being primed</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QFormLayout" name="formLayout_primingLiquid">
+        <item row="0" column="0">
+         <widget class="SmartLabel" name="label_liquidGravity">
+          <property name="contextMenuPolicy">
+           <enum>Qt::CustomContextMenu</enum>
+          </property>
+          <property name="text">
+           <string>Speise Gravity</string>
+          </property>
+          <property name="buddy">
+           <cstring>lineEdit_liquidGravity</cstring>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="SmartLineEdit" name="lineEdit_liquidGravity">
+          <property name="minimumSize">
+           <size>
+            <width>80</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>128</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <property name="toolTip">
+           <string>Current gravity of the speise or krausen.  NB: if you measure krausen with a refractometer, use the Refractometer tool to correct the reading for alcohol first.</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="SmartLabel" name="label_liquidFg">
+          <property name="contextMenuPolicy">
+           <enum>Qt::CustomContextMenu</enum>
+          </property>
+          <property name="text">
+           <string>Ferments Down To</string>
+          </property>
+          <property name="buddy">
+           <cstring>lineEdit_liquidFg</cstring>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="SmartLineEdit" name="lineEdit_liquidFg">
+          <property name="minimumSize">
+           <size>
+            <width>80</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>128</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <property name="toolTip">
+           <string>Gravity the speise or krausen will ferment down to.  For speise from the same batch, this is the beer's final gravity.</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
       </item>
       <item>
        <spacer name="verticalSpacer">
@@ -167,6 +348,41 @@
       <item>
        <layout class="QFormLayout" name="formLayout_2">
         <item row="0" column="0">
+         <widget class="SmartLabel" name="label_residual">
+          <property name="contextMenuPolicy">
+           <enum>Qt::CustomContextMenu</enum>
+          </property>
+          <property name="text">
+           <string>Residual CO₂</string>
+          </property>
+          <property name="buddy">
+           <cstring>lineEdit_residual</cstring>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="SmartLineEdit" name="lineEdit_residual">
+          <property name="minimumSize">
+           <size>
+            <width>80</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>128</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <property name="toolTip">
+           <string>CO₂ already dissolved in the beer, from fermentation</string>
+          </property>
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
          <widget class="SmartLabel" name="label_output">
           <property name="contextMenuPolicy">
            <enum>Qt::CustomContextMenu</enum>
@@ -179,7 +395,7 @@
           </property>
          </widget>
         </item>
-        <item row="0" column="1">
+        <item row="1" column="1">
          <widget class="SmartLineEdit" name="lineEdit_output">
           <property name="minimumSize">
            <size>
@@ -201,7 +417,50 @@
           </property>
          </widget>
         </item>
+        <item row="2" column="0">
+         <widget class="SmartLabel" name="label_equivalentSugar">
+          <property name="contextMenuPolicy">
+           <enum>Qt::CustomContextMenu</enum>
+          </property>
+          <property name="text">
+           <string>Equivalent Table Sugar</string>
+          </property>
+          <property name="buddy">
+           <cstring>lineEdit_equivalentSugar</cstring>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="SmartLineEdit" name="lineEdit_equivalentSugar">
+          <property name="minimumSize">
+           <size>
+            <width>80</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>128</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <property name="toolTip">
+           <string>The amount of table sugar (sucrose) that would give the same carbonation, for comparison</string>
+          </property>
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
        </layout>
+      </item>
+      <item>
+       <!-- Shown when there is something the user needs to know about the result (or why there isn't one) -->
+       <widget class="QLabel" name="label_message">
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
       </item>
       <item>
        <spacer name="verticalSpacer_2">
@@ -250,7 +509,15 @@
   <tabstop>radioButton_gluc</tabstop>
   <tabstop>radioButton_sucrose</tabstop>
   <tabstop>radioButton_dme</tabstop>
+  <tabstop>radioButton_speise</tabstop>
+  <tabstop>radioButton_krausen</tabstop>
+  <tabstop>lineEdit_beerOg</tabstop>
+  <tabstop>lineEdit_beerFg</tabstop>
+  <tabstop>lineEdit_liquidGravity</tabstop>
+  <tabstop>lineEdit_liquidFg</tabstop>
+  <tabstop>lineEdit_residual</tabstop>
   <tabstop>lineEdit_output</tabstop>
+  <tabstop>lineEdit_equivalentSugar</tabstop>
  </tabstops>
  <resources/>
 </ui>

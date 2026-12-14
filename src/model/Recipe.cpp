@@ -1085,9 +1085,9 @@ public:
       // Since each malt will likely have a different Lovibond value, we calculate each individually and then add them
       // together.
       //
-      double constexpr kilogramsToPounds = 1.0 / 0.45359237; // = 2.20462262185
-      double constexpr litersToUsGallons = 1.0 / 3.785411784; // = 0.264172052358
-      double constexpr kgPerLiterToPoundsPerGallon = kilogramsToPounds / litersToUsGallons; // = 8.34540445202
+      double const kgPerLiterToPoundsPerGallon =                  // = 8.34540445202
+         Measurement::Units::pounds    .fromCanonical(1.0) /        // = 2.20462262185 lb per kg
+         Measurement::Units::us_gallons.fromCanonical(1.0);         // = 0.264172052358 gal per L
       double const commonMultiplier = kgPerLiterToPoundsPerGallon / this->m_finalVolumeNoLosses_l;
 
       double calculatedColor_mcu = 0.0;
@@ -1966,10 +1966,8 @@ public:
       double const startPlato  = Measurement::Units::plato.fromCanonical(this->m_self.m_og);
       double const finishPlato = Measurement::Units::plato.fromCanonical(this->m_self.m_fg);
 
-      double const realExtract = (0.1808 * startPlato) + (0.8192 * finishPlato);
-
-      // Alcohol by weight?
-      double const abw = (startPlato - realExtract) / (2.0665 - (0.010665 * startPlato));
+      double const realExtract = Algorithms::Balling::realExtract_plato  (startPlato, finishPlato);
+      double const abw         = Algorithms::Balling::alcoholByWeight_pct(startPlato, realExtract);
 
       // The final results of this formula are calories per 100 ml.
       // The 10.0 puts it in terms of liters.
@@ -2483,7 +2481,7 @@ Recipe::Recipe(NamedParameterBundle const & namedParameterBundle) :
    SET_REGULAR_FROM_NPB (m_brewer                 , namedParameterBundle, PropertyNames::Recipe::brewer                 , ""),
    SET_REGULAR_FROM_NPB (m_assistantBrewer             , namedParameterBundle, PropertyNames::Recipe::assistantBrewer             , ""),
    SET_REGULAR_FROM_NPB (m_batchSize_l            , namedParameterBundle, PropertyNames::Recipe::batchSize_l            ),
-   SET_REGULAR_FROM_NPB (m_efficiency_pct         , namedParameterBundle, PropertyNames::Recipe::efficiency_pct         ),
+   SET_REGULAR_FROM_NPB (m_efficiency_pct         , namedParameterBundle, PropertyNames::Recipe::efficiency_pct         , Recipe::default_efficiency_pct),
    SET_REGULAR_FROM_NPB (m_age_days               , namedParameterBundle, PropertyNames::Recipe::age_days               , std::nullopt),
    SET_REGULAR_FROM_NPB (m_ageTemp_c              , namedParameterBundle, PropertyNames::Recipe::ageTemp_c              , std::nullopt),
    SET_REGULAR_FROM_NPB (m_date                   , namedParameterBundle, PropertyNames::Recipe::date                   ),

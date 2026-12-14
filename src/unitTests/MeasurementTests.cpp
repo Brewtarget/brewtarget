@@ -29,6 +29,8 @@
 #include <QWidget>
 
 #include "calculations/Algorithms.h"
+#include "calculations/Priming.h"
+#include "measurement/PhysicalConstants.h"
 #include "calculations/RefractometerMethods.h"
 #include "Localization.h"
 #include "measurement/Measurement.h"
@@ -96,16 +98,16 @@ namespace {
       //                Error Margins
       // SG    Brix   SG->Brix  Brix->SG
       {1.00156,  0.4, 0.00001, 0.00001},
-      {0.990,  0.00,  0.005,    0.0110},  // ===========================================================================
-      {0.991,  0.00,  0.005,    0.0100},  //
-      {0.992,  0.00,  0.005,    0.0090},  // For SG < 1.0, the conversion between Brix and SG is not very meaningful:
-      {0.993,  0.00,  0.005,    0.0080},  //  - SG to Brix will always give 0
-      {0.994,  0.00,  0.005,    0.0070},  //  - Brix to SG will always give 1.0
-      {0.995,  0.00,  0.005,    0.0060},  //
-      {0.996,  0.00,  0.005,    0.0050},  // We leave these test cases in for now, but with larger error bars then the
-      {0.997,  0.00,  0.005,    0.0040},  // more meaningful conversions below
-      {0.998,  0.00,  0.005,    0.0030},  //
-      {0.999,  0.00,  0.005,    0.0020},  // ===========================================================================
+      {0.990, -2.564,  0.001,   0.00001},  // ===========================================================================
+      {0.991, -2.308,  0.001,   0.00001},  //
+      {0.992, -2.051,  0.001,   0.00001},  // For SG < 1.0, there is no sugar, but fermented beer has a negative
+      {0.993, -1.795,  0.001,   0.00001},  // "apparent extract", so we extrapolate linearly from the start of the
+      {0.994, -1.538,  0.001,   0.00001},  // sucrose conversion table, at 0.2564°Bx per gravity point.  (These
+      {0.995, -1.282,  0.001,   0.00001},  // expected values come from that, rather than from the source of the
+      {0.996, -1.026,  0.001,   0.00001},  // other values.)
+      {0.997, -0.769,  0.001,   0.00001},  //
+      {0.998, -0.513,  0.001,   0.00001},  //
+      {0.999, -0.256,  0.001,   0.00001},  // ===========================================================================
       {1.000,  0.00,  0.005,    0.0002},
       {1.001,  0.26,  0.010,    0.0002},
       {1.002,  0.51,  0.010,    0.0002},
@@ -425,6 +427,154 @@ void MeasurementTests::testAlgorithms() {
    return;
 }
 
+void MeasurementTests::testPlatoAndBrix() {
+   //
+   // Plato and Brix use the same conversion (see comment in Algorithms::SG_20C20C_toPlato)
+   //
+   for (double sg = 0.985; sg <= 1.200; sg += 0.0007) {
+      QCOMPARE(Algorithms::SG_20C20C_toPlato(sg), Algorithms::SgAt20CToBrix(sg));
+   }
+   for (double plato = -4.0; plato <= 45.0; plato += 0.037) {
+      QCOMPARE(Algorithms::PlatoToSG_20C20C(plato), Algorithms::BrixToSgAt20C(plato));
+   }
+
+   //
+   // Exact points in the table come back exactly, and conversions are exact inverses of each other, including in the
+   // extrapolated region below SG 1.000.  We use steps that don't line up with the table rows so that we're mostly
+   // testing interpolated values.
+   //
+   QCOMPARE(Algorithms::SG_20C20C_toPlato(1.00000),  0.0);
+   QCOMPARE(Algorithms::SG_20C20C_toPlato(1.01016),  2.6);
+   QCOMPARE(Algorithms::PlatoToSG_20C20C(2.6)     ,  1.01016);
+   for (double sg = 0.985; sg <= 1.200; sg += 0.00037) {
+      double const roundTrip = Algorithms::PlatoToSG_20C20C(Algorithms::SG_20C20C_toPlato(sg));
+      QVERIFY2(fuzzyComp(roundTrip, sg, 1e-12), qPrintable(QString("SG %1 -> %2").arg(sg, 0, 'f', 6).arg(roundTrip, 0, 'f', 9)));
+   }
+   for (double plato = -4.0; plato <= 45.0; plato += 0.013) {
+      double const roundTrip = Algorithms::SG_20C20C_toPlato(Algorithms::PlatoToSG_20C20C(plato));
+      QVERIFY2(fuzzyComp(roundTrip, plato, 1e-9), qPrintable(QString("°P %1 -> %2").arg(plato, 0, 'f', 6).arg(roundTrip, 0, 'f', 9)));
+   }
+
+   //
+   // Strictly increasing everywhere, including across SG 1.000 where we switch from extrapolation to the table
+   //
+   double previousPlato = -999.0;
+   for (double sg = 0.985; sg <= 1.200; sg += 0.0001) {
+      double const plato = Algorithms::SG_20C20C_toPlato(sg);
+      QVERIFY(plato > previousPlato);
+      previousPlato = plato;
+   }
+
+   //
+   // Below SG 1.000 we extrapolate at 0.2564°P per gravity point, so there's no jump at 1.000 and dry beers get the
+   // usual small negative apparent extract.
+   //
+   QVERIFY(fuzzyComp(Algorithms::SG_20C20C_toPlato(0.996), -1.026, 0.001));
+   QVERIFY(fuzzyComp(Algorithms::SG_20C20C_toPlato(0.99999), Algorithms::SG_20C20C_toPlato(1.00001), 0.006));
+   QVERIFY(fuzzyComp(Algorithms::PlatoToSG_20C20C(-1.0), 0.9961, 0.0001));
+
+   //
+   // Sanity check against well-known values.  12°P is often quoted as 1.048 and 1.050 as 12.4°P.
+   //
+   QVERIFY(fuzzyComp(Algorithms::PlatoToSG_20C20C(12.0), 1.0484, 0.0001));
+   QVERIFY(fuzzyComp(Algorithms::SG_20C20C_toPlato(1.050), 12.39, 0.01));
+   return;
+}
+
+void MeasurementTests::testWaterDensity() {
+   using PhysicalConstants::Density::waterAt_kgL;
+   //
+   // Compare with the (independent) published table at https://openstax.org/books/chemistry/pages/e-water-properties.
+   // In the range 0-40°C, that table and Tanaka et al's formula agree to within a few parts per million.  Above 40°C,
+   // the table only gives 4 significant figures and Tanaka et al's formula is outside its stated range, but we still
+   // expect good agreement.
+   //
+   struct TemperatureAndDensity {
+      double temp_c;
+      double density_kgL;
+      double tolerance_kgL;
+   };
+   std::vector<TemperatureAndDensity> const publishedValues {
+      {  0.0, 0.9998395, 0.000005},
+      {  4.0, 0.9999720, 0.000005},
+      { 10.0, 0.9997026, 0.000005},
+      { 15.0, 0.9991026, 0.000005},
+      { 20.0, 0.9982071, 0.000005},
+      { 22.0, 0.9977735, 0.000005},
+      { 25.0, 0.9970479, 0.000005},
+      { 30.0, 0.9956502, 0.000005},
+      { 40.0, 0.9922   , 0.00005 },
+      { 60.0, 0.9832   , 0.0001  },
+      { 80.0, 0.9718   , 0.0002  },
+      {100.0, 0.9584   , 0.0005  },
+   };
+   for (auto const & ii : publishedValues) {
+      QVERIFY2(fuzzyComp(waterAt_kgL(ii.temp_c), ii.density_kgL, ii.tolerance_kgL),
+               qPrintable(QString("%1°C: %2 vs %3").arg(ii.temp_c).arg(waterAt_kgL(ii.temp_c), 0, 'f', 7).arg(ii.density_kgL)));
+   }
+   // Maximum density is at about 4°C, and is just under 1 kg/L
+   QVERIFY(waterAt_kgL(4.0) > waterAt_kgL(3.0));
+   QVERIFY(waterAt_kgL(4.0) > waterAt_kgL(5.0));
+   QVERIFY(waterAt_kgL(4.0) < 1.0);
+   // The constant we use for SG 20°C/20°C is the same formula at 20°C
+   QCOMPARE(PhysicalConstants::Density::water_kgL, waterAt_kgL(20.0));
+   return;
+}
+
+void MeasurementTests::testWortComposition() {
+   using Algorithms::WortComposition;
+   //
+   // 20 L of 1.048 wort.  1.048 is 11.9°P, and 20 L of it weighs 20 × 1.048 × 0.9982067 kg, so it contains about
+   // 2.49 kg of extract.
+   //
+   auto const wort = WortComposition::fromSgAndVolume(1.048, 20.0);
+   QVERIFY(fuzzyComp(wort.extract_kg, 2.492258, 0.000001));
+   QVERIFY(fuzzyComp(wort.mass_kg(), 20.0 * 1.048 * PhysicalConstants::Density::water_kgL, 1e-12));
+   QVERIFY(fuzzyComp(wort.sg()      , 1.048, 1e-12));
+   QVERIFY(fuzzyComp(wort.volume_l(), 20.0 , 1e-10));
+   QVERIFY(fuzzyComp(wort.plato()   , Algorithms::SG_20C20C_toPlato(1.048), 1e-12));
+
+   // fromExtractAndVolume is the inverse of fromSgAndVolume
+   for (double sg = 1.002; sg <= 1.150; sg += 0.0037) {
+      for (double const volume_l : {1.0, 23.0, 500.0}) {
+         auto const original = WortComposition::fromSgAndVolume(sg, volume_l);
+         auto const roundTrip = WortComposition::fromExtractAndVolume(original.extract_kg, volume_l);
+         QVERIFY(fuzzyComp(roundTrip.sg()     , sg                 , 1e-9));
+         QVERIFY(fuzzyComp(roundTrip.water_kg , original.water_kg  , 1e-6 * volume_l));
+      }
+   }
+   // No sugar is water; nothing is nothing
+   QVERIFY(fuzzyComp(WortComposition::fromExtractAndVolume(0.0, 10.0).sg(), 1.0, 1e-12));
+   QCOMPARE(WortComposition::fromExtractAndVolume(0.0, 0.0).mass_kg(), 0.0);
+   QCOMPARE(Algorithms::platoFromSugarMassAndWortVolume(3.0, 23.0),
+            WortComposition::fromExtractAndVolume(3.0, 23.0).plato());
+
+   //
+   // Boiling off water concentrates the wort; adding it back gets us back to where we started; and
+   // waterToAddForSg_l tells us how much to add or remove to hit a target
+   //
+   auto const boiled = wort.withWaterAdded(-3.0);
+   QVERIFY(boiled.sg() > 1.048);
+   QCOMPARE(boiled.extract_kg, wort.extract_kg);
+   QVERIFY(fuzzyComp(boiled.withWaterAdded(3.0).sg(), 1.048, 1e-12));
+   for (double const targetSg : {1.030, 1.045, 1.048, 1.060, 1.080}) {
+      double const water_l = wort.waterToAddForSg_l(targetSg);
+      QVERIFY(fuzzyComp(wort.withWaterAdded(water_l).sg(), targetSg, 1e-12));
+      QVERIFY((targetSg < 1.048) ? water_l > 0.0 : (targetSg > 1.048 ? water_l < 0.0 : std::abs(water_l) < 1e-9));
+   }
+   // Can't get to water (or below) by adding water
+   QCOMPARE(wort.waterToAddForSg_l(1.000), 0.0);
+
+   //
+   // Sanity check against the rule of thumb that "gravity points × volume" is conserved when diluting or boiling down.
+   // This isn't exact, but should be close for typical worts: eg 20 L of 1.048 boiled down to 17 L should be about
+   // 1.0565.
+   //
+   double const boiledTo17L_sg = wort.withWaterAdded(-3.0).sg();
+   QVERIFY(fuzzyComp(boiledTo17L_sg, 1.0 + (0.048 * 20.0 / 17.0), 0.0005));
+   return;
+}
+
 void MeasurementTests::testRefractometer() {
    using RefractometerMethods::RefractometerFormula;
 
@@ -554,6 +704,131 @@ void MeasurementTests::testRefractometer() {
 
    RefractometerMethods::formula              = savedFormula;
    RefractometerMethods::wortCorrectionFactor = savedWcf;
+   return;
+}
+
+void MeasurementTests::testPriming() {
+   //
+   // Residual CO₂.  Reference values are from deLange's formula, worked out by hand.  As a sanity check, the value at
+   // 0°C should be a bit less than the solubility of CO₂ in pure water at 0°C and 1 atm (about 1.7 volumes), and the
+   // value at 20°C should be a bit less than the 0.88 volumes for pure water.
+   //
+   QVERIFY(fuzzyComp(Priming::residualCo2_vols( 0.0), 1.588494, 0.000001));
+   QVERIFY(fuzzyComp(Priming::residualCo2_vols(20.0), 0.838766, 0.000001));
+   QVERIFY(fuzzyComp(Priming::residualCo2_vols(25.0), 0.730518, 0.000001));
+   // Warmer beer always holds less CO₂, and never a negative amount
+   double previousResidual = 999.0;
+   for (double temp_c = 0.0; temp_c <= 40.0; temp_c += 1.0) {
+      double const residual = Priming::residualCo2_vols(temp_c);
+      QVERIFY(residual < previousResidual);
+      QVERIFY(residual > 0.0);
+      previousResidual = residual;
+   }
+   QVERIFY(Priming::residualCo2_vols(100.0) >= 0.0);
+
+   //
+   // Pure sugars, from the chemistry
+   //
+   QVERIFY(fuzzyComp(Priming::sugarCo2Yield_gPerG(Priming::Agent::GlucoseMonohydrate), 0.444151, 0.000001));
+   QVERIFY(fuzzyComp(Priming::sugarCo2Yield_gPerG(Priming::Agent::Glucose           ), 0.488564, 0.000001));
+   QVERIFY(fuzzyComp(Priming::sugarCo2Yield_gPerG(Priming::Agent::Sucrose           ), 0.514277, 0.000001));
+
+   //
+   // Priming 20 litres of beer to 2.4 volumes, when it has been at 20°C, takes about 120g of table sugar.  (The rule of
+   // thumb used by many online calculators -- 15.195 g of sucrose per US gallon per volume of CO₂ -- gives 124g, but
+   // with a slightly different residual CO₂ formula and the ideal gas value for the density of CO₂.)
+   //
+   double const residual20C = Priming::residualCo2_vols(20.0);
+   double const co2Needed_g = Priming::co2PerVolume_gPerL * (2.4 - residual20C) * 20.0;
+   QVERIFY(fuzzyComp(co2Needed_g / Priming::sugarCo2Yield_gPerG(Priming::Agent::Sucrose), 120.034849, 0.0001));
+
+   //
+   // Extract fermented via Balling.  Nothing is fermented if the final gravity isn't lower than the start gravity.
+   //
+   QVERIFY(fuzzyComp(Priming::extractFermented_gPer100g(1.048, 1.010), 7.833744, 0.00001));
+   QCOMPARE(Priming::extractFermented_gPer100g(1.010, 1.010), 0.0);
+   QCOMPARE(Priming::extractFermented_gPer100g(1.010, 1.048), 0.0);
+
+   //
+   // Dry malt extract in a 1.050 -> 1.010 beer.  As a sanity check, this should be about 60% as effective as glucose,
+   // which is the old rule of thumb.
+   //
+   double const dmeYield = Priming::dryMaltExtractCo2Yield_gPerG(1.050, 1.010);
+   QVERIFY(fuzzyComp(dmeYield, 0.298504, 0.000001));
+   double const dmeVsGlucose = dmeYield / Priming::sugarCo2Yield_gPerG(Priming::Agent::Glucose);
+   QVERIFY(0.55 < dmeVsGlucose && dmeVsGlucose < 0.65);
+   // A more attenuated beer means more of the malt extract gets fermented
+   QVERIFY(Priming::dryMaltExtractCo2Yield_gPerG(1.050, 1.005) > dmeYield);
+   // Nonsense inputs give no CO₂ rather than a crash or a negative number
+   QCOMPARE(Priming::dryMaltExtractCo2Yield_gPerG(1.010, 1.050), 0.0);
+
+   //
+   // Speise: 1.048 wort fermenting down to 1.010
+   //
+   double const speiseYield_gPerL = Priming::liquidCo2Yield_gPerL(1.048, 1.010);
+   QVERIFY(fuzzyComp(speiseYield_gPerL, 37.931561, 0.00001));
+
+   std::optional<double> const speise_l = Priming::primingLiquidVolume_l({
+      .beer_l              = 20.0,
+      .desired_vols        = 2.4,
+      .residual_vols       = residual20C,
+      .liquidYield_gPerL   = speiseYield_gPerL,
+      .liquidResidual_vols = 0.0,
+   });
+   QVERIFY(speise_l.has_value());
+   QVERIFY(fuzzyComp(*speise_l, 1.860115, 0.00001));
+
+   //
+   // Whatever the inputs, the answer should balance: the CO₂ from the priming liquid plus the CO₂ already dissolved in
+   // the beer and the liquid should equal the CO₂ needed to carbonate the combined volume.
+   //
+   auto checkCo2Balance = [](Priming::PrimingLiquidInputs const & inputs) {
+      std::optional<double> const liquid_l = Priming::primingLiquidVolume_l(inputs);
+      QVERIFY(liquid_l.has_value());
+      double const co2Produced_g = inputs.liquidYield_gPerL * (*liquid_l);
+      double const co2AlreadyThere_g =
+         Priming::co2PerVolume_gPerL * ((inputs.residual_vols * inputs.beer_l) +
+                                        (inputs.liquidResidual_vols * (*liquid_l)));
+      double const co2Wanted_g = Priming::co2PerVolume_gPerL * inputs.desired_vols * (inputs.beer_l + (*liquid_l));
+      QVERIFY(fuzzyComp(co2Produced_g + co2AlreadyThere_g, co2Wanted_g, 0.000001));
+   };
+   // Speise
+   checkCo2Balance({.beer_l = 20.0, .desired_vols = 2.4, .residual_vols = residual20C,
+                    .liquidYield_gPerL = speiseYield_gPerL, .liquidResidual_vols = 0.0        });
+   // Krausen
+   checkCo2Balance({.beer_l = 20.0, .desired_vols = 2.4, .residual_vols = residual20C,
+                    .liquidYield_gPerL = speiseYield_gPerL, .liquidResidual_vols = residual20C});
+   // Highly carbonated, strong speise
+   checkCo2Balance({.beer_l = 50.0, .desired_vols = 4.0, .residual_vols = 0.7,
+                    .liquidYield_gPerL = 60.0             , .liquidResidual_vols = 0.0        });
+   // Lightly carbonated, weak krausen
+   checkCo2Balance({.beer_l =  5.0, .desired_vols = 1.8, .residual_vols = 1.1,
+                    .liquidYield_gPerL = 15.0             , .liquidResidual_vols = 1.1        });
+
+   // Krausen already has some CO₂ in it, so we need a bit less of it than speise of the same strength
+   std::optional<double> const krausen_l = Priming::primingLiquidVolume_l({
+      .beer_l              = 20.0,
+      .desired_vols        = 2.4,
+      .residual_vols       = residual20C,
+      .liquidYield_gPerL   = speiseYield_gPerL,
+      .liquidResidual_vols = residual20C,
+   });
+   QVERIFY(krausen_l.has_value());
+   QVERIFY(*krausen_l < *speise_l);
+
+   // If the beer already has enough CO₂, we need nothing
+   QCOMPARE(*Priming::primingLiquidVolume_l({.beer_l = 20.0, .desired_vols = 0.8, .residual_vols = residual20C,
+                                             .liquidYield_gPerL = speiseYield_gPerL}), 0.0);
+
+   //
+   // If each litre of priming liquid can't even produce enough CO₂ to carbonate itself, there is no answer.  2.4
+   // volumes is 4.74 g/L of CO₂, so speise producing 4 g/L can never get there.
+   //
+   QVERIFY(!Priming::primingLiquidVolume_l({.beer_l = 20.0, .desired_vols = 2.4, .residual_vols = residual20C,
+                                            .liquidYield_gPerL = 4.0}).has_value());
+   QVERIFY(!Priming::primingLiquidVolume_l({.beer_l = 20.0, .desired_vols = 2.4, .residual_vols = residual20C,
+                                            .liquidYield_gPerL = 0.0}).has_value());
+
    return;
 }
 

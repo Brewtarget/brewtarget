@@ -67,6 +67,26 @@ private slots:
    void testRefractometer();
 
    /**
+    * \brief Verify conversions between specific gravity and Plato/Brix, including below SG 1.000
+    */
+   void testPlatoAndBrix();
+
+   /**
+    * \brief Verify \c PhysicalConstants::Density::waterAt_kgL against published values
+    */
+   void testWaterDensity();
+
+   /**
+    * \brief Verify \c Algorithms::WortComposition (extract mass, boiling down and diluting)
+    */
+   void testWortComposition();
+
+   /**
+    * \brief Verify the priming calculations in \c Priming (residual CO2, sugar, dry malt extract, speise and krausen)
+    */
+   void testPriming();
+
+   /**
     * \brief Verify that the user can choose the number of decimal places for a percentage field (via its
     *        \c SmartLabel), and that showing a value rounded does not change the value we read back from the field.
     */
