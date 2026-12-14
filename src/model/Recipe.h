@@ -1279,7 +1279,9 @@ private:
    QString               m_brewer                 = "";
    QString               m_assistantBrewer             = QString{"%1: free beer software"}.arg(CONFIG_APPLICATION_NAME_UC);
    double                m_batchSize_l            = 0.0;
-   double                m_efficiency_pct         = 0.0;
+   // NB: Where the user is creating a new recipe, MainWindow overrides this with the user's preferred default (see
+   //     PersistentSettings::Names::defaultEfficiency_pct).  Otherwise, 0% would mean no sugar from the grain.
+   double                m_efficiency_pct         = Recipe::default_efficiency_pct;
    std::optional<double> m_age_days               = std::nullopt;
    std::optional<double> m_ageTemp_c              = std::nullopt;
    std::optional<QDate>  m_date                   ;
