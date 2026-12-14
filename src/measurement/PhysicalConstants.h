@@ -152,8 +152,20 @@ namespace PhysicalConstants {
       double constexpr carbonDioxideAtStp_kgL = 0.001977;
    }
 
-   //! \brief How many liters of water get absorbed by 1 kg of grain.
-   double constexpr grainAbsorption_Lkg = 1.085;
+   /**
+    * \brief Typical value for how many liters of water get absorbed by 1 kg of grain in the mash (and so are not
+    *        recovered with the wort).  The actual figure varies with the grain bill, the crush and the equipment (eg
+    *        brew-in-a-bag, especially with squeezing, gives lower values), which is why it can be set per
+    *        \c Equipment.
+    *
+    *        We use 0.5 US quarts per pound, which is the figure given in "Calculating Water Usage" in Brew Your Own
+    *        magazine (https://byo.com/articles/calculating-water-usage/) as "a very reasonable assumption in most
+    *        cases", and the figure most commonly used in homebrewing calculators.  (Our previous figure of 1.085 L/kg
+    *        corresponds to 0.13 US gallons per pound, for which we have not found a source.)
+    *
+    *        0.5 US quarts = 0.5 × 0.946352946 L (exactly); 1 lb = 0.45359237 kg (exactly).
+    */
+   double constexpr grainAbsorption_Lkg = 0.5 * 0.946352946 / 0.45359237; // ≈ 1.0432 L/kg
 
    double constexpr absoluteZero = -273.15;
 

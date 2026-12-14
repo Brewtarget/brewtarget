@@ -1085,9 +1085,9 @@ public:
       // Since each malt will likely have a different Lovibond value, we calculate each individually and then add them
       // together.
       //
-      double constexpr kilogramsToPounds = 1.0 / 0.45359237; // = 2.20462262185
-      double constexpr litersToUsGallons = 1.0 / 3.785411784; // = 0.264172052358
-      double constexpr kgPerLiterToPoundsPerGallon = kilogramsToPounds / litersToUsGallons; // = 8.34540445202
+      double const kgPerLiterToPoundsPerGallon =                  // = 8.34540445202
+         Measurement::Units::pounds    .fromCanonical(1.0) /        // = 2.20462262185 lb per kg
+         Measurement::Units::us_gallons.fromCanonical(1.0);         // = 0.264172052358 gal per L
       double const commonMultiplier = kgPerLiterToPoundsPerGallon / this->m_finalVolumeNoLosses_l;
 
       double calculatedColor_mcu = 0.0;

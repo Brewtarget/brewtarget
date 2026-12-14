@@ -60,22 +60,6 @@ namespace {
          << 1.372076106e-7 << -1.414581892e-9 << 5.6890971e-12
    };
 
-   // Polynomial in degrees Celsius that gives the additive hydrometer
-   // correction for a 15C hydrometer when read at a temperature other
-   // than 15°C.
-   Polynomial const hydroCorrection15CPoly {
-      Polynomial() << -0.911045 << -16.2853e-3 << 5.84346e-3 << -15.3243e-6
-   };
-
-   /**
-    * \brief Convert specific gravity to excess gravity.
-    *
-    *        See comment in \c Algorithms::abvFromOgAndFg for the difference.
-    */
-   double specificGravityToExcessGravity(double const sg) {
-      return (sg - 1.0) * 1000;
-   }
-
    /**
     * This struct and \c gravityDifferenceFactors are used for the ABV calculation in \c Algorithms::abvFromOgAndFg
     * It's a straight lift of the table at
@@ -252,11 +236,6 @@ double Polynomial::rootFind( double x0, double x1 ) const {
 double Algorithms::round(double const value, int const precision) {
    double const powerOfTen = std::pow(10, precision);
    return std::round(value * powerOfTen) / powerOfTen;
-}
-
-double Algorithms::hydrometer15CCorrection( double celsius )
-{
-   return hydroCorrection15CPoly.eval(celsius) * 1e-3;
 }
 
 double Algorithms::SG_20C20C_toPlato(double sg) {
@@ -444,10 +423,12 @@ double Algorithms::abvFromOgAndFg(double og, double fg) {
    // figure for these units approximates one-quarter of the excess gravity. In the example above 48/4 = 12% dry matter
    // by weight or 12° Balling or 12° Plato."
    //
-   // First convert our OG and FG from specific gravity to excess gravity, then take the the difference and round it to
+   // First convert our OG and FG from specific gravity to excess gravity (which is what we call "gravity points" -- see
+   // Measurement::Units::gravityPoints), then take the the difference and round it to
    // one decimal place.  Except do everything ×10 because it makes the subsequent look-up easier.
    //
-   int excessGravityDiffx10 = std::round(10.0 * (specificGravityToExcessGravity(og) - specificGravityToExcessGravity(fg)));
+   int excessGravityDiffx10 = std::round(10.0 * (Measurement::Units::gravityPoints.fromCanonical(og) -
+                                                Measurement::Units::gravityPoints.fromCanonical(fg)));
    double const excessGravityDiff = excessGravityDiffx10 / 10.0;
    qDebug() <<
       Q_FUNC_INFO << "OG (as SG) =" << og << ", FG (as SG) =" << fg << ", excess gravity diff =" << excessGravityDiff <<

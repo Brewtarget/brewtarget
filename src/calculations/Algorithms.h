@@ -103,8 +103,6 @@ namespace Algorithms {
 
    //! \returns water density in kg/L at temperature \b celsius
    double getWaterDensity_kgL( double celsius );
-   //! \returns additive correction to the 15C hydrometer reading if read at \b celsius
-   double hydrometer15CCorrection( double celsius );
 
    /*!
     * \brief Given dissolved sugar and wort volume, get SG in Plato
