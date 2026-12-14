@@ -72,6 +72,16 @@ private slots:
    void testPlatoAndBrix();
 
    /**
+    * \brief Verify \c PhysicalConstants::Density::waterAt_kgL against published values
+    */
+   void testWaterDensity();
+
+   /**
+    * \brief Verify \c Algorithms::WortComposition (extract mass, boiling down and diluting)
+    */
+   void testWortComposition();
+
+   /**
     * \brief Verify the priming calculations in \c Priming (residual CO2, sugar, dry malt extract, speise and krausen)
     */
    void testPriming();

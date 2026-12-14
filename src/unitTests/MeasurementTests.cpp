@@ -30,6 +30,7 @@
 
 #include "calculations/Algorithms.h"
 #include "calculations/Priming.h"
+#include "measurement/PhysicalConstants.h"
 #include "calculations/RefractometerMethods.h"
 #include "Localization.h"
 #include "measurement/Measurement.h"
@@ -480,6 +481,100 @@ void MeasurementTests::testPlatoAndBrix() {
    return;
 }
 
+void MeasurementTests::testWaterDensity() {
+   using PhysicalConstants::Density::waterAt_kgL;
+   //
+   // Compare with the (independent) published table at https://openstax.org/books/chemistry/pages/e-water-properties.
+   // In the range 0-40°C, that table and Tanaka et al's formula agree to within a few parts per million.  Above 40°C,
+   // the table only gives 4 significant figures and Tanaka et al's formula is outside its stated range, but we still
+   // expect good agreement.
+   //
+   struct TemperatureAndDensity {
+      double temp_c;
+      double density_kgL;
+      double tolerance_kgL;
+   };
+   std::vector<TemperatureAndDensity> const publishedValues {
+      {  0.0, 0.9998395, 0.000005},
+      {  4.0, 0.9999720, 0.000005},
+      { 10.0, 0.9997026, 0.000005},
+      { 15.0, 0.9991026, 0.000005},
+      { 20.0, 0.9982071, 0.000005},
+      { 22.0, 0.9977735, 0.000005},
+      { 25.0, 0.9970479, 0.000005},
+      { 30.0, 0.9956502, 0.000005},
+      { 40.0, 0.9922   , 0.00005 },
+      { 60.0, 0.9832   , 0.0001  },
+      { 80.0, 0.9718   , 0.0002  },
+      {100.0, 0.9584   , 0.0005  },
+   };
+   for (auto const & ii : publishedValues) {
+      QVERIFY2(fuzzyComp(waterAt_kgL(ii.temp_c), ii.density_kgL, ii.tolerance_kgL),
+               qPrintable(QString("%1°C: %2 vs %3").arg(ii.temp_c).arg(waterAt_kgL(ii.temp_c), 0, 'f', 7).arg(ii.density_kgL)));
+   }
+   // Maximum density is at about 4°C, and is just under 1 kg/L
+   QVERIFY(waterAt_kgL(4.0) > waterAt_kgL(3.0));
+   QVERIFY(waterAt_kgL(4.0) > waterAt_kgL(5.0));
+   QVERIFY(waterAt_kgL(4.0) < 1.0);
+   // The constant we use for SG 20°C/20°C is the same formula at 20°C
+   QCOMPARE(PhysicalConstants::Density::water_kgL, waterAt_kgL(20.0));
+   return;
+}
+
+void MeasurementTests::testWortComposition() {
+   using Algorithms::WortComposition;
+   //
+   // 20 L of 1.048 wort.  1.048 is 11.9°P, and 20 L of it weighs 20 × 1.048 × 0.9982067 kg, so it contains about
+   // 2.49 kg of extract.
+   //
+   auto const wort = WortComposition::fromSgAndVolume(1.048, 20.0);
+   QVERIFY(fuzzyComp(wort.extract_kg, 2.492258, 0.000001));
+   QVERIFY(fuzzyComp(wort.mass_kg(), 20.0 * 1.048 * PhysicalConstants::Density::water_kgL, 1e-12));
+   QVERIFY(fuzzyComp(wort.sg()      , 1.048, 1e-12));
+   QVERIFY(fuzzyComp(wort.volume_l(), 20.0 , 1e-10));
+   QVERIFY(fuzzyComp(wort.plato()   , Algorithms::SG_20C20C_toPlato(1.048), 1e-12));
+
+   // fromExtractAndVolume is the inverse of fromSgAndVolume
+   for (double sg = 1.002; sg <= 1.150; sg += 0.0037) {
+      for (double const volume_l : {1.0, 23.0, 500.0}) {
+         auto const original = WortComposition::fromSgAndVolume(sg, volume_l);
+         auto const roundTrip = WortComposition::fromExtractAndVolume(original.extract_kg, volume_l);
+         QVERIFY(fuzzyComp(roundTrip.sg()     , sg                 , 1e-9));
+         QVERIFY(fuzzyComp(roundTrip.water_kg , original.water_kg  , 1e-6 * volume_l));
+      }
+   }
+   // No sugar is water; nothing is nothing
+   QVERIFY(fuzzyComp(WortComposition::fromExtractAndVolume(0.0, 10.0).sg(), 1.0, 1e-12));
+   QCOMPARE(WortComposition::fromExtractAndVolume(0.0, 0.0).mass_kg(), 0.0);
+   QCOMPARE(Algorithms::platoFromSugarMassAndWortVolume(3.0, 23.0),
+            WortComposition::fromExtractAndVolume(3.0, 23.0).plato());
+
+   //
+   // Boiling off water concentrates the wort; adding it back gets us back to where we started; and
+   // waterToAddForSg_l tells us how much to add or remove to hit a target
+   //
+   auto const boiled = wort.withWaterAdded(-3.0);
+   QVERIFY(boiled.sg() > 1.048);
+   QCOMPARE(boiled.extract_kg, wort.extract_kg);
+   QVERIFY(fuzzyComp(boiled.withWaterAdded(3.0).sg(), 1.048, 1e-12));
+   for (double const targetSg : {1.030, 1.045, 1.048, 1.060, 1.080}) {
+      double const water_l = wort.waterToAddForSg_l(targetSg);
+      QVERIFY(fuzzyComp(wort.withWaterAdded(water_l).sg(), targetSg, 1e-12));
+      QVERIFY((targetSg < 1.048) ? water_l > 0.0 : (targetSg > 1.048 ? water_l < 0.0 : std::abs(water_l) < 1e-9));
+   }
+   // Can't get to water (or below) by adding water
+   QCOMPARE(wort.waterToAddForSg_l(1.000), 0.0);
+
+   //
+   // Sanity check against the rule of thumb that "gravity points × volume" is conserved when diluting or boiling down.
+   // This isn't exact, but should be close for typical worts: eg 20 L of 1.048 boiled down to 17 L should be about
+   // 1.0565.
+   //
+   double const boiledTo17L_sg = wort.withWaterAdded(-3.0).sg();
+   QVERIFY(fuzzyComp(boiledTo17L_sg, 1.0 + (0.048 * 20.0 / 17.0), 0.0005));
+   return;
+}
+
 void MeasurementTests::testRefractometer() {
    using RefractometerMethods::RefractometerFormula;
 
@@ -671,7 +766,7 @@ void MeasurementTests::testPriming() {
    // Speise: 1.048 wort fermenting down to 1.010
    //
    double const speiseYield_gPerL = Priming::liquidCo2Yield_gPerL(1.048, 1.010);
-   QVERIFY(fuzzyComp(speiseYield_gPerL, 37.931575, 0.00001));
+   QVERIFY(fuzzyComp(speiseYield_gPerL, 37.931561, 0.00001));
 
    std::optional<double> const speise_l = Priming::primingLiquidVolume_l({
       .beer_l              = 20.0,
@@ -681,7 +776,7 @@ void MeasurementTests::testPriming() {
       .liquidResidual_vols = 0.0,
    });
    QVERIFY(speise_l.has_value());
-   QVERIFY(fuzzyComp(*speise_l, 1.860114, 0.00001));
+   QVERIFY(fuzzyComp(*speise_l, 1.860115, 0.00001));
 
    //
    // Whatever the inputs, the answer should balance: the CO₂ from the priming liquid plus the CO₂ already dissolved in

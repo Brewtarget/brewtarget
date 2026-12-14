@@ -2092,6 +2092,8 @@ test('Test number display and parsing'       , testRunner, args : ['MeasurementT
 test('Test algorithms'                       , testRunner, args : ['MeasurementTests', 'testAlgorithms'                      ], suite : 'measurement')
 test('Test refractometer'                    , testRunner, args : ['MeasurementTests', 'testRefractometer'                   ], suite : 'measurement')
 test('Test Plato and Brix'                   , testRunner, args : ['MeasurementTests', 'testPlatoAndBrix'                    ], suite : 'measurement')
+test('Test water density'                    , testRunner, args : ['MeasurementTests', 'testWaterDensity'                    ], suite : 'measurement')
+test('Test wort composition'                 , testRunner, args : ['MeasurementTests', 'testWortComposition'                 ], suite : 'measurement')
 test('Test priming'                          , testRunner, args : ['MeasurementTests', 'testPriming'                         ], suite : 'measurement')
 test('Test percentage decimal places'        , testRunner, args : ['MeasurementTests', 'testPercentageDecimalPlaces'         ], suite : 'measurement')
 test('Test dimensionless decimal places'     , testRunner, args : ['MeasurementTests', 'testDimensionlessDecimalPlaces'      ], suite : 'measurement')

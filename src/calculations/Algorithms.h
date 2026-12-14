@@ -110,17 +110,12 @@ namespace Algorithms {
    //! \brief Convert degrees Brix to specific gravity (20°C/20°C).  Exact inverse of \c SgAt20CToBrix.
    double BrixToSgAt20C(double brix);
 
-   //! \returns water density in kg/L at temperature \b celsius
-   double getWaterDensity_kgL( double celsius );
-
    /*!
-    * \brief Given dissolved sugar and wort volume, get SG in Plato
-    *
-    * Estimates Plato from kg of dissolved sucrose (\c sugar_kg) and
-    * the total wort volume \c wort_l.
+    * \brief Given dissolved sugar and wort volume, get concentration in Plato.  Equivalent to
+    *        \c WortComposition::fromExtractAndVolume(sugar_kg, wort_l).plato().
     *
     * \param sugar_kg kilograms of dissolved sucrose or equivalent
-    * \param wort_l liters of wort
+    * \param wort_l liters of wort (at 20°C)
     */
    double platoFromSugarMassAndWortVolume( double sugar_kg, double wort_l );
    //! \brief Returns the refractive index from plato.  (For converting refractometer readings to SG, see
@@ -166,6 +161,63 @@ namespace Algorithms {
        */
       double alcoholByWeight_pct(double originalExtract_plato, double realExtract_plato);
    }
+
+   /**
+    * \brief The make-up of a quantity of (unfermented) wort, as masses of extract (ie dissolved sugars etc, measured as
+    *        sucrose-equivalent, which is what Plato measures) and water.
+    *
+    *        This is the one place where we convert between "this volume of wort at this gravity" and "this much sugar",
+    *        and where we work out what happens to the gravity when water is boiled off or added.  Working in masses
+    *        (which are conserved) rather than "gravity points × volume" (which is only approximately conserved) is the
+    *        more accurate approach, and means all the places that do these calculations agree with each other.
+    *
+    *        Assumptions:
+    *          - Volumes are as measured at 20°C, which is the reference temperature for our specific gravities.  (Hot
+    *            wort occupies about 4% more volume than at 20°C.)
+    *          - Boiling off wort removes only water, and adding water to wort increases the wort volume by the volume
+    *            of water added.  (Strictly, the volume of a sugar solution is not quite the sum of the volumes of its
+    *            parts, but the difference is negligible at wort concentrations.)
+    */
+   struct WortComposition {
+      double extract_kg = 0.0;
+      double water_kg   = 0.0;
+
+      //! \brief Make-up of \c volume_l litres of wort with specific gravity \c sg (20°C/20°C)
+      static WortComposition fromSgAndVolume(double sg, double volume_l);
+
+      /**
+       * \brief Make-up of \c volume_l litres of wort containing \c extract_kg of extract.  This is the inverse of
+       *        \c fromSgAndVolume (ie it finds the specific gravity for which \c fromSgAndVolume gives the right amount
+       *        of extract).
+       */
+      static WortComposition fromExtractAndVolume(double extract_kg, double volume_l);
+
+      //! \brief Total mass of the wort
+      double mass_kg() const;
+
+      //! \brief Concentration of the wort in Plato (ie percent extract by mass)
+      double plato() const;
+
+      //! \brief Specific gravity (20°C/20°C) of the wort
+      double sg() const;
+
+      //! \brief Volume of the wort (at 20°C)
+      double volume_l() const;
+
+      /**
+       * \brief The make-up of the wort after adding pure water to it (or, if \c water_l is negative, after boiling
+       *        some off)
+       */
+      WortComposition withWaterAdded(double water_l) const;
+
+      /**
+       * \brief How much water we would need to add (or, if the result is negative, boil off) to get this wort to
+       *        \c targetSg
+       *
+       * \return Litres of water, or 0.0 if \c targetSg is not above 1.000 (since no amount of water would give that)
+       */
+      double waterToAddForSg_l(double targetSg) const;
+   };
    //! \brief Correct specific gravity reading for the temperature at which it was taken
    double correctSgForTemperature(double measuredGravity_sg, double readingTemp_c, double calibrationTemp_c);
 

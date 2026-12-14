@@ -486,23 +486,24 @@ void BrewLog::setExpectedBoilOff_l            (double const var) { SET_AND_NOTIF
 // calculators -- these kind of act as both setters and getters.  Likely bad
 // form
 double BrewLog::calculateEffIntoBK_pct() {
-   double const expectedPreBoilGravityPoints = Measurement::Units::gravityPoints.fromCanonical(m_expectedPreBoilGravity_sg);
-   double const maxPoints = expectedPreBoilGravityPoints * m_expectedPreBoilVolume_l;
+   //
+   // Compare the extract (sugar) we actually got into the boil kettle with what we expected.  (We used to compare
+   // "gravity points × volume", which is only approximately proportional to the amount of extract.)
+   //
+   double const expectedExtract_kg =
+      Algorithms::WortComposition::fromSgAndVolume(m_expectedPreBoilGravity_sg, m_expectedPreBoilVolume_l).extract_kg;
+   double const actualExtract_kg =
+      Algorithms::WortComposition::fromSgAndVolume(m_measuredPreBoilGravity_sg, m_measuredPreBoilVolume_l).extract_kg;
    qDebug() <<
-      Q_FUNC_INFO << "expectedPreBoilGravityPoints: " << expectedPreBoilGravityPoints << ", m_expectedPreBoilVolume_l:" << m_expectedPreBoilVolume_l <<
-      ", maxPoints:" << maxPoints;
-
-   double const measuredPoints = Measurement::Units::gravityPoints.fromCanonical(m_measuredPreBoilGravity_sg);
-   double const actualPoints = measuredPoints * m_measuredPreBoilVolume_l;
-   qDebug() <<
-      Q_FUNC_INFO << "m_sg:" << m_measuredPreBoilGravity_sg << ", m_measuredPreBoilVolume_l:" << m_measuredPreBoilVolume_l <<
-      ", actualPoints:" << actualPoints;
+      Q_FUNC_INFO << "Expected pre-boil:" << m_expectedPreBoilGravity_sg << "SG," << m_expectedPreBoilVolume_l << "L =" <<
+      expectedExtract_kg << "kg extract; measured:" << m_measuredPreBoilGravity_sg << "SG," <<
+      m_measuredPreBoilVolume_l << "L =" << actualExtract_kg << "kg extract";
    // this can happen under normal circumstances (eg, load)
-   if (maxPoints <= 0.0) {
+   if (expectedExtract_kg <= 0.0) {
       return 0.0;
    }
 
-   double const efficiencyIntoBoilKettle = actualPoints/maxPoints * 100;
+   double const efficiencyIntoBoilKettle = actualExtract_kg/expectedExtract_kg * 100;
    qDebug() << Q_FUNC_INFO << "efficiencyIntoBoilKettle:" << efficiencyIntoBoilKettle;
    this->setComputedPreBoilEfficiency_pct(efficiencyIntoBoilKettle);
 
@@ -511,13 +512,19 @@ double BrewLog::calculateEffIntoBK_pct() {
 
 // The idea is that based on the preboil gravity, estimate what the actual OG will be.
 double BrewLog::calculateOg() {
-   double const measuredPreBoilPoints = Measurement::Units::gravityPoints.fromCanonical(this->m_measuredPreBoilGravity_sg);
    double const expectedVolume_l = m_expectedPreBoilVolume_l - m_expectedBoilOff_l;
    if (expectedVolume_l <= 0.0) {
       return 0.0;
    }
-   double const calculatedPoints = measuredPreBoilPoints * m_measuredPreBoilVolume_l / expectedVolume_l;
-   double const calculatedOriginalGravity_sg = Measurement::Units::gravityPoints.toCanonical(calculatedPoints).quantity;
+   //
+   // Boiling (or topping up) changes the amount of water but not the amount of extract.  So, to get from the measured
+   // pre-boil volume to the expected post-boil volume, we take out (or add) the difference as water.  (We used to
+   // assume that "gravity points × volume" stays constant, which is only an approximation.)
+   //
+   double const calculatedOriginalGravity_sg =
+      Algorithms::WortComposition::fromSgAndVolume(this->m_measuredPreBoilGravity_sg, this->m_measuredPreBoilVolume_l)
+         .withWaterAdded(expectedVolume_l - this->m_measuredPreBoilVolume_l)
+         .sg();
    this->setForecastOriginalGravity_sg(calculatedOriginalGravity_sg);
    return calculatedOriginalGravity_sg;
 }
@@ -542,13 +549,8 @@ double BrewLog::calculateBrewHouseEff_pct() {
       // The maximum possible is if all the starches are converted to sugar by the mash
       double const allPossibleSugar_kg = sugars.existingSugars_all_kg + sugars.sugarsFromStarch_all_kg;
       if (allPossibleSugar_kg > 0.0) {
-         //
-         // °Plato is the percentage, by mass, of (sucrose-equivalent) sugar in the wort.  The mass of the wort is its
-         // volume times its specific gravity (as water is 1 kg/L).
-         //
-         double const measured_plato = Measurement::Units::plato.fromCanonical(this->m_measuredOriginalGravity_sg);
-         double const wortMass_kg = volumeIntoFv_l * this->m_measuredOriginalGravity_sg;
-         double const actualSugar_kg = measured_plato / 100.0 * wortMass_kg;
+         double const actualSugar_kg =
+            Algorithms::WortComposition::fromSgAndVolume(this->m_measuredOriginalGravity_sg, volumeIntoFv_l).extract_kg;
          efficiency_pct = 100.0 * actualSugar_kg / allPossibleSugar_kg;
       }
    }

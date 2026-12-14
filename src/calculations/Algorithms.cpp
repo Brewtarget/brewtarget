@@ -43,13 +43,6 @@ namespace {
       return ret;
    }
 
-   // Water density polynomial, given in kg/L as a function of degrees C.
-   // 1.80544064e-8*x^3 - 6.268385468e-6*x^2 + 3.113930471e-5*x + 0.999924134
-   Polynomial const waterDensityPoly_C {
-      Polynomial() << 0.9999776532 << 6.557692037e-5 << -1.007534371e-5
-         << 1.372076106e-7 << -1.414581892e-9 << 5.6890971e-12
-   };
-
    /**
     * This struct and \c gravityDifferenceFactors are used for the ABV calculation in \c Algorithms::abvFromOgAndFg
     * It's a straight lift of the table at
@@ -389,21 +382,13 @@ double Algorithms::BrixToSgAt20C(double const brix) {
 
 }
 
-double Algorithms::platoFromSugarMassAndWortVolume(double sugar_kg, double wort_l) {
-   double const water_kg = wort_l - sugar_kg/PhysicalConstants::Density::sucrose_kgL; // Assumes sucrose vol and water vol add to wort vol.
-   double const totalMass_kg = sugar_kg + water_kg;
-
-   // It's not hugely meaningful to call this function with zero values for sugar and wort.  In those circumstances,
-   // rather than return not-a-number (because of dividing by zero), we return the °Plato value of water: 0.0.
-   if (0.0 == totalMass_kg) {
-      return 0.0;
-   }
-
-   return sugar_kg/totalMass_kg * 100.0;
-}
-
-double Algorithms::getWaterDensity_kgL(double celsius) {
-   return waterDensityPoly_C.eval(celsius);
+double Algorithms::platoFromSugarMassAndWortVolume(double const sugar_kg, double const wort_l) {
+   //
+   // We used to estimate this by assuming that the volume of the wort was the volume of the water plus the volume of
+   // the sugar (as solid sucrose, ie mass / 1.587 kg/L), and that water weighs 1 kg/L.  That was a good approximation
+   // (within 0.0002 SG for typical worts), but it's better to use the same calculation as everywhere else.
+   //
+   return Algorithms::WortComposition::fromExtractAndVolume(sugar_kg, wort_l).plato();
 }
 
 double Algorithms::refractiveIndex(double plato) {
@@ -420,6 +405,82 @@ double Algorithms::Balling::alcoholByWeight_pct(double const originalExtract_pla
    double constexpr massLostPer100gOfWort = (Balling::co2PerEthanol + Balling::yeastPerEthanol) / 100.0;
    return (originalExtract_plato - realExtract_plato) /
           (Balling::extractPerEthanol - (massLostPer100gOfWort * originalExtract_plato));
+}
+
+Algorithms::WortComposition Algorithms::WortComposition::fromSgAndVolume(double const sg, double const volume_l) {
+   // Plato is the percentage, by mass, of extract in the wort
+   double const wortMass_kg = sg * PhysicalConstants::Density::water_kgL * volume_l;
+   double const extract_kg  = wortMass_kg * Algorithms::SG_20C20C_toPlato(sg) / 100.0;
+   return WortComposition{.extract_kg = extract_kg, .water_kg = wortMass_kg - extract_kg};
+}
+
+Algorithms::WortComposition Algorithms::WortComposition::fromExtractAndVolume(double const extract_kg,
+                                                                              double const volume_l) {
+   if (extract_kg <= 0.0 || volume_l <= 0.0) {
+      // No sugar means water.  No volume means nothing.
+      return WortComposition::fromSgAndVolume(1.0, std::max(volume_l, 0.0));
+   }
+   //
+   // The extract in a given volume of wort increases with specific gravity (since both the Plato value and the mass of
+   // the wort increase), so we can find the right specific gravity by bisection.  The range is from water (SG 1.000)
+   // up to the end of the sucrose conversion table.  60 iterations is more than enough to get down to the limit of
+   // double precision.
+   //
+   double lowSg  = 1.0;
+   double highSg = Measurement::sucroseConversions[Measurement::sucroseConversions_size - 1].apparentSgAt2020C;
+   if (WortComposition::fromSgAndVolume(highSg, volume_l).extract_kg < extract_kg) {
+      qWarning() <<
+         Q_FUNC_INFO << extract_kg << "kg of extract in" << volume_l << "L is beyond the sucrose conversion table";
+      lowSg = highSg;
+   }
+   for (int ii = 0; ii < 60 && lowSg < highSg; ++ii) {
+      double const midSg = (lowSg + highSg) / 2.0;
+      if (WortComposition::fromSgAndVolume(midSg, volume_l).extract_kg < extract_kg) {
+         lowSg = midSg;
+      } else {
+         highSg = midSg;
+      }
+   }
+   double const wortMass_kg = lowSg * PhysicalConstants::Density::water_kgL * volume_l;
+   return WortComposition{.extract_kg = extract_kg, .water_kg = wortMass_kg - extract_kg};
+}
+
+double Algorithms::WortComposition::mass_kg() const {
+   return this->extract_kg + this->water_kg;
+}
+
+double Algorithms::WortComposition::plato() const {
+   double const totalMass_kg = this->mass_kg();
+   // Rather than divide by zero, we say that no wort has a concentration of 0°P, like water
+   if (totalMass_kg <= 0.0) {
+      return 0.0;
+   }
+   return 100.0 * this->extract_kg / totalMass_kg;
+}
+
+double Algorithms::WortComposition::sg() const {
+   return Algorithms::PlatoToSG_20C20C(this->plato());
+}
+
+double Algorithms::WortComposition::volume_l() const {
+   return this->mass_kg() / (this->sg() * PhysicalConstants::Density::water_kgL);
+}
+
+Algorithms::WortComposition Algorithms::WortComposition::withWaterAdded(double const water_l) const {
+   return WortComposition{
+      .extract_kg = this->extract_kg,
+      .water_kg   = this->water_kg + (water_l * PhysicalConstants::Density::water_kgL)
+   };
+}
+
+double Algorithms::WortComposition::waterToAddForSg_l(double const targetSg) const {
+   double const targetPlato = Algorithms::SG_20C20C_toPlato(targetSg);
+   if (targetPlato <= 0.0) {
+      return 0.0;
+   }
+   // Extract mass is unchanged, so the target total mass is extract / (target Plato / 100)
+   double const targetMass_kg = 100.0 * this->extract_kg / targetPlato;
+   return (targetMass_kg - this->mass_kg()) / PhysicalConstants::Density::water_kgL;
 }
 
 double Algorithms::abvFromOgAndFg(double og, double fg) {

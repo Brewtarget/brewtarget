@@ -120,7 +120,7 @@ namespace PhysicalConstants {
     * \brief Densities of materials, in kg per L.
     *
     *        Where a density varies significantly with temperature, the comment says which temperature it is for.  (For
-    *        water at other temperatures, see \c Algorithms::getWaterDensity_kgL.)
+    *        water at other temperatures, see \c waterAt_kgL.)
     */
    namespace Density {
       //! \brief Sucrose (solid)
@@ -139,11 +139,41 @@ namespace PhysicalConstants {
        */
       double constexpr juice_kgL = 1.05;
       /**
-       * \brief Water (air-free, at 1 atm) at 20°C, which is the reference temperature for our specific gravities (ie
-       *        we use SG 20°C/20°C).  Value is from Tanaka et al, "Recommended table for the density of water between
-       *        0 °C and 40 °C based on recent experimental reports", Metrologia 38 (2001).
+       * \brief Density of (air-free) water at 1 atm, as a function of temperature.
+       *
+       *        This is the formula from Tanaka et al, "Recommended table for the density of water between 0 °C and
+       *        40 °C based on recent experimental reports", Metrologia 38 (2001), pp 301-309
+       *        (https://doi.org/10.1088/0026-1394/38/4/3), which is the formula recommended by the CIPM (International
+       *        Committee for Weights and Measures) for metrological use.  Its stated uncertainty over 0 °C to 40 °C is
+       *        about 1 part per million.
+       *
+       *        Outside that range, it is still close to the published figures: eg at 60 °C, 80 °C and 100 °C it gives
+       *        983.2, 971.7 and 958.1 kg/m³ respectively, against 983.2, 971.8 and 958.4 in the table at
+       *        https://openstax.org/books/chemistry/pages/e-water-properties.  So it is fine for brewing purposes up to
+       *        boiling point.
+       *
+       *        (We previously used a 5th-order polynomial whose source is unknown, and which was out by as much as
+       *        1.3×10⁻⁴ kg/L -- eg giving a density above 1 kg/L at 4 °C.)
+       *
+       * \param celsius Temperature in °C
+       *
+       * \return Density in kg/L
        */
-      double constexpr water_kgL = 0.9982071;
+      constexpr double waterAt_kgL(double const celsius) {
+         double constexpr a1 =     -3.983035; // °C
+         double constexpr a2 =    301.797   ; // °C
+         double constexpr a3 = 522528.9     ; // °C²
+         double constexpr a4 =     69.34881 ; // °C
+         double constexpr a5 =    999.974950; // kg/m³
+         double const t = celsius;
+         return a5 * (1.0 - ((t + a1) * (t + a1) * (t + a2)) / (a3 * (t + a4))) / 1000.0;
+      }
+
+      /**
+       * \brief Water at 20°C, which is the reference temperature for our specific gravities (ie we use SG 20°C/20°C).
+       *        ≈ 0.9982067 kg/L.
+       */
+      double constexpr water_kgL = waterAt_kgL(20.0);
       /**
        * \brief CO₂ gas at 0°C and 1 atm (ie "standard temperature and pressure" as used to define volumes of CO₂ for
        *        carbonation).  Note that this is the measured density, which is slightly higher than the ideal gas value
