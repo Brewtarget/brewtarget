@@ -347,7 +347,7 @@ void MashAutoAdjusterTests::testDecoction() {
    // Mash volume = 16 L water + 5 kg / 0.963 kg/L grain = 21.19211 L
    //
    double const ratio = 20.0 * 16.0 / (18.0 * 50.0);
-   double const mashVolume_l = 16.0 + 5.0 / PhysicalConstants::grainDensity_kgL;
+   double const mashVolume_l = 16.0 + 5.0 / PhysicalConstants::Density::grain_kgL;
    QVERIFY(fuzzyComp(result.steps.at(1).amount_l, ratio * mashVolume_l, tolerance));
 
    // Check by heat balance: decoction at 100 °C mixed back into the rest of the mash (and tun) at 50 °C
@@ -1128,7 +1128,7 @@ void MashAutoAdjusterTests::testVolumes() {
    //
    MashAutoAdjuster::Inputs inputs = makeInputs();
    inputs.targetCollectedWort_l = 24.0;
-   double const grainVolume_l = 5.0 / PhysicalConstants::grainDensity_kgL;
+   double const grainVolume_l = 5.0 / PhysicalConstants::Density::grain_kgL;
 
    QList<MashAutoAdjuster::Step> steps{makeStep("Saccharification", MashStep::Type::Infusion   , 66.0),
                                        makeStep("Rest"            , MashStep::Type::Temperature, 72.0),

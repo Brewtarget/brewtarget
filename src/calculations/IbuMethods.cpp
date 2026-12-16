@@ -32,11 +32,34 @@
 #include <qglobal.h> // For Q_ASSERT and Q_UNREACHABLE
 
 #include "calculations/Algorithms.h"
+#include "measurement/PhysicalConstants.h"
 #include "measurement/Unit.h"
 #include "model/Fermentation.h"
 #include "PersistentSettings.h"
 
 namespace {
+   //! Add this to a Celsius temperature to get Kelvin
+   double constexpr kelvinOffset = -PhysicalConstants::absoluteZero;
+
+   //
+   // Constants in Tinseth's formula -- see comments in calculateDecimalAlphaAcidUtilization below
+   //
+   double constexpr tinseth_bignessScale     = 1.65;
+   double constexpr tinseth_bignessBase      = 0.000125;
+   //! Controls the shape of the utilization vs. time curve
+   double constexpr tinseth_timeConstant     = 0.04;
+   //! Controls the maximum utilization value
+   double constexpr tinseth_maxUtilization   = 4.15;
+
+   /**
+    * \brief Tinseth's "bigness factor", which accounts for reduced utilization due to higher wort gravities
+    *
+    *           Bigness factor = 1.65 * 0.000125^(wort gravity - 1)
+    */
+   double tinsethBignessFactor(double const wortGravity_sg) {
+      return tinseth_bignessScale * std::pow(tinseth_bignessBase, wortGravity_sg - 1.0);
+   }
+
    double circleAreaFromRadius(double const radius) {
       return std::numbers::pi * radius * radius;
    }
@@ -89,8 +112,8 @@ namespace {
       //
       // This is the short-cut way to get decimalAlphaAcidUtilization
       //
-      double const boilTimeFactor = (1.0 - exp(-0.04 * timeInBoil_minutes)) / 4.15;
-      double const bignessFactor  = 1.65 * pow(0.000125, (wortGravity_sg - 1.0));
+      double const boilTimeFactor = (1.0 - exp(-tinseth_timeConstant * timeInBoil_minutes)) / tinseth_maxUtilization;
+      double const bignessFactor  = tinsethBignessFactor(wortGravity_sg);
       double const decimalAlphaAcidUtilization = bignessFactor * boilTimeFactor;
       qDebug() <<
          Q_FUNC_INFO << "boilTimeFactor:" << boilTimeFactor << "; bignessFactor:" << bignessFactor <<
@@ -418,7 +441,7 @@ namespace {
       // After flameout, what matters is the gravity of the wort at flameout, which can be higher than the average
       // gravity during the boil (because of evaporation and late fermentable additions).
       double const bignessFactor =
-         1.65 * pow(0.000125, (parms.flameoutWortGravity_sg.value_or(parms.wortGravity_sg) - 1.0));
+         tinsethBignessFactor(parms.flameoutWortGravity_sg.value_or(parms.wortGravity_sg));
       int    const numSteps      = std::max(1, static_cast<int>(std::ceil(coolTime_minutes / 0.01)));
       double const stepSize      = coolTime_minutes / numSteps;
       double decimalAlphaAcidUtilization = 0.0;
@@ -426,7 +449,8 @@ namespace {
          double const timeIntoCooling_minutes = (ii + 0.5) * stepSize;
          double const timeSinceAddition_minutes = parms.timeInBoil_minutes + timeIntoCooling_minutes;
          // Derivative of Tinseth's utilization with respect to time since the hops were added
-         double const dU = bignessFactor * 0.04 * exp(-0.04 * timeSinceAddition_minutes) / 4.15;
+         double const dU = bignessFactor * tinseth_timeConstant *
+                           exp(-tinseth_timeConstant * timeSinceAddition_minutes) / tinseth_maxUtilization;
          double const relativeUtilization =
             (timeSinceAddition_minutes < 5.0) ? 1.0 : IbuMethods::relativeUtilization(
                IbuMethods::postBoilWortTemperature_c(parms.postBoilDelay_minutes + timeIntoCooling_minutes,
@@ -794,7 +818,7 @@ namespace {
       double effectiveSteepTime_minutes = 0.0;
       double const boilingPoint_c = Smph::boilingPoint_c(parms);
       if (!parms.postBoilAddition && parms.timeInBoil_minutes > 0.0) {
-         Smph::advance(dissolvedAlphaAcids_ppm, iaa_ppm, boilingPoint_c + 273.15, parms.timeInBoil_minutes);
+         Smph::advance(dissolvedAlphaAcids_ppm, iaa_ppm, boilingPoint_c + kelvinOffset, parms.timeInBoil_minutes);
          effectiveSteepTime_minutes += parms.timeInBoil_minutes *
                                        std::clamp(IbuMethods::relativeUtilization(boilingPoint_c), 0.0, 1.0);
       }
@@ -814,7 +838,7 @@ namespace {
             if (temp_c < Smph::minimumIsomerizationTemp_c) {
                break;
             }
-            Smph::advance(dissolvedAlphaAcids_ppm, iaa_ppm, temp_c + 273.15, stepSize);
+            Smph::advance(dissolvedAlphaAcids_ppm, iaa_ppm, temp_c + kelvinOffset, stepSize);
             effectiveSteepTime_minutes += stepSize * std::clamp(IbuMethods::relativeUtilization(temp_c), 0.0, 1.0);
          }
       }
@@ -1072,7 +1096,7 @@ std::vector<double> IbuMethods::smphDissolvedAlphaAcidsBeforeAdditions_ppm(
    auto depletionFactor = [&](double const fromMinutesBeforeFlameout, double const toMinutesBeforeFlameout) {
       double exponent = 0.0;
       if (fromMinutesBeforeFlameout > 0.0) {
-         exponent += Smph::k1(boilingPoint_c + 273.15) *
+         exponent += Smph::k1(boilingPoint_c + kelvinOffset) *
                      (fromMinutesBeforeFlameout - std::max(0.0, toMinutesBeforeFlameout));
       }
       double const postBoilStart_minutes = std::max(0.0, -fromMinutesBeforeFlameout);
@@ -1086,7 +1110,7 @@ std::vector<double> IbuMethods::smphDissolvedAlphaAcidsBeforeAdditions_ppm(
                                                                        commonParms.postBoilTemperatureProfile,
                                                                        b,
                                                                        boilingPoint_c);
-            exponent += Smph::k1(temp_c + 273.15) * stepSize;
+            exponent += Smph::k1(temp_c + kelvinOffset) * stepSize;
          }
       }
       return std::exp(-exponent);
@@ -1144,7 +1168,7 @@ namespace {
    // at flameout and tends towards 46.40°C.
    //
    double constexpr hosomCoolingAmplitude_c = 53.70;
-   double constexpr hosomCoolingAsymptote_c = 319.55 - 273.15;
+   double constexpr hosomCoolingAsymptote_c = 319.55 - kelvinOffset;
    double constexpr hosomFlameoutTemp_c     = hosomCoolingAsymptote_c + hosomCoolingAmplitude_c;
    //! The boiling point for which the above constants hold (ie sea level)
    double constexpr hosomBoilingPoint_c     = 100.0;
@@ -1187,7 +1211,7 @@ double IbuMethods::naturalCoolingRate(double const postBoilVolume_liters,
 }
 
 double IbuMethods::relativeUtilization(double const temp_c) {
-   double const temp_degK = temp_c + 273.15;
+   double const temp_degK = temp_c + kelvinOffset;
    return 2.39e11 * exp(-9773.0 / temp_degK);
 }
 

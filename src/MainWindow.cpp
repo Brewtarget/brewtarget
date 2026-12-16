@@ -1678,10 +1678,11 @@ void MainWindow::setupTriggers() {
    connect(actionHydrometer_Temp_Adjustment, &QAction::triggered, this->pimpl->m_hydrometerTool.get()       , &QWidget::show                     ); // > Tools > Hydrometer Temp Adjustment
    connect(actionAlcohol_Percentage_Tool   , &QAction::triggered, this->pimpl->m_alcoholTool.get()          , &QWidget::show                     ); // > Tools > Alcohol
    connect(actionOriginalGravityCorrectionTool, &QAction::triggered, this->pimpl->m_ogCorrectionTool.get()  , &QWidget::show                     ); // > Tools > Original Gravity Correction Tool
-   // > Tools > Priming Calculator.  We start from the packaged volume of the current recipe, if there is one.
+   // > Tools > Priming Calculator.  We start from the volume, carbonation, OG and FG of the current recipe, if there
+   // is one.
    connect(actionPriming_Calculator, &QAction::triggered, this, [this]() {
-      if (this->pimpl->m_recipeObs && this->pimpl->m_recipeObs->packagedVolume_l() > 0.0) {
-         this->pimpl->m_primingDialog->setBeerVolume_l(this->pimpl->m_recipeObs->packagedVolume_l());
+      if (this->pimpl->m_recipeObs) {
+         this->pimpl->m_primingDialog->setFromRecipe(*this->pimpl->m_recipeObs);
       }
       this->pimpl->m_primingDialog->show();
    });

@@ -49,25 +49,60 @@ the date the yeast was produced.  The tool then tells you:
 
 === Priming Calculator
 
-Works out how much sugar to add when bottling, to get the carbonation you want.  It starts with the packaged volume of
-the current recipe.
+Works out how much to add when bottling or kegging, to get the carbonation you want.  It starts with the packaged
+volume, carbonation, OG and FG of the current recipe, all of which you can change.
 
-Enter the volume of beer, its temperature (which affects how much CO~2~ is already in it), and the carbonation you want,
-in volumes of CO~2~.  Then choose what you are priming with: corn sugar (glucose monohydrate), anhydrous glucose, table
-sugar (sucrose) or dry malt extract.
+Enter the volume of beer, the carbonation you want (in volumes of CO~2~), and the highest temperature the beer has
+reached since fermentation finished.  Beer is saturated with CO~2~ at the end of fermentation, but warming it drives some
+out, so this temperature tells the tool how much CO~2~ is already in the beer.  (It uses A.J. deLange's formula, which
+is fitted to the ASBC tables of CO~2~ dissolved in beer.)  The tool shows this as *Residual CO~2~*.
+
+Then choose what you are priming with:
+
+* *Corn sugar (glucose monohydrate)*, *anhydrous glucose* or *table sugar (sucrose)*.  The tool gives the weight to add.
+* *Dry malt extract*.  Malt extract is not fully fermentable: it ferments about as far as the beer did.  So the tool
+  also needs the beer's OG and FG, and gives the weight to add.
+* *Speise* (also called *gyle*): unfermented wort, usually set aside on brew day and kept cold or frozen until it's
+  needed.  Enter its gravity (for wort from the same batch, the recipe's OG) and the gravity it will ferment down to
+  (normally the beer's FG).  The tool gives the volume to add.  Because you can work this out from the recipe before
+  you brew, it also tells you how much wort to set aside.
+* *Krausen*: actively fermenting beer, usually from a later batch, added to the finished beer.  Enter its current
+  gravity and the gravity it will ferment down to.  The tool gives the volume to add.  If you measure the krausen with
+  a refractometer, correct the reading with the Refractometer tool first, since the krausen already contains alcohol.
+
+For speise and krausen, the tool allows for the fact that the liquid you add also needs carbonating, and shows the
+amount of table sugar that would give the same carbonation, for comparison.  If the answer is more than a quarter of
+the volume of beer, it warns you: small errors in measuring the gravities then make a big difference.  If the speise or
+krausen is too weak to reach the carbonation you want at all, it says so.
 
 === Refractometer Tools
 
 Once fermentation has started, the alcohol throws out a refractometer's readings.  This tool corrects for that.  Enter
-the original gravity -- either in Plato as you read it on the refractometer before fermentation, or as an SG -- and the
-current reading in Plato.  You get:
+the original gravity -- either as you read it on the refractometer (in Brix) before fermentation, or as an SG measured
+with a hydrometer -- and the current refractometer reading.  You get:
 
 * the actual current gravity;
 * the ABV and the ABW (alcohol by weight);
 * the refractive index and real extract.
 
-The tool doesn't apply a wort correction factor.  If your refractometer needs one, apply it to the readings before
-entering them.
+Enter the readings exactly as you read them off the refractometer: the tool applies the *wort correction factor*
+(WCF) itself.  A refractometer is calibrated for pure sugar solutions, so its Brix reading of wort is typically a few
+percent higher than the true value a hydrometer would give.  The WCF is the ratio between the two.  It varies from one
+refractometer to another; 1.04 is typical, and is the default.  To measure yours, take a refractometer reading and a
+hydrometer reading of the same unfermented wort, and enter both as the original gravity.  The tool shows the WCF they
+imply, with a button to use it.  (When you give both, the calculations use the hydrometer reading.)  The WCF and the
+formula are remembered for next time.
+
+There are several formulas for correcting a refractometer reading for alcohol, and brewers don't agree on which is
+best.  You can choose between:
+
+* *Novotný* (quadratic or linear), from Petr Novotný's 2017 article in Zymurgy.  These are intended to work at any
+  point during fermentation.  The quadratic one, which is the default, is said to be slightly more precise.
+* *Terrill* (cubic or linear), from Sean Terrill's 2011 work.  These were fitted to well-fermented beers, so are less
+  reliable early in fermentation.
+
+If you have a hydrometer, comparing its reading at the end of a few fermentations with the tool's results is the best
+way to decide which formula suits your beers and your refractometer.
 
 === Scale Recipe
 

@@ -31,9 +31,6 @@ namespace {
 
    double constexpr ROOT_PRECISION = 0.0000001;
 
-   double constexpr minPlausibleSpecificGravity = 0.900;
-   double constexpr maxPlausibleSpecificGravity = 1.150;
-
    /**
     * \brief returns base^pow for the special case when pow is a positive integer
     *        (The more general case is already covered by pow() in the standard library.)
@@ -44,36 +41,6 @@ namespace {
          ret *= base;
       }
       return ret;
-   }
-
-   // This is the cubic fit to get Plato from specific gravity, measured at 20°C
-   // relative to density of water at 20C.
-   // P = -616.868 + 1111.14(SG) - 630.272(SG)^2 + 135.997(SG)^3
-   Polynomial const platoFromSG_20C20C {
-      Polynomial() << -616.868 << 1111.14 << -630.272 << 135.997
-   };
-
-   // Water density polynomial, given in kg/L as a function of degrees C.
-   // 1.80544064e-8*x^3 - 6.268385468e-6*x^2 + 3.113930471e-5*x + 0.999924134
-   Polynomial const waterDensityPoly_C {
-      Polynomial() << 0.9999776532 << 6.557692037e-5 << -1.007534371e-5
-         << 1.372076106e-7 << -1.414581892e-9 << 5.6890971e-12
-   };
-
-   // Polynomial in degrees Celsius that gives the additive hydrometer
-   // correction for a 15C hydrometer when read at a temperature other
-   // than 15°C.
-   Polynomial const hydroCorrection15CPoly {
-      Polynomial() << -0.911045 << -16.2853e-3 << 5.84346e-3 << -15.3243e-6
-   };
-
-   /**
-    * \brief Convert specific gravity to excess gravity.
-    *
-    *        See comment in \c Algorithms::abvFromOgAndFg for the difference.
-    */
-   double specificGravityToExcessGravity(double const sg) {
-      return (sg - 1.0) * 1000;
    }
 
    /**
@@ -104,6 +71,25 @@ namespace {
    };
 
    /**
+    * \brief Below the start of the sucrose conversion table (0°Bx = SG 1.00000), we extrapolate linearly, using the
+    *        slope of the first part of the table.  We take the slope over the first 2°Bx (20 rows) rather than just the
+    *        first row, because the table's specific gravities are rounded to 5 decimal places, which makes the slope
+    *        of any single 0.1°Bx step noticeably imprecise.  Over 2°Bx, the curvature of the relationship is
+    *        negligible.
+    *
+    *        This gives 0.2564°Bx per "gravity point" (0.001 SG).  (The cubic formula we used to use for Plato gives
+    *        similar values in this region: at SG 0.990 the two differ by about 0.05°P.)
+    */
+   double sucroseTableExtrapolationSlope_brixPerSg() {
+      static double const slope = [](){
+         Measurement::SucroseConversion const & first = Measurement::sucroseConversions[0];
+         Measurement::SucroseConversion const & other = Measurement::sucroseConversions[20];
+         return (other.degreesBrix - first.degreesBrix) / (other.apparentSgAt2020C - first.apparentSgAt2020C);
+      }();
+      return slope;
+   }
+
+   /**
     * \brief Extension of std::lower_bound to find an interpolated conversion in a sorted range
     *
     * \param first As \c std::lower_bound, first \c T in the sorted range
@@ -113,6 +99,15 @@ namespace {
     * \param getTo Lambda to extract the "to" value from a struct of the type \c T
     * \param whatFrom Description for logging of what we're converting from
     * \param whatTo   Description for logging of what we're converting from
+    *
+    *        We use straight-line interpolation between neighbouring points.  For the sucrose conversion table, this is
+    *        far more accurate than the table itself: with points every 0.1°Bx, the error from interpolating linearly is
+    *        of the order of 10⁻⁸ SG, whereas the table's specific gravities are rounded to 5 decimal places (ie ±5×10⁻⁶
+    *        SG).  A higher-order interpolation would mostly just reproduce the rounding noise.  It is also how such
+    *        tables were constructed in the first place: eg National Bureau of Standards Letter Circular LC 770
+    *        (https://nvlpubs.nist.gov/nistpubs/Legacy/LC/nbslettercircular770.pdf) says that, in its table, "the values
+    *        for the fractional degrees Brix were obtained by straight-line interpolation between the computed values
+    *        for whole degrees".
     */
    template<class ForwardIt, class T, class GetFrom, class GetTo>
    double interpolatedConversion(ForwardIt first,
@@ -163,12 +158,9 @@ namespace {
       // lastSmaller and firstLarger.  Eg 0.5 would mean it was exactly half-way between the two.
       Q_ASSERT(getFrom(*lastSmaller) < getFrom(*firstLarger));
 
+      // NB: No logging here, as this is called a lot (eg for every SG <-> Plato conversion)
       double const positionInRange =
          (getFrom(value) - getFrom(*lastSmaller)) / (getFrom(*firstLarger) - getFrom(*lastSmaller));
-      qDebug() <<
-         Q_FUNC_INFO << "Supplied value" << getFrom(value) << whatFrom << " lies" << (100 * positionInRange) << "% "
-         "between" << getFrom(*lastSmaller) << whatFrom << "(=" << getTo(*lastSmaller) << whatTo << ") and" <<
-         getFrom(*firstLarger) << whatFrom << "(=" << getTo(*firstLarger) << whatTo << ")";
 
       Q_ASSERT(positionInRange >= 0.0);
       Q_ASSERT(positionInRange <= 1.0);
@@ -254,31 +246,38 @@ double Algorithms::round(double const value, int const precision) {
    return std::round(value * powerOfTen) / powerOfTen;
 }
 
-double Algorithms::hydrometer15CCorrection( double celsius )
-{
-   return hydroCorrection15CPoly.eval(celsius) * 1e-3;
+double Algorithms::SG_20C20C_toPlato(double const sg) {
+   //
+   // Degrees Plato and degrees Brix are both percent sucrose by mass.  The difference is only in which published table
+   // of sucrose solution densities you use, and the Brix tables we use were themselves built from Plato's density
+   // measurements -- see eg National Bureau of Standards Letter Circular LC 770
+   // (https://nvlpubs.nist.gov/nistpubs/Legacy/LC/nbslettercircular770.pdf), which says the table there is "based on
+   // the density values of Plato, which are considered the most reliable of those available", and
+   // https://en.wikipedia.org/wiki/Brix for the history of the various tables.
+   //
+   // So we use the same conversion, based on the USDA sucrose conversion table, for both.  (We used to use a cubic
+   // best-fit formula for Plato.  This agreed with the table to within about 0.005°P between SG 1.000 and 1.100, but
+   // diverged by up to 0.07°P at higher gravities.)
+   //
+   return Algorithms::SgAt20CToBrix(sg);
 }
 
-double Algorithms::SG_20C20C_toPlato(double sg) {
-   return platoFromSG_20C20C.eval(sg);
+double Algorithms::PlatoToSG_20C20C(double const plato) {
+   // See comment in SG_20C20C_toPlato above
+   return Algorithms::BrixToSgAt20C(plato);
 }
 
-double Algorithms::PlatoToSG_20C20C(double plato) {
-   // Copy the polynomial, cuz we need to alter it.
-   Polynomial poly(platoFromSG_20C20C);
-
-   // After this, finding the root of the polynomial will be finding the SG.
-   poly[0] -= plato;
-
-   return poly.rootFind(minPlausibleSpecificGravity, maxPlausibleSpecificGravity);
-}
-
-double Algorithms::SgAt20CToBrix(double sg) {
-   // Since Brix is "the sugar content of an aqueous solution", there isn't really a meaningful conversion for SG below
-   // 1.000, so we just always return 0 brix in this case.
-   if (sg <= 1.0) {
-      qWarning() << Q_FUNC_INFO << "Specific gravity" << sg << "does not have a meaningful conversion to Brix";
-      return 0.0;
+double Algorithms::SgAt20CToBrix(double const sg) {
+   //
+   // Strictly, Brix (or Plato) is "the sugar content of an aqueous solution", so a specific gravity below 1.000 does not
+   // correspond to any amount of sugar.  However, fully-fermented beer often has an apparent specific gravity below
+   // 1.000 (because alcohol is less dense than water), and brewers (and formulae such as Balling's) use the
+   // corresponding negative "apparent extract".  So, below the start of the table, we extrapolate -- see
+   // sucroseTableExtrapolationSlope_brixPerSg.
+   //
+   Measurement::SucroseConversion const & firstRow = Measurement::sucroseConversions[0];
+   if (sg < firstRow.apparentSgAt2020C) {
+      return firstRow.degreesBrix + (sg - firstRow.apparentSgAt2020C) * sucroseTableExtrapolationSlope_brixPerSg();
    }
 
    //
@@ -328,7 +327,7 @@ double Algorithms::SgAt20CToBrix(double sg) {
    );
 }
 
-double Algorithms::BrixToSgAt20C(double brix) {
+double Algorithms::BrixToSgAt20C(double const brix) {
    //
    // Converting Brix to Specific Gravity is "just" the inverse of SgAt20CToBrix()
    //
@@ -357,8 +356,17 @@ double Algorithms::BrixToSgAt20C(double brix) {
    //    sgToBrixFormula[0] -= brix;
    //    return sgToBrixFormula.rootFind(minPlausibleSpecificGravity, maxPlausibleSpecificGravity);
    //
-   // However, instead, we use the same approach as in SgAt20CToBrix of interpolating the USDA observed data.
+   // However, instead, we use the same approach as in SgAt20CToBrix of interpolating the USDA observed data.  Because
+   // we interpolate linearly between the same pairs of points in both directions, the two functions are exact inverses
+   // of each other (to within floating-point rounding).
    //
+   // As in SgAt20CToBrix, we extrapolate below the start of the table, which here means negative Brix.
+   //
+   Measurement::SucroseConversion const & firstRow = Measurement::sucroseConversions[0];
+   if (brix < firstRow.degreesBrix) {
+      return firstRow.apparentSgAt2020C + (brix - firstRow.degreesBrix) / sucroseTableExtrapolationSlope_brixPerSg();
+   }
+
    Measurement::SucroseConversion const searchingFor{0, brix, 0};
 
    return interpolatedConversion(
@@ -374,51 +382,13 @@ double Algorithms::BrixToSgAt20C(double brix) {
 
 }
 
-double Algorithms::platoFromSugarMassAndWortVolume(double sugar_kg, double wort_l) {
-   double const water_kg = wort_l - sugar_kg/PhysicalConstants::sucroseDensity_kgL; // Assumes sucrose vol and water vol add to wort vol.
-   double const totalMass_kg = sugar_kg + water_kg;
-
-   // It's not hugely meaningful to call this function with zero values for sugar and wort.  In those circumstances,
-   // rather than return not-a-number (because of dividing by zero), we return the °Plato value of water: 0.0.
-   if (0.0 == totalMass_kg) {
-      return 0.0;
-   }
-
-   return sugar_kg/totalMass_kg * 100.0;
-}
-
-double Algorithms::getWaterDensity_kgL(double celsius) {
-   return waterDensityPoly_C.eval(celsius);
-}
-
-double Algorithms::getABVBySGPlato(double sg, double plato) {
-   // Implements the method found at:
-   // http://www.byo.com/stories/projects-and-equipment/article/indices/29-equipment/1343-refractometers
-   // ABV = [277.8851 - 277.4(SG) + 0.9956(Brix) + 0.00523(Brix2) + 0.000013(Brix3)] x (SG/0.79)
-
-   return (277.8851 - 277.4*sg + 0.9956*plato + 0.00523*plato*plato + 0.000013*plato*plato*plato) * (sg/0.79);
-}
-
-double Algorithms::getABWBySGPlato(double sg, double plato) {
-   // Implements the method found at:
-   // http://primetab.com/formulas.html
-
-   double ri = refractiveIndex(plato);
-   return 1017.5596 - 277.4*sg + ri*(937.8135*ri - 1805.1228);
-}
-
-double Algorithms::sgByStartingPlato(double const startingPlato, double const currentPlato) {
-   // Implements the method found at:
-   // http://primetab.com/formulas.html
-
-   double const sp2 = startingPlato * startingPlato;
-   double const sp3 = sp2 * startingPlato;
-
-   double const cp2 = currentPlato * currentPlato;
-   double const cp3 = cp2 * currentPlato;
-
-   return 1.001843 - 0.002318474 * startingPlato - 0.000007775 * sp2 - 0.000000034 * sp3 + 0.00574 * currentPlato +
-          0.00003344 * cp2 + 0.000000086 * cp3;
+double Algorithms::platoFromSugarMassAndWortVolume(double const sugar_kg, double const wort_l) {
+   //
+   // We used to estimate this by assuming that the volume of the wort was the volume of the water plus the volume of
+   // the sugar (as solid sucrose, ie mass / 1.587 kg/L), and that water weighs 1 kg/L.  That was a good approximation
+   // (within 0.0002 SG for typical worts), but it's better to use the same calculation as everywhere else.
+   //
+   return Algorithms::WortComposition::fromExtractAndVolume(sugar_kg, wort_l).plato();
 }
 
 double Algorithms::refractiveIndex(double plato) {
@@ -427,9 +397,90 @@ double Algorithms::refractiveIndex(double plato) {
    return 1.33302 + 0.001427193*plato + 0.000005791157*plato*plato;
 }
 
-double Algorithms::realExtract(double sg, double plato) {
-   double ri = refractiveIndex(plato);
-   return 194.5935 + 129.8*sg + ri*(410.8815*ri - 790.8732);
+double Algorithms::Balling::realExtract_plato(double const originalExtract_plato, double const apparentExtract_plato) {
+   return (0.1808 * originalExtract_plato) + (0.8192 * apparentExtract_plato);
+}
+
+double Algorithms::Balling::alcoholByWeight_pct(double const originalExtract_plato, double const realExtract_plato) {
+   double constexpr massLostPer100gOfWort = (Balling::co2PerEthanol + Balling::yeastPerEthanol) / 100.0;
+   return (originalExtract_plato - realExtract_plato) /
+          (Balling::extractPerEthanol - (massLostPer100gOfWort * originalExtract_plato));
+}
+
+Algorithms::WortComposition Algorithms::WortComposition::fromSgAndVolume(double const sg, double const volume_l) {
+   // Plato is the percentage, by mass, of extract in the wort
+   double const wortMass_kg = sg * PhysicalConstants::Density::water_kgL * volume_l;
+   double const extract_kg  = wortMass_kg * Algorithms::SG_20C20C_toPlato(sg) / 100.0;
+   return WortComposition{.extract_kg = extract_kg, .water_kg = wortMass_kg - extract_kg};
+}
+
+Algorithms::WortComposition Algorithms::WortComposition::fromExtractAndVolume(double const extract_kg,
+                                                                              double const volume_l) {
+   if (extract_kg <= 0.0 || volume_l <= 0.0) {
+      // No sugar means water.  No volume means nothing.
+      return WortComposition::fromSgAndVolume(1.0, std::max(volume_l, 0.0));
+   }
+   //
+   // The extract in a given volume of wort increases with specific gravity (since both the Plato value and the mass of
+   // the wort increase), so we can find the right specific gravity by bisection.  The range is from water (SG 1.000)
+   // up to the end of the sucrose conversion table.  60 iterations is more than enough to get down to the limit of
+   // double precision.
+   //
+   double lowSg  = 1.0;
+   double highSg = Measurement::sucroseConversions[Measurement::sucroseConversions_size - 1].apparentSgAt2020C;
+   if (WortComposition::fromSgAndVolume(highSg, volume_l).extract_kg < extract_kg) {
+      qWarning() <<
+         Q_FUNC_INFO << extract_kg << "kg of extract in" << volume_l << "L is beyond the sucrose conversion table";
+      lowSg = highSg;
+   }
+   for (int ii = 0; ii < 60 && lowSg < highSg; ++ii) {
+      double const midSg = (lowSg + highSg) / 2.0;
+      if (WortComposition::fromSgAndVolume(midSg, volume_l).extract_kg < extract_kg) {
+         lowSg = midSg;
+      } else {
+         highSg = midSg;
+      }
+   }
+   double const wortMass_kg = lowSg * PhysicalConstants::Density::water_kgL * volume_l;
+   return WortComposition{.extract_kg = extract_kg, .water_kg = wortMass_kg - extract_kg};
+}
+
+double Algorithms::WortComposition::mass_kg() const {
+   return this->extract_kg + this->water_kg;
+}
+
+double Algorithms::WortComposition::plato() const {
+   double const totalMass_kg = this->mass_kg();
+   // Rather than divide by zero, we say that no wort has a concentration of 0°P, like water
+   if (totalMass_kg <= 0.0) {
+      return 0.0;
+   }
+   return 100.0 * this->extract_kg / totalMass_kg;
+}
+
+double Algorithms::WortComposition::sg() const {
+   return Algorithms::PlatoToSG_20C20C(this->plato());
+}
+
+double Algorithms::WortComposition::volume_l() const {
+   return this->mass_kg() / (this->sg() * PhysicalConstants::Density::water_kgL);
+}
+
+Algorithms::WortComposition Algorithms::WortComposition::withWaterAdded(double const water_l) const {
+   return WortComposition{
+      .extract_kg = this->extract_kg,
+      .water_kg   = this->water_kg + (water_l * PhysicalConstants::Density::water_kgL)
+   };
+}
+
+double Algorithms::WortComposition::waterToAddForSg_l(double const targetSg) const {
+   double const targetPlato = Algorithms::SG_20C20C_toPlato(targetSg);
+   if (targetPlato <= 0.0) {
+      return 0.0;
+   }
+   // Extract mass is unchanged, so the target total mass is extract / (target Plato / 100)
+   double const targetMass_kg = 100.0 * this->extract_kg / targetPlato;
+   return (targetMass_kg - this->mass_kg()) / PhysicalConstants::Density::water_kgL;
 }
 
 double Algorithms::abvFromOgAndFg(double og, double fg) {
@@ -469,10 +520,12 @@ double Algorithms::abvFromOgAndFg(double og, double fg) {
    // figure for these units approximates one-quarter of the excess gravity. In the example above 48/4 = 12% dry matter
    // by weight or 12° Balling or 12° Plato."
    //
-   // First convert our OG and FG from specific gravity to excess gravity, then take the the difference and round it to
+   // First convert our OG and FG from specific gravity to excess gravity (which is what we call "gravity points" -- see
+   // Measurement::Units::gravityPoints), then take the the difference and round it to
    // one decimal place.  Except do everything ×10 because it makes the subsequent look-up easier.
    //
-   int excessGravityDiffx10 = std::round(10.0 * (specificGravityToExcessGravity(og) - specificGravityToExcessGravity(fg)));
+   int excessGravityDiffx10 = std::round(10.0 * (Measurement::Units::gravityPoints.fromCanonical(og) -
+                                                Measurement::Units::gravityPoints.fromCanonical(fg)));
    double const excessGravityDiff = excessGravityDiffx10 / 10.0;
    qDebug() <<
       Q_FUNC_INFO << "OG (as SG) =" << og << ", FG (as SG) =" << fg << ", excess gravity diff =" << excessGravityDiff <<
