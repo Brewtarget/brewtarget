@@ -539,6 +539,19 @@ if host_machine.system() == 'linux'
    add_global_arguments('-DBOOST_STACKTRACE_LINK', language : 'cpp')
    add_global_arguments('-DBOOST_STACKTRACE_USE_BACKTRACE', language : 'cpp')
 endif
+#
+# Newer versions of Boost.JSON use Boost.Charconv for serialising floating-point numbers.  Unlike Boost.JSON,
+# Boost.Charconv is not header-only, so, even though we use Boost.JSON in header-only mode (via the include of
+# boost/json/src.hpp in main.cpp and TestMain.cpp), we then need to link against libboost_charconv.  Boost.Charconv was
+# introduced in Boost 1.85.0 (see https://www.boost.org/releases/1.85.0/).  Boost.JSON started using it a bit later, but
+# it does no harm to link against it when it's not needed, so we just ask for it whenever it's available.
+#
+# Since we need to know the Boost version before we can decide which modules to ask for, we have to look up Boost
+# twice.  The first lookup is just to get the version.
+#
+if dependency('boost', version : '>=1.79.0', static : true).version().version_compare('>=1.85.0')
+   boostModules += 'charconv'
+endif
 boostDependency = dependency('boost',
                              version : '>=1.79.0',
                              modules : boostModules,
