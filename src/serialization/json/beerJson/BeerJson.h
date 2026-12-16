@@ -1,6 +1,7 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * serialization/json/beerJson/BeerJson.h is part of Brewtarget, and is copyright the following authors 2021-2026:
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -19,7 +20,7 @@
 
 #include <memory> // For PImpl
 
-#include <QFile>
+#include <QFileDevice>
 #include <QList>
 #include <QString>
 #include <QTextStream>
@@ -48,7 +49,7 @@ namespace BeerJson {
       *                is called
       * \param userMessage
       */
-      Exporter(QFile & outFile, QTextStream & userMessage);
+      Exporter(QFileDevice & outFile, QTextStream & userMessage);
       ~Exporter();
 
       /**
@@ -58,8 +59,9 @@ namespace BeerJson {
 
       /**
       * \brief Write the serialized data to the file.  Will be called in destructor if not already invoked directly.
+      * \return \c false if serialization or writing failed
       */
-      void close();
+      [[nodiscard]] bool close();
 
    private:
       // Private implementation details - see https://herbsutter.com/gotw/_100/

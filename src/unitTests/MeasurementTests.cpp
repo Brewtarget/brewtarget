@@ -21,9 +21,11 @@
 #include <cmath>
 #include <utility>
 
+#include <QCoreApplication>
 #include <QDebug>
 #include <QString>
 #include <QTextStream>
+#include <QTranslator>
 #include <QtTest/QtTest>
 #include <QVector>
 #include <QWidget>
@@ -358,6 +360,33 @@ void MeasurementTests::testUnitConversions() {
    QCOMPARE(Measurement::displayAmount(fractionalHours, 0), QString("2 hr")); // 2.125 hours
    // If the field allows a decimal place, the value already fits in minutes.
    QCOMPARE(time.displayAmount({5.5, Measurement::Units::minutes}, 1), QString("%L1 min").arg(5.5));
+
+   // Install a translator after the lookups have already been used. Include a multi-word suffix to exercise
+   // translations without depending on the files installed with the application.
+   class TimeTranslator : public QTranslator {
+   public:
+      bool isEmpty() const override { return false; }
+
+      QString translate(char const * context, char const * sourceText, char const *, int n) const override {
+         if (qstrcmp(context, "QObject") == 0) {
+            if (qstrcmp(sourceText, "%n day(s)") == 0) {
+               return n == 1 ? QString{"%n dia"} : QString{"%n dias"};
+            }
+            if (qstrcmp(sourceText, "%n week(s)") == 0) {
+               return n == 1 ? QString{"%n semana inteira"} : QString{"%n semanas inteiras"};
+            }
+         }
+         return {};
+      }
+   } translator;
+   QVERIFY(QCoreApplication::installTranslator(&translator));
+   QCOMPARE(time.displayAmount({6.0 * day_mins, Measurement::Units::minutes}, 0), QString{"6 dias"});
+   QCOMPARE(time.qstringToSI("7 dias", Measurement::Units::minutes).quantity, 7.0 * day_mins);
+   QCOMPARE(time.qstringToSI("2 dia", Measurement::Units::minutes).quantity, 2.0 * day_mins);
+   QCOMPARE(time.displayAmount({2.0 * week_mins, Measurement::Units::minutes}, 0), QString{"2 semanas inteiras"});
+   QCOMPARE(time.qstringToSI("3 SEMANAS INTEIRAS", Measurement::Units::minutes).quantity, 3.0 * week_mins);
+   QCOMPARE(time.qstringToSI("1 semana inteira", Measurement::Units::minutes).quantity, week_mins);
+   QCOMPARE(time.qstringToSI("1 day", Measurement::Units::minutes).quantity, day_mins);
 
    return;
 }

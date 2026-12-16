@@ -25,6 +25,7 @@
 #include <QDate>
 #include <QDebug>
 #include <QMetaType>
+#include <QObject>
 #include <qglobal.h> // For Q_ASSERT and Q_UNREACHABLE
 
 #include "serialization/json/JsonCoding.h"
@@ -925,11 +926,12 @@ SerializationRecordDefinition const & JsonRecord::recordDefinition() const {
    return true;
 }
 
-void JsonRecord::insertValue(QString const & baseFolderPath,
+bool JsonRecord::insertValue(QString const & baseFolderPath,
                              JsonRecordDefinition::FieldDefinition const & fieldDefinition,
                              boost::json::object & recordDataAsObject,
                              std::string_view const & key,
-                             QVariant & value) {
+                             QVariant & value,
+                             QTextStream & userMessage) {
    qDebug() <<
       Q_FUNC_INFO << "Writing" << std::string(key).c_str() << "=" << value << "(type" << fieldDefinition.type <<
       ") for xPath" << fieldDefinition.xPath << ", path" << fieldDefinition.propertyPath;
@@ -1044,7 +1046,8 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
          // by the above-mentioned convention, be the right one for the NamedEntity property.
          //
          if (Optional::removeOptionalWrapperIfPresent<double>(value, propertyIsOptional) &&
-             okToWrite(this->m_recordDefinition, key, value.toDouble())) {
+             (fieldDefinition.type == JsonRecordDefinition::FieldType::WholeValueWithUnits ||
+              okToWrite(this->m_recordDefinition, key, value.toDouble()))) {
             // It's definitely a coding error if there is no unit decoder mapping for a field declared to require
             // one
             Q_ASSERT(std::holds_alternative<JsonMeasureableUnitsMapping const *>(fieldDefinition.valueDecoder));
@@ -1077,9 +1080,12 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
                // integer, so if this one does not fit, none will.
                bool const fits = unit && rounded >= -0x1p63 && rounded < 0x1p63;
                if (!fits) {
-                  qWarning() << Q_FUNC_INFO << "Skipping" << fieldDefinition.xPath << "because" << value.toDouble()
+                  qWarning() << Q_FUNC_INFO << "Cannot export" << fieldDefinition.xPath << "because" << value.toDouble()
                              << canonicalUnit << "cannot be represented as a 64-bit integer in the permitted units";
-                  break;
+                  userMessage << QObject::tr("The value for \"%1\" in %2 cannot be exported as a BeerJSON integer.")
+                                    .arg(fieldDefinition.xPath.asXPath_c_str(),
+                                         *this->m_recordDefinition.m_namedEntityClassName);
+                  return false;
                }
                auto const unitName = unitsMapping->getNameForUnit(*unit);
                auto & measurementWithUnits = recordDataAsObject[key].emplace_object();
@@ -1242,14 +1248,15 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
       // Don't need a default case as we want the compiler to warn us if we didn't cover everything explicitly above
    }
 
-   return;
+   return true;
 }
 
 bool JsonRecord::listToJson(QString const & baseFolderPath,
                             QList< std::shared_ptr<NamedEntity> > const & objectsToWrite,
                             boost::json::array & outputArray,
                             JsonCoding const & coding,
-                            JsonRecordDefinition const & recordDefinition) {
+                            JsonRecordDefinition const & recordDefinition,
+                            QTextStream & userMessage) {
 
    for (auto obj : objectsToWrite) {
       // We need the containing entity to be a value of type object.  See comments on JsonRecord constructor in
@@ -1265,7 +1272,7 @@ bool JsonRecord::listToJson(QString const & baseFolderPath,
       std::unique_ptr<JsonRecord> jsonRecord{
          recordDefinition.makeRecord(nullptr, coding, neJson)
       };
-      if (!jsonRecord->toJson(baseFolderPath, *obj)) {
+      if (!jsonRecord->toJson(baseFolderPath, *obj, userMessage)) {
          return false;
       }
 
@@ -1277,7 +1284,8 @@ bool JsonRecord::listToJson(QString const & baseFolderPath,
 }
 
 bool JsonRecord::toJson(QString const & baseFolderPath,
-                        NamedEntity const & namedEntityToExport) {
+                        NamedEntity const & namedEntityToExport,
+                        QTextStream & userMessage) {
    Q_ASSERT(this->m_recordData.is_object());
    qDebug() <<
       Q_FUNC_INFO << "Exporting JSON for" << namedEntityToExport.metaObject()->className() << "#" <<
@@ -1414,7 +1422,7 @@ bool JsonRecord::toJson(QString const & baseFolderPath,
                std::unique_ptr<JsonRecord> subRecord{
                   childRecordDefinition.makeRecord(this->m_localIdToDbId, this->m_coding, *valuePointer)
                };
-               if (!subRecord->toJson(baseFolderPath, *childNamedEntity)) {
+               if (!subRecord->toJson(baseFolderPath, *childNamedEntity, userMessage)) {
                   return false;
                }
 
@@ -1437,18 +1445,18 @@ bool JsonRecord::toJson(QString const & baseFolderPath,
             // fermentable_additions, which may contain nothing).  mash_steps, fermentation_steps and dotBeer
             // boil_steps have minItems: 1, so an empty list would still be invalid; those fields have no sentinel.
             //
-            JsonRecord::listToJson(baseFolderPath, objectsToWrite, outputArray, this->m_coding, childRecordDefinition);
+            if (!JsonRecord::listToJson(baseFolderPath, objectsToWrite, outputArray, this->m_coding,
+                                        childRecordDefinition, userMessage)) {
+               return false;
+            }
             if (!outputArray.empty() || fieldDefinition.nullSentinel) {
                valuePointer->get_object().emplace(key, outputArray);
             }
          }
 
-      } else {
-         this->insertValue(baseFolderPath,
-                           fieldDefinition,
-                           valuePointer->get_object(),
-                           key,
-                           value);
+      } else if (!this->insertValue(baseFolderPath, fieldDefinition, valuePointer->get_object(), key, value,
+                                    userMessage)) {
+         return false;
       }
    }
 

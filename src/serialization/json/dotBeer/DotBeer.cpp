@@ -1403,7 +1403,8 @@ namespace DotBeer {
          objectsToWrite.append(std::static_pointer_cast<NamedEntity>(neToWrite));
       }
       boost::json::array outputArray;
-      JsonRecord::listToJson(baseFolderPath, objectsToWrite, outputArray, DOT_BEER_1_CODING, DOT_BEER_RECORD_DEFN<NE>);
+      JsonRecord::listToJson(baseFolderPath, objectsToWrite, outputArray, DOT_BEER_1_CODING, DOT_BEER_RECORD_DEFN<NE>,
+                             this->pimpl->userMessage);
       tidyJson<NE>(outputArray);
       this->pimpl->outputDocument[outputDocumentName].get_object()[*DOT_BEER_RECORD_DEFN<NE>.m_recordName] = outputArray;
       return;

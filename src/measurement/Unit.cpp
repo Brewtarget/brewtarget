@@ -109,20 +109,24 @@ namespace {
       // Commented out this log statement as it otherwise takes up a lot of log space
 //      qDebug() << Q_FUNC_INFO << name << "has" << matches.length() << "case-insensitive match(es)";
 
-      if (caseInsensitiveMatching) {
-         return matches;
-      }
-
       // If we ever want to do case-sensitive matching (which we think should be rare), the simplest thing is just to go
       // through all the case-insensitive matches and exclude those that aren't an exact match
-      decltype(matches) filteredMatches;
-      for (auto const match : matches) {
-         if (match->hasAbbreviation(abbreviation)) {
-            filteredMatches.append(match);
+      if (!caseInsensitiveMatching) {
+         matches.removeIf([&abbreviation](auto const unit) { return !unit->hasAbbreviation(abbreviation); });
+      }
+
+      // Day and week suffixes come from the active translator, which can change after the static lookups are built.
+      // Check both forms so an edit can change only the number, even when that changes which form would be displayed.
+      if (matches.isEmpty() && physicalQuantity == Measurement::PhysicalQuantity::Time) {
+         auto const caseSensitivity = caseInsensitiveMatching ? Qt::CaseInsensitive : Qt::CaseSensitive;
+         for (auto const unit : {&Measurement::Units::days, &Measurement::Units::weeks}) {
+            if (abbreviation.compare(unit->getDisplayAbbreviation(1.0, 0), caseSensitivity) == 0 ||
+                abbreviation.compare(unit->getDisplayAbbreviation(2.0, 0), caseSensitivity) == 0) {
+               matches.append(unit);
+            }
          }
       }
-      qDebug() << Q_FUNC_INFO << abbreviation << "has" << filteredMatches.length() << "case-sensitive match(es)";
-      return filteredMatches;
+      return matches;
    }
 
    /**
@@ -344,12 +348,12 @@ std::pair<double, QString> Measurement::Unit::splitAmountString(QString const & 
       //
       // For the units, we have to be a bit careful.  We used to use "\\w" to match "word characters" for the unit name.
       // This was fine when we had "simple" unit names such as "kg" and "floz", but it breaks for names containing
-      // symbols, such as "L/kg" or "c/g·C".  Instead, we have to match non-space characters
+      // symbols, such as "L/kg" or "c/g·C". Translated unit names can also contain spaces.
       //
       "((?:\\d+" + QRegularExpression::escape(Localization::getLocale().groupSeparator()) + ")?\\d+(?:" +
       QRegularExpression::escape(Localization::getLocale().decimalPoint()) + "\\d+)?|" +
-      QRegularExpression::escape(Localization::getLocale().decimalPoint()) + "\\d+)\\s*([^\\s]+)?",
-      QRegularExpression::CaseInsensitiveOption
+      QRegularExpression::escape(Localization::getLocale().decimalPoint()) + "\\d+)\\s*(.*)",
+      QRegularExpression::UseUnicodePropertiesOption
    };
 
    // Make sure we can parse the string
@@ -359,7 +363,7 @@ std::pair<double, QString> Measurement::Unit::splitAmountString(QString const & 
       return std::pair<double, QString>{0.0, ""};
    }
 
-   QString const unitName = match.captured(2);
+   QString const unitName = match.captured(2).trimmed();
 
    QString numericPartOfInput{match.captured(1)};
    double const quantity = Localization::toDouble(numericPartOfInput, Q_FUNC_INFO, ok);

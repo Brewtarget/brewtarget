@@ -599,8 +599,8 @@ namespace {
          {JsonRecordDefinition::FieldType::Enum                , "type"              , PropertyNames::MashStep::type                  , &MashStep::typeStringMapping          },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "amount"            , PropertyNames::MashStep::amount_l              , &BEER_JSON_VOLUME_UNIT_MAPPER         },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "step_temperature"  , PropertyNames::StepBase::startTemp_c           , &BEER_JSON_TEMPERATURE_UNIT_MAPPER    },
-         {JsonRecordDefinition::FieldType::WholeValueWithUnits  , "step_time"         , PropertyNames::StepBase::stepTime_mins         , &BEER_JSON_TIME_UNIT_MAPPER           },
-         {JsonRecordDefinition::FieldType::WholeValueWithUnits  , "ramp_time"         , PropertyNames::StepBase::rampTime_mins         , &BEER_JSON_TIME_UNIT_MAPPER           },
+         {JsonRecordDefinition::FieldType::WholeValueWithUnits , "step_time"         , PropertyNames::StepBase::stepTime_mins         , &BEER_JSON_TIME_UNIT_MAPPER           },
+         {JsonRecordDefinition::FieldType::WholeValueWithUnits , "ramp_time"         , PropertyNames::StepBase::rampTime_mins         , &BEER_JSON_TIME_UNIT_MAPPER           },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "end_temperature"   , PropertyNames::    Step::endTemp_c             , &BEER_JSON_TEMPERATURE_UNIT_MAPPER    },
          {JsonRecordDefinition::FieldType::String              , "description"       , PropertyNames::    Step::description           },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "water_grain_ratio" , PropertyNames::MashStep::liquorToGristRatio_lKg, &BEER_JSON_SPECIFIC_VOLUME_UNIT_MAPPER},
@@ -642,7 +642,7 @@ namespace {
          {JsonRecordDefinition::FieldType::String              , "description"      , PropertyNames::Step::description            },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "start_temperature", PropertyNames::    StepBase::startTemp_c    , &BEER_JSON_TEMPERATURE_UNIT_MAPPER},
          {JsonRecordDefinition::FieldType::MeasurementWithUnits,   "end_temperature", PropertyNames::        Step::  endTemp_c    , &BEER_JSON_TEMPERATURE_UNIT_MAPPER},
-         {JsonRecordDefinition::FieldType::WholeValueWithUnits  , "step_time"        , PropertyNames::StepBase::stepTime_mins      , &BEER_JSON_TIME_UNIT_MAPPER       },
+         {JsonRecordDefinition::FieldType::WholeValueWithUnits , "step_time"        , PropertyNames::StepBase::stepTime_mins      , &BEER_JSON_TIME_UNIT_MAPPER       },
          {JsonRecordDefinition::FieldType::Bool                , "free_rise"        , PropertyNames::FermentationStep::freeRise   },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "start_gravity"    , PropertyNames::StepExtended::startGravity_sg,  &BEER_JSON_DENSITY_UNIT_MAPPER   },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits,   "end_gravity"    , PropertyNames::StepExtended::  endGravity_sg,  &BEER_JSON_DENSITY_UNIT_MAPPER   },
@@ -978,8 +978,8 @@ namespace {
    // The timing bit is the same across Fermentable, Hop, Misc and Yeast
    std::initializer_list<JsonRecordDefinition::FieldDefinition> const BeerJson_IngredientAdditionType_Timing {
       // Type                                                       XPath                      Q_PROPERTY                                       Value Decoder
-      {JsonRecordDefinition::FieldType::WholeValueWithUnits        , "timing/time"            , PropertyNames::RecipeAddition::addAtTime_mins ,  &BEER_JSON_TIME_UNIT_MAPPER          },
-      {JsonRecordDefinition::FieldType::WholeValueWithUnits        , "timing/duration"        , PropertyNames::RecipeAddition::duration_mins  ,  &BEER_JSON_TIME_UNIT_MAPPER          },
+      {JsonRecordDefinition::FieldType::WholeValueWithUnits       , "timing/time"            , PropertyNames::RecipeAddition::addAtTime_mins ,  &BEER_JSON_TIME_UNIT_MAPPER          },
+      {JsonRecordDefinition::FieldType::WholeValueWithUnits       , "timing/duration"        , PropertyNames::RecipeAddition::duration_mins  ,  &BEER_JSON_TIME_UNIT_MAPPER          },
       {JsonRecordDefinition::FieldType::Bool                      , "timing/continuous"      , BtString::NULL_STR                            }, // Not supported -- see comment in model/RecipeAddition.h
       {JsonRecordDefinition::FieldType::MeasurementWithUnits      , "timing/specific_gravity", PropertyNames::RecipeAddition::addAtGravity_sg,  &BEER_JSON_DENSITY_UNIT_MAPPER       },
       {JsonRecordDefinition::FieldType::SingleUnitValue           , "timing/pH"              , PropertyNames::RecipeAddition::addAtAcidity_pH,  &BEER_JSON_ACIDITY_UNIT              },
@@ -1051,8 +1051,8 @@ namespace {
          {JsonRecordDefinition::FieldType::String              , "description"      , PropertyNames::        Step::description    },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "start_temperature", PropertyNames::    StepBase::startTemp_c    , &BEER_JSON_TEMPERATURE_UNIT_MAPPER  },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "end_temperature"  , PropertyNames::        Step::endTemp_c      , &BEER_JSON_TEMPERATURE_UNIT_MAPPER  },
-         {JsonRecordDefinition::FieldType::WholeValueWithUnits  , "ramp_time"        , PropertyNames::    StepBase::rampTime_mins  , &BEER_JSON_TIME_UNIT_MAPPER         },
-         {JsonRecordDefinition::FieldType::WholeValueWithUnits  , "step_time"        , PropertyNames::    StepBase::stepTime_mins  , &BEER_JSON_TIME_UNIT_MAPPER         },
+         {JsonRecordDefinition::FieldType::WholeValueWithUnits , "ramp_time"        , PropertyNames::    StepBase::rampTime_mins  , &BEER_JSON_TIME_UNIT_MAPPER         },
+         {JsonRecordDefinition::FieldType::WholeValueWithUnits , "step_time"        , PropertyNames::    StepBase::stepTime_mins  , &BEER_JSON_TIME_UNIT_MAPPER         },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "start_gravity"    , PropertyNames::StepExtended::startGravity_sg, &BEER_JSON_DENSITY_UNIT_MAPPER      },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "end_gravity"      , PropertyNames::StepExtended::  endGravity_sg, &BEER_JSON_DENSITY_UNIT_MAPPER      },
          {JsonRecordDefinition::FieldType::SingleUnitValue     , "start_ph"         , PropertyNames::        Step::startAcidity_pH, &BEER_JSON_ACIDITY_UNIT             },
@@ -1074,7 +1074,7 @@ namespace {
          {JsonRecordDefinition::FieldType::String              , "description"  , PropertyNames::Boil::description  },
          {JsonRecordDefinition::FieldType::String              , "notes"        , PropertyNames::Boil::notes        },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "pre_boil_size", PropertyNames::Boil::preBoilSize_l, &BEER_JSON_VOLUME_UNIT_MAPPER   },
-         {JsonRecordDefinition::FieldType::WholeValueWithUnits  , "boil_time"    , PropertyNames::Boil::boilTime_mins, &BEER_JSON_TIME_UNIT_MAPPER     },
+         {JsonRecordDefinition::FieldType::WholeValueWithUnits , "boil_time"    , PropertyNames::Boil::boilTime_mins, &BEER_JSON_TIME_UNIT_MAPPER     },
          {JsonRecordDefinition::FieldType::ListOfRecords       , "boil_steps"   , PropertyNames::StepOwnerBase::steps, &BEER_JSON_RECORD_DEFN<BoilStep>},
       }
    };
@@ -1395,7 +1395,7 @@ namespace BeerJson {
       * Constructor
       */
       impl(Exporter & self,
-         QFile & outFile,
+         QFileDevice & outFile,
          QTextStream & userMessage) : self{self},
                                       outFile{outFile},
                                       userMessage{userMessage},
@@ -1413,25 +1413,29 @@ namespace BeerJson {
       ~impl() = default;
 
       Exporter & self;
-      QFile & outFile;
+      QFileDevice & outFile;
       QTextStream & userMessage;
       bool writtenToFile;
+      bool failed = false;
 
       boost::json::object outputDocument;
 
    };
 
-   Exporter::Exporter(QFile & outFile, QTextStream & userMessage) :
+   Exporter::Exporter(QFileDevice & outFile, QTextStream & userMessage) :
       pimpl{std::make_unique<impl>(*this, outFile, userMessage)} {
       return;
    }
 
    Exporter::~Exporter() {
-      this->close();
+      (void)this->close();
       return;
    }
 
    template<class NE> void Exporter::add(QList<NE const *> const & nes) {
+      if (this->pimpl->failed) {
+         return;
+      }
       QList< std::shared_ptr<NamedEntity> > objectsToWrite;
       objectsToWrite.reserve(nes.size());
       for (NE const * ne : nes) {
@@ -1446,7 +1450,11 @@ namespace BeerJson {
       }
       boost::json::array outputArray;
       // BeerJSON doesn't support folder paths, so we just hard-code the first argument here, as it won't be used
-      JsonRecord::listToJson(QString{""}, objectsToWrite, outputArray, BEER_JSON_1_CODING, BEER_JSON_RECORD_DEFN<NE>);
+      if (!JsonRecord::listToJson(QString{""}, objectsToWrite, outputArray, BEER_JSON_1_CODING,
+                                  BEER_JSON_RECORD_DEFN<NE>, this->pimpl->userMessage)) {
+         this->pimpl->failed = true;
+         return;
+      }
       tidyJson<NE>(outputArray);
       this->pimpl->outputDocument["beerjson"].get_object()[*BEER_JSON_RECORD_DEFN<NE>.m_recordName] = outputArray;
       return;
@@ -1473,17 +1481,25 @@ namespace BeerJson {
 //   template void Exporter::add(QList<BrewLog    const *> const & nes);
    template void Exporter::add(QList<Recipe      const *> const & nes);
 
-   void Exporter::close() {
+   bool Exporter::close() {
+      if (this->pimpl->failed) {
+         return false;
+      }
       if (this->pimpl->writtenToFile) {
-         return;
+         return true;
       }
 
       OStreamWriterForQFile outStream(this->pimpl->outFile);
       JsonUtils::serialize(outStream, this->pimpl->outputDocument, "  ");
 
+      if (this->pimpl->outFile.error() != QFileDevice::NoError || !this->pimpl->outFile.flush()) {
+         this->pimpl->userMessage << this->pimpl->outFile.errorString();
+         this->pimpl->failed = true;
+         return false;
+      }
       this->pimpl->writtenToFile = true;
 
-      return;
+      return true;
    }
 
 }

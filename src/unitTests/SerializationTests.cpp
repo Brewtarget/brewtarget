@@ -23,6 +23,7 @@
 #include <QDebug>
 #include <QDir>
 #include <QFile>
+#include <QSaveFile>
 #include <QString>
 #include <QRegularExpression>
 #include <QTextStream>
@@ -787,7 +788,7 @@ void SerializationTests::testBeerJsonRoundTrip() {
       exporter.add(UnitTests::allConst<Boil>());
       exporter.add(UnitTests::allConst<Fermentation>());
       exporter.add(UnitTests::allConst<Recipe>());
-      exporter.close();
+      QVERIFY2(exporter.close(), qPrintable(userMessage));
       outFile.close();
    }
    qInfo() << Q_FUNC_INFO << "Exported database to" << exportFilePath;
@@ -1554,7 +1555,7 @@ void SerializationTests::testOmitEmptyOptionalFields() {
       // The recipe's misc addition refers to this record by id, so it has to be in the file for re-import.
       exporter.add(QList<Misc const *>{coriander.get()});
       exporter.add(recipes);
-      exporter.close();
+      QVERIFY2(exporter.close(), qPrintable(userMessage));
    }
    boost::json::value const beerJson = readJsonExport("omitEmpty.beerjson");
    QVERIFY2(beerJson.is_object(), "BeerJSON export did not parse");
@@ -1782,7 +1783,7 @@ void SerializationTests::testBeerJsonHopAdditionTiming() {
       BeerJson::Exporter exporter{file, stream};
       exporter.add(QList<Hop const *>{hop.get()});
       exporter.add(QList<Recipe const *>{recipe.get()});
-      exporter.close();
+      QVERIFY2(exporter.close(), qPrintable(message));
    }
    auto const json = boost::json::parse(readFile(path).toStdString());
    auto const & ingredients = json.at("beerjson").at("recipes").as_array().at(0).at("ingredients");
@@ -1861,14 +1862,50 @@ void SerializationTests::testBeerJsonIntegerTimes() {
    };
 
    QString const beerJsonPath = UnitTests::TestEnvironment::tempDir().filePath("integerTimes.beerjson");
+   if (expectedUnit.isEmpty()) {
+      auto const verifyFailedExport = [](QString const & path, auto const & records, QString const & field) {
+         QByteArray const original{"Existing BeerJSON export"};
+         {
+            QFile file{path};
+            QVERIFY(file.open(QIODevice::WriteOnly));
+            QCOMPARE(file.write(original), original.size());
+         }
+         {
+            QSaveFile outFile{path};
+            QVERIFY(outFile.open(QIODevice::WriteOnly));
+            QString message;
+            QTextStream stream{&message};
+            BeerJson::Exporter exporter{outFile, stream};
+            exporter.add(records);
+            QVERIFY(!exporter.close());
+            stream.flush();
+            QVERIFY2(message.contains(field), qPrintable(message));
+            QCOMPARE(outFile.pos(), 0);
+         }
+         QFile savedFile{path};
+         QVERIFY(savedFile.open(QIODevice::ReadOnly));
+         QCOMPARE(savedFile.readAll(), original);
+      };
+
+      auto const validMash = makeMash(mashName + " valid", 60.0);
+      verifyFailedExport(beerJsonPath, QList<Mash const *>{validMash.get(), mash.get()}, "step_time");
+
+      auto boil = std::make_shared<Boil>("Out-of-range boil time");
+      ObjectStoreWrapper::insert(boil);
+      boil->setBoilTime_mins(stepTime_mins);
+      QCOMPARE(boil->boilTime_mins(), stepTime_mins);
+      verifyFailedExport(beerJsonPath, QList<Boil const *>{boil.get()}, "boil_time");
+      return;
+   }
    {
-      QFile outFile{beerJsonPath};
-      QVERIFY(outFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+      QSaveFile outFile{beerJsonPath};
+      QVERIFY(outFile.open(QIODevice::WriteOnly));
       QString userMessage;
       QTextStream userMessageAsStream{&userMessage};
       BeerJson::Exporter exporter{outFile, userMessageAsStream};
       exporter.add(mashes);
-      exporter.close();
+      QVERIFY2(exporter.close(), qPrintable(userMessage));
+      QVERIFY(outFile.commit());
    }
    boost::json::value beerJson;
    {
@@ -1878,11 +1915,6 @@ void SerializationTests::testBeerJsonIntegerTimes() {
    }
    QVERIFY2(beerJson.is_object(), "BeerJSON export did not parse");
    auto const & beerJsonRoot = beerJson.as_object().at("beerjson").as_object();
-   if (expectedUnit.isEmpty()) {
-      auto const & exportedStep = beerJsonRoot.at("mashes").as_array().at(0).at("mash_steps").as_array().at(0);
-      QVERIFY(!exportedStep.as_object().contains("step_time"));
-      return;
-   }
    auto const * const beerJsonTime = stepTime(beerJsonRoot, mashName);
    QVERIFY2(beerJsonTime && beerJsonTime->is_object(), "BeerJSON step time missing");
    QCOMPARE(QString::fromStdString(std::string{beerJsonTime->as_object().at("unit").as_string()}), expectedUnit);
