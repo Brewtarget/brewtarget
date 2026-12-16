@@ -62,6 +62,14 @@ StockPurchaseMiscEditor::StockPurchaseMiscEditor(QWidget* parent, QString const 
       EDITOR_FIELD_NORM(StockPurchaseMisc, label_shippingCost   , lineEdit_shippingCost  , StockPurchase::shippingCost  ),
       EDITOR_FIELD_NORM(StockPurchaseMisc, label_dateBestBefore , dateEdit_dateBestBefore, StockPurchase::dateBestBefore),
    });
+
+   // See comment in StockPurchaseEditorCommon
+   connect(this->dateEdit_dateReceived,
+           &BtOptionalDateEdit::optionalDateChanged,
+           this,
+           [this](std::optional<QDate> const dateReceived) {
+              StockPurchaseEditorCommon::dateReceivedChanged(this->m_updatingFields, *this, dateReceived);
+           });
    return;
 }
 

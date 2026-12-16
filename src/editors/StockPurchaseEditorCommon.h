@@ -19,7 +19,10 @@
 
 #include "ui_stockPurchaseIngredientEditor.h"
 
+#include <optional>
+
 #include <QCoreApplication>
+#include <QDate>
 #include <QMessageBox>
 #include <QWidget>
 
@@ -51,6 +54,37 @@ namespace StockPurchaseEditorCommon {
                                      "Please set the date ordered or the date received (or both) before saving.")
       );
       return false;
+   }
+
+   /**
+    * \brief Called when the user changes the date received.  If the date has been set, but the amount received is zero
+    *        (which means "nothing received yet" -- see \c StockPurchaseBase::isOnOrder), then we assume the order has
+    *        arrived in full, and set the amount received to the amount ordered.  The user can of course change it if
+    *        that's not what arrived.
+    *
+    * \param updatingFields \c true if the editor is populating its fields from the item being edited (rather than the
+    *                       user making a change), in which case we do nothing
+    * \param ui            The editor
+    * \param dateReceived  The new date received
+    */
+   inline void dateReceivedChanged(bool const updatingFields,
+                                   Ui::stockPurchaseIngredientEditor & ui,
+                                   std::optional<QDate> const dateReceived) {
+      if (updatingFields || !dateReceived) {
+         return;
+      }
+      // Amount received is not optional, but the field might be blank, in which case ok will be false
+      bool ok = false;
+      double const quantityReceived = ui.lineEdit_amountReceived->getNonOptCanonicalQty(&ok);
+      if (ok && !qFuzzyIsNull(quantityReceived)) {
+         return;
+      }
+      std::optional<Measurement::Amount> const amountOrdered = ui.lineEdit_amountOrdered->getOptCanonicalAmt();
+      if (!amountOrdered || amountOrdered->quantity <= 0.0) {
+         return;
+      }
+      ui.lineEdit_amountReceived->setAmount(*amountOrdered);
+      return;
    }
 }
 

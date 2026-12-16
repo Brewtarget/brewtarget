@@ -92,6 +92,14 @@ StockPurchaseHopEditor::StockPurchaseHopEditor(QWidget* parent, QString const ed
       EDITOR_FIELD_NORM(StockPurchaseHop, label_hopForm, comboBox_hopForm, StockPurchaseHop::form     , Hop::formStringMapping,
                                                                                                         Hop::formDisplayNames),
    });
+
+   // See comment in StockPurchaseEditorCommon
+   connect(this->dateEdit_dateReceived,
+           &BtOptionalDateEdit::optionalDateChanged,
+           this,
+           [this](std::optional<QDate> const dateReceived) {
+              StockPurchaseEditorCommon::dateReceivedChanged(this->m_updatingFields, *this, dateReceived);
+           });
    return;
 }
 

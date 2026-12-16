@@ -140,9 +140,14 @@ snapshots.
 needs using up.  You don't have to use this: if you never enter any stock, nothing else is affected.
 
 Stock is recorded as *stock purchases*.  Each purchase is of one ingredient, and has the amount, the dates it was
-ordered and received, a best-before date, the supplier, the price and so on.  (Most of these are optional.)  To add a
-purchase, right-click the ingredient in its tree and choose menu:New[Stock Purchase], or use the inventory window,
-menu:View[Inventory].
+ordered and received, a best-before date, the supplier, the price and so on.  (Most of these are optional, but a purchase
+needs at least one of the date ordered and the date received.)  To add a purchase, right-click the ingredient in its
+tree and choose menu:New[Stock Purchase], or use the inventory window, menu:View[Inventory].
+
+You can record an order before the stock arrives: fill in the amount ordered and date ordered, and leave the amount
+received as zero.  Until it arrives, the purchase counts as *on order* rather than as stock you have.  When it does
+arrive, set the date received, and {app-name} fills in the amount received from the amount ordered (which you can then
+change if what arrived was different).
 
 image::screenshots/stockWindow.png["The Inventory window",pdfwidth=100%]
 
@@ -155,7 +160,9 @@ eg for spillage or for stock you throw away.
 The *Total Inventory* column in the ingredient tables shows how much of each ingredient you have left.
 
 Stock measured by weight can't be used for an addition measured by volume, or vice versa, as {app-name} has no way to
-convert between them.  If this means Brew It! can't take everything it needs from stock, it tells you.
+convert between them.  If this means Brew It! can't take everything it needs from stock, it tells you.  The exception
+is yeast with a packet size (set in the yeast editor): {app-name} can then convert between packets and weight (or
+volume), so, eg, a recipe that uses one packet of a dry yeast can take 11.5 g from stock bought by weight.
 
 === Units and Precision
 

@@ -1950,14 +1950,15 @@ void SerializationTests::testDotBeerStockPurchases() {
    QCOMPARE(hopPurchase->changes().size(), 2);
 
    //
-   // Fermentable purchase: ordered but not yet received, so the amount "received" is just the amount expected
+   // Fermentable purchase: ordered but not yet received, so the amount received is zero
    //
    auto fermentablePurchase = std::make_shared<StockPurchaseFermentable>("SP Test Fermentable Purchase");
    fermentablePurchase->setIngredient(*fermentable);
    fermentablePurchase->setName("SP Test Fermentable Purchase");
    fermentablePurchase->setDateOrdered(dateOrdered);
-   fermentablePurchase->setAmount(Measurement::Amount{25.0, Measurement::Units::kilograms});
+   fermentablePurchase->setAmount(Measurement::Amount{0.0, Measurement::Units::kilograms});
    fermentablePurchase->setAmountOrdered(Measurement::Amount{25.0, Measurement::Units::kilograms});
+   QVERIFY(fermentablePurchase->isOnOrder());
    fermentablePurchase->setColor_srm(3.5);
    ObjectStoreWrapper::insert(fermentablePurchase);
 
@@ -2044,12 +2045,13 @@ void SerializationTests::testDotBeerStockPurchases() {
       QVERIFY2(recipeJson, qPrintable(dotBeer));
       QVERIFY(recipeJson->at("brew_logs").at(0).at("local_id") == hopUses.at(0).at("brew_log_id"));
 
-      // Not received, so only the amount ordered is written
+      // Not received, so amount received is zero
       auto const * const fermentablePurchaseJson =
          findExported(root, "fermentable_stock_purchases", "SP Test Fermentable Purchase");
       QVERIFY2(fermentablePurchaseJson, qPrintable(dotBeer));
       QVERIFY(fermentablePurchaseJson->contains("amount_ordered"));
-      QVERIFY(!fermentablePurchaseJson->contains("amount_received"));
+      QVERIFY(fermentablePurchaseJson->contains("amount_received"));
+      QVERIFY(fuzzyComp(fermentablePurchaseJson->at("amount_received").at("value").to_number<double>(), 0.0, 0.0000001));
       QVERIFY(!fermentablePurchaseJson->contains("date_received"));
       QVERIFY(fermentablePurchaseJson->contains("color"));
 
@@ -2124,7 +2126,7 @@ void SerializationTests::testDotBeerStockPurchases() {
    );
    QVERIFY2(rereadFermentablePurchase, "Fermentable stock purchase not read back");
    QVERIFY(!rereadFermentablePurchase->dateReceived());
-   // Amount "received" (ie expected) should have been set from amount ordered
+   QVERIFY(rereadFermentablePurchase->isOnOrder());
    QVERIFY(rereadFermentablePurchase->amountReceived() == fermentablePurchase->amountReceived());
    QVERIFY(rereadFermentablePurchase->amountOrdered () == fermentablePurchase->amountOrdered ());
    QVERIFY(rereadFermentablePurchase->color_srm() && fuzzyComp(*rereadFermentablePurchase->color_srm(), 3.5, 0.01));
@@ -2152,5 +2154,47 @@ void SerializationTests::testDotBeerStockPurchases() {
    QVERIFY(!rereadAgainHopPurchase->changes().at(0)->brewLog());
    QVERIFY2(rereadAgainHopPurchase->changes().at(0)->brewLogId() <= 0,
             qPrintable(QString{"Stock use refers to brew log #%1"}.arg(rereadAgainHopPurchase->changes().at(0)->brewLogId())));
+
+   //
+   // Before dotBeer 1.3.0, amount_received was optional.  When it's missing, we should take it to be the amount ordered
+   // if there is a date received, and zero otherwise.
+   //
+   {
+      QString const oldDotBeer{R"({
+  "DotBeer": {
+    "version": "1.2.0",
+    "output_by": "SerializationTests",
+    "timestamp": "2026-01-01T12:00:00Z",
+    "hops": [ { "name": "SP Old Hop", "local_id": "hop_1", "alpha_acid": { "unit": "%", "value": 5.0 } } ],
+    "hop_stock_purchases": [
+      {
+        "name": "SP Old Received",
+        "hop_id": "hop_1",
+        "date_ordered": "2025-03-01",
+        "date_received": "2025-03-05",
+        "amount_ordered": { "unit": "g", "value": 200 }
+      },
+      {
+        "name": "SP Old On Order",
+        "hop_id": "hop_1",
+        "date_ordered": "2025-04-01",
+        "amount_ordered": { "unit": "oz", "value": 4 }
+      }
+    ]
+  }
+})"};
+      QString const oldFilePath = writeTempFile("stockPurchasesOld.beer", oldDotBeer);
+      QVERIFY2(importDotBeerFile(oldFilePath, message), qPrintable(message));
+      auto const oldReceived = UnitTests::findByName<StockPurchaseHop>("SP Old Received");
+      auto const oldOnOrder  = UnitTests::findByName<StockPurchaseHop>("SP Old On Order" );
+      QVERIFY(oldReceived);
+      QVERIFY(oldOnOrder );
+      QVERIFY(fuzzyComp(oldReceived->amountReceived().quantity, 0.200, 0.0000001));
+      QVERIFY(!oldReceived->isOnOrder());
+      QVERIFY(fuzzyComp(oldOnOrder->amountReceived().quantity, 0.0, 0.0000001));
+      QVERIFY(oldOnOrder->isOnOrder());
+      QVERIFY(oldOnOrder->amountOrdered());
+      QVERIFY(fuzzyComp(oldOnOrder->amountOrdered()->quantity, 0.1133980925, 0.0000001));
+   }
    return;
 }

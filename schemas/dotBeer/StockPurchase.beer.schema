@@ -20,7 +20,8 @@
     // A stock purchase's amounts (ordered, received and used) must all be the same kind of measure (eg all mass) --
     // otherwise, for one thing, there is no way of knowing how much stock is left.  Each of the following schemas
     // requires that whichever of these amounts are present are all of one kind of measure.  (As with if/then,
-    // `properties` only checks keys that are present, so none of the amounts is required here.)  Each type of stock
+    // `properties` only checks keys that are present, so none of the amounts is required here.  Each type of stock
+    // purchase requires amount_received, and amount_ordered when nothing has yet been received.)  Each type of stock
     // purchase then requires that its amounts satisfy one of the schemas for the kinds of measure that it allows (eg
     // mass or volume for a fermentable).
     //
@@ -170,7 +171,7 @@
           "$ref": "Culture.beer.schema#/$defs/CultureAmount"
         },
         "amount_received": {
-          "description": "The amount actually received (which may differ from the amount ordered).",
+          "description": "The amount actually received (which may differ from the amount ordered).  Zero means nothing has been received yet -- ie the stock has been ordered but has not yet arrived.  (A zero `amount_received` together with a `date_received` means the order arrived, or was cancelled, with nothing in it.)  NB: Before version 1.3.0, this field was optional, and a purchase needed at least one of `amount_ordered` and `amount_received`.",
           "$ref": "Culture.beer.schema#/$defs/CultureAmount"
         },
         "stock_uses":   {
@@ -182,15 +183,18 @@
         }
       },
       "required": [
-        "culture_id"
+        "culture_id",
+        "amount_received"
       ],
       //
-      // A purchase must have at least one of `amount_ordered` and `amount_received` (or both).
+      // If nothing has been received yet, then we need to know what was ordered.  (We use "maximum": 0 rather than
+      // "const": 0 to be sure of matching 0.0 as well as 0 -- amounts can't be negative anyway.)
       //
-      "anyOf": [
-        { "required": ["amount_ordered" ] },
-        { "required": ["amount_received"] }
-      ],
+      "if": {
+        "properties": { "amount_received": { "properties": { "value": { "maximum": 0 } } } },
+        "not": { "required": ["date_received"] }
+      },
+      "then": { "required": ["amount_ordered"] },
       "unevaluatedProperties": false
     },
     "StockUseFermentable": {
@@ -218,7 +222,7 @@
           "$ref": "Fermentable.beer.schema#/$defs/FermentableAmount"
         },
         "amount_received": {
-          "description": "The amount actually received (which may differ from the amount ordered).",
+          "description": "The amount actually received (which may differ from the amount ordered).  Zero means nothing has been received yet -- ie the stock has been ordered but has not yet arrived.  (A zero `amount_received` together with a `date_received` means the order arrived, or was cancelled, with nothing in it.)  NB: Before version 1.3.0, this field was optional, and a purchase needed at least one of `amount_ordered` and `amount_received`.",
           "$ref": "Fermentable.beer.schema#/$defs/FermentableAmount"
         },
         //
@@ -239,15 +243,18 @@
         }
       },
       "required": [
-        "fermentable_id"
+        "fermentable_id",
+        "amount_received"
       ],
       //
-      // A purchase must have at least one of `amount_ordered` and `amount_received` (or both).
+      // If nothing has been received yet, then we need to know what was ordered.  (We use "maximum": 0 rather than
+      // "const": 0 to be sure of matching 0.0 as well as 0 -- amounts can't be negative anyway.)
       //
-      "anyOf": [
-        { "required": ["amount_ordered" ] },
-        { "required": ["amount_received"] }
-      ],
+      "if": {
+        "properties": { "amount_received": { "properties": { "value": { "maximum": 0 } } } },
+        "not": { "required": ["date_received"] }
+      },
+      "then": { "required": ["amount_ordered"] },
       "unevaluatedProperties": false
     },
     "StockUseHop": {
@@ -275,7 +282,7 @@
           "$ref": "Hop.beer.schema#/$defs/HopAmount"
         },
         "amount_received": {
-          "description": "The amount actually received (which may differ from the amount ordered).",
+          "description": "The amount actually received (which may differ from the amount ordered).  Zero means nothing has been received yet -- ie the stock has been ordered but has not yet arrived.  (A zero `amount_received` together with a `date_received` means the order arrived, or was cancelled, with nothing in it.)  NB: Before version 1.3.0, this field was optional, and a purchase needed at least one of `amount_ordered` and `amount_received`.",
           "$ref": "Hop.beer.schema#/$defs/HopAmount"
         },
         //
@@ -307,15 +314,18 @@
         }
       },
       "required": [
-        "hop_id"
+        "hop_id",
+        "amount_received"
       ],
       //
-      // A purchase must have at least one of `amount_ordered` and `amount_received` (or both).
+      // If nothing has been received yet, then we need to know what was ordered.  (We use "maximum": 0 rather than
+      // "const": 0 to be sure of matching 0.0 as well as 0 -- amounts can't be negative anyway.)
       //
-      "anyOf": [
-        { "required": ["amount_ordered" ] },
-        { "required": ["amount_received"] }
-      ],
+      "if": {
+        "properties": { "amount_received": { "properties": { "value": { "maximum": 0 } } } },
+        "not": { "required": ["date_received"] }
+      },
+      "then": { "required": ["amount_ordered"] },
       "unevaluatedProperties": false
     },
     "StockUseMisc": {
@@ -343,7 +353,7 @@
           "$ref": "Misc.beer.schema#/$defs/MiscAmount"
         },
         "amount_received": {
-          "description": "The amount actually received (which may differ from the amount ordered).",
+          "description": "The amount actually received (which may differ from the amount ordered).  Zero means nothing has been received yet -- ie the stock has been ordered but has not yet arrived.  (A zero `amount_received` together with a `date_received` means the order arrived, or was cancelled, with nothing in it.)  NB: Before version 1.3.0, this field was optional, and a purchase needed at least one of `amount_ordered` and `amount_received`.",
           "$ref": "Misc.beer.schema#/$defs/MiscAmount"
         },
         "stock_uses":   {
@@ -355,15 +365,18 @@
         }
       },
       "required": [
-        "misc_id"
+        "misc_id",
+        "amount_received"
       ],
       //
-      // A purchase must have at least one of `amount_ordered` and `amount_received` (or both).
+      // If nothing has been received yet, then we need to know what was ordered.  (We use "maximum": 0 rather than
+      // "const": 0 to be sure of matching 0.0 as well as 0 -- amounts can't be negative anyway.)
       //
-      "anyOf": [
-        { "required": ["amount_ordered" ] },
-        { "required": ["amount_received"] }
-      ],
+      "if": {
+        "properties": { "amount_received": { "properties": { "value": { "maximum": 0 } } } },
+        "not": { "required": ["date_received"] }
+      },
+      "then": { "required": ["amount_ordered"] },
       "unevaluatedProperties": false
     }
   }

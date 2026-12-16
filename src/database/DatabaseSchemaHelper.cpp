@@ -3916,6 +3916,14 @@ namespace {
     *        Also, add Yeast::packetSize (stored as packet_size_quantity and packet_size_unit).  Existing yeasts don't
     *        have a packet size, so packet_size_quantity is NULL.  The unit column is not optional (see comment in
     *        model/Yeast.h), so we set it to kilograms, which is the canonical unit of mass.
+    *
+    *        Also, every stock purchase now needs at least one of date ordered and date received (as enforced by the
+    *        stock purchase editors and required by dotBeer).  Before this, it was possible to create, in the editor, a
+    *        purchase with neither date.  (Inventory entries migrated from the old xxx_in_inventory tables were already
+    *        given today's date as their date received in migrate_to_19.)  So, for any purchase with neither date, we
+    *        set today's date: as the date received if something was received (amount received non-zero), otherwise as
+    *        the date ordered (since an amount received of zero means "ordered but not yet received").  The date might
+    *        not be accurate, but the user can edit it.
     */
    bool migrate_to_25([[maybe_unused]] Database & db, BtSqlQuery & q) {
       QVector<QueryAndParameters> const migrationQueries{
@@ -3938,7 +3946,24 @@ namespace {
          {QString("ALTER TABLE yeast ADD COLUMN packet_size_unit     %1").arg(db.getDbNativeTypeName<QString>())},
          {QString("UPDATE yeast SET packet_size_unit = ?"), {QVariant{QString{"kilograms"}}}},
       };
-      return executeSqlQueries(q, migrationQueries);
+      QVector<QueryAndParameters> stockPurchaseQueries;
+      for (char const * const tableName : {"fermentable_stock_purchase",
+                                           "hop_stock_purchase",
+                                           "misc_stock_purchase",
+                                           "yeast_stock_purchase"}) {
+         // Order matters here: once we've set date_received on a row, the second query won't touch it
+         stockPurchaseQueries.append(
+            {QString("UPDATE %1 SET date_received = ? "
+                     "WHERE date_ordered IS NULL AND date_received IS NULL AND quantity > 0").arg(tableName),
+             {QVariant{QDate::currentDate()}}}
+         );
+         stockPurchaseQueries.append(
+            {QString("UPDATE %1 SET date_ordered = ? "
+                     "WHERE date_ordered IS NULL AND date_received IS NULL").arg(tableName),
+             {QVariant{QDate::currentDate()}}}
+         );
+      }
+      return executeSqlQueries(q, migrationQueries) && executeSqlQueries(q, stockPurchaseQueries);
    }
 
    //

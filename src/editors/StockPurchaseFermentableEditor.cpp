@@ -67,6 +67,14 @@ StockPurchaseFermentableEditor::StockPurchaseFermentableEditor(QWidget* parent, 
       //
       EDITOR_FIELD_NORM(StockPurchaseFermentable, label_color          , lineEdit_color         , StockPurchaseFermentable::color_srm, 1),
    });
+
+   // See comment in StockPurchaseEditorCommon
+   connect(this->dateEdit_dateReceived,
+           &BtOptionalDateEdit::optionalDateChanged,
+           this,
+           [this](std::optional<QDate> const dateReceived) {
+              StockPurchaseEditorCommon::dateReceivedChanged(this->m_updatingFields, *this, dateReceived);
+           });
    return;
 }
 

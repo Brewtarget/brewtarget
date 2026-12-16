@@ -101,10 +101,16 @@ private slots:
 
    /**
     * \brief Check the "Stock Check" calculations (see \c IngredientRequirement): adding up multiple additions of the
-    *        same ingredient, batch multipliers and multiple recipes, expired and not-yet-received stock, and stock
-    *        measured differently from the recipe (eg by mass rather than volume).
+    *        same ingredient, batch multipliers and multiple recipes, expired stock, stock on order, and stock measured
+    *        differently from the recipe (eg by mass rather than volume).
     */
    void testStockCheck();
+
+   /**
+    * \brief Check that, for a yeast with a packet size, we convert between packets and mass when checking and using
+    *        stock (and that we don't when there's no packet size).
+    */
+   void testYeastPacketStock();
 
    /**
     * \brief Check the water volume calculations for the mash, in particular that:

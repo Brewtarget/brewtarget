@@ -1616,6 +1616,97 @@ void RecipeCalcTests::testInventory() {
    return;
 }
 
+void RecipeCalcTests::testYeastPacketStock() {
+   double const tolerance = 0.0000001;
+   QDate const asOf{2026, 6, 1};
+
+   auto yeast = std::make_shared<Yeast>("Packet Stock US-05");
+   ObjectStoreWrapper::insert(yeast);
+
+   //
+   // Basic conversions
+   //
+   Measurement::Amount const twoPackets{2.0, Measurement::Units::numberOf};
+   QVERIFY(!yeast->convertAmount(twoPackets, Measurement::PhysicalQuantity::Mass));
+   yeast->setPacketSize(Measurement::Amount{11.5, Measurement::Units::grams});
+   std::optional<Measurement::Amount> const twoPacketsAsMass =
+      yeast->convertAmount(twoPackets, Measurement::PhysicalQuantity::Mass);
+   QVERIFY(twoPacketsAsMass);
+   QVERIFY(twoPacketsAsMass->unit == &Measurement::Units::kilograms);
+   QVERIFY(fuzzyComp(twoPacketsAsMass->quantity, 0.023, tolerance));
+   std::optional<Measurement::Amount> const massAsPackets =
+      yeast->convertAmount(Measurement::Amount{46.0, Measurement::Units::grams}, Measurement::PhysicalQuantity::Count);
+   QVERIFY(massAsPackets);
+   QVERIFY(massAsPackets->unit == &Measurement::Units::numberOf);
+   QVERIFY(fuzzyComp(massAsPackets->quantity, 4.0, tolerance));
+   // Packet size is by mass, so we can't convert to or from volume
+   QVERIFY(!yeast->convertAmount(twoPackets, Measurement::PhysicalQuantity::Volume));
+   // Converting to the same physical quantity always works
+   QVERIFY(yeast->convertAmount(Measurement::Amount{0.5, Measurement::Units::liters},
+                                Measurement::PhysicalQuantity::Volume));
+
+   //
+   // Stock: 1 packet, plus 23 g (= 2 packets) measured by mass
+   //
+   auto packetPurchase = std::make_shared<StockPurchaseYeast>();
+   packetPurchase->setIngredient(*yeast);
+   packetPurchase->setAmount(Measurement::Amount{1.0, Measurement::Units::numberOf});
+   packetPurchase->setDateReceived(QDate{2026, 1, 1});
+   ObjectStoreWrapper::insert(packetPurchase);
+   auto massPurchase = std::make_shared<StockPurchaseYeast>();
+   massPurchase->setIngredient(*yeast);
+   massPurchase->setAmount(Measurement::Amount{0.023, Measurement::Units::kilograms});
+   massPurchase->setDateReceived(QDate{2026, 2, 1});
+   ObjectStoreWrapper::insert(massPurchase);
+
+   //
+   // Recipe needs 2 packets, which we have, but only if we count the stock measured by mass
+   //
+   auto recipe = std::make_shared<Recipe>("Packet Stock Test");
+   ObjectStoreWrapper::insert(recipe);
+   auto addition = std::make_shared<RecipeAdditionYeast>(*recipe, *yeast);
+   addition->setQuantity(2.0);
+   addition->setMeasure(Measurement::PhysicalQuantity::Count);
+   recipe->addAddition(addition);
+
+   QList<IngredientRequirement> requirements = IngredientRequirement::calculate<Yeast>(*recipe, 1.0, asOf);
+   QCOMPARE(requirements.size(), 1);
+   QVERIFY(requirements[0].needed.unit == &Measurement::Units::numberOf);
+   QVERIFY(fuzzyComp(requirements[0].stock.total.quantity, 3.0, tolerance));
+   QVERIFY(requirements[0].stockInOtherMeasures.isEmpty());
+   QVERIFY(requirements[0].canCompare());
+   QVERIFY(fuzzyComp(requirements[0].minimumToBuy()->quantity, 0.0, tolerance));
+
+   // Without a packet size, we can't use the stock measured by mass, so we need to buy one packet
+   yeast->setPacketSize(std::nullopt);
+   requirements = IngredientRequirement::calculate<Yeast>(*recipe, 1.0, asOf);
+   QVERIFY(fuzzyComp(requirements[0].stock.total.quantity, 1.0, tolerance));
+   QCOMPARE(requirements[0].stockInOtherMeasures.size(), 1);
+   QVERIFY(!requirements[0].canCompare());
+   yeast->setPacketSize(Measurement::Amount{11.5, Measurement::Units::grams});
+
+   //
+   // Brewing the recipe takes the 1 packet, then the equivalent of 1 packet (11.5 g) from the stock measured by mass
+   //
+   auto brewLog = std::make_shared<BrewLog>(*recipe);
+   ObjectStoreWrapper::insert(brewLog);
+   StockReductionResult const result = StockPurchaseYeast::reduceTotalInventory(*yeast, addition->amount(), *brewLog);
+   QVERIFY(!result.mismatchedStockMeasure);
+   QVERIFY(fuzzyComp(result.notTakenFromStock.quantity, 0.0, tolerance));
+   QVERIFY(fuzzyComp(packetPurchase->amountRemaining().quantity, 0.0   , tolerance));
+   QVERIFY(fuzzyComp(massPurchase  ->amountRemaining().quantity, 0.0115, tolerance));
+
+   //
+   // Brewing again needs 2 packets (23 g), but there's only 11.5 g left, so 1 packet isn't taken from stock
+   //
+   StockReductionResult const result2 = StockPurchaseYeast::reduceTotalInventory(*yeast, addition->amount(), *brewLog);
+   QVERIFY(result2.notTakenFromStock.unit == &Measurement::Units::numberOf);
+   QVERIFY(fuzzyComp(result2.notTakenFromStock.quantity, 1.0, tolerance));
+   QVERIFY(fuzzyComp(massPurchase->amountRemaining().quantity, 0.0, tolerance));
+
+   return;
+}
+
 void RecipeCalcTests::testStockCheck() {
    //
    // We use our own ingredients here, rather than the shared ones in pimpl, so that stock purchases made in other tests
@@ -1641,7 +1732,7 @@ void RecipeCalcTests::testStockCheck() {
    // Stock
    //
    //    Maris Otter: 1 kg expired + 3 kg OK = 4 kg
-   //    Fuggles:     40 g received + 100 g not marked received = 140 g
+   //    Fuggles:     60 g received, plus 100 g ordered but not yet received
    //    Gypsum:      none
    //    Lactic Acid: 100 g -- ie measured by mass, whereas the recipe will measure it by volume
    //    US-05:       2 packets
@@ -1665,11 +1756,17 @@ void RecipeCalcTests::testStockCheck() {
       *marisOtter, Measurement::Amount{3.0, Measurement::Units::kilograms}, longAgo, futureDate
    );
    makePurchase.template operator()<StockPurchaseHop>(
-      *fuggles, Measurement::Amount{0.040, Measurement::Units::kilograms}, longAgo, futureDate
+      *fuggles, Measurement::Amount{0.060, Measurement::Units::kilograms}, longAgo, futureDate
    );
-   makePurchase.template operator()<StockPurchaseHop>(
-      *fuggles, Measurement::Amount{0.100, Measurement::Units::kilograms}, std::nullopt, futureDate
-   );
+   {
+      // On order: nothing received, and no date received
+      auto hopOrder = makePurchase.template operator()<StockPurchaseHop>(
+         *fuggles, Measurement::Amount{0.0, Measurement::Units::kilograms}, std::nullopt, futureDate
+      );
+      hopOrder->setDateOrdered(asOf.addDays(-7));
+      hopOrder->setAmountOrdered(Measurement::Amount{0.100, Measurement::Units::kilograms});
+      QVERIFY(hopOrder->isOnOrder());
+   }
    makePurchase.template operator()<StockPurchaseMisc>(
       *lacticAcid, Measurement::Amount{0.100, Measurement::Units::kilograms}, longAgo, std::nullopt
    );
@@ -1720,7 +1817,7 @@ void RecipeCalcTests::testStockCheck() {
    QVERIFY(fuzzyComp(malt.needed.quantity           , 4.5, tolerance));
    QVERIFY(fuzzyComp(malt.stock.total.quantity      , 4.0, tolerance));
    QVERIFY(fuzzyComp(malt.stock.expired.quantity    , 1.0, tolerance));
-   QVERIFY(fuzzyComp(malt.stock.notReceived.quantity, 0.0, tolerance));
+   QVERIFY(fuzzyComp(malt.stock.onOrder.quantity, 0.0, tolerance));
    QVERIFY(malt.stockInOtherMeasures.isEmpty());
    QVERIFY(malt.canCompare());
    QVERIFY(malt.minimumToBuy());
@@ -1749,16 +1846,18 @@ void RecipeCalcTests::testStockCheck() {
    QVERIFY(fuzzyComp(fermentablesLastYear[0].stock.expired.quantity, 0.0, tolerance));
 
    //
-   // Hops: three additions totalling 50 g needed; 140 g in stock (of which 100 g not marked received) => buy nothing
+   // Hops: three additions totalling 50 g needed; 60 g in stock (plus 100 g on order, which doesn't count) => buy
+   // nothing
    //
    QList<IngredientRequirement> const hops = IngredientRequirement::calculate<Hop>(*recipe, 1.0, asOf);
    QCOMPARE(hops.size(), 1);
    IngredientRequirement const & hop = hops[0];
    QVERIFY(hop.ingredient == fuggles.get());
    QVERIFY(fuzzyComp(hop.needed.quantity           , 0.050, tolerance));
-   QVERIFY(fuzzyComp(hop.stock.total.quantity      , 0.140, tolerance));
-   QVERIFY(fuzzyComp(hop.stock.expired.quantity    , 0.0  , tolerance));
-   QVERIFY(fuzzyComp(hop.stock.notReceived.quantity, 0.100, tolerance));
+   QVERIFY(fuzzyComp(hop.stock.total.quantity  , 0.060, tolerance));
+   QVERIFY(fuzzyComp(hop.stock.expired.quantity, 0.0  , tolerance));
+   QVERIFY(fuzzyComp(hop.stock.onOrder.quantity, 0.100, tolerance));
+   QVERIFY(fuzzyComp(fuggles->totalInventory().quantity, 0.060, tolerance));
    QVERIFY(hop.canCompare());
    QVERIFY(fuzzyComp(hop.minimumToBuy()->quantity, 0.0, tolerance));
 
@@ -1838,7 +1937,7 @@ void RecipeCalcTests::testStockCheck() {
    QCOMPARE(cellText(4, StockCheckTableModel::Column::Ingredient), QString{"Stock Check US-05"      });
    QCOMPARE(cellText(0, StockCheckTableModel::Column::Type), Fermentable::localisedName());
    QCOMPARE(cellText(4, StockCheckTableModel::Column::Type), Yeast::localisedName());
-   // Expired malt and not-received hops get a note.  (Exact text depends on the user's units, so we don't check it.)
+   // Expired malt and hops on order get a note.  (Exact text depends on the user's units, so we don't check it.)
    QVERIFY(!cellText(0, StockCheckTableModel::Column::Notes).isEmpty());
    QVERIFY(!cellText(1, StockCheckTableModel::Column::Notes).isEmpty());
    QVERIFY( cellText(4, StockCheckTableModel::Column::Notes).isEmpty());

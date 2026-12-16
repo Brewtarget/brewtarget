@@ -995,9 +995,9 @@ namespace {
    //  - Per comment on StockPurchaseCommon in the schema, a stock purchase must have at least one of `date_ordered` and
    //    `date_received`.  The stock purchase editors enforce this, but older data might not have either, in which case
    //    we don't export the purchase -- see DotBeer::Exporter::add().
-   //  - A stock purchase must also have at least one of `amount_ordered` and `amount_received`, but our model always
-   //    has an amount received.  See tidyStockPurchaseJson() and prepareStockPurchasesForImport() for how we handle
-   //    stock that has been ordered but not received.
+   //  - Since dotBeer 1.3.0, `amount_received` is required, and zero means "nothing received yet", which matches our
+   //    model (where StockPurchaseBase::amountReceived is not optional).  For older files, where `amount_received` was
+   //    optional, see prepareStockPurchasesForImport().
    //»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»
    std::initializer_list<JsonRecordDefinition::FieldDefinition> const DotBeer_StockPurchaseCommon {
       // Type                                           XPath               Q_PROPERTY                                     Value Decoder
@@ -1128,15 +1128,16 @@ namespace {
    };
 
    /**
-    * \brief In dotBeer, a stock purchase can have `amount_ordered` without `amount_received` (eg if it has been ordered
-    *        but not yet received).  In our model, \c StockPurchaseBase::amountReceived is not optional.  For stock that
-    *        has not yet been received (ie that has no \c StockPurchase::dateReceived), it holds the amount expected,
-    *        which is what \c StockPurchaseBase::getStockByMeasure etc count as stock not yet received.  So, before
-    *        reading a file in, we set any missing `amount_received` to the `amount_ordered`.  (On export, we do the
-    *        reverse -- see \c tidyStockPurchaseJson.)
+    * \brief Before dotBeer 1.3.0, a stock purchase could have `amount_ordered` without `amount_received` (eg if it had
+    *        been ordered but not yet received).  From 1.3.0, `amount_received` is required, with zero meaning "nothing
+    *        received yet", which is also how our model works (see \c StockPurchaseBase::amountReceived).  So, before
+    *        reading a file in, we fill in any missing `amount_received`: if there is a `date_received`, the stock
+    *        has arrived, and we assume what was received is what was ordered; otherwise, we set it to zero (in the units
+    *        of `amount_ordered`).
     *
     *        NB: This is called before the document is validated against the schema, so we can't assume anything about
-    *            its structure.  (Adding `amount_received` in this way does not stop a valid document being valid.)
+    *            its structure.  (Adding `amount_received` in this way does not stop an otherwise valid document being
+    *            valid.)
     */
    void prepareStockPurchasesForImport(boost::json::value & document) {
       auto * root = document.is_object() ? document.as_object().if_contains("DotBeer") : nullptr;
@@ -1157,8 +1158,11 @@ namespace {
                if (auto const * amountOrdered = purchaseObject.if_contains("amount_ordered")) {
                   // Take a copy before inserting, as inserting into the object can invalidate amountOrdered.  (NB: We
                   // must not use braces here, as boost::json::value{x} makes an array containing x!)
-                  boost::json::value const amountExpected(*amountOrdered);
-                  purchaseObject["amount_received"] = amountExpected;
+                  boost::json::value amountReceived(*amountOrdered);
+                  if (!purchaseObject.contains("date_received") && amountReceived.is_object()) {
+                     amountReceived.as_object()["value"] = 0.0;
+                  }
+                  purchaseObject["amount_received"] = amountReceived;
                }
             }
          }
@@ -1462,28 +1466,6 @@ namespace {
                                                       "carbonation", "alcohol_by_volume"});
       return;
    }
-
-   //
-   // The reverse of prepareStockPurchasesForImport: if stock has been ordered but not received (ie there is no
-   // date_received) and the amount "received" (which is really the amount expected) is the same as the amount ordered,
-   // then we only write the amount ordered.
-   //
-   void tidyStockPurchaseJson(boost::json::array & outputArray) {
-      for (auto & purchaseValue : outputArray) {
-         auto & purchase = purchaseValue.as_object();
-         if (!purchase.contains("date_received") &&
-             purchase.contains("amount_ordered") &&
-             purchase.contains("amount_received") &&
-             purchase.at("amount_ordered") == purchase.at("amount_received")) {
-            purchase.erase("amount_received");
-         }
-      }
-      return;
-   }
-   template<> void tidyJson<StockPurchaseFermentable>(boost::json::array & outputArray) { tidyStockPurchaseJson(outputArray); return; }
-   template<> void tidyJson<StockPurchaseHop        >(boost::json::array & outputArray) { tidyStockPurchaseJson(outputArray); return; }
-   template<> void tidyJson<StockPurchaseMisc       >(boost::json::array & outputArray) { tidyStockPurchaseJson(outputArray); return; }
-   template<> void tidyJson<StockPurchaseYeast      >(boost::json::array & outputArray) { tidyStockPurchaseJson(outputArray); return; }
 
    //
    // Our Equipment has a value for every vessel, even if it's not used -- eg if the user only has a kettle, the mash

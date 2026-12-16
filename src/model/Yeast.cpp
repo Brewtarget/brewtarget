@@ -463,6 +463,34 @@ int Yeast::numRecipesMeasuringInPackets() const {
    );
 }
 
+std::optional<Measurement::Amount> Yeast::convertAmount(Measurement::Amount const & amount,
+                                                        Measurement::PhysicalQuantity const physicalQuantity) const {
+   Measurement::Amount const canonicalAmount = amount.toCanonical();
+   Measurement::PhysicalQuantity const fromPhysicalQuantity = canonicalAmount.unit->getPhysicalQuantity();
+   if (fromPhysicalQuantity == physicalQuantity) {
+      return canonicalAmount;
+   }
+
+   std::optional<Measurement::Amount> const packetSize = this->packetSize();
+   if (!packetSize || packetSize->quantity <= 0.0) {
+      return std::nullopt;
+   }
+   Measurement::Amount const canonicalPacketSize = packetSize->toCanonical();
+   Measurement::PhysicalQuantity const packetPhysicalQuantity = canonicalPacketSize.unit->getPhysicalQuantity();
+
+   if (fromPhysicalQuantity == Measurement::PhysicalQuantity::Count && physicalQuantity == packetPhysicalQuantity) {
+      // Packets to mass or volume
+      return Measurement::Amount{canonicalAmount.quantity * canonicalPacketSize.quantity, *canonicalPacketSize.unit};
+   }
+   if (fromPhysicalQuantity == packetPhysicalQuantity && physicalQuantity == Measurement::PhysicalQuantity::Count) {
+      // Mass or volume to packets
+      return Measurement::Amount{canonicalAmount.quantity / canonicalPacketSize.quantity, Measurement::Units::numberOf};
+   }
+
+   // Eg packet size is by mass and we're trying to convert to or from volume
+   return std::nullopt;
+}
+
 // This class supports NamedEntity::numRecipesUsedIn
 IMPLEMENT_NUM_RECIPES_USED_IN(Yeast)
 

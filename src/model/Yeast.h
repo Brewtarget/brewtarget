@@ -422,6 +422,24 @@ public:
     */
    int numRecipesMeasuringInPackets() const;
 
+   /**
+    * \brief Convert an amount of this yeast to the supplied physical quantity, using \c packetSize to convert between
+    *        packets (\c Measurement::PhysicalQuantity::Count) and mass or volume.  Eg, if the packet size is 11.5 g,
+    *        then 2 packets is 23 g, and 46 g is 4 packets.
+    *
+    *        This is used, eg, when a recipe measures yeast in packets but the stock is measured by mass, or vice versa.
+    *        (See \c StockPurchaseBase::convertAmount.)
+    *
+    * \param amount The amount to convert.  Need not be in canonical units.
+    * \param physicalQuantity What to convert it to
+    *
+    * \return The converted amount, in canonical units, or \c std::nullopt if we can't do the conversion (eg because
+    *         there is no packet size, or the packet size is by mass and we want volume).  If \c amount is already in
+    *         \c physicalQuantity, it is returned (in canonical units) as is.
+    */
+   std::optional<Measurement::Amount> convertAmount(Measurement::Amount const & amount,
+                                                    Measurement::PhysicalQuantity const physicalQuantity) const;
+
 signals:
 
 protected:

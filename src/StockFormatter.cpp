@@ -114,11 +114,9 @@ namespace {
                   StockCheckTableModel::tr("%1 past best before date").arg(Measurement::displayAmount(stock.expired))
                );
             }
-            if (stock.notReceived.quantity > 0.0) {
+            if (stock.onOrder.quantity > 0.0) {
                notes.append(
-                  StockCheckTableModel::tr("%1 not yet marked as received").arg(
-                     Measurement::displayAmount(stock.notReceived)
-                  )
+                  StockCheckTableModel::tr("%1 on order").arg(Measurement::displayAmount(stock.onOrder))
                );
             }
             result += "<tr>";
