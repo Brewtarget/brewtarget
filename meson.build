@@ -559,6 +559,21 @@ boostDependency = dependency('boost',
 message('Boost:', boostDependency.name(), 'found =', boostDependency.found(), 'version =', boostDependency.version())
 
 #
+# When Boost.Charconv is built with GCC, it uses __float128 (via libquadmath) to support to_chars/from_chars on 128-bit
+# floats.  Because we link Boost statically, the dependency on libquadmath does not come along for free (Boost's own
+# CMake config would add it, but Meson's Boost lookup does not), so we have to ask for it explicitly.  On platforms or
+# compilers where libquadmath doesn't exist (eg Clang on Mac), this is a no-op.
+#
+quadmathDependency = dependency('', required : false)
+if boostModules.contains('charconv') and compiler.get_id() == 'gcc'
+   quadmathDependency = compiler.find_library('quadmath', required : false, static : true)
+   if not quadmathDependency.found()
+      quadmathDependency = compiler.find_library('quadmath', required : false)
+   endif
+   message('libquadmath found =', quadmathDependency.found())
+endif
+
+#
 # Extra requirements for Boost Stacktrace
 #
 # Per https://www.boost.org/doc/libs/1_76_0/doc/html/stacktrace/configuration_and_build.html, by default
@@ -1588,6 +1603,7 @@ commonDependencies = [
    qtCommonDependencies,
    libxml2Dependency,
    boostDependency,
+   quadmathDependency,
    dlDependency,
    openSslDependency, # This isn't strictly needed for the testRunner, but no harm comes from including it
    backtraceDependency,
