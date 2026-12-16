@@ -361,6 +361,11 @@ void MeasurementTests::testUnitConversions() {
    // If the field allows a decimal place, the value already fits in minutes.
    QCOMPARE(time.displayAmount({5.5, Measurement::Units::minutes}, 1), QString("%L1 min").arg(5.5));
 
+   QCOMPARE(time.qstringToSI("2 hr 30 min", Measurement::Units::minutes).quantity, 120.0);
+   QCOMPARE(Measurement::Unit::splitAmountString("2 kg grain").second, QString{"kg"});
+   QCOMPARE(Measurement::Unit::convertWithoutContext("48 hr", "day"),
+            Measurement::displayQuantity(2.0, 3) + " days");
+
    // Install a translator after the lookups have already been used. Include a multi-word suffix to exercise
    // translations without depending on the files installed with the application.
    class TimeTranslator : public QTranslator {
@@ -370,10 +375,14 @@ void MeasurementTests::testUnitConversions() {
       QString translate(char const * context, char const * sourceText, char const *, int n) const override {
          if (qstrcmp(context, "QObject") == 0) {
             if (qstrcmp(sourceText, "%n day(s)") == 0) {
-               return n == 1 ? QString{"%n dia"} : QString{"%n dias"};
+               return n == 1 ? QString{"%n dia inteiro"} : QString{"%n dias"};
             }
             if (qstrcmp(sourceText, "%n week(s)") == 0) {
-               return n == 1 ? QString{"%n semana inteira"} : QString{"%n semanas inteiras"};
+               // Three distinct forms, as in Polish.
+               if (n == 1) {
+                  return QString{"%n tydzień"};
+               }
+               return n >= 2 && n <= 4 ? QString{"%n tygodnie"} : QString{"%n tygodni"};
             }
          }
          return {};
@@ -382,10 +391,16 @@ void MeasurementTests::testUnitConversions() {
    QVERIFY(QCoreApplication::installTranslator(&translator));
    QCOMPARE(time.displayAmount({6.0 * day_mins, Measurement::Units::minutes}, 0), QString{"6 dias"});
    QCOMPARE(time.qstringToSI("7 dias", Measurement::Units::minutes).quantity, 7.0 * day_mins);
-   QCOMPARE(time.qstringToSI("2 dia", Measurement::Units::minutes).quantity, 2.0 * day_mins);
-   QCOMPARE(time.displayAmount({2.0 * week_mins, Measurement::Units::minutes}, 0), QString{"2 semanas inteiras"});
-   QCOMPARE(time.qstringToSI("3 SEMANAS INTEIRAS", Measurement::Units::minutes).quantity, 3.0 * week_mins);
-   QCOMPARE(time.qstringToSI("1 semana inteira", Measurement::Units::minutes).quantity, week_mins);
+   QCOMPARE(time.qstringToSI("2 dia inteiro restante", Measurement::Units::minutes).quantity, 2.0 * day_mins);
+   QCOMPARE(time.displayAmount({2.0 * week_mins, Measurement::Units::minutes}, 0), QString{"2 tygodnie"});
+   QCOMPARE(time.displayAmount({4.6 * week_mins, Measurement::Units::minutes}, 0), QString{"5 tygodni"});
+   QCOMPARE(time.qstringToSI("2 TYGODNI", Measurement::Units::minutes).quantity, 2.0 * week_mins);
+   QCOMPARE(time.qstringToSI("5 tygodnie", Measurement::Units::minutes).quantity, 5.0 * week_mins);
+   QCOMPARE(Measurement::Unit::convertWithoutContext("6 dias", "hr"), Measurement::displayQuantity(144.0, 3) + " hr");
+   QCOMPARE(Measurement::Unit::convertWithoutContext("35 dias", "tydzień"),
+            Measurement::displayQuantity(5.0, 3) + " tygodni");
+   QCOMPARE(Measurement::Unit::convertWithoutContext("5 tygodni", "dias"),
+            Measurement::displayQuantity(35.0, 3) + " dias");
    QCOMPARE(time.qstringToSI("1 day", Measurement::Units::minutes).quantity, day_mins);
 
    return;
