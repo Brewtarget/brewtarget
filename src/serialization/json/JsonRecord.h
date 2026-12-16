@@ -132,6 +132,13 @@ private:
                                        ImportRecordCount & stats);
 
    /**
+    * \brief When reading a file, if this record turns out to be a duplicate of something we already have, then
+    *        whatever we stored for it (and its child records) gets deleted.  So any local IDs we recorded for its child
+    *        records (eg brew logs in a recipe) no longer refer to anything, and we need to forget them.
+    */
+   void forgetChildLocalIds();
+
+   /**
     * \brief Add a value to a JSON object
     *
     * \param baseFolderPath

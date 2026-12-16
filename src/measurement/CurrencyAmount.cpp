@@ -1,5 +1,5 @@
 /*======================================================================================================================
- * measurement/CurrencyAmount.cpp is part of Brewtarget, and is copyright the following authors 2025:
+ * measurement/CurrencyAmount.cpp is part of Brewtarget, and is copyright the following authors 2025-2026:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -16,6 +16,7 @@
 #include "measurement/CurrencyAmount.h"
 
 #include <algorithm>
+#include <cmath>
 
 #include <QDebug>
 #include <QLocale>
@@ -387,7 +388,11 @@ CurrencyAmount::CurrencyAmount(QString const & inputString) {
 
 CurrencyAmount::CurrencyAmount(QString const symbolOrCode, double const amount) :
    m_currencyInfo{getCurrencyFromSymbolOrCode(symbolOrCode)},
-   m_totalAsCents{static_cast<int>(amount * 100.0)} {
+   //
+   // We need to round rather than truncate here, otherwise, eg, 7.90 becomes 789 cents, because 7.90 * 100.0 is
+   // 789.99999999999989 in floating point.
+   //
+   m_totalAsCents{static_cast<int>(std::lround(amount * 100.0))} {
    return;
 }
 

@@ -29,6 +29,8 @@
 #include "serialization/json/JsonCoding.h"
 #include "serialization/json/JsonRecordDefinition.h"
 #include "serialization/json/JsonUtils.h"
+#include "measurement/CurrencyAmount.h"
+#include "model/BrewLog.h"
 #include "model/Folder.h"
 #include "model/Hop.h"  // Only needed for workaround/hack for Hop year property
 #include "model/NamedEntity.h"
@@ -644,6 +646,20 @@ SerializationRecordDefinition const & JsonRecord::recordDefinition() const {
                   }
                   break;
 
+               case JsonRecordDefinition::FieldType::CurrencyAmount:
+                  // JSON schema validation should have ensured that the field is an object with code and amount
+                  Q_ASSERT(container->is_object());
+                  {
+                     boost::json::object const & currencyObject = container->get_object();
+                     Q_ASSERT(currencyObject.contains("iso_alphabetic_code") && currencyObject.contains("amount"));
+                     QString const isoAlphabeticCode{currencyObject.at("iso_alphabetic_code").get_string().c_str()};
+                     double  const amount = currencyObject.at("amount").to_number<double>();
+                     CurrencyAmount const rawValue{isoAlphabeticCode, amount};
+                     parsedValue = Optional::variantFromRaw(rawValue, propertyIsOptional);
+                     parsedValueOk = true;
+                  }
+                  break;
+
                case JsonRecordDefinition::FieldType::RequiredConstant:
                   //
                   // This is a field that is required to be in the JSON, but whose value we don't need (and for which
@@ -722,6 +738,23 @@ SerializationRecordDefinition const & JsonRecord::recordDefinition() const {
                      // another reason why it's important to read things in the right order -- eg Styles before Recipes.)
                      //
                      if (!this->m_localIdToDbId->contains(value)) {
+                        //
+                        // A brew log is inside a recipe, so it only gets stored (and its local ID only gets recorded)
+                        // if the recipe does.  If the recipe is a duplicate of one we already have, then we don't keep
+                        // it or its brew logs (see JsonRecord::forgetChildLocalIds).  So a reference to a brew log (eg
+                        // from a stock use) can be to a local ID we don't know, even in a valid file.  This isn't
+                        // serious enough to fail the whole import, so we just don't set the reference.  (A reference to
+                        // anything else that we don't know is a problem with the file, because top-level duplicates do
+                        // get their local IDs recorded.)
+                        //
+                        if (std::holds_alternative<QMetaObject const *>(fieldDefinition.valueDecoder) &&
+                            std::get<QMetaObject const *>(fieldDefinition.valueDecoder) == &BrewLog::staticMetaObject) {
+                           qWarning() <<
+                              Q_FUNC_INFO << "Ignoring" << this->m_recordDefinition.m_namedEntityClassName << "reference"
+                              "to brew log" << value << "which was not stored (probably because its recipe was a "
+                              "duplicate)";
+                           continue;
+                        }
                         QString const errorMessage{
                            QString{"Field %1, node %2 refers to unrecognised ID \"%3\""}.arg(
                               *this->m_recordDefinition.m_namedEntityClassName
@@ -851,6 +884,16 @@ SerializationRecordDefinition const & JsonRecord::recordDefinition() const {
    }
 
    //
+   // If this record was a duplicate, then any child records we stored will have been deleted (see
+   // SerializationRecord::normaliseAndStoreInDb), so we must not let anything refer to them.  (Normally, nothing outside
+   // a record refers to its children, but, eg, stock uses can refer to brew logs inside a recipe.)  References to them
+   // will then be treated as references to things that were not stored -- see the LocalId case in JsonRecord::load().
+   //
+   if (JsonRecord::ProcessingResult::FoundDuplicate == processingResult) {
+      this->forgetChildLocalIds();
+   }
+
+   //
    // If we read in something with a local ID then, now that we have stored it in the database, we can make a note of
    // what DB ID the local ID maps to -- in case a subsequent record in the file has a reference to this local ID.
    //
@@ -871,6 +914,23 @@ SerializationRecordDefinition const & JsonRecord::recordDefinition() const {
    }
 
    return processingResult;
+}
+
+void JsonRecord::forgetChildLocalIds() {
+   if (!this->m_localIdToDbId) {
+      return;
+   }
+   for (auto & childRecordSet : this->m_childRecordSets) {
+      for (auto & childRecord : childRecordSet.records) {
+         if (!childRecord->m_localId.isEmpty() && this->m_localIdToDbId->remove(childRecord->m_localId) > 0) {
+            qDebug() <<
+               Q_FUNC_INFO << "Forgetting local ID" << childRecord->m_localId << "as containing" <<
+               this->m_recordDefinition.m_namedEntityClassName << "was a duplicate";
+         }
+         childRecord->forgetChildLocalIds();
+      }
+   }
+   return;
 }
 
 [[nodiscard]] bool JsonRecord::loadChildRecord(QString const & targetFolderPath,
@@ -1151,6 +1211,28 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
             //
             std::string formattedDate = value.toDate().toString(Qt::ISODate).toStdString();
             recordDataAsObject.emplace(key, formattedDate);
+         }
+         break;
+
+      case JsonRecordDefinition::FieldType::CurrencyAmount:
+         if (Optional::removeOptionalWrapperIfPresent<CurrencyAmount>(value, propertyIsOptional)) {
+            CurrencyAmount const currencyAmount = value.value<CurrencyAmount>();
+            //
+            // dotBeer only allows real (ie not "X...") ISO currency codes, and does not allow negative amounts.  Neither
+            // should be possible from the UI, but, if we do have one, we don't write it rather than write an invalid
+            // file.
+            //
+            QString const & isoAlphabeticCode = currencyAmount.m_currencyInfo->m_isoAlphabeticCode;
+            if (isoAlphabeticCode.startsWith('X') || currencyAmount.asUnits() < 0.0) {
+               qWarning() <<
+                  Q_FUNC_INFO << "Not writing" << key.data() << "as" << currencyAmount << "(" << isoAlphabeticCode <<
+                  ") is not valid for output";
+               break;
+            }
+            recordDataAsObject[key].emplace_object();
+            auto & currencyObject = recordDataAsObject[key].as_object();
+            currencyObject.emplace("iso_alphabetic_code", isoAlphabeticCode.toStdString());
+            currencyObject.emplace("amount", currencyAmount.asUnits());
          }
          break;
 

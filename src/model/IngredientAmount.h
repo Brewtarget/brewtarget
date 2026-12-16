@@ -149,17 +149,15 @@ protected:
 
    IngredientAmount(NamedParameterBundle const & namedParameterBundle) :
       // Although ingredientId is required, we have to supply a default value for when we are reading from BeerXML or BeerJSON
-      SET_REGULAR_FROM_NPB(m_ingredientId, namedParameterBundle, PropertyNames::IngredientAmount::ingredientId, -1) {
-      if (namedParameterBundle.contains(PropertyNames::IngredientAmount::quantity)) {
-         this->m_amount.quantity = namedParameterBundle.val<double>(PropertyNames::IngredientAmount::quantity);
-         this->m_amount.unit     = namedParameterBundle.val<Measurement::Unit const *>(
+      SET_REGULAR_FROM_NPB(m_ingredientId, namedParameterBundle, PropertyNames::IngredientAmount::ingredientId, -1),
+      m_amount{
+         namedParameterBundle.amountVal<Measurement::Amount>(
+            PropertyNames::IngredientAmount::amount,
+            PropertyNames::IngredientAmount::quantity,
             PropertyNames::IngredientAmount::unit,
-            &Measurement::Unit::getCanonicalUnit(IngredientClass::defaultMeasure)
-         );
-         return;
-      }
-
-      this->m_amount = namedParameterBundle.val<Measurement::Amount>(PropertyNames::IngredientAmount::amount);
+            Measurement::Unit::getCanonicalUnit(IngredientClass::defaultMeasure)
+         )
+      } {
       return;
    }
 

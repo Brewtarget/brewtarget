@@ -29,6 +29,10 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 * Priming calculator can now prime with speise (unfermented wort) or krausen, takes its starting values from the current
   recipe, and uses more accurate formulas for residual CO₂ and dry malt extract
   [1229](https://github.com/Brewtarget/brewtarget/issues/1229)
+* Yeasts now have an optional packet size (eg 11.5 g for a dry yeast sachet), saying what "1 packet" means when an
+  amount of that yeast is measured in packets [731](https://github.com/Brewtarget/brewtarget/issues/731)
+* Stock purchases, and what was done with the stock, are now read from dotBeer files
+* The stock purchase editor now requires a date ordered or a date received (or both)
 
 ### Bug Fixes
 * Recipe taste rating - UI does not allow decimals [1186](https://github.com/Brewtarget/brewtarget/issues/1186)

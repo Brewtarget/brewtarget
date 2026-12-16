@@ -16,6 +16,7 @@
 #include "model/StockUse.h"
 
 #include "database/ObjectStoreWrapper.h"
+#include "model/StockUseBase.h"
 #include "utils/AutoCompare.h"
 
 QString StockUse::localisedName() { return tr("Stock Use"); }
@@ -79,9 +80,18 @@ StockUse::StockUse(NamedParameterBundle const & namedParameterBundle) :
    NamedEntity{namedParameterBundle},
    SET_REGULAR_FROM_NPB(m_date        , namedParameterBundle, PropertyNames::StockUse::date        ),
    SET_REGULAR_FROM_NPB(m_reason      , namedParameterBundle, PropertyNames::StockUse::reason      ),
-   SET_REGULAR_FROM_NPB(m_quantityUsed, namedParameterBundle, PropertyNames::StockUse::quantityUsed),
-   SET_REGULAR_FROM_NPB(m_comment     , namedParameterBundle, PropertyNames::StockUse::comment     ),
-   SET_REGULAR_FROM_NPB(m_brewLogId  , namedParameterBundle, PropertyNames::StockUse::brewLogId  ) {
+   //
+   // From the DB, we get quantityUsed.  From dotBeer, we get StockUseBase::amountUsed.  (There is no unit to worry about
+   // as it is the same as that of the owning StockPurchase.)
+   //
+   m_quantityUsed{
+      namedParameterBundle.contains(PropertyNames::StockUseBase::amountUsed) ?
+         namedParameterBundle.val<Measurement::Amount>(PropertyNames::StockUseBase::amountUsed).quantity :
+         namedParameterBundle.val<double>(PropertyNames::StockUse::quantityUsed)
+   },
+   // Comment and brew log are optional in dotBeer
+   SET_REGULAR_FROM_NPB(m_comment     , namedParameterBundle, PropertyNames::StockUse::comment     , QString{}),
+   SET_REGULAR_FROM_NPB(m_brewLogId  , namedParameterBundle, PropertyNames::StockUse::brewLogId  , -1       ) {
    return;
 }
 

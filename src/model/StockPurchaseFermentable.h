@@ -1,5 +1,5 @@
 /*======================================================================================================================
- * model/StockPurchaseFermentable.h is part of Brewtarget, and is copyright the following authors 2023-2025:
+ * model/StockPurchaseFermentable.h is part of Brewtarget, and is copyright the following authors 2023-2026:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -67,6 +67,8 @@ public:
    Q_PROPERTY(Measurement::Amount                  amountReceived      READ amountReceived      WRITE setAmountReceived)
    Q_PROPERTY(Measurement::Amount                  amountRemaining     READ amountRemaining     STORED false)
    Q_PROPERTY(double                               quantityRemaining   READ quantityRemaining   STORED false)
+   //! See \c StockPurchaseBase::changes and \c StockPurchaseBase::setChanges.  (This is only used for serialisation.)
+   Q_PROPERTY(QList<std::shared_ptr<StockUseFermentable>> changes            READ changes             WRITE setChanges STORED false)
 
    // See model/IngredientAmount.h for info, getters and setters for these properties
    Q_PROPERTY(int                           ingredientId READ ingredientId WRITE setIngredientId)

@@ -32,6 +32,10 @@
 #include "model/RecipeAdditionHop.h"
 #include "model/RecipeAdditionMisc.h"
 #include "model/RecipeAdditionYeast.h"
+#include "model/StockPurchaseFermentable.h"
+#include "model/StockPurchaseHop.h"
+#include "model/StockPurchaseMisc.h"
+#include "model/StockPurchaseYeast.h"
 #include "model/Style.h"
 #include "model/Water.h"
 #include "model/Yeast.h"
@@ -359,7 +363,8 @@ bool ImportExport::exportToFile(QString const & baseFolderPath, ImportExport::Li
             (exportLists.yeasts        && exportLists.yeasts       ->size() > 0) ||
             (exportLists.mashes        && exportLists.mashes       ->size() > 0) ||
             (exportLists.boils         && exportLists.boils        ->size() > 0) ||
-            (exportLists.fermentations && exportLists.fermentations->size() > 0));
+            (exportLists.fermentations && exportLists.fermentations->size() > 0) ||
+            exportLists.hasStockPurchases());
 
    auto selectedFiles = selectFiles(ImportOrExport::EXPORT);
    if (!selectedFiles) {
@@ -388,16 +393,33 @@ bool ImportExport::exportToFile(QString const & baseFolderPath, ImportExport::Li
       // TODO: This needs some more work.  For one thing, I would like to have a canonical order for exporting things,
       //       as it makes it easier to compare two sets of output (eg by different versions of the code).
       //
-      QSet<Fermentable  const *> const setOfFermentable   = makeSet(exportLists.fermentables , exportLists.recipes);
-      QSet<Hop          const *> const setOfHop           = makeSet(exportLists.hops         , exportLists.recipes);
-      QSet<Misc         const *> const setOfMisc          = makeSet(exportLists.miscs        , exportLists.recipes);
-      QSet<Yeast        const *> const setOfYeast         = makeSet(exportLists.yeasts       , exportLists.recipes);
+      QSet<Fermentable  const *>       setOfFermentable   = makeSet(exportLists.fermentables , exportLists.recipes);
+      QSet<Hop          const *>       setOfHop           = makeSet(exportLists.hops         , exportLists.recipes);
+      QSet<Misc         const *>       setOfMisc          = makeSet(exportLists.miscs        , exportLists.recipes);
+      QSet<Yeast        const *>       setOfYeast         = makeSet(exportLists.yeasts       , exportLists.recipes);
       QSet<Water        const *> const setOfWater         = makeSet(exportLists.waters       , exportLists.recipes);
       QSet<Style        const *> const setOfStyle         = makeSet(exportLists.styles       , exportLists.recipes);
       QSet<Equipment    const *> const setOfEquipment     = makeSet(exportLists.equipments   , exportLists.recipes);
       QSet<Mash         const *> const setOfMashes        = makeSet(exportLists.mashes       , exportLists.recipes);
       QSet<Boil         const *> const setOfBoils         = makeSet(exportLists.boils        , exportLists.recipes);
       QSet<Fermentation const *> const setOfFermentations = makeSet(exportLists.fermentations, exportLists.recipes);
+
+      //
+      // Similarly, a stock purchase refers to the ingredient it is for
+      //
+      auto addIngredientsOf = [](auto & ingredientSet, auto const * stockPurchases) {
+         if (stockPurchases) {
+            for (auto const * stockPurchase : *stockPurchases) {
+               if (auto const * ingredient = stockPurchase->ingredientRaw()) {
+                  ingredientSet.insert(ingredient);
+               }
+            }
+         }
+      };
+      addIngredientsOf(setOfFermentable, exportLists.stockPurchaseFermentables);
+      addIngredientsOf(setOfHop        , exportLists.stockPurchaseHops        );
+      addIngredientsOf(setOfMisc       , exportLists.stockPurchaseMiscs       );
+      addIngredientsOf(setOfYeast      , exportLists.stockPurchaseYeasts      );
 
       DotBeer::Exporter exporter(outFile, userMessageAsStream);
       if (!setOfFermentable  .isEmpty()) { exporter.add(baseFolderPath, setOfFermentable  .values()); }
@@ -411,10 +433,25 @@ bool ImportExport::exportToFile(QString const & baseFolderPath, ImportExport::Li
       if (!setOfBoils        .isEmpty()) { exporter.add(baseFolderPath, setOfBoils        .values()); }
       if (!setOfFermentations.isEmpty()) { exporter.add(baseFolderPath, setOfFermentations.values()); }
       if (exportLists.recipes && exportLists.recipes->size() > 0) { exporter.add(baseFolderPath, *exportLists.recipes); }
+      if (exportLists.stockPurchaseFermentables && !exportLists.stockPurchaseFermentables->isEmpty()) { exporter.add(baseFolderPath, *exportLists.stockPurchaseFermentables); }
+      if (exportLists.stockPurchaseHops         && !exportLists.stockPurchaseHops        ->isEmpty()) { exporter.add(baseFolderPath, *exportLists.stockPurchaseHops        ); }
+      if (exportLists.stockPurchaseMiscs        && !exportLists.stockPurchaseMiscs       ->isEmpty()) { exporter.add(baseFolderPath, *exportLists.stockPurchaseMiscs       ); }
+      if (exportLists.stockPurchaseYeasts       && !exportLists.stockPurchaseYeasts      ->isEmpty()) { exporter.add(baseFolderPath, *exportLists.stockPurchaseYeasts      ); }
 
       exporter.close();
       succeeded = true;
 
+   } else if (exportLists.hasStockPurchases()) {
+      //
+      // Neither BeerJSON nor BeerXML has stock purchases.  Rather than silently export only some of what was asked
+      // for, we export nothing.
+      //
+      qInfo() << Q_FUNC_INFO << "Not exporting stock purchases to" << filename << "as only dotBeer supports them";
+      // We already opened (and truncated) the file, so remove it rather than leave an empty file behind
+      outFile.remove();
+      userMessageAsStream <<
+         QObject::tr("Stock purchases can only be exported to dotBeer (.beer) files, so nothing was exported to "
+                     "\"%1\".").arg(filename);
    } else if (filename.endsWith(".json", Qt::CaseInsensitive)) {
       //
       // It's not strictly required by the BeerJSON standard, but we'll get a better export of Recipe if we also

@@ -147,6 +147,21 @@ private slots:
     * \brief Check \c Equipment::clearUnusedOptionalVessels treats the mash tun as an optional vessel
     */
    void testClearUnusedMashTun();
+
+   /**
+    * \brief Check \c Yeast::packetSize (Brewtarget issue 731): canonical storage, comparison, counting the recipes that
+    *        measure the yeast in packets, round trip via dotBeer (\c packet_size, added in dotBeer 1.3.0), and that it
+    *        is not written to BeerXML.
+    */
+   void testYeastPacketSize();
+
+   /**
+    * \brief Check dotBeer export and import of stock purchases and their stock uses, including: brew log references
+    *        (kept when the recipe is exported, dropped when it isn't, and tolerated when the recipe is a duplicate on
+    *        import); stock ordered but not received; purchases with no dates (not exported); currency amounts; and the
+    *        per-batch hop and fermentable fields added in dotBeer 1.3.0.
+    */
+   void testDotBeerStockPurchases();
 };
 
 #endif

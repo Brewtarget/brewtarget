@@ -3912,6 +3912,10 @@ namespace {
     *
     *        Also, drop the unused has_timer, timer_value and completed columns from instruction, and the
     *        ibu_gal_per_lb column (bitterness of pre-hopped extracts, which we no longer support) from fermentable.
+    *
+    *        Also, add Yeast::packetSize (stored as packet_size_quantity and packet_size_unit).  Existing yeasts don't
+    *        have a packet size, so packet_size_quantity is NULL.  The unit column is not optional (see comment in
+    *        model/Yeast.h), so we set it to kilograms, which is the canonical unit of mass.
     */
    bool migrate_to_25([[maybe_unused]] Database & db, BtSqlQuery & q) {
       QVector<QueryAndParameters> const migrationQueries{
@@ -3930,6 +3934,9 @@ namespace {
          {QString("ALTER TABLE instruction DROP COLUMN timer_value")},
          {QString("ALTER TABLE instruction DROP COLUMN completed")},
          {QString("ALTER TABLE fermentable DROP COLUMN ibu_gal_per_lb")},
+         {QString("ALTER TABLE yeast ADD COLUMN packet_size_quantity %1").arg(db.getDbNativeTypeName<double>())},
+         {QString("ALTER TABLE yeast ADD COLUMN packet_size_unit     %1").arg(db.getDbNativeTypeName<QString>())},
+         {QString("UPDATE yeast SET packet_size_unit = ?"), {QVariant{QString{"kilograms"}}}},
       };
       return executeSqlQueries(q, migrationQueries);
    }

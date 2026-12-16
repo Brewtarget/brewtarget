@@ -258,6 +258,15 @@ public:
    QList<std::shared_ptr<StockUseClass>> changes() const {
       return this->m_changes.items();
    }
+
+   /**
+    * \brief Similar to \c StepOwnerBase::setSteps, this is a wrapper around the \c OwnedSet interface.  (It is needed
+    *        for reading stock uses in from dotBeer files.)
+    */
+   void setChanges(QList<std::shared_ptr<StockUseClass>> const & val) {
+      this->m_changes.setAll(val);
+      return;
+   }
    /**
     * \brief This "function alias" is used by \c EnumeratedBase.
     *

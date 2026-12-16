@@ -1,5 +1,5 @@
 /*======================================================================================================================
- * editors/StockPurchaseHopEditor.cpp is part of Brewtarget, and is copyright the following authors 2025:
+ * editors/StockPurchaseHopEditor.cpp is part of Brewtarget, and is copyright the following authors 2025-2026:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -19,6 +19,7 @@
 #include <QInputDialog>
 
 #include "database/ObjectStoreWrapper.h"
+#include "editors/StockPurchaseEditorCommon.h"
 #include "measurement/Unit.h"
 
 #ifdef MANUALLY_INCLUDE_MOC
@@ -95,6 +96,10 @@ StockPurchaseHopEditor::StockPurchaseHopEditor(QWidget* parent, QString const ed
 }
 
 StockPurchaseHopEditor::~StockPurchaseHopEditor() = default;
+
+bool StockPurchaseHopEditor::validateBeforeSave() {
+   return StockPurchaseEditorCommon::validateBeforeSave(this, *this);
+}
 
 void StockPurchaseHopEditor::retranslateUi() {
    this->setWindowTitle(QCoreApplication::translate("StockPurchaseHopEditor", "Hop Stock Purchase Editor", nullptr));

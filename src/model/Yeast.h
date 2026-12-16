@@ -63,6 +63,9 @@ AddPropertyName(maxReuse                 )
 AddPropertyName(maxTemperature_c         )
 AddPropertyName(minTemperature_c         )
 AddPropertyName(notes                    )
+AddPropertyName(packetSize               )
+AddPropertyName(packetSizeQuantity       ) // Only used for DB
+AddPropertyName(packetSizeUnit           ) // Only used for DB
 AddPropertyName(phenolicOffFlavorPositive)
 AddPropertyName(productId                )
 AddPropertyName(type                     )
@@ -112,6 +115,9 @@ public:
    static QString localisedName_maxTemperature_c         ();
    static QString localisedName_minTemperature_c         ();
    static QString localisedName_notes                    ();
+   static QString localisedName_packetSize               ();
+   static QString localisedName_packetSizeQuantity       ();
+   static QString localisedName_packetSizeUnit           ();
    static QString localisedName_phenolicOffFlavorPositive();
    static QString localisedName_productId                ();
    static QString localisedName_type                     ();
@@ -217,6 +223,11 @@ public:
    static constexpr auto validMeasures  = Measurement::ChoiceOfPhysicalQuantity::Mass_Volume_Count;
    static constexpr auto defaultMeasure = Measurement::PhysicalQuantity::Mass;
 
+   /**
+    * \brief Packet size is the amount of yeast in one packet, so it can be measured by mass or volume, but not by count.
+    */
+   static constexpr auto validPacketSizeMeasures = Measurement::ChoiceOfPhysicalQuantity::Mass_Volume;
+
    //
    // Aliases to make it easier to template various functions that are essentially the same across different NamedEntity
    // subclasses.
@@ -309,6 +320,36 @@ public:
    Q_PROPERTY(std::optional<bool>    killerProducingKlusToxin  READ killerProducingKlusToxin   WRITE setKillerProducingKlusToxin)
    Q_PROPERTY(std::optional<bool>    killerNeutral             READ killerNeutral              WRITE setKillerNeutral           )
 
+   // ⮜⮜⮜ All below are our own extensions -- ie not in BeerXML or BeerJSON ⮞⮞⮞
+
+   /**
+    * \brief The amount of yeast in one packet (eg sachet, pouch, vial, smack pack) -- eg 11.5 g for a typical dry yeast
+    *        sachet.  This is what one "packet" means when an amount of this yeast is measured by
+    *        \c Measurement::PhysicalQuantity::Count (eg in a \c RecipeAdditionYeast or a \c StockPurchaseYeast).
+    *
+    *        Some cultures are sold in more than one packet size (eg Fermentis sells the same strains in 11.5 g sachets,
+    *        100 g pouches and 500 g bricks), but we assume that a given brewer is unlikely to use two different packet
+    *        sizes of the same strain.  If they do, they need two separate \c Yeast records.
+    *
+    *        Note that \c Recipe does not take a copy of the packet size.  If the packet size changes for a \c Yeast that
+    *        recipes measure in packets, then the amount of yeast in those recipes changes.  (\c YeastEditor warns the
+    *        user about this -- see \c numRecipesMeasuringInPackets.)
+    *
+    *        In dotBeer, this is \c packet_size (added in dotBeer 1.3.0).  There is no equivalent in BeerJSON.  We
+    *        deliberately do not support it in BeerXML, as the BeerXML model has no concept of packets -- only of mass
+    *        or volume (via \c AMOUNT and \c AMOUNT_IS_WEIGHT).
+    *
+    *        We store this in the DB as \c packetSizeQuantity and \c packetSizeUnit (similar to the way we store, eg,
+    *        \c IngredientAmount::amount as \c IngredientAmount::quantity and \c IngredientAmount::unit).  Note that
+    *        \c packetSizeUnit is always set (to the canonical unit of mass or volume) even when \c packetSizeQuantity is
+    *        not.
+    */
+   Q_PROPERTY(std::optional<Measurement::Amount> packetSize         READ packetSize         WRITE setPacketSize         STORED false)
+   //! \brief See \c packetSize.  Always in canonical units -- ie kilograms or liters (as given by \c packetSizeUnit).
+   Q_PROPERTY(std::optional<double>              packetSizeQuantity READ packetSizeQuantity WRITE setPacketSizeQuantity)
+   //! \brief See \c packetSize.  Always canonical units of mass or volume (ie kilograms or liters).
+   Q_PROPERTY(Measurement::Unit const *          packetSizeUnit     READ packetSizeUnit     WRITE setPacketSizeUnit    )
+
    SUPPORT_NUM_RECIPES_USED_IN
 
    //============================================ "GETTER" MEMBER FUNCTIONS ============================================
@@ -334,6 +375,10 @@ public:
    std::optional<bool>         killerProducingK28Toxin  () const;
    std::optional<bool>         killerProducingKlusToxin () const;
    std::optional<bool>         killerNeutral            () const;
+   // ⮜⮜⮜ All below are our own extensions -- ie not in BeerXML or BeerJSON ⮞⮞⮞
+   std::optional<Measurement::Amount> packetSize        () const;
+   std::optional<double>       packetSizeQuantity       () const;
+   Measurement::Unit const *   packetSizeUnit           () const;
 
    //============================================ "SETTER" MEMBER FUNCTIONS ============================================
    void setType                     (Type                        const   val);
@@ -358,6 +403,10 @@ public:
    void setKillerProducingK28Toxin  (std::optional<bool>         const   val);
    void setKillerProducingKlusToxin (std::optional<bool>         const   val);
    void setKillerNeutral            (std::optional<bool>         const   val);
+   // ⮜⮜⮜ All below are our own extensions -- ie not in BeerXML or BeerJSON ⮞⮞⮞
+   void setPacketSize               (std::optional<Measurement::Amount> const & val);
+   void setPacketSizeQuantity       (std::optional<double>       const   val);
+   void setPacketSizeUnit           (Measurement::Unit const *   const   val);
 
    /**
     * \brief Get the best attenuation figure to use for this yeast.
@@ -366,6 +415,12 @@ public:
     *        Otherwise returns \c Yeast::DefaultAttenuation_pct.
     */
    double attenuationTypical_pct() const;
+
+   /**
+    * \brief The number of (non-deleted) recipes that use this yeast measured in packets -- ie the ones whose amount of
+    *        yeast changes if \c packetSize changes.  (Recipe snapshots are included in the count.)
+    */
+   int numRecipesMeasuringInPackets() const;
 
 signals:
 
@@ -395,6 +450,10 @@ private:
    std::optional<bool>         m_killerProducingK28Toxin  ;
    std::optional<bool>         m_killerProducingKlusToxin ;
    std::optional<bool>         m_killerNeutral            ;
+   // ⮜⮜⮜ All below are our own extensions -- ie not in BeerXML or BeerJSON ⮞⮞⮞
+   // See comment on packetSize property for why we store this as two separate fields
+   std::optional<double>       m_packetSizeQuantity       ;
+   Measurement::Unit const *   m_packetSizeUnit           ;
 };
 
 BT_DECLARE_METATYPES(Yeast)

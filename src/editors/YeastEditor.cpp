@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * editors/YeastEditor.cpp is part of Brewtarget, and is copyright the following authors 2009-2024:
+ * editors/YeastEditor.cpp is part of Brewtarget, and is copyright the following authors 2009-2026:
  *   • Brian Rower <brian.rower@gmail.com>
  *   • Kregg Kemper <gigatropolis@yahoo.com>
  *   • Matt Young <mfsy@yahoo.com>
@@ -23,9 +23,11 @@
 #include <cmath>
 
 #include <QInputDialog>
+#include <QMessageBox>
 
 #include "BtHorizontalTabs.h"
 #include "config.h"
+#include "measurement/Measurement.h"
 #include "measurement/Unit.h"
 
 #ifdef MANUALLY_INCLUDE_MOC
@@ -50,6 +52,14 @@ YeastEditor::YeastEditor(QWidget * parent, QString const editorName) :
          EDITOR_FIELD_NORM(Yeast, label_laboratory    , lineEdit_laboratory       , Yeast::laboratory            ),
          EDITOR_FIELD_NORM(Yeast, label_totalInventory, display_totalInventory    , Ingredient::totalInventory, 1, WhenToWriteField::Never),
          EDITOR_FIELD_NORM(Yeast, label_productId     , lineEdit_productId        , Yeast::productId             ),
+         //
+         // As for StockPurchase editors, we don't need to store the value of comboBox_packetSizeType.  It just
+         // controls whether lineEdit_packetSize is mass or volume.  (NB: Per comment in EditorBase::readFieldsFromEditItem,
+         // these two fields need to be adjacent here because they are for the same property.)
+         //
+         EDITOR_FIELD_NORM(Yeast, label_packetSize    , lineEdit_packetSize       , Yeast::packetSize, 1         ),
+         EDITOR_FIELD_COPQ_RESTRICTED(Yeast, label_packetSizeType, comboBox_packetSizeType, Yeast::packetSize,
+                                      Yeast::validPacketSizeMeasures, {lineEdit_packetSize}, WhenToWriteField::Never),
          EDITOR_FIELD_NORM(Yeast, label_minTemperature, lineEdit_minTemperature   , Yeast::minTemperature_c, 1   ),
          EDITOR_FIELD_NORM(Yeast, label_maxTemperature, lineEdit_maxTemperature   , Yeast::maxTemperature_c, 1   ),
          EDITOR_FIELD_NORM(Yeast, label_maxReuse      , lineEdit_maxReuse         , Yeast::maxReuse              ),
@@ -77,6 +87,47 @@ YeastEditor::YeastEditor(QWidget * parent, QString const editorName) :
 }
 
 YeastEditor::~YeastEditor() = default;
+
+bool YeastEditor::validateBeforeSave() {
+   //
+   // A new yeast can't be in any recipes, and, if the yeast didn't previously have a packet size, then setting one
+   // doesn't change the amount of yeast in any recipe (because, until now, "1 packet" had no defined size).
+   //
+   if (this->m_editItem->key() < 0) {
+      return true;
+   }
+   std::optional<Measurement::Amount> const oldPacketSize = this->m_editItem->packetSize();
+   if (!oldPacketSize) {
+      return true;
+   }
+   std::optional<Measurement::Amount> const newPacketSize = this->lineEdit_packetSize->getOptCanonicalAmt();
+   // Amount::operator== does fuzzy comparison so == is OK here!
+   if (newPacketSize == oldPacketSize) {
+      return true;
+   }
+
+   int const numRecipes = this->m_editItem->numRecipesMeasuringInPackets();
+   if (numRecipes == 0) {
+      return true;
+   }
+
+   QString const oldDisplay = Measurement::displayAmount(*oldPacketSize);
+   QString const newDisplay = newPacketSize ? Measurement::displayAmount(*newPacketSize) : tr("not set");
+   QMessageBox messageBox{this};
+   messageBox.setIcon(QMessageBox::Warning);
+   messageBox.setWindowTitle(tr("Packet Size Change"));
+   messageBox.setText(
+      tr("%n recipe(s) measure %1 in packets.  Changing its packet size from %2 to %3 will change the amount of yeast "
+         "in those recipes.", "", numRecipes).arg(this->m_editItem->name(), oldDisplay, newDisplay)
+   );
+   messageBox.setInformativeText(
+      tr("If you only want to use a different packet size in some recipes, cancel this change, and make a copy of "
+         "this yeast with the new packet size instead.")
+   );
+   messageBox.setStandardButtons(QMessageBox::Save | QMessageBox::Cancel);
+   messageBox.setDefaultButton(QMessageBox::Cancel);
+   return messageBox.exec() == QMessageBox::Save;
+}
 
 
 // Insert the boiler-plate stuff that we cannot do in EditorBase

@@ -27,6 +27,10 @@ class Fermentable;
 class Hop;
 class Misc;
 class Recipe;
+class StockPurchaseFermentable;
+class StockPurchaseHop;
+class StockPurchaseMisc;
+class StockPurchaseYeast;
 class Style;
 class Water;
 class Yeast;
@@ -50,6 +54,23 @@ namespace ImportExport {
       QList<Mash         const *> const * mashes        = nullptr;
       QList<Boil         const *> const * boils         = nullptr;
       QList<Fermentation const *> const * fermentations = nullptr;
+      //
+      // Stock purchases can only be exported to dotBeer.  When they are, the ingredient that each one is for is also
+      // exported, as the stock purchase refers to it.  (In contrast, exporting an ingredient does not export its stock
+      // purchases.)
+      //
+      QList<StockPurchaseFermentable const *> const * stockPurchaseFermentables = nullptr;
+      QList<StockPurchaseHop         const *> const * stockPurchaseHops         = nullptr;
+      QList<StockPurchaseMisc        const *> const * stockPurchaseMiscs        = nullptr;
+      QList<StockPurchaseYeast       const *> const * stockPurchaseYeasts       = nullptr;
+
+      //! \brief True if any of the stock purchase lists is non-empty
+      bool hasStockPurchases() const {
+         return (this->stockPurchaseFermentables && !this->stockPurchaseFermentables->isEmpty()) ||
+                (this->stockPurchaseHops         && !this->stockPurchaseHops        ->isEmpty()) ||
+                (this->stockPurchaseMiscs        && !this->stockPurchaseMiscs       ->isEmpty()) ||
+                (this->stockPurchaseYeasts       && !this->stockPurchaseYeasts      ->isEmpty());
+      }
    };
 
    /**

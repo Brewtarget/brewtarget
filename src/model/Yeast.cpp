@@ -22,12 +22,16 @@
 
 #include <QDebug>
 
+#include <boost/container/flat_set.hpp>
+
 #include "database/ObjectStoreWrapper.h"
 #include "measurement/PhysicalConstants.h"
+#include "measurement/Unit.h"
 #include "model/Folder.h"
 #include "model/StockPurchaseYeast.h"
 #include "model/NamedParameterBundle.h"
 #include "model/Recipe.h"
+#include "model/RecipeAdditionYeast.h"
 #include "utils/AutoCompare.h"
 
 #ifdef MANUALLY_INCLUDE_MOC
@@ -54,6 +58,9 @@ QString Yeast::localisedName_maxReuse                 () { return tr("Max Reuse"
 QString Yeast::localisedName_maxTemperature_c         () { return tr("Max Temperature"             ); }
 QString Yeast::localisedName_minTemperature_c         () { return tr("Min Temperature"             ); }
 QString Yeast::localisedName_notes                    () { return tr("Notes"                       ); }
+QString Yeast::localisedName_packetSize               () { return tr("Packet Size"                 ); }
+QString Yeast::localisedName_packetSizeQuantity       () { return tr("Packet Size Quantity"        ); }
+QString Yeast::localisedName_packetSizeUnit           () { return tr("Packet Size Unit"            ); }
 QString Yeast::localisedName_phenolicOffFlavorPositive() { return tr("Phenolic Off Flavor Positive"); }
 QString Yeast::localisedName_productId                () { return tr("Product ID"                  ); }
 QString Yeast::localisedName_type                     () { return tr("Type"                        ); }
@@ -163,7 +170,10 @@ bool Yeast::compareWith(NamedEntity const & other, QList<BtStringConst const *> 
       AUTO_PROPERTY_COMPARE(this, rhs, m_killerProducingK2Toxin   , PropertyNames::Yeast::killerProducingK2Toxin   , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE(this, rhs, m_killerProducingK28Toxin  , PropertyNames::Yeast::killerProducingK28Toxin  , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE(this, rhs, m_killerProducingKlusToxin , PropertyNames::Yeast::killerProducingKlusToxin , propertiesThatDiffer) &&
-      AUTO_PROPERTY_COMPARE(this, rhs, m_killerNeutral            , PropertyNames::Yeast::killerNeutral            , propertiesThatDiffer)
+      AUTO_PROPERTY_COMPARE(this, rhs, m_killerNeutral            , PropertyNames::Yeast::killerNeutral            , propertiesThatDiffer) &&
+      // Our own extensions.  NB: We compare packetSize rather than packetSizeQuantity and packetSizeUnit, because the
+      // latter is meaningless when the former is not set.
+      AUTO_PROPERTY_COMPARE_FN(this, rhs, packetSize              , PropertyNames::Yeast::packetSize               , propertiesThatDiffer)
    );
 }
 
@@ -195,6 +205,10 @@ TypeLookup const Yeast::typeLookup {
       PROPERTY_TYPE_LOOKUP_ENTRY(Yeast, killerProducingK28Toxin  , m_killerProducingK28Toxin  , BOOL_INFO_NO_YES                             ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Yeast, killerProducingKlusToxin , m_killerProducingKlusToxin , BOOL_INFO_NO_YES                             ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Yeast, killerNeutral            , m_killerNeutral            , BOOL_INFO_NO_YES                             ),
+      // ⮜⮜⮜ All below are our own extensions -- ie not in BeerXML or BeerJSON ⮞⮞⮞
+      PROPERTY_TYPE_LOOKUP_NO_MV(Yeast, packetSize               , packetSize                 , Yeast::validPacketSizeMeasures, DisplayInfo::Precision{1}),
+      PROPERTY_TYPE_LOOKUP_ENTRY(Yeast, packetSizeQuantity       , m_packetSizeQuantity       , Yeast::validPacketSizeMeasures),
+      PROPERTY_TYPE_LOOKUP_ENTRY(Yeast, packetSizeUnit           , m_packetSizeUnit                                                          ),
       // Legacy property for BeerXML
       PROPERTY_TYPE_LOOKUP_NO_MV(Yeast, attenuationTypical_pct   , attenuationTypical_pct     ,           NonPhysicalQuantity::Percentage    ),
    },
@@ -231,7 +245,9 @@ Yeast::Yeast(QString const & name) :
    m_killerProducingK2Toxin   {std::nullopt},
    m_killerProducingK28Toxin  {std::nullopt},
    m_killerProducingKlusToxin {std::nullopt},
-   m_killerNeutral            {std::nullopt} {
+   m_killerNeutral            {std::nullopt},
+   m_packetSizeQuantity       {std::nullopt},
+   m_packetSizeUnit           {&Measurement::Units::kilograms} {
 
    CONSTRUCTOR_END
    return;
@@ -260,7 +276,24 @@ Yeast::Yeast(NamedParameterBundle const & namedParameterBundle) :
    SET_REGULAR_FROM_NPB (m_killerProducingK2Toxin           , namedParameterBundle, PropertyNames::Yeast::killerProducingK2Toxin   , std::nullopt),
    SET_REGULAR_FROM_NPB (m_killerProducingK28Toxin          , namedParameterBundle, PropertyNames::Yeast::killerProducingK28Toxin  , std::nullopt),
    SET_REGULAR_FROM_NPB (m_killerProducingKlusToxin         , namedParameterBundle, PropertyNames::Yeast::killerProducingKlusToxin , std::nullopt),
-   SET_REGULAR_FROM_NPB (m_killerNeutral                    , namedParameterBundle, PropertyNames::Yeast::killerNeutral            , std::nullopt) {
+   SET_REGULAR_FROM_NPB (m_killerNeutral                    , namedParameterBundle, PropertyNames::Yeast::killerNeutral            , std::nullopt),
+   m_packetSizeQuantity       {std::nullopt},
+   m_packetSizeUnit           {&Measurement::Units::kilograms} {
+   //
+   // From the DB, we get packetSizeQuantity and packetSizeUnit; from dotBeer, we get packetSize.  This is the same as
+   // for IngredientAmount::amount, so we use the same NamedParameterBundle logic.
+   //
+   std::optional<Measurement::Amount> const packetSize =
+      namedParameterBundle.amountVal<std::optional<Measurement::Amount>>(PropertyNames::Yeast::packetSize,
+                                                                         PropertyNames::Yeast::packetSizeQuantity,
+                                                                         PropertyNames::Yeast::packetSizeUnit,
+                                                                         Measurement::Units::kilograms);
+   if (packetSize) {
+      Measurement::Amount const canonicalPacketSize = packetSize->toCanonical();
+      this->m_packetSizeQuantity = canonicalPacketSize.quantity;
+      this->m_packetSizeUnit     = canonicalPacketSize.unit;
+   }
+
    // If we're being constructed from a BeerXML file, then we might only have typical attenuation rather than min and
    // max.  Best we can do in that scenario is set min and max to the supplied value.
    if (namedParameterBundle.contains(PropertyNames::Yeast::attenuationTypical_pct)) {
@@ -294,7 +327,9 @@ Yeast::Yeast(Yeast const & other) :
    m_killerProducingK2Toxin   {other.m_killerProducingK2Toxin   },
    m_killerProducingK28Toxin  {other.m_killerProducingK28Toxin  },
    m_killerProducingKlusToxin {other.m_killerProducingKlusToxin },
-   m_killerNeutral            {other.m_killerNeutral            } {
+   m_killerNeutral            {other.m_killerNeutral            },
+   m_packetSizeQuantity       {other.m_packetSizeQuantity       },
+   m_packetSizeUnit           {other.m_packetSizeUnit           } {
 
    CONSTRUCTOR_END
    return;
@@ -325,6 +360,17 @@ std::optional<bool>                Yeast::killerProducingK2Toxin   () const { re
 std::optional<bool>                Yeast::killerProducingK28Toxin  () const { return                    m_killerProducingK28Toxin  ; }
 std::optional<bool>                Yeast::killerProducingKlusToxin () const { return                    m_killerProducingKlusToxin ; }
 std::optional<bool>                Yeast::killerNeutral            () const { return                    m_killerNeutral            ; }
+// ⮜⮜⮜ All below are our own extensions -- ie not in BeerXML or BeerJSON ⮞⮞⮞
+std::optional<double>              Yeast::packetSizeQuantity       () const { return                    m_packetSizeQuantity       ; }
+Measurement::Unit const *          Yeast::packetSizeUnit           () const { return                    m_packetSizeUnit           ; }
+
+std::optional<Measurement::Amount> Yeast::packetSize() const {
+   if (!this->m_packetSizeQuantity) {
+      return std::nullopt;
+   }
+   return Measurement::Amount{*this->m_packetSizeQuantity, *this->m_packetSizeUnit};
+}
+
 
 //============================================= "SETTER" MEMBER FUNCTIONS ==============================================
 // It seems a bit of overkill to enforce absolute zero as the lowest allowable temperature, but we do
@@ -350,12 +396,71 @@ void Yeast::setKillerProducingK2Toxin   (std::optional<bool>         const   val
 void Yeast::setKillerProducingK28Toxin  (std::optional<bool>         const   val) { SET_AND_NOTIFY(PropertyNames::Yeast::killerProducingK28Toxin  , m_killerProducingK28Toxin  , val); return; }
 void Yeast::setKillerProducingKlusToxin (std::optional<bool>         const   val) { SET_AND_NOTIFY(PropertyNames::Yeast::killerProducingKlusToxin , m_killerProducingKlusToxin , val); return; }
 void Yeast::setKillerNeutral            (std::optional<bool>         const   val) { SET_AND_NOTIFY(PropertyNames::Yeast::killerNeutral            , m_killerNeutral            , val); return; }
+// ⮜⮜⮜ All below are our own extensions -- ie not in BeerXML or BeerJSON ⮞⮞⮞
+void Yeast::setPacketSizeQuantity       (std::optional<double>       const   val) { SET_AND_NOTIFY(PropertyNames::Yeast::packetSizeQuantity       , m_packetSizeQuantity       , this->enforceMin(val, "packet size")); return; }
+
+void Yeast::setPacketSizeUnit(Measurement::Unit const * const val) {
+   // It's a coding error to supply a null pointer, a unit that is not canonical, or one that isn't mass or volume
+   Q_ASSERT(val);
+   Q_ASSERT(val->isCanonical());
+   Q_ASSERT(Measurement::isValid(Yeast::validPacketSizeMeasures, val->getPhysicalQuantity()));
+   SET_AND_NOTIFY(PropertyNames::Yeast::packetSizeUnit, m_packetSizeUnit, val);
+   return;
+}
+
+void Yeast::setPacketSize(std::optional<Measurement::Amount> const & val) {
+   //
+   // As in IngredientAmount::doSetAmount, we update one DB column per property, hence the split into two separate calls
+   // here.  We then need to send a change notification for packetSize itself, as nothing else will.
+   //
+   bool changed = false;
+   if (!val) {
+      // We leave the unit as it is, as it's not meaningful when there is no quantity
+      changed = SET_AND_NOTIFY(PropertyNames::Yeast::packetSizeQuantity, m_packetSizeQuantity, std::optional<double>{});
+   } else {
+      Measurement::Amount const canonicalVal = val->toCanonical();
+      if (!Measurement::isValid(Yeast::validPacketSizeMeasures, canonicalVal.unit->getPhysicalQuantity())) {
+         // It's a coding error if we get here, as the UI and serialisation should only give us mass or volume
+         qCritical() << Q_FUNC_INFO << "Ignoring invalid packet size" << canonicalVal << "for yeast #" << this->key();
+         Q_ASSERT(false);
+         return;
+      }
+      // Set the unit first, so that, if we are notifying about the quantity changing, the unit is already right
+      changed |= SET_AND_NOTIFY(PropertyNames::Yeast::packetSizeUnit    , m_packetSizeUnit    , canonicalVal.unit);
+      changed |= SET_AND_NOTIFY(PropertyNames::Yeast::packetSizeQuantity, m_packetSizeQuantity,
+                                this->enforceMin(std::optional<double>{canonicalVal.quantity}, "packet size"));
+   }
+   if (changed) {
+      this->notifyPropertyChange(PropertyNames::Yeast::packetSize);
+   }
+   return;
+}
 
 double Yeast::attenuationTypical_pct() const {
    if (m_attenuationMin_pct && m_attenuationMax_pct) {
       return (*m_attenuationMin_pct + *m_attenuationMax_pct) / 2.0;
    }
    return Yeast::DefaultAttenuation_pct;
+}
+
+int Yeast::numRecipesMeasuringInPackets() const {
+   //
+   // This is similar to Recipe::numRecipesUsing, except we only care about the recipe additions that are measured in
+   // packets.
+   //
+   boost::container::flat_set<int> matchingRecipeIds;
+   return ObjectStoreWrapper::numMatching<RecipeAdditionYeast>(
+      [&](RecipeAdditionYeast const * addition) {
+         if (!addition->deleted() &&
+             addition->recipeId() > 0 &&
+             !addition->recipe()->deleted() &&
+             addition->ingredientId() == this->key() &&
+             addition->measure() == Measurement::PhysicalQuantity::Count) {
+            return matchingRecipeIds.emplace(addition->recipeId()).second;
+         }
+         return false;
+      }
+   );
 }
 
 // This class supports NamedEntity::numRecipesUsedIn

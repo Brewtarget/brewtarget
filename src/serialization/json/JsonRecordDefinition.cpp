@@ -40,6 +40,7 @@ namespace {
       {JsonRecordDefinition::FieldType::RequiredConstant          , QObject::tr("Required-Constant"             )},
       {JsonRecordDefinition::FieldType::FolderPath                , QObject::tr("Folder-Path"                   )},
       {JsonRecordDefinition::FieldType::LocalId                   , QObject::tr("Local-ID"                      )},
+      {JsonRecordDefinition::FieldType::CurrencyAmount            , QObject::tr("Currency-Amount"               )},
    };
 }
 
