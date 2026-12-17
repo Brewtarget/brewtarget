@@ -1979,6 +1979,8 @@ void SerializationTests::testDotBeerStockPurchases() {
    yeastPurchase->setName("SP Test Yeast Purchase");
    yeastPurchase->setDateReceived(dateReceived);
    yeastPurchase->setAmount(Measurement::Amount{3.0, Measurement::Units::numberOf});
+   // Yen have no minor units, so this checks we don't get the amount out by a factor of 100
+   yeastPurchase->setPurchasePrice(CurrencyAmount{"JPY", 1500.0});
    ObjectStoreWrapper::insert(yeastPurchase);
 
    //
@@ -2059,6 +2061,8 @@ void SerializationTests::testDotBeerStockPurchases() {
       QVERIFY2(yeastPurchaseJson, qPrintable(dotBeer));
       QVERIFY(yeastPurchaseJson->at("amount_received").at("unit").as_string() == "count");
       QVERIFY(fuzzyComp(yeastPurchaseJson->at("amount_received").at("value").to_number<double>(), 3.0, 0.0001));
+      QVERIFY(yeastPurchaseJson->at("purchase_price").at("iso_alphabetic_code").as_string() == "JPY");
+      QVERIFY(fuzzyComp(yeastPurchaseJson->at("purchase_price").at("amount").to_number<double>(), 1500.0, 0.0001));
    }
 
    //
@@ -2138,6 +2142,7 @@ void SerializationTests::testDotBeerStockPurchases() {
    );
    QVERIFY2(rereadYeastPurchase, "Yeast stock purchase not read back");
    QVERIFY(rereadYeastPurchase->amountReceived() == yeastPurchase->amountReceived());
+   QVERIFY(rereadYeastPurchase->purchasePrice() == yeastPurchase->purchasePrice());
 
    //
    // If we delete the re-read hop purchase and read the file in again, then the recipe is a duplicate, so its brew log

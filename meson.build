@@ -2125,6 +2125,7 @@ test('Test water density'                    , testRunner, args : ['MeasurementT
 test('Test wort composition'                 , testRunner, args : ['MeasurementTests', 'testWortComposition'                 ], suite : 'measurement')
 test('Test priming'                          , testRunner, args : ['MeasurementTests', 'testPriming'                         ], suite : 'measurement')
 test('Test percentage decimal places'        , testRunner, args : ['MeasurementTests', 'testPercentageDecimalPlaces'         ], suite : 'measurement')
+test('Test currency amount'                  , testRunner, args : ['MeasurementTests', 'testCurrencyAmount'                  ], suite : 'measurement')
 test('Test dimensionless decimal places'     , testRunner, args : ['MeasurementTests', 'testDimensionlessDecimalPlaces'      ], suite : 'measurement')
 test('Test recipe calculations - all grain'  , testRunner, args : ['RecipeCalcTests', 'recipeCalcTest_allGrain'              ], suite : 'recipe')
 test('Test post boil loss OG'                , testRunner, args : ['RecipeCalcTests', 'postBoilLossOgTest'                   ], suite : 'recipe')

@@ -41,6 +41,9 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   received is filled in from the amount ordered
 
 ### Bug Fixes
+* Prices in currencies that don't have 2 decimal places (eg Japanese yen, which has none, or Kuwaiti dinar, which has 3)
+  were stored and shown wrongly.  Existing prices in these currencies are corrected when you upgrade.  Also corrected
+  the currency codes for Sierra Leonean leone (SLE) and Zimbabwe Gold (ZWG), and added the Venezuelan digital bolívar
 * Recipe taste rating - UI does not allow decimals [1186](https://github.com/Brewtarget/brewtarget/issues/1186)
 * Recipe::tasteRating should be an optional field [1222](https://github.com/Brewtarget/brewtarget/issues/1222)
 

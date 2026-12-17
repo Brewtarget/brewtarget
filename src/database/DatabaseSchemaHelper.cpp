@@ -3897,55 +3897,67 @@ namespace {
     *          - Style::ogMin, Style::ogMax, Style::fgMin, Style::fgMax, Style::ibuMin, Style::ibuMax,
     *            Style::colorMin_srm, Style::colorMax_srm
     *
-    *        The columns are already nullable, so we just need to convert the existing zeroes (which, in practice, mean
-    *        "not set") to NULL.
-    *
-    *        For specific gravity, priming sugar equivalent and keg priming factor, 0 is not a meaningful value, so we
-    *        can treat it as "not set" without further checks.  Similarly, a taste rating of 0 is, in practice, never a
-    *        real score.  A carbonation temperature of 0°C is conceivable, but the field is not shown in the UI, so the
-    *        only way it gets a value other than the default 0 is from importing a BeerXML file.
-    *
-    *        For IBU and color, a minimum of 0 is (at least for IBU) a legitimate value (eg BJCP gives 0-10 IBUs for
-    *        Lambic), so we only treat the range as "not set" when both ends are 0.
-    *
-    *        Similarly, Instruction::interval_mins is now optional, with 0 (which is not displayed) becoming NULL.
-    *
-    *        Also, drop the unused has_timer, timer_value and completed columns from instruction, and the
+    *        Drop the unused has_timer, timer_value and completed columns from instruction, and the
     *        ibu_gal_per_lb column (bitterness of pre-hopped extracts, which we no longer support) from fermentable.
     *
-    *        Also, add Yeast::packetSize (stored as packet_size_quantity and packet_size_unit).  Existing yeasts don't
-    *        have a packet size, so packet_size_quantity is NULL.  The unit column is not optional (see comment in
-    *        model/Yeast.h), so we set it to kilograms, which is the canonical unit of mass.
+    *        Add Yeast::packetSize (stored as packet_size_quantity and packet_size_unit).
     *
-    *        Also, every stock purchase now needs at least one of date ordered and date received (as enforced by the
-    *        stock purchase editors and required by dotBeer).  Before this, it was possible to create, in the editor, a
-    *        purchase with neither date.  (Inventory entries migrated from the old xxx_in_inventory tables were already
-    *        given today's date as their date received in migrate_to_19.)  So, for any purchase with neither date, we
-    *        set today's date: as the date received if something was received (amount received non-zero), otherwise as
-    *        the date ordered (since an amount received of zero means "ordered but not yet received").  The date might
-    *        not be accurate, but the user can edit it.
+    *        Every stock purchase now needs at least one of date ordered and date received (as enforced by the stock
+    *        purchase editors and required by dotBeer).
+    *
+    *        Also fix some errors in how we store money amounts for certain currencies.
     */
    bool migrate_to_25([[maybe_unused]] Database & db, BtSqlQuery & q) {
       QVector<QueryAndParameters> const migrationQueries{
+         //
+         // These are the fields that now become optional
+         //
+         // The columns are already nullable, so, in most cases, we just need to convert the existing zeroes (which, in
+         // practice, mean "not set") to NULL.
+         //
          {QString("UPDATE recipe SET taste_rating        = NULL WHERE taste_rating        = 0")},
          {QString("UPDATE recipe SET carbonationtemp_c   = NULL WHERE carbonationtemp_c   = 0")},
          {QString("UPDATE recipe SET priming_sugar_equiv = NULL WHERE priming_sugar_equiv = 0")},
          {QString("UPDATE recipe SET keg_priming_factor  = NULL WHERE keg_priming_factor  = 0")},
+         // For specific gravity, priming sugar equivalent and keg priming factor, 0 is not a meaningful value, so we
+         // can treat it as "not set" without further checks.  Similarly, a taste rating of 0 is, in practice, never a
+         // real score.  A carbonation temperature of 0°C is conceivable, but the field is not shown in the UI, so the
+         // only way it gets a value other than the default 0 is from importing a BeerXML file.
          {QString("UPDATE style SET og_min = NULL WHERE og_min <= 0")},
          {QString("UPDATE style SET og_max = NULL WHERE og_max <= 0")},
          {QString("UPDATE style SET fg_min = NULL WHERE fg_min <= 0")},
          {QString("UPDATE style SET fg_max = NULL WHERE fg_max <= 0")},
+         // For IBU and color, a minimum of 0 is (at least for IBU) a legitimate value (eg BJCP gives 0-10 IBUs for
+         // Lambic), so we only treat the range as "not set" when both ends are 0.
          {QString("UPDATE style SET ibu_min   = NULL, ibu_max   = NULL WHERE ibu_min   = 0 AND ibu_max   = 0")},
          {QString("UPDATE style SET color_min = NULL, color_max = NULL WHERE color_min = 0 AND color_max = 0")},
+         // Similarly, Instruction::interval_mins is now optional, with 0 (which is not displayed) becoming NULL.
          {QString("UPDATE instruction SET interval_mins = NULL WHERE interval_mins = 0")},
+
+         //
+         // Drop columns we don't use (from instruction) or no longer support (from fermentable)
+         //
          {QString("ALTER TABLE instruction DROP COLUMN has_timer")},
          {QString("ALTER TABLE instruction DROP COLUMN timer_value")},
          {QString("ALTER TABLE instruction DROP COLUMN completed")},
          {QString("ALTER TABLE fermentable DROP COLUMN ibu_gal_per_lb")},
+
+         //
+         // Add packet size to yeast.  Existing yeasts don't have a packet size, so packet_size_quantity is NULL.  The
+         // unit column is not optional (see comment in model/Yeast.h), so we set it to kilograms, our canonical unit of
+         // mass.
+         //
          {QString("ALTER TABLE yeast ADD COLUMN packet_size_quantity %1").arg(db.getDbNativeTypeName<double>())},
          {QString("ALTER TABLE yeast ADD COLUMN packet_size_unit     %1").arg(db.getDbNativeTypeName<QString>())},
          {QString("UPDATE yeast SET packet_size_unit = ?"), {QVariant{QString{"kilograms"}}}},
       };
+      //
+      // In earlier versions of the code, it was possible to create a purchase with neither date ordered nor date
+      // received.  (Though Inventory entries migrated from the old xxx_in_inventory tables were already given a date
+      // received in migrate_to_19.)  For any purchase with neither date, we set today's date: as the date received if
+      // something was received (amount received non-zero), otherwise as the date ordered (since an amount received of
+      // zero means "ordered but not yet received").  The date might not be accurate, but the user can edit it.
+      //
       QVector<QueryAndParameters> stockPurchaseQueries;
       for (char const * const tableName : {"fermentable_stock_purchase",
                                            "hop_stock_purchase",
@@ -3962,6 +3974,47 @@ namespace {
                      "WHERE date_ordered IS NULL AND date_received IS NULL").arg(tableName),
              {QVariant{QDate::currentDate()}}}
          );
+      }
+      //
+      // Money amounts (on stock purchases) used to be stored in hundredths of the currency unit regardless of currency.
+      // We now use the number of decimal places that ISO 4217 specifies for the currency (see comment on
+      // CurrencyAmount::m_totalAsCents).  Existing amounts in currencies with 0 decimal places (eg Japanese yen) need
+      // dividing by 100, and existing amounts in currencies with 3 decimal places (eg Kuwaiti dinar) need multiplying
+      // by 10.  The lists of currencies are deliberately hard-coded here, rather than taken from
+      // CurrencyInfo::getAll(), so that this migration does not change if that list changes in future.
+      //
+      // Also, we used to use incorrect currency codes for the Sierra Leonean leone and Zimbabwe Gold, which we fix.
+      //
+      QString const zeroDecimalPlaceCurrencies{
+         "'BIF', 'CLP', 'DJF', 'GNF', 'ISK', 'JPY', 'KMF', 'KRW', 'PYG', 'RWF', 'UGX', 'VND', 'VUV', 'XAF', 'XOF', 'XPF'"
+      };
+      QString const threeDecimalPlaceCurrencies{
+         "'BHD', 'IQD', 'JOD', 'KWD', 'LYD', 'OMR', 'TND'"
+      };
+      for (char const * const tableName : {"fermentable_stock_purchase",
+                                           "hop_stock_purchase",
+                                           "misc_stock_purchase",
+                                           "yeast_stock_purchase"}) {
+         for (char const * const columnName : {"purchase_price", "purchase_tax", "shipping_cost"}) {
+            stockPurchaseQueries.append(
+               {QString("UPDATE %1 SET %2 = CAST(ROUND(%2 / 100.0) AS INTEGER) "
+                        "WHERE %2 IS NOT NULL AND %2_currency IN (%3)").arg(QString{tableName},
+                                                                          QString{columnName},
+                                                                          zeroDecimalPlaceCurrencies)}
+            );
+            stockPurchaseQueries.append(
+               {QString("UPDATE %1 SET %2 = %2 * 10 "
+                        "WHERE %2 IS NOT NULL AND %2_currency IN (%3)").arg(QString{tableName},
+                                                                          QString{columnName},
+                                                                          threeDecimalPlaceCurrencies)}
+            );
+            stockPurchaseQueries.append(
+               {QString("UPDATE %1 SET %2_currency = 'SLE' WHERE %2_currency = 'SLL'").arg(QString{tableName}, QString{columnName})}
+            );
+            stockPurchaseQueries.append(
+               {QString("UPDATE %1 SET %2_currency = 'ZWG' WHERE %2_currency = 'ZWL'").arg(QString{tableName}, QString{columnName})}
+            );
+         }
       }
       return executeSqlQueries(q, migrationQueries) && executeSqlQueries(q, stockPurchaseQueries);
    }

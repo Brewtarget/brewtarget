@@ -71,20 +71,25 @@ public:
    QString m_unitSymbol;
 
    /**
-    * \brief ISO 4217 doesn't include the name of the minor units of currency (eg cents, pence, etc).  We call it
+    * \brief ISO 4217 doesn't include the name of the minor units of currency (eg cents, pence, etc).  We call minor
+    *        units "cents" in the code as it's a snappier name used by several major currencies.
     */
    QString m_centsName;
 
    /**
-    * \brief In ISO 4217 this is the "minor unit fraction".  But our name is more intuitive.  "0" means that there is no
-    *        minor unit for the currency, whereas "1", "2" and "3" signify a ratio of 10:1, 100:1 and 1000:1
-    *        respectively.
+    * \brief This name isn't used in ISO 4217, but the same idea is there to define the size ration between the major
+    *        and minor units of the currency.  "0" means that there is no minor unit for the currency, whereas "1", "2"
+    *        and "3" signify a ratio of 10:1, 100:1 and 1000:1 respectively.
+    *
+    *        This is what determines how \c CurrencyAmount stores amounts in this currency -- see
+    *        \c minorUnitsPerMajorUnit and \c CurrencyAmount::m_totalAsCents.
     */
    int m_numDigitsAfterDecimal;
 
    /**
     * \brief In theory this can be derived from numDigitsAfterDecimal, but, in a few cases, it cannot.  Eg one
-    *        Mauritanian Ouguiya is worth five Khoums.
+    *        Mauritanian Ouguiya is worth five Khoums.  This is for information only: what we use for storage and
+    *        display is \c m_numDigitsAfterDecimal, which, per ISO 4217, is 2 for the Mauritanian Ouguiya.
     *
     *        0 means there are no "cents" (aka minor units).
     */
@@ -98,6 +103,13 @@ public:
                 QString const & centsName            ,
                 int     const   numDigitsAfterDecimal,
                 int     const   centsPerUnit         );
+
+   /**
+    * \brief The number of "minor units" we use to represent one unit of the currency -- ie 10 to the power of
+    *        \c m_numDigitsAfterDecimal.  Eg 100 for euros, 1 for Japanese yen (which have no minor units), and 1000
+    *        for Kuwaiti dinars.
+    */
+   int minorUnitsPerMajorUnit() const;
 
    static std::vector<CurrencyInfo> const & getAll();
 
@@ -122,8 +134,9 @@ public:
  *              \c QLocale::CurrencySymbol      = Symbol ($, £, €, etc)
  *              \c QLocale::CurrencyDisplayName = User readable name (Dollars, Pounds, Euros, etc)
  *
- *        So this class gives us "just enough" functionality to handle any currency whose principal subunit (if any) is
- *        1/100 of the main unit -- which is most (but not all) currencies.
+ *        So this class gives us "just enough" functionality to handle currencies, including those whose minor unit (if
+ *        any) is not 1/100 of the main unit.  We use the number of decimal places that ISO 4217 specifies for each
+ *        currency (see \c CurrencyInfo::m_numDigitsAfterDecimal).
  *
  *        NOTE: This lives with the "measurement" code for want of a better home but, for now at least, I didn't put it
  *              in the \c Measurement namespace as it's not really a measurement.
@@ -133,22 +146,32 @@ struct CurrencyAmount {
     * \brief The ISO-4217 alphabetic code of the currency.  This is the canonical way for unambiguously referring to
     *        different currencies.
     */
-   CurrencyInfo const * m_currencyInfo;
+   CurrencyInfo const * m_currencyInfo = nullptr;
 
    /**
     * \brief This is the actual stored value: the total amount converted to "cents", ie the minor units of the main
     *        currency unit, which are typically hundredths of it.  (Eg this is cents for dollars; cents/centimes for
-    *        euros, pence/piastre/etc for pounds.)
+    *        euros, pence for pounds.)
     *
-    *        Despite the name, we also handle other cases:
-    *          - For a small number of currencies, the minor units are not hundredths but, instead are thousandths or
-    *            twentieths.  We just use a different multiplier for these.
-    *          - A few currencies have no minor units.  So we just store major units in this value.
-    *          - In some cases, minor units exist but are not in common usage.  Where the minor units have been
-    *            officially removed from circulation (eg the "sen" and "rin" subdivisions of Japanese yen were removed
-    *            from circulation in 1953), we'll treat the currency as having no minor units.
+    *        More precisely, "cents" here means the smallest unit given by the number of decimal places that ISO 4217
+    *        specifies for the currency (\c CurrencyInfo::m_numDigitsAfterDecimal).  So, despite the name, we also
+    *        handle other cases:
+    *          - For a small number of currencies (eg Kuwaiti dinar, Bahraini dinar), ISO 4217 specifies 3 decimal
+    *            places, so this value is in thousandths of the main unit (eg fils).
+    *          - A few currencies have no minor units, or have minor units that are no longer in use (eg the "sen" and
+    *            "rin" subdivisions of Japanese yen were removed from circulation in 1953), and ISO 4217 specifies 0
+    *            decimal places for them.  For these, we just store major units in this value -- eg for Japanese yen,
+    *            it is a number of yen.
+    *          - Where the minor unit is not a decimal subdivision (eg one Mauritanian Ouguiya is five Khoums), we
+    *            follow ISO 4217, which gives 2 decimal places, so this value is in hundredths of the main unit.
+    *
+    *        Note that, being an \c int, this can hold amounts up to about 2.1 billion "cents".  That's ample for most
+    *        currencies, but, for currencies with a lot of units to the euro/dollar etc and 2 decimal places (eg
+    *        Indonesian rupiah), it's not that much.  A possible future enhancement would be to change this to a 64-bit
+    *        integer (which would also need the DB columns for money amounts changing to BIGINT on PostgreSQL --
+    *        SQLite's INTEGER is already 64-bit).
     */
-   int m_totalAsCents;
+   int m_totalAsCents = 0;
 
    /**
     * \brief Construct from display value.
@@ -212,7 +235,8 @@ struct CurrencyAmount {
    QString asDisplayable() const;
 
    /**
-    * \brief This returns the "cents" part of the amount, ie an integer between 0 and 99.
+    * \brief This returns the "cents" part of the amount, ie an integer between 0 and 99 for most currencies (but
+    *        between 0 and 999 for currencies with 3 decimal places, and always 0 for currencies with no minor units).
     */
    int centsPart() const;
 
