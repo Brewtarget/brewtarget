@@ -496,11 +496,8 @@ std::optional<Measurement::Amount> Yeast::convertAmount(Measurement::Amount cons
 }
 
 QString Yeast::displayAmount(Measurement::Amount const & amount) const {
-   // Small tolerance so that rounding errors don't turn, eg, 2.0000000001 packets into 3
-   constexpr double tolerance = 0.000001;
-   auto const isWholeNumber = [](double const value) { return std::abs(value - std::round(value)) < tolerance; };
-   auto const numPacketsText = [&](double const numPackets) {
-      if (isWholeNumber(numPackets)) {
+   auto const numPacketsText = [](double const numPackets) {
+      if (IngredientAmountUtils::isWholeCount(numPackets)) {
          return tr("%n packet(s)", "", static_cast<int>(std::round(numPackets)));
       }
       return tr("%L1 packets").arg(numPackets, 0, 'g', 3);
@@ -528,13 +525,13 @@ QString Yeast::displayAmount(Measurement::Amount const & amount) const {
    if (!asPackets) {
       return Measurement::displayAmount(amount);
    }
-   if (isWholeNumber(asPackets->quantity)) {
+   if (IngredientAmountUtils::isWholeCount(asPackets->quantity)) {
       return tr("%1 (%2)").arg(Measurement::displayAmount(amount), numPacketsText(asPackets->quantity));
    }
    //
    // Show what the whole number of packets you'd actually use would weigh (or measure)
    //
-   double const wholePackets = std::max(std::ceil(asPackets->quantity - tolerance), 1.0);
+   double const wholePackets = std::max(IngredientAmountUtils::countForQuantity(asPackets->quantity), 1);
    std::optional<Measurement::Amount> const wholePacketsAmount = this->convertAmount(
       Measurement::Amount{wholePackets, Measurement::Units::numberOf}, physicalQuantity
    );

@@ -1597,6 +1597,7 @@
     <addaction name="actionNewRecipe"/>
     <addaction name="separator"/>
     <addaction name="actionImportFromXml"/>
+    <addaction name="actionExportCurrentRecipe"/>
     <addaction name="actionExportSelected"/>
     <addaction name="actionExportEverything"/>
     <addaction name="menuDatabase"/>
@@ -1769,6 +1770,18 @@
    <!-- As above, the entire text of this field is overwritten in a call to actionAbout->setToolTip() in
         MainWindow::MainWindow() -->
     <string notr="true">About $CONFIG_APPLICATION_NAME_UC</string>
+   </property>
+  </action>
+  <action name="actionExportCurrentRecipe">
+   <property name="icon">
+    <iconset resource="../resources.qrc">
+     <normaloff>:/images/smallOutArrow.svg</normaloff>:/images/smallOutArrow.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Export &amp;Current Recipe to File</string>
+   </property>
+   <property name="toolTip">
+    <string>Export the recipe shown in the main window, and everything it uses, to a dotBeer, BeerJSON or BeerXML file</string>
    </property>
   </action>
   <action name="actionExportSelected">

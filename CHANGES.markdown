@@ -35,8 +35,9 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   yeast bought by the gram can be used for a recipe that measures it in packets
 * Stock purchases, and what was done with the stock, are now read from and written to dotBeer files.  To export
   particular stock purchases, right-click them in the inventory window and choose Export
-* The File menu's "Export to File" is now two items: "Export Selected to File" (what's selected in the tree on the left)
-  and "Export Everything to File" (the whole database, including stock purchases if exporting to dotBeer)
+* The File menu's "Export to File" is now three items: "Export Current Recipe to File" (which is what "Export to File"
+  used to do), "Export Selected to File" (what's selected in the tree on the left) and "Export Everything to File" (the
+  whole database, including stock purchases if exporting to dotBeer)
 * Where a yeast's stock is measured in packets, "Brew It!" now takes whole packets (eg 2 packets for a recipe needing
   1.5), and the stock check rounds the number of packets to buy up to a whole number
 * The recipe printout and brew day instructions show yeast amounts with their equivalent in packets, or in mass or

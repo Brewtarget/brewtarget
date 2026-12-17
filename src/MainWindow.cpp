@@ -1656,12 +1656,15 @@ void MainWindow::setupTriggers() {
 
    connect(actionNewRecipe                 , &QAction::triggered, this                                      , &MainWindow::newRecipe             ); // > File > New Recipe
    connect(actionImportFromXml             , &QAction::triggered, this                                      , &MainWindow::importFiles           ); // > File > Import Recipes
+   connect(actionExportCurrentRecipe       , &QAction::triggered, this                                      , &MainWindow::exportCurrentRecipe   ); // > File > Export Current Recipe to File
    connect(actionExportSelected            , &QAction::triggered, this                                      , &MainWindow::exportSelected        ); // > File > Export Selected to File
    connect(actionExportEverything          , &QAction::triggered, this                                      , &MainWindow::exportEverything      ); // > File > Export Everything to File
    //
-   // "Export Selected to File" only makes sense if something is selected in one of the trees
+   // "Export Current Recipe to File" only makes sense if there is a current recipe, and "Export Selected to File" only
+   // makes sense if something is selected in one of the trees
    //
    connect(menuFile, &QMenu::aboutToShow, this, [this]() {
+      this->actionExportCurrentRecipe->setEnabled(this->pimpl->m_recipeObs != nullptr);
       TreeView const * activeTreeView = this->getActiveTreeView();
       this->actionExportSelected->setEnabled(activeTreeView &&
                                              activeTreeView->selectionModel()->hasSelection());
@@ -2660,6 +2663,21 @@ namespace {
       }
       return result;
    }
+}
+
+void MainWindow::exportCurrentRecipe() {
+   if (!this->pimpl->m_recipeObs) {
+      // Normally the menu item is disabled in this case, but this is belt-and-braces
+      return;
+   }
+
+   QList<Recipe const *> recipes;
+   recipes.append(this->pimpl->m_recipeObs);
+
+   // "/" means we keep the recipe's full folder path
+   bool const exportResult = ImportExport::exportToFile(QString{"/"}, recipes);
+   this->updateStatus(exportResult ? tr("Wrote recipe to file") : tr("Error writing recipe to file"));
+   return;
 }
 
 void MainWindow::exportEverything() {

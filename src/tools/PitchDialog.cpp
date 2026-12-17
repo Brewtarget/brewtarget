@@ -29,6 +29,7 @@
 #include "Localization.h"
 #include "measurement/Measurement.h"
 #include "measurement/Unit.h"
+#include "model/IngredientAmount.h"
 #include "model/RecipeAdditionYeast.h"
 #include "model/Yeast.h"
 #include "PersistentSettings.h"
@@ -138,7 +139,7 @@ void PitchDialog::showRecipeYeast(double const cellsNeeded,
        info.packetSize->unit->getPhysicalQuantity() == Measurement::PhysicalQuantity::Mass &&
        info.packetSize->toCanonical().quantity > 0.0) {
       double const packetSize_g = info.packetSize->toCanonical().quantity * 1000.0;
-      int const numPackets = static_cast<int>(std::ceil(dryGramsNeeded / packetSize_g - 0.000001));
+      int const numPackets = IngredientAmountUtils::countForQuantity(dryGramsNeeded / packetSize_g);
       lines.append(
          tr("With %1, that is %n packet(s) (%2).", "", numPackets).arg(
             info.yeastName,
@@ -147,7 +148,7 @@ void PitchDialog::showRecipeYeast(double const cellsNeeded,
          )
       );
    } else if (info.isLiquid && viableCellsPerPack > 0.0) {
-      int const numPacks = static_cast<int>(std::ceil(cellsNeeded / viableCellsPerPack - 0.000001));
+      int const numPacks = IngredientAmountUtils::countForQuantity(cellsNeeded / viableCellsPerPack);
       lines.append(tr("With %1, that is %n pack(s) without a starter.", "", numPacks).arg(info.yeastName));
    }
 

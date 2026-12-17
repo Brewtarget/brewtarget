@@ -16,7 +16,6 @@
 #include "model/IngredientRequirement.h"
 
 #include <algorithm>
-#include <cmath>
 #include <utility>
 
 #include <QDebug>
@@ -25,6 +24,7 @@
 
 #include "model/Fermentable.h"
 #include "model/Hop.h"
+#include "model/IngredientAmount.h" // For IngredientAmountUtils
 #include "model/Misc.h"
 #include "model/RecipeAdditionFermentable.h"
 #include "model/RecipeAdditionHop.h"
@@ -63,9 +63,7 @@ std::optional<Measurement::Amount> IngredientRequirement::minimumToBuy() const {
    }
    double toBuy = shortfall(*this);
    if (this->buyInWholeUnits) {
-      // Small tolerance to stop rounding errors turning, eg, 2.0000000001 packets into 3
-      toBuy = std::ceil(toBuy - 0.000001);
-      toBuy = std::max(toBuy, 0.0);
+      toBuy = IngredientAmountUtils::countForQuantity(toBuy);
    }
    return Measurement::Amount{this->needed.unit->getPhysicalQuantity(), toBuy};
 }

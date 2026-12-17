@@ -17,6 +17,8 @@
 #define MODEL_INGREDIENTAMOUNT_H
 #pragma once
 
+#include <algorithm>
+#include <cmath>
 #include <type_traits>
 
 #include <QCoreApplication>
@@ -112,6 +114,38 @@ AddPropertyName(unit    ) // Only quantity and unit should be used in database m
  *        than we want it to be.  Eg, we never want to measure ingredients by temperature!
  */
 class IngredientAmountTranslations { Q_DECLARE_TR_FUNCTIONS(IngredientAmountTranslations) };
+
+/**
+ * \brief Helper functions for ingredient amounts that don't depend on the template parameters of \c IngredientAmount.
+ *        (Since \c IngredientAmount is a class template, a static member function there would have to be called as,
+ *        eg, \c IngredientAmount<RecipeAdditionYeast, Yeast>::countForQuantity, which is clunky, especially from
+ *        classes such as \c Yeast and \c PitchDialog that aren't ingredient amounts.)
+ */
+namespace IngredientAmountUtils {
+   /**
+    * \brief Tolerance used in \c countForQuantity and \c isWholeCount, so that floating point rounding errors don't
+    *        turn, eg, 2.0000000001 packets into 3.
+    */
+   constexpr double countTolerance = 0.000001;
+
+   /**
+    * \brief When an ingredient is measured in whole items (eg packets of yeast), this gives the number of items needed
+    *        for a (possibly fractional) quantity -- ie rounded up, as you can't sensibly use, or buy, part of a packet.
+    *        Eg 1.48 -> 2, 2.0 -> 2, 2.0000000001 -> 2 (see \c countTolerance).  Zero or less gives 0.
+    */
+   [[nodiscard]] inline int countForQuantity(double const quantity) {
+      return std::max(static_cast<int>(std::ceil(quantity - countTolerance)), 0);
+   }
+
+   /**
+    * \brief Whether a quantity is, give or take rounding errors (see \c countTolerance), a whole number of items --
+    *        eg 2.0 or 1.9999999999, but not 1.48.
+    */
+   [[nodiscard]] inline bool isWholeCount(double const quantity) {
+      return std::abs(quantity - std::round(quantity)) < countTolerance;
+   }
+}
+
 template<class Derived> class IngredientAmountPhantom;
 template<class Derived, class IngredientClass>
 class IngredientAmount : public CuriouslyRecurringTemplateBase<IngredientAmountPhantom, Derived> {

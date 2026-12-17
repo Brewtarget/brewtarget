@@ -18,7 +18,6 @@
 #pragma once
 
 #include <algorithm>
-#include <cmath>
 #include <memory>
 
 #include <QCoreApplication>
@@ -29,6 +28,7 @@
 
 #include "utils/CuriouslyRecurringTemplateBase.h"
 #include "model/BrewLog.h"
+#include "model/IngredientAmount.h" // For IngredientAmountUtils
 #include "model/OwnedSet.h"
 #include "model/Recipe.h"
 #include "model/StockUse.h"     // For StockUse::Reason
@@ -589,7 +589,6 @@ public:
       constexpr bool comesInPackets = requires {
          ingredient.convertAmount(amountUsed, Measurement::PhysicalQuantity::Count);
       };
-      constexpr double packetRoundingTolerance = 0.000001;
 
       //
       // What we still need to take from stock, in canonical units of the physical quantity of amountUsed
@@ -641,8 +640,9 @@ public:
             //
             double quantityToTake = neededFromStock->quantity;
             if (stockPhysicalQuantity == Measurement::PhysicalQuantity::Count && comesInPackets) {
-               // Small tolerance to stop rounding errors turning, eg, 2.0000000001 packets into 3
-               quantityToTake = std::min(std::ceil(quantityToTake - packetRoundingTolerance), remaining.quantity);
+               quantityToTake = std::min(
+                  static_cast<double>(IngredientAmountUtils::countForQuantity(quantityToTake)), remaining.quantity
+               );
                quantityToTake = std::max(quantityToTake, neededFromStock->quantity);
             }
             stockUse->setQuantityUsed(quantityToTake);
