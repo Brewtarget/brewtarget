@@ -2100,6 +2100,7 @@ test('Test dimensionless decimal places'     , testRunner, args : ['MeasurementT
 test('Test recipe calculations - all grain'  , testRunner, args : ['RecipeCalcTests', 'recipeCalcTest_allGrain'              ], suite : 'recipe')
 test('Test post boil loss OG'                , testRunner, args : ['RecipeCalcTests', 'postBoilLossOgTest'                   ], suite : 'recipe')
 test('Test boil addition timing'             , testRunner, args : ['RecipeCalcTests', 'testBoilAdditionTiming'               ], suite : 'recipe')
+test('Test dry hop instructions'             , testRunner, args : ['RecipeCalcTests', 'testDryHopInstructions'              ], suite : 'recipe')
 test('Test boil steps without temperatures'  , testRunner, args : ['RecipeCalcTests', 'testBoilStepsWithoutTemperatures'     ], suite : 'recipe')
 test('Test boil step phases'                 , testRunner, args : ['RecipeCalcTests', 'testBoilStepPhases'                   ], suite : 'recipe')
 test('Test boil changes recalculate'         , testRunner, args : ['RecipeCalcTests', 'testBoilChangesRecalculate'           ], suite : 'recipe')

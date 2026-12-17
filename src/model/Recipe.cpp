@@ -479,12 +479,19 @@ public:
                break;
             // NB: No default case as we want compiler to warn us if we missed a value above
          }
+         // Rounding partial weeks to whole weeks can change the instructed steep time by several days.
+         // In time_CoordinatedUniversalTime, Large is the day scale.
+         double const weeks = Measurement::Units::weeks.fromCanonical(additionDuration_mins);
+         std::optional<Measurement::UnitSystem::RelativeScale> durationScale;
+         if (weeks >= Measurement::Units::weeks.boundary() && weeks != std::round(weeks)) {
+            durationScale = Measurement::UnitSystem::RelativeScale::Large;
+         }
          QString const durationString{
             qFuzzyIsNull(additionDuration_mins) ?
                tr(" at end of %1").arg(RecipeAddition::stageDisplayNames[stage]) :
                tr(" for %1").arg(
-                  Measurement::displayAmount(Measurement::Amount{additionDuration_mins,
-                                                                 Measurement::Units::minutes}, 0)
+                  Measurement::displayAmount({additionDuration_mins, Measurement::Units::minutes},
+                                             0, std::nullopt, durationScale)
                )
          };
 

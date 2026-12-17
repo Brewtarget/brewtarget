@@ -274,6 +274,35 @@ void RecipeCalcTests::postBoilLossOgTest() {
    QVERIFY2( fuzzyComp(recLoss->og(), recNoLoss->og(), 0.002), "OG of recipe with post-boil loss is different from no-loss recipe" );
 }
 
+void RecipeCalcTests::testDryHopInstructions() {
+   auto recipe = std::make_shared<Recipe>("Dry hop instructions");
+   ObjectStoreWrapper::insert(recipe);
+   recipe->setBatchSize_l(20.0);
+   recipe->setEquipment(this->pimpl->m_equipFiveGalNoLoss);
+   recipe->nonOptFermentation();
+
+   auto addDryHop = [&](int const days) {
+      auto addition = std::make_shared<RecipeAdditionHop>(QString{"Dry hop %1 days"}.arg(days));
+      addition->setHop(this->pimpl->m_cascade_4pct.get());
+      addition->setStage(RecipeAddition::Stage::Fermentation);
+      addition->setDuration_mins(days * 24.0 * 60.0);
+      addition->setQuantity(0.020);
+      addition->setMeasure(Measurement::PhysicalQuantity::Mass);
+      recipe->addAddition(addition);
+   };
+   addDryHop(17);
+   addDryHop(21);
+   recipe->generateInstructions();
+
+   QStringList directions;
+   for (auto const & instruction : recipe->instructions()) {
+      directions.append(instruction->directions());
+   }
+   QString const text = directions.join('\n');
+   QVERIFY2(text.contains(" for 17 days."), qPrintable(text));
+   QVERIFY2(text.contains(" for 3 weeks."), qPrintable(text));
+}
+
 void RecipeCalcTests::testBoilAdditionTiming() {
    qDebug() << Q_FUNC_INFO << "Starting";
 

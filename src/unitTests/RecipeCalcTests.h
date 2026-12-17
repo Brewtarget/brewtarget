@@ -60,6 +60,9 @@ private slots:
     */
    void testBoilAdditionTiming();
 
+   //! Generated dry-hop instructions retain day precision for partial weeks.
+   void testDryHopInstructions();
+
    /**
     * \brief Verify that a boil step with no start/end temperature is treated as being at boiling.  See
     *        https://github.com/Brewtarget/brewtarget/issues/1165
