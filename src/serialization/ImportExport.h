@@ -64,6 +64,21 @@ namespace ImportExport {
       QList<StockPurchaseMisc        const *> const * stockPurchaseMiscs        = nullptr;
       QList<StockPurchaseYeast       const *> const * stockPurchaseYeasts       = nullptr;
 
+      //! \brief True if any of the lists other than the stock purchase ones is non-empty
+      bool hasNonStockItems() const {
+         return (this->recipes       && !this->recipes      ->isEmpty()) ||
+                (this->equipments    && !this->equipments   ->isEmpty()) ||
+                (this->fermentables  && !this->fermentables ->isEmpty()) ||
+                (this->hops          && !this->hops         ->isEmpty()) ||
+                (this->miscs         && !this->miscs        ->isEmpty()) ||
+                (this->styles        && !this->styles       ->isEmpty()) ||
+                (this->waters        && !this->waters       ->isEmpty()) ||
+                (this->yeasts        && !this->yeasts       ->isEmpty()) ||
+                (this->mashes        && !this->mashes       ->isEmpty()) ||
+                (this->boils         && !this->boils        ->isEmpty()) ||
+                (this->fermentations && !this->fermentations->isEmpty());
+      }
+
       //! \brief True if any of the stock purchase lists is non-empty
       bool hasStockPurchases() const {
          return (this->stockPurchaseFermentables && !this->stockPurchaseFermentables->isEmpty()) ||
@@ -105,7 +120,10 @@ namespace ImportExport {
     *                       If this is not a prefix for an object's folder path, then that folder path is written as is.
     *                       (Eg, if a Fermentable is in folder /ding/dang/dong, and baseFolderPath is set to "/foo/bar"
     *                       then the dotBeer folder_path property will be written as "ding/dang/dong".)
-    * \param exportLists
+    * \param exportLists If this contains only stock purchases, the user is only offered dotBeer as an output format, as
+    *                    neither BeerJSON nor BeerXML supports stock purchases.  If it contains stock purchases and other
+    *                    things, then all three formats are offered, and, for BeerJSON and BeerXML, the stock purchases
+    *                    are left out (and the user is told so).
     *
     * \return \c true if succeeded, \c false otherwise
     */

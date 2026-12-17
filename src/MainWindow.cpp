@@ -133,6 +133,10 @@
 #include "model/Mash.h"
 #include "model/Recipe.h"
 #include "model/RecipeAdditionYeast.h"
+#include "model/StockPurchaseFermentable.h"
+#include "model/StockPurchaseHop.h"
+#include "model/StockPurchaseMisc.h"
+#include "model/StockPurchaseYeast.h"
 #include "model/Style.h"
 #include "model/Yeast.h"
 #include "qtModels/sortFilterProxyModels/FermentableSortFilterProxyModel.h"
@@ -1652,7 +1656,16 @@ void MainWindow::setupTriggers() {
 
    connect(actionNewRecipe                 , &QAction::triggered, this                                      , &MainWindow::newRecipe             ); // > File > New Recipe
    connect(actionImportFromXml             , &QAction::triggered, this                                      , &MainWindow::importFiles           ); // > File > Import Recipes
-   connect(actionExportToXml               , &QAction::triggered, this                                      , &MainWindow::exportRecipe          ); // > File > Export Recipes
+   connect(actionExportSelected            , &QAction::triggered, this                                      , &MainWindow::exportSelected        ); // > File > Export Selected to File
+   connect(actionExportEverything          , &QAction::triggered, this                                      , &MainWindow::exportEverything      ); // > File > Export Everything to File
+   //
+   // "Export Selected to File" only makes sense if something is selected in one of the trees
+   //
+   connect(menuFile, &QMenu::aboutToShow, this, [this]() {
+      TreeView const * activeTreeView = this->getActiveTreeView();
+      this->actionExportSelected->setEnabled(activeTreeView &&
+                                             activeTreeView->selectionModel()->hasSelection());
+   });
    connect(actionCopySelected              , &QAction::triggered, this                                      , &MainWindow::copySelected          ); // > Edit > Copy Selected
    connect(actionUndo                      , &QAction::triggered, this                                      , &MainWindow::editUndo              ); // > Edit > Undo
    connect(actionRedo                      , &QAction::triggered, this                                      , &MainWindow::editRedo              ); // > Edit > Redo
@@ -2633,23 +2646,65 @@ template<>       Yeast::CatalogClass & MainWindow::getCatalog<      Yeast>() con
 template<> StockWindow & MainWindow::getWindow<StockWindow>() const { return *this->pimpl->m_stockWindow; }
 
 
-/**
- * This is akin to a special case of MainWindow::exportSelected()
- */
-void MainWindow::exportRecipe() {
-   if (!this->pimpl->m_recipeObs) {
+namespace {
+   /**
+    * \brief Get everything of a given type that has not been deleted, for \c MainWindow::exportEverything
+    */
+   template<class NE>
+   QList<NE const *> allNotDeleted() {
+      QList<NE const *> result;
+      for (auto const & item : ObjectStoreWrapper::getAll<NE>()) {
+         if (!item->deleted()) {
+            result.append(item.get());
+         }
+      }
+      return result;
+   }
+}
+
+void MainWindow::exportEverything() {
+   QList<Recipe                   const *> const recipes                   = allNotDeleted<Recipe                  >();
+   QList<Equipment                const *> const equipments                = allNotDeleted<Equipment               >();
+   QList<Fermentable              const *> const fermentables              = allNotDeleted<Fermentable             >();
+   QList<Hop                      const *> const hops                      = allNotDeleted<Hop                     >();
+   QList<Misc                     const *> const miscs                     = allNotDeleted<Misc                    >();
+   QList<Style                    const *> const styles                    = allNotDeleted<Style                   >();
+   QList<Water                    const *> const waters                    = allNotDeleted<Water                   >();
+   QList<Yeast                    const *> const yeasts                    = allNotDeleted<Yeast                   >();
+   QList<Mash                     const *> const mashes                    = allNotDeleted<Mash                    >();
+   QList<Boil                     const *> const boils                     = allNotDeleted<Boil                    >();
+   QList<Fermentation             const *> const fermentations             = allNotDeleted<Fermentation            >();
+   QList<StockPurchaseFermentable const *> const stockPurchaseFermentables = allNotDeleted<StockPurchaseFermentable>();
+   QList<StockPurchaseHop         const *> const stockPurchaseHops         = allNotDeleted<StockPurchaseHop        >();
+   QList<StockPurchaseMisc        const *> const stockPurchaseMiscs        = allNotDeleted<StockPurchaseMisc       >();
+   QList<StockPurchaseYeast       const *> const stockPurchaseYeasts       = allNotDeleted<StockPurchaseYeast      >();
+
+   ImportExport::Lists const exportLists{
+      .recipes                   = &recipes                  ,
+      .equipments                = &equipments               ,
+      .fermentables              = &fermentables             ,
+      .hops                      = &hops                     ,
+      .miscs                     = &miscs                    ,
+      .styles                    = &styles                   ,
+      .waters                    = &waters                   ,
+      .yeasts                    = &yeasts                   ,
+      .mashes                    = &mashes                   ,
+      .boils                     = &boils                    ,
+      .fermentations             = &fermentations            ,
+      .stockPurchaseFermentables = &stockPurchaseFermentables,
+      .stockPurchaseHops         = &stockPurchaseHops        ,
+      .stockPurchaseMiscs        = &stockPurchaseMiscs       ,
+      .stockPurchaseYeasts       = &stockPurchaseYeasts      ,
+   };
+   if (!exportLists.hasNonStockItems() && !exportLists.hasStockPurchases()) {
+      QMessageBox msgBox{QMessageBox::Information, tr("Nothing to export"), tr("There is nothing to export")};
+      msgBox.exec();
       return;
    }
 
-   QList<Recipe const *> recipes;
-   recipes.append(this->pimpl->m_recipeObs);
-
-   bool const exportResult = ImportExport::exportToFile(QString{"/"}, recipes);
-   if (exportResult) {
-      this->updateStatus(tr("Wrote recipe to file"));
-   } else {
-      this->updateStatus(tr("Error writing recipe to file"));
-   }
+   // "/" means we keep the full folder path of everything we export
+   bool const exportResult = ImportExport::exportToFile(QString{"/"}, exportLists);
+   this->updateStatus(exportResult ? tr("Wrote everything to file") : tr("Error writing to file"));
    return;
 }
 
@@ -2979,124 +3034,21 @@ void MainWindow::copySelected() const {
 }
 
 void MainWindow::exportSelected() const {
-   TreeView * activeTreeView = this->getActiveTreeView();
-   if (!activeTreeView) {
-      qDebug() << Q_FUNC_INFO << "No active tree so can't get a selection";
-      return;
-   }
-
-   QModelIndexList selected = activeTreeView->selectionModel()->selectedRows();
-   if (selected.count() == 0) {
+   //
+   // We just do the same as "Export" on the active tree's context menu, which knows how to handle folders, secondary
+   // items (eg brew logs) etc.
+   //
+   TreeView const * activeTreeView = this->getActiveTreeView();
+   if (!activeTreeView || !activeTreeView->selectionModel()->hasSelection()) {
+      // Normally the menu item is disabled in this case, but this is belt-and-braces
       qDebug() << Q_FUNC_INFO << "Nothing selected, so nothing to export";
-      return;
-   }
-
-   //
-   // I think the way that UI works at the moment, we're only going to get one type of thing selected at a time.
-   // Nevertheless, if this were to change in future, there is no inherent reason not to be able to export different
-   // types of things at the same time.
-   //
-   // We therefore gather all the selected things together so that we write out all the Hops together, all the Styles
-   // together and so on, because BeerXML wants them all in group tags (<HOPS>...</HOPS>, etc).
-   //
-   QList<Equipment   const *> equipments;
-   QList<Fermentable const *> fermentables;
-   QList<Hop         const *> hops;
-   QList<Misc        const *> miscs;
-   QList<Recipe      const *> recipes;
-   QList<Style       const *> styles;
-   QList<Water       const *> waters;
-   QList<Yeast       const *> yeasts;
-
-   int count = 0;
-   for (auto & selection : selected) {
-
-      // This is all a bit clunky, but extending the trees to include mashes, boils and fermentations mean it's going to
-      // be rewritten soon
-      TreeNode const * node = activeTreeView->treeNode(selection);
-      if (!node) {
-         qWarning() << Q_FUNC_INFO << "No node at index" << selection;
-      } else {
-         QString const nodeClass = node->className();
-         if (nodeClass == Recipe::staticMetaObject.className()) {
-            auto item = treeView_recipe->getItem<Recipe>(selection);
-            if (item) {
-               recipes.append(item.get());
-               ++count;
-            }
-         } else if (nodeClass == Equipment::staticMetaObject.className()) {
-            auto item = treeView_equipment->getItem<Equipment>(selection);
-            if (item) {
-               equipments.append(item.get());
-               ++count;
-            }
-         } else if (nodeClass == Fermentable::staticMetaObject.className()) {
-            auto item = treeView_fermentable->getItem<Fermentable>(selection);
-            if (item) {
-               fermentables.append(item.get());
-               ++count;
-            }
-         } else if (nodeClass == Hop::staticMetaObject.className()) {
-            auto item = treeView_hop->getItem<Hop>(selection);
-            if (item) {
-               hops.append(item.get());
-               ++count;
-            }
-         } else if (nodeClass == Misc::staticMetaObject.className()) {
-            auto item = treeView_misc->getItem<Misc>(selection);
-            if (item) {
-               miscs.append(item.get());
-               ++count;
-            }
-         } else if (nodeClass == Style::staticMetaObject.className()) {
-            auto item = treeView_style->getItem<Style>(selection);
-            if (item) {
-               styles.append(item.get());
-               ++count;
-            }
-         } else if (nodeClass == Water::staticMetaObject.className()) {
-            auto item = treeView_water->getItem<Water>(selection);
-            if (item) {
-               waters.append(item.get());
-               ++count;
-            }
-         } else if (nodeClass == Yeast::staticMetaObject.className()) {
-            auto item = treeView_yeast->getItem<Yeast>(selection);
-            if (item) {
-               yeasts.append(item.get());
-               ++count;
-            }
-         } else if (nodeClass.startsWith("Folder<")) {
-            qDebug() << Q_FUNC_INFO << "Can't export selected Folder to XML as BeerXML does not support it";
-         } else if (nodeClass == BrewLog::staticMetaObject.className()) {
-            qDebug() << Q_FUNC_INFO << "Can't export selected BrewLog to XML as BeerXML does not support it";
-         } else {
-            // This shouldn't happen, because we should explicitly cover all the types above
-            qWarning() << Q_FUNC_INFO << "Don't know how to export TreeNode type" << nodeClass;
-         }
-      }
-   }
-
-   if (0 == count) {
-      qDebug() << Q_FUNC_INFO << "Nothing selected was exportable to XML";
-      QMessageBox msgBox{QMessageBox::Critical,
+      QMessageBox msgBox{QMessageBox::Information,
                          tr("Nothing to export"),
-                         tr("None of the selected items is exportable")};
+                         tr("Select one or more items in one of the trees on the left to export them")};
       msgBox.exec();
       return;
    }
-
-   ImportExport::Lists exportLists;
-   exportLists.equipments   = &equipments  ;
-   exportLists.fermentables = &fermentables;
-   exportLists.hops         = &hops        ;
-   exportLists.miscs        = &miscs       ;
-   exportLists.recipes      = &recipes     ;
-   exportLists.styles       = &styles      ;
-   exportLists.waters       = &waters      ;
-   exportLists.yeasts       = &yeasts      ;
-
-   ImportExport::exportToFile(QString{"/"}, exportLists);
+   activeTreeView->exportSelected();
    return;
 }
 
@@ -3112,8 +3064,13 @@ void MainWindow::showPitchDialog() {
    if (this->pimpl->m_recipeObs) {
       this->pimpl->m_pitchDialog->setWortVolume_l( this->pimpl->m_recipeObs->finalVolume_l() );
       this->pimpl->m_pitchDialog->setWortDensity( this->pimpl->m_recipeObs->og() );
-      this->pimpl->m_pitchDialog->calculate();
+      auto const yeastAdditions = this->pimpl->m_recipeObs->yeastAdditions();
+      this->pimpl->m_pitchDialog->setRecipeYeast(yeastAdditions.isEmpty() ? nullptr : yeastAdditions.first().get(),
+                                                 yeastAdditions.size());
+   } else {
+      this->pimpl->m_pitchDialog->setRecipeYeast(nullptr, 0);
    }
+   this->pimpl->m_pitchDialog->calculate();
 
    this->pimpl->m_pitchDialog->show();
    return;

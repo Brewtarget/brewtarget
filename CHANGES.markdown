@@ -33,7 +33,16 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   amount of that yeast is measured in packets [731](https://github.com/Brewtarget/brewtarget/issues/731)
 * Where a yeast has a packet size, the stock check and "Brew It!" convert between packets and mass or volume, so, eg,
   yeast bought by the gram can be used for a recipe that measures it in packets
-* Stock purchases, and what was done with the stock, are now read from dotBeer files
+* Stock purchases, and what was done with the stock, are now read from and written to dotBeer files.  To export
+  particular stock purchases, right-click them in the inventory window and choose Export
+* The File menu's "Export to File" is now two items: "Export Selected to File" (what's selected in the tree on the left)
+  and "Export Everything to File" (the whole database, including stock purchases if exporting to dotBeer)
+* Where a yeast's stock is measured in packets, "Brew It!" now takes whole packets (eg 2 packets for a recipe needing
+  1.5), and the stock check rounds the number of packets to buy up to a whole number
+* The recipe printout and brew day instructions show yeast amounts with their equivalent in packets, or in mass or
+  volume, when the yeast has a packet size -- eg "2 packets (23 g)" or "23 g (2 packets = 25 g)"
+* The pitch rate calculator now uses the current recipe's yeast: it shows how many of the yeast's packets are needed,
+  uses the cell count from the recipe for liquid yeast, and compares what the recipe pitches with what is needed
 * The stock purchase editor now requires a date ordered or a date received (or both).  Existing purchases with neither
   date are given today's date (as the date received if anything was received, otherwise as the date ordered)
 * A stock purchase with nothing yet received (and no date received) now counts as "on order": it is shown as such in

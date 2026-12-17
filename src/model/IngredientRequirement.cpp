@@ -16,6 +16,7 @@
 #include "model/IngredientRequirement.h"
 
 #include <algorithm>
+#include <cmath>
 #include <utility>
 
 #include <QDebug>
@@ -60,7 +61,13 @@ std::optional<Measurement::Amount> IngredientRequirement::minimumToBuy() const {
    if (!this->canCompare()) {
       return std::nullopt;
    }
-   return Measurement::Amount{this->needed.unit->getPhysicalQuantity(), shortfall(*this)};
+   double toBuy = shortfall(*this);
+   if (this->buyInWholeUnits) {
+      // Small tolerance to stop rounding errors turning, eg, 2.0000000001 packets into 3
+      toBuy = std::ceil(toBuy - 0.000001);
+      toBuy = std::max(toBuy, 0.0);
+   }
+   return Measurement::Amount{this->needed.unit->getPhysicalQuantity(), toBuy};
 }
 
 template<class IngredientClass>
@@ -96,6 +103,10 @@ QList<IngredientRequirement> IngredientRequirement::calculate(QList<RecipeMultip
             newRequirement.ingredient = ingredient;
             newRequirement.needed     = Measurement::Amount{physicalQuantity, 0.0};
             newRequirement.stock      = StockSummary{physicalQuantity};
+            // See comment in header.  StockPurchaseClass::convertAmount knows which ingredients come in packets.
+            newRequirement.buyInWholeUnits =
+               physicalQuantity == Measurement::PhysicalQuantity::Count &&
+               requires { ingredient->convertAmount(amount, Measurement::PhysicalQuantity::Count); };
             requirements.insert(mapKey, newRequirement);
             ingredients.insert(mapKey, ingredient);
          }

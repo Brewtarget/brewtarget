@@ -17,6 +17,8 @@
 #define MODEL_STOCKPURCHASEBASE_H
 #pragma once
 
+#include <algorithm>
+#include <cmath>
 #include <memory>
 
 #include <QCoreApplication>
@@ -582,6 +584,14 @@ public:
       auto purchases = getUnexhaustedPurchases(ingredient);
 
       //
+      // See below for why we need to know this
+      //
+      constexpr bool comesInPackets = requires {
+         ingredient.convertAmount(amountUsed, Measurement::PhysicalQuantity::Count);
+      };
+      constexpr double packetRoundingTolerance = 0.000001;
+
+      //
       // What we still need to take from stock, in canonical units of the physical quantity of amountUsed
       //
       Measurement::Amount stillNeeded = amountUsed.toCanonical();
@@ -622,9 +632,20 @@ public:
          //
          if (remaining.quantity >= neededFromStock->quantity) {
             //
-            // This is the easy case: we can satisfy what's still needed from this purchase
+            // This is the easy case: we can satisfy what's still needed from this purchase.
             //
-            stockUse->setQuantityUsed(neededFromStock->quantity);
+            // For an ingredient that comes in packets (ie yeast), if the stock is measured in packets, then you can't
+            // sensibly use a fraction of a packet, so we take a whole number of packets (rounded up), if there are
+            // enough.  (Eg if the recipe needs 17 g of a yeast whose packets are 11.5 g, that's 1.48 packets, so we
+            // take 2 from stock.  If the recipe needs 1.5 packets, we also take 2.)
+            //
+            double quantityToTake = neededFromStock->quantity;
+            if (stockPhysicalQuantity == Measurement::PhysicalQuantity::Count && comesInPackets) {
+               // Small tolerance to stop rounding errors turning, eg, 2.0000000001 packets into 3
+               quantityToTake = std::min(std::ceil(quantityToTake - packetRoundingTolerance), remaining.quantity);
+               quantityToTake = std::max(quantityToTake, neededFromStock->quantity);
+            }
+            stockUse->setQuantityUsed(quantityToTake);
             purchase->add(stockUse);
             // No further processing required
             return StockReductionResult{Measurement::Amount{0.0, *amountUsed.unit}};

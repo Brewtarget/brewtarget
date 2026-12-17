@@ -20,11 +20,15 @@
  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
 #include "model/Yeast.h"
 
+#include <algorithm>
+#include <cmath>
+
 #include <QDebug>
 
 #include <boost/container/flat_set.hpp>
 
 #include "database/ObjectStoreWrapper.h"
+#include "measurement/Measurement.h"
 #include "measurement/PhysicalConstants.h"
 #include "measurement/Unit.h"
 #include "model/Folder.h"
@@ -489,6 +493,58 @@ std::optional<Measurement::Amount> Yeast::convertAmount(Measurement::Amount cons
 
    // Eg packet size is by mass and we're trying to convert to or from volume
    return std::nullopt;
+}
+
+QString Yeast::displayAmount(Measurement::Amount const & amount) const {
+   // Small tolerance so that rounding errors don't turn, eg, 2.0000000001 packets into 3
+   constexpr double tolerance = 0.000001;
+   auto const isWholeNumber = [](double const value) { return std::abs(value - std::round(value)) < tolerance; };
+   auto const numPacketsText = [&](double const numPackets) {
+      if (isWholeNumber(numPackets)) {
+         return tr("%n packet(s)", "", static_cast<int>(std::round(numPackets)));
+      }
+      return tr("%L1 packets").arg(numPackets, 0, 'g', 3);
+   };
+
+   Measurement::Amount const canonicalAmount = amount.toCanonical();
+   Measurement::PhysicalQuantity const physicalQuantity = canonicalAmount.unit->getPhysicalQuantity();
+   std::optional<Measurement::Amount> const packetSize = this->packetSize();
+
+   if (physicalQuantity == Measurement::PhysicalQuantity::Count) {
+      QString const packets = numPacketsText(canonicalAmount.quantity);
+      if (!packetSize) {
+         return packets;
+      }
+      std::optional<Measurement::Amount> const asMassOrVolume =
+         this->convertAmount(canonicalAmount, packetSize->unit->getPhysicalQuantity());
+      if (!asMassOrVolume) {
+         return packets;
+      }
+      return tr("%1 (%2)").arg(packets, Measurement::displayAmount(*asMassOrVolume));
+   }
+
+   std::optional<Measurement::Amount> const asPackets =
+      packetSize ? this->convertAmount(canonicalAmount, Measurement::PhysicalQuantity::Count) : std::nullopt;
+   if (!asPackets) {
+      return Measurement::displayAmount(amount);
+   }
+   if (isWholeNumber(asPackets->quantity)) {
+      return tr("%1 (%2)").arg(Measurement::displayAmount(amount), numPacketsText(asPackets->quantity));
+   }
+   //
+   // Show what the whole number of packets you'd actually use would weigh (or measure)
+   //
+   double const wholePackets = std::max(std::ceil(asPackets->quantity - tolerance), 1.0);
+   std::optional<Measurement::Amount> const wholePacketsAmount = this->convertAmount(
+      Measurement::Amount{wholePackets, Measurement::Units::numberOf}, physicalQuantity
+   );
+   if (!wholePacketsAmount) {
+      // Shouldn't happen, because we converted the other way above
+      return Measurement::displayAmount(amount);
+   }
+   return tr("%1 (%2 = %3)").arg(Measurement::displayAmount(amount),
+                                 numPacketsText(wholePackets),
+                                 Measurement::displayAmount(*wholePacketsAmount));
 }
 
 // This class supports NamedEntity::numRecipesUsedIn

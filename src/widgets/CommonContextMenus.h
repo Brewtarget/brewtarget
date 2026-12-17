@@ -204,7 +204,12 @@ public:
          this->m_action_showStockPurchases.setText(CommonContextMenusTranslations::tr("Show stock purchases"));
       }
 
-      this->m_action_export.setText(CommonContextMenusTranslations::tr("Export (to dotBeer, BeerXML or BeerJSON)"));
+      if constexpr (std::is_base_of_v<StockPurchase, NE>) {
+         // Stock purchases are not part of BeerXML or BeerJSON
+         this->m_action_export.setText(CommonContextMenusTranslations::tr("Export (to dotBeer)"));
+      } else {
+         this->m_action_export.setText(CommonContextMenusTranslations::tr("Export (to dotBeer, BeerXML or BeerJSON)"));
+      }
       this->m_action_import.setText(CommonContextMenusTranslations::tr("Import (from dotBeer, BeerXML or BeerJSON)"));
 
       if constexpr (!std::disjunction_v<std::is_same<NE, Recipe>, std::is_base_of<StockPurchase, NE>>) {
@@ -458,15 +463,11 @@ public:
          return;
       }
       //
-      // Neither water adjustments nor inventory records form any part of BeerXML or BeerJSON
+      // Note that stock purchases can only be exported to dotBeer -- which ImportExport takes care of
       //
-      // TODO: We should allow them to export to DotBeer files though
-      //
-      if constexpr (!std::is_base_of_v<StockPurchase, NE>) {
-         bool const success = ImportExport::exportToFile(baseFolderPath, items);
-         // We don't need a message box here, as ImportExport will already have shown one
-         qDebug() << Q_FUNC_INFO << "Export result:" << success;
-      }
+      bool const success = ImportExport::exportToFile(baseFolderPath, items);
+      // We don't need a message box here, as ImportExport will already have shown one
+      qDebug() << Q_FUNC_INFO << "Export result:" << success;
       return;
    }
 

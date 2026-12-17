@@ -420,6 +420,25 @@
         </item>
        </layout>
       </item>
+      <item>
+       <widget class="QLabel" name="label_recipeYeast">
+        <property name="toolTip">
+         <string>How this compares with the yeast in the current recipe</string>
+        </property>
+        <property name="text">
+         <string notr="true"></string>
+        </property>
+        <property name="textFormat">
+         <enum>Qt::PlainText</enum>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+        <property name="visible">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
      </layout>
     </widget>
    </item>

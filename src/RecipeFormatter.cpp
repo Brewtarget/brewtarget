@@ -756,7 +756,7 @@ public:
                .arg(yeast->name())
                .arg(Yeast::typeDisplayNames[yeast->type()])
                .arg(Yeast::formDisplayNames[yeast->form()])
-               .arg(Measurement::displayAmount(yeastAddition->amount()))
+               .arg(yeast->displayAmount(yeastAddition->amount()))
                .arg(yeastAddition->step() > 1 ? tr("Secondary") : tr("Primary"));
       }
       ytable += "</table>";
@@ -786,7 +786,7 @@ public:
             names.append(yeast->name());
             types.append(Yeast::typeDisplayNames[yeast->type()]);
             forms.append(Yeast::formDisplayNames[yeast->form()]);
-            amounts.append(Measurement::displayAmount(yeastAddition->amount()));
+            amounts.append(yeast->displayAmount(yeastAddition->amount()));
             stages.append(yeastAddition->step() > 1 ? tr("Secondary") : tr("Primary"));
          }
 

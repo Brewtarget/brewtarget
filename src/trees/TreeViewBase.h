@@ -1119,7 +1119,7 @@ using RecipeEditor = MainWindow;
       void newItem();                                                                 \
       void showStockPurchases() const;                                                \
       void newStockPurchase() const;                                                  \
-      void exportSelected() const;                                                    \
+      virtual void exportSelected() const override;                                   \
       void addSelectedToRecipe() const;                                               \
       void importFromFiles() const;                                                   \
       void mergeSelected() const;                                                     \

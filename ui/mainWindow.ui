@@ -1597,7 +1597,8 @@
     <addaction name="actionNewRecipe"/>
     <addaction name="separator"/>
     <addaction name="actionImportFromXml"/>
-    <addaction name="actionExportToXml"/>
+    <addaction name="actionExportSelected"/>
+    <addaction name="actionExportEverything"/>
     <addaction name="menuDatabase"/>
     <addaction name="separator"/>
     <addaction name="actionPrint"/>
@@ -1770,13 +1771,28 @@
     <string notr="true">About $CONFIG_APPLICATION_NAME_UC</string>
    </property>
   </action>
-  <action name="actionExportToXml">
+  <action name="actionExportSelected">
    <property name="icon">
     <iconset resource="../resources.qrc">
      <normaloff>:/images/smallOutArrow.svg</normaloff>:/images/smallOutArrow.svg</iconset>
    </property>
    <property name="text">
-    <string>&amp;Export to File</string>
+    <string>&amp;Export Selected to File</string>
+   </property>
+   <property name="toolTip">
+    <string>Export the items selected in the tree on the left to a dotBeer, BeerJSON or BeerXML file</string>
+   </property>
+  </action>
+  <action name="actionExportEverything">
+   <property name="icon">
+    <iconset resource="../resources.qrc">
+     <normaloff>:/images/smallOutArrow.svg</normaloff>:/images/smallOutArrow.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Export E&amp;verything to File</string>
+   </property>
+   <property name="toolTip">
+    <string>Export all recipes, ingredients, equipment, styles etc, and (to dotBeer only) all stock purchases, to a file</string>
    </property>
   </action>
   <action name="actionFermentables">
