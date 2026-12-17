@@ -449,7 +449,8 @@ QString Measurement::Unit::getDisplayAbbreviation(double const quantity, int con
    int const n = count <= std::numeric_limits<int>::max() && count == std::floor(count) ?
                     static_cast<int>(count) : 2;
    QString const translated = label->translatedSuffix(n);
-   return translated.isEmpty() ? this->pimpl->m_abbreviations[n == 1 ? 0 : 1] : translated;
+   bool const singular = n == 1 || (n == 0 && this == &Measurement::Units::minutes);
+   return translated.isEmpty() ? this->pimpl->m_abbreviations[singular ? 0 : 1] : translated;
 }
 
 //! \return \c true if the Unit has the supplied abbreviation
@@ -754,17 +755,18 @@ namespace Measurement::Units {
    // === Time ===
    // These are translated display strings.  BeerJSON's names live in BEER_JSON_TIME_UNIT_MAPPER; seconds already
    // display as "s", not "sec".  The extra spellings are accepted on input.  Time labels pick a plural from the
-   // rounded quantity actually shown.  Weeks are not used for display until the duration is at least 2 weeks, so a
-   // 10-day fermentation stays in days.  An exact number of weeks can still be written to BeerJSON, which does not
-   // use this boundary.
+   // rounded quantity actually shown.  Weeks are available for explicit input, instructions and BeerJSON.
+   // An infinite boundary keeps automatic display in days, even for long fermentations.
    Unit const minutes{Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("min" ),
                                                                                 QObject::tr("mins")}, defaultSanitiser};
    Unit const weeks  {Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("week" ),
-                                                                                QObject::tr("weeks")}, defaultSanitiser, (7.0*24.0*60.0), &minutes, 2.0};
+                                                                                QObject::tr("weeks")}, defaultSanitiser,
+                      (7.0*24.0*60.0), &minutes, std::numeric_limits<double>::infinity()};
    Unit const days   {Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("day" ),
                                                                                 QObject::tr("days")}, defaultSanitiser, (24.0*60.0)    , &minutes};
    Unit const hours  {Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("hr"  ),
-                                                                                QObject::tr("hrs" )}, defaultSanitiser, 60.0           , &minutes,  2.0};
+                                                                                QObject::tr("hrs" ),
+                                                                                QStringLiteral("h")}, defaultSanitiser, 60.0           , &minutes,  2.0};
    Unit const seconds{Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("s"    )}, defaultSanitiser, (1.0/60.0)     , &minutes, 90.0};
 
    // === Color ===

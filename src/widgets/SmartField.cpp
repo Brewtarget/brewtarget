@@ -7,6 +7,7 @@
  *   • Mike Evans <mikee@saxicola.co.uk>
  *   • Mik Firestone <mikfire@gmail.com>
  *   • Philip Greggory Lee <rocketman768@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *   • Théophane Martin <theophane.m@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -132,7 +133,8 @@ public:
     */
    Measurement::Amount toCanonical(QString const & enteredText,
                                    SmartAmounts::ScaleInfo previousScaleInfo,
-                                   bool * const ok = nullptr) const {
+                                   bool * const ok = nullptr,
+                                   std::optional<Measurement::UnitSystem::RelativeScale> * enteredScale = nullptr) const {
       Q_ASSERT(this->m_initialised);
 
       // It's a coding error to call this for a NonPhysicalQuantity.  (Instead call getNonOptValueAs<double> or
@@ -193,12 +195,30 @@ public:
       // have old or current units then that helps with this - eg, if current units are US customary cups and user enters
       // gallons, then we'll go with US customary gallons over Imperial ones.)
       //
-      auto amount = unitSystem.qstringToSI(enteredText, *defaultUnit);
+      auto amount = unitSystem.qstringToSI(enteredText, *defaultUnit, enteredScale);
       qDebug() << Q_FUNC_INFO << "Converted to" << amount;
       if (ok) {
          *ok = true;
       }
       return amount;
+   }
+
+   // The model stores both "48 hr" and "2 days" as 2880 minutes. Keep the user's choice local to this
+   // field while it displays the same value, without changing the user's scale preference.
+   QString displayCanonical(Measurement::Amount const & amount) const {
+      if (this->m_enteredTimeScale && !this->m_self.getForcedRelativeScale()) {
+         return Measurement::displayAmount(amount, this->m_precision, this->m_self.getForcedSystemOfMeasurement(),
+                                           this->m_enteredTimeScale, this->m_self.getForcedDecimalPlaces());
+      }
+      return this->m_self.displayQuantity(amount.quantity, this->m_precision);
+   }
+
+   void refreshCanonical(Measurement::Amount const & amount) {
+      auto const & last = this->m_lastDisplayedCanonicalAmount;
+      if (!last || last->unit != amount.unit || last->quantity != amount.quantity) {
+         this->m_enteredTimeScale.reset();
+      }
+      this->showAndRemember(this->displayCanonical(amount), amount);
    }
 
    /**
@@ -277,6 +297,7 @@ public:
    // See comment in toCanonical
    QString                            m_lastDisplayedText;
    std::optional<Measurement::Amount> m_lastDisplayedCanonicalAmount;
+   std::optional<Measurement::UnitSystem::RelativeScale> m_enteredTimeScale;
    std::optional<double>              m_lastDisplayedNonPhysicalValue;
 };
 
@@ -396,6 +417,7 @@ template<typename T, typename> void SmartField::setQuantity(std::optional<T> qua
    }
 
    if (!quantity) {
+      this->pimpl->m_enteredTimeScale.reset();
       this->setRawText("");
       return;
    }
@@ -439,11 +461,8 @@ template<typename T, typename> void SmartField::setQuantity(T quantity) {
 //         Q_FUNC_INFO << this->pimpl->m_fieldFqName << "forcedSystemOfMeasurement:" <<
 //         this->getForcedSystemOfMeasurement() << ", forcedRelativeScale:" <<
 //         this->getForcedRelativeScale();
-      this->pimpl->showAndRemember(
-         this->displayQuantity(quantity, this->pimpl->m_precision),
-         Measurement::Amount{static_cast<double>(quantity),
-                             Measurement::Unit::getCanonicalUnit(this->getPhysicalQuantity())}
-      );
+      this->pimpl->refreshCanonical(Measurement::Amount{static_cast<double>(quantity),
+                                                       Measurement::Unit::getCanonicalUnit(this->getPhysicalQuantity())});
    }
 
    return;
@@ -473,7 +492,11 @@ void SmartField::setAmount(Measurement::Amount const & amount) {
 
    // Usually leave this debug log commented out unless trouble-shooting as it generates a lot of logging
 //   qDebug() << Q_FUNC_INFO << this->pimpl->m_fieldFqName << "amount:" << amount;
-   this->pimpl->showAndRemember(this->displayAmount(amount, this->pimpl->m_precision), amount.toCanonical());
+   if (amount.unit->getPhysicalQuantity() == Measurement::PhysicalQuantity::Time) {
+      this->pimpl->refreshCanonical(amount.toCanonical());
+   } else {
+      this->pimpl->showAndRemember(this->displayAmount(amount, this->pimpl->m_precision), amount.toCanonical());
+   }
    return;
 }
 
@@ -482,6 +505,7 @@ void SmartField::setAmount(std::optional<Measurement::Amount> const & amount) {
    // Usually leave this debug log commented out unless trouble-shooting as it generates a lot of logging
 //   qDebug() << Q_FUNC_INFO << this->pimpl->m_fieldFqName << "amount:" << amount;
    if (!amount) {
+      this->pimpl->m_enteredTimeScale.reset();
       this->setRawText("");
       return;
    }
@@ -491,6 +515,7 @@ void SmartField::setAmount(std::optional<Measurement::Amount> const & amount) {
 
 void SmartField::setDefault() {
    Q_ASSERT(this->pimpl->m_initialised);
+   this->pimpl->m_enteredTimeScale.reset();
    this->setRawText("");
    return;
 }
@@ -736,15 +761,23 @@ void SmartField::correctEnteredText(SmartAmounts::ScaleInfo const previousScaleI
    qDebug() << Q_FUNC_INFO << this->pimpl->m_fieldFqName << "enteredText:" << enteredText;
 
    if (enteredText.isEmpty()) {
+      this->pimpl->m_enteredTimeScale.reset();
       return;
    }
 
    // The idea here is we need to first translate the field into a known
    // amount (aka to SI) and then into the unit we want.
-   Measurement::Amount amountAsCanonical = this->pimpl->toCanonical(enteredText, previousScaleInfo);
+   auto & scale = this->pimpl->m_enteredTimeScale;
+   bool const autoTime = this->getPhysicalQuantity() == Measurement::PhysicalQuantity::Time &&
+                         !previousScaleInfo.relativeScale && !this->getForcedRelativeScale();
+   Measurement::Amount amountAsCanonical = this->pimpl->toCanonical(enteredText, previousScaleInfo, nullptr,
+                                                                  autoTime ? &scale : nullptr);
    amountAsCanonical.sanitise();
 
-   QString const correctedText = this->displayQuantity(amountAsCanonical.quantity, this->pimpl->m_precision);
+   if (!autoTime || qFuzzyIsNull(amountAsCanonical.quantity)) {
+      scale.reset();
+   }
+   QString const correctedText = this->pimpl->displayCanonical(amountAsCanonical);
    qDebug() <<
       Q_FUNC_INFO << this->pimpl->m_fieldFqName << "Interpreted" << enteredText << "as" << amountAsCanonical <<
       "and corrected to" << correctedText;

@@ -60,6 +60,9 @@ private slots:
     */
    void testBoilAdditionTiming();
 
+   //! Whole durations retain their entered units in individual hop addition cells.
+   void testHopTimeDisplay();
+
    //! Generated dry-hop instructions use the largest unit that preserves the duration.
    void testDryHopInstructions_data();
    void testDryHopInstructions();

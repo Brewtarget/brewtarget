@@ -4,6 +4,7 @@
  *   • Matt Young <mfsy@yahoo.com>
  *   • Mik Firestone <mikfire@gmail.com>
  *   • Philip Greggory Lee <rocketman768@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -200,13 +201,14 @@ namespace Measurement {
     *                         could make it a template parameter, but I'm not sure that it's worth the bother.)
     * \param forcedSystemOfMeasurement if supplied, which system of measurement to use, otherwise use the relevant
     *                                  system default
-    * \param forcedScale if supplied, which scale to use, otherwise we use the largest scale that generates a value > 1
-    *                      the user is entering
+    * \param forcedScale Default scale when the user enters a number without a unit.
+    * \param enteredScale Receives the explicitly named scale for a non-zero whole count, or std::nullopt.
     */
    Measurement::Amount qStringToSI(QString const & qstr,
                                    Measurement::PhysicalQuantity const physicalQuantity,
                                    std::optional<Measurement::SystemOfMeasurement> forcedSystemOfMeasurement = std::nullopt,
-                                   std::optional<Measurement::UnitSystem::RelativeScale> forcedScale = std::nullopt);
+                                   std::optional<Measurement::UnitSystem::RelativeScale> forcedScale = std::nullopt,
+                                   std::optional<Measurement::UnitSystem::RelativeScale> * enteredScale = nullptr);
 }
 
 /**

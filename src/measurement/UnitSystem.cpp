@@ -223,7 +223,8 @@ bool Measurement::UnitSystem::operator==(UnitSystem const & other) const {
    return (this == &other || this->uniqueName == other.uniqueName);
 }
 
-Measurement::Amount Measurement::UnitSystem::qstringToSI(QString qstr, Unit const & defUnit) const {
+Measurement::Amount Measurement::UnitSystem::qstringToSI(QString qstr, Unit const & defUnit,
+                                                         std::optional<RelativeScale> * enteredScale) const {
    // Structured binding declarations are a pretty neat feature from C++17 that make it easier to have a function return
    // more than one thing.
    auto const [amt, unitName] = Measurement::Unit::splitAmountString(qstr);
@@ -247,6 +248,19 @@ Measurement::Amount Measurement::UnitSystem::qstringToSI(QString qstr, Unit cons
 //         qDebug() <<
 //            Q_FUNC_INFO << this->uniqueName << ":" << unitName << "not recognised for" << this->pimpl->physicalQuantity;
 //      }
+   }
+
+   if (enteredScale) {
+      enteredScale->reset();
+      // Retain only an explicit, non-zero whole count. Other entries use the usual automatic boundaries.
+      if (unitToUse && std::isfinite(amt) && amt != 0.0 && amt == std::trunc(amt)) {
+         for (auto const [scale, unit] : this->pimpl->scaleToUnit.asKeyValueRange()) {
+            if (unit == unitToUse) {
+               *enteredScale = scale;
+               break;
+            }
+         }
+      }
    }
 
    if (!unitToUse) {

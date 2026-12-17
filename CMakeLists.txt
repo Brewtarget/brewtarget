@@ -1179,6 +1179,7 @@ add_test(NAME MeasurementTests.testDimensionlessDecimalPlaces       COMMAND ./${
 add_test(NAME RecipeCalcTests.recipeCalcTest_allGrain               COMMAND ./${fileName_unitTestRunner} RecipeCalcTests recipeCalcTest_allGrain              )
 add_test(NAME RecipeCalcTests.postBoilLossOgTest                    COMMAND ./${fileName_unitTestRunner} RecipeCalcTests postBoilLossOgTest                   )
 add_test(NAME RecipeCalcTests.testBoilAdditionTiming                COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testBoilAdditionTiming               )
+add_test(NAME RecipeCalcTests.testHopTimeDisplay                    COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testHopTimeDisplay                   )
 add_test(NAME RecipeCalcTests.testDryHopInstructions                COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testDryHopInstructions               )
 add_test(NAME RecipeCalcTests.testBoilStepsWithoutTemperatures      COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testBoilStepsWithoutTemperatures     )
 add_test(NAME RecipeCalcTests.testBoilStepPhases                    COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testBoilStepPhases                   )
