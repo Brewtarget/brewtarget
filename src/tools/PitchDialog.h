@@ -20,11 +20,17 @@
 #define TOOLS_PITCHDIALOG_H
 #pragma once
 
+#include <optional>
+
 #include <QDialog>
+#include <QString>
 #include <QWidget>
 #include "ui_pitchDialog.h"
 
+#include "measurement/Amount.h"
 #include "measurement/UnitSystem.h"
+
+class RecipeAdditionYeast;
 
 /*!
  * \class PitchDialog
@@ -44,6 +50,16 @@ public:
    //! \brief Set the wort gravity in 20C/20C SG.
    void setWortDensity(double sg);
 
+   /**
+    * \brief Tell the dialog about the yeast in the current recipe, so it can show how many of the yeast's packets are
+    *        needed (if it has a packet size), use the addition's cell count (if set) for liquid yeast, and compare what
+    *        the recipe pitches with what is needed.
+    *
+    * \param firstYeastAddition The recipe's first yeast addition, or \c nullptr if there is no recipe or it has no yeast
+    * \param numYeastAdditions  How many yeast additions the recipe has in total (as we only use the first)
+    */
+   void setRecipeYeast(RecipeAdditionYeast const * firstYeastAddition, int const numYeastAdditions);
+
 public slots:
    void calculate();
    void updateShownPitchRate(int percent);
@@ -57,6 +73,26 @@ public slots:
    void updateProductionDate();
 
 private:
+   /**
+    * \brief What we need to know about the recipe's yeast.  We take a copy rather than hold a pointer, as the recipe
+    *        could change while the dialog is open.
+    */
+   struct RecipeYeastInfo {
+      QString yeastName;
+      bool isDry;
+      bool isLiquid;
+      std::optional<Measurement::Amount> packetSize;
+      std::optional<double> cellCountBillions;
+      //! The amount the recipe pitches, in canonical units
+      Measurement::Amount amount;
+      //! The amount the recipe pitches, as text (including packets etc -- see \c Yeast::displayAmount)
+      QString amountText;
+      int numYeastAdditions;
+   };
+   std::optional<RecipeYeastInfo> m_recipeYeast = std::nullopt;
+
+   //! \brief Called from \c calculate to update \c label_recipeYeast
+   void showRecipeYeast(double const cellsNeeded, double const viableCellsPerPack, double const dryGramsNeeded);
 
 protected:
    /**

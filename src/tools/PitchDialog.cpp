@@ -27,13 +27,24 @@
 
 #include "calculations/Algorithms.h"
 #include "Localization.h"
+#include "measurement/Measurement.h"
 #include "measurement/Unit.h"
+#include "model/IngredientAmount.h"
+#include "model/RecipeAdditionYeast.h"
+#include "model/Yeast.h"
 #include "PersistentSettings.h"
 
 #ifdef MANUALLY_INCLUDE_MOC
    // Explicitly doing this include reduces potential problems with AUTOMOC when compiling with CMake
    #include "moc_PitchDialog.cpp"
 #endif
+
+namespace {
+   //! Number of cells we assume are in a vial or pack of liquid yeast, unless the recipe's yeast addition says otherwise
+   constexpr double defaultCellsPerPack_billions = 100.0;
+   //! Number of cells per gram of dry yeast
+   constexpr double dryCellsPerGram = 20e9;
+}
 
 PitchDialog::PitchDialog(QWidget* parent) : QDialog(parent) {
    setupUi(this);
@@ -92,6 +103,112 @@ void PitchDialog::setWortDensity(double sg) {
    this->lineEdit_OG->setQuantity(sg);
 }
 
+void PitchDialog::setRecipeYeast(RecipeAdditionYeast const * firstYeastAddition, int const numYeastAdditions) {
+   if (!firstYeastAddition || !firstYeastAddition->yeast()) {
+      this->m_recipeYeast = std::nullopt;
+      return;
+   }
+   Yeast const & yeast = *firstYeastAddition->yeast();
+   this->m_recipeYeast = RecipeYeastInfo{
+      .yeastName         = yeast.name(),
+      .isDry             = yeast.form() == Yeast::Form::Dry,
+      .isLiquid          = yeast.form() == Yeast::Form::Liquid,
+      .packetSize        = yeast.packetSize(),
+      .cellCountBillions = firstYeastAddition->cellCountBillions(),
+      .amount            = firstYeastAddition->amount().toCanonical(),
+      .amountText        = yeast.displayAmount(firstYeastAddition->amount()),
+      .numYeastAdditions = numYeastAdditions,
+   };
+   return;
+}
+
+void PitchDialog::showRecipeYeast(double const cellsNeeded,
+                                  double const viableCellsPerPack,
+                                  double const dryGramsNeeded) {
+   if (!this->m_recipeYeast) {
+      this->label_recipeYeast->setVisible(false);
+      return;
+   }
+   RecipeYeastInfo const & info = *this->m_recipeYeast;
+   QStringList lines;
+
+   //
+   // How many of this yeast's packets we need (rounded up, as you can't sensibly pitch part of a packet)
+   //
+   if (info.isDry && info.packetSize &&
+       info.packetSize->unit->getPhysicalQuantity() == Measurement::PhysicalQuantity::Mass &&
+       info.packetSize->toCanonical().quantity > 0.0) {
+      double const packetSize_g = info.packetSize->toCanonical().quantity * 1000.0;
+      int const numPackets = IngredientAmountUtils::countForQuantity(dryGramsNeeded / packetSize_g);
+      lines.append(
+         tr("With %1, that is %n packet(s) (%2).", "", numPackets).arg(
+            info.yeastName,
+            Measurement::displayAmount(Measurement::Amount{numPackets * packetSize_g / 1000.0,
+                                                           Measurement::Units::kilograms})
+         )
+      );
+   } else if (info.isLiquid && viableCellsPerPack > 0.0) {
+      int const numPacks = IngredientAmountUtils::countForQuantity(cellsNeeded / viableCellsPerPack);
+      lines.append(tr("With %1, that is %n pack(s) without a starter.", "", numPacks).arg(info.yeastName));
+   }
+
+   //
+   // What the recipe currently pitches, if we can work out how many cells that is
+   //
+   std::optional<double> recipeCells = std::nullopt;
+   Measurement::PhysicalQuantity const recipePhysicalQuantity = info.amount.unit->getPhysicalQuantity();
+   std::optional<Measurement::PhysicalQuantity> const packetPhysicalQuantity =
+      info.packetSize ? std::optional{info.packetSize->unit->getPhysicalQuantity()} : std::nullopt;
+   double const packetSizeCanonical = info.packetSize ? info.packetSize->toCanonical().quantity : 0.0;
+   if (info.isDry) {
+      std::optional<double> grams = std::nullopt;
+      if (recipePhysicalQuantity == Measurement::PhysicalQuantity::Mass) {
+         grams = info.amount.quantity * 1000.0;
+      } else if (recipePhysicalQuantity == Measurement::PhysicalQuantity::Count &&
+                 packetPhysicalQuantity == Measurement::PhysicalQuantity::Mass) {
+         grams = info.amount.quantity * packetSizeCanonical * 1000.0;
+      }
+      if (grams) {
+         recipeCells = *grams * dryCellsPerGram;
+      }
+   } else if (info.isLiquid) {
+      std::optional<double> numPacks = std::nullopt;
+      if (recipePhysicalQuantity == Measurement::PhysicalQuantity::Count) {
+         numPacks = info.amount.quantity;
+      } else if (recipePhysicalQuantity == Measurement::PhysicalQuantity::Volume &&
+                 packetPhysicalQuantity == Measurement::PhysicalQuantity::Volume &&
+                 packetSizeCanonical > 0.0) {
+         numPacks = info.amount.quantity / packetSizeCanonical;
+      }
+      if (numPacks) {
+         recipeCells = *numPacks * viableCellsPerPack;
+      }
+   }
+   if (recipeCells && cellsNeeded > 0.0) {
+      lines.append(
+         tr("The recipe pitches %1 ≈ %L2 billion cells (%L3% of what is needed).").arg(
+            info.amountText
+         ).arg(
+            *recipeCells / 1e9, 0, 'f', 0
+         ).arg(
+            100.0 * *recipeCells / cellsNeeded, 0, 'f', 0
+         )
+      );
+   } else {
+      lines.append(tr("The recipe pitches %1.").arg(info.amountText));
+   }
+
+   if (info.numYeastAdditions > 1) {
+      lines.append(
+         tr("(The recipe has %n yeast additions.  This uses the first one.)", "", info.numYeastAdditions)
+      );
+   }
+
+   this->label_recipeYeast->setText(lines.join("\n"));
+   this->label_recipeYeast->setVisible(true);
+   return;
+}
+
 void PitchDialog::calculate() {
 
    // Allow selection of 0.75 to 2 million cells per mL per degree P.
@@ -106,8 +223,18 @@ void PitchDialog::calculate() {
    double plato = Algorithms::SG_20C20C_toPlato(og);
 
    double cells = (rate_MpermLP * 1e6) * (vol_l * 1e3) * plato;
-   double vials = cells / (spinBox_Viability->value() * 1e9); // ~100 billion cells per vial/pack, taking viability into account.
-   double dry_g = cells / 20e9; // 20 billion cells per dry gram.
+   //
+   // We assume ~100 billion cells per vial/pack, unless the recipe's (liquid) yeast addition says otherwise, and then
+   // take viability into account.
+   //
+   double cellsPerPack_billions = defaultCellsPerPack_billions;
+   if (this->m_recipeYeast && this->m_recipeYeast->isLiquid && this->m_recipeYeast->cellCountBillions &&
+       *this->m_recipeYeast->cellCountBillions > 0.0) {
+      cellsPerPack_billions = *this->m_recipeYeast->cellCountBillions;
+   }
+   double const viableCellsPerPack = cellsPerPack_billions * 1e9 * spinBox_Viability->value() / 100.0;
+   double vials = viableCellsPerPack > 0.0 ? cells / viableCellsPerPack : 0.0;
+   double dry_g = cells / dryCellsPerGram;
 
    // Set the maximum number of vials pitched based on # of vials needed without a starter.
    this->spinBox_VialsPitched->setMaximum(vials < 1 ? 1 : floor(vials));
@@ -126,7 +253,7 @@ void PitchDialog::calculate() {
    }
 
    // Get the total # of cells pitched based on viability.
-   double totalCellsPitched = spinBox_VialsPitched->value() * spinBox_Viability->value();
+   double totalCellsPitched = spinBox_VialsPitched->value() * viableCellsPerPack / 1e9;
 
    // Starter in liters = Growth Rate / Inoculation Rate
    double growthRate = (cells / 1e9) / totalCellsPitched;
@@ -137,6 +264,8 @@ void PitchDialog::calculate() {
    this->lineEdit_starterVol->setQuantity(starterVol_l);
    this->lineEdit_yeast     ->setQuantity(dry_g/1000); //Needs to be converted into default unit (kg)
    this->lineEdit_vials     ->setQuantity(vials);
+
+   this->showRecipeYeast(cells, viableCellsPerPack, dry_g);
    return;
 }
 
@@ -189,6 +318,8 @@ void PitchDialog::changeEvent(QEvent * event) {
       // Note that label_pitchRate (which shows a number) and the date format are marked notr in the .ui file, so this
       // won't reset them
       this->retranslateUi(this);
+      // The text of label_recipeYeast is generated in calculate, so we need to regenerate it in the new language
+      this->calculate();
    }
    this->QDialog::changeEvent(event);
    return;

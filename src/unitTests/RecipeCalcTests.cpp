@@ -1704,6 +1704,55 @@ void RecipeCalcTests::testYeastPacketStock() {
    QVERIFY(fuzzyComp(result2.notTakenFromStock.quantity, 1.0, tolerance));
    QVERIFY(fuzzyComp(massPurchase->amountRemaining().quantity, 0.0, tolerance));
 
+   //
+   // Stock in packets, recipe by mass: 17 g is 1.48 packets, but we can't use part of a packet, so 2 are taken
+   //
+   auto morePackets = std::make_shared<StockPurchaseYeast>();
+   morePackets->setIngredient(*yeast);
+   morePackets->setAmount(Measurement::Amount{5.0, Measurement::Units::numberOf});
+   morePackets->setDateReceived(QDate{2026, 3, 1});
+   ObjectStoreWrapper::insert(morePackets);
+   StockReductionResult const result3 = StockPurchaseYeast::reduceTotalInventory(
+      *yeast, Measurement::Amount{0.017, Measurement::Units::kilograms}, *brewLog
+   );
+   QVERIFY(fuzzyComp(result3.notTakenFromStock.quantity, 0.0, tolerance));
+   QVERIFY(fuzzyComp(morePackets->amountRemaining().quantity, 3.0, tolerance));
+   // Similarly, 1.5 packets in the recipe means 2 packets from stock
+   StockReductionResult const result4 = StockPurchaseYeast::reduceTotalInventory(
+      *yeast, Measurement::Amount{1.5, Measurement::Units::numberOf}, *brewLog
+   );
+   QVERIFY(fuzzyComp(result4.notTakenFromStock.quantity, 0.0, tolerance));
+   QVERIFY(fuzzyComp(morePackets->amountRemaining().quantity, 1.0, tolerance));
+
+   //
+   // Stock check: recipe needs 2.5 packets, and we have 1, so we need to buy 2 (not 1.5)
+   //
+   addition->setQuantity(2.5);
+   requirements = IngredientRequirement::calculate<Yeast>(*recipe, 1.0, asOf);
+   QCOMPARE(requirements.size(), 1);
+   QVERIFY(requirements[0].buyInWholeUnits);
+   QVERIFY(fuzzyComp(requirements[0].stock.total.quantity, 1.0, tolerance));
+   QVERIFY(fuzzyComp(requirements[0].minimumToBuy()->quantity, 2.0, tolerance));
+
+   //
+   // How amounts are shown (eg in the recipe printout).  Packet size is 11.5 g.
+   //
+   QString const twoPacketsText = yeast->displayAmount(Measurement::Amount{2.0, Measurement::Units::numberOf});
+   // NB: Until bt_en.ts has the English plural forms for the new "%n packet(s)" message, we'll get "2 packet(s)"
+   //     rather than "2 packets", so we only check the start of the text
+   QVERIFY2(twoPacketsText.startsWith("2 packet"), qPrintable(twoPacketsText));
+   QVERIFY2(twoPacketsText.contains(" ("), qPrintable(twoPacketsText));
+   // 23 g is exactly 2 packets
+   QString const exactMass = yeast->displayAmount(Measurement::Amount{0.023, Measurement::Units::kilograms});
+   QVERIFY2(exactMass.contains("(2 packet") && !exactMass.contains("="), qPrintable(exactMass));
+   // 17 g is 1.48 packets, so we show what 2 packets would weigh
+   QString const inexactMass = yeast->displayAmount(Measurement::Amount{0.017, Measurement::Units::kilograms});
+   QVERIFY2(inexactMass.contains("(2 packet") && inexactMass.contains(" = "), qPrintable(inexactMass));
+   // Without a packet size, packets are still shown as packets, and mass as mass
+   yeast->setPacketSize(std::nullopt);
+   QVERIFY(yeast->displayAmount(Measurement::Amount{1.0, Measurement::Units::numberOf}).startsWith("1 packet"));
+   QVERIFY(!yeast->displayAmount(Measurement::Amount{0.017, Measurement::Units::kilograms}).contains("packet"));
+
    return;
 }
 

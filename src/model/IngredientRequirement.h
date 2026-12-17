@@ -69,6 +69,14 @@ public:
    QList<Measurement::Amount> stockInOtherMeasures;
 
    /**
+    * \brief If \c true, then you can only buy whole numbers of the ingredient in the physical quantity of \c needed, so
+    *        \c minimumToBuy rounds up.  At the moment, this is only the case for yeast measured in packets.  (Other
+    *        things measured by count, eg Whirlfloc tablets, can come in packs of several, so we don't try to second
+    *        guess them.)
+    */
+   bool buyInWholeUnits = false;
+
+   /**
     * \brief Returns \c false if we cannot tell whether we have enough stock, because what we have in the same physical
     *        quantity is not enough, but we also have stock measured some other way (eg recipe uses grams of an
     *        ingredient but some of the stock is measured in liters).  We would need the brewer's input to know what
@@ -81,7 +89,8 @@ public:
 
    /**
     * \brief The minimum amount the brewer needs to buy (in the same units as \c needed), or \c std::nullopt if we can't
-    *        tell (because \c canCompare() returned \c false).  Zero if there is already enough in stock.
+    *        tell (because \c canCompare() returned \c false).  Zero if there is already enough in stock.  If \c buyInWholeUnits is set, this is
+    *        rounded up to a whole number.
     *
     *        Note that, per comments on \c StockSummary, stock that is past its best before date is counted as being in
     *        stock (and it's up to the brewer to decide whether to use it), but stock that is on order (ie not yet

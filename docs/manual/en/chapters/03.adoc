@@ -47,6 +47,11 @@ the date the yeast was produced.  The tool then tells you:
 * or, if you are making a starter, how big it needs to be, given the number of vials or packs you put into it and how
   you aerate it.
 
+It also uses the current recipe's yeast (the first one, if there is more than one).  If the yeast has a packet size,
+the tool tells you how many of its packets you need.  For liquid yeast, if the recipe's yeast addition has a cell count,
+the tool uses that as the number of cells in a pack, rather than assuming 100 billion.  And, where it can work it out,
+it shows how many cells the recipe currently pitches, as a percentage of what you need.
+
 === Priming Calculator
 
 Works out how much to add when bottling or kegging, to get the carbonation you want.  It starts with the packaged

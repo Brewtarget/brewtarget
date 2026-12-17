@@ -66,8 +66,11 @@ public:
 
    //! \brief Copy the selected items in this tree -- called from \c MainWindow::copySelected
    virtual void copySelected() = 0;
-   //! \brief Delete the selected items in this tree -- called frrom \c MainWindow::deleteSelected
+   //! \brief Delete the selected items in this tree -- called from \c MainWindow::deleteSelected
    virtual void deleteSelected() = 0;
+   //! \brief Export the selected items in this tree -- called from \c MainWindow::exportSelected (as well as from
+   //!        this tree's context menu)
+   virtual void exportSelected() const = 0;
 
    //! \return the classifier of the item at \c index, or \c nullopt if \c index is invalid
    std::optional<TreeNodeClassifier> classifier(QModelIndex const & index) const;

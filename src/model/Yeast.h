@@ -440,6 +440,17 @@ public:
    std::optional<Measurement::Amount> convertAmount(Measurement::Amount const & amount,
                                                     Measurement::PhysicalQuantity const physicalQuantity) const;
 
+   /**
+    * \brief Text for showing an amount of this yeast (eg in a recipe printout), including the equivalent in packets or
+    *        mass/volume if we know the packet size.  Eg, for a packet size of 12.5 g:
+    *          - 2 packets          -> "2 packets (25 g)"
+    *          - 23 g               -> "23 g (2 packets = 25 g)"  (ie what the whole number of packets would weigh)
+    *          - 25 g               -> "25 g (2 packets)"
+    *        Without a packet size, an amount in packets is shown as, eg, "2 packets", and other amounts are shown as
+    *        normal.
+    */
+   QString displayAmount(Measurement::Amount const & amount) const;
+
 signals:
 
 protected:

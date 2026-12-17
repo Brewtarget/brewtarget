@@ -233,8 +233,13 @@ public slots:
     */
    std::shared_ptr<Recipe> createRecipe(QString const & name);
    std::shared_ptr<Recipe> newRecipeInFolder(Folder<Recipe> const * folder);
-   //! \brief Export current recipe to BeerXML or BeerJSON.
-   void exportRecipe();
+   //! \brief Implements "> File > Export Current Recipe to File": export the recipe shown in the main window (and
+   //!        everything it uses) to dotBeer, BeerJSON or BeerXML.
+   void exportCurrentRecipe();
+
+   //! \brief Implements "> File > Export Everything to File": export everything (except deleted items) to dotBeer,
+   //!        BeerJSON or BeerXML.  (Stock purchases can only be exported to dotBeer.)
+   void exportEverything();
    //! \brief Display file selection dialog and import BeerXML/BeerJSON files.
    void importFiles();
 
@@ -247,6 +252,7 @@ public slots:
 
    void deleteSelected();
    void copySelected() const;
+   //! \brief Implements "> File > Export Selected to File": export what is selected in the active tree (if any)
    void exportSelected() const;
 
    //! \brief Backup the database.

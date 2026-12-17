@@ -2856,7 +2856,9 @@ void Recipe::generateInstructions() {
       for (auto const & yeastAddition : this->yeastAdditions()) {
          if (1 == yeastAddition->step()) {
             auto const yeast = yeastAddition->yeast();
-            str += tr("%1 %2 yeast, ").arg(yeast->name()).arg(Yeast::typeDisplayNames[yeast->type()]);
+            str += tr("%1 of %2 %3 yeast, ").arg(yeast->displayAmount(yeastAddition->amount()),
+                                                 yeast->name(),
+                                                 Yeast::typeDisplayNames[yeast->type()]);
          }
       }
       str += tr("to the primary.");
