@@ -458,6 +458,36 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    QVERIFY2(hopAbsorptionCheck.value(0).toInt() == 0, "Upgraded equipment should have zero hop absorption rates");
    QVERIFY2(countRows(connection, "equipment") > 0, "No equipment to check hop absorption rates on");
 
+   //
+   // Existing yeasts should have no packet size, but should have a (canonical) packet size unit, because the latter is
+   // not optional -- see migrate_to_25.
+   //
+   QSqlQuery packetSizeCheck{connection};
+   QVERIFY(packetSizeCheck.exec(
+      "SELECT COUNT(*) FROM yeast "
+      "WHERE packet_size_quantity IS NOT NULL OR packet_size_unit IS NULL OR packet_size_unit <> 'kilograms'"
+   ));
+   QVERIFY(packetSizeCheck.next());
+   QVERIFY2(packetSizeCheck.value(0).toInt() == 0,
+            "Upgraded yeasts should have no packet size and a packet size unit of kilograms");
+
+   //
+   // Every stock purchase should have at least one of date ordered and date received -- see migrate_to_25.  (Old
+   // inventory entries are given a date received in migrate_to_19.)
+   //
+   for (char const * const tableName : {"fermentable_stock_purchase",
+                                        "hop_stock_purchase",
+                                        "misc_stock_purchase",
+                                        "yeast_stock_purchase"}) {
+      QSqlQuery stockPurchaseDateCheck{connection};
+      QVERIFY(stockPurchaseDateCheck.exec(
+         QString{"SELECT COUNT(*) FROM %1 WHERE date_ordered IS NULL AND date_received IS NULL"}.arg(tableName)
+      ));
+      QVERIFY(stockPurchaseDateCheck.next());
+      QVERIFY2(stockPurchaseDateCheck.value(0).toInt() == 0,
+               qPrintable(QString{"Upgraded %1 has rows with neither date ordered nor date received"}.arg(tableName)));
+   }
+
    return;
 }
 

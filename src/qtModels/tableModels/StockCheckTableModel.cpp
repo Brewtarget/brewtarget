@@ -289,8 +289,8 @@ QString StockCheckTableModel::notes(Row const & row) const {
    if (stock.expired.quantity > 0.0) {
       notes.append(tr("%1 past best before date").arg(displayAmount(stock.expired, Column::InStock)));
    }
-   if (stock.notReceived.quantity > 0.0) {
-      notes.append(tr("%1 not yet marked as received").arg(displayAmount(stock.notReceived, Column::InStock)));
+   if (stock.onOrder.quantity > 0.0) {
+      notes.append(tr("%1 on order").arg(displayAmount(stock.onOrder, Column::InStock)));
    }
    for (Measurement::Amount const & otherStock : row.requirement.stockInOtherMeasures) {
       notes.append(tr("Also %1 in stock, measured differently").arg(displayAmount(otherStock, Column::InStock)));

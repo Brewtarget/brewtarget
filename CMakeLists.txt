@@ -643,13 +643,36 @@ message(STATUS "Using Qt version " ${Qt6Core_VERSION})
 #    libraries.  Boost JSON needs a more recent version than 1.71.
 #
 set(Boost_USE_STATIC_LIBS ON)
+#
+# Newer versions of Boost.JSON use Boost.Charconv for serialising floating-point numbers.  Unlike Boost.JSON,
+# Boost.Charconv is not header-only, so, even though we use Boost.JSON in header-only mode, we need to link against
+# libboost_charconv when it exists.  Boost.Charconv was only introduced in Boost 1.85.0, so we ask for it as an optional
+# component -- ie we get it when it's there and it's not an error when it isn't.  (See also comments in meson.build.)
+#
 if(WIN32)
-   find_package(Boost 1.79.0 REQUIRED)
+   find_package(Boost 1.79.0 REQUIRED OPTIONAL_COMPONENTS charconv)
 elseif(APPLE)
-   find_package(Boost 1.79.0 REQUIRED)
+   find_package(Boost 1.79.0 REQUIRED OPTIONAL_COMPONENTS charconv)
 else()
    # Note that header-only libraries don't have a component
-   find_package(Boost 1.79.0 REQUIRED COMPONENTS stacktrace_backtrace)
+   find_package(Boost 1.79.0 REQUIRED COMPONENTS stacktrace_backtrace OPTIONAL_COMPONENTS charconv)
+endif()
+#
+# When Boost.Charconv is built with GCC, it uses __float128 (via libquadmath) to support to_chars/from_chars on 128-bit
+# floats.  Because we link Boost statically, we have to supply libquadmath ourselves.  (The CMake config files that
+# MSYS2's b2-built Boost installs do not record this dependency.)  libquadmath lives in GCC's own library directory,
+# which find_library() doesn't search, so we ask the compiler where it is.  We link the static version so there is no
+# extra DLL to ship on Windows.  On platforms without libquadmath (eg aarch64), -print-file-name just echoes back the
+# name we gave it, so the IS_ABSOLUTE check fails and we skip this.
+#
+if((TARGET Boost::charconv OR Boost_CHARCONV_FOUND OR Boost_charconv_FOUND) AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+   execute_process(COMMAND ${CMAKE_CXX_COMPILER} -print-file-name=libquadmath.a
+                   OUTPUT_VARIABLE QUADMATH_LIBRARY
+                   OUTPUT_STRIP_TRAILING_WHITESPACE)
+   if(IS_ABSOLUTE "${QUADMATH_LIBRARY}" AND EXISTS "${QUADMATH_LIBRARY}")
+      message("Linking Boost.Charconv with ${QUADMATH_LIBRARY}")
+      list(APPEND Boost_LIBRARIES ${QUADMATH_LIBRARY})
+   endif()
 endif()
 include_directories(${Boost_INCLUDE_DIRS})
 # Uncomment the next two lines if you want to find where Boost headers and DLLs are on your system
@@ -1175,6 +1198,7 @@ add_test(NAME MeasurementTests.testWaterDensity                     COMMAND ./${
 add_test(NAME MeasurementTests.testWortComposition                  COMMAND ./${fileName_unitTestRunner} MeasurementTests testWortComposition                 )
 add_test(NAME MeasurementTests.testPriming                          COMMAND ./${fileName_unitTestRunner} MeasurementTests testPriming                         )
 add_test(NAME MeasurementTests.testPercentageDecimalPlaces          COMMAND ./${fileName_unitTestRunner} MeasurementTests testPercentageDecimalPlaces         )
+add_test(NAME MeasurementTests.testCurrencyAmount                   COMMAND ./${fileName_unitTestRunner} MeasurementTests testCurrencyAmount                  )
 add_test(NAME MeasurementTests.testDimensionlessDecimalPlaces       COMMAND ./${fileName_unitTestRunner} MeasurementTests testDimensionlessDecimalPlaces      )
 add_test(NAME RecipeCalcTests.recipeCalcTest_allGrain               COMMAND ./${fileName_unitTestRunner} RecipeCalcTests recipeCalcTest_allGrain              )
 add_test(NAME RecipeCalcTests.postBoilLossOgTest                    COMMAND ./${fileName_unitTestRunner} RecipeCalcTests postBoilLossOgTest                   )
@@ -1189,6 +1213,7 @@ add_test(NAME RecipeCalcTests.testPostBoilRampTime                  COMMAND ./${
 add_test(NAME RecipeCalcTests.testIbuFormulas                       COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testIbuFormulas                      )
 add_test(NAME RecipeCalcTests.testInventory                         COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testInventory                        )
 add_test(NAME RecipeCalcTests.testStockCheck                        COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testStockCheck                       )
+add_test(NAME RecipeCalcTests.testYeastPacketStock                  COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testYeastPacketStock                 )
 add_test(NAME RecipeCalcTests.testMashWaterVolumes                  COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testMashWaterVolumes                 )
 add_test(NAME RecipeCalcTests.testBrewLogVolumes                    COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testBrewLogVolumes                   )
 add_test(NAME RecipeCalcTests.testKettleHopAbsorption               COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testKettleHopAbsorption              )
@@ -1216,6 +1241,8 @@ add_test(NAME SerializationTests.testBeerJsonRoundTrip              COMMAND ./${
 add_test(NAME SerializationTests.testBeerJsonIntegerTimes           COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerJsonIntegerTimes           )
 add_test(NAME SerializationTests.testBeerJsonHopAdditionTiming      COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerJsonHopAdditionTiming      )
 add_test(NAME SerializationTests.testOmitEmptyOptionalFields        COMMAND ./${fileName_unitTestRunner} SerializationTests testOmitEmptyOptionalFields       )
+add_test(NAME SerializationTests.testYeastPacketSize                COMMAND ./${fileName_unitTestRunner} SerializationTests testYeastPacketSize               )
+add_test(NAME SerializationTests.testDotBeerStockPurchases          COMMAND ./${fileName_unitTestRunner} SerializationTests testDotBeerStockPurchases         )
 add_test(NAME SerializationTests.testAllInOneEquipmentImport        COMMAND ./${fileName_unitTestRunner} SerializationTests testAllInOneEquipmentImport       )
 add_test(NAME SerializationTests.testBeerXmlFoundationVolume        COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerXmlFoundationVolume       )
 add_test(NAME SerializationTests.testBeerXmlMashTunFigures          COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerXmlMashTunFigures         )

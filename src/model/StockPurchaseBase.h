@@ -49,13 +49,14 @@ AddPropertyName(quantityRemaining)
 
 /**
  * \brief Returned by \c StockPurchaseBase::reduceTotalInventory to tell the caller about stock it could not use.
- *        Specifically, we do not attempt to convert between physical quantities (eg between volume and mass), because,
- *        without knowing the density of the ingredient, there is no meaningful way to do so.
+ *        Specifically, we do not attempt to convert between volume and mass, because, without knowing the density of
+ *        the ingredient, there is no meaningful way to do so.  The exception is converting between packets and mass or
+ *        volume for a \c Yeast with a packet size -- see \c StockPurchaseBase::convertAmount.
  */
 struct StockReductionResult {
    /**
-    * \brief Amount that we were not able to take from stock (in the same units as the amount used).  Zero if we were
-    *        able to take everything from stock.
+    * \brief Amount that we were not able to take from stock (in the canonical units for the physical quantity of the
+    *        amount used).  Zero if we were able to take everything from stock.
     */
    Measurement::Amount notTakenFromStock;
 
@@ -71,18 +72,19 @@ struct StockReductionResult {
 };
 
 /**
- * \brief Returned by \c StockPurchaseBase::getStockByMeasure to summarise the stock on hand of one ingredient in one
- *        physical quantity (eg Mass).  All amounts are in the canonical units for that physical quantity.
+ * \brief Returned by \c StockPurchaseBase::getStockByMeasure to summarise the stock of one ingredient in one physical
+ *        quantity (eg Mass).  All amounts are in the canonical units for that physical quantity.
  *
- *        Note that \c expired and \c notReceived are _included_ in \c total (and may overlap with each other).  They
- *        are there so that we can tell the brewer about stock that is (a) past its best before date or (b) recorded as
- *        purchased but not yet marked as received, and let her/him decide what to do about it.
+ *        Note that \c expired is _included_ in \c total, whereas \c onOrder is _not_.  \c expired is there so that we
+ *        can tell the brewer about stock that is past its best before date, and let her/him decide what to do about
+ *        it.  \c onOrder is stock that has been ordered but not yet received (see \c StockPurchaseBase::isOnOrder), so
+ *        it is not yet on hand, but it's useful to know about it (eg so the brewer doesn't order it again).
  */
 struct StockSummary {
    explicit StockSummary(Measurement::PhysicalQuantity const physicalQuantity = Measurement::PhysicalQuantity::Mass) :
-      total      {physicalQuantity, 0.0},
-      expired    {physicalQuantity, 0.0},
-      notReceived{physicalQuantity, 0.0} {
+      total  {physicalQuantity, 0.0},
+      expired{physicalQuantity, 0.0},
+      onOrder{physicalQuantity, 0.0} {
       return;
    }
 
@@ -90,8 +92,33 @@ struct StockSummary {
    Measurement::Amount total;
    //! \brief Of which, past its best before date
    Measurement::Amount expired;
-   //! \brief Of which, not yet marked as received
-   Measurement::Amount notReceived;
+   //! \brief Ordered but not yet received (and NOT included in \c total)
+   Measurement::Amount onOrder;
+
+   /**
+    * \brief Add another summary to this one, converting its amounts to our physical quantity with the supplied function
+    *        (eg to convert yeast stock measured by mass to stock measured in packets).
+    *
+    * \param other
+    * \param convert Converts an amount to our physical quantity, or returns \c std::nullopt if it can't
+    *
+    * \return \c true if we could convert and add \c other, \c false otherwise (in which case this summary is
+    *         unchanged)
+    */
+   template<class Converter>
+   bool addConverted(StockSummary const & other, Converter convert) {
+      Measurement::PhysicalQuantity const physicalQuantity = this->total.unit->getPhysicalQuantity();
+      std::optional<Measurement::Amount> const otherTotal   = convert(other.total  , physicalQuantity);
+      std::optional<Measurement::Amount> const otherExpired = convert(other.expired, physicalQuantity);
+      std::optional<Measurement::Amount> const otherOnOrder = convert(other.onOrder, physicalQuantity);
+      if (!otherTotal || !otherExpired || !otherOnOrder) {
+         return false;
+      }
+      this->total  .quantity += otherTotal  ->quantity;
+      this->expired.quantity += otherExpired->quantity;
+      this->onOrder.quantity += otherOnOrder->quantity;
+      return true;
+   }
 };
 
 /**
@@ -225,6 +252,22 @@ public:
       return this->derived().quantity();
    }
 
+   /**
+    * \brief A stock purchase is "on order" if nothing has been received yet -- ie amount received is zero and there is
+    *        no date received -- and some amount was ordered.  (An amount received of zero with a date received means
+    *        the order arrived, or was cancelled, with nothing in it.)
+    *
+    *        This is the same convention as in dotBeer, where `amount_received` is required, and zero means nothing
+    *        has been received yet.
+    */
+   bool isOnOrder() const {
+      if (!qFuzzyIsNull(this->quantityReceived()) || this->derived().dateReceived()) {
+         return false;
+      }
+      std::optional<double> const quantityOrdered = this->derived().quantityOrdered();
+      return quantityOrdered && *quantityOrdered > 0.0;
+   }
+
    //! Convenience function so we don't have to remember to use IngredientAmount::setAmount() for setAmountReceived
    void setAmountReceived(Measurement::Amount const & val) {
       this->derived().setAmount(val);
@@ -257,6 +300,15 @@ public:
     */
    QList<std::shared_ptr<StockUseClass>> changes() const {
       return this->m_changes.items();
+   }
+
+   /**
+    * \brief Similar to \c StepOwnerBase::setSteps, this is a wrapper around the \c OwnedSet interface.  (It is needed
+    *        for reading stock uses in from dotBeer files.)
+    */
+   void setChanges(QList<std::shared_ptr<StockUseClass>> const & val) {
+      this->m_changes.setAll(val);
+      return;
    }
    /**
     * \brief This "function alias" is used by \c EnumeratedBase.
@@ -308,6 +360,29 @@ public:
 
    std::shared_ptr<StockUseClass> remove(std::shared_ptr<StockUseClass> change) {
       return this->m_changes.remove(change);
+   }
+
+   /**
+    * \brief Convert an amount of the supplied ingredient to the supplied physical quantity, if we can.
+    *
+    *        For most ingredients, we can't convert between physical quantities (eg we don't know the density of a
+    *        liquid), so this only succeeds if \c amount is already in \c physicalQuantity.  But, for \c Yeast, we can
+    *        convert between packets and mass or volume if the yeast has a packet size -- see \c Yeast::convertAmount.
+    *
+    * \return Converted amount, in canonical units, or \c std::nullopt if we can't convert
+    */
+   static std::optional<Measurement::Amount> convertAmount(IngredientClass const & ingredient,
+                                                           Measurement::Amount const & amount,
+                                                           Measurement::PhysicalQuantity const physicalQuantity) {
+      if constexpr (requires { ingredient.convertAmount(amount, physicalQuantity); }) {
+         return ingredient.convertAmount(amount, physicalQuantity);
+      } else {
+         Measurement::Amount const canonicalAmount = amount.toCanonical();
+         if (canonicalAmount.unit->getPhysicalQuantity() == physicalQuantity) {
+            return canonicalAmount;
+         }
+         return std::nullopt;
+      }
    }
 
    /**
@@ -397,9 +472,9 @@ public:
    }
 
    /**
-    * \brief For a given ingredient, get a summary of the stock on hand, broken down by the physical quantity (eg Mass,
-    *        Volume, Count) in which it is measured.  Only physical quantities in which there is non-zero stock are
-    *        included in the result.
+    * \brief For a given ingredient, get a summary of the stock on hand (and on order), broken down by the physical
+    *        quantity (eg Mass, Volume, Count) in which it is measured.  Only physical quantities in which there is
+    *        non-zero stock on hand or on order are included in the result.
     *
     * \param ingredient
     * \param asOf The date at which we decide whether stock is past its best before date.  (This is a parameter mainly
@@ -422,9 +497,25 @@ public:
          if (bestBefore && *bestBefore < asOf) {
             summary.expired.quantity += remaining.quantity;
          }
-         if (!purchase->dateReceived()) {
-            summary.notReceived.quantity += remaining.quantity;
+      }
+
+      //
+      // Stock on order has nothing remaining (because nothing has been received), so it's not in the purchases above
+      //
+      int const ingredientKey = ingredient.key();
+      auto const purchasesOnOrder = ObjectStoreWrapper::findAllMatching<Derived>(
+         [ingredientKey](Derived const * sp) {
+            return !sp->deleted() && ingredientKey == sp->ingredientId() && sp->isOnOrder();
          }
+      );
+      for (auto const & purchase : purchasesOnOrder) {
+         // isOnOrder() means amountOrdered() is set
+         Measurement::Amount const onOrder = purchase->amountOrdered()->toCanonical();
+         Measurement::PhysicalQuantity const physicalQuantity = onOrder.unit->getPhysicalQuantity();
+         if (!result.contains(physicalQuantity)) {
+            result.insert(physicalQuantity, StockSummary{physicalQuantity});
+         }
+         result[physicalQuantity].onOrder.quantity += onOrder.quantity;
       }
       return result;
    }
@@ -476,6 +567,9 @@ public:
     *
     *        We assume that older purchases are used before newer ones.
     *
+    *        Where a purchase is measured differently from \c amountUsed (eg by mass rather than in packets), we use it
+    *        only if we can convert between the two -- see \c convertAmount.
+    *
     * \param ingredient
     * \param amountUsed
     * \param brewLog
@@ -483,20 +577,32 @@ public:
     * \return Details of anything we could not take from stock -- see \c StockReductionResult
     */
    static StockReductionResult reduceTotalInventory(IngredientClass const & ingredient,
-                                                    Measurement::Amount amountUsed,
+                                                    Measurement::Amount const & amountUsed,
                                                     BrewLog const & brewLog) {
       auto purchases = getUnexhaustedPurchases(ingredient);
 
-      Measurement::PhysicalQuantity const physicalQuantity = amountUsed.unit->getPhysicalQuantity();
+      //
+      // What we still need to take from stock, in canonical units of the physical quantity of amountUsed
+      //
+      Measurement::Amount stillNeeded = amountUsed.toCanonical();
       std::optional<Measurement::PhysicalQuantity> skippedStockMeasure = std::nullopt;
 
       for (Derived * purchase : purchases) {
-         Measurement::Amount remaining = purchase->amountRemaining();
+         Measurement::Amount const remaining = purchase->amountRemaining().toCanonical();
+         Measurement::PhysicalQuantity const stockPhysicalQuantity = remaining.unit->getPhysicalQuantity();
 
-         if (remaining.unit->getPhysicalQuantity() != physicalQuantity) {
-            // Skip over this purchase if it's not the right physical quantity (eg is Volume when we have Mass)
-            qInfo() << Q_FUNC_INFO << "Skipping" << purchase << "as not" << physicalQuantity;
-            skippedStockMeasure = remaining.unit->getPhysicalQuantity();
+         //
+         // If the purchase is measured differently from what we need (eg Volume when we need Mass), we can only use it
+         // if we can convert (eg between packets and mass for yeast with a packet size).
+         //
+         std::optional<Measurement::Amount> const neededFromStock = convertAmount(ingredient,
+                                                                                  stillNeeded,
+                                                                                  stockPhysicalQuantity);
+         if (!neededFromStock || qFuzzyIsNull(neededFromStock->quantity)) {
+            qInfo() <<
+               Q_FUNC_INFO << "Skipping" << purchase << "as" << stockPhysicalQuantity << "can't be converted to" <<
+               stillNeeded.unit->getPhysicalQuantity();
+            skippedStockMeasure = stockPhysicalQuantity;
             continue;
          }
 
@@ -510,11 +616,15 @@ public:
             ).arg(purchase->ingredientRaw()->localisedName()).arg(brewLog.recipe()->name())
          );
 
-         if (remaining >= amountUsed) {
+         //
+         // NB: Stock quantities are in canonical units, so the quantity used is in the same units as the quantity
+         //     received.
+         //
+         if (remaining.quantity >= neededFromStock->quantity) {
             //
             // This is the easy case: we can satisfy what's still needed from this purchase
             //
-            stockUse->setQuantityUsed(amountUsed.quantity);
+            stockUse->setQuantityUsed(neededFromStock->quantity);
             purchase->add(stockUse);
             // No further processing required
             return StockReductionResult{Measurement::Amount{0.0, *amountUsed.unit}};
@@ -522,22 +632,23 @@ public:
 
          //
          // We don't have enough from this StockPurchase for what's still needed, so use what we have and hope that
-         // subsequent StockPurchase items can supply the remainder.
+         // subsequent StockPurchase items can supply the remainder.  Conversions are proportional (eg between packets
+         // and grams), so we can reduce what's still needed by the same proportion as we took from this purchase.
          //
          stockUse->setQuantityUsed(remaining.quantity);
-         amountUsed.quantity -= remaining.quantity;
+         stillNeeded.quantity -= stillNeeded.quantity * (remaining.quantity / neededFromStock->quantity);
          purchase->add(stockUse);
       }
 
-      if (!qFuzzyIsNull(amountUsed.quantity)) {
+      if (!qFuzzyIsNull(stillNeeded.quantity)) {
          //
          // We didn't have enough inventory to fully satisfy the requirement.
          //
          // TBD: For the moment, we just log an error, but ideally we should ask the user whether to create another
          //      StockPurchase item.
          //
-         qWarning() << Q_FUNC_INFO << "Unable to satisfy" << amountUsed << "of" << ingredient;
-         return StockReductionResult{amountUsed, skippedStockMeasure};
+         qWarning() << Q_FUNC_INFO << "Unable to satisfy" << stillNeeded << "of" << ingredient;
+         return StockReductionResult{stillNeeded, skippedStockMeasure};
       }
 
       return StockReductionResult{Measurement::Amount{0.0, *amountUsed.unit}};

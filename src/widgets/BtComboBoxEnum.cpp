@@ -99,8 +99,9 @@ void BtComboBoxEnum::init(char const * const             editorName        ,
    // the .ui file.)
    Q_ASSERT(0 == this->count());
 
-   // If this is an optional enum, then we need a blank value
-   if (typeInfo.isOptional()) {
+   // If this is an optional enum, then we need a blank value.  (See isOptional() for why this does not apply when we
+   // are controlling the physical quantity of other fields.)
+   if (this->isOptional()) {
       this->addItem("", "");
    }
 
@@ -157,8 +158,14 @@ void BtComboBoxEnum::autoSetFromControlledField() {
 
 
 [[nodiscard]] bool BtComboBoxEnum::isOptional() const {
-   Q_ASSERT(this->pimpl->m_initialised);
-   return this->pimpl->m_typeInfo->isOptional();
+   //
+   // When we are choosing the physical quantity (eg mass or volume) of some other field(s), it is those other fields
+   // that can be optional (eg Yeast::packetSize), not the choice of physical quantity.  (If the other field is not set,
+   // its physical quantity is irrelevant.)  So, in that case, there should never be a blank option.
+   //
+   // NB: This is called from init(), so we can't assert that m_initialised is set
+   //
+   return this->pimpl->m_typeInfo->isOptional() && this->pimpl->m_controlledFields.empty();
 }
 
 void BtComboBoxEnum::setNull() {
@@ -186,7 +193,7 @@ void BtComboBoxEnum::setFromVariant(QVariant const & value) {
    Q_ASSERT(this->pimpl->m_initialised);
    // We assume the QVariant holds an int or an optional int, as we do for serialisation etc, as otherwise it gets hard
    // to handle strongly-typed enums generically at runtime.
-   if (this->pimpl->m_typeInfo->isOptional()) {
+   if (this->isOptional()) {
       auto vv {value.value<std::optional<int>>()};
       if (vv) {
          this->setValue(*vv);
@@ -201,7 +208,7 @@ void BtComboBoxEnum::setFromVariant(QVariant const & value) {
 
 QVariant BtComboBoxEnum::getAsVariant() const {
    Q_ASSERT(this->pimpl->m_initialised);
-   if (this->pimpl->m_typeInfo->isOptional()) {
+   if (this->isOptional()) {
       return QVariant::fromValue(this->getOptIntValue());
    }
    return QVariant::fromValue(this->getNonOptIntValue());

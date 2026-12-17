@@ -97,6 +97,13 @@ private slots:
     *        (ie we don't show trailing zeroes after the decimal point) and that the user can choose it.
     */
    void testDimensionlessDecimalPlaces();
+
+   /**
+    * \brief Verify that \c CurrencyAmount uses the right number of decimal places for each currency (eg 2 for euros,
+    *        0 for Japanese yen, 3 for Kuwaiti dinars), and that the table of currencies is sorted (as
+    *        \c CurrencyInfo::getFromIsoAlphabeticCode relies on this).
+    */
+   void testCurrencyAmount();
 };
 
 #endif

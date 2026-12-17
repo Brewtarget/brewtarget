@@ -56,6 +56,8 @@ class StockPurchaseMisc : public StockPurchase,
    Q_PROPERTY(Measurement::Amount                  amountReceived      READ amountReceived      WRITE setAmountReceived)
    Q_PROPERTY(Measurement::Amount                  amountRemaining     READ amountRemaining     STORED false)
    Q_PROPERTY(double                               quantityRemaining   READ quantityRemaining   STORED false)
+   //! See \c StockPurchaseBase::changes and \c StockPurchaseBase::setChanges.  (This is only used for serialisation.)
+   Q_PROPERTY(QList<std::shared_ptr<StockUseMisc>> changes            READ changes             WRITE setChanges STORED false)
 
    // See model/IngredientAmount.h for info, getters and setters for these properties
    Q_PROPERTY(int                           ingredientId READ ingredientId WRITE setIngredientId)

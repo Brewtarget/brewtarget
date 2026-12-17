@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * model/Inventory.cpp is part of Brewtarget, and is copyright the following authors 2021-2025:
+ * model/StockPurchase.cpp is part of Brewtarget, and is copyright the following authors 2021-2026:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -16,7 +16,9 @@
 #include "model/StockPurchase.h"
 
 #include "database/ObjectStoreWrapper.h"
+#include "model/IngredientAmount.h"
 #include "model/NamedParameterBundle.h"
+#include "model/StockPurchaseBase.h"
 #include "utils/AutoCompare.h"
 #include "utils/TypeLookup.h"
 
@@ -92,7 +94,25 @@ StockPurchase::StockPurchase(NamedParameterBundle const & namedParameterBundle) 
    SET_REGULAR_FROM_NPB (m_dateBestBefore , namedParameterBundle, PropertyNames::StockPurchase::dateBestBefore , std::nullopt),
    SET_REGULAR_FROM_NPB (m_supplier       , namedParameterBundle, PropertyNames::StockPurchase::supplier       , ""          ),
    SET_REGULAR_FROM_NPB (m_note           , namedParameterBundle, PropertyNames::StockPurchase::note           , ""          ),
-   SET_REGULAR_FROM_NPB (m_quantityOrdered, namedParameterBundle, PropertyNames::StockPurchase::quantityOrdered, std::nullopt),
+   //
+   // From the DB, we get quantityOrdered (whose unit is the same as that of the amount received, ie
+   // IngredientAmount::unit).  From dotBeer, we get StockPurchaseBase::amountOrdered.
+   //
+   m_quantityOrdered{
+      [&namedParameterBundle]() -> std::optional<double> {
+         std::optional<Measurement::Amount> const amountOrdered =
+            namedParameterBundle.amountVal<std::optional<Measurement::Amount>>(
+               PropertyNames::StockPurchaseBase::amountOrdered,
+               PropertyNames::StockPurchase::quantityOrdered,
+               PropertyNames::IngredientAmount::unit,
+               Measurement::Units::kilograms
+            );
+         if (amountOrdered) {
+            return amountOrdered->quantity;
+         }
+         return std::nullopt;
+      }()
+   },
    SET_REGULAR_FROM_NPB (m_purchasePrice  , namedParameterBundle, PropertyNames::StockPurchase::purchasePrice  , std::nullopt),
    SET_REGULAR_FROM_NPB (m_purchaseTax    , namedParameterBundle, PropertyNames::StockPurchase::purchaseTax    , std::nullopt),
    SET_REGULAR_FROM_NPB (m_shippingCost   , namedParameterBundle, PropertyNames::StockPurchase::shippingCost   , std::nullopt) {

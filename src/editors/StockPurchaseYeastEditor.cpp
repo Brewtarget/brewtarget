@@ -1,5 +1,5 @@
 /*======================================================================================================================
- * editors/StockPurchaseYeastEditor.cpp is part of Brewtarget, and is copyright the following authors 2025:
+ * editors/StockPurchaseYeastEditor.cpp is part of Brewtarget, and is copyright the following authors 2025-2026:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -19,6 +19,7 @@
 #include <QInputDialog>
 
 #include "database/ObjectStoreWrapper.h"
+#include "editors/StockPurchaseEditorCommon.h"
 #include "measurement/Unit.h"
 
 #ifdef MANUALLY_INCLUDE_MOC
@@ -61,10 +62,22 @@ StockPurchaseYeastEditor::StockPurchaseYeastEditor(QWidget* parent, QString cons
       EDITOR_FIELD_NORM(StockPurchaseYeast, label_shippingCost   , lineEdit_shippingCost  , StockPurchase::shippingCost  ),
       EDITOR_FIELD_NORM(StockPurchaseYeast, label_dateBestBefore , dateEdit_dateBestBefore, StockPurchase::dateBestBefore),
    });
+
+   // See comment in StockPurchaseEditorCommon
+   connect(this->dateEdit_dateReceived,
+           &BtOptionalDateEdit::optionalDateChanged,
+           this,
+           [this](std::optional<QDate> const dateReceived) {
+              StockPurchaseEditorCommon::dateReceivedChanged(this->m_updatingFields, *this, dateReceived);
+           });
    return;
 }
 
 StockPurchaseYeastEditor::~StockPurchaseYeastEditor() = default;
+
+bool StockPurchaseYeastEditor::validateBeforeSave() {
+   return StockPurchaseEditorCommon::validateBeforeSave(this, *this);
+}
 
 void StockPurchaseYeastEditor::retranslateUi() {
    this->setWindowTitle(QCoreApplication::translate("StockPurchaseYeastEditor", "Yeast Stock Purchase Editor", nullptr));

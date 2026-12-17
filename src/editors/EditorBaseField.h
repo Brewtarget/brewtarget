@@ -610,6 +610,9 @@ using EditorBaseFieldVariant = std::variant<
  *        \c EDITOR_FIELD_NORM should be used for most fields
  *        \c EDITOR_FIELD_ENUM is for a combo box for an enum
  *        \c EDITOR_FIELD_COPQ is for a combo box that controls the physical quantity (eg mass/volume) of another field
+ *        \c EDITOR_FIELD_COPQ_RESTRICTED is the same as \c EDITOR_FIELD_COPQ, but for when the field's valid physical
+ *                                     quantities are not the same as the model class's \c validMeasures (eg
+ *                                     \c Yeast::packetSize can be mass or volume, but not count)
  *
  *        To minimise errors, we try to keep the invocations of \c EDITOR_FIELD_NORM, \c EDITOR_FIELD_ENUM and
  *        \c EDITOR_FIELD_COPQ similar to each other -- within the limits of what we can do in macros.  This pushes us
@@ -656,6 +659,14 @@ using EditorBaseFieldVariant = std::variant<
    Measurement::physicalQuantityStringMapping,                 \
    Measurement::physicalQuantityDisplayNames,                  \
    &Measurement::allPossibilitiesAsInt(modelClass::validMeasures), \
+   controlledFields \
+   EDITOR_FIELD_END(__VA_ARGS__)
+
+#define EDITOR_FIELD_COPQ_RESTRICTED(modelClass, label, editField, property, validMeasures, controlledFields, ...) \
+   EDITOR_FIELD_BEGIN(modelClass, label, editField, property), \
+   Measurement::physicalQuantityStringMapping,                 \
+   Measurement::physicalQuantityDisplayNames,                  \
+   &Measurement::allPossibilitiesAsInt(validMeasures),         \
    controlledFields \
    EDITOR_FIELD_END(__VA_ARGS__)
 

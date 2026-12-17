@@ -10,7 +10,8 @@
 //======================================================================================================================
 
 // EXPECT-INVALID: /DotBeer/hop_stock_purchases/0: must have at least one of 'date_ordered', 'date_received'
-// EXPECT-INVALID: /DotBeer/hop_stock_purchases/1: must have at least one of 'amount_ordered', 'amount_received'
+// EXPECT-INVALID: /DotBeer/hop_stock_purchases/1: 'amount_received' is a required property
+// EXPECT-INVALID: /DotBeer/hop_stock_purchases/3: 'amount_ordered' is a required property
 // EXPECT-INVALID: /DotBeer/hop_stock_purchases/2/stock_uses/0/reason: 'borrowed' is not one of
 // EXPECT-INVALID: /DotBeer/hop_stock_purchases/2/stock_uses/1: 'amount_used' is a required property
 // EXPECT-INVALID: /DotBeer/hop_stock_purchases/2/stock_uses/2/amount_used
@@ -19,7 +20,8 @@
 //
 // Errors in stock purchase and stock use fields that JSON Schema does catch:
 //   • a purchase with neither date_ordered nor date_received
-//   • a purchase with neither amount_ordered nor amount_received
+//   • a purchase with no amount_received
+//   • a purchase on order (nothing received yet) with no amount_ordered
 //   • a stock use with a `reason` that is not in the enum
 //   • a stock use with no amount_used
 //   • a hop stock use measured by count (hops can only be measured by mass or volume)
@@ -27,7 +29,7 @@
 //   • a culture purchase using the old, capitalised, `Culture_id` field name
 {
   "DotBeer": {
-    "version": "1.1.0",
+    "version": "1.3.0",
     "output_by": "DotBeer examples (hand-written)",
     "timestamp": "2026-10-21T18:00:00Z",
     "hops": [
@@ -43,9 +45,10 @@
         "amount_received": { "unit": "g", "value": 100 }
       },
       {
-        // ERROR: neither amount_ordered nor amount_received
+        // ERROR: no amount_received
         "hop_id": "hop_cascade",
-        "date_received": "2026-04-06"
+        "date_received": "2026-04-06",
+        "amount_ordered": { "unit": "g", "value": 100 }
       },
       {
         "hop_id": "hop_cascade",
@@ -61,6 +64,12 @@
           // ERROR: hops can't be measured by count
           { "date": "2026-05-11", "reason": "lost", "amount_used": { "unit": "count", "value": 2 } }
         ]
+      },
+      {
+        // ERROR: nothing received yet (and no date_received), so we need to know what was ordered
+        "hop_id": "hop_cascade",
+        "date_ordered": "2026-10-15",
+        "amount_received": { "unit": "g", "value": 0.0 }
       }
     ],
     "culture_stock_purchases": [
