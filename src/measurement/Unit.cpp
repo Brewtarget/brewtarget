@@ -20,13 +20,16 @@
  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
 #include "measurement/Unit.h"
 
+#include <algorithm>
 #include <cmath>
 
 #include <iostream>
+#include <iterator>
 #include <limits>
 #include <mutex>    // For std::once_flag etc
 #include <string>
 
+#include <QCoreApplication>
 #include <QStringList>
 #include <QRegularExpression>
 #include <QDebug>
@@ -90,6 +93,28 @@ namespace {
 
    QMap<Measurement::PhysicalQuantity, Measurement::Unit const *> physicalQuantityToCanonicalUnit;
 
+   // Use the same numerus messages for display and parsing. The seconds symbol "s" is invariant.
+   struct TimeUnitLabel {
+      Measurement::Unit const * unit;
+      char const * source;
+
+      QString translatedSuffix(int const count) const {
+         QString text = QCoreApplication::translate("QObject", this->source, nullptr, count);
+         QString const number = QString::number(count);
+         if (text == QString::fromUtf8(this->source).replace("%n", number)) {
+            // Without a catalog Qt returns the source text, e.g. "2 day(s)".
+            return {};
+         }
+         return text.remove(number).trimmed();
+      }
+   };
+   constexpr TimeUnitLabel timeUnitLabels[] {
+      {&Measurement::Units::minutes, QT_TRANSLATE_N_NOOP("QObject", "%n min(s)")},
+      {&Measurement::Units::hours,   QT_TRANSLATE_N_NOOP("QObject", "%n hr(s)")},
+      {&Measurement::Units::days,    QT_TRANSLATE_N_NOOP("QObject", "%n day(s)")},
+      {&Measurement::Units::weeks,   QT_TRANSLATE_N_NOOP("QObject", "%n week(s)")},
+   };
+
    // The translator can change after the static lookups are built. An edit can also change just the number,
    // leaving the old plural form in the field. Probe counts covering Qt's singular, dual, few, many and zero
    // forms, including languages with special rules for the last digit or the last two digits.
@@ -97,17 +122,17 @@ namespace {
                                                                       Qt::CaseSensitivity const sensitivity) {
       Measurement::Unit const * match = nullptr;
       qsizetype longest = 0;
-      for (auto const unit : {&Measurement::Units::days, &Measurement::Units::weeks}) {
+      for (auto const & label : timeUnitLabels) {
          for (int const count : {1, 2, 5, 0, 3, 4, 6, 10, 11, 21, 100}) {
-            QString const word = unit->getDisplayAbbreviation(count, 0);
+            QString const word = label.translatedSuffix(count);
             if (word.size() <= longest || !text.startsWith(word, sensitivity)) {
                continue;
             }
             if (word.size() == text.size()) {
-               return {unit, word.size()};
+               return {label.unit, word.size()};
             }
             if (text.at(word.size()).isSpace()) {
-               match = unit;
+               match = label.unit;
                longest = word.size();
             }
          }
@@ -406,33 +431,21 @@ QString Measurement::Unit::getDisplayAbbreviation() const {
 }
 
 QString Measurement::Unit::getDisplayAbbreviation(double const quantity, int const precision) const {
-   // Days and weeks are words.  Everything else we display ("min", "hr", "s") does not take a plural.
-   bool const hasPlural = this == &Measurement::Units::days || this == &Measurement::Units::weeks;
-   if (!hasPlural) {
+   auto const label = std::ranges::find(timeUnitLabels, this, &TimeUnitLabel::unit);
+   if (label == std::end(timeUnitLabels)) {
       return this->getDisplayAbbreviation();
    }
 
-   double const places = std::pow(10.0, precision);
-   double const shown = std::round(quantity * places) / places;
+   // Match the number formatting used by UnitSystem (fixed precision) or the Amount stream operator (general).
+   double const shown = precision < 0 ? QString::number(quantity).toDouble() :
+                                        QString::number(quantity, 'f', precision).toDouble();
    // Qt takes an int for numerus. Use the rounded count for languages with several plural forms.
    // Fractions and values outside Qt's range retain the plural fallback.
    double const count = std::abs(shown);
    int const n = count <= std::numeric_limits<int>::max() && count == std::floor(count) ?
                     static_cast<int>(count) : 2;
-   QString const translated = this == &Measurement::Units::days ? QObject::tr("%n day(s)", nullptr, n) :
-                                                                  QObject::tr("%n week(s)", nullptr, n);
-   QString const untranslated = (this == &Measurement::Units::days ? QStringLiteral("%n day(s)") :
-                                                                     QStringLiteral("%n week(s)"))
-                                   .replace(QStringLiteral("%n"), QString::number(n));
-   if (translated == untranslated) {
-      if (n != 1 && this->pimpl->m_abbreviations.size() > 1) {
-         return this->pimpl->m_abbreviations[1];
-      }
-      return this->pimpl->m_abbreviations[0];
-   }
-   QString word = translated;
-   word.replace(QString::number(n), QString{});
-   return word.trimmed();
+   QString const translated = label->translatedSuffix(n);
+   return translated.isEmpty() ? this->pimpl->m_abbreviations[n == 1 ? 0 : 1] : translated;
 }
 
 //! \return \c true if the Unit has the supplied abbreviation
@@ -736,7 +749,7 @@ namespace Measurement::Units {
 
    // === Time ===
    // These are translated display strings.  BeerJSON's names live in BEER_JSON_TIME_UNIT_MAPPER; seconds already
-   // display as "s", not "sec".  The extra spellings are accepted on input.  Days and weeks pick a plural from the
+   // display as "s", not "sec".  The extra spellings are accepted on input.  Time labels pick a plural from the
    // rounded quantity actually shown.  Weeks are not used for display until the duration is at least 2 weeks, so a
    // 10-day fermentation stays in days.  An exact number of weeks can still be written to BeerJSON, which does not
    // use this boundary.

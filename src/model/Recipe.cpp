@@ -28,6 +28,7 @@
 #include <algorithm>
 #include <cmath> // For pow/log and std::isnan
 #include <compare>
+#include <limits>
 #include <tuple>
 
 #include <boost/container/flat_set.hpp>
@@ -104,6 +105,24 @@ double getValueOrDefault(NE const * ne) {
 }
 
 namespace {
+   QString additionDurationForInstructions(double const duration_mins) {
+      // Recipes store elapsed minutes without a calendar start date. For instructions only, a month is 30 days.
+      double const months = Measurement::Units::days.fromCanonical(duration_mins) / 30.0;
+      if (months >= 1.0 && months <= std::numeric_limits<int>::max() && months == std::floor(months)) {
+         int const count = static_cast<int>(months);
+         QString const translated = Recipe::tr("%Ln month(s)", nullptr, count);
+         if (translated == QStringLiteral("%L1 month(s)").arg(count)) {
+            return count == 1 ? QStringLiteral("1 month") : QStringLiteral("%L1 months").arg(count);
+         }
+         return translated;
+      }
+
+      // Use the largest whole unit so, for example, 25 hours never rounds down to one day.
+      Measurement::Amount const duration{duration_mins, Measurement::Units::minutes};
+      auto const scale = Measurement::Units::minutes.getUnitSystem().largestScaleWhereWhole(duration, 1e-4);
+      return Measurement::displayAmount(duration, 0, std::nullopt, scale);
+   }
+
    /**
     * \brief This class is used to assist the creation and ordering of Instructions.
     *
@@ -479,20 +498,10 @@ public:
                break;
             // NB: No default case as we want compiler to warn us if we missed a value above
          }
-         // Rounding partial weeks to whole weeks can change the instructed steep time by several days.
-         // In time_CoordinatedUniversalTime, Large is the day scale.
-         double const weeks = Measurement::Units::weeks.fromCanonical(additionDuration_mins);
-         std::optional<Measurement::UnitSystem::RelativeScale> durationScale;
-         if (weeks >= Measurement::Units::weeks.boundary() && weeks != std::round(weeks)) {
-            durationScale = Measurement::UnitSystem::RelativeScale::Large;
-         }
          QString const durationString{
             qFuzzyIsNull(additionDuration_mins) ?
                tr(" at end of %1").arg(RecipeAddition::stageDisplayNames[stage]) :
-               tr(" for %1").arg(
-                  Measurement::displayAmount({additionDuration_mins, Measurement::Units::minutes},
-                                             0, std::nullopt, durationScale)
-               )
+               tr(" for %1").arg(additionDurationForInstructions(additionDuration_mins))
          };
 
          str = str.arg(Measurement::displayAmount(addition->amount(), 1))

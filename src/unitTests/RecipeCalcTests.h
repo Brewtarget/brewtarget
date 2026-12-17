@@ -60,7 +60,8 @@ private slots:
     */
    void testBoilAdditionTiming();
 
-   //! Generated dry-hop instructions retain day precision for partial weeks.
+   //! Generated dry-hop instructions use the largest unit that preserves the duration.
+   void testDryHopInstructions_data();
    void testDryHopInstructions();
 
    /**

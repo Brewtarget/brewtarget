@@ -142,8 +142,8 @@ namespace Measurement {
       /**
        * \brief Abbreviation for \c quantity after it has been rounded to \c precision decimal places.
        *
-       *        Days and weeks use Qt's plural form, so "1 day" and "6 days" follow the language.  Other units are
-       *        abbreviations and do not change.
+       *        Minutes, hours, days and weeks use Qt's plural forms. Pass -1 for the default general
+       *        number format used when streaming an Amount.
        */
       QString getDisplayAbbreviation(double const quantity, int const precision) const;
 
