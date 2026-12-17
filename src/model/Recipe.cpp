@@ -110,6 +110,7 @@ namespace {
       double const months = Measurement::Units::days.fromCanonical(duration_mins) / 30.0;
       if (months >= 1.0 && months <= std::numeric_limits<int>::max() && months == std::floor(months)) {
          int const count = static_cast<int>(months);
+         //: Duration in brewing instructions. Each month is 30 days. Keep %Ln for the localized count.
          QString const translated = Recipe::tr("%Ln month(s)", nullptr, count);
          if (translated == QStringLiteral("%L1 month(s)").arg(count)) {
             return count == 1 ? QStringLiteral("1 month") : QStringLiteral("%L1 months").arg(count);

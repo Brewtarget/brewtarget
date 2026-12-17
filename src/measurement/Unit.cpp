@@ -109,9 +109,13 @@ namespace {
       }
    };
    constexpr TimeUnitLabel timeUnitLabels[] {
+      //: Duration in minutes. Keep %n followed by the unit. Only the unit is used after the formatted number.
       {&Measurement::Units::minutes, QT_TRANSLATE_N_NOOP("QObject", "%n min(s)")},
+      //: Duration in hours. Keep %n followed by the unit. Only the unit is used after the formatted number.
       {&Measurement::Units::hours,   QT_TRANSLATE_N_NOOP("QObject", "%n hr(s)")},
+      //: Duration in days. Keep %n followed by the unit. Only the unit is used after the formatted number.
       {&Measurement::Units::days,    QT_TRANSLATE_N_NOOP("QObject", "%n day(s)")},
+      //: Duration in weeks. Keep %n followed by the unit. Only the unit is used after the formatted number.
       {&Measurement::Units::weeks,   QT_TRANSLATE_N_NOOP("QObject", "%n week(s)")},
    };
 
