@@ -26,6 +26,9 @@
 #include "model/OwnedByRecipe.h"
 
 // See "IMPORTANT NOTE ABOUT TRANSLATABLE STRINGS" in utils/CuriouslyRecurringTemplateBase.h
+// Forward declaration is all we need for the IsBaseClassTemplateOf test below
+template<class Derived, class IngredientClass, class StockUseClass> class StockPurchaseBase;
+
 class ObjectStoreUtilsTranslations { Q_DECLARE_TR_FUNCTIONS(ObjectStoreUtilsTranslations) };
 namespace ObjectStoreUtils {
 
@@ -59,6 +62,15 @@ namespace ObjectStoreUtils {
       //
       if constexpr (std::is_base_of<OwnedByRecipe, NE>::value ||
                     IsBaseClassTemplateOf<EnumeratedBase, NE>) {
+         return normalisedName;
+      }
+
+      //
+      // Similarly, stock purchases do not need unique names.  It's normal for several purchases to have the same name --
+      // eg the default name is based on the ingredient (see StockPurchaseHop::instanceNameTemplate etc), and, per the
+      // dotBeer schema, the name is a way of grouping purchases (eg "April visit to LHBS").
+      //
+      if constexpr (IsBaseClassTemplateOf<StockPurchaseBase, NE>) {
          return normalisedName;
       }
 

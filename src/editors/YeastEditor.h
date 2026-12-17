@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * editors/YeastEditor.h is part of Brewtarget, and is copyright the following authors 2009-2025:
+ * editors/YeastEditor.h is part of Brewtarget, and is copyright the following authors 2009-2026:
  *   • Jeff Bailey <skydvr38@verizon.net>
  *   • Matt Young <mfsy@yahoo.com>
  *   • Mik Firestone <mikfire@gmail.com>
@@ -44,6 +44,14 @@ class YeastEditor : public QDialog,
    Q_OBJECT
 
    EDITOR_COMMON_DECL(Yeast, YeastEditorOptions)
+
+public:
+   /**
+    * \brief Overrides \c EditorBase::validateBeforeSave to warn the user if they are changing the packet size of a yeast
+    *        that recipes measure in packets (because, per comment on \c Yeast::packetSize, recipes don't take a copy of
+    *        the packet size).
+    */
+   bool validateBeforeSave();
 };
 
 #endif

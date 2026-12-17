@@ -1,5 +1,5 @@
 /*======================================================================================================================
- * measurement/CurrencyAmount.cpp is part of Brewtarget, and is copyright the following authors 2025:
+ * measurement/CurrencyAmount.cpp is part of Brewtarget, and is copyright the following authors 2025-2026:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -16,6 +16,7 @@
 #include "measurement/CurrencyAmount.h"
 
 #include <algorithm>
+#include <cmath>
 
 #include <QDebug>
 #include <QLocale>
@@ -112,6 +113,14 @@ CurrencyInfo::CurrencyInfo(QString const & isoAlphabeticCode    ,
    return;
 }
 
+int CurrencyInfo::minorUnitsPerMajorUnit() const {
+   int result = 1;
+   for (int ii = 0; ii < this->m_numDigitsAfterDecimal; ++ii) {
+      result *= 10;
+   }
+   return result;
+}
+
 std::vector<CurrencyInfo> const & CurrencyInfo::getAll() {
    // Meyers singleton
    static std::vector<CurrencyInfo> const currencyInfos{
@@ -121,6 +130,14 @@ std::vector<CurrencyInfo> const & CurrencyInfo::getAll() {
       // even in a fixed-width font.
       //
       // NOTE: Rows below should be sorted by first column.
+      //
+      // The codes, numeric codes and numbers of decimal places were last checked against ISO 4217 "List One: Current
+      // Currency & Funds" published 2026-09-17 by SIX, the ISO 4217 Maintenance Agency
+      // (https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml).
+      // We deliberately omit the codes in that list that are not currencies anyone would buy brewing ingredients with:
+      // fund codes (BOV, CHE, CHW, CLF, COU, MXV, USN, UYI, UYW), precious metals (XAG, XAU, XPD, XPT) and units of
+      // account etc (XAD, XBA, XBB, XBC, XBD, XDR, XSU, XTS, XUA).  We keep a few withdrawn currencies (see comments
+      // below) so that existing data is still valid.
       //
       /*:
        *
@@ -137,6 +154,7 @@ std::vector<CurrencyInfo> const & CurrencyInfo::getAll() {
       {"BAM", "977", tr("Bosnia-Herzegovina Convertible Mark"), tr("Mark"     ),     "KM", tr("Fening"      ), 2,  100},
       {"BBD", "052", tr("Barbados Dollar"                    ), tr("Dollar"   ),   "BBD$", tr("Cent"        ), 2,  100},
       {"BDT", "050", tr("Bangladeshi Taka"                   ), tr("Taka"     ),      "৳", tr("Poisha"      ), 2,  100},
+      // Bulgarian lev was replaced by the euro on 1 January 2026, but we keep it here for existing data
       {"BGN", "975", tr("Bulgarian Lev"                      ), tr("Lev"      ),    "лв.", tr("Stotinka"    ), 2,  100},
       {"BHD", "048", tr("Bahraini Dinar"                     ), tr("Dinar"    ),     "BD", tr("Fils"        ), 3, 1000},
       {"BIF", "108", tr("Burundian Franc"                    ), tr("Franc"    ),    "FBu", tr("Centime"     ), 0,  100},
@@ -245,7 +263,8 @@ std::vector<CurrencyInfo> const & CurrencyInfo::getAll() {
       {"SEK", "752", tr("Swedish Krona"                      ), tr("Krona"    ),     "kr", tr("Öre"         ), 2,  100},
       {"SGD", "702", tr("Singapore Dollar"                   ), tr("Dollar"   ),     "S$", tr("Cent"        ), 2,  100},
       {"SHP", "654", tr("Saint Helena Pound"                 ), tr("Pound"    ),      "£", tr("Penny"       ), 2,  100},
-      {"SLL", "925", tr("Sierra Leonean New Leone"           ), tr("New Leone"),     "Le", tr("Cent"        ), 2,  100},
+      // SLE (925) is the redenominated leone, which replaced SLL (694) in 2022.
+      {"SLE", "925", tr("Sierra Leonean Leone"               ), tr("Leone"    ),     "Le", tr("Cent"        ), 2,  100},
       {"SOS", "706", tr("Somali Shilling"                    ), tr("Shilling" ), "Sh.So.", tr("Senti"       ), 2,  100},
       {"SRD", "968", tr("Surinamese Dollar"                  ), tr("Dollar"   ),    "Sr$", tr("Cent"        ), 2,  100},
       {"SSP", "728", tr("South Sudanese Pound"               ), tr("Pound"    ),    "SS£", tr("Qirsh"       ), 2,  100},
@@ -267,6 +286,7 @@ std::vector<CurrencyInfo> const & CurrencyInfo::getAll() {
       {"USD", "840", tr("US Dollar"                          ), tr("Dollar"   ),      "$", tr("Cent"        ), 2,  100},
       {"UYU", "858", tr("Uruguayan Peso"                     ), tr("Peso"     ),     "$U", tr("Centésimo"   ), 2,  100},
       {"UZS", "860", tr("Uzbekistani Som"                    ), tr("Som"      ),    "сум", tr("Tiyin"       ), 2,  100},
+      {"VED", "926", tr("Venezuelan Digital Bolívar"         ), tr("Bolívar"  ),   "Bs.D", tr("Centimo"     ), 2,  100},
       {"VES", "928", tr("Venezuelan Bolívar"                 ), tr("Bolívar"  ),   "Bs.F", tr("Centimo"     ), 2,  100},
       {"VND", "704", tr("Vietnamese Dong"                    ), tr("Dong"     ),      "₫", tr("Hào"         ), 0,   10},
       {"VUV", "548", tr("Vanuatu Vatu"                       ), tr("Vatu"     ),     "VT", tr(""            ), 0,    0},
@@ -276,11 +296,14 @@ std::vector<CurrencyInfo> const & CurrencyInfo::getAll() {
       {"XCG", "532", tr("Caribbean Guilder"                  ), tr("Guilder"  ),     "Cg", tr("Cent"        ), 2,  100},
       {"XOF", "952", tr("West African CFA Franc"             ), tr("Franc"    ),      "₣", tr("Centime"     ), 0,  100},
       {"XPF", "953", tr("CFP Franc"                          ), tr("Franc"    ),      "₣", tr("Centime"     ), 0,  100},
-      {"XXX", "999", tr("No Currency"                        ), tr("None"     ),      "×", tr("None"        ), 0,    0}, // Must be present for getFromIsoAlphabeticCode to work
+      // ISO 4217 has no minor unit for XXX, but we use it as a fallback when we can't work out what currency is meant
+      // (and amounts in it were always stored in hundredths), so we give it 2 decimal places.
+      {"XXX", "999", tr("No Currency"                        ), tr("None"     ),      "×", tr("None"        ), 2,    0}, // Must be present for getFromIsoAlphabeticCode to work
       {"YER", "886", tr("Yemeni Rial"                        ), tr("Rial"     ),     "YR", tr("Fils"        ), 2,  100},
       {"ZAR", "710", tr("South African Rand"                 ), tr("Rand"     ),      "R", tr("Cent"        ), 2,  100},
       {"ZMW", "967", tr("Zambian Kwacha"                     ), tr("Kwacha"   ),     "ZK", tr("Ngwee"       ), 2,  100},
-      {"ZWL", "924", tr("Zimbabwe Gold"                      ), tr("Gold"     ),    "ZiG", tr("Cent"        ), 2,  100},
+      // ZWG (924) replaced ZWL (932) in 2024.
+      {"ZWG", "924", tr("Zimbabwe Gold"                      ), tr("Gold"     ),    "ZiG", tr("Cent"        ), 2,  100},
 
    };
    return currencyInfos;
@@ -293,14 +316,11 @@ CurrencyInfo const * CurrencyInfo::getFromIsoAlphabeticCode(QString const & isoA
    // object to give the STL algorithm.  We only care about the first field, so the other ones can be dummy values.
    //
    CurrencyInfo const searchItem{isoAlphabeticCode, "", "", "", "", "", 0, 0};
-   auto lowerBound = std::lower_bound(
-      currencyInfos.cbegin(),
-      currencyInfos.cend(),
-      searchItem,
-      [](CurrencyInfo const & lhs, CurrencyInfo const & rhs) {
-         return lhs.m_isoAlphabeticCode < rhs.m_isoAlphabeticCode;
-      }
-   );
+   auto const lowerBound = std::ranges::lower_bound(currencyInfos,
+                                                    searchItem,
+                                                    [](CurrencyInfo const & lhs, CurrencyInfo const & rhs) {
+                                                       return lhs.m_isoAlphabeticCode < rhs.m_isoAlphabeticCode;
+                                                    });
 
    if (isoAlphabeticCode == lowerBound->m_isoAlphabeticCode) {
       // Funny syntax here is because we have to convert an iterator to an object and then return its address
@@ -378,16 +398,28 @@ CurrencyAmount::CurrencyAmount(QString const & inputString) {
 
    QString numericPartOfInput{match.captured(2)};
    double const amount = Localization::toDouble(numericPartOfInput, Q_FUNC_INFO, nullptr);
-   this->m_totalAsCents = static_cast<int>(amount * 100.0);
 
+   // We need to know the currency before we can convert the amount to "cents" -- see comment on m_totalAsCents.  As
+   // below, we need to round rather than truncate.
    this->setCurrencyFromSymbolOrCode(currencySymbol);
+   this->m_totalAsCents = static_cast<int>(
+      std::lround(amount * static_cast<double>(this->m_currencyInfo->minorUnitsPerMajorUnit()))
+   );
 
    return;
 }
 
 CurrencyAmount::CurrencyAmount(QString const symbolOrCode, double const amount) :
    m_currencyInfo{getCurrencyFromSymbolOrCode(symbolOrCode)},
-   m_totalAsCents{static_cast<int>(amount * 100.0)} {
+   //
+   // We need to round rather than truncate here, otherwise, eg, 7.90 becomes 789 cents, because 7.90 * 100.0 is
+   // 789.99999999999989 in floating point.
+   //
+   // (Note that m_currencyInfo is initialised before m_totalAsCents, because it is declared first.)
+   //
+   m_totalAsCents{
+      static_cast<int>(std::lround(amount * static_cast<double>(m_currencyInfo->minorUnitsPerMajorUnit())))
+   } {
    return;
 }
 
@@ -468,15 +500,20 @@ std::partial_ordering CurrencyAmount::operator<=>(CurrencyAmount const & other) 
 }
 
 double CurrencyAmount::asUnits() const {
-   return this->m_totalAsCents / 100.0;
+   return static_cast<double>(this->m_totalAsCents) /
+          static_cast<double>(this->m_currencyInfo->minorUnitsPerMajorUnit());
 }
 
 QString CurrencyAmount::asDisplayable() const {
    //
-   // QLocale::toCurrencyString does the heavy lifting for us, including working out how many decimal places to display
+   // QLocale::toCurrencyString does the heavy lifting for us.  However, if we don't tell it how many decimal places to
+   // show, it uses the number for the _locale's_ currency, which is not necessarily right for ours (eg a French locale
+   // would show Japanese yen with 2 decimal places).
    //
-   return Localization::getLocale().toCurrencyString(this->asUnits(), this->m_currencyInfo->m_unitSymbol);
+   return Localization::getLocale().toCurrencyString(this->asUnits(),
+                                                     this->m_currencyInfo->m_unitSymbol,
+                                                     this->m_currencyInfo->m_numDigitsAfterDecimal);
 }
 
-int CurrencyAmount::centsPart() const { return this->m_totalAsCents % 100; }
-int CurrencyAmount::unitsPart() const { return this->m_totalAsCents / 100; }
+int CurrencyAmount::centsPart() const { return this->m_totalAsCents % this->m_currencyInfo->minorUnitsPerMajorUnit(); }
+int CurrencyAmount::unitsPart() const { return this->m_totalAsCents / this->m_currencyInfo->minorUnitsPerMajorUnit(); }

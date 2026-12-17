@@ -551,6 +551,9 @@ namespace {
          {ObjectStore::FieldType::Bool  , {"killer_producing_k28_toxin"  }, PropertyNames::Yeast::killerProducingK28Toxin         },
          {ObjectStore::FieldType::Bool  , {"killer_producing_klus_toxin" }, PropertyNames::Yeast::killerProducingKlusToxin        },
          {ObjectStore::FieldType::Bool  , {"killer_neutral"              }, PropertyNames::Yeast::killerNeutral                   },
+         // ⮜⮜⮜ All below are our own extensions -- ie not in BeerXML or BeerJSON ⮞⮞⮞
+         {ObjectStore::FieldType::Double, {"packet_size_quantity"        }, PropertyNames::Yeast::packetSizeQuantity              },
+         {ObjectStore::FieldType::Unit  , {"packet_size_unit"            }, PropertyNames::Yeast::packetSizeUnit                  , &Measurement::Units::unitStringMapping},
       },
       {&NAMED_ENTITY_COMMON_FIELDS}
    };

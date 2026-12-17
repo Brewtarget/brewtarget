@@ -20,6 +20,7 @@
 #include <cstddef> // for std::size_t
 #include <optional>
 #include <map>
+#include <type_traits>
 
 #include <QDate>
 #include <QString>
@@ -136,6 +137,45 @@ public:
          return defaultValue;
       }
       return this->m_parameters.at(*propertyName).value<T>();
+   }
+
+   /**
+    * \brief Several classes have an amount property (eg \c IngredientAmount::amount, \c Yeast::packetSize) that the
+    *        database layer stores as two columns, via separate quantity and unit properties, but that serialisation
+    *        (eg dotBeer) reads and writes as the single amount property.  This gets the amount from whichever of these
+    *        two representations is in the bundle.
+    *
+    * \tparam A Either \c Measurement::Amount or \c std::optional<Measurement::Amount>.  In the latter case, the quantity
+    *           property must also be optional, and we return \c std::nullopt if the quantity is not set.  In the
+    *           former case, it is a coding error if neither the amount nor the quantity is in the bundle.
+    *
+    * \param amountName   eg \c PropertyNames::IngredientAmount::amount
+    * \param quantityName eg \c PropertyNames::IngredientAmount::quantity
+    * \param unitName     eg \c PropertyNames::IngredientAmount::unit
+    * \param defaultUnit  What to use if the bundle contains the quantity but not the unit
+    */
+   template <class A> A amountVal(BtStringConst      const & amountName,
+                                  BtStringConst      const & quantityName,
+                                  BtStringConst      const & unitName,
+                                  Measurement::Unit  const & defaultUnit) const {
+      static_assert(std::is_same_v<A, Measurement::Amount> || std::is_same_v<A, std::optional<Measurement::Amount>>);
+      if (this->contains(quantityName)) {
+         Measurement::Unit const * const unit = this->val<Measurement::Unit const *>(unitName, &defaultUnit);
+         if constexpr (std::is_same_v<A, Measurement::Amount>) {
+            return Measurement::Amount{this->val<double>(quantityName), *unit};
+         } else {
+            std::optional<double> const quantity = this->val<std::optional<double>>(quantityName);
+            if (!quantity) {
+               return std::nullopt;
+            }
+            return Measurement::Amount{*quantity, *unit};
+         }
+      }
+      if constexpr (std::is_same_v<A, Measurement::Amount>) {
+         return this->val<Measurement::Amount>(amountName);
+      } else {
+         return this->val<std::optional<Measurement::Amount>>(amountName, std::nullopt);
+      }
    }
 
    bool containsBundle(BtStringConst const & propertyName) const;

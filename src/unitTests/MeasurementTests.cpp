@@ -33,6 +33,7 @@
 #include "measurement/PhysicalConstants.h"
 #include "calculations/RefractometerMethods.h"
 #include "Localization.h"
+#include "measurement/CurrencyAmount.h"
 #include "measurement/Measurement.h"
 #include "measurement/NonPhysicalQuantity.h"
 #include "measurement/Unit.h"
@@ -924,5 +925,66 @@ void MeasurementTests::testDimensionlessDecimalPlaces() {
    QCOMPARE(Measurement::displayQuantity(  41.5  , 2, NonPhysicalQuantity::Percentage),
             Measurement::displayQuantity(  41.5  , 2) + " %");
 
+   return;
+}
+
+void MeasurementTests::testCurrencyAmount() {
+   //
+   // The table of currencies needs to be sorted by code for CurrencyInfo::getFromIsoAlphabeticCode to work
+   //
+   std::vector<CurrencyInfo> const & currencyInfos = CurrencyInfo::getAll();
+   for (std::size_t ii = 1; ii < currencyInfos.size(); ++ii) {
+      QVERIFY2(currencyInfos[ii - 1].m_isoAlphabeticCode < currencyInfos[ii].m_isoAlphabeticCode,
+               qPrintable(QString{"Currency table not sorted at %1"}.arg(currencyInfos[ii].m_isoAlphabeticCode)));
+   }
+
+   //
+   // Euros: 2 decimal places.  Also checks we round rather than truncate (7.90 * 100.0 is 789.99999999999989).
+   //
+   CurrencyAmount const euros{"EUR", 7.90};
+   QCOMPARE(euros.m_currencyInfo->m_isoAlphabeticCode, QString{"EUR"});
+   QCOMPARE(euros.m_totalAsCents, 790);
+   QCOMPARE(euros.unitsPart(), 7);
+   QCOMPARE(euros.centsPart(), 90);
+   QVERIFY(qFuzzyCompare(euros.asUnits(), 7.90));
+   QVERIFY(euros == (CurrencyAmount{"EUR", 790}));
+
+   //
+   // Japanese yen: no minor units, so we store whole yen
+   //
+   CurrencyAmount const yen{"JPY", 1500.0};
+   QCOMPARE(yen.m_totalAsCents, 1500);
+   QCOMPARE(yen.unitsPart(), 1500);
+   QCOMPARE(yen.centsPart(), 0);
+   QVERIFY(qFuzzyCompare(yen.asUnits(), 1500.0));
+   // Fractions of a yen get rounded
+   QCOMPARE((CurrencyAmount{"JPY", 99.6}).m_totalAsCents, 100);
+   // No decimal places shown
+   QString const decimalPoint = Localization::getLocale().decimalPoint();
+   QVERIFY2(!yen.asDisplayable().contains(decimalPoint), qPrintable(yen.asDisplayable()));
+
+   //
+   // Kuwaiti dinars: 3 decimal places, so we store fils
+   //
+   CurrencyAmount const dinars{"KWD", 1.234};
+   QCOMPARE(dinars.m_totalAsCents, 1234);
+   QCOMPARE(dinars.unitsPart(), 1);
+   QCOMPARE(dinars.centsPart(), 234);
+   QVERIFY(qFuzzyCompare(dinars.asUnits(), 1.234));
+   QVERIFY2(dinars.asDisplayable().contains(decimalPoint + "234"), qPrintable(dinars.asDisplayable()));
+
+   //
+   // Parsing from a string (as typed into a field) uses the same rules -- and must work out the currency before
+   // converting the amount
+   //
+   QCOMPARE((CurrencyAmount{QString{"JPY 1500"}}).m_totalAsCents, 1500);
+   QCOMPARE((CurrencyAmount{QString{"KWD 1"} + decimalPoint + "234"}).m_totalAsCents, 1234);
+   QCOMPARE((CurrencyAmount{QString{"EUR 7"} + decimalPoint + "90"}).m_totalAsCents, 790);
+
+   //
+   // Currency codes we corrected
+   //
+   QCOMPARE(CurrencyInfo::getFromIsoAlphabeticCode("ZWG")->m_isoNumericCode, QString{"924"});
+   QCOMPARE(CurrencyInfo::getFromIsoAlphabeticCode("SLE")->m_isoNumericCode, QString{"925"});
    return;
 }

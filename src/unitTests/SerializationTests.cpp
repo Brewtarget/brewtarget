@@ -33,6 +33,7 @@
 #include "config.h"
 #include "database/DefaultContentLoader.h"
 #include "database/ObjectStoreWrapper.h"
+#include "measurement/Unit.h"
 #include "model/Boil.h"
 #include "model/BrewLog.h"
 #include "model/Equipment.h"
@@ -51,6 +52,11 @@
 #include "model/RecipeAdditionHop.h"
 #include "model/RecipeAdditionYeast.h"
 #include "model/RecipeUtils.h"
+#include "model/StockPurchaseFermentable.h"
+#include "model/StockPurchaseHop.h"
+#include "model/StockPurchaseMisc.h"
+#include "model/StockPurchaseYeast.h"
+#include "model/StockUseIngredient.h"
 #include "model/Style.h"
 #include "model/Water.h"
 #include "model/Yeast.h"
@@ -393,7 +399,7 @@ void SerializationTests::testDotBeerVersionHandling() {
             qPrintable(QString{"Failed to read file from newer minor version: %1"}.arg(message)));
    QVERIFY2(!importDotBeerFile(writeMinimalFile("newerMajor.beer", "2.0.0", hops), message),
             "Should not read file from newer major version");
-   QVERIFY2(message.contains("1.2.0") && message.contains("2.0.0"), qPrintable(message));
+   QVERIFY2(message.contains("1.3.0") && message.contains("2.0.0"), qPrintable(message));
    QVERIFY2(!importDotBeerFile(writeMinimalFile("newerMinorUnknownField.beer",
                                          "1.9.0",
                                          hops + ", \"some_future_field\": true"),
@@ -1756,5 +1762,444 @@ void SerializationTests::testOmitEmptyOptionalFields() {
       return BeerXML::getInstance().importFromXML("", filePath, message);
    });
    QVERIFY2(beerXmlReimport.isEmpty(), qPrintable(beerXmlReimport));
+   return;
+}
+void SerializationTests::testYeastPacketSize() {
+   //
+   // One yeast whose packet size is measured by mass, one by volume, and one whose packet size isn't known
+   //
+   QString const dryName    {"Packet Size Test Dry Yeast"    };
+   QString const liquidName {"Packet Size Test Liquid Yeast" };
+   QString const unknownName{"Packet Size Test Unknown Yeast"};
+   auto dryYeast = std::make_shared<Yeast>(dryName);
+   dryYeast->setForm(Yeast::Form::Dry);
+   dryYeast->setPacketSize(Measurement::Amount{11.5, Measurement::Units::grams});
+   auto liquidYeast = std::make_shared<Yeast>(liquidName);
+   liquidYeast->setForm(Yeast::Form::Liquid);
+   liquidYeast->setPacketSize(Measurement::Amount{125.0, Measurement::Units::milliliters});
+   auto unknownYeast = std::make_shared<Yeast>(unknownName);
+   ObjectStoreWrapper::insert(dryYeast);
+   ObjectStoreWrapper::insert(liquidYeast);
+   ObjectStoreWrapper::insert(unknownYeast);
+
+   // Packet size is held in canonical units
+   QVERIFY(dryYeast->packetSizeQuantity());
+   QVERIFY(fuzzyComp(*dryYeast->packetSizeQuantity(), 0.0115, 0.000001));
+   QVERIFY(dryYeast->packetSizeUnit() == &Measurement::Units::kilograms);
+   QVERIFY(liquidYeast->packetSizeQuantity());
+   QVERIFY(fuzzyComp(*liquidYeast->packetSizeQuantity(), 0.125, 0.000001));
+   QVERIFY(liquidYeast->packetSizeUnit() == &Measurement::Units::liters);
+   QVERIFY(!unknownYeast->packetSize());
+
+   // Two yeasts that differ only in packet size are not the same (eg for duplicate detection on import)
+   {
+      Yeast otherPacketSize{*dryYeast};
+      otherPacketSize.setPacketSize(Measurement::Amount{10.0, Measurement::Units::grams});
+      QVERIFY2(!(otherPacketSize == *dryYeast), "Yeasts with different packet sizes treated as the same");
+      otherPacketSize.setPacketSize(dryYeast->packetSize());
+      QVERIFY2(otherPacketSize == *dryYeast, "Yeasts with the same packet size treated as different");
+   }
+
+   //
+   // Only recipes that measure the yeast in packets are affected by a change to its packet size
+   //
+   auto addYeastToNewRecipe = [](QString const & recipeName,
+                                 Yeast & yeast,
+                                 double const quantity,
+                                 Measurement::PhysicalQuantity const measure) {
+      auto recipe = std::make_shared<Recipe>(recipeName);
+      ObjectStoreWrapper::insert(recipe);
+      auto addition = std::make_shared<RecipeAdditionYeast>(recipeName + " Yeast Addition");
+      addition->setYeast(&yeast);
+      addition->setStage(RecipeAddition::Stage::Fermentation);
+      addition->setQuantity(quantity);
+      addition->setMeasure(measure);
+      recipe->addAddition(addition);
+      return recipe;
+   };
+   QCOMPARE(dryYeast->numRecipesMeasuringInPackets(), 0);
+   addYeastToNewRecipe("Packet Size Test Recipe By Packet", *dryYeast, 2.0  , Measurement::PhysicalQuantity::Count);
+   addYeastToNewRecipe("Packet Size Test Recipe By Mass"  , *dryYeast, 0.023, Measurement::PhysicalQuantity::Mass );
+   QCOMPARE(dryYeast->numRecipesMeasuringInPackets(), 1);
+   QCOMPARE(liquidYeast->numRecipesMeasuringInPackets(), 0);
+
+   //
+   // dotBeer: check what we write, and that we read it back.  (Re-reading also validates against the schema.)
+   //
+   QList<Yeast const *> const yeasts{dryYeast.get(), liquidYeast.get(), unknownYeast.get()};
+   QString const dotBeerFilePath = UnitTests::TestEnvironment::tempDir().filePath("yeastPacketSize.beer");
+   {
+      QFile outFile{dotBeerFilePath};
+      QVERIFY(outFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+      QString userMessage;
+      QTextStream userMessageAsStream{&userMessage};
+      DotBeer::Exporter exporter{outFile, userMessageAsStream};
+      exporter.add("", yeasts);
+      exporter.close();
+      outFile.close();
+   }
+   {
+      QString const dotBeer = readFile(dotBeerFilePath);
+      boost::json::value const exported = boost::json::parse(dotBeer.toStdString());
+      auto const & root = exported.at("DotBeer").as_object();
+      auto const * const dry = findExported(root, "cultures", dryName);
+      QVERIFY2(dry, "Dry yeast not exported");
+      QVERIFY2(dry->contains("packet_size"), "Packet size not written for dry yeast");
+      QVERIFY(dry->at("packet_size").at("unit").as_string() == "kg");
+      QVERIFY(fuzzyComp(dry->at("packet_size").at("value").to_number<double>(), 0.0115, 0.000001));
+      auto const * const liquid = findExported(root, "cultures", liquidName);
+      QVERIFY2(liquid, "Liquid yeast not exported");
+      QVERIFY2(liquid->contains("packet_size"), "Packet size not written for liquid yeast");
+      QVERIFY(liquid->at("packet_size").at("unit").as_string() == "l");
+      QVERIFY(fuzzyComp(liquid->at("packet_size").at("value").to_number<double>(), 0.125, 0.000001));
+      auto const * const unknown = findExported(root, "cultures", unknownName);
+      QVERIFY2(unknown, "Yeast with no packet size not exported");
+      QVERIFY2(!unknown->contains("packet_size"), "Unset packet size written");
+
+      // Rename so the re-read yeasts aren't treated as duplicates
+      writeTempFile("yeastPacketSize.beer", QString{dotBeer}.replace("Packet Size Test", "Packet Size dotBeer Reread"));
+      QString message;
+      QVERIFY2(importDotBeerFile(dotBeerFilePath, message), qPrintable(message));
+      auto const dryReread     = UnitTests::findByName<Yeast>("Packet Size dotBeer Reread Dry Yeast"    );
+      auto const liquidReread  = UnitTests::findByName<Yeast>("Packet Size dotBeer Reread Liquid Yeast" );
+      auto const unknownReread = UnitTests::findByName<Yeast>("Packet Size dotBeer Reread Unknown Yeast");
+      QVERIFY2(dryReread && liquidReread && unknownReread, "Yeasts not read back from dotBeer");
+      QVERIFY(dryReread   ->packetSize() == dryYeast   ->packetSize());
+      QVERIFY(liquidReread->packetSize() == liquidYeast->packetSize());
+      QVERIFY(!unknownReread->packetSize());
+   }
+
+   //
+   // We deliberately don't write packet size to BeerXML, as BeerXML has no concept of packets.
+   //
+   {
+      QString const beerXmlFilePath = UnitTests::TestEnvironment::tempDir().filePath("yeastPacketSize.xml");
+      {
+         QFile beerXmlFile{beerXmlFilePath};
+         QVERIFY(beerXmlFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+         BeerXML::getInstance().createXmlFile(beerXmlFile);
+         BeerXML::getInstance().toXml("", yeasts, beerXmlFile);
+      }
+      QString const beerXml = readFile(beerXmlFilePath);
+      QVERIFY2(!namedXmlRecord(beerXml, "YEAST", dryName).isEmpty(), qPrintable(beerXml));
+      QVERIFY2(!beerXml.contains("PACKET"), qPrintable(beerXml));
+   }
+   return;
+}
+
+void SerializationTests::testDotBeerStockPurchases() {
+   //
+   // Ingredients, and a recipe with a brew log, for the stock purchases to refer to
+   //
+   auto hop = std::make_shared<Hop>("SP Test Hop");
+   hop->setAlpha_pct(5.5);
+   ObjectStoreWrapper::insert(hop);
+   auto fermentable = std::make_shared<Fermentable>("SP Test Fermentable");
+   fermentable->setFineGrindYield_pct(80.0);
+   fermentable->setColor_srm(3.0);
+   ObjectStoreWrapper::insert(fermentable);
+   auto misc = std::make_shared<Misc>("SP Test Misc");
+   ObjectStoreWrapper::insert(misc);
+   auto yeast = std::make_shared<Yeast>("SP Test Yeast");
+   yeast->setForm(Yeast::Form::Dry);
+   ObjectStoreWrapper::insert(yeast);
+   auto recipe = std::make_shared<Recipe>("SP Test Recipe");
+   ObjectStoreWrapper::insert(recipe);
+   auto brewLog = makeBrewLog(*recipe, "SP Test Brew");
+
+   QDate const dateOrdered {2026, 4,  2};
+   QDate const dateReceived{2026, 4,  6};
+   QDate const dateUsed1   {2026, 5,  9};
+   QDate const dateUsed2   {2026, 6, 15};
+
+   //
+   // Hop purchase: received, with per-batch details, prices and two uses, one of them in the recipe's brew log
+   //
+   auto hopPurchase = std::make_shared<StockPurchaseHop>("SP Test Hop Purchase");
+   hopPurchase->setIngredient(*hop);
+   hopPurchase->setName("SP Test Hop Purchase");
+   hopPurchase->setDateOrdered (dateOrdered );
+   hopPurchase->setDateReceived(dateReceived);
+   hopPurchase->setSupplier("SP Test Supplier");
+   hopPurchase->setAmount(Measurement::Amount{0.102, Measurement::Units::kilograms});
+   hopPurchase->setAmountOrdered(Measurement::Amount{0.100, Measurement::Units::kilograms});
+   hopPurchase->setYear("2025");
+   hopPurchase->setAlpha_pct(6.8);
+   hopPurchase->setForm(Hop::Form::Pellet);
+   // 7.90 is a value that would get truncated to 789 cents if we didn't round when converting from units to cents
+   hopPurchase->setPurchasePrice(CurrencyAmount{"EUR", 7.90});
+   hopPurchase->setShippingCost (CurrencyAmount{"EUR", 3.50});
+   ObjectStoreWrapper::insert(hopPurchase);
+   auto addHopUse = [&](QDate const date,
+                        double const amount_kg,
+                        StockUse::Reason const reason,
+                        QString const & comment,
+                        std::shared_ptr<BrewLog> const brewLog) {
+      auto hopUse = std::make_shared<StockUseHop>();
+      hopUse->setDate(date);
+      hopUse->setReason(reason);
+      hopUse->setComment(comment);
+      if (brewLog) {
+         hopUse->setBrewLog(brewLog);
+      }
+      hopPurchase->add(hopUse);
+      hopUse->setAmountUsed(Measurement::Amount{amount_kg, Measurement::Units::kilograms});
+   };
+   addHopUse(dateUsed1, 0.030, StockUse::Reason::Used, "SP Test brew"   , brewLog);
+   addHopUse(dateUsed2, 0.010, StockUse::Reason::Lost, "SP Test spilled", nullptr);
+   QCOMPARE(hopPurchase->changes().size(), 2);
+
+   //
+   // Fermentable purchase: ordered but not yet received, so the amount received is zero
+   //
+   auto fermentablePurchase = std::make_shared<StockPurchaseFermentable>("SP Test Fermentable Purchase");
+   fermentablePurchase->setIngredient(*fermentable);
+   fermentablePurchase->setName("SP Test Fermentable Purchase");
+   fermentablePurchase->setDateOrdered(dateOrdered);
+   fermentablePurchase->setAmount(Measurement::Amount{0.0, Measurement::Units::kilograms});
+   fermentablePurchase->setAmountOrdered(Measurement::Amount{25.0, Measurement::Units::kilograms});
+   QVERIFY(fermentablePurchase->isOnOrder());
+   fermentablePurchase->setColor_srm(3.5);
+   ObjectStoreWrapper::insert(fermentablePurchase);
+
+   //
+   // Misc purchase with no dates, which can't be exported
+   //
+   auto miscPurchase = std::make_shared<StockPurchaseMisc>("SP Test Misc Purchase");
+   miscPurchase->setIngredient(*misc);
+   miscPurchase->setName("SP Test Misc Purchase");
+   miscPurchase->setAmount(Measurement::Amount{0.5, Measurement::Units::kilograms});
+   ObjectStoreWrapper::insert(miscPurchase);
+
+   //
+   // Yeast purchase measured in packets
+   //
+   auto yeastPurchase = std::make_shared<StockPurchaseYeast>("SP Test Yeast Purchase");
+   yeastPurchase->setIngredient(*yeast);
+   yeastPurchase->setName("SP Test Yeast Purchase");
+   yeastPurchase->setDateReceived(dateReceived);
+   yeastPurchase->setAmount(Measurement::Amount{3.0, Measurement::Units::numberOf});
+   // Yen have no minor units, so this checks we don't get the amount out by a factor of 100
+   yeastPurchase->setPurchasePrice(CurrencyAmount{"JPY", 1500.0});
+   ObjectStoreWrapper::insert(yeastPurchase);
+
+   //
+   // Export everything, as ImportExport::exportToFile would (ie with the ingredients the purchases refer to)
+   //
+   auto exportFile = [&](QString const & fileName, bool const includeRecipe, QString & userMessage) {
+      QString const filePath = UnitTests::TestEnvironment::tempDir().filePath(fileName);
+      QFile outFile{filePath};
+      if (!outFile.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+         return QString{};
+      }
+      QTextStream userMessageAsStream{&userMessage};
+      DotBeer::Exporter exporter{outFile, userMessageAsStream};
+      exporter.add("", QList<Fermentable const *>{fermentable.get()});
+      exporter.add("", QList<Hop         const *>{hop        .get()});
+      exporter.add("", QList<Misc        const *>{misc       .get()});
+      exporter.add("", QList<Yeast       const *>{yeast      .get()});
+      if (includeRecipe) {
+         exporter.add("", QList<Recipe const *>{recipe.get()});
+      }
+      exporter.add("", QList<StockPurchaseFermentable const *>{fermentablePurchase.get()});
+      exporter.add("", QList<StockPurchaseHop         const *>{hopPurchase        .get()});
+      exporter.add("", QList<StockPurchaseMisc        const *>{miscPurchase       .get()});
+      exporter.add("", QList<StockPurchaseYeast       const *>{yeastPurchase      .get()});
+      exporter.close();
+      userMessageAsStream.flush();
+      return filePath;
+   };
+
+   QString userMessage;
+   QString const filePath = exportFile("stockPurchases.beer", true, userMessage);
+   QVERIFY(!filePath.isEmpty());
+   QVERIFY2(userMessage.contains("SP Test Misc Purchase"), qPrintable(userMessage));
+   QString const dotBeer = readFile(filePath);
+   {
+      boost::json::value const exported = boost::json::parse(dotBeer.toStdString());
+      auto const & root = exported.at("DotBeer").as_object();
+
+      QVERIFY2(!root.contains("misc_stock_purchases"), "Undated misc stock purchase should not be exported");
+
+      auto const * const hopPurchaseJson = findExported(root, "hop_stock_purchases", "SP Test Hop Purchase");
+      QVERIFY2(hopPurchaseJson, qPrintable(dotBeer));
+      QVERIFY(hopPurchaseJson->at("hop_id").as_string() == QString{"Hop_%1"}.arg(hop->key()).toStdString());
+      QVERIFY(hopPurchaseJson->at("date_ordered" ).as_string() == "2026-04-02");
+      QVERIFY(hopPurchaseJson->at("date_received").as_string() == "2026-04-06");
+      QVERIFY(hopPurchaseJson->at("year").as_string() == "2025");
+      QVERIFY(hopPurchaseJson->at("form").as_string() == "pellet");
+      QVERIFY(fuzzyComp(hopPurchaseJson->at("alpha_acid").at("value").to_number<double>(), 6.8, 0.0001));
+      QVERIFY(fuzzyComp(hopPurchaseJson->at("amount_ordered" ).at("value").to_number<double>(), 0.100, 0.0000001));
+      QVERIFY(fuzzyComp(hopPurchaseJson->at("amount_received").at("value").to_number<double>(), 0.102, 0.0000001));
+      QVERIFY(hopPurchaseJson->at("purchase_price").at("iso_alphabetic_code").as_string() == "EUR");
+      QVERIFY(fuzzyComp(hopPurchaseJson->at("purchase_price").at("amount").to_number<double>(), 7.90, 0.0001));
+      QVERIFY(!hopPurchaseJson->contains("purchase_tax"));
+      auto const & hopUses = hopPurchaseJson->at("stock_uses").as_array();
+      QCOMPARE(hopUses.size(), 2);
+      QVERIFY(hopUses.at(0).at("reason").as_string() == "used");
+      QVERIFY(hopUses.at(0).at("note").as_string() == "SP Test brew");
+      QVERIFY(hopUses.at(0).at("brew_log_id").as_string() == QString{"BrewLog_%1"}.arg(brewLog->key()).toStdString());
+      QVERIFY(hopUses.at(1).at("reason").as_string() == "lost");
+      QVERIFY(!hopUses.at(1).as_object().contains("brew_log_id"));
+
+      // The brew log the stock use refers to must have that local ID
+      auto const * const recipeJson = findExported(root, "recipes", "SP Test Recipe");
+      QVERIFY2(recipeJson, qPrintable(dotBeer));
+      QVERIFY(recipeJson->at("brew_logs").at(0).at("local_id") == hopUses.at(0).at("brew_log_id"));
+
+      // Not received, so amount received is zero
+      auto const * const fermentablePurchaseJson =
+         findExported(root, "fermentable_stock_purchases", "SP Test Fermentable Purchase");
+      QVERIFY2(fermentablePurchaseJson, qPrintable(dotBeer));
+      QVERIFY(fermentablePurchaseJson->contains("amount_ordered"));
+      QVERIFY(fermentablePurchaseJson->contains("amount_received"));
+      QVERIFY(fuzzyComp(fermentablePurchaseJson->at("amount_received").at("value").to_number<double>(), 0.0, 0.0000001));
+      QVERIFY(!fermentablePurchaseJson->contains("date_received"));
+      QVERIFY(fermentablePurchaseJson->contains("color"));
+
+      auto const * const yeastPurchaseJson = findExported(root, "culture_stock_purchases", "SP Test Yeast Purchase");
+      QVERIFY2(yeastPurchaseJson, qPrintable(dotBeer));
+      QVERIFY(yeastPurchaseJson->at("amount_received").at("unit").as_string() == "count");
+      QVERIFY(fuzzyComp(yeastPurchaseJson->at("amount_received").at("value").to_number<double>(), 3.0, 0.0001));
+      QVERIFY(yeastPurchaseJson->at("purchase_price").at("iso_alphabetic_code").as_string() == "JPY");
+      QVERIFY(fuzzyComp(yeastPurchaseJson->at("purchase_price").at("amount").to_number<double>(), 1500.0, 0.0001));
+   }
+
+   //
+   // Without the recipe, the reference to its brew log can't be written
+   //
+   {
+      QString userMessageNoRecipe;
+      QString const filePathNoRecipe = exportFile("stockPurchasesNoRecipe.beer", false, userMessageNoRecipe);
+      QVERIFY2(userMessageNoRecipe.contains("brew log"), qPrintable(userMessageNoRecipe));
+      QString const dotBeerNoRecipe = readFile(filePathNoRecipe);
+      QVERIFY2(!dotBeerNoRecipe.contains("brew_log_id"), qPrintable(dotBeerNoRecipe));
+      // And the file should still be readable (which includes being valid against the schema)
+      QString message;
+      writeTempFile("stockPurchasesNoRecipe.beer", QString{dotBeerNoRecipe}.replace("SP Test", "SP NoRecipe"));
+      QVERIFY2(importDotBeerFile(filePathNoRecipe, message), qPrintable(message));
+   }
+
+   //
+   // Read the first file back in, with names changed so that the ingredients and recipe aren't treated as duplicates
+   //
+   writeTempFile("stockPurchases.beer", QString{dotBeer}.replace("SP Test", "SP Reread"));
+   QString message;
+   QVERIFY2(importDotBeerFile(filePath, message), qPrintable(message));
+
+   auto const rereadHop = UnitTests::findByName<Hop>("SP Reread Hop");
+   QVERIFY(rereadHop);
+   auto const rereadHopPurchase = ObjectStoreWrapper::findFirstMatching<StockPurchaseHop>(
+      [&rereadHop](StockPurchaseHop const * sp) { return sp->ingredientId() == rereadHop->key(); }
+   );
+   QVERIFY2(rereadHopPurchase, "Hop stock purchase not read back");
+   QCOMPARE(rereadHopPurchase->name(), QString{"SP Reread Hop Purchase"});
+   QVERIFY(rereadHopPurchase->dateOrdered () == std::optional<QDate>{dateOrdered });
+   QVERIFY(rereadHopPurchase->dateReceived() == std::optional<QDate>{dateReceived});
+   QCOMPARE(rereadHopPurchase->supplier(), QString{"SP Reread Supplier"});
+   QCOMPARE(rereadHopPurchase->year(), QString{"2025"});
+   QVERIFY(rereadHopPurchase->form() == std::optional<Hop::Form>{Hop::Form::Pellet});
+   QVERIFY(rereadHopPurchase->alpha_pct() && fuzzyComp(*rereadHopPurchase->alpha_pct(), 6.8, 0.0001));
+   QVERIFY(rereadHopPurchase->amountReceived() == hopPurchase->amountReceived());
+   QVERIFY(rereadHopPurchase->amountOrdered () == hopPurchase->amountOrdered ());
+   std::optional<CurrencyAmount> const expectedPrice   {CurrencyAmount{"EUR", 790}};
+   std::optional<CurrencyAmount> const expectedShipping{CurrencyAmount{"EUR", 350}};
+   QVERIFY(rereadHopPurchase->purchasePrice() == expectedPrice   );
+   QVERIFY(rereadHopPurchase->shippingCost () == expectedShipping);
+   QVERIFY(!rereadHopPurchase->purchaseTax());
+   auto const rereadHopUses = rereadHopPurchase->changes();
+   QCOMPARE(rereadHopUses.size(), 2);
+   QVERIFY(rereadHopUses.at(0)->date() == dateUsed1);
+   QVERIFY(rereadHopUses.at(0)->reason() == StockUse::Reason::Used);
+   QCOMPARE(rereadHopUses.at(0)->comment(), QString{"SP Reread brew"});
+   QVERIFY(fuzzyComp(rereadHopUses.at(0)->quantityUsed(), 0.030, 0.0000001));
+   auto const rereadBrewLog = rereadHopUses.at(0)->brewLog();
+   QVERIFY2(rereadBrewLog, "Stock use not linked to brew log");
+   QVERIFY(rereadBrewLog->key() != brewLog->key());
+   auto const rereadRecipe = UnitTests::findByName<Recipe>("SP Reread Recipe");
+   QVERIFY(rereadRecipe);
+   QCOMPARE(rereadBrewLog->recipeId(), rereadRecipe->key());
+   QVERIFY(rereadHopUses.at(1)->reason() == StockUse::Reason::Lost);
+   QVERIFY(!rereadHopUses.at(1)->brewLog());
+   QVERIFY(fuzzyComp(rereadHopPurchase->amountRemaining().quantity, 0.062, 0.0000001));
+
+   auto const rereadFermentable = UnitTests::findByName<Fermentable>("SP Reread Fermentable");
+   QVERIFY(rereadFermentable);
+   auto const rereadFermentablePurchase = ObjectStoreWrapper::findFirstMatching<StockPurchaseFermentable>(
+      [&rereadFermentable](StockPurchaseFermentable const * sp) { return sp->ingredientId() == rereadFermentable->key(); }
+   );
+   QVERIFY2(rereadFermentablePurchase, "Fermentable stock purchase not read back");
+   QVERIFY(!rereadFermentablePurchase->dateReceived());
+   QVERIFY(rereadFermentablePurchase->isOnOrder());
+   QVERIFY(rereadFermentablePurchase->amountReceived() == fermentablePurchase->amountReceived());
+   QVERIFY(rereadFermentablePurchase->amountOrdered () == fermentablePurchase->amountOrdered ());
+   QVERIFY(rereadFermentablePurchase->color_srm() && fuzzyComp(*rereadFermentablePurchase->color_srm(), 3.5, 0.01));
+
+   auto const rereadYeast = UnitTests::findByName<Yeast>("SP Reread Yeast");
+   QVERIFY(rereadYeast);
+   auto const rereadYeastPurchase = ObjectStoreWrapper::findFirstMatching<StockPurchaseYeast>(
+      [&rereadYeast](StockPurchaseYeast const * sp) { return sp->ingredientId() == rereadYeast->key(); }
+   );
+   QVERIFY2(rereadYeastPurchase, "Yeast stock purchase not read back");
+   QVERIFY(rereadYeastPurchase->amountReceived() == yeastPurchase->amountReceived());
+   QVERIFY(rereadYeastPurchase->purchasePrice() == yeastPurchase->purchasePrice());
+
+   //
+   // If we delete the re-read hop purchase and read the file in again, then the recipe is a duplicate, so its brew log
+   // is not stored, but we should still read in the (no longer duplicate) hop purchase, just without the link to the
+   // brew log.
+   //
+   ObjectStoreWrapper::hardDelete(*rereadHopPurchase);
+   QVERIFY2(importDotBeerFile(filePath, message), qPrintable(message));
+   auto const rereadAgainHopPurchase = ObjectStoreWrapper::findFirstMatching<StockPurchaseHop>(
+      [&rereadHop](StockPurchaseHop const * sp) { return sp->ingredientId() == rereadHop->key(); }
+   );
+   QVERIFY2(rereadAgainHopPurchase, "Hop stock purchase not read back second time");
+   QCOMPARE(rereadAgainHopPurchase->changes().size(), 2);
+   QVERIFY(!rereadAgainHopPurchase->changes().at(0)->brewLog());
+   QVERIFY2(rereadAgainHopPurchase->changes().at(0)->brewLogId() <= 0,
+            qPrintable(QString{"Stock use refers to brew log #%1"}.arg(rereadAgainHopPurchase->changes().at(0)->brewLogId())));
+
+   //
+   // Before dotBeer 1.3.0, amount_received was optional.  When it's missing, we should take it to be the amount ordered
+   // if there is a date received, and zero otherwise.
+   //
+   {
+      QString const oldDotBeer{R"({
+  "DotBeer": {
+    "version": "1.2.0",
+    "output_by": "SerializationTests",
+    "timestamp": "2026-01-01T12:00:00Z",
+    "hops": [ { "name": "SP Old Hop", "local_id": "hop_1", "alpha_acid": { "unit": "%", "value": 5.0 } } ],
+    "hop_stock_purchases": [
+      {
+        "name": "SP Old Received",
+        "hop_id": "hop_1",
+        "date_ordered": "2025-03-01",
+        "date_received": "2025-03-05",
+        "amount_ordered": { "unit": "g", "value": 200 }
+      },
+      {
+        "name": "SP Old On Order",
+        "hop_id": "hop_1",
+        "date_ordered": "2025-04-01",
+        "amount_ordered": { "unit": "oz", "value": 4 }
+      }
+    ]
+  }
+})"};
+      QString const oldFilePath = writeTempFile("stockPurchasesOld.beer", oldDotBeer);
+      QVERIFY2(importDotBeerFile(oldFilePath, message), qPrintable(message));
+      auto const oldReceived = UnitTests::findByName<StockPurchaseHop>("SP Old Received");
+      auto const oldOnOrder  = UnitTests::findByName<StockPurchaseHop>("SP Old On Order" );
+      QVERIFY(oldReceived);
+      QVERIFY(oldOnOrder );
+      QVERIFY(fuzzyComp(oldReceived->amountReceived().quantity, 0.200, 0.0000001));
+      QVERIFY(!oldReceived->isOnOrder());
+      QVERIFY(fuzzyComp(oldOnOrder->amountReceived().quantity, 0.0, 0.0000001));
+      QVERIFY(oldOnOrder->isOnOrder());
+      QVERIFY(oldOnOrder->amountOrdered());
+      QVERIFY(fuzzyComp(oldOnOrder->amountOrdered()->quantity, 0.1133980925, 0.0000001));
+   }
    return;
 }

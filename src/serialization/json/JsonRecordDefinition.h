@@ -275,6 +275,13 @@ public:
       //       referred to (eg &Style::staticMetaObject).
       //
       LocalId,
+      //
+      // An amount of money, eg a stock purchase price.  In dotBeer (see CurrencyAmount in Measurement.beer.schema),
+      // this is an object with "iso_alphabetic_code" (eg "EUR") and "amount" (in the currency's major units, eg 1.23
+      // for €1.23) fields.  The corresponding property should be a \c CurrencyAmount (optionally wrapped in
+      // \c std::optional).
+      //
+      CurrencyAmount,
    };
 
    /**

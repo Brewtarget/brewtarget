@@ -29,8 +29,21 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 * Priming calculator can now prime with speise (unfermented wort) or krausen, takes its starting values from the current
   recipe, and uses more accurate formulas for residual CO₂ and dry malt extract
   [1229](https://github.com/Brewtarget/brewtarget/issues/1229)
+* Yeasts now have an optional packet size (eg 11.5 g for a dry yeast sachet), saying what "1 packet" means when an
+  amount of that yeast is measured in packets [731](https://github.com/Brewtarget/brewtarget/issues/731)
+* Where a yeast has a packet size, the stock check and "Brew It!" convert between packets and mass or volume, so, eg,
+  yeast bought by the gram can be used for a recipe that measures it in packets
+* Stock purchases, and what was done with the stock, are now read from dotBeer files
+* The stock purchase editor now requires a date ordered or a date received (or both).  Existing purchases with neither
+  date are given today's date (as the date received if anything was received, otherwise as the date ordered)
+* A stock purchase with nothing yet received (and no date received) now counts as "on order": it is shown as such in
+  the stock check, and is not counted as stock on hand.  When you set the date received on such a purchase, the amount
+  received is filled in from the amount ordered
 
 ### Bug Fixes
+* Prices in currencies that don't have 2 decimal places (eg Japanese yen, which has none, or Kuwaiti dinar, which has 3)
+  were stored and shown wrongly.  Existing prices in these currencies are corrected when you upgrade.  Also corrected
+  the currency codes for Sierra Leonean leone (SLE) and Zimbabwe Gold (ZWG), and added the Venezuelan digital bolívar
 * Recipe taste rating - UI does not allow decimals [1186](https://github.com/Brewtarget/brewtarget/issues/1186)
 * Recipe::tasteRating should be an optional field [1222](https://github.com/Brewtarget/brewtarget/issues/1222)
 

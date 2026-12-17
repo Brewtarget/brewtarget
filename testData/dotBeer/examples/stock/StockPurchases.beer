@@ -10,7 +10,7 @@
 //======================================================================================================================
 
 // Stock purchases and uses for each type of ingredient, including:
-//   • a purchase that has been ordered but not yet received (no date_received or amount_received)
+//   • a purchase that has been ordered but not yet received (no date_received, and an amount_received of zero)
 //   • a purchase recorded only when it was received (no date_ordered or amount_ordered)
 //   • a purchase where less arrived than was ordered
 //   • uses with each `reason`, some of them linked to a brew log via brew_log_id
@@ -19,7 +19,7 @@
 // The recipe is deliberately minimal: it is only here so that it has a brew log for the stock uses to refer to.
 {
   "DotBeer": {
-    "version": "1.1.0",
+    "version": "1.3.0",
     "output_by": "DotBeer examples (hand-written)",
     "timestamp": "2026-10-21T18:00:00Z",
     "hops": [
@@ -152,6 +152,8 @@
         "note": "Sack damaged in transit; supplier refunded the difference",
         "amount_ordered": { "unit": "kg", "value": 25.0 },
         "amount_received": { "unit": "kg", "value": 23.5 },
+        // This batch was a bit darker than the maltster's typical figure on the fermentable
+        "color": { "unit": "EBC", "value": 6.5 },
         "purchase_price": { "iso_alphabetic_code": "EUR", "amount": 52.00 },
         "purchase_tax": { "iso_alphabetic_code": "EUR", "amount": 10.40 },
         "shipping_cost": { "iso_alphabetic_code": "EUR", "amount": 12.90 },
@@ -187,6 +189,10 @@
         "supplier": "Online Brew Supplies",
         "amount_ordered": { "unit": "g", "value": 100 },
         "amount_received": { "unit": "g", "value": 100 },
+        // Per-batch details, which take precedence over the (more generic) hop record
+        "year": "2025",
+        "alpha_acid": { "unit": "%", "value": 6.8 },
+        "form": "pellet",
         "purchase_price": { "iso_alphabetic_code": "EUR", "amount": 7.90 },
         "stock_uses": [
           {
@@ -204,12 +210,13 @@
         ]
       },
       {
-        // Ordered, but not yet arrived, so no date_received, amount_received or stock_uses
+        // Ordered, but not yet arrived, so no date_received or stock_uses, and nothing received
         "name": "Autumn hop order",
         "hop_id": "hop_cascade",
         "date_ordered": "2026-10-15",
         "supplier": "Online Brew Supplies",
         "amount_ordered": { "unit": "oz", "value": 8 },
+        "amount_received": { "unit": "oz", "value": 0 },
         "purchase_price": { "iso_alphabetic_code": "USD", "amount": 14.00 }
       }
     ],

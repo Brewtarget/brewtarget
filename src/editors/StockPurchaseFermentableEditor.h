@@ -1,5 +1,5 @@
 /*======================================================================================================================
- * editors/StockPurchaseFermentableEditor.h is part of Brewtarget, and is copyright the following authors 2025:
+ * editors/StockPurchaseFermentableEditor.h is part of Brewtarget, and is copyright the following authors 2025-2026:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -44,6 +44,10 @@ class StockPurchaseFermentableEditor :
    Q_OBJECT
 
    EDITOR_COMMON_DECL(StockPurchaseFermentable, StockPurchaseFermentableEditorOptions)
+
+public:
+   //! \brief See \c StockPurchaseEditorCommon::validateBeforeSave
+   bool validateBeforeSave();
 
 public:
    void retranslateUi();

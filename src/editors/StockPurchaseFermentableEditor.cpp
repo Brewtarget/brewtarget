@@ -1,5 +1,5 @@
 /*======================================================================================================================
- * editors/StockPurchaseFermentableEditor.cpp is part of Brewtarget, and is copyright the following authors 2025:
+ * editors/StockPurchaseFermentableEditor.cpp is part of Brewtarget, and is copyright the following authors 2025-2026:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -14,6 +14,8 @@
  * <http://www.gnu.org/licenses/>.
  =====================================================================================================================*/
 #include "editors/StockPurchaseFermentableEditor.h"
+
+#include "editors/StockPurchaseEditorCommon.h"
 
 #ifdef MANUALLY_INCLUDE_MOC
    // Explicitly doing this include reduces potential problems with AUTOMOC when compiling with CMake
@@ -65,10 +67,22 @@ StockPurchaseFermentableEditor::StockPurchaseFermentableEditor(QWidget* parent, 
       //
       EDITOR_FIELD_NORM(StockPurchaseFermentable, label_color          , lineEdit_color         , StockPurchaseFermentable::color_srm, 1),
    });
+
+   // See comment in StockPurchaseEditorCommon
+   connect(this->dateEdit_dateReceived,
+           &BtOptionalDateEdit::optionalDateChanged,
+           this,
+           [this](std::optional<QDate> const dateReceived) {
+              StockPurchaseEditorCommon::dateReceivedChanged(this->m_updatingFields, *this, dateReceived);
+           });
    return;
 }
 
 StockPurchaseFermentableEditor::~StockPurchaseFermentableEditor() = default;
+
+bool StockPurchaseFermentableEditor::validateBeforeSave() {
+   return StockPurchaseEditorCommon::validateBeforeSave(this, *this);
+}
 
 void StockPurchaseFermentableEditor::retranslateUi() {
    this->setWindowTitle(QCoreApplication::translate("StockPurchaseFermentableEditor", "Fermentable Stock Purchase Editor", nullptr));
