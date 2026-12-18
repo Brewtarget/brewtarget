@@ -26,16 +26,21 @@
 //
 // See comment in unitTests/TestRegistry.h for how the test runner is invoked and how to add new tests.
 //
+#include <csignal>
 #include <exception>
 #include <iostream>
+#include <string>
 #include <vector>
 
 #include <boost/json/src.hpp> // Needs to be included exactly once in the code to use header-only version of Boost.JSON
 
 #include <QApplication>
+#include <QDir>
 #include <QStringList>
 #include <QtTest/QtTest>
 
+#include "config.h"
+#include "Logging.h"
 #include "unitTests/TestEnvironment.h"
 #include "unitTests/TestRegistry.h"
 
@@ -50,6 +55,39 @@ UnitTests::TestClassRegistrar::TestClassRegistrar(char const * const className, 
 }
 
 namespace {
+   //! \brief Where to look for the logs of a test run that got killed -- see handleTermination()
+   std::string s_logLocationHint;
+
+   /**
+    * \brief When Meson (or CTest) decides a test has taken too long, it sends it SIGTERM (and, on Linux at least, then
+    *        SIGKILL about half a second later if it is still running).  The test log then just says the test was
+    *        "killed by signal 15 SIGTERM", which doesn't tell us whether the test was stuck (and if so where) or just
+    *        slow (eg because of a busy CI runner).  So, we catch SIGTERM and write a stack trace to stderr (which Meson
+    *        captures in the test log) before letting the signal kill us as normal.
+    *
+    *        Strictly, this is not safe, as we allocate memory and do stream I/O, neither of which is async-signal-safe.
+    *        But we're about to be killed anyway, and, as diagnostics go, a stack trace that works most of the time is a
+    *        lot better than nothing.
+    *
+    *        NB: We deliberately write to std::cerr rather than using Qt logging.  One of the ways we might be stuck is
+    *            waiting on a mutex in the logging code, in which case trying to log would just hang the signal handler
+    *            too.
+    *
+    *        On Windows, SIGTERM is never actually sent (a process is terminated with TerminateProcess), so this does
+    *        nothing there, but it does no harm either.
+    */
+   void handleTermination(int const signalNumber) {
+      // Restore the default handler first, so that the raise() below kills us, and so that a second SIGTERM whilst
+      // we're generating the stack trace does too.
+      std::signal(signalNumber, SIG_DFL);
+      std::cerr <<
+         "\n\n*** Test runner received signal " << signalNumber << " (most likely because the test timed out).  Logs "
+         "for this test run are not cleaned up in this case, and should be in " << s_logLocationHint << " ***" <<
+         Logging::getStackTrace().toStdString() << std::endl;
+      std::raise(signalNumber);
+      return;
+   }
+
    void listTestClasses(std::ostream & stream) {
       for (auto const & [className, factory] : UnitTests::testClassRegistry()) {
          stream << "   " << className.toStdString() << std::endl;
@@ -103,6 +141,17 @@ int main(int argc, char * argv[]) {
          classesToRun.push_back(className);
       }
    }
+
+   //
+   // Set up the SIGTERM handler before we create the test environment, as that does a lot of work (creating a new
+   // database and loading the default content into it), and it's useful to know if that's where we got stuck.  We
+   // work out the log location hint here because it's not safe (even by the relaxed standards of handleTermination())
+   // to do it in the signal handler.  The directory name pattern here needs to match what TestEnvironment uses.
+   //
+   s_logLocationHint = QDir{QDir::tempPath()}.filePath(
+      QString{"%1-UnitTestRun-*"}.arg(CONFIG_APPLICATION_NAME_UC)
+   ).toStdString();
+   std::signal(SIGTERM, handleTermination);
 
    QApplication app(argc, argv);
    app.setAttribute(Qt::AA_Use96Dpi, true);
