@@ -70,7 +70,7 @@ namespace {
    /**
     * \brief Display a file dialog for selecting file(s) for reading / writing
     */
-   std::optional<QStringList> selectFiles(ImportOrExport const importOrExport) {
+   std::optional<QStringList> selectFiles(ImportOrExport const importOrExport, bool const dotBeerOnly = false) {
       //
       // Set up the file chooser dialog.  In previous versions of the code, this was created once and reused every time
       // we want to open a file.  The advantage of that is that, on subsequent uses, the file dialog is going to open
@@ -94,7 +94,8 @@ namespace {
          fileChooserDirectory,
          importing ?
             QObject::tr("DotBeer, BeerJSON and BeerXML files (*.beer *.json *.xml);;DotBeer files (*.beer);;BeerJSON files (*.json);;BeerXML files (*.xml)") :
-            QObject::tr("DotBeer format (*.beer);;BeerJSON format (*.json);;BeerXML format (*.xml)")
+            (dotBeerOnly ? QObject::tr("DotBeer format (*.beer)") :
+                           QObject::tr("DotBeer format (*.beer);;BeerJSON format (*.json);;BeerXML format (*.xml)"))
       };
       fileChooser.setViewMode(QFileDialog::List);
       fileChooser.setOption(QFileDialog::DontUseNativeDialog, false);
@@ -368,7 +369,11 @@ bool ImportExport::exportToFile(QString const & baseFolderPath, ImportExport::Li
             (exportLists.fermentations && exportLists.fermentations->size() > 0) ||
             exportLists.hasStockPurchases());
 
-   auto selectedFiles = selectFiles(ImportOrExport::EXPORT);
+   //
+   // If we're only exporting stock purchases, then dotBeer is the only format that makes sense
+   //
+   bool const onlyStockPurchases = exportLists.hasStockPurchases() && !exportLists.hasNonStockItems();
+   auto selectedFiles = selectFiles(ImportOrExport::EXPORT, onlyStockPurchases);
    if (!selectedFiles) {
       return false;
    }
@@ -445,10 +450,10 @@ bool ImportExport::exportToFile(QString const & baseFolderPath, ImportExport::Li
       exporter.close();
       succeeded = true;
 
-   } else if (exportLists.hasStockPurchases()) {
+   } else if (onlyStockPurchases) {
       //
-      // Neither BeerJSON nor BeerXML has stock purchases.  Rather than silently export only some of what was asked
-      // for, we export nothing.
+      // Neither BeerJSON nor BeerXML has stock purchases.  We only offered dotBeer in the file dialog, but the user can
+      // still type a different extension.  Since there is nothing else to export, we export nothing.
       //
       qInfo() << Q_FUNC_INFO << "Not exporting stock purchases to" << filename << "as only dotBeer supports them";
       // BeerJSON is written through QSaveFile and is not committed, so the previous file is already intact.  BeerXML
@@ -459,7 +464,15 @@ bool ImportExport::exportToFile(QString const & baseFolderPath, ImportExport::Li
       userMessageAsStream <<
          QObject::tr("Stock purchases can only be exported to dotBeer (.beer) files, so nothing was exported to "
                      "\"%1\".").arg(filename);
-   } else if (isBeerJson) {
+   } else if (filename.endsWith(".json", Qt::CaseInsensitive)) {
+      if (exportLists.hasStockPurchases()) {
+         //
+         // Neither BeerJSON nor BeerXML has stock purchases, so we export everything else, and tell the user
+         //
+         qInfo() << Q_FUNC_INFO << "Not exporting stock purchases to" << filename << "as only dotBeer supports them";
+         userMessageAsStream <<
+            QObject::tr("Stock purchases were not exported, because only dotBeer (.beer) files support them.") << "\n";
+      }
       //
       // It's not strictly required by the BeerJSON standard, but we'll get a better export of Recipe if we also
       // explicitly export all the ingredients.  This is because, in BeerJSON (unlike BeerXML), the Recipe specification
@@ -507,6 +520,12 @@ bool ImportExport::exportToFile(QString const & baseFolderPath, ImportExport::Li
          }
       }
    } else if (filename.endsWith(".xml", Qt::CaseInsensitive)) {
+      if (exportLists.hasStockPurchases()) {
+         // As above for BeerJSON
+         qInfo() << Q_FUNC_INFO << "Not exporting stock purchases to" << filename << "as only dotBeer supports them";
+         userMessageAsStream <<
+            QObject::tr("Stock purchases were not exported, because only dotBeer (.beer) files support them.") << "\n";
+      }
       BeerXML const & bxml = BeerXML::getInstance();
       // The slightly non-standard-XML format of BeerXML means the common bit (which gets written by createXmlFile) is
       // just at the start and there is no "closing" bit to write after we write all the data.
@@ -596,4 +615,16 @@ template<> bool ImportExport::exportToFile(QString const & baseFolderPath, QList
 }
 template<> bool ImportExport::exportToFile(QString const & baseFolderPath, QList<Fermentation const *> const & items) {
    Lists const exportLists{.fermentations = &items}; return exportToFile(baseFolderPath, exportLists);
+}
+template<> bool ImportExport::exportToFile(QString const & baseFolderPath, QList<StockPurchaseFermentable const *> const & items) {
+   Lists const exportLists{.stockPurchaseFermentables = &items}; return exportToFile(baseFolderPath, exportLists);
+}
+template<> bool ImportExport::exportToFile(QString const & baseFolderPath, QList<StockPurchaseHop         const *> const & items) {
+   Lists const exportLists{.stockPurchaseHops         = &items}; return exportToFile(baseFolderPath, exportLists);
+}
+template<> bool ImportExport::exportToFile(QString const & baseFolderPath, QList<StockPurchaseMisc        const *> const & items) {
+   Lists const exportLists{.stockPurchaseMiscs        = &items}; return exportToFile(baseFolderPath, exportLists);
+}
+template<> bool ImportExport::exportToFile(QString const & baseFolderPath, QList<StockPurchaseYeast       const *> const & items) {
+   Lists const exportLists{.stockPurchaseYeasts       = &items}; return exportToFile(baseFolderPath, exportLists);
 }

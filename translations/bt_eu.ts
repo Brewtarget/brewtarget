@@ -64,6 +64,19 @@
     </message>
 </context>
 <context>
+    <name>BeerColorWidget</name>
+    <message>
+        <source>Glass Width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Color bar (above) is as seen through %1 of beer.
+Double-click for default (as used in BJCP color guide).
+Right-click to choose units.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Boil</name>
     <message>
         <source>Boil</source>
@@ -674,6 +687,14 @@
     <message>
         <source>Miscellaneous</source>
         <translation type="unfinished">Bestelakoak</translation>
+    </message>
+    <message>
+        <source>What you have in stock of the ingredients for this recipe, and what you would need to buy to brew it.  This uses the number of batches and other settings from the Stock Check tab.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stock Check</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1862,11 +1883,11 @@
     </message>
     <message>
         <source>Sierra Leonean New Leone</source>
-        <translation type="unfinished">Sierra Leonako leone berria</translation>
+        <translation type="obsolete">Sierra Leonako leone berria</translation>
     </message>
     <message>
         <source>New Leone</source>
-        <translation type="unfinished">Leone berria</translation>
+        <translation type="obsolete">Leone berria</translation>
     </message>
     <message>
         <source>Somali Shilling</source>
@@ -2111,6 +2132,18 @@
     <message>
         <source>Gold</source>
         <translation type="unfinished">Urrea</translation>
+    </message>
+    <message>
+        <source>Sierra Leonean Leone</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Leone</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Venezuelan Digital Bolívar</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2884,7 +2917,7 @@ Egin klik &apos;Ados&apos; botoian %2 amaitzeko, bertsio berriago batera egunera
     </message>
     <message>
         <source>IBU Gal Per Lb</source>
-        <translation type="unfinished">IBU gal/lb</translation>
+        <translation type="obsolete">IBU gal/lb</translation>
     </message>
     <message>
         <source>Lactic Acid content (% weight)</source>
@@ -3019,7 +3052,7 @@ Egin klik &apos;Ados&apos; botoian %2 amaitzeko, bertsio berriago batera egunera
     </message>
     <message>
         <source>&lt;em&gt;If it&apos;s Brewtarget, we can fix it...&lt;/em&gt;</source>
-        <translation type="unfinished">&lt;em&gt;Brewtarget bada, konpon dezakegu...&lt;/em&gt;</translation>
+        <translation type="obsolete">&lt;em&gt;Brewtarget bada, konpon dezakegu...&lt;/em&gt;</translation>
     </message>
     <message>
         <source>Your Data</source>
@@ -3430,7 +3463,7 @@ Egin klik &apos;Ados&apos; botoian %2 amaitzeko, bertsio berriago batera egunera
     </message>
     <message>
         <source>Completed </source>
-        <translation type="unfinished">Buruturik </translation>
+        <translation type="obsolete">Buruturik </translation>
     </message>
     <message>
         <source>Directions</source>
@@ -3438,7 +3471,7 @@ Egin klik &apos;Ados&apos; botoian %2 amaitzeko, bertsio berriago batera egunera
     </message>
     <message>
         <source>Has Timer</source>
-        <translation type="unfinished">Tenporizadorea du</translation>
+        <translation type="obsolete">Tenporizadorea du</translation>
     </message>
     <message>
         <source>Interval</source>
@@ -3446,7 +3479,7 @@ Egin klik &apos;Ados&apos; botoian %2 amaitzeko, bertsio berriago batera egunera
     </message>
     <message>
         <source>Timer Value</source>
-        <translation type="unfinished">Tenporizadorearen balioa</translation>
+        <translation type="obsolete">Tenporizadorearen balioa</translation>
     </message>
 </context>
 <context>
@@ -3782,6 +3815,18 @@ Laguntza behar baduzu, ireki arazo-txosten bat hemen: %1</translation>
     <message>
         <source>Would you like to set the recipe&apos;s batch size to %1 and pre-boil size to %2, as specified by the equipment &quot;%3&quot;?</source>
         <translation type="unfinished">Errezetaren sortaren tamaina %1 eta irakite aurreko bolumena %2 ezarri nahi dituzu, &quot;%3&quot; ekipamenduak zehazten duen bezala?</translation>
+    </message>
+    <message>
+        <source>Recipe is a snapshot</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This is a snapshot of an earlier version of &quot;%1&quot;, not the latest version of the recipe.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>To brew the latest version, open it from the recipe tree first.  Do you want to brew this snapshot anyway?</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4596,6 +4641,34 @@ Maserazio honen kopia bat egin nahi duzu errezeta horrentzat, beste ezeri eragin
         <source>Default</source>
         <translation type="unfinished">Lehenetsia</translation>
     </message>
+    <message>
+        <source>Advanced Mode</source>
+        <translation type="unfinished">Modu aurreratua</translation>
+    </message>
+    <message>
+        <source>In advanced mode, you can choose units and decimal places separately for each type of measurement</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Units</source>
+        <translation type="unfinished">Unitateak</translation>
+    </message>
+    <message>
+        <source>Decimal places</source>
+        <translation type="unfinished">Hamartarrak</translation>
+    </message>
+    <message>
+        <source>Mixed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sets the units for weight, volume, length, temperature and other measurements that can be Metric or US Customary.  Units for color, gravity, etc can be set in advanced mode.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sets the number of decimal places for all measurements</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>OutlineableNamedEntity</name>
@@ -4628,6 +4701,45 @@ Maserazio honen kopia bat egin nahi duzu errezeta horrentzat, beste ezeri eragin
     <message>
         <source>Items</source>
         <translation type="unfinished">Elementuak</translation>
+    </message>
+</context>
+<context>
+    <name>PrimingDialog</name>
+    <message>
+        <source>Krausen Gravity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Speise Gravity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>At this temperature, the beer already has at least this much CO₂ dissolved in it, so needs no priming.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Please enter the beer&apos;s OG and FG (with the OG higher than the FG).  Dry malt extract ferments about as far as the beer did, so we need these to work out how much to use.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>krausen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>speise</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Please enter the gravity of the %1 and the gravity it will ferment down to (which must be lower).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This %1 is too weak to reach the desired carbonation: even pure %1 would not end up carbonated enough.  Use %1 with a higher gravity, or choose a different way of priming.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This is a lot of %1 (%2% of the volume of beer), so small errors in measuring its gravity will make a big difference to the carbonation.  Please double-check the gravities.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5821,6 +5933,49 @@ Programatik irtengo da orain.</translation>
         <source>Heat Capacity BTUs per ...</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Novotný (quadratic)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Novotný (linear)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Terrill (cubic)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Terrill (linear)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stock purchases can only be exported to dotBeer (.beer) files, so nothing was exported to &quot;%1&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n stock use(s) referred to a brew log of a recipe that was not exported with them, so those references to brew logs were not written.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Stock purchase &quot;%1&quot; was not exported, because it has neither an order date nor a received date.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Currency-Amount</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unit</source>
+        <translation type="unfinished">Unitatea</translation>
+    </message>
+    <message>
+        <source>FolderPath</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Recipe</name>
@@ -6108,7 +6263,7 @@ Lehen hartzidurako azken bolumena %1 da.</translation>
     </message>
     <message>
         <source>Calories Per 33cl</source>
-        <translation type="unfinished">Kaloriak 33 cl-ko</translation>
+        <translation type="obsolete">Kaloriak 33 cl-ko</translation>
     </message>
     <message>
         <source>Calories Per Liter</source>
@@ -6116,7 +6271,7 @@ Lehen hartzidurako azken bolumena %1 da.</translation>
     </message>
     <message>
         <source>Calories Per US 12oz</source>
-        <translation type="unfinished">Kaloriak AEBko 12 oz-ko</translation>
+        <translation type="obsolete">Kaloriak AEBko 12 oz-ko</translation>
     </message>
     <message>
         <source>Calories Per US Pint</source>
@@ -6394,6 +6549,14 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
             <numerusform>%n errezetatan erabilia</numerusform>
             <numerusform>%n errezetatan erabilia</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>%1 for %2</source>
+        <translation type="unfinished">%1 - %2</translation>
+    </message>
+    <message>
+        <source>Treat Mash and Sparge Water Separately</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -7074,6 +7237,10 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
         <source>Predicted mash pH is %1.</source>
         <translation type="unfinished">Maserazioaren pH aurreikusia %1 da.</translation>
     </message>
+    <message>
+        <source>Change how water agents are added</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RefractoDialog</name>
@@ -7083,7 +7250,15 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Based on the given original plato, the OG should be %1, but you have entered %2. Continuing with the calculated OG.</source>
-        <translation type="unfinished">Emandako jatorrizko Platoren arabera, OG %1 izan beharko litzateke, baina %2 sartu duzu. Kalkulatutako OGarekin jarraituko da.</translation>
+        <translation type="obsolete">Emandako jatorrizko Platoren arabera, OG %1 izan beharko litzateke, baina %2 sartu duzu. Kalkulatutako OGarekin jarraituko da.</translation>
+    </message>
+    <message>
+        <source>Please enter a wort correction factor between %1 and %2.  (If you have not measured it for your refractometer, %3 is a typical value.)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your original reading and hydrometer OG imply a wort correction factor of %1.  (The calculations use the hydrometer OG.)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -7219,6 +7394,99 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
 </context>
 <context>
+    <name>StockCheckTableModel</name>
+    <message>
+        <source>No recipe selected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This recipe does not have any ingredients yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>You have enough of everything in stock to brew this.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n ingredient(s) to buy.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>For %n ingredient(s), some stock is measured differently from the recipe.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>You need to check these yourself.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 past best before date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 on order</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Also %1 in stock, measured differently</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation type="unfinished">Bat ere ez</translation>
+    </message>
+    <message>
+        <source>Can&apos;t compare</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Some of the stock of this ingredient is measured differently from the way it is measured in the recipe (eg by volume rather than by weight), so we can&apos;t tell how much more you need.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation type="unfinished">Mota</translation>
+    </message>
+    <message>
+        <source>Ingredient</source>
+        <translation type="unfinished">Osagaia</translation>
+    </message>
+    <message>
+        <source>Needed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In Stock</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>To Buy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation type="unfinished">Oharrak</translation>
+    </message>
+    <message>
+        <source>Stock Check</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Number of batches: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Only showing what needs to be bought</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>StockPurchase</name>
     <message>
         <source>Date Ordered</source>
@@ -7263,6 +7531,17 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message>
         <source>Note</source>
         <translation type="unfinished">Oharra</translation>
+    </message>
+</context>
+<context>
+    <name>StockPurchaseEditor</name>
+    <message>
+        <source>Date Required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Please set the date ordered or the date received (or both) before saving.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -8409,6 +8688,40 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
         <source>Yeast Purchases</source>
         <translation type="unfinished">Legamia-erosketak</translation>
     </message>
+    <message>
+        <source>Packet Size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Packet Size Quantity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Packet Size Unit</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>YeastEditor</name>
+    <message>
+        <source>not set</source>
+        <translation type="unfinished">ezarri gabe</translation>
+    </message>
+    <message>
+        <source>Packet Size Change</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n recipe(s) measure %1 in packets.  Changing its packet size from %2 to %3 will change the amount of yeast in those recipes.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>If you only want to use a different packet size in some recipes, cancel this change, and make a copy of this yeast with the new packet size instead.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>ancestorDialog</name>
@@ -9285,11 +9598,11 @@ fitxak</translation>
     </message>
     <message>
         <source>Bitterness (IBU*gal/lb)</source>
-        <translation type="unfinished">Mingostasuna (IBU*gal/lb)</translation>
+        <translation type="obsolete">Mingostasuna (IBU*gal/lb)</translation>
     </message>
     <message>
         <source>Bitterness of pre-hopped extracts</source>
-        <translation type="unfinished">Aurrez lupulizatutako erauzkinen mingostasuna</translation>
+        <translation type="obsolete">Aurrez lupulizatutako erauzkinen mingostasuna</translation>
     </message>
     <message>
         <source>Color</source>
@@ -10513,6 +10826,18 @@ fitxak</translation>
         <source>Open the online manual, which is for the latest release</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Stock Check</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What you have in stock of the ingredients for this recipe, and what you would need to buy to brew it</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Past Brews</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>mashDesigner</name>
@@ -11443,11 +11768,11 @@ mIBU eta SMPH soilik ematen dituzte IBUak sua itzali ondoren gehitutako lupuluet
     </message>
     <message>
         <source>Beer Temperature</source>
-        <translation type="unfinished">Garagardoaren tenperatura</translation>
+        <translation type="obsolete">Garagardoaren tenperatura</translation>
     </message>
     <message>
         <source>Temp of the beer</source>
-        <translation type="unfinished">Garagardoaren tenp.</translation>
+        <translation type="obsolete">Garagardoaren tenp.</translation>
     </message>
     <message>
         <source>Desired Volumes</source>
@@ -11455,7 +11780,7 @@ mIBU eta SMPH soilik ematen dituzte IBUak sua itzali ondoren gehitutako lupuluet
     </message>
     <message>
         <source>How many volumes of CO2 you want (1 L CO2 @ STP per L beer)</source>
-        <translation type="unfinished">Zenbat CO2 bolumen nahi dituzun (1 L CO2 STPn garagardo-litroko)</translation>
+        <translation type="obsolete">Zenbat CO2 bolumen nahi dituzun (1 L CO2 STPn garagardo-litroko)</translation>
     </message>
     <message>
         <source>Glucose Monohydrate (corn sugar)</source>
@@ -11488,6 +11813,102 @@ mIBU eta SMPH soilik ematen dituzte IBUak sua itzali ondoren gehitutako lupuluet
     <message>
         <source>Calculate</source>
         <translation type="obsolete">Kalkulatu</translation>
+    </message>
+    <message>
+        <source>Max Post-Fermentation Temp</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The highest temperature the beer has reached since fermentation finished.  This determines how much CO₂ is still dissolved in it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How many volumes of CO₂ you want (1 L CO₂ @ STP per L beer)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Prime with:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dextrose / corn sugar as usually sold for brewing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pure glucose with no water of crystallisation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ordinary white sugar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dry malt extract.  This ferments about as far as the beer did, so we need the beer&apos;s OG and FG.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Speise / Gyle (unfermented wort)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Wort set aside on brew day (or made up from malt extract) and added at packaging</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Krausen (fermenting beer)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Actively fermenting beer, usually from a later batch, added at packaging</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Beer OG</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Original gravity of the beer being primed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Beer FG</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Final gravity of the beer being primed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Speise Gravity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Current gravity of the speise or krausen.  NB: if you measure krausen with a refractometer, use the Refractometer tool to correct the reading for alcohol first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ferments Down To</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gravity the speise or krausen will ferment down to.  For speise from the same batch, this is the beer&apos;s final gravity.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Residual CO₂</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CO₂ already dissolved in the beer, from fermentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Equivalent Table Sugar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The amount of table sugar (sucrose) that would give the same carbonation, for comparison</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -11555,6 +11976,10 @@ mIBU eta SMPH soilik ematen dituzte IBUak sua itzali ondoren gehitutako lupuluet
     <message>
         <source>&lt;p&gt;How clear you expect the wort to be when it goes into the fermenter (eg depending on whether you use kettle finings or whirlpool).&lt;/p&gt;&lt;p&gt;Cloudier wort loses more bitterness during fermentation.&lt;/p&gt;&lt;p&gt;Only used by the SMPH IBU formula.&lt;/p&gt;</source>
         <translation type="unfinished">&lt;p&gt;Mostoa zein garbi egotea espero duzun hartzitzailera sartzean (adib. galdarako argitzaileak edo zurrunbiloa erabiltzen dituzun ala ez).&lt;/p&gt;&lt;p&gt;Most uherragoak mingostasun gehiago galtzen du hartziduran.&lt;/p&gt;&lt;p&gt;SMPH IBU formulak soilik erabiltzen du.&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <source>0 to 50, as on a BJCP score sheet</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -11706,6 +12131,18 @@ mIBU eta SMPH soilik ematen dituzte IBUak sua itzali ondoren gehitutako lupuluet
         <source>Things to check after the last Auto-Adjust, eg ions that couldn&apos;t be brought close to the target, and why</source>
         <translation type="unfinished">Azken doikuntza automatikoaren ondoren egiaztatu beharrekoak, adib. helburura hurbildu ezin izan diren ioiak, eta zergatik</translation>
     </message>
+    <message>
+        <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Treat all water together at start of brew</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Treat mash and sparge water separately</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>refractoDialog</name>
@@ -11719,15 +12156,15 @@ mIBU eta SMPH soilik ematen dituzte IBUak sua itzali ondoren gehitutako lupuluet
     </message>
     <message>
         <source>Original Plato</source>
-        <translation type="unfinished">Jatorrizko Plato</translation>
+        <translation type="obsolete">Jatorrizko Plato</translation>
     </message>
     <message>
         <source>OG (20 C)</source>
-        <translation type="unfinished">OG (20 C)</translation>
+        <translation type="obsolete">OG (20 C)</translation>
     </message>
     <message>
         <source>Current Plato</source>
-        <translation type="unfinished">Uneko Plato</translation>
+        <translation type="obsolete">Uneko Plato</translation>
     </message>
     <message>
         <source>Calculate</source>
@@ -11763,15 +12200,86 @@ mIBU eta SMPH soilik ematen dituzte IBUak sua itzali ondoren gehitutako lupuluet
     </message>
     <message>
         <source>Measured original plato</source>
-        <translation type="unfinished">Neurtutako jatorrizko Plato</translation>
+        <translation type="obsolete">Neurtutako jatorrizko Plato</translation>
     </message>
     <message>
         <source>Measured original gravity</source>
-        <translation type="unfinished">Neurtutako jatorrizko dentsitatea</translation>
+        <translation type="obsolete">Neurtutako jatorrizko dentsitatea</translation>
     </message>
     <message>
         <source>Current measured plato</source>
-        <translation type="unfinished">Neurtutako uneko Plato</translation>
+        <translation type="obsolete">Neurtutako uneko Plato</translation>
+    </message>
+    <message>
+        <source>Wort correction factor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your refractometer&apos;s wort correction factor (WCF): its Brix reading of unfermented wort divided by the true Plato value (eg from a hydrometer).  Typically about 1.04.  To measure it, enter both an original reading and a hydrometer OG below.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Formula</source>
+        <translation type="unfinished">Formula</translation>
+    </message>
+    <message>
+        <source>Formula for estimating gravity once fermentation has started.  Novotný&apos;s formulae are intended to work throughout fermentation; Terrill&apos;s were fitted to well-fermented beer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Original reading (Brix)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Refractometer reading of the unfermented wort, as read off the instrument (ie before applying the wort correction factor)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>or hydrometer OG (20°C)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Original gravity measured with a hydrometer.  If you give this as well as the original refractometer reading, it is used in preference, and we show the wort correction factor that the two readings imply.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Current reading (Brix)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Current refractometer reading, as read off the instrument</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use this factor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Set the wort correction factor to the value implied by your original refractometer reading and hydrometer OG</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>stockCheckWidget</name>
+    <message>
+        <source>Form</source>
+        <translation type="unfinished">Forma</translation>
+    </message>
+    <message>
+        <source>Number of batches</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How many batches of this recipe you want to brew.  Use 2 for a double batch, 0.5 for a half batch, etc.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hide ingredients of which you already have enough in stock</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Only show what I need to buy</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -12499,6 +13007,22 @@ mIBU eta SMPH soilik ematen dituzte IBUak sua itzali ondoren gehitutako lupuluet
     <message>
         <source>Create a new stock purchase record for this yeast</source>
         <translation type="unfinished">Sortu stock-erosketa erregistro berria legamia honentzat</translation>
+    </message>
+    <message>
+        <source>Packet Size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How much yeast is in one packet (eg sachet, pouch or vial), eg 11.5 g for many dry yeast sachets.  This is what one packet means when an amount of this yeast is measured in packets.  Leave blank if not known.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Packet Size Type</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Whether the packet size is a weight or a volume</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

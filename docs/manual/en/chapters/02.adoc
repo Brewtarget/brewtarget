@@ -199,7 +199,15 @@ have rather than importing it again.  If something has the same name as somethin
 it is imported with a number added to its name -- eg "Oatmeal Stout (1)".
 
 To export, select what you want in a tree (recipes, ingredients, profiles or folders), and either use
-menu:File[Export to File] or right-click and choose *Export*.  Exporting a recipe also exports everything it uses.
+menu:File[Export Selected to File] or right-click and choose *Export*.  Exporting a recipe also exports everything it
+uses.  To export the recipe you're looking at, without having to find it in the tree, use
+menu:File[Export Current Recipe to File].  To export your whole database (eg as a backup you can read into another copy of {app-name}), use
+menu:File[Export Everything to File].
+
+Stock purchases, and what was done with the stock, can only be exported to dotBeer.  To export particular purchases,
+select them in the inventory window, right-click and choose *Export*.  (The ingredients they are for are exported with
+them.)  menu:File[Export Everything to File] includes all your stock purchases if you export to dotBeer, and leaves them
+out if you export to BeerJSON or BeerXML.
 
 === Sharing and Printing a Recipe
 

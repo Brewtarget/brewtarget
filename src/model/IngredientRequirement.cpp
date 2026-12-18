@@ -24,6 +24,7 @@
 
 #include "model/Fermentable.h"
 #include "model/Hop.h"
+#include "model/IngredientAmount.h" // For IngredientAmountUtils
 #include "model/Misc.h"
 #include "model/RecipeAdditionFermentable.h"
 #include "model/RecipeAdditionHop.h"
@@ -60,7 +61,11 @@ std::optional<Measurement::Amount> IngredientRequirement::minimumToBuy() const {
    if (!this->canCompare()) {
       return std::nullopt;
    }
-   return Measurement::Amount{this->needed.unit->getPhysicalQuantity(), shortfall(*this)};
+   double toBuy = shortfall(*this);
+   if (this->buyInWholeUnits) {
+      toBuy = IngredientAmountUtils::countForQuantity(toBuy);
+   }
+   return Measurement::Amount{this->needed.unit->getPhysicalQuantity(), toBuy};
 }
 
 template<class IngredientClass>
@@ -96,6 +101,10 @@ QList<IngredientRequirement> IngredientRequirement::calculate(QList<RecipeMultip
             newRequirement.ingredient = ingredient;
             newRequirement.needed     = Measurement::Amount{physicalQuantity, 0.0};
             newRequirement.stock      = StockSummary{physicalQuantity};
+            // See comment in header.  StockPurchaseClass::convertAmount knows which ingredients come in packets.
+            newRequirement.buyInWholeUnits =
+               physicalQuantity == Measurement::PhysicalQuantity::Count &&
+               requires { ingredient->convertAmount(amount, Measurement::PhysicalQuantity::Count); };
             requirements.insert(mapKey, newRequirement);
             ingredients.insert(mapKey, ingredient);
          }

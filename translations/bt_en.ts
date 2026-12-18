@@ -1797,14 +1797,6 @@ Right-click to choose units.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Sierra Leonean New Leone</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New Leone</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Somali Shilling</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2046,6 +2038,18 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Gold</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sierra Leonean Leone</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Leone</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Venezuelan Digital Bolívar</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2798,10 +2802,6 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>IBU Gal Per Lb</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Lactic Acid content (% weight)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2930,10 +2930,6 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
     <name>HelpDialog</name>
     <message>
         <source>Online Help</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>&lt;em&gt;If it&apos;s Brewtarget, we can fix it...&lt;/em&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3327,23 +3323,11 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Completed </source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Directions</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Has Timer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Interval</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Timer Value</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3668,6 +3652,18 @@ If you need help, please open an issue at %1</source>
     </message>
     <message>
         <source>Would you like to set the recipe&apos;s batch size to %1 and pre-boil size to %2, as specified by the equipment &quot;%3&quot;?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Recipe is a snapshot</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This is a snapshot of an earlier version of &quot;%1&quot;, not the latest version of the recipe.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>To brew the latest version, open it from the recipe tree first.  Do you want to brew this snapshot anyway?</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4418,6 +4414,34 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
         <source>Default</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Advanced Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In advanced mode, you can choose units and decimal places separately for each type of measurement</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Units</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Decimal places</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mixed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sets the units for weight, volume, length, temperature and other measurements that can be Metric or US Customary.  Units for color, gravity, etc can be set in advanced mode.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sets the number of decimal places for all measurements</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>OutlineableNamedEntity</name>
@@ -4449,6 +4473,45 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     <name>OwnedSetTranslations</name>
     <message>
         <source>Items</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PrimingDialog</name>
+    <message>
+        <source>Krausen Gravity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Speise Gravity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>At this temperature, the beer already has at least this much CO₂ dissolved in it, so needs no priming.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Please enter the beer&apos;s OG and FG (with the OG higher than the FG).  Dry malt extract ferments about as far as the beer did, so we need these to work out how much to use.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>krausen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>speise</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Please enter the gravity of the %1 and the gravity it will ferment down to (which must be lower).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This %1 is too weak to reach the desired carbonation: even pure %1 would not end up carbonated enough.  Use %1 with a higher gravity, or choose a different way of priming.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This is a lot of %1 (%2% of the volume of beer), so small errors in measuring its gravity will make a big difference to the carbonation.  Please double-check the gravities.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -5587,6 +5650,49 @@ Program will now exit.</source>
         <source>Heat Capacity BTUs per ...</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Novotný (quadratic)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Novotný (linear)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Terrill (cubic)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Terrill (linear)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stock purchases can only be exported to dotBeer (.beer) files, so nothing was exported to &quot;%1&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n stock use(s) referred to a brew log of a recipe that was not exported with them, so those references to brew logs were not written.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Stock purchase &quot;%1&quot; was not exported, because it has neither an order date nor a received date.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Currency-Amount</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FolderPath</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Recipe</name>
@@ -5870,15 +5976,7 @@ The final volume in the primary is %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Calories Per 33cl</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Calories Per Liter</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Calories Per US 12oz</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6156,6 +6254,10 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Treat Mash and Sparge Water Separately</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 for %2</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6801,7 +6903,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
 <context>
     <name>RefractoDialog</name>
     <message>
-        <source>Based on the given original plato, the OG should be %1, but you have entered %2. Continuing with the calculated OG.</source>
+        <source>Please enter a wort correction factor between %1 and %2.  (If you have not measured it for your refractometer, %3 is a typical value.)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your original reading and hydrometer OG imply a wort correction factor of %1.  (The calculations use the hydrometer OG.)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6940,10 +7046,6 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>%1 not yet marked as received</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Also %1 in stock, measured differently</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7025,6 +7127,10 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
         <source>Only showing what needs to be bought</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>%1 on order</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>StockPurchase</name>
@@ -7070,6 +7176,17 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Note</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>StockPurchaseEditor</name>
+    <message>
+        <source>Date Required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Please set the date ordered or the date received (or both) before saving.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8184,6 +8301,40 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
         <source>Yeast Purchases</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Packet Size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Packet Size Quantity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Packet Size Unit</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>YeastEditor</name>
+    <message>
+        <source>not set</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Packet Size Change</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n recipe(s) measure %1 in packets.  Changing its packet size from %2 to %3 will change the amount of yeast in those recipes.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>If you only want to use a different packet size in some recipes, cancel this change, and make a copy of this yeast with the new packet size instead.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>ancestorDialog</name>
@@ -9012,14 +9163,6 @@ Tabs</source>
     </message>
     <message>
         <source>Recommend Mash</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Bitterness (IBU*gal/lb)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Bitterness of pre-hopped extracts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10190,6 +10333,10 @@ Tabs</source>
         <source>What you have in stock of the ingredients for this recipe, and what you would need to buy to brew it</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Past Brews</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>mashEditor</name>
@@ -11074,19 +11221,7 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Beer Temperature</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Temp of the beer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Desired Volumes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>How many volumes of CO2 you want (1 L CO2 @ STP per L beer)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -11115,6 +11250,102 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>How much priming ingredient to use</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Max Post-Fermentation Temp</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The highest temperature the beer has reached since fermentation finished.  This determines how much CO₂ is still dissolved in it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How many volumes of CO₂ you want (1 L CO₂ @ STP per L beer)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Prime with:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dextrose / corn sugar as usually sold for brewing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pure glucose with no water of crystallisation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ordinary white sugar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dry malt extract.  This ferments about as far as the beer did, so we need the beer&apos;s OG and FG.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Speise / Gyle (unfermented wort)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Wort set aside on brew day (or made up from malt extract) and added at packaging</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Krausen (fermenting beer)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Actively fermenting beer, usually from a later batch, added at packaging</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Beer OG</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Original gravity of the beer being primed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Beer FG</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Final gravity of the beer being primed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Speise Gravity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Current gravity of the speise or krausen.  NB: if you measure krausen with a refractometer, use the Refractometer tool to correct the reading for alcohol first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ferments Down To</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gravity the speise or krausen will ferment down to.  For speise from the same batch, this is the beer&apos;s final gravity.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Residual CO₂</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CO₂ already dissolved in the beer, from fermentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Equivalent Table Sugar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The amount of table sugar (sucrose) that would give the same carbonation, for comparison</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -11354,18 +11585,6 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Original Plato</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>OG (20 C)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Current Plato</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Outputs</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11394,15 +11613,51 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Measured original plato</source>
+        <source>Wort correction factor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Measured original gravity</source>
+        <source>Your refractometer&apos;s wort correction factor (WCF): its Brix reading of unfermented wort divided by the true Plato value (eg from a hydrometer).  Typically about 1.04.  To measure it, enter both an original reading and a hydrometer OG below.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Current measured plato</source>
+        <source>Formula</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Formula for estimating gravity once fermentation has started.  Novotný&apos;s formulae are intended to work throughout fermentation; Terrill&apos;s were fitted to well-fermented beer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Original reading (Brix)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Refractometer reading of the unfermented wort, as read off the instrument (ie before applying the wort correction factor)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>or hydrometer OG (20°C)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Original gravity measured with a hydrometer.  If you give this as well as the original refractometer reading, it is used in preference, and we show the wort correction factor that the two readings imply.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Current reading (Brix)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Current refractometer reading, as read off the instrument</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use this factor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Set the wort correction factor to the value implied by your original refractometer reading and hydrometer OG</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -12090,6 +12345,22 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Create a new stock purchase record for this yeast</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Packet Size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How much yeast is in one packet (eg sachet, pouch or vial), eg 11.5 g for many dry yeast sachets.  This is what one packet means when an amount of this yeast is measured in packets.  Leave blank if not known.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Packet Size Type</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Whether the packet size is a weight or a volume</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
