@@ -49,6 +49,10 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 * A stock purchase with nothing yet received (and no date received) now counts as "on order": it is shown as such in
   the stock check, and is not counted as stock on hand.  When you set the date received on such a purchase, the amount
   received is filled in from the amount ordered
+* Better support for kettle souring [368](https://github.com/Brewtarget/brewtarget/issues/368): a "Souring Wort" mash
+  step can now come after the sparge (including when the mash is worked out automatically), souring steps are no longer
+  counted in the mash's total time, and the brewing instructions now say what to do for a souring step, including the
+  target pH if set
 
 ### Bug Fixes
 * Prices in currencies that don't have 2 decimal places (eg Japanese yen, which has none, or Kuwaiti dinar, which has 3)

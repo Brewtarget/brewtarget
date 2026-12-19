@@ -165,7 +165,12 @@ Rinsing the grain.  These are normally added by Auto-Adjust, according to the *S
 editor.  A mash with no sparge steps is a no-sparge (or full volume) mash: all the water goes in as infusions.
 
 *Souring Mash* and *Souring Wort*::
-For sour beers.  {app-name} records these, but does not do anything with them in its calculations.
+For sour beers.  A *Souring Mash* step is souring the whole mash, so it comes before any sparge steps.  A *Souring
+Wort* step is kettle souring: the wort is run off, cooled and soured (usually with _Lactobacillus_) before the main
+boil.  So it comes after all the other steps, including the sparge.  Set the time to how long you expect the souring
+to take and, if you like, the *Start Acidity* and *End Acidity* to the pH you start from and are aiming for.  These
+show up in the brewing instructions.  Souring steps are not counted in the mash's total time, as they usually take a
+day or more.  Otherwise {app-name} does not (yet) do anything with them in its calculations.
 
 The main fields of a step are:
 

@@ -2090,6 +2090,7 @@ test('Test mash auto step infusions'         , testRunner, args : ['MashAutoAdju
 test('Test mash auto decoction'              , testRunner, args : ['MashAutoAdjusterTests', 'testDecoction'                  ], suite : 'mash')
 test('Test mash auto sparge'                 , testRunner, args : ['MashAutoAdjusterTests', 'testSparge'                     ], suite : 'mash')
 test('Test mash auto no sparge'              , testRunner, args : ['MashAutoAdjusterTests', 'testNoSparge'                   ], suite : 'mash')
+test('Test mash auto souring'                 , testRunner, args : ['MashAutoAdjusterTests', 'testSouring'                    ], suite : 'mash')
 test('Test mash auto errors and warnings'    , testRunner, args : ['MashAutoAdjusterTests', 'testErrorsAndWarnings'          ], suite : 'mash')
 test('Test mash auto sensible temperatures'  , testRunner, args : ['MashAutoAdjusterTests', 'testSensibleTemperatures'       ], suite : 'mash')
 test('Test mash auto check'                  , testRunner, args : ['MashAutoAdjusterTests', 'testCheck'                      ], suite : 'mash')

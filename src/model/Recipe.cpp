@@ -340,38 +340,71 @@ public:
          // We shouldn't actually be called if there is no mash...
          return;
       }
+      //
+      // NB: Souring steps are not included in the mash's total time (see Mash::totalTime_mins), as they typically take
+      //     a day or more, so we don't count them in the time remaining either.
+      //
       double timeRemaining = mash->totalTime_mins();
 
       for (auto const & step : mash->mashSteps()) {
-         QString str;
+         QStringList sentences;
          if (step->isInfusion()) {
-            str = tr("Add %1 water at %2 to mash to bring it to %3.")
+            sentences << tr("Add %1 water at %2 to mash to bring it to %3.")
                   .arg(Measurement::displayAmount(Measurement::Amount{step->amount_l(), Measurement::Units::liters}, 1))
                   .arg(Measurement::displayAmount(Measurement::Amount{step->infuseTemp_c().value_or(step->startTemp_c()), Measurement::Units::celsius}, 1))
                   .arg(Measurement::displayAmount(Measurement::Amount{step->startTemp_c(), Measurement::Units::celsius}, 1));
             totalWaterAdded_l += step->amount_l();
          } else if (step->isTemperature()) {
-            str = tr("Heat mash to %1.").arg(Measurement::displayAmount(Measurement::Amount{step->startTemp_c(),
-                                                                                            Measurement::Units::celsius}, 1));
+            sentences << tr("Heat mash to %1.").arg(
+               Measurement::displayAmount(Measurement::Amount{step->startTemp_c(), Measurement::Units::celsius}, 1)
+            );
          } else if (step->isDecoction()) {
-            str = tr("Bring %1 of the mash to a boil and return to the mash tun to bring it to %2.")
+            sentences << tr("Bring %1 of the mash to a boil and return to the mash tun to bring it to %2.")
                   .arg(Measurement::displayAmount(Measurement::Amount{step->amount_l(),
                                                                       Measurement::Units::liters}, 1))
                   .arg(Measurement::displayAmount(Measurement::Amount{step->startTemp_c(),
                                                                       Measurement::Units::celsius}, 1));
+         } else if (step->isWortSouring()) {
+            //
+            // Kettle souring.  Many brewers first boil the wort briefly (or at least bring it to pasteurisation
+            // temperature) to kill off whatever came in on the grain, but practice varies, so we just mention it.
+            //
+            sentences << tr("Cool the wort to %1 (after a short boil if you are pasteurising it first) and pitch the "
+                            "souring culture.").arg(
+               Measurement::displayAmount(Measurement::Amount{step->startTemp_c(), Measurement::Units::celsius}, 1)
+            );
+         } else if (step->isSouring()) {
+            sentences << tr("Bring the mash to %1 and pitch the souring culture.").arg(
+               Measurement::displayAmount(Measurement::Amount{step->startTemp_c(), Measurement::Units::celsius}, 1)
+            );
          }
 
-         str += tr(" Hold for %1.").arg(Measurement::displayAmount(Measurement::Amount{step->stepTime_mins(),
-                                                                                       Measurement::Units::minutes}, 0));
+         if (step->isSouring()) {
+            if (auto const startAcidity_pH = step->startAcidity_pH(); startAcidity_pH) {
+               sentences << tr("The pH at the start should be about %1.").arg(*startAcidity_pH, 0, 'f', 1);
+            }
+         }
+         QString const holdTime = Measurement::displayAmount(
+            Measurement::Amount{step->stepTime_mins(), Measurement::Units::minutes}, 0
+         );
+         if (auto const endAcidity_pH = step->endAcidity_pH(); step->isSouring() && endAcidity_pH) {
+            // For a souring step, the pH is what really matters; the time is just a guide
+            sentences << tr("Hold for about %1, or until the pH reaches %2.").arg(holdTime)
+                                                                             .arg(*endAcidity_pH, 0, 'f', 1);
+         } else {
+            sentences << tr("Hold for %1.").arg(holdTime);
+         }
 
          preInstructions.push_back(
             PreInstruction(RecipeAddition::Stage::Mash,
                            step->sequenceNumber(),
                            timeRemaining,
                            QString("%1 - %2").arg(MashStep::typeDisplayNames[step->type()]).arg(step->name()),
-                           str)
+                           sentences.join(" "))
          );
-         timeRemaining -= step->stepTime_mins();
+         if (!step->isSouring()) {
+            timeRemaining -= step->stepTime_mins();
+         }
       }
       return;
    }

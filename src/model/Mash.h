@@ -170,7 +170,13 @@ public:
 
    //! \brief The total water that went into the mash (ie all the mash water, sparge and strike) in liters. Calculated.
    Q_PROPERTY(double totalMashWater_l   READ totalMashWater_l  STORED false )
-   //! \brief The total mash time in minutes. Calculated.
+   /**
+    * \brief The total mash time in minutes. Calculated.
+    *
+    *        This does not include souring steps (see \c MashStep::isSouring), as these typically last one or more days
+    *        rather than minutes.  Including them would make the mash look like it takes days and throw out the timings
+    *        in the brewing instructions.
+    */
    Q_PROPERTY(double totalTime_mins     READ totalTime_mins    STORED false )
 
    SUPPORT_NUM_RECIPES_USED_IN
@@ -207,9 +213,10 @@ public:
     * \brief The temperature at the end of the last rest of the mash, ie before any mash-out or sparge.  This is what
     *        \c BrewLog records as the (expected) final mash temperature.
     *
-    *        Sparge steps come after the mash proper, so we ignore them (and anything after them).  Then, if there is
-    *        more than one remaining step and the last one is at or above \c mashOutMinTemp_c, we take it to be a
-    *        mash-out and use the step before it.
+    *        Sparge steps (and kettle souring steps) come after the mash proper, so we ignore them (and anything after
+    *        them).  We also ignore any souring mash step, as that comes after the saccharification rest(s).  Then,
+    *        if there is more than one remaining step and the last one is at or above \c mashOutMinTemp_c, we take it
+    *        to be a mash-out and use the step before it.
     *
     * \return \c std::nullopt if there are no (non-sparge) steps
     */

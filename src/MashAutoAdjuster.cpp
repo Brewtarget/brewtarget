@@ -176,6 +176,10 @@ bool MashAutoAdjuster::Step::isSparge() const {
    return this->type == MashStep::Type::BatchSparge || this->type == MashStep::Type::FlySparge;
 }
 
+bool MashAutoAdjuster::Step::isWortSouring() const {
+   return this->type == MashStep::Type::SouringWort;
+}
+
 double MashAutoAdjuster::Step::finalTemp_c() const {
    return this->endTemp_c.value_or(this->startTemp_c);
 }
@@ -276,6 +280,14 @@ void MashAutoAdjuster::setSparge(QList<Step> & steps,
 
    steps.removeIf([](Step const & step) { return step.isSparge(); });
 
+   //
+   // Sparge steps go at the end, except that kettle souring happens after the sparge, so, if there are any souring wort
+   // steps, the sparge steps go just before them.
+   //
+   qsizetype insertAt = std::find_if(
+      steps.cbegin(), steps.cend(), [](Step const & step) { return step.isWortSouring(); }
+   ) - steps.cbegin();
+
    auto makeSpargeStep = [spargeTemp_c](QString const & name, MashStep::Type const type) {
       return Step{
          .name          = name,
@@ -286,10 +298,10 @@ void MashAutoAdjuster::setSparge(QList<Step> & steps,
    };
    if (method == SpargeMethod::BatchSparge) {
       for (int ii = 1; ii <= std::max(numBatches, 1); ++ii) {
-         steps.append(makeSpargeStep(tr("Batch Sparge %1").arg(ii), MashStep::Type::BatchSparge));
+         steps.insert(insertAt++, makeSpargeStep(tr("Batch Sparge %1").arg(ii), MashStep::Type::BatchSparge));
       }
    } else if (method == SpargeMethod::FlySparge) {
-      steps.append(makeSpargeStep(tr("Fly Sparge"), MashStep::Type::FlySparge));
+      steps.insert(insertAt, makeSpargeStep(tr("Fly Sparge"), MashStep::Type::FlySparge));
    }
    return;
 }
@@ -409,12 +421,30 @@ MashAutoAdjuster::Result MashAutoAdjuster::calculate(Inputs const & inputs,
       );
    }
    //
-   // Sparge steps, if any, have to come after all the other steps.  We call the other steps "mash steps".
+   // Souring wort (ie kettle souring) steps, if any, happen after the wort has been run off, so they have to come after
+   // all the other steps.  There's nothing to calculate for them, so, from here on, we only look at the steps before
+   // them, which we call the "lautering steps".
+   //
+   qsizetype numLauteringSteps = steps.size();
+   while (numLauteringSteps > 0 && steps[numLauteringSteps - 1].isWortSouring()) {
+      --numLauteringSteps;
+   }
+   for (qsizetype ii = 0; ii < numLauteringSteps; ++ii) {
+      if (steps[ii].isWortSouring()) {
+         return appendErrorToResult(
+            Problem::StepScope{static_cast<int>(ii), *PropertyNames::MashStep::type},
+            tr("Souring wort (ie kettle souring) steps must come after all the other steps, including any sparge "
+               "steps.")
+         );
+      }
+   }
+   //
+   // Sparge steps, if any, have to come after all the other lautering steps.  We call the other steps "mash steps".
    //
    qsizetype const numMashSteps = std::find_if(
-      steps.cbegin(), steps.cend(), [](Step const & step) { return step.isSparge(); }
+      steps.cbegin(), steps.cbegin() + numLauteringSteps, [](Step const & step) { return step.isSparge(); }
    ) - steps.cbegin();
-   for (qsizetype ii = numMashSteps; ii < steps.size(); ++ii) {
+   for (qsizetype ii = numMashSteps; ii < numLauteringSteps; ++ii) {
       if (!steps[ii].isSparge()) {
          return appendErrorToResult(
             Problem::StepScope{static_cast<int>(ii), *PropertyNames::MashStep::type},
@@ -422,7 +452,7 @@ MashAutoAdjuster::Result MashAutoAdjuster::calculate(Inputs const & inputs,
          );
       }
    }
-   bool const noSparge = (numMashSteps == steps.size());
+   bool const noSparge = (numMashSteps == numLauteringSteps);
 
    //
    // With no sparge, the last infusion whose amount isn't fixed has to make the water up to the total required.  See
@@ -699,14 +729,14 @@ MashAutoAdjuster::Result MashAutoAdjuster::calculate(Inputs const & inputs,
 
          case MashStep::Type::Temperature:
          case MashStep::Type::SouringMash:
-         case MashStep::Type::SouringWort:
             // Nothing to calculate
             break;
 
          case MashStep::Type::FlySparge:
          case MashStep::Type::BatchSparge:
-            // Should be impossible, because of how we calculated numMashSteps
-            qCritical() << Q_FUNC_INFO << "Unexpected sparge step at" << ii;
+         case MashStep::Type::SouringWort:
+            // Should be impossible, because of how we calculated numLauteringSteps and numMashSteps
+            qCritical() << Q_FUNC_INFO << "Unexpected" << step.type << "step at" << ii;
             break;
       }
 
@@ -755,7 +785,7 @@ MashAutoAdjuster::Result MashAutoAdjuster::calculate(Inputs const & inputs,
    //
    double fixedSpargeWater_l = 0.0;
    int numUnfixedSparges = 0;
-   for (qsizetype ii = numMashSteps; ii < steps.size(); ++ii) {
+   for (qsizetype ii = numMashSteps; ii < numLauteringSteps; ++ii) {
       if (steps[ii].amountFixed) {
          fixedSpargeWater_l += steps[ii].amount_l;
       } else {
@@ -795,7 +825,7 @@ MashAutoAdjuster::Result MashAutoAdjuster::calculate(Inputs const & inputs,
    //
    double const bedHeatCapacity_kcalC =
       grainHeatCapacity_kcalC + inputs.grainAbsorption_LKg * inputs.grain_kg * cW + inputs.tunHeatCapacity_kcalC;
-   for (qsizetype ii = numMashSteps; ii < steps.size(); ++ii) {
+   for (qsizetype ii = numMashSteps; ii < numLauteringSteps; ++ii) {
       Step & step = steps[ii];
       if (!step.amountFixed) {
          step.amount_l = spargeAmount_l;
@@ -891,7 +921,7 @@ MashAutoAdjuster::Result MashAutoAdjuster::calculate(Inputs const & inputs,
    }
 
    double totalWater_l = water_l;
-   for (qsizetype ii = numMashSteps; ii < steps.size(); ++ii) {
+   for (qsizetype ii = numMashSteps; ii < numLauteringSteps; ++ii) {
       totalWater_l += steps[ii].amount_l;
    }
    setCollectedWort(totalWater_l);
@@ -972,21 +1002,18 @@ void MashAutoAdjuster::apply(QList<Step> const & steps, Mash & mash) {
 
    QSet<int> kept;
    int lastSourceIndex = -1;
-   bool seenNewStep = false;
    for (auto const & step : steps) {
       if (step.sourceIndex < 0) {
-         seenNewStep = true;
          continue;
       }
-      if (step.sourceIndex >= existingSteps.size() || step.sourceIndex <= lastSourceIndex || seenNewStep) {
+      if (step.sourceIndex >= existingSteps.size() || step.sourceIndex <= lastSourceIndex) {
          //
          // This is a coding error.  We carry on (as there is no harm in updating the steps we can), but the user
          // might not get all the changes.
          //
          qCritical() <<
             Q_FUNC_INFO << "Step" << step.name << "has unexpected source index" << step.sourceIndex << "(mash has" <<
-            existingSteps.size() << "steps; last source index" << lastSourceIndex << "; seenNewStep" << seenNewStep <<
-            ")";
+            existingSteps.size() << "steps; last source index" << lastSourceIndex << ")";
          continue;
       }
       lastSourceIndex = step.sourceIndex;
@@ -1015,7 +1042,13 @@ void MashAutoAdjuster::apply(QList<Step> const & steps, Mash & mash) {
       }
    }
 
-   for (auto const & step : steps) {
+   //
+   // Now add the new steps.  At this point, the mash has the steps we kept, in the right order, so, if we go through
+   // the new steps in order, inserting each one at its position in steps, everything ends up where it should be.
+   // (NB: Mash::insert counts from 1.)
+   //
+   for (qsizetype ii = 0; ii < steps.size(); ++ii) {
+      Step const & step = steps.at(ii);
       if (step.sourceIndex >= 0) {
          continue;
       }
@@ -1030,7 +1063,7 @@ void MashAutoAdjuster::apply(QList<Step> const & steps, Mash & mash) {
       mashStep->setInfuseTempFixed(step.infuseTempFixed);
       mashStep->setLiquorToGristRatio_lKg(step.liquorToGristRatio_lKg);
       // Setting of step owner and storing in DB ultimately happens in OwnedSet::extend()
-      mash.add(mashStep);
+      mash.insert(mashStep, static_cast<int>(ii + 1));
       stepsAddedOrRemoved = true;
    }
 

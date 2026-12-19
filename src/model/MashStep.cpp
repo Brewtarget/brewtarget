@@ -217,6 +217,14 @@ bool MashStep::isDecoction() const {
    return (m_type == MashStep::Type::Decoction);
 }
 
+bool MashStep::isSouring() const {
+   return (m_type == MashStep::Type::SouringMash || m_type == MashStep::Type::SouringWort);
+}
+
+bool MashStep::isWortSouring() const {
+   return (m_type == MashStep::Type::SouringWort);
+}
+
 // Check that IsBaseClassTemplateOf is working
 static_assert(IsBaseClassTemplateOf<EnumeratedBase, MashStep>);
 

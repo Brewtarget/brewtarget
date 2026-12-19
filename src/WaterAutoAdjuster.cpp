@@ -1007,7 +1007,11 @@ std::optional<double> WaterAutoAdjuster::suggestedTargetMashPh(Recipe const & re
       return std::nullopt;
    }
    for (auto const & mashStep : mash->mashSteps()) {
-      if (mashStep->isSparge()) {
+      //
+      // The pH of a souring step is what the souring culture starts from or brings the mash or wort down to, which is
+      // not what we want to aim for when working out the water.
+      //
+      if (mashStep->isSparge() || mashStep->isSouring()) {
          continue;
       }
       if (auto const pH = mashStep->startAcidity_pH(); pH) {

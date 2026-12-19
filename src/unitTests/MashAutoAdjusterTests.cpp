@@ -524,6 +524,126 @@ void MashAutoAdjusterTests::testNoSparge() {
    return;
 }
 
+void MashAutoAdjusterTests::testSouring() {
+   //
+   // Kettle souring with no sparge: the souring step doesn't add any water, so the strike water is still all the water
+   // (30 L), and there's nothing to calculate for the souring step.
+   //
+   QList<MashAutoAdjuster::Step> steps{
+      makeStep("Saccharification", MashStep::Type::Infusion   , 66.0),
+      makeStep("Kettle sour"     , MashStep::Type::SouringWort, 40.0),
+   };
+   steps[1].stepTime_mins = 48.0 * 60.0;
+   auto const result = MashAutoAdjuster::calculate(makeInputs(), steps, thickness(3.0));
+   QVERIFY(result.ok());
+   QCOMPARE(numMessages(result, Severity::Warning), 0);
+   QVERIFY(fuzzyComp(result.steps.at(0).amount_l, 30.0, tolerance));
+   QCOMPARE(result.steps.at(1).amount_l, 0.0);
+   QVERIFY(!result.steps.at(1).infuseTemp_c);
+   QVERIFY(!result.steps.at(1).mashVolume_l);
+
+   //
+   // Adding a sparge puts the sparge step(s) before the kettle souring step.  The water is then as for an ordinary
+   // mash: 16 L strike and 14 L sparge.
+   //
+   MashAutoAdjuster::setSparge(steps, MashAutoAdjuster::SpargeMethod::FlySparge, 1, 76.0);
+   QCOMPARE(steps.size(), 3);
+   QCOMPARE(steps.at(1).type, MashStep::Type::FlySparge);
+   QCOMPARE(steps.at(2).type, MashStep::Type::SouringWort);
+   QCOMPARE(MashAutoAdjuster::spargeMethod(steps), MashAutoAdjuster::SpargeMethod::FlySparge);
+   auto const result2 = MashAutoAdjuster::calculate(makeInputs(), steps, thickness(3.0));
+   QVERIFY(result2.ok());
+   QVERIFY(fuzzyComp(result2.steps.at(0).amount_l, 16.0, tolerance));
+   QVERIFY(fuzzyComp(result2.steps.at(1).amount_l, 14.0, tolerance));
+   QCOMPARE(result2.steps.at(2).amount_l, 0.0);
+
+   MashAutoAdjuster::setSparge(steps, MashAutoAdjuster::SpargeMethod::BatchSparge, 2, 76.0);
+   QCOMPARE(steps.size(), 4);
+   QCOMPARE(steps.at(1).type, MashStep::Type::BatchSparge);
+   QCOMPARE(steps.at(2).type, MashStep::Type::BatchSparge);
+   QCOMPARE(steps.at(3).type, MashStep::Type::SouringWort);
+   auto const result3 = MashAutoAdjuster::calculate(makeInputs(), steps, thickness(3.0));
+   QVERIFY(result3.ok());
+   QVERIFY(fuzzyComp(result3.steps.at(1).amount_l + result3.steps.at(2).amount_l, 14.0, tolerance));
+
+   // More than one souring wort step (eg to record the pH part way through) is fine, as long as they are at the end
+   steps.append(makeStep("Kettle sour (continued)", MashStep::Type::SouringWort, 40.0));
+   QVERIFY(MashAutoAdjuster::calculate(makeInputs(), steps, thickness(3.0)).ok());
+
+   MashAutoAdjuster::setSparge(steps, MashAutoAdjuster::SpargeMethod::NoSparge, 1);
+   QCOMPARE(steps.size(), 3);
+   QCOMPARE(steps.at(1).type, MashStep::Type::SouringWort);
+   QCOMPARE(steps.at(2).type, MashStep::Type::SouringWort);
+
+   //
+   // A souring wort step can't come before the sparge (or any other step)
+   //
+   QList<MashAutoAdjuster::Step> badSteps{
+      makeStep("Strike"     , MashStep::Type::Infusion   , 66.0),
+      makeStep("Kettle sour", MashStep::Type::SouringWort, 40.0),
+      makeStep("Sparge"     , MashStep::Type::FlySparge  , 76.0),
+   };
+   auto const badResult = MashAutoAdjuster::calculate(makeInputs(), badSteps, thickness(3.0));
+   QVERIFY(!badResult.ok());
+   QVERIFY(hasMessage(badResult, Severity::Error, "Kettle sour"));
+
+   //
+   // A souring mash step is part of the mash, so it comes before the sparge.  It doesn't change the water.
+   //
+   QList<MashAutoAdjuster::Step> sourMashSteps{
+      makeStep("Saccharification", MashStep::Type::Infusion   , 66.0),
+      makeStep("Sour mash"       , MashStep::Type::SouringMash, 45.0),
+   };
+   MashAutoAdjuster::setSparge(sourMashSteps, MashAutoAdjuster::SpargeMethod::FlySparge, 1, 76.0);
+   QCOMPARE(sourMashSteps.size(), 3);
+   QCOMPARE(sourMashSteps.at(2).type, MashStep::Type::FlySparge);
+   auto const result4 = MashAutoAdjuster::calculate(makeInputs(), sourMashSteps, thickness(3.0));
+   QVERIFY(result4.ok());
+   QVERIFY(fuzzyComp(result4.steps.at(0).amount_l, 16.0, tolerance));
+   QCOMPARE(result4.steps.at(1).amount_l, 0.0);
+   QVERIFY(fuzzyComp(result4.steps.at(2).amount_l, 14.0, tolerance));
+
+   //
+   // Applying to a real mash: the new sparge step goes in before the existing kettle souring step, which is kept (ie
+   // it's the same object, not a copy).
+   //
+   auto mash = std::make_shared<Mash>("Kettle sour test mash");
+   mash->setGrainTemp_c(20.0);
+   ObjectStoreWrapper::insert(mash);
+   auto strike = std::make_shared<MashStep>("Strike");
+   strike->setType(MashStep::Type::Infusion);
+   strike->setStartTemp_c(66.0);
+   strike->setStepTime_mins(60.0);
+   mash->add(strike);
+   auto kettleSour = std::make_shared<MashStep>("Kettle sour");
+   kettleSour->setType(MashStep::Type::SouringWort);
+   kettleSour->setStartTemp_c(40.0);
+   kettleSour->setStepTime_mins(48.0 * 60.0);
+   kettleSour->setEndAcidity_pH(3.4);
+   mash->add(kettleSour);
+
+   // Souring steps don't count towards the mash time or the final rest temperature
+   QVERIFY(fuzzyComp(mash->totalTime_mins(), 60.0, tolerance));
+   QVERIFY(fuzzyComp(mash->finalRestTemp_c().value_or(0.0), 66.0, tolerance));
+
+   QList<MashAutoAdjuster::Step> mashSteps = MashAutoAdjuster::stepsFrom(*mash);
+   MashAutoAdjuster::setSparge(mashSteps, MashAutoAdjuster::SpargeMethod::FlySparge, 1, 76.0);
+   auto const result5 = MashAutoAdjuster::calculate(makeInputs(), mashSteps, thickness(3.0));
+   QVERIFY(result5.ok());
+   MashAutoAdjuster::apply(result5.steps, *mash);
+   auto const appliedSteps = mash->mashSteps();
+   QCOMPARE(appliedSteps.size(), 3);
+   QVERIFY(appliedSteps.at(0) == strike);
+   QCOMPARE(appliedSteps.at(1)->type(), MashStep::Type::FlySparge);
+   QVERIFY(fuzzyComp(appliedSteps.at(1)->amount_l(), 14.0, tolerance));
+   QVERIFY(appliedSteps.at(2) == kettleSour);
+   for (int ii = 0; ii < appliedSteps.size(); ++ii) {
+      QCOMPARE(appliedSteps.at(ii)->sequenceNumber(), ii + 1);
+   }
+   QVERIFY(fuzzyComp(mash->totalTime_mins(), 60.0 + 15.0, tolerance));
+   return;
+}
+
 void MashAutoAdjusterTests::testErrorsAndWarnings() {
    QList<MashAutoAdjuster::Step> steps{makeStep("Saccharification", MashStep::Type::Infusion, 66.0)};
    MashAutoAdjuster::setSparge(steps, MashAutoAdjuster::SpargeMethod::FlySparge, 1);

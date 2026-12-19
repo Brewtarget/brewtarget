@@ -1177,6 +1177,7 @@ add_test(NAME MashAutoAdjusterTests.testStepInfusions               COMMAND ./${
 add_test(NAME MashAutoAdjusterTests.testDecoction                   COMMAND ./${fileName_unitTestRunner} MashAutoAdjusterTests testDecoction                  )
 add_test(NAME MashAutoAdjusterTests.testSparge                      COMMAND ./${fileName_unitTestRunner} MashAutoAdjusterTests testSparge                     )
 add_test(NAME MashAutoAdjusterTests.testNoSparge                    COMMAND ./${fileName_unitTestRunner} MashAutoAdjusterTests testNoSparge                   )
+add_test(NAME MashAutoAdjusterTests.testSouring                     COMMAND ./${fileName_unitTestRunner} MashAutoAdjusterTests testSouring                    )
 add_test(NAME MashAutoAdjusterTests.testErrorsAndWarnings           COMMAND ./${fileName_unitTestRunner} MashAutoAdjusterTests testErrorsAndWarnings          )
 add_test(NAME MashAutoAdjusterTests.testSensibleTemperatures        COMMAND ./${fileName_unitTestRunner} MashAutoAdjusterTests testSensibleTemperatures       )
 add_test(NAME MashAutoAdjusterTests.testCheck                       COMMAND ./${fileName_unitTestRunner} MashAutoAdjusterTests testCheck                      )
