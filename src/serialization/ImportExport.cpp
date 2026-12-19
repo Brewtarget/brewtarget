@@ -2,6 +2,7 @@
  * serialization/ImportExport.cpp is part of Brewtarget, and is copyright the following authors 2013-2026:
  *   • Matt Young <mfsy@yahoo.com>
  *   • Mik Firestone <mikfire@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -20,6 +21,7 @@
 #include <QFileDialog>
 #include <QMessageBox>
 #include <QObject>
+#include <QSaveFile>
 
 #include "Application.h"
 #include "MainWindow.h"
@@ -380,13 +382,15 @@ bool ImportExport::exportToFile(QString const & baseFolderPath, ImportExport::Li
    QString userMessage;
    QTextStream userMessageAsStream{&userMessage};
 
-   // Destructor will close the file if nec when we exit the function
-   QFile outFile;
-   outFile.setFileName(filename);
+   // BeerJSON serialization can fail before any data is written. Keep the old file until the export succeeds.
+   bool const isBeerJson = filename.endsWith(".json", Qt::CaseInsensitive);
+   QSaveFile beerJsonFile{filename};
+   QFile outFile{filename};
+   QFileDevice & destination = isBeerJson ? static_cast<QFileDevice &>(beerJsonFile) : outFile;
 
    bool succeeded = false;
 
-   if (!outFile.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+   if (!destination.open(QIODevice::WriteOnly)) {
       qWarning() << Q_FUNC_INFO << "Could not open" << filename << "for writing.";
       userMessageAsStream << QObject::tr("Could not open \"%1\" for writing").arg(filename);
 
@@ -452,8 +456,11 @@ bool ImportExport::exportToFile(QString const & baseFolderPath, ImportExport::Li
       // still type a different extension.  Since there is nothing else to export, we export nothing.
       //
       qInfo() << Q_FUNC_INFO << "Not exporting stock purchases to" << filename << "as only dotBeer supports them";
-      // We already opened (and truncated) the file, so remove it rather than leave an empty file behind
-      outFile.remove();
+      // BeerJSON is written through QSaveFile and is not committed, so the previous file is already intact.  BeerXML
+      // was opened directly and therefore truncated, so remove that empty file.
+      if (!isBeerJson) {
+         outFile.remove();
+      }
       userMessageAsStream <<
          QObject::tr("Stock purchases can only be exported to dotBeer (.beer) files, so nothing was exported to "
                      "\"%1\".").arg(filename);
@@ -493,7 +500,7 @@ bool ImportExport::exportToFile(QString const & baseFolderPath, ImportExport::Li
          }
       }
 
-      BeerJson::Exporter exporter(outFile, userMessageAsStream);
+      BeerJson::Exporter exporter(beerJsonFile, userMessageAsStream);
       if (!setOfFermentable.isEmpty()   ) { exporter.add(setOfFermentable.values()); }
       if (!setOfHop        .isEmpty()   ) { exporter.add(setOfHop        .values()); }
       if (!setOfMisc       .isEmpty()   ) { exporter.add(setOfMisc       .values()); }
@@ -506,8 +513,12 @@ bool ImportExport::exportToFile(QString const & baseFolderPath, ImportExport::Li
       if (exportLists.fermentations && exportLists.fermentations->size() > 0) { exporter.add(*exportLists.fermentations); }
       if (exportLists.recipes       && exportLists.recipes      ->size() > 0) { exporter.add(*exportLists.recipes      ); }
 
-      exporter.close();
-      succeeded = true;
+      if (exporter.close()) {
+         succeeded = beerJsonFile.commit();
+         if (!succeeded) {
+            userMessageAsStream << beerJsonFile.errorString();
+         }
+      }
    } else if (filename.endsWith(".xml", Qt::CaseInsensitive)) {
       if (exportLists.hasStockPurchases()) {
          // As above for BeerJSON
@@ -563,6 +574,7 @@ bool ImportExport::exportToFile(QString const & baseFolderPath, ImportExport::Li
 
 
    qDebug() << Q_FUNC_INFO << "Export" << (succeeded ? "succeeded" : "failed");
+   userMessageAsStream.flush();
    importExportMsg(ImportOrExport::EXPORT, filename, succeeded, userMessage);
 
    return succeeded;

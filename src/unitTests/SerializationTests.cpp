@@ -23,6 +23,7 @@
 #include <QDebug>
 #include <QDir>
 #include <QFile>
+#include <QSaveFile>
 #include <QString>
 #include <QRegularExpression>
 #include <QTextStream>
@@ -793,7 +794,7 @@ void SerializationTests::testBeerJsonRoundTrip() {
       exporter.add(UnitTests::allConst<Boil>());
       exporter.add(UnitTests::allConst<Fermentation>());
       exporter.add(UnitTests::allConst<Recipe>());
-      exporter.close();
+      QVERIFY2(exporter.close(), qPrintable(userMessage));
       outFile.close();
    }
    qInfo() << Q_FUNC_INFO << "Exported database to" << exportFilePath;
@@ -1560,7 +1561,7 @@ void SerializationTests::testOmitEmptyOptionalFields() {
       // The recipe's misc addition refers to this record by id, so it has to be in the file for re-import.
       exporter.add(QList<Misc const *>{coriander.get()});
       exporter.add(recipes);
-      exporter.close();
+      QVERIFY2(exporter.close(), qPrintable(userMessage));
    }
    boost::json::value const beerJson = readJsonExport("omitEmpty.beerjson");
    QVERIFY2(beerJson.is_object(), "BeerJSON export did not parse");
@@ -1764,6 +1765,219 @@ void SerializationTests::testOmitEmptyOptionalFields() {
    QVERIFY2(beerXmlReimport.isEmpty(), qPrintable(beerXmlReimport));
    return;
 }
+
+void SerializationTests::testBeerJsonHopAdditionTiming() {
+   auto recipe = std::make_shared<Recipe>("Hop timing recipe");
+   ObjectStoreWrapper::insert(recipe);
+   auto hop = std::make_shared<Hop>("Timing test hop");
+   ObjectStoreWrapper::insert(hop);
+   auto addition = std::make_shared<RecipeAdditionHop>("Timed hop addition");
+   addition->setHop(hop.get());
+   addition->setStage(RecipeAddition::Stage::Boil);
+   addition->setQuantity(0.020);
+   addition->setMeasure(Measurement::PhysicalQuantity::Mass);
+   addition->setAddAtTime_mins(0.5);
+   recipe->addAddition(addition);
+
+   QString const path = UnitTests::TestEnvironment::tempDir().filePath("hopAdditionTiming.beerjson");
+   double const infinity = std::numeric_limits<double>::infinity();
+   for (double const duration_mins : {1.0, std::numeric_limits<double>::quiet_NaN(), infinity, -infinity}) {
+      addition->setDuration_mins(duration_mins);
+      {
+         QFile file{path};
+         QVERIFY(file.open(QIODevice::WriteOnly | QIODevice::Truncate));
+         QString message;
+         QTextStream stream{&message};
+         BeerJson::Exporter exporter{file, stream};
+         exporter.add(QList<Hop const *>{hop.get()});
+         exporter.add(QList<Recipe const *>{recipe.get()});
+         QVERIFY2(exporter.close(), qPrintable(message));
+      }
+      auto const json = boost::json::parse(readFile(path).toStdString());
+      auto const & ingredients = json.at("beerjson").at("recipes").as_array().at(0).at("ingredients");
+      auto const & timing = ingredients.at("hop_additions").as_array().at(0).at("timing");
+      auto const & time = timing.at("time");
+      QVERIFY(time.at("unit").as_string() == "sec");
+      QVERIFY(time.at("value").is_int64());
+      QCOMPARE(time.at("value").as_int64(), 30);
+
+      if (!std::isfinite(duration_mins)) {
+         QVERIFY(!timing.as_object().contains("duration"));
+         continue;
+      }
+      auto const & duration = timing.at("duration");
+      QVERIFY(duration.at("unit").as_string() == "min");
+      QVERIFY(duration.at("value").is_int64());
+      QCOMPARE(duration.at("value").as_int64(), 1);
+   }
+}
+
+void SerializationTests::testBeerJsonIntegerTimes_data() {
+   QTest::addColumn<double>("stepTime_mins");
+   QTest::addColumn<QString>("expectedUnit");
+   QTest::addColumn<int>("expectedValue");
+
+   QTest::newRow("zero")                 << 0.0                 << QString{"min"}  << 0;
+   QTest::newRow("half-minute")          << 0.5                 << QString{"sec"}  << 30;
+   QTest::newRow("one-minute")           << 1.0                 << QString{"min"}  << 1;
+   QTest::newRow("fractional-minutes")   << 7.5                 << QString{"sec"}  << 450;
+   QTest::newRow("round-to-second")      << 7.01                << QString{"sec"}  << 421;
+   QTest::newRow("subsecond-round-up")   << 0.01                << QString{"sec"}  << 1;
+   QTest::newRow("one-hour")             << 60.0                << QString{"hr"}   << 1;
+   QTest::newRow("ninety-minutes")       << 90.0                << QString{"min"}  << 90;
+   QTest::newRow("one-day")              << 1440.0              << QString{"day"}  << 1;
+   QTest::newRow("one-week")             << 10080.0             << QString{"week"} << 1;
+   QTest::newRow("minute-before-week")   << 10079.0             << QString{"min"}  << 10079;
+   QTest::newRow("minute-after-week")    << 10081.0             << QString{"min"}  << 10081;
+   QTest::newRow("second-before-week")   << 10080.0 - 1.0 / 60.0 << QString{"sec"}  << 604799;
+   QTest::newRow("second-after-week")    << 10080.0 + 1.0 / 60.0 << QString{"sec"}  << 604801;
+   QTest::newRow("floating-point-noise") << 60.0 + 1e-6          << QString{"hr"}   << 1;
+   QTest::newRow("exceeds-int64-weeks")  << 1e24                 << QString{}       << 0;
+   return;
+}
+
+void SerializationTests::testBeerJsonIntegerTimes() {
+   QFETCH(double, stepTime_mins);
+   QFETCH(QString, expectedUnit);
+   QFETCH(int, expectedValue);
+
+   auto makeMash = [](QString const & name, double const stepTime_mins) {
+      auto mash = std::make_shared<Mash>(name);
+      mash->setGrainTemp_c(20.0);
+      ObjectStoreWrapper::insert(mash);
+      auto step = std::make_shared<MashStep>(name + " step");
+      step->setType(MashStep::Type::Infusion);
+      step->setStartTemp_c(65.0);
+      step->setStepTime_mins(stepTime_mins);
+      mash->add(step);
+      return mash;
+   };
+   QString const mashName = QString{"Integer Time Mash %1"}.arg(QTest::currentDataTag());
+   auto const mash = makeMash(mashName, stepTime_mins);
+   QList<Mash const *> const mashes{mash.get()};
+
+   auto const stepTime = [](boost::json::object const & root,
+                            QString const & mashName) -> boost::json::value const * {
+      if (!root.contains("mashes")) {
+         return nullptr;
+      }
+      for (auto const & mash : root.at("mashes").as_array()) {
+         if (mash.at("name").as_string() != mashName.toStdString()) {
+            continue;
+         }
+         auto const & steps = mash.at("mash_steps").as_array();
+         if (steps.empty() || !steps.front().as_object().contains("step_time")) {
+            return nullptr;
+         }
+         return &steps.front().at("step_time");
+      }
+      return nullptr;
+   };
+
+   QString const beerJsonPath = UnitTests::TestEnvironment::tempDir().filePath("integerTimes.beerjson");
+   if (expectedUnit.isEmpty()) {
+      auto const verifyFailedExport = [](QString const & path, auto const & records, QString const & field) {
+         QByteArray const original{"Existing BeerJSON export"};
+         {
+            QFile file{path};
+            QVERIFY(file.open(QIODevice::WriteOnly));
+            QCOMPARE(file.write(original), original.size());
+         }
+         {
+            QSaveFile outFile{path};
+            QVERIFY(outFile.open(QIODevice::WriteOnly));
+            QString message;
+            QTextStream stream{&message};
+            BeerJson::Exporter exporter{outFile, stream};
+            exporter.add(records);
+            QVERIFY(!exporter.close());
+            stream.flush();
+            QVERIFY2(message.contains(field), qPrintable(message));
+            QCOMPARE(outFile.pos(), 0);
+         }
+         QFile savedFile{path};
+         QVERIFY(savedFile.open(QIODevice::ReadOnly));
+         QCOMPARE(savedFile.readAll(), original);
+      };
+
+      auto const validMash = makeMash(mashName + " valid", 60.0);
+      verifyFailedExport(beerJsonPath, QList<Mash const *>{validMash.get(), mash.get()}, "step_time");
+
+      auto boil = std::make_shared<Boil>("Out-of-range boil time");
+      ObjectStoreWrapper::insert(boil);
+      boil->setBoilTime_mins(stepTime_mins);
+      QCOMPARE(boil->boilTime_mins(), stepTime_mins);
+      verifyFailedExport(beerJsonPath, QList<Boil const *>{boil.get()}, "boil_time");
+      return;
+   }
+   {
+      QSaveFile outFile{beerJsonPath};
+      QVERIFY(outFile.open(QIODevice::WriteOnly));
+      QString userMessage;
+      QTextStream userMessageAsStream{&userMessage};
+      BeerJson::Exporter exporter{outFile, userMessageAsStream};
+      exporter.add(mashes);
+      QVERIFY2(exporter.close(), qPrintable(userMessage));
+      QVERIFY(outFile.commit());
+   }
+   boost::json::value beerJson;
+   {
+      QFile exportedFile{beerJsonPath};
+      QVERIFY(exportedFile.open(QIODevice::ReadOnly));
+      beerJson = boost::json::parse(exportedFile.readAll().toStdString());
+   }
+   QVERIFY2(beerJson.is_object(), "BeerJSON export did not parse");
+   auto const & beerJsonRoot = beerJson.as_object().at("beerjson").as_object();
+   auto const * const beerJsonTime = stepTime(beerJsonRoot, mashName);
+   QVERIFY2(beerJsonTime && beerJsonTime->is_object(), "BeerJSON step time missing");
+   QCOMPARE(QString::fromStdString(std::string{beerJsonTime->as_object().at("unit").as_string()}), expectedUnit);
+   QVERIFY2(beerJsonTime->as_object().at("value").is_int64(), "BeerJSON time was not written as an integer");
+   QCOMPARE(beerJsonTime->as_object().at("value").to_number<int>(), expectedValue);
+
+   // dotBeer preserves fractional minutes at the writer's supported precision.
+   if (stepTime_mins == 7.5) {
+      QString const path = UnitTests::TestEnvironment::tempDir().filePath("integerTimes.beer");
+      {
+         QFile outFile{path};
+         QVERIFY(outFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+         QString userMessage;
+         QTextStream userMessageAsStream{&userMessage};
+         DotBeer::Exporter exporter{outFile, userMessageAsStream};
+         exporter.add("", mashes);
+         exporter.close();
+      }
+      QFile exportedFile{path};
+      QVERIFY(exportedFile.open(QIODevice::ReadOnly));
+      auto const dotBeer = boost::json::parse(exportedFile.readAll().toStdString());
+      auto const * const dotBeerTime = stepTime(dotBeer.at("DotBeer").as_object(), mashName);
+      QVERIFY2(dotBeerTime && dotBeerTime->is_object(), "dotBeer step time missing");
+      QVERIFY(dotBeerTime->at("unit").as_string() == "min");
+      QCOMPARE(dotBeerTime->at("value").to_number<double>(), stepTime_mins);
+   }
+
+   QString beerJsonText;
+   {
+      QFile exportedFile{beerJsonPath};
+      QVERIFY(exportedFile.open(QIODevice::ReadOnly));
+      beerJsonText = QString::fromUtf8(exportedFile.readAll());
+   }
+   QString const rereadName = mashName + " Reread";
+   beerJsonText.replace(mashName, rereadName);
+   QString const rereadPath = UnitTests::TestEnvironment::tempDir().filePath("integerTimesReread.beerjson");
+   {
+      QFile rereadFile{rereadPath};
+      QVERIFY(rereadFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+      rereadFile.write(beerJsonText.toUtf8());
+   }
+   QString message;
+   QTextStream messageStream{&message};
+   QVERIFY2(BeerJson::import("", rereadPath, messageStream), qPrintable(message));
+   auto const reread = UnitTests::findByName<Mash>(rereadName);
+   QVERIFY2(reread && !reread->mashSteps().isEmpty(), "Mash not read back");
+   QVERIFY(fuzzyComp(reread->mashSteps().first()->stepTime_mins(), std::round(stepTime_mins * 60.0) / 60.0, 0.0001));
+   return;
+}
+
 void SerializationTests::testYeastPacketSize() {
    //
    // One yeast whose packet size is measured by mass, one by volume, and one whose packet size isn't known
