@@ -4,6 +4,7 @@
  *   • Matt Young <mfsy@yahoo.com>
  *   • Mik Firestone <mikfire@gmail.com>
  *   • Philip Greggory Lee <rocketman768@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *   • Théophane Martin <theophane.m@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -18,6 +19,8 @@
  * <http://www.gnu.org/licenses/>.
  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
 #include "measurement/UnitSystem.h"
+
+#include <cmath>
 
 #include <QApplication>
 #include <QDebug>
@@ -278,6 +281,50 @@ double Measurement::UnitSystem::quantityOfDisplayAmount(
    return this->pimpl->displayableAmount(amount, forcedScale).first;
 }
 
+std::optional<Measurement::UnitSystem::RelativeScale> Measurement::UnitSystem::largestScaleWhereWhole(
+   Measurement::Amount const & amount,
+   double const tolerance
+) const {
+   if (amount.unit == nullptr || amount.unit->getPhysicalQuantity() != this->getPhysicalQuantity()) {
+      return std::nullopt;
+   }
+   if (this->pimpl->scaleToUnit.isEmpty()) {
+      return std::nullopt;
+   }
+
+   auto const canonical = amount.unit->toCanonical(amount.quantity);
+   // Zero is whole in every unit.  The default scale keeps "0 min" from becoming "0 week".
+   if (qFuzzyIsNull(canonical.quantity)) {
+      for (auto ii = this->pimpl->scaleToUnit.cbegin(); ii != this->pimpl->scaleToUnit.cend(); ++ii) {
+         if (ii.value() == this->unit()) {
+            return ii.key();
+         }
+      }
+      return this->pimpl->scaleToUnit.firstKey();
+   }
+
+   Measurement::Unit const * const smallest = this->pimpl->scaleToUnit.first();
+   auto const scales = this->pimpl->scaleToUnit.keys();
+   std::optional<Measurement::UnitSystem::RelativeScale> smallestScale;
+   for (int ii = scales.size() - 1; ii >= 0; --ii) {
+      Measurement::Unit const * const unit = this->pimpl->scaleToUnit.value(scales.at(ii));
+      double const rounded = std::round(unit->fromCanonical(canonical.quantity));
+      bool const isSmallest = unit == smallest;
+      if (!isSmallest && rounded == 0.0) {
+         continue;
+      }
+      if (isSmallest) {
+         smallestScale = scales.at(ii);
+      }
+      double const error = unit->toCanonical(rounded).quantity - canonical.quantity;
+      if (std::abs(error) < tolerance) {
+         return scales.at(ii);
+      }
+   }
+   // Nothing is within tolerance.  Round in the smallest unit (for time, the nearest second).
+   return smallestScale;
+}
+
 QList<Measurement::UnitSystem::RelativeScale> Measurement::UnitSystem::getRelativeScales() const {
    return this->pimpl->scaleToUnit.keys();;
 }
@@ -487,7 +534,8 @@ namespace Measurement::UnitSystems {
                                                   {&Measurement::Units::seconds,
                                                    &Measurement::Units::minutes,
                                                    &Measurement::Units::hours  ,
-                                                   &Measurement::Units::days   }};
+                                                   &Measurement::Units::days   ,
+                                                   &Measurement::Units::weeks  }};
 
    UnitSystem const color_EuropeanBreweryConvention{PhysicalQuantity::Color,
                                                     &Measurement::Units::ebc,

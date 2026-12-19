@@ -3,6 +3,7 @@
  *   • Mattias Måhl <mattias@kejsarsten.com>
  *   • Matt Young <mfsy@yahoo.com>
  *   • Philip Greggory Lee <rocketman768@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -18,6 +19,7 @@
 #include "unitTests/RecipeCalcTests.h"
 
 #include <cmath>
+#include <limits>
 #include <numbers> // For std::numbers::pi
 #include <optional>
 #include <tuple>
@@ -3368,6 +3370,60 @@ void RecipeCalcTests::testRecipeSnapshot() {
    snapshot->recalcAll();
    QVERIFY2(snapshot->IBU() > beforeVersioningValues.ibu, "Change to first wort addition did not change IBUs");
 
+   return;
+}
+
+void RecipeCalcTests::testKettleGravityAveragingInterval_data() {
+   QTest::addColumn<double>("minutesBeforeFlameout");
+   QTest::addColumn<double>("boilTime_mins");
+   QTest::addColumn<double>("expected_mins");
+
+   constexpr double week_mins = 7.0 * 24.0 * 60.0;
+
+   QTest::newRow("negative addition")     << -15.0                  <<  60.0 <<  0.0;
+   QTest::newRow("negative boil")         <<  15.0                  << -60.0 <<  0.0;
+   QTest::newRow("both negative")         <<  -1.0                  <<  -1.0 <<  0.0;
+   QTest::newRow("zero addition")         <<   0.0                  <<  60.0 <<  0.0;
+   QTest::newRow("zero boil")             <<  15.0                  <<   0.0 <<  0.0;
+   QTest::newRow("both zero")             <<   0.0                  <<   0.0 <<  0.0;
+   QTest::newRow("shorter than the boil") <<  15.0                  <<  60.0 << 15.0;
+   QTest::newRow("equal to the boil")     <<  60.0                  <<  60.0 << 60.0;
+   QTest::newRow("longer than the boil")  <<  90.0                  <<  60.0 << 60.0;
+   QTest::newRow("fraction of a minute")  <<   0.05                 <<  60.0 <<  0.05;
+   QTest::newRow("one week")              << week_mins              <<  60.0 << 60.0;
+   QTest::newRow("1.2847 weeks")          << (1.2847 * week_mins)   <<  60.0 << 60.0;
+   QTest::newRow("1287 weeks")            << (1287.0 * week_mins)   <<  60.0 << 60.0;
+   QTest::newRow("not a number")          << std::numeric_limits<double>::quiet_NaN() << 60.0 << 0.0;
+   QTest::newRow("boil not a number")     << 15.0 << std::numeric_limits<double>::quiet_NaN() << 0.0;
+   QTest::newRow("positive infinity")     << std::numeric_limits<double>::infinity()  << 60.0 << 60.0;
+   QTest::newRow("negative infinity")     << -std::numeric_limits<double>::infinity() << 60.0 << 0.0;
+   return;
+}
+
+void RecipeCalcTests::testKettleGravityAveragingInterval() {
+   QFETCH(double, minutesBeforeFlameout);
+   QFETCH(double, boilTime_mins);
+   QFETCH(double, expected_mins);
+
+   auto recipe = std::make_shared<Recipe>(QString{"Boil cap %1"}.arg(QTest::currentDataTag()));
+   ObjectStoreWrapper::insert(recipe);
+   auto boil = std::make_shared<Boil>("Boil for addition cap");
+   boil->setBoilTime_mins(boilTime_mins);
+   ObjectStoreWrapper::insert(boil);
+   recipe->setBoil(boil);
+   auto hop = std::make_shared<Hop>("Hop for addition cap");
+   ObjectStoreWrapper::insert(hop);
+   auto addition = std::make_shared<RecipeAdditionHop>("Capped hop addition");
+   addition->setHop(hop.get());
+   addition->setStage(RecipeAddition::Stage::Boil);
+   addition->setQuantity(0.020);
+   addition->setMeasure(Measurement::PhysicalQuantity::Mass);
+   addition->setAddAtTime_mins(minutesBeforeFlameout);
+   recipe->addAddition(addition);
+
+   auto const timing = recipe->boilAdditionTiming(*addition);
+   QVERIFY(!timing.postBoil);
+   QCOMPARE(timing.boilProper_mins, expected_mins);
    return;
 }
 
