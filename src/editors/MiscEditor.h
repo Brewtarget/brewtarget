@@ -29,8 +29,7 @@
 #include "editors/EditorBase.h"
 #include "model/Misc.h"
 
-// Some Misc items have long names, so we disable putting the name in the "Main" tab
-#define MiscEditorOptions EditorBaseOptions{ .nameTab = false, .idDisplay = true, .numRecipesUsing = true }
+#define MiscEditorOptions EditorBaseOptions{ .idDisplay = true, .numRecipesUsing = true }
 /*!
  * \class MiscEditor
  *

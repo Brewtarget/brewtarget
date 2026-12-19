@@ -29,7 +29,7 @@
 #include "editors/EditorBase.h"
 #include "model/Yeast.h"
 
-#define YeastEditorOptions EditorBaseOptions{ .nameTab = true, .idDisplay = true, .numRecipesUsing = true }
+#define YeastEditorOptions EditorBaseOptions{ .idDisplay = true, .numRecipesUsing = true }
 /*!
  * \class YeastEditor
  *

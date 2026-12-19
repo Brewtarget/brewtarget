@@ -19,7 +19,7 @@
      </property>
      <widget class="QWidget" name="tab_main">
       <attribute name="title">
-       <string>Main</string>
+       <string>General</string>
       </attribute>
       <layout class="QGridLayout" name="gridLayout">
        <item row="0" column="1">

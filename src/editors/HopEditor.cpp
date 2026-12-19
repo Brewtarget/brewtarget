@@ -22,9 +22,7 @@
 
 #include <QtGui>
 #include <QIcon>
-#include <QInputDialog>
 
-#include "BtHorizontalTabs.h"
 #include "config.h"
 #include "database/ObjectStoreWrapper.h"
 #include "measurement/Unit.h"

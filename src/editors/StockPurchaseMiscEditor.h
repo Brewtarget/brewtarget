@@ -27,7 +27,7 @@
 #include "model/StockPurchaseMisc.h"
 #include "widgets/EnumeratedItemsWidget.h"
 
-#define StockPurchaseMiscEditorOptions EditorBaseOptions{ .nameTab = false, .idDisplay = true, .numRecipesUsing = false }
+#define StockPurchaseMiscEditorOptions EditorBaseOptions{ .idDisplay = true, .numRecipesUsing = false }
 /*!
  * \class StockPurchaseMiscEditor
  *

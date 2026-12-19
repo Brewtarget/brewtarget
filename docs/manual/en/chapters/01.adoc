@@ -75,8 +75,10 @@ click btn:[Save].
 
 === Creating the Recipe
 
-Choose menu:File[New Recipe] (or press kbd:[Ctrl+N]), and give the recipe a name.  It appears in the recipe tree and
-opens on the Recipe tab.
+Choose menu:File[New Recipe] (or press kbd:[Ctrl+N]), and give the recipe a name.  In the same dialog, you can also
+choose an existing mash, boil and fermentation profile for the recipe, or leave the defaults: no mash, and a new boil
+and fermentation profile.  (If you choose *New mash*, the mash editor opens once the recipe is created, so you can add
+steps.)  The recipe appears in the recipe tree and opens on the Recipe tab.
 
 image::screenshots/recipeTab.png["The Recipe tab of the new recipe, before adding ingredients",pdfwidth=100%]
 

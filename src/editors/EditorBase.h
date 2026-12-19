@@ -25,7 +25,7 @@
 #include <QAbstractButton>
 #include <QCoreApplication>
 #include <QEvent>
-#include <QInputDialog>
+#include <QLineEdit>
 #include <QMessageBox>
 #include <QPushButton>
 #include <QScopedValueRollback>
@@ -110,14 +110,6 @@ struct EditorBaseOptions {
     */
    bool liveEditItem = false;
    /**
-    * \brief Enabling this turns on the automatic update of the first tab to show the name of the item being edited.
-    *        This relies on the \c Derived class having a \c QTabWidget called \c tabWidget_editor (and that the object
-    *        name is provided by the \c PropertyNames::NamedEntity::name property).
-    *
-    *        This only really works for things that will all have shortish names.
-    */
-   bool nameTab = false;
-   /**
     * \brief Enabling this turns on the observation of (the current) \c Recipe.  Typically, it makes sense for us to be
     *        able to watch a \c Recipe when it can have at most one of the thing we are editing (\c Boil, \c Equipment,
     *        \c Fermentation, \c Mash, \c Style).
@@ -149,13 +141,11 @@ struct EditorBaseOptions {
    bool sharingBar = false;
 };
 template <EditorBaseOptions eb> struct has_LiveEditItem    : public std::integral_constant<bool, eb.liveEditItem   >{};
-template <EditorBaseOptions eb> struct has_NameTab         : public std::integral_constant<bool, eb.nameTab        >{};
 template <EditorBaseOptions eb> struct has_Recipe          : public std::integral_constant<bool, eb.recipe         >{};
 template <EditorBaseOptions eb> struct has_IdDisplay       : public std::integral_constant<bool, eb.idDisplay      >{};
 template <EditorBaseOptions eb> struct has_NumRecipesUsing : public std::integral_constant<bool, eb.numRecipesUsing>{};
 template <EditorBaseOptions eb> struct has_SharingBar      : public std::integral_constant<bool, eb.sharingBar     >{};
 template <EditorBaseOptions eb> concept HasLiveEditItem    = has_LiveEditItem   <eb>::value;
-template <EditorBaseOptions eb> concept HasNameTab         = has_NameTab        <eb>::value;
 template <EditorBaseOptions eb> concept HasRecipe          = has_Recipe         <eb>::value;
 template <EditorBaseOptions eb> concept HasIdDisplay       = has_IdDisplay      <eb>::value;
 template <EditorBaseOptions eb> concept HasNumRecipesUsing = has_NumRecipesUsing<eb>::value;
@@ -239,11 +229,14 @@ private:
 public:
    ~EditorBase() = default;
 
-   //! No-op version
-   void setupTabs() requires (!HasNameTab<editorBaseOptions>) { return; }
-   //! Substantive version
-   void setupTabs() requires (HasNameTab<editorBaseOptions>) {
-      this->derived().tabWidget_editor->tabBar()->setStyle(new BtHorizontalTabs);
+   /**
+    * \brief Editors with tabs (eg \c HopEditor, \c EquipmentEditor) have them down the left-hand side (\c
+    *        QTabWidget::West), so we use \c BtHorizontalTabs to make the tab text horizontal.
+    */
+   void setupTabs() {
+      if constexpr (requires (Derived & derived) { derived.tabWidget_editor; }) {
+         this->derived().tabWidget_editor->tabBar()->setStyle(new BtHorizontalTabs);
+      }
       return;
    }
 
@@ -353,6 +346,15 @@ public:
       //
       if constexpr (HasRecipe<editorBaseOptions>) {
          this->derived().connect(&this->derived(), &QDialog::rejected, &this->derived(), &Derived::clearAndClose);
+      }
+      //
+      // Keep the window title in step with the name field -- see updateWindowTitle
+      //
+      if (QLineEdit * const nameEdit = this->nameField()) {
+         this->derived().connect(nameEdit, &QLineEdit::textChanged, &this->derived(), [this]() {
+            this->updateWindowTitle();
+            return;
+         });
       }
       //
       // Editors for things that can be shared between recipes and locked have a LockAndShareBar
@@ -784,15 +786,71 @@ public:
       return;
    }
 
-   QString promptForName() {
-      return QInputDialog::getText(&this->derived(),
-                                   QString(QObject::tr("%1 name")).arg(NE::staticMetaObject.className()),
-                                   QString(QObject::tr("%1 name:")).arg(NE::staticMetaObject.className()));
+   /**
+    * \brief Returns the editor's name field, or \c nullptr if it does not have one (eg the stock purchase editors).
+    *
+    *        NB: Like the \c requires check in \c doChangeEvent, this has to be inside a member function (rather than,
+    *            say, a static constexpr member variable), because \c Derived is not yet a complete type when this class
+    *            template is instantiated.
+    */
+   QLineEdit * nameField() {
+      if constexpr (requires (Derived & derived) { derived.lineEdit_name; }) {
+         return this->derived().lineEdit_name;
+      } else {
+         return nullptr;
+      }
+   }
+
+   /**
+    * \brief Whether the user has to give the item a name before they can save it.  This is the case for everything that
+    *        has a name field, except steps (\c MashStep, \c BoilStep, \c FermentationStep).  For steps, a name (eg
+    *        "Protein rest") is a useful label, but it is optional, and does not need to be unique.
+    *
+    *        For things without a name field (eg \c StockPurchaseHop), the name is not shown in the UI, so we do not ask
+    *        the user for one, and \c doSaveAndClose sets a default.
+    *
+    *        See also comment in \c nameField about why this is a function.
+    */
+   static constexpr bool nameIsRequired() {
+      if constexpr (std::is_base_of_v<EnumeratedItemEditorBase<Derived, NE>, Derived>) {
+         return false;
+      } else {
+         return requires (Derived & derived) { derived.lineEdit_name; };
+      }
+   }
+
+   /**
+    * \brief Called from \c doSaveAndClose.  If the item needs a name (see \c nameIsRequired) but the user has not
+    *        given it one (or has blanked it out), tell them and put them in the name field.
+    *
+    * \return \c true if OK to save, \c false otherwise
+    */
+   bool validateNameBeforeSave() {
+      if constexpr (nameIsRequired()) {
+         QLineEdit * const nameEdit = this->nameField();
+         if (nameEdit->text().trimmed().isEmpty()) {
+            QMessageBox::warning(
+               &this->derived(),
+               EditorTranslations::tr("Name Required"),
+               EditorTranslations::tr("Please give this %1 a name before saving.").arg(NE::localisedName().toLower())
+            );
+            nameEdit->setFocus();
+            return false;
+         }
+      }
+      return true;
    }
 
    void setEditItemAndShow(std::shared_ptr<NE> ne) {
       this->setEditItem(ne);
       this->derived().show();
+      //
+      // For a new item (or, conceivably, an existing one without a name), the first thing the user will want to do is
+      // give it a name, so we put them in the name field.
+      //
+      if (QLineEdit * const nameEdit = this->nameField(); nameEdit && ne && ne->name().isEmpty()) {
+         nameEdit->setFocus();
+      }
       return;
    }
 
@@ -837,15 +895,15 @@ public:
     * \brief Create a new Hop, Fermentable, etc.
     *
     *        This is also called from \c TreeView::newNamedEntity.
+    *
+    *        We used to pop up a separate dialog asking the user for the name of the new item before showing the editor.
+    *        This was clunky, and, for things whose name isn't shown in the UI (eg stock purchases), confusing (see
+    *        https://github.com/Brewtarget/brewtarget/issues/1207).  Instead, the new item starts with a blank name, and,
+    *        where a name is needed, we insist on it when the user clicks Save -- see \c validateNameBeforeSave.
     */
    void newEditItem(Folder<NE> const * folder = nullptr, bool const fromEditor = false) requires (HasFolder<NE>) {
-      // TBD Do we need to force a name to be set before we show the editor?
-      QString const name = this->promptForName();
-      if (name.isEmpty()) {
-         return;
-      }
-
-      auto ne = std::make_shared<NE>(name);
+      // NB: We don't ask for a name here -- see function comment above
+      auto ne = std::make_shared<NE>();
       this->setFolder(ne, folder);
       if (fromEditor && this->replaceNewItemForRecipeIfNeeded(ne)) {
          return;
@@ -855,11 +913,8 @@ public:
    }
 
    void newEditItem(bool const fromEditor = false) requires (HasNoFolder<NE>) {
-      QString const name = this->promptForName();
-      if (name.isEmpty()) {
-         return;
-      }
-      auto ne = std::make_shared<NE>(name);
+      // NB: We don't ask for a name here -- see comment on other overload
+      auto ne = std::make_shared<NE>();
       if (fromEditor && this->replaceNewItemForRecipeIfNeeded(ne)) {
          return;
       }
@@ -919,7 +974,7 @@ public:
       // Note that we have to call this->derived().validateBeforeSave(), not just this->validateBeforeSave(), in order
       // to allow the derived class to override validateBeforeSave().  But, because of the magic of the CRTP, there is
       // no need to make validateBeforeSave() virtual.
-      if (!this->derived().validateBeforeSave()) {
+      if (!this->validateNameBeforeSave() || !this->derived().validateBeforeSave()) {
          return;
       }
 
@@ -933,12 +988,23 @@ public:
       this->attachNewItemToRecipeIfNeeded();
 
       //
-      // On the whole, it's best for NamedEntity subclass objects to have a name.  If no name has been specified, or it
-      // has been deleted, let's set a default one.  If the user doesn't like it s/he can open the editor again and
-      // change it.
+      // On the whole, it's best for NamedEntity subclass objects to have a name.  Where the name matters, we will
+      // already have insisted on one in validateNameBeforeSave above.  Otherwise (eg for steps, or for stock purchases,
+      // where the name is not shown), if no name has been specified, or it has been deleted, let's set a default one.  If
+      // the user doesn't like it s/he can open the editor again and change it (where there is a name field).
       //
       if (this->m_editItem->name().trimmed().isEmpty()) {
-         this->m_editItem->setName(EditorTranslations::tr("%1 #%2").arg(NE::localisedName()).arg(this->m_editItem->key()));
+         if constexpr (std::is_base_of_v<EnumeratedItemEditorBase<Derived, NE>, Derived>) {
+            //
+            // For a step, the most useful default is its position in the mash/boil/fermentation -- eg "Step 2" -- which
+            // matches what we show elsewhere for steps without names (eg see namesOfSteps in RecipeAddition.cpp).
+            // Step names do not need to be unique.  (By this point, updateStepOwnerIfNeeded will have added a new step
+            // to its owner, so it will have a sequence number.)
+            //
+            this->m_editItem->setName(EditorTranslations::tr("Step %1").arg(this->m_editItem->sequenceNumber()));
+         } else {
+            this->m_editItem->setName(EditorTranslations::tr("%1 #%2").arg(NE::localisedName()).arg(this->m_editItem->key()));
+         }
       }
 
       this->derived().setVisible(false);
@@ -955,16 +1021,30 @@ public:
       return;
    }
 
-   //! \brief No-op version
-   void updateNameTabIfNeeded([[maybe_unused]] std::optional<QString> propName)
-   requires (!HasNameTab<editorBaseOptions>) {
-      return;
-   }
-   //! \brief Substantive version
-   void updateNameTabIfNeeded(std::optional<QString> propName) requires (HasNameTab<editorBaseOptions>) {
-      if (!propName || *propName == PropertyNames::NamedEntity::name) {
-         this->derived().tabWidget_editor->setTabText(0, this->m_editItem->name());
+   /**
+    * \brief Put the name of the item being edited in the window title -- eg "Edit Fermentable 'Pale Malt'".  (We used to
+    *        put the name in the first tab of some editors, but this did not work well for long names.)
+    *
+    *        For editors with a name field, we use what is in the field, so that the title updates as the user types.
+    *        (See connection in \c connectSignalsAndSlots.)  Editors without a name field (eg the stock purchase editors)
+    *        set their own window titles.
+    */
+   void updateWindowTitle() {
+      QLineEdit const * const nameEdit = this->nameField();
+      if (!nameEdit) {
+         return;
       }
+      QString const name = nameEdit->text().trimmed();
+      bool const isNew = !this->m_editItem || this->m_editItem->key() < 0;
+      QString title;
+      if (name.isEmpty()) {
+         title = isNew ? EditorTranslations::tr("New %1" ).arg(NE::localisedName()) :
+                         EditorTranslations::tr("Edit %1").arg(NE::localisedName());
+      } else {
+         title = isNew ? EditorTranslations::tr("New %1 '%2'" ).arg(NE::localisedName(), name) :
+                         EditorTranslations::tr("Edit %1 '%2'").arg(NE::localisedName(), name);
+      }
+      this->derived().setWindowTitle(title);
       return;
    }
 
@@ -1047,7 +1127,11 @@ public:
          this->showId();
       }
       this->showNumRecipesUsing();
-      this->updateNameTabIfNeeded(propName);
+      // If the name has changed, the window title will have been updated via the name field (see
+      // connectSignalsAndSlots), but, if we're re-reading everything, the item might have gone from new to saved.
+      if (!propName) {
+         this->updateWindowTitle();
+      }
       this->refreshLockAndShare();
       // Note the need for derived() here to allow Derived to override
       this->derived().postReadFieldsFromEditItem(propName);

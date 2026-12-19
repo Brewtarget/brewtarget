@@ -60,8 +60,8 @@ removes the others.  It can't be undone, so make a backup first.
 ==== Mash, Boil and Fermentation Profiles
 
 Mash, boil and fermentation profiles are also stored once and can be shared between recipes, as many brewers use the
-same mash or fermentation schedule for several recipes.  A new recipe gets a boil and a fermentation profile of its own,
-and you choose a mash profile for it (see Chapter 1).  When you copy a recipe, the copy shares the original's profiles.
+same mash or fermentation schedule for several recipes.  When you create a recipe, you can choose existing profiles
+for it or have new ones made (see Chapter 1).  When you copy a recipe, the copy shares the original's profiles.
 
 The line next to the drop-down on the Mash, Boil and Fermentation tabs tells you how many recipes use the profile.  If
 you want to change a profile for one recipe without affecting the others, open it in its editor and click

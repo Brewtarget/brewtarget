@@ -20,7 +20,6 @@
 #include "editors/WaterEditor.h"
 
 #include <QDebug>
-#include <QInputDialog>
 
 #include "database/ObjectStoreWrapper.h"
 #include "model/Water.h"

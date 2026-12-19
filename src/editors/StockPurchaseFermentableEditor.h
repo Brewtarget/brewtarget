@@ -27,7 +27,7 @@
 #include "model/StockPurchaseFermentable.h"
 #include "widgets/EnumeratedItemsWidget.h"
 
-#define StockPurchaseFermentableEditorOptions EditorBaseOptions{ .nameTab = false, .idDisplay = true, .numRecipesUsing = false }
+#define StockPurchaseFermentableEditorOptions EditorBaseOptions{ .idDisplay = true, .numRecipesUsing = false }
 /*!
  * \class StockPurchaseFermentableEditor
  *

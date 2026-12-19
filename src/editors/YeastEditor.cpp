@@ -22,10 +22,8 @@
 
 #include <cmath>
 
-#include <QInputDialog>
 #include <QMessageBox>
 
-#include "BtHorizontalTabs.h"
 #include "config.h"
 #include "measurement/Measurement.h"
 #include "measurement/Unit.h"

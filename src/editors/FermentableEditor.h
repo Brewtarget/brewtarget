@@ -30,7 +30,7 @@
 #include "editors/EditorBase.h"
 #include "model/Fermentable.h"
 
-#define FermentableEditorOptions EditorBaseOptions{ .nameTab = true, .idDisplay = true, .numRecipesUsing = true }
+#define FermentableEditorOptions EditorBaseOptions{ .idDisplay = true, .numRecipesUsing = true }
 /*!
  * \class FermentableEditor
  *

@@ -16,7 +16,6 @@
 #include "editors/StockPurchaseHopEditor.h"
 
 #include <QIcon>
-#include <QInputDialog>
 
 #include "database/ObjectStoreWrapper.h"
 #include "editors/StockPurchaseEditorCommon.h"

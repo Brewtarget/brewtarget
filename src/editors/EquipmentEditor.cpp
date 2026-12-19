@@ -31,12 +31,10 @@
 #include <QCloseEvent>
 #include <QDebug>
 #include <QIcon>
-#include <QInputDialog>
 #include <QMessageBox>
 #include <QStringList>
 
 #include "config.h"
-#include "BtHorizontalTabs.h"
 #include "database/ObjectStoreWrapper.h"
 #include "Localization.h"
 #include "MainWindow.h"
@@ -96,7 +94,6 @@ EquipmentEditor::EquipmentEditor(QWidget* parent, QString const editorName) :
    QDialog(parent),
    EditorBase<EquipmentEditor, Equipment, EquipmentEditorOptions>(editorName) {
    this->setupUi(this);
-   this->tabWidget_editor->tabBar()->setStyle(new BtHorizontalTabs);
    this->postSetupUiInit({
       EDITOR_FIELD_NORM(Equipment, label_name                    , lineEdit_name                    , NamedEntity::name                      ),
       EDITOR_FIELD_NORM(Equipment, label_mashTunSpecificHeat     , lineEdit_mashTunSpecificHeat     , Equipment::mashTunSpecificHeat_calGC   ),

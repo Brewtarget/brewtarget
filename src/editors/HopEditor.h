@@ -26,7 +26,7 @@
 #include "editors/EditorBase.h"
 #include "model/Hop.h"
 
-#define HopEditorOptions EditorBaseOptions{ .nameTab = true, .idDisplay = true, .numRecipesUsing = true }
+#define HopEditorOptions EditorBaseOptions{ .idDisplay = true, .numRecipesUsing = true }
 /*!
  * \class HopEditor
  *
