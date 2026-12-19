@@ -26,7 +26,6 @@
 #include <boost/json/parse.hpp>
 #include <boost/json/string.hpp>
 
-#include <QApplication>
 #include <QDebug>
 
 #include "calculations/IbuMethods.h"
@@ -45,10 +44,10 @@
 #include "model/RecipeAdditionHop.h"
 #include "model/RecipeAdditionMisc.h"
 #include "model/RecipeAdditionYeast.h"
-#include "model/RecipeUtils.h"
 #include "model/Style.h"
 #include "model/Water.h"
 #include "model/Yeast.h"
+#include "serialization/ImportExport.h"
 #include "serialization/json/JsonCoding.h"
 #include "serialization/json/JsonMeasureableUnitsMapping.h"
 #include "serialization/json/JsonNamedEntityRecord.h"
@@ -1363,25 +1362,7 @@ namespace {
 
 
 bool BeerJson::import(QString const & targetFolderPath, QString const & filename, QTextStream & userMessage) {
-   // .:TODO:. This wrapper code is about the same as in BeerXML::importFromXML(), so let's try to pull out the common
-   //          bits to one place.
-
-   //
-   // During importation we do not want automatic versioning turned on because, during the process of reading in a
-   // Recipe we'll end up creating load of versions of it.  The magic of RAII means it's a one-liner to suspend
-   // automatic versioning, in an exception-safe way, until the end of this function.
-   //
-   RecipeUtils::SuspendRecipeVersioning suspendRecipeVersioning;
-
-   //
-   // Slightly more manually, we also change the cursor to show "busy" while we're doing the import as, for large
-   // imports, processing can take a few seconds or so.
-   //
-   QApplication::setOverrideCursor(Qt::WaitCursor);
-   QApplication::processEvents();
-   bool result = validateAndLoad(targetFolderPath, filename, userMessage);
-   QApplication::restoreOverrideCursor();
-   return result;
+   return ImportExport::runImport([&]() { return validateAndLoad(targetFolderPath, filename, userMessage); });
 }
 
 namespace BeerJson {
@@ -1397,10 +1378,8 @@ namespace BeerJson {
       impl(Exporter & self,
          QFileDevice & outFile,
          QTextStream & userMessage) : self{self},
-                                      outFile{outFile},
-                                      userMessage{userMessage},
-                                      writtenToFile{false},
-                                      outputDocument{} {
+                                      m_outFile{outFile},
+                                      m_userMessage{userMessage} {
          // We have to pass in jsonVersionWeSupport as a double, not a char * or a std::string, otherwise it will get
          // quotes put around it.
          this->outputDocument["beerjson"] = { {"version", std::atof(*beerJsonVersionWeSupport)} };
@@ -1413,12 +1392,12 @@ namespace BeerJson {
       ~impl() = default;
 
       Exporter & self;
-      QFileDevice & outFile;
-      QTextStream & userMessage;
-      bool writtenToFile;
-      bool failed = false;
+      QFileDevice & m_outFile;
+      QTextStream & m_userMessage;
+      bool m_writtenToFile = false;
+      bool m_failed = false;
 
-      boost::json::object outputDocument;
+      boost::json::object outputDocument = {};
 
    };
 
@@ -1433,7 +1412,7 @@ namespace BeerJson {
    }
 
    template<class NE> void Exporter::add(QList<NE const *> const & nes) {
-      if (this->pimpl->failed) {
+      if (this->pimpl->m_failed) {
          return;
       }
       QList< std::shared_ptr<NamedEntity> > objectsToWrite;
@@ -1450,9 +1429,13 @@ namespace BeerJson {
       }
       boost::json::array outputArray;
       // BeerJSON doesn't support folder paths, so we just hard-code the first argument here, as it won't be used
-      if (!JsonRecord::listToJson(QString{""}, objectsToWrite, outputArray, BEER_JSON_1_CODING,
-                                  BEER_JSON_RECORD_DEFN<NE>, this->pimpl->userMessage)) {
-         this->pimpl->failed = true;
+      if (!JsonRecord::listToJson(QString{""},
+                                  objectsToWrite,
+                                  outputArray,
+                                  BEER_JSON_1_CODING,
+                                  BEER_JSON_RECORD_DEFN<NE>,
+                                  this->pimpl->m_userMessage)) {
+         this->pimpl->m_failed = true;
          return;
       }
       tidyJson<NE>(outputArray);
@@ -1482,22 +1465,22 @@ namespace BeerJson {
    template void Exporter::add(QList<Recipe      const *> const & nes);
 
    bool Exporter::close() {
-      if (this->pimpl->failed) {
+      if (this->pimpl->m_failed) {
          return false;
       }
-      if (this->pimpl->writtenToFile) {
+      if (this->pimpl->m_writtenToFile) {
          return true;
       }
 
-      OStreamWriterForQFile outStream(this->pimpl->outFile);
+      OStreamWriterForQFile outStream(this->pimpl->m_outFile);
       JsonUtils::serialize(outStream, this->pimpl->outputDocument, "  ");
 
-      if (this->pimpl->outFile.error() != QFileDevice::NoError || !this->pimpl->outFile.flush()) {
-         this->pimpl->userMessage << this->pimpl->outFile.errorString();
-         this->pimpl->failed = true;
+      if (this->pimpl->m_outFile.error() != QFileDevice::NoError || !this->pimpl->m_outFile.flush()) {
+         this->pimpl->m_userMessage << this->pimpl->m_outFile.errorString();
+         this->pimpl->m_failed = true;
          return false;
       }
-      this->pimpl->writtenToFile = true;
+      this->pimpl->m_writtenToFile = true;
 
       return true;
    }

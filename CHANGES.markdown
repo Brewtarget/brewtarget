@@ -55,6 +55,7 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   were stored and shown wrongly.  Existing prices in these currencies are corrected when you upgrade.  Also corrected
   the currency codes for Sierra Leonean leone (SLE) and Zimbabwe Gold (ZWG), and added the Venezuelan digital bolívar
 * Recipe taste rating - UI does not allow decimals [1186](https://github.com/Brewtarget/brewtarget/issues/1186)
+* Creating new stock purchase - initial prompt for name is disconcerting [1207](https://github.com/Brewtarget/brewtarget/issues/1207)
 * Recipe::tasteRating should be an optional field [1222](https://github.com/Brewtarget/brewtarget/issues/1222)
 
 ### Release Timestamp

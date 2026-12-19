@@ -22,7 +22,6 @@
 #include "editors/FermentableEditor.h"
 
 #include <QIcon>
-#include <QInputDialog>
 
 #include "database/ObjectStoreWrapper.h"
 #include "measurement/Unit.h"

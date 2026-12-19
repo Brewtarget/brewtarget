@@ -27,7 +27,7 @@
 #include "model/StockPurchaseYeast.h"
 #include "widgets/EnumeratedItemsWidget.h"
 
-#define StockPurchaseYeastEditorOptions EditorBaseOptions{ .nameTab = false, .idDisplay = true, .numRecipesUsing = false }
+#define StockPurchaseYeastEditorOptions EditorBaseOptions{ .idDisplay = true, .numRecipesUsing = false }
 /*!
  * \class StockPurchaseYeastEditor
  *

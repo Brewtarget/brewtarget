@@ -18,9 +18,7 @@
  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
 #include "editors/StyleEditor.h"
 
-#include <QInputDialog>
 
-#include "BtHorizontalTabs.h"
 #include "database/ObjectStoreWrapper.h"
 #include "MainWindow.h"
 #include "measurement/Unit.h"
@@ -67,9 +65,6 @@ StyleEditor::StyleEditor(QWidget* parent, QString const editorName) :
       EDITOR_FIELD_NORM(Style, tab_overallImpression  , textEdit_overallImpression, Style::overallImpression),
    });
 
-   // EditorBase doesn't do this for us because we don't put the style name in the tab (possibly because it can be quite
-   // long).
-   this->tabWidget_editor->tabBar()->setStyle(new BtHorizontalTabs);
    return;
 }
 

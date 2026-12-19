@@ -22,6 +22,8 @@
 #include <string_view>
 #include <system_error>
 
+#include <boost/numeric/conversion/cast.hpp>
+
 #include <QDate>
 #include <QDebug>
 #include <QMetaType>
@@ -1131,14 +1133,26 @@ bool JsonRecord::insertValue(QString const & baseFolderPath,
             // Now we found canonical units, we need to find the right string to represent them.  A whole-value field
             // (BeerJSON time) is an integer in the largest unit of the canonical unit system that keeps it whole.
             if (fieldDefinition.type == JsonRecordDefinition::FieldType::WholeValueWithUnits) {
+
+
                Measurement::Amount const amount{value.toDouble(), canonicalUnit};
-               auto const scale = canonicalUnit.getUnitSystem().largestScaleWhereWhole(amount, 1e-4);
-               Measurement::Unit const * const unit = scale ? canonicalUnit.getUnitSystem().scaleUnit(*scale) : nullptr;
-               double const rounded = unit ? std::round(unit->fromCanonical(amount.quantity)) : 0.0;
-               // The upper bound is exclusive: INT64_MAX rounds up to 2^63 as a double.  A smaller unit is a larger
-               // integer, so if this one does not fit, none will.
-               bool const fits = unit && rounded >= -0x1p63 && rounded < 0x1p63;
-               if (!fits) {
+               Measurement::Unit const & unit = canonicalUnit.getUnitSystem().largestUnitWhereWhole(amount, 1e-4);
+               double const rounded = std::round(unit.fromCanonical(amount.quantity));
+               //
+               // It seems pretty unlikely that any real brewing data is going to hit this problem but, in theory, the
+               // value held in a double could be too large to fit in a 64-bit integer.  In practice, I would guess
+               // we're most likely to hit a problem if the double holds `NaN` or infinity (+∞ or −∞), as integers can't
+               // represent these values either.
+               //
+               // Fortunately, we don't have to hard-code all the conversion rules here as Boost can handle it for us.
+               //
+               try {
+                  auto const resultAsInt = boost::numeric_cast<std::int64_t>(rounded);
+                  auto const unitName = unitsMapping->getNameForUnit(unit);
+                  auto & measurementWithUnits = recordDataAsObject[key].emplace_object();
+                  measurementWithUnits.emplace(unitsMapping->unitField.asKey(),  unitName);
+                  measurementWithUnits.emplace(unitsMapping->valueField.asKey(), resultAsInt);
+               } catch (boost::numeric::bad_numeric_cast const &) {
                   qWarning() << Q_FUNC_INFO << "Cannot export" << fieldDefinition.xPath << "because" << value.toDouble()
                              << canonicalUnit << "cannot be represented as a 64-bit integer in the permitted units";
                   userMessage << QObject::tr("The value for \"%1\" in %2 cannot be exported as a BeerJSON integer.")
@@ -1146,10 +1160,6 @@ bool JsonRecord::insertValue(QString const & baseFolderPath,
                                          *this->m_recordDefinition.m_namedEntityClassName);
                   return false;
                }
-               auto const unitName = unitsMapping->getNameForUnit(*unit);
-               auto & measurementWithUnits = recordDataAsObject[key].emplace_object();
-               measurementWithUnits.emplace(unitsMapping->unitField.asKey(),  unitName);
-               measurementWithUnits.emplace(unitsMapping->valueField.asKey(), static_cast<std::int64_t>(rounded));
             } else {
                auto unitName = unitsMapping->getNameForUnit(canonicalUnit);
                qDebug() << Q_FUNC_INFO << std::string(unitName).c_str();

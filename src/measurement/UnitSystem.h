@@ -161,19 +161,20 @@ namespace Measurement {
                                      std::optional<Measurement::UnitSystem::RelativeScale> forcedScale = std::nullopt) const;
 
       /**
-       * \brief Largest scale in this \c UnitSystem for which rounding \c amount to an integer changes the canonical
-       *        quantity by less than \c tolerance.
+       * \brief Largest unit in this UnitSystem for which rounding amount to an integer changes the canonical quantity
+       *        by less than tolerance.
        *
        *        A rounded value of 0 is rejected except in the smallest scale, so a tiny non-zero amount is not reported
        *        as 0 of the largest unit.  Zero itself is whole in every unit and uses the default scale.  If no scale
-       *        is within \c tolerance, the smallest scale is returned so the caller can round there.  Returns
-       *        \c std::nullopt when this \c UnitSystem has no scales.
+       *        is within \c tolerance, the smallest scale is returned so the caller can round there.
+       *
+       *        If this UnitSystem has only one unit, that unit is returned.
        *
        *        This is for callers that must write an integer, such as BeerJSON time.  Display at 0 decimal places
        *        rounds in the scale the boundaries already chose; it does not call this to switch to a finer unit.
        */
-      std::optional<RelativeScale> largestScaleWhereWhole(Measurement::Amount const & amount,
-                                                          double const tolerance) const;
+      Measurement::Unit const & largestUnitWhereWhole(Measurement::Amount const & amount,
+                                                      double const tolerance = 0.0001) const;
 
       /*!
        * \brief Converts 'qstr' (consisting of a decimal amount, optionally followed by a unit string) to the

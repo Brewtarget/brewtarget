@@ -61,6 +61,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/Logging.cpp
     ${repoDir}/src/MainWindow.cpp
     ${repoDir}/src/MashAutoAdjuster.cpp
+    ${repoDir}/src/NewRecipeDialog.cpp
     ${repoDir}/src/OptionDialog.cpp
     ${repoDir}/src/PersistentSettings.cpp
     ${repoDir}/src/PrintAndPreviewDialog.cpp

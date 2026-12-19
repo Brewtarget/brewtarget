@@ -70,7 +70,7 @@ stage you add it at in the recipe.
 
 === Hops
 
-image::screenshots/hopEditor.png["The Main tab of the Hop editor",pdfwidth=75%]
+image::screenshots/hopEditor.png["The General tab of the Hop editor",pdfwidth=75%]
 
 *Alpha Acid*::
 *Actual* is the figure that counts, and should be what is on the packet, as it varies from one crop to the next.  The

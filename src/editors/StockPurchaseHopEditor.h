@@ -27,7 +27,7 @@
 #include "model/StockPurchaseHop.h"
 #include "widgets/EnumeratedItemsWidget.h"
 
-#define StockPurchaseHopEditorOptions EditorBaseOptions{ .nameTab = false, .idDisplay = true, .numRecipesUsing = false }
+#define StockPurchaseHopEditorOptions EditorBaseOptions{ .idDisplay = true, .numRecipesUsing = false }
 /*!
  * \class StockPurchaseHopEditor
  *

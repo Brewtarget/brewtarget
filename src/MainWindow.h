@@ -40,6 +40,8 @@
 
 #include "ui_mainWindow.h"
 
+#include "NewRecipeDialog.h" // For NewRecipeChoices
+
 #include "undoRedo/SimpleUndoableUpdate.h"
 #include "utils/NoCopy.h"
 
@@ -220,7 +222,8 @@ public slots:
    void editRecipeFermentation();
 
    /**
-    * \brief Ask the user for a name, then create a new recipe in the database (see \c createRecipe).
+    * \brief Ask the user for a name, and which mash, boil and fermentation to use (see \c NewRecipeDialog), then create
+    *        a new recipe in the database (see \c createRecipe).
     *
     *        Note that this cannot have a parameter (even a defaultable one), otherwise we won't be able to connect
     *        \c actionNewRecipe to it.
@@ -228,8 +231,17 @@ public slots:
    std::shared_ptr<Recipe> newRecipe();
 
    /**
-    * \brief Create a new recipe called \c name in the database, with a boil, a fermentation, the default sizes, and the
-    *        default equipment (if any), and make it the current recipe.
+    * \brief Create a new recipe in the database, with the name, mash, boil and fermentation specified in \c choices,
+    *        the default sizes, and the default equipment (if any), and make it the current recipe.
+    *
+    *        If \c choices asks for a new mash, it is opened in the mash editor (see \c editRecipeMash), and only added
+    *        to the recipe when the user clicks Save there.
+    */
+   std::shared_ptr<Recipe> createRecipe(NewRecipeChoices const & choices);
+
+   /**
+    * \brief Create a new recipe called \c name in the database, with a new boil, a new fermentation, and no mash.  See
+    *        other overload for details.
     */
    std::shared_ptr<Recipe> createRecipe(QString const & name);
    std::shared_ptr<Recipe> newRecipeInFolder(Folder<Recipe> const * folder);

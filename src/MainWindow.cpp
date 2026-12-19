@@ -52,7 +52,6 @@
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QIcon>
-#include <QInputDialog>
 #include <QIODevice>
 #include <QLinearGradient>
 #include <QLineEdit>
@@ -2777,14 +2776,19 @@ void MainWindow::editHopOfSelectedHopAddition                () { this->pimpl-> 
 void MainWindow::editYeastOfSelectedYeastAddition            () { this->pimpl->      m_yeastAdditionsVeriTable.editSelected(); return; }
 
 std::shared_ptr<Recipe>  MainWindow::newRecipe() {
-   QString const name = QInputDialog::getText(this, tr("Recipe name"), tr("Recipe name:"));
-   if (name.isEmpty()) {
+   std::optional<NewRecipeChoices> const choices = NewRecipeDialog::ask(this);
+   if (!choices) {
       return nullptr;
    }
-   return this->createRecipe(name);
+   return this->createRecipe(*choices);
 }
 
 std::shared_ptr<Recipe> MainWindow::createRecipe(QString const & name) {
+   return this->createRecipe(NewRecipeChoices{.name = name});
+}
+
+std::shared_ptr<Recipe> MainWindow::createRecipe(NewRecipeChoices const & choices) {
+   QString const & name = choices.name;
    std::shared_ptr<Recipe> newRec = std::make_shared<Recipe>(name);
 
    // bad things happened -- let somebody know
@@ -2797,35 +2801,67 @@ std::shared_ptr<Recipe> MainWindow::createRecipe(QString const & name) {
    ObjectStoreWrapper::insert(newRec);
 
    //
-   // .:TODO:. For the moment, we still assume that every Recipe has a Boil and a Fermentation.  Also, for the moment,
-   // we also create a new boil and fermentation for every Recipe.  In time, I'd like to extend the UI so that, when you
-   // input the name for your new Recipe, you also select Mash, Boil, Fermentation (all either from "List of existing"
-   // or "Make new").
+   // .:TODO:. For the moment, we still assume that every Recipe has a Boil and a Fermentation, so the user can choose
+   // an existing one or have us create a new one, but not have none.
    //
-   std::shared_ptr<Boil> newBoil = std::make_shared<Boil>(tr("Automatically-created Boil for %1").arg(name));
-   // NB: Recipe::setBoil will ensure Boil is stored in the database
-   newRec->setBoil(newBoil);
-   // Since we're auto-creating a Boil, it might as well start out with the "standard" profile
-   newBoil->ensureStandardProfile();
+   // If we create the boil, we also set its sizes etc below.  If the user chose an existing one, we leave it alone, as
+   // other recipes might be using it.
+   //
+   std::shared_ptr<Boil> newBoil = nullptr;
+   if (choices.boil) {
+      newRec->setBoil(choices.boil);
+   } else {
+      newBoil = std::make_shared<Boil>(tr("Automatically-created Boil for %1").arg(name));
+      // NB: Recipe::setBoil will ensure Boil is stored in the database
+      newRec->setBoil(newBoil);
+      // Since we're auto-creating a Boil, it might as well start out with the "standard" profile
+      newBoil->ensureStandardProfile();
+   }
 
-   std::shared_ptr<Fermentation> newFermentation =
-      std::make_shared<Fermentation>(tr("Automatically-created Fermentation for %1").arg(name));
-   // NB: Recipe::setFermentation will ensure Fermentation is stored in the database
-   newRec->setFermentation(newFermentation);
+   if (choices.fermentation) {
+      newRec->setFermentation(choices.fermentation);
+   } else {
+      std::shared_ptr<Fermentation> newFermentation =
+         std::make_shared<Fermentation>(tr("Automatically-created Fermentation for %1").arg(name));
+      // NB: Recipe::setFermentation will ensure Fermentation is stored in the database
+      newRec->setFermentation(newFermentation);
+      //
+      // As with the Boil, we give the new Fermentation a minimal profile -- in this case a single primary fermentation
+      // step -- which the user can then edit.  This is the same thing the database migration does for older Recipes
+      // ("we assume everything has a primary fermentation").  Apart from anything else, a Fermentation must have at
+      // least one step in dotBeer (and BeerJSON), so a new Recipe would otherwise not be exportable until the user had
+      // added one.
+      //
+      newFermentation->add(std::make_shared<FermentationStep>(tr("Primary fermentation for %1").arg(name)));
+   }
+
    //
-   // As with the Boil, we give the new Fermentation a minimal profile -- in this case a single primary fermentation
-   // step -- which the user can then edit.  This is the same thing the database migration does for older Recipes ("we
-   // assume everything has a primary fermentation").  Apart from anything else, a Fermentation must have at least one
-   // step in dotBeer (and BeerJSON), so a new Recipe would otherwise not be exportable until the user had added one.
+   // If the user chose an existing mash, use it.  (If they asked for a new mash, we create it at the end, once this is
+   // the current recipe -- see below.)
    //
-   newFermentation->add(std::make_shared<FermentationStep>(tr("Primary fermentation for %1").arg(name)));
+   if (!choices.createMash && choices.mash) {
+      std::shared_ptr<Mash> mash = choices.mash;
+      //
+      // As in setForRecipe<Mash>, a mash that adjusts automatically to the recipe that uses it (see Mash::autoAdjust)
+      // can't be shared with another recipe.  Here, we don't ask, because the user has just chosen the mash for a new
+      // recipe, so there is nothing else sensible to do other than use a copy.
+      //
+      if (mash->keptInSync() && !RecipeUtils::recipesUsing(*mash).isEmpty()) {
+         std::shared_ptr<Mash> copy = ObjectStoreWrapper::insertCopyOf(*mash);
+         copy->setName(Mash::tr("%1 (copy for %2)").arg(mash->name(), name));
+         mash = copy;
+      }
+      newRec->setMash(mash);
+   }
 
    // Set the following stuff so everything appears nice
    // and the calculations don't divide by zero... things like that.
    newRec ->setBatchSize_l   (PersistentSettings::value_ck(PersistentSettings::Names::defaultBatchSize_l   , Recipe::default_batchSize_l).toDouble());
-   newBoil->setPreBoilSize_l (PersistentSettings::value_ck(PersistentSettings::Names::defaultPreBoilSize_l , Boil::default_preBoilSize_l).toDouble());
    newRec ->setEfficiency_pct(PersistentSettings::value_ck(PersistentSettings::Names::defaultEfficiency_pct, Recipe::default_efficiency_pct).toDouble());
-   newBoil->setBoilTime_mins (PersistentSettings::value_ck(PersistentSettings::Names::defaultBoilTime_mins , Boil::default_boilTime_mins).toDouble());
+   if (newBoil) {
+      newBoil->setPreBoilSize_l (PersistentSettings::value_ck(PersistentSettings::Names::defaultPreBoilSize_l , Boil::default_preBoilSize_l).toDouble());
+      newBoil->setBoilTime_mins (PersistentSettings::value_ck(PersistentSettings::Names::defaultBoilTime_mins , Boil::default_boilTime_mins).toDouble());
+   }
 
    // We need a valid key, so insert the recipe before we add equipment
    if (QVariant const defEquipKey = PersistentSettings::value_ck(PersistentSettings::Names::defaultEquipmentKey, -1);
@@ -2834,19 +2870,31 @@ std::shared_ptr<Recipe> MainWindow::createRecipe(QString const & name) {
       // database
       if (auto const equipment = ObjectStoreWrapper::getById<Equipment>(defEquipKey.toInt())) {
          newRec->setBatchSize_l( equipment->fvBatchSize_l() );
-         newBoil->setPreBoilSize_l( equipment->defaultPreBoilSize_l(newBoil->boilTime_mins()) );
+         if (newBoil) {
+            newBoil->setPreBoilSize_l( equipment->defaultPreBoilSize_l(newBoil->boilTime_mins()) );
+         }
          newRec->setEquipment(equipment);
       }
    }
 
    this->setTreeSelection(treeView_recipe->findElement(newRec.get()));
    this->setRecipe(newRec.get());
+
+   //
+   // Now that the new recipe is the current one, if the user asked for a new mash, we open the mash editor in the same
+   // way as if they had clicked "Edit mash" on a recipe without a mash.  This means the user can add steps to the new
+   // mash straight away, and that it only gets added to the recipe if they click Save.
+   //
+   if (choices.createMash) {
+      this->editRecipeMash();
+   }
+
    return newRec;
 }
 
 std::shared_ptr<Recipe> MainWindow::newRecipeInFolder(Folder<Recipe> const * folder) {
    auto newRec = this->newRecipe();
-   // newRec will be null if the user cancelled when asked for the recipe name
+   // newRec will be null if the user cancelled the new recipe dialog
    if (newRec) {
       newRec->setContainedInFolder(folder);
    }

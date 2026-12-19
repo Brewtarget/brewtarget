@@ -24,7 +24,7 @@
 #include "editors/EditorBase.h"
 #include "model/StockUseIngredient.h"
 
-#define StockUseFermentableEditorOptions EditorBaseOptions{ .nameTab = false, .idDisplay = true, .numRecipesUsing = false }
+#define StockUseFermentableEditorOptions EditorBaseOptions{ .idDisplay = true, .numRecipesUsing = false }
 class StockUseFermentableEditor :
    public QDialog,
    public Ui::stockUseIngredientEditor,
@@ -40,7 +40,7 @@ public:
    EDITOR_COMMON_DECL(StockUseFermentable, StockUseFermentableEditorOptions)
 };
 
-#define StockUseHopEditorOptions EditorBaseOptions{ .nameTab = false, .idDisplay = true, .numRecipesUsing = false }
+#define StockUseHopEditorOptions EditorBaseOptions{ .idDisplay = true, .numRecipesUsing = false }
 class StockUseHopEditor :
    public QDialog,
    public Ui::stockUseIngredientEditor,
@@ -56,7 +56,7 @@ public:
    EDITOR_COMMON_DECL(StockUseHop, StockUseHopEditorOptions)
 };
 
-#define StockUseMiscEditorOptions EditorBaseOptions{ .nameTab = false, .idDisplay = true, .numRecipesUsing = false }
+#define StockUseMiscEditorOptions EditorBaseOptions{ .idDisplay = true, .numRecipesUsing = false }
 class StockUseMiscEditor :
    public QDialog,
    public Ui::stockUseIngredientEditor,
@@ -72,7 +72,7 @@ public:
    EDITOR_COMMON_DECL(StockUseMisc, StockUseMiscEditorOptions)
 };
 
-#define StockUseYeastEditorOptions EditorBaseOptions{ .nameTab = false, .idDisplay = true, .numRecipesUsing = false }
+#define StockUseYeastEditorOptions EditorBaseOptions{ .idDisplay = true, .numRecipesUsing = false }
 class StockUseYeastEditor :
    public QDialog,
    public Ui::stockUseIngredientEditor,
