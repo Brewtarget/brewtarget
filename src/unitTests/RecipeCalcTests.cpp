@@ -3514,6 +3514,142 @@ void RecipeCalcTests::testAdditionStepsFollowStepChanges() {
    return;
 }
 
+void RecipeCalcTests::testKettleSouring() {
+   qDebug() << Q_FUNC_INFO << "Starting";
+
+   //
+   // Make sure we put the IBU formula back to what TestEnvironment set, however we exit this function
+   //
+   struct RestoreIbuFormula {
+      Ibu::Formula const saved = IbuMethods::formula;
+      ~RestoreIbuFormula() { IbuMethods::formula = saved; }
+   } restoreIbuFormula;
+   IbuMethods::formula = Ibu::Formula::Smph;
+
+   auto recipe = std::make_shared<Recipe>("Kettle Souring Test");
+   ObjectStoreWrapper::insert(recipe);
+   recipe->setBatchSize_l(20.0);
+   recipe->setEquipment(this->pimpl->m_equipFiveGalNoLoss);
+   auto boil = recipe->nonOptBoil();
+   boil->setPreBoilSize_l(24.0);
+   boil->setBoilTime_mins(60.0);
+
+   auto grain = std::make_shared<RecipeAdditionFermentable>("Kettle Souring Test Grain");
+   grain->setFermentable(this->pimpl->m_twoRow.get());
+   grain->setStage(RecipeAddition::Stage::Mash);
+   grain->setQuantity(5.0);
+   grain->setMeasure(Measurement::PhysicalQuantity::Mass);
+   recipe->addAddition(grain);
+
+   auto hops = std::make_shared<RecipeAdditionHop>("Kettle Souring Test Boil 60");
+   hops->setHop(this->pimpl->m_cascade_4pct.get());
+   hops->setStage(RecipeAddition::Stage::Boil);
+   hops->setStep(2);
+   hops->setAddAtTime_mins(60.0);
+   hops->setQuantity(0.050);
+   hops->setMeasure(Measurement::PhysicalQuantity::Mass);
+   hops = recipe->addAddition(hops);
+
+   auto mash = std::make_shared<Mash>("Kettle Souring Test Mash");
+   ObjectStoreWrapper::insert(mash);
+   auto strike = std::make_shared<MashStep>("Strike");
+   strike->setType(MashStep::Type::Infusion);
+   strike->setStartTemp_c(66.0);
+   strike->setStepTime_mins(60.0);
+   strike->setAmount_l(24.0);
+   mash->add(strike);
+   auto kettleSour = std::make_shared<MashStep>("Kettle sour");
+   kettleSour->setType(MashStep::Type::SouringWort);
+   kettleSour->setStartTemp_c(40.0);
+   kettleSour->setStepTime_mins(48.0 * 60.0);
+   mash->add(kettleSour);
+   recipe->setMash(mash);
+
+   //
+   // The souring culture (very attenuative, very flocculent) is pitched at the kettle souring step, and comes before
+   // the ale yeast in the recipe.  Neither its attenuation nor its flocculation should be used.
+   //
+   auto makeYeast = [](QString const & name, Yeast::Type const type, Yeast::Flocculation const flocculation,
+                       double const attenuation_pct) {
+      auto yeast = std::make_shared<Yeast>(name);
+      yeast->setType(type);
+      yeast->setFlocculation(flocculation);
+      yeast->setAttenuationMin_pct(attenuation_pct);
+      yeast->setAttenuationMax_pct(attenuation_pct);
+      ObjectStoreWrapper::insert(yeast);
+      return yeast;
+   };
+   auto lacto = makeYeast("Kettle Souring Test Lacto", Yeast::Type::Lacto, Yeast::Flocculation::VeryHigh, 95.0);
+   auto ale   = makeYeast("Kettle Souring Test Ale"  , Yeast::Type::Ale  , Yeast::Flocculation::Low     , 70.0);
+   auto lactoAddition = std::make_shared<RecipeAdditionYeast>(*recipe, *lacto);
+   lactoAddition->setStage(RecipeAddition::Stage::Mash);
+   lactoAddition->setStep(2);
+   lactoAddition->setQuantity(1.0);
+   lactoAddition->setMeasure(Measurement::PhysicalQuantity::Count);
+   lactoAddition = recipe->addAddition(lactoAddition);
+   auto aleAddition = std::make_shared<RecipeAdditionYeast>(*recipe, *ale);
+   aleAddition->setStage(RecipeAddition::Stage::Fermentation);
+   aleAddition->setStep(1);
+   aleAddition->setQuantity(1.0);
+   aleAddition->setMeasure(Measurement::PhysicalQuantity::Count);
+   recipe->addAddition(aleAddition);
+
+   QCOMPARE(recipe->yeastAdditions().size(), 2);
+   QCOMPARE(recipe->fermentingYeastAdditions().size(), 1);
+   QVERIFY(recipe->fermentingYeastAdditions().first()->yeast() == ale.get());
+
+   double const fgWithLacto  = recipe->fg();
+   double const ibuWithLacto = recipe->ibuFromHopAddition(*hops);
+   QVERIFY(fgWithLacto > 1.005);
+   QVERIFY(ibuWithLacto > 1.0);
+
+   //
+   // The brewing instructions name the souring culture
+   //
+   recipe->generateInstructions();
+   bool foundSouring = false;
+   for (auto const & instruction : recipe->instructions()) {
+      if (instruction->directions().contains(lacto->name())) {
+         qDebug() << Q_FUNC_INFO << "Souring instruction:" << instruction->directions();
+         QVERIFY(instruction->directions().contains("pitch"));
+         foundSouring = true;
+      }
+   }
+   QVERIFY2(foundSouring, "Souring culture not mentioned in instructions");
+
+   //
+   // Taking the souring culture out of the recipe makes no difference to FG or IBUs
+   //
+   recipe->removeAddition(lactoAddition);
+   QCOMPARE(recipe->yeastAdditions().size(), 1);
+   QVERIFY(fuzzyComp(recipe->fg()                     , fgWithLacto , 0.0001));
+   QVERIFY(fuzzyComp(recipe->ibuFromHopAddition(*hops), ibuWithLacto, 0.0001));
+
+   //
+   // With an end pH on the kettle souring step, and no pH on the boil steps, SMPH uses the souring pH as the post-boil
+   // pH, which lowers the IBUs
+   //
+   kettleSour->setEndAcidity_pH(3.4);
+   double const ibuSoured = recipe->ibuFromHopAddition(*hops);
+   qDebug() << Q_FUNC_INFO << "SMPH IBUs: unsoured" << ibuWithLacto << ", soured to pH 3.4" << ibuSoured;
+   QVERIFY(ibuSoured < ibuWithLacto * 0.95);
+
+   // Other formulae don't use pH
+   IbuMethods::formula = Ibu::Formula::Tinseth;
+   double const tinsethSoured = recipe->ibuFromHopAddition(*hops);
+   kettleSour->setEndAcidity_pH(std::nullopt);
+   QVERIFY(fuzzyComp(recipe->ibuFromHopAddition(*hops), tinsethSoured, 0.0001));
+   kettleSour->setEndAcidity_pH(3.4);
+   IbuMethods::formula = Ibu::Formula::Smph;
+
+   // A pH on a boil step takes precedence
+   auto const boilSteps = boil->boilSteps();
+   QVERIFY(boilSteps.size() >= 2);
+   boilSteps[1]->setEndAcidity_pH(5.75);
+   QVERIFY(fuzzyComp(recipe->ibuFromHopAddition(*hops), ibuWithLacto, 0.0001));
+   return;
+}
+
 void RecipeCalcTests::testMashFinalRestTemp() {
    auto mash = std::make_shared<Mash>("Mash For Final Rest Temp");
    ObjectStoreWrapper::insert(mash);

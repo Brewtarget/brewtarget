@@ -76,6 +76,12 @@ private slots:
    void testSuggestedTargetMashPh();
 
    /**
+    * \brief With mash and sparge water treated separately, acid added at a kettle souring step doesn't count towards
+    *        the mash pH, and souring steps are ignored for the suggested target mash pH
+    */
+   void testKettleSouringAcid();
+
+   /**
     * \brief The water profiles in \c data/DefaultContent006-MashAndWaterProfiles.beer import, and Auto-Adjust can
     *        match all the style target profiles from RO water using its default salts
     */

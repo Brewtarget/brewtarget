@@ -170,7 +170,14 @@ Wort* step is kettle souring: the wort is run off, cooled and soured (usually wi
 boil.  So it comes after all the other steps, including the sparge.  Set the time to how long you expect the souring
 to take and, if you like, the *Start Acidity* and *End Acidity* to the pH you start from and are aiming for.  These
 show up in the brewing instructions.  Souring steps are not counted in the mash's total time, as they usually take a
-day or more.  Otherwise {app-name} does not (yet) do anything with them in its calculations.
+day or more.
++
+To include the souring culture in the recipe, add it as a yeast at the *Mash* stage, on the souring step.  The
+brewing instructions then name it, and it is not counted when working out the final gravity (as it is killed in the
+boil, it doesn't ferment the beer).  If none of the boil steps has an end pH, the *End Acidity* of a *Souring Wort*
+step is used as the pH of the boil in the SMPH IBU calculation, as the low pH of soured wort noticeably reduces hop
+utilization.  If you treat mash and sparge water separately, acid added at a *Souring Wort* step doesn't count
+towards the mash pH.
 
 The main fields of a step are:
 

@@ -1217,6 +1217,7 @@ add_test(NAME RecipeCalcTests.testBoilChangesRecalculate            COMMAND ./${
 add_test(NAME RecipeCalcTests.testPostBoilIbus                      COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testPostBoilIbus                     )
 add_test(NAME RecipeCalcTests.testPostBoilRampTime                  COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testPostBoilRampTime                 )
 add_test(NAME RecipeCalcTests.testIbuFormulas                       COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testIbuFormulas                      )
+add_test(NAME RecipeCalcTests.testKettleSouring                     COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testKettleSouring                    )
 add_test(NAME RecipeCalcTests.testInventory                         COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testInventory                        )
 add_test(NAME RecipeCalcTests.testStockCheck                        COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testStockCheck                       )
 add_test(NAME RecipeCalcTests.testYeastPacketStock                  COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testYeastPacketStock                 )
@@ -1269,6 +1270,7 @@ add_test(NAME WaterAutoAdjusterTests.testMashPh                     COMMAND ./${
 add_test(NAME WaterAutoAdjusterTests.testAcidAmounts                COMMAND ./${fileName_unitTestRunner} WaterAutoAdjusterTests testAcidAmounts               )
 add_test(NAME WaterAutoAdjusterTests.testRecipeUndoAndKeepInSync    COMMAND ./${fileName_unitTestRunner} WaterAutoAdjusterTests testRecipeUndoAndKeepInSync   )
 add_test(NAME WaterAutoAdjusterTests.testSuggestedTargetMashPh      COMMAND ./${fileName_unitTestRunner} WaterAutoAdjusterTests testSuggestedTargetMashPh     )
+add_test(NAME WaterAutoAdjusterTests.testKettleSouringAcid          COMMAND ./${fileName_unitTestRunner} WaterAutoAdjusterTests testKettleSouringAcid         )
 add_test(NAME WaterAutoAdjusterTests.testExampleProfiles            COMMAND ./${fileName_unitTestRunner} WaterAutoAdjusterTests testExampleProfiles           )
 
 #=================================Installs=====================================
