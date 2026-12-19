@@ -1,7 +1,6 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * qtModels/tableModels/TableModelBase.h is part of Brewtarget, and is copyright the following authors 2023-2026:
  *   • Matt Young <mfsy@yahoo.com>
- *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -23,7 +22,6 @@
 #include <utility> // For std::pair
 #include <vector>
 
-#include <QHash>
 #include <QList>
 #include <QModelIndex>
 #include <QString>
@@ -351,7 +349,6 @@ public:
       if (rowNum >= 0)  {
          this->derived().beginRemoveRows(QModelIndex(), rowNum, rowNum);
          this->derived().disconnect(item.get(), nullptr, &this->derived(), nullptr);
-         this->m_enteredTimes.removeIf([&](auto it) { return it.key().first == item.get(); });
          this->m_rows.removeAt(rowNum);
 
          this->derived().removed(item);
@@ -483,7 +480,6 @@ protected:
     * \brief Clear the model.
     */
    void removeAll() {
-      this->m_enteredTimes.clear();
       int const size = static_cast<int>(this->m_rows.size());
       if (size > 0) {
          this->derived().beginRemoveRows(QModelIndex(), 0, size - 1);
@@ -604,38 +600,14 @@ protected:
 //         Q_FUNC_INFO << columnInfo.columnFqName << ", propertyPath:" << columnInfo.propertyPath << "TypeInfo:" <<
 //         typeInfo << ", modelData:" << modelData;
 
-      auto scale = columnInfo.getForcedRelativeScale();
-      if (!this->m_enteredTimes.isEmpty()) {
-         auto const entry = this->m_enteredTimes.constFind({row.get(), index.column()});
-         if (entry != this->m_enteredTimes.cend()) {
-            if (entry->value != modelData) {
-               this->m_enteredTimes.erase(entry);
-            } else if (!scale) {
-               scale = entry->scale;
-            }
-         }
-      }
       return PropertyHelper::readDataFromPropertyValue(modelData,
                                                        typeInfo,
                                                        role,
                                                        columnInfo.extras.has_value(),
                                                        columnInfo.getForcedSystemOfMeasurement(),
-                                                       scale,
+                                                       columnInfo.getForcedRelativeScale(),
                                                        columnInfo.getForcedDecimalPlaces());
 
-   }
-
-   // A change from "7 days" to "1 week" leaves the stored minutes unchanged. Refresh the cell even when
-   // the property setter emits no change notification. Key by object so the unit follows the row.
-   void rememberTimeScale(QModelIndex const & index, std::optional<Measurement::UnitSystem::RelativeScale> scale) {
-      auto const & row = this->m_rows.at(index.row());
-      if (scale) {
-         auto const value = this->get_ColumnInfo(index).propertyPath.getValue(*row);
-         this->m_enteredTimes.insert({row.get(), index.column()}, EnteredTime{value, *scale});
-      } else {
-         this->m_enteredTimes.remove({row.get(), index.column()});
-      }
-      emit this->derived().dataChanged(index, index, {Qt::DisplayRole, Qt::EditRole});
    }
 
    /**
@@ -652,7 +624,7 @@ protected:
    bool writeDataToModel(QModelIndex const & index,
                          QVariant const & value,
                          int const role,
-                         std::optional<Measurement::PhysicalQuantity> physicalQuantity = std::nullopt) {
+                         std::optional<Measurement::PhysicalQuantity> physicalQuantity = std::nullopt) const {
       //
       // This gets called from a stack along the following lines:
       //
@@ -672,23 +644,14 @@ protected:
 
       TypeInfo const & typeInfo = columnInfo.typeInfo;
 
-      auto const forcedScale = columnInfo.getForcedRelativeScale();
-      auto const * quantity = std::get_if<Measurement::PhysicalQuantity>(&*typeInfo.fieldType);
-      bool const isTime = quantity && *quantity == Measurement::PhysicalQuantity::Time;
-      std::optional<Measurement::UnitSystem::RelativeScale> enteredScale;
-      bool const written = PropertyHelper::writeDataToProperty(*row,
-                                                               columnInfo.propertyPath,
-                                                               typeInfo,
-                                                               value,
-                                                               columnInfo.extras,
-                                                               columnInfo.getForcedSystemOfMeasurement(),
-                                                               forcedScale,
-                                                               physicalQuantity,
-                                                               isTime && !forcedScale ? &enteredScale : nullptr);
-      if (written && isTime) {
-         this->rememberTimeScale(index, enteredScale);
-      }
-      return written;
+      return PropertyHelper::writeDataToProperty(*row,
+                                                 columnInfo.propertyPath,
+                                                 typeInfo,
+                                                 value,
+                                                 columnInfo.extras,
+                                                 columnInfo.getForcedSystemOfMeasurement(),
+                                                 columnInfo.getForcedRelativeScale(),
+                                                 physicalQuantity);
    }
 
    /**
@@ -932,13 +895,6 @@ protected:
    //================================================ Member Variables =================================================
 
    QList< std::shared_ptr<NE> > m_rows;
-
-private:
-   struct EnteredTime {
-      QVariant value;
-      Measurement::UnitSystem::RelativeScale scale;
-   };
-   mutable QHash<std::pair<NE const *, int>, EnteredTime> m_enteredTimes;
 };
 
 

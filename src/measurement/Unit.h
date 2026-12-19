@@ -6,7 +6,6 @@
  *   • Mik Firestone <mikfire@gmail.com>
  *   • Philip Greggory Lee <rocketman768@gmail.com>
  *   • Rob Taylor <robtaylor@floopily.org>
- *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -138,14 +137,6 @@ namespace Measurement {
        * \brief The unit name will be the singular of the commonly used abbreviation.
        */
       QString getDisplayAbbreviation() const;
-
-      /**
-       * \brief Abbreviation for \c quantity after it has been rounded to \c precision decimal places.
-       *
-       *        Minutes, hours, days and weeks use Qt's plural forms. Pass -1 for the default general
-       *        number format used when streaming an Amount.
-       */
-      QString getDisplayAbbreviation(double const quantity, int const precision) const;
 
       //! \return \c true if the Unit has the supplied abbreviation
       bool hasAbbreviation(QString const & abbreviation) const;

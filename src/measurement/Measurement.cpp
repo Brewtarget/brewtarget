@@ -4,7 +4,6 @@
  *   • Matt Young <mfsy@yahoo.com>
  *   • Mik Firestone <mikfire@gmail.com>
  *   • Philip Greggory Lee <rocketman768@gmail.com>
- *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -352,8 +351,7 @@ QString Measurement::displayThickness(double const thick_lkg, bool const showUni
 Measurement::Amount Measurement::qStringToSI(QString const & qstr,
                                              Measurement::PhysicalQuantity const physicalQuantity,
                                              std::optional<Measurement::SystemOfMeasurement> forcedSystemOfMeasurement,
-                                             std::optional<Measurement::UnitSystem::RelativeScale> forcedScale,
-                                             std::optional<Measurement::UnitSystem::RelativeScale> * enteredScale) {
+                                             std::optional<Measurement::UnitSystem::RelativeScale> forcedScale) {
    // Commented out this log statement as it otherwise takes up a lot of log space
 //   qDebug() <<
 //      Q_FUNC_INFO << "Input" << qstr << "of" << physicalQuantity << "; forcedSystemOfMeasurement=" <<
@@ -379,5 +377,5 @@ Measurement::Amount Measurement::qStringToSI(QString const & qstr,
       defaultUnit = &Measurement::Unit::getCanonicalUnit(physicalQuantity);
    }
 
-   return displayUnitSystem.qstringToSI(qstr, *defaultUnit, enteredScale);
+   return displayUnitSystem.qstringToSI(qstr, *defaultUnit);
 }

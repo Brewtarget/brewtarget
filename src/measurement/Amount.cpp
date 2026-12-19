@@ -1,7 +1,6 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * measurement/Amount.cpp is part of Brewtarget, and is copyright the following authors 2022-2026:
  *   • Matt Young <mfsy@yahoo.com>
- *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -122,7 +121,7 @@ template<class S>
 S & operator<<(S & stream, Measurement::Amount const & amount) {
    // QDebug puts extra spaces around each thing you output but QTextStream does not (I think), so, to get the right gap
    // between the quantity and the unit, we need to be a bit heavy-handed.
-   stream << QString("%1 %2").arg(amount.quantity).arg(amount.unit->getDisplayAbbreviation(amount.quantity, -1));
+   stream << QString("%1 %2").arg(amount.quantity).arg(amount.unit->getDisplayAbbreviation());
    return stream;
 }
 

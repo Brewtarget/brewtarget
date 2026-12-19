@@ -1106,8 +1106,7 @@ bool JsonRecord::insertValue(QString const & baseFolderPath,
          // by the above-mentioned convention, be the right one for the NamedEntity property.
          //
          if (Optional::removeOptionalWrapperIfPresent<double>(value, propertyIsOptional) &&
-             (fieldDefinition.type == JsonRecordDefinition::FieldType::WholeValueWithUnits ||
-              okToWrite(this->m_recordDefinition, key, value.toDouble()))) {
+             okToWrite(this->m_recordDefinition, key, value.toDouble())) {
             // It's definitely a coding error if there is no unit decoder mapping for a field declared to require
             // one
             Q_ASSERT(std::holds_alternative<JsonMeasureableUnitsMapping const *>(fieldDefinition.valueDecoder));

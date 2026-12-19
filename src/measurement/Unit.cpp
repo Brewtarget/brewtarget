@@ -20,16 +20,11 @@
  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
 #include "measurement/Unit.h"
 
-#include <algorithm>
-#include <cmath>
-
 #include <iostream>
-#include <iterator>
 #include <limits>
 #include <mutex>    // For std::once_flag etc
 #include <string>
 
-#include <QCoreApplication>
 #include <QStringList>
 #include <QRegularExpression>
 #include <QDebug>
@@ -93,57 +88,6 @@ namespace {
 
    QMap<Measurement::PhysicalQuantity, Measurement::Unit const *> physicalQuantityToCanonicalUnit;
 
-   // Use the same numerus messages for display and parsing. The seconds symbol "s" is invariant.
-   struct TimeUnitLabel {
-      Measurement::Unit const * unit;
-      char const * source;
-
-      QString translatedSuffix(int const count) const {
-         QString text = QCoreApplication::translate("QObject", this->source, nullptr, count);
-         QString const number = QString::number(count);
-         if (text == QString::fromUtf8(this->source).replace("%n", number)) {
-            // Without a catalog Qt returns the source text, e.g. "2 day(s)".
-            return {};
-         }
-         return text.remove(number).trimmed();
-      }
-   };
-   constexpr TimeUnitLabel timeUnitLabels[] {
-      //: Duration in minutes. Keep %n followed by the unit. Only the unit is used after the formatted number.
-      {&Measurement::Units::minutes, QT_TRANSLATE_N_NOOP("QObject", "%n min(s)")},
-      //: Duration in hours. Keep %n followed by the unit. Only the unit is used after the formatted number.
-      {&Measurement::Units::hours,   QT_TRANSLATE_N_NOOP("QObject", "%n hr(s)")},
-      //: Duration in days. Keep %n followed by the unit. Only the unit is used after the formatted number.
-      {&Measurement::Units::days,    QT_TRANSLATE_N_NOOP("QObject", "%n day(s)")},
-      //: Duration in weeks. Keep %n followed by the unit. Only the unit is used after the formatted number.
-      {&Measurement::Units::weeks,   QT_TRANSLATE_N_NOOP("QObject", "%n week(s)")},
-   };
-
-   // The translator can change after the static lookups are built. An edit can also change just the number,
-   // leaving the old plural form in the field. Probe counts covering Qt's singular, dual, few, many and zero
-   // forms, including languages with special rules for the last digit or the last two digits.
-   std::pair<Measurement::Unit const *, qsizetype> localizedTimeSuffix(QString const & text,
-                                                                      Qt::CaseSensitivity const sensitivity) {
-      Measurement::Unit const * match = nullptr;
-      qsizetype longest = 0;
-      for (auto const & label : timeUnitLabels) {
-         for (int const count : {1, 2, 5, 0, 3, 4, 6, 10, 11, 21, 100}) {
-            QString const word = label.translatedSuffix(count);
-            if (word.size() <= longest || !text.startsWith(word, sensitivity)) {
-               continue;
-            }
-            if (word.size() == text.size()) {
-               return {label.unit, word.size()};
-            }
-            if (text.at(word.size()).isSpace()) {
-               match = label.unit;
-               longest = word.size();
-            }
-         }
-      }
-      return {match, longest};
-   }
-
    /**
     * \brief Get all units matching a given name (ie abbreviation) and physical quantity
     *
@@ -164,20 +108,20 @@ namespace {
       // Commented out this log statement as it otherwise takes up a lot of log space
 //      qDebug() << Q_FUNC_INFO << name << "has" << matches.length() << "case-insensitive match(es)";
 
-      // If we ever want to do case-sensitive matching (which we think should be rare), the simplest thing is just to go
-      // through all the case-insensitive matches and exclude those that aren't an exact match
-      if (!caseInsensitiveMatching) {
-         matches.removeIf([&abbreviation](auto const unit) { return !unit->hasAbbreviation(abbreviation); });
+      if (caseInsensitiveMatching) {
+         return matches;
       }
 
-      if (matches.isEmpty() && physicalQuantity == Measurement::PhysicalQuantity::Time) {
-         auto const sensitivity = caseInsensitiveMatching ? Qt::CaseInsensitive : Qt::CaseSensitive;
-         auto const [unit, length] = localizedTimeSuffix(abbreviation, sensitivity);
-         if (unit && length == abbreviation.size()) {
-            matches.append(unit);
+      // If we ever want to do case-sensitive matching (which we think should be rare), the simplest thing is just to go
+      // through all the case-insensitive matches and exclude those that aren't an exact match
+      decltype(matches) filteredMatches;
+      for (auto const match : matches) {
+         if (match->hasAbbreviation(abbreviation)) {
+            filteredMatches.append(match);
          }
       }
-      return matches;
+      qDebug() << Q_FUNC_INFO << abbreviation << "has" << filteredMatches.length() << "case-sensitive match(es)";
+      return filteredMatches;
    }
 
    /**
@@ -190,11 +134,18 @@ namespace {
       // Need this before we reference unitNameLookup or physicalQuantityToCanonicalUnit
       std::call_once(initFlag_Lookups, &Measurement::Unit::initialiseLookups);
 
-      auto allMatches = getMatchingUnits(abbreviation, Measurement::PhysicalQuantity::Time, true);
+      QList<Measurement::Unit const *> allMatches;
       for (auto const & key : unitAbbreviationLookup.uniqueKeys()) {
-         if (key.physicalQuantity != Measurement::PhysicalQuantity::Time &&
-             abbreviation.toLower() == key.lowerCaseUnitAbbreviation) {
-            allMatches.append(unitAbbreviationLookup.values(key));
+
+         if (abbreviation.toLower() == key.lowerCaseUnitAbbreviation) {
+            auto matches = unitAbbreviationLookup.values(key);
+            allMatches.append(matches);
+            qDebug() <<
+               Q_FUNC_INFO << "Added" << matches.length() << "matches for" << key.lowerCaseUnitAbbreviation << "/" <<
+               key.physicalQuantity << ":";
+            for (auto const & match : matches) {
+               qDebug() << Q_FUNC_INFO << " - " << match;
+            }
          }
       }
       return allMatches;
@@ -214,7 +165,7 @@ namespace {
                               double const fromQuantity) {
       double const canonicalQuantity = fromUnit.toCanonical(fromQuantity).quantity;
       double const toQuantity        = toUnit.fromCanonical(canonicalQuantity);
-      return QString("%1 %2").arg(Measurement::displayQuantity(toQuantity, 3)).arg(toUnit.getDisplayAbbreviation(toQuantity, 3));
+      return QString("%1 %2").arg(Measurement::displayQuantity(toQuantity, 3)).arg(toUnit.getDisplayAbbreviation());
    }
 
 
@@ -392,12 +343,12 @@ std::pair<double, QString> Measurement::Unit::splitAmountString(QString const & 
       //
       // For the units, we have to be a bit careful.  We used to use "\\w" to match "word characters" for the unit name.
       // This was fine when we had "simple" unit names such as "kg" and "floz", but it breaks for names containing
-      // symbols, such as "L/kg" or "c/g·C". Translated unit names can also contain spaces.
+      // symbols, such as "L/kg" or "c/g·C".  Instead, we have to match non-space characters
       //
       "((?:\\d+" + QRegularExpression::escape(Localization::getLocale().groupSeparator()) + ")?\\d+(?:" +
       QRegularExpression::escape(Localization::getLocale().decimalPoint()) + "\\d+)?|" +
-      QRegularExpression::escape(Localization::getLocale().decimalPoint()) + "\\d+)\\s*(.*)",
-      QRegularExpression::UseUnicodePropertiesOption
+      QRegularExpression::escape(Localization::getLocale().decimalPoint()) + "\\d+)\\s*([^\\s]+)?",
+      QRegularExpression::CaseInsensitiveOption
    };
 
    // Make sure we can parse the string
@@ -407,18 +358,12 @@ std::pair<double, QString> Measurement::Unit::splitAmountString(QString const & 
       return std::pair<double, QString>{0.0, ""};
    }
 
+   QString const unitName = match.captured(2);
+
    QString numericPartOfInput{match.captured(1)};
    double const quantity = Localization::toDouble(numericPartOfInput, Q_FUNC_INFO, ok);
 
-   QString unitName = match.captured(2).trimmed();
-   static QRegularExpression const space{R"(\s)", QRegularExpression::UseUnicodePropertiesOption};
-   // Keep the original first token when trailing text is present, unless a longer translated unit matches.
-   auto const firstSpace = unitName.indexOf(space);
-   if (firstSpace >= 0) {
-      auto const [unit, length] = localizedTimeSuffix(unitName, Qt::CaseInsensitive);
-      unitName.truncate(unit ? length : firstSpace);
-   }
-   return {quantity, unitName};
+   return std::pair<double, QString>{quantity, unitName};
 }
 
 bool Measurement::Unit::operator==(Unit const & other) const {
@@ -432,25 +377,6 @@ bool Measurement::Unit::operator==(Unit const & other) const {
 
 QString Measurement::Unit::getDisplayAbbreviation() const {
    return this->pimpl->m_abbreviations[0];
-}
-
-QString Measurement::Unit::getDisplayAbbreviation(double const quantity, int const precision) const {
-   auto const label = std::ranges::find(timeUnitLabels, this, &TimeUnitLabel::unit);
-   if (label == std::end(timeUnitLabels)) {
-      return this->getDisplayAbbreviation();
-   }
-
-   // Match the number formatting used by UnitSystem (fixed precision) or the Amount stream operator (general).
-   double const shown = precision < 0 ? QString::number(quantity).toDouble() :
-                                        QString::number(quantity, 'f', precision).toDouble();
-   // Qt takes an int for numerus. Use the rounded count for languages with several plural forms.
-   // Fractions and values outside Qt's range retain the plural fallback.
-   double const count = std::abs(shown);
-   int const n = count <= std::numeric_limits<int>::max() && count == std::floor(count) ?
-                    static_cast<int>(count) : 2;
-   QString const translated = label->translatedSuffix(n);
-   bool const singular = n == 1 || (n == 0 && this == &Measurement::Units::minutes);
-   return translated.isEmpty() ? this->pimpl->m_abbreviations[singular ? 0 : 1] : translated;
 }
 
 //! \return \c true if the Unit has the supplied abbreviation
@@ -523,7 +449,9 @@ Measurement::Unit const & Measurement::Unit::getCanonicalUnit(Measurement::Physi
 QString Measurement::Unit::convertWithoutContext(QString const & qstr, QString const & toUnitName) {
 
    qDebug() << Q_FUNC_INFO << "Trying to convert" << qstr << "to" << toUnitName;
-   auto const [fromQuantity, fromUnitName] = Measurement::Unit::splitAmountString(qstr);
+   double const fromQuantity = Measurement::Unit::splitAmountString(qstr).first;
+
+   QString const fromUnitName =  Measurement::Unit::splitAmountString(qstr).second;
    auto const fromUnits = getUnitsMatching(fromUnitName);
    auto const toUnits   = getUnitsMatching(toUnitName);
    qDebug() <<
@@ -753,20 +681,13 @@ namespace Measurement::Units {
                          &celsius};
 
    // === Time ===
-   // These are translated display strings.  BeerJSON's names live in BEER_JSON_TIME_UNIT_MAPPER; seconds already
-   // display as "s", not "sec".  The extra spellings are accepted on input.  Time labels pick a plural from the
-   // rounded quantity actually shown.  Weeks are available for explicit input, instructions and BeerJSON.
-   // An infinite boundary keeps automatic display in days, even for long fermentations.
-   Unit const minutes{Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("min" ),
-                                                                                QObject::tr("mins")}, defaultSanitiser};
-   Unit const weeks  {Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("week" ),
-                                                                                QObject::tr("weeks")}, defaultSanitiser,
-                      (7.0*24.0*60.0), &minutes, std::numeric_limits<double>::infinity()};
-   Unit const days   {Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("day" ),
-                                                                                QObject::tr("days")}, defaultSanitiser, (24.0*60.0)    , &minutes};
-   Unit const hours  {Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("hr"  ),
-                                                                                QObject::tr("hrs" ),
-                                                                                QStringLiteral("h")}, defaultSanitiser, 60.0           , &minutes,  2.0};
+   // Weeks are available for BeerJSON, but automatic display stays in days.
+   // TBD I've put days and weeks in plural here, because in practice it looks jarring to have them in singular, but
+   //     maybe we should decide on abbreviations for them.
+   Unit const minutes{Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("min"  )}, defaultSanitiser};
+   Unit const weeks  {Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("weeks")}, defaultSanitiser, (7.0*24.0*60.0), &minutes, std::numeric_limits<double>::infinity()};
+   Unit const days   {Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("days" )}, defaultSanitiser, (24.0*60.0)    , &minutes};
+   Unit const hours  {Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("hr"   )}, defaultSanitiser, 60.0           , &minutes,  2.0};
    Unit const seconds{Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("s"    )}, defaultSanitiser, (1.0/60.0)     , &minutes, 90.0};
 
    // === Color ===

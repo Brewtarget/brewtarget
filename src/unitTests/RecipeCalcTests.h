@@ -60,13 +60,6 @@ private slots:
     */
    void testBoilAdditionTiming();
 
-   //! Whole durations retain their entered units in individual hop addition cells.
-   void testHopTimeDisplay();
-
-   //! Generated dry-hop instructions use the largest unit that preserves the duration.
-   void testDryHopInstructions_data();
-   void testDryHopInstructions();
-
    /**
     * \brief Verify that a boil step with no start/end temperature is treated as being at boiling.  See
     *        https://github.com/Brewtarget/brewtarget/issues/1165

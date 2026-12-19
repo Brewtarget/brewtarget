@@ -1,7 +1,6 @@
 /*======================================================================================================================
  * utils/PropertyHelper.h is part of Brewtarget, and is copyright the following authors 2025-2026:
  *   • Matt Young <mfsy@yahoo.com>
- *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -83,7 +82,6 @@ namespace PropertyHelper {
    /**
     *
     * \param physicalQuantity Needs to be supplied if and only if the type is \c Measurement::MixedPhysicalQuantities
-    * \param enteredScale Optional output for the unit scale of an explicitly entered whole amount.
     *
     * \return \c true if successful, \c false otherwise
     */
@@ -95,8 +93,7 @@ namespace PropertyHelper {
                             std::optional<Measurement::ChoiceOfPhysicalQuantity>  const extras = std::nullopt,
                             std::optional<Measurement::SystemOfMeasurement>       const forcedSystemOfMeasurement = std::nullopt,
                             std::optional<Measurement::UnitSystem::RelativeScale> const forcedRelativeScale       = std::nullopt,
-                            std::optional<Measurement::PhysicalQuantity> physicalQuantity = std::nullopt,
-                            std::optional<Measurement::UnitSystem::RelativeScale> * enteredScale = nullptr) {
+                            std::optional<Measurement::PhysicalQuantity> physicalQuantity = std::nullopt) {
       // Generally leave this commented out as it generates too much logging
 //      qDebug() << Q_FUNC_INFO << propertyPath << ":" << value;
       // Uncomment this if one of the physicalQuantity-related asserts below is firing
@@ -163,8 +160,7 @@ namespace PropertyHelper {
             Measurement::qStringToSI(value.toString(),
                                      *physicalQuantity,
                                      forcedSystemOfMeasurement,
-                                     forcedRelativeScale,
-                                     enteredScale)
+                                     forcedRelativeScale)
          };
          if (typeInfo.typeIndex == TypeInfo::Index::Double) {
             processedValue = Optional::variantFromRaw(value.toString(), amount.quantity, typeInfo.isOptional());

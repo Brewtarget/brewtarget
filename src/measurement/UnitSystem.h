@@ -192,12 +192,10 @@ namespace Measurement {
        * \param qstr    The string to convert
        * \param defUnit The units to use to interpret the string if none are specified in the string (ie if it's just a
        *                number)
-       * \param enteredScale Receives the explicitly named scale for a non-zero whole count, or std::nullopt.
        *
        * \return Input value parsed and converted to the canonical \c Unit of this \c UnitSystem
        */
-      Measurement::Amount qstringToSI(QString qstr, Unit const & defUnit,
-                                      std::optional<RelativeScale> * enteredScale = nullptr) const;
+      Measurement::Amount qstringToSI(QString qstr, Unit const & defUnit) const;
 
       /**
        * \brief returns all the \c UnitSystem::RelativeScale for this \c UnitSystem

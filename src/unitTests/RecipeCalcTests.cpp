@@ -30,7 +30,6 @@
 #include <QString>
 #include <QScopeGuard>
 #include <QStringList>
-#include <QTableView>
 #include <QtTest/QtTest>
 
 #include <algorithm>
@@ -63,7 +62,6 @@
 #include "model/StockPurchaseYeast.h"
 #include "model/Water.h"
 #include "model/Yeast.h"
-#include "qtModels/tableModels/RecipeAdditionHopTableModel.h"
 #include "qtModels/tableModels/StockCheckTableModel.h"
 #include "StockFormatter.h"
 #include "unitTests/TestData.h"
@@ -274,108 +272,6 @@ void RecipeCalcTests::postBoilLossOgTest() {
    // The OG calc itself is verified in recipeCalcTest_*(), so just verify that
    // the two OGs are the same
    QVERIFY2( fuzzyComp(recLoss->og(), recNoLoss->og(), 0.002), "OG of recipe with post-boil loss is different from no-loss recipe" );
-}
-
-void RecipeCalcTests::testDryHopInstructions_data() {
-   QTest::addColumn<double>("duration_mins");
-   QTest::addColumn<QString>("expectedDuration");
-
-   constexpr double hour = 60.0;
-   constexpr double day = 24.0 * hour;
-   QTest::newRow("one second")      << 1.0 / 60.0 << QString{"1 s"};
-   QTest::newRow("one minute")      << 1.0        << QString{"1 min"};
-   QTest::newRow("one hour")        << hour       << QString{"1 hr"};
-   QTest::newRow("partial hour")    << 90.0       << QString{"90 mins"};
-   QTest::newRow("over two hours")  << 121.0      << QString{"121 mins"};
-   QTest::newRow("one day")         << day        << QString{"1 day"};
-   QTest::newRow("two days")        << 2 * day    << QString{"2 days"};
-   QTest::newRow("partial day")     << 25 * hour  << QString{"25 hrs"};
-   QTest::newRow("one week")        << 7 * day    << QString{"1 week"};
-   QTest::newRow("partial week")    << 17 * day   << QString{"17 days"};
-   QTest::newRow("three weeks")     << 21 * day   << QString{"3 weeks"};
-   QTest::newRow("one month")       << 30 * day   << QString{"1 month"};
-   QTest::newRow("over one month")  << 31 * day   << QString{"31 days"};
-   QTest::newRow("two months")      << 60 * day   << QString{"2 months"};
-}
-
-void RecipeCalcTests::testDryHopInstructions() {
-   QFETCH(double, duration_mins);
-   QFETCH(QString, expectedDuration);
-
-   auto recipe = std::make_shared<Recipe>(QString{"Dry hop instructions %1"}.arg(QTest::currentDataTag()));
-   ObjectStoreWrapper::insert(recipe);
-   recipe->setBatchSize_l(20.0);
-   recipe->setEquipment(this->pimpl->m_equipFiveGalNoLoss);
-   recipe->nonOptFermentation();
-
-   auto addition = std::make_shared<RecipeAdditionHop>("Dry hop");
-   addition->setHop(this->pimpl->m_cascade_4pct.get());
-   addition->setStage(RecipeAddition::Stage::Fermentation);
-   addition->setDuration_mins(duration_mins);
-   addition->setQuantity(0.020);
-   addition->setMeasure(Measurement::PhysicalQuantity::Mass);
-   recipe->addAddition(addition);
-   recipe->generateInstructions();
-
-   for (auto const & instruction : recipe->instructions()) {
-      if (instruction->interval_mins() == duration_mins) {
-         QVERIFY2(instruction->directions().endsWith(QString{" for %1."}.arg(expectedDuration)),
-                  qPrintable(instruction->directions()));
-         return;
-      }
-   }
-   QFAIL("No dry-hop instruction with the specified interval");
-}
-
-void RecipeCalcTests::testHopTimeDisplay() {
-   // Exercise parsing and the real table display without pushing a command onto the application's undo stack.
-   struct HopTable : RecipeAdditionHopTableModel {
-      using RecipeAdditionHopTableModel::RecipeAdditionHopTableModel;
-      using RecipeAdditionHopTableModel::rememberTimeScale;
-   };
-   QTableView view;
-   HopTable table{&view};
-   auto first = std::make_shared<RecipeAdditionHop>("First");
-   auto second = std::make_shared<RecipeAdditionHop>("Second");
-   for (auto const & addition : {first, second}) {
-      addition->setHop(this->pimpl->m_cascade_4pct.get());
-      addition->setAddAtTime_mins(60.0);
-      table.add(addition);
-   }
-   int const column = static_cast<int>(HopTable::ColumnIndex::Time);
-   auto const cell = table.index(0, column);
-   auto const & settings = table.get_ColumnInfo(cell);
-   auto const oldScale = settings.getForcedRelativeScale();
-   auto const restore = qScopeGuard([&] { settings.setForcedRelativeScale(oldScale); });
-   settings.setForcedRelativeScale(std::nullopt);
-   QCOMPARE(cell.data().toString(), QString{"60 mins"});
-   auto const edit = [&](QString const & text, double minutes, QString const & expected) {
-      std::optional<Measurement::UnitSystem::RelativeScale> scale;
-      auto const parsed = Measurement::qStringToSI(text, Measurement::PhysicalQuantity::Time,
-                                                   std::nullopt, std::nullopt, &scale);
-      QCOMPARE(parsed.quantity, minutes);
-      first->setAddAtTime_mins(parsed.quantity);
-      table.rememberTimeScale(cell, scale);
-      QCOMPARE(cell.data().toString(), expected);
-      QCOMPARE(cell.data(Qt::EditRole).toString(), expected);
-   };
-   edit("1h", 60.0, "1 hr");
-   QCOMPARE(table.index(1, column).data().toString(), QString{"60 mins"});
-   edit("60", 60.0, "60 mins");
-   edit("60 min", 60.0, "60 mins");
-   edit("0 hr", 0.0, "0 min");
-   edit("1 week", 10080.0, "1 week");
-   edit("7 days", 10080.0, "7 days");
-   edit("48 hr", 2880.0, "48 hrs");
-   settings.setForcedRelativeScale(Measurement::UnitSystem::RelativeScale::Large);
-   QCOMPARE(cell.data().toString(), QString{"2 days"});
-   settings.setForcedRelativeScale(std::nullopt);
-   first->setAddAtTime_mins(20160.0);
-   QCOMPARE(cell.data().toString(), QString{"14 days"});
-   edit("48 hr", 2880.0, "48 hrs");
-   QVERIFY(table.remove(first));
-   table.add(first);
-   QCOMPARE(table.index(1, column).data().toString(), QString{"2 days"});
 }
 
 void RecipeCalcTests::testBoilAdditionTiming() {

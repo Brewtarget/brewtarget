@@ -28,7 +28,6 @@
 #include <algorithm>
 #include <cmath> // For pow/log and std::isnan
 #include <compare>
-#include <limits>
 #include <tuple>
 
 #include <boost/container/flat_set.hpp>
@@ -105,25 +104,6 @@ double getValueOrDefault(NE const * ne) {
 }
 
 namespace {
-   QString additionDurationForInstructions(double const duration_mins) {
-      // Recipes store elapsed minutes without a calendar start date. For instructions only, a month is 30 days.
-      double const months = Measurement::Units::days.fromCanonical(duration_mins) / 30.0;
-      if (months >= 1.0 && months <= std::numeric_limits<int>::max() && months == std::floor(months)) {
-         int const count = static_cast<int>(months);
-         //: Duration in brewing instructions. Each month is 30 days. Keep %Ln for the localized count.
-         QString const translated = Recipe::tr("%Ln month(s)", nullptr, count);
-         if (translated == QStringLiteral("%L1 month(s)").arg(count)) {
-            return count == 1 ? QStringLiteral("1 month") : QStringLiteral("%L1 months").arg(count);
-         }
-         return translated;
-      }
-
-      // Use the largest whole unit so, for example, 25 hours never rounds down to one day.
-      Measurement::Amount const duration{duration_mins, Measurement::Units::minutes};
-      auto const scale = Measurement::Units::minutes.getUnitSystem().largestScaleWhereWhole(duration, 1e-4);
-      return Measurement::displayAmount(duration, 0, std::nullopt, scale);
-   }
-
    /**
     * \brief This class is used to assist the creation and ordering of Instructions.
     *
@@ -502,7 +482,10 @@ public:
          QString const durationString{
             qFuzzyIsNull(additionDuration_mins) ?
                tr(" at end of %1").arg(RecipeAddition::stageDisplayNames[stage]) :
-               tr(" for %1").arg(additionDurationForInstructions(additionDuration_mins))
+               tr(" for %1").arg(
+                  Measurement::displayAmount(Measurement::Amount{additionDuration_mins,
+                                                                 Measurement::Units::minutes}, 0)
+               )
          };
 
          str = str.arg(Measurement::displayAmount(addition->amount(), 1))
@@ -1651,16 +1634,11 @@ public:
     *        added, so the midpoint rule with steps of (at most) 0.1 minutes is plenty accurate.
     */
    double averageKettleGravity_sg(IbuContext const & context, double const minutesBeforeFlameout) const {
-      // boilAdditionTiming() already limits a boil addition to [0, boilTime].  Anything that is not a positive finite
-      // interval, including a post-boil addition, is the gravity at flameout and must not start the integration.
       if (!std::isfinite(minutesBeforeFlameout) || minutesBeforeFlameout <= 0.0) {
          return this->kettleGravity_sg(context, 0.0);
       }
-      double const interval_mins = minutesBeforeFlameout;
-      // The gravity is a smooth function of time apart from steps when fermentables are added, so the midpoint rule
-      // with steps of (at most) 0.1 minutes is plenty accurate.
-      int    const numSteps = std::max(1, static_cast<int>(std::ceil(interval_mins / 0.1)));
-      double const stepSize = interval_mins / numSteps;
+      int    const numSteps = std::max(1, static_cast<int>(std::ceil(minutesBeforeFlameout / 0.1)));
+      double const stepSize = minutesBeforeFlameout / numSteps;
       double total = 0.0;
       for (int ii = 0; ii < numSteps; ++ii) {
          total += this->kettleGravity_sg(context, (ii + 0.5) * stepSize);

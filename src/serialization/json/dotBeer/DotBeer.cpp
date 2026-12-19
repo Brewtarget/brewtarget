@@ -1686,6 +1686,7 @@ namespace DotBeer {
          return;
       }
       boost::json::array outputArray;
+      // TODO: Propagate listToJson() failures through the dotBeer exporter as BeerJSON does.
       JsonRecord::listToJson(baseFolderPath, objectsToWrite, outputArray, DOT_BEER_1_CODING, DOT_BEER_RECORD_DEFN<NE>,
                              this->pimpl->userMessage);
       tidyJson<NE>(outputArray);

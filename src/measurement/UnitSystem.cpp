@@ -107,21 +107,16 @@ public:
    /**
     * \brief This does most of the work for displayAmount() and quantityOfDisplayAmount()
     *
+    *        Note that decimal places are handled higher up the call chain.
+    *
     * \param amount the amount to display
     * \param forcedScale  if specified, the \c RelativeScale from this \c UnitSystem to use for displaying
-    * \param precision    decimal places the abbreviation's plural is chosen from
     *
     * \return A pair consisting of a quantity (eg 1.23) and a displayable abbreviation of the units of that quantity (eg
     *         "gal")
     */
    std::pair<double, QString> displayableAmount(Measurement::Amount const & amount,
-                                                std::optional<Measurement::UnitSystem::RelativeScale> const forcedScale,
-                                                int const precision) const {
-      auto const shown = [precision](Measurement::Unit const & unit, double const canonicalQuantity) {
-         double const quantity = unit.fromCanonical(canonicalQuantity);
-         return std::pair{quantity, unit.getDisplayAbbreviation(quantity, precision)};
-      };
-
+                                                std::optional<Measurement::UnitSystem::RelativeScale> const forcedScale) const {
       // Special cases
       if (amount.unit->getPhysicalQuantity() != this->physicalQuantity) {
          return std::pair(amount.quantity, "");
@@ -132,7 +127,7 @@ public:
       // If there is only one unit in this unit system, then the scale to unit mapping will be empty as there's nothing
       // to choose from
       if (this->scaleToUnit.size() == 0) {
-         return shown(*this->defaultUnit, siAmount.quantity);
+         return std::pair(this->defaultUnit->fromCanonical(siAmount.quantity), this->defaultUnit->getDisplayAbbreviation());
       }
 
       // Conversely, if we have a non-empty mapping then it's a coding error if it only has one entry!
@@ -143,7 +138,7 @@ public:
          // It's a coding error to specify a forced scale that is not in the UnitSystem
          Q_ASSERT(this->scaleToUnit.contains(*forcedScale));
          Measurement::Unit const * bb = this->scaleToUnit.value(*forcedScale);
-         return shown(*bb, siAmount.quantity);
+         return std::pair(bb->fromCanonical(siAmount.quantity), bb->getDisplayAbbreviation());
       }
 
       //
@@ -154,7 +149,7 @@ public:
       // fermentation times.
       //
       if (qFuzzyIsNull(siAmount.quantity)) {
-         return shown(*this->defaultUnit, siAmount.quantity);
+         return std::pair(this->defaultUnit->fromCanonical(siAmount.quantity), this->defaultUnit->getDisplayAbbreviation());
       }
 
       // Search for the smallest measure in this system that's not too big to show the supplied value
@@ -182,7 +177,7 @@ public:
       }
 
       // It is a programming error if the map was empty (ie we didn't go through the loop at all)
-      return shown(*last, siAmount.quantity);
+      return std::pair(last->fromCanonical(siAmount.quantity), last->getDisplayAbbreviation());
    }
 
    //============================================ Member variables for impl ============================================
@@ -223,8 +218,7 @@ bool Measurement::UnitSystem::operator==(UnitSystem const & other) const {
    return (this == &other || this->uniqueName == other.uniqueName);
 }
 
-Measurement::Amount Measurement::UnitSystem::qstringToSI(QString qstr, Unit const & defUnit,
-                                                         std::optional<RelativeScale> * enteredScale) const {
+Measurement::Amount Measurement::UnitSystem::qstringToSI(QString qstr, Unit const & defUnit) const {
    // Structured binding declarations are a pretty neat feature from C++17 that make it easier to have a function return
    // more than one thing.
    auto const [amt, unitName] = Measurement::Unit::splitAmountString(qstr);
@@ -250,19 +244,6 @@ Measurement::Amount Measurement::UnitSystem::qstringToSI(QString qstr, Unit cons
 //      }
    }
 
-   if (enteredScale) {
-      enteredScale->reset();
-      // Retain only an explicit, non-zero whole count. Other entries use the usual automatic boundaries.
-      if (unitToUse && std::isfinite(amt) && amt != 0.0 && amt == std::trunc(amt)) {
-         for (auto const [scale, unit] : this->pimpl->scaleToUnit.asKeyValueRange()) {
-            if (unit == unitToUse) {
-               *enteredScale = scale;
-               break;
-            }
-         }
-      }
-   }
-
    if (!unitToUse) {
 //      qDebug() << Q_FUNC_INFO << "Defaulting to" << defUnit;
       unitToUse = &defUnit;
@@ -281,10 +262,7 @@ Measurement::Amount Measurement::UnitSystem::qstringToSI(QString qstr, Unit cons
    int precision,
    std::optional<Measurement::UnitSystem::RelativeScale> const forcedScale
 ) const {
-   // Zero decimal places rounds in the scale the boundaries already chose.  Switching to a finer unit
-   // would turn 5.5 min into 330 s, and 1.5 kg into 1500 g: the user asked for rounding, not a new scale.
-   // BeerJSON integer times use largestScaleWhereWhole() instead, for every quantity that needs an integer.
-   auto const [quantity, abbreviation] = this->pimpl->displayableAmount(amount, forcedScale, precision);
+   auto const [quantity, abbreviation] = this->pimpl->displayableAmount(amount, forcedScale);
    if (abbreviation.isEmpty()) {
       return QString("%L1").arg(this->quantityOfDisplayAmount(Measurement::Amount{quantity, *amount.unit}, forcedScale),
                                 fieldWidth,
@@ -299,9 +277,8 @@ double Measurement::UnitSystem::quantityOfDisplayAmount(
    Measurement::Amount const & amount,
    std::optional<Measurement::UnitSystem::RelativeScale> const forcedScale
 ) const {
-   // Essentially we're just returning the numeric part of the displayable amount.  The precision only affects the
-   // abbreviation, which we discard, so the number matches displayAmount() in the same scale.
-   return this->pimpl->displayableAmount(amount, forcedScale, 0).first;
+   // Essentially we're just returning the numeric part of the displayable amount
+   return this->pimpl->displayableAmount(amount, forcedScale).first;
 }
 
 std::optional<Measurement::UnitSystem::RelativeScale> Measurement::UnitSystem::largestScaleWhereWhole(

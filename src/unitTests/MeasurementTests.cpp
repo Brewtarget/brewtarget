@@ -22,11 +22,9 @@
 #include <utility>
 #include <vector>
 
-#include <QCoreApplication>
 #include <QDebug>
 #include <QString>
 #include <QTextStream>
-#include <QTranslator>
 #include <QtTest/QtTest>
 #include <QVector>
 #include <QWidget>
@@ -321,156 +319,11 @@ void MeasurementTests::testUnitConversions() {
       "Unit conversion error (EBC to SRM)"
    );
 
-   // Plurals parse as the same unit.  Display selects the plural after rounding. The seconds symbol stays "s".
-   // Automatic display uses hours from two hours up and keeps long durations in days.
+   // Automatic display stays in days and rounds in the scale chosen by the boundaries.
    auto const & time = Measurement::UnitSystems::time_CoordinatedUniversalTime;
-   constexpr double day_mins = 24.0 * 60.0;
-   constexpr double week_mins = 7.0 * day_mins;
-   QVERIFY2(fuzzyComp(time.qstringToSI("1 min"  , Measurement::Units::minutes).quantity, 1.0      , 0.001),
-            "1 min should be 1 minute");
-   QVERIFY2(fuzzyComp(time.qstringToSI("1 mins" , Measurement::Units::minutes).quantity, 1.0      , 0.001),
-            "1 mins should be 1 minute");
-   QVERIFY2(fuzzyComp(time.qstringToSI("1 hr"   , Measurement::Units::minutes).quantity, 60.0     , 0.001),
-            "1 hr should be 60 minutes");
-   QVERIFY2(fuzzyComp(time.qstringToSI("2 hrs"  , Measurement::Units::minutes).quantity, 120.0    , 0.001),
-            "2 hrs should be 120 minutes");
-   QVERIFY2(fuzzyComp(time.qstringToSI("1 day"  , Measurement::Units::minutes).quantity, day_mins , 0.001),
-            "1 day should be 1440 minutes");
-   QVERIFY2(fuzzyComp(time.qstringToSI("1 days" , Measurement::Units::minutes).quantity, day_mins , 0.001),
-            "1 days should be 1440 minutes");
-   QVERIFY2(fuzzyComp(time.qstringToSI("1 week" , Measurement::Units::minutes).quantity, week_mins, 0.001),
-            "1 week should be 10080 minutes");
-   QVERIFY2(fuzzyComp(time.qstringToSI("1 weeks", Measurement::Units::minutes).quantity, week_mins, 0.001),
-            "1 weeks should be 10080 minutes");
-   QCOMPARE(time.displayAmount({0.0, Measurement::Units::minutes}, 0), QString{"0 min"});
-   QCOMPARE(time.displayAmount({60.0, Measurement::Units::minutes}, 0), QString{"60 mins"});
-   QCOMPARE(time.quantityOfDisplayAmount({60.0, Measurement::Units::minutes}), 60.0);
-   QCOMPARE(Measurement::displayAmount(Measurement::Amount{1.0         , Measurement::Units::minutes}, 0), QString("1 min"));
-   QCOMPARE(Measurement::displayAmount(Measurement::Amount{120.0       , Measurement::Units::minutes}, 0), QString("2 hrs"));
-   QCOMPARE(Measurement::displayAmount(Measurement::Amount{day_mins    , Measurement::Units::minutes}, 0), QString("1 day"));
-   auto const twoDays = time.qstringToSI("2 days", Measurement::Units::minutes);
-   QCOMPARE(time.displayAmount(twoDays, 0), QString{"2 days"});
-   QCOMPARE(time.displayAmount({1.4, Measurement::Units::days}, 0), QString{"1 day"});
-   QCOMPARE(time.displayAmount({1.6, Measurement::Units::days}, 0), QString{"2 days"});
-   QCOMPARE(time.displayAmount({1.4, Measurement::Units::days}, 1), QString{"%L1 days"}.arg(1.4));
-   QCOMPARE(time.displayAmount({1.4, Measurement::Units::hours}, 0, Measurement::UnitSystem::RelativeScale::Medium),
-            QString{"1 hr"});
-   QCOMPARE(time.displayAmount({1.6, Measurement::Units::hours}, 0, Measurement::UnitSystem::RelativeScale::Medium),
-            QString{"2 hrs"});
-   QString streamed;
-   QTextStream stream{&streamed};
-   stream << Measurement::Amount{2.0, Measurement::Units::days} << " " << Measurement::Amount{2.0, Measurement::Units::weeks};
-   stream.flush();
-   QCOMPARE(streamed, QString{"2 days 2 weeks"});
-   QCOMPARE(Measurement::displayAmount(Measurement::Amount{6.0 * day_mins, Measurement::Units::minutes}, 0), QString("6 days"));
-   QCOMPARE(Measurement::displayAmount(Measurement::Amount{week_mins   , Measurement::Units::minutes}, 0), QString("7 days"));
-   QCOMPARE(Measurement::displayAmount(Measurement::Amount{2.0 * week_mins, Measurement::Units::minutes}, 0), QString("14 days"));
-   QCOMPARE(Measurement::displayAmount(Measurement::Amount{10.0 * day_mins, Measurement::Units::minutes}, 1),
-            QString("%L1 days").arg(10.0, 0, 'f', 1));
-   QCOMPARE(Measurement::displayAmount(Measurement::Amount{90.0        , Measurement::Units::minutes}, 0), QString("90 mins"));
-   QCOMPARE(Measurement::displayAmount(Measurement::Amount{1e-5        , Measurement::Units::minutes}, 0), QString("0 s"));
-   for (QString const suffix : {QString{" min"}, QString{" mins"}}) {
-      auto const parsed = time.qstringToSI("5" + decimalSeparator + "5" + suffix, Measurement::Units::minutes);
-      QCOMPARE(parsed.quantity, 5.5);
-      QCOMPARE(Measurement::displayAmount(parsed, 0), QString("6 mins"));
-      QCOMPARE(time.quantityOfDisplayAmount(parsed), 5.5);
-   }
-   auto const fractionalWeeks = time.qstringToSI("1" + decimalSeparator + "5 weeks", Measurement::Units::minutes);
-   QCOMPARE(Measurement::displayAmount(fractionalWeeks, 0), QString("11 days")); // 10.5 days, rounded
-   auto const fractionalHours = time.qstringToSI("2" + decimalSeparator + "125 hrs", Measurement::Units::minutes);
-   QCOMPARE(Measurement::displayAmount(fractionalHours, 0), QString("2 hrs")); // 2.125 hours
-   // If the field allows a decimal place, the value already fits in minutes.
-   QCOMPARE(time.displayAmount({5.5, Measurement::Units::minutes}, 1), QString("%L1 mins").arg(5.5));
-
-   QCOMPARE(time.qstringToSI("2 hr 30 min", Measurement::Units::minutes).quantity, 120.0);
-   QCOMPARE(Measurement::Unit::splitAmountString("2 kg grain").second, QString{"kg"});
-   QCOMPARE(Measurement::Unit::convertWithoutContext("48 hr", "day"),
-            Measurement::displayQuantity(2.0, 3) + " days");
-
-   // Exercise editingFinished and a subsequent refresh from the model, which stores only minutes.
-   struct DurationTestWidget : QWidget {
-      SmartLabel * label_duration = new SmartLabel{this};
-      SmartLineEdit * lineEdit_duration = new SmartLineEdit{this};
-      DurationTestWidget() {
-         SMART_FIELD_INIT_FS(DurationTestWidget, label_duration, lineEdit_duration, double, Measurement::PhysicalQuantity::Time, 0);
-      }
-   } widget;
-   auto & duration = *widget.lineEdit_duration;
-   widget.label_duration->setForcedRelativeScale(std::nullopt);
-   auto const checkEdit = [&](QString const & input, QString const & expected, double const minutes) {
-      duration.setText(input);
-      duration.setModified(true);
-      emit duration.editingFinished();
-      QCOMPARE(duration.text(), expected);
-      QCOMPARE(duration.getNonOptValue<double>(), minutes);
-      duration.setQuantity(minutes);
-      QCOMPARE(duration.text(), expected);
-      duration.setAmount(Measurement::Amount{minutes, Measurement::Units::minutes});
-      QCOMPARE(duration.text(), expected);
-   };
-   checkEdit("0", "0 min", 0.0);
-   checkEdit("1 week", "1 week", week_mins);
-   checkEdit("1h", "1 hr", 60.0);
-   checkEdit("48 hr", "48 hrs", 2 * day_mins);
-   checkEdit("2 days", "2 days", 2 * day_mins);
-   checkEdit("7 days", "7 days", week_mins);
-   checkEdit("60 min", "60 mins", 60.0);
-   checkEdit("17 days", "17 days", 17 * day_mins);
-   widget.label_duration->setForcedRelativeScale(Measurement::UnitSystem::RelativeScale::Large);
-   checkEdit("48 hr", "2 days", 2 * day_mins);
-   widget.label_duration->setForcedRelativeScale(std::nullopt);
-   duration.setQuantity(2 * day_mins);
-   QCOMPARE(duration.text(), QString{"2 days"});
-
-   // Install a translator after the lookups have already been used. Include a multi-word suffix to exercise
-   // translations without depending on the files installed with the application.
-   class TimeTranslator : public QTranslator {
-   public:
-      bool isEmpty() const override { return false; }
-
-      QString translate(char const * context, char const * sourceText, char const *, int n) const override {
-         if (qstrcmp(context, "QObject") == 0) {
-            if (qstrcmp(sourceText, "%n hr(s)") == 0) {
-               return n == 1 ? QString{"%n hora"} : QString{"%n horas"};
-            }
-            if (qstrcmp(sourceText, "%n min(s)") == 0) {
-               return n == 1 ? QString{"%n minuto"} : QString{"%n minutos"};
-            }
-            if (qstrcmp(sourceText, "%n day(s)") == 0) {
-               return n == 1 ? QString{"%n dia inteiro"} : QString{"%n dias"};
-            }
-            if (qstrcmp(sourceText, "%n week(s)") == 0) {
-               // Three distinct forms, as in Polish.
-               if (n == 1) {
-                  return QString{"%n tydzień"};
-               }
-               return n >= 2 && n <= 4 ? QString{"%n tygodnie"} : QString{"%n tygodni"};
-            }
-         }
-         return {};
-      }
-   } translator;
-   QVERIFY(QCoreApplication::installTranslator(&translator));
-   checkEdit("48 horas", "48 horas", 2 * day_mins);
-   QCOMPARE(time.displayAmount({2.0, Measurement::Units::hours}, 0), QString{"2 horas"});
-   QCOMPARE(time.qstringToSI("2 horas", Measurement::Units::minutes).quantity, 120.0);
-   QCOMPARE(time.displayAmount({2.0, Measurement::Units::minutes}, 0), QString{"2 minutos"});
-   QCOMPARE(time.qstringToSI("2 minutos", Measurement::Units::hours).quantity, 2.0);
-   QCOMPARE(time.displayAmount({6.0 * day_mins, Measurement::Units::minutes}, 0), QString{"6 dias"});
-   QCOMPARE(time.qstringToSI("7 dias", Measurement::Units::minutes).quantity, 7.0 * day_mins);
-   QCOMPARE(time.qstringToSI("2 dia inteiro restante", Measurement::Units::minutes).quantity, 2.0 * day_mins);
-   QCOMPARE(time.displayAmount({2.0 * week_mins, Measurement::Units::minutes}, 0,
-                               Measurement::UnitSystem::RelativeScale::ExtraLarge), QString{"2 tygodnie"});
-   QCOMPARE(time.displayAmount({4.6 * week_mins, Measurement::Units::minutes}, 0,
-                               Measurement::UnitSystem::RelativeScale::ExtraLarge), QString{"5 tygodni"});
-   QCOMPARE(time.qstringToSI("2 TYGODNI", Measurement::Units::minutes).quantity, 2.0 * week_mins);
-   QCOMPARE(time.qstringToSI("5 tygodnie", Measurement::Units::minutes).quantity, 5.0 * week_mins);
-   QCOMPARE(Measurement::Unit::convertWithoutContext("6 dias", "hr"), Measurement::displayQuantity(144.0, 3) + " horas");
-   QCOMPARE(Measurement::Unit::convertWithoutContext("35 dias", "tydzień"),
-            Measurement::displayQuantity(5.0, 3) + " tygodni");
-   QCOMPARE(Measurement::Unit::convertWithoutContext("5 tygodni", "dias"),
-            Measurement::displayQuantity(35.0, 3) + " dias");
-   QCOMPARE(time.qstringToSI("1 day", Measurement::Units::minutes).quantity, day_mins);
+   QCOMPARE(time.displayAmount({1.0, Measurement::Units::weeks}, 0), QString{"7 days"});
+   QCOMPARE(time.displayAmount({2.0, Measurement::Units::weeks}, 0), QString{"14 days"});
+   QCOMPARE(time.displayAmount({5.5, Measurement::Units::minutes}, 0), QString{"6 min"});
 
    return;
 }

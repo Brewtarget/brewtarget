@@ -1777,32 +1777,39 @@ void SerializationTests::testBeerJsonHopAdditionTiming() {
    addition->setQuantity(0.020);
    addition->setMeasure(Measurement::PhysicalQuantity::Mass);
    addition->setAddAtTime_mins(0.5);
-   addition->setDuration_mins(1.0);
    recipe->addAddition(addition);
 
    QString const path = UnitTests::TestEnvironment::tempDir().filePath("hopAdditionTiming.beerjson");
-   {
-      QFile file{path};
-      QVERIFY(file.open(QIODevice::WriteOnly | QIODevice::Truncate));
-      QString message;
-      QTextStream stream{&message};
-      BeerJson::Exporter exporter{file, stream};
-      exporter.add(QList<Hop const *>{hop.get()});
-      exporter.add(QList<Recipe const *>{recipe.get()});
-      QVERIFY2(exporter.close(), qPrintable(message));
-   }
-   auto const json = boost::json::parse(readFile(path).toStdString());
-   auto const & ingredients = json.at("beerjson").at("recipes").as_array().at(0).at("ingredients");
-   auto const & timing = ingredients.at("hop_additions").as_array().at(0).at("timing");
-   auto const & time = timing.at("time");
-   QVERIFY(time.at("unit").as_string() == "sec");
-   QVERIFY(time.at("value").is_int64());
-   QCOMPARE(time.at("value").as_int64(), 30);
+   double const infinity = std::numeric_limits<double>::infinity();
+   for (double const duration_mins : {1.0, std::numeric_limits<double>::quiet_NaN(), infinity, -infinity}) {
+      addition->setDuration_mins(duration_mins);
+      {
+         QFile file{path};
+         QVERIFY(file.open(QIODevice::WriteOnly | QIODevice::Truncate));
+         QString message;
+         QTextStream stream{&message};
+         BeerJson::Exporter exporter{file, stream};
+         exporter.add(QList<Hop const *>{hop.get()});
+         exporter.add(QList<Recipe const *>{recipe.get()});
+         QVERIFY2(exporter.close(), qPrintable(message));
+      }
+      auto const json = boost::json::parse(readFile(path).toStdString());
+      auto const & ingredients = json.at("beerjson").at("recipes").as_array().at(0).at("ingredients");
+      auto const & timing = ingredients.at("hop_additions").as_array().at(0).at("timing");
+      auto const & time = timing.at("time");
+      QVERIFY(time.at("unit").as_string() == "sec");
+      QVERIFY(time.at("value").is_int64());
+      QCOMPARE(time.at("value").as_int64(), 30);
 
-   auto const & duration = timing.at("duration");
-   QVERIFY(duration.at("unit").as_string() == "min");
-   QVERIFY(duration.at("value").is_int64());
-   QCOMPARE(duration.at("value").as_int64(), 1);
+      if (!std::isfinite(duration_mins)) {
+         QVERIFY(!timing.as_object().contains("duration"));
+         continue;
+      }
+      auto const & duration = timing.at("duration");
+      QVERIFY(duration.at("unit").as_string() == "min");
+      QVERIFY(duration.at("value").is_int64());
+      QCOMPARE(duration.at("value").as_int64(), 1);
+   }
 }
 
 void SerializationTests::testBeerJsonIntegerTimes_data() {
