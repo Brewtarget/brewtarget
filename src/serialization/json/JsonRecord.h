@@ -1,6 +1,7 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * serialization/json/JsonRecord.h is part of Brewtarget, and is copyright the following authors 2020-2026:
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -97,7 +98,8 @@ public:
                           QList< std::shared_ptr<NamedEntity> > const & objectsToWrite,
                           boost::json::array & outputArray,
                           JsonCoding const & coding,
-                          JsonRecordDefinition const & recordDefinition);
+                          JsonRecordDefinition const & recordDefinition,
+                          QTextStream & userMessage);
 
    /**
     * \brief Convert a \c NamedEntity to JSON
@@ -106,7 +108,8 @@ public:
     * \return \c true if succeeded, \c false otherwise
     */
    [[nodiscard]] bool toJson(QString const & baseFolderPath,
-                             NamedEntity const & namedEntityToExport);
+                             NamedEntity const & namedEntityToExport,
+                             QTextStream & userMessage);
 
 private:
    /**
@@ -148,12 +151,15 @@ private:
     * \param value  The value to add.  NB this can be modified by this function (specifically to change the contents
     *               from \c std::optional<T> to \c T).  Caller is not expected to need the value after this function
     *               returns.
+    * \param userMessage Where to report any export error
+    * \return \c false if the value cannot be serialized
     */
-   void insertValue(QString const & baseFolderPath,
-                    JsonRecordDefinition::FieldDefinition const & fieldDefinition,
-                    boost::json::object & recordDataAsObject,
-                    std::string_view const & key,
-                    QVariant & value);
+   [[nodiscard]] bool insertValue(QString const & baseFolderPath,
+                                  JsonRecordDefinition::FieldDefinition const & fieldDefinition,
+                                  boost::json::object & recordDataAsObject,
+                                  std::string_view const & key,
+                                  QVariant & value,
+                                  QTextStream & userMessage);
 
 protected:
    /**

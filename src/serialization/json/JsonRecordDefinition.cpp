@@ -35,6 +35,7 @@ namespace {
       {JsonRecordDefinition::FieldType::DateTimeOffset            , QObject::tr("Date-Time-With-Timezone"       )},
       {JsonRecordDefinition::FieldType::DateOrDateTimeLocal       , QObject::tr("Date-or-Date-Time-Local"       )},
       {JsonRecordDefinition::FieldType::MeasurementWithUnits      , QObject::tr("Measurement-With-Units"        )},
+      {JsonRecordDefinition::FieldType::WholeValueWithUnits       , QObject::tr("Whole-Value-With-Units"        )},
       {JsonRecordDefinition::FieldType::OneOfMeasurementsWithUnits, QObject::tr("One-Of-Measurements-With-Units")},
       {JsonRecordDefinition::FieldType::SingleUnitValue           , QObject::tr("Single-Unit-Value"             )},
       {JsonRecordDefinition::FieldType::RequiredConstant          , QObject::tr("Required-Constant"             )},
@@ -69,6 +70,7 @@ JsonRecordDefinition::FieldDefinition::FieldDefinition(FieldType    const type,
             case JsonRecordDefinition::FieldType::UInt                 : return sentinelType == QMetaType::fromType<unsigned int>();
             case JsonRecordDefinition::FieldType::Double               :
             case JsonRecordDefinition::FieldType::MeasurementWithUnits :
+            case JsonRecordDefinition::FieldType::WholeValueWithUnits  :
             case JsonRecordDefinition::FieldType::SingleUnitValue      : return sentinelType == QMetaType::fromType<double      >();
             default                                                    : return false;
          }

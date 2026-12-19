@@ -3,6 +3,7 @@
  *   • Mattias Måhl <mattias@kejsarsten.com>
  *   • Matt Young <mfsy@yahoo.com>
  *   • Philip Greggory Lee <rocketman768@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -317,6 +318,12 @@ void MeasurementTests::testUnitConversions() {
                 1),
       "Unit conversion error (EBC to SRM)"
    );
+
+   // Automatic display stays in days and rounds in the scale chosen by the boundaries.
+   auto const & time = Measurement::UnitSystems::time_CoordinatedUniversalTime;
+   QCOMPARE(time.displayAmount({1.0, Measurement::Units::weeks}, 0), QString{"7 days"});
+   QCOMPARE(time.displayAmount({2.0, Measurement::Units::weeks}, 0), QString{"14 days"});
+   QCOMPARE(time.displayAmount({5.5, Measurement::Units::minutes}, 0), QString{"6 min"});
 
    return;
 }

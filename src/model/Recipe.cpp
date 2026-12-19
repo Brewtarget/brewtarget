@@ -9,6 +9,7 @@
  *   • Matt Young <mfsy@yahoo.com>
  *   • Mik Firestone <mikfire@gmail.com>
  *   • Philip Greggory Lee <rocketman768@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *   • Théophane Martin <theophane.m@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -24,6 +25,7 @@
  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
 #include "model/Recipe.h"
 
+#include <algorithm>
 #include <cmath> // For pow/log and std::isnan
 #include <compare>
 #include <tuple>
@@ -1632,7 +1634,7 @@ public:
     *        added, so the midpoint rule with steps of (at most) 0.1 minutes is plenty accurate.
     */
    double averageKettleGravity_sg(IbuContext const & context, double const minutesBeforeFlameout) const {
-      if (minutesBeforeFlameout <= 0.0) {
+      if (!std::isfinite(minutesBeforeFlameout) || minutesBeforeFlameout <= 0.0) {
          return this->kettleGravity_sg(context, 0.0);
       }
       int    const numSteps = std::max(1, static_cast<int>(std::ceil(minutesBeforeFlameout / 0.1)));
@@ -3845,8 +3847,16 @@ Recipe::BoilAdditionTiming Recipe::boilAdditionTiming(RecipeAddition const & add
    // If we can't relate the addition to a step of the boil, the best we can do is to assume it's in the boil proper,
    // with addAtTime_mins measured back from the end of the boil, and no time meaning the start of the boil.
    //
+   // A multi-week addAtTime is not time spent in the boil, and +infinity is the whole boil rather than "gravity at
+   // flameout".  NaN and a non-positive boil contribute nothing.
+   auto const minutesInBoil = [&](double const requested) {
+      if (std::isnan(requested) || !std::isfinite(boilTime_mins) || boilTime_mins <= 0.0) {
+         return 0.0;
+      }
+      return std::clamp(requested, 0.0, boilTime_mins);
+   };
    auto const boilProperOnly = [&]() {
-      timing.boilProper_mins = addAtTime_mins.value_or(boilTime_mins);
+      timing.boilProper_mins = minutesInBoil(addAtTime_mins.value_or(boilTime_mins));
       return timing;
    };
 
@@ -3949,11 +3959,12 @@ Recipe::BoilAdditionTiming Recipe::boilAdditionTiming(RecipeAddition const & add
       }
    }
    if (phases[stepIndex] == Boil::StepPhase::BoilProper) {
-      timing.boilProper_mins =
+      timing.boilProper_mins = minutesInBoil(
          // No time means start of the step
-         addAtTime_mins.value_or(stepLength_mins.value_or(0.0)) + subsequentBoilProper_mins;
+         addAtTime_mins.value_or(stepLength_mins.value_or(0.0)) + subsequentBoilProper_mins
+      );
    } else {
-      timing.boilProper_mins = subsequentBoilProper_mins;
+      timing.boilProper_mins = minutesInBoil(subsequentBoilProper_mins);
    }
    return timing;
 }

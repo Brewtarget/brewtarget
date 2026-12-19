@@ -17,6 +17,7 @@
 #include "serialization/json/JsonRecord.h"
 
 #include <cmath>
+#include <cstdint>
 #include <optional>
 #include <string_view>
 #include <system_error>
@@ -24,12 +25,14 @@
 #include <QDate>
 #include <QDebug>
 #include <QMetaType>
+#include <QObject>
 #include <qglobal.h> // For Q_ASSERT and Q_UNREACHABLE
 
 #include "serialization/json/JsonCoding.h"
 #include "serialization/json/JsonRecordDefinition.h"
 #include "serialization/json/JsonUtils.h"
 #include "measurement/CurrencyAmount.h"
+#include "measurement/UnitSystem.h"
 #include "model/BrewLog.h"
 #include "model/Folder.h"
 #include "model/Hop.h"  // Only needed for workaround/hack for Hop year property
@@ -320,7 +323,6 @@ namespace {
       return valueIsFinite;
    }
 
-
 }
 
 JsonRecord::JsonRecord(JsonRecordDefinition::LocalIdToDbId * localIdToDbId,
@@ -544,6 +546,7 @@ SerializationRecordDefinition const & JsonRecord::recordDefinition() const {
                   Q_UNREACHABLE();
                   break;
 
+               case JsonRecordDefinition::FieldType::WholeValueWithUnits:
                case JsonRecordDefinition::FieldType::MeasurementWithUnits:
                   // It's definitely a coding error if there is no unit decoder mapping for a field declared to require
                   // one
@@ -983,11 +986,12 @@ void JsonRecord::forgetChildLocalIds() {
    return true;
 }
 
-void JsonRecord::insertValue(QString const & baseFolderPath,
+bool JsonRecord::insertValue(QString const & baseFolderPath,
                              JsonRecordDefinition::FieldDefinition const & fieldDefinition,
                              boost::json::object & recordDataAsObject,
                              std::string_view const & key,
-                             QVariant & value) {
+                             QVariant & value,
+                             QTextStream & userMessage) {
    qDebug() <<
       Q_FUNC_INFO << "Writing" << std::string(key).c_str() << "=" << value << "(type" << fieldDefinition.type <<
       ") for xPath" << fieldDefinition.xPath << ", path" << fieldDefinition.propertyPath;
@@ -1085,6 +1089,7 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
          Q_UNREACHABLE();
          break;
 
+      case JsonRecordDefinition::FieldType::WholeValueWithUnits:
       case JsonRecordDefinition::FieldType::MeasurementWithUnits:
          //
          // Ideally, value would be something we could convert to Measurement::Amount, which would give us units.
@@ -1123,13 +1128,35 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
             }
             qDebug() << Q_FUNC_INFO << canonicalUnit;
 
-            // Now we found canonical units, we need to find the right string to represent them
-            auto unitName = unitsMapping->getNameForUnit(canonicalUnit);
-            qDebug() << Q_FUNC_INFO << std::string(unitName).c_str();
-            recordDataAsObject[key].emplace_object();
-            auto & measurementWithUnits = recordDataAsObject[key].as_object();
-            measurementWithUnits.emplace(unitsMapping->unitField.asKey(),  unitName);
-            measurementWithUnits.emplace(unitsMapping->valueField.asKey(), value.toDouble());
+            // Now we found canonical units, we need to find the right string to represent them.  A whole-value field
+            // (BeerJSON time) is an integer in the largest unit of the canonical unit system that keeps it whole.
+            if (fieldDefinition.type == JsonRecordDefinition::FieldType::WholeValueWithUnits) {
+               Measurement::Amount const amount{value.toDouble(), canonicalUnit};
+               auto const scale = canonicalUnit.getUnitSystem().largestScaleWhereWhole(amount, 1e-4);
+               Measurement::Unit const * const unit = scale ? canonicalUnit.getUnitSystem().scaleUnit(*scale) : nullptr;
+               double const rounded = unit ? std::round(unit->fromCanonical(amount.quantity)) : 0.0;
+               // The upper bound is exclusive: INT64_MAX rounds up to 2^63 as a double.  A smaller unit is a larger
+               // integer, so if this one does not fit, none will.
+               bool const fits = unit && rounded >= -0x1p63 && rounded < 0x1p63;
+               if (!fits) {
+                  qWarning() << Q_FUNC_INFO << "Cannot export" << fieldDefinition.xPath << "because" << value.toDouble()
+                             << canonicalUnit << "cannot be represented as a 64-bit integer in the permitted units";
+                  userMessage << QObject::tr("The value for \"%1\" in %2 cannot be exported as a BeerJSON integer.")
+                                    .arg(fieldDefinition.xPath.asXPath_c_str(),
+                                         *this->m_recordDefinition.m_namedEntityClassName);
+                  return false;
+               }
+               auto const unitName = unitsMapping->getNameForUnit(*unit);
+               auto & measurementWithUnits = recordDataAsObject[key].emplace_object();
+               measurementWithUnits.emplace(unitsMapping->unitField.asKey(),  unitName);
+               measurementWithUnits.emplace(unitsMapping->valueField.asKey(), static_cast<std::int64_t>(rounded));
+            } else {
+               auto unitName = unitsMapping->getNameForUnit(canonicalUnit);
+               qDebug() << Q_FUNC_INFO << std::string(unitName).c_str();
+               auto & measurementWithUnits = recordDataAsObject[key].emplace_object();
+               measurementWithUnits.emplace(unitsMapping->unitField.asKey(),  unitName);
+               measurementWithUnits.emplace(unitsMapping->valueField.asKey(), value.toDouble());
+            }
          }
          break;
 
@@ -1302,14 +1329,15 @@ void JsonRecord::insertValue(QString const & baseFolderPath,
       // Don't need a default case as we want the compiler to warn us if we didn't cover everything explicitly above
    }
 
-   return;
+   return true;
 }
 
 bool JsonRecord::listToJson(QString const & baseFolderPath,
                             QList< std::shared_ptr<NamedEntity> > const & objectsToWrite,
                             boost::json::array & outputArray,
                             JsonCoding const & coding,
-                            JsonRecordDefinition const & recordDefinition) {
+                            JsonRecordDefinition const & recordDefinition,
+                            QTextStream & userMessage) {
 
    for (auto obj : objectsToWrite) {
       // We need the containing entity to be a value of type object.  See comments on JsonRecord constructor in
@@ -1325,7 +1353,7 @@ bool JsonRecord::listToJson(QString const & baseFolderPath,
       std::unique_ptr<JsonRecord> jsonRecord{
          recordDefinition.makeRecord(nullptr, coding, neJson)
       };
-      if (!jsonRecord->toJson(baseFolderPath, *obj)) {
+      if (!jsonRecord->toJson(baseFolderPath, *obj, userMessage)) {
          return false;
       }
 
@@ -1337,7 +1365,8 @@ bool JsonRecord::listToJson(QString const & baseFolderPath,
 }
 
 bool JsonRecord::toJson(QString const & baseFolderPath,
-                        NamedEntity const & namedEntityToExport) {
+                        NamedEntity const & namedEntityToExport,
+                        QTextStream & userMessage) {
    Q_ASSERT(this->m_recordData.is_object());
    qDebug() <<
       Q_FUNC_INFO << "Exporting JSON for" << namedEntityToExport.metaObject()->className() << "#" <<
@@ -1474,7 +1503,7 @@ bool JsonRecord::toJson(QString const & baseFolderPath,
                std::unique_ptr<JsonRecord> subRecord{
                   childRecordDefinition.makeRecord(this->m_localIdToDbId, this->m_coding, *valuePointer)
                };
-               if (!subRecord->toJson(baseFolderPath, *childNamedEntity)) {
+               if (!subRecord->toJson(baseFolderPath, *childNamedEntity, userMessage)) {
                   return false;
                }
 
@@ -1497,18 +1526,18 @@ bool JsonRecord::toJson(QString const & baseFolderPath,
             // fermentable_additions, which may contain nothing).  mash_steps, fermentation_steps and dotBeer
             // boil_steps have minItems: 1, so an empty list would still be invalid; those fields have no sentinel.
             //
-            JsonRecord::listToJson(baseFolderPath, objectsToWrite, outputArray, this->m_coding, childRecordDefinition);
+            if (!JsonRecord::listToJson(baseFolderPath, objectsToWrite, outputArray, this->m_coding,
+                                        childRecordDefinition, userMessage)) {
+               return false;
+            }
             if (!outputArray.empty() || fieldDefinition.nullSentinel) {
                valuePointer->get_object().emplace(key, outputArray);
             }
          }
 
-      } else {
-         this->insertValue(baseFolderPath,
-                           fieldDefinition,
-                           valuePointer->get_object(),
-                           key,
-                           value);
+      } else if (!this->insertValue(baseFolderPath, fieldDefinition, valuePointer->get_object(), key, value,
+                                    userMessage)) {
+         return false;
       }
    }
 
