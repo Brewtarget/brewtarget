@@ -18,6 +18,7 @@
 #define SERIALIZATION_IMPORTEXPORT_H
 #pragma once
 
+#include <functional>
 #include <optional>
 
 #include <QList>
@@ -103,6 +104,22 @@ namespace ImportExport {
     * \return \c true if succeeded, \c false otherwise
     */
    bool importFromFiles(QString const & targetFolderPath, std::optional<QStringList> inputFiles = std::nullopt);
+
+   /**
+    * \brief Common wrapper for importing from one file, used by \c DotBeer::import, \c BeerJson::import and
+    *        \c BeerXML::importFromXML.
+    *
+    *        During importation, we do not want automatic versioning turned on because, during the process of reading in
+    *        a Recipe, we'll end up creating load of versions of it.  We also show a "busy" cursor while we're doing the
+    *        import as, for large imports, processing can take a few seconds or so.  Both are undone (even if an
+    *        exception is thrown) before this function returns.
+    *
+    * \param loadFunction Does the actual work of reading in the file.  Should return \c true if succeeded, \c false
+    *                     otherwise.
+    *
+    * \return Whatever \c loadFunction returned
+    */
+   bool runImport(std::function<bool()> const & loadFunction);
 
    /**
     * \brief Export recipes, hops, equipment, etc to a BeerXML or BeerJSON file specified by the user

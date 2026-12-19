@@ -68,6 +68,7 @@
 #include "model/Style.h"
 #include "model/Water.h"
 #include "model/Yeast.h"
+#include "serialization/ImportExport.h"
 #include "serialization/json/JsonCoding.h"
 #include "serialization/json/JsonMeasureableUnitsMapping.h"
 #include "serialization/json/JsonNamedEntityRecord.h"
@@ -1301,25 +1302,7 @@ namespace {
 bool DotBeer::import(QString const & targetFolderPath,
                      QString const & filename,
                      QTextStream & userMessage) {
-   // .:TODO:. This wrapper code is about the same as in BeerXML::importFromXML(), so let's try to pull out the common
-   //          bits to one place.
-
-   //
-   // During importation, we do not want automatic versioning turned on because, during the process of reading in a
-   // Recipe we'll end up creating load of versions of it.  The magic of RAII means it's a one-liner to suspend
-   // automatic versioning, in an exception-safe way, until the end of this function.
-   //
-   RecipeUtils::SuspendRecipeVersioning suspendRecipeVersioning;
-
-   //
-   // Slightly more manually, we also change the cursor to show "busy" while we're doing the import as, for large
-   // imports, processing can take a few seconds or so.
-   //
-   QApplication::setOverrideCursor(Qt::WaitCursor);
-   QApplication::processEvents();
-   bool const result = validateAndLoad(targetFolderPath, filename, userMessage);
-   QApplication::restoreOverrideCursor();
-   return result;
+   return ImportExport::runImport([&]() { return validateAndLoad(targetFolderPath, filename, userMessage); });
 }
 
 namespace {
@@ -1534,11 +1517,12 @@ namespace DotBeer {
        * Constructor
        */
       impl(Exporter & self,
-         QFile & outFile,
+         QFileDevice & outFile,
          QTextStream & userMessage) : self{self},
                                       outFile{outFile},
                                       userMessage{userMessage},
                                       writtenToFile{false},
+                                      failed{false},
                                       outputDocument{} {
          // See comment above about std::format
          std::string const outputBy{
@@ -1628,26 +1612,32 @@ namespace DotBeer {
       }
 
       Exporter & self;
-      QFile & outFile;
+      QFileDevice & outFile;
       QTextStream & userMessage;
       bool writtenToFile;
+      //! Set if anything went wrong, in which case we don't write anything (more) to the file
+      bool failed;
 
       boost::json::object outputDocument;
 
    };
 
-   Exporter::Exporter(QFile & outFile, QTextStream & userMessage) :
+   Exporter::Exporter(QFileDevice & outFile, QTextStream & userMessage) :
       pimpl{std::make_unique<impl>(*this, outFile, userMessage)} {
       return;
    }
 
    Exporter::~Exporter() {
-      this->close();
+      (void)this->close();
       return;
    }
 
    template<class NE> void Exporter::add(QString const & baseFolderPath,
                                          QList<NE const *> const & nes) {
+      if (this->pimpl->failed) {
+         return;
+      }
+
       // Any corrections we make in prepareForExport should not create new versions of Recipes
       RecipeUtils::SuspendRecipeVersioning suspendRecipeVersioning;
 
@@ -1686,9 +1676,11 @@ namespace DotBeer {
          return;
       }
       boost::json::array outputArray;
-      // TODO: Propagate listToJson() failures through the dotBeer exporter as BeerJSON does.
-      JsonRecord::listToJson(baseFolderPath, objectsToWrite, outputArray, DOT_BEER_1_CODING, DOT_BEER_RECORD_DEFN<NE>,
-                             this->pimpl->userMessage);
+      if (!JsonRecord::listToJson(baseFolderPath, objectsToWrite, outputArray, DOT_BEER_1_CODING,
+                                  DOT_BEER_RECORD_DEFN<NE>, this->pimpl->userMessage)) {
+         this->pimpl->failed = true;
+         return;
+      }
       tidyJson<NE>(outputArray);
       this->pimpl->outputDocument[outputDocumentName].get_object()[*DOT_BEER_RECORD_DEFN<NE>.m_recordName] = outputArray;
       return;
@@ -1716,9 +1708,12 @@ namespace DotBeer {
    template void Exporter::add(QString const & baseFolderPath, QList<StockPurchaseMisc        const *> const & nes);
    template void Exporter::add(QString const & baseFolderPath, QList<StockPurchaseYeast       const *> const & nes);
 
-   void Exporter::close() {
+   bool Exporter::close() {
+      if (this->pimpl->failed) {
+         return false;
+      }
       if (this->pimpl->writtenToFile) {
-         return;
+         return true;
       }
 
       this->pimpl->removeDanglingBrewLogReferences();
@@ -1726,9 +1721,15 @@ namespace DotBeer {
       OStreamWriterForQFile outStream(this->pimpl->outFile);
       JsonUtils::serialize(outStream, this->pimpl->outputDocument, "  ");
 
+      if (this->pimpl->outFile.error() != QFileDevice::NoError || !this->pimpl->outFile.flush()) {
+         qWarning() << Q_FUNC_INFO << "Error writing to file:" << this->pimpl->outFile.errorString();
+         this->pimpl->userMessage << this->pimpl->outFile.errorString();
+         this->pimpl->failed = true;
+         return false;
+      }
       this->pimpl->writtenToFile = true;
 
-      return;
+      return true;
    }
 
 }

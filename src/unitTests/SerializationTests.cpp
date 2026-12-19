@@ -534,7 +534,7 @@ void SerializationTests::testDotBeerExport() {
       exporter.add("", UnitTests::allConst<Boil>());
       exporter.add("", UnitTests::allConst<Fermentation>());
       exporter.add("", UnitTests::allConst<Recipe>());
-      exporter.close();
+      QVERIFY2(exporter.close(), qPrintable(userMessage));
       outFile.close();
    }
    qInfo() << Q_FUNC_INFO << "Exported database to" << exportFilePath;
@@ -1333,7 +1333,7 @@ void SerializationTests::testEquipmentVolumes() {
       QTextStream userMessageAsStream{&userMessage};
       DotBeer::Exporter exporter{outFile, userMessageAsStream};
       exporter.add("", QList<Equipment const *>{allInOne.get(), noBatchSize.get()});
-      exporter.close();
+      QVERIFY2(exporter.close(), qPrintable(userMessage));
       outFile.close();
    }
    {
@@ -1580,7 +1580,7 @@ void SerializationTests::testOmitEmptyOptionalFields() {
       // The recipe's misc addition refers to this record by id, so it has to be in the file for re-import.
       exporter.add("", QList<Misc const *>{coriander.get()});
       exporter.add("", recipes);
-      exporter.close();
+      QVERIFY2(exporter.close(), qPrintable(userMessage));
    }
    boost::json::value const dotBeer = readJsonExport("omitEmpty.beer");
    QVERIFY2(dotBeer.is_object(), "dotBeer export did not parse");
@@ -1944,7 +1944,7 @@ void SerializationTests::testBeerJsonIntegerTimes() {
          QTextStream userMessageAsStream{&userMessage};
          DotBeer::Exporter exporter{outFile, userMessageAsStream};
          exporter.add("", mashes);
-         exporter.close();
+         QVERIFY2(exporter.close(), qPrintable(userMessage));
       }
       QFile exportedFile{path};
       QVERIFY(exportedFile.open(QIODevice::ReadOnly));
@@ -2049,7 +2049,7 @@ void SerializationTests::testYeastPacketSize() {
       QTextStream userMessageAsStream{&userMessage};
       DotBeer::Exporter exporter{outFile, userMessageAsStream};
       exporter.add("", yeasts);
-      exporter.close();
+      QVERIFY2(exporter.close(), qPrintable(userMessage));
       outFile.close();
    }
    {
@@ -2219,7 +2219,9 @@ void SerializationTests::testDotBeerStockPurchases() {
       exporter.add("", QList<StockPurchaseHop         const *>{hopPurchase        .get()});
       exporter.add("", QList<StockPurchaseMisc        const *>{miscPurchase       .get()});
       exporter.add("", QList<StockPurchaseYeast       const *>{yeastPurchase      .get()});
-      exporter.close();
+      if (!exporter.close()) {
+         return QString{};
+      }
       userMessageAsStream.flush();
       return filePath;
    };

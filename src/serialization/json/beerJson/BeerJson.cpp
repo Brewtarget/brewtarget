@@ -26,7 +26,6 @@
 #include <boost/json/parse.hpp>
 #include <boost/json/string.hpp>
 
-#include <QApplication>
 #include <QDebug>
 
 #include "calculations/IbuMethods.h"
@@ -45,10 +44,10 @@
 #include "model/RecipeAdditionHop.h"
 #include "model/RecipeAdditionMisc.h"
 #include "model/RecipeAdditionYeast.h"
-#include "model/RecipeUtils.h"
 #include "model/Style.h"
 #include "model/Water.h"
 #include "model/Yeast.h"
+#include "serialization/ImportExport.h"
 #include "serialization/json/JsonCoding.h"
 #include "serialization/json/JsonMeasureableUnitsMapping.h"
 #include "serialization/json/JsonNamedEntityRecord.h"
@@ -1363,25 +1362,7 @@ namespace {
 
 
 bool BeerJson::import(QString const & targetFolderPath, QString const & filename, QTextStream & userMessage) {
-   // .:TODO:. This wrapper code is about the same as in BeerXML::importFromXML(), so let's try to pull out the common
-   //          bits to one place.
-
-   //
-   // During importation we do not want automatic versioning turned on because, during the process of reading in a
-   // Recipe we'll end up creating load of versions of it.  The magic of RAII means it's a one-liner to suspend
-   // automatic versioning, in an exception-safe way, until the end of this function.
-   //
-   RecipeUtils::SuspendRecipeVersioning suspendRecipeVersioning;
-
-   //
-   // Slightly more manually, we also change the cursor to show "busy" while we're doing the import as, for large
-   // imports, processing can take a few seconds or so.
-   //
-   QApplication::setOverrideCursor(Qt::WaitCursor);
-   QApplication::processEvents();
-   bool result = validateAndLoad(targetFolderPath, filename, userMessage);
-   QApplication::restoreOverrideCursor();
-   return result;
+   return ImportExport::runImport([&]() { return validateAndLoad(targetFolderPath, filename, userMessage); });
 }
 
 namespace BeerJson {

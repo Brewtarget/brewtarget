@@ -18,7 +18,7 @@
 #define SERIALIZATION_XML_BEERXML_H
 #pragma once
 
-#include <QFile>
+#include <QIODevice>
 #include <QString>
 #include <QTextStream>
 
@@ -45,7 +45,7 @@ public:
     * \brief Creates a blank BeerXML document in the supplied file (which the caller should have opened for writing
     *        already).  This can then be supplied to subsequent calls to add BeerXML for Recipes, Hops, etc.
     */
-   void createXmlFile(QFile & outFile) const;
+   void createXmlFile(QIODevice & outFile) const;
 
    /**
     * \brief Write a list of objects to the supplied file
@@ -54,7 +54,7 @@ public:
     *                       Eg if the user right-clicked on folder "/foo/bar" and chose "Export", then an object in
     *                       "/foo/bar/hum/bug" will be written with folder path "hum/bug".  Pass "" to write full paths.
     */
-   template<class NE> void toXml(QString const & baseFolderPath, QList<NE const *> const & nes, QFile & outFile) const;
+   template<class NE> void toXml(QString const & baseFolderPath, QList<NE const *> const & nes, QIODevice & outFile) const;
 
    /**
     * Import ingredients, recipes, etc from BeerXML documents.

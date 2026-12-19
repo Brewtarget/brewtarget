@@ -19,7 +19,7 @@
 
 #include <memory> // For PImpl
 
-#include <QFile>
+#include <QFileDevice>
 #include <QList>
 #include <QString>
 #include <QTextStream>
@@ -50,7 +50,7 @@ namespace DotBeer {
       *                is called
       * \param userMessage
       */
-      Exporter(QFile & outFile, QTextStream & userMessage);
+      Exporter(QFileDevice & outFile, QTextStream & userMessage);
       ~Exporter();
 
       /**
@@ -60,8 +60,9 @@ namespace DotBeer {
 
       /**
       * \brief Write the serialized data to the file.  Will be called in destructor if not already invoked directly.
+      * \return \c false if serialization or writing failed
       */
-      void close();
+      [[nodiscard]] bool close();
 
    private:
       // Private implementation details - see https://herbsutter.com/gotw/_100/
