@@ -642,6 +642,13 @@ message(STATUS "Using Qt version " ${Qt6Core_VERSION})
 #    Boost.Core, part of collection of the Boost C++ Libraries, is a collection of core utilities used by other Boost
 #    libraries.  Boost JSON needs a more recent version than 1.71.
 #
+#    *******************************
+#    *** Boost.NumericConversion ***
+#    *******************************
+#
+#    The Boost Numeric Conversion header-only library is useful, eg, for converting between floating point and integer
+#    types (where you have to handle the case that one type can hold larger numbers than the other).
+#
 set(Boost_USE_STATIC_LIBS ON)
 #
 # Newer versions of Boost.JSON use Boost.Charconv for serialising floating-point numbers.  Unlike Boost.JSON,

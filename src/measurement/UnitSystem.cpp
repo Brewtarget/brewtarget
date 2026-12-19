@@ -281,48 +281,40 @@ double Measurement::UnitSystem::quantityOfDisplayAmount(
    return this->pimpl->displayableAmount(amount, forcedScale).first;
 }
 
-std::optional<Measurement::UnitSystem::RelativeScale> Measurement::UnitSystem::largestScaleWhereWhole(
-   Measurement::Amount const & amount,
-   double const tolerance
-) const {
-   if (amount.unit == nullptr || amount.unit->getPhysicalQuantity() != this->getPhysicalQuantity()) {
-      return std::nullopt;
-   }
+Measurement::Unit const & Measurement::UnitSystem::largestUnitWhereWhole(Measurement::Amount const & amount,
+                                                                         double const tolerance) const {
+   // It's a coding error to call this without a unit, or with an amount of a different physical quantity
+   Q_ASSERT(amount.unit);
+   Q_ASSERT(amount.unit->getPhysicalQuantity() == this->getPhysicalQuantity());
+
+   // If there is only one unit in this unit system, then the scale to unit mapping will be empty as there's nothing
+   // to choose from.
    if (this->pimpl->scaleToUnit.isEmpty()) {
-      return std::nullopt;
+      return *this->pimpl->defaultUnit;
    }
 
-   auto const canonical = amount.unit->toCanonical(amount.quantity);
-   // Zero is whole in every unit.  The default scale keeps "0 min" from becoming "0 week".
-   if (qFuzzyIsNull(canonical.quantity)) {
-      for (auto ii = this->pimpl->scaleToUnit.cbegin(); ii != this->pimpl->scaleToUnit.cend(); ++ii) {
-         if (ii.value() == this->unit()) {
-            return ii.key();
-         }
-      }
-      return this->pimpl->scaleToUnit.firstKey();
+   double const canonicalQuantity = amount.unit->toCanonical(amount.quantity).quantity;
+
+   // Zero is whole in every unit, so use the default one, to give "0 min" rather than "0 weeks"
+   if (qFuzzyIsNull(canonicalQuantity)) {
+      return *this->pimpl->defaultUnit;
    }
 
-   Measurement::Unit const * const smallest = this->pimpl->scaleToUnit.first();
-   auto const scales = this->pimpl->scaleToUnit.keys();
-   std::optional<Measurement::UnitSystem::RelativeScale> smallestScale;
-   for (int ii = scales.size() - 1; ii >= 0; --ii) {
-      Measurement::Unit const * const unit = this->pimpl->scaleToUnit.value(scales.at(ii));
-      double const rounded = std::round(unit->fromCanonical(canonical.quantity));
-      bool const isSmallest = unit == smallest;
-      if (!isSmallest && rounded == 0.0) {
-         continue;
-      }
-      if (isSmallest) {
-         smallestScale = scales.at(ii);
-      }
-      double const error = unit->toCanonical(rounded).quantity - canonical.quantity;
-      if (std::abs(error) < tolerance) {
-         return scales.at(ii);
+   //
+   // scaleToUnit is ordered by RelativeScale, ie smallest unit first, so we go through it backwards to try the largest
+   // unit first.  A rounded value of 0 is only acceptable in the smallest unit -- otherwise a tiny non-zero amount
+   // would come out as "0 weeks".  If no unit is within tolerance, we fall through to the smallest unit, where the
+   // caller rounds (eg to the nearest second for time).
+   //
+   auto const & scaleToUnit = this->pimpl->scaleToUnit;
+   for (auto ii = scaleToUnit.cend(); --ii != scaleToUnit.cbegin(); ) {
+      Measurement::Unit const * const unit = ii.value();
+      double const rounded = std::round(unit->fromCanonical(canonicalQuantity));
+      if (rounded != 0.0 && std::abs(unit->toCanonical(rounded).quantity - canonicalQuantity) < tolerance) {
+         return *unit;
       }
    }
-   // Nothing is within tolerance.  Round in the smallest unit (for time, the nearest second).
-   return smallestScale;
+   return *scaleToUnit.first();
 }
 
 QList<Measurement::UnitSystem::RelativeScale> Measurement::UnitSystem::getRelativeScales() const {
