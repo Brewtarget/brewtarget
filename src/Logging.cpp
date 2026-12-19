@@ -26,8 +26,8 @@
 #include <QApplication>
 #include <QDebug>
 #include <QFileInfo>
-#include <QMutex>
 #include <QMutexLocker>
+#include <QRecursiveMutex>
 #include <QObject>
 #include <QStandardPaths>
 #include <QTextStream>
@@ -56,7 +56,19 @@ namespace {
    QString const timeFormat{"hh:mm:ss.zzz"};
 
    QFile logFile;
-   QMutex mutex;
+   //
+   // This needs to be a recursive mutex.  We hold it whilst closing, renaming, moving and deleting log files, and,
+   // although we try not to log anything ourselves whilst holding it, Qt can emit a warning (eg "QFile::remove: Empty or
+   // null file name" if a file we listed has been deleted by someone else before we get to it).  That warning comes
+   // straight back to logMessageHandler() and doLog() on the same thread, which, with a non-recursive QMutex, would
+   // block forever trying to acquire a mutex its own thread already holds.  In the unit tests, that shows up as an
+   // occasional test being killed for taking too long, with nothing in the logs to say why.
+   //
+   // With a recursive mutex, such a message just gets logged.  The log file stream is closed whilst we're mangling
+   // files, so it will only go to stderr, and only if stderr logging is on (or forced on by a
+   // TemporarilyForceStderrLogging object, as it is in the places we take the mutex for file mangling).
+   //
+   QRecursiveMutex mutex;
 
    // This global flag controls whether, in general, we are logging to stderr or not.  Usually it's turned off for at
    // least the part of automated testing where we're generating lots of test logging.
@@ -187,9 +199,9 @@ namespace {
 
       // First check if it's time to rotate the log file
       if (logFile.size() > Logging::logFileSize) {
-         // Acquire lock due to the file mangling below.  NB: This means we do not want to use Qt logging in this
-         // block, as we'd end up attempting to acquire the same mutex in the doLog() function above!  So, any errors
-         // between here and the closing brace need to go to stderr
+         // Acquire lock due to the file mangling below.  NB: The log file is closed in this block, so we write any
+         // errors between here and the closing brace directly to stderr.  (If Qt itself logs something here, it will
+         // also go to stderr -- see comment on mutex above.)
          QMutexLocker locker(&mutex);
          // Double check that the stream is not initiated, if so, kill it.
          closeLogFile();
@@ -234,13 +246,14 @@ namespace {
     *        pruning of files.
     */
    void pruneLogFiles() {
+      // If the logfile is closed and we're in testing mode where stderr is disabled, we need to enable it temporarily.
+      // saving old value to reset to after pruning.  (We do this before taking the mutex so that it also covers
+      // anything Qt might log whilst we hold it -- see comment on mutex above.)
+      TemporarilyForceStderrLogging temporarilyForceStderrLogging;
+
       QMutexLocker locker(&mutex);
       // Need to close and reset the stream before deleting any files.
       closeLogFile();
-
-      // If the logfile is closed and we're in testing mode where stderr is disabled, we need to enable it temporarily.
-      // saving old value to reset to after pruning.
-      TemporarilyForceStderrLogging temporarilyForceStderrLogging;
 
       //Get the list of log files.
       QFileInfoList fileList = Logging::getLogFileList();
@@ -447,7 +460,10 @@ bool Logging::setDirectory(std::optional<QDir> newDirectory, Logging::PersistNew
    //
    if (stream && logDirectory.canonicalPath() != oldDirectory.canonicalPath()) {
 
-      // NB Don't try to log inside this if statement.  We are moving the log file!  Errors need to go to stderr.
+      // NB Don't try to log inside this if statement.  We are moving the log file!  Errors need to go to stderr.  (We
+      // force stderr logging on so that anything Qt logs whilst we hold the mutex is not lost -- see comment on mutex
+      // above.)
+      TemporarilyForceStderrLogging temporarilyForceStderrLogging;
       QMutexLocker locker(&mutex);
 
       // Close the file if open and reset the stream.
