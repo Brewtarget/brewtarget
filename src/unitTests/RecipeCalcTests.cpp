@@ -1015,6 +1015,53 @@ void RecipeCalcTests::testIbuFormulas() {
    QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.24 / 1.05, 0.001));
 
    //
+   // Part 2a: Noonan, per Michael Hall's Tables 1 and 2.  Utilization is linear between Hall's values (every 2.5
+   // minutes), held at the 90 minute value beyond that, and multiplied by the gravity correction.  In particular,
+   // longer boils must never give fewer IBUs (which the polynomial we used to use did).
+   //
+   IbuMethods::formula = Ibu::Formula::Noonan;
+   QVERIFY(!IbuMethods::modelsPostBoilIsomerization(Ibu::Formula::Noonan));
+   QVERIFY(!IbuMethods::usesHoppingRateFactor      (Ibu::Formula::Noonan));
+   for (auto const & [minutes, utilization_pct] : {std::pair{ 0.0,  5.0}, std::pair{ 5.0,  5.0}, std::pair{11.25, 6.85},
+                                                   std::pair{30.0, 15.0}, std::pair{45.0, 21.5}, std::pair{60.0, 28.0},
+                                                   std::pair{80.0, 30.0}, std::pair{90.0, 31.0}, std::pair{100.0, 31.0},
+                                                   std::pair{150.0, 31.0}}) {
+      parms = makeParms(minutes);
+      parms.wortGravity_sg = 1.040;
+      QVERIFY2(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * utilization_pct / 100.0, 0.001),
+               QString("Noonan at %1 minutes").arg(minutes).toLocal8Bit().constData());
+   }
+   double previousIbus = 0.0;
+   for (double minutes = 0.0; minutes <= 120.0; minutes += 0.5) {
+      parms = makeParms(minutes);
+      double const ibus = IbuMethods::getIbus(parms);
+      QVERIFY2(ibus >= previousIbus, QString("Noonan IBUs fall at %1 minutes").arg(minutes).toLocal8Bit().constData());
+      previousIbus = ibus;
+   }
+   for (auto const & [minutes, gravity_sg, correction] : {
+      // Gravity bands: keys are upper bounds, so 1.050 is still 1.0
+      std::tuple{60.0, 1.050, 1.0000}, std::tuple{60.0, 1.051 , 0.9286}, std::tuple{60.0, 1.070, 0.8571},
+      std::tuple{60.0, 1.080, 0.8214}, std::tuple{60.0, 1.090 , 0.7500}, std::tuple{60.0, 1.120, 0.7500},
+      // 30 minute column, and at or below 30 minutes
+      std::tuple{30.0, 1.080, 0.8667}, std::tuple{15.0, 1.090 , 0.8000},
+      // Between 30 and 60 minutes, linear between the two columns
+      std::tuple{45.0, 1.080, (0.8667 + 0.8214) / 2.0},
+      // Beyond 60 minutes, the 60 minute column
+      std::tuple{90.0, 1.060, 0.9286},
+   }) {
+      double const utilization_pct = (minutes == 15.0) ? 8.0 : (minutes == 30.0) ? 15.0 : (minutes == 45.0) ? 21.5 :
+                                     (minutes == 60.0) ? 28.0 : 31.0;
+      parms = makeParms(minutes);
+      parms.wortGravity_sg = gravity_sg;
+      QVERIFY2(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * utilization_pct / 100.0 * correction, 0.001),
+               QString("Noonan at %1 minutes, SG %2").arg(minutes).arg(gravity_sg).toLocal8Bit().constData());
+   }
+   parms = makeParms(0.0);
+   parms.postBoilAddition = true;
+   parms.coolTime_minutes = 30.0;
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), 0.0, 0.0001));
+
+   //
    // For formulae that don't handle hop form themselves, we apply the generic adjustment
    //
    IbuMethods::formula = Ibu::Formula::Tinseth;

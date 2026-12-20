@@ -63,6 +63,9 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 * Recipe taste rating - UI does not allow decimals [1186](https://github.com/Brewtarget/brewtarget/issues/1186)
 * Creating new stock purchase - initial prompt for name is disconcerting [1207](https://github.com/Brewtarget/brewtarget/issues/1207)
 * Recipe::tasteRating should be an optional field [1222](https://github.com/Brewtarget/brewtarget/issues/1222)
+* Noonan IBU formula gave wrong results for boil times over 60 minutes (eg nearly three times too many IBUs at 80
+  minutes, and negative IBUs above about 92 minutes), and was missing one of Noonan's gravity bands.  It now uses
+  Noonan's tables, as given by Michael Hall
 
 ### Release Timestamp
 Sun, 13 Dec 2026 05:05:00 +0100

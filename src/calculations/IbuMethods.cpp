@@ -215,34 +215,52 @@ namespace {
       if (parms.postBoilAddition) {
          return {};
       }
-      double const volumeFactor = (Measurement::Units::us_gallons.toCanonical(5.0).quantity)/ parms.postBoilVolume_liters;
-      double const hopsFactor = parms.hops_grams/ (Measurement::Units::ounces.toCanonical(1.0).quantity * 1000.0);
-      static const Polynomial p(Polynomial() << 0.7000029428 << -0.08868853463 << 0.02720809386 << -0.002340415323 << 0.00009925450081 << -0.000002102006144 << 0.00000002132644293 << -0.00000000008229488217);
 
-      //using 60 minutes as a general table
-      static double const utilizationFactorTable[4][2] =  {
-                        {1.050, 1},
-                        {1.065, 0.9286},
-                        {1.085, 0.8571},
-                        {1.100, 0.75}
-                     };
-
-      double utilizationFactor;
-
-      if (parms.wortGravity_sg <= utilizationFactorTable[0][0]) {
-         utilizationFactor = utilizationFactorTable[0][1];
-      } else if (parms.wortGravity_sg <= utilizationFactorTable[1][0]) {
-         utilizationFactor = utilizationFactorTable[1][1];
-      } else if (parms.wortGravity_sg <= utilizationFactorTable[2][0]) {
-         utilizationFactor = utilizationFactorTable[2][1];
-      } else {
-         utilizationFactor = utilizationFactorTable[3][1];
-      }
-
-      return {
-         .boil_ibus =
-            volumeFactor * ( hopsFactor * (100 * parms.AArating) * p.eval(parms.timeInBoil_minutes) ) * utilizationFactor
+      //
+      // Noonan's method comes as tables in his book ("New Brewing Lager Beer", Brewers Publications, 1996).  We use the
+      // values given by Michael L. Hall in "What's Your IBU?" (Zymurgy Special Edition, 1997), Table 1 (utilization by
+      // boil time) and Table 2 (boil gravity correction factors).  Per Hall, the overall utilization is the boil time
+      // utilization multiplied by the gravity correction.  (Hall notes that Noonan only gives his gravity correction
+      // implicitly, in table form, so this is Hall's reading of Noonan's tables.)
+      //
+      // NB: We used to use a degree 7 polynomial fitted to the utilization table.  This went badly wrong between table
+      //     points above 60 minutes -- eg giving nearly three times the IBUs for an 80 minute addition, and negative
+      //     IBUs above about 92 minutes.
+      //
+      // Hall gives utilization every 2.5 minutes, up to 90 minutes.  (His values are themselves linear between Noonan's
+      // points, so we interpolate linearly between them.)  Beyond 90 minutes, we assume no further increase.
+      //
+      static IbuMethods::UtilizationTable const utilizationTable{
+         {IbuMethods::UtilizationTable::Lookup::Linear,
+          { 0.0,  2.5,  5.0,  7.5, 10.0, 12.5, 15.0, 17.5, 20.0, 22.5, 25.0, 27.5, 30.0,
+                 32.5, 35.0, 37.5, 40.0, 42.5, 45.0, 47.5, 50.0, 52.5, 55.0, 57.5, 60.0,
+                 62.5, 65.0, 67.5, 70.0, 72.5, 75.0, 77.5, 80.0, 82.5, 85.0, 87.5, 90.0}},
+          { 5.0,  5.0,  5.0,  5.8,  6.5,  7.2,  8.0,  9.2, 10.3, 11.5, 12.7, 13.8, 15.0,
+                 16.1, 17.2, 18.2, 19.3, 20.4, 21.5, 22.6, 23.7, 24.8, 25.8, 26.9, 28.0,
+                 28.2, 28.5, 28.8, 29.0, 29.2, 29.5, 29.8, 30.0, 30.2, 30.5, 30.8, 31.0}
       };
+
+      //
+      // Hall gives Noonan's gravity correction for 30 and 60 minute boils.  The keys are the upper bounds of each
+      // gravity band -- eg 1.050 and below is 1.0, and above 1.050 up to 1.065 is 0.9333 (30 min) or 0.9286 (60 min).
+      // Above 1.100 (the end of Hall's table) we use the last band.  For boil times between 30 and 60 minutes, we
+      // interpolate linearly between the two columns; outside that, we use the nearer column.
+      //
+      static IbuMethods::UtilizationTable const gravityCorrectionTable{
+         {IbuMethods::UtilizationTable::Lookup::Linear, {30.0, 60.0}},
+         {IbuMethods::UtilizationTable::Lookup::StepUpperBound, {1.050 , 1.065 , 1.075 , 1.085 , 1.100 }},
+         {
+            {1.0000, 0.9333, 0.8667, 0.8667, 0.8000}, // 30 minutes
+            {1.0000, 0.9286, 0.8571, 0.8214, 0.7500}, // 60 minutes
+         }
+      };
+
+      double const utilization_pct   = utilizationTable.lookUp(parms.timeInBoil_minutes);
+      double const gravityCorrection = gravityCorrectionTable.lookUp(parms.timeInBoil_minutes, parms.wortGravity_sg);
+      double const result =
+         (utilization_pct / 100.0) * gravityCorrection * parms.AArating * parms.hops_grams * 1000.0 /
+         parms.postBoilVolume_liters;
+      return {.boil_ibus = result};
    }
 
    /**
