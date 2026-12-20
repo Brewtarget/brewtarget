@@ -9,62 +9,62 @@
     </message>
     <message>
         <source>About %1</source>
-        <translation type="unfinished">Om %1</translation>
+        <translation>Om %1</translation>
     </message>
 </context>
 <context>
     <name>AlcoholTool</name>
     <message>
         <source>Alcohol Tool</source>
-        <translation type="unfinished">Alkoholverktyg</translation>
+        <translation>Beräkna alkoholhalt</translation>
     </message>
     <message>
         <source>Original Gravity (OG)</source>
-        <translation type="unfinished">Startdensitet (OG)</translation>
+        <translation>Startdensitet (OG)</translation>
     </message>
     <message>
         <source>ABV</source>
-        <translation type="unfinished">ABV</translation>
+        <translation>Alkoholhalt (ABV)</translation>
     </message>
     <message>
         <source>Final Gravity (FG)</source>
-        <translation type="unfinished">Slutdensitet (FG)</translation>
+        <translation>Slutdensitet (FG)</translation>
     </message>
     <message>
         <source>Reading</source>
-        <translation type="unfinished">Avläsning</translation>
+        <translation>Avläsning</translation>
     </message>
     <message>
         <source>Temperature</source>
-        <translation type="unfinished">Temperatur</translation>
+        <translation>Temperatur</translation>
     </message>
     <message>
         <source>Corrected Reading</source>
-        <translation type="unfinished">Korrigerad avläsning</translation>
+        <translation>Korrigerad avläsning</translation>
     </message>
     <message>
         <source>Advanced Mode</source>
-        <translation type="unfinished">Avancerat läge</translation>
+        <translation>Avancerat läge</translation>
     </message>
     <message>
         <source>Hydrometer Calibration Temperature</source>
-        <translation type="unfinished">Hydrometerns kalibreringstemperatur</translation>
+        <translation>Hydrometerns kalibreringstemperatur</translation>
     </message>
     <message>
         <source>Initial Reading</source>
-        <translation type="unfinished">Första avläsning</translation>
+        <translation>Första avläsningen</translation>
     </message>
     <message>
         <source>Final Reading</source>
-        <translation type="unfinished">Sista avläsning</translation>
+        <translation>Sista avläsningen</translation>
     </message>
     <message>
         <source>Result</source>
-        <translation type="unfinished">Resultat</translation>
+        <translation>Resultat</translation>
     </message>
     <message>
         <source>Calculated according to the formula set by the UK Laboratory of the Government Chemist</source>
-        <translation type="unfinished">Beräknat enligt formeln från brittiska Laboratory of the Government Chemist</translation>
+        <translation>Beräknat enligt formeln från brittiska Laboratory of the Government Chemist</translation>
     </message>
 </context>
 <context>
@@ -90,48 +90,50 @@
     <name>BeerColorWidget</name>
     <message>
         <source>Glass Width</source>
-        <translation type="unfinished"></translation>
+        <translation>Glasets bredd</translation>
     </message>
     <message>
         <source>Color bar (above) is as seen through %1 of beer.
 Double-click for default (as used in BJCP color guide).
 Right-click to choose units.</source>
-        <translation type="unfinished"></translation>
+        <translation>Färgskalan ovan visar hur färgen ser ut genom ett %1 tjockt lager öl.
+Dubbelklicka för att återställa standardvärdet från BJCP:s färgguide.
+Högerklicka för att välja enhet.</translation>
     </message>
 </context>
 <context>
     <name>Boil</name>
     <message>
         <source>Boil</source>
-        <translation type="unfinished">Kokning</translation>
+        <translation>Kok</translation>
     </message>
     <message>
         <source>Pre-boil for %1</source>
-        <translation type="unfinished">Förkok i %1</translation>
+        <translation>Steg före koket för %1</translation>
     </message>
     <message>
         <source>Main boil for %1</source>
-        <translation type="unfinished">Huvudkok i %1</translation>
+        <translation>Huvudkok för %1</translation>
     </message>
     <message>
         <source>Post-boil for %1</source>
-        <translation type="unfinished">Efterkok i %1</translation>
+        <translation>Steg efter koket för %1</translation>
     </message>
     <message>
         <source>Automatically-generated pre-boil step for %1</source>
-        <translation type="unfinished">Automatiskt genererat förkokssteg för %1</translation>
+        <translation>Automatiskt skapat steg före koket för %1</translation>
     </message>
     <message>
         <source>Automatically-generated boil proper step for %1</source>
-        <translation type="unfinished">Automatiskt genererat huvudkokssteg för %1</translation>
+        <translation>Automatiskt skapat huvudkok för %1</translation>
     </message>
     <message>
         <source>Automatically-generated post-boil step for %1</source>
-        <translation type="unfinished">Automatiskt genererat efterkokssteg för %1</translation>
+        <translation>Automatiskt skapat steg efter koket för %1</translation>
     </message>
     <message>
         <source>a recipe</source>
-        <translation type="unfinished">ett recept</translation>
+        <translation>ett recept</translation>
     </message>
     <message>
         <source>Name</source>
@@ -139,23 +141,23 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Pre-Boil Size</source>
-        <translation type="unfinished">Volym före kok</translation>
+        <translation>Volym före kok</translation>
     </message>
     <message>
         <source>Boil time (mins)</source>
-        <translation type="unfinished">Koktid (min)</translation>
+        <translation>Koktid (min)</translation>
     </message>
     <message>
         <source>Boil Profiles</source>
-        <translation type="unfinished">Kokprofiler</translation>
+        <translation>Kokprofiler</translation>
     </message>
     <message>
         <source>Description</source>
-        <translation type="unfinished">Beskrivning</translation>
+        <translation>Beskrivning</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Anteckningar</translation>
+        <translation>Anteckningar</translation>
     </message>
     <message>
         <source>Boil Time</source>
@@ -163,30 +165,30 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Time At Boiling</source>
-        <translation type="unfinished">Tid vid kokpunkt</translation>
+        <translation>Koktid</translation>
     </message>
 </context>
 <context>
     <name>BoilStep</name>
     <message>
         <source>Boil Step</source>
-        <translation type="unfinished">Kokningssteg</translation>
+        <translation>Koksteg</translation>
     </message>
     <message>
         <source>Batch</source>
-        <translation type="unfinished">Sats</translation>
+        <translation>Satsvis</translation>
     </message>
     <message>
         <source>Inline</source>
-        <translation type="unfinished">Genomflöde</translation>
+        <translation>I genomflöde</translation>
     </message>
     <message>
         <source>Step time (mins)</source>
-        <translation type="unfinished">Stegtid (min)</translation>
+        <translation>Stegtid (min)</translation>
     </message>
     <message>
         <source>Chilling Type</source>
-        <translation type="unfinished">Kylningstyp</translation>
+        <translation>Kylmetod</translation>
     </message>
 </context>
 <context>
@@ -207,118 +209,11 @@ Right-click to choose units.</source>
     <name>BrewDayFormatter</name>
     <message>
         <source>Brewday</source>
-        <translation type="unfinished">Bryggdagen</translation>
+        <translation>Bryggdagen</translation>
     </message>
     <message>
         <source>Style</source>
-        <translation type="unfinished">Stil</translation>
-    </message>
-    <message>
-        <source>Date</source>
-        <translation type="unfinished">Datum</translation>
-    </message>
-    <message>
-        <source>Boil Time</source>
-        <translation type="unfinished">Koktid</translation>
-    </message>
-    <message>
-        <source>Efficiency</source>
-        <translation type="unfinished">Effektivitet</translation>
-    </message>
-    <message>
-        <source>Boil Volume</source>
-        <translation type="unfinished">Kokvolym</translation>
-    </message>
-    <message>
-        <source>Preboil Gravity</source>
-        <translation type="unfinished">Densitet före kok</translation>
-    </message>
-    <message>
-        <source>Final Volume</source>
-        <translation type="unfinished">Slutvolym</translation>
-    </message>
-    <message>
-        <source>Starting Gravity</source>
-        <translation type="unfinished">Startdensitet</translation>
-    </message>
-    <message>
-        <source>IBU</source>
-        <translation type="unfinished">IBU</translation>
-    </message>
-    <message>
-        <source>Final Gravity</source>
-        <translation type="unfinished">Slutdensitet</translation>
-    </message>
-    <message>
-        <source>ABV</source>
-        <translation type="unfinished">ABV</translation>
-    </message>
-    <message>
-        <source>Estimated calories (per 33 cl)</source>
-        <translation type="unfinished">Beräknat energiinnehåll (kcal/33cl)</translation>
-    </message>
-    <message>
-        <source>Estimated calories (per 12 oz)</source>
-        <translation type="unfinished">Beräknat energiinnehåll (kcal/12oz)</translation>
-    </message>
-    <message>
-        <source>Instructions</source>
-        <translation type="unfinished">Instruktioner</translation>
-    </message>
-    <message>
-        <source>Completed</source>
-        <translation type="unfinished">Färdig</translation>
-    </message>
-    <message>
-        <source>Time</source>
-        <translation type="unfinished">Tid</translation>
-    </message>
-    <message>
-        <source>Step</source>
-        <translation type="unfinished">Steg</translation>
-    </message>
-    <message>
-        <source>Add grains</source>
-        <translation type="unfinished">Tillsätt malt</translation>
-    </message>
-    <message>
-        <source>Heat water</source>
-        <translation type="unfinished">Värm vatten</translation>
-    </message>
-    <message>
-        <source>Actual PreBoil Volume</source>
-        <translation type="unfinished">Verklig volym före kok</translation>
-    </message>
-    <message>
-        <source>Actual PreBoil Gravity</source>
-        <translation type="unfinished">Verklig densitet före kok</translation>
-    </message>
-    <message>
-        <source>PostBoil Volume</source>
-        <translation type="unfinished">Volym efter kok</translation>
-    </message>
-    <message>
-        <source>PostBoil Gravity</source>
-        <translation type="unfinished">Densitet efter kok</translation>
-    </message>
-    <message>
-        <source>Volume into fermenter</source>
-        <translation type="obsolete">Volym i jäskärl</translation>
-    </message>
-    <message>
-        <source>unknown</source>
-        <translation type="unfinished">okänd</translation>
-    </message>
-    <message>
-        <source>Volume into fermentor</source>
-        <translation type="unfinished">Volym till jäskärl</translation>
-    </message>
-</context>
-<context>
-    <name>BrewDayScrollWidget</name>
-    <message>
-        <source>Style</source>
-        <translation>Stil</translation>
+        <translation>Ölstil</translation>
     </message>
     <message>
         <source>Date</source>
@@ -330,7 +225,7 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation>Effektivitet</translation>
+        <translation>Utbyte</translation>
     </message>
     <message>
         <source>Boil Volume</source>
@@ -358,7 +253,15 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>ABV</source>
-        <translation>Alkoholhalt</translation>
+        <translation>Alkoholhalt (ABV)</translation>
+    </message>
+    <message>
+        <source>Estimated calories (per 33 cl)</source>
+        <translation>Beräknat energiinnehåll (kcal/33 cl)</translation>
+    </message>
+    <message>
+        <source>Estimated calories (per 12 oz)</source>
+        <translation>Beräknat energiinnehåll (kcal/12 oz)</translation>
     </message>
     <message>
         <source>Instructions</source>
@@ -366,7 +269,106 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Completed</source>
-        <translation>Färdig</translation>
+        <translation>Klart</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Tid</translation>
+    </message>
+    <message>
+        <source>Step</source>
+        <translation>Steg</translation>
+    </message>
+    <message>
+        <source>Add grains</source>
+        <translation>Tillsätt malt och annan spannmål</translation>
+    </message>
+    <message>
+        <source>Heat water</source>
+        <translation>Värm vatten</translation>
+    </message>
+    <message>
+        <source>Actual PreBoil Volume</source>
+        <translation>Faktisk volym före kok</translation>
+    </message>
+    <message>
+        <source>Actual PreBoil Gravity</source>
+        <translation>Faktisk densitet före kok</translation>
+    </message>
+    <message>
+        <source>PostBoil Volume</source>
+        <translation>Volym efter kok</translation>
+    </message>
+    <message>
+        <source>PostBoil Gravity</source>
+        <translation>Densitet efter kok</translation>
+    </message>
+    <message>
+        <source>Volume into fermenter</source>
+        <translation type="obsolete">Volym i jäskärl</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>okänd</translation>
+    </message>
+    <message>
+        <source>Volume into fermentor</source>
+        <translation>Volym till jäskärlet</translation>
+    </message>
+</context>
+<context>
+    <name>BrewDayScrollWidget</name>
+    <message>
+        <source>Style</source>
+        <translation>Ölstil</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Datum</translation>
+    </message>
+    <message>
+        <source>Boil Time</source>
+        <translation>Koktid</translation>
+    </message>
+    <message>
+        <source>Efficiency</source>
+        <translation>Utbyte</translation>
+    </message>
+    <message>
+        <source>Boil Volume</source>
+        <translation>Kokvolym</translation>
+    </message>
+    <message>
+        <source>Preboil Gravity</source>
+        <translation>Densitet före kok</translation>
+    </message>
+    <message>
+        <source>Final Volume</source>
+        <translation>Slutvolym</translation>
+    </message>
+    <message>
+        <source>Starting Gravity</source>
+        <translation>Startdensitet</translation>
+    </message>
+    <message>
+        <source>IBU</source>
+        <translation>IBU</translation>
+    </message>
+    <message>
+        <source>Final Gravity</source>
+        <translation>Slutdensitet</translation>
+    </message>
+    <message>
+        <source>ABV</source>
+        <translation>Alkoholhalt (ABV)</translation>
+    </message>
+    <message>
+        <source>Instructions</source>
+        <translation>Instruktioner</translation>
+    </message>
+    <message>
+        <source>Completed</source>
+        <translation>Klart</translation>
     </message>
     <message>
         <source>Time</source>
@@ -378,11 +380,11 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Actual PreBoil Volume</source>
-        <translation>Verklig volym före kok</translation>
+        <translation>Faktisk volym före kok</translation>
     </message>
     <message>
         <source>Actual PreBoil Gravity</source>
-        <translation>Verklig densitet före kok</translation>
+        <translation>Faktisk densitet före kok</translation>
     </message>
     <message>
         <source>PostBoil Volume</source>
@@ -390,7 +392,7 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>PostBoil Gravity</source>
-        <translation>Densitet före kok</translation>
+        <translation>Densitet efter kok</translation>
     </message>
     <message>
         <source>Volume into fermenter</source>
@@ -410,7 +412,7 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Add grains</source>
-        <translation>Tillsätt malt</translation>
+        <translation>Tillsätt malt och annan spannmål</translation>
     </message>
     <message>
         <source>Heat water</source>
@@ -418,35 +420,35 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Estimated calories (per 33 cl)</source>
-        <translation>Beräknat energiinnehåll (kcal/33cl)</translation>
+        <translation>Beräknat energiinnehåll (kcal/33 cl)</translation>
     </message>
     <message>
         <source>Estimated calories (per 12 oz)</source>
-        <translation>Beräknat energiinnehåll (kcal/12oz)</translation>
+        <translation>Beräknat energiinnehåll (kcal/12 oz)</translation>
     </message>
     <message>
         <source>Brewday</source>
-        <translation type="unfinished">Bryggdagen</translation>
+        <translation>Bryggdagen</translation>
     </message>
     <message>
         <source>Overwrite Existing Instructions</source>
-        <translation type="unfinished">Skriv över befintliga instruktioner</translation>
+        <translation>Skriv över befintliga instruktioner</translation>
     </message>
     <message>
         <source>Generating instructions will overwrite the existing ones.  This is not undoable.  Do you want to proceed?</source>
-        <translation type="unfinished">Att generera instruktioner skriver över de befintliga.  Detta kan inte ångras.  Vill du fortsätta?</translation>
+        <translation>Om du skapar nya instruktioner skrivs de befintliga över. Det går inte att ångra. Vill du fortsätta?</translation>
     </message>
     <message>
         <source>not set</source>
-        <translation type="unfinished">inte angiven</translation>
+        <translation>inte angiven</translation>
     </message>
     <message>
         <source>n/a</source>
-        <translation type="unfinished">ej tillämpl.</translation>
+        <translation>ej tillämpligt</translation>
     </message>
     <message>
         <source>Volume into fermentor</source>
-        <translation type="unfinished">Volym till jäskärl</translation>
+        <translation>Volym till jäskärlet</translation>
     </message>
 </context>
 <context>
@@ -548,27 +550,27 @@ Right-click to choose units.</source>
     <name>BrewLog</name>
     <message>
         <source>ABV</source>
-        <translation type="unfinished">ABV</translation>
+        <translation>Alkoholhalt (ABV)</translation>
     </message>
     <message>
         <source>Attenuation</source>
-        <translation type="unfinished">Förjäsningsgrad</translation>
+        <translation>Förjäsningsgrad</translation>
     </message>
     <message>
         <source>Brew Date</source>
-        <translation type="unfinished">Bryggdatum</translation>
+        <translation>Bryggdatum</translation>
     </message>
     <message>
         <source>Brewhouse Efficiency</source>
-        <translation type="unfinished">Brygghusets effektivitet</translation>
+        <translation>Brygghusutbyte</translation>
     </message>
     <message>
         <source>Efficiency Into Boil Kettle</source>
-        <translation type="unfinished">Effektivitet till kokkärl</translation>
+        <translation>Utbyte till kokkärlet</translation>
     </message>
     <message>
         <source>Ferment Date</source>
-        <translation type="unfinished">Jäsningsdatum</translation>
+        <translation>Jäsningsdatum</translation>
     </message>
     <message>
         <source>FG</source>
@@ -576,59 +578,59 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Final Volume</source>
-        <translation type="unfinished">Slutvolym</translation>
+        <translation>Slutvolym</translation>
     </message>
     <message>
         <source>Mash Final Temperature</source>
-        <translation type="unfinished">Mäskens sluttemperatur</translation>
+        <translation>Mäskens sluttemperatur</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Anteckningar</translation>
+        <translation>Anteckningar</translation>
     </message>
     <message>
         <source>OG</source>
-        <translation type="unfinished">OG</translation>
+        <translation>OG</translation>
     </message>
     <message>
         <source>Post-Boil Volume</source>
-        <translation type="unfinished">Volym efter kok</translation>
+        <translation>Volym efter kok</translation>
     </message>
     <message>
         <source>Projected ABV</source>
-        <translation type="unfinished">Beräknad volymprocent alkohol</translation>
+        <translation>Beräknad alkoholhalt (ABV)</translation>
     </message>
     <message>
         <source>Projected Attenuation</source>
-        <translation type="unfinished">Beräknad förjäsningsgrad</translation>
+        <translation>Beräknad förjäsningsgrad</translation>
     </message>
     <message>
         <source>Projected Efficiency</source>
-        <translation type="unfinished">Beräknad effektivitet</translation>
+        <translation>Beräknat utbyte</translation>
     </message>
     <message>
         <source>Projected Fermentation Points</source>
-        <translation type="unfinished">Beräknade jäsningspunkter</translation>
+        <translation>Beräknade jäsningspoäng</translation>
     </message>
     <message>
         <source>Projected FG</source>
-        <translation type="unfinished">Beräknad FG</translation>
+        <translation>Beräknat FG-värde</translation>
     </message>
     <message>
         <source>Projected Mash Final Temperature</source>
-        <translation type="unfinished">Beräknad sluttemperatur för mäsk</translation>
+        <translation>Beräknad sluttemperatur för mäsken</translation>
     </message>
     <message>
         <source>Projected OG</source>
-        <translation type="unfinished">Beräknad OG</translation>
+        <translation>Beräknat OG-värde</translation>
     </message>
     <message>
         <source>Projected Strike Temperature</source>
-        <translation type="unfinished">Beräknad inmäskningstemperatur</translation>
+        <translation>Beräknad inmäskningstemperatur</translation>
     </message>
     <message>
         <source>Projected Volume Into Boil Kettle</source>
-        <translation type="unfinished">Beräknad volym till kokkärl</translation>
+        <translation>Beräknad volym till kokkärlet</translation>
     </message>
     <message>
         <source>SG</source>
@@ -636,55 +638,55 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Strike Temperature</source>
-        <translation type="unfinished">Inmäskningstemperatur</translation>
+        <translation>Inmäskningstemperatur</translation>
     </message>
     <message>
         <source>Volume Into Boil Kettle</source>
-        <translation type="unfinished">Volym till kokkärl</translation>
+        <translation>Volym till kokkärlet</translation>
     </message>
     <message>
         <source>Brew Log</source>
-        <translation type="unfinished">Bryggdagbok</translation>
+        <translation>Bryggdagbok</translation>
     </message>
     <message>
         <source>Brew Log #%1 for brew on %2</source>
-        <translation type="unfinished">Bryggdagbok nr %1 för bryggning den %2</translation>
+        <translation>Bryggdagbok nr %1 för bryggningen den %2</translation>
     </message>
     <message>
         <source>Expected Boil-Off</source>
-        <translation type="unfinished">Förväntad avdunstning</translation>
+        <translation>Förväntad avdunstning</translation>
     </message>
     <message>
         <source>Planned OG</source>
-        <translation type="unfinished">Planerad OG</translation>
+        <translation>Planerat OG-värde</translation>
     </message>
     <message>
         <source>Expected pre-boil specific gravity</source>
-        <translation type="unfinished">Förväntad densitet före kok</translation>
+        <translation>Förväntad relativ densitet före kok</translation>
     </message>
     <message>
         <source>Measured FG</source>
-        <translation type="unfinished">Uppmätt FG</translation>
+        <translation>Uppmätt FG-värde</translation>
     </message>
     <message>
         <source>Measured Pitch Temperature</source>
-        <translation type="unfinished">Uppmätt temperatur vid jästillsats</translation>
+        <translation>Uppmätt temperatur vid jästtillsättning</translation>
     </message>
     <message>
         <source>Measured pre-boil specific gravity</source>
-        <translation type="unfinished">Uppmätt densitet före kok</translation>
+        <translation>Uppmätt relativ densitet före kok</translation>
     </message>
     <message>
         <source>Projected Volume Into Fermentation Vessel</source>
-        <translation type="unfinished">Beräknad volym till jäskärl</translation>
+        <translation>Beräknad volym till jäskärlet</translation>
     </message>
     <message>
         <source>Volume Into Fermentation Vessel</source>
-        <translation type="unfinished">Volym till jäskärl</translation>
+        <translation>Volym till jäskärlet</translation>
     </message>
     <message>
         <source>Wort Clarity</source>
-        <translation type="unfinished">Vörtens klarhet</translation>
+        <translation>Vörtens klarhet</translation>
     </message>
 </context>
 <context>
@@ -883,39 +885,39 @@ Right-click to choose units.</source>
     <name>BtPrintAndPreview</name>
     <message>
         <source>Print And Preview</source>
-        <translation type="unfinished">Utskrift och förhandsgranskning</translation>
+        <translation>Utskrift och förhandsgranskning</translation>
     </message>
     <message>
         <source>Recipe</source>
-        <translation type="unfinished">Recept</translation>
+        <translation>Recept</translation>
     </message>
     <message>
         <source>Select Recipe(s)</source>
-        <translation type="unfinished">Välj recept</translation>
+        <translation>Välj recept</translation>
     </message>
     <message>
         <source>Select what to include</source>
-        <translation type="unfinished">Välj vad som ska ingå</translation>
+        <translation>Välj vad som ska ingå</translation>
     </message>
     <message>
         <source>Brewday Instructions</source>
-        <translation type="unfinished">Instruktioner för bryggdagen</translation>
+        <translation>Instruktioner för bryggdagen</translation>
     </message>
     <message>
         <source>Inventory</source>
-        <translation type="unfinished">Förråd</translation>
+        <translation>Lager</translation>
     </message>
     <message>
         <source>All</source>
-        <translation type="unfinished">Alla</translation>
+        <translation>Alla</translation>
     </message>
     <message>
         <source>Fermentables</source>
-        <translation type="unfinished">Jäsbart</translation>
+        <translation>Jäsbara råvaror</translation>
     </message>
     <message>
         <source>Hops</source>
-        <translation type="unfinished">Humle</translation>
+        <translation>Humle</translation>
     </message>
     <message>
         <source>Micelleneous</source>
@@ -923,67 +925,67 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Yeast</source>
-        <translation type="unfinished">Jäst</translation>
+        <translation>Jäst</translation>
     </message>
     <message>
         <source>Output</source>
-        <translation type="unfinished">Utdata</translation>
+        <translation>Utskriftsmål</translation>
     </message>
     <message>
         <source>Paper</source>
-        <translation type="unfinished">Papper</translation>
+        <translation>Papper</translation>
     </message>
     <message>
         <source>PDF</source>
-        <translation type="unfinished">PDF</translation>
+        <translation>PDF</translation>
     </message>
     <message>
         <source>HTML</source>
-        <translation type="unfinished">HTML</translation>
+        <translation>HTML</translation>
     </message>
     <message>
         <source>Printer Settings</source>
-        <translation type="unfinished">Skrivarinställningar</translation>
+        <translation>Skrivarinställningar</translation>
     </message>
     <message>
         <source>Paper size: </source>
-        <translation type="unfinished">Pappersstorlek: </translation>
+        <translation>Pappersstorlek: </translation>
     </message>
     <message>
         <source>Select available Printers</source>
-        <translation type="unfinished">Välj tillgänglig skrivare</translation>
+        <translation>Välj tillgänglig skrivare</translation>
     </message>
     <message>
         <source>Orientation</source>
-        <translation type="unfinished">Orientering</translation>
+        <translation>Pappersorientering</translation>
     </message>
     <message>
         <source>Portrait</source>
-        <translation type="unfinished">Stående</translation>
+        <translation>Stående</translation>
     </message>
     <message>
         <source>Landscape</source>
-        <translation type="unfinished">Liggande</translation>
+        <translation>Liggande</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Avbryt</translation>
+        <translation>Avbryt</translation>
     </message>
     <message>
         <source>Print</source>
-        <translation type="unfinished">Skriv ut</translation>
+        <translation>Skriv ut</translation>
     </message>
     <message>
         <source>Miscellaneous</source>
-        <translation type="unfinished">Övrigt</translation>
+        <translation>Övrigt</translation>
     </message>
     <message>
         <source>What you have in stock of the ingredients for this recipe, and what you would need to buy to brew it.  This uses the number of batches and other settings from the Stock Check tab.</source>
-        <translation type="unfinished"></translation>
+        <translation>Visar vilka ingredienser till receptet du har i lager och vad du behöver köpa för att brygga det. Antalet satser och övriga inställningar hämtas från fliken Lagerkontroll.</translation>
     </message>
     <message>
         <source>Stock Check</source>
-        <translation type="unfinished"></translation>
+        <translation>Lagerkontroll</translation>
     </message>
 </context>
 <context>
@@ -997,7 +999,7 @@ Right-click to choose units.</source>
     <name>BtTableModel</name>
     <message>
         <source>Columns</source>
-        <translation type="unfinished"></translation>
+        <translation>Kolumner</translation>
     </message>
 </context>
 <context>
@@ -1182,177 +1184,181 @@ Right-click to choose units.</source>
     <name>CatalogTranslations</name>
     <message>
         <source>Show only non-zero inventory</source>
-        <translation type="unfinished">Visa bara förråd som inte är noll</translation>
+        <translation>Visa endast ingredienser med lagersaldo skilt från noll</translation>
     </message>
 </context>
 <context>
     <name>CommonContextMenusTranslations</name>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Ny</translation>
     </message>
     <message>
         <source>Folder</source>
-        <translation type="unfinished">Mapp</translation>
+        <translation>Mapp</translation>
     </message>
     <message>
         <source>Copy</source>
-        <translation type="unfinished">Kopiera</translation>
+        <translation>Kopiera</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">Ta bort</translation>
+        <translation>Ta bort</translation>
     </message>
     <message>
         <source>Copy %1</source>
-        <translation type="unfinished">Kopiera %1</translation>
+        <translation>Kopiera %1</translation>
     </message>
     <message>
         <source>Enter a unique name for the copy of %1.</source>
-        <translation type="unfinished">Skriv in ett unikt namn för kopian av %1.</translation>
+        <translation>Ange ett unikt namn för kopian av %1.</translation>
     </message>
     <message>
         <source>An empty name will skip copying this %1.</source>
-        <translation type="unfinished">Ett tomt namn kommer inte att kopiera %1.</translation>
+        <translation>Lämna namnet tomt för att hoppa över kopieringen av %1.</translation>
     </message>
     <message>
         <source>Cancel All</source>
-        <translation type="unfinished">Avbryt alla</translation>
+        <translation>Avbryt alla</translation>
     </message>
     <message>
         <source>Delete %1</source>
-        <translation type="unfinished">Ta bort %1</translation>
+        <translation>Ta bort %1</translation>
     </message>
     <message>
         <source>Delete %1 #%2 &quot;%3&quot;?</source>
-        <translation type="unfinished">Ta bort %1 nr %2 &quot;%3&quot;?</translation>
+        <translation>Ta bort %1 nr %2 ”%3”?</translation>
     </message>
     <message>
         <source>%1 in use</source>
-        <translation type="unfinished">%1 används</translation>
+        <translation>%1 används</translation>
     </message>
     <message numerus="yes">
         <source>Cannot delete this %1, as it is used in %n recipe(s)</source>
-        <translation type="unfinished">
-            <numerusform>Kan inte ta bort denna %1 eftersom den används i %n recept</numerusform>
-            <numerusform>Kan inte ta bort denna %1 eftersom den används i %n recept</numerusform>
+        <translation>
+            <numerusform>Det går inte att ta bort %1 eftersom posten används i %n recept</numerusform>
+            <numerusform>Det går inte att ta bort %1 eftersom posten används i %n recept</numerusform>
         </translation>
     </message>
     <message>
         <source>Merge %1 records</source>
-        <translation type="unfinished">Slå samman %1-poster</translation>
+        <translation>Slå samman poster av typen %1</translation>
     </message>
     <message>
         <source>%1 records differ</source>
-        <translation type="unfinished">%1-posterna skiljer sig</translation>
+        <translation>Posterna av typen %1 skiljer sig åt</translation>
     </message>
     <message numerus="yes">
         <source>WARNING: %1 records to be merged have %n difference(s).  Do you want to merge anyway?</source>
         <comment>0</comment>
-        <translation type="unfinished">
-            <numerusform>VARNING: %1-posterna som ska slås samman har %n skillnad.  Vill du slå samman dem ändå?</numerusform>
-            <numerusform>VARNING: %1-posterna som ska slås samman har %n skillnader.  Vill du slå samman dem ändå?</numerusform>
+        <translation>
+            <numerusform>Varning! Det finns %n skillnad mellan de poster av typen %1 som ska slås samman. Vill du slå samman dem ändå?</numerusform>
+            <numerusform>Varning! Det finns %n skillnader mellan de poster av typen %1 som ska slås samman. Vill du slå samman dem ändå?</numerusform>
         </translation>
     </message>
     <message>
         <source>Attempt to merge %1 %2 records? (NOTE: &lt;b&gt;This action cannot be undone!&lt;/b&gt;  It is intended for use where the records are identical or as near as makes no difference.  Use on non-identical records risks data loss.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Please make sure you have a backup of your database file before using this function!&lt;/b&gt;</source>
-        <translation type="unfinished">Försöka slå samman %1 %2-poster? (OBS: &lt;b&gt;Detta kan inte ångras!&lt;/b&gt;  Funktionen är avsedd för poster som är identiska eller så gott som identiska.  Används den på poster som inte är identiska riskerar du att förlora data.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Se till att du har en säkerhetskopia av din databasfil innan du använder denna funktion!&lt;/b&gt;</translation>
+        <translation>Vill du försöka slå samman %1 poster av typen %2? &lt;b&gt;Det går inte att ångra!&lt;/b&gt; Funktionen är avsedd för poster som är identiska eller nästan identiska. Om du slår samman poster som skiljer sig åt kan data gå förlorade.&lt;br&gt;&lt;br&gt;&lt;b&gt;Se till att du har en säkerhetskopia av databasfilen innan du använder funktionen!&lt;/b&gt;</translation>
     </message>
     <message numerus="yes">
         <source>%n field(s) differ between %1 #%2 and %1 #%3.  If you continue, %1 #%3 will be deleted and all uses of it will be replaced by %1 #%2.  This &lt;b&gt;cannot&lt;/b&gt; be undone.&lt;br&gt;&lt;br&gt;%4</source>
         <comment>0</comment>
-        <translation type="unfinished">
-            <numerusform>%n fält skiljer sig mellan %1 nr %2 och %1 nr %3.  Om du fortsätter tas %1 nr %3 bort och alla användningar av den ersätts med %1 nr %2.  Detta kan &lt;b&gt;inte&lt;/b&gt; ångras.&lt;br&gt;&lt;br&gt;%4</numerusform>
-            <numerusform>%n fält skiljer sig mellan %1 nr %2 och %1 nr %3.  Om du fortsätter tas %1 nr %3 bort och alla användningar av den ersätts med %1 nr %2.  Detta kan &lt;b&gt;inte&lt;/b&gt; ångras.&lt;br&gt;&lt;br&gt;%4</numerusform>
+        <translation>
+            <numerusform>%n fält skiljer sig mellan %1 nr %2 och %1 nr %3. Om du fortsätter tas %1 nr %3 bort och ersätts av %1 nr %2 överallt där den används. Det går &lt;b&gt;inte&lt;/b&gt; att ångra.&lt;br&gt;&lt;br&gt;%4</numerusform>
+            <numerusform>%n fält skiljer sig mellan %1 nr %2 och %1 nr %3. Om du fortsätter tas %1 nr %3 bort och ersätts av %1 nr %2 överallt där den används. Det går &lt;b&gt;inte&lt;/b&gt; att ångra.&lt;br&gt;&lt;br&gt;%4</numerusform>
         </translation>
     </message>
     <message>
         <source>Stock Purchase</source>
-        <translation type="unfinished">Inköp till förråd</translation>
+        <translation>Lagerinköp</translation>
     </message>
     <message>
         <source>Add to recipe</source>
-        <translation type="unfinished">Lägg till i recept</translation>
+        <translation>Lägg till i receptet</translation>
     </message>
     <message>
         <source>Set for recipe</source>
-        <translation type="unfinished">Ange för recept</translation>
+        <translation>Välj för receptet</translation>
     </message>
     <message>
         <source>Edit</source>
-        <translation type="unfinished">Redigera</translation>
+        <translation>Redigera</translation>
     </message>
     <message>
         <source>Show stock purchases</source>
-        <translation type="unfinished">Visa inköp till förråd</translation>
+        <translation>Visa lagerinköp</translation>
     </message>
     <message>
         <source>Merge selected</source>
-        <translation type="unfinished">Slå samman valda</translation>
+        <translation>Slå samman markerade poster</translation>
     </message>
     <message>
         <source>Rename</source>
-        <translation type="unfinished">Byt namn</translation>
+        <translation>Byt namn</translation>
     </message>
     <message>
         <source>%1 name</source>
-        <translation type="unfinished">Namn på %1</translation>
+        <translation>Namn på %1</translation>
     </message>
     <message>
         <source>%1 name:</source>
-        <translation type="unfinished">Namn på %1:</translation>
+        <translation>Namn på %1:</translation>
     </message>
     <message>
         <source>Change %1 Name</source>
-        <translation type="unfinished">Ändra namn på %1</translation>
+        <translation>Byt namn på %1</translation>
     </message>
     <message>
         <source>Snapshots</source>
-        <translation type="unfinished">Ögonblicksbilder</translation>
+        <translation>Ögonblicksbilder</translation>
     </message>
     <message>
         <source>Show Snapshots</source>
-        <translation type="unfinished">Visa ögonblicksbilder</translation>
+        <translation>Visa ögonblicksbilder</translation>
     </message>
     <message>
         <source>Hide Snapshots</source>
-        <translation type="unfinished">Dölj ögonblicksbilder</translation>
+        <translation>Dölj ögonblicksbilder</translation>
     </message>
     <message>
         <source>Detach Recipe</source>
-        <translation type="unfinished">Koppla loss recept</translation>
+        <translation>Frikoppla recept</translation>
     </message>
     <message>
         <source>Snapshot Recipe</source>
-        <translation type="unfinished">Ta ögonblicksbild av recept</translation>
+        <translation>Ta en ögonblicksbild av receptet</translation>
     </message>
     <message>
         <source>Brew It!</source>
-        <translation type="unfinished">Brygg den!</translation>
+        <translation>Brygg!</translation>
     </message>
     <message>
         <source>Brew again</source>
-        <translation type="unfinished">Brygg igen</translation>
+        <translation>Brygg igen</translation>
     </message>
     <message>
         <source>Change date</source>
-        <translation type="unfinished">Byt datum</translation>
+        <translation>Ändra datum</translation>
     </message>
     <message>
         <source>Nothing to Export</source>
-        <translation type="unfinished">Inget att exportera</translation>
+        <translation>Inget att exportera</translation>
     </message>
     <message>
         <source>Nothing is selected or none of the selected things can be exported</source>
-        <translation type="unfinished">Inget är markerat eller inget av det markerade kan exporteras</translation>
+        <translation>Inget har markerats eller så går det inte att exportera de markerade objekten.</translation>
     </message>
     <message>
         <source>Export (to dotBeer, BeerXML or BeerJSON)</source>
-        <translation type="unfinished">Exportera (till dotBeer, BeerXML eller BeerJSON)</translation>
+        <translation>Exportera (till dotBeer, BeerXML eller BeerJSON)</translation>
     </message>
     <message>
         <source>Import (from dotBeer, BeerXML or BeerJSON)</source>
-        <translation type="unfinished">Importera (från dotBeer, BeerXML eller BeerJSON)</translation>
+        <translation>Importera (från dotBeer, BeerXML eller BeerJSON)</translation>
+    </message>
+    <message>
+        <source>Export (to dotBeer)</source>
+        <translation>Exportera (till dotBeer)</translation>
     </message>
 </context>
 <context>
@@ -1395,975 +1401,975 @@ Right-click to choose units.</source>
     <message>
         <source>United Arab Emirates Dirham</source>
         <extracomment>*</extracomment>
-        <translation type="unfinished">Förenade Arabemiratens dirham</translation>
+        <translation>Förenade Arabemiratens dirham</translation>
     </message>
     <message>
         <source>Dirham</source>
-        <translation type="unfinished">Dirham</translation>
+        <translation>Dirham</translation>
     </message>
     <message>
         <source>Fils</source>
-        <translation type="unfinished">Fils</translation>
+        <translation>Fils</translation>
     </message>
     <message>
         <source>Afghan Afghani</source>
-        <translation type="unfinished">Afghansk afghani</translation>
+        <translation>Afghansk afghani</translation>
     </message>
     <message>
         <source>Afghani</source>
-        <translation type="unfinished">Afghani</translation>
+        <translation>Afghani</translation>
     </message>
     <message>
         <source>Pul</source>
-        <translation type="unfinished">Pul</translation>
+        <translation>Pul</translation>
     </message>
     <message>
         <source>Albanian Lek</source>
-        <translation type="unfinished">Albansk lek</translation>
+        <translation>Albansk lek</translation>
     </message>
     <message>
         <source>Lek</source>
-        <translation type="unfinished">Lek</translation>
+        <translation>Lek</translation>
     </message>
     <message>
         <source>Qindarka</source>
-        <translation type="unfinished">Qindarka</translation>
+        <translation>Qindarka</translation>
     </message>
     <message>
         <source>Armenian Dram</source>
-        <translation type="unfinished">Armenisk dram</translation>
+        <translation>Armenisk dram</translation>
     </message>
     <message>
         <source>Dram</source>
-        <translation type="unfinished">Dram</translation>
+        <translation>Dram</translation>
     </message>
     <message>
         <source>Luma</source>
-        <translation type="unfinished">Luma</translation>
+        <translation>Luma</translation>
     </message>
     <message>
         <source>Angolan Kwanza</source>
-        <translation type="unfinished">Angolansk kwanza</translation>
+        <translation>Angolansk kwanza</translation>
     </message>
     <message>
         <source>Kwanza</source>
-        <translation type="unfinished">Kwanza</translation>
+        <translation>Kwanza</translation>
     </message>
     <message>
         <source>Centimo</source>
-        <translation type="unfinished">Centimo</translation>
+        <translation>Centimo</translation>
     </message>
     <message>
         <source>Argentine Peso</source>
-        <translation type="unfinished">Argentinsk peso</translation>
+        <translation>Argentinsk peso</translation>
     </message>
     <message>
         <source>Peso</source>
-        <translation type="unfinished">Peso</translation>
+        <translation>Peso</translation>
     </message>
     <message>
         <source>Centavo</source>
-        <translation type="unfinished">Centavo</translation>
+        <translation>Centavo</translation>
     </message>
     <message>
         <source>Australian Dollar</source>
-        <translation type="unfinished">Australisk dollar</translation>
+        <translation>Australisk dollar</translation>
     </message>
     <message>
         <source>Dollar</source>
-        <translation type="unfinished">Dollar</translation>
+        <translation>Dollar</translation>
     </message>
     <message>
         <source>Cent</source>
-        <translation type="unfinished">Cent</translation>
+        <translation>Cent</translation>
     </message>
     <message>
         <source>Aruban Florin</source>
-        <translation type="unfinished">Arubansk florin</translation>
+        <translation>Arubansk florin</translation>
     </message>
     <message>
         <source>Florin</source>
-        <translation type="unfinished">Florin</translation>
+        <translation>Florin</translation>
     </message>
     <message>
         <source>Azerbaijani Manat</source>
-        <translation type="unfinished">Azerbajdzjansk manat</translation>
+        <translation>Azerbajdzjansk manat</translation>
     </message>
     <message>
         <source>Manat</source>
-        <translation type="unfinished">Manat</translation>
+        <translation>Manat</translation>
     </message>
     <message>
         <source>Qapik</source>
-        <translation type="unfinished">Qapik</translation>
+        <translation>Qapik</translation>
     </message>
     <message>
         <source>Bosnia-Herzegovina Convertible Mark</source>
-        <translation type="unfinished">Bosnisk-hercegovinsk konvertibel mark</translation>
+        <translation>Bosnisk-hercegovinsk konvertibel mark</translation>
     </message>
     <message>
         <source>Mark</source>
-        <translation type="unfinished">Mark</translation>
+        <translation>Mark</translation>
     </message>
     <message>
         <source>Fening</source>
-        <translation type="unfinished">Fening</translation>
+        <translation>Fening</translation>
     </message>
     <message>
         <source>Barbados Dollar</source>
-        <translation type="unfinished">Barbadisk dollar</translation>
+        <translation>Barbadisk dollar</translation>
     </message>
     <message>
         <source>Bangladeshi Taka</source>
-        <translation type="unfinished">Bangladeshisk taka</translation>
+        <translation>Bangladeshisk taka</translation>
     </message>
     <message>
         <source>Taka</source>
-        <translation type="unfinished">Taka</translation>
+        <translation>Taka</translation>
     </message>
     <message>
         <source>Poisha</source>
-        <translation type="unfinished">Poisha</translation>
+        <translation>Poisha</translation>
     </message>
     <message>
         <source>Bulgarian Lev</source>
-        <translation type="unfinished">Bulgarisk lev</translation>
+        <translation>Bulgarisk lev</translation>
     </message>
     <message>
         <source>Lev</source>
-        <translation type="unfinished">Lev</translation>
+        <translation>Lev</translation>
     </message>
     <message>
         <source>Stotinka</source>
-        <translation type="unfinished">Stotinka</translation>
+        <translation>Stotinka</translation>
     </message>
     <message>
         <source>Bahraini Dinar</source>
-        <translation type="unfinished">Bahrainsk dinar</translation>
+        <translation>Bahrainsk dinar</translation>
     </message>
     <message>
         <source>Dinar</source>
-        <translation type="unfinished">Dinar</translation>
+        <translation>Dinar</translation>
     </message>
     <message>
         <source>Burundian Franc</source>
-        <translation type="unfinished">Burundisk franc</translation>
+        <translation>Burundisk franc</translation>
     </message>
     <message>
         <source>Franc</source>
-        <translation type="unfinished">Franc</translation>
+        <translation>Franc</translation>
     </message>
     <message>
         <source>Centime</source>
-        <translation type="unfinished">Centime</translation>
+        <translation>Centime</translation>
     </message>
     <message>
         <source>Bermudian Dollar</source>
-        <translation type="unfinished">Bermudisk dollar</translation>
+        <translation>Bermudisk dollar</translation>
     </message>
     <message>
         <source>Brunei Dollar</source>
-        <translation type="unfinished">Bruneisk dollar</translation>
+        <translation>Bruneisk dollar</translation>
     </message>
     <message>
         <source>Bolivian Boliviano</source>
-        <translation type="unfinished">Boliviansk boliviano</translation>
+        <translation>Boliviansk boliviano</translation>
     </message>
     <message>
         <source>Boliviano</source>
-        <translation type="unfinished">Boliviano</translation>
+        <translation>Boliviano</translation>
     </message>
     <message>
         <source>Brazilian Real</source>
-        <translation type="unfinished">Brasiliansk real</translation>
+        <translation>Brasiliansk real</translation>
     </message>
     <message>
         <source>Real</source>
-        <translation type="unfinished">Real</translation>
+        <translation>Real</translation>
     </message>
     <message>
         <source>Bahamian Dollar</source>
-        <translation type="unfinished">Bahamansk dollar</translation>
+        <translation>Bahamansk dollar</translation>
     </message>
     <message>
         <source>Bhutanese Ngultrum</source>
-        <translation type="unfinished">Bhutanesisk ngultrum</translation>
+        <translation>Bhutanesisk ngultrum</translation>
     </message>
     <message>
         <source>Ngultrum</source>
-        <translation type="unfinished">Ngultrum</translation>
+        <translation>Ngultrum</translation>
     </message>
     <message>
         <source>Chetrum</source>
-        <translation type="unfinished">Chetrum</translation>
+        <translation>Chetrum</translation>
     </message>
     <message>
         <source>Botswana Pula</source>
-        <translation type="unfinished">Botswansk pula</translation>
+        <translation>Botswansk pula</translation>
     </message>
     <message>
         <source>Pula</source>
-        <translation type="unfinished">Pula</translation>
+        <translation>Pula</translation>
     </message>
     <message>
         <source>Thebe</source>
-        <translation type="unfinished">Thebe</translation>
+        <translation>Thebe</translation>
     </message>
     <message>
         <source>Belarusian Ruble</source>
-        <translation type="unfinished">Belarusisk rubel</translation>
+        <translation>Belarusisk rubel</translation>
     </message>
     <message>
         <source>Ruble</source>
-        <translation type="unfinished">Rubel</translation>
+        <translation>Rubel</translation>
     </message>
     <message>
         <source>Kapiejka</source>
-        <translation type="unfinished">Kapiejka</translation>
+        <translation>Kapiejka</translation>
     </message>
     <message>
         <source>Belize Dollar</source>
-        <translation type="unfinished">Belizisk dollar</translation>
+        <translation>Belizisk dollar</translation>
     </message>
     <message>
         <source>Canadian Dollar</source>
-        <translation type="unfinished">Kanadensisk dollar</translation>
+        <translation>Kanadensisk dollar</translation>
     </message>
     <message>
         <source>Congolese Franc</source>
-        <translation type="unfinished">Kongolesisk franc</translation>
+        <translation>Kongolesisk franc</translation>
     </message>
     <message>
         <source>Swiss Franc</source>
-        <translation type="unfinished">Schweizisk franc</translation>
+        <translation>Schweizisk franc</translation>
     </message>
     <message>
         <source>Chilean Peso</source>
-        <translation type="unfinished">Chilensk peso</translation>
+        <translation>Chilensk peso</translation>
     </message>
     <message>
         <source>Chinese Yuan</source>
-        <translation type="unfinished">Kinesisk yuan</translation>
+        <translation>Kinesisk yuan</translation>
     </message>
     <message>
         <source>Yuan</source>
-        <translation type="unfinished">Yuan</translation>
+        <translation>Yuan</translation>
     </message>
     <message>
         <source>Fen</source>
-        <translation type="unfinished">Fen</translation>
+        <translation>Fen</translation>
     </message>
     <message>
         <source>Colombian Peso</source>
-        <translation type="unfinished">Colombiansk peso</translation>
+        <translation>Colombiansk peso</translation>
     </message>
     <message>
         <source>Costa Rican Colón</source>
-        <translation type="unfinished">Costaricansk colón</translation>
+        <translation>Costaricansk colón</translation>
     </message>
     <message>
         <source>Colón</source>
-        <translation type="unfinished">Colón</translation>
+        <translation>Colón</translation>
     </message>
     <message>
         <source>Cuban Peso</source>
-        <translation type="unfinished">Kubansk peso</translation>
+        <translation>Kubansk peso</translation>
     </message>
     <message>
         <source>Cabo Verdean Escudo</source>
-        <translation type="unfinished">Kapverdisk escudo</translation>
+        <translation>Kapverdisk escudo</translation>
     </message>
     <message>
         <source>Escudo</source>
-        <translation type="unfinished">Escudo</translation>
+        <translation>Escudo</translation>
     </message>
     <message>
         <source>Czech Koruna</source>
-        <translation type="unfinished">Tjeckisk koruna</translation>
+        <translation>Tjeckisk krona</translation>
     </message>
     <message>
         <source>Koruna</source>
-        <translation type="unfinished">Koruna</translation>
+        <translation>Krona</translation>
     </message>
     <message>
         <source>Haléř</source>
-        <translation type="unfinished">Haléř</translation>
+        <translation>Haléř</translation>
     </message>
     <message>
         <source>Djiboutian Franc</source>
-        <translation type="unfinished">Djiboutisk franc</translation>
+        <translation>Djiboutisk franc</translation>
     </message>
     <message>
         <source>Danish Krone</source>
-        <translation type="unfinished">Dansk krona</translation>
+        <translation>Dansk krona</translation>
     </message>
     <message>
         <source>Krone</source>
-        <translation type="unfinished">Krone</translation>
+        <translation>Krona</translation>
     </message>
     <message>
         <source>Øre</source>
-        <translation type="unfinished">Øre</translation>
+        <translation>Öre</translation>
     </message>
     <message>
         <source>Dominican Peso</source>
-        <translation type="unfinished">Dominikansk peso</translation>
+        <translation>Dominikansk peso</translation>
     </message>
     <message>
         <source>Algerian Dinar</source>
-        <translation type="unfinished">Algerisk dinar</translation>
+        <translation>Algerisk dinar</translation>
     </message>
     <message>
         <source>Santeem</source>
-        <translation type="unfinished">Santeem</translation>
+        <translation>Santeem</translation>
     </message>
     <message>
         <source>Egyptian Pound</source>
-        <translation type="unfinished">Egyptiskt pund</translation>
+        <translation>Egyptiskt pund</translation>
     </message>
     <message>
         <source>Pound</source>
-        <translation type="unfinished">Pund</translation>
+        <translation>Pund</translation>
     </message>
     <message>
         <source>Qirsh</source>
-        <translation type="unfinished">Qirsh</translation>
+        <translation>Qirsh</translation>
     </message>
     <message>
         <source>Eritrean Nakfa</source>
-        <translation type="unfinished">Eritreansk nakfa</translation>
+        <translation>Eritreansk nakfa</translation>
     </message>
     <message>
         <source>Nakfa</source>
-        <translation type="unfinished">Nakfa</translation>
+        <translation>Nakfa</translation>
     </message>
     <message>
         <source>Ethiopian Birr</source>
-        <translation type="unfinished">Etiopisk birr</translation>
+        <translation>Etiopisk birr</translation>
     </message>
     <message>
         <source>Birr</source>
-        <translation type="unfinished">Birr</translation>
+        <translation>Birr</translation>
     </message>
     <message>
         <source>Santim</source>
-        <translation type="unfinished">Santim</translation>
+        <translation>Santim</translation>
     </message>
     <message>
         <source>Euro</source>
-        <translation type="unfinished">Euro</translation>
+        <translation>Euro</translation>
     </message>
     <message>
         <source>Fiji Dollar</source>
-        <translation type="unfinished">Fijidollar</translation>
+        <translation>Fijidollar</translation>
     </message>
     <message>
         <source>Falkland Islands Pound</source>
-        <translation type="unfinished">Falklandspund</translation>
+        <translation>Falklandspund</translation>
     </message>
     <message>
         <source>Penny</source>
-        <translation type="unfinished">Penny</translation>
+        <translation>Penny</translation>
     </message>
     <message>
         <source>Pound Sterling</source>
-        <translation type="unfinished">Brittiskt pund</translation>
+        <translation>Brittiskt pund</translation>
     </message>
     <message>
         <source>Georgian Lari</source>
-        <translation type="unfinished">Georgisk lari</translation>
+        <translation>Georgisk lari</translation>
     </message>
     <message>
         <source>Lari</source>
-        <translation type="unfinished">Lari</translation>
+        <translation>Lari</translation>
     </message>
     <message>
         <source>Tetri</source>
-        <translation type="unfinished">Tetri</translation>
+        <translation>Tetri</translation>
     </message>
     <message>
         <source>Ghanaian Cedi</source>
-        <translation type="unfinished">Ghanansk cedi</translation>
+        <translation>Ghanansk cedi</translation>
     </message>
     <message>
         <source>Cedi</source>
-        <translation type="unfinished">Cedi</translation>
+        <translation>Cedi</translation>
     </message>
     <message>
         <source>Pesewa</source>
-        <translation type="unfinished">Pesewa</translation>
+        <translation>Pesewa</translation>
     </message>
     <message>
         <source>Gibraltar Pound</source>
-        <translation type="unfinished">Gibraltarpund</translation>
+        <translation>Gibraltarpund</translation>
     </message>
     <message>
         <source>Gambian Dalasi</source>
-        <translation type="unfinished">Gambisk dalasi</translation>
+        <translation>Gambisk dalasi</translation>
     </message>
     <message>
         <source>Dalasi</source>
-        <translation type="unfinished">Dalasi</translation>
+        <translation>Dalasi</translation>
     </message>
     <message>
         <source>Butut</source>
-        <translation type="unfinished">Butut</translation>
+        <translation>Butut</translation>
     </message>
     <message>
         <source>Guinean Franc</source>
-        <translation type="unfinished">Guineansk franc</translation>
+        <translation>Guineansk franc</translation>
     </message>
     <message>
         <source>Guatemalan Quetzal</source>
-        <translation type="unfinished">Guatemalansk quetzal</translation>
+        <translation>Guatemalansk quetzal</translation>
     </message>
     <message>
         <source>Quetzal</source>
-        <translation type="unfinished">Quetzal</translation>
+        <translation>Quetzal</translation>
     </message>
     <message>
         <source>Guyanese Dollar</source>
-        <translation type="unfinished">Guyansk dollar</translation>
+        <translation>Guyansk dollar</translation>
     </message>
     <message>
         <source>Hong Kong Dollar</source>
-        <translation type="unfinished">Hongkongdollar</translation>
+        <translation>Hongkongdollar</translation>
     </message>
     <message>
         <source>Honduran Lempira</source>
-        <translation type="unfinished">Honduransk lempira</translation>
+        <translation>Honduransk lempira</translation>
     </message>
     <message>
         <source>Lempira</source>
-        <translation type="unfinished">Lempira</translation>
+        <translation>Lempira</translation>
     </message>
     <message>
         <source>Haitian Gourde</source>
-        <translation type="unfinished">Haitisk gourde</translation>
+        <translation>Haitisk gourde</translation>
     </message>
     <message>
         <source>Gourde</source>
-        <translation type="unfinished">Gourde</translation>
+        <translation>Gourde</translation>
     </message>
     <message>
         <source>Hungarian Forint</source>
-        <translation type="unfinished">Ungersk forint</translation>
+        <translation>Ungersk forint</translation>
     </message>
     <message>
         <source>Forint</source>
-        <translation type="unfinished">Forint</translation>
+        <translation>Forint</translation>
     </message>
     <message>
         <source>fillér</source>
-        <translation type="unfinished">fillér</translation>
+        <translation>Fillér</translation>
     </message>
     <message>
         <source>Indonesian Rupiah</source>
-        <translation type="unfinished">Indonesisk rupiah</translation>
+        <translation>Indonesisk rupiah</translation>
     </message>
     <message>
         <source>Rupiah</source>
-        <translation type="unfinished">Rupiah</translation>
+        <translation>Rupiah</translation>
     </message>
     <message>
         <source>Sen</source>
-        <translation type="unfinished">Sen</translation>
+        <translation>Sen</translation>
     </message>
     <message>
         <source>Israeli Shekel</source>
-        <translation type="unfinished">Israelisk shekel</translation>
+        <translation>Israelisk shekel</translation>
     </message>
     <message>
         <source>Shekel</source>
-        <translation type="unfinished">Shekel</translation>
+        <translation>Shekel</translation>
     </message>
     <message>
         <source>Agora</source>
-        <translation type="unfinished">Agora</translation>
+        <translation>Agora</translation>
     </message>
     <message>
         <source>Indian Rupee</source>
-        <translation type="unfinished">Indisk rupie</translation>
+        <translation>Indisk rupie</translation>
     </message>
     <message>
         <source>Rupee</source>
-        <translation type="unfinished">Rupie</translation>
+        <translation>Rupie</translation>
     </message>
     <message>
         <source>Paisa</source>
-        <translation type="unfinished">Paisa</translation>
+        <translation>Paisa</translation>
     </message>
     <message>
         <source>Iraqi Dinar</source>
-        <translation type="unfinished">Irakisk dinar</translation>
+        <translation>Irakisk dinar</translation>
     </message>
     <message>
         <source>Iranian Rial</source>
-        <translation type="unfinished">Iransk rial</translation>
+        <translation>Iransk rial</translation>
     </message>
     <message>
         <source>Rial</source>
-        <translation type="unfinished">Rial</translation>
+        <translation>Rial</translation>
     </message>
     <message>
         <source>Icelandic Krona</source>
-        <translation type="unfinished">Isländsk krona</translation>
+        <translation>Isländsk krona</translation>
     </message>
     <message>
         <source>Krona</source>
-        <translation type="unfinished">Krona</translation>
+        <translation>Krona</translation>
     </message>
     <message>
         <source>Aurar</source>
-        <translation type="unfinished">Aurar</translation>
+        <translation>Aurar</translation>
     </message>
     <message>
         <source>Jamaican Dollar</source>
-        <translation type="unfinished">Jamaicansk dollar</translation>
+        <translation>Jamaicansk dollar</translation>
     </message>
     <message>
         <source>Jordanian Dinar</source>
-        <translation type="unfinished">Jordansk dinar</translation>
+        <translation>Jordansk dinar</translation>
     </message>
     <message>
         <source>Japanese Yen</source>
-        <translation type="unfinished">Japansk yen</translation>
+        <translation>Japansk yen</translation>
     </message>
     <message>
         <source>Yen</source>
-        <translation type="unfinished">Yen</translation>
+        <translation>Yen</translation>
     </message>
     <message>
         <source>Kenyan Shilling</source>
-        <translation type="unfinished">Kenyansk shilling</translation>
+        <translation>Kenyansk shilling</translation>
     </message>
     <message>
         <source>Shilling</source>
-        <translation type="unfinished">Shilling</translation>
+        <translation>Shilling</translation>
     </message>
     <message>
         <source>Kyrgyzstani Som</source>
-        <translation type="unfinished">Kirgizisk som</translation>
+        <translation>Kirgizisk som</translation>
     </message>
     <message>
         <source>Som</source>
-        <translation type="unfinished">Som</translation>
+        <translation>Som</translation>
     </message>
     <message>
         <source>Tyiyn</source>
-        <translation type="unfinished">Tyiyn</translation>
+        <translation>Tyiyn</translation>
     </message>
     <message>
         <source>Cambodian Riel</source>
-        <translation type="unfinished">Kambodjansk riel</translation>
+        <translation>Kambodjansk riel</translation>
     </message>
     <message>
         <source>Riel</source>
-        <translation type="unfinished">Riel</translation>
+        <translation>Riel</translation>
     </message>
     <message>
         <source>Comorian Franc</source>
-        <translation type="unfinished">Komorisk franc</translation>
+        <translation>Komorisk franc</translation>
     </message>
     <message>
         <source>North Korean Won</source>
-        <translation type="unfinished">Nordkoreansk won</translation>
+        <translation>Nordkoreansk won</translation>
     </message>
     <message>
         <source>Won</source>
-        <translation type="unfinished">Won</translation>
+        <translation>Won</translation>
     </message>
     <message>
         <source>Chon</source>
-        <translation type="unfinished">Chon</translation>
+        <translation>Chon</translation>
     </message>
     <message>
         <source>South Korean Won</source>
-        <translation type="unfinished">Sydkoreansk won</translation>
+        <translation>Sydkoreansk won</translation>
     </message>
     <message>
         <source>Jeon</source>
-        <translation type="unfinished">Jeon</translation>
+        <translation>Jeon</translation>
     </message>
     <message>
         <source>Kuwaiti Dinar</source>
-        <translation type="unfinished">Kuwaitisk dinar</translation>
+        <translation>Kuwaitisk dinar</translation>
     </message>
     <message>
         <source>Cayman Islands Dollar</source>
-        <translation type="unfinished">Caymandollar</translation>
+        <translation>Caymandollar</translation>
     </message>
     <message>
         <source>Kazakhstani Tenge</source>
-        <translation type="unfinished">Kazakisk tenge</translation>
+        <translation>Kazakisk tenge</translation>
     </message>
     <message>
         <source>Tenge</source>
-        <translation type="unfinished">Tenge</translation>
+        <translation>Tenge</translation>
     </message>
     <message>
         <source>Tıyn</source>
-        <translation type="unfinished">Tıyn</translation>
+        <translation>Tıyn</translation>
     </message>
     <message>
         <source>Lao Kip</source>
-        <translation type="unfinished">Laotisk kip</translation>
+        <translation>Laotisk kip</translation>
     </message>
     <message>
         <source>Kip</source>
-        <translation type="unfinished">Kip</translation>
+        <translation>Kip</translation>
     </message>
     <message>
         <source>Att</source>
-        <translation type="unfinished">Att</translation>
+        <translation>Att</translation>
     </message>
     <message>
         <source>Lebanese Pound</source>
-        <translation type="unfinished">Libanesiskt pund</translation>
+        <translation>Libanesiskt pund</translation>
     </message>
     <message>
         <source>Sri Lankan Rupee</source>
-        <translation type="unfinished">Lankesisk rupie</translation>
+        <translation>Sri Lankas rupie</translation>
     </message>
     <message>
         <source>Liberian Dollar</source>
-        <translation type="unfinished">Liberiansk dollar</translation>
+        <translation>Liberiansk dollar</translation>
     </message>
     <message>
         <source>Lesotho Loti</source>
-        <translation type="unfinished">Lesothisk loti</translation>
+        <translation>Lesothisk loti</translation>
     </message>
     <message>
         <source>Loti</source>
-        <translation type="unfinished">Loti</translation>
+        <translation>Loti</translation>
     </message>
     <message>
         <source>Sente</source>
-        <translation type="unfinished">Sente</translation>
+        <translation>Sente</translation>
     </message>
     <message>
         <source>Libyan Dinar</source>
-        <translation type="unfinished">Libysk dinar</translation>
+        <translation>Libysk dinar</translation>
     </message>
     <message>
         <source>Moroccan Dirham</source>
-        <translation type="unfinished">Marockansk dirham</translation>
+        <translation>Marockansk dirham</translation>
     </message>
     <message>
         <source>Moldovan Leu</source>
-        <translation type="unfinished">Moldavisk leu</translation>
+        <translation>Moldavisk leu</translation>
     </message>
     <message>
         <source>Leu</source>
-        <translation type="unfinished">Leu</translation>
+        <translation>Leu</translation>
     </message>
     <message>
         <source>Ban</source>
-        <translation type="unfinished">Ban</translation>
+        <translation>Ban</translation>
     </message>
     <message>
         <source>Malagasy Ariary</source>
-        <translation type="unfinished">Malagassisk ariary</translation>
+        <translation>Malagassisk ariary</translation>
     </message>
     <message>
         <source>Ariary</source>
-        <translation type="unfinished">Ariary</translation>
+        <translation>Ariary</translation>
     </message>
     <message>
         <source>Iraimbilanja</source>
-        <translation type="unfinished">Iraimbilanja</translation>
+        <translation>Iraimbilanja</translation>
     </message>
     <message>
         <source>Macedonian Denar</source>
-        <translation type="unfinished">Makedonisk denar</translation>
+        <translation>Nordmakedonsk denar</translation>
     </message>
     <message>
         <source>Denar</source>
-        <translation type="unfinished">Denar</translation>
+        <translation>Denar</translation>
     </message>
     <message>
         <source>Deni</source>
-        <translation type="unfinished">Deni</translation>
+        <translation>Deni</translation>
     </message>
     <message>
         <source>Myanmar Kyat</source>
-        <translation type="unfinished">Myanmarisk kyat</translation>
+        <translation>Myanmarisk kyat</translation>
     </message>
     <message>
         <source>Kyat</source>
-        <translation type="unfinished">Kyat</translation>
+        <translation>Kyat</translation>
     </message>
     <message>
         <source>Pya</source>
-        <translation type="unfinished">Pya</translation>
+        <translation>Pya</translation>
     </message>
     <message>
         <source>Mongolian Tögrög</source>
-        <translation type="unfinished">Mongolisk tögrög</translation>
+        <translation>Mongolisk tögrög</translation>
     </message>
     <message>
         <source>Tögrög</source>
-        <translation type="unfinished">Tögrög</translation>
+        <translation>Tögrög</translation>
     </message>
     <message>
         <source>möngö</source>
-        <translation type="unfinished">möngö</translation>
+        <translation>Möngö</translation>
     </message>
     <message>
         <source>Macanese Pataca</source>
-        <translation type="unfinished">Macaoisk pataca</translation>
+        <translation>Macaoisk pataca</translation>
     </message>
     <message>
         <source>Pataca</source>
-        <translation type="unfinished">Pataca</translation>
+        <translation>Pataca</translation>
     </message>
     <message>
         <source>Avo</source>
-        <translation type="unfinished">Avo</translation>
+        <translation>Avo</translation>
     </message>
     <message>
         <source>Mauritanian Ouguiya</source>
-        <translation type="unfinished">Mauretansk ouguiya</translation>
+        <translation>Mauretansk ouguiya</translation>
     </message>
     <message>
         <source>Ouguiya</source>
-        <translation type="unfinished">Ouguiya</translation>
+        <translation>Ouguiya</translation>
     </message>
     <message>
         <source>Khoums</source>
-        <translation type="unfinished">Khoums</translation>
+        <translation>Khoums</translation>
     </message>
     <message>
         <source>Mauritian Rupee</source>
-        <translation type="unfinished">Mauritisk rupie</translation>
+        <translation>Mauritisk rupie</translation>
     </message>
     <message>
         <source>Maldivian Rufiyaa</source>
-        <translation type="unfinished">Maldivisk rufiyaa</translation>
+        <translation>Maldivisk rufiyaa</translation>
     </message>
     <message>
         <source>Rufiyaa</source>
-        <translation type="unfinished">Rufiyaa</translation>
+        <translation>Rufiyaa</translation>
     </message>
     <message>
         <source>laari</source>
-        <translation type="unfinished">laari</translation>
+        <translation>Laari</translation>
     </message>
     <message>
         <source>Malawian Kwacha</source>
-        <translation type="unfinished">Malawisk kwacha</translation>
+        <translation>Malawisk kwacha</translation>
     </message>
     <message>
         <source>Kwacha</source>
-        <translation type="unfinished">Kwacha</translation>
+        <translation>Kwacha</translation>
     </message>
     <message>
         <source>Tambala</source>
-        <translation type="unfinished">Tambala</translation>
+        <translation>Tambala</translation>
     </message>
     <message>
         <source>Mexican Peso</source>
-        <translation type="unfinished">Mexikansk peso</translation>
+        <translation>Mexikansk peso</translation>
     </message>
     <message>
         <source>Malaysian Ringgit</source>
-        <translation type="unfinished">Malaysisk ringgit</translation>
+        <translation>Malaysisk ringgit</translation>
     </message>
     <message>
         <source>Ringgit</source>
-        <translation type="unfinished">Ringgit</translation>
+        <translation>Ringgit</translation>
     </message>
     <message>
         <source>Mozambican Metical</source>
-        <translation type="unfinished">Moçambikisk metical</translation>
+        <translation>Moçambikisk metical</translation>
     </message>
     <message>
         <source>Metical</source>
-        <translation type="unfinished">Metical</translation>
+        <translation>Metical</translation>
     </message>
     <message>
         <source>Namibian Dollar</source>
-        <translation type="unfinished">Namibisk dollar</translation>
+        <translation>Namibisk dollar</translation>
     </message>
     <message>
         <source>Nigerian Naira</source>
-        <translation type="unfinished">Nigeriansk naira</translation>
+        <translation>Nigeriansk naira</translation>
     </message>
     <message>
         <source>Naira</source>
-        <translation type="unfinished">Naira</translation>
+        <translation>Naira</translation>
     </message>
     <message>
         <source>Kobo</source>
-        <translation type="unfinished">Kobo</translation>
+        <translation>Kobo</translation>
     </message>
     <message>
         <source>Nicaraguan Córdoba</source>
-        <translation type="unfinished">Nicaraguansk córdoba</translation>
+        <translation>Nicaraguansk córdoba</translation>
     </message>
     <message>
         <source>Córdoba</source>
-        <translation type="unfinished">Córdoba</translation>
+        <translation>Córdoba</translation>
     </message>
     <message>
         <source>Norwegian Krone</source>
-        <translation type="unfinished">Norsk krona</translation>
+        <translation>Norsk krona</translation>
     </message>
     <message>
         <source>øre</source>
-        <translation type="unfinished">øre</translation>
+        <translation>Öre</translation>
     </message>
     <message>
         <source>Nepalese Rupee</source>
-        <translation type="unfinished">Nepalesisk rupie</translation>
+        <translation>Nepalesisk rupie</translation>
     </message>
     <message>
         <source>New Zealand Dollar</source>
-        <translation type="unfinished">Nyzeeländsk dollar</translation>
+        <translation>Nyzeeländsk dollar</translation>
     </message>
     <message>
         <source>Omani Rial</source>
-        <translation type="unfinished">Omansk rial</translation>
+        <translation>Omansk rial</translation>
     </message>
     <message>
         <source>Baisa</source>
-        <translation type="unfinished">Baisa</translation>
+        <translation>Baisa</translation>
     </message>
     <message>
         <source>Panamanian Balboa</source>
-        <translation type="unfinished">Panamansk balboa</translation>
+        <translation>Panamansk balboa</translation>
     </message>
     <message>
         <source>Balboa</source>
-        <translation type="unfinished">Balboa</translation>
+        <translation>Balboa</translation>
     </message>
     <message>
         <source>Centésimo</source>
-        <translation type="unfinished">Centésimo</translation>
+        <translation>Centésimo</translation>
     </message>
     <message>
         <source>Peruvian Sol</source>
-        <translation type="unfinished">Peruansk sol</translation>
+        <translation>Peruansk sol</translation>
     </message>
     <message>
         <source>Sol</source>
-        <translation type="unfinished">Sol</translation>
+        <translation>Sol</translation>
     </message>
     <message>
         <source>Céntimo</source>
-        <translation type="unfinished">Céntimo</translation>
+        <translation>Céntimo</translation>
     </message>
     <message>
         <source>Papua New Guinean Kina</source>
-        <translation type="unfinished">Papuansk kina</translation>
+        <translation>Papua Nya Guineas kina</translation>
     </message>
     <message>
         <source>Kina</source>
-        <translation type="unfinished">Kina</translation>
+        <translation>Kina</translation>
     </message>
     <message>
         <source>Toea</source>
-        <translation type="unfinished">Toea</translation>
+        <translation>Toea</translation>
     </message>
     <message>
         <source>Philippine Peso</source>
-        <translation type="unfinished">Filippinsk peso</translation>
+        <translation>Filippinsk peso</translation>
     </message>
     <message>
         <source>Sentimo</source>
-        <translation type="unfinished">Sentimo</translation>
+        <translation>Sentimo</translation>
     </message>
     <message>
         <source>Pakistani Rupee</source>
-        <translation type="unfinished">Pakistansk rupie</translation>
+        <translation>Pakistansk rupie</translation>
     </message>
     <message>
         <source>Polish Zloty</source>
-        <translation type="unfinished">Polsk zloty</translation>
+        <translation>Polsk zloty</translation>
     </message>
     <message>
         <source>Zloty</source>
-        <translation type="unfinished">Zloty</translation>
+        <translation>Zloty</translation>
     </message>
     <message>
         <source>Grosz</source>
-        <translation type="unfinished">Grosz</translation>
+        <translation>Grosz</translation>
     </message>
     <message>
         <source>Paraguayan Guaraní</source>
-        <translation type="unfinished">Paraguayansk guaraní</translation>
+        <translation>Paraguayansk guaraní</translation>
     </message>
     <message>
         <source>Guaraní</source>
-        <translation type="unfinished">Guaraní</translation>
+        <translation>Guaraní</translation>
     </message>
     <message>
         <source>Qatari Riyal</source>
-        <translation type="unfinished">Qatarisk rial</translation>
+        <translation>Qatarisk rial</translation>
     </message>
     <message>
         <source>Riyal</source>
-        <translation type="unfinished">Riyal</translation>
+        <translation>Riyal</translation>
     </message>
     <message>
         <source>Romanian Leu</source>
-        <translation type="unfinished">Rumänsk leu</translation>
+        <translation>Rumänsk leu</translation>
     </message>
     <message>
         <source>Serbian Dinar</source>
-        <translation type="unfinished">Serbisk dinar</translation>
+        <translation>Serbisk dinar</translation>
     </message>
     <message>
         <source>Para</source>
-        <translation type="unfinished">Para</translation>
+        <translation>Para</translation>
     </message>
     <message>
         <source>Russian Ruble</source>
-        <translation type="unfinished">Rysk rubel</translation>
+        <translation>Rysk rubel</translation>
     </message>
     <message>
         <source>Kopek</source>
-        <translation type="unfinished">Kopek</translation>
+        <translation>Kopek</translation>
     </message>
     <message>
         <source>Rwandan Franc</source>
-        <translation type="unfinished">Rwandisk franc</translation>
+        <translation>Rwandisk franc</translation>
     </message>
     <message>
         <source>Saudi Riyal</source>
-        <translation type="unfinished">Saudisk riyal</translation>
+        <translation>Saudisk riyal</translation>
     </message>
     <message>
         <source>Halalah</source>
-        <translation type="unfinished">Halalah</translation>
+        <translation>Halalah</translation>
     </message>
     <message>
         <source>Solomon Islands Dollar</source>
-        <translation type="unfinished">Salomondollar</translation>
+        <translation>Salomonöarnas dollar</translation>
     </message>
     <message>
         <source>Seychelles Rupee</source>
-        <translation type="unfinished">Seychellisk rupie</translation>
+        <translation>Seychellisk rupie</translation>
     </message>
     <message>
         <source>Sudanese Pound</source>
-        <translation type="unfinished">Sudanesiskt pund</translation>
+        <translation>Sudanesiskt pund</translation>
     </message>
     <message>
         <source>Swedish Krona</source>
-        <translation type="unfinished">Svensk krona</translation>
+        <translation>Svensk krona</translation>
     </message>
     <message>
         <source>Öre</source>
-        <translation type="unfinished">Öre</translation>
+        <translation>Öre</translation>
     </message>
     <message>
         <source>Singapore Dollar</source>
-        <translation type="unfinished">Singaporiansk dollar</translation>
+        <translation>Singaporiansk dollar</translation>
     </message>
     <message>
         <source>Saint Helena Pound</source>
-        <translation type="unfinished">Sankt Helena-pund</translation>
+        <translation>Sankt Helena-pund</translation>
     </message>
     <message>
         <source>Sierra Leonean New Leone</source>
@@ -2375,259 +2381,259 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Somali Shilling</source>
-        <translation type="unfinished">Somalisk shilling</translation>
+        <translation>Somalisk shilling</translation>
     </message>
     <message>
         <source>Senti</source>
-        <translation type="unfinished">Senti</translation>
+        <translation>Senti</translation>
     </message>
     <message>
         <source>Surinamese Dollar</source>
-        <translation type="unfinished">Surinamesisk dollar</translation>
+        <translation>Surinamesisk dollar</translation>
     </message>
     <message>
         <source>South Sudanese Pound</source>
-        <translation type="unfinished">Sydsudanesiskt pund</translation>
+        <translation>Sydsudanesiskt pund</translation>
     </message>
     <message>
         <source>Sao Tome Dobra</source>
-        <translation type="unfinished">São Tomé-dobra</translation>
+        <translation>São Tomé och Príncipes dobra</translation>
     </message>
     <message>
         <source>Dobra</source>
-        <translation type="unfinished">Dobra</translation>
+        <translation>Dobra</translation>
     </message>
     <message>
         <source>Salvadoran Colón</source>
-        <translation type="unfinished">Salvadoransk colón</translation>
+        <translation>Salvadoransk colón</translation>
     </message>
     <message>
         <source>Syrian Pound</source>
-        <translation type="unfinished">Syriskt pund</translation>
+        <translation>Syriskt pund</translation>
     </message>
     <message>
         <source>Swazi Lilangeni</source>
-        <translation type="unfinished">Swaziländsk lilangeni</translation>
+        <translation>Eswatinis lilangeni</translation>
     </message>
     <message>
         <source>Lilangeni</source>
-        <translation type="unfinished">Lilangeni</translation>
+        <translation>Lilangeni</translation>
     </message>
     <message>
         <source>Thai Baht</source>
-        <translation type="unfinished">Thailändsk baht</translation>
+        <translation>Thailändsk baht</translation>
     </message>
     <message>
         <source>Baht</source>
-        <translation type="unfinished">Baht</translation>
+        <translation>Baht</translation>
     </message>
     <message>
         <source>Satang</source>
-        <translation type="unfinished">Satang</translation>
+        <translation>Satang</translation>
     </message>
     <message>
         <source>Tajikistani Somoni</source>
-        <translation type="unfinished">Tadzjikisk somoni</translation>
+        <translation>Tadzjikisk somoni</translation>
     </message>
     <message>
         <source>Somoni</source>
-        <translation type="unfinished">Somoni</translation>
+        <translation>Somoni</translation>
     </message>
     <message>
         <source>Diram</source>
-        <translation type="unfinished">Diram</translation>
+        <translation>Diram</translation>
     </message>
     <message>
         <source>Turkmenistan Manat</source>
-        <translation type="unfinished">Turkmenistansk manat</translation>
+        <translation>Turkmenistansk manat</translation>
     </message>
     <message>
         <source>Tunisian Dinar</source>
-        <translation type="unfinished">Tunisisk dinar</translation>
+        <translation>Tunisisk dinar</translation>
     </message>
     <message>
         <source>Millime</source>
-        <translation type="unfinished">Millime</translation>
+        <translation>Millime</translation>
     </message>
     <message>
         <source>Tongan Pa&apos;anga</source>
-        <translation type="unfinished">Tongansk pa&apos;anga</translation>
+        <translation>Tongansk pa&apos;anga</translation>
     </message>
     <message>
         <source>Pa&apos;anga</source>
-        <translation type="unfinished">Pa&apos;anga</translation>
+        <translation>Pa&apos;anga</translation>
     </message>
     <message>
         <source>Seniti</source>
-        <translation type="unfinished">Seniti</translation>
+        <translation>Seniti</translation>
     </message>
     <message>
         <source>Turkish Lira</source>
-        <translation type="unfinished">Turkisk lira</translation>
+        <translation>Turkisk lira</translation>
     </message>
     <message>
         <source>Lira</source>
-        <translation type="unfinished">Lira</translation>
+        <translation>Lira</translation>
     </message>
     <message>
         <source>Kuruş</source>
-        <translation type="unfinished">Kuruş</translation>
+        <translation>Kuruş</translation>
     </message>
     <message>
         <source>Trinidad and Tobago Dollar</source>
-        <translation type="unfinished">Trinidad och Tobago-dollar</translation>
+        <translation>Trinidad och Tobagos dollar</translation>
     </message>
     <message>
         <source>New Taiwan Dollar</source>
-        <translation type="unfinished">Ny taiwanesisk dollar</translation>
+        <translation>Ny taiwanesisk dollar</translation>
     </message>
     <message>
         <source>Tanzanian Shilling</source>
-        <translation type="unfinished">Tanzanisk shilling</translation>
+        <translation>Tanzanisk shilling</translation>
     </message>
     <message>
         <source>Ukrainian Hryvnia</source>
-        <translation type="unfinished">Ukrainsk hryvnia</translation>
+        <translation>Ukrainsk hryvnia</translation>
     </message>
     <message>
         <source>Hryvnia</source>
-        <translation type="unfinished">Hryvnia</translation>
+        <translation>Hryvnia</translation>
     </message>
     <message>
         <source>Kopiyka</source>
-        <translation type="unfinished">Kopiyka</translation>
+        <translation>Kopiyka</translation>
     </message>
     <message>
         <source>Ugandan Shilling</source>
-        <translation type="unfinished">Ugandisk shilling</translation>
+        <translation>Ugandisk shilling</translation>
     </message>
     <message>
         <source>US Dollar</source>
-        <translation type="unfinished">Amerikansk dollar</translation>
+        <translation>Amerikansk dollar</translation>
     </message>
     <message>
         <source>Uruguayan Peso</source>
-        <translation type="unfinished">Uruguayansk peso</translation>
+        <translation>Uruguayansk peso</translation>
     </message>
     <message>
         <source>Uzbekistani Som</source>
-        <translation type="unfinished">Uzbekisk som</translation>
+        <translation>Uzbekisk som</translation>
     </message>
     <message>
         <source>Tiyin</source>
-        <translation type="unfinished">Tiyin</translation>
+        <translation>Tiyin</translation>
     </message>
     <message>
         <source>Venezuelan Bolívar</source>
-        <translation type="unfinished">Venezuelansk bolívar</translation>
+        <translation>Venezuelansk bolívar</translation>
     </message>
     <message>
         <source>Bolívar</source>
-        <translation type="unfinished">Bolívar</translation>
+        <translation>Bolívar</translation>
     </message>
     <message>
         <source>Vietnamese Dong</source>
-        <translation type="unfinished">Vietnamesisk dong</translation>
+        <translation>Vietnamesisk dong</translation>
     </message>
     <message>
         <source>Dong</source>
-        <translation type="unfinished">Dong</translation>
+        <translation>Dong</translation>
     </message>
     <message>
         <source>Hào</source>
-        <translation type="unfinished">Hào</translation>
+        <translation>Hào</translation>
     </message>
     <message>
         <source>Vanuatu Vatu</source>
-        <translation type="unfinished">Vanuatisk vatu</translation>
+        <translation>Vanuatisk vatu</translation>
     </message>
     <message>
         <source>Vatu</source>
-        <translation type="unfinished">Vatu</translation>
+        <translation>Vatu</translation>
     </message>
     <message>
         <source>Samoan Tala</source>
-        <translation type="unfinished">Samoansk tala</translation>
+        <translation>Samoansk tala</translation>
     </message>
     <message>
         <source>Tala</source>
-        <translation type="unfinished">Tala</translation>
+        <translation>Tala</translation>
     </message>
     <message>
         <source>Sene</source>
-        <translation type="unfinished">Sene</translation>
+        <translation>Sene</translation>
     </message>
     <message>
         <source>Central African CFA Franc</source>
-        <translation type="unfinished">Centralafrikansk CFA-franc</translation>
+        <translation>Centralafrikansk CFA-franc</translation>
     </message>
     <message>
         <source>East Caribbean Dollar</source>
-        <translation type="unfinished">Östkaribisk dollar</translation>
+        <translation>Östkaribisk dollar</translation>
     </message>
     <message>
         <source>Caribbean Guilder</source>
-        <translation type="unfinished">Karibisk gulden</translation>
+        <translation>Karibisk gulden</translation>
     </message>
     <message>
         <source>Guilder</source>
-        <translation type="unfinished">Gulden</translation>
+        <translation>Gulden</translation>
     </message>
     <message>
         <source>West African CFA Franc</source>
-        <translation type="unfinished">Västafrikansk CFA-franc</translation>
+        <translation>Västafrikansk CFA-franc</translation>
     </message>
     <message>
         <source>CFP Franc</source>
-        <translation type="unfinished">CFP-franc</translation>
+        <translation>CFP-franc</translation>
     </message>
     <message>
         <source>No Currency</source>
-        <translation type="unfinished">Ingen valuta</translation>
+        <translation>Ingen valuta</translation>
     </message>
     <message>
         <source>None</source>
-        <translation type="unfinished">Ingen</translation>
+        <translation>Ingen</translation>
     </message>
     <message>
         <source>Yemeni Rial</source>
-        <translation type="unfinished">Jemenitisk rial</translation>
+        <translation>Jemenitisk rial</translation>
     </message>
     <message>
         <source>South African Rand</source>
-        <translation type="unfinished">Sydafrikansk rand</translation>
+        <translation>Sydafrikansk rand</translation>
     </message>
     <message>
         <source>Rand</source>
-        <translation type="unfinished">Rand</translation>
+        <translation>Rand</translation>
     </message>
     <message>
         <source>Zambian Kwacha</source>
-        <translation type="unfinished">Zambisk kwacha</translation>
+        <translation>Zambisk kwacha</translation>
     </message>
     <message>
         <source>Ngwee</source>
-        <translation type="unfinished">Ngwee</translation>
+        <translation>Ngwee</translation>
     </message>
     <message>
         <source>Zimbabwe Gold</source>
-        <translation type="unfinished">Zimbabwe gold</translation>
+        <translation>Zimbabwe Gold</translation>
     </message>
     <message>
         <source>Gold</source>
-        <translation type="unfinished">Guld</translation>
+        <translation>Guld</translation>
     </message>
     <message>
         <source>Sierra Leonean Leone</source>
-        <translation type="unfinished"></translation>
+        <translation>Sierra Leones leone</translation>
     </message>
     <message>
         <source>Leone</source>
-        <translation type="unfinished"></translation>
+        <translation>Leone</translation>
     </message>
     <message>
         <source>Venezuelan Digital Bolívar</source>
-        <translation type="unfinished"></translation>
+        <translation>Venezuelansk digital bolívar</translation>
     </message>
 </context>
 <context>
@@ -2654,57 +2660,57 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Could not connect to %1 : %2</source>
-        <translation>Kunde inte ansluta till %1 %2</translation>
+        <translation>Kunde inte ansluta till %1: %2</translation>
     </message>
     <message>
         <source>Success!</source>
-        <translation type="unfinished">Klart!</translation>
+        <translation>Klart!</translation>
     </message>
     <message>
         <source>ERROR</source>
-        <translation type="unfinished">FEL</translation>
+        <translation>FEL</translation>
     </message>
     <message>
         <source>Successfully read new default data
 
 %1</source>
-        <translation type="unfinished">Nya standarddata har lästs in
+        <translation>Nya standarddata har lästs in
 
 %1</translation>
     </message>
     <message>
         <source>Filename</source>
-        <translation type="unfinished">Filnamn</translation>
+        <translation>Filnamn</translation>
     </message>
     <message>
         <source>Host &amp; Port</source>
-        <translation type="unfinished">Värd och port</translation>
+        <translation>Värd och port</translation>
     </message>
     <message>
         <source>Database</source>
-        <translation type="unfinished">Databas</translation>
+        <translation>Databas</translation>
     </message>
     <message>
         <source>Schema</source>
-        <translation type="unfinished">Schema</translation>
+        <translation>Schema</translation>
     </message>
     <message>
         <source>Username</source>
-        <translation type="unfinished">Användarnamn</translation>
+        <translation>Användarnamn</translation>
     </message>
     <message>
         <source>Software Upgraded</source>
-        <translation type="unfinished">Programmet uppgraderat</translation>
+        <translation>Programmet uppgraderat</translation>
     </message>
     <message>
         <source>Before continuing, %1 %2 needs to upgrade your database schema (from v%3 to v%4).
 </source>
-        <translation type="unfinished">Innan du fortsätter måste %1 %2 uppgradera databasschemat (från v%3 till v%4).
+        <translation>Innan du kan gå vidare måste %1 %2 uppgradera databasschemat från version %3 till version %4.
 </translation>
     </message>
     <message>
         <source>DON&apos;T PANIC: Your existing data will be retained!</source>
-        <translation type="unfinished">DON&apos;T PANIC: Dina befintliga data behålls!</translation>
+        <translation>Ingen fara! Dina befintliga data behålls.</translation>
     </message>
     <message>
         <source>The upgrade should retain all your existing data.
@@ -2712,25 +2718,25 @@ Right-click to choose units.</source>
 Even so, it&apos;s a good idea to make a manual backup of your PostgreSQL database just in case.
 
 If you didn&apos;t yet do this, click Abort.</source>
-        <translation type="unfinished">Uppgraderingen bör behålla alla dina befintliga data.
+        <translation>Alla dina befintliga data bör finnas kvar efter uppgraderingen.
 
-Ändå är det klokt att göra en manuell säkerhetskopia av din PostgreSQL-databas för säkerhets skull.
+Säkerhetskopiera ändå PostgreSQL-databasen manuellt för säkerhets skull.
 
-Om du inte har gjort det än, klicka på Avbryt.</translation>
+Klicka på Avbryt om du inte redan har gjort det.</translation>
     </message>
     <message>
         <source>Pre-upgrade database backup is in:
 %1</source>
-        <translation type="unfinished">Säkerhetskopian av databasen från före uppgraderingen finns i:
+        <translation>Säkerhetskopian som togs före databasuppgraderingen finns här:
 %1</translation>
     </message>
     <message>
         <source>Unable to back up database before upgrading</source>
-        <translation type="unfinished">Kunde inte säkerhetskopiera databasen före uppgraderingen</translation>
+        <translation>Kunde inte säkerhetskopiera databasen före uppgraderingen</translation>
     </message>
     <message>
         <source>Could not backup database prior to required upgrade.  See logs for more details.</source>
-        <translation type="unfinished">Kunde inte säkerhetskopiera databasen före den nödvändiga uppgraderingen.  Se loggarna för mer information.</translation>
+        <translation>Kunde inte säkerhetskopiera databasen före den nödvändiga uppgraderingen. Se loggarna för mer information.</translation>
     </message>
     <message>
         <source>Unable to import some or all of new default data
@@ -2738,7 +2744,7 @@ Om du inte har gjort det än, klicka på Avbryt.</translation>
 %1
 
 Log file may contain more details.</source>
-        <translation type="unfinished">Kunde inte importera några eller alla nya standarddata
+        <translation>Importen av nya standarddata misslyckades helt eller delvis.
 
 %1
 
@@ -2746,33 +2752,33 @@ Loggfilen kan innehålla mer information.</translation>
     </message>
     <message>
         <source>ERROR: Unsupported Database Schema</source>
-        <translation type="unfinished">FEL: Databasschemat stöds inte</translation>
+        <translation>FEL: Databasschemat stöds inte</translation>
     </message>
     <message>
         <source>Attempting to read a v%1 database, but %2 %3 only supports databases up to v%4.
 
 Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
 </source>
-        <translation type="unfinished">Försöker läsa en v%1-databas, men %2 %3 stöder bara databaser upp till v%4.
+        <translation>Databasen har version %1, men %2 %3 stöder bara databaser till och med version %4.
 
-Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en nyare version.
+Klicka på OK för att avsluta %2 så att du kan uppgradera till en nyare version.
 </translation>
     </message>
     <message>
         <source>No Database</source>
-        <translation type="unfinished">Ingen databas</translation>
+        <translation>Ingen databas</translation>
     </message>
     <message>
         <source>SQLite</source>
-        <translation type="unfinished">SQLite</translation>
+        <translation>SQLite</translation>
     </message>
     <message>
         <source>Cannot create new DB schema in file &apos;%1&apos;.  File already exists!</source>
-        <translation type="unfinished">Kan inte skapa nytt databasschema i filen &apos;%1&apos;.  Filen finns redan!</translation>
+        <translation>Kan inte skapa ett nytt databasschema i filen ”%1”. Filen finns redan!</translation>
     </message>
     <message>
         <source>PostgreSQL</source>
-        <translation type="unfinished">PostgreSQL</translation>
+        <translation>PostgreSQL</translation>
     </message>
 </context>
 <context>
@@ -2801,99 +2807,127 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     <name>EditorBase</name>
     <message>
         <source>Unsaved Changes</source>
-        <translation type="unfinished"></translation>
+        <translation>Osparade ändringar</translation>
     </message>
     <message>
         <source>You have made changes to %1 &quot;%2&quot; that have not been saved.  Discard them?</source>
-        <translation type="unfinished"></translation>
+        <translation>Du har osparade ändringar i %1 ”%2”. Vill du kasta ändringarna?</translation>
     </message>
 </context>
 <context>
     <name>EditorTranslations</name>
     <message>
         <source>%1 #%2</source>
-        <translation type="unfinished">%1 nr %2</translation>
+        <translation>%1 nr %2</translation>
     </message>
     <message>
         <source>This new %1 will be used by this recipe when you click Save.</source>
-        <translation type="unfinished">Denna nya %1 kommer att användas av detta recept när du klickar på Spara.</translation>
+        <translation>När du klickar på Spara börjar receptet använda den nya posten (%1).</translation>
     </message>
     <message>
         <source>Unlock %1?</source>
-        <translation type="unfinished">Lås upp %1?</translation>
+        <translation>Lås upp %1?</translation>
     </message>
     <message>
         <source>Are you sure you want to unlock &quot;%1&quot;?</source>
-        <translation type="unfinished">Är du säker på att du vill låsa upp &quot;%1&quot;?</translation>
+        <translation>Är du säker på att du vill låsa upp ”%1”?</translation>
     </message>
     <message>
         <source>Locking is there to stop this %1 being changed by accident.  If you want to make changes for one recipe, it is usually better to make a copy for that recipe instead.
 
 %2</source>
-        <translation type="unfinished">Låsningen finns för att förhindra att denna %1 ändras av misstag.  Om du vill göra ändringar för ett recept är det oftast bättre att göra en kopia för det receptet i stället.
+        <translation>Låset skyddar posten (%1) mot oavsiktliga ändringar. Om ändringarna bara ska gälla ett recept är det oftast bättre att göra en kopia för det receptet.
 
 %2</translation>
     </message>
     <message>
         <source>Unlock</source>
-        <translation type="unfinished">Lås upp</translation>
+        <translation>Lås upp</translation>
     </message>
     <message>
         <source>Recipe is locked</source>
-        <translation type="unfinished">Receptet är låst</translation>
+        <translation>Receptet är låst</translation>
     </message>
     <message>
         <source>This recipe is locked, so you cannot add a %1 to it.</source>
-        <translation type="unfinished">Detta recept är låst, så du kan inte lägga till %1 i det.</translation>
+        <translation>Receptet är låst. Du kan därför inte lägga till %1 i det.</translation>
     </message>
     <message>
         <source>%1 for %2</source>
-        <translation type="unfinished">%1 för %2</translation>
+        <translation>%1 för %2</translation>
+    </message>
+    <message>
+        <source>Name Required</source>
+        <translation>Namn krävs</translation>
+    </message>
+    <message>
+        <source>Please give this %1 a name before saving.</source>
+        <translation>Ange ett namn för %1 innan du sparar.</translation>
+    </message>
+    <message>
+        <source>Step %1</source>
+        <translation>Steg %1</translation>
+    </message>
+    <message>
+        <source>New %1</source>
+        <translation>Skapa %1</translation>
+    </message>
+    <message>
+        <source>Edit %1</source>
+        <translation>Redigera %1</translation>
+    </message>
+    <message>
+        <source>New %1 &apos;%2&apos;</source>
+        <translation>Skapa %1 ”%2”</translation>
+    </message>
+    <message>
+        <source>Edit %1 &apos;%2&apos;</source>
+        <translation>Redigera %1 ”%2”</translation>
     </message>
 </context>
 <context>
     <name>EnumeratedItemsWidgetTranslations</name>
     <message>
         <source>Remove %1</source>
-        <translation type="unfinished">Ta bort %1</translation>
+        <translation>Ta bort %1</translation>
     </message>
     <message>
         <source>Add %1</source>
-        <translation type="unfinished">Lägg till %1</translation>
+        <translation>Lägg till %1</translation>
     </message>
     <message>
         <source>Remove selected %1</source>
-        <translation type="unfinished">Ta bort vald %1</translation>
+        <translation>Ta bort markerat %1</translation>
     </message>
     <message>
         <source>Move selected %1 up</source>
-        <translation type="unfinished">Flytta vald %1 uppåt</translation>
+        <translation>Flytta markerat %1 uppåt</translation>
     </message>
     <message>
         <source>Move selected %1 down</source>
-        <translation type="unfinished">Flytta vald %1 nedåt</translation>
+        <translation>Flytta markerat %1 nedåt</translation>
     </message>
     <message>
         <source>Edit selected %1</source>
-        <translation type="unfinished">Redigera vald %1</translation>
+        <translation>Redigera markerat %1</translation>
     </message>
 </context>
 <context>
     <name>EnumeratedTranslations</name>
     <message>
         <source>Owner ID</source>
-        <translation type="unfinished">Ägar-ID</translation>
+        <translation>Ägar-ID</translation>
     </message>
     <message>
         <source>Number</source>
-        <translation type="unfinished">Nummer</translation>
+        <translation>Nummer</translation>
     </message>
 </context>
 <context>
     <name>Equipment</name>
     <message>
         <source>Equipment</source>
-        <translation type="unfinished">Utrustning</translation>
+        <translation>Utrustning</translation>
     </message>
     <message>
         <source>Name</source>
@@ -2905,11 +2939,11 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>Equipments</source>
-        <translation type="unfinished">Utrustningar</translation>
+        <translation>Utrustningsprofiler</translation>
     </message>
     <message>
         <source>Preboil</source>
-        <translation type="unfinished">Före kokning</translation>
+        <translation>Före kok</translation>
     </message>
     <message>
         <source>BoilTime</source>
@@ -2917,163 +2951,163 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>Aging Vessel Loss</source>
-        <translation type="unfinished">Förlust i lagringskärl</translation>
+        <translation>Förlust i lagringskärl</translation>
     </message>
     <message>
         <source>Aging Vessel Notes</source>
-        <translation type="unfinished">Anteckningar om lagringskärl</translation>
+        <translation>Anteckningar om lagringskärl</translation>
     </message>
     <message>
         <source>Aging Vessel Type</source>
-        <translation type="unfinished">Typ av lagringskärl</translation>
+        <translation>Typ av lagringskärl</translation>
     </message>
     <message>
         <source>Aging Vessel Volume</source>
-        <translation type="unfinished">Lagringskärlets volym</translation>
+        <translation>Lagringskärlets volym</translation>
     </message>
     <message>
         <source>Boiling Point</source>
-        <translation type="unfinished">Kokpunkt</translation>
+        <translation>Kokpunkt</translation>
     </message>
     <message>
         <source>Evaporation Rate</source>
-        <translation type="unfinished">Avdunstningstakt</translation>
+        <translation>Avdunstningstakt</translation>
     </message>
     <message>
         <source>HLT Loss</source>
-        <translation type="unfinished">HLT-förlust</translation>
+        <translation>Förlust i varmvattenkärl</translation>
     </message>
     <message>
         <source>HLT Notes</source>
-        <translation type="unfinished">HLT-anteckningar</translation>
+        <translation>Anteckningar om varmvattenkärl</translation>
     </message>
     <message>
         <source>HLT Specific Heat</source>
-        <translation type="unfinished">HLT specifik värme</translation>
+        <translation>Varmvattenkärlets specifika värmekapacitet</translation>
     </message>
     <message>
         <source>HLT Type</source>
-        <translation type="unfinished">HLT-typ</translation>
+        <translation>Typ av varmvattenkärl</translation>
     </message>
     <message>
         <source>HLT Volume</source>
-        <translation type="unfinished">HLT-volym</translation>
+        <translation>Varmvattenkärlets volym</translation>
     </message>
     <message>
         <source>HLT Weight</source>
-        <translation type="unfinished">HLT-vikt</translation>
+        <translation>Varmvattenkärlets vikt</translation>
     </message>
     <message>
         <source>Hop Utilization</source>
-        <translation type="unfinished">Humleutnyttjande</translation>
+        <translation>Humleutnyttjande</translation>
     </message>
     <message>
         <source>Kettle Evaporation Per Hour</source>
-        <translation type="unfinished">Avdunstning per timme i kokkärl</translation>
+        <translation>Avdunstning per timme i kokkärlet</translation>
     </message>
     <message>
         <source>Kettle Internal Diameter</source>
-        <translation type="unfinished">Kokkärlets innerdiameter</translation>
+        <translation>Kokkärlets innerdiameter</translation>
     </message>
     <message>
         <source>Kettle Notes</source>
-        <translation type="unfinished">Anteckningar om kokkärl</translation>
+        <translation>Anteckningar om kokkärl</translation>
     </message>
     <message>
         <source>Kettle Opening Diameter</source>
-        <translation type="unfinished">Kokkärlets öppningsdiameter</translation>
+        <translation>Kokkärlets öppningsdiameter</translation>
     </message>
     <message>
         <source>Kettle Outflow Per Minute</source>
-        <translation type="unfinished">Kokkärlets utflöde per minut</translation>
+        <translation>Kokkärlets utflöde per minut</translation>
     </message>
     <message>
         <source>Kettle Specific Heat</source>
-        <translation type="unfinished">Kokkärlets specifika värme</translation>
+        <translation>Kokkärlets specifika värmekapacitet</translation>
     </message>
     <message>
         <source>Kettle Trub Chiller Loss</source>
-        <translation type="unfinished">Kokkärl, förlust till trub och kylare</translation>
+        <translation>Förlust i kokkärlet (druv och kylare)</translation>
     </message>
     <message>
         <source>Kettle Type</source>
-        <translation type="unfinished">Typ av kokkärl</translation>
+        <translation>Typ av kokkärl</translation>
     </message>
     <message>
         <source>Kettle Weight</source>
-        <translation type="unfinished">Kokkärlets vikt</translation>
+        <translation>Kokkärlets vikt</translation>
     </message>
     <message>
         <source>Lauter Tun Deadspace Loss</source>
-        <translation type="unfinished">Silkärlets dödvolym</translation>
+        <translation>Förlust i lakkärlets dödvolym</translation>
     </message>
     <message>
         <source>Lauter Tun Notes</source>
-        <translation type="unfinished">Anteckningar om silkärl</translation>
+        <translation>Anteckningar om lakkärl</translation>
     </message>
     <message>
         <source>Lauter Tun Specific Heat</source>
-        <translation type="unfinished">Silkärlets specifika värme</translation>
+        <translation>Lakkärlets specifika värmekapacitet</translation>
     </message>
     <message>
         <source>Lauter Tun Type</source>
-        <translation type="unfinished">Typ av silkärl</translation>
+        <translation>Typ av lakkärl</translation>
     </message>
     <message>
         <source>Lauter Tun Volume</source>
-        <translation type="unfinished">Silkärlets volym</translation>
+        <translation>Lakkärlets volym</translation>
     </message>
     <message>
         <source>Lauter Tun Weight</source>
-        <translation type="unfinished">Silkärlets vikt</translation>
+        <translation>Lakkärlets vikt</translation>
     </message>
     <message>
         <source>Mash Tun Loss</source>
-        <translation type="unfinished">Förlust i mäskkärl</translation>
+        <translation>Förlust i mäsktunna</translation>
     </message>
     <message>
         <source>Mash Tun Notes</source>
-        <translation type="unfinished">Anteckningar om mäskkärl</translation>
+        <translation>Anteckningar om mäsktunna</translation>
     </message>
     <message>
         <source>Mash Tun Specific Heat</source>
-        <translation type="unfinished">Mäskkärlets specifika värme</translation>
+        <translation>Mäsktunnans specifika värmekapacitet</translation>
     </message>
     <message>
         <source>Mash Tun Type</source>
-        <translation type="unfinished">Typ av mäskkärl</translation>
+        <translation>Typ av mäsktunna</translation>
     </message>
     <message>
         <source>Mash Tun Volume</source>
-        <translation type="unfinished">Mäskkärlets volym</translation>
+        <translation>Mäsktunna</translation>
     </message>
     <message>
         <source>Mash Tun Weight</source>
-        <translation type="unfinished">Mäskkärlets vikt</translation>
+        <translation>Mäsktunnans vikt</translation>
     </message>
     <message>
         <source>Packaging Vessel Loss</source>
-        <translation type="unfinished">Förlust i tappningskärl</translation>
+        <translation>Förlust i tappningskärl</translation>
     </message>
     <message>
         <source>Packaging Vessel Notes</source>
-        <translation type="unfinished">Anteckningar om tappningskärl</translation>
+        <translation>Anteckningar om tappningskärl</translation>
     </message>
     <message>
         <source>Packaging Vessel Type</source>
-        <translation type="unfinished">Typ av tappningskärl</translation>
+        <translation>Typ av tappningskärl</translation>
     </message>
     <message>
         <source>Packaging Vessel Volume</source>
-        <translation type="unfinished">Tappningskärlets volym</translation>
+        <translation>Tappningskärlets volym</translation>
     </message>
     <message>
         <source>Top Up Kettle</source>
-        <translation type="unfinished">Påfyllning i kokkärl</translation>
+        <translation>Påfyllning i kokkärl</translation>
     </message>
     <message>
         <source>Top Up Water</source>
-        <translation type="unfinished">Påfyllningsvatten</translation>
+        <translation>Påfyllningsvatten</translation>
     </message>
     <message>
         <source>Boil Size</source>
@@ -3081,51 +3115,51 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>Fermentor Loss</source>
-        <translation type="unfinished">Förlust i jäskärl</translation>
+        <translation>Förlust i jäskärl</translation>
     </message>
     <message>
         <source>Fermentor Notes</source>
-        <translation type="unfinished">Anteckningar om jäskärl</translation>
+        <translation>Anteckningar om jäskärl</translation>
     </message>
     <message>
         <source>Fermentor Type</source>
-        <translation type="unfinished">Typ av jäskärl</translation>
+        <translation>Typ av jäskärl</translation>
     </message>
     <message>
         <source>Default Batch Size</source>
-        <translation type="unfinished">Standard satsstorlek</translation>
+        <translation>Förvald satsstorlek</translation>
     </message>
     <message>
         <source>Fermentor Volume</source>
-        <translation type="unfinished">Jäskärlets volym</translation>
+        <translation>Jäskärl</translation>
     </message>
     <message>
         <source>Default Pre-Boil Size</source>
-        <translation type="unfinished">Standard volym före kok</translation>
+        <translation>Volym före kok</translation>
     </message>
     <message>
         <source>Kettle Volume</source>
-        <translation type="unfinished">Kokkärlets volym</translation>
+        <translation>Kokkärl</translation>
     </message>
     <message>
         <source>Foundation Volume</source>
-        <translation type="unfinished">Bottenvolym</translation>
+        <translation>Bottenvattnets volym</translation>
     </message>
     <message>
         <source>Grain Absorption</source>
-        <translation type="unfinished">Maltens vattenupptag</translation>
+        <translation>Spannmålens vattenupptag</translation>
     </message>
     <message>
         <source>Batch Size</source>
-        <translation type="unfinished">Satsstorlek</translation>
+        <translation>Satsstorlek</translation>
     </message>
     <message>
         <source>Hop Absorption (Leaf)</source>
-        <translation type="unfinished"></translation>
+        <translation>Humlens vätskeupptag (kottar)</translation>
     </message>
     <message>
         <source>Hop Absorption (Pellets)</source>
-        <translation type="unfinished"></translation>
+        <translation>Humlens vätskeupptag (pellets)</translation>
     </message>
 </context>
 <context>
@@ -3280,7 +3314,7 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>The following values are not set:</source>
-        <translation>Följande värden är inte satta:</translation>
+        <translation>Följande värden saknas:</translation>
     </message>
     <message>
         <source>mash tun volume (all-grain and BIAB only)</source>
@@ -3292,107 +3326,107 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>hop utilization</source>
-        <translation>Utnyttjande humle</translation>
+        <translation>humleutnyttjande</translation>
     </message>
     <message>
         <source>Calculation Warnings</source>
-        <translation>Kalkylerings varningar</translation>
+        <translation>Varningar vid beräkning</translation>
     </message>
     <message>
         <source>Numerical values on zero-sized &quot;optional&quot; vessels will be unset or zeroed when you save</source>
-        <translation type="unfinished">Numeriska värden för &quot;valfria&quot; kärl med storlek noll nollställs eller rensas när du sparar</translation>
+        <translation>När du sparar rensas eller nollställs siffervärdena för valfria kärl med volymen noll</translation>
     </message>
     <message>
         <source>The following values will be discarded:</source>
-        <translation type="unfinished">Följande värden kommer att kasseras:</translation>
+        <translation>Följande värden tas bort:</translation>
     </message>
     <message>
         <source>Hot liquor tank losses</source>
-        <translation type="unfinished">Förluster i varmvattenkärl (HLT)</translation>
+        <translation>Förluster i varmvattenkärl (HLT)</translation>
     </message>
     <message>
         <source>Hot liquor tank weight</source>
-        <translation type="unfinished">Varmvattenkärlets vikt</translation>
+        <translation>Varmvattenkärlets vikt</translation>
     </message>
     <message>
         <source>Hot liquor tank specific heat capacity</source>
-        <translation type="unfinished">Varmvattenkärlets specifika värmekapacitet</translation>
+        <translation>Varmvattenkärlets specifika värmekapacitet</translation>
     </message>
     <message>
         <source>Lauter tun losses</source>
-        <translation type="unfinished">Förluster i silkärl</translation>
+        <translation>Förluster i lakkärl</translation>
     </message>
     <message>
         <source>Lauter tun weight</source>
-        <translation type="unfinished">Silkärlets vikt</translation>
+        <translation>Lakkärlets vikt</translation>
     </message>
     <message>
         <source>Lauter tun specific heat capacity</source>
-        <translation type="unfinished">Silkärlets specifika värmekapacitet</translation>
+        <translation>Lakkärlets specifika värmekapacitet</translation>
     </message>
     <message>
         <source>Packaging vessel losses</source>
-        <translation type="unfinished">Förluster i tappningskärl</translation>
+        <translation>Förluster i tappningskärl</translation>
     </message>
     <message>
         <source>Aging vessel losses</source>
-        <translation type="unfinished">Förluster i lagringskärl</translation>
+        <translation>Förluster i lagringskärl</translation>
     </message>
     <message>
         <source>Data Discard Warnings</source>
-        <translation type="unfinished">Varningar om kasserade data</translation>
+        <translation>Varning om data som tas bort</translation>
     </message>
     <message>
         <source>This equipment profile may break %1&apos;s maths</source>
-        <translation type="unfinished">Denna utrustningsprofil kan få %1s beräkningar att gå fel</translation>
+        <translation>Den här utrustningsprofilen kan ge felaktiga beräkningar i %1</translation>
     </message>
     <message>
         <source>Foundation water (%1) plus mash tun loss (%2) leaves no room for the mash in a mash tun with total capacity %3.</source>
-        <translation type="unfinished">Bottenvatten (%1) plus förlust i mäskkärl (%2) lämnar inget utrymme för mäsken i ett mäskkärl med total kapacitet %3.</translation>
+        <translation>När bottenvattnet (%1) och förlusten i mäsktunnan (%2) räknas med finns ingen plats för mäsken i tunnan, som rymmer %3.</translation>
     </message>
     <message>
         <source>default batch size</source>
-        <translation type="unfinished">standard satsstorlek</translation>
+        <translation>förvald satsstorlek</translation>
     </message>
     <message>
         <source>Foundation water (%1) leaves no room for the mash in the kettle (total capacity %2).  (As there is no separate mash tun, the mash happens in the kettle.)</source>
-        <translation type="unfinished">Bottenvatten (%1) lämnar inget utrymme för mäsken i kokkärlet (total kapacitet %2).  (Eftersom det inte finns något separat mäskkärl sker mäskningen i kokkärlet.)</translation>
+        <translation>Bottenvattnet (%1) lämnar ingen plats för mäsken i kokkärlet, som rymmer %2. Mäskningen sker i kokkärlet eftersom det saknas en separat mäsktunna.</translation>
     </message>
     <message>
         <source>The default pre-boil volume (%1) is more than the kettle can hold (%2).</source>
-        <translation type="unfinished">Standardvolymen före kok (%1) är mer än kokkärlet rymmer (%2).</translation>
+        <translation>Den förvalda volymen före kok (%1) är större än vad kokkärlet rymmer (%2).</translation>
     </message>
     <message>
         <source>The default batch size (%1) is more than the fermentor can hold (%2).</source>
-        <translation type="unfinished">Standardsatsstorleken (%1) är mer än jäskärlet rymmer (%2).</translation>
+        <translation>Den förvalda satsstorleken (%1) är större än vad jäskärlet rymmer (%2).</translation>
     </message>
     <message>
         <source>Mash tun losses</source>
-        <translation type="unfinished">Förluster i mäskkärl</translation>
+        <translation>Förluster i mäsktunna</translation>
     </message>
     <message>
         <source>Mash tun weight</source>
-        <translation type="unfinished">Mäskkärlets vikt</translation>
+        <translation>Mäsktunnans vikt</translation>
     </message>
     <message>
         <source>Mash tun specific heat capacity</source>
-        <translation type="unfinished">Mäskkärlets specifika värmekapacitet</translation>
+        <translation>Mäsktunnans specifika värmekapacitet</translation>
     </message>
     <message>
         <source>batch size %1</source>
-        <translation type="unfinished">satsstorlek %1</translation>
+        <translation>satsstorlek %1</translation>
     </message>
     <message>
         <source>pre-boil size %1</source>
-        <translation type="unfinished">volym före kok %1</translation>
+        <translation>volym före kok %1</translation>
     </message>
     <message>
         <source>Update recipes?</source>
-        <translation type="unfinished">Uppdatera recept?</translation>
+        <translation>Uppdatera recept?</translation>
     </message>
     <message>
         <source>The following recipes use equipment &quot;%1&quot; and have the batch size and/or pre-boil size that it previously specified.  Would you like to update them to match the changes you just made?</source>
-        <translation type="unfinished">Följande recept använder utrustningen &quot;%1&quot; och har den satsstorlek och/eller volym före kok som den tidigare angav.  Vill du uppdatera dem så att de stämmer med ändringarna du just gjorde?</translation>
+        <translation>Följande recept använder utrustningsprofilen ”%1”. Satsstorleken, volymen före kok eller båda stämmer med profilens tidigare värden. Vill du uppdatera recepten så att de följer ändringarna du just gjorde?</translation>
     </message>
 </context>
 <context>
@@ -3426,67 +3460,67 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>Dry Extract</source>
-        <translation type="unfinished">Torrextrakt</translation>
+        <translation>Torrextrakt</translation>
     </message>
     <message>
         <source>Extract</source>
-        <translation type="unfinished">Extrakt</translation>
+        <translation>Extrakt</translation>
     </message>
     <message>
         <source>Grain</source>
-        <translation type="unfinished">Spannmål</translation>
+        <translation>Spannmål</translation>
     </message>
     <message>
         <source>Sugar</source>
-        <translation type="unfinished">Socker</translation>
+        <translation>Socker</translation>
     </message>
     <message>
         <source>Fruit</source>
-        <translation type="unfinished">Frukt</translation>
+        <translation>Frukt</translation>
     </message>
     <message>
         <source>Juice</source>
-        <translation type="unfinished">Juice</translation>
+        <translation>Juice</translation>
     </message>
     <message>
         <source>Honey</source>
-        <translation type="unfinished">Honung</translation>
+        <translation>Honung</translation>
     </message>
     <message>
         <source>Other Adjunct</source>
-        <translation type="unfinished">Annan råfrukt</translation>
+        <translation>Annan råfrukt</translation>
     </message>
     <message>
         <source>Base</source>
-        <translation type="unfinished">Basmalt</translation>
+        <translation>Basmalt</translation>
     </message>
     <message>
         <source>Caramel</source>
-        <translation type="unfinished">Karamellmalt</translation>
+        <translation>Karamellmalt</translation>
     </message>
     <message>
         <source>Flaked</source>
-        <translation type="unfinished">Flingor</translation>
+        <translation>Flingor</translation>
     </message>
     <message>
         <source>Roasted</source>
-        <translation type="unfinished">Rostad</translation>
+        <translation>Rostad malt</translation>
     </message>
     <message>
         <source>Specialty</source>
-        <translation type="unfinished">Specialmalt</translation>
+        <translation>Specialmalt</translation>
     </message>
     <message>
         <source>Smoked</source>
-        <translation type="unfinished">Rökt</translation>
+        <translation>Rökmalt</translation>
     </message>
     <message>
         <source>Adjunct</source>
-        <translation type="unfinished">Råfrukt</translation>
+        <translation>Råfrukt</translation>
     </message>
     <message>
         <source>Fermentable</source>
-        <translation type="unfinished">Jäsbar ingrediens</translation>
+        <translation>Jäsbar råvara</translation>
     </message>
     <message>
         <source>Name</source>
@@ -3494,139 +3528,139 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>Type</source>
-        <translation type="unfinished">Typ</translation>
+        <translation>Typ</translation>
     </message>
     <message>
         <source>Color</source>
-        <translation type="unfinished">Färg</translation>
+        <translation>Färg</translation>
     </message>
     <message>
         <source>Fermentables</source>
-        <translation type="unfinished">Jäsbart</translation>
+        <translation>Jäsbara råvaror</translation>
     </message>
     <message>
         <source>Extract Yield Dry Basis Fine Grind (DBFG)</source>
-        <translation type="unfinished">Extraktutbyte torrsubstans finmalt (DBFG)</translation>
+        <translation>Extraktutbyte vid finmalning, räknat på torrsubstans (DBFG)</translation>
     </message>
     <message>
         <source>Alpha Amylase</source>
-        <translation type="unfinished">Alfa-amylas</translation>
+        <translation>Alfaamylas</translation>
     </message>
     <message>
         <source>Beta Glucan</source>
-        <translation type="unfinished">Betaglukan</translation>
+        <translation>Betaglukan</translation>
     </message>
     <message>
         <source>Coarse Fine Diff</source>
-        <translation type="unfinished">Diff grov/fin</translation>
+        <translation>Skillnad i utbyte mellan grov- och finmalning</translation>
     </message>
     <message>
         <source>Coarse Grind Yield</source>
-        <translation type="unfinished">Utbyte grovmalt</translation>
+        <translation>Utbyte vid grovmalning</translation>
     </message>
     <message>
         <source>Diastatic Power</source>
-        <translation type="unfinished">Diastatisk kraft</translation>
+        <translation>Diastatisk kraft</translation>
     </message>
     <message>
         <source>DI pH</source>
-        <translation type="unfinished">DI-pH</translation>
+        <translation>DI-pH</translation>
     </message>
     <message>
         <source>DMS precursors</source>
-        <translation type="unfinished">DMS-prekursorer</translation>
+        <translation>DMS-prekursorer</translation>
     </message>
     <message>
         <source>Free Amino Nitrogen (FAN)</source>
-        <translation type="unfinished">Fritt aminokväve (FAN)</translation>
+        <translation>Fritt aminokväve (FAN)</translation>
     </message>
     <message>
         <source>Fermentability</source>
-        <translation type="unfinished">Jäsbarhet</translation>
+        <translation>Jäsbarhet</translation>
     </message>
     <message>
         <source>Friability</source>
-        <translation type="unfinished">Sprödhet</translation>
+        <translation>Sprödhet</translation>
     </message>
     <message>
         <source>Grain Group</source>
-        <translation type="unfinished">Maltgrupp</translation>
+        <translation>Spannmålsgrupp</translation>
     </message>
     <message>
         <source>Hardness Proportion Glassy</source>
-        <translation type="unfinished">Hårdhet, andel glasig</translation>
+        <translation>Hårdhet, andel glasiga kärnor</translation>
     </message>
     <message>
         <source>Hardness Proportion Half</source>
-        <translation type="unfinished">Hårdhet, andel halvglasig</translation>
+        <translation>Hårdhet, andel halvglasiga kärnor</translation>
     </message>
     <message>
         <source>Hardness Proportion Mealy</source>
-        <translation type="unfinished">Hårdhet, andel mjölig</translation>
+        <translation>Hårdhet, andel mjöliga kärnor</translation>
     </message>
     <message>
         <source>Kernel Size Proportion Plump</source>
-        <translation type="unfinished">Kärnstorlek, andel fyllig</translation>
+        <translation>Kärnstorlek, andel fylliga kärnor</translation>
     </message>
     <message>
         <source>Kernel Size Proportion Thin</source>
-        <translation type="unfinished">Kärnstorlek, andel tunn</translation>
+        <translation>Kärnstorlek, andel tunna kärnor</translation>
     </message>
     <message>
         <source>Kolbach Index</source>
-        <translation type="unfinished">Kolbachindex</translation>
+        <translation>Kolbachindex</translation>
     </message>
     <message>
         <source>Max In Batch</source>
-        <translation type="unfinished">Max i sats</translation>
+        <translation>Högsta andel i satsen</translation>
     </message>
     <message>
         <source>Moisture</source>
-        <translation type="unfinished">Fukthalt</translation>
+        <translation>Fukthalt</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Anteckningar</translation>
+        <translation>Anteckningar</translation>
     </message>
     <message>
         <source>Origin</source>
-        <translation type="unfinished">Ursprung</translation>
+        <translation>Ursprung</translation>
     </message>
     <message>
         <source>Potential Yield</source>
-        <translation type="unfinished">Potentiellt utbyte</translation>
+        <translation>Potentiellt utbyte</translation>
     </message>
     <message>
         <source>Producer</source>
-        <translation type="unfinished">Producent</translation>
+        <translation>Producent</translation>
     </message>
     <message>
         <source>Product ID</source>
-        <translation type="unfinished">Produkt-ID</translation>
+        <translation>Produkt-ID</translation>
     </message>
     <message>
         <source>Protein</source>
-        <translation type="unfinished">Protein</translation>
+        <translation>Protein</translation>
     </message>
     <message>
         <source>Recommend Mash</source>
-        <translation type="unfinished">Rekommenderad mäskning</translation>
+        <translation>Mäskning rekommenderas</translation>
     </message>
     <message>
         <source>Supplier</source>
-        <translation type="unfinished">Leverantör</translation>
+        <translation>Leverantör</translation>
     </message>
     <message>
         <source>Viscosity</source>
-        <translation type="unfinished">Viskositet</translation>
+        <translation>Viskositet</translation>
     </message>
     <message>
         <source>Fermentable Purchases</source>
-        <translation type="unfinished">Inköp av jäsbara ingredienser</translation>
+        <translation>Lagerinköp av jäsbara råvaror</translation>
     </message>
     <message>
         <source>Yield (DBFG) %</source>
-        <translation type="unfinished">Utbyte (DBFG) %</translation>
+        <translation>Utbyte DBFG %</translation>
     </message>
     <message>
         <source>IBU Gal Per Lb</source>
@@ -3634,11 +3668,11 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>Lactic Acid content (% weight)</source>
-        <translation type="unfinished">Mjölksyrahalt (viktprocent)</translation>
+        <translation>Mjölksyrahalt (% av vikten)</translation>
     </message>
     <message>
         <source>Fermentable by yeast (%)</source>
-        <translation type="unfinished">Jäsbart av jäst (%)</translation>
+        <translation>Andel som jästen kan förjäsa (%)</translation>
     </message>
 </context>
 <context>
@@ -3801,7 +3835,7 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     <name>Fermentation</name>
     <message>
         <source>Fermentation</source>
-        <translation type="unfinished">Jäsning</translation>
+        <translation>Jäsning</translation>
     </message>
     <message>
         <source>Name</source>
@@ -3809,82 +3843,82 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>Description</source>
-        <translation type="unfinished">Beskrivning</translation>
+        <translation>Beskrivning</translation>
     </message>
     <message>
         <source>Fermentation Profiles</source>
-        <translation type="unfinished">Jäsningsprofiler</translation>
+        <translation>Jäsningsprofiler</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Anteckningar</translation>
+        <translation>Anteckningar</translation>
     </message>
     <message>
         <source>Primary</source>
-        <translation type="unfinished">Primär</translation>
+        <translation>Primärjäsning</translation>
     </message>
     <message>
         <source>Secondary</source>
-        <translation type="unfinished">Sekundär</translation>
+        <translation>Sekundärjäsning</translation>
     </message>
     <message>
         <source>Tertiary</source>
-        <translation type="unfinished">Tertiär</translation>
+        <translation>Tertiärjäsning</translation>
     </message>
     <message>
         <source>Krausen Handling</source>
-        <translation type="unfinished">Hantering av krausen</translation>
+        <translation>Hantering av jässkum</translation>
     </message>
     <message>
         <source>Mixed In</source>
-        <translation type="unfinished">Inblandad</translation>
+        <translation>Blandas tillbaka i ölet</translation>
     </message>
     <message>
         <source>Minor Deposits on Fermenter</source>
-        <translation type="unfinished">Lätta avlagringar i jäskärlet</translation>
+        <translation>Lätta avlagringar i jäskärlet</translation>
     </message>
     <message>
         <source>Medium Deposits on Fermenter</source>
-        <translation type="unfinished">Måttliga avlagringar i jäskärlet</translation>
+        <translation>Måttliga avlagringar i jäskärlet</translation>
     </message>
     <message>
         <source>Heavy Deposits on Fermenter</source>
-        <translation type="unfinished">Kraftiga avlagringar i jäskärlet</translation>
+        <translation>Kraftiga avlagringar i jäskärlet</translation>
     </message>
     <message>
         <source>Very Heavy Deposits on Fermenter</source>
-        <translation type="unfinished">Mycket kraftiga avlagringar i jäskärlet</translation>
+        <translation>Mycket kraftiga avlagringar i jäskärlet</translation>
     </message>
     <message>
         <source>Blown Off, Slow Fermentation</source>
-        <translation type="unfinished">Avblåst, långsam jäsning</translation>
+        <translation>Utlett via slang, långsam jäsning</translation>
     </message>
     <message>
         <source>Blown Off, Normal Fermentation</source>
-        <translation type="unfinished">Avblåst, normal jäsning</translation>
+        <translation>Utlett via slang, normal jäsning</translation>
     </message>
     <message>
         <source>Blown Off, Vigorous Fermentation</source>
-        <translation type="unfinished">Avblåst, kraftig jäsning</translation>
+        <translation>Utlett via slang, kraftig jäsning</translation>
     </message>
 </context>
 <context>
     <name>FermentationStep</name>
     <message>
         <source>Fermentation Step</source>
-        <translation type="unfinished">Jäsningssteg</translation>
+        <translation>Jäsningssteg</translation>
     </message>
     <message>
         <source>Step time (days)</source>
-        <translation type="unfinished">Stegtid (dagar)</translation>
+        <translation>Stegtid (dagar)</translation>
     </message>
     <message>
         <source>Free Rise</source>
-        <translation type="unfinished">Fri temperaturstegring</translation>
+        <translation>Fri temperaturstegring</translation>
     </message>
     <message>
         <source>Vessel</source>
-        <translation type="unfinished">Kärl</translation>
+        <translation>Kärl</translation>
     </message>
     <message>
         <source>No</source>
@@ -3936,37 +3970,37 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     <name>FolderCommon</name>
     <message>
         <source>Folder</source>
-        <translation type="unfinished">Mapp</translation>
+        <translation>Mapp</translation>
     </message>
     <message>
         <source>Path</source>
-        <translation type="unfinished">Sökväg</translation>
+        <translation>Sökväg</translation>
     </message>
     <message>
         <source>Full Path</source>
-        <translation type="unfinished">Fullständig sökväg</translation>
+        <translation>Fullständig sökväg</translation>
     </message>
 </context>
 <context>
     <name>FolderPropertyTranslations</name>
     <message>
         <source>Contained in Folder</source>
-        <translation type="unfinished">Ligger i mapp</translation>
+        <translation>Finns i mapp</translation>
     </message>
     <message>
         <source>Contained in Folder ID</source>
-        <translation type="unfinished">Ligger i mapp med ID</translation>
+        <translation>Överordnad mapps ID</translation>
     </message>
     <message>
         <source>Contained in Folder Path</source>
-        <translation type="unfinished">Sökväg till mapp</translation>
+        <translation>Sökväg till överordnad mapp</translation>
     </message>
 </context>
 <context>
     <name>HelpDialog</name>
     <message>
         <source>Online Help</source>
-        <translation type="unfinished">Hjälp online</translation>
+        <translation>Hjälp online</translation>
     </message>
     <message>
         <source>&lt;em&gt;If it&apos;s Brewtarget, we can fix it...&lt;/em&gt;</source>
@@ -3974,51 +4008,51 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>Your Data</source>
-        <translation type="unfinished">Dina data</translation>
+        <translation>Dina data</translation>
     </message>
     <message>
         <source>Recipes, ingredients and other important data are stored in one or more files in the following folder (which is configurable via the &apos;Tools &gt; Options&apos; menu):</source>
-        <translation type="unfinished">Recept, ingredienser och andra viktiga data lagras i en eller flera filer i följande mapp (som kan ändras via menyn &apos;Verktyg &gt; Inställningar&apos;):</translation>
+        <translation>Recept, ingredienser och andra viktiga data sparas i en eller flera filer i följande mapp (du kan byta mapp under Verktyg &gt; Inställningar):</translation>
     </message>
     <message>
         <source>It is a good idea to take regular backups of this folder.</source>
-        <translation type="unfinished">Det är klokt att regelbundet säkerhetskopiera denna mapp.</translation>
+        <translation>Säkerhetskopiera gärna mappen regelbundet.</translation>
     </message>
     <message>
         <source>Settings and Log files</source>
-        <translation type="unfinished">Inställningar och loggfiler</translation>
+        <translation>Inställningar och loggfiler</translation>
     </message>
     <message>
         <source>The contents of the following folder(s) can be helpful for diagnosing problems:</source>
-        <translation type="unfinished">Innehållet i följande mapp(ar) kan vara till hjälp vid felsökning:</translation>
+        <translation>Innehållet i följande mappar kan vara till hjälp vid felsökning:</translation>
     </message>
     <message>
         <source>Configuration:</source>
-        <translation type="unfinished">Konfiguration:</translation>
+        <translation>Konfiguration:</translation>
     </message>
     <message>
         <source>Logs:</source>
-        <translation type="unfinished">Loggar:</translation>
+        <translation>Loggar:</translation>
     </message>
     <message>
         <source>The location of the log files can be configured via the &apos;Tools &gt; Options&apos; menu.</source>
-        <translation type="unfinished">Loggfilernas plats kan ändras via menyn &apos;Verktyg &gt; Inställningar&apos;.</translation>
+        <translation>Under Verktyg &gt; Inställningar kan du välja var loggfilerna ska sparas.</translation>
     </message>
     <message>
         <source>Help</source>
-        <translation type="unfinished">Hjälp</translation>
+        <translation>Hjälp</translation>
     </message>
     <message>
         <source>&lt;p&gt;The %1 wiki is at &lt;a href=&quot;%2&quot;&gt;%2&lt;/a&gt;.&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;p&gt;Wikin för %1 finns på &lt;a href=&quot;%2&quot;&gt;%2&lt;/a&gt;.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Wikin för %1 finns på &lt;a href=&quot;%2&quot;&gt;%2&lt;/a&gt;.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>If you find a bug, or have an idea for an enhancement, please raise an issue at &lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.</source>
-        <translation type="unfinished">Om du hittar en bugg eller har en idé om en förbättring, skapa gärna ett ärende på &lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.</translation>
+        <translation>Om du hittar ett fel eller har ett förbättringsförslag får du gärna skapa ett ärende på &lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.</translation>
     </message>
     <message>
         <source>version %1 for %2</source>
-        <translation type="unfinished">version %1 för %2</translation>
+        <translation>version %1 för %2</translation>
     </message>
 </context>
 <context>
@@ -4045,7 +4079,7 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>Bittering</source>
-        <translation>Bitter</translation>
+        <translation>Beska</translation>
     </message>
     <message>
         <source>Both</source>
@@ -4053,7 +4087,7 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>Leaf</source>
-        <translation>Löv</translation>
+        <translation>Kottar</translation>
     </message>
     <message>
         <source>Pellet</source>
@@ -4065,31 +4099,31 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>Flavor</source>
-        <translation type="unfinished">Smak</translation>
+        <translation>Smak</translation>
     </message>
     <message>
         <source>Aroma &amp; Bittering</source>
-        <translation type="unfinished">Arom och bitter</translation>
+        <translation>Arom och beska</translation>
     </message>
     <message>
         <source>Bittering &amp; Flavor</source>
-        <translation type="unfinished">Bitter och smak</translation>
+        <translation>Beska och smak</translation>
     </message>
     <message>
         <source>Aroma &amp; Flavor</source>
-        <translation type="unfinished">Arom och smak</translation>
+        <translation>Arom och smak</translation>
     </message>
     <message>
         <source>Aroma, Bittering &amp; Flavor</source>
-        <translation type="unfinished">Arom, bitter och smak</translation>
+        <translation>Arom, beska och smak</translation>
     </message>
     <message>
         <source>Extract</source>
-        <translation type="unfinished">Extrakt</translation>
+        <translation>Extrakt</translation>
     </message>
     <message>
         <source>Hop</source>
-        <translation type="unfinished">Humle</translation>
+        <translation>Humle</translation>
     </message>
     <message>
         <source>WetLeaf</source>
@@ -4097,7 +4131,7 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>Powder</source>
-        <translation type="unfinished">Pulver</translation>
+        <translation>Pulver</translation>
     </message>
     <message>
         <source>Name</source>
@@ -4105,139 +4139,139 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>Type</source>
-        <translation type="unfinished">Typ</translation>
+        <translation>Typ</translation>
     </message>
     <message>
         <source>Origin</source>
-        <translation type="unfinished">Ursprung</translation>
+        <translation>Ursprung</translation>
     </message>
     <message>
         <source>Hops</source>
-        <translation type="unfinished">Humle</translation>
+        <translation>Humle</translation>
     </message>
     <message>
         <source>Alpha</source>
-        <translation type="unfinished">Alfa</translation>
+        <translation>Alfasyra</translation>
     </message>
     <message>
         <source>Beta</source>
-        <translation type="unfinished">Beta</translation>
+        <translation>Betasyra</translation>
     </message>
     <message>
         <source>Form</source>
-        <translation type="unfinished">Form</translation>
+        <translation>Form</translation>
     </message>
     <message>
         <source>β-Pinene</source>
-        <translation type="unfinished">β-pinen</translation>
+        <translation>β-pinen</translation>
     </message>
     <message>
         <source>Caryophyllene</source>
-        <translation type="unfinished">Karyofyllen</translation>
+        <translation>Karyofyllen</translation>
     </message>
     <message>
         <source>Cohumulone</source>
-        <translation type="unfinished">Kohumulon</translation>
+        <translation>Kohumulon</translation>
     </message>
     <message>
         <source>Farnesene</source>
-        <translation type="unfinished">Farnesen</translation>
+        <translation>Farnesen</translation>
     </message>
     <message>
         <source>Geraniol</source>
-        <translation type="unfinished">Geraniol</translation>
+        <translation>Geraniol</translation>
     </message>
     <message>
         <source>Humulene</source>
-        <translation type="unfinished">Humulen</translation>
+        <translation>Humulen</translation>
     </message>
     <message>
         <source>Limonene</source>
-        <translation type="unfinished">Limonen</translation>
+        <translation>Limonen</translation>
     </message>
     <message>
         <source>Linalool</source>
-        <translation type="unfinished">Linalool</translation>
+        <translation>Linalool</translation>
     </message>
     <message>
         <source>Myrcene</source>
-        <translation type="unfinished">Myrcen</translation>
+        <translation>Myrcen</translation>
     </message>
     <message>
         <source>Nerol</source>
-        <translation type="unfinished">Nerol</translation>
+        <translation>Nerol</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Anteckningar</translation>
+        <translation>Anteckningar</translation>
     </message>
     <message>
         <source>Pinene</source>
-        <translation type="unfinished">Pinen</translation>
+        <translation>Pinen</translation>
     </message>
     <message>
         <source>Polyphenols</source>
-        <translation type="unfinished">Polyfenoler</translation>
+        <translation>Polyfenoler</translation>
     </message>
     <message>
         <source>Producer</source>
-        <translation type="unfinished">Producent</translation>
+        <translation>Producent</translation>
     </message>
     <message>
         <source>Product ID</source>
-        <translation type="unfinished">Produkt-ID</translation>
+        <translation>Produkt-ID</translation>
     </message>
     <message>
         <source>Substitutes</source>
-        <translation type="unfinished">Ersättningar</translation>
+        <translation>Ersättningssorter</translation>
     </message>
     <message>
         <source>Total Oil</source>
-        <translation type="unfinished">Total olja</translation>
+        <translation>Total oljehalt</translation>
     </message>
     <message>
         <source>Xanthohumol</source>
-        <translation type="unfinished">Xantohumol</translation>
+        <translation>Xantohumol</translation>
     </message>
     <message>
         <source>Year</source>
-        <translation type="unfinished">År</translation>
+        <translation>År</translation>
     </message>
     <message>
         <source>Hop Purchases</source>
-        <translation type="unfinished">Inköp av humle</translation>
+        <translation>Lagerinköp av humle</translation>
     </message>
     <message>
         <source>% Alpha</source>
-        <translation type="unfinished">% alfa</translation>
+        <translation>Alfasyror (%)</translation>
     </message>
     <message>
         <source>% Beta</source>
-        <translation type="unfinished">% beta</translation>
+        <translation>Betasyror (%)</translation>
     </message>
     <message>
         <source>Max % Alpha</source>
-        <translation type="unfinished">Max % alfa</translation>
+        <translation>Högsta halt av alfasyror (%)</translation>
     </message>
     <message>
         <source>Min % Alpha</source>
-        <translation type="unfinished">Min % alfa</translation>
+        <translation>Lägsta halt av alfasyror (%)</translation>
     </message>
     <message>
         <source>Max % Beta</source>
-        <translation type="unfinished">Max % beta</translation>
+        <translation>Högsta halt av betasyror (%)</translation>
     </message>
     <message>
         <source>Min % Beta</source>
-        <translation type="unfinished">Min % beta</translation>
+        <translation>Lägsta halt av betasyror (%)</translation>
     </message>
     <message>
         <source>Six Month Alpha Loss</source>
-        <translation type="unfinished">Alfaförlust efter sex månader</translation>
+        <translation>Förlust av alfasyror efter sex månader</translation>
     </message>
     <message>
         <source>Wet Leaf</source>
-        <translation type="unfinished"></translation>
+        <translation>Färska kottar</translation>
     </message>
 </context>
 <context>
@@ -4431,11 +4465,11 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     <name>HydrometerTool</name>
     <message>
         <source>Hydrometer Tool</source>
-        <translation>Hydrometer verktyg</translation>
+        <translation>Hydrometerverktyg</translation>
     </message>
     <message>
         <source>SG Reading</source>
-        <translation>Avläst SG värde</translation>
+        <translation>Avläst SG-värde</translation>
     </message>
     <message>
         <source>Temperature</source>
@@ -4451,22 +4485,22 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>Measured gravity</source>
-        <translation>Uppmätt specifik vikt</translation>
+        <translation>Uppmätt densitet</translation>
     </message>
     <message>
         <source>Corrected gravity</source>
-        <translation>Korrigerad specifik vikt</translation>
+        <translation>Korrigerad densitet</translation>
     </message>
     <message>
         <source>Hydrometer Calibration</source>
-        <translation type="unfinished">Hydrometerkalibrering</translation>
+        <translation>Hydrometerkalibrering</translation>
     </message>
 </context>
 <context>
     <name>IbuGuSlider</name>
     <message>
         <source>Cloying</source>
-        <translation>Söthetsgrad</translation>
+        <translation>Överdrivet söt</translation>
     </message>
     <message>
         <source>Extra Malty</source>
@@ -4482,15 +4516,15 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>Slightly Hoppy</source>
-        <translation>Lätt humlearomatisk</translation>
+        <translation>Lätt humlig</translation>
     </message>
     <message>
         <source>Extra Hoppy</source>
-        <translation>Extra humlearomatisk</translation>
+        <translation>Extra humlig</translation>
     </message>
     <message>
         <source>Way Hoppy</source>
-        <translation>Extremt humlearomatisk</translation>
+        <translation>Extremt humlig</translation>
     </message>
 </context>
 <context>
@@ -4504,45 +4538,45 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     <name>ImportRecordCount</name>
     <message>
         <source>Couldn&apos;t find any recognisable data in the file!</source>
-        <translation type="unfinished">Hittade inga igenkännbara data i filen!</translation>
+        <translation>Kunde inte känna igen några data i filen!</translation>
     </message>
     <message>
         <source>🗸 Read </source>
-        <translation type="unfinished">🗸 Läste </translation>
+        <translation>🗸 Läste </translation>
     </message>
     <message>
         <source> record</source>
-        <translation type="unfinished"> post</translation>
+        <translation> post</translation>
     </message>
     <message>
         <source> records</source>
-        <translation type="unfinished"> poster</translation>
+        <translation> poster</translation>
     </message>
     <message>
         <source>
 
 </source>
-        <translation type="unfinished">
+        <translation>
 
 </translation>
     </message>
     <message>
         <source>↷ Skipped </source>
-        <translation type="unfinished">↷ Hoppade över </translation>
+        <translation>↷ Hoppade över </translation>
     </message>
 </context>
 <context>
     <name>InfoButton</name>
     <message>
         <source>i</source>
-        <translation type="unfinished">i</translation>
+        <translation>i</translation>
     </message>
 </context>
 <context>
     <name>Ingredient</name>
     <message>
         <source>Ingredient</source>
-        <translation type="unfinished">Ingrediens</translation>
+        <translation>Ingrediens</translation>
     </message>
     <message>
         <source>Mass</source>
@@ -4554,49 +4588,49 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>Total Inventory</source>
-        <translation type="unfinished">Totalt i förråd</translation>
+        <translation>Totalt i lager</translation>
     </message>
     <message>
         <source>Amount Type</source>
-        <translation type="unfinished">Mängdbeteckning</translation>
+        <translation>Mängdtyp</translation>
     </message>
 </context>
 <context>
     <name>IngredientAmountTranslations</name>
     <message>
         <source>Invalid!</source>
-        <translation type="unfinished">Ogiltigt!</translation>
+        <translation>Ogiltigt!</translation>
     </message>
     <message>
         <source>Amount</source>
-        <translation type="unfinished">Mängd</translation>
+        <translation>Mängd</translation>
     </message>
     <message>
         <source>Is Weight</source>
-        <translation type="unfinished">Är vikt</translation>
+        <translation>Anges i vikt</translation>
     </message>
     <message>
         <source>Measure</source>
-        <translation type="unfinished">Mått</translation>
+        <translation>Storhet</translation>
     </message>
     <message>
         <source>Quantity</source>
-        <translation type="unfinished">Kvantitet</translation>
+        <translation>Mätvärde</translation>
     </message>
     <message>
         <source>Unit</source>
-        <translation type="unfinished">Enhet</translation>
+        <translation>Enhet</translation>
     </message>
     <message>
         <source>Ingredient ID</source>
-        <translation type="unfinished">Ingrediens-ID</translation>
+        <translation>Ingrediens-ID</translation>
     </message>
 </context>
 <context>
     <name>Instruction</name>
     <message>
         <source>Instruction</source>
-        <translation type="unfinished">Instruktion</translation>
+        <translation>Instruktion</translation>
     </message>
     <message>
         <source>Completed </source>
@@ -4604,7 +4638,7 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>Directions</source>
-        <translation type="unfinished">Anvisningar</translation>
+        <translation>Anvisningar</translation>
     </message>
     <message>
         <source>Has Timer</source>
@@ -4612,7 +4646,7 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>Interval</source>
-        <translation type="unfinished">Intervall</translation>
+        <translation>Intervall</translation>
     </message>
     <message>
         <source>Timer Value</source>
@@ -4663,34 +4697,34 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     <name>LockAndShareBar</name>
     <message>
         <source>Make a copy for this recipe</source>
-        <translation type="unfinished">Gör en kopia för detta recept</translation>
+        <translation>Gör en kopia för det här receptet</translation>
     </message>
     <message>
         <source>Make a copy that this recipe will use instead, so you can change it without affecting anything else.  Any changes you have already made in this editor are kept, and will be saved to the copy when you click Save.</source>
-        <translation type="unfinished">Gör en kopia som detta recept använder i stället, så att du kan ändra den utan att påverka något annat.  Ändringar du redan har gjort i denna redigerare behålls och sparas i kopian när du klickar på Spara.</translation>
+        <translation>Låt receptet använda en egen kopia som du kan ändra utan att påverka något annat. De ändringar du redan har gjort här behålls och sparas i kopian när du klickar på Spara.</translation>
     </message>
     <message>
         <source>Unlock…</source>
-        <translation type="unfinished">Lås upp…</translation>
+        <translation>Lås upp…</translation>
     </message>
     <message>
         <source>Allow this to be changed</source>
-        <translation type="unfinished">Tillåt att detta ändras</translation>
+        <translation>Tillåt ändringar</translation>
     </message>
     <message>
         <source>Lock</source>
-        <translation type="unfinished">Lås</translation>
+        <translation>Lås</translation>
     </message>
     <message>
         <source>Prevent this from being changed.  You will still be able to use it in recipes, and to make copies of it.</source>
-        <translation type="unfinished">Förhindra att detta ändras.  Du kan fortfarande använda det i recept och göra kopior av det.</translation>
+        <translation>Skydda mot ändringar. Du kan fortfarande använda posten i recept och göra kopior av den.</translation>
     </message>
 </context>
 <context>
     <name>LockablePropertyTranslations</name>
     <message>
         <source>Locked</source>
-        <translation type="unfinished">Låst</translation>
+        <translation>Låst</translation>
     </message>
 </context>
 <context>
@@ -4737,11 +4771,11 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>Recipe name</source>
-        <translation>Receptnamn</translation>
+        <translation type="vanished">Receptnamn</translation>
     </message>
     <message>
         <source>Recipe name:</source>
-        <translation>Receptnamn:</translation>
+        <translation type="vanished">Receptnamn:</translation>
     </message>
     <message>
         <source>Backup Database</source>
@@ -4753,15 +4787,15 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>Could not copy the files for some reason.</source>
-        <translation>Det gick inte att kopiera filerna av någon anledning.</translation>
+        <translation>Det gick inte att kopiera filerna.</translation>
     </message>
     <message>
         <source>A Warning</source>
-        <translation>En varning</translation>
+        <translation>Varning</translation>
     </message>
     <message>
         <source>This will obliterate your current set of recipes and ingredients. Do you want to continue?</source>
-        <translation>Detta kommer att RADERA din nuvarande samling av recept och ingredienser. Vill du fortsätta?</translation>
+        <translation>Alla dina nuvarande recept och ingredienser kommer att raderas. Vill du fortsätta?</translation>
     </message>
     <message>
         <source>For some reason, the operation failed.</source>
@@ -4793,7 +4827,7 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>Restart</source>
-        <translation>Börja om</translation>
+        <translation>Starta om</translation>
     </message>
     <message>
         <source>Please restart Brewtarget.</source>
@@ -4805,15 +4839,15 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>You must select or define an equipment profile first.</source>
-        <translation>Du måste välja eller definiera en utrustningsprofil först.</translation>
+        <translation>Du måste först välja eller skapa en utrustningsprofil.</translation>
     </message>
     <message>
         <source>No style</source>
-        <translation>Ingen stil</translation>
+        <translation>Ingen ölstil</translation>
     </message>
     <message>
         <source>You must select a style first.</source>
-        <translation>Du måste välja en stil först.</translation>
+        <translation>Du måste först välja en ölstil.</translation>
     </message>
     <message>
         <source>Choose File</source>
@@ -4861,47 +4895,47 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
     </message>
     <message>
         <source>An error was returned while creating %1</source>
-        <translation>Ett fel uppstod vid skapande av %1</translation>
+        <translation>Ett fel uppstod när %1 skulle skapas</translation>
     </message>
     <message>
         <source>Change Recipe Name</source>
-        <translation type="unfinished">Ändra receptnamn</translation>
+        <translation>Ändra receptnamn</translation>
     </message>
     <message>
         <source>Change Recipe Style</source>
-        <translation type="unfinished">Ändra receptets stil</translation>
+        <translation>Ändra receptets ölstil</translation>
     </message>
     <message>
         <source>Change Batch Size</source>
-        <translation type="unfinished">Ändra satsstorlek</translation>
+        <translation>Ändra satsstorlek</translation>
     </message>
     <message>
         <source>Change Recipe Efficiency</source>
-        <translation type="unfinished">Ändra receptets effektivitet</translation>
+        <translation>Ändra receptets utbyte</translation>
     </message>
     <message>
         <source>Undo %1</source>
-        <translation type="unfinished">Ångra %1</translation>
+        <translation>Ångra %1</translation>
     </message>
     <message>
         <source>Redo %1</source>
-        <translation type="unfinished">Gör om %1</translation>
+        <translation>Gör om %1</translation>
     </message>
     <message>
         <source>Error creating recipe</source>
-        <translation type="unfinished">Fel när receptet skulle skapas</translation>
+        <translation>Fel när receptet skulle skapas</translation>
     </message>
     <message>
         <source>Nothing to export</source>
-        <translation type="unfinished">Inget att exportera</translation>
+        <translation>Inget att exportera</translation>
     </message>
     <message>
         <source>None of the selected items is exportable</source>
-        <translation type="unfinished">Inget av de valda objekten kan exporteras</translation>
+        <translation type="obsolete">Inget av de valda objekten kan exporteras</translation>
     </message>
     <message>
         <source>Error Loading Data</source>
-        <translation type="unfinished">Fel vid inläsning av data</translation>
+        <translation>Fel vid inläsning av data</translation>
     </message>
     <message>
         <source>The program may not work if you ignore this error.
@@ -4909,209 +4943,225 @@ Klicka på &apos;OK&apos; för att avsluta %2 så att du kan uppgradera till en 
 See logs for more details.
 
 If you need help, please open an issue at %1</source>
-        <translation type="unfinished">Programmet kanske inte fungerar om du ignorerar detta fel.
+        <translation>Programmet kanske inte fungerar om du ignorerar det här felet.
 
 Se loggarna för mer information.
 
-Om du behöver hjälp, skapa ett ärende på %1</translation>
+Skapa ett ärende på %1 om du behöver hjälp.</translation>
     </message>
     <message>
         <source>Drop fermentable(s) on a recipe</source>
-        <translation type="unfinished">Släpp jäsbara ingredienser på ett recept</translation>
+        <translation>Släpp jäsbara råvaror på ett recept</translation>
     </message>
     <message>
         <source>Drop hop(s) on a recipe</source>
-        <translation type="unfinished">Släpp humle på ett recept</translation>
+        <translation>Släpp humle på ett recept</translation>
     </message>
     <message>
         <source>Drop misc(s) on a recipe</source>
-        <translation type="unfinished">Släpp övriga ingredienser på ett recept</translation>
+        <translation>Släpp övriga tillsatser på ett recept</translation>
     </message>
     <message>
         <source>Drop yeast(s) on a recipe</source>
-        <translation type="unfinished">Släpp jäst på ett recept</translation>
+        <translation>Släpp jäst på ett recept</translation>
     </message>
     <message>
         <source>Operation failed.  See log file for more details.</source>
-        <translation type="unfinished">Åtgärden misslyckades.  Se loggfilen för mer information.</translation>
+        <translation>Åtgärden misslyckades. Se loggfilen för mer information.</translation>
     </message>
     <message>
         <source>About %1</source>
-        <translation type="unfinished">Om %1</translation>
+        <translation>Om %1</translation>
     </message>
     <message>
         <source>Please restart %1.</source>
-        <translation type="unfinished">Starta om %1.</translation>
+        <translation>Starta om %1.</translation>
     </message>
     <message>
         <source>Automatically-created Boil for %1</source>
-        <translation type="unfinished">Automatiskt skapad kokning för %1</translation>
+        <translation>Automatiskt skapat kok för %1</translation>
     </message>
     <message>
         <source>Automatically-created Fermentation for %1</source>
-        <translation type="unfinished">Automatiskt skapad jäsning för %1</translation>
+        <translation>Automatiskt skapad jäsning för %1</translation>
     </message>
     <message>
         <source>Wrote recipe to file</source>
-        <translation type="unfinished">Receptet skrevs till fil</translation>
+        <translation>Receptet skrevs till fil</translation>
     </message>
     <message>
         <source>Error writing recipe to file</source>
-        <translation type="unfinished">Fel när receptet skulle skrivas till fil</translation>
+        <translation>Fel när receptet skulle skrivas till fil</translation>
     </message>
     <message>
         <source>Change Brew Date</source>
-        <translation type="unfinished">Ändra bryggdatum</translation>
+        <translation>Ändra bryggdatum</translation>
     </message>
     <message>
         <source>Brew Log #%1 for brew on %2</source>
-        <translation type="unfinished">Bryggdagbok nr %1 för bryggning den %2</translation>
+        <translation>Bryggdagbok nr %1 för bryggningen den %2</translation>
     </message>
     <message>
         <source>Brew Log for brew on %1</source>
-        <translation type="unfinished">Bryggdagbok för bryggning den %1</translation>
+        <translation>Bryggdagbok för bryggningen den %1</translation>
     </message>
     <message>
         <source>Primary fermentation for %1</source>
-        <translation type="unfinished">Primärjäsning för %1</translation>
+        <translation>Primärjäsning för %1</translation>
     </message>
     <message>
         <source>Locked</source>
-        <translation type="unfinished">Låst</translation>
+        <translation>Låst</translation>
     </message>
     <message>
         <source>Used by a locked recipe</source>
-        <translation type="unfinished">Används av ett låst recept</translation>
+        <translation>Används av ett låst recept</translation>
     </message>
     <message numerus="yes">
         <source>Shared with %n other recipe(s)</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Delas med %n annat recept</numerusform>
             <numerusform>Delas med %n andra recept</numerusform>
         </translation>
     </message>
     <message>
         <source> · </source>
-        <translation type="unfinished"> · </translation>
+        <translation> · </translation>
     </message>
     <message>
         <source>Used only by this recipe</source>
-        <translation type="unfinished">Används bara av detta recept</translation>
+        <translation>Används bara av detta recept</translation>
     </message>
     <message>
         <source>⚠ Problems found</source>
-        <translation type="unfinished">⚠ Problem hittades</translation>
+        <translation>⚠ Problem hittades</translation>
     </message>
     <message>
         <source>Change Use Mash Profile in FG Calculation</source>
-        <translation type="unfinished">Ändra användning av mäskprofil i FG-beräkning</translation>
+        <translation>Ändra om mäskprofilen ska användas vid beräkning av FG</translation>
     </message>
     <message>
         <source>%1 (%2): recipe uses %3 but stock is measured by %4 -- %5 not taken from stock</source>
-        <translation type="unfinished">%1 (%2): receptet använder %3 men förrådet mäts i %4 -- %5 drogs inte från förrådet</translation>
+        <translation>%1 (%2) – receptet anger %3 men lagret anger %4. %5 drogs inte av från lagret.</translation>
     </message>
     <message>
         <source>Inventory not fully updated</source>
-        <translation type="unfinished">Förrådet inte helt uppdaterat</translation>
+        <translation>Lagret kunde inte uppdateras helt</translation>
     </message>
     <message>
         <source>The following ingredient(s) are measured differently in the recipe and in your inventory, so the amount(s) used could not (all) be deducted from inventory.</source>
-        <translation type="unfinished">Följande ingredienser mäts på olika sätt i receptet och i ditt förråd, så den använda mängden kunde inte (helt) dras av från förrådet.</translation>
+        <translation>Följande ingredienser mäts på olika sätt i receptet och i lagret. Därför gick det inte att dra av hela den använda mängden från lagret.</translation>
     </message>
     <message>
         <source>Add %1 to recipe</source>
-        <translation type="unfinished">Lägg till %1 i receptet</translation>
+        <translation type="obsolete">Lägg till %1 i receptet</translation>
     </message>
     <message>
         <source>Edit %1…</source>
-        <translation type="unfinished"></translation>
+        <translation>Redigera %1…</translation>
     </message>
     <message>
         <source>Remove from Recipe</source>
-        <translation type="unfinished"></translation>
+        <translation>Ta bort från receptet</translation>
     </message>
     <message>
         <source>The mash in this recipe has %1 of water, but needs %2 to give the target pre-boil volume of %3 (allowing for grain absorption and losses in the mash tun).  So you would get less wort than the recipe expects.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mäsken i receptet innehåller %1 vatten. Det behövs %2 vatten för att få %3 vört före kok om man räknar med spannmålens vattenupptag och förlusterna i mäsktunnan. Du får alltså mindre vört än receptet anger.</translation>
     </message>
     <message>
         <source>The mash in this recipe has %1 of water, but only needs %2 to give the target pre-boil volume of %3 (allowing for grain absorption and losses in the mash tun).  So you would get more wort than the recipe expects.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mäsken i receptet innehåller %1 vatten. Det behövs bara %2 vatten för att få %3 vört före kok om man räknar med spannmålens vattenupptag och förlusterna i mäsktunnan. Du får alltså mer vört än receptet anger.</translation>
     </message>
     <message>
         <source>Mash water does not match recipe</source>
-        <translation type="unfinished"></translation>
+        <translation>Mängden mäskvatten stämmer inte med receptet</translation>
     </message>
     <message>
         <source>You can fix this with Auto-Adjust in the mash editor.  Do you want to brew this recipe anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation>Du kan rätta till det med Autojustera i mäskredigeraren. Vill du brygga enligt receptet ändå?</translation>
     </message>
     <message>
         <source>Change Pre-Boil Size</source>
-        <translation type="unfinished">Ändra volym före kok</translation>
+        <translation>Ändra volym före kok</translation>
     </message>
     <message>
         <source>Pre-boil size not changed to match the new batch size, because the boil is locked.  You can change it on the Boil tab.</source>
-        <translation type="unfinished"></translation>
+        <translation>Volymen före kok anpassades inte till den nya satsstorleken eftersom koket är låst. Du kan ändra volymen på fliken Kok.</translation>
     </message>
     <message>
         <source>Pre-boil size not changed to match the new batch size, because the boil is shared with other recipes.  You can change it on the Boil tab.</source>
-        <translation type="unfinished"></translation>
+        <translation>Volymen före kok anpassades inte till den nya satsstorleken eftersom andra recept använder samma kok. Du kan ändra volymen på fliken Kok.</translation>
     </message>
     <message>
         <source>Unable to open manual</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunde inte öppna handboken</translation>
     </message>
     <message>
         <source>Could not open the user manual.  You can read it online at %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunde inte öppna användarhandboken. Du kan läsa den på %1</translation>
     </message>
     <message>
         <source>Change %1 on %2 Recipe</source>
-        <translation type="unfinished">Ändra %1 i receptet %2</translation>
+        <translation>Ändra %1 i receptet %2</translation>
     </message>
     <message>
         <source>Use a copy of mash?</source>
-        <translation type="unfinished">Använda en kopia av mäsken?</translation>
+        <translation>Använda en kopia av mäskprofilen?</translation>
     </message>
     <message>
         <source>The mash &quot;%1&quot; adjusts automatically to the recipe that uses it (&quot;%2&quot;), so it can&apos;t be shared with another recipe.</source>
-        <translation type="unfinished">Mäsken &quot;%1&quot; justeras automatiskt efter receptet som använder den (&quot;%2&quot;), så den kan inte delas med ett annat recept.</translation>
+        <translation>Mäskprofilen ”%1” anpassas automatiskt till receptet ”%2” och kan därför inte användas i fler recept.</translation>
     </message>
     <message>
         <source>Do you want to use a copy of it for this recipe?</source>
-        <translation type="unfinished">Vill du använda en kopia av den för detta recept?</translation>
+        <translation>Vill du använda en kopia av den i det här receptet?</translation>
     </message>
     <message>
         <source>Use a copy</source>
-        <translation type="unfinished">Använd en kopia</translation>
+        <translation>Använd en kopia</translation>
     </message>
     <message>
         <source>Use equipment sizes?</source>
-        <translation type="unfinished">Använda utrustningens storlekar?</translation>
+        <translation>Använda utrustningsprofilens volymer?</translation>
     </message>
     <message>
         <source>Would you like to set the recipe&apos;s batch size to %1 and pre-boil size to %2, as specified by the equipment &quot;%3&quot;?</source>
-        <translation type="unfinished">Vill du sätta receptets satsstorlek till %1 och volym före kok till %2, enligt utrustningen &quot;%3&quot;?</translation>
+        <translation>Vill du ange satsstorleken %1 och volymen före kok %2 i receptet enligt utrustningsprofilen ”%3”?</translation>
     </message>
     <message>
         <source>Recipe is a snapshot</source>
-        <translation type="unfinished"></translation>
+        <translation>Receptet är en ögonblicksbild</translation>
     </message>
     <message>
         <source>This is a snapshot of an earlier version of &quot;%1&quot;, not the latest version of the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation>Du har öppnat en ögonblicksbild av en tidigare version av ”%1”. Det finns en nyare version av receptet.</translation>
     </message>
     <message>
         <source>To brew the latest version, open it from the recipe tree first.  Do you want to brew this snapshot anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation>Om du vill brygga enligt den senaste versionen öppnar du den först i receptträdet. Vill du ändå brygga enligt ögonblicksbilden?</translation>
+    </message>
+    <message>
+        <source>There is nothing to export</source>
+        <translation>Det finns inget att exportera</translation>
+    </message>
+    <message>
+        <source>Wrote everything to file</source>
+        <translation>Allt har sparats i filen</translation>
+    </message>
+    <message>
+        <source>Error writing to file</source>
+        <translation>Fel vid skrivning till filen</translation>
+    </message>
+    <message>
+        <source>Select one or more items in one of the trees on the left to export them</source>
+        <translation>Markera ett eller flera objekt i någon av trädvyerna till vänster för att exportera dem.</translation>
     </message>
 </context>
 <context>
     <name>Mash</name>
     <message>
         <source>Mash</source>
-        <translation type="unfinished">Mäskning</translation>
+        <translation>Mäskning</translation>
     </message>
     <message>
         <source>Name</source>
@@ -5119,11 +5169,11 @@ Om du behöver hjälp, skapa ett ärende på %1</translation>
     </message>
     <message>
         <source>Total Time</source>
-        <translation type="unfinished">Total tid</translation>
+        <translation>Total tid</translation>
     </message>
     <message>
         <source>Total time (mins)</source>
-        <translation type="unfinished">Total tid (min)</translation>
+        <translation>Total tid (min)</translation>
     </message>
     <message>
         <source>Mashes</source>
@@ -5131,7 +5181,7 @@ Om du behöver hjälp, skapa ett ärende på %1</translation>
     </message>
     <message>
         <source>Mash Profiles</source>
-        <translation type="unfinished">Mäskprofiler</translation>
+        <translation>Mäskprofiler</translation>
     </message>
     <message>
         <source>Adjust For Equipment</source>
@@ -5147,19 +5197,19 @@ Om du behöver hjälp, skapa ett ärende på %1</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Anteckningar</translation>
+        <translation>Anteckningar</translation>
     </message>
     <message>
         <source>pH</source>
-        <translation type="unfinished">pH</translation>
+        <translation>pH</translation>
     </message>
     <message>
         <source>Sparge Temperature</source>
-        <translation type="unfinished">Laktemperatur</translation>
+        <translation>Laktemperatur</translation>
     </message>
     <message>
         <source>Tun Temperature</source>
-        <translation type="unfinished">Kärltemperatur</translation>
+        <translation>Mäsktunnans temperatur</translation>
     </message>
     <message>
         <source>No</source>
@@ -5171,206 +5221,210 @@ Om du behöver hjälp, skapa ett ärende på %1</translation>
     </message>
     <message>
         <source>Initial Grain Temperature</source>
-        <translation type="unfinished">Maltens starttemperatur</translation>
+        <translation>Starttemp. säd</translation>
     </message>
     <message>
         <source>Mash Water</source>
-        <translation type="unfinished">Mäskvatten</translation>
+        <translation>Mäskvatten</translation>
     </message>
     <message>
         <source>Automatically Adjust</source>
-        <translation type="unfinished">Justera automatiskt</translation>
+        <translation>Justera automatiskt</translation>
     </message>
     <message>
         <source>%1 (copy for %2)</source>
-        <translation type="unfinished">%1 (kopia för %2)</translation>
+        <translation>%1 (kopia för %2)</translation>
     </message>
     <message>
         <source>, so step validation highlighting is enabled</source>
-        <translation type="unfinished">, så markering vid stegvalidering är aktiverad</translation>
+        <translation>, så problem i mäskstegen markeras</translation>
     </message>
 </context>
 <context>
     <name>MashAutoAdjuster</name>
     <message>
         <source>%1: %2</source>
-        <translation type="unfinished">%1: %2</translation>
+        <translation>%1: %2</translation>
     </message>
     <message>
         <source>Step %1</source>
-        <translation type="unfinished">Steg %1</translation>
+        <translation>Steg %1</translation>
     </message>
     <message>
         <source>Batch Sparge %1</source>
-        <translation type="unfinished">Satslakning %1</translation>
+        <translation>Satslakning %1</translation>
     </message>
     <message>
         <source>Fly Sparge</source>
-        <translation type="unfinished">Kontinuerlig lakning</translation>
+        <translation>Kontinuerlig lakning</translation>
     </message>
     <message>
         <source>There are no mash steps.</source>
-        <translation type="unfinished">Det finns inga mäsksteg.</translation>
+        <translation>Det finns inga mäsksteg.</translation>
     </message>
     <message>
         <source>There are no grains in the mash.  You need some mash-stage fermentable additions before the mash can be calculated.</source>
-        <translation type="unfinished">Det finns ingen malt i mäsken.  Du behöver några jäsbara tillsatser i mäskningssteget innan mäsken kan beräknas.</translation>
+        <translation>Mäsken innehåller ingen spannmål. Lägg till jäsbara råvaror som ska ingå i mäskningen innan du beräknar mäsken.</translation>
     </message>
     <message>
         <source>The initial grain temperature is %1.  Please set it to the temperature of the grain before mashing, which is normally room temperature.</source>
-        <translation type="unfinished">Maltens starttemperatur är %1.  Ange maltens temperatur före mäskning, vilket normalt är rumstemperatur.</translation>
+        <translation>Spannmålens starttemperatur är %1. Ange den temperatur som spannmålen har före mäskningen, normalt rumstemperatur.</translation>
     </message>
     <message>
         <source>The initial mash tun temperature is %1, which needs to be between freezing and boiling point (%2).  (If it is not set, we assume the tun is at the same temperature as the grain.)</source>
-        <translation type="unfinished">Mäskkärlets starttemperatur är %1, men den måste ligga mellan frys- och kokpunkten (%2).  (Om den inte är angiven antar vi att kärlet har samma temperatur som malten.)</translation>
+        <translation>Mäsktunnans starttemperatur är %1. Den måste ligga mellan fryspunkten och kokpunkten (%2). Om du inte anger någon temperatur antas tunnan ha samma temperatur som spannmålen.</translation>
     </message>
     <message>
         <source>The step temperature was %1, which doesn&apos;t make sense, so it has been set to %2.</source>
-        <translation type="unfinished">Stegtemperaturen var %1, vilket inte är rimligt, så den har satts till %2.</translation>
+        <translation>Stegtemperaturen %1 var orimlig och har därför ändrats till %2.</translation>
     </message>
     <message>
         <source>The step temperature is %1, which needs to be between freezing and boiling point (%2).</source>
-        <translation type="unfinished">Stegtemperaturen är %1, men den måste ligga mellan frys- och kokpunkten (%2).</translation>
+        <translation>Stegtemperaturen är %1. Den måste ligga mellan fryspunkten och kokpunkten (%2).</translation>
     </message>
     <message>
         <source>The first step must be an infusion (ie adding the strike water).</source>
-        <translation type="unfinished">Första steget måste vara en infusion (dvs tillsats av inmäskningsvattnet).</translation>
+        <translation>Första steget måste vara en infusion, det vill säga att du tillsätter inmäskningsvattnet.</translation>
     </message>
     <message>
         <source>Sparge steps must come after all the other steps.</source>
-        <translation type="unfinished">Laksteg måste komma efter alla andra steg.</translation>
+        <translation>Alla laksteg måste ligga sist.</translation>
     </message>
     <message>
         <source>The mash thickness must be positive.</source>
-        <translation type="unfinished">Mäsktjockleken måste vara positiv.</translation>
+        <translation>Mäsktjockleken måste vara större än noll.</translation>
     </message>
     <message>
         <source>The infusion temperature is pinned, but has not been set.</source>
-        <translation type="unfinished">Infusionstemperaturen är fixerad men har inte angetts.</translation>
+        <translation>Infusionstemperaturen är fixerad men har inte angetts.</translation>
     </message>
     <message>
         <source>With no sparge, this step has to make up the total water needed (%1), but the other steps already add %2.</source>
-        <translation type="unfinished">Utan lakning måste detta steg stå för hela den vattenmängd som behövs (%1), men de andra stegen tillsätter redan %2.</translation>
+        <translation>Utan lakning måste det här steget fylla på vatten upp till totalt %1, men i övriga steg tillsätts redan %2.</translation>
     </message>
     <message>
         <source>Cannot reach %1 with water at %2.</source>
-        <translation type="unfinished">Kan inte nå %1 med vatten som håller %2.</translation>
+        <translation>Kan inte nå %1 med vatten som håller %2.</translation>
     </message>
     <message>
         <source>The infusion amount must be more than zero.</source>
-        <translation type="unfinished">Infusionsmängden måste vara större än noll.</translation>
+        <translation>Infusionsmängden måste vara större än noll.</translation>
     </message>
     <message>
         <source>This infusion does not change the temperature of the mash, so its amount cannot be calculated.  It needs to be set and pinned.</source>
-        <translation type="unfinished">Denna infusion ändrar inte mäskens temperatur, så dess mängd kan inte beräknas.  Den måste anges och fixeras.</translation>
+        <translation>Infusionen ändrar inte mäskens temperatur. Därför går det inte att beräkna vattenmängden. Ange och fixera den manuellt.</translation>
     </message>
     <message>
         <source>Try a thinner mash (ie more water).</source>
-        <translation type="unfinished">Prova en tunnare mäsk (dvs mer vatten).</translation>
+        <translation>Prova en tunnare mäsk med mer vatten.</translation>
     </message>
     <message>
         <source>Try more water or a lower step temperature.</source>
-        <translation type="unfinished">Prova mer vatten eller en lägre stegtemperatur.</translation>
+        <translation>Prova mer vatten eller en lägre stegtemperatur.</translation>
     </message>
     <message>
         <source>The water would need to be at %1, which is above boiling point (%2).  %3</source>
-        <translation type="unfinished">Vattnet skulle behöva hålla %1, vilket är över kokpunkten (%2).  %3</translation>
+        <translation>Vattnet skulle behöva hålla %1, vilket är över kokpunkten (%2). %3</translation>
     </message>
     <message>
         <source>The mash would already be hotter than %1 at this point.</source>
-        <translation type="unfinished">Mäsken skulle redan vara varmare än %1 vid denna punkt.</translation>
+        <translation>Mäsken skulle redan vara varmare än %1 i det här steget.</translation>
     </message>
     <message>
         <source>This is more water than is needed to reach %1.</source>
-        <translation type="unfinished">Detta är mer vatten än som behövs för att nå %1.</translation>
+        <translation>Det behövs mindre vatten än så för att nå %1.</translation>
     </message>
     <message>
         <source>Try a smaller pinned amount, or unpinning it.</source>
-        <translation type="unfinished">Prova en mindre fixerad mängd, eller ta bort fixeringen.</translation>
+        <translation>Prova att minska den fixerade mängden eller ta bort fixeringen.</translation>
     </message>
     <message>
         <source>With no sparge, this step has to add the rest of the water needed.  Try having a sparge, or more water in the earlier steps.</source>
-        <translation type="unfinished">Utan lakning måste detta steg tillsätta resten av vattnet som behövs.  Prova att laka, eller mer vatten i de tidigare stegen.</translation>
+        <translation>Utan lakning måste du tillsätta resten av vattnet i det här steget. Prova att lägga till ett laksteg eller att använda mer vatten i tidigare steg.</translation>
     </message>
     <message>
         <source>Try a thicker mash (ie less water).</source>
-        <translation type="unfinished">Prova en tjockare mäsk (dvs mindre vatten).</translation>
+        <translation>Prova en tjockare mäsk med mindre vatten.</translation>
     </message>
     <message>
         <source>To reach %1 with %2 of water, the water would need to be at %3, which is colder than the coldest water available (taken to be at the initial grain temperature, %4).  %5  %6</source>
-        <translation type="unfinished">För att nå %1 med %2 vatten skulle vattnet behöva hålla %3, vilket är kallare än det kallaste tillgängliga vattnet (antas hålla maltens starttemperatur, %4).  %5  %6</translation>
+        <translation>För att nå %1 med %2 vatten skulle vattnet behöva hålla %3. Det är kallare än det kallaste tillgängliga vattnet, som antas hålla spannmålens starttemperatur (%4). %5 %6</translation>
     </message>
     <message>
         <source>%1 of water at %2 will give a mash temperature of %3 rather than %4.</source>
-        <translation type="unfinished">%1 vatten som håller %2 ger mäsktemperaturen %3 i stället för %4.</translation>
+        <translation>%1 vatten som håller %2 ger mäsktemperaturen %3 i stället för %4.</translation>
     </message>
     <message>
         <source>The mash is already at boiling point.</source>
-        <translation type="unfinished">Mäsken är redan vid kokpunkten.</translation>
+        <translation>Mäsken är redan vid kokpunkten.</translation>
     </message>
     <message>
         <source>The decoction amount (%1) must be between zero and the volume of the mash (%2).</source>
-        <translation type="unfinished">Dekoktionsmängden (%1) måste ligga mellan noll och mäskens volym (%2).</translation>
+        <translation>Dekoktionsmängden (%1) måste ligga mellan noll och mäskens volym (%2).</translation>
     </message>
     <message>
         <source>A decoction of %1 will give a mash temperature of %2 rather than %3.</source>
-        <translation type="unfinished">En dekoktion på %1 ger mäsktemperaturen %2 i stället för %3.</translation>
+        <translation>En dekoktion på %1 ger mäsktemperaturen %2 i stället för %3.</translation>
     </message>
     <message>
         <source>A decoction cannot lower the temperature of the mash.</source>
-        <translation type="unfinished">En dekoktion kan inte sänka mäskens temperatur.</translation>
+        <translation>En dekoktion kan inte sänka mäskens temperatur.</translation>
     </message>
     <message>
         <source>Cannot reach %1 by decoction, even by boiling the whole mash.</source>
-        <translation type="unfinished">Kan inte nå %1 genom dekoktion, inte ens om hela mäsken kokas.</translation>
+        <translation>Kan inte nå %1 genom dekoktion, inte ens om hela mäsken kokas.</translation>
     </message>
     <message>
         <source>At its fullest, the mash will be about %1, which is more than the capacity of the mash tun (%2).</source>
-        <translation type="unfinished">När mäsken är som störst blir den cirka %1, vilket är mer än mäskkärlets kapacitet (%2).</translation>
+        <translation>Som mest blir mäskens volym cirka %1. Det är mer än vad mäsktunnan rymmer (%2).</translation>
     </message>
     <message>
         <source>The infusions add up to %1 of water, but %2 is needed in total.</source>
-        <translation type="unfinished">Infusionerna blir sammanlagt %1 vatten, men totalt behövs %2.</translation>
+        <translation>Med infusionerna tillsätts sammanlagt %1 vatten, men totalt behövs %2.</translation>
     </message>
     <message>
         <source>There is no water left for sparging: the total water needed is %1, but the mash steps already add %2%3.  You will collect more wort than needed.  Try a thicker mash (ie less water).</source>
-        <translation type="unfinished">Det finns inget vatten kvar till lakning: den totala vattenmängden som behövs är %1, men mäskstegen tillsätter redan %2%3.  Du kommer att samla upp mer vört än som behövs.  Prova en tjockare mäsk (dvs mindre vatten).</translation>
+        <translation>Det finns inget vatten kvar till lakningen. Totalt behövs %1 vatten, men i mäskstegen tillsätts redan %2%3. Du får mer vört än du behöver. Prova en tjockare mäsk med mindre vatten.</translation>
     </message>
     <message>
         <source> and the pinned sparge amounts add %1</source>
-        <translation type="unfinished"> och de fixerade lakmängderna tillsätter %1</translation>
+        <translation> och de fixerade mängderna lakvatten ger ytterligare %1</translation>
     </message>
     <message>
         <source>The mash and sparge water add up to %1, but %2 is needed in total.</source>
-        <translation type="unfinished">Mäsk- och lakvattnet blir sammanlagt %1, men totalt behövs %2.</translation>
+        <translation>Mäsk- och lakvattnet blir sammanlagt %1, men totalt behövs %2.</translation>
     </message>
     <message>
         <source>The sparge water temperature is pinned, but has not been set.</source>
-        <translation type="unfinished">Lakvattnets temperatur är fixerad men har inte angetts.</translation>
+        <translation>Lakvattnets temperatur är fixerad men har inte angetts.</translation>
     </message>
     <message>
         <source>%1 of water at %2 will give a grain bed temperature of %3 rather than %4.</source>
-        <translation type="unfinished">%1 vatten som håller %2 ger malbäddens temperatur %3 i stället för %4.</translation>
+        <translation>Med %1 vatten som håller %2 blir temperaturen i maltbädden %3 i stället för %4.</translation>
     </message>
     <message>
         <source>The grain bed is already hotter than %1, so we use water at that temperature, and the bed will be at about %2.</source>
-        <translation type="unfinished">Malbädden är redan varmare än %1, så vi använder vatten med den temperaturen, och bädden kommer att hålla cirka %2.</translation>
+        <translation>Maltbädden är redan varmare än %1. Med vatten som håller måltemperaturen blir temperaturen i maltbädden cirka %2.</translation>
     </message>
     <message>
         <source>Even with boiling water, the grain bed will only reach %1 rather than %2.  This is usually fine for a batch sparge, but you could use fewer batches (ie more water per batch) or a lower sparge temperature.</source>
-        <translation type="unfinished">Även med kokande vatten når malbädden bara %1 i stället för %2.  Det går oftast bra vid satslakning, men du kan använda färre omgångar (dvs mer vatten per omgång) eller en lägre laktemperatur.</translation>
+        <translation>Även med kokande vatten når maltbädden bara %1 i stället för %2. Det går oftast bra vid satslakning, men du kan prova färre omgångar med mer vatten per omgång eller sänka laktemperaturen.</translation>
     </message>
     <message>
         <source>The sparge water would need to be at %1, which is above boiling point (%2).  Try a lower sparge temperature or more sparge water.</source>
-        <translation type="unfinished">Lakvattnet skulle behöva hålla %1, vilket är över kokpunkten (%2).  Prova en lägre laktemperatur eller mer lakvatten.</translation>
+        <translation>Lakvattnet skulle behöva hålla %1, vilket är över kokpunkten (%2). Prova en lägre laktemperatur eller mer lakvatten.</translation>
     </message>
     <message>
         <source>No amount is set.</source>
-        <translation type="unfinished">Ingen mängd är angiven.</translation>
+        <translation>Ingen mängd är angiven.</translation>
     </message>
     <message>
         <source>Change mash steps</source>
-        <translation type="unfinished">Ändra mäsksteg</translation>
+        <translation>Ändra mäsksteg</translation>
+    </message>
+    <message>
+        <source>Souring wort (ie kettle souring) steps must come after all the other steps, including any sparge steps.</source>
+        <translation>Steg för syrning av vörten i kokkärlet måste ligga efter alla andra steg, även eventuella laksteg.</translation>
     </message>
 </context>
 <context>
@@ -5423,122 +5477,122 @@ Om du behöver hjälp, skapa ett ärende på %1</translation>
     <name>MashEditor</name>
     <message>
         <source>No sparge</source>
-        <translation type="unfinished">Ingen lakning</translation>
+        <translation>Ingen lakning</translation>
     </message>
     <message>
         <source>Batch sparge</source>
-        <translation type="unfinished">Satslakning</translation>
+        <translation>Satslakning</translation>
     </message>
     <message>
         <source>Fly sparge</source>
-        <translation type="unfinished">Kontinuerlig lakning</translation>
+        <translation>Kontinuerlig lakning</translation>
     </message>
     <message>
         <source>Recipe is locked</source>
-        <translation type="unfinished">Receptet är låst</translation>
+        <translation>Receptet är låst</translation>
     </message>
     <message>
         <source>Make a copy of mash?</source>
-        <translation type="unfinished">Göra en kopia av mäsken?</translation>
+        <translation>Göra en kopia av mäskprofilen?</translation>
     </message>
     <message>
         <source>Make a copy</source>
-        <translation type="unfinished">Gör en kopia</translation>
+        <translation>Gör en kopia</translation>
     </message>
     <message>
         <source>To adjust the mash, edit it from a recipe that uses it (eg with the Edit button on the recipe&apos;s Mash tab), as the amounts and temperatures depend on the recipe&apos;s grain bill and equipment.</source>
-        <translation type="unfinished">För att justera mäsken, redigera den från ett recept som använder den (t.ex. med knappen Redigera på receptets flik Mäskning), eftersom mängder och temperaturer beror på receptets maltlista och utrustning.</translation>
+        <translation>Öppna mäskprofilen från ett recept där den används, till exempel med knappen Redigera på fliken Mäskning. Först då kan du justera profilen, eftersom mängderna och temperaturerna beror på receptets spannmål och utrustning.</translation>
     </message>
     <message>
         <source>Adjusts the water amounts and temperatures in the steps to suit the grain bill and equipment of recipe &quot;%1&quot;.  Pinned values are not changed.  Changes to the steps take effect straight away (ie without clicking Save).</source>
-        <translation type="unfinished">Justerar vattenmängder och temperaturer i stegen efter maltlistan och utrustningen i receptet &quot;%1&quot;.  Fixerade värden ändras inte.  Ändringar av stegen gäller direkt (dvs utan att klicka på Spara).</translation>
+        <translation>Anpassar vattenmängder och temperaturer i mäskstegen till spannmålen och utrustningen i receptet ”%1”. Fixerade värden ändras inte. Ändringar i stegen gäller direkt utan att du behöver klicka på Spara.</translation>
     </message>
     <message>
         <source>⚠ This mash has problems.</source>
-        <translation type="unfinished">⚠ Denna mäsk har problem.</translation>
+        <translation>⚠ Det finns problem med mäskprofilen.</translation>
     </message>
     <message>
         <source>The recipe &quot;%1&quot; is locked, so its mash cannot be changed.</source>
-        <translation type="unfinished">Receptet &quot;%1&quot; är låst, så dess mäsk kan inte ändras.</translation>
+        <translation>Receptet ”%1” är låst. Därför går det inte att ändra mäskprofilen.</translation>
     </message>
     <message>
         <source>Adjusting the mash changes its steps to suit the grain bill and equipment of recipe &quot;%1&quot;.
 
 Do you want to make a copy of this mash for that recipe, so that you can do this without affecting anything else?</source>
-        <translation type="unfinished">När mäsken justeras ändras dess steg efter maltlistan och utrustningen i receptet &quot;%1&quot;.
+        <translation>När du justerar mäskprofilen anpassas stegen till spannmålen och utrustningen i receptet ”%1”.
 
-Vill du göra en kopia av denna mäsk för det receptet, så att du kan göra detta utan att påverka något annat?</translation>
+Vill du göra en kopia av mäskprofilen för det här receptet så att du kan justera den utan att påverka något annat?</translation>
     </message>
     <message>
         <source>Could not adjust the mash, so nothing has been changed:</source>
-        <translation type="unfinished">Kunde inte justera mäsken, så inget har ändrats:</translation>
+        <translation>Kunde inte justera mäskprofilen. Inga ändringar har gjorts:</translation>
     </message>
     <message>
         <source>Mash adjusted for recipe &quot;%1&quot;.</source>
-        <translation type="unfinished">Mäsken justerad för receptet &quot;%1&quot;.</translation>
+        <translation>Mäskprofilen har anpassats till receptet ”%1”.</translation>
     </message>
     <message>
         <source>Mash adjusted for recipe &quot;%1&quot;, but please check the following:</source>
-        <translation type="unfinished">Mäsken justerad för receptet &quot;%1&quot;, men kontrollera följande:</translation>
+        <translation>Mäskprofilen har anpassats till receptet ”%1”, men kontrollera följande:</translation>
     </message>
     <message>
         <source>  General problems are:</source>
-        <translation type="unfinished">  Allmänna problem:</translation>
+        <translation>  Allmänna problem:</translation>
     </message>
     <message>
         <source>Turn off automatic adjustment of mash</source>
-        <translation type="unfinished">Stäng av automatisk justering av mäsk</translation>
+        <translation>Stäng av automatisk justering av mäskprofilen</translation>
     </message>
     <message>
         <source>Auto-Adjust undone.</source>
-        <translation type="unfinished">Autojustering ångrad.</translation>
+        <translation>Den automatiska justeringen har ångrats.</translation>
     </message>
     <message>
         <source>Turn on automatic adjustment of mash</source>
-        <translation type="unfinished">Slå på automatisk justering av mäsk</translation>
+        <translation>Slå på automatisk justering av mäskprofilen</translation>
     </message>
     <message>
         <source>Could not adjust the mash yet:</source>
-        <translation type="unfinished">Kunde inte justera mäsken ännu:</translation>
+        <translation>Det går ännu inte att justera mäskprofilen:</translation>
     </message>
     <message>
         <source>Auto-adjust mash</source>
-        <translation type="unfinished">Autojustera mäsk</translation>
+        <translation>Autojustera mäskprofilen</translation>
     </message>
 </context>
 <context>
     <name>MashStep</name>
     <message>
         <source>Infusion</source>
-        <translation type="unfinished">Infusion</translation>
+        <translation>Infusion</translation>
     </message>
     <message>
         <source>Temperature</source>
-        <translation type="unfinished">Temperatur</translation>
+        <translation>Temperatur</translation>
     </message>
     <message>
         <source>Decoction</source>
-        <translation type="unfinished">Dekoktion</translation>
+        <translation>Dekoktion</translation>
     </message>
     <message>
         <source>Normal (Fly) Sparge</source>
-        <translation type="unfinished">Normal (kontinuerlig) lakning</translation>
+        <translation>Normal (kontinuerlig) lakning</translation>
     </message>
     <message>
         <source>Batch Sparge (Drain Mash Tun)</source>
-        <translation type="unfinished">Satslakning (töm mäskkärlet)</translation>
+        <translation>Satslakning (töm mäsktunnan)</translation>
     </message>
     <message>
         <source>Souring Mash</source>
-        <translation type="unfinished">Syrning av mäsk</translation>
+        <translation>Syrning av mäsk</translation>
     </message>
     <message>
         <source>Souring Wort</source>
-        <translation type="unfinished">Syrning av vört</translation>
+        <translation>Syrning av vört</translation>
     </message>
     <message>
         <source>Mash Step</source>
-        <translation type="unfinished">Mäsksteg</translation>
+        <translation>Mäsksteg</translation>
     </message>
     <message>
         <source>Step</source>
@@ -5546,39 +5600,39 @@ Vill du göra en kopia av denna mäsk för det receptet, så att du kan göra de
     </message>
     <message>
         <source>Step time (mins)</source>
-        <translation type="unfinished">Stegtid (min)</translation>
+        <translation>Stegtid (min)</translation>
     </message>
     <message>
         <source>Amount</source>
-        <translation type="unfinished">Mängd</translation>
+        <translation>Mängd</translation>
     </message>
     <message>
         <source>Decoction Amount</source>
-        <translation type="unfinished">Dekoktionsmängd</translation>
+        <translation>Dekoktionsvolym</translation>
     </message>
     <message>
         <source>Infuse Amount</source>
-        <translation type="unfinished">Infusionsmängd</translation>
+        <translation>Infusionsvolym</translation>
     </message>
     <message>
         <source>Infuse Temperature</source>
-        <translation type="unfinished">Infusionstemperatur</translation>
+        <translation>Infusionstemperatur</translation>
     </message>
     <message>
         <source>Type</source>
-        <translation type="unfinished">Typ</translation>
+        <translation>Typ</translation>
     </message>
     <message>
         <source>Water:Grain</source>
-        <translation type="unfinished">Vatten:malt</translation>
+        <translation>Vatten:spannmål</translation>
     </message>
     <message>
         <source>Amount Fixed</source>
-        <translation type="unfinished">Mängd fixerad</translation>
+        <translation>Mängd fixerad</translation>
     </message>
     <message>
         <source>Infuse Temperature Fixed</source>
-        <translation type="unfinished">Infusionstemperatur fixerad</translation>
+        <translation>Infusionstemperatur fixerad</translation>
     </message>
     <message>
         <source>No</source>
@@ -5590,7 +5644,7 @@ Vill du göra en kopia av denna mäsk för det receptet, så att du kan göra de
     </message>
     <message>
         <source>Mash Volume</source>
-        <translation type="unfinished">Mäskvolym</translation>
+        <translation>Mäskvolym</translation>
     </message>
 </context>
 <context>
@@ -5629,55 +5683,55 @@ Vill du göra en kopia av denna mäsk för det receptet, så att du kan göra de
     </message>
     <message>
         <source>Pinned: not changed when adjusting the mash</source>
-        <translation type="unfinished">Fixerad: ändras inte när mäsken justeras</translation>
+        <translation>Fixerad – ändras inte när mäskprofilen justeras</translation>
     </message>
     <message>
         <source>Pinned amount (not changed when adjusting the mash)</source>
-        <translation type="unfinished">Fixerad mängd (ändras inte när mäsken justeras)</translation>
+        <translation>Fixerad mängd (ändras inte när mäskprofilen justeras)</translation>
     </message>
     <message>
         <source>Pinned infusion temperature (not changed when adjusting the mash)</source>
-        <translation type="unfinished">Fixerad infusionstemperatur (ändras inte när mäsken justeras)</translation>
+        <translation>Fixerad infusionstemperatur (ändras inte när mäskprofilen justeras)</translation>
     </message>
     <message>
         <source>⚠ %1: %2</source>
-        <translation type="unfinished">⚠ %1: %2</translation>
+        <translation>⚠ %1: %2</translation>
     </message>
     <message>
         <source>⚠ %1</source>
-        <translation type="unfinished">⚠ %1</translation>
+        <translation>⚠ %1</translation>
     </message>
     <message>
         <source>Mash tun at its fullest: %1 (%2% of its %3 capacity)</source>
-        <translation type="unfinished">Mäskkärlet när det är som fullast: %1 (%2% av dess kapacitet på %3)</translation>
+        <translation>Som mest i mäsktunnan: %1 (%2 % av kapaciteten på %3)</translation>
     </message>
     <message>
         <source>Mash tun at its fullest: %1</source>
-        <translation type="unfinished">Mäskkärlet när det är som fullast: %1</translation>
+        <translation>Som mest i mäsktunnan: %1</translation>
     </message>
     <message>
         <source>Wort collected: %1 (%2% of the %3 needed)</source>
-        <translation type="unfinished">Uppsamlad vört: %1 (%2% av de %3 som behövs)</translation>
+        <translation>Uppsamlad vört: %1 (%2 % av de %3 som behövs)</translation>
     </message>
     <message>
         <source>Wort collected: %1</source>
-        <translation type="unfinished">Uppsamlad vört: %1</translation>
+        <translation>Uppsamlad vört: %1</translation>
     </message>
     <message>
         <source>Change and pin mash step amount</source>
-        <translation type="unfinished">Ändra och fixera mäskstegets mängd</translation>
+        <translation>Ändra och fixera mäskstegets mängd</translation>
     </message>
     <message>
         <source>Change and pin mash step infusion temperature</source>
-        <translation type="unfinished">Ändra och fixera mäskstegets infusionstemperatur</translation>
+        <translation>Ändra och fixera mäskstegets infusionstemperatur</translation>
     </message>
     <message>
         <source>Pin mash step amount</source>
-        <translation type="unfinished">Fixera mäskstegets mängd</translation>
+        <translation>Fixera mäskstegets mängd</translation>
     </message>
     <message>
         <source>Pin mash step infusion temperature</source>
-        <translation type="unfinished">Fixera mäskstegets infusionstemperatur</translation>
+        <translation>Fixera mäskstegets infusionstemperatur</translation>
     </message>
 </context>
 <context>
@@ -5770,7 +5824,7 @@ Vill du göra en kopia av denna mäsk för det receptet, så att du kan göra de
     </message>
     <message>
         <source>Water Agent</source>
-        <translation>Vattenbehandling</translation>
+        <translation>Vattentillsats</translation>
     </message>
     <message>
         <source>Herb</source>
@@ -5778,7 +5832,7 @@ Vill du göra en kopia av denna mäsk för det receptet, så att du kan göra de
     </message>
     <message>
         <source>Flavor</source>
-        <translation>Smak</translation>
+        <translation>Smakämne</translation>
     </message>
     <message>
         <source>Other</source>
@@ -5814,11 +5868,11 @@ Vill du göra en kopia av denna mäsk för det receptet, så att du kan göra de
     </message>
     <message>
         <source>Wood</source>
-        <translation type="unfinished">Trä</translation>
+        <translation>Trä</translation>
     </message>
     <message>
         <source>Miscellaneous</source>
-        <translation type="unfinished">Övrigt</translation>
+        <translation>Övriga tillsatser</translation>
     </message>
     <message>
         <source>Name</source>
@@ -5826,39 +5880,39 @@ Vill du göra en kopia av denna mäsk för det receptet, så att du kan göra de
     </message>
     <message>
         <source>Type</source>
-        <translation type="unfinished">Typ</translation>
+        <translation>Typ</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Anteckningar</translation>
+        <translation>Anteckningar</translation>
     </message>
     <message>
         <source>Producer</source>
-        <translation type="unfinished">Producent</translation>
+        <translation>Producent</translation>
     </message>
     <message>
         <source>Product ID</source>
-        <translation type="unfinished">Produkt-ID</translation>
+        <translation>Produkt-ID</translation>
     </message>
     <message>
         <source>Use For</source>
-        <translation type="unfinished">Används till</translation>
+        <translation>Används till</translation>
     </message>
     <message>
         <source>Misc Purchases</source>
-        <translation type="unfinished">Inköp av övriga ingredienser</translation>
+        <translation>Lagerinköp av övriga tillsatser</translation>
     </message>
     <message>
         <source>Water Agent Is Acid</source>
-        <translation type="unfinished">Vattenbehandlingsmedlet är en syra</translation>
+        <translation>Vattenbehandlingsmedlet är en syra</translation>
     </message>
     <message>
         <source>Water Agent %% Acid</source>
-        <translation type="unfinished">Vattenbehandlingsmedel %% syra</translation>
+        <translation>Syrahalt i vattenbehandlingsmedlet (%%)</translation>
     </message>
     <message>
         <source>Water Agent Type</source>
-        <translation type="unfinished">Typ av vattenbehandlingsmedel</translation>
+        <translation>Typ av vattenbehandlingsmedel</translation>
     </message>
     <message>
         <source>No</source>
@@ -5870,15 +5924,15 @@ Vill du göra en kopia av denna mäsk för det receptet, så att du kan göra de
     </message>
     <message>
         <source>Calcium Carbonate (CaCO₃)</source>
-        <translation type="unfinished">Kalciumkarbonat (CaCO₃)</translation>
+        <translation>Kalciumkarbonat (CaCO₃)</translation>
     </message>
     <message>
         <source>Sodium Bicarbonate (NaHCO₃)</source>
-        <translation type="unfinished">Natriumbikarbonat (NaHCO₃)</translation>
+        <translation>Natriumbikarbonat (NaHCO₃)</translation>
     </message>
     <message>
         <source>Lactic Acid (C₃H₆O₃)</source>
-        <translation type="unfinished">Mjölksyra (C₃H₆O₃)</translation>
+        <translation>Mjölksyra (C₃H₆O₃)</translation>
     </message>
     <message>
         <source>Phosphoric acid (H₃PO₄)</source>
@@ -5886,31 +5940,31 @@ Vill du göra en kopia av denna mäsk för det receptet, så att du kan göra de
     </message>
     <message>
         <source>Anhydrous Calcium Chloride (CaCl₂)</source>
-        <translation type="unfinished">Vattenfri kalciumklorid (CaCl₂)</translation>
+        <translation>Vattenfri kalciumklorid (CaCl₂)</translation>
     </message>
     <message>
         <source>Calcium Chloride Dihydrate (CaCl₂·2H₂O)</source>
-        <translation type="unfinished">Kalciumklorid-dihydrat (CaCl₂·2H₂O)</translation>
+        <translation>Kalciumkloriddihydrat (CaCl₂·2H₂O)</translation>
     </message>
     <message>
         <source>Gypsum (CaSO₄·2H₂O)</source>
-        <translation type="unfinished">Gips (CaSO₄·2H₂O)</translation>
+        <translation>Gips (CaSO₄·2H₂O)</translation>
     </message>
     <message>
         <source>Pickling Lime (Ca(OH)₂)</source>
-        <translation type="unfinished">Släckt kalk (Ca(OH)₂)</translation>
+        <translation>Släckt kalk (Ca(OH)₂)</translation>
     </message>
     <message>
         <source>Epsom Salt (MgSO₄·7H₂O)</source>
-        <translation type="unfinished">Epsomsalt (MgSO₄·7H₂O)</translation>
+        <translation>Epsomsalt (MgSO₄·7H₂O)</translation>
     </message>
     <message>
         <source>Magnesium Chloride Hexahydrate (MgCl₂·6H₂O)</source>
-        <translation type="unfinished">Magnesiumklorid-hexahydrat (MgCl₂·6H₂O)</translation>
+        <translation>Magnesiumkloridhexahydrat (MgCl₂·6H₂O)</translation>
     </message>
     <message>
         <source>Regular Salt (NaCl)</source>
-        <translation type="unfinished">Vanligt salt (NaCl)</translation>
+        <translation>Koksalt (NaCl)</translation>
     </message>
     <message>
         <source>sulfuric acid (H₂SO₄)</source>
@@ -5922,15 +5976,15 @@ Vill du göra en kopia av denna mäsk för det receptet, så att du kan göra de
     </message>
     <message>
         <source>Phosphoric Acid (H₃PO₄)</source>
-        <translation type="unfinished"></translation>
+        <translation>Fosforsyra (H₃PO₄)</translation>
     </message>
     <message>
         <source>Sulfuric Acid (H₂SO₄)</source>
-        <translation type="unfinished"></translation>
+        <translation>Svavelsyra (H₂SO₄)</translation>
     </message>
     <message>
         <source>Hydrochloric Acid (HCl)</source>
-        <translation type="unfinished"></translation>
+        <translation>Saltsyra (HCl)</translation>
     </message>
 </context>
 <context>
@@ -6083,46 +6137,97 @@ Vill du göra en kopia av denna mäsk för det receptet, så att du kan göra de
         <source>Name</source>
         <translation type="obsolete">Namn</translation>
     </message>
+    <message>
+        <source>%1 (copy for %2)</source>
+        <translation>%1 (kopia för %2)</translation>
+    </message>
 </context>
 <context>
     <name>NamedEntity</name>
     <message>
         <source>Named Entity</source>
-        <translation type="unfinished">Namngiven entitet</translation>
+        <translation>Namngivet objekt</translation>
     </message>
     <message>
         <source>Deleted</source>
-        <translation type="unfinished">Borttagen</translation>
+        <translation>Borttagen</translation>
     </message>
     <message>
         <source>Key</source>
-        <translation type="unfinished">Nyckel</translation>
+        <translation>Nyckel</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Namn</translation>
+        <translation>Namn</translation>
     </message>
     <message>
         <source>Subsidiary</source>
-        <translation type="unfinished">Underordnad</translation>
+        <translation>Underordnad</translation>
     </message>
     <message>
         <source>N° Recipes</source>
-        <translation type="unfinished">Antal recept</translation>
+        <translation>Antal recept</translation>
+    </message>
+</context>
+<context>
+    <name>NewRecipeDialog</name>
+    <message>
+        <source>New Recipe</source>
+        <translation>Nytt recept</translation>
+    </message>
+    <message>
+        <source>Name (required)</source>
+        <translation>Namn (obligatoriskt)</translation>
+    </message>
+    <message>
+        <source>No mash</source>
+        <translation>Ingen mäskning</translation>
+    </message>
+    <message>
+        <source>New mash</source>
+        <translation>Ny mäskprofil</translation>
+    </message>
+    <message>
+        <source>A new mash will be opened in the mash editor, so you can add steps to it, after the recipe is created.</source>
+        <translation>När receptet har skapats öppnas en ny mäskprofil i redigeraren så att du kan lägga till mäsksteg.</translation>
+    </message>
+    <message>
+        <source>New boil</source>
+        <translation>Nytt kok</translation>
+    </message>
+    <message>
+        <source>New fermentation</source>
+        <translation>Ny jäsning</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Namn:</translation>
+    </message>
+    <message>
+        <source>Mash:</source>
+        <translation>Mäskning:</translation>
+    </message>
+    <message>
+        <source>Boil:</source>
+        <translation>Kok:</translation>
+    </message>
+    <message>
+        <source>Fermentation:</source>
+        <translation>Jäsning:</translation>
     </message>
 </context>
 <context>
     <name>ObjectStoreUtilsTranslations</name>
     <message>
         <source>Unnamed %1</source>
-        <translation type="unfinished">Namnlös %1</translation>
+        <translation>%1 utan namn</translation>
     </message>
 </context>
 <context>
     <name>OgCorrectionTool</name>
     <message>
         <source>You need to have a recipe open in the main window before you can use this tool.</source>
-        <translation type="unfinished">Du måste ha ett recept öppet i huvudfönstret innan du kan använda detta verktyg.</translation>
+        <translation>Du måste ha ett recept öppet i huvudfönstret innan du kan använda detta verktyg.</translation>
     </message>
     <message>
         <source>Couldn&apos;t read input</source>
@@ -6142,7 +6247,7 @@ Vill du göra en kopia av denna mäsk för det receptet, så att du kan göra de
     </message>
     <message>
         <source>Recipe &quot;%1&quot; has no equipment.</source>
-        <translation type="unfinished">Receptet &quot;%1&quot; har ingen utrustning.</translation>
+        <translation>Receptet ”%1” saknar utrustning.</translation>
     </message>
     <message>
         <source>No Boil on Recipe</source>
@@ -6150,7 +6255,7 @@ Vill du göra en kopia av denna mäsk för det receptet, så att du kan göra de
     </message>
     <message>
         <source>Recipe &quot;%1&quot; has no boil.</source>
-        <translation type="unfinished">Receptet &quot;%1&quot; har ingen kokning.</translation>
+        <translation>Receptet ”%1” saknar kok.</translation>
     </message>
     <message>
         <source>Need a valid value for Wort Volume</source>
@@ -6158,43 +6263,43 @@ Vill du göra en kopia av denna mäsk för det receptet, så att du kan göra de
     </message>
     <message>
         <source>- On Target -</source>
-        <translation type="unfinished">- På målet -</translation>
+        <translation>- Målet uppnått -</translation>
     </message>
     <message>
         <source>↑ Above Target ↑</source>
-        <translation type="unfinished">↑ Över målet ↑</translation>
+        <translation>↑ Över målet ↑</translation>
     </message>
     <message>
         <source>↓ Below Target ↓</source>
-        <translation type="unfinished">↓ Under målet ↓</translation>
+        <translation>↓ Under målet ↓</translation>
     </message>
     <message>
         <source>Remedy: Add Water To Boil</source>
-        <translation type="unfinished">Åtgärd: Tillsätt vatten i koket</translation>
+        <translation>Åtgärd: Tillsätt vatten i koket</translation>
     </message>
     <message>
         <source>Amount to Add</source>
-        <translation type="unfinished">Mängd att tillsätta</translation>
+        <translation>Mängd att tillsätta</translation>
     </message>
     <message>
         <source>Amount of water you need to add to hit planned OG</source>
-        <translation type="unfinished">Mängd vatten du behöver tillsätta för att nå planerad OG</translation>
+        <translation>Så mycket vatten behöver du tillsätta för att nå planerad startdensitet (OG)</translation>
     </message>
     <message>
         <source>Remedy: Boil Down To Reduce Wort Volume</source>
-        <translation type="unfinished">Åtgärd: Koka ned för att minska vörtvolymen</translation>
+        <translation>Åtgärd: Koka ner vörten för att minska volymen</translation>
     </message>
     <message>
         <source>Amount to Boil Off</source>
-        <translation type="unfinished">Mängd att koka bort</translation>
+        <translation>Mängd att koka bort</translation>
     </message>
     <message>
         <source>Extra wort you need to boil off to hit planned OG</source>
-        <translation type="unfinished">Extra vört du behöver koka bort för att nå planerad OG</translation>
+        <translation>Så mycket extra vätska behöver du koka bort från vörten för att nå planerad startdensitet (OG)</translation>
     </message>
     <message>
         <source>Recipe &quot;%1&quot; has no fermentables, so there is no OG to correct to.</source>
-        <translation type="unfinished"></translation>
+        <translation>Receptet ”%1” innehåller inga jäsbara råvaror. Därför finns det ingen startdensitet (OG) att korrigera till.</translation>
     </message>
 </context>
 <context>
@@ -6205,11 +6310,11 @@ Vill du göra en kopia av denna mäsk för det receptet, så att du kan göra de
     </message>
     <message>
         <source>Copy Data</source>
-        <translation>Kopiera Data</translation>
+        <translation>Kopiera data</translation>
     </message>
     <message>
         <source>There do not seem to be any data files in this directory, so we will copy your old data here.</source>
-        <translation>Det verkar inte finnas några datafiler i den här katalogen så vi kommer att kopiera din gamla data hit.</translation>
+        <translation>Det verkar inte finnas några datafiler i den här katalogen. Dina gamla data kommer därför att kopieras hit.</translation>
     </message>
     <message>
         <source>Restart</source>
@@ -6301,15 +6406,15 @@ Vill du göra en kopia av denna mäsk för det receptet, så att du kan göra de
     </message>
     <message>
         <source>mm-dd-YYYY</source>
-        <translation>dd-mm-YYYY</translation>
+        <translation>mm-dd-åååå</translation>
     </message>
     <message>
         <source>dd-mm-YYYY</source>
-        <translation>dd-mm-YYYY</translation>
+        <translation>dd-mm-åååå</translation>
     </message>
     <message>
         <source>YYYY-mm-dd</source>
-        <translation>YYYY-mm-dd</translation>
+        <translation>åååå-mm-dd</translation>
     </message>
     <message>
         <source>SRM</source>
@@ -6393,7 +6498,7 @@ Vill du göra en kopia av denna mäsk för det receptet, så att du kan göra de
     </message>
     <message>
         <source>Test connection or cancel</source>
-        <translation>Testa uppkopplingen eller avbryt</translation>
+        <translation>Testa anslutningen eller avbryt</translation>
     </message>
     <message>
         <source>Saving the options without testing the connection can cause brewtarget to not restart. Your changes have been discarded, which is likely really, really crappy UX. Please open a bug explaining exactly how you got to this message.</source>
@@ -6413,82 +6518,82 @@ Vill du göra en kopia av denna mäsk för det receptet, så att du kan göra de
     </message>
     <message>
         <source>Choose User Data Directory</source>
-        <translation type="unfinished">Välj katalog för användardata</translation>
+        <translation>Välj katalog för användardata</translation>
     </message>
     <message>
         <source>Choose Backups Directory</source>
-        <translation type="unfinished">Välj katalog för säkerhetskopior</translation>
+        <translation>Välj katalog för säkerhetskopior</translation>
     </message>
     <message>
         <source>Choose Logging Directory</source>
-        <translation type="unfinished">Välj katalog för loggar</translation>
+        <translation>Välj katalog för loggar</translation>
     </message>
     <message>
         <source>Saving the options without testing the connection can cause %1 to not restart.  Your changes have been discarded, which is likely really, really crappy UX.  Please open a bug explaining exactly how you got to this message.</source>
-        <translation type="unfinished">Om inställningarna sparas utan att anslutningen testas kan det leda till att %1 inte startar om.  Dina ändringar har kasserats, vilket sannolikt är riktigt, riktigt dålig UX.  Rapportera gärna en bugg som förklarar exakt hur du kom till detta meddelande.</translation>
+        <translation>Om du sparar inställningarna utan att testa anslutningen kan det hända att %1 inte startar nästa gång. Dina ändringar har därför kastats. Vi förstår att det här är frustrerande. Skicka gärna en felrapport och beskriv exakt vad du gjorde innan meddelandet visades.</translation>
     </message>
     <message>
         <source>Would you like %1 to transfer your data to the new database? NOTE: If you&apos;ve already loaded the data, say No</source>
-        <translation type="unfinished">Vill du att %1 ska föra över dina data till den nya databasen? OBS: Om du redan har läst in dina data, svara Nej</translation>
+        <translation>Vill du att %1 ska föra över dina data till den nya databasen? Svara Nej om du redan har läst in dina data.</translation>
     </message>
     <message>
         <source>Please restart %1 to connect to the new database</source>
-        <translation type="unfinished">Starta om %1 för att ansluta till den nya databasen</translation>
+        <translation>Starta om %1 för att ansluta till den nya databasen</translation>
     </message>
     <message>
         <source>Please restart %1.</source>
-        <translation type="unfinished">Starta om %1.</translation>
+        <translation>Starta om %1.</translation>
     </message>
     <message>
         <source>Conversion Error</source>
-        <translation type="unfinished">Konverteringsfel</translation>
+        <translation>Konverteringsfel</translation>
     </message>
     <message>
         <source>Data transfer failed.  See log file for more details.</source>
-        <translation type="unfinished">Dataöverföringen misslyckades.  Se loggfilen för mer information.</translation>
+        <translation>Dataöverföringen misslyckades. Se loggfilen för mer information.</translation>
     </message>
     <message>
         <source>Default</source>
-        <translation type="unfinished">Förvalt</translation>
+        <translation>Standard</translation>
     </message>
     <message>
         <source>Advanced Mode</source>
-        <translation type="unfinished">Avancerat läge</translation>
+        <translation>Avancerat läge</translation>
     </message>
     <message>
         <source>In advanced mode, you can choose units and decimal places separately for each type of measurement</source>
-        <translation type="unfinished"></translation>
+        <translation>I avancerat läge kan du välja enhet och antal decimaler separat för varje mätstorhet</translation>
     </message>
     <message>
         <source>Units</source>
-        <translation type="unfinished">Enhet</translation>
+        <translation>Enheter</translation>
     </message>
     <message>
         <source>Decimal places</source>
-        <translation type="unfinished">Decimaler</translation>
+        <translation>Antal decimaler</translation>
     </message>
     <message>
         <source>Mixed</source>
-        <translation type="unfinished">Blandad</translation>
+        <translation>Blandat</translation>
     </message>
     <message>
         <source>Sets the units for weight, volume, length, temperature and other measurements that can be Metric or US Customary.  Units for color, gravity, etc can be set in advanced mode.</source>
-        <translation type="unfinished"></translation>
+        <translation>Välj metriska eller amerikanska enheter för vikt, volym, längd, temperatur och andra storheter som kan anges i båda systemen. I avancerat läge kan du också välja enheter för bland annat färg och densitet.</translation>
     </message>
     <message>
         <source>Sets the number of decimal places for all measurements</source>
-        <translation type="unfinished"></translation>
+        <translation>Anger antalet decimaler för alla mätvärden</translation>
     </message>
 </context>
 <context>
     <name>OutlineableNamedEntity</name>
     <message>
         <source>Outlineable Named Entity</source>
-        <translation type="unfinished">Namngiven entitet med disposition</translation>
+        <translation>Namngivet objekt som kan anges i kortform</translation>
     </message>
     <message>
         <source>Is Outline</source>
-        <translation type="unfinished">Är disposition</translation>
+        <translation>Anges i kortform</translation>
     </message>
     <message>
         <source>No</source>
@@ -6503,61 +6608,93 @@ Vill du göra en kopia av denna mäsk för det receptet, så att du kan göra de
     <name>OwnedByRecipe</name>
     <message>
         <source>Owned By Recipe</source>
-        <translation type="unfinished">Ägs av recept</translation>
+        <translation>Ägs av recept</translation>
     </message>
     <message>
         <source>Recipe ID</source>
-        <translation type="unfinished">Recept-ID</translation>
+        <translation>Recept-ID</translation>
     </message>
     <message>
         <source>Recipe</source>
-        <translation type="unfinished">Recept</translation>
+        <translation>Recept</translation>
     </message>
 </context>
 <context>
     <name>OwnedSetTranslations</name>
     <message>
         <source>Items</source>
-        <translation type="unfinished">Objekt</translation>
+        <translation>Objekt</translation>
+    </message>
+</context>
+<context>
+    <name>PitchDialog</name>
+    <message numerus="yes">
+        <source>With %1, that is %n packet(s) (%2).</source>
+        <translation>
+            <numerusform>Med %1 motsvarar det %n förpackning (%2).</numerusform>
+            <numerusform>Med %1 motsvarar det %n förpackningar (%2).</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>With %1, that is %n pack(s) without a starter.</source>
+        <translation>
+            <numerusform>Med %1 behövs %n förpackning utan förkultur.</numerusform>
+            <numerusform>Med %1 behövs %n förpackningar utan förkultur.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>The recipe pitches %1 ≈ %L2 billion cells (%L3% of what is needed).</source>
+        <translation>Receptets jästgiva är %1 ≈ %L2 miljarder celler (%L3 % av behovet).</translation>
+    </message>
+    <message>
+        <source>The recipe pitches %1.</source>
+        <translation>Receptets jästgiva är %1.</translation>
+    </message>
+    <message numerus="yes">
+        <source>(The recipe has %n yeast additions.  This uses the first one.)</source>
+        <translation>
+            <numerusform>(Receptet har %n jästgiva. Beräkningen utgår från den första.)</numerusform>
+            <numerusform>(Receptet har %n jästgivor. Beräkningen utgår från den första.)</numerusform>
+        </translation>
     </message>
 </context>
 <context>
     <name>PrimingDialog</name>
     <message>
         <source>Krausen Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation>Densitet för kräusen</translation>
     </message>
     <message>
         <source>Speise Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation>Densitet för speise</translation>
     </message>
     <message>
         <source>At this temperature, the beer already has at least this much CO₂ dissolved in it, so needs no priming.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vid den här temperaturen innehåller ölet redan minst den önskade mängden koldioxid (CO₂) i löst form. Ingen primning behövs.</translation>
     </message>
     <message>
         <source>Please enter the beer&apos;s OG and FG (with the OG higher than the FG).  Dry malt extract ferments about as far as the beer did, so we need these to work out how much to use.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ange ölets startdensitet (OG) och slutdensitet (FG). OG måste vara högre än FG. Torrt maltextrakt når ungefär samma förjäsningsgrad som ölet. Därför behövs båda värdena för att beräkna mängden extrakt.</translation>
     </message>
     <message>
         <source>krausen</source>
-        <translation type="unfinished"></translation>
+        <translation>kräusen</translation>
     </message>
     <message>
         <source>speise</source>
-        <translation type="unfinished"></translation>
+        <translation>speise</translation>
     </message>
     <message>
         <source>Please enter the gravity of the %1 and the gravity it will ferment down to (which must be lower).</source>
-        <translation type="unfinished"></translation>
+        <translation>Ange aktuell densitet för %1 och den förväntade slutdensiteten efter jäsning. Slutdensiteten måste vara lägre.</translation>
     </message>
     <message>
         <source>This %1 is too weak to reach the desired carbonation: even pure %1 would not end up carbonated enough.  Use %1 with a higher gravity, or choose a different way of priming.</source>
-        <translation type="unfinished"></translation>
+        <translation>Densiteten för %1 är för låg för att nå önskad kolsyrehalt. Även om du enbart använde %1 skulle kolsyrehalten bli för låg. Använd %1 med högre densitet eller välj en annan metod för primning.</translation>
     </message>
     <message>
         <source>This is a lot of %1 (%2% of the volume of beer), so small errors in measuring its gravity will make a big difference to the carbonation.  Please double-check the gravities.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det här är en stor mängd %1 (%2 % av ölets volym). Även små mätfel i densiteten påverkar därför kolsyrehalten mycket. Kontrollera båda densitetsvärdena en extra gång.</translation>
     </message>
 </context>
 <context>
@@ -6568,53 +6705,53 @@ Vill du göra en kopia av denna mäsk för det receptet, så att du kan göra de
     </message>
     <message>
         <source>Error saving file</source>
-        <translation type="unfinished">Fel när filen skulle sparas</translation>
+        <translation>Fel när filen skulle sparas</translation>
     </message>
     <message>
         <source>Could not open the file %1 for writing! please try again with a new filename or diretory</source>
-        <translation type="unfinished">Kunde inte öppna filen %1 för skrivning! Försök igen med ett nytt filnamn eller en ny katalog</translation>
+        <translation>Kunde inte öppna filen %1 för skrivning. Försök igen med ett annat filnamn eller en annan katalog.</translation>
     </message>
     <message>
         <source>Print</source>
-        <translation type="unfinished">Skriv ut</translation>
+        <translation>Skriv ut</translation>
     </message>
     <message>
         <source>Save as</source>
-        <translation type="unfinished">Spara som</translation>
+        <translation>Spara som</translation>
     </message>
     <message>
         <source>File %1 filename could not be saved</source>
-        <translation type="unfinished">Filen %1 kunde inte sparas</translation>
+        <translation>Filen %1 kunde inte sparas</translation>
     </message>
 </context>
 <context>
     <name>PropertyHelperTranslations</name>
     <message>
         <source>Change %1 %2</source>
-        <translation type="unfinished">Ändra %1 %2</translation>
+        <translation>Ändra %1 %2</translation>
     </message>
 </context>
 <context>
     <name>QApplication</name>
     <message>
         <source>Application terminates</source>
-        <translation type="unfinished">Programmet avslutas</translation>
+        <translation>Programmet avslutas</translation>
     </message>
     <message>
         <source>The application encountered a fatal error.
 Error message:
 %1</source>
-        <translation type="unfinished">Programmet råkade ut för ett allvarligt fel.
+        <translation>Ett allvarligt fel uppstod i programmet.
 Felmeddelande:
 %1</translation>
     </message>
     <message>
         <source>The application encountered a fatal error.</source>
-        <translation type="unfinished">Programmet råkade ut för ett allvarligt fel.</translation>
+        <translation>Ett allvarligt fel uppstod i programmet.</translation>
     </message>
     <message>
         <source>%1 is already running!</source>
-        <translation type="unfinished">%1 körs redan!</translation>
+        <translation>%1 körs redan!</translation>
     </message>
     <message>
         <source>Another instance of %1 is already running.
@@ -6622,27 +6759,27 @@ Felmeddelande:
 Running two copies of the program at once may lead to data loss.
 
 Press OK to quit.</source>
-        <translation type="unfinished">En annan instans av %1 körs redan.
+        <translation>En annan instans av %1 körs redan.
 
-Att köra två kopior av programmet samtidigt kan leda till dataförlust.
+Om du kör två instanser av programmet samtidigt kan data gå förlorade.
 
 Tryck på OK för att avsluta.</translation>
     </message>
     <message>
         <source>Creation of empty Database file &apos;%1&apos; %2.</source>
-        <translation type="unfinished">Skapande av tom databasfil &apos;%1&apos; %2.</translation>
+        <translation>Försöket att skapa den tomma databasfilen ”%1” %2.</translation>
     </message>
     <message>
         <source>succeeded</source>
-        <translation type="unfinished">lyckades</translation>
+        <translation>lyckades</translation>
     </message>
     <message>
         <source>failed</source>
-        <translation type="unfinished">misslyckades</translation>
+        <translation>misslyckades</translation>
     </message>
     <message>
         <source>To use the newly-created file, rename it to &apos;%1&apos; and move it to directory %2.</source>
-        <translation type="unfinished">För att använda den nyskapade filen, byt namn på den till &apos;%1&apos; och flytta den till katalogen %2.</translation>
+        <translation>Byt namn på den nya filen till ”%1” och flytta den till katalogen %2 för att använda den.</translation>
     </message>
 </context>
 <context>
@@ -6661,19 +6798,19 @@ Tryck på OK för att avsluta.</translation>
     </message>
     <message>
         <source>&quot;%1&quot; cannot be read.</source>
-        <translation>&quot;%1&quot; kan ej läsas.</translation>
+        <translation>Det går inte att läsa ”%1”.</translation>
     </message>
     <message>
         <source>New Version</source>
-        <translation>Ny Version</translation>
+        <translation>Ny version</translation>
     </message>
     <message>
         <source>Version %1 is now available. Download it?</source>
-        <translation>Version %1 är nu tillgänglig. Ladda ner?</translation>
+        <translation>Version %1 finns nu tillgänglig. Vill du hämta den?</translation>
     </message>
     <message>
         <source>Stop bothering you about new versions?</source>
-        <translation>Sluta störa dig angående nya versioner?</translation>
+        <translation>Vill du slippa meddelanden om nya versioner?</translation>
     </message>
     <message>
         <source>Database Failure</source>
@@ -6777,7 +6914,7 @@ Tryck på OK för att avsluta.</translation>
     </message>
     <message>
         <source>Fermentables</source>
-        <translation>Jäsbart</translation>
+        <translation>Jäsbara råvaror</translation>
     </message>
     <message>
         <source>Hops</source>
@@ -6805,7 +6942,7 @@ Tryck på OK för att avsluta.</translation>
     </message>
     <message>
         <source>Error attempting to create directory &quot;%1&quot;</source>
-        <translation>Ett fel uppstod när katalogen %1 skulle skapas</translation>
+        <translation>Kunde inte skapa katalogen ”%1”</translation>
     </message>
     <message>
         <source>Data directory &quot;%1&quot; is missing.  Some features will be unavaliable.</source>
@@ -6821,19 +6958,19 @@ Tryck på OK för att avsluta.</translation>
     </message>
     <message>
         <source>Connection Test</source>
-        <translation>Kopplingstest</translation>
+        <translation>Anslutningstest</translation>
     </message>
     <message>
         <source>Connection to database was successful</source>
-        <translation>Kopplingen till databsen lyckades</translation>
+        <translation>Anslutningen till databasen lyckades</translation>
     </message>
     <message>
         <source>Plaintext</source>
-        <translation>Ren text</translation>
+        <translation>Klartext</translation>
     </message>
     <message>
         <source>Passwords are saved in plaintext. We make no effort to hide, obscure or otherwise protect the password. By enabling this option, you take full responsibility for any potential problems.</source>
-        <translation>Lösenorden sparas som ren text. Inga försök att gömma, förvanska eller på annat sätt att skydda lösenorden utförs. Genom att välja detta alternativ så är du helt och hållet ansvarig för eventuella problem som kan uppstå.</translation>
+        <translation>Lösenord sparas i klartext. Brewtarget gör ingenting för att dölja, maskera eller på annat sätt skydda lösenorden. Om du aktiverar det här alternativet tar du fullt ansvar för eventuella problem.</translation>
     </message>
     <message>
         <source>Both</source>
@@ -6845,127 +6982,127 @@ Tryck på OK för att avsluta.</translation>
     </message>
     <message>
         <source>kg</source>
-        <translation type="unfinished">kg</translation>
+        <translation>kg</translation>
     </message>
     <message>
         <source>g</source>
-        <translation type="unfinished">g</translation>
+        <translation>g</translation>
     </message>
     <message>
         <source>mg</source>
-        <translation type="unfinished">mg</translation>
+        <translation>mg</translation>
     </message>
     <message>
         <source>lb</source>
-        <translation type="unfinished">lb</translation>
+        <translation>lb</translation>
     </message>
     <message>
         <source>oz</source>
-        <translation type="unfinished">oz</translation>
+        <translation>oz</translation>
     </message>
     <message>
         <source>L</source>
-        <translation type="unfinished">L</translation>
+        <translation>L</translation>
     </message>
     <message>
         <source>mL</source>
-        <translation type="unfinished">mL</translation>
+        <translation>mL</translation>
     </message>
     <message>
         <source>bbl</source>
-        <translation type="unfinished">bbl</translation>
+        <translation>bbl</translation>
     </message>
     <message>
         <source>gal</source>
-        <translation type="unfinished">gal</translation>
+        <translation>gal</translation>
     </message>
     <message>
         <source>qt</source>
-        <translation type="unfinished">qt</translation>
+        <translation>qt</translation>
     </message>
     <message>
         <source>cup</source>
-        <translation type="unfinished">cup</translation>
+        <translation>cup</translation>
     </message>
     <message>
         <source>tbsp</source>
-        <translation type="unfinished">tbsp</translation>
+        <translation>tbsp</translation>
     </message>
     <message>
         <source>tsp</source>
-        <translation type="unfinished">tsp</translation>
+        <translation>tsp</translation>
     </message>
     <message>
         <source>min</source>
-        <translation type="unfinished">min</translation>
+        <translation>min</translation>
     </message>
     <message>
         <source>s</source>
-        <translation type="unfinished">s</translation>
+        <translation>s</translation>
     </message>
     <message>
         <source>hr</source>
-        <translation type="unfinished">hr</translation>
+        <translation>hr</translation>
     </message>
     <message>
         <source>C</source>
-        <translation type="unfinished">C</translation>
+        <translation>C</translation>
     </message>
     <message>
         <source>F</source>
-        <translation type="unfinished">F</translation>
+        <translation>F</translation>
     </message>
     <message>
         <source>srm</source>
-        <translation type="unfinished">srm</translation>
+        <translation>srm</translation>
     </message>
     <message>
         <source>ebc</source>
-        <translation type="unfinished">ebc</translation>
+        <translation>ebc</translation>
     </message>
     <message>
         <source>sg</source>
-        <translation type="unfinished">sg</translation>
+        <translation>sg</translation>
     </message>
     <message>
         <source>P</source>
-        <translation type="unfinished">P</translation>
+        <translation>P</translation>
     </message>
     <message>
         <source>WK</source>
-        <translation type="unfinished">WK</translation>
+        <translation>WK</translation>
     </message>
     <message>
         <source>British Imperial</source>
-        <translation type="unfinished">Brittiska imperieenheter</translation>
+        <translation>Brittiska enheter</translation>
     </message>
     <message>
         <source>US Customary</source>
-        <translation type="unfinished">Amerikanska enheter (US Customary)</translation>
+        <translation>Amerikanska enheter</translation>
     </message>
     <message>
         <source>Metric</source>
-        <translation type="unfinished">Metriskt</translation>
+        <translation>Metriska enheter</translation>
     </message>
     <message>
         <source>SRM (Standard Reference Method)</source>
-        <translation type="unfinished">SRM (Standard Reference Method)</translation>
+        <translation>SRM (Standard Reference Method)</translation>
     </message>
     <message>
         <source>EBC (European Brewery Convention)</source>
-        <translation type="unfinished">EBC (European Brewery Convention)</translation>
+        <translation>EBC (European Brewery Convention)</translation>
     </message>
     <message>
         <source>SG (Specific Gravity)</source>
-        <translation type="unfinished">SG (specifik vikt)</translation>
+        <translation>SG (relativ densitet)</translation>
     </message>
     <message>
         <source>Plato</source>
-        <translation type="unfinished">Plato</translation>
+        <translation>Plato</translation>
     </message>
     <message>
         <source>Lintner</source>
-        <translation type="unfinished">Lintner</translation>
+        <translation>Lintner</translation>
     </message>
     <message>
         <source>Mass</source>
@@ -6973,19 +7110,19 @@ Tryck på OK för att avsluta.</translation>
     </message>
     <message>
         <source>Volume</source>
-        <translation type="unfinished">Volym</translation>
+        <translation>Volym</translation>
     </message>
     <message>
         <source>Time</source>
-        <translation type="unfinished">Tid</translation>
+        <translation>Tid</translation>
     </message>
     <message>
         <source>Color</source>
-        <translation type="unfinished">Färg</translation>
+        <translation>Färg</translation>
     </message>
     <message>
         <source>Density</source>
-        <translation type="unfinished">Densitet</translation>
+        <translation>Densitet</translation>
     </message>
     <message>
         <source>Mixed</source>
@@ -6997,65 +7134,65 @@ Tryck på OK för att avsluta.</translation>
     </message>
     <message>
         <source>Detailed (for debugging)</source>
-        <translation type="unfinished">Detaljerad (för felsökning)</translation>
+        <translation>Detaljerad (för felsökning)</translation>
     </message>
     <message>
         <source>Normal</source>
-        <translation type="unfinished">Normal</translation>
+        <translation>Normal</translation>
     </message>
     <message>
         <source>Warnings and Errors only</source>
-        <translation type="unfinished">Endast varningar och fel</translation>
+        <translation>Endast varningar och fel</translation>
     </message>
     <message>
         <source>Errors only</source>
-        <translation type="unfinished">Endast fel</translation>
+        <translation>Endast fel</translation>
     </message>
     <message>
         <source>Could not create new log file directory</source>
-        <translation type="unfinished">Kunde inte skapa ny katalog för loggfiler</translation>
+        <translation>Kunde inte skapa den nya loggkatalogen</translation>
     </message>
     <message>
         <source>Could not read new log file directory</source>
-        <translation type="unfinished">Kunde inte läsa ny katalog för loggfiler</translation>
+        <translation>Kunde inte läsa den nya loggkatalogen</translation>
     </message>
     <message>
         <source>Could not write to new log file directory</source>
-        <translation type="unfinished">Kunde inte skriva till ny katalog för loggfiler</translation>
+        <translation>Kunde inte skriva till den nya loggkatalogen</translation>
     </message>
     <message>
         <source> reverting to </source>
-        <translation type="unfinished"> återgår till </translation>
+        <translation> återgår till </translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Namn</translation>
+        <translation>Namn</translation>
     </message>
     <message>
         <source>Amount</source>
-        <translation type="unfinished">Mängd</translation>
+        <translation>Mängd</translation>
     </message>
     <message>
         <source>Alpha %</source>
-        <translation type="unfinished">Alfa %</translation>
+        <translation>Alfasyra (%)</translation>
     </message>
     <message>
         <source>Could not open PostgreSQL DB connection to %1.
 %2</source>
-        <translation type="unfinished">Kunde inte öppna PostgreSQL-databasanslutning till %1.
+        <translation>Kunde inte ansluta till PostgreSQL-databasen på %1.
 %2</translation>
     </message>
     <message>
         <source>Could not open SQLite DB file %1.
 %2</source>
-        <translation type="unfinished">Kunde inte öppna SQLite-databasfilen %1.
+        <translation>Kunde inte öppna SQLite-databasfilen %1.
 %2</translation>
     </message>
     <message>
         <source>Successfully read &quot;%1&quot;
 
 %2</source>
-        <translation type="unfinished">&quot;%1&quot; har lästs
+        <translation>Läste in ”%1”
 
 %2</translation>
     </message>
@@ -7063,7 +7200,7 @@ Tryck på OK för att avsluta.</translation>
         <source>Successfully wrote &quot;%1&quot;
 
 %2</source>
-        <translation type="unfinished">&quot;%1&quot; har skrivits
+        <translation>Skrev till ”%1”
 
 %2</translation>
     </message>
@@ -7073,11 +7210,11 @@ Tryck på OK för att avsluta.</translation>
 %2
 
 Log file may contain more details.</source>
-        <translation type="unfinished">Kunde inte importera data från &quot;%1&quot;
+        <translation>Kunde inte importera data från ”%1”
 
 %2
 
-Loggfilen kan innehålla mer information.</translation>
+Det kan finnas mer information i loggfilen.</translation>
     </message>
     <message>
         <source>Unable to write data to &quot;%1&quot;
@@ -7085,151 +7222,151 @@ Loggfilen kan innehålla mer information.</translation>
 %2
 
 Log file may contain more details.</source>
-        <translation type="unfinished">Kunde inte skriva data till &quot;%1&quot;
+        <translation>Kunde inte skriva data till ”%1”
 
 %2
 
-Loggfilen kan innehålla mer information.</translation>
+Det kan finnas mer information i loggfilen.</translation>
     </message>
     <message>
         <source>Could not open %1 for reading (error # %2)</source>
-        <translation type="unfinished">Kunde inte öppna %1 för läsning (fel nr %2)</translation>
+        <translation>Kunde inte öppna %1 för läsning (fel nr %2)</translation>
     </message>
     <message>
         <source>Universal Standard</source>
-        <translation type="unfinished">Universell standard</translation>
+        <translation>Universell standard</translation>
     </message>
     <message>
         <source>floz</source>
-        <translation type="unfinished">floz</translation>
+        <translation>floz</translation>
     </message>
     <message>
         <source>lovibond</source>
-        <translation type="unfinished">lovibond</translation>
+        <translation>lovibond</translation>
     </message>
     <message>
         <source>brix</source>
-        <translation type="unfinished">brix</translation>
+        <translation>brix</translation>
     </message>
     <message>
         <source>pH</source>
-        <translation type="unfinished">pH</translation>
+        <translation>pH</translation>
     </message>
     <message>
         <source>IBU</source>
-        <translation type="unfinished">IBU</translation>
+        <translation>IBU</translation>
     </message>
     <message>
         <source>vol</source>
-        <translation type="unfinished">vol</translation>
+        <translation>vol</translation>
     </message>
     <message>
         <source>mg/L</source>
-        <translation type="unfinished">mg/L</translation>
+        <translation>mg/L</translation>
     </message>
     <message>
         <source>ppm</source>
-        <translation type="unfinished">ppm</translation>
+        <translation>ppm</translation>
     </message>
     <message>
         <source>ppb</source>
-        <translation type="unfinished">ppb</translation>
+        <translation>ppb</translation>
     </message>
     <message>
         <source>cP</source>
-        <translation type="unfinished">cP</translation>
+        <translation>cP</translation>
     </message>
     <message>
         <source>mPa-s</source>
-        <translation type="unfinished">mPa-s</translation>
+        <translation>mPa-s</translation>
     </message>
     <message>
         <source>Bool</source>
-        <translation type="unfinished">Bool</translation>
+        <translation>Booleskt värde</translation>
     </message>
     <message>
         <source>Int</source>
-        <translation type="unfinished">Int</translation>
+        <translation>Heltal</translation>
     </message>
     <message>
         <source>UInt</source>
-        <translation type="unfinished">UInt</translation>
+        <translation>Heltal utan tecken</translation>
     </message>
     <message>
         <source>Double</source>
-        <translation type="unfinished">Double</translation>
+        <translation>Flyttal med dubbel precision</translation>
     </message>
     <message>
         <source>String</source>
-        <translation type="unfinished">String</translation>
+        <translation>Sträng</translation>
     </message>
     <message>
         <source>Enum</source>
-        <translation type="unfinished">Enum</translation>
+        <translation>Uppräkningstyp</translation>
     </message>
     <message>
         <source>Date</source>
-        <translation type="unfinished">Datum</translation>
+        <translation>Datum</translation>
     </message>
     <message>
         <source>RequiredConstant</source>
-        <translation type="unfinished">RequiredConstant</translation>
+        <translation>Obligatorisk konstant</translation>
     </message>
     <message>
         <source>Success!</source>
-        <translation type="unfinished">Klart!</translation>
+        <translation>Klart!</translation>
     </message>
     <message>
         <source>ERROR</source>
-        <translation type="unfinished">FEL</translation>
+        <translation>FEL</translation>
     </message>
     <message>
         <source>Open</source>
-        <translation type="unfinished">Öppna</translation>
+        <translation>Öppna</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Spara</translation>
+        <translation>Spara</translation>
     </message>
     <message>
         <source>Acidity</source>
-        <translation type="unfinished">Surhet</translation>
+        <translation>Surhet</translation>
     </message>
     <message>
         <source>Bitterness</source>
-        <translation type="unfinished">Bitterhetsgrad</translation>
+        <translation>Beska</translation>
     </message>
     <message>
         <source>Carbonation</source>
-        <translation type="unfinished">Kolsyrning</translation>
+        <translation>Kolsyrning</translation>
     </message>
     <message>
         <source>Viscosity</source>
-        <translation type="unfinished">Viskositet</translation>
+        <translation>Viskositet</translation>
     </message>
     <message>
         <source>Metric Alternate</source>
-        <translation type="unfinished">Metriskt alternativ</translation>
+        <translation>Alternativa metriska enheter</translation>
     </message>
     <message>
         <source>Lovibond</source>
-        <translation type="unfinished">Lovibond</translation>
+        <translation>Lovibond</translation>
     </message>
     <message>
         <source>Brix</source>
-        <translation type="unfinished">Brix</translation>
+        <translation>Brix</translation>
     </message>
     <message>
         <source>Windisch Kolbach</source>
-        <translation type="unfinished">Windisch Kolbach</translation>
+        <translation>Windisch Kolbach</translation>
     </message>
     <message>
         <source>Carbonation Volumes</source>
-        <translation type="unfinished">Kolsyrningsvolymer</translation>
+        <translation>Kolsyrehalt (volymer)</translation>
     </message>
     <message>
         <source>Carbonation Mass Per Volume</source>
-        <translation type="unfinished">Kolsyrning massa per volym</translation>
+        <translation>Koldioxidmassa per volymenhet</translation>
     </message>
     <message>
         <source>Not mashed</source>
@@ -7241,11 +7378,11 @@ Loggfilen kan innehålla mer information.</translation>
     </message>
     <message>
         <source>Diastatic Power</source>
-        <translation type="unfinished">Diastatisk kraft</translation>
+        <translation>Diastatisk kraft</translation>
     </message>
     <message>
         <source>Specific Heat Capacity</source>
-        <translation type="unfinished">Specifik värmekapacitet</translation>
+        <translation>Specifik värmekapacitet</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Calories per</source>
@@ -7257,11 +7394,11 @@ Loggfilen kan innehålla mer information.</translation>
     </message>
     <message>
         <source>c/g·C</source>
-        <translation type="unfinished">c/g·C</translation>
+        <translation>c/g·C</translation>
     </message>
     <message>
         <source>J/kg·K</source>
-        <translation type="unfinished">J/kg·K</translation>
+        <translation>J/kg·K</translation>
     </message>
     <message>
         <source>Add to Recipe</source>
@@ -7289,39 +7426,39 @@ Loggfilen kan innehålla mer information.</translation>
     </message>
     <message>
         <source>BTU/lb·F</source>
-        <translation type="unfinished">BTU/lb·F</translation>
+        <translation>BTU/lb·F</translation>
     </message>
     <message>
         <source>L/kg</source>
-        <translation type="unfinished">L/kg</translation>
+        <translation>L/kg</translation>
     </message>
     <message>
         <source>L/g</source>
-        <translation type="unfinished">L/g</translation>
+        <translation>L/g</translation>
     </message>
     <message>
         <source>m^3/kg</source>
-        <translation type="unfinished">m^3/kg</translation>
+        <translation>m^3/kg</translation>
     </message>
     <message>
         <source>floz/oz</source>
-        <translation type="unfinished">floz/oz</translation>
+        <translation>floz/oz</translation>
     </message>
     <message>
         <source>gal/lb</source>
-        <translation type="unfinished">gal/lb</translation>
+        <translation>gal/lb</translation>
     </message>
     <message>
         <source>qt/lb</source>
-        <translation type="unfinished">qt/lb</translation>
+        <translation>qt/lb</translation>
     </message>
     <message>
         <source>gal/oz</source>
-        <translation type="unfinished">gal/oz</translation>
+        <translation>gal/oz</translation>
     </message>
     <message>
         <source>ft^3/lb</source>
-        <translation type="unfinished">ft^3/lb</translation>
+        <translation>ft^3/lb</translation>
     </message>
     <message>
         <source>Failed to update the database.
@@ -7329,7 +7466,7 @@ Loggfilen kan innehålla mer information.</translation>
 See log file for details.
 
 Program will now exit.</source>
-        <translation type="unfinished">Det gick inte att uppdatera databasen.
+        <translation>Det gick inte att uppdatera databasen.
 
 Se loggfilen för mer information.
 
@@ -7337,283 +7474,283 @@ Programmet avslutas nu.</translation>
     </message>
     <message>
         <source>Record</source>
-        <translation type="unfinished">Post</translation>
+        <translation>Post</translation>
     </message>
     <message>
         <source>ListOfRecords</source>
-        <translation type="unfinished">ListOfRecords</translation>
+        <translation>Lista över poster</translation>
     </message>
     <message>
         <source>There were errors loading the following object store(s): %1</source>
-        <translation type="unfinished">Det uppstod fel vid inläsning av följande objektlager: %1</translation>
+        <translation>Det uppstod fel vid inläsning av följande objektlager: %1</translation>
     </message>
     <message>
         <source>Count</source>
-        <translation type="unfinished">Antal</translation>
+        <translation>Antal</translation>
     </message>
     <message>
         <source>Mass or Volume</source>
-        <translation type="unfinished">Massa eller volym</translation>
+        <translation>Massa eller volym</translation>
     </message>
     <message>
         <source>Mass, Volume or Count</source>
-        <translation type="unfinished">Massa, volym eller antal</translation>
+        <translation>Massa, volym eller antal</translation>
     </message>
     <message>
         <source>(№)</source>
-        <translation type="unfinished">(№)</translation>
+        <translation>(№)</translation>
     </message>
     <message>
         <source>Weight (Mass)</source>
-        <translation type="unfinished">Vikt (massa)</translation>
+        <translation>Vikt (massa)</translation>
     </message>
     <message>
         <source>Mass Fraction or Concentration</source>
-        <translation type="unfinished">Massandel eller koncentration</translation>
+        <translation>Massandel eller koncentration</translation>
     </message>
     <message>
         <source>Brewing Concentration</source>
-        <translation type="unfinished">Bryggkoncentration</translation>
+        <translation>Bryggkoncentration</translation>
     </message>
     <message>
         <source>weeks</source>
-        <translation type="unfinished">veckor</translation>
+        <translation>veckor</translation>
     </message>
     <message>
         <source>days</source>
-        <translation type="unfinished">dagar</translation>
+        <translation>dagar</translation>
     </message>
     <message>
         <source>Resource directory %1 is missing.  Without this directory and its contents, the software will not operate correctly and may terminate abruptly.</source>
-        <translation type="unfinished">Resurskatalogen %1 saknas.  Utan denna katalog och dess innehåll fungerar programmet inte korrekt och kan avslutas abrupt.</translation>
+        <translation>Resurskatalogen %1 saknas. Utan katalogen och dess innehåll fungerar programmet inte som det ska och kan avslutas oväntat.</translation>
     </message>
     <message>
         <source>%1 Catalog / Database</source>
-        <translation type="unfinished">%1-katalog/databas</translation>
+        <translation>Katalog/databas – %1</translation>
     </message>
     <message>
         <source>Create new %1</source>
-        <translation type="unfinished">Skapa ny %1</translation>
+        <translation>Skapa ny %1</translation>
     </message>
     <message>
         <source>Edit selected %1</source>
-        <translation type="unfinished">Redigera vald %1</translation>
+        <translation>Redigera vald %1</translation>
     </message>
     <message>
         <source>%1 name</source>
-        <translation type="unfinished">Namn på %1</translation>
+        <translation type="obsolete">Namn på %1</translation>
     </message>
     <message>
         <source>%1 name:</source>
-        <translation type="unfinished">Namn på %1:</translation>
+        <translation type="obsolete">Namn på %1:</translation>
     </message>
     <message>
         <source>Merge Database</source>
-        <translation type="unfinished">Sammanfoga databas</translation>
+        <translation>Slå samman databaser</translation>
     </message>
     <message>
         <source>New ingredients etc are available. Would you like to add them to your database?</source>
-        <translation type="unfinished">Nya ingredienser m.m. finns tillgängliga. Vill du lägga till dem i din databas?</translation>
+        <translation>Det finns bland annat nya ingredienser. Vill du lägga till de nya uppgifterna i databasen?</translation>
     </message>
     <message>
         <source>Error matching %1 file pattern in %2 directory</source>
-        <translation type="unfinished">Fel vid matchning av filmönstret %1 i katalogen %2</translation>
+        <translation>Fel vid matchning av filmönstret %1 i katalogen %2</translation>
     </message>
     <message>
         <source>mIBU</source>
-        <translation type="unfinished">mIBU</translation>
+        <translation>mIBU</translation>
     </message>
     <message>
         <source>Length</source>
-        <translation type="unfinished">Längd</translation>
+        <translation>Längd</translation>
     </message>
     <message>
         <source>cm</source>
-        <translation type="unfinished">cm</translation>
+        <translation>cm</translation>
     </message>
     <message>
         <source>mm</source>
-        <translation type="unfinished">mm</translation>
+        <translation>mm</translation>
     </message>
     <message>
         <source>m</source>
-        <translation type="unfinished">m</translation>
+        <translation>m</translation>
     </message>
     <message>
         <source>in</source>
-        <translation type="unfinished">in</translation>
+        <translation>in</translation>
     </message>
     <message>
         <source>ft</source>
-        <translation type="unfinished">ft</translation>
+        <translation>ft</translation>
     </message>
     <message>
         <source>No</source>
-        <translation type="unfinished">Nej</translation>
+        <translation>Nej</translation>
     </message>
     <message>
         <source>Yes</source>
-        <translation type="unfinished">Ja</translation>
+        <translation>Ja</translation>
     </message>
     <message>
         <source>Boil for %1</source>
-        <translation type="unfinished">Kokning för %1</translation>
+        <translation>Kok för %1</translation>
     </message>
     <message>
         <source>Automatically created by BeerXML import</source>
-        <translation type="unfinished">Skapad automatiskt vid BeerXML-import</translation>
+        <translation>Skapad automatiskt vid BeerXML-import</translation>
     </message>
     <message>
         <source>Fermentation for %1</source>
-        <translation type="unfinished">Jäsning för %1</translation>
+        <translation>Jäsning för %1</translation>
     </message>
     <message>
         <source>Primary Fermentation Step for %1</source>
-        <translation type="unfinished">Primärjäsningssteg för %1</translation>
+        <translation>Primärjäsningssteg för %1</translation>
     </message>
     <message>
         <source>Secondary Fermentation Step for %1</source>
-        <translation type="unfinished">Sekundärjäsningssteg för %1</translation>
+        <translation>Sekundärjäsningssteg för %1</translation>
     </message>
     <message>
         <source>Tertiary Fermentation Step for %1</source>
-        <translation type="unfinished">Tertiärjäsningssteg för %1</translation>
+        <translation>Tertiärjäsningssteg för %1</translation>
     </message>
     <message>
         <source>Basque</source>
-        <translation type="unfinished">Baskiska</translation>
+        <translation>Baskiska</translation>
     </message>
     <message>
         <source>Catalan</source>
-        <translation type="unfinished">Katalanska</translation>
+        <translation>Katalanska</translation>
     </message>
     <message>
         <source>Chinese</source>
-        <translation type="unfinished">Kinesiska</translation>
+        <translation>Kinesiska</translation>
     </message>
     <message>
         <source>Czech</source>
-        <translation type="unfinished">Tjeckiska</translation>
+        <translation>Tjeckiska</translation>
     </message>
     <message>
         <source>Danish</source>
-        <translation type="unfinished">Danska</translation>
+        <translation>Danska</translation>
     </message>
     <message>
         <source>Dutch</source>
-        <translation type="unfinished">Holländska</translation>
+        <translation>Nederländska</translation>
     </message>
     <message>
         <source>English</source>
-        <translation type="unfinished">Engelska</translation>
+        <translation>Engelska</translation>
     </message>
     <message>
         <source>Estonian</source>
-        <translation type="unfinished">Estniska</translation>
+        <translation>Estniska</translation>
     </message>
     <message>
         <source>French</source>
-        <translation type="unfinished">Franska</translation>
+        <translation>Franska</translation>
     </message>
     <message>
         <source>Galician</source>
-        <translation type="unfinished">Galiciska</translation>
+        <translation>Galiciska</translation>
     </message>
     <message>
         <source>German</source>
-        <translation type="unfinished">Tyska</translation>
+        <translation>Tyska</translation>
     </message>
     <message>
         <source>Greek</source>
-        <translation type="unfinished">Grekiska</translation>
+        <translation>Grekiska</translation>
     </message>
     <message>
         <source>Hungarian</source>
-        <translation type="unfinished">Ungerska</translation>
+        <translation>Ungerska</translation>
     </message>
     <message>
         <source>Italian</source>
-        <translation type="unfinished">Italienska</translation>
+        <translation>Italienska</translation>
     </message>
     <message>
         <source>Latvian</source>
-        <translation type="unfinished">Lettiska</translation>
+        <translation>Lettiska</translation>
     </message>
     <message>
         <source>Norwegian Bokmål</source>
-        <translation type="unfinished">Norskt bokmål</translation>
+        <translation>Norskt bokmål</translation>
     </message>
     <message>
         <source>Polish</source>
-        <translation type="unfinished">Polska</translation>
+        <translation>Polska</translation>
     </message>
     <message>
         <source>Portuguese</source>
-        <translation type="unfinished">Portugisiska</translation>
+        <translation>Portugisiska</translation>
     </message>
     <message>
         <source>Russian</source>
-        <translation type="unfinished">Ryska</translation>
+        <translation>Ryska</translation>
     </message>
     <message>
         <source>Serbian</source>
-        <translation type="unfinished">Serbiska</translation>
+        <translation>Serbiska</translation>
     </message>
     <message>
         <source>Spanish</source>
-        <translation type="unfinished">Spanska</translation>
+        <translation>Spanska</translation>
     </message>
     <message>
         <source>Swedish</source>
-        <translation type="unfinished">Svenska</translation>
+        <translation>Svenska</translation>
     </message>
     <message>
         <source>Turkish</source>
-        <translation type="unfinished">Turkiska</translation>
+        <translation>Turkiska</translation>
     </message>
     <message>
         <source>None!</source>
-        <translation type="unfinished">Inga!</translation>
+        <translation>Inga!</translation>
     </message>
     <message>
         <source>pt</source>
-        <translation type="unfinished">pt</translation>
+        <translation>pt</translation>
     </message>
     <message>
         <source>Mosher&apos;s approximation</source>
-        <translation type="unfinished">Moshers metod</translation>
+        <translation>Moshers metod</translation>
     </message>
     <message>
         <source>Daniel&apos;s approximation</source>
-        <translation type="unfinished">Daniels metod</translation>
+        <translation>Daniels metod</translation>
     </message>
     <message>
         <source>Morey&apos;s approximation</source>
-        <translation type="unfinished">Moreys metod</translation>
+        <translation>Moreys metod</translation>
     </message>
     <message>
         <source>Tinseth&apos;s approximation</source>
-        <translation type="unfinished">Tinseths metod</translation>
+        <translation>Tinseths metod</translation>
     </message>
     <message>
         <source>Rager&apos;s approximation</source>
-        <translation type="unfinished">Ragers metod</translation>
+        <translation>Ragers metod</translation>
     </message>
     <message>
         <source>Noonan&apos;s approximation</source>
-        <translation type="unfinished">Noonans metod</translation>
+        <translation>Noonans metod</translation>
     </message>
     <message>
         <source>Filter search</source>
-        <translation type="unfinished">Filtrera sökning</translation>
+        <translation>Filtrera sökning</translation>
     </message>
     <message>
         <source>Delete selected %1</source>
-        <translation type="unfinished">Ta bort vald %1</translation>
+        <translation>Ta bort vald %1</translation>
     </message>
     <message>
         <source>Heat Capacity</source>
-        <translation type="unfinished">Värmekapacitet</translation>
+        <translation>Värmekapacitet</translation>
     </message>
     <message>
         <source>Heat Capacity Kilocalories per</source>
@@ -7625,211 +7762,211 @@ Programmet avslutas nu.</translation>
     </message>
     <message>
         <source>kc/C</source>
-        <translation type="unfinished">kc/C</translation>
+        <translation>kc/C</translation>
     </message>
     <message>
         <source>J/K</source>
-        <translation type="unfinished">J/K</translation>
+        <translation>J/K</translation>
     </message>
     <message>
         <source>BTU/F</source>
-        <translation type="unfinished">BTU/F</translation>
+        <translation>BTU/F</translation>
     </message>
     <message>
         <source>Set selected %1 for current recipe</source>
-        <translation type="unfinished">Ange vald %1 för aktuellt recept</translation>
+        <translation>Ange vald %1 för aktuellt recept</translation>
     </message>
     <message>
         <source>Add selected %1 to current recipe</source>
-        <translation type="unfinished">Lägg till vald %1 i aktuellt recept</translation>
+        <translation>Lägg till vald %1 i aktuellt recept</translation>
     </message>
     <message>
         <source>Formula</source>
-        <translation type="unfinished">Formel</translation>
+        <translation>Formel</translation>
     </message>
     <message>
         <source>Could not open &quot;%1&quot; for writing</source>
-        <translation type="unfinished">Kunde inte öppna &quot;%1&quot; för skrivning</translation>
+        <translation>Kunde inte öppna ”%1” för skrivning</translation>
     </message>
     <message>
         <source>Did not recognise file extension on &quot;%1&quot; so nothing read.</source>
-        <translation type="unfinished">Kände inte igen filändelsen på &quot;%1&quot;, så inget lästes.</translation>
+        <translation>Filtillägget för ”%1” kändes inte igen. Inga data lästes in.</translation>
     </message>
     <message>
         <source>Yeasts</source>
-        <translation type="unfinished">Jäst</translation>
+        <translation>Jäst</translation>
     </message>
     <message>
         <source>Enter filter</source>
-        <translation type="unfinished">Ange filter</translation>
+        <translation>Ange filter</translation>
     </message>
     <message>
         <source>Add %1 to %2</source>
-        <translation type="unfinished">Lägg till %1 i %2</translation>
+        <translation>Lägg till %1 i %2</translation>
     </message>
     <message>
         <source>Stock</source>
-        <translation type="unfinished">Förråd</translation>
+        <translation>Lager</translation>
     </message>
     <message>
         <source>No stock available.</source>
-        <translation type="unfinished">Inget i förråd.</translation>
+        <translation>Finns inte i lager.</translation>
     </message>
     <message>
         <source>Show stock purchases</source>
-        <translation type="unfinished">Visa inköp till förråd</translation>
+        <translation>Visa lagerinköp</translation>
     </message>
     <message>
         <source>New stock purchase</source>
-        <translation type="unfinished">Nytt inköp till förråd</translation>
+        <translation>Nytt lagerinköp</translation>
     </message>
     <message>
         <source>Stock Purchases (Inventory)</source>
-        <translation type="unfinished">Inköp (förråd)</translation>
+        <translation>Lagerinköp (lagersaldo)</translation>
     </message>
     <message>
         <source>New Data</source>
-        <translation type="unfinished">Nya data</translation>
+        <translation>Nya data</translation>
     </message>
     <message>
         <source>Stop bothering you about new data?</source>
-        <translation type="unfinished">Sluta störa dig om nya data?</translation>
+        <translation>Vill du slippa meddelanden om nya data?</translation>
     </message>
     <message>
         <source>°C</source>
-        <translation type="unfinished">°C</translation>
+        <translation>°C</translation>
     </message>
     <message>
         <source>°F</source>
-        <translation type="unfinished">°F</translation>
+        <translation>°F</translation>
     </message>
     <message>
         <source>DotBeer, BeerJSON and BeerXML files (*.beer *.json *.xml);;DotBeer files (*.beer);;BeerJSON files (*.json);;BeerXML files (*.xml)</source>
-        <translation type="unfinished">DotBeer-, BeerJSON- och BeerXML-filer (*.beer *.json *.xml);;DotBeer-filer (*.beer);;BeerJSON-filer (*.json);;BeerXML-filer (*.xml)</translation>
+        <translation>DotBeer-, BeerJSON- och BeerXML-filer (*.beer *.json *.xml);;DotBeer-filer (*.beer);;BeerJSON-filer (*.json);;BeerXML-filer (*.xml)</translation>
     </message>
     <message>
         <source>DotBeer format (*.beer);;BeerJSON format (*.json);;BeerXML format (*.xml)</source>
-        <translation type="unfinished">DotBeer-format (*.beer);;BeerJSON-format (*.json);;BeerXML-format (*.xml)</translation>
+        <translation>DotBeer-format (*.beer);;BeerJSON-format (*.json);;BeerXML-format (*.xml)</translation>
     </message>
     <message>
         <source>Gravity Points</source>
-        <translation type="unfinished">Densitetspunkter</translation>
+        <translation>Densitetspoäng</translation>
     </message>
     <message>
         <source>points</source>
-        <translation type="unfinished">punkter</translation>
+        <translation>poäng</translation>
     </message>
     <message>
         <source>Success (%1)</source>
-        <translation type="unfinished">Lyckades (%1)</translation>
+        <translation>Lyckades (%1)</translation>
     </message>
     <message>
         <source>Warning (%1)</source>
-        <translation type="unfinished">Varning (%1)</translation>
+        <translation>Varning (%1)</translation>
     </message>
     <message>
         <source>Recoverable Error (%1)</source>
-        <translation type="unfinished">Åtgärdbart fel (%1)</translation>
+        <translation>Fel som kan åtgärdas (%1)</translation>
     </message>
     <message>
         <source>Fatal Error (%1)</source>
-        <translation type="unfinished">Allvarligt fel (%1)</translation>
+        <translation>Allvarligt fel (%1)</translation>
     </message>
     <message>
         <source>Unrecognised (%1)</source>
-        <translation type="unfinished">Okänd (%1)</translation>
+        <translation>Okänd (%1)</translation>
     </message>
     <message>
         <source>List-Of-Records</source>
-        <translation type="unfinished">List-Of-Records</translation>
+        <translation>Lista över poster</translation>
     </message>
     <message>
         <source>Measurement-With-Units</source>
-        <translation type="unfinished">Measurement-With-Units</translation>
+        <translation>Mätvärde med enhet</translation>
     </message>
     <message>
         <source>One-Of-Measurements-With-Units</source>
-        <translation type="unfinished">One-Of-Measurements-With-Units</translation>
+        <translation>Ett av flera mätvärden med enheter</translation>
     </message>
     <message>
         <source>Single-Unit-Value</source>
-        <translation type="unfinished">Single-Unit-Value</translation>
+        <translation>Värde med en enda enhet</translation>
     </message>
     <message>
         <source>Required-Constant</source>
-        <translation type="unfinished">Required-Constant</translation>
+        <translation>Obligatorisk konstant</translation>
     </message>
     <message>
         <source>Folder-Path</source>
-        <translation type="unfinished">Folder-Path</translation>
+        <translation>Mappsökväg</translation>
     </message>
     <message>
         <source>%1 errors found in JSON file.  First error at %2: schema condition %3 is violated because &quot;%4&quot;</source>
-        <translation type="unfinished">%1 fel hittades i JSON-filen.  Första felet vid %2: schemavillkoret %3 bryts eftersom &quot;%4&quot;</translation>
+        <translation>%1 fel hittades i JSON-filen. Det första felet finns vid %2. Schemavillkoret %3 är inte uppfyllt eftersom ”%4”</translation>
     </message>
     <message>
         <source>Local-ID</source>
-        <translation type="unfinished">Local-ID</translation>
+        <translation>Lokalt ID</translation>
     </message>
     <message>
         <source>Volume per Mass</source>
-        <translation type="unfinished">Volym per massa</translation>
+        <translation>Volym per massenhet</translation>
     </message>
     <message>
         <source>Energy per Volume</source>
-        <translation type="unfinished">Energi per volym</translation>
+        <translation>Energi per volymenhet</translation>
     </message>
     <message>
         <source>kcal/L</source>
-        <translation type="unfinished">kcal/L</translation>
+        <translation>kcal/L</translation>
     </message>
     <message>
         <source>kcal/50cl</source>
-        <translation type="unfinished">kcal/50cl</translation>
+        <translation>kcal/50cl</translation>
     </message>
     <message>
         <source>kcal/33cl</source>
-        <translation type="unfinished">kcal/33cl</translation>
+        <translation>kcal/33cl</translation>
     </message>
     <message>
         <source>kcal/25cl</source>
-        <translation type="unfinished">kcal/25cl</translation>
+        <translation>kcal/25cl</translation>
     </message>
     <message>
         <source>kcal/100ml</source>
-        <translation type="unfinished">kcal/100ml</translation>
+        <translation>kcal/100ml</translation>
     </message>
     <message>
         <source>kcal/pt</source>
-        <translation type="unfinished">kcal/pt</translation>
+        <translation>kcal/pt</translation>
     </message>
     <message>
         <source>kcal/12floz</source>
-        <translation type="unfinished">kcal/12floz</translation>
+        <translation>kcal/12floz</translation>
     </message>
     <message>
         <source>kJ/100ml</source>
-        <translation type="unfinished">kJ/100ml</translation>
+        <translation>kJ/100ml</translation>
     </message>
     <message>
         <source>Date-Time-With-Timezone</source>
-        <translation type="unfinished">Date-Time-With-Timezone</translation>
+        <translation>Datum och tid med tidszon</translation>
     </message>
     <message>
         <source>Date-or-Date-Time-Local</source>
-        <translation type="unfinished">Date-or-Date-Time-Local</translation>
+        <translation>Datum eller lokalt datum och klockslag</translation>
     </message>
     <message>
         <source>This file was written using version %1 of the dotBeer format, which is newer than the version this version of %2 supports (%3).  You may need a newer version of %2 to read it.</source>
-        <translation type="unfinished">Denna fil skrevs med version %1 av dotBeer-formatet, som är nyare än den version som denna version av %2 stöder (%3).  Du kan behöva en nyare version av %2 för att läsa den.</translation>
+        <translation>Filen skrevs med version %1 av dotBeer-formatet. Det är en nyare version än den som %2 stöder (%3). Du kan behöva en nyare version av %2 för att läsa filen.</translation>
     </message>
     <message>
         <source>Mash step for %1</source>
-        <translation type="unfinished">Mäsksteg för %1</translation>
+        <translation>Mäsksteg för %1</translation>
     </message>
     <message>
         <source>Primary fermentation for %1</source>
-        <translation type="unfinished">Primärjäsning för %1</translation>
+        <translation>Primärjäsning för %1</translation>
     </message>
     <message>
         <source>Specific Heat Capacity BTUs per</source>
@@ -7841,141 +7978,161 @@ Programmet avslutas nu.</translation>
     </message>
     <message>
         <source>Garetz&apos;s approximation</source>
-        <translation type="unfinished">Garetz metod</translation>
+        <translation>Garetz metod</translation>
     </message>
     <message>
         <source>Daniels&apos; approximation</source>
-        <translation type="unfinished">Daniels metod</translation>
+        <translation>Daniels metod</translation>
     </message>
     <message>
         <source>SMPH</source>
-        <translation type="unfinished">SMPH</translation>
+        <translation>SMPH</translation>
     </message>
     <message>
         <source>Very Clear</source>
-        <translation type="unfinished">Mycket klar</translation>
+        <translation>Mycket klar</translation>
     </message>
     <message>
         <source>Clear</source>
-        <translation type="unfinished">Klar</translation>
+        <translation>Klar</translation>
     </message>
     <message>
         <source>Somewhat Clear</source>
-        <translation type="unfinished">Ganska klar</translation>
+        <translation>Ganska klar</translation>
     </message>
     <message>
         <source>Average</source>
-        <translation type="unfinished">Medel</translation>
+        <translation>Medel</translation>
     </message>
     <message>
         <source>Somewhat Cloudy</source>
-        <translation type="unfinished">Något grumlig</translation>
+        <translation>Något grumlig</translation>
     </message>
     <message>
         <source>Cloudy</source>
-        <translation type="unfinished">Grumlig</translation>
+        <translation>Grumlig</translation>
     </message>
     <message>
         <source>Very Cloudy</source>
-        <translation type="unfinished">Mycket grumlig</translation>
+        <translation>Mycket grumlig</translation>
     </message>
     <message>
         <source>Extremely Cloudy</source>
-        <translation type="unfinished">Extremt grumlig</translation>
+        <translation>Extremt grumlig</translation>
     </message>
     <message>
         <source>Could not load the %1 database driver (%2).</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunde inte läsa in databasdrivrutinen för %1 (%2).</translation>
     </message>
     <message>
         <source>This usually means that the PostgreSQL client library (libpq.dll) or one of its dependencies is missing from the folder where %1 is installed.  Try re-installing %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det innebär oftast att klientbiblioteket för PostgreSQL (libpq.dll) eller något av dess beroenden saknas i mappen där %1 är installerat. Prova att installera om %1.</translation>
     </message>
     <message>
         <source>PostgreSQL support is not currently included in the Mac version of %1.  For now, you will need to build %1 from source to use PostgreSQL.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mac-versionen av %1 saknar för närvarande stöd för PostgreSQL. Om du vill använda PostgreSQL behöver du tills vidare bygga %1 från källkoden.</translation>
     </message>
     <message>
         <source>This usually means that Qt&apos;s PostgreSQL driver, or the PostgreSQL client library (libpq) on which it depends, is not installed.  On Debian, Ubuntu and similar, try installing the libqt6sql6-psql package (eg with &apos;sudo apt install libqt6sql6-psql&apos;).  On openSUSE, the package is qt6-sql-postgresql.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det innebär oftast att Qt:s drivrutin för PostgreSQL eller klientbiblioteket för PostgreSQL (libpq) som den kräver saknas. På Debian, Ubuntu och liknande system kan du prova att installera paketet libqt6sql6-psql (till exempel med ”sudo apt install libqt6sql6-psql”). På openSUSE heter paketet qt6-sql-postgresql.</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Calories per ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifik värmekapacitet i kalorier per …</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Joules per ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifik värmekapacitet i joule per …</translation>
     </message>
     <message>
         <source>Specific Heat Capacity BTUs per ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Specifik värmekapacitet i BTU per …</translation>
     </message>
     <message>
         <source>Heat Capacity Kilocalories per ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Värmekapacitet i kilokalorier per …</translation>
     </message>
     <message>
         <source>Heat Capacity Joules per ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Värmekapacitet i joule per …</translation>
     </message>
     <message>
         <source>Heat Capacity BTUs per ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Värmekapacitet i BTU per …</translation>
     </message>
     <message>
         <source>Novotný (quadratic)</source>
-        <translation type="unfinished"></translation>
+        <translation>Novotný (kvadratisk)</translation>
     </message>
     <message>
         <source>Novotný (linear)</source>
-        <translation type="unfinished"></translation>
+        <translation>Novotný (linjär)</translation>
     </message>
     <message>
         <source>Terrill (cubic)</source>
-        <translation type="unfinished"></translation>
+        <translation>Terrill (kubisk)</translation>
     </message>
     <message>
         <source>Terrill (linear)</source>
-        <translation type="unfinished"></translation>
+        <translation>Terrill (linjär)</translation>
     </message>
     <message>
         <source>Stock purchases can only be exported to dotBeer (.beer) files, so nothing was exported to &quot;%1&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lagerinköp kan bara exporteras till dotBeer-filer (.beer). Därför exporterades ingenting till ”%1”.</translation>
     </message>
     <message numerus="yes">
         <source>%n stock use(s) referred to a brew log of a recipe that was not exported with them, so those references to brew logs were not written.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n lageruttag hänvisade till bryggdagboken för ett recept som inte följde med vid exporten. Därför utelämnades hänvisningen till bryggdagboken.</numerusform>
+            <numerusform>%n lageruttag hänvisade till bryggdagböcker för recept som inte följde med vid exporten. Därför utelämnades hänvisningarna till bryggdagböckerna.</numerusform>
         </translation>
     </message>
     <message>
         <source>Stock purchase &quot;%1&quot; was not exported, because it has neither an order date nor a received date.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lagerinköpet ”%1” exporterades inte eftersom både beställningsdatum och mottagningsdatum saknas.</translation>
     </message>
     <message>
         <source>Currency-Amount</source>
-        <translation type="unfinished"></translation>
+        <translation>Valutabelopp</translation>
     </message>
     <message>
         <source>Unit</source>
-        <translation type="unfinished">Enhet</translation>
+        <translation>Enhet</translation>
     </message>
     <message>
         <source>FolderPath</source>
-        <translation type="unfinished"></translation>
+        <translation>Mappsökväg</translation>
+    </message>
+    <message>
+        <source>DotBeer format (*.beer)</source>
+        <translation>DotBeer-format (*.beer)</translation>
+    </message>
+    <message>
+        <source>Stock purchases were not exported, because only dotBeer (.beer) files support them.</source>
+        <translation>Lagerinköpen exporterades inte eftersom bara dotBeer-filer (.beer) stöder dem.</translation>
+    </message>
+    <message>
+        <source>Error writing &quot;%1&quot;: %2</source>
+        <translation>Fel vid skrivning till ”%1”: %2</translation>
+    </message>
+    <message>
+        <source>The value for &quot;%1&quot; in %2 cannot be exported as a BeerJSON integer.</source>
+        <translation>Värdet för ”%1” i %2 kan inte exporteras som ett heltal i BeerJSON.</translation>
+    </message>
+    <message>
+        <source>Whole-Value-With-Units</source>
+        <translation>Heltalsvärde med enhet</translation>
     </message>
 </context>
 <context>
     <name>Recipe</name>
     <message>
         <source>Add grains</source>
-        <translation>Tillsätt malt</translation>
+        <translation>Tillsätt malt och annan spannmål</translation>
     </message>
     <message>
         <source>Add </source>
-        <translation>Lägg till </translation>
+        <translation>Tillsätt </translation>
     </message>
     <message>
         <source>to the mash tun.</source>
@@ -7999,7 +8156,7 @@ Programmet avslutas nu.</translation>
     </message>
     <message>
         <source>Add %1 water at %2 to mash to bring it to %3.</source>
-        <translation>Addera %1 vatten vid %2 till mäsken för att få den till %3.</translation>
+        <translation>Tillsätt %1 vatten med temperaturen %2 till mäsken så att den når %3.</translation>
     </message>
     <message>
         <source>Heat mash to %1.</source>
@@ -8007,11 +8164,11 @@ Programmet avslutas nu.</translation>
     </message>
     <message>
         <source>Bring %1 of the mash to a boil and return to the mash tun to bring it to %2.</source>
-        <translation>Koka %1 av mäsken och häll tillbaka det i mäsktunnan för att nå %2.</translation>
+        <translation>Koka upp %1 av mäsken och häll tillbaka den i mäsktunnan så att mäsken når %2.</translation>
     </message>
     <message>
         <source> Hold for %1.</source>
-        <translation> Håll den här för %1.</translation>
+        <translation type="vanished"> Håll den här för %1.</translation>
     </message>
     <message>
         <source>Put %1 %2 into boil for %3.</source>
@@ -8067,7 +8224,7 @@ Programmet avslutas nu.</translation>
     </message>
     <message>
         <source>First wort hopping</source>
-        <translation>Humling av okokt mäsk</translation>
+        <translation>Förvörtshumling</translation>
     </message>
     <message>
         <source>You should now have %1 wort.</source>
@@ -8075,11 +8232,11 @@ Programmet avslutas nu.</translation>
     </message>
     <message>
         <source> Add %1 water to the kettle, bringing pre-boil volume to %2.</source>
-        <translation> Tillsätt %1 vatten till grytan så att volymen för kokning blir %2.</translation>
+        <translation> Tillsätt %1 vatten i kokkärlet så att volymen före kok blir %2.</translation>
     </message>
     <message>
         <source>Pre-boil</source>
-        <translation>Före kokning</translation>
+        <translation>Före kok</translation>
     </message>
     <message>
         <source>Boil or steep </source>
@@ -8087,41 +8244,41 @@ Programmet avslutas nu.</translation>
     </message>
     <message>
         <source>Boil/steep fermentables</source>
-        <translation>Koka/stöp de jäsbara</translation>
+        <translation>Koka eller stöp de jäsbara råvarorna</translation>
     </message>
     <message>
         <source>to the boil at knockout.</source>
-        <translation>till koket vid knockout.</translation>
+        <translation>i vörten vid kokslut.</translation>
     </message>
     <message>
         <source>Knockout additions</source>
-        <translation>Knockout tillägg</translation>
+        <translation>Givor vid kokslut</translation>
     </message>
     <message>
         <source>You should have %1 wort post-boil.</source>
-        <translation>Du bör ha %1 vört efter kokning.</translation>
+        <translation>Efter koket bör du ha %1 vört.</translation>
     </message>
     <message>
         <source>
 You anticipate losing %1 to trub and chiller loss.</source>
         <translation>
-Du förutses förlora %1 vid trub och chiller förlusten.</translation>
+Räkna med en förlust på %1 i druv och kylare.</translation>
     </message>
     <message>
         <source>
 Add %1 top up water into primary.</source>
         <translation>
-Lägg till %1 påfyllningsvatten till den primära satsen.</translation>
+Fyll på med %1 vatten i kärlet för primärjäsning.</translation>
     </message>
     <message>
         <source>
 The final volume in the primary is %1.</source>
         <translation>
-Primärens slutgiltiga volym är %1.</translation>
+Slutvolymen i kärlet för primärjäsning är %1.</translation>
     </message>
     <message>
         <source>Post boil</source>
-        <translation>Efter kokning</translation>
+        <translation>Efter kok</translation>
     </message>
     <message>
         <source>Boil time</source>
@@ -8137,15 +8294,15 @@ Primärens slutgiltiga volym är %1.</translation>
     </message>
     <message>
         <source>Start boil</source>
-        <translation>Starta kokningen</translation>
+        <translation>Starta koket</translation>
     </message>
     <message>
         <source>Flameout</source>
-        <translation>Flameout</translation>
+        <translation>Kokslut</translation>
     </message>
     <message>
         <source>Stop boiling the wort.</source>
-        <translation>Stoppa vörtkokningen.</translation>
+        <translation>Avsluta vörtkoket.</translation>
     </message>
     <message>
         <source>Cool wort and pitch </source>
@@ -8153,11 +8310,11 @@ Primärens slutgiltiga volym är %1.</translation>
     </message>
     <message>
         <source>%1 %2 yeast, </source>
-        <translation>%1 %2 jäst, </translation>
+        <translation type="vanished">%1 %2 jäst, </translation>
     </message>
     <message>
         <source>to the primary.</source>
-        <translation>till primären.</translation>
+        <translation>i kärlet för primärjäsning.</translation>
     </message>
     <message>
         <source>Pitch yeast</source>
@@ -8165,7 +8322,7 @@ Primärens slutgiltiga volym är %1.</translation>
     </message>
     <message>
         <source>Let ferment until FG is %1.</source>
-        <translation>Lät det jäsa till slutdensiteten är %1.</translation>
+        <translation>Låt jäsa tills slutdensiteten är %1.</translation>
     </message>
     <message>
         <source>Ferment</source>
@@ -8173,23 +8330,23 @@ Primärens slutgiltiga volym är %1.</translation>
     </message>
     <message>
         <source>Transfer beer to secondary.</source>
-        <translation>Överför ölen till sekundären.</translation>
+        <translation>Tappa om ölet till kärlet för sekundärjäsning.</translation>
     </message>
     <message>
         <source>Transfer to secondary</source>
-        <translation>Överför ill sekundären</translation>
+        <translation>Tappa om för sekundärjäsning</translation>
     </message>
     <message>
         <source>Add %1 %2 to boil at %3.</source>
-        <translation>Tillsätt %1 %2 till koket vid %3.</translation>
+        <translation>Tillsätt %1 %2 när %3 återstår av koktiden.</translation>
     </message>
     <message>
         <source>Raise water to boil and then remove from heat. Stir in  </source>
-        <translation>Värm vattnet tills det kokar och ta sedan bort det från värmekällan.  Rör i  </translation>
+        <translation>Koka upp vattnet och ta sedan bort kärlet från värmen. Rör ner  </translation>
     </message>
     <message>
         <source>Add Extracts to water</source>
-        <translation>Tillsätt extraktet till vattnet</translation>
+        <translation>Tillsätt extrakt i vattnet</translation>
     </message>
     <message>
         <source>%1 water to %2 </source>
@@ -8197,43 +8354,43 @@ Primärens slutgiltiga volym är %1.</translation>
     </message>
     <message>
         <source>Recipe</source>
-        <translation type="unfinished">Recept</translation>
+        <translation>Recept</translation>
     </message>
     <message>
         <source>Extract</source>
-        <translation type="unfinished">Extrakt</translation>
+        <translation>Extrakt</translation>
     </message>
     <message>
         <source>Partial Mash</source>
-        <translation type="unfinished">Delmäskning</translation>
+        <translation>Delmäskning</translation>
     </message>
     <message>
         <source>All Grain</source>
-        <translation type="unfinished">Helmalt</translation>
+        <translation>Helmalt</translation>
     </message>
     <message>
         <source>Cider</source>
-        <translation type="unfinished">Cider</translation>
+        <translation>Cider</translation>
     </message>
     <message>
         <source>Kombucha</source>
-        <translation type="unfinished">Kombucha</translation>
+        <translation>Kombucha</translation>
     </message>
     <message>
         <source>Soda</source>
-        <translation type="unfinished">Läsk</translation>
+        <translation>Läsk</translation>
     </message>
     <message>
         <source>Other</source>
-        <translation type="unfinished">Övrigt</translation>
+        <translation>Övrigt</translation>
     </message>
     <message>
         <source>Mead</source>
-        <translation type="unfinished">Mjöd</translation>
+        <translation>Mjöd</translation>
     </message>
     <message>
         <source>Wine</source>
-        <translation type="unfinished">Vin</translation>
+        <translation>Vin</translation>
     </message>
     <message>
         <source>Name</source>
@@ -8245,99 +8402,99 @@ Primärens slutgiltiga volym är %1.</translation>
     </message>
     <message>
         <source>Style</source>
-        <translation type="unfinished">Stil</translation>
+        <translation>Ölstil</translation>
     </message>
     <message>
         <source>Recipes</source>
-        <translation type="unfinished">Recept</translation>
+        <translation>Recept</translation>
     </message>
     <message>
         <source>unknown style</source>
-        <translation type="unfinished">Okänd stil</translation>
+        <translation>okänd ölstil</translation>
     </message>
     <message>
         <source>N/A</source>
-        <translation type="unfinished">Ej tillämplig</translation>
+        <translation>Ej tillämpligt</translation>
     </message>
     <message>
         <source>OG</source>
-        <translation type="unfinished">OG</translation>
+        <translation>OG</translation>
     </message>
     <message>
         <source>FG</source>
-        <translation type="unfinished">FG</translation>
+        <translation>FG</translation>
     </message>
     <message>
         <source>Color</source>
-        <translation type="unfinished">Färg</translation>
+        <translation>Färg</translation>
     </message>
     <message>
         <source>IBU</source>
-        <translation type="unfinished">IBU</translation>
+        <translation>IBU</translation>
     </message>
     <message>
         <source>Remove %1 from recipe</source>
-        <translation type="unfinished">Ta bort %1 från receptet</translation>
+        <translation>Ta bort %1 från receptet</translation>
     </message>
     <message>
         <source>ID in DB</source>
-        <translation type="unfinished">ID i databasen</translation>
+        <translation>ID i databasen</translation>
     </message>
     <message>
         <source>ABV</source>
-        <translation type="unfinished">ABV</translation>
+        <translation>Alkoholhalt (ABV)</translation>
     </message>
     <message>
         <source>Age</source>
-        <translation type="unfinished">Lagring</translation>
+        <translation>Lagringstid</translation>
     </message>
     <message>
         <source>Age Temp</source>
-        <translation type="unfinished">Lagringstemp</translation>
+        <translation>Lagringstemperatur</translation>
     </message>
     <message>
         <source>Ancestor ID</source>
-        <translation type="unfinished">Förfäders-ID</translation>
+        <translation>Ursprungsreceptets ID</translation>
     </message>
     <message>
         <source>Apparent Attenuation</source>
-        <translation type="unfinished">Skenbar förjäsningsgrad</translation>
+        <translation>Skenbar förjäsningsgrad</translation>
     </message>
     <message>
         <source>Assistant Brewer</source>
-        <translation type="unfinished">Assisterande bryggare</translation>
+        <translation>Assisterande bryggare</translation>
     </message>
     <message>
         <source>BatchSize</source>
-        <translation type="unfinished">Satsstorlek</translation>
+        <translation>Satsstorlek</translation>
     </message>
     <message>
         <source>Beer Acidity</source>
-        <translation type="unfinished">Ölets surhet</translation>
+        <translation>Ölets surhet</translation>
     </message>
     <message>
         <source>Boil</source>
-        <translation type="unfinished">Kokning</translation>
+        <translation>Kok</translation>
     </message>
     <message>
         <source>Boil Gravity</source>
-        <translation type="unfinished">Koktäthet</translation>
+        <translation>Densitet vid kokstart</translation>
     </message>
     <message>
         <source>Boil ID</source>
-        <translation type="unfinished">Kok-ID</translation>
+        <translation>Kok-ID</translation>
     </message>
     <message>
         <source>Boil Volume</source>
-        <translation type="unfinished">Kokvolym</translation>
+        <translation>Kokvolym</translation>
     </message>
     <message>
         <source>Brewer</source>
-        <translation type="unfinished">Bryggare</translation>
+        <translation>Bryggare</translation>
     </message>
     <message>
         <source>Calculations Enabled</source>
-        <translation type="unfinished">Beräkningar aktiverade</translation>
+        <translation>Beräkningar aktiverade</translation>
     </message>
     <message>
         <source>Calories Per 33cl</source>
@@ -8345,7 +8502,7 @@ Primärens slutgiltiga volym är %1.</translation>
     </message>
     <message>
         <source>Calories Per Liter</source>
-        <translation type="unfinished">Kalorier per liter</translation>
+        <translation>Energi (kcal/liter)</translation>
     </message>
     <message>
         <source>Calories Per US 12oz</source>
@@ -8353,15 +8510,15 @@ Primärens slutgiltiga volym är %1.</translation>
     </message>
     <message>
         <source>Calories Per US Pint</source>
-        <translation type="unfinished">Kalorier per US pint</translation>
+        <translation>Energi (kcal/amerikansk pint)</translation>
     </message>
     <message>
         <source>Carbonation Temperature</source>
-        <translation type="unfinished">Kolsyrningstemperatur</translation>
+        <translation>Kolsyrningstemperatur</translation>
     </message>
     <message>
         <source>Carbonation</source>
-        <translation type="unfinished">Kolsyrning</translation>
+        <translation>Kolsyrning</translation>
     </message>
     <message>
         <source>Date</source>
@@ -8369,119 +8526,119 @@ Primärens slutgiltiga volym är %1.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Effektivitet</translation>
+        <translation>Utbyte</translation>
     </message>
     <message>
         <source>Equipment</source>
-        <translation type="unfinished">Utrustning</translation>
+        <translation>Utrustning</translation>
     </message>
     <message>
         <source>Equipment ID</source>
-        <translation type="unfinished">Utrustnings-ID</translation>
+        <translation>Utrustnings-ID</translation>
     </message>
     <message>
         <source>Fermentable Additions</source>
-        <translation type="unfinished">Jäsbara tillsatser</translation>
+        <translation>Givor av jäsbara råvaror</translation>
     </message>
     <message>
         <source>Fermentation</source>
-        <translation type="unfinished">Jäsning</translation>
+        <translation>Jäsning</translation>
     </message>
     <message>
         <source>Fermentation ID</source>
-        <translation type="unfinished">Jäsnings-ID</translation>
+        <translation>Jäsnings-ID</translation>
     </message>
     <message>
         <source>Final Volume</source>
-        <translation type="unfinished">Slutvolym</translation>
+        <translation>Slutvolym</translation>
     </message>
     <message>
         <source>Forced Carbonation</source>
-        <translation type="unfinished">Tvångskolsyrning</translation>
+        <translation>Tvångskolsyrning</translation>
     </message>
     <message>
         <source>Grains In Mash</source>
-        <translation type="unfinished">Malt i mäsken</translation>
+        <translation>Spannmål i mäsken</translation>
     </message>
     <message>
         <source>Grains</source>
-        <translation type="unfinished">Malt</translation>
+        <translation>Spannmål</translation>
     </message>
     <message>
         <source>Hop Additions</source>
-        <translation type="unfinished">Humletillsatser</translation>
+        <translation>Humlegivor</translation>
     </message>
     <message>
         <source>IBUs</source>
-        <translation type="unfinished">IBUs</translation>
+        <translation>IBU</translation>
     </message>
     <message>
         <source>Instructions</source>
-        <translation type="unfinished">Instruktioner</translation>
+        <translation>Instruktioner</translation>
     </message>
     <message>
         <source>Keg Priming Factor</source>
-        <translation type="unfinished">Primingfaktor för fat</translation>
+        <translation>Primningsfaktor för fat</translation>
     </message>
     <message>
         <source>Locked</source>
-        <translation type="unfinished">Låst</translation>
+        <translation>Låst</translation>
     </message>
     <message>
         <source>Mash</source>
-        <translation type="unfinished">Mäskning</translation>
+        <translation>Mäskning</translation>
     </message>
     <message>
         <source>Mash ID</source>
-        <translation type="unfinished">Mäsk-ID</translation>
+        <translation>Mäskprofilens ID</translation>
     </message>
     <message>
         <source>Misc Additions</source>
-        <translation type="unfinished">Övriga tillsatser</translation>
+        <translation>Övriga tillsatser</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Anteckningar</translation>
+        <translation>Anteckningar</translation>
     </message>
     <message>
         <source>Points</source>
-        <translation type="unfinished">Punkter</translation>
+        <translation>Densitetspoäng</translation>
     </message>
     <message>
         <source>Post Boil Volume</source>
-        <translation type="unfinished">Volym efter kok</translation>
+        <translation>Volym efter kok</translation>
     </message>
     <message>
         <source>Priming Sugar Equiv</source>
-        <translation type="unfinished">Primingsocker ekv.</translation>
+        <translation>Omräkningsfaktor för primningssocker</translation>
     </message>
     <message>
         <source>Priming Sugar Name</source>
-        <translation type="unfinished">Primingsockrets namn</translation>
+        <translation>Primningssockrets namn</translation>
     </message>
     <message>
         <source>Style ID</source>
-        <translation type="unfinished">Stil-ID</translation>
+        <translation>Ölstilens ID</translation>
     </message>
     <message>
         <source>Taste Notes</source>
-        <translation type="unfinished">Smaknoteringar</translation>
+        <translation>Smaknoteringar</translation>
     </message>
     <message>
         <source>Taste Rating</source>
-        <translation type="unfinished">Smakbetyg</translation>
+        <translation>Smakbetyg</translation>
     </message>
     <message>
         <source>Type</source>
-        <translation type="unfinished">Typ</translation>
+        <translation>Typ</translation>
     </message>
     <message>
         <source>Wort From Mash</source>
-        <translation type="unfinished">Vört från mäsken</translation>
+        <translation>Vört från mäsken</translation>
     </message>
     <message>
         <source>Yeast Additions</source>
-        <translation type="unfinished">Jästtillsatser</translation>
+        <translation>Jästgivor</translation>
     </message>
     <message>
         <source>No</source>
@@ -8493,163 +8650,201 @@ Primärens slutgiltiga volym är %1.</translation>
     </message>
     <message>
         <source>Snapshots</source>
-        <translation type="unfinished">Ögonblicksbilder</translation>
+        <translation>Versioner</translation>
     </message>
     <message>
         <source>Put %1 %2 into mash%3.</source>
-        <translation type="unfinished">Lägg %1 %2 i mäsken%3.</translation>
+        <translation>Lägg %1 %2 i mäsken%3.</translation>
     </message>
     <message>
         <source>Put %1 %2 into first wort%3.</source>
-        <translation type="unfinished">Lägg %1 %2 i förstavörten%3.</translation>
+        <translation>Lägg %1 %2 i förvörten%3.</translation>
     </message>
     <message>
         <source>Steep %1 %2 in wort%3.</source>
-        <translation type="unfinished">Låt %1 %2 dra i vörten%3.</translation>
+        <translation>Låt %1 %2 dra i vörten%3.</translation>
     </message>
     <message>
         <source>Put %1 %2 into boil%3.</source>
-        <translation type="unfinished">Lägg %1 %2 i koket%3.</translation>
+        <translation>Låt %1 %2 koka med%3.</translation>
     </message>
     <message>
         <source>Put %1 %2 into primary%3.</source>
-        <translation type="unfinished">Lägg %1 %2 i primärjäsningen%3.</translation>
+        <translation>Lägg %1 %2 i kärlet för primärjäsning%3.</translation>
     </message>
     <message>
         <source>Put %1 %2 into secondary%3.</source>
-        <translation type="unfinished">Lägg %1 %2 i sekundärjäsningen%3.</translation>
+        <translation>Lägg %1 %2 i kärlet för sekundärjäsning%3.</translation>
     </message>
     <message>
         <source>Use %1 %2 at bottling%3.</source>
-        <translation type="unfinished">Använd %1 %2 vid buteljering%3.</translation>
+        <translation>Använd %1 %2 vid flasktappningen%3.</translation>
     </message>
     <message>
         <source> at end of %1</source>
-        <translation type="unfinished"> i slutet av %1</translation>
+        <translation> i slutet av steget ”%1”</translation>
     </message>
     <message>
         <source> for %1</source>
-        <translation type="unfinished"> i %1</translation>
+        <translation> i %1</translation>
     </message>
     <message>
         <source>%1 addition</source>
-        <translation type="unfinished">%1-tillsats</translation>
+        <translation>Giva (%1)</translation>
     </message>
     <message>
         <source>Brew Logs</source>
-        <translation type="unfinished">Bryggdagböcker</translation>
+        <translation>Bryggdagböcker</translation>
     </message>
     <message>
         <source>Date Created</source>
-        <translation type="unfinished">Skapad datum</translation>
+        <translation>Skapat</translation>
     </message>
     <message>
         <source>Base Water Profile</source>
-        <translation type="unfinished">Basvattenprofil</translation>
+        <translation>Vattenprofil för utgångsvattnet</translation>
     </message>
     <message>
         <source>Base Water Profile ID</source>
-        <translation type="unfinished">Basvattenprofilens ID</translation>
+        <translation>ID för utgångsvattnets profil</translation>
     </message>
     <message>
         <source>Target Water Profile</source>
-        <translation type="unfinished">Målvattenprofil</translation>
+        <translation>Målprofil för vattnet</translation>
     </message>
     <message>
         <source>Target Water Profile ID</source>
-        <translation type="unfinished">Målvattenprofilens ID</translation>
+        <translation>ID för vattnets målprofil</translation>
     </message>
     <message>
         <source>IBU Formula</source>
-        <translation type="unfinished">IBU-formel</translation>
+        <translation>IBU-formel</translation>
     </message>
     <message>
         <source>Percentage reverse-osmosis water in mash</source>
-        <translation type="unfinished">Andel omvänd osmos-vatten i mäsken</translation>
+        <translation>Andel vatten renat med omvänd osmos i mäsken</translation>
     </message>
     <message>
         <source>Percentage reverse-osmosis water in sparge</source>
-        <translation type="unfinished">Andel omvänd osmos-vatten i lakvattnet</translation>
+        <translation>Andel lakvatten renat med omvänd osmos</translation>
     </message>
     <message>
         <source>Put %1 %2 into fermentor%3.</source>
-        <translation type="unfinished">Lägg %1 %2 i jäskärlet%3.</translation>
+        <translation>Lägg %1 %2 i jäskärlet%3.</translation>
     </message>
     <message>
         <source>Add %1 to the mash tun.</source>
-        <translation type="unfinished">Tillsätt %1 i mäskkärlet.</translation>
+        <translation>Tillsätt %1 i mäsktunnan.</translation>
     </message>
     <message>
         <source>Bring %1 for upcoming infusions.</source>
-        <translation type="unfinished">Ta fram %1 till kommande infusioner.</translation>
+        <translation>Värm %1 inför kommande infusioner.</translation>
     </message>
     <message>
         <source>Do first wort hopping with %1.</source>
-        <translation type="unfinished">Gör förstavörtshumling med %1.</translation>
+        <translation>Humla förvörten med %1.</translation>
     </message>
     <message>
         <source>%1 water to %2</source>
-        <translation type="unfinished">%1 vatten till %2</translation>
+        <translation>%1 vatten till %2</translation>
     </message>
     <message>
         <source>Primary fermentation for %1</source>
-        <translation type="unfinished">Primärjäsning för %1</translation>
+        <translation>Primärjäsning för %1</translation>
     </message>
     <message>
         <source>Target Mash pH</source>
-        <translation type="unfinished">Mål-pH för mäsk</translation>
+        <translation>Önskat pH i mäsken</translation>
     </message>
     <message>
         <source>Keep Water in Sync</source>
-        <translation type="unfinished">Håll vattnet synkroniserat</translation>
+        <translation>Anpassa vattenbehandlingen till receptet</translation>
     </message>
     <message>
         <source>Use Mash Profile in FG Calculation</source>
-        <translation type="unfinished">Använd mäskprofil i FG-beräkning</translation>
+        <translation>Använd mäskprofilen vid beräkning av FG</translation>
     </message>
     <message>
         <source>Expected Wort Clarity</source>
-        <translation type="unfinished">Förväntad klarhet i vörten</translation>
+        <translation>Förväntad klarhet i vörten</translation>
     </message>
     <message>
         <source>
 You anticipate losing %1 with the hops.</source>
-        <translation type="unfinished"></translation>
+        <translation>
+Räkna med att %1 går förlorat med humlen.</translation>
     </message>
     <message>
         <source>Packaged Volume</source>
-        <translation type="unfinished"></translation>
+        <translation>Tappningsvolym</translation>
     </message>
     <message>
         <source>plus %1 extra, which will stay in the hot liquor tank</source>
-        <translation type="unfinished"></translation>
+        <translation>plus %1 extra som blir kvar i varmvattenkärlet</translation>
     </message>
     <message>
         <source>
 Allow for losing about %1 between the fermenter and packaging (what is left in the fermenter, including with any dry hops, and in any aging or packaging vessel).</source>
-        <translation type="unfinished"></translation>
+        <translation>
+Räkna med en förlust på cirka %1 från jäsning till tappning. Det är det som blir kvar i jäskärlet, även i eventuell torrhumle, samt i lagrings- och tappningskärl.</translation>
     </message>
     <message numerus="yes">
         <source>Used in %n recipe(s)</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Används i %n recept</numerusform>
             <numerusform>Används i %n recept</numerusform>
         </translation>
     </message>
     <message>
         <source>%1 for %2</source>
-        <translation type="unfinished">%1 för %2</translation>
+        <translation>%1 för %2</translation>
     </message>
     <message>
         <source>Treat Mash and Sparge Water Separately</source>
-        <translation type="unfinished"></translation>
+        <translation>Behandla mäskvatten och lakvatten separat</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 av %2</translation>
+    </message>
+    <message>
+        <source>the souring culture</source>
+        <translation>syrningskulturen</translation>
+    </message>
+    <message>
+        <source> and </source>
+        <translation> och </translation>
+    </message>
+    <message>
+        <source>Cool the wort to %1 (after a short boil if you are pasteurising it first) and pitch %2.</source>
+        <translation>Om du vill pastörisera vörten, ge den först ett kort uppkok. Kyl vörten till %1 och tillsätt %2.</translation>
+    </message>
+    <message>
+        <source>Bring the mash to %1 and pitch %2.</source>
+        <translation>Justera mäskens temperatur till %1 och tillsätt %2.</translation>
+    </message>
+    <message>
+        <source>The pH at the start should be about %1.</source>
+        <translation>Vid start bör pH-värdet vara cirka %1.</translation>
+    </message>
+    <message>
+        <source>Hold for about %1, or until the pH reaches %2.</source>
+        <translation>Håll temperaturen i cirka %1 eller tills pH-värdet når %2.</translation>
+    </message>
+    <message>
+        <source>Hold for %1.</source>
+        <translation>Håll temperaturen i %1.</translation>
+    </message>
+    <message>
+        <source>%1 of %2 %3 yeast, </source>
+        <translation>%1 av jästen %2, som är av typen %3, </translation>
     </message>
 </context>
 <context>
     <name>RecipeAddition</name>
     <message>
         <source>Recipe Addition</source>
-        <translation type="unfinished">Recepttillsats</translation>
+        <translation>Giva i receptet</translation>
     </message>
     <message>
         <source>Add to Boil</source>
@@ -8657,66 +8852,66 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Stage</source>
-        <translation type="unfinished">Fas</translation>
+        <translation>Fas</translation>
     </message>
     <message>
         <source>Step</source>
-        <translation type="unfinished">Steg</translation>
+        <translation>Steg</translation>
     </message>
     <message>
         <source>Add At Gravity</source>
-        <translation type="unfinished">Tillsätt vid densitet</translation>
+        <translation>Tillsätt vid densitet</translation>
     </message>
     <message>
         <source>Add At Acidity</source>
-        <translation type="unfinished">Tillsätt vid surhet</translation>
+        <translation>Tillsätt vid pH</translation>
     </message>
     <message>
         <source>Duration</source>
-        <translation type="unfinished">Varaktighet</translation>
+        <translation>Varaktighet</translation>
     </message>
     <message>
         <source>Mash</source>
-        <translation type="unfinished">Mäskning</translation>
+        <translation>Mäskning</translation>
     </message>
     <message>
         <source>Boil</source>
-        <translation type="unfinished">Kokning</translation>
+        <translation>Kok</translation>
     </message>
     <message>
         <source>Fermentation</source>
-        <translation type="unfinished">Jäsning</translation>
+        <translation>Jäsning</translation>
     </message>
     <message>
         <source>Package</source>
-        <translation type="unfinished">Förpackning</translation>
+        <translation>Tappning</translation>
     </message>
     <message>
         <source>Time</source>
-        <translation type="unfinished">Tid</translation>
+        <translation>Tid</translation>
     </message>
     <message>
         <source>Step %1</source>
-        <translation type="unfinished">Steg %1</translation>
+        <translation>Steg %1</translation>
     </message>
     <message>
         <source>%1: %2</source>
-        <translation type="unfinished">%1: %2</translation>
+        <translation>%1: %2</translation>
     </message>
 </context>
 <context>
     <name>RecipeAdditionFermentable</name>
     <message>
         <source>Fermentable Addition</source>
-        <translation type="unfinished">Jäsbar tillsats</translation>
+        <translation>Giva av jäsbar råvara</translation>
     </message>
     <message>
         <source>Addition of %1 fermentable</source>
-        <translation type="unfinished">Tillsats av jäsbar ingrediens %1</translation>
+        <translation>Giva av den jäsbara råvaran %1</translation>
     </message>
     <message>
         <source>Fermentable</source>
-        <translation type="unfinished">Jäsbar ingrediens</translation>
+        <translation>Jäsbar råvara</translation>
     </message>
 </context>
 <context>
@@ -8762,43 +8957,43 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>RecipeAdditionHop</name>
     <message>
         <source>Hop Addition</source>
-        <translation type="unfinished">Humletillsats</translation>
+        <translation>Humlegiva</translation>
     </message>
     <message>
         <source>Mash</source>
-        <translation type="unfinished">Mäskning</translation>
+        <translation>Mäskning</translation>
     </message>
     <message>
         <source>First Wort</source>
-        <translation type="unfinished">Förstavört</translation>
+        <translation>Förvört</translation>
     </message>
     <message>
         <source>Boil</source>
-        <translation type="unfinished">Kokning</translation>
+        <translation>Kok</translation>
     </message>
     <message>
         <source>Post-Boil</source>
-        <translation type="unfinished">Efter kok</translation>
+        <translation>Efter kok</translation>
     </message>
     <message>
         <source>Dry Hop</source>
-        <translation type="unfinished">Torrhumling</translation>
+        <translation>Torrhumling</translation>
     </message>
     <message>
         <source>Addition of %1 hop</source>
-        <translation type="unfinished">Tillsats av humle %1</translation>
+        <translation>Giva av humlesorten %1</translation>
     </message>
     <message>
         <source>Hop</source>
-        <translation type="unfinished">Humle</translation>
+        <translation>Humle</translation>
     </message>
     <message>
         <source>Use</source>
-        <translation type="unfinished">Användning</translation>
+        <translation>Användning</translation>
     </message>
     <message>
         <source>Time</source>
-        <translation type="unfinished">Tid</translation>
+        <translation>Tid</translation>
     </message>
 </context>
 <context>
@@ -8842,35 +9037,35 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message>
         <source>%L1 IBU from isomerization during the boil
 %L2 IBU from isomerization after flameout</source>
-        <translation type="unfinished">%L1 IBU från isomerisering under koket
-%L2 IBU från isomerisering efter flameout</translation>
+        <translation>%L1 IBU från isomerisering under koket
+%L2 IBU från isomerisering efter kokslut</translation>
     </message>
     <message>
         <source>
 %L1 IBU from other bittering compounds (mostly oxidized alpha acids)</source>
-        <translation type="unfinished">
-%L1 IBU från andra bitterämnen (mest oxiderade alfasyror)</translation>
+        <translation>
+%L1 IBU från andra bitterämnen (främst oxiderade alfasyror)</translation>
     </message>
     <message>
         <source>
 (%1)</source>
-        <translation type="unfinished">
+        <translation>
 (%1)</translation>
     </message>
     <message>
         <source>%1 does not model bitterness from hops added after flameout, so this addition gives no IBUs.  Select the mIBU or SMPH formula in Edit &gt; Options to include it.</source>
-        <translation type="unfinished">%1 modellerar inte bitterhet från humle som tillsätts efter flameout, så denna tillsats ger inga IBU.  Välj formeln mIBU eller SMPH under Redigera &gt; Inställningar för att ta med den.</translation>
+        <translation>%1 räknar inte med beskan från humle som tillsätts efter kokslut. Därför ger den här givan inga IBU. Välj formeln mIBU eller SMPH under Redigera &gt; Inställningar om du vill räkna med givan.</translation>
     </message>
 </context>
 <context>
     <name>RecipeAdditionMisc</name>
     <message>
         <source>Misc Addition</source>
-        <translation type="unfinished">Övrig tillsats</translation>
+        <translation>Övrig tillsats</translation>
     </message>
     <message>
         <source>Mash</source>
-        <translation type="unfinished">Mäskning</translation>
+        <translation>Mäskning</translation>
     </message>
     <message>
         <source>First Wort</source>
@@ -8878,31 +9073,31 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Boil</source>
-        <translation type="unfinished">Kokning</translation>
+        <translation>Kok</translation>
     </message>
     <message>
         <source>Addition of %1</source>
-        <translation type="unfinished">Tillsats av %1</translation>
+        <translation>Tillsats av %1</translation>
     </message>
     <message>
         <source>Primary</source>
-        <translation type="unfinished">Primär</translation>
+        <translation>Primärjäsning</translation>
     </message>
     <message>
         <source>Secondary</source>
-        <translation type="unfinished">Sekundär</translation>
+        <translation>Sekundärjäsning</translation>
     </message>
     <message>
         <source>Bottling</source>
-        <translation type="unfinished">Flasktappning</translation>
+        <translation>Flasktappning</translation>
     </message>
     <message>
         <source>Misc</source>
-        <translation type="unfinished">Övrigt</translation>
+        <translation>Övrigt</translation>
     </message>
     <message>
         <source>Use </source>
-        <translation type="unfinished">Använd </translation>
+        <translation>Användning </translation>
     </message>
 </context>
 <context>
@@ -8940,7 +9135,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>RecipeAdditionYeast</name>
     <message>
         <source>Yeast Addition</source>
-        <translation type="unfinished">Jästtillsats</translation>
+        <translation>Jästgiva</translation>
     </message>
     <message>
         <source>First Wort</source>
@@ -8956,27 +9151,27 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Addition of %1 yeast</source>
-        <translation type="unfinished">Tillsats av jäst %1</translation>
+        <translation>Giva av jästsorten %1</translation>
     </message>
     <message>
         <source>Add To Secondary</source>
-        <translation type="unfinished">Tillsätt i sekundärjäsning</translation>
+        <translation>Tillsätt vid sekundärjäsning</translation>
     </message>
     <message>
         <source>Attenuation</source>
-        <translation type="unfinished">Förjäsningsgrad</translation>
+        <translation>Utjäsningsgrad</translation>
     </message>
     <message>
         <source>Yeast</source>
-        <translation type="unfinished">Jäst</translation>
+        <translation>Jäst</translation>
     </message>
     <message>
         <source>Times Cultured</source>
-        <translation type="unfinished">Antal omodlingar</translation>
+        <translation>Antal omodlingar</translation>
     </message>
     <message>
         <source>Cell Count</source>
-        <translation type="unfinished">Celltal</translation>
+        <translation>Antal celler</translation>
     </message>
     <message>
         <source>No</source>
@@ -9053,31 +9248,31 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>RecipeExtrasWidget</name>
     <message>
         <source>Change Brewer</source>
-        <translation type="unfinished">Ändra bryggare</translation>
+        <translation>Ändra bryggare</translation>
     </message>
     <message>
         <source>Change Assistant Brewer</source>
-        <translation type="unfinished">Ändra assisterande bryggare</translation>
+        <translation>Ändra assisterande bryggare</translation>
     </message>
     <message>
         <source>Change Taste Rating</source>
-        <translation type="unfinished">Ändra smakbetyg</translation>
+        <translation>Ändra smakbetyg</translation>
     </message>
     <message>
         <source>Change Age</source>
-        <translation type="unfinished">Ändra lagringstid</translation>
+        <translation>Ändra lagringstid</translation>
     </message>
     <message>
         <source>Change Age Temp</source>
-        <translation type="unfinished">Ändra lagringstemp</translation>
+        <translation>Ändra lagringstemperatur</translation>
     </message>
     <message>
         <source>Change Date</source>
-        <translation type="unfinished">Ändra datum</translation>
+        <translation>Ändra datum</translation>
     </message>
     <message>
         <source>Change Carbonation</source>
-        <translation type="unfinished">Ändra kolsyrning</translation>
+        <translation>Ändra kolsyrning</translation>
     </message>
     <message>
         <source>Edit Taste Notes</source>
@@ -9089,34 +9284,34 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Change pH</source>
-        <translation type="unfinished">Ändra pH</translation>
+        <translation>Ändra pH</translation>
     </message>
     <message>
         <source>Change Apparent Attenuation</source>
-        <translation type="unfinished">Ändra skenbar förjäsningsgrad</translation>
+        <translation>Ändra skenbar förjäsningsgrad</translation>
     </message>
     <message>
         <source>Calories/33cl</source>
-        <translation type="unfinished">Kalorier/33cl</translation>
+        <translation>Energi (kcal/33 cl)</translation>
     </message>
     <message>
         <source>Calories/12oz</source>
-        <translation type="unfinished">Kalorier/12oz</translation>
+        <translation>Energi (kcal/12 oz)</translation>
     </message>
     <message>
         <source>Change Expected Wort Clarity</source>
-        <translation type="unfinished">Ändra förväntad klarhet i vörten</translation>
+        <translation>Ändra förväntad klarhet i vörten</translation>
     </message>
 </context>
 <context>
     <name>RecipeFormatter</name>
     <message>
         <source>unknown style</source>
-        <translation>Okänd stil</translation>
+        <translation>okänd ölstil</translation>
     </message>
     <message>
         <source>N/A</source>
-        <translation>Ej tillämplig</translation>
+        <translation>Ej tillämpligt</translation>
     </message>
     <message>
         <source>Brewer</source>
@@ -9140,7 +9335,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Efficiency</source>
-        <translation>Effektivitet</translation>
+        <translation>Utbyte</translation>
     </message>
     <message>
         <source>OG</source>
@@ -9152,7 +9347,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>ABV</source>
-        <translation>Volymprocent alkohol</translation>
+        <translation>Alkoholhalt (ABV)</translation>
     </message>
     <message>
         <source>Color</source>
@@ -9160,11 +9355,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Fermentables</source>
-        <translation>Jäsbart</translation>
+        <translation>Jäsbara råvaror</translation>
     </message>
     <message>
         <source>Total grain:</source>
-        <translation>Total kornmängd:</translation>
+        <translation>Total mängd spannmål:</translation>
     </message>
     <message>
         <source>Name</source>
@@ -9172,7 +9367,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Type</source>
-        <translation>Stil</translation>
+        <translation>Typ</translation>
     </message>
     <message>
         <source>Amount</source>
@@ -9180,15 +9375,15 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Mashed</source>
-        <translation>Mäskat</translation>
+        <translation>Mäskas</translation>
     </message>
     <message>
         <source>Late</source>
-        <translation>Sent</translation>
+        <translation>Sen giva</translation>
     </message>
     <message>
         <source>Yield</source>
-        <translation>Avkastning</translation>
+        <translation>Utbyte</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -9204,11 +9399,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Alpha</source>
-        <translation>Alfa</translation>
+        <translation>Alfasyra</translation>
     </message>
     <message>
         <source>Use</source>
-        <translation>Använd</translation>
+        <translation>Användning</translation>
     </message>
     <message>
         <source>Time</source>
@@ -9216,7 +9411,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Form</source>
-        <translation>Formulär</translation>
+        <translation>Form</translation>
     </message>
     <message>
         <source>IBU</source>
@@ -9232,19 +9427,19 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Stage</source>
-        <translation>Steg</translation>
+        <translation>Fas</translation>
     </message>
     <message>
         <source>Secondary</source>
-        <translation>Sekundär</translation>
+        <translation>Sekundärjäsning</translation>
     </message>
     <message>
         <source>Primary</source>
-        <translation>Primär</translation>
+        <translation>Primärjäsning</translation>
     </message>
     <message>
         <source>Mash</source>
-        <translation>Mäsk</translation>
+        <translation>Mäskning</translation>
     </message>
     <message>
         <source>Temp</source>
@@ -9268,7 +9463,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Preboil</source>
-        <translation>Före kokning</translation>
+        <translation>Före kok</translation>
     </message>
     <message>
         <source>SG</source>
@@ -9288,15 +9483,15 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Eff into BK</source>
-        <translation>Eff till BK</translation>
+        <translation>Utbyte till kokkärlet</translation>
     </message>
     <message>
         <source>Projected OG</source>
-        <translation>Beräknad OG</translation>
+        <translation>Beräknat OG-värde</translation>
     </message>
     <message>
         <source>Postboil</source>
-        <translation>Efter kokning</translation>
+        <translation>Efter kok</translation>
     </message>
     <message>
         <source>Postboil Volume</source>
@@ -9308,11 +9503,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Brewhouse Eff</source>
-        <translation>Brygghusets effektivitt</translation>
+        <translation>Brygghusutbyte</translation>
     </message>
     <message>
         <source>Projected ABV</source>
-        <translation>Beräknad volymprocent alkohol</translation>
+        <translation>Beräknad alkoholhalt (ABV)</translation>
     </message>
     <message>
         <source>Postferment</source>
@@ -9364,7 +9559,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Miscs</source>
-        <translation>Diverse</translation>
+        <translation>Övriga tillsatser</translation>
     </message>
     <message>
         <source>Yeasts</source>
@@ -9372,19 +9567,19 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Estimated calories (per 33 cl)</source>
-        <translation>Beräknat energiinnehåll (kcal/33cl)</translation>
+        <translation>Beräknat energiinnehåll (kcal/33 cl)</translation>
     </message>
     <message>
         <source>Estimated calories (per 12 oz)</source>
-        <translation>Beräknat energiinnehåll (kcal/12oz)</translation>
+        <translation>Beräknat energiinnehåll (kcal/12 oz)</translation>
     </message>
     <message>
         <source>Bitterness</source>
-        <translation>Bitterhetsgrad</translation>
+        <translation>Beska</translation>
     </message>
     <message>
         <source>Target</source>
-        <translation>Målsättning</translation>
+        <translation>Mål</translation>
     </message>
     <message>
         <source>Total</source>
@@ -9416,30 +9611,30 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Recipe</source>
-        <translation type="unfinished">Recept</translation>
+        <translation>Recept</translation>
     </message>
     <message>
         <source>Add During</source>
-        <translation type="unfinished">Tillsätt under</translation>
+        <translation>Tillsätt under</translation>
     </message>
     <message>
         <source>Extract Yield Dry Basis Fine Grind (DBFG)</source>
-        <translation type="unfinished">Extraktutbyte torrsubstans finmalt (DBFG)</translation>
+        <translation>Extraktutbyte vid finmalning, räknat på torrsubstans (DBFG)</translation>
     </message>
     <message>
         <source>Pre-Boil Size</source>
-        <translation type="unfinished">Volym före kok</translation>
+        <translation>Volym före kok</translation>
     </message>
 </context>
 <context>
     <name>RecipeNotesWidget</name>
     <message>
         <source>Edit Notes</source>
-        <translation type="unfinished">Redigera anteckningar</translation>
+        <translation>Redigera anteckningar</translation>
     </message>
     <message>
         <source>Edit Taste Notes</source>
-        <translation type="unfinished">Redigera smaknoteringar</translation>
+        <translation>Redigera smaknoteringar</translation>
     </message>
 </context>
 <context>
@@ -9483,54 +9678,54 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>RecipeUtilsTranslations</name>
     <message>
         <source>%1 (copy for %2)</source>
-        <translation type="unfinished">%1 (kopia för %2)</translation>
+        <translation type="obsolete">%1 (kopia för %2)</translation>
     </message>
     <message>
         <source>It is locked, so it cannot be changed.</source>
-        <translation type="unfinished">Den är låst, så den kan inte ändras.</translation>
+        <translation>Det går inte att göra ändringar eftersom posten är låst.</translation>
     </message>
     <message numerus="yes">
         <source>It cannot be changed because it is used by %n locked recipe(s): %1.</source>
-        <translation type="unfinished">
-            <numerusform>Den kan inte ändras eftersom den används av %n låst recept: %1.</numerusform>
-            <numerusform>Den kan inte ändras eftersom den används av %n låsta recept: %1.</numerusform>
+        <translation>
+            <numerusform>Det går inte att ändra posten eftersom den används i %n låst recept: %1.</numerusform>
+            <numerusform>Det går inte att ändra posten eftersom den används i %n låsta recept: %1.</numerusform>
         </translation>
     </message>
     <message>
         <source>Any changes you make here will affect all of them.</source>
-        <translation type="unfinished">Alla ändringar du gör här påverkar alla dessa.</translation>
+        <translation>Ändringar som du gör här påverkar alla dessa recept.</translation>
     </message>
     <message>
         <source>It cannot be changed because the recipe &quot;%1&quot; is locked.</source>
-        <translation type="unfinished">Den kan inte ändras eftersom receptet &quot;%1&quot; är låst.</translation>
+        <translation>Det går inte att göra ändringar eftersom receptet ”%1” är låst.</translation>
     </message>
     <message>
         <source>%1 not used by any recipe.</source>
-        <translation type="unfinished">%1 används inte av något recept.</translation>
+        <translation>%1 används inte i något recept.</translation>
     </message>
     <message>
         <source>%1 used only by one recipe (%2)%3.</source>
-        <translation type="unfinished">%1 används bara av ett recept (%2)%3.</translation>
+        <translation>%1 används bara i ett recept (%2)%3.</translation>
     </message>
     <message numerus="yes">
         <source>%1 also used by %n other recipe(s): %2.</source>
-        <translation type="unfinished">
-            <numerusform>%1 används också av %n annat recept: %2.</numerusform>
-            <numerusform>%1 används också av %n andra recept: %2.</numerusform>
+        <translation>
+            <numerusform>%1 används även i %n annat recept: %2.</numerusform>
+            <numerusform>%1 används även i %n andra recept: %2.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%1 used by %n recipe(s): %2.</source>
-        <translation type="unfinished">
-            <numerusform>%1 används av %n recept: %2.</numerusform>
-            <numerusform>%1 används av %n recept: %2.</numerusform>
+        <translation>
+            <numerusform>%1 används i %n recept: %2.</numerusform>
+            <numerusform>%1 används i %n recept: %2.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>Note that this includes %n locked recipe(s): %1.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Observera att %n av recepten är låst: %1.</numerusform>
+            <numerusform>Observera att %n av recepten är låsta: %1.</numerusform>
         </translation>
     </message>
 </context>
@@ -9538,90 +9733,90 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>RecipeWaterWidget</name>
     <message>
         <source>Minimum expected concentration is %1 ppm</source>
-        <translation type="unfinished">Lägsta förväntade koncentration är %1 ppm</translation>
+        <translation>Lägsta förväntade koncentration är %1 ppm</translation>
     </message>
     <message>
         <source>In range for target profile.</source>
-        <translation type="unfinished">Inom intervallet för målprofilen.</translation>
+        <translation>Inom intervallet för målprofilen.</translation>
     </message>
     <message>
         <source>Maximum expected concentration is %1 ppm</source>
-        <translation type="unfinished">Högsta förväntade koncentration är %1 ppm</translation>
+        <translation>Högsta förväntade koncentration är %1 ppm</translation>
     </message>
     <message>
         <source>PPM</source>
-        <translation type="unfinished">PPM</translation>
+        <translation>ppm</translation>
     </message>
     <message>
         <source>Too low for target profile.</source>
-        <translation type="unfinished">För lågt för målprofilen.</translation>
+        <translation>Under intervallet för målprofilen.</translation>
     </message>
     <message>
         <source>Too high for target profile.</source>
-        <translation type="unfinished">För högt för målprofilen.</translation>
+        <translation>Över intervallet för målprofilen.</translation>
     </message>
     <message>
         <source>Auto-Adjust undone.</source>
-        <translation type="unfinished">Autojustering ångrad.</translation>
+        <translation>Den automatiska justeringen har ångrats.</translation>
     </message>
     <message numerus="yes">
         <source>See the &lt;i&gt;Auto-Adjust Notes&lt;/i&gt; tab below for details (%n item(s)).</source>
-        <translation type="unfinished">
-            <numerusform>Se fliken &lt;i&gt;Anteckningar om autojustering&lt;/i&gt; nedan för detaljer (%n punkt).</numerusform>
-            <numerusform>Se fliken &lt;i&gt;Anteckningar om autojustering&lt;/i&gt; nedan för detaljer (%n punkter).</numerusform>
+        <translation>
+            <numerusform>Se fliken &lt;i&gt;Om autojustering&lt;/i&gt; (%n punkt).</numerusform>
+            <numerusform>Se fliken &lt;i&gt;Om autojustering&lt;/i&gt; (%n punkter).</numerusform>
         </translation>
     </message>
     <message>
         <source>The value shown is the pH set on the recipe&apos;s mash.</source>
-        <translation type="unfinished">Värdet som visas är det pH som angetts för receptets mäsk.</translation>
+        <translation>Här visas det pH-värde som angetts för mäsken i receptet.</translation>
     </message>
     <message>
         <source>Turn off keeping water agents in sync</source>
-        <translation type="unfinished">Sluta hålla vattenbehandlingsmedel synkroniserade</translation>
+        <translation>Stäng av synkronisering av vattenbehandlingsmedel</translation>
     </message>
     <message>
         <source>Turn on keeping water agents in sync</source>
-        <translation type="unfinished">Börja hålla vattenbehandlingsmedel synkroniserade</translation>
+        <translation>Slå på synkronisering av vattenbehandlingsmedel</translation>
     </message>
     <message>
         <source>Auto-adjust water agents</source>
-        <translation type="unfinished">Autojustera vattenbehandlingsmedel</translation>
+        <translation>Justera vattenbehandlingsmedlen automatiskt</translation>
     </message>
     <message>
         <source>Could not adjust the water agents yet: %1</source>
-        <translation type="unfinished">Kunde inte justera vattenbehandlingsmedlen ännu: %1</translation>
+        <translation>Det går ännu inte att justera vattenbehandlingsmedlen: %1</translation>
     </message>
     <message>
         <source>Could not adjust the water agents, so nothing has been changed: %1</source>
-        <translation type="unfinished">Kunde inte justera vattenbehandlingsmedlen, så inget har ändrats: %1</translation>
+        <translation>Det gick inte att justera vattenbehandlingsmedlen. Inga ändringar har gjorts. Orsak: %1</translation>
     </message>
     <message>
         <source>target profile &quot;%1&quot;</source>
-        <translation type="unfinished">målprofilen &quot;%1&quot;</translation>
+        <translation>målprofilen ”%1”</translation>
     </message>
     <message>
         <source>target mash pH</source>
-        <translation type="unfinished">mål-pH för mäsken</translation>
+        <translation>önskat pH i mäsken</translation>
     </message>
     <message>
         <source>The water agents already match %1 as closely as they can.</source>
-        <translation type="unfinished">Vattenbehandlingsmedlen stämmer redan så nära %1 som möjligt.</translation>
+        <translation>Vattentillsatserna motsvarar redan %1 så väl som möjligt.</translation>
     </message>
     <message>
         <source>Water agents adjusted to match %1.</source>
-        <translation type="unfinished">Vattenbehandlingsmedlen har justerats för att stämma med %1.</translation>
+        <translation>Vattentillsatserna har anpassats till %1.</translation>
     </message>
     <message>
         <source>Water agents adjusted for %1, but some things need checking.</source>
-        <translation type="unfinished">Vattenbehandlingsmedlen har justerats för %1, men vissa saker behöver kontrolleras.</translation>
+        <translation>Vattentillsatserna har anpassats till %1. Kontrollera resultatet.</translation>
     </message>
     <message>
         <source>Predicted mash pH is %1.</source>
-        <translation type="unfinished">Beräknat mäsk-pH är %1.</translation>
+        <translation>Beräknat mäsk-pH är %1.</translation>
     </message>
     <message>
         <source>Change how water agents are added</source>
-        <translation type="unfinished"></translation>
+        <translation>Ändra hur vattenbehandlingsmedlen tillsätts</translation>
     </message>
 </context>
 <context>
@@ -9636,11 +9831,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Please enter a wort correction factor between %1 and %2.  (If you have not measured it for your refractometer, %3 is a typical value.)</source>
-        <translation type="unfinished"></translation>
+        <translation>Ange en korrektionsfaktor för vört mellan %1 och %2. Om du inte har mätt upp faktorn för din refraktometer är %3 ett typiskt värde.</translation>
     </message>
     <message>
         <source>Your original reading and hydrometer OG imply a wort correction factor of %1.  (The calculations use the hydrometer OG.)</source>
-        <translation type="unfinished"></translation>
+        <translation>Refraktometerns startvärde och hydrometerns OG-värde ger en korrektionsfaktor för vört på %1. I beräkningarna används hydrometerns OG-värde.</translation>
     </message>
 </context>
 <context>
@@ -9685,7 +9880,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>The recipe will be scaled to match the batch size and efficiency of the selected equipment</source>
-        <translation>Receptet kommer att skalas för att matcha satsens storlek och effektiviteten av den valda utrustningen</translation>
+        <translation>Receptet anpassas till den valda utrustningens satsstorlek och utbyte</translation>
     </message>
     <message>
         <source>New Equipment</source>
@@ -9693,7 +9888,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>New Efficiency (%)</source>
-        <translation>Ny effektivitet (%)</translation>
+        <translation>Nytt utbyte (%)</translation>
     </message>
 </context>
 <context>
@@ -9708,7 +9903,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>This wizard will help you scale a recipe to another size or efficiency.  Select another equipment with the new batch size and/or efficiency and the wizard will scale the recipe ingredients automatically.</source>
-        <translation type="unfinished">Denna guide hjälper dig att skala ett recept till en annan storlek eller effektivitet.  Välj en annan utrustning med den nya satsstorleken och/eller effektiviteten så skalar guiden receptets ingredienser automatiskt.</translation>
+        <translation>Guiden hjälper dig att anpassa receptet till en annan satsstorlek eller ett annat utbyte. Välj en utrustningsprofil med önskad satsstorlek och önskat utbyte så räknar guiden automatiskt om ingrediensmängderna.</translation>
     </message>
 </context>
 <context>
@@ -9723,30 +9918,30 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>The recipe has been scaled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Receptet har skalats.</translation>
     </message>
     <message>
         <source>The mash is kept in sync with the recipe, so its water amounts and temperatures will be recalculated automatically.  Check the mash editor for any problems.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mäsken hålls synkroniserad med receptet, så vattenmängder och temperaturer räknas om automatiskt. Kontrollera i mäskredigeraren att allt stämmer.</translation>
     </message>
     <message>
         <source>The amounts of water in the mash have not been changed, so you will probably need to use Auto-Adjust in the mash editor to work out new ones.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vattenmängderna i mäsken är oförändrade. Du behöver troligen använda Autojustera i mäskredigeraren för att räkna om dem.</translation>
     </message>
 </context>
 <context>
     <name>SmartDigitWidget</name>
     <message>
         <source>Too low for style.</source>
-        <translation type="unfinished">För låg för vald stil.</translation>
+        <translation>Under intervallet för ölstilen.</translation>
     </message>
     <message>
         <source>In range for style.</source>
-        <translation type="unfinished">I intervall för stilen.</translation>
+        <translation>Inom intervallet för ölstilen.</translation>
     </message>
     <message>
         <source>Too high for style.</source>
-        <translation type="unfinished">För högt för stilen.</translation>
+        <translation>Över intervallet för ölstilen.</translation>
     </message>
 </context>
 <context>
@@ -9760,421 +9955,421 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>Step</name>
     <message>
         <source>Step</source>
-        <translation type="unfinished">Steg</translation>
+        <translation>Steg</translation>
     </message>
     <message>
         <source>Description</source>
-        <translation type="unfinished">Beskrivning</translation>
+        <translation>Beskrivning</translation>
     </message>
     <message>
         <source>End Acidity</source>
-        <translation type="unfinished">Slutsurhet</translation>
+        <translation>pH vid slut</translation>
     </message>
     <message>
         <source>End Temperature</source>
-        <translation type="unfinished">Sluttemperatur</translation>
+        <translation>Sluttemperatur</translation>
     </message>
     <message>
         <source>Start Acidity</source>
-        <translation type="unfinished">Startsurhet</translation>
+        <translation>pH vid start</translation>
     </message>
 </context>
 <context>
     <name>StepExtended</name>
     <message>
         <source>Extended Step</source>
-        <translation type="unfinished">Utökat steg</translation>
+        <translation>Utökat steg</translation>
     </message>
     <message>
         <source>Start Gravity</source>
-        <translation type="unfinished">Startdensitet</translation>
+        <translation>Startdensitet</translation>
     </message>
     <message>
         <source>End Gravity</source>
-        <translation type="unfinished">Slutdensitet</translation>
+        <translation>Slutdensitet</translation>
     </message>
 </context>
 <context>
     <name>StepOwnerTranslations</name>
     <message>
         <source>№ Steps</source>
-        <translation type="unfinished">Antal steg</translation>
+        <translation>Antal steg</translation>
     </message>
     <message>
         <source>Steps</source>
-        <translation type="unfinished">Steg</translation>
+        <translation>Steg</translation>
     </message>
 </context>
 <context>
     <name>StepTranslations</name>
     <message>
         <source>Ramp Time</source>
-        <translation type="unfinished">Uppvärmningstid</translation>
+        <translation>Övergångstid</translation>
     </message>
     <message>
         <source>Start Temperature</source>
-        <translation type="unfinished">Starttemperatur</translation>
+        <translation>Starttemperatur</translation>
     </message>
     <message>
         <source>Step Time</source>
-        <translation type="unfinished">Stegtid</translation>
+        <translation>Stegtid</translation>
     </message>
 </context>
 <context>
     <name>StockCheckTableModel</name>
     <message>
         <source>No recipe selected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Inget recept valt.</translation>
     </message>
     <message>
         <source>This recipe does not have any ingredients yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Receptet har ännu inga ingredienser.</translation>
     </message>
     <message>
         <source>You have enough of everything in stock to brew this.</source>
-        <translation type="unfinished"></translation>
+        <translation>Du har tillräckligt av alla ingredienser i lager för att brygga det här receptet.</translation>
     </message>
     <message numerus="yes">
         <source>%n ingredient(s) to buy.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n ingrediens behöver köpas.</numerusform>
+            <numerusform>%n ingredienser behöver köpas.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>For %n ingredient(s), some stock is measured differently from the recipe.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>För %n ingrediens mäts en del av lagret på ett annat sätt än i receptet.</numerusform>
+            <numerusform>För %n ingredienser mäts delar av lagret på ett annat sätt än i receptet.</numerusform>
         </translation>
     </message>
     <message>
         <source>You need to check these yourself.</source>
-        <translation type="unfinished"></translation>
+        <translation>Du behöver själv kontrollera mängderna.</translation>
     </message>
     <message>
         <source>%1 past best before date</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 har passerat bäst före-datum</translation>
     </message>
     <message>
         <source>%1 on order</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 beställt</translation>
     </message>
     <message>
         <source>Also %1 in stock, measured differently</source>
-        <translation type="unfinished"></translation>
+        <translation>Dessutom finns %1 i lager med ett annat mått</translation>
     </message>
     <message>
         <source>None</source>
-        <translation type="unfinished">Ingen</translation>
+        <translation>Inget</translation>
     </message>
     <message>
         <source>Can&apos;t compare</source>
-        <translation type="unfinished"></translation>
+        <translation>Kan inte jämföras</translation>
     </message>
     <message>
         <source>Some of the stock of this ingredient is measured differently from the way it is measured in the recipe (eg by volume rather than by weight), so we can&apos;t tell how much more you need.</source>
-        <translation type="unfinished"></translation>
+        <translation>En del av lagret av den här ingrediensen mäts på annat sätt än i receptet, till exempel i volym i stället för vikt. Därför går det inte att beräkna hur mycket mer du behöver.</translation>
     </message>
     <message>
         <source>Type</source>
-        <translation type="unfinished"></translation>
+        <translation>Typ</translation>
     </message>
     <message>
         <source>Ingredient</source>
-        <translation type="unfinished">Ingrediens</translation>
+        <translation>Ingrediens</translation>
     </message>
     <message>
         <source>Needed</source>
-        <translation type="unfinished"></translation>
+        <translation>Behövs</translation>
     </message>
     <message>
         <source>In Stock</source>
-        <translation type="unfinished"></translation>
+        <translation>I lager</translation>
     </message>
     <message>
         <source>To Buy</source>
-        <translation type="unfinished"></translation>
+        <translation>Att köpa</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Anteckningar</translation>
+        <translation>Anteckningar</translation>
     </message>
     <message>
         <source>Stock Check</source>
-        <translation type="unfinished"></translation>
+        <translation>Lagerkontroll</translation>
     </message>
     <message>
         <source>Number of batches: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Antal satser: %1</translation>
     </message>
     <message>
         <source>Only showing what needs to be bought</source>
-        <translation type="unfinished"></translation>
+        <translation>Visar bara det som behöver köpas</translation>
     </message>
 </context>
 <context>
     <name>StockPurchase</name>
     <message>
         <source>Date Ordered</source>
-        <translation type="unfinished">Beställningsdatum</translation>
+        <translation>Orderdatum</translation>
     </message>
     <message>
         <source>Date Received</source>
-        <translation type="unfinished">Mottagningsdatum</translation>
+        <translation>Ankomstdag</translation>
     </message>
     <message>
         <source>Best Before Date</source>
-        <translation type="unfinished">Bäst före-datum</translation>
+        <translation>Bäst före-datum</translation>
     </message>
     <message>
         <source>Supplier</source>
-        <translation type="unfinished">Leverantör</translation>
+        <translation>Leverantör</translation>
     </message>
     <message>
         <source>Quantity Ordered</source>
-        <translation type="unfinished">Beställd kvantitet</translation>
+        <translation>Beställd kvantitet</translation>
     </message>
     <message>
         <source>Purchase Price</source>
-        <translation type="unfinished">Inköpspris</translation>
+        <translation>Inköpspris</translation>
     </message>
     <message>
         <source>Purchase Tax</source>
-        <translation type="unfinished">Moms</translation>
+        <translation>Moms</translation>
     </message>
     <message>
         <source>Shipping Cost</source>
-        <translation type="unfinished">Fraktkostnad</translation>
+        <translation>Fraktkostnad</translation>
     </message>
     <message>
         <source>Ingredient</source>
-        <translation type="unfinished">Ingrediens</translation>
+        <translation>Ingrediens</translation>
     </message>
     <message>
         <source>Stock Purchase</source>
-        <translation type="unfinished">Inköp till förråd</translation>
+        <translation>Lagerinköp</translation>
     </message>
     <message>
         <source>Note</source>
-        <translation type="unfinished">Anteckning</translation>
+        <translation>Anteckning</translation>
     </message>
 </context>
 <context>
     <name>StockPurchaseEditor</name>
     <message>
         <source>Date Required</source>
-        <translation type="unfinished"></translation>
+        <translation>Datum krävs</translation>
     </message>
     <message>
         <source>Please set the date ordered or the date received (or both) before saving.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ange beställningsdatum, mottagningsdatum eller båda innan du sparar.</translation>
     </message>
 </context>
 <context>
     <name>StockPurchaseFermentable</name>
     <message>
         <source>Color</source>
-        <translation type="unfinished">Färg</translation>
+        <translation>Färg</translation>
     </message>
 </context>
 <context>
     <name>StockPurchaseFermentableEditor</name>
     <message>
         <source>Fermentable Stock Purchase Editor</source>
-        <translation type="unfinished">Redigerare för inköp av jäsbara ingredienser</translation>
+        <translation>Redigera lagerinköp av jäsbara råvaror</translation>
     </message>
 </context>
 <context>
     <name>StockPurchaseHop</name>
     <message>
         <source>Alpha Acid</source>
-        <translation type="unfinished">Alfasyra</translation>
+        <translation>Alfasyra</translation>
     </message>
     <message>
         <source>Form</source>
-        <translation type="unfinished">Form</translation>
+        <translation>Form</translation>
     </message>
     <message>
         <source>Year</source>
-        <translation type="unfinished">År</translation>
+        <translation>År</translation>
     </message>
 </context>
 <context>
     <name>StockPurchaseHopEditor</name>
     <message>
         <source>Hop Stock Purchase Editor</source>
-        <translation type="unfinished">Redigerare för inköp av humle</translation>
+        <translation>Redigera lagerinköp av humle</translation>
     </message>
 </context>
 <context>
     <name>StockPurchaseMiscEditor</name>
     <message>
         <source>Misc Stock Purchase Editor</source>
-        <translation type="unfinished">Redigerare för inköp av övriga ingredienser</translation>
+        <translation>Redigera lagerinköp av övriga tillsatser</translation>
     </message>
 </context>
 <context>
     <name>StockPurchaseTranslations</name>
     <message>
         <source>Amount Ordered</source>
-        <translation type="unfinished">Beställd mängd</translation>
+        <translation>Beställd mängd</translation>
     </message>
     <message>
         <source>Amount Received</source>
-        <translation type="unfinished">Mottagen mängd</translation>
+        <translation>Mottaget</translation>
     </message>
     <message>
         <source>Amount Remaining</source>
-        <translation type="unfinished">Återstående mängd</translation>
+        <translation>Mängd kvar</translation>
     </message>
     <message>
         <source>Quantity Remaining</source>
-        <translation type="unfinished">Återstående kvantitet</translation>
+        <translation>Återstående kvantitet</translation>
     </message>
     <message>
         <source>Use of %1 in %2</source>
-        <translation type="unfinished">Användning av %1 i %2</translation>
+        <translation>Användning av %1 i %2</translation>
     </message>
     <message>
         <source>%1 Stock Purchase</source>
-        <translation type="unfinished">Inköp till förråd (%1)</translation>
+        <translation>Lagerinköp (%1)</translation>
     </message>
     <message>
         <source>Purchase of %1 (%2)</source>
-        <translation type="unfinished">Inköp av %1 (%2)</translation>
+        <translation>Inköp av %1 (%2)</translation>
     </message>
 </context>
 <context>
     <name>StockPurchaseYeastEditor</name>
     <message>
         <source>Yeast Stock Purchase Editor</source>
-        <translation type="unfinished">Redigerare för inköp av jäst</translation>
+        <translation>Redigera lagerinköp av jäst</translation>
     </message>
 </context>
 <context>
     <name>StockUse</name>
     <message>
         <source>Date</source>
-        <translation type="unfinished">Datum</translation>
+        <translation>Datum</translation>
     </message>
     <message>
         <source>Owner ID</source>
-        <translation type="unfinished">Ägar-ID</translation>
+        <translation>Ägar-ID</translation>
     </message>
     <message>
         <source>Quantity Used</source>
-        <translation type="unfinished">Använd kvantitet</translation>
+        <translation>Använd kvantitet</translation>
     </message>
     <message>
         <source>Reason</source>
-        <translation type="unfinished">Orsak</translation>
+        <translation>Orsak</translation>
     </message>
     <message>
         <source>Used</source>
-        <translation type="unfinished">Använd</translation>
+        <translation>Använd</translation>
     </message>
     <message>
         <source>Lost</source>
-        <translation type="unfinished">Förlorad</translation>
+        <translation>Förlorad</translation>
     </message>
     <message>
         <source>Disposed</source>
-        <translation type="unfinished">Kasserad</translation>
+        <translation>Kasserad</translation>
     </message>
     <message>
         <source>Stock Use</source>
-        <translation type="unfinished">Förrådsuttag</translation>
+        <translation>Lageruttag</translation>
     </message>
     <message>
         <source>Comment</source>
-        <translation type="unfinished">Kommentar</translation>
+        <translation>Kommentar</translation>
     </message>
     <message>
         <source>Brew Log</source>
-        <translation type="unfinished">Bryggdagbok</translation>
+        <translation>Bryggdagbok</translation>
     </message>
     <message>
         <source>Brew Log ID</source>
-        <translation type="unfinished">Bryggdagboks-ID</translation>
+        <translation>Bryggdagboks-ID</translation>
     </message>
 </context>
 <context>
     <name>StockUseFermentableEditor</name>
     <message>
         <source>%1 Stock Use Editor</source>
-        <translation type="unfinished">Redigerare för förrådsuttag av %1</translation>
+        <translation>Redigera lageruttag (%1)</translation>
     </message>
 </context>
 <context>
     <name>StockUseHopEditor</name>
     <message>
         <source>%1 Stock Use Editor</source>
-        <translation type="unfinished">Redigerare för förrådsuttag av %1</translation>
+        <translation>Redigera lageruttag (%1)</translation>
     </message>
 </context>
 <context>
     <name>StockUseMiscEditor</name>
     <message>
         <source>%1 Stock Use Editor</source>
-        <translation type="unfinished">Redigerare för förrådsuttag av %1</translation>
+        <translation>Redigera lageruttag (%1)</translation>
     </message>
 </context>
 <context>
     <name>StockUseTranslations</name>
     <message>
         <source>Amount Remaining</source>
-        <translation type="unfinished">Återstående mängd</translation>
+        <translation>Mängd kvar</translation>
     </message>
     <message>
         <source>Amount Used</source>
-        <translation type="unfinished">Använd mängd</translation>
+        <translation>Använd mängd</translation>
     </message>
     <message>
         <source>Quantity Remaining</source>
-        <translation type="unfinished">Återstående kvantitet</translation>
+        <translation>Återstående kvantitet</translation>
     </message>
 </context>
 <context>
     <name>StockUseYeastEditor</name>
     <message>
         <source>%1 Stock Use Editor</source>
-        <translation type="unfinished">Redigerare för förrådsuttag av %1</translation>
+        <translation>Redigera lageruttag (%1)</translation>
     </message>
 </context>
 <context>
     <name>Style</name>
     <message>
         <source>Beer</source>
-        <translation type="unfinished">Öl</translation>
+        <translation>Öl</translation>
     </message>
     <message>
         <source>Cider</source>
-        <translation type="unfinished">Cider</translation>
+        <translation>Cider</translation>
     </message>
     <message>
         <source>Mead</source>
-        <translation type="unfinished">Mjöd</translation>
+        <translation>Mjöd</translation>
     </message>
     <message>
         <source>Kombucha</source>
-        <translation type="unfinished">Kombucha</translation>
+        <translation>Kombucha</translation>
     </message>
     <message>
         <source>Soda</source>
-        <translation type="unfinished">Läsk</translation>
+        <translation>Läsk</translation>
     </message>
     <message>
         <source>Wine</source>
-        <translation type="unfinished">Vin</translation>
+        <translation>Vin</translation>
     </message>
     <message>
         <source>Other</source>
-        <translation type="unfinished">Övrigt</translation>
+        <translation>Övrigt</translation>
     </message>
     <message>
         <source>Style</source>
-        <translation type="unfinished">Stil</translation>
+        <translation>Ölstil</translation>
     </message>
     <message>
         <source>Name</source>
@@ -10182,115 +10377,115 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Category</source>
-        <translation type="unfinished">Kategori</translation>
+        <translation>Kategori</translation>
     </message>
     <message>
         <source>Number</source>
-        <translation type="unfinished">Nummer</translation>
+        <translation>Nummer</translation>
     </message>
     <message>
         <source>Letter</source>
-        <translation type="unfinished">Bokstav</translation>
+        <translation>Bokstav</translation>
     </message>
     <message>
         <source>Guide</source>
-        <translation type="unfinished">Guide</translation>
+        <translation>Stilguide</translation>
     </message>
     <message>
         <source>Styles</source>
-        <translation type="unfinished">Stilar</translation>
+        <translation>Ölstilar</translation>
     </message>
     <message>
         <source>Code</source>
-        <translation type="unfinished">Kod</translation>
+        <translation>Kod</translation>
     </message>
     <message>
         <source>Type</source>
-        <translation type="unfinished">Typ</translation>
+        <translation>Typ</translation>
     </message>
     <message>
         <source>Max ABV</source>
-        <translation type="unfinished">Max ABV</translation>
+        <translation>Max ABV</translation>
     </message>
     <message>
         <source>Min ABV</source>
-        <translation type="unfinished">Min ABV</translation>
+        <translation>Min ABV</translation>
     </message>
     <message>
         <source>Appearance</source>
-        <translation type="unfinished">Utseende</translation>
+        <translation>Utseende</translation>
     </message>
     <message>
         <source>Aroma</source>
-        <translation type="unfinished">Arom</translation>
+        <translation>Arom</translation>
     </message>
     <message>
         <source>Max Carb</source>
-        <translation type="unfinished">Max kolsyrning</translation>
+        <translation>Högsta kolsyrehalt</translation>
     </message>
     <message>
         <source>Min Carb</source>
-        <translation type="unfinished">Min kolsyrning</translation>
+        <translation>Lägsta kolsyrehalt</translation>
     </message>
     <message>
         <source>Max Color</source>
-        <translation type="unfinished">Max färg</translation>
+        <translation>Högsta färgvärde</translation>
     </message>
     <message>
         <source>Min Color</source>
-        <translation type="unfinished">Min färg</translation>
+        <translation>Lägsta färgvärde</translation>
     </message>
     <message>
         <source>Examples</source>
-        <translation type="unfinished">Exempel</translation>
+        <translation>Exempel</translation>
     </message>
     <message>
         <source>Max FG</source>
-        <translation type="unfinished">Max FG</translation>
+        <translation>Max FG</translation>
     </message>
     <message>
         <source>Min FG</source>
-        <translation type="unfinished">Min FG</translation>
+        <translation>Min FG</translation>
     </message>
     <message>
         <source>Flavor</source>
-        <translation type="unfinished">Smak</translation>
+        <translation>Smak</translation>
     </message>
     <message>
         <source>Max IBU</source>
-        <translation type="unfinished">Max IBU</translation>
+        <translation>Max IBU</translation>
     </message>
     <message>
         <source>Min IBU</source>
-        <translation type="unfinished">Min IBU</translation>
+        <translation>Min IBU</translation>
     </message>
     <message>
         <source>Ingredients</source>
-        <translation type="unfinished">Ingredienser</translation>
+        <translation>Ingredienser</translation>
     </message>
     <message>
         <source>Mouthfeel</source>
-        <translation type="unfinished">Munkänsla</translation>
+        <translation>Munkänsla</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Anteckningar</translation>
+        <translation>Anteckningar</translation>
     </message>
     <message>
         <source>Max OG</source>
-        <translation type="unfinished">Max OG</translation>
+        <translation>Max OG</translation>
     </message>
     <message>
         <source>Min OG</source>
-        <translation type="unfinished">Min OG</translation>
+        <translation>Min OG</translation>
     </message>
     <message>
         <source>Overall Impression</source>
-        <translation type="unfinished">Helhetsintryck</translation>
+        <translation>Helhetsintryck</translation>
     </message>
     <message>
         <source>Type String</source>
-        <translation type="unfinished">Typsträng</translation>
+        <translation>Typsträng</translation>
     </message>
 </context>
 <context>
@@ -10319,11 +10514,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>TimerDialog</name>
     <message>
         <source>Addition Timer</source>
-        <translation>Tillsats timer</translation>
+        <translation>Tidtagare för giva</translation>
     </message>
     <message>
         <source>Set Addition Time(min):</source>
-        <translation>Sätt Tillsats tid(min):</translation>
+        <translation>Ange tid för givan (min):</translation>
     </message>
     <message>
         <source>Time Remaining:</source>
@@ -10339,11 +10534,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Set Alarm sound</source>
-        <translation>Sätt alarmljud</translation>
+        <translation>Välj larmljud</translation>
     </message>
     <message>
         <source>Stop Alarm</source>
-        <translation>Stoppa alarm</translation>
+        <translation>Stoppa larmet</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -10354,18 +10549,18 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>TimerListDialog</name>
     <message>
         <source>Addition Timers</source>
-        <translation>Tillsats Timers</translation>
+        <translation>Tidtagare för givor</translation>
     </message>
 </context>
 <context>
     <name>TimerMainDialog</name>
     <message>
         <source>Main Boil Timer</source>
-        <translation>Huvudkoks timer</translation>
+        <translation>Huvudtidtagare för kok</translation>
     </message>
     <message>
         <source>Add Timer</source>
-        <translation>Lägg till timer</translation>
+        <translation>Lägg till tidtagare</translation>
     </message>
     <message>
         <source>Start</source>
@@ -10373,7 +10568,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Stop</source>
-        <translation>Stopp</translation>
+        <translation>Stoppa</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -10381,55 +10576,55 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Hide Timers</source>
-        <translation>Göm Timers</translation>
+        <translation>Dölj tidtagare</translation>
     </message>
     <message>
         <source>Show Timers</source>
-        <translation>Visa Timers</translation>
+        <translation>Visa tidtagare</translation>
     </message>
     <message>
         <source>Cancel Timers</source>
-        <translation>Avbryt Timers</translation>
+        <translation>Avbryt tidtagare</translation>
     </message>
     <message>
         <source>Load Current Recipe</source>
-        <translation>Ladda nuvarande Recept</translation>
+        <translation>Läs in aktuellt recept</translation>
     </message>
     <message>
         <source>Set Boil Timer (mins):</source>
-        <translation>Sätt koktid (min):</translation>
+        <translation>Ange koktid (min):</translation>
     </message>
     <message>
         <source>Set Boil Time Here</source>
-        <translation>Sätt koktid här</translation>
+        <translation>Ange koktiden här</translation>
     </message>
     <message>
         <source>Limit Alarm Ring Time </source>
-        <translation>Begränsa Alarmets ringtid </translation>
+        <translation>Begränsa hur länge larmet ljuder </translation>
     </message>
     <message>
         <source>Alarm Ring Time (secs):</source>
-        <translation>Alarmets ringtid (sek):</translation>
+        <translation>Larmtid (s):</translation>
     </message>
     <message>
         <source>No Timers</source>
-        <translation>Inga timers</translation>
+        <translation>Inga tidtagare</translation>
     </message>
     <message>
         <source>There are currently no timers to show.</source>
-        <translation>Det finns närvarande inge timers att visa.</translation>
+        <translation>Det finns inga tidtagare att visa.</translation>
     </message>
     <message>
         <source>KNOCKOUT</source>
-        <translation>KNOCKOUT</translation>
+        <translation>KOKSLUT</translation>
     </message>
     <message>
         <source>Active Timers</source>
-        <translation>Aktiva timers</translation>
+        <translation>Aktiva tidtagare</translation>
     </message>
     <message>
         <source>You currently have active timers, would you like to replace them or add to them?</source>
-        <translation>Du har aktiva timers igång, vill du ersätta dem eller addera till dem?</translation>
+        <translation>Du har redan aktiva tidtagare. Vill du ersätta dem eller lägga till fler?</translation>
     </message>
     <message>
         <source>Replace</source>
@@ -10445,19 +10640,19 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>%1 hop addition is already timed and has been ignored.</source>
-        <translation>%1 humle tillsatsen är redan tajmad och har ignorerats.</translation>
+        <translation>%1 humlegiva har redan en tidtagare och har hoppats över.</translation>
     </message>
     <message>
         <source>%1 hop additions are already timed and have been ignored.</source>
-        <translation>%1 humle tillsatserna är redan tajmad och har ignorerats.</translation>
+        <translation>%1 humlegivor har redan tidtagare och har hoppats över.</translation>
     </message>
     <message>
         <source>Duplicate Timers Ignored</source>
-        <translation>Duplicerade Timers ignorerade</translation>
+        <translation>Dubbla tidtagare hoppades över</translation>
     </message>
     <message>
         <source>No Addition Timers</source>
-        <translation>Ingen tillsats timer</translation>
+        <translation>Inga tidtagare för givor</translation>
     </message>
     <message>
         <source>There are no boil addition, no timers generated.</source>
@@ -10465,14 +10660,14 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>There are no boil additions, so no timers were generated.</source>
-        <translation type="unfinished"></translation>
+        <translation>Inga tidtagare skapades eftersom det inte finns några givor under koket.</translation>
     </message>
 </context>
 <context>
     <name>TimerWidget</name>
     <message>
         <source>Open Sound</source>
-        <translation>Öppna ljud</translation>
+        <translation>Öppna ljudfil</translation>
     </message>
     <message>
         <source>Audio Files (*.wav *.ogg *.mp3 *.aiff)</source>
@@ -10492,11 +10687,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Addition time cannot be longer than remaining boil time</source>
-        <translation>Tilläggstid kan inte vara längre än kvarstående koktid</translation>
+        <translation>Tiden för givan får inte överstiga den återstående koktiden</translation>
     </message>
     <message>
         <source>Audio Files (*.wav)</source>
-        <translation type="unfinished">Ljudfiler (*.wav)</translation>
+        <translation>Ljudfiler (*.wav)</translation>
     </message>
 </context>
 <context>
@@ -10661,103 +10856,103 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>TreeViewTranslations</name>
     <message>
         <source>Copy %1</source>
-        <translation type="unfinished">Kopiera %1</translation>
+        <translation>Kopiera %1</translation>
     </message>
     <message>
         <source>Enter a unique name for the copy of %1.</source>
-        <translation type="unfinished">Skriv in ett unikt namn för kopian av %1.</translation>
+        <translation>Ange ett unikt namn för kopian av %1.</translation>
     </message>
     <message>
         <source>An empty name will skip copying this %1.</source>
-        <translation type="unfinished">Ett tomt namn kommer inte att kopiera %1.</translation>
+        <translation>Lämna namnet tomt för att hoppa över kopieringen av %1.</translation>
     </message>
     <message>
         <source>Cancel All</source>
-        <translation type="unfinished">Avbryt alla</translation>
+        <translation>Avbryt alla</translation>
     </message>
     <message>
         <source>Delete %1</source>
-        <translation type="unfinished">Ta bort %1</translation>
+        <translation>Ta bort %1</translation>
     </message>
     <message>
         <source>Folder name</source>
-        <translation type="unfinished">Mappnamn</translation>
+        <translation>Mappnamn</translation>
     </message>
     <message>
         <source>Folder name:</source>
-        <translation type="unfinished">Mappnamn:</translation>
+        <translation>Mappnamn:</translation>
     </message>
     <message>
         <source>Bad Name</source>
-        <translation type="unfinished">Felaktigt namn</translation>
+        <translation>Ogiltigt namn</translation>
     </message>
     <message>
         <source>A folder name must have at least one non-whitespace character in it</source>
-        <translation type="unfinished">Ett mappnamn måste innehålla minst ett tecken som inte är blanksteg</translation>
+        <translation>Ett mappnamn måste innehålla minst ett synligt tecken</translation>
     </message>
     <message>
         <source>A folder name must have at least one non-/ character in it</source>
-        <translation type="unfinished">Ett mappnamn måste innehålla minst ett tecken som inte är /</translation>
+        <translation>Ett mappnamn måste innehålla minst ett annat tecken än /</translation>
     </message>
     <message>
         <source>Delete %1 #%2 &quot;%3&quot;?</source>
-        <translation type="unfinished">Ta bort %1 nr %2 &quot;%3&quot;?</translation>
+        <translation>Ta bort %1 nr %2 ”%3”?</translation>
     </message>
     <message>
         <source>%1 in use</source>
-        <translation type="unfinished">%1 används</translation>
+        <translation>%1 används</translation>
     </message>
     <message numerus="yes">
         <source>Cannot delete this %1, as it is used in %n recipe(s)</source>
-        <translation type="unfinished">
-            <numerusform>Kan inte ta bort denna %1 eftersom den används i %n recept</numerusform>
-            <numerusform>Kan inte ta bort denna %1 eftersom den används i %n recept</numerusform>
+        <translation>
+            <numerusform>Det går inte att ta bort %1 eftersom posten används i %n recept</numerusform>
+            <numerusform>Det går inte att ta bort %1 eftersom posten används i %n recept</numerusform>
         </translation>
     </message>
     <message>
         <source>Invalid Name</source>
-        <translation type="unfinished">Ogiltigt namn</translation>
+        <translation>Ogiltigt namn</translation>
     </message>
     <message>
         <source>Folder name cannot be blank (and cannot contain &apos;/&apos;)</source>
-        <translation type="unfinished">Mappnamnet får inte vara tomt (och får inte innehålla &apos;/&apos;)</translation>
+        <translation>Mappnamnet får inte vara tomt eller innehålla ”/”</translation>
     </message>
 </context>
 <context>
     <name>Undoable</name>
     <message>
         <source>Add %1 to recipe</source>
-        <translation type="obsolete">Lägg till %1 i receptet</translation>
+        <translation>Lägg till %1 i receptet</translation>
     </message>
 </context>
 <context>
     <name>UnitAndScalePopUpMenu</name>
     <message>
         <source>Default</source>
-        <translation type="unfinished">Förvalt</translation>
+        <translation>Standard</translation>
     </message>
     <message>
         <source>Decimal Places</source>
-        <translation type="unfinished">Decimaler</translation>
+        <translation>Antal decimaler</translation>
     </message>
 </context>
 <context>
     <name>UnitConversionTool</name>
     <message>
         <source>Converter Tool</source>
-        <translation type="unfinished">Konverteringsverktyg</translation>
+        <translation>Enhetsomvandlare</translation>
     </message>
     <message>
         <source>Input</source>
-        <translation type="unfinished">Indata</translation>
+        <translation>Indata</translation>
     </message>
     <message>
         <source>Output Units</source>
-        <translation type="unfinished">Till enhet</translation>
+        <translation>Målenhet</translation>
     </message>
     <message>
         <source>Output</source>
-        <translation type="unfinished">Utdata</translation>
+        <translation>Resultat</translation>
     </message>
     <message>
         <source>Convert</source>
@@ -10765,22 +10960,22 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Amount and units to convert</source>
-        <translation type="unfinished">Mängd och enheter att konvertera</translation>
+        <translation>Mängd och enhet att omvandla</translation>
     </message>
     <message>
         <source>Unit you want to convert to</source>
-        <translation type="unfinished">Enhet som du vill konvertera till</translation>
+        <translation>Enhet att omvandla till</translation>
     </message>
     <message>
         <source>Output conversion</source>
-        <translation type="unfinished">Konverteringsresultat</translation>
+        <translation>Resultat av omvandlingen</translation>
     </message>
 </context>
 <context>
     <name>UnitSystem</name>
     <message>
         <source>Scale</source>
-        <translation type="unfinished">Skala</translation>
+        <translation>Skala</translation>
     </message>
 </context>
 <context>
@@ -10791,7 +10986,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Water</source>
-        <translation type="unfinished">Vatten</translation>
+        <translation>Vatten</translation>
     </message>
     <message>
         <source>Name</source>
@@ -10799,95 +10994,95 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Ca</source>
-        <translation type="unfinished">Ca</translation>
+        <translation>Ca</translation>
     </message>
     <message>
         <source>Cl</source>
-        <translation type="unfinished">Cl</translation>
+        <translation>Cl</translation>
     </message>
     <message>
         <source>Na</source>
-        <translation type="unfinished">Na</translation>
+        <translation>Na</translation>
     </message>
     <message>
         <source>Mg</source>
-        <translation type="unfinished">Mg</translation>
+        <translation>Mg</translation>
     </message>
     <message>
         <source>pH</source>
-        <translation type="unfinished">pH</translation>
+        <translation>pH</translation>
     </message>
     <message>
         <source>Waters</source>
-        <translation type="unfinished">Vatten</translation>
+        <translation>Vatten</translation>
     </message>
     <message>
         <source>SO&lt;sub&gt;4&lt;/sub&gt;</source>
-        <translation type="unfinished">SO&lt;sub&gt;4&lt;/sub&gt;</translation>
+        <translation>SO&lt;sub&gt;4&lt;/sub&gt;</translation>
     </message>
     <message>
         <source>HCO&lt;sub&gt;3&lt;/sub&gt;</source>
-        <translation type="unfinished">HCO&lt;sub&gt;3&lt;/sub&gt;</translation>
+        <translation>HCO&lt;sub&gt;3&lt;/sub&gt;</translation>
     </message>
     <message>
         <source>Alkalinity</source>
-        <translation type="unfinished">Alkalinitet</translation>
+        <translation>Alkalinitet</translation>
     </message>
     <message>
         <source>Alkalinity As HCO3</source>
-        <translation type="unfinished">Alkalinitet som HCO3</translation>
+        <translation>Alkalinitet uttryckt som HCO3</translation>
     </message>
     <message>
         <source>Bicarbonate</source>
-        <translation type="unfinished">Bikarbonat</translation>
+        <translation>Bikarbonat</translation>
     </message>
     <message>
         <source>Calcium</source>
-        <translation type="unfinished">Kalcium</translation>
+        <translation>Kalcium</translation>
     </message>
     <message>
         <source>Carbonate</source>
-        <translation type="unfinished">Karbonat</translation>
+        <translation>Karbonat</translation>
     </message>
     <message>
         <source>Chloride</source>
-        <translation type="unfinished">Klorid</translation>
+        <translation>Klorid</translation>
     </message>
     <message>
         <source>Fluoride</source>
-        <translation type="unfinished">Fluorid</translation>
+        <translation>Fluorid</translation>
     </message>
     <message>
         <source>Iron</source>
-        <translation type="unfinished">Järn</translation>
+        <translation>Järn</translation>
     </message>
     <message>
         <source>Magnesium</source>
-        <translation type="unfinished">Magnesium</translation>
+        <translation>Magnesium</translation>
     </message>
     <message>
         <source>Nitrate</source>
-        <translation type="unfinished">Nitrat</translation>
+        <translation>Nitrat</translation>
     </message>
     <message>
         <source>Nitrite</source>
-        <translation type="unfinished">Nitrit</translation>
+        <translation>Nitrit</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Anteckningar</translation>
+        <translation>Anteckningar</translation>
     </message>
     <message>
         <source>Potassium</source>
-        <translation type="unfinished">Kalium</translation>
+        <translation>Kalium</translation>
     </message>
     <message>
         <source>Sodium</source>
-        <translation type="unfinished">Natrium</translation>
+        <translation>Natrium</translation>
     </message>
     <message>
         <source>Sulfate</source>
-        <translation type="unfinished">Sulfat</translation>
+        <translation>Sulfat</translation>
     </message>
     <message>
         <source>No</source>
@@ -10899,63 +11094,65 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Bicarbonate (HCO₃⁻)</source>
-        <translation type="unfinished">Bikarbonat (HCO₃⁻)</translation>
+        <translation>Bikarbonat
+(HCO₃⁻)</translation>
     </message>
     <message>
         <source>Calcium (Ca²⁺)</source>
-        <translation type="unfinished">Kalcium (Ca²⁺)</translation>
+        <translation>Kalcium (Ca²⁺)</translation>
     </message>
     <message>
         <source>Carbonate (CO₃²⁻)</source>
-        <translation type="unfinished">Karbonat (CO₃²⁻)</translation>
+        <translation>Karbonat (CO₃²⁻)</translation>
     </message>
     <message>
         <source>Chloride (Cl⁻)</source>
-        <translation type="unfinished">Klorid (Cl⁻)</translation>
+        <translation>Klorid (Cl⁻)</translation>
     </message>
     <message>
         <source>Copper (Cu²⁺)</source>
-        <translation type="unfinished">Koppar (Cu²⁺)</translation>
+        <translation>Koppar (Cu²⁺)</translation>
     </message>
     <message>
         <source>Iron (Fe²⁺)</source>
-        <translation type="unfinished">Järn (Fe²⁺)</translation>
+        <translation>Järn (Fe²⁺)</translation>
     </message>
     <message>
         <source>Magnesium (Mg²⁺)</source>
-        <translation type="unfinished">Magnesium (Mg²⁺)</translation>
+        <translation>Magnesium
+(Mg²⁺)</translation>
     </message>
     <message>
         <source>Manganese (Mn²⁺)</source>
-        <translation type="unfinished">Mangan (Mn²⁺)</translation>
+        <translation>Mangan (Mn²⁺)</translation>
     </message>
     <message>
         <source>Nitrate (NO₃⁻)</source>
-        <translation type="unfinished">Nitrat (NO₃⁻)</translation>
+        <translation>Nitrat (NO₃⁻)</translation>
     </message>
     <message>
         <source>Nitrite (NO₂⁻)</source>
-        <translation type="unfinished">Nitrit (NO₂⁻)</translation>
+        <translation>Nitrit (NO₂⁻)</translation>
     </message>
     <message>
         <source>Phosphate (PO₄³⁻)</source>
-        <translation type="unfinished">Fosfat (PO₄³⁻)</translation>
+        <translation>Fosfat (PO₄³⁻)</translation>
     </message>
     <message>
         <source>Potassium (K⁺)</source>
-        <translation type="unfinished">Kalium (K⁺)</translation>
+        <translation>Kalium (K⁺)</translation>
     </message>
     <message>
         <source>Sodium (Na⁺)</source>
-        <translation type="unfinished">Natrium (Na⁺)</translation>
+        <translation>Natrium (Na⁺)</translation>
     </message>
     <message>
         <source>Sulfate (SO₄²⁻)</source>
-        <translation type="unfinished">Sulfat (SO₄²⁻)</translation>
+        <translation>Sulfat (SO₄²⁻)</translation>
     </message>
     <message>
         <source>Zinc (Zn²⁺)</source>
-        <translation type="unfinished">Zink (Zn²⁺)</translation>
+        <translation>Zink (Zn²⁺)</translation>
     </message>
 </context>
 <context>
@@ -10988,126 +11185,126 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>WaterAutoAdjuster</name>
     <message>
         <source>The recipe&apos;s mash has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor).</source>
-        <translation type="unfinished">Receptets mäsk innehåller inget vatten, så det finns inget att tillsätta salter till.  Ställ in mäsken först (t.ex. med Autojustera i mäskredigeraren).</translation>
+        <translation>Mäsken i receptet saknar vatten att tillsätta salter i. Ställ först in mäsken, till exempel med Autojustera i mäskredigeraren.</translation>
     </message>
     <message>
         <source>There is nothing to adjust: none of the water agents can be used to match the target profile (chalk and pickling lime are left alone), and no acid is being adjusted for mash pH.</source>
-        <translation type="unfinished">Det finns inget att justera: inget av vattenbehandlingsmedlen kan användas för att nå målprofilen (krita och släckt kalk lämnas orörda), och ingen syra justeras för mäsk-pH.</translation>
+        <translation>Det finns inget att justera. Inget av vattenbehandlingsmedlen kan användas för att nå målprofilen (krita och släckt kalk lämnas oförändrade), och ingen syramängd justeras för att ändra mäskens pH.</translation>
     </message>
     <message>
         <source>%1 will be %2 ppm, compared with a target of %3 ppm.</source>
-        <translation type="unfinished">%1 blir %2 ppm, jämfört med målet %3 ppm.</translation>
+        <translation>%1 beräknas nå %2 ppm. Målet är %3 ppm.</translation>
     </message>
     <message>
         <source>The water already has more than this before any salts are added, so you might want to use more RO or distilled water.</source>
-        <translation type="unfinished">Vattnet innehåller redan mer än så innan några salter tillsätts, så du kan vilja använda mer RO-vatten eller destillerat vatten.</translation>
+        <translation>Halten i vattnet är redan högre än så innan du tillsätter några salter. Prova att använda mer RO-vatten eller destillerat vatten.</translation>
     </message>
     <message>
         <source>The salts that add other ions also add this one.</source>
-        <translation type="unfinished">Salterna som tillför andra joner tillför också denna.</translation>
+        <translation>De salter som tillför andra joner tillför även den här jonen.</translation>
     </message>
     <message>
         <source>None of the salts being used adds this ion.</source>
-        <translation type="unfinished">Inget av de salter som används tillför denna jon.</translation>
+        <translation>Inget av de salter som används tillför denna jon.</translation>
     </message>
     <message>
         <source>Adding more would take other ions further from their targets.</source>
-        <translation type="unfinished">Att tillsätta mer skulle föra andra joner längre från sina mål.</translation>
+        <translation>Om du tillsätter mer ökar avvikelsen från målvärdena för andra joner.</translation>
     </message>
     <message>
         <source>To add both calcium and bicarbonate, you could add chalk (dissolved with CO₂) or pickling lime to the recipe yourself.  Auto-Adjust takes these into account, but doesn&apos;t work out how much to add.</source>
-        <translation type="unfinished">För att tillföra både kalcium och bikarbonat kan du själv lägga till krita (löst med CO₂) eller släckt kalk i receptet.  Autojustering tar hänsyn till dessa men räknar inte ut hur mycket som ska tillsättas.</translation>
+        <translation>För att tillföra både kalcium och bikarbonat kan du själv lägga till krita (upplöst med hjälp av CO₂) eller släckt kalk i receptet. Autojustera tar hänsyn till dem men beräknar inte hur mycket du ska tillsätta.</translation>
     </message>
     <message>
         <source>The mash pH can&apos;t be worked out (there needs to be some grain and some water in the mash), so no acid has been added.</source>
-        <translation type="unfinished">Mäskens pH kan inte beräknas (det måste finnas lite malt och lite vatten i mäsken), så ingen syra har tillsatts.</translation>
+        <translation>Det går inte att beräkna mäskens pH eftersom mäsken behöver innehålla både spannmål och vatten. Därför har ingen syra tillsatts.</translation>
     </message>
     <message>
         <source>The strength of the %1 is not set, so no acid has been added.</source>
-        <translation type="unfinished">Styrkan för %1 är inte angiven, så ingen syra har tillsatts.</translation>
+        <translation>Koncentrationen för %1 har inte angetts, så ingen syra har tillsatts.</translation>
     </message>
     <message>
         <source>The mash pH will be %1 without any added acid, which is already below the target of %2.  Acid can only lower the pH.  To raise it, you could use less acidulated malt or add some baking soda or pickling lime.</source>
-        <translation type="unfinished">Mäskens pH blir %1 utan tillsatt syra, vilket redan är under målet %2.  Syra kan bara sänka pH.  För att höja det kan du använda mindre surmalt eller tillsätta lite bikarbonat eller släckt kalk.</translation>
+        <translation>Utan tillsatt syra blir mäskens pH %1, vilket redan är lägre än målvärdet %2. Syra kan bara sänka pH-värdet. För att höja det kan du använda mindre surmalt eller tillsätta lite bikarbonat eller släckt kalk.</translation>
     </message>
     <message>
         <source>The recipe &quot;%1&quot; is locked, so its water agents cannot be changed.</source>
-        <translation type="unfinished">Receptet &quot;%1&quot; är låst, så dess vattenbehandlingsmedel kan inte ändras.</translation>
+        <translation>Receptet ”%1” är låst, så det går inte att ändra vattenbehandlingsmedlen.</translation>
     </message>
     <message>
         <source>Please choose a target water profile and/or a target mash pH first.</source>
-        <translation type="unfinished">Välj först en målvattenprofil och/eller ett mål-pH för mäsken.</translation>
+        <translation>Välj först en målprofil för vattnet, ett önskat pH för mäsken eller båda.</translation>
     </message>
     <message>
         <source>There is no water agent of type &quot;%1&quot; in the database, so it wasn&apos;t considered.</source>
-        <translation type="unfinished">Det finns inget vattenbehandlingsmedel av typen &quot;%1&quot; i databasen, så det har inte tagits med.</translation>
+        <translation>Det finns inget vattenbehandlingsmedel av typen ”%1” i databasen. Det ingår därför inte i beräkningen.</translation>
     </message>
     <message>
         <source>There is no target water profile, so only the acid has been adjusted.</source>
-        <translation type="unfinished">Det finns ingen målvattenprofil, så bara syran har justerats.</translation>
+        <translation>Ingen målprofil har valts för vattnet. Därför har bara mängden syra justerats.</translation>
     </message>
     <message>
         <source>The strength of &quot;%1&quot; is not set, so it has been assumed to be %2%.</source>
-        <translation type="unfinished">Styrkan för &quot;%1&quot; är inte angiven, så den har antagits vara %2%.</translation>
+        <translation>Koncentrationen för ”%1” har inte angetts. Beräkningen utgår från %2 %.</translation>
     </message>
     <message>
         <source>There is no acid (lactic, phosphoric, sulfuric or hydrochloric) in the database, so the mash pH could not be adjusted.</source>
-        <translation type="unfinished">Det finns ingen syra (mjölk-, fosfor-, svavel- eller saltsyra) i databasen, så mäskens pH kunde inte justeras.</translation>
+        <translation>Databasen innehåller varken mjölksyra, fosforsyra, svavelsyra eller saltsyra. Därför gick det inte att justera mäskens pH.</translation>
     </message>
     <message>
         <source>Only the %1 has been adjusted.  The other acid in the recipe has been taken into account as it is.</source>
-        <translation type="unfinished">Bara %1 har justerats.  Den andra syran i receptet har tagits med som den är.</translation>
+        <translation>Bara mängden %1 har justerats. Beräkningen tar hänsyn till den andra syran i receptet med oförändrad mängd.</translation>
     </message>
     <message>
         <source>Change amount of %1</source>
-        <translation type="unfinished">Ändra mängd av %1</translation>
+        <translation>Ändra mängden %1</translation>
     </message>
     <message>
         <source>Where the same salt was added more than once, the whole amount is now in the first addition.</source>
-        <translation type="unfinished">Där samma salt tillsattes mer än en gång ligger nu hela mängden i den första tillsatsen.</translation>
+        <translation>Om samma salt tillsattes flera gånger ingår nu hela mängden i den första givan.</translation>
     </message>
     <message>
         <source>Where the same acid was added more than once, the whole amount is now in the first addition.</source>
-        <translation type="unfinished">Där samma syra tillsattes mer än en gång ligger nu hela mängden i den första tillsatsen.</translation>
+        <translation>Om samma syra tillsattes flera gånger ingår nu hela mängden i den första givan.</translation>
     </message>
     <message>
         <source>Add water agents</source>
-        <translation type="unfinished">Tillsätt vattenbehandlingsmedel</translation>
+        <translation>Lägg till vattenbehandlingsmedel</translation>
     </message>
 </context>
 <context>
     <name>WaterEditor</name>
     <message>
         <source>PPM</source>
-        <translation type="unfinished">PPM</translation>
+        <translation>ppm</translation>
     </message>
     <message>
         <source>Current</source>
-        <translation type="unfinished">Nuvarande</translation>
+        <translation>Nuvarande</translation>
     </message>
     <message>
         <source>Modified</source>
-        <translation type="unfinished">Ändrad</translation>
+        <translation>Ändrad</translation>
     </message>
     <message>
         <source>CaCO3</source>
-        <translation type="unfinished">CaCO3</translation>
+        <translation>CaCO3</translation>
     </message>
     <message>
         <source>HCO3</source>
-        <translation type="unfinished">HCO3</translation>
+        <translation>HCO3</translation>
     </message>
     <message>
         <source>Base Profile</source>
-        <translation type="unfinished">Basprofil</translation>
+        <translation>Basprofil</translation>
     </message>
     <message>
         <source>Target Profile</source>
-        <translation type="unfinished">Målprofil</translation>
+        <translation>Målprofil</translation>
     </message>
     <message>
         <source>Actual Profile</source>
-        <translation type="unfinished">Faktisk profil</translation>
+        <translation>Faktisk profil</translation>
     </message>
 </context>
 <context>
@@ -11157,22 +11354,22 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>XmlCoding</name>
     <message>
         <source>Contents of file were not readable</source>
-        <translation type="unfinished">Filens innehåll kunde inte läsas</translation>
+        <translation>Filens innehåll kunde inte läsas</translation>
     </message>
     <message>
         <source>Could not understand file format</source>
-        <translation type="unfinished">Kunde inte tolka filformatet</translation>
+        <translation>Kunde inte tolka filformatet</translation>
     </message>
 </context>
 <context>
     <name>Yeast</name>
     <message>
         <source>Ale</source>
-        <translation type="unfinished">Ale</translation>
+        <translation>Ale</translation>
     </message>
     <message>
         <source>Lager</source>
-        <translation type="unfinished">Lager</translation>
+        <translation>Lager</translation>
     </message>
     <message>
         <source>Wheat</source>
@@ -11180,103 +11377,103 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Wine</source>
-        <translation type="unfinished">Vin</translation>
+        <translation>Vin</translation>
     </message>
     <message>
         <source>Champagne</source>
-        <translation type="unfinished">Champagne</translation>
+        <translation>Champagne</translation>
     </message>
     <message>
         <source>Liquid</source>
-        <translation type="unfinished">Flytande</translation>
+        <translation>Flytande</translation>
     </message>
     <message>
         <source>Dry</source>
-        <translation type="unfinished">Torr</translation>
+        <translation>Torr</translation>
     </message>
     <message>
         <source>Slant</source>
-        <translation type="unfinished">Snedagar</translation>
+        <translation>Kultur på snedagar</translation>
     </message>
     <message>
         <source>Culture</source>
-        <translation type="unfinished">Kultur</translation>
+        <translation>Kultur</translation>
     </message>
     <message>
         <source>Low</source>
-        <translation type="unfinished">Låg</translation>
+        <translation>Låg</translation>
     </message>
     <message>
         <source>Medium</source>
-        <translation type="unfinished">Medel</translation>
+        <translation>Medel</translation>
     </message>
     <message>
         <source>High</source>
-        <translation type="unfinished">Hög</translation>
+        <translation>Hög</translation>
     </message>
     <message>
         <source>Very High</source>
-        <translation type="unfinished">Mycket hög</translation>
+        <translation>Mycket hög</translation>
     </message>
     <message>
         <source>Other</source>
-        <translation type="unfinished">Övrigt</translation>
+        <translation>Övrigt</translation>
     </message>
     <message>
         <source>Bacteria</source>
-        <translation type="unfinished">Bakterier</translation>
+        <translation>Bakterier</translation>
     </message>
     <message>
         <source>Brett</source>
-        <translation type="unfinished">Brett</translation>
+        <translation>Brett</translation>
     </message>
     <message>
         <source>Kveik</source>
-        <translation type="unfinished">Kveik</translation>
+        <translation>Kveik</translation>
     </message>
     <message>
         <source>Lacto</source>
-        <translation type="unfinished">Lacto</translation>
+        <translation>Lacto</translation>
     </message>
     <message>
         <source>Malolactic</source>
-        <translation type="unfinished">Malolaktisk</translation>
+        <translation>Malolaktisk</translation>
     </message>
     <message>
         <source>Mixed-culture</source>
-        <translation type="unfinished">Blandkultur</translation>
+        <translation>Blandkultur</translation>
     </message>
     <message>
         <source>Pedio</source>
-        <translation type="unfinished">Pedio</translation>
+        <translation>Pedio</translation>
     </message>
     <message>
         <source>Spontaneous</source>
-        <translation type="unfinished">Spontan</translation>
+        <translation>Spontan</translation>
     </message>
     <message>
         <source>Dregs</source>
-        <translation type="unfinished">Bottensats</translation>
+        <translation>Bottensats</translation>
     </message>
     <message>
         <source>Very Low</source>
-        <translation type="unfinished">Mycket låg</translation>
+        <translation>Mycket låg</translation>
     </message>
     <message>
         <source>Medium Low</source>
-        <translation type="unfinished">Medellåg</translation>
+        <translation>Medellåg</translation>
     </message>
     <message>
         <source>Medium High</source>
-        <translation type="unfinished">Medelhög</translation>
+        <translation>Medelhög</translation>
     </message>
     <message>
         <source>Yeast</source>
-        <translation type="unfinished">Jäst</translation>
+        <translation>Jäst</translation>
     </message>
     <message>
         <source>Laboratory</source>
-        <translation type="unfinished">Laboratorium</translation>
+        <translation>Laboratorium</translation>
     </message>
     <message>
         <source>Name</source>
@@ -11284,99 +11481,99 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Type</source>
-        <translation type="unfinished">Typ</translation>
+        <translation>Typ</translation>
     </message>
     <message>
         <source>Form</source>
-        <translation type="unfinished">Form</translation>
+        <translation>Form</translation>
     </message>
     <message>
         <source>Product ID</source>
-        <translation type="unfinished">Produkt-ID</translation>
+        <translation>Produkt-ID</translation>
     </message>
     <message>
         <source>Yeasts</source>
-        <translation type="unfinished">Jäst</translation>
+        <translation>Jäst</translation>
     </message>
     <message>
         <source>Lab</source>
-        <translation type="unfinished">Lab</translation>
+        <translation>Laboratorium</translation>
     </message>
     <message>
         <source>Attenuation</source>
-        <translation type="unfinished">Förjäsningsgrad</translation>
+        <translation>Förjäsningsgrad</translation>
     </message>
     <message>
         <source>Id</source>
-        <translation type="unfinished">Id</translation>
+        <translation>ID</translation>
     </message>
     <message>
         <source>Flocculation</source>
-        <translation type="unfinished">Flockulering</translation>
+        <translation>Flockulering</translation>
     </message>
     <message>
         <source>Alcohol Tolerance</source>
-        <translation type="unfinished">Alkoholtolerans</translation>
+        <translation>Alkoholtolerans</translation>
     </message>
     <message>
         <source>Typical Attenuation</source>
-        <translation type="unfinished">Typisk förjäsningsgrad</translation>
+        <translation>Typisk förjäsningsgrad</translation>
     </message>
     <message>
         <source>Max Attenuation</source>
-        <translation type="unfinished">Max förjäsningsgrad</translation>
+        <translation>Högsta förjäsningsgrad</translation>
     </message>
     <message>
         <source>Min Attenuation</source>
-        <translation type="unfinished">Min förjäsningsgrad</translation>
+        <translation>Lägsta förjäsningsgrad</translation>
     </message>
     <message>
         <source>Best For</source>
-        <translation type="unfinished">Passar bäst för</translation>
+        <translation>Passar bäst för</translation>
     </message>
     <message>
         <source>Glucoamylase Positive</source>
-        <translation type="unfinished">Glukoamylaspositiv</translation>
+        <translation>Glukoamylaspositiv</translation>
     </message>
     <message>
         <source>Killer Neutral</source>
-        <translation type="unfinished">Killer-neutral</translation>
+        <translation>Killer-neutral</translation>
     </message>
     <message>
         <source>Killer Producing K1 Toxin</source>
-        <translation type="unfinished">Killer, producerar K1-toxin</translation>
+        <translation>Producerar killertoxinet K1</translation>
     </message>
     <message>
         <source>Killer Producing K28 Toxin</source>
-        <translation type="unfinished">Killer, producerar K28-toxin</translation>
+        <translation>Producerar killertoxinet K28</translation>
     </message>
     <message>
         <source>Killer Producing K2 Toxin</source>
-        <translation type="unfinished">Killer, producerar K2-toxin</translation>
+        <translation>Producerar killertoxinet K2</translation>
     </message>
     <message>
         <source>Killer Producing Klus Toxin</source>
-        <translation type="unfinished">Killer, producerar Klus-toxin</translation>
+        <translation>Producerar killertoxinet Klus</translation>
     </message>
     <message>
         <source>Max Reuse</source>
-        <translation type="unfinished">Max återanvändning</translation>
+        <translation>Max antal återanvändningar</translation>
     </message>
     <message>
         <source>Max Temperature</source>
-        <translation type="unfinished">Maxtemperatur</translation>
+        <translation>Högsta temperatur</translation>
     </message>
     <message>
         <source>Min Temperature</source>
-        <translation type="unfinished">Mintemperatur</translation>
+        <translation>Lägsta temperatur</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Anteckningar</translation>
+        <translation>Anteckningar</translation>
     </message>
     <message>
         <source>Phenolic Off Flavor Positive</source>
-        <translation type="unfinished">POF-positiv (fenolisk bismak)</translation>
+        <translation>POF-positiv (fenolisk bismak)</translation>
     </message>
     <message>
         <source>No</source>
@@ -11388,19 +11585,38 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Yeast Purchases</source>
-        <translation type="unfinished">Inköp av jäst</translation>
+        <translation>Lagerinköp av jäst</translation>
     </message>
     <message>
         <source>Packet Size</source>
-        <translation type="unfinished"></translation>
+        <translation>Förpackningsstorlek</translation>
     </message>
     <message>
         <source>Packet Size Quantity</source>
-        <translation type="unfinished"></translation>
+        <translation>Mängd per förpackning</translation>
     </message>
     <message>
         <source>Packet Size Unit</source>
-        <translation type="unfinished"></translation>
+        <translation>Enhet för förpackningsstorlek</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n packet(s)</source>
+        <translation>
+            <numerusform>%n förpackning</numerusform>
+            <numerusform>%n förpackningar</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%L1 packets</source>
+        <translation>%L1 förpackningar</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>%1 (%2 = %3)</source>
+        <translation>%1 (%2 = %3)</translation>
     </message>
 </context>
 <context>
@@ -11454,22 +11670,22 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>not set</source>
-        <translation type="unfinished">inte angiven</translation>
+        <translation>inte angiven</translation>
     </message>
     <message>
         <source>Packet Size Change</source>
-        <translation type="unfinished"></translation>
+        <translation>Ändrad förpackningsstorlek</translation>
     </message>
     <message numerus="yes">
         <source>%n recipe(s) measure %1 in packets.  Changing its packet size from %2 to %3 will change the amount of yeast in those recipes.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>I %n recept anges mängden %1 i förpackningar. Om du ändrar förpackningsstorleken från %2 till %3 ändras jästmängden i receptet.</numerusform>
+            <numerusform>I %n recept anges mängden %1 i förpackningar. Om du ändrar förpackningsstorleken från %2 till %3 ändras jästmängden i de recepten.</numerusform>
         </translation>
     </message>
     <message>
         <source>If you only want to use a different packet size in some recipes, cancel this change, and make a copy of this yeast with the new packet size instead.</source>
-        <translation type="unfinished"></translation>
+        <translation>Om du bara vill använda en annan förpackningsstorlek i vissa recept kan du avbryta ändringen och skapa en kopia av jästen med den nya förpackningsstorleken.</translation>
     </message>
 </context>
 <context>
@@ -11558,7 +11774,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>ancestorDialog</name>
     <message>
         <source>Dialog</source>
-        <translation type="unfinished">Dialog</translation>
+        <translation>Välj ursprungsrecept</translation>
     </message>
     <message>
         <source>is an descendant of</source>
@@ -11566,38 +11782,38 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Save changes</source>
-        <translation type="unfinished">Spara ändringar</translation>
+        <translation>Spara ändringar</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Kassera och stäng</translation>
+        <translation>Kassera och stäng</translation>
     </message>
     <message>
         <source>is a descendant of</source>
-        <translation type="unfinished"></translation>
+        <translation>bygger på</translation>
     </message>
 </context>
 <context>
     <name>boilEditor</name>
     <message>
         <source>Boil Editor</source>
-        <translation type="unfinished">Kokredigerare</translation>
+        <translation>Redigera kok</translation>
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished">Obligatoriskt</translation>
+        <translation>Obligatoriskt</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Namn</translation>
+        <translation>Namn</translation>
     </message>
     <message>
         <source>Description</source>
-        <translation type="unfinished">Beskrivning</translation>
+        <translation>Beskrivning</translation>
     </message>
     <message>
         <source>Pre-Boil Size</source>
-        <translation type="unfinished">Volym före kok</translation>
+        <translation>Volym före kok</translation>
     </message>
     <message>
         <source>Boil Time</source>
@@ -11605,50 +11821,50 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Anteckningar</translation>
+        <translation>Anteckningar</translation>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished">Spara och stäng</translation>
+        <translation>Spara och stäng</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Kassera och stäng</translation>
+        <translation>Kassera och stäng</translation>
     </message>
     <message>
         <source>New boil</source>
-        <translation type="unfinished">Ny kokning</translation>
+        <translation>Nytt kok</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Nytt</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Spara</translation>
+        <translation>Spara</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Avbryt</translation>
+        <translation>Avbryt</translation>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished">ID i databasen</translation>
+        <translation>ID i databasen</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished">Detta kan du normalt ignorera, men det är ibland användbart vid felsökning.</translation>
+        <translation>Du kan oftast bortse från det här värdet, men det kan vara till hjälp vid felsökning.</translation>
     </message>
 </context>
 <context>
     <name>boilStepEditor</name>
     <message>
         <source>Boil Step Editor</source>
-        <translation type="unfinished">Redigerare för kokningssteg</translation>
+        <translation>Redigera koksteg</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Namn</translation>
+        <translation>Namn</translation>
     </message>
     <message>
         <source>Target temp.</source>
@@ -11660,7 +11876,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Time</source>
-        <translation type="unfinished">Tid</translation>
+        <translation>Tid</translation>
     </message>
     <message>
         <source>Time to conduct the step</source>
@@ -11676,7 +11892,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Temp. lag time</source>
-        <translation type="unfinished">Temp. fördröjningstid</translation>
+        <translation>Övergångstid</translation>
     </message>
     <message>
         <source>Lag time</source>
@@ -11692,7 +11908,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>End temp.</source>
-        <translation type="unfinished">Slutlig temp.</translation>
+        <translation>Sluttemp.</translation>
     </message>
     <message>
         <source>Final temp. of this step</source>
@@ -11700,71 +11916,71 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Start Acidity</source>
-        <translation type="unfinished">Startsurhet</translation>
+        <translation>pH vid start</translation>
     </message>
     <message>
         <source>End Acidity</source>
-        <translation type="unfinished">Slutsurhet</translation>
+        <translation>pH vid slut</translation>
     </message>
     <message>
         <source>Optional description of this boil step</source>
-        <translation type="unfinished">Valfri beskrivning av detta kokningssteg</translation>
+        <translation>Valfri beskrivning av koksteget</translation>
     </message>
     <message>
         <source>Description</source>
-        <translation type="unfinished">Beskrivning</translation>
+        <translation>Beskrivning</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Nytt</translation>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished">Spara och stäng</translation>
+        <translation>Spara och stäng</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Spara</translation>
+        <translation>Spara</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Kassera och stäng</translation>
+        <translation>Kassera och stäng</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Avbryt</translation>
+        <translation>Avbryt</translation>
     </message>
     <message>
         <source>Chilling Type</source>
-        <translation type="unfinished">Kylningstyp</translation>
+        <translation>Kylmetod</translation>
     </message>
     <message>
         <source>Start Gravity</source>
-        <translation type="unfinished">Startdensitet</translation>
+        <translation>Startdensitet</translation>
     </message>
     <message>
         <source>End Gravity</source>
-        <translation type="unfinished">Slutdensitet</translation>
+        <translation>Slutdensitet</translation>
     </message>
     <message>
         <source>Start temp.</source>
-        <translation type="unfinished">Starttemp.</translation>
+        <translation>Starttemp.</translation>
     </message>
     <message>
         <source>Temperature at the start of this step.  If not set, the wort is assumed to be boiling.  Steps are classified as pre-boil, boil proper or post-boil by their temperatures.  For IBU formulae that model isomerization after flameout (eg mIBU and SMPH), a post-boil step that starts at boiling and ends below it is modelled as the wort cooling naturally (down to, but not below, the end temperature); any other post-boil step is modelled as the temperature changing linearly from the start temperature to the end temperature (so eg a hop stand held at 80°C (176°F) has start and end temperatures of 80°C).</source>
-        <translation type="unfinished">Temperatur i början av detta steg.  Om den inte är angiven antas vörten koka.  Steg klassas som förkok, egentligt kok eller efterkok utifrån sina temperaturer.  För IBU-formler som modellerar isomerisering efter flameout (t.ex. mIBU och SMPH) modelleras ett efterkokssteg som börjar vid kokpunkten och slutar under den som att vörten svalnar naturligt (ned till, men inte under, sluttemperaturen); alla andra efterkokssteg modelleras som att temperaturen ändras linjärt från start- till sluttemperaturen (så t.ex. en humlevila vid 80°C (176°F) har start- och sluttemperaturen 80°C).</translation>
+        <translation>Temperatur när steget börjar. Om du lämnar fältet tomt antas vörten koka. Temperaturerna avgör om steget räknas till tiden före, under eller efter koket. Vissa IBU-formler (t.ex. mIBU och SMPH) tar hänsyn till isomerisering efter kokslut. Om ett steg efter koket börjar vid kokpunkten och slutar under den, antar dessa formler att vörten svalnar naturligt ned till sluttemperaturen men inte lägre. För övriga steg efter koket antas temperaturen ändras linjärt från start- till sluttemperaturen. Vid en humlevila med konstant temperatur på 80 °C (176 °F) är alltså både start- och sluttemperaturen 80 °C.</translation>
     </message>
     <message>
         <source>How long this step lasts, not including any ramp time.  For a post-boil step (eg whirlpool or hop stand), hops added to this step with no time set steep for this long (plus the time of any subsequent steps).</source>
-        <translation type="unfinished">Hur länge detta steg varar, exklusive eventuell övergångstid.  För ett efterkokssteg (t.ex. whirlpool eller humlevila) drar humle som tillsätts i detta steg utan angiven tid så här länge (plus tiden för eventuella efterföljande steg).</translation>
+        <translation>Stegets längd, utan eventuell övergångstid. Om du tillsätter humle i ett steg efter koket (t.ex. whirlpool eller humlevila) utan att ange tid för givan, får humlen dra under hela steget och alla efterföljande steg.</translation>
     </message>
     <message>
         <source>Temperature at the end of this step.  If not set, the wort is assumed to be boiling.</source>
-        <translation type="unfinished">Temperatur i slutet av detta steg.  Om den inte är angiven antas vörten koka.</translation>
+        <translation>Temperatur när steget slutar. Om du lämnar fältet tomt antas vörten koka.</translation>
     </message>
     <message>
         <source>Ramp time: how long it takes, before this step begins, to get from the end temperature of the previous step to the start temperature of this one.  Eg, for a hop stand at 80°C (176°F), the time taken to chill the wort from boiling to that temperature.  For post-boil steps, the temperature is modelled as changing linearly during the ramp, and hops added to the step with no time set are added at the end of the ramp.  If not set, any temperature change between steps is treated as instantaneous.</source>
-        <translation type="unfinished">Övergångstid: hur lång tid det tar, innan detta steg börjar, att gå från föregående stegs sluttemperatur till detta stegs starttemperatur.  T.ex. för en humlevila vid 80°C (176°F), tiden det tar att kyla vörten från kokpunkten till den temperaturen.  För efterkokssteg modelleras temperaturen som att den ändras linjärt under övergången, och humle som tillsätts i steget utan angiven tid tillsätts i slutet av övergången.  Om den inte är angiven behandlas temperaturändringar mellan steg som omedelbara.</translation>
+        <translation>Övergångstiden är den tid det tar att gå från föregående stegs sluttemperatur till det här stegets starttemperatur innan steget börjar. För en humlevila vid 80 °C (176 °F) är det till exempel tiden det tar att kyla vörten från kokpunkten till den temperaturen. För steg efter koket antas temperaturen ändras linjärt under övergången. Humlegivor utan angiven tid tillsätts då vid övergångens slut. Om du lämnar fältet tomt antas temperaturen ändras omedelbart mellan stegen.</translation>
     </message>
 </context>
 <context>
@@ -11775,11 +11991,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Generate Instructions</source>
-        <translation>Generera instruktioner</translation>
+        <translation>Skapa instruktioner</translation>
     </message>
     <message>
         <source>Insert step</source>
-        <translation>Lägg till steg</translation>
+        <translation>Infoga steg</translation>
     </message>
     <message>
         <source>Name</source>
@@ -11787,23 +12003,23 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Name of new step</source>
-        <translation>Namn för nytt steg</translation>
+        <translation>Namn på det nya steget</translation>
     </message>
     <message>
         <source>Step #</source>
-        <translation>Steg #</translation>
+        <translation>Stegnummer</translation>
     </message>
     <message>
         <source>The number where the new step should be placed</source>
-        <translation>Numret för det nya steget</translation>
+        <translation>Var i ordningen det nya steget ska infogas</translation>
     </message>
     <message>
         <source>Insert the new step</source>
-        <translation>Lägg till det nya steget</translation>
+        <translation>Infoga det nya steget</translation>
     </message>
     <message>
         <source>Move steps</source>
-        <translation>Fler steg</translation>
+        <translation>Flytta steg</translation>
     </message>
     <message>
         <source>Move currently selected step up</source>
@@ -11885,87 +12101,87 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>brewLogWidget</name>
     <message>
         <source>Preboil</source>
-        <translation type="unfinished">Före kokning</translation>
+        <translation>Före kok</translation>
     </message>
     <message>
         <source>SG</source>
-        <translation type="unfinished">SG</translation>
+        <translation>SG</translation>
     </message>
     <message>
         <source>Preboil gravity</source>
-        <translation type="unfinished">Densitet före kok</translation>
+        <translation>Densitet före kok</translation>
     </message>
     <message>
         <source>Volume</source>
-        <translation type="unfinished">Volym</translation>
+        <translation>Volym</translation>
     </message>
     <message>
         <source>Volume of wort collected</source>
-        <translation type="unfinished">Volym uppsamlad vört</translation>
+        <translation>Volym uppsamlad vört</translation>
     </message>
     <message>
         <source>Strike Temp</source>
-        <translation type="unfinished">Inmäskningstemp</translation>
+        <translation>Inmäskningstemp.</translation>
     </message>
     <message>
         <source>Temperature of strike water before dough in</source>
-        <translation type="unfinished">Inmäskningsvattnets temperatur före inmäskning</translation>
+        <translation>Vattnets temperatur före inmäskning</translation>
     </message>
     <message>
         <source>Final Temp</source>
-        <translation type="unfinished">Slutgiltig temperatur</translation>
+        <translation>Sluttemperatur</translation>
     </message>
     <message>
         <source>Temperature of mash before mash out</source>
-        <translation type="unfinished">Mäskens temperatur före utmäskning</translation>
+        <translation>Mäskens temperatur före utmäskning</translation>
     </message>
     <message>
         <source>Postboil</source>
-        <translation type="unfinished">Efter kokning</translation>
+        <translation>Efter kok</translation>
     </message>
     <message>
         <source>OG</source>
-        <translation type="unfinished">OG</translation>
+        <translation>OG</translation>
     </message>
     <message>
         <source>Post boil gravity</source>
-        <translation type="unfinished">Densitet efter kokning</translation>
+        <translation>Densitet efter kok</translation>
     </message>
     <message>
         <source>Postboil Volume</source>
-        <translation type="unfinished">Volym efter kokning</translation>
+        <translation>Volym efter kok</translation>
     </message>
     <message>
         <source>Volume of wort in BK after boil</source>
-        <translation type="unfinished">Vörtvolymen i BK efter koket</translation>
+        <translation>Vörtvolym i kokkärlet efter koket</translation>
     </message>
     <message>
         <source>Volume of wort transferred to fermenter</source>
-        <translation type="unfinished">Mängden vört som överförts till jäskaret</translation>
+        <translation>Volym vört som överförts till jäskärlet</translation>
     </message>
     <message>
         <source>Volume into fermenter</source>
-        <translation type="unfinished">Volym i jäskärl</translation>
+        <translation>Volym till jäskärlet</translation>
     </message>
     <message>
         <source> Pitch Temp</source>
-        <translation type="unfinished"> Temp. vid jästillsats</translation>
+        <translation> Temp. vid jästillsats</translation>
     </message>
     <message>
         <source>Temperature of wort when yeast is pitched</source>
-        <translation type="unfinished">Vörtens temperatur när jästen tillsätts</translation>
+        <translation>Vörtens temperatur när jästen tillsätts</translation>
     </message>
     <message>
         <source>Postferment</source>
-        <translation type="unfinished">Efter jäsning</translation>
+        <translation>Efter jäsning</translation>
     </message>
     <message>
         <source>Final gravity</source>
-        <translation type="unfinished">Slutgiltig densitet</translation>
+        <translation>Slutdensitet</translation>
     </message>
     <message>
         <source>Volume of beer into serving keg/bottles</source>
-        <translation type="unfinished">Volym öl till serveringsfat/flaskor</translation>
+        <translation>Volym öl som tappats på serveringsfat eller flaskor</translation>
     </message>
     <message>
         <source>yyyy-dd-MM</source>
@@ -11973,91 +12189,91 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Percent efficiency into boil kettle</source>
-        <translation type="unfinished">Effektivitet till kokkärl i procent</translation>
+        <translation>Utbyte till kokkärlet i procent</translation>
     </message>
     <message>
         <source>Efficiency into boil kettle</source>
-        <translation type="unfinished">Effektivitet till kokkärl</translation>
+        <translation>Utbyte till kokkärlet</translation>
     </message>
     <message>
         <source>Projected OG</source>
-        <translation type="unfinished">Beräknad OG</translation>
+        <translation>Beräknat OG-värde</translation>
     </message>
     <message>
         <source>Brewhouse efficiency</source>
-        <translation type="unfinished">Brygghusets effektivitet</translation>
+        <translation>Brygghusutbyte</translation>
     </message>
     <message>
         <source>Expected ABV based on recipe OG</source>
-        <translation type="unfinished">Förväntad ABV baserat på receptets OG</translation>
+        <translation>Förväntad alkoholhalt (ABV) utifrån receptets OG</translation>
     </message>
     <message>
         <source>Projected ABV</source>
-        <translation type="unfinished">Beräknad volymprocent alkohol</translation>
+        <translation>Beräknad alkoholhalt (ABV)</translation>
     </message>
     <message>
         <source>ABV based on user-reported FG</source>
-        <translation type="unfinished">ABV baserat på användarens angivna FG</translation>
+        <translation>Alkoholhalt (ABV) utifrån angivet FG-värde</translation>
     </message>
     <message>
         <source>ABV</source>
-        <translation type="unfinished">ABV</translation>
+        <translation>Alkoholhalt (ABV)</translation>
     </message>
     <message>
         <source>Yeast attenuation based on yeast specified in recipe</source>
-        <translation type="unfinished">Förjäsningsgrad baserat på jästen som anges i receptet</translation>
+        <translation>Förjäsningsgrad beräknad utifrån jästen i receptet</translation>
     </message>
     <message>
         <source>Projected yeast attenuation</source>
-        <translation type="unfinished">Beräknad förjäsningsgrad</translation>
+        <translation>Beräknad förjäsningsgrad</translation>
     </message>
     <message>
         <source>Measured yeast attenuation</source>
-        <translation type="unfinished">Uppmätt förjäsningsgrad</translation>
+        <translation>Uppmätt förjäsningsgrad</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Anteckningar</translation>
+        <translation>Anteckningar</translation>
     </message>
     <message>
         <source>Brew Log</source>
-        <translation type="unfinished">Bryggdagbok</translation>
+        <translation>Bryggdagbok</translation>
     </message>
     <message>
         <source>Brew Date</source>
-        <translation type="unfinished">Bryggdatum</translation>
+        <translation>Bryggdatum</translation>
     </message>
     <message>
         <source>Batch Number</source>
-        <translation type="unfinished">Satsnummer</translation>
+        <translation>Satsnummer</translation>
     </message>
     <message>
         <source>Expected OG, based on recipe</source>
-        <translation type="unfinished">Förväntad OG, baserat på receptet</translation>
+        <translation>Förväntat OG-värde enligt receptet</translation>
     </message>
     <message>
         <source>Recipe OG</source>
-        <translation type="unfinished">Receptets OG</translation>
+        <translation>Receptets OG</translation>
     </message>
     <message>
         <source>Projected OG, based on measured pre-boil gravity</source>
-        <translation type="unfinished">Beräknad OG, baserat på uppmätt densitet före kok</translation>
+        <translation>Beräknat OG-värde utifrån uppmätt densitet före kok</translation>
     </message>
     <message>
         <source>Yeast attenuation based on user-reported OG and FG</source>
-        <translation type="unfinished">Förjäsningsgrad baserat på användarens angivna OG och FG</translation>
+        <translation>Förjäsningsgrad beräknad utifrån angivna värden för OG och FG</translation>
     </message>
     <message>
         <source>How clear the wort was when it went into the fermenter</source>
-        <translation type="unfinished">Hur klar vörten var när den hälldes i jäskärlet</translation>
+        <translation>Hur klar vörten var när den fördes över till jäskärlet</translation>
     </message>
     <message>
         <source>Wort clarity</source>
-        <translation type="unfinished">Vörtens klarhet</translation>
+        <translation>Vörtens klarhet</translation>
     </message>
     <message>
         <source>How clear the wort was, judged by eye, when it went into the fermenter</source>
-        <translation type="unfinished">Hur klar vörten var, bedömt med ögat, när den hälldes i jäskärlet</translation>
+        <translation>Hur klar vörten såg ut när den fördes över till jäskärlet</translation>
     </message>
 </context>
 <context>
@@ -12234,7 +12450,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Equipment Editor</source>
-        <translation type="unfinished">Utrustningsredigerare</translation>
+        <translation>Redigera utrustning</translation>
     </message>
     <message>
         <source>Equipment</source>
@@ -12242,7 +12458,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Set as Default</source>
-        <translation type="unfinished">Använd som standard</translation>
+        <translation>Använd som standard</translation>
     </message>
     <message>
         <source>Batch Size</source>
@@ -12250,11 +12466,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Namn</translation>
+        <translation>Namn</translation>
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished">Obligatoriskt</translation>
+        <translation>Obligatoriskt</translation>
     </message>
     <message>
         <source>Time</source>
@@ -12282,15 +12498,15 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Default Absorption</source>
-        <translation type="unfinished">Standardabsorption</translation>
+        <translation>Återställ vattenupptag</translation>
     </message>
     <message>
         <source>Hop % Utilization</source>
-        <translation type="unfinished">Humleutnyttjande %</translation>
+        <translation>Humleutnyttjande (%)</translation>
     </message>
     <message>
         <source>Boiling Point of Water</source>
-        <translation type="unfinished">Vattnets kokpunkt</translation>
+        <translation>Vattnets kokpunkt</translation>
     </message>
     <message>
         <source>Volume of mash tun</source>
@@ -12298,35 +12514,35 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Anteckningar</translation>
+        <translation>Anteckningar</translation>
     </message>
     <message>
         <source>New equipment</source>
-        <translation type="unfinished">Ny utrustning</translation>
+        <translation>Ny utrustning</translation>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished">Spara och stäng</translation>
+        <translation>Spara och stäng</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Kassera och stäng</translation>
+        <translation>Kassera och stäng</translation>
     </message>
     <message>
         <source>Name to identify this equipment profile</source>
-        <translation type="unfinished">Namn som identifierar denna utrustningsprofil</translation>
+        <translation>Namn som identifierar denna utrustningsprofil</translation>
     </message>
     <message>
         <source>Hot Liquor Tank</source>
-        <translation type="unfinished">Varmvattenkärl (HLT)</translation>
+        <translation>Varmvattenkärl (HLT)</translation>
     </message>
     <message>
         <source>Hot Liquor Tank Type</source>
-        <translation type="unfinished">Typ av varmvattenkärl</translation>
+        <translation>Typ av varmvattenkärl</translation>
     </message>
     <message>
         <source>Volume</source>
-        <translation type="unfinished">Volym</translation>
+        <translation>Volym</translation>
     </message>
     <message>
         <source>Evaporation Loss</source>
@@ -12334,316 +12550,316 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Weight</source>
-        <translation type="unfinished">Vikt</translation>
+        <translation>Vikt</translation>
     </message>
     <message>
         <source>Specific Heat Capacity</source>
-        <translation type="unfinished">Specifik värmekapacitet</translation>
+        <translation>Specifik värmekapacitet</translation>
     </message>
     <message>
         <source>HLT Notes</source>
-        <translation type="unfinished">HLT-anteckningar</translation>
+        <translation>Anteckningar om varmvattenkärl</translation>
     </message>
     <message>
         <source>Mash Tun</source>
-        <translation type="unfinished">Mäskkärl</translation>
+        <translation>Mäsktunna</translation>
     </message>
     <message>
         <source>Mash Tun Type</source>
-        <translation type="unfinished">Typ av mäskkärl</translation>
+        <translation>Typ av mäsktunna</translation>
     </message>
     <message>
         <source>Mash Tun Notes</source>
-        <translation type="unfinished">Anteckningar om mäskkärl</translation>
+        <translation>Anteckningar om mäsktunna</translation>
     </message>
     <message>
         <source>Lauter Tun</source>
-        <translation type="unfinished">Silkärl</translation>
+        <translation>Lakkärl</translation>
     </message>
     <message>
         <source>Lauter Tun Type</source>
-        <translation type="unfinished">Typ av silkärl</translation>
+        <translation>Typ av lakkärl</translation>
     </message>
     <message>
         <source>Lauter Tun Volume</source>
-        <translation type="unfinished">Silkärlets volym</translation>
+        <translation>Lakkärlets volym</translation>
     </message>
     <message>
         <source>Lauter Tun Notes</source>
-        <translation type="unfinished">Anteckningar om silkärl</translation>
+        <translation>Anteckningar om lakkärl</translation>
     </message>
     <message>
         <source>Boil Kettle</source>
-        <translation type="unfinished">Kokkärl</translation>
+        <translation>Kokkärl</translation>
     </message>
     <message>
         <source>Boil Kettle Type</source>
-        <translation type="unfinished">Typ av kokkärl</translation>
+        <translation>Typ av kokkärl</translation>
     </message>
     <message>
         <source>Evaporation rate per hour</source>
-        <translation type="unfinished">Avdunstning per timme</translation>
+        <translation>Avdunstning per timme</translation>
     </message>
     <message>
         <source>Brew Kettle Notes</source>
-        <translation type="unfinished">Anteckningar om kokkärl</translation>
+        <translation>Anteckningar om kokkärl</translation>
     </message>
     <message>
         <source>Deadspace Losses</source>
-        <translation type="unfinished">Dödvolymsförluster</translation>
+        <translation>Dödvolymsförluster</translation>
     </message>
     <message>
         <source>Aging Vessel</source>
-        <translation type="unfinished">Lagringskärl</translation>
+        <translation>Lagringskärl</translation>
     </message>
     <message>
         <source>Aging Vessel Type</source>
-        <translation type="unfinished">Typ av lagringskärl</translation>
+        <translation>Typ av lagringskärl</translation>
     </message>
     <message>
         <source>Packaging Vessel Notes</source>
-        <translation type="unfinished">Anteckningar om tappningskärl</translation>
+        <translation>Anteckningar om tappningskärl</translation>
     </message>
     <message>
         <source>Packaging Vessel</source>
-        <translation type="unfinished">Tappningskärl</translation>
+        <translation>Tappningskärl</translation>
     </message>
     <message>
         <source>Packaging Vessel Type</source>
-        <translation type="unfinished">Typ av tappningskärl</translation>
+        <translation>Typ av tappningskärl</translation>
     </message>
     <message>
         <source>General</source>
-        <translation type="unfinished">Allmänt</translation>
+        <translation>Allmänt</translation>
     </message>
     <message>
         <source>Grain absorption</source>
-        <translation type="unfinished">Maltens vattenupptag</translation>
+        <translation>Spannmålens vattenupptag</translation>
     </message>
     <message>
         <source>Default final top-up water</source>
-        <translation type="unfinished">Standard slutligt påfyllningsvatten</translation>
+        <translation>Förvald vattenmängd för slutlig påfyllning</translation>
     </message>
     <message>
         <source>Default Kettle top-up water</source>
-        <translation type="unfinished">Standard påfyllningsvatten i kokkärl</translation>
+        <translation>Förvald vattenmängd för påfyllning i kokkärlet</translation>
     </message>
     <message>
         <source>The default value is 100°C (212°F), but the actual value will vary with altitude.</source>
-        <translation type="unfinished">Standardvärdet är 100°C (212°F), men det faktiska värdet varierar med höjden över havet.</translation>
+        <translation>Standardvärdet är 100 °C (212 °F), men den faktiska kokpunkten varierar med höjden över havet.</translation>
     </message>
     <message>
         <source>This is equal to the vessel&apos;s Heat Capacity divided by its weight.  Typical values are • Aluminum - 0.215 c/g·C  • Copper - 0.092 c/g·C  • Iron/Steel - 0.108 c/g·C  • Plastic - 0.359 c/g·C.</source>
-        <translation type="unfinished">Detta är lika med kärlets värmekapacitet delat med dess vikt.  Typiska värden är • Aluminium - 0.215 c/g·C  • Koppar - 0.092 c/g·C  • Järn/stål - 0.108 c/g·C  • Plast - 0.359 c/g·C.</translation>
+        <translation>Kärlets värmekapacitet dividerad med dess vikt. Typiska värden är • aluminium 0,215 c/g·C  • koppar 0,092 c/g·C  • järn/stål 0,108 c/g·C  • plast 0,359 c/g·C.</translation>
     </message>
     <message>
         <source>Outflow per minute</source>
-        <translation type="unfinished">Utflöde per minut</translation>
+        <translation>Utflöde per minut</translation>
     </message>
     <message>
         <source>Internal Diameter</source>
-        <translation type="unfinished">Innerdiameter</translation>
+        <translation>Innerdiameter</translation>
     </message>
     <message>
         <source>Opening Diameter</source>
-        <translation type="unfinished">Öppningsdiameter</translation>
+        <translation>Öppningsdiameter</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Ny</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Spara</translation>
+        <translation>Spara</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Avbryt</translation>
+        <translation>Avbryt</translation>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished">ID i databasen</translation>
+        <translation>ID i databasen</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished">Detta kan du normalt ignorera, men det är ibland användbart vid felsökning.</translation>
+        <translation>Du kan oftast bortse från det här värdet, men det kan vara till hjälp vid felsökning.</translation>
     </message>
     <message>
         <source>Adjustment factor for large batch hop utilization.  This value should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.</source>
-        <translation type="unfinished">Justeringsfaktor för humleutnyttjande vid stora satser.  Värdet bör vara 100% för satser under 20 gallon, men kan vara högre (200% eller mer) för utrustning för mycket stora satser.</translation>
+        <translation>Justeringsfaktor för humlens utnyttjandegrad vid stora satser. Värdet bör vara 100 % för satser under 20 gallon men kan vara högre (200 % eller mer) om utrustningen är avsedd för mycket stora satser.</translation>
     </message>
     <message>
         <source>Kettle to Fermentor Loss</source>
-        <translation type="unfinished">Förlust från kokkärl till jäskärl</translation>
+        <translation>Förlust från kokkärl till jäskärl</translation>
     </message>
     <message>
         <source>Fermentor</source>
-        <translation type="unfinished">Jäskärl</translation>
+        <translation>Jäskärl</translation>
     </message>
     <message>
         <source>Fermentor Type</source>
-        <translation type="unfinished">Typ av jäskärl</translation>
+        <translation>Typ av jäskärl</translation>
     </message>
     <message>
         <source>Fermentor Notes</source>
-        <translation type="unfinished">Anteckningar om jäskärl</translation>
+        <translation>Anteckningar om jäskärl</translation>
     </message>
     <message>
         <source>Optional Vessel
 Tabs</source>
-        <translation type="unfinished">Flikar för valfria
-kärl</translation>
+        <translation>Flikar för
+valfria kärl</translation>
     </message>
     <message>
         <source>Total Capacity</source>
-        <translation type="unfinished">Total kapacitet</translation>
+        <translation>Total kapacitet</translation>
     </message>
     <message>
         <source>Total usable capacity of the mash tun, including any space below the false bottom or malt pipe</source>
-        <translation type="unfinished">Mäskkärlets totala användbara kapacitet, inklusive eventuellt utrymme under den falska botten eller maltröret</translation>
+        <translation>Mäsktunnans totala användbara volym, inklusive eventuellt utrymme under silbottnen eller maltröret</translation>
     </message>
     <message>
         <source>Foundation Water (recovered)</source>
-        <translation type="unfinished">Bottenvatten (återvinns)</translation>
+        <translation>Bottenvatten (återvinns)</translation>
     </message>
     <message>
         <source>Water below the false bottom or malt pipe that drains out with the wort</source>
-        <translation type="unfinished">Vatten under den falska botten eller maltröret som rinner ut med vörten</translation>
+        <translation>Vatten under silbottnen eller maltröret som rinner ut med vörten</translation>
     </message>
     <message>
         <source>Mash Tun Loss (not recovered)</source>
-        <translation type="unfinished">Förlust i mäskkärl (återvinns inte)</translation>
+        <translation>Förlust i mäsktunnan (återvinns inte)</translation>
     </message>
     <message>
         <source>Liquid that stays behind in the mash tun and is never recovered</source>
-        <translation type="unfinished">Vätska som blir kvar i mäskkärlet och aldrig återvinns</translation>
+        <translation>Vätska som blir kvar i mäsktunnan och aldrig återvinns</translation>
     </message>
     <message>
         <source>Lauter Tun Loss (not recovered)</source>
-        <translation type="unfinished">Förlust i silkärl (återvinns inte)</translation>
+        <translation>Förlust i lakkärlet (återvinns inte)</translation>
     </message>
     <message>
         <source>Wort that stays behind in the lauter tun and is never recovered</source>
-        <translation type="unfinished">Vört som blir kvar i silkärlet och aldrig återvinns</translation>
+        <translation>Vört som blir kvar i lakkärlet och aldrig återvinns</translation>
     </message>
     <message>
         <source>Wort that stays behind in the lauter tun and its plumbing, and never reaches the boil.  This is only used if you have a separate lauter tun (ie the lauter tun has a volume set).  Otherwise, include lautering losses in the Mash Tun Loss on the Mash Tun tab.</source>
-        <translation type="unfinished">Vört som blir kvar i silkärlet och dess rör och aldrig når koket.  Används bara om du har ett separat silkärl (dvs silkärlet har en angiven volym).  Annars, räkna med silningsförluster i Förlust i mäskkärl på fliken Mäskkärl.</translation>
+        <translation>Vört som blir kvar i lakkärlet och dess rör och aldrig når kokkärlet. Värdet används bara om du har ett separat lakkärl, det vill säga om du har angett en volym för det. Annars räknar du in lakförlusterna i ”Förlust i mäsktunnan” på fliken Mäsktunna.</translation>
     </message>
     <message>
         <source>Use a different name for each equipment profile.</source>
-        <translation type="unfinished">Använd ett annat namn för varje utrustningsprofil.</translation>
+        <translation>Ge varje utrustningsprofil ett unikt namn.</translation>
     </message>
     <message>
         <source>These checkboxes control which vessel tabs are shown.  An asterisk after a vessel means it has a volume set, and so is used in calculations, even if its tab is hidden.  Attributes of &quot;optional&quot; vessels will not be saved if their volumes are left blank or set to 0.  If there is no mash tun, the mash happens in the boil kettle (as on all-in-one systems and for brew in a bag).  If there is no lauter tun, lautering happens wherever the mash happens.</source>
-        <translation type="unfinished">Dessa kryssrutor styr vilka kärlflikar som visas.  En asterisk efter ett kärl betyder att det har en angiven volym och därför används i beräkningar, även om dess flik är dold.  Egenskaper för &quot;valfria&quot; kärl sparas inte om deras volym lämnas tom eller sätts till 0.  Om det inte finns något mäskkärl sker mäskningen i kokkärlet (som på allt-i-ett-system och vid brew in a bag).  Om det inte finns något silkärl sker silningen där mäskningen sker.</translation>
+        <translation>Kryssrutorna styr vilka flikar som visas för de olika kärlen. En asterisk efter ett kärl betyder att du har angett en volym för det. Kärlet ingår då i beräkningarna även om fliken är dold. Egenskaperna för valfria kärl sparas bara om du anger en annan volym än 0. Saknar du en separat mäsktunna sker mäskningen i kokkärlet, som i ett allt-i-ett-bryggverk eller vid bryggning i påse (BIAB). Saknar du ett separat lakkärl sker lakningen i samma kärl som mäskningen.</translation>
     </message>
     <message>
         <source>Default Batch Size</source>
-        <translation type="unfinished">Standard satsstorlek</translation>
+        <translation>Förvald satsstorlek</translation>
     </message>
     <message>
         <source>Volume into the fermentor that new recipes using this equipment start with</source>
-        <translation type="unfinished">Volym till jäskärlet som nya recept med denna utrustning börjar med</translation>
+        <translation>Förvald volym till jäskärlet i nya recept med den här utrustningen</translation>
     </message>
     <message>
         <source>Default Pre-boil Volume</source>
-        <translation type="unfinished">Standard volym före kok</translation>
+        <translation>Förvald volym före kok</translation>
     </message>
     <message>
         <source>Volume in the kettle at the start of the boil that new recipes using this equipment start with</source>
-        <translation type="unfinished">Volym i kokkärlet vid kokningens början som nya recept med denna utrustning börjar med</translation>
+        <translation>Förvald volym i kokkärlet vid kokstart i nya recept med den här utrustningen</translation>
     </message>
     <message>
         <source>The batch size (ie the volume going into the fermentor) and pre-boil volume that a recipe starts with when you choose this equipment for it.  These are not the capacities of the fermentor and kettle, which are set on their own tabs.  If you brew different batch sizes on the same equipment, you can either change the batch size in each recipe, or have a separate equipment profile for each batch size.</source>
-        <translation type="unfinished">Satsstorleken (dvs volymen som går till jäskärlet) och volymen före kok som ett recept börjar med när du väljer denna utrustning för det.  Detta är inte jäskärlets och kokkärlets kapacitet, som anges på deras egna flikar.  Om du brygger olika satsstorlekar på samma utrustning kan du antingen ändra satsstorleken i varje recept eller ha en separat utrustningsprofil för varje satsstorlek.</translation>
+        <translation>När du väljer den här utrustningen får receptet dessa värden för satsstorlek (volym till jäskärlet) och volym före kok. Jäskärlets och kokkärlets kapacitet anger du separat på respektive flik. Om du brygger olika stora satser med samma utrustning kan du antingen ändra satsstorleken i varje recept eller skapa en separat utrustningsprofil för varje satsstorlek.</translation>
     </message>
     <message>
         <source>Mash</source>
-        <translation type="unfinished">Mäskning</translation>
+        <translation>Mäskning</translation>
     </message>
     <message>
         <source>These settings apply to whichever vessel the mash happens in: the mash tun or, if you do not have a separate mash tun (eg on an all-in-one system such as the Grainfather, or for brew in a bag), the boil kettle.</source>
-        <translation type="unfinished">Dessa inställningar gäller det kärl som mäskningen sker i: mäskkärlet eller, om du inte har ett separat mäskkärl (t.ex. på ett allt-i-ett-system som Grainfather, eller vid brew in a bag), kokkärlet.</translation>
+        <translation>Inställningarna gäller det kärl där mäskningen sker. Om du saknar en separat mäsktunna gäller de kokkärlet, till exempel i ett allt-i-ett-bryggverk som Grainfather eller vid bryggning i påse (BIAB).</translation>
     </message>
     <message>
         <source>The water that has to be below the false bottom (or malt pipe / basket) before the grain is covered, but which drains out with the wort and so is NOT lost.  (It is part of the Total Capacity of the mash tun or, if there is no mash tun, of the kettle.)  This is common in all-in-one systems -- eg about 3.5 liters for a Grainfather G30.  It is added to the strike water, so the mash thickness you choose applies just to the grain bed, and it is taken off the sparge water, so the total water needed does not change.  Leave at 0 if there is no such space (eg brew in a bag without a false bottom).  Other software calls this, eg, &quot;Mash-Tun Deadspace&quot; (Brewfather) or &quot;Mash Tun Addition&quot; (BeerSmith).</source>
-        <translation type="unfinished">Vattnet som måste finnas under den falska botten (eller maltröret/korgen) innan malten täcks, men som rinner ut med vörten och alltså INTE går förlorat.  (Det ingår i mäskkärlets Totala kapacitet eller, om det inte finns något mäskkärl, kokkärlets.)  Detta är vanligt i allt-i-ett-system -- t.ex. cirka 3,5 liter för en Grainfather G30.  Det läggs till inmäskningsvattnet, så att den mäsktjocklek du väljer bara gäller malbädden, och dras av från lakvattnet, så att den totala vattenmängden inte ändras.  Lämna 0 om det inte finns något sådant utrymme (t.ex. brew in a bag utan falsk botten).  Andra program kallar detta t.ex. &quot;Mash-Tun Deadspace&quot; (Brewfather) eller &quot;Mash Tun Addition&quot; (BeerSmith).</translation>
+        <translation>Vattnet som fyller utrymmet under silbottnen, maltröret eller maltkorgen innan spannmålen täcks. Det rinner ut med vörten och går alltså INTE förlorat. Volymen ingår i mäsktunnans totala kapacitet, eller i kokkärlets om du saknar mäsktunna. Ett sådant utrymme är vanligt i allt-i-ett-bryggverk. Utrymmet rymmer till exempel cirka 3,5 liter i en Grainfather G30. Mängden läggs till inmäskningsvattnet så att den valda mäsktjockleken bara gäller maltbädden. Lika mycket dras av från lakvattnet så att det totala vattenbehovet är oförändrat. Låt värdet stå på 0 om det saknas ett sådant utrymme, till exempel vid bryggning i påse utan silbotten. I andra program kallas detta bland annat ”Mash-Tun Deadspace” (Brewfather) eller ”Mash Tun Addition” (BeerSmith).</translation>
     </message>
     <message>
         <source>How much water is permanently lost to each unit of weight of grain during mashing (ie the water the spent grain retains).  This is separate from Foundation Water and Mash Tun Loss, which are about the vessel rather than the grain.  (For an all-in-one system, anything that does not drain from the malt pipe should be included here.)  The default value is about 1.085 liters per kilogram (0.13 US gallons per pound), which is typical for a conventional mash tun.  For an all-in-one system with a malt pipe, about 0.8 liters per kilogram is more typical, and for brew in a bag with the bag squeezed, about 0.66 liters per kilogram.  It can fluctuate due to the fineness of your grind, how well the grain is drained, the malt, and other factors.  Pressing the &quot;Default Absorption&quot; button will reset the value to the default.</source>
-        <translation type="unfinished">Hur mycket vatten som går permanent förlorat per viktenhet malt under mäskningen (dvs det vatten som drävet håller kvar).  Detta är skilt från Bottenvatten och Förlust i mäskkärl, som gäller kärlet snarare än malten.  (För ett allt-i-ett-system ska allt som inte rinner ur maltröret räknas in här.)  Standardvärdet är cirka 1,085 liter per kilogram (0,13 US gallon per pound), vilket är typiskt för ett konventionellt mäskkärl.  För ett allt-i-ett-system med maltrör är cirka 0,8 liter per kilogram mer typiskt, och för brew in a bag där påsen krystas ur cirka 0,66 liter per kilogram.  Det kan variera med hur fint du krossar, hur väl malten får rinna av, malten och andra faktorer.  Knappen &quot;Standardabsorption&quot; återställer värdet till standardvärdet.</translation>
+        <translation>Hur mycket vatten som blir kvar i draven efter mäskningen, räknat per viktenhet spannmål. Det här värdet är skilt från ”Bottenvatten” och ”Förlust i mäsktunnan”, som båda gäller kärlet. I ett allt-i-ett-bryggverk räknar du här in allt vatten som inte rinner ur maltröret. Standardvärdet är cirka 1,085 liter per kilogram (0,13 amerikanska gallon per pund), vilket är typiskt för en traditionell mäsktunna. För ett allt-i-ett-bryggverk med maltrör är cirka 0,8 liter per kilogram vanligare. Vid bryggning i påse där du pressar ur påsen är ett typiskt värde cirka 0,66 liter per kilogram. Vattenupptaget beror bland annat på hur fint spannmålen har krossats, hur väl den får rinna av och vilken malt du använder. Klicka på ”Återställ vattenupptag” för att återgå till standardvärdet.</translation>
     </message>
     <message>
         <source>The most the mash tun can hold, including any space below the false bottom (or malt pipe / basket) and anything that stays behind in the vessel.  The space actually available for the grain and its strike water is this volume less the Foundation Water (on the Mash tab) and Mash Tun Loss below.  If you do not have a separate mash tun -- eg on an all-in-one system such as the Grainfather, or for brew in a bag -- leave this blank (and untick Mash Tun on the General tab): the mash then happens in the boil kettle.</source>
-        <translation type="unfinished">Det mesta mäskkärlet rymmer, inklusive eventuellt utrymme under den falska botten (eller maltröret/korgen) och allt som blir kvar i kärlet.  Utrymmet som faktiskt finns för malten och dess inmäskningsvatten är denna volym minus Bottenvatten (på fliken Mäskning) och Förlust i mäskkärl nedan.  Om du inte har ett separat mäskkärl -- t.ex. på ett allt-i-ett-system som Grainfather, eller vid brew in a bag -- lämna detta tomt (och avmarkera Mäskkärl på fliken Allmänt): mäskningen sker då i kokkärlet.</translation>
+        <translation>Mäsktunnans maximala volym, inklusive utrymmet under silbottnen, maltröret eller maltkorgen och den vätska som blir kvar i kärlet. För att få fram hur mycket plats som finns för spannmål och inmäskningsvatten drar programmet av ”Bottenvatten” (på fliken Mäskning) och ”Förlust i mäsktunnan” nedan. Om du saknar en separat mäsktunna, till exempel i ett allt-i-ett-bryggverk som Grainfather eller vid bryggning i påse (BIAB), lämnar du fältet tomt och avmarkerar Mäsktunna på fliken Allmänt. Då sker mäskningen i kokkärlet.</translation>
     </message>
     <message>
         <source>Liquid that stays behind in the mash tun (eg below the outlet or in pipework) and never reaches the boil.  It is added to the strike water and to the total water needed.  Do not include grain absorption or anything that drains out with the wort (put those under Grain Absorption and Foundation Water on the Mash tab).  If you do not have a separate lauter tun, include your lautering losses here.  If you do have a separate lauter tun, its losses go on the Lauter Tun tab.</source>
-        <translation type="unfinished">Vätska som blir kvar i mäskkärlet (t.ex. under utloppet eller i rören) och aldrig når koket.  Den läggs till inmäskningsvattnet och den totala vattenmängden.  Räkna inte med maltens vattenupptag eller något som rinner ut med vörten (ange dem under Maltens vattenupptag och Bottenvatten på fliken Mäskning).  Om du inte har ett separat silkärl, räkna med dina silningsförluster här.  Om du har ett separat silkärl anges dess förluster på fliken Silkärl.</translation>
+        <translation>Vätska som blir kvar i mäsktunnan, till exempel under utloppet eller i rören, och aldrig når kokkärlet. Mängden läggs till både inmäskningsvattnet och det totala vattenbehovet. Räkna inte in det vatten som spannmålen tar upp eller det som rinner ut med vörten. Ange dessa mängder under ”Spannmålens vattenupptag” respektive ”Bottenvatten” på fliken Mäskning. Om du saknar ett separat lakkärl räknar du in lakförlusterna här. Annars anger du dem på fliken Lakkärl.</translation>
     </message>
     <message>
         <source>The most the kettle can hold (not the pre-boil volume, which is on the General tab).  If there is no separate mash tun, this is also the space available for the mash.</source>
-        <translation type="unfinished">Det mesta kokkärlet rymmer (inte volymen före kok, som anges på fliken Allmänt).  Om det inte finns något separat mäskkärl är detta också utrymmet som finns för mäsken.</translation>
+        <translation>Kokkärlets maximala volym. Volymen före kok anger du på fliken Allmänt. Om du saknar en separat mäsktunna är det här också den volym som finns tillgänglig för mäsken.</translation>
     </message>
     <message>
         <source>The most the fermentor can hold, including headspace.  This is NOT the batch size, which is set on the General tab (as Default Batch Size).</source>
-        <translation type="unfinished">Det mesta jäskärlet rymmer, inklusive fritt utrymme överst.  Detta är INTE satsstorleken, som anges på fliken Allmänt (som Standard satsstorlek).</translation>
+        <translation>Jäskärlets maximala volym, inklusive det fria utrymmet ovanför vätskan. Det här är INTE satsstorleken. Den anger du under ”Förvald satsstorlek” på fliken Allmänt.</translation>
     </message>
     <message>
         <source>Internal diameter of the kettle at the surface of the wort.  Used, along with the opening diameter and the volume of wort in the kettle, to estimate how quickly the wort cools naturally after flameout, for IBU formulae that model isomerization after flameout (eg mIBU and SMPH).  If not set, 45 cm (about 18 inches) is assumed.</source>
-        <translation type="unfinished">Kokkärlets innerdiameter vid vörtytan.  Används tillsammans med öppningsdiametern och vörtvolymen i kokkärlet för att uppskatta hur snabbt vörten svalnar naturligt efter flameout, för IBU-formler som modellerar isomerisering efter flameout (t.ex. mIBU och SMPH).  Om den inte är angiven antas 45 cm (cirka 18 tum).</translation>
+        <translation>Kokkärlets innerdiameter i höjd med vörtytan. Tillsammans med öppningens diameter och vörtvolymen i kokkärlet används den för att uppskatta hur snabbt vörten svalnar naturligt efter kokslut. Uppskattningen används i IBU-formler som tar hänsyn till isomerisering efter kokslut (t.ex. mIBU och SMPH). Om du lämnar fältet tomt används 45 cm (cirka 18 tum).</translation>
     </message>
     <message>
         <source>Internal diameter of the opening in the kettle through which steam can escape -- eg the same as the internal diameter if the kettle is uncovered, or smaller if it is partly covered.  Used, along with the internal diameter and the volume of wort in the kettle, to estimate how quickly the wort cools naturally after flameout, for IBU formulae that model isomerization after flameout (eg mIBU and SMPH).  If not set, 45 cm (about 18 inches) is assumed.</source>
-        <translation type="unfinished">Innerdiametern på den öppning i kokkärlet som ånga kan komma ut genom -- t.ex. samma som innerdiametern om kokkärlet saknar lock, eller mindre om det är delvis täckt.  Används tillsammans med innerdiametern och vörtvolymen i kokkärlet för att uppskatta hur snabbt vörten svalnar naturligt efter flameout, för IBU-formler som modellerar isomerisering efter flameout (t.ex. mIBU och SMPH).  Om den inte är angiven antas 45 cm (cirka 18 tum).</translation>
+        <translation>Innerdiametern på den öppning i kokkärlet där ångan kan komma ut. Utan lock är den lika stor som kokkärlets innerdiameter. Om kärlet är delvis täckt är den mindre. Tillsammans med kokkärlets innerdiameter och vörtvolymen används den för att uppskatta hur snabbt vörten svalnar naturligt efter kokslut. Uppskattningen används i IBU-formler som tar hänsyn till isomerisering efter kokslut (t.ex. mIBU och SMPH). Om du lämnar fältet tomt används 45 cm (cirka 18 tum).</translation>
     </message>
     <message>
         <source>Hop absorption (pellets)</source>
-        <translation type="unfinished"></translation>
+        <translation>Humlens vätskeupptag (pellets)</translation>
     </message>
     <message>
         <source>Wort or beer you typically lose with pellet (and powder) hops, per weight of hops, including dry hops</source>
-        <translation type="unfinished"></translation>
+        <translation>Hur mycket vört eller öl som normalt går förlorat per viktenhet humle i form av pellets eller pulver, även vid torrhumling</translation>
     </message>
     <message>
         <source>Hop absorption (leaf)</source>
-        <translation type="unfinished"></translation>
+        <translation>Humlens vätskeupptag (kottar)</translation>
     </message>
     <message>
         <source>Wort or beer you typically lose with leaf (whole cone) and plug hops, per weight of hops, including dry hops</source>
-        <translation type="unfinished"></translation>
+        <translation>Hur mycket vört eller öl som normalt går förlorat per viktenhet humle i form av hela eller pressade kottar, även vid torrhumling</translation>
     </message>
     <message>
         <source>Beer left behind in the fermentor (yeast cake, trub, etc), not counting what dry hops hold (see Hop absorption on the General tab).  Reduces the packaged volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>Öl som blir kvar i jäskärlet (i jästkaka, druv med mera), utöver det som humlen tar upp vid torrhumling (se ”Humlens vätskeupptag” på fliken Allmänt). Minskar tappningsvolymen.</translation>
     </message>
     <message>
         <source>Beer left behind in the aging vessel, if you use one.  Reduces the packaged volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>Öl som blir kvar i lagringskärlet om du använder ett sådant. Minskar tappningsvolymen.</translation>
     </message>
     <message>
         <source>Beer left behind in the packaging vessel (eg bottling bucket), if you use one.  Reduces the packaged volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>Öl som blir kvar i tappningskärlet (t.ex. en flaskningshink) om du använder ett sådant. Minskar tappningsvolymen.</translation>
     </message>
     <message>
         <source>Water left behind in the hot liquor tank, if you use one.  It is added to the water to heat in the brew day instructions.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vatten som blir kvar i varmvattenkärlet om du använder ett sådant. Mängden läggs till det vatten som ska värmas enligt instruktionerna för bryggdagen.</translation>
     </message>
     <message>
         <source>The wort or beer you typically lose with hop material, per weight of hops, when you transfer the liquid off the hops -- in addition to the kettle&apos;s (or fermentor&apos;s) own loss, which should therefore not include an allowance for hops.  This depends on your process (eg loose hops or a hop spider, whether you squeeze or drain the hops, whirlpooling) as well as the hops, so it is best measured, eg by weighing the wet hops left behind, or from the shortfall on a hoppy brew.  If left blank, typical values of about 7 ml per gram (6.7 fl oz per oz, or 3.4 qt per lb) for pellets and 5 ml per gram (4.8 fl oz per oz, or 2.4 qt per lb) for leaf hops are used.  (Right-click the field label to change the units shown.)  Wet (fresh) hops and hop extract are not counted.  Kettle hops increase the pre-boil volume a recipe needs; dry hops reduce the volume of beer you can package.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hur mycket vört eller öl som normalt blir kvar i humlen när du tappar om, räknat per viktenhet humle. Förlusten tillkommer utöver kokkärlets eller jäskärlets egna förluster. Räkna därför inte in humlen i dem. Vätskeupptaget beror både på humlen och på hur du brygger, till exempel om du använder lös humle eller humlekorg, pressar ur humlen eller låter den rinna av och om du gör en whirlpool. Mät helst själv, till exempel genom att väga den våta humle som blir kvar eller mäta hur mycket vört som fattas vid en humlerik bryggning. Om du lämnar fältet tomt används typiska värden på cirka 7 ml per gram (6,7 fl oz per oz eller 3,4 qt per lb) för pellets och 5 ml per gram (4,8 fl oz per oz eller 2,4 qt per lb) för kottar. Högerklicka på fältets etikett för att byta enhet. Färsk humle och humleextrakt räknas inte med. Humle i kokkärlet ökar den volym som receptet kräver före kok. Torrhumling minskar den volym öl som du kan tappa upp.</translation>
     </message>
     <message>
         <source>Aging Vessel Notes</source>
-        <translation type="unfinished">Anteckningar om lagringskärl</translation>
+        <translation>Anteckningar om lagringskärl</translation>
     </message>
 </context>
 <context>
     <name>fermentableEditor</name>
     <message>
         <source>Fermentable Editor</source>
-        <translation>Jäsbart-editor</translation>
+        <translation>Redigera jäsbar råvara</translation>
     </message>
     <message>
         <source>Required Fields</source>
@@ -12655,7 +12871,7 @@ kärl</translation>
     </message>
     <message>
         <source>Type</source>
-        <translation>Stil</translation>
+        <translation>Typ</translation>
     </message>
     <message>
         <source>Grain</source>
@@ -12691,7 +12907,7 @@ kärl</translation>
     </message>
     <message>
         <source>Lovibond rating</source>
-        <translation>Lovibond skala</translation>
+        <translation>Färg enligt Lovibondskalan</translation>
     </message>
     <message>
         <source>Add After Boil</source>
@@ -12711,19 +12927,19 @@ kärl</translation>
     </message>
     <message>
         <source>Coarse/Fine Diff (%)</source>
-        <translation>Grov/fin diff (%)</translation>
+        <translation>Skillnad mellan grov- och finmalning (%)</translation>
     </message>
     <message>
         <source>Yield difference between coarse and fine grind</source>
-        <translation>Avkastningsdifferens mellan grov och fin malning</translation>
+        <translation>Skillnad i utbyte mellan grov- och finmalning</translation>
     </message>
     <message>
         <source>Moisture (%)</source>
-        <translation>Fuktighet (%)</translation>
+        <translation>Vattenhalt (%)</translation>
     </message>
     <message>
         <source>Moisture percentage by mass</source>
-        <translation>Fuktighetsgrad per massa</translation>
+        <translation>Vattenhalt i viktprocent</translation>
     </message>
     <message>
         <source>DP (Lintner)</source>
@@ -12739,19 +12955,19 @@ kärl</translation>
     </message>
     <message>
         <source>Protein percentage by mass</source>
-        <translation>Procent av protein per massa</translation>
+        <translation>Proteinhalt i viktprocent</translation>
     </message>
     <message>
         <source>Max In Batch (%)</source>
-        <translation>Max i Sats (%)</translation>
+        <translation>Maximal andel i satsen (%)</translation>
     </message>
     <message>
         <source>Maximum recommended percentage of total grist</source>
-        <translation>Maximalt rekommenderad procent av total mäld</translation>
+        <translation>Högsta rekommenderade andel av den totala spannmålsmängden i procent</translation>
     </message>
     <message>
         <source>Recommend Mash</source>
-        <translation>Rekommenderad mäsk</translation>
+        <translation>Mäskning rekommenderas</translation>
     </message>
     <message>
         <source>Recommend this be mashed</source>
@@ -12795,11 +13011,11 @@ kärl</translation>
     </message>
     <message>
         <source>Main</source>
-        <translation type="unfinished">Huvud</translation>
+        <translation type="obsolete">Huvud</translation>
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished">Obligatoriskt</translation>
+        <translation>Obligatoriskt</translation>
     </message>
     <message>
         <source>Yield %</source>
@@ -12807,27 +13023,27 @@ kärl</translation>
     </message>
     <message>
         <source>Extras</source>
-        <translation type="unfinished">Extra</translation>
+        <translation>Extra</translation>
     </message>
     <message>
         <source>Diastatic power</source>
-        <translation type="unfinished">Diastatisk kraft</translation>
+        <translation>Diastatisk kraft</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Anteckningar</translation>
+        <translation>Anteckningar</translation>
     </message>
     <message>
         <source>New fermentable</source>
-        <translation type="unfinished">Ny jäsbar ingrediens</translation>
+        <translation>Ny jäsbar råvara</translation>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished">Spara och stäng</translation>
+        <translation>Spara och stäng</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Kassera och stäng</translation>
+        <translation>Kassera och stäng</translation>
     </message>
     <message>
         <source>Check it if the amount listed is in kg instead of L.</source>
@@ -12847,43 +13063,43 @@ kärl</translation>
     </message>
     <message>
         <source>Producer</source>
-        <translation type="unfinished">Producent</translation>
+        <translation>Producent</translation>
     </message>
     <message>
         <source>Product ID</source>
-        <translation type="unfinished">Produkt-ID</translation>
+        <translation>Produkt-ID</translation>
     </message>
     <message>
         <source>Extract Yield Dry Basis Fine Grind (DBFG)</source>
-        <translation type="unfinished">Extraktutbyte torrsubstans finmalt (DBFG)</translation>
+        <translation>Extraktutbyte vid finmalning, räknat på torrsubstans (DBFG)</translation>
     </message>
     <message>
         <source>Extract Yield Dry Basis Coarse Grind (DBCG)</source>
-        <translation type="unfinished">Extraktutbyte torrsubstans grovmalt (DBCG)</translation>
+        <translation>Extraktutbyte vid grovmalning, räknat på torrsubstans (DBCG)</translation>
     </message>
     <message>
         <source>Potential yield</source>
-        <translation type="unfinished">Potentiellt utbyte</translation>
+        <translation>Potentiellt utbyte</translation>
     </message>
     <message>
         <source>Kolbach Index</source>
-        <translation type="unfinished">Kolbachindex</translation>
+        <translation>Kolbachindex</translation>
     </message>
     <message>
         <source>Percentage of malt that is &quot;glassy&quot;</source>
-        <translation type="unfinished">Andel malt som är &quot;glasig&quot;</translation>
+        <translation>Andel glasiga maltkorn</translation>
     </message>
     <message>
         <source>Percentage of malt that is &quot;half glassy&quot;</source>
-        <translation type="unfinished">Andel malt som är &quot;halvglasig&quot;</translation>
+        <translation>Andel halvglasiga maltkorn</translation>
     </message>
     <message>
         <source>Percentage of malt that is &quot;mealy&quot;</source>
-        <translation type="unfinished">Andel malt som är &quot;mjölig&quot;</translation>
+        <translation>Andel mjöliga maltkorn</translation>
     </message>
     <message>
         <source>Percentage of grain that is &quot;plump&quot;</source>
-        <translation type="unfinished">Andel korn som är &quot;fylliga&quot;</translation>
+        <translation>Andel fylliga kärnor</translation>
     </message>
     <message>
         <source>Percentage of grain that is &quot;tine&quot;</source>
@@ -12891,47 +13107,47 @@ kärl</translation>
     </message>
     <message>
         <source>Friability</source>
-        <translation type="unfinished">Sprödhet</translation>
+        <translation>Sprödhet</translation>
     </message>
     <message>
         <source>DI pH</source>
-        <translation type="unfinished">DI-pH</translation>
+        <translation>DI-pH</translation>
     </message>
     <message>
         <source>Viscosity of this malt in a &quot;congress mash&quot;</source>
-        <translation type="unfinished">Maltens viskositet i en &quot;kongressmäsk&quot;</translation>
+        <translation>Viskositet vid kongressmäskning av malten</translation>
     </message>
     <message>
         <source>Fermentability</source>
-        <translation type="unfinished">Jäsbarhet</translation>
+        <translation>Jäsbarhet</translation>
     </message>
     <message>
         <source>DMS precursors</source>
-        <translation type="unfinished">DMS-prekursorer</translation>
+        <translation>DMS-prekursorer</translation>
     </message>
     <message>
         <source>Beta-glucans</source>
-        <translation type="unfinished">Betaglukaner</translation>
+        <translation>Betaglukaner</translation>
     </message>
     <message>
         <source>Extract Yield Dry Basis Fine Grind</source>
-        <translation type="unfinished">Extraktutbyte torrsubstans finmalt</translation>
+        <translation>Extraktutbyte, finmalning (torrbasis)</translation>
     </message>
     <message>
         <source>Extract Yield Dry Basis Coarse Grind</source>
-        <translation type="unfinished">Extraktutbyte torrsubstans grovmalt</translation>
+        <translation>Extraktutbyte, grovmalning (torrbasis)</translation>
     </message>
     <message>
         <source>Total alpha-amylase in malted grain</source>
-        <translation type="unfinished">Total alfa-amylas i maltat spannmål</translation>
+        <translation>Total mängd alfaamylas i mältad spannmål</translation>
     </message>
     <message>
         <source>Total alpha-amylase in the malted grain</source>
-        <translation type="unfinished">Total alfa-amylas i det maltade spannmålet</translation>
+        <translation>Total mängd alfaamylas i den mältade spannmålen</translation>
     </message>
     <message>
         <source>Free Amino Nitrogen (FAN)</source>
-        <translation type="unfinished">Fritt aminokväve (FAN)</translation>
+        <translation>Fritt aminokväve (FAN)</translation>
     </message>
     <message>
         <source>Amount Type</source>
@@ -12939,169 +13155,173 @@ kärl</translation>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished">ID i databasen</translation>
+        <translation>ID i databasen</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished">Detta kan du normalt ignorera, men det är ibland användbart vid felsökning.</translation>
+        <translation>Du kan oftast bortse från det här värdet, men det kan vara till hjälp vid felsökning.</translation>
     </message>
     <message>
         <source>Grain Group</source>
-        <translation type="unfinished">Maltgrupp</translation>
+        <translation>Spannmålsgrupp</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Ny</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Spara</translation>
+        <translation>Spara</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Avbryt</translation>
+        <translation>Avbryt</translation>
     </message>
     <message>
         <source>Fermentable Type</source>
-        <translation type="unfinished">Typ av jäsbar ingrediens</translation>
+        <translation>Typ av jäsbar råvara</translation>
     </message>
     <message>
         <source>Total Inventory</source>
-        <translation type="unfinished">Totalt i förråd</translation>
+        <translation>Totalt i lager</translation>
     </message>
     <message>
         <source>Total amount in inventory</source>
-        <translation type="unfinished">Total mängd i förråd</translation>
+        <translation>Total mängd i lager</translation>
     </message>
     <message>
         <source>Add Purchase</source>
-        <translation type="unfinished">Lägg till inköp</translation>
+        <translation>Lägg till inköp</translation>
     </message>
     <message>
         <source>Create a new stock purchase record for this fermentable</source>
-        <translation type="unfinished">Skapa en ny inköpspost för denna jäsbara ingrediens</translation>
+        <translation>Registrera ett nytt lagerinköp av den här jäsbara råvaran</translation>
     </message>
     <message>
         <source>% Lactic Acid (by weight)</source>
-        <translation type="unfinished">% mjölksyra (viktprocent)</translation>
+        <translation>Mjölksyrahalt (% av vikten)</translation>
     </message>
     <message>
         <source>For aciduated malts (aka acid malts)</source>
-        <translation type="unfinished">För surmalt</translation>
+        <translation>För surmalt</translation>
     </message>
     <message>
         <source>% Fermentable by yeast</source>
-        <translation type="unfinished">% jäsbart av jäst</translation>
+        <translation>Andel som jästen kan förjäsa (%)</translation>
     </message>
     <message>
         <source>Percentage of this ingredient&apos;s extract that brewing yeast can ferment.  Leave blank for 100%.  Set to 0 for lactose, or about 10 for maltodextrin.  Not normally needed for malts.</source>
-        <translation type="unfinished">Andel av ingrediensens extrakt som bryggjäst kan jäsa.  Lämna tomt för 100%.  Sätt till 0 för laktos eller cirka 10 för maltodextrin.  Behövs normalt inte för malt.</translation>
+        <translation>Andel av råvarans extrakt som bryggjäst kan förjäsa. Lämna fältet tomt för 100 %. Ange 0 för laktos eller cirka 10 för maltodextrin. För malt behöver du normalt inte ange något värde.</translation>
     </message>
     <message>
         <source>Fermentable Grain Group</source>
-        <translation type="unfinished"></translation>
+        <translation>Spannmålsgrupp för jäsbar råvara</translation>
     </message>
     <message>
         <source>Percentage of grain that is &quot;thin&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Andel tunna kärnor</translation>
     </message>
     <message>
         <source>Whether this needs to be mashed, rather than steeped.  For information only: whether it is actually mashed depends on the stage it is added at in the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation>Anger om råvaran behöver mäskas eller om det räcker att låta den dra. Uppgiften är bara vägledande. Det är steget där råvaran tillsätts i receptet som avgör om den faktiskt mäskas.</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>Allmänt</translation>
     </message>
 </context>
 <context>
     <name>fermentationEditor</name>
     <message>
         <source>Fermentation Editor</source>
-        <translation type="unfinished">Jäsningsredigerare</translation>
+        <translation>Redigera jäsning</translation>
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished">Obligatoriskt</translation>
+        <translation>Obligatoriskt</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Namn</translation>
+        <translation>Namn</translation>
     </message>
     <message>
         <source>Description</source>
-        <translation type="unfinished">Beskrivning</translation>
+        <translation>Beskrivning</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Anteckningar</translation>
+        <translation>Anteckningar</translation>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished">Spara och stäng</translation>
+        <translation>Spara och stäng</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Kassera och stäng</translation>
+        <translation>Kassera och stäng</translation>
     </message>
     <message>
         <source>New fermentation</source>
-        <translation type="unfinished">Ny jäsning</translation>
+        <translation>Ny jäsning</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Ny</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Spara</translation>
+        <translation>Spara</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Avbryt</translation>
+        <translation>Avbryt</translation>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished">ID i databasen</translation>
+        <translation>ID i databasen</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished">Detta kan du normalt ignorera, men det är ibland användbart vid felsökning.</translation>
+        <translation>Du kan oftast bortse från det här värdet, men det kan vara till hjälp vid felsökning.</translation>
     </message>
     <message>
         <source>What happens to the krausen (the foam on top of the fermenting beer), which carries away some bitterness.  Only used by the SMPH IBU formula.</source>
-        <translation type="unfinished">Vad som händer med krausen (skummet ovanpå det jäsande ölet), som för bort en del bitterhet.  Används bara av IBU-formeln SMPH.</translation>
+        <translation>Vad som händer med skummet på det jäsande ölets yta. Skummet för med sig en del av beskan. Uppgiften används bara i IBU-formeln SMPH.</translation>
     </message>
     <message>
         <source>Krausen</source>
-        <translation type="unfinished">Krausen</translation>
+        <translation>Jässkum</translation>
     </message>
     <message>
         <source>What happens to the krausen (the foam on top of the fermenting beer), which carries away some bitterness.  If the krausen is skimmed, choose one of the &quot;blown off&quot; options, according to how much is removed.  Only used by the SMPH IBU formula.</source>
-        <translation type="unfinished">Vad som händer med krausen (skummet ovanpå det jäsande ölet), som för bort en del bitterhet.  Om krausen skummas bort, välj ett av alternativen &quot;avblåst&quot; beroende på hur mycket som tas bort.  Används bara av IBU-formeln SMPH.</translation>
+        <translation>Vad som händer med skummet på det jäsande ölets yta. Skummet för med sig en del av beskan. Om du skummar av ölet väljer du ett av alternativen ”Utlett via slang” utifrån hur mycket skum du tar bort. Uppgiften används bara i IBU-formeln SMPH.</translation>
     </message>
 </context>
 <context>
     <name>fermentationStepEditor</name>
     <message>
         <source>Fermentation Step Editor</source>
-        <translation type="unfinished">Redigerare för jäsningssteg</translation>
+        <translation>Redigera jäsningssteg</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Namn</translation>
+        <translation>Namn</translation>
     </message>
     <message>
         <source>Target temp.</source>
-        <translation type="unfinished">Måltemp.</translation>
+        <translation>Måltemp.</translation>
     </message>
     <message>
         <source>Target temp. of this step</source>
-        <translation type="unfinished">Måltemp. av detta steg</translation>
+        <translation>Måltemperatur för steget</translation>
     </message>
     <message>
         <source>Time</source>
-        <translation type="unfinished">Tid</translation>
+        <translation>Tid</translation>
     </message>
     <message>
         <source>Time to conduct the step</source>
-        <translation type="unfinished">Tid att utföra steg</translation>
+        <translation>Hur länge steget varar</translation>
     </message>
     <message>
         <source>Amount</source>
@@ -13129,74 +13349,74 @@ kärl</translation>
     </message>
     <message>
         <source>End temp.</source>
-        <translation type="unfinished">Slutlig temp.</translation>
+        <translation>Sluttemp.</translation>
     </message>
     <message>
         <source>Final temp. of this step</source>
-        <translation type="unfinished">Slutlig temp. av det här steget</translation>
+        <translation>Sluttemperatur för steget</translation>
     </message>
     <message>
         <source>Start Acidity</source>
-        <translation type="unfinished">Startsurhet</translation>
+        <translation>pH vid start</translation>
     </message>
     <message>
         <source>End Acidity</source>
-        <translation type="unfinished">Slutsurhet</translation>
+        <translation>pH vid slut</translation>
     </message>
     <message>
         <source>Optional description of this fermentation step</source>
-        <translation type="unfinished">Valfri beskrivning av detta jäsningssteg</translation>
+        <translation>Valfri beskrivning av jäsningssteget</translation>
     </message>
     <message>
         <source>Description</source>
-        <translation type="unfinished">Beskrivning</translation>
+        <translation>Beskrivning</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Nytt</translation>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished">Spara och stäng</translation>
+        <translation>Spara och stäng</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Spara</translation>
+        <translation>Spara</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Kassera och stäng</translation>
+        <translation>Kassera och stäng</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Avbryt</translation>
+        <translation>Avbryt</translation>
     </message>
     <message>
         <source>Free rise</source>
-        <translation type="unfinished">Fri temperaturstegring</translation>
+        <translation>Fri temperaturstegring</translation>
     </message>
     <message>
         <source>Free rise is used to indicate a fermentation step where the exothermic fermentation is allowed to raise the temperature without restriction</source>
-        <translation type="unfinished">Fri temperaturstegring anger ett jäsningssteg där den värmealstrande jäsningen tillåts höja temperaturen utan begränsning</translation>
+        <translation>Fri temperaturstegring innebär att värmen som utvecklas under jäsningen får höja temperaturen utan begränsning under det här steget</translation>
     </message>
     <message>
         <source>Start Gravity</source>
-        <translation type="unfinished">Startdensitet</translation>
+        <translation>Startdensitet</translation>
     </message>
     <message>
         <source>End Gravity</source>
-        <translation type="unfinished">Slutdensitet</translation>
+        <translation>Slutdensitet</translation>
     </message>
     <message>
         <source>Vessel</source>
-        <translation type="unfinished">Kärl</translation>
+        <translation>Kärl</translation>
     </message>
 </context>
 <context>
     <name>hopEditor</name>
     <message>
         <source>Hop Editor</source>
-        <translation>Humle-editor</translation>
+        <translation>Redigera humle</translation>
     </message>
     <message>
         <source>Required Fields</source>
@@ -13212,7 +13432,7 @@ kärl</translation>
     </message>
     <message>
         <source>Alpha acids as percent by mass</source>
-        <translation>Alfasyror som Procent per massa</translation>
+        <translation>Halt av alfasyror i viktprocent</translation>
     </message>
     <message>
         <source>Amount</source>
@@ -13248,7 +13468,7 @@ kärl</translation>
     </message>
     <message>
         <source>Type</source>
-        <translation>Stil</translation>
+        <translation>Typ</translation>
     </message>
     <message>
         <source>Bittering</source>
@@ -13260,7 +13480,7 @@ kärl</translation>
     </message>
     <message>
         <source>Form</source>
-        <translation>Formulär</translation>
+        <translation>Form</translation>
     </message>
     <message>
         <source>Leaf</source>
@@ -13280,7 +13500,7 @@ kärl</translation>
     </message>
     <message>
         <source>Beta acids as percent by mass</source>
-        <translation>Betasyror som Procent per massa</translation>
+        <translation>Halt av betasyror i viktprocent</translation>
     </message>
     <message>
         <source>HSI</source>
@@ -13300,7 +13520,7 @@ kärl</translation>
     </message>
     <message>
         <source>Humulene</source>
-        <translation>Terpener</translation>
+        <translation>Humulen</translation>
     </message>
     <message>
         <source>Caryophyllene (%)</source>
@@ -13316,7 +13536,7 @@ kärl</translation>
     </message>
     <message>
         <source>Cohumulone</source>
-        <translation>Cohumulone</translation>
+        <translation>Kohumulon</translation>
     </message>
     <message>
         <source>Myrcene (%)</source>
@@ -13348,11 +13568,11 @@ kärl</translation>
     </message>
     <message>
         <source>Main</source>
-        <translation type="unfinished">Huvud</translation>
+        <translation type="obsolete">Huvud</translation>
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished">Obligatoriskt</translation>
+        <translation>Obligatoriskt</translation>
     </message>
     <message>
         <source>Alpha %</source>
@@ -13360,131 +13580,131 @@ kärl</translation>
     </message>
     <message>
         <source>Extras</source>
-        <translation type="unfinished">Extra</translation>
+        <translation>Extra</translation>
     </message>
     <message>
         <source>Cohumulone %</source>
-        <translation type="unfinished">Kohumulon %</translation>
+        <translation>Kohumulon %</translation>
     </message>
     <message>
         <source>Myrcene %</source>
-        <translation type="unfinished">Myrcen %</translation>
+        <translation>Myrcen %</translation>
     </message>
     <message>
         <source>Humulene %</source>
-        <translation type="unfinished">Humulen %</translation>
+        <translation>Humulen %</translation>
     </message>
     <message>
         <source>Caryophyllene %</source>
-        <translation type="unfinished">Karyofyllen %</translation>
+        <translation>Karyofyllen %</translation>
     </message>
     <message>
         <source>Substitutes</source>
-        <translation type="unfinished">Ersättningar</translation>
+        <translation>Ersättningssorter</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Anteckningar</translation>
+        <translation>Anteckningar</translation>
     </message>
     <message>
         <source>New hop</source>
-        <translation type="unfinished">Ny humle</translation>
+        <translation>Ny humle</translation>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished">Spara och stäng</translation>
+        <translation>Spara och stäng</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Kassera och stäng</translation>
+        <translation>Kassera och stäng</translation>
     </message>
     <message>
         <source>Hop Type</source>
-        <translation type="unfinished">Humletyp</translation>
+        <translation>Humletyp</translation>
     </message>
     <message>
         <source>Hop Form</source>
-        <translation type="unfinished">Humleform</translation>
+        <translation>Humleform</translation>
     </message>
     <message>
         <source>Year</source>
-        <translation type="unfinished">År</translation>
+        <translation>År</translation>
     </message>
     <message>
         <source>Producer</source>
-        <translation type="unfinished">Producent</translation>
+        <translation>Producent</translation>
     </message>
     <message>
         <source>Product ID</source>
-        <translation type="unfinished">Produkt-ID</translation>
+        <translation>Produkt-ID</translation>
     </message>
     <message>
         <source>Linalool %</source>
-        <translation type="unfinished">Linalool %</translation>
+        <translation>Linalool %</translation>
     </message>
     <message>
         <source>Linalool</source>
-        <translation type="unfinished">Linalool</translation>
+        <translation>Linalool</translation>
     </message>
     <message>
         <source>Limonene %</source>
-        <translation type="unfinished">Limonen %</translation>
+        <translation>Limonen %</translation>
     </message>
     <message>
         <source>Limonene</source>
-        <translation type="unfinished">Limonen</translation>
+        <translation>Limonen</translation>
     </message>
     <message>
         <source>Nerol %</source>
-        <translation type="unfinished">Nerol %</translation>
+        <translation>Nerol %</translation>
     </message>
     <message>
         <source>Nerol</source>
-        <translation type="unfinished">Nerol</translation>
+        <translation>Nerol</translation>
     </message>
     <message>
         <source>Farnesene %</source>
-        <translation type="unfinished">Farnesen %</translation>
+        <translation>Farnesen %</translation>
     </message>
     <message>
         <source>Farnesene</source>
-        <translation type="unfinished">Farnesen</translation>
+        <translation>Farnesen</translation>
     </message>
     <message>
         <source>Polyphenols %</source>
-        <translation type="unfinished">Polyfenoler %</translation>
+        <translation>Polyfenoler %</translation>
     </message>
     <message>
         <source>Polyphenols</source>
-        <translation type="unfinished">Polyfenoler</translation>
+        <translation>Polyfenoler</translation>
     </message>
     <message>
         <source>Geraniol %</source>
-        <translation type="unfinished">Geraniol %</translation>
+        <translation>Geraniol %</translation>
     </message>
     <message>
         <source>Geraniol</source>
-        <translation type="unfinished">Geraniol</translation>
+        <translation>Geraniol</translation>
     </message>
     <message>
         <source>Xanthohumol %</source>
-        <translation type="unfinished">Xantohumol %</translation>
+        <translation>Xantohumol %</translation>
     </message>
     <message>
         <source>Xanthohumol</source>
-        <translation type="unfinished">Xantohumol</translation>
+        <translation>Xantohumol</translation>
     </message>
     <message>
         <source>β-pinene %</source>
-        <translation type="unfinished">β-pinen %</translation>
+        <translation>β-pinen %</translation>
     </message>
     <message>
         <source>β-pinene</source>
-        <translation type="unfinished">β-pinen</translation>
+        <translation>β-pinen</translation>
     </message>
     <message>
         <source>Total Oil ml/100g</source>
-        <translation type="unfinished">Total olja ml/100g</translation>
+        <translation>Total oljehalt (ml/100 g)</translation>
     </message>
     <message>
         <source>Check it if the amount listed is in kg instead of L.</source>
@@ -13500,7 +13720,7 @@ kärl</translation>
     </message>
     <message>
         <source>Total amount in inventory</source>
-        <translation type="unfinished">Total mängd i förråd</translation>
+        <translation>Total mängd i lager</translation>
     </message>
     <message>
         <source>Amount Type</source>
@@ -13508,83 +13728,87 @@ kärl</translation>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished">ID i databasen</translation>
+        <translation>ID i databasen</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished">Detta kan du normalt ignorera, men det är ibland användbart vid felsökning.</translation>
+        <translation>Du kan oftast bortse från det här värdet, men det kan vara till hjälp vid felsökning.</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Ny</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Spara</translation>
+        <translation>Spara</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Avbryt</translation>
+        <translation>Avbryt</translation>
     </message>
     <message>
         <source>Total Inventory</source>
-        <translation type="unfinished">Totalt i förråd</translation>
+        <translation>Totalt i lager</translation>
     </message>
     <message>
         <source>Add Purchase</source>
-        <translation type="unfinished">Lägg till inköp</translation>
+        <translation>Lägg till inköp</translation>
     </message>
     <message>
         <source>Create a new stock purchase record for this hop</source>
-        <translation type="unfinished">Skapa en ny inköpspost för denna humle</translation>
+        <translation>Registrera ett nytt lagerinköp av den här humlen</translation>
     </message>
     <message>
         <source>Alpha Acid</source>
-        <translation type="unfinished">Alfasyra</translation>
+        <translation>Alfasyra</translation>
     </message>
     <message>
         <source>Actual</source>
-        <translation type="unfinished">Faktisk</translation>
+        <translation>Faktisk halt</translation>
     </message>
     <message>
         <source>Typical Range</source>
-        <translation type="unfinished">Typiskt intervall</translation>
+        <translation>Typiskt intervall</translation>
     </message>
     <message>
         <source>Min alpha acids as percent by mass</source>
-        <translation type="unfinished">Min alfasyror i viktprocent</translation>
+        <translation>Lägsta halt av alfasyror i viktprocent</translation>
     </message>
     <message>
         <source>-</source>
-        <translation type="unfinished">-</translation>
+        <translation>-</translation>
     </message>
     <message>
         <source>Max alpha acids as percent by mass</source>
-        <translation type="unfinished">Max alfasyror i viktprocent</translation>
+        <translation>Högsta halt av alfasyror i viktprocent</translation>
     </message>
     <message>
         <source>Beta Acid</source>
-        <translation type="unfinished">Betasyra</translation>
+        <translation>Betasyra</translation>
     </message>
     <message>
         <source>Min beta acids as percent by mass</source>
-        <translation type="unfinished">Min betasyror i viktprocent</translation>
+        <translation>Lägsta halt av betasyror i viktprocent</translation>
     </message>
     <message>
         <source>Max beta acids as percent by mass</source>
-        <translation type="unfinished">Max betasyror i viktprocent</translation>
+        <translation>Högsta halt av betasyror i viktprocent</translation>
     </message>
     <message>
         <source>6 Month Alpha Loss</source>
-        <translation type="unfinished">Alfaförlust efter 6 månader</translation>
+        <translation>Förlust av alfasyror efter 6 månader</translation>
     </message>
     <message>
         <source>α-Pinene %</source>
-        <translation type="unfinished">α-pinen %</translation>
+        <translation>α-pinen %</translation>
     </message>
     <message>
         <source>α-Pinene</source>
-        <translation type="unfinished">α-pinen</translation>
+        <translation>α-pinen</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>Allmänt</translation>
     </message>
 </context>
 <context>
@@ -13903,11 +14127,11 @@ kärl</translation>
     </message>
     <message>
         <source>Styles</source>
-        <translation>Stilar</translation>
+        <translation>Ölstilar</translation>
     </message>
     <message>
         <source>Fermentables</source>
-        <translation>Jäsbart</translation>
+        <translation>Jäsbara råvaror</translation>
     </message>
     <message>
         <source>Hops</source>
@@ -13915,7 +14139,7 @@ kärl</translation>
     </message>
     <message>
         <source>Miscs</source>
-        <translation>Diverse</translation>
+        <translation>Övriga tillsatser</translation>
     </message>
     <message>
         <source>Yeasts</source>
@@ -13931,7 +14155,7 @@ kärl</translation>
     </message>
     <message>
         <source>Name of recipe</source>
-        <translation>Namn på recept</translation>
+        <translation>Receptets namn</translation>
     </message>
     <message>
         <source>Target boil size</source>
@@ -13951,7 +14175,7 @@ kärl</translation>
     </message>
     <message>
         <source>The extraction efficiency you expect</source>
-        <translation>Utvinningseffektiviteten du förväntas</translation>
+        <translation>Det utbyte du räknar med</translation>
     </message>
     <message>
         <source>Style</source>
@@ -13963,7 +14187,7 @@ kärl</translation>
     </message>
     <message>
         <source>Target batch size</source>
-        <translation>Målsättning satsstorlek</translation>
+        <translation>Önskad satsstorlek</translation>
     </message>
     <message>
         <source>Target Batch Size</source>
@@ -13983,7 +14207,7 @@ kärl</translation>
     </message>
     <message>
         <source>Boil SG</source>
-        <translation>Kok SG</translation>
+        <translation>SG vid kokstart</translation>
     </message>
     <message>
         <source>FG</source>
@@ -13991,11 +14215,11 @@ kärl</translation>
     </message>
     <message>
         <source>ABV</source>
-        <translation>Alkoholhalt</translation>
+        <translation>Alkoholhalt (ABV)</translation>
     </message>
     <message>
         <source>Bitterness (IBU)</source>
-        <translation>Bitterhet (IBU)</translation>
+        <translation>Beska (IBU)</translation>
     </message>
     <message>
         <source>Color</source>
@@ -14019,43 +14243,43 @@ kärl</translation>
     </message>
     <message>
         <source>Add a fermentable</source>
-        <translation>Lägg till en jäsbar produkt</translation>
+        <translation>Lägg till en jäsbar råvara</translation>
     </message>
     <message>
         <source>Remove selected fermentable</source>
-        <translation>Ta bort Jäsbar produkt</translation>
+        <translation>Ta bort vald jäsbar råvara</translation>
     </message>
     <message>
         <source>Edit selected fermentable</source>
-        <translation>Redigera jäsbar produkt</translation>
+        <translation>Redigera vald jäsbar råvara</translation>
     </message>
     <message>
         <source>Add hop</source>
-        <translation>Lägg till Humle</translation>
+        <translation>Lägg till humle</translation>
     </message>
     <message>
         <source>Remove selected hop</source>
-        <translation>Ta bort Vald Humle</translation>
+        <translation>Ta bort vald humle</translation>
     </message>
     <message>
         <source>Edit selected hop</source>
-        <translation>Redigera Vald Humle</translation>
+        <translation>Redigera vald humle</translation>
     </message>
     <message>
         <source>Miscellaneous</source>
-        <translation>Övrigt</translation>
+        <translation>Övriga tillsatser</translation>
     </message>
     <message>
         <source>Add misc</source>
-        <translation>Lägg till Diverse</translation>
+        <translation>Lägg till en tillsats</translation>
     </message>
     <message>
         <source>Remove selected misc</source>
-        <translation>Ta bort vald Diverse</translation>
+        <translation>Ta bort vald tillsats</translation>
     </message>
     <message>
         <source>Edit selected misc</source>
-        <translation>Redigera vald Diverse</translation>
+        <translation>Redigera vald tillsats</translation>
     </message>
     <message>
         <source>Yeast</source>
@@ -14063,7 +14287,7 @@ kärl</translation>
     </message>
     <message>
         <source>Add yeast</source>
-        <translation>Lägg till Jäst</translation>
+        <translation>Lägg till jäst</translation>
     </message>
     <message>
         <source>Remove selected yeast</source>
@@ -14071,11 +14295,11 @@ kärl</translation>
     </message>
     <message>
         <source>Edit selected yeast</source>
-        <translation>Editera vald jäst</translation>
+        <translation>Redigera vald jäst</translation>
     </message>
     <message>
         <source>Mash</source>
-        <translation>Mäsk</translation>
+        <translation>Mäskning</translation>
     </message>
     <message>
         <source>Add mash step</source>
@@ -14143,7 +14367,7 @@ kärl</translation>
     </message>
     <message>
         <source>&amp;Recipe</source>
-        <translation>&amp;Recept</translation>
+        <translation>R&amp;ecept</translation>
     </message>
     <message>
         <source>&amp;Database</source>
@@ -14175,7 +14399,7 @@ kärl</translation>
     </message>
     <message>
         <source>&amp;Fermentables</source>
-        <translation>&amp;Jäsbara produkter</translation>
+        <translation>Jäsbara &amp;råvaror</translation>
     </message>
     <message>
         <source>Ctrl+F</source>
@@ -14215,7 +14439,7 @@ kärl</translation>
     </message>
     <message>
         <source>&amp;Styles</source>
-        <translation>&amp;Stilar</translation>
+        <translation>Öl&amp;stilar</translation>
     </message>
     <message>
         <source>Ctrl+T</source>
@@ -14243,11 +14467,11 @@ kärl</translation>
     </message>
     <message>
         <source>&amp;Scale Recipe</source>
-        <translation>&amp;Skala Recept</translation>
+        <translation>&amp;Skala recept</translation>
     </message>
     <message>
         <source>Recipe to Clipboard as &amp;Text</source>
-        <translation>Recept till Urklipp som &amp;Text</translation>
+        <translation>Kopiera receptet till urklipp som &amp;text</translation>
     </message>
     <message>
         <source>&amp;OG Correction Help</source>
@@ -14263,7 +14487,7 @@ kärl</translation>
     </message>
     <message>
         <source>Restore Database</source>
-        <translation>Återställ databas</translation>
+        <translation>Återställ databasen</translation>
     </message>
     <message>
         <source>&amp;Copy Recipe</source>
@@ -14271,15 +14495,15 @@ kärl</translation>
     </message>
     <message>
         <source>Pr&amp;iming Calculator</source>
-        <translation>Pr&amp;iming Kalkulator</translation>
+        <translation>Beräkna &amp;primning</translation>
     </message>
     <message>
         <source>&amp;Refractometer Tools</source>
-        <translation>&amp;Refraktometer verktyg</translation>
+        <translation>&amp;Refraktometerverktyg</translation>
     </message>
     <message>
         <source>&amp;Pitch Rate Calculator</source>
-        <translation>Förkultiverings kalkulator (&amp;P)</translation>
+        <translation>Beräkna &amp;jästgiva</translation>
     </message>
     <message>
         <source>Merge Databases</source>
@@ -14311,7 +14535,7 @@ kärl</translation>
     </message>
     <message>
         <source>Save all recipes, ingredients, etc. to a backup folder</source>
-        <translation>Spara alla recept, ingredienser o.s.v. till en säkerhetskopieringsmapp</translation>
+        <translation>Spara alla recept, ingredienser med mera i en mapp för säkerhetskopior</translation>
     </message>
     <message>
         <source>&amp;Restore</source>
@@ -14319,7 +14543,7 @@ kärl</translation>
     </message>
     <message>
         <source>Restore recipes, ingredients, etc. from a previous backup</source>
-        <translation>Återställ recept, ingredienser o.s.v. från en tidigare säkerhetskopiering</translation>
+        <translation>Återställ recept, ingredienser med mera från en tidigare säkerhetskopia</translation>
     </message>
     <message>
         <source>&amp;Merge</source>
@@ -14347,7 +14571,7 @@ kärl</translation>
     </message>
     <message>
         <source>Delete selected</source>
-        <translation>Ta bort valda</translation>
+        <translation>Ta bort markerade objekt</translation>
     </message>
     <message>
         <source>Delete recipe</source>
@@ -14359,7 +14583,7 @@ kärl</translation>
     </message>
     <message>
         <source>Mashes</source>
-        <translation>Mäskningar</translation>
+        <translation>Mäskprofiler</translation>
     </message>
     <message>
         <source>1.0</source>
@@ -14383,27 +14607,27 @@ kärl</translation>
     </message>
     <message>
         <source>Water</source>
-        <translation type="unfinished">Vatten</translation>
+        <translation>Vatten</translation>
     </message>
     <message>
         <source>&amp;Name</source>
-        <translation type="unfinished">&amp;Namn</translation>
+        <translation>&amp;Namn</translation>
     </message>
     <message>
         <source>E&amp;quipment</source>
-        <translation type="unfinished">&amp;Utrustning</translation>
+        <translation>&amp;Utrustning</translation>
     </message>
     <message>
         <source>&amp;Style</source>
-        <translation type="unfinished">&amp;Stil</translation>
+        <translation>Öl&amp;stil</translation>
     </message>
     <message>
         <source>Recipe Locked</source>
-        <translation type="unfinished">Receptet är låst</translation>
+        <translation>Receptet är låst</translation>
     </message>
     <message>
         <source>Batch Size</source>
-        <translation type="unfinished">Satsstorlek</translation>
+        <translation>Satsstorlek</translation>
     </message>
     <message>
         <source>Boil Size</source>
@@ -14411,115 +14635,115 @@ kärl</translation>
     </message>
     <message>
         <source>&amp;Export to File</source>
-        <translation type="unfinished">&amp;Exportera till fil</translation>
+        <translation type="obsolete">&amp;Exportera till fil</translation>
     </message>
     <message>
         <source>M&amp;iscs</source>
-        <translation type="unfinished">Ö&amp;vrigt</translation>
+        <translation>Ö&amp;vriga tillsatser</translation>
     </message>
     <message>
         <source>&amp;Print and preview</source>
-        <translation type="unfinished">Skriv &amp;ut och förhandsgranska</translation>
+        <translation>Skriv &amp;ut och förhandsgranska</translation>
     </message>
     <message>
         <source>Ctrl+P</source>
-        <translation type="unfinished">Ctrl+P</translation>
+        <translation>Ctrl+P</translation>
     </message>
     <message>
         <source>E&amp;xit</source>
-        <translation type="unfinished">A&amp;vsluta</translation>
+        <translation>A&amp;vsluta</translation>
     </message>
     <message>
         <source>&amp;Import from File</source>
-        <translation type="unfinished">&amp;Importera från fil</translation>
+        <translation>&amp;Importera från fil</translation>
     </message>
     <message>
         <source>Optio&amp;ns</source>
-        <translation type="unfinished">I&amp;nställningar</translation>
+        <translation>I&amp;nställningar</translation>
     </message>
     <message>
         <source>Ti&amp;mers</source>
-        <translation type="unfinished">Ti&amp;mers</translation>
+        <translation>T&amp;idtagare</translation>
     </message>
     <message>
         <source>Strike &amp;Water Calculator</source>
-        <translation type="unfinished">Kalkylator för inmäsknings&amp;vatten</translation>
+        <translation>Beräkna inmäsknings&amp;vatten</translation>
     </message>
     <message>
         <source>&amp;Hydrometer Temp Adjustment</source>
-        <translation type="unfinished">&amp;Hydrometerns temperaturjustering</translation>
+        <translation>Temperaturkorrigering för &amp;hydrometer</translation>
     </message>
     <message>
         <source>Alcohol Percentage Tool</source>
-        <translation type="unfinished">Verktyg för alkoholhalt</translation>
+        <translation>Beräkna alkoholhalt</translation>
     </message>
     <message>
         <source>Undo</source>
-        <translation type="unfinished">Ångra</translation>
+        <translation>Ångra</translation>
     </message>
     <message>
         <source>Redo</source>
-        <translation type="unfinished">Gör om</translation>
+        <translation>Gör om</translation>
     </message>
     <message>
         <source>Ancestors</source>
-        <translation type="unfinished">Förfäder</translation>
+        <translation>Välj ursprungsrecept</translation>
     </message>
     <message>
         <source>Brew It!</source>
-        <translation type="unfinished">Brygg den!</translation>
+        <translation>Brygg!</translation>
     </message>
     <message>
         <source>Help</source>
-        <translation type="unfinished">Hjälp</translation>
+        <translation>Hjälp</translation>
     </message>
     <message>
         <source>Boil</source>
-        <translation type="unfinished">Kokning</translation>
+        <translation>Kok</translation>
     </message>
     <message>
         <source>Boils</source>
-        <translation type="unfinished">Kokningar</translation>
+        <translation>Kokprofiler</translation>
     </message>
     <message>
         <source>Fermentation</source>
-        <translation type="unfinished">Jäsning</translation>
+        <translation>Jäsning</translation>
     </message>
     <message>
         <source>Fermentations</source>
-        <translation type="unfinished">Jäsningar</translation>
+        <translation>Jäsningsprofiler</translation>
     </message>
     <message>
         <source>See Boil tab below</source>
-        <translation type="unfinished">Se fliken Kokning nedan</translation>
+        <translation>Se fliken Kok nedan</translation>
     </message>
     <message>
         <source>&amp;Copy Selected Item(s)</source>
-        <translation type="unfinished">&amp;Kopiera valda objekt</translation>
+        <translation>&amp;Kopiera markerade objekt</translation>
     </message>
     <message>
         <source>Mash Profiles</source>
-        <translation type="unfinished">Mäskprofiler</translation>
+        <translation>Mäskprofiler</translation>
     </message>
     <message>
         <source>Boil Profiles</source>
-        <translation type="unfinished">Kokprofiler</translation>
+        <translation>Kokprofiler</translation>
     </message>
     <message>
         <source>Fermentation Profiles</source>
-        <translation type="unfinished">Jäsningsprofiler</translation>
+        <translation>Jäsningsprofiler</translation>
     </message>
     <message>
         <source>&amp;Mash Profiles</source>
-        <translation type="unfinished">&amp;Mäskprofiler</translation>
+        <translation>&amp;Mäskprofiler</translation>
     </message>
     <message>
         <source>&amp;Boil Profiles</source>
-        <translation type="unfinished">&amp;Kokprofiler</translation>
+        <translation>&amp;Kokprofiler</translation>
     </message>
     <message>
         <source>&amp;Fermentation Profiles</source>
-        <translation type="unfinished">J&amp;äsningsprofiler</translation>
+        <translation>J&amp;äsningsprofiler</translation>
     </message>
     <message>
         <source>Mash Designer</source>
@@ -14531,67 +14755,67 @@ kärl</translation>
     </message>
     <message>
         <source>Inventory</source>
-        <translation type="unfinished">Förråd</translation>
+        <translation>Lager</translation>
     </message>
     <message>
         <source>Step-by-step instructions for brew day</source>
-        <translation type="unfinished">Steg-för-steg-instruktioner för bryggdagen</translation>
+        <translation>Steg-för-steg-instruktioner för bryggdagen</translation>
     </message>
     <message>
         <source>W&amp;aters</source>
-        <translation type="unfinished">V&amp;atten</translation>
+        <translation>V&amp;atten</translation>
     </message>
     <message>
         <source>&amp;Unit Conversion Tool</source>
-        <translation type="unfinished">&amp;Enhetskonverteringsverktyg</translation>
+        <translation>Omvandla &amp;enheter</translation>
     </message>
     <message>
         <source>&amp;Gravity Correction Tool</source>
-        <translation type="unfinished">&amp;Densitetskorrigering</translation>
+        <translation>&amp;Densitetskorrigering</translation>
     </message>
     <message>
         <source>Edit this style</source>
-        <translation type="unfinished">Redigera denna stil</translation>
+        <translation>Redigera ölstilen</translation>
     </message>
     <message>
         <source>Edit this equipment</source>
-        <translation type="unfinished">Redigera denna utrustning</translation>
+        <translation>Redigera utrustningen</translation>
     </message>
     <message>
         <source>Edit this mash</source>
-        <translation type="unfinished">Redigera denna mäsk</translation>
+        <translation>Redigera mäskprofilen</translation>
     </message>
     <message>
         <source>Edit this boil</source>
-        <translation type="unfinished">Redigera denna kokning</translation>
+        <translation>Redigera kokprofilen</translation>
     </message>
     <message>
         <source>Edit this fermentation</source>
-        <translation type="unfinished">Redigera denna jäsning</translation>
+        <translation>Redigera jäsningsprofilen</translation>
     </message>
     <message>
         <source>&amp;Edit</source>
-        <translation type="unfinished">&amp;Redigera</translation>
+        <translation>&amp;Redigera</translation>
     </message>
     <message>
         <source>Efficienc&amp;y</source>
-        <translation type="unfinished">Effektivit&amp;et</translation>
+        <translation>Utb&amp;yte</translation>
     </message>
     <message>
         <source>Target</source>
-        <translation type="unfinished">Mål</translation>
+        <translation>Mål</translation>
     </message>
     <message>
         <source>Calculated</source>
-        <translation type="unfinished">Beräknat</translation>
+        <translation>Beräknat</translation>
     </message>
     <message>
         <source>Calculated final volume into the primary</source>
-        <translation type="unfinished">Beräknad slutvolym till primärjäsningen</translation>
+        <translation>Beräknad volym som går till primärjäsning</translation>
     </message>
     <message>
         <source>Pre-Boil Volume</source>
-        <translation type="unfinished">Volym före kok</translation>
+        <translation>Volym före kok</translation>
     </message>
     <message>
         <source>Calculated preboil volume - See Boil tab below</source>
@@ -14599,63 +14823,87 @@ kärl</translation>
     </message>
     <message>
         <source>Info about, and any problems with, this mash</source>
-        <translation type="unfinished">Information om, och eventuella problem med, denna mäsk</translation>
+        <translation>Information och eventuella varningar om mäskningen</translation>
     </message>
     <message>
         <source>Info about, and any problems with, this boil</source>
-        <translation type="unfinished">Information om, och eventuella problem med, denna kokning</translation>
+        <translation>Information och eventuella varningar om koket</translation>
     </message>
     <message>
         <source>Info about, and any problems with, this fermentation</source>
-        <translation type="unfinished">Information om, och eventuella problem med, denna jäsning</translation>
+        <translation>Information och eventuella varningar om jäsningen</translation>
     </message>
     <message>
         <source>Use mash profile in FG calculation</source>
-        <translation type="unfinished">Använd mäskprofil i FG-beräkning</translation>
+        <translation>Använd mäskprofilen vid beräkning av FG</translation>
     </message>
     <message>
         <source>Allow for how the mash temperatures and times make the wort more or less fermentable when estimating final gravity.  Leave this off if you have set yeast attenuation to reflect your own mash.</source>
-        <translation type="unfinished">Ta hänsyn till hur mäskningens temperaturer och tider gör vörten mer eller mindre jäsbar när slutdensiteten uppskattas.  Låt detta vara avstängt om du har satt jästens förjäsningsgrad så att den återspeglar din egen mäskning.</translation>
+        <translation>Ta hänsyn till hur mäskningens temperaturer och tider påverkar vörtens jäsbarhet när slutdensiteten beräknas. Låt rutan vara omarkerad om du redan har anpassat jästens förjäsningsgrad till din egen mäskning.</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Anteckningar</translation>
+        <translation>Anteckningar</translation>
     </message>
     <message>
         <source>Notes and taste notes for the recipe</source>
-        <translation type="unfinished"></translation>
+        <translation>Anteckningar och smaknoteringar för receptet</translation>
     </message>
     <message>
         <source>Packaged</source>
-        <translation type="unfinished"></translation>
+        <translation>Tappningsvolym</translation>
     </message>
     <message>
         <source>Beer you can expect to package (bottle or keg): the target batch size, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
-        <translation type="unfinished"></translation>
+        <translation>Så mycket öl kan du räkna med att tappa på flaska eller fat. Från den önskade satsstorleken dras den mängd som blir kvar i jäskärlet (även i humlen vid torrhumling) och i eventuella lagrings- eller tappningskärl.</translation>
     </message>
     <message>
         <source>Target pre-boil volume (which follows the target batch size) - See Boil tab below</source>
-        <translation type="unfinished"></translation>
+        <translation>Önskad volym före kok, beräknad utifrån önskad satsstorlek. Se fliken Kok nedan.</translation>
     </message>
     <message>
         <source>Manual (&amp;Online)</source>
-        <translation type="unfinished"></translation>
+        <translation>Manual på &amp;nätet</translation>
     </message>
     <message>
         <source>Open the online manual, which is for the latest release</source>
-        <translation type="unfinished"></translation>
+        <translation>Öppna webbmanualen för den senaste utgåvan</translation>
     </message>
     <message>
         <source>Stock Check</source>
-        <translation type="unfinished"></translation>
+        <translation>Lagerkontroll</translation>
     </message>
     <message>
         <source>What you have in stock of the ingredients for this recipe, and what you would need to buy to brew it</source>
-        <translation type="unfinished"></translation>
+        <translation>Se vilka ingredienser till receptet du har i lager och vad du behöver köpa för att brygga det</translation>
     </message>
     <message>
         <source>Past Brews</source>
-        <translation type="unfinished"></translation>
+        <translation>Tidigare bryggningar</translation>
+    </message>
+    <message>
+        <source>Export &amp;Current Recipe to File</source>
+        <translation>Exportera aktuellt &amp;recept till fil</translation>
+    </message>
+    <message>
+        <source>Export the recipe shown in the main window, and everything it uses, to a dotBeer, BeerJSON or BeerXML file</source>
+        <translation>Exportera receptet som visas i huvudfönstret och allt som ingår i det till en dotBeer-, BeerJSON- eller BeerXML-fil</translation>
+    </message>
+    <message>
+        <source>&amp;Export Selected to File</source>
+        <translation>&amp;Exportera markerade objekt till fil</translation>
+    </message>
+    <message>
+        <source>Export the items selected in the tree on the left to a dotBeer, BeerJSON or BeerXML file</source>
+        <translation>Exportera de markerade objekten i trädvyn till vänster till en dotBeer-, BeerJSON- eller BeerXML-fil</translation>
+    </message>
+    <message>
+        <source>Export E&amp;verything to File</source>
+        <translation>Exportera a&amp;llt till fil</translation>
+    </message>
+    <message>
+        <source>Export all recipes, ingredients, equipment, styles etc, and (to dotBeer only) all stock purchases, to a file</source>
+        <translation>Exportera alla recept, ingredienser, utrustningsprofiler, ölstilar med mera till en fil. I dotBeer-formatet följer även alla lagerinköp med.</translation>
     </message>
 </context>
 <context>
@@ -14733,7 +14981,7 @@ kärl</translation>
     <name>mashEditor</name>
     <message>
         <source>Mash Editor</source>
-        <translation>Mäskningsredigerare</translation>
+        <translation>Redigera mäskprofil</translation>
     </message>
     <message>
         <source>Name</source>
@@ -14741,19 +14989,19 @@ kärl</translation>
     </message>
     <message>
         <source>Initial grain temp</source>
-        <translation>Initial korntemperatur</translation>
+        <translation>Spannmålens starttemperatur</translation>
     </message>
     <message>
         <source>Sparge temp</source>
-        <translation>Sparge temp</translation>
+        <translation>Laktemperatur</translation>
     </message>
     <message>
         <source>Sparge temp target</source>
-        <translation>Sparge Måltemperatur</translation>
+        <translation>Måltemperatur för lakningen</translation>
     </message>
     <message>
         <source>Sparge pH</source>
-        <translation>Sparge pH</translation>
+        <translation>pH vid lakning</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -14765,7 +15013,7 @@ kärl</translation>
     </message>
     <message>
         <source>Initial tun temp</source>
-        <translation>Initial tun temp</translation>
+        <translation>Mäsktunnans starttemperatur</translation>
     </message>
     <message>
         <source>Get following parameters from the recipe&apos;s equipment.</source>
@@ -14789,15 +15037,15 @@ kärl</translation>
     </message>
     <message>
         <source>Main</source>
-        <translation type="unfinished">Huvud</translation>
+        <translation type="obsolete">Huvud</translation>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished">ID i databasen</translation>
+        <translation>ID i databasen</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished">Detta kan du normalt ignorera, men det är ibland användbart vid felsökning.</translation>
+        <translation>Du kan oftast bortse från det här värdet, men det kan vara till hjälp vid felsökning.</translation>
     </message>
     <message>
         <source>Tun specific heat</source>
@@ -14805,43 +15053,43 @@ kärl</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Ny</translation>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished">Spara och stäng</translation>
+        <translation>Spara och stäng</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Spara</translation>
+        <translation>Spara</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Kassera och stäng</translation>
+        <translation>Kassera och stäng</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Avbryt</translation>
+        <translation>Avbryt</translation>
     </message>
     <message>
         <source>Total Mash Water</source>
-        <translation type="unfinished">Totalt mäskvatten</translation>
+        <translation>Total mängd mäskvatten</translation>
     </message>
     <message>
         <source>Total Time</source>
-        <translation type="unfinished">Total tid</translation>
+        <translation>Total tid</translation>
     </message>
     <message>
         <source>Legacy</source>
-        <translation type="unfinished">Äldre</translation>
+        <translation>Äldre inställningar</translation>
     </message>
     <message>
         <source>These are old settings that still work but might be retired in a future version of the software as there are now other ways to achieve the same same result.</source>
-        <translation type="unfinished">Detta är gamla inställningar som fortfarande fungerar men som kan tas bort i en framtida version av programmet, eftersom det nu finns andra sätt att uppnå samma resultat.</translation>
+        <translation>De äldre inställningarna fungerar ännu men kan tas bort eftersom samma resultat kan nås på andra sätt.</translation>
     </message>
     <message>
         <source>It is better to set this on the sparge step itself.</source>
-        <translation type="unfinished">Det är bättre att ange detta i själva laksteget.</translation>
+        <translation>Det är bättre att ange detta i själva laksteget.</translation>
     </message>
     <message>
         <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
@@ -14849,15 +15097,15 @@ kärl</translation>
     </message>
     <message>
         <source>Sparge</source>
-        <translation type="unfinished">Lakning</translation>
+        <translation>Lakning</translation>
     </message>
     <message>
         <source>Batches</source>
-        <translation type="unfinished">Satser</translation>
+        <translation>Antal satser</translation>
     </message>
     <message>
         <source>Number of batch sparges</source>
-        <translation type="unfinished">Antal satslakningar</translation>
+        <translation>Antal satslakningar</translation>
     </message>
     <message>
         <source>Calculate</source>
@@ -14865,54 +15113,58 @@ kärl</translation>
     </message>
     <message>
         <source>Initial temperature of the mash tun.  Used when calculating the strike water temperature, to allow for the strike water heating up the mash tun.  If left blank, the tun is assumed to be at the same temperature as the grain.</source>
-        <translation type="unfinished">Mäskkärlets starttemperatur.  Används vid beräkning av inmäskningsvattnets temperatur, för att ta hänsyn till att inmäskningsvattnet värmer upp mäskkärlet.  Om den lämnas tom antas kärlet ha samma temperatur som malten.</translation>
+        <translation>Mäsktunnans starttemperatur. Vid beräkningen av inmäskningsvattnets temperatur tar programmet hänsyn till att vattnet värmer upp mäsktunnan. Om du lämnar fältet tomt antas mäsktunnan ha samma temperatur som spannmålen.</translation>
     </message>
     <message>
         <source>Adjust water amounts and temperatures</source>
-        <translation type="unfinished">Justera vattenmängder och temperaturer</translation>
+        <translation>Justera vattenmängder och temperaturer</translation>
     </message>
     <message>
         <source>Change the amounts and temperatures of the strike water and other infusions, the amounts of any decoctions, and the amounts and temperatures of sparge water, to suit this recipe&apos;s grain bill and equipment.  Values you have pinned in a step are not changed.</source>
-        <translation type="unfinished">Ändra mängder och temperaturer för inmäskningsvattnet och andra infusioner, mängderna för eventuella dekoktioner samt mängder och temperaturer för lakvattnet, så att de passar detta recepts maltlista och utrustning.  Värden som du har fixerat i ett steg ändras inte.</translation>
+        <translation>Anpassa mängd och temperatur för inmäskningsvatten, övriga infusioner och lakvatten samt mängden vid eventuella dekoktioner efter receptets spannmål och utrustning. Värden som du har fixerat i ett steg ändras inte.</translation>
     </message>
     <message>
         <source>Used as the target grain bed temperature for new sparge steps when adjusting the mash.  It is better to set this on the sparge step itself.</source>
-        <translation type="unfinished">Används som måltemperatur för malbädden i nya laksteg när mäsken justeras.  Det är bättre att ange detta i själva laksteget.</translation>
+        <translation>Används som måltemperatur för maltbädden i nya laksteg när mäskprofilen justeras. Det är bättre att ange detta i själva laksteget.</translation>
     </message>
     <message>
         <source>How the grain will be rinsed after the mash.  Changing this and clicking Auto-Adjust replaces any existing sparge steps.</source>
-        <translation type="unfinished">Hur malten sköljs efter mäskningen.  Om du ändrar detta och klickar på Autojustera ersätts alla befintliga laksteg.</translation>
+        <translation>Hur spannmålen sköljs efter mäskningen. Om du ändrar detta och klickar på Autojustera ersätts alla befintliga laksteg.</translation>
     </message>
     <message>
         <source>Auto-Adjust</source>
-        <translation type="unfinished">Autojustera</translation>
+        <translation>Autojustera</translation>
     </message>
     <message>
         <source>Available when mash is used by exactly one recipe.  Keep mash in sync with recipe by doing an auto-adjust whenever changes happen, eg to the recipe&apos;s grain bill or equipment.  (Changing the steps themselves does not trigger an adjustment, so pin any values you want to keep.)</source>
-        <translation type="unfinished">Tillgängligt när mäsken används av exakt ett recept.  Håller mäsken synkroniserad med receptet genom att autojustera varje gång något ändras, t.ex. receptets maltlista eller utrustning.  (Ändringar av själva stegen utlöser ingen justering, så fixera de värden du vill behålla.)</translation>
+        <translation>Tillgängligt när mäskprofilen används i exakt ett recept. Mäskprofilen justeras automatiskt när du ändrar exempelvis spannmål eller utrustning i receptet. (Om du ändrar själva stegen görs ingen automatisk justering. Fixera därför de värden du vill behålla.)</translation>
     </message>
     <message>
         <source>Keep mash in sync with recipe changes</source>
-        <translation type="unfinished">Håll mäsken synkroniserad med receptändringar</translation>
+        <translation>Justera mäskprofilen när receptet ändras</translation>
     </message>
     <message>
         <source>How full the mash tun gets, and how much wort you can expect to collect from the mash, for the recipe using this mash.  Shown when the mash is used by exactly one recipe.</source>
-        <translation type="unfinished">Hur fullt mäskkärlet blir och hur mycket vört du kan räkna med att samla upp från mäsken, för receptet som använder denna mäsk.  Visas när mäsken används av exakt ett recept.</translation>
+        <translation>Hur full mäsktunnan blir och hur mycket vört du kan räkna med att få ut vid mäskningen med det aktuella receptet. Visas när mäskprofilen används i exakt ett recept.</translation>
     </message>
     <message>
         <source>Target mash thickness</source>
-        <translation type="unfinished">Mål för mäsktjocklek</translation>
+        <translation>Önskad mäsktjocklek</translation>
     </message>
     <message>
         <source>Volume of strike water per mass of grain (not counting any water that sits below the grain bed) to aim for when adjusting the mash.  Most often around 2.5 to 3.2 L/kg (1.2 to 1.5 qt/lb).  Not used if there is no sparge, as then all the water goes in the mash, nor if the amount of strike water is pinned.  The Water:Grain column in the table of steps shows what the steps actually give.</source>
-        <translation type="unfinished">Volym inmäskningsvatten per massa malt (exklusive vatten under malbädden) att sikta på när mäsken justeras.  Oftast runt 2,5 till 3,2 L/kg (1,2 till 1,5 qt/lb).  Används inte om det inte finns någon lakning, eftersom allt vatten då går till mäsken, och inte heller om mängden inmäskningsvatten är fixerad.  Kolumnen Vatten:malt i tabellen med steg visar vad stegen faktiskt ger.</translation>
+        <translation>Önskad volym inmäskningsvatten per viktenhet spannmål när mäskprofilen justeras. Vatten under maltbädden räknas inte med. Vanligen 2,5–3,2 L/kg (1,2–1,5 qt/lb). Värdet används inte om mängden inmäskningsvatten är fixerad eller om du brygger utan lakning, då allt vatten går till mäsken. Kolumnen Vatten:spannmål i stegtabellen visar det faktiska förhållandet.</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>Allmänt</translation>
     </message>
 </context>
 <context>
     <name>mashStepEditor</name>
     <message>
         <source>Mash Step Editor</source>
-        <translation>Mäskningsstegredigerare</translation>
+        <translation>Redigera mäsksteg</translation>
     </message>
     <message>
         <source>Name</source>
@@ -14920,7 +15172,7 @@ kärl</translation>
     </message>
     <message>
         <source>Type</source>
-        <translation>Stil</translation>
+        <translation>Typ</translation>
     </message>
     <message>
         <source>Infusion</source>
@@ -14940,7 +15192,7 @@ kärl</translation>
     </message>
     <message>
         <source>Target temp. of this step</source>
-        <translation>Måltemp. av detta steg</translation>
+        <translation>Måltemperatur för steget</translation>
     </message>
     <message>
         <source>Infuse Amount</source>
@@ -14948,7 +15200,7 @@ kärl</translation>
     </message>
     <message>
         <source>Amount of water to infuse</source>
-        <translation>Mängd vatten att fylla på</translation>
+        <translation>Mängd vatten att tillsätta</translation>
     </message>
     <message>
         <source>Infuse temp.</source>
@@ -14956,7 +15208,7 @@ kärl</translation>
     </message>
     <message>
         <source>Temperature of infusion water</source>
-        <translation>Temperatur på påfyllnadsvattnet</translation>
+        <translation>Infusionsvattnets temperatur</translation>
     </message>
     <message>
         <source>Decoction Amount</source>
@@ -14972,23 +15224,23 @@ kärl</translation>
     </message>
     <message>
         <source>Time to conduct the step</source>
-        <translation>Tid att utföra steg</translation>
+        <translation>Hur länge steget varar</translation>
     </message>
     <message>
         <source>Temp. lag time</source>
-        <translation>Temp. fördröjningstid</translation>
+        <translation>Övergångstid</translation>
     </message>
     <message>
         <source>Lag time</source>
-        <translation>Fördröjningstid</translation>
+        <translation>Tid för att nå måltemperaturen</translation>
     </message>
     <message>
         <source>End temp.</source>
-        <translation>Slutlig temp.</translation>
+        <translation>Sluttemp.</translation>
     </message>
     <message>
         <source>Final temp. of this step</source>
-        <translation>Slutlig temp. av det här steget</translation>
+        <translation>Sluttemperatur för steget</translation>
     </message>
     <message>
         <source>Fly Sparge</source>
@@ -15000,67 +15252,67 @@ kärl</translation>
     </message>
     <message>
         <source>Amount</source>
-        <translation type="unfinished">Mängd</translation>
+        <translation>Mängd</translation>
     </message>
     <message>
         <source>Thickness</source>
-        <translation type="unfinished">Tjocklek</translation>
+        <translation>Tjocklek</translation>
     </message>
     <message>
         <source>Mash thickness, aka liquor-to-grist ratio, is the volume of strike water divided by the mass of grist.  In metric units (liters and kilograms), its practical range is 2 to 4 and most often is around 2.5 to 3.2.</source>
-        <translation type="unfinished">Mäsktjocklek, även kallat vätske-maltförhållande, är inmäskningsvattnets volym delat med maltens massa.  I metriska enheter (liter och kilogram) är det praktiska intervallet 2 till 4 och oftast runt 2,5 till 3,2.</translation>
+        <translation>Mäsktjockleken anger förhållandet mellan vatten och krossad spannmål. Den beräknas genom att inmäskningsvattnets volym delas med spannmålens vikt. I praktiken används 2–4 liter per kilogram, oftast 2,5–3,2.</translation>
     </message>
     <message>
         <source>Start Acidity</source>
-        <translation type="unfinished">Startsurhet</translation>
+        <translation>pH vid start</translation>
     </message>
     <message>
         <source>End Acidity</source>
-        <translation type="unfinished">Slutsurhet</translation>
+        <translation>pH vid slut</translation>
     </message>
     <message>
         <source>Optional description of this mash step</source>
-        <translation type="unfinished">Valfri beskrivning av detta mäsksteg</translation>
+        <translation>Valfri beskrivning av detta mäsksteg</translation>
     </message>
     <message>
         <source>Description</source>
-        <translation type="unfinished">Beskrivning</translation>
+        <translation>Beskrivning</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Nytt</translation>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished">Spara och stäng</translation>
+        <translation>Spara och stäng</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Spara</translation>
+        <translation>Spara</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Kassera och stäng</translation>
+        <translation>Kassera och stäng</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Avbryt</translation>
+        <translation>Avbryt</translation>
     </message>
     <message>
         <source>Step Number</source>
-        <translation type="unfinished">Stegnummer</translation>
+        <translation>Stegnummer</translation>
     </message>
     <message>
         <source>If ticked, adjusting the mash (in the Mash Editor) will not change this amount (but will use it to work out other values, eg the water temperature).</source>
-        <translation type="unfinished">Om markerad ändras inte denna mängd när mäsken justeras (i mäskredigeraren), men den används för att räkna ut andra värden, t.ex. vattentemperaturen.</translation>
+        <translation>Om du markerar rutan förblir mängden oförändrad när du justerar mäskprofilen i mäskredigeraren. Mängden används fortfarande för att beräkna andra värden, till exempel vattentemperaturen.</translation>
     </message>
     <message>
         <source>Pinned</source>
-        <translation type="unfinished">Fixerad</translation>
+        <translation>Fixerad</translation>
     </message>
     <message>
         <source>If ticked, adjusting the mash (in the Mash Editor) will not change this temperature (but will use it to work out other values, eg the amount of water).</source>
-        <translation type="unfinished">Om markerad ändras inte denna temperatur när mäsken justeras (i mäskredigeraren), men den används för att räkna ut andra värden, t.ex. vattenmängden.</translation>
+        <translation>Om du markerar rutan förblir temperaturen oförändrad när du justerar mäskprofilen i mäskredigeraren. Temperaturen används fortfarande för att beräkna andra värden, till exempel vattenmängden.</translation>
     </message>
 </context>
 <context>
@@ -15094,7 +15346,7 @@ kärl</translation>
     <name>miscEditor</name>
     <message>
         <source>Misc Editor</source>
-        <translation>Misc Editor</translation>
+        <translation>Redigera övriga tillsatser</translation>
     </message>
     <message>
         <source>Name</source>
@@ -15102,7 +15354,7 @@ kärl</translation>
     </message>
     <message>
         <source>Type</source>
-        <translation>Stil</translation>
+        <translation>Typ</translation>
     </message>
     <message>
         <source>Spice</source>
@@ -15194,31 +15446,31 @@ kärl</translation>
     </message>
     <message>
         <source>Main</source>
-        <translation type="unfinished">Huvud</translation>
+        <translation type="obsolete">Huvud</translation>
     </message>
     <message>
         <source>Use for</source>
-        <translation type="unfinished">Används till</translation>
+        <translation>Används till</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Anteckningar</translation>
+        <translation>Anteckningar</translation>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished">Spara och stäng</translation>
+        <translation>Spara och stäng</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Kassera och stäng</translation>
+        <translation>Kassera och stäng</translation>
     </message>
     <message>
         <source>Producer</source>
-        <translation type="unfinished">Producent</translation>
+        <translation>Producent</translation>
     </message>
     <message>
         <source>Product ID</source>
-        <translation type="unfinished">Produkt-ID</translation>
+        <translation>Produkt-ID</translation>
     </message>
     <message>
         <source>Amount Type</source>
@@ -15226,47 +15478,51 @@ kärl</translation>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished">ID i databasen</translation>
+        <translation>ID i databasen</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished">Detta kan du normalt ignorera, men det är ibland användbart vid felsökning.</translation>
+        <translation>Du kan oftast bortse från det här värdet, men det kan vara till hjälp vid felsökning.</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Ny</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Spara</translation>
+        <translation>Spara</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Avbryt</translation>
+        <translation>Avbryt</translation>
     </message>
     <message>
         <source>Total Inventory</source>
-        <translation type="unfinished">Totalt i förråd</translation>
+        <translation>Totalt i lager</translation>
     </message>
     <message>
         <source>Total amount in inventory</source>
-        <translation type="unfinished">Total mängd i förråd</translation>
+        <translation>Total mängd i lager</translation>
     </message>
     <message>
         <source>Add Purchase</source>
-        <translation type="unfinished">Lägg till inköp</translation>
+        <translation>Lägg till inköp</translation>
     </message>
     <message>
         <source>Create a new stock purchase record for this ingredient</source>
-        <translation type="unfinished">Skapa en ny inköpspost för denna ingrediens</translation>
+        <translation>Registrera ett nytt lagerinköp av den här ingrediensen</translation>
     </message>
     <message>
         <source>Water Agent Properties</source>
-        <translation type="unfinished">Egenskaper för vattenbehandlingsmedel</translation>
+        <translation>Egenskaper för vattenbehandlingsmedel</translation>
     </message>
     <message>
         <source>Percent Acid</source>
-        <translation type="unfinished">Procent syra</translation>
+        <translation>Syrahalt i procent</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>Allmänt</translation>
     </message>
 </context>
 <context>
@@ -15443,35 +15699,35 @@ kärl</translation>
     <name>ogCorrectionTool</name>
     <message>
         <source>Gravity Correction Tool</source>
-        <translation type="unfinished">Verktyg för densitetskorrigering</translation>
+        <translation>Verktyg för densitetskorrigering</translation>
     </message>
     <message>
         <source>Target OG</source>
-        <translation type="unfinished">Mål-OG</translation>
+        <translation>Mål-OG</translation>
     </message>
     <message>
         <source>Measured Gravity</source>
-        <translation type="unfinished">Uppmätt densitet</translation>
+        <translation>Uppmätt densitet</translation>
     </message>
     <message>
         <source>A value in Plato will be used as-is.  An SG value can be corrected for actual vs calibrated temperature.</source>
-        <translation type="unfinished">Ett värde i Plato används som det är.  Ett SG-värde kan korrigeras för faktisk temperatur jämfört med kalibreringstemperatur.</translation>
+        <translation>Ett värde i grader Plato används direkt. Ett SG-värde kan korrigeras för skillnaden mellan mättemperaturen och kalibreringstemperaturen.</translation>
     </message>
     <message>
         <source>@ temperature</source>
-        <translation type="unfinished">@ temperatur</translation>
+        <translation>Vid temperaturen</translation>
     </message>
     <message>
         <source>Temperature of SG reading</source>
-        <translation type="unfinished">Temperatur vid SG-avläsning</translation>
+        <translation>Temperatur vid SG-avläsning</translation>
     </message>
     <message>
         <source>Calibrated at</source>
-        <translation type="unfinished">Kalibrerad vid</translation>
+        <translation>Kalibrerad vid</translation>
     </message>
     <message>
         <source>Temperature to which the hydrometer is calibrated</source>
-        <translation type="unfinished">Temperatur som hydrometern är kalibrerad för</translation>
+        <translation>Temperatur som hydrometern är kalibrerad för</translation>
     </message>
     <message>
         <source>Plato</source>
@@ -15487,11 +15743,11 @@ kärl</translation>
     </message>
     <message>
         <source>Pre-Boil Volume</source>
-        <translation type="unfinished">Volym före kok</translation>
+        <translation>Volym före kok</translation>
     </message>
     <message>
         <source>Measured pre-boil volume</source>
-        <translation type="unfinished">Uppmätt volym före kok</translation>
+        <translation>Uppmätt volym före kok</translation>
     </message>
     <message>
         <source>OG w/o Correction</source>
@@ -15511,11 +15767,11 @@ kärl</translation>
     </message>
     <message>
         <source>Final Batch Size</source>
-        <translation type="unfinished">Slutlig satsstorlek</translation>
+        <translation>Slutlig satsstorlek</translation>
     </message>
     <message>
         <source>Estimated batch size after correction</source>
-        <translation type="unfinished">Uppskattad satsstorlek efter korrigering</translation>
+        <translation>Uppskattad satsstorlek efter korrigering</translation>
     </message>
     <message>
         <source>Calculate</source>
@@ -15523,59 +15779,59 @@ kärl</translation>
     </message>
     <message>
         <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG in the boil.</source>
-        <translation type="unfinished">Om du hamnar över eller under din förväntade effektivitet hjälper detta verktyg dig att korrigera OG i koket.</translation>
+        <translation>Om utbytet blir högre eller lägre än väntat hjälper verktyget dig att korrigera startdensiteten (OG) under koket.</translation>
     </message>
     <message>
         <source>NB: this tool makes the assumption that you are not going to add any water post boil.</source>
-        <translation type="unfinished">OBS: detta verktyg förutsätter att du inte kommer att tillsätta något vatten efter koket.</translation>
+        <translation>Observera att verktyget förutsätter att du inte tillsätter vatten efter koket.</translation>
     </message>
     <message>
         <source>From current recipe</source>
-        <translation type="unfinished">Från aktuellt recept</translation>
+        <translation>Från aktuellt recept</translation>
     </message>
     <message>
         <source>Actual SG</source>
-        <translation type="unfinished">Faktisk SG</translation>
+        <translation>Faktisk SG</translation>
     </message>
     <message>
         <source>Either converted from Plato/Brix, or adjusted for hydrometer calibration temperature</source>
-        <translation type="unfinished">Antingen omräknat från Plato/Brix eller justerat för hydrometerns kalibreringstemperatur</translation>
+        <translation>Antingen omräknat från Plato/Brix eller justerat för hydrometerns kalibreringstemperatur</translation>
     </message>
     <message>
         <source>Predicted OG</source>
-        <translation type="unfinished">Förutsagd OG</translation>
+        <translation>Beräknad OG</translation>
     </message>
     <message>
         <source>OG if you take no action, ie boil as originally planned</source>
-        <translation type="unfinished">OG om du inte gör något, dvs kokar som ursprungligen planerat</translation>
+        <translation>OG om du kokar som planerat utan att göra några korrigeringar</translation>
     </message>
     <message>
         <source>Remedy: Add Water To Boil</source>
-        <translation type="unfinished">Åtgärd: Tillsätt vatten i koket</translation>
+        <translation>Åtgärd: Tillsätt vatten i koket</translation>
     </message>
     <message>
         <source>Amount to Add</source>
-        <translation type="unfinished">Mängd att tillsätta</translation>
+        <translation>Mängd att tillsätta</translation>
     </message>
     <message>
         <source>Amount of water you need to add to hit planned OG</source>
-        <translation type="unfinished">Mängd vatten du behöver tillsätta för att nå planerad OG</translation>
+        <translation>Så mycket vatten behöver du tillsätta för att nå planerad startdensitet (OG)</translation>
     </message>
     <message>
         <source>-- OR --</source>
-        <translation type="unfinished">-- ELLER --</translation>
+        <translation>-- ELLER --</translation>
     </message>
     <message>
         <source>Remedy: Add Sugar or DME</source>
-        <translation type="unfinished">Åtgärd: Tillsätt socker eller torrt maltextrakt</translation>
+        <translation>Tillsätt socker eller torrt maltextrakt</translation>
     </message>
     <message>
         <source>Amount To Add</source>
-        <translation type="unfinished">Mängd att tillsätta</translation>
+        <translation>Mängd att tillsätta</translation>
     </message>
     <message>
         <source>Amount of Sugar or DME to add to the boil</source>
-        <translation type="unfinished">Mängd socker eller torrt maltextrakt att tillsätta i koket</translation>
+        <translation>Mängd socker eller torrt maltextrakt att tillsätta under koket</translation>
     </message>
 </context>
 <context>
@@ -15586,7 +15842,7 @@ kärl</translation>
     </message>
     <message>
         <source>Units</source>
-        <translation>Enhet</translation>
+        <translation>Enheter</translation>
     </message>
     <message>
         <source>Weight</source>
@@ -15618,7 +15874,7 @@ kärl</translation>
     </message>
     <message>
         <source>IBU Adjustments</source>
-        <translation>IBU justeringar</translation>
+        <translation>IBU-justeringar</translation>
     </message>
     <message>
         <source>Browse</source>
@@ -15654,11 +15910,11 @@ kärl</translation>
     </message>
     <message>
         <source>Mash Hop (%)</source>
-        <translation>Mäsk Humle (%)</translation>
+        <translation>Mäskhumling (%)</translation>
     </message>
     <message>
         <source>First Wort (%)</source>
-        <translation>Första vörten (%)</translation>
+        <translation>Förvörtshumling (%)</translation>
     </message>
     <message>
         <source>Databases</source>
@@ -15670,15 +15926,15 @@ kärl</translation>
     </message>
     <message>
         <source>RDBMS Engine</source>
-        <translation>RDBMS motor</translation>
+        <translation>Databasmotor (RDBMS)</translation>
     </message>
     <message>
         <source>Test Connection</source>
-        <translation>Testa kopplingen</translation>
+        <translation>Testa anslutningen</translation>
     </message>
     <message>
         <source>Configuration</source>
-        <translation>Konfigurering</translation>
+        <translation>Konfiguration</translation>
     </message>
     <message>
         <source>Restore defaults</source>
@@ -15702,7 +15958,7 @@ kärl</translation>
     </message>
     <message>
         <source>Username</source>
-        <translation>Användarnam</translation>
+        <translation>Användarnamn</translation>
     </message>
     <message>
         <source>Password</source>
@@ -15718,31 +15974,31 @@ kärl</translation>
     </message>
     <message>
         <source>Backup Directory</source>
-        <translation>Säkerhetskopiekatalog</translation>
+        <translation>Katalog för säkerhetskopior</translation>
     </message>
     <message>
         <source>Number of Backups</source>
-        <translation>Antal Säkerhetskopior</translation>
+        <translation>Antal säkerhetskopior</translation>
     </message>
     <message>
         <source>Frequency of Backups</source>
-        <translation>Säkerhetskopiefrekvens</translation>
+        <translation>Intervall för säkerhetskopiering</translation>
     </message>
     <message>
         <source>PostgresSQL&apos;s host name or IP address</source>
-        <translation>PostgresSQL värdnamn eller IP address</translation>
+        <translation>PostgreSQL-serverns värdnamn eller IP-adress</translation>
     </message>
     <message>
         <source>Port the PostgreSQL is listening on</source>
-        <translation>Port som PostgreSQL servern lyssnar på</translation>
+        <translation>Port som PostgreSQL-servern lyssnar på</translation>
     </message>
     <message>
         <source>The schema containing the database</source>
-        <translation>Schemat innehållandes databasen</translation>
+        <translation>Namnet på schemat i databasen</translation>
     </message>
     <message>
         <source>User with create/delete table access</source>
-        <translation>Användare med Skapa/ta bort tabell tillgång</translation>
+        <translation>Användare med behörighet att skapa och ta bort tabeller</translation>
     </message>
     <message>
         <source>Password for the user</source>
@@ -15754,15 +16010,15 @@ kärl</translation>
     </message>
     <message>
         <source>Where your database file is</source>
-        <translation>Där din databasfil är</translation>
+        <translation>Databasfilens plats</translation>
     </message>
     <message>
         <source>Where to save your backups</source>
-        <translation>Var du vill spara dina Säkerhetskopior</translation>
+        <translation>Var du vill spara dina säkerhetskopior</translation>
     </message>
     <message>
         <source>Number of backups to keep: -1 means never remove, 0 means never backup</source>
-        <translation>Antal säkerhetskopior att spara: -1 betyder Aldrig ta bort, 0 betyder Aldrig ta säkerhetskopia</translation>
+        <translation>Antal säkerhetskopior att behålla. Värdet -1 innebär att inga kopior tas bort och 0 att inga kopior skapas.</translation>
     </message>
     <message>
         <source>How frequently a backup is made: 1 means always backup</source>
@@ -15770,39 +16026,39 @@ kärl</translation>
     </message>
     <message>
         <source>Logging</source>
-        <translation type="unfinished">Loggning</translation>
+        <translation>Loggning</translation>
     </message>
     <message>
         <source>Logging Level</source>
-        <translation type="unfinished">Loggningsnivå</translation>
+        <translation>Loggningsnivå</translation>
     </message>
     <message>
         <source>Log file location</source>
-        <translation type="unfinished">Loggfilernas plats</translation>
+        <translation>Loggfilernas plats</translation>
     </message>
     <message>
         <source>Use Default location</source>
-        <translation type="unfinished">Använd standardplats</translation>
+        <translation>Använd standardplats</translation>
     </message>
     <message>
         <source>Recipe Snapshots</source>
-        <translation type="unfinished">Ögonblicksbilder av recept</translation>
+        <translation>Receptversioner</translation>
     </message>
     <message>
         <source>Enable Automatic Snapshots</source>
-        <translation type="unfinished">Aktivera automatiska ögonblicksbilder</translation>
+        <translation>Aktivera automatiska ögonblicksbilder</translation>
     </message>
     <message>
         <source>Deleting a recipe</source>
-        <translation type="unfinished">Ta bort ett recept</translation>
+        <translation>När du tar bort ett recept</translation>
     </message>
     <message>
         <source>Deletes all the snapshots too</source>
-        <translation type="unfinished">Tar även bort alla ögonblicksbilder</translation>
+        <translation>Ta även bort alla ögonblicksbilder</translation>
     </message>
     <message>
         <source>Deletes only the recipe</source>
-        <translation type="unfinished">Tar bara bort receptet</translation>
+        <translation>Ta bara bort receptet</translation>
     </message>
     <message>
         <source>&lt;qt&gt;
@@ -15812,7 +16068,7 @@ kärl</translation>
   &lt;a href=&quot;https://github.com/Brewtarget/brewtarget/wiki/Translations&quot;&gt;
   provide a translation&lt;/a&gt; so that your friends can use Brewtarget!
 &lt;/qt&gt;</source>
-        <translation type="unfinished">&lt;qt&gt;
+        <translation>&lt;qt&gt;
    &lt;b&gt;Kan du ett annat språk?&lt;/b&gt;
    &lt;br&gt;&lt;br&gt;
    Eller vill du förbättra en översättning? Hjälp oss och
@@ -15822,63 +16078,63 @@ kärl</translation>
     </message>
     <message>
         <source>How many times %1 needs to be run to trigger another backup: 1 means always backup</source>
-        <translation type="unfinished">Hur många gånger %1 måste köras för att utlösa en ny säkerhetskopiering: 1 betyder säkerhetskopiera alltid</translation>
+        <translation>Antal gånger %1 ska startas mellan säkerhetskopieringarna. Värdet 1 innebär att en säkerhetskopia skapas vid varje start.</translation>
     </message>
     <message>
         <source>Default Values</source>
-        <translation type="unfinished">Standardvärden</translation>
+        <translation>Standardvärden</translation>
     </message>
     <message>
         <source>Batch Size</source>
-        <translation type="unfinished">Satsstorlek</translation>
+        <translation>Satsstorlek</translation>
     </message>
     <message>
         <source>Default batch size to set on new recipes</source>
-        <translation type="unfinished">Standard satsstorlek för nya recept</translation>
+        <translation>Förvald satsstorlek för nya recept</translation>
     </message>
     <message>
         <source>Pre-Boil Size</source>
-        <translation type="unfinished">Volym före kok</translation>
+        <translation>Volym före kok</translation>
     </message>
     <message>
         <source>Default pre-boil size to set on new recipes</source>
-        <translation type="unfinished">Standard volym före kok för nya recept</translation>
+        <translation>Förvald volym före kok för nya recept</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Effektivitet</translation>
+        <translation>Utbyte</translation>
     </message>
     <message>
         <source>Default efficiency to set on new recipes</source>
-        <translation type="unfinished">Standard effektivitet för nya recept</translation>
+        <translation>Förvalt utbyte för nya recept</translation>
     </message>
     <message>
         <source>Boil Time</source>
-        <translation type="unfinished">Koktid</translation>
+        <translation>Koktid</translation>
     </message>
     <message>
         <source>Default boil time to set on new recipes</source>
-        <translation type="unfinished">Standard koktid för nya recept</translation>
+        <translation>Förvald koktid för nya recept</translation>
     </message>
     <message>
         <source>Show snapshots by default</source>
-        <translation type="unfinished">Visa ögonblicksbilder som standard</translation>
+        <translation>Visa ögonblicksbilder som standard</translation>
     </message>
     <message>
         <source>Units &amp;&amp; Precision</source>
-        <translation type="unfinished">Enheter &amp;&amp; precision</translation>
+        <translation>Enheter &amp;&amp; precision</translation>
     </message>
     <message>
         <source>Decimal places</source>
-        <translation type="unfinished">Decimaler</translation>
+        <translation>Antal decimaler</translation>
     </message>
     <message>
         <source>By default, use mash profile in FG calculation for new and imported recipes</source>
-        <translation type="unfinished">Använd som standard mäskprofil i FG-beräkning för nya och importerade recept</translation>
+        <translation>Använd som standard mäskprofilen vid beräkning av FG för nya och importerade recept</translation>
     </message>
     <message>
         <source>Whether new and imported recipes take account of the mash temperatures and times when estimating final gravity.  (This can be changed for each recipe on its Mash tab.)</source>
-        <translation type="unfinished">Om nya och importerade recept tar hänsyn till mäskningens temperaturer och tider när slutdensiteten uppskattas.  (Detta kan ändras för varje recept på dess flik Mäskning.)</translation>
+        <translation>Anger om beräkningen av slutdensiteten för nya och importerade recept ska ta hänsyn till mäskningens temperaturer och tider. (Du kan ändra detta för varje recept på fliken Mäskning.)</translation>
     </message>
     <message>
         <source>How bitterness (IBUs) is estimated from the recipe&apos;s hop additions.
@@ -15890,30 +16146,30 @@ kärl</translation>
  • mIBU: John-Paul Hosom&apos;s extension of Tinseth, adding bitterness from hops in hot wort after flameout.
  • SMPH: Hosom&apos;s detailed model, which also allows for oxidized alpha acids, polyphenols, hopping rate, wort pH and yeast flocculation.
 Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels and SMPH, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
-        <translation type="unfinished">Hur bitterheten (IBU) uppskattas utifrån receptets humletillsatser.
- • Tinseth: den mest använda formeln.  Tar hänsyn till koktid och vörtens densitet.
- • Rager: äldre; ger i allmänhet högre IBU än Tinseth.
- • Noonan: från Greg Noonans &quot;New Brewing Lager Beer&quot;.
- • Garetz: från Mark Garetz &quot;Using Hops&quot;.  Ger i allmänhet lägre IBU, inga alls vid 10 minuters kok eller mindre, och tar hänsyn till höga humlegivor.
- • Daniels: från Ray Daniels &quot;Designing Great Beers&quot;.  Separata värden för pellets och hel humle.
- • mIBU: John-Paul Hosoms utvidgning av Tinseth, som lägger till bitterhet från humle i varm vört efter flameout.
- • SMPH: Hosoms detaljerade modell, som även tar hänsyn till oxiderade alfasyror, polyfenoler, humlegiva, vörtens pH och jästens flockulering.
-Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirlpool), med hjälp av kokprofilens efterkokssteg.  För andra formler än Garetz, Daniels och SMPH antas pellets ge 10% mer IBU än hel humle (puckar 2%).</translation>
+        <translation>Så beräknas beskan (IBU) utifrån receptets humlegivor.
+ • Tinseth är den vanligaste formeln. Den tar hänsyn till koktiden och vörtens densitet.
+ • Rager är en äldre formel som i regel ger högre IBU-värden än Tinseth.
+ • Noonan kommer från Greg Noonans ”New Brewing Lager Beer”.
+ • Garetz kommer från Mark Garetz ”Using Hops”. Formeln tar hänsyn till stora humlegivor och ger i regel lägre IBU-värden. Vid högst 10 minuters kok räknar den inte med någon beska.
+ • Daniels kommer från Ray Daniels ”Designing Great Beers”. Formeln använder olika värden för pellets och hela humlekottar.
+ • mIBU är John-Paul Hosoms vidareutveckling av Tinseth och räknar även med beska från humle i varm vört efter koket.
+ • SMPH är Hosoms detaljerade modell som även tar hänsyn till oxiderade alfasyror, polyfenoler, humlemängd, vörtens pH och jästens flockulering.
+Endast mIBU och SMPH beräknar beska från humle som tillsätts efter koket (t.ex. vid whirlpool). Då används stegen efter koket i kokprofilen. Alla formler utom Garetz, Daniels och SMPH utgår från att pellets ger 10 % högre IBU-värde än hela humlekottar och att puckar ger 2 % högre värde.</translation>
     </message>
     <message>
         <source>IBUs from hops added to the mash, as a percentage of what the same hops would give if they were added at the start of the boil and boiled for its full length.  Mash hops contribute little or no bitterness, because alpha acids isomerize very slowly at mash temperatures and much of the hop material stays behind with the grain.  The default is 0%, ie mash hops are assumed to give no IBUs.  This applies whichever IBU formula is selected.</source>
-        <translation type="unfinished">IBU från humle som tillsätts i mäsken, i procent av vad samma humle skulle ge om den tillsattes i början av koket och kokades hela koktiden.  Mäskhumle bidrar med lite eller ingen bitterhet, eftersom alfasyror isomeriseras mycket långsamt vid mäsktemperaturer och mycket av humlematerialet blir kvar med malten.  Standardvärdet är 0%, dvs mäskhumle antas inte ge några IBU.  Detta gäller oavsett vilken IBU-formel som är vald.</translation>
+        <translation>Beskan (IBU) från humle som tillsätts i mäsken, i procent av vad samma humle skulle ge om den tillsattes vid kokstart och fick koka hela tiden. Mäskhumling ger liten eller ingen beska eftersom alfasyrorna isomeriseras mycket långsamt vid mäsktemperatur och mycket av humlen blir kvar med spannmålen. Standardvärdet är 0 %, vilket innebär att mäskhumling inte förväntas ge någon beska. Detta gäller oavsett vilken IBU-formel du väljer.</translation>
     </message>
     <message>
         <source>IBUs from first wort hops (hops put in the kettle as the wort is run off, before the boil starts), as a percentage of what the same hops would give if they were added at the start of the boil.  The default of 110% reflects the commonly reported finding that first wort hopping gives about 10% more bitterness than a full-length boil addition.  This applies whichever IBU formula is selected.</source>
-        <translation type="unfinished">IBU från förstavörtshumle (humle som läggs i kokkärlet när vörten tappas över, innan koket börjar), i procent av vad samma humle skulle ge om den tillsattes i början av koket.  Standardvärdet 110% återspeglar det ofta rapporterade resultatet att förstavörtshumling ger cirka 10% mer bitterhet än en tillsats som kokar hela koktiden.  Detta gäller oavsett vilken IBU-formel som är vald.</translation>
+        <translation>Beskan (IBU) från förvörtshumling, i procent av vad samma humle skulle ge om den tillsattes vid kokstart. Vid förvörtshumling läggs humlen i kokkärlet medan vörten rinner ner i det, innan koket börjar. Standardvärdet 110 % bygger på att förvörtshumling ofta uppges ge omkring 10 % mer beska än en humlegiva som får koka hela koktiden. Detta gäller oavsett vilken IBU-formel du väljer.</translation>
     </message>
 </context>
 <context>
     <name>pitchDialog</name>
     <message>
         <source>Pitch Rate Calculator</source>
-        <translation>Förkulturs kalkylator</translation>
+        <translation>Beräkna jästgiva</translation>
     </message>
     <message>
         <source>Input</source>
@@ -15929,11 +16185,11 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>For ales, 0.75-1. For lagers, 1.5-2.</source>
-        <translation>för Ale, 0.76-1. För Lager, 1.5-2.</translation>
+        <translation>0,75–1 för ale och 1,5–2 för lager.</translation>
     </message>
     <message>
         <source>Pitch Rate (M cells)/(mL*P)</source>
-        <translation>Förkultur (M celler)/(mL*P)</translation>
+        <translation>Jästgiva (milj. celler/(mL·°P))</translation>
     </message>
     <message>
         <source>Aeration Method</source>
@@ -15945,7 +16201,7 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Yeast Viability</source>
-        <translation>Jästens livskraft</translation>
+        <translation>Andel levande jästceller</translation>
     </message>
     <message>
         <source>None</source>
@@ -15953,11 +16209,11 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>O2 At Start</source>
-        <translation>O2 vid start</translation>
+        <translation>O₂ vid start</translation>
     </message>
     <message>
         <source>Stir Plate</source>
-        <translation>Omrörningsplatta</translation>
+        <translation>Magnetomrörare</translation>
     </message>
     <message>
         <source>MM/dd/yyyy</source>
@@ -15973,11 +16229,11 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Calculate Viability From Date</source>
-        <translation>Beräkna livskraft från datum</translation>
+        <translation>Beräkna andelen levande jästceller utifrån datumet</translation>
     </message>
     <message>
         <source># Vials/Smack Packs Pitched</source>
-        <translation># flaktor/paket använda</translation>
+        <translation>Antal jästpaket i förkulturen</translation>
     </message>
     <message>
         <source>Output</source>
@@ -15985,11 +16241,11 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Billions of Yeast Cells Required</source>
-        <translation>Miljarder av Jästceller som krävs</translation>
+        <translation>Jästceller som behövs (miljarder)</translation>
     </message>
     <message>
         <source># Vials/Smack Packs w/o Starter</source>
-        <translation># Flaskor/Paket utan startare</translation>
+        <translation>Antal jästpaket utan förkultur</translation>
     </message>
     <message>
         <source>Dry Yeast</source>
@@ -15997,7 +16253,7 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Starter Volume</source>
-        <translation>Startvolym</translation>
+        <translation>Förkulturens volym</translation>
     </message>
     <message>
         <source>Volume of wort</source>
@@ -16005,7 +16261,7 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Starting gravity of the wort</source>
-        <translation>Startgravitaion av vörten</translation>
+        <translation>Vörtens startdensitet</translation>
     </message>
     <message>
         <source>Aeration method</source>
@@ -16013,19 +16269,19 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Production date (Best By date less three months)</source>
-        <translation>Produktionsdatum (Bäst föredatum mindre än tre månader)</translation>
+        <translation>Produktionsdatum (bäst före-datum minus tre månader)</translation>
     </message>
     <message>
         <source>Estimated viability of the yeast</source>
-        <translation>Uppskattad livskraft på jästen</translation>
+        <translation>Uppskattad andel levande jästceller</translation>
     </message>
     <message>
         <source>Desired pitch rate</source>
-        <translation>Önskad förkultivering</translation>
+        <translation>Önskad jästgiva</translation>
     </message>
     <message>
         <source>Number of vials/smack packs added to starter</source>
-        <translation>Antal Flaskor/smack-packs tillagda till startern</translation>
+        <translation>Antal jästflaskor eller jästpåsar som används till förkulturen</translation>
     </message>
     <message>
         <source>How much yeast you will need</source>
@@ -16033,22 +16289,26 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>How many smack packs or vials required to reach pitch rate</source>
-        <translation>Hur många Smack-packs eller flaskor som krävs till förkultiveringen</translation>
+        <translation>Antal jästpåsar eller jästflaskor som behövs för att nå önskad jästgiva</translation>
     </message>
     <message>
         <source>Amount of dry yeast needed to reach pitch rate</source>
-        <translation>Mängd Torrjäst som behövs för till förkultiveringen</translation>
+        <translation>Mängd torrjäst som behövs för att nå önskad jästgiva</translation>
     </message>
     <message>
         <source>Starter size to reach pitch rate</source>
-        <translation>startstorlek till förkultiveringen</translation>
+        <translation>Förkulturens storlek för att nå önskad jästgiva</translation>
+    </message>
+    <message>
+        <source>How this compares with the yeast in the current recipe</source>
+        <translation>Jämförelse med jästmängden i det aktuella receptet</translation>
     </message>
 </context>
 <context>
     <name>primingDialog</name>
     <message>
         <source>Priming Calculator</source>
-        <translation>Priming kalkylator</translation>
+        <translation>Beräkna primning</translation>
     </message>
     <message>
         <source>Input</source>
@@ -16056,11 +16316,11 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Collected Beer Volume</source>
-        <translation>Tappad Ölvolym</translation>
+        <translation>Uppsamlad mängd öl</translation>
     </message>
     <message>
         <source>Amount of beer to prime</source>
-        <translation>Mängd öl att kultivera</translation>
+        <translation>Mängd öl som ska primas</translation>
     </message>
     <message>
         <source>Beer Temperature</source>
@@ -16072,7 +16332,7 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Desired Volumes</source>
-        <translation>Önskad Volym</translation>
+        <translation>Önskad kolsyrehalt (volymer)</translation>
     </message>
     <message>
         <source>How many volumes of CO2 you want (1 L CO2 @ STP per L beer)</source>
@@ -16080,15 +16340,15 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Glucose Monohydrate (corn sugar)</source>
-        <translation>Glykosmonohydrat (majssocker)</translation>
+        <translation>Glukosmonohydrat (majssocker)</translation>
     </message>
     <message>
         <source>Anhydrous Glucose</source>
-        <translation>Vattenfri glykos</translation>
+        <translation>Vattenfri glukos</translation>
     </message>
     <message>
         <source>Sucrose (table sugar)</source>
-        <translation>Socker (Bordssocker)</translation>
+        <translation>Sackaros (strösocker)</translation>
     </message>
     <message>
         <source>Dry Malt Extract</source>
@@ -16100,11 +16360,11 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Prime with</source>
-        <translation>Prime med</translation>
+        <translation>Prima med</translation>
     </message>
     <message>
         <source>How much priming ingredient to use</source>
-        <translation>Hur mycket Primingingrediens att använda</translation>
+        <translation>Mängd av den valda ingrediensen som behövs för primning</translation>
     </message>
     <message>
         <source>Calculate</source>
@@ -16112,99 +16372,99 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Max Post-Fermentation Temp</source>
-        <translation type="unfinished"></translation>
+        <translation>Högsta temperatur efter jäsning</translation>
     </message>
     <message>
         <source>The highest temperature the beer has reached since fermentation finished.  This determines how much CO₂ is still dissolved in it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Den högsta temperatur ölet har nått sedan jäsningen avslutades. Den avgör hur mycket CO₂ som fortfarande är löst i ölet.</translation>
     </message>
     <message>
         <source>How many volumes of CO₂ you want (1 L CO₂ @ STP per L beer)</source>
-        <translation type="unfinished"></translation>
+        <translation>Önskat antal volymer CO₂ (1 L CO₂ vid standardtemperatur och standardtryck, STP, per L öl)</translation>
     </message>
     <message>
         <source>Prime with:</source>
-        <translation type="unfinished"></translation>
+        <translation>Prima med:</translation>
     </message>
     <message>
         <source>Dextrose / corn sugar as usually sold for brewing</source>
-        <translation type="unfinished"></translation>
+        <translation>Dextros (majssocker) i den form som vanligen säljs för bryggning</translation>
     </message>
     <message>
         <source>Pure glucose with no water of crystallisation</source>
-        <translation type="unfinished"></translation>
+        <translation>Ren glukos utan kristallvatten</translation>
     </message>
     <message>
         <source>Ordinary white sugar</source>
-        <translation type="unfinished"></translation>
+        <translation>Vanligt vitt socker</translation>
     </message>
     <message>
         <source>Dry malt extract.  This ferments about as far as the beer did, so we need the beer&apos;s OG and FG.</source>
-        <translation type="unfinished"></translation>
+        <translation>Torrt maltextrakt når ungefär samma förjäsningsgrad som ölet. Därför behövs ölets startdensitet (OG) och slutdensitet (FG).</translation>
     </message>
     <message>
         <source>Speise / Gyle (unfermented wort)</source>
-        <translation type="unfinished"></translation>
+        <translation>Speise/gyle (ojäst vört)</translation>
     </message>
     <message>
         <source>Wort set aside on brew day (or made up from malt extract) and added at packaging</source>
-        <translation type="unfinished"></translation>
+        <translation>Vört som sparats från bryggdagen eller beretts av maltextrakt och som tillsätts vid tappning</translation>
     </message>
     <message>
         <source>Krausen (fermenting beer)</source>
-        <translation type="unfinished"></translation>
+        <translation>Kräusen (jäsande öl)</translation>
     </message>
     <message>
         <source>Actively fermenting beer, usually from a later batch, added at packaging</source>
-        <translation type="unfinished"></translation>
+        <translation>Öl under aktiv jäsning, vanligen från en senare sats, som tillsätts vid tappning</translation>
     </message>
     <message>
         <source>Beer OG</source>
-        <translation type="unfinished"></translation>
+        <translation>Ölets OG</translation>
     </message>
     <message>
         <source>Original gravity of the beer being primed</source>
-        <translation type="unfinished"></translation>
+        <translation>Startdensitet för det öl som ska primas</translation>
     </message>
     <message>
         <source>Beer FG</source>
-        <translation type="unfinished"></translation>
+        <translation>Ölets FG</translation>
     </message>
     <message>
         <source>Final gravity of the beer being primed</source>
-        <translation type="unfinished"></translation>
+        <translation>Slutdensitet för det öl som ska primas</translation>
     </message>
     <message>
         <source>Speise Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation>Densitet för speise</translation>
     </message>
     <message>
         <source>Current gravity of the speise or krausen.  NB: if you measure krausen with a refractometer, use the Refractometer tool to correct the reading for alcohol first.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktuell densitet för speise eller kräusen. Om du mäter kräusen med refraktometer ska du först korrigera mätvärdet för alkohol med refraktometerverktyget.</translation>
     </message>
     <message>
         <source>Ferments Down To</source>
-        <translation type="unfinished"></translation>
+        <translation>Jäser ut till</translation>
     </message>
     <message>
         <source>Gravity the speise or krausen will ferment down to.  For speise from the same batch, this is the beer&apos;s final gravity.</source>
-        <translation type="unfinished"></translation>
+        <translation>Den densitet som speise eller kräusen väntas nå efter utjäsning. För speise från samma sats är detta ölets slutdensitet.</translation>
     </message>
     <message>
         <source>Residual CO₂</source>
-        <translation type="unfinished"></translation>
+        <translation>Kvarvarande CO₂</translation>
     </message>
     <message>
         <source>CO₂ already dissolved in the beer, from fermentation</source>
-        <translation type="unfinished"></translation>
+        <translation>CO₂ från jäsningen som redan är löst i ölet</translation>
     </message>
     <message>
         <source>Equivalent Table Sugar</source>
-        <translation type="unfinished"></translation>
+        <translation>Motsvarande mängd strösocker</translation>
     </message>
     <message>
         <source>The amount of table sugar (sucrose) that would give the same carbonation, for comparison</source>
-        <translation type="unfinished"></translation>
+        <translation>Som jämförelse visas hur mycket strösocker (sackaros) som skulle ge samma kolsyrehalt</translation>
     </message>
 </context>
 <context>
@@ -16251,11 +16511,11 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Bottle/Keg Age (days)</source>
-        <translation>Flaska/Tunna ålder (dagar)</translation>
+        <translation>Lagring på flaska eller fat (dagar)</translation>
     </message>
     <message>
         <source>Bottle/Keg Temp</source>
-        <translation>Flaska/Tunna temperatur</translation>
+        <translation>Lagringstemperatur på flaska eller fat</translation>
     </message>
     <message>
         <source>Date First Brewed</source>
@@ -16267,7 +16527,7 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Carbonation Volumes</source>
-        <translation>kolsydningsvolym</translation>
+        <translation>Kolsyrehalt (volymer)</translation>
     </message>
     <message>
         <source>Taste Notes</source>
@@ -16279,208 +16539,208 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Final beer pH</source>
-        <translation type="unfinished">Det färdiga ölets pH</translation>
+        <translation>Det färdiga ölets pH</translation>
     </message>
     <message>
         <source>Total apparent attenuation</source>
-        <translation type="unfinished">Total skenbar förjäsningsgrad</translation>
+        <translation>Total skenbar förjäsningsgrad</translation>
     </message>
     <message>
         <source>Date Created</source>
-        <translation type="unfinished">Skapad datum</translation>
+        <translation>Skapandedatum</translation>
     </message>
     <message>
         <source>Assistant Brewer</source>
-        <translation type="unfinished">Assisterande bryggare</translation>
+        <translation>Assisterande bryggare</translation>
     </message>
     <message>
         <source>Calories/12oz</source>
-        <translation type="unfinished">Kalorier/12oz</translation>
+        <translation>Energi (kcal/12 oz)</translation>
     </message>
     <message>
         <source>1.0</source>
-        <translation type="unfinished">1.0</translation>
+        <translation>1,0</translation>
     </message>
     <message>
         <source>Expected wort clarity</source>
-        <translation type="unfinished">Förväntad klarhet i vörten</translation>
+        <translation>Förväntad klarhet i vörten</translation>
     </message>
     <message>
         <source>&lt;p&gt;How clear you expect the wort to be when it goes into the fermenter (eg depending on whether you use kettle finings or whirlpool).&lt;/p&gt;&lt;p&gt;Cloudier wort loses more bitterness during fermentation.&lt;/p&gt;&lt;p&gt;Only used by the SMPH IBU formula.&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;p&gt;Hur klar du förväntar dig att vörten ska vara när den hälls i jäskärlet (t.ex. beroende på om du använder klarningsmedel i koket eller whirlpool).&lt;/p&gt;&lt;p&gt;Grumligare vört förlorar mer bitterhet under jäsningen.&lt;/p&gt;&lt;p&gt;Används bara av IBU-formeln SMPH.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Hur klar du förväntar dig att vörten ska vara när den förs över till jäskärlet. Det beror bland annat på om du använder klarningsmedel i koket eller whirlpool.&lt;/p&gt;&lt;p&gt;Grumligare vört förlorar mer beska under jäsningen.&lt;/p&gt;&lt;p&gt;Används bara av IBU-formeln SMPH.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>0 to 50, as on a BJCP score sheet</source>
-        <translation type="unfinished"></translation>
+        <translation>0–50 poäng, som på BJCP:s bedömningsprotokoll</translation>
     </message>
 </context>
 <context>
     <name>recipeNotesWidget</name>
     <message>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation>Formulär</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Anteckningar</translation>
+        <translation>Anteckningar</translation>
     </message>
     <message>
         <source>General notes about the recipe</source>
-        <translation type="unfinished"></translation>
+        <translation>Allmänna anteckningar om receptet</translation>
     </message>
     <message>
         <source>Taste Notes</source>
-        <translation type="unfinished"></translation>
+        <translation>Smaknoteringar</translation>
     </message>
     <message>
         <source>How the finished beer tastes</source>
-        <translation type="unfinished"></translation>
+        <translation>Hur det färdiga ölet smakar</translation>
     </message>
 </context>
 <context>
     <name>recipeWaterWidget</name>
     <message>
         <source>Base Profile</source>
-        <translation type="unfinished">Basprofil</translation>
+        <translation>Basprofil</translation>
     </message>
     <message>
         <source>Edit base water profile</source>
-        <translation type="unfinished">Redigera basvattenprofil</translation>
+        <translation>Redigera basprofilen för vattnet</translation>
     </message>
     <message>
         <source>% RO in Mash</source>
-        <translation type="unfinished">% RO i mäsk</translation>
+        <translation>RO i mäskvatten (%)</translation>
     </message>
     <message>
         <source>% RO in Sparge</source>
-        <translation type="unfinished">% RO i lakvatten</translation>
+        <translation>RO i lakvatten (%)</translation>
     </message>
     <message>
         <source>Target Profile</source>
-        <translation type="unfinished">Målprofil</translation>
+        <translation>Målprofil</translation>
     </message>
     <message>
         <source>Edit target water profile</source>
-        <translation type="unfinished">Redigera målvattenprofil</translation>
+        <translation>Redigera målprofilen för vattnet</translation>
     </message>
     <message>
         <source>If ticked, Auto-Adjust also works out how much acid to add to get this mash pH.  It uses the acid already in the recipe if there is one, otherwise lactic acid (or another acid if there&apos;s no lactic acid in the database).  If not ticked, acids are left alone.</source>
-        <translation type="unfinished">Om markerad räknar Autojustera även ut hur mycket syra som ska tillsättas för att nå detta mäsk-pH.  Den använder syran som redan finns i receptet om det finns någon, annars mjölksyra (eller en annan syra om det inte finns mjölksyra i databasen).  Om inte markerad lämnas syror orörda.</translation>
+        <translation>Om du markerar rutan beräknar Autojustera även hur mycket syra som behövs för att mäsken ska nå önskat pH. I första hand används den syra som redan finns i receptet, annars mjölksyra (eller en annan syra om mjölksyra saknas i databasen). Om rutan är omarkerad ändras inga syramängder.</translation>
     </message>
     <message>
         <source>Adjust acid for mash pH of</source>
-        <translation type="unfinished">Justera syra för mäsk-pH på</translation>
+        <translation>Justera syradosen för mäsk-pH</translation>
     </message>
     <message>
         <source>Target mash pH.  Most brewers aim for between 5.2 and 5.6, often 5.4.</source>
-        <translation type="unfinished">Mål-pH för mäsken.  De flesta bryggare siktar på mellan 5.2 och 5.6, ofta 5.4.</translation>
+        <translation>Önskat pH i mäsken. De flesta bryggare siktar på ett pH mellan 5,2 och 5,6, ofta 5,4.</translation>
     </message>
     <message>
         <source>Work out the amounts of brewing salts to add to get as close as possible to the target profile and, if ticked above, the amount of acid to get the target mash pH.  If the recipe already has salts, only those are used and their amounts are changed (so remove any you don&apos;t want, or add just the ones you do want, first).  Otherwise, commonly-used salts are added as needed.  Chalk and pickling lime are left alone.  You can undo the changes in one go.</source>
-        <translation type="unfinished">Räkna ut mängderna bryggsalter som ska tillsättas för att komma så nära målprofilen som möjligt och, om markerat ovan, mängden syra för att nå målets mäsk-pH.  Om receptet redan har salter används bara dessa och deras mängder ändras (så ta först bort dem du inte vill ha, eller lägg bara till dem du vill ha).  Annars läggs vanligt förekommande salter till efter behov.  Krita och släckt kalk lämnas orörda.  Du kan ångra ändringarna på en gång.</translation>
+        <translation>Beräkna hur mycket bryggsalter som behövs för att komma så nära målprofilen som möjligt. Om du markerat rutan ovan beräknas även hur mycket syra som behövs för att nå önskat pH i mäsken. Om receptet redan innehåller salter justeras bara mängderna av dessa. Ta därför först bort oönskade salter eller lägg till dem du vill använda. Annars läggs vanliga bryggsalter till efter behov. Mängden krita och släckt kalk ändras inte. Du kan ångra alla ändringar på en gång.</translation>
     </message>
     <message>
         <source>Auto-Adjust</source>
-        <translation type="unfinished">Autojustera</translation>
+        <translation>Autojustera</translation>
     </message>
     <message>
         <source>Automatically redo Auto-Adjust whenever something it depends on changes, eg the water profiles, the amount of water in the mash or the grain bill.  Changes you make to the amounts of salts or acid yourself will then be overwritten, so this is best used once you have chosen which salts to use.  Undoing an Auto-Adjust turns this off.</source>
-        <translation type="unfinished">Gör automatiskt om Autojustera när något den beror på ändras, t.ex. vattenprofilerna, vattenmängden i mäsken eller maltlistan.  Ändringar du själv gör av mängderna salter eller syra skrivs då över, så detta används bäst när du har bestämt vilka salter som ska användas.  Om du ångrar en autojustering stängs detta av.</translation>
+        <translation>Upprepa den automatiska justeringen när något som påverkar beräkningen ändras, till exempel vattenprofilerna, vattenmängden i mäsken eller receptets spannmål. Då skrivs dina egna ändringar av salt- och syramängderna över. Aktivera därför helst funktionen först när du har valt vilka salter du vill använda. Om du ångrar en automatisk justering stängs funktionen av.</translation>
     </message>
     <message>
         <source>Keep water agents in sync with recipe changes</source>
-        <translation type="unfinished">Håll vattenbehandlingsmedel synkroniserade med receptändringar</translation>
+        <translation>Justera vid receptändringar</translation>
     </message>
     <message>
         <source>Actual</source>
-        <translation type="unfinished">Faktisk</translation>
+        <translation>Faktisk profil</translation>
     </message>
     <message>
         <source>Ca</source>
-        <translation type="unfinished">Ca</translation>
+        <translation>Ca</translation>
     </message>
     <message>
         <source>Mg</source>
-        <translation type="unfinished">Mg</translation>
+        <translation>Mg</translation>
     </message>
     <message>
         <source>Na</source>
-        <translation type="unfinished">Na</translation>
+        <translation>Na</translation>
     </message>
     <message>
         <source>Cl</source>
-        <translation type="unfinished">Cl</translation>
+        <translation>Cl</translation>
     </message>
     <message>
         <source>SO&lt;sub&gt;4&lt;/sub&gt;</source>
-        <translation type="unfinished">SO&lt;sub&gt;4&lt;/sub&gt;</translation>
+        <translation>SO&lt;sub&gt;4&lt;/sub&gt;</translation>
     </message>
     <message>
         <source>HCO&lt;sub&gt;3&lt;/sub&gt;</source>
-        <translation type="unfinished">HCO&lt;sub&gt;3&lt;/sub&gt;</translation>
+        <translation>HCO&lt;sub&gt;3&lt;/sub&gt;</translation>
     </message>
     <message>
         <source>pH</source>
-        <translation type="unfinished">pH</translation>
+        <translation>pH</translation>
     </message>
     <message>
         <source>Water Agents</source>
-        <translation type="unfinished">Vattenbehandlingsmedel</translation>
+        <translation>Vattentillsatser</translation>
     </message>
     <message>
         <source>Water Agents (Miscellaneous)</source>
-        <translation type="unfinished">Vattenbehandlingsmedel (övrigt)</translation>
+        <translation>Vattentillsatser (övriga tillsatser)</translation>
     </message>
     <message>
         <source>Add a water agent</source>
-        <translation type="unfinished">Lägg till ett vattenbehandlingsmedel</translation>
+        <translation>Lägg till en vattentillsats</translation>
     </message>
     <message>
         <source>Remove selected water agent</source>
-        <translation type="unfinished">Ta bort valt vattenbehandlingsmedel</translation>
+        <translation>Ta bort vald vattentillsats</translation>
     </message>
     <message>
         <source>Acid Malts</source>
-        <translation type="unfinished">Surmalt</translation>
+        <translation>Surmalt</translation>
     </message>
     <message>
         <source>Acid Malts (Fermentables)</source>
-        <translation type="unfinished">Surmalt (jäsbart)</translation>
+        <translation>Surmalt (jäsbara råvaror)</translation>
     </message>
     <message>
         <source>Add an acid malt</source>
-        <translation type="unfinished">Lägg till en surmalt</translation>
+        <translation>Lägg till en surmalt</translation>
     </message>
     <message>
         <source>Remove selected acid malt</source>
-        <translation type="unfinished">Ta bort vald surmalt</translation>
+        <translation>Ta bort vald surmalt</translation>
     </message>
     <message>
         <source>Auto-Adjust Notes</source>
-        <translation type="unfinished">Anteckningar om autojustering</translation>
+        <translation>Om autojustering</translation>
     </message>
     <message>
         <source>Things to check after the last Auto-Adjust, eg ions that couldn&apos;t be brought close to the target, and why</source>
-        <translation type="unfinished">Saker att kontrollera efter den senaste autojusteringen, t.ex. joner som inte kunde föras nära målet, och varför</translation>
+        <translation>Det du behöver kontrollera efter den senaste automatiska justeringen, till exempel vilka jonhalter som fortfarande avviker från målet och varför</translation>
     </message>
     <message>
         <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.</source>
-        <translation type="unfinished"></translation>
+        <translation>Så här tillsätter du salter och syra i bryggvattnet. Om du behandlar allt vatten (mäskvatten och lakvatten) tillsammans vid bryggstart tillsätts varje medel i hela vattenmängden. Om du behandlar mäskvatten och lakvatten separat avgör inställningen för varje giva var medlet tillsätts. ”Mäskning” utan angivet steg eller med ett annat steg än ett laksteg avser mäskvattnet. ”Mäskning” med ett laksteg avser lakvattnet och ”Kok” avser kokkärlet. Vattnets slutprofil blir densamma i båda fallen, men bara det som tillsätts i mäskvattnet påverkar mäskens pH. Vid separat behandling fördelar Autojustera varje salt mellan mäskvattnet och lakvattnet i proportion till vattenmängderna.</translation>
     </message>
     <message>
         <source>Treat all water together at start of brew</source>
-        <translation type="unfinished"></translation>
+        <translation>Allt vatten vid bryggstart</translation>
     </message>
     <message>
         <source>Treat mash and sparge water separately</source>
-        <translation type="unfinished"></translation>
+        <translation>Mäsk- och lakvatten separat</translation>
     </message>
 </context>
 <context>
     <name>refractoDialog</name>
     <message>
         <source>Refractometer Tools</source>
-        <translation>Refraktometer verktyg</translation>
+        <translation>Refraktometerverktyg</translation>
     </message>
     <message>
         <source>Inputs</source>
@@ -16508,15 +16768,15 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>SG (20C)</source>
-        <translation>SG (20C)</translation>
+        <translation>SG (20 °C)</translation>
     </message>
     <message>
         <source>ABV</source>
-        <translation>Alkoholhalt</translation>
+        <translation>Alkoholhalt (ABV)</translation>
     </message>
     <message>
         <source>ABW</source>
-        <translation>Viktprocent (ABW)</translation>
+        <translation>Alkoholhalt (ABW)</translation>
     </message>
     <message>
         <source>Refractive Index</source>
@@ -16524,11 +16784,11 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Real Extract (Plato)</source>
-        <translation>Verkligt extrakt (Plato)</translation>
+        <translation>Verkligt extrakt (°P)</translation>
     </message>
     <message>
         <source>OG (20C)</source>
-        <translation>OG (20C)</translation>
+        <translation>OG (20 °C)</translation>
     </message>
     <message>
         <source>Measured original plato</source>
@@ -16544,51 +16804,51 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Wort correction factor</source>
-        <translation type="unfinished"></translation>
+        <translation>Korrektionsfaktor för vört</translation>
     </message>
     <message>
         <source>Your refractometer&apos;s wort correction factor (WCF): its Brix reading of unfermented wort divided by the true Plato value (eg from a hydrometer).  Typically about 1.04.  To measure it, enter both an original reading and a hydrometer OG below.</source>
-        <translation type="unfinished"></translation>
+        <translation>Refraktometerns korrektionsfaktor för vört (WCF) är Brix-värdet för ojäst vört delat med det verkliga Plato-värdet (t.ex. uppmätt med hydrometer). Faktorn är vanligen omkring 1,04. För att bestämma den anger du både refraktometerns startvärde och startdensiteten (OG) från hydrometern nedan.</translation>
     </message>
     <message>
         <source>Formula</source>
-        <translation type="unfinished">Formel</translation>
+        <translation>Formel</translation>
     </message>
     <message>
         <source>Formula for estimating gravity once fermentation has started.  Novotný&apos;s formulae are intended to work throughout fermentation; Terrill&apos;s were fitted to well-fermented beer.</source>
-        <translation type="unfinished"></translation>
+        <translation>Formel för att uppskatta densiteten när jäsningen har börjat. Novotnýs formler är avsedda att användas under hela jäsningen. Terrills formler är anpassade för öl med hög förjäsningsgrad.</translation>
     </message>
     <message>
         <source>Original reading (Brix)</source>
-        <translation type="unfinished"></translation>
+        <translation>Startvärde (Brix)</translation>
     </message>
     <message>
         <source>Refractometer reading of the unfermented wort, as read off the instrument (ie before applying the wort correction factor)</source>
-        <translation type="unfinished"></translation>
+        <translation>Refraktometerns avlästa värde för den ojästa vörten, före korrigering med korrektionsfaktorn för vört</translation>
     </message>
     <message>
         <source>or hydrometer OG (20°C)</source>
-        <translation type="unfinished"></translation>
+        <translation>eller OG med hydrometer (20 °C)</translation>
     </message>
     <message>
         <source>Original gravity measured with a hydrometer.  If you give this as well as the original refractometer reading, it is used in preference, and we show the wort correction factor that the two readings imply.</source>
-        <translation type="unfinished"></translation>
+        <translation>Startdensitet uppmätt med hydrometer. Om du även anger refraktometerns startvärde används hydrometerns värde i första hand. Då visas också den korrektionsfaktor för vört som beräknats utifrån de båda mätvärdena.</translation>
     </message>
     <message>
         <source>Current reading (Brix)</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktuellt mätvärde (Brix)</translation>
     </message>
     <message>
         <source>Current refractometer reading, as read off the instrument</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktuellt värde avläst direkt på refraktometern</translation>
     </message>
     <message>
         <source>Use this factor</source>
-        <translation type="unfinished"></translation>
+        <translation>Använd denna faktor</translation>
     </message>
     <message>
         <source>Set the wort correction factor to the value implied by your original refractometer reading and hydrometer OG</source>
-        <translation type="unfinished"></translation>
+        <translation>Använd den korrektionsfaktor för vört som beräknats utifrån refraktometerns startvärde och hydrometerns OG-värde</translation>
     </message>
 </context>
 <context>
@@ -16626,23 +16886,23 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     <name>stockCheckWidget</name>
     <message>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation>Formulär</translation>
     </message>
     <message>
         <source>Number of batches</source>
-        <translation type="unfinished"></translation>
+        <translation>Antal satser</translation>
     </message>
     <message>
         <source>How many batches of this recipe you want to brew.  Use 2 for a double batch, 0.5 for a half batch, etc.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hur många satser av receptet du vill brygga. Ange till exempel 2 för en dubbel sats och 0,5 för en halv sats.</translation>
     </message>
     <message>
         <source>Hide ingredients of which you already have enough in stock</source>
-        <translation type="unfinished"></translation>
+        <translation>Dölj ingredienser som du redan har tillräckligt av i lager</translation>
     </message>
     <message>
         <source>Only show what I need to buy</source>
-        <translation type="unfinished"></translation>
+        <translation>Visa bara det jag behöver köpa</translation>
     </message>
 </context>
 <context>
@@ -16703,19 +16963,19 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     <name>stockPurchaseIngredientEditor</name>
     <message>
         <source>Main</source>
-        <translation type="unfinished">Huvud</translation>
+        <translation type="obsolete">Huvud</translation>
     </message>
     <message>
         <source>Supplier</source>
-        <translation type="unfinished">Leverantör</translation>
+        <translation>Leverantör</translation>
     </message>
     <message>
         <source>Ordered</source>
-        <translation type="unfinished">Beställd</translation>
+        <translation>Beställt</translation>
     </message>
     <message>
         <source>Date</source>
-        <translation type="unfinished">Datum</translation>
+        <translation>Datum</translation>
     </message>
     <message>
         <source>dd MMM yyyy</source>
@@ -16723,87 +16983,91 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Amount</source>
-        <translation type="unfinished">Mängd</translation>
+        <translation>Mängd</translation>
     </message>
     <message>
         <source>Amount ordered</source>
-        <translation type="unfinished">Beställd mängd</translation>
+        <translation>Beställd mängd</translation>
     </message>
     <message>
         <source>Received</source>
-        <translation type="unfinished">Mottagen</translation>
+        <translation>Mottaget</translation>
     </message>
     <message>
         <source>Amount received</source>
-        <translation type="unfinished">Mottagen mängd</translation>
+        <translation>Mottagen mängd</translation>
     </message>
     <message>
         <source>Whether the amount is weight or volume</source>
-        <translation type="unfinished">Om mängden är vikt eller volym</translation>
+        <translation>Om mängden anges som vikt eller volym</translation>
     </message>
     <message>
         <source>Amount Type</source>
-        <translation type="unfinished">Mängdbeteckning</translation>
+        <translation>Mängdtyp</translation>
     </message>
     <message>
         <source>Uses</source>
-        <translation type="unfinished">Användningar</translation>
+        <translation>Lageruttag</translation>
     </message>
     <message>
         <source>Amount Remaining</source>
-        <translation type="unfinished">Återstående mängd</translation>
+        <translation>Återstående mängd</translation>
     </message>
     <message>
         <source>Best Before</source>
-        <translation type="unfinished">Bäst före</translation>
+        <translation>Bäst före</translation>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished">ID i databasen</translation>
+        <translation>ID i databasen</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished">Detta kan du normalt ignorera, men det är ibland användbart vid felsökning.</translation>
+        <translation>Du kan oftast bortse från det här värdet, men det kan vara till hjälp vid felsökning.</translation>
     </message>
     <message>
         <source>Extras</source>
-        <translation type="unfinished">Extra</translation>
+        <translation>Extra</translation>
     </message>
     <message>
         <source>Purchase Price</source>
-        <translation type="unfinished">Inköpspris</translation>
+        <translation>Inköpspris</translation>
     </message>
     <message>
         <source>Purchase Tax</source>
-        <translation type="unfinished">Moms</translation>
+        <translation>Moms</translation>
     </message>
     <message>
         <source>Shipping Cost</source>
-        <translation type="unfinished">Fraktkostnad</translation>
+        <translation>Fraktkostnad</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Nytt</translation>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished">Spara och stäng</translation>
+        <translation>Spara och stäng</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Spara</translation>
+        <translation>Spara</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Kassera och stäng</translation>
+        <translation>Kassera och stäng</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Avbryt</translation>
+        <translation>Avbryt</translation>
     </message>
     <message>
         <source>Note</source>
-        <translation type="unfinished">Anteckning</translation>
+        <translation>Anteckning</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>Allmänt</translation>
     </message>
 </context>
 <context>
@@ -16929,7 +17193,7 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     <name>stockUseIngredientEditor</name>
     <message>
         <source>Date</source>
-        <translation type="unfinished">Datum</translation>
+        <translation>Datum</translation>
     </message>
     <message>
         <source>dd MMM yyyy</source>
@@ -16937,55 +17201,55 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Reason</source>
-        <translation type="unfinished">Orsak</translation>
+        <translation>Orsak</translation>
     </message>
     <message>
         <source>Change type</source>
-        <translation type="unfinished">Ändra typ</translation>
+        <translation>Typ av lagerändring</translation>
     </message>
     <message>
         <source>Amount</source>
-        <translation type="unfinished">Mängd</translation>
+        <translation>Mängd</translation>
     </message>
     <message>
         <source>Amount used</source>
-        <translation type="unfinished">Använd mängd</translation>
+        <translation>Använd mängd</translation>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished">ID i databasen</translation>
+        <translation>ID i databasen</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished">Detta kan du normalt ignorera, men det är ibland användbart vid felsökning.</translation>
+        <translation>Du kan oftast bortse från det här värdet, men det kan vara till hjälp vid felsökning.</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Nytt</translation>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished">Spara och stäng</translation>
+        <translation>Spara och stäng</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Spara</translation>
+        <translation>Spara</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Kassera och stäng</translation>
+        <translation>Kassera och stäng</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Avbryt</translation>
+        <translation>Avbryt</translation>
     </message>
     <message>
         <source>Comment</source>
-        <translation type="unfinished">Kommentar</translation>
+        <translation>Kommentar</translation>
     </message>
     <message>
         <source>Recipe</source>
-        <translation type="unfinished">Recept</translation>
+        <translation>Recept</translation>
     </message>
 </context>
 <context>
@@ -17061,23 +17325,23 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     <name>strikeWaterDialog</name>
     <message>
         <source>Strike Water Calculator</source>
-        <translation>Tillsatsvatten kalkylator</translation>
+        <translation>Beräkna inmäskningsvatten</translation>
     </message>
     <message>
         <source>Initial Infusion</source>
-        <translation>Initial insats</translation>
+        <translation>Inmäskning</translation>
     </message>
     <message>
         <source>Original Grain Temperature</source>
-        <translation>Ursprunglig Korn temperatur</translation>
+        <translation>Spannmålens starttemperatur</translation>
     </message>
     <message>
         <source>Target Mash Temperature</source>
-        <translation>Måltemperatur för Mäsk</translation>
+        <translation>Måltemperatur för mäsken</translation>
     </message>
     <message>
         <source>Weight of Grain</source>
-        <translation>Kornvikt</translation>
+        <translation>Spannmålens vikt</translation>
     </message>
     <message>
         <source>Volume of Water</source>
@@ -17089,19 +17353,19 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Total Volume of Water</source>
-        <translation>Totalvolym av vatten</translation>
+        <translation>Total vattenvolym</translation>
     </message>
     <message>
         <source>Grain Weight</source>
-        <translation>Kornvikt</translation>
+        <translation>Spannmålens vikt</translation>
     </message>
     <message>
         <source>Actual Mash Temperature</source>
-        <translation>Faktisk Mäsktemperatur</translation>
+        <translation>Faktisk mäsktemperatur</translation>
     </message>
     <message>
         <source>Infusion Water Temperature</source>
-        <translation>Infutsionsvattentemperatur</translation>
+        <translation>Infusionsvattnets temperatur</translation>
     </message>
     <message>
         <source>Calculate</source>
@@ -17109,22 +17373,22 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Strike Water Temperature</source>
-        <translation>Tillsatsvattentemperatur</translation>
+        <translation>Inmäskningsvattnets temperatur</translation>
     </message>
     <message>
         <source>Volume to add</source>
-        <translation>Volym att lägga till</translation>
+        <translation>Volym att tillsätta</translation>
     </message>
     <message>
         <source>Note: This calculator assumes a preheated mash tun.</source>
-        <translation>Not.: Kalkylatorn utgår ifrån en förvärmd mäsk tun.</translation>
+        <translation>Beräkningen förutsätter att mäsktunnan är förvärmd.</translation>
     </message>
 </context>
 <context>
     <name>styleEditor</name>
     <message>
         <source>Style Editor</source>
-        <translation>Stilredigerare</translation>
+        <translation>Redigera ölstil</translation>
     </message>
     <message>
         <source>Style</source>
@@ -17152,15 +17416,15 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Style letter</source>
-        <translation>Stilbrev</translation>
+        <translation>Ölstilens bokstav</translation>
     </message>
     <message>
         <source>Style guide</source>
-        <translation>Stilguide</translation>
+        <translation>Ölstilsguide</translation>
     </message>
     <message>
         <source>Type</source>
-        <translation>Stil</translation>
+        <translation>Typ</translation>
     </message>
     <message>
         <source>Type of beverage</source>
@@ -17212,7 +17476,7 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>IBUs</source>
-        <translation>IBUs</translation>
+        <translation>IBU</translation>
     </message>
     <message>
         <source>Color (SRM)</source>
@@ -17256,74 +17520,78 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Main</source>
-        <translation type="unfinished">Huvud</translation>
+        <translation type="obsolete">Huvud</translation>
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished">Obligatoriskt</translation>
+        <translation>Obligatoriskt</translation>
     </message>
     <message>
         <source>Ranges</source>
-        <translation type="unfinished">Intervall</translation>
+        <translation>Intervall</translation>
     </message>
     <message>
         <source>New style</source>
-        <translation type="unfinished">Ny stil</translation>
+        <translation>Ny ölstil</translation>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished">Spara och stäng</translation>
+        <translation>Spara och stäng</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Kassera och stäng</translation>
+        <translation>Kassera och stäng</translation>
     </message>
     <message>
         <source>Aroma</source>
-        <translation type="unfinished">Arom</translation>
+        <translation>Arom</translation>
     </message>
     <message>
         <source>Appearance</source>
-        <translation type="unfinished">Utseende</translation>
+        <translation>Utseende</translation>
     </message>
     <message>
         <source>Flavor</source>
-        <translation type="unfinished">Smak</translation>
+        <translation>Smak</translation>
     </message>
     <message>
         <source>Mouthfeel</source>
-        <translation type="unfinished">Munkänsla</translation>
+        <translation>Munkänsla</translation>
     </message>
     <message>
         <source>Overall Impression</source>
-        <translation type="unfinished">Helhetsintryck</translation>
+        <translation>Helhetsintryck</translation>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished">ID i databasen</translation>
+        <translation>ID i databasen</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished">Detta kan du normalt ignorera, men det är ibland användbart vid felsökning.</translation>
+        <translation>Du kan oftast bortse från det här värdet, men det kan vara till hjälp vid felsökning.</translation>
     </message>
     <message>
         <source>Color</source>
-        <translation type="unfinished">Färg</translation>
+        <translation>Färg</translation>
     </message>
     <message>
         <source>Carbonation</source>
-        <translation type="unfinished">Kolsyrning</translation>
+        <translation>Kolsyrning</translation>
     </message>
     <message>
         <source>ABV (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Alkoholhalt (ABV, %)</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>Allmänt</translation>
     </message>
 </context>
 <context>
     <name>timerListDialog</name>
     <message>
         <source>Addition Timers</source>
-        <translation>Tillsats Timers</translation>
+        <translation>Tidtagare för givor</translation>
     </message>
 </context>
 <context>
@@ -17334,7 +17602,7 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Add:</source>
-        <translation>Lägg till:</translation>
+        <translation>Tillsätt:</translation>
     </message>
     <message>
         <source>Notes...</source>
@@ -17346,23 +17614,23 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>mins</source>
-        <translation>minuter</translation>
+        <translation>min</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation type="unfinished">Stopp</translation>
+        <translation>Stoppa</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Avbryt</translation>
+        <translation>Avbryt</translation>
     </message>
     <message>
         <source>Set Sound</source>
-        <translation type="unfinished">Välj ljud</translation>
+        <translation>Välj ljud</translation>
     </message>
     <message>
         <source>Play Alarm Sound</source>
-        <translation type="unfinished">Spela larmljud</translation>
+        <translation>Spela larmljud</translation>
     </message>
 </context>
 <context>
@@ -17407,54 +17675,54 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Edit Water</source>
-        <translation type="unfinished">Redigera vatten</translation>
+        <translation>Redigera vattenprofil</translation>
     </message>
     <message>
         <source>Alkalinity</source>
-        <translation type="unfinished">Alkalinitet</translation>
+        <translation>Alkalinitet</translation>
     </message>
     <message>
         <source>Alkalinity measured as</source>
-        <translation type="unfinished">Alkalinitet mätt som</translation>
+        <translation>Alkalinitet mätt som</translation>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished">Spara och stäng</translation>
+        <translation>Spara och stäng</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Kassera och stäng</translation>
+        <translation>Kassera och stäng</translation>
     </message>
     <message>
         <source>New water</source>
-        <translation type="unfinished">Nytt vatten</translation>
+        <translation>Ny vattenprofil</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Ny</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Spara</translation>
+        <translation>Spara</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Avbryt</translation>
+        <translation>Avbryt</translation>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished">ID i databasen</translation>
+        <translation>ID i databasen</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished">Detta kan du normalt ignorera, men det är ibland användbart vid felsökning.</translation>
+        <translation>Du kan oftast bortse från det här värdet, men det kan vara till hjälp vid felsökning.</translation>
     </message>
 </context>
 <context>
     <name>yeastEditor</name>
     <message>
         <source>Yeast Editor</source>
-        <translation>Jästeditor</translation>
+        <translation>Redigera jäst</translation>
     </message>
     <message>
         <source>Required Fields</source>
@@ -17490,7 +17758,7 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Form</source>
-        <translation>Formulär</translation>
+        <translation>Form</translation>
     </message>
     <message>
         <source>Liquid</source>
@@ -17526,7 +17794,7 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Lab</source>
-        <translation>Lab</translation>
+        <translation>Laboratorium</translation>
     </message>
     <message>
         <source>Product ID</source>
@@ -17534,23 +17802,23 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Min Temp</source>
-        <translation>Min temp</translation>
+        <translation>Lägsta temperatur</translation>
     </message>
     <message>
         <source>Min temp</source>
-        <translation>Min temp</translation>
+        <translation>Lägsta temperatur</translation>
     </message>
     <message>
         <source>Max Temp</source>
-        <translation>Max temp</translation>
+        <translation>Högsta temperatur</translation>
     </message>
     <message>
         <source>Max temp</source>
-        <translation>Max temp</translation>
+        <translation>Högsta temperatur</translation>
     </message>
     <message>
         <source>Flocculation</source>
-        <translation>flockulering</translation>
+        <translation>Flockulering</translation>
     </message>
     <message>
         <source>Low</source>
@@ -17586,11 +17854,11 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Max Recultures</source>
-        <translation>Max antal omodlingar</translation>
+        <translation>Max antal återanvändningar</translation>
     </message>
     <message>
         <source>Max recultures</source>
-        <translation>Max antal omodlingar</translation>
+        <translation>Max antal återanvändningar</translation>
     </message>
     <message>
         <source>Add to Secondary</source>
@@ -17622,115 +17890,115 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>Main</source>
-        <translation type="unfinished">Huvud</translation>
+        <translation type="obsolete">Huvud</translation>
     </message>
     <message>
         <source>Extras</source>
-        <translation type="unfinished">Extra</translation>
+        <translation>Extra</translation>
     </message>
     <message>
         <source>Best For</source>
-        <translation type="unfinished">Passar bäst för</translation>
+        <translation>Passar bäst för</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Anteckningar</translation>
+        <translation>Anteckningar</translation>
     </message>
     <message>
         <source>New yeast</source>
-        <translation type="unfinished">Ny jäst</translation>
+        <translation>Ny jäst</translation>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished">Spara och stäng</translation>
+        <translation>Spara och stäng</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Kassera och stäng</translation>
+        <translation>Kassera och stäng</translation>
     </message>
     <message>
         <source>Min Attenuation (%)</source>
-        <translation type="unfinished">Min förjäsningsgrad (%)</translation>
+        <translation>Lägsta förjäsningsgrad (%)</translation>
     </message>
     <message>
         <source>Minimum apparent attenuation as percentage of OG points</source>
-        <translation type="unfinished">Lägsta skenbara förjäsningsgrad i procent av OG-punkterna</translation>
+        <translation>Lägsta skenbara förjäsningsgrad i procent av OG-punkterna</translation>
     </message>
     <message>
         <source>Max Attenuation (%)</source>
-        <translation type="unfinished">Max förjäsningsgrad (%)</translation>
+        <translation>Högsta förjäsningsgrad (%)</translation>
     </message>
     <message>
         <source>Maximum apparent attenuation as percentage of OG points</source>
-        <translation type="unfinished">Högsta skenbara förjäsningsgrad i procent av OG-punkterna</translation>
+        <translation>Högsta skenbara förjäsningsgrad i procent av OG-punkterna</translation>
     </message>
     <message>
         <source>Alcohol Tolerance</source>
-        <translation type="unfinished">Alkoholtolerans</translation>
+        <translation>Alkoholtolerans</translation>
     </message>
     <message>
         <source>Recommended limit of ABV by the culture producer before attenuation stops</source>
-        <translation type="unfinished">Kulturproducentens rekommenderade gräns för ABV innan jäsningen avstannar</translation>
+        <translation>Den högsta alkoholhalt (ABV) som jästproducenten rekommenderar innan jäsningen avstannar</translation>
     </message>
     <message>
         <source>Phenolic Off-Flavor Positive</source>
-        <translation type="unfinished">POF-positiv (fenolisk bismak)</translation>
+        <translation>POF-positiv (fenolisk bismak)</translation>
     </message>
     <message>
         <source>Whether culture is capable of producing phenols, which is a common distinctive property of saison, and brett yeasts</source>
-        <translation type="unfinished">Om kulturen kan producera fenoler, vilket är en vanlig utmärkande egenskap hos saison- och brettjäster</translation>
+        <translation>Om kulturen kan bilda fenoler, en egenskap som är vanlig hos saison- och brettjäster</translation>
     </message>
     <message>
         <source>Glucoamylase Positive</source>
-        <translation type="unfinished">Glukoamylaspositiv</translation>
+        <translation>Glukoamylaspositiv</translation>
     </message>
     <message>
         <source>A glucoamylase positive culture is capable of producing glucoamylase, the enzyme produced through expression of the diastatic gene, which allows yeast to attenuate dextrins and starches leading to a very low FG. This is positive in some saison/brett yeasts as well as the new gulo hybrid by Omega yeast labs.</source>
-        <translation type="unfinished">En glukoamylaspositiv kultur kan producera glukoamylas, det enzym som bildas genom uttryck av den diastatiska genen och som gör att jästen kan jäsa dextriner och stärkelse, vilket leder till en mycket låg FG. Detta är positivt hos vissa saison-/brettjäster samt den nya gulo-hybriden från Omega Yeast Labs.</translation>
+        <translation>En glukoamylaspositiv kultur kan bilda glukoamylas när den diastatiska genen uttrycks. Enzymet gör att jästen kan tillgodogöra sig dextriner och stärkelse, vilket kan ge mycket låg slutdensitet (FG). Vissa saison- och brettjäster samt den nya hybriden Gulo från Omega Yeast Labs har den här egenskapen.</translation>
     </message>
     <message>
         <source>K1 Killer</source>
-        <translation type="unfinished">K1-killer</translation>
+        <translation>K1-killer</translation>
     </message>
     <message>
         <source>Produces K1 killer toxin</source>
-        <translation type="unfinished">Producerar K1-killertoxin</translation>
+        <translation>Producerar K1-killertoxin</translation>
     </message>
     <message>
         <source>K2 Killer</source>
-        <translation type="unfinished">K2-killer</translation>
+        <translation>K2-killer</translation>
     </message>
     <message>
         <source>Produces K2 killer toxin</source>
-        <translation type="unfinished">Producerar K2-killertoxin</translation>
+        <translation>Producerar K2-killertoxin</translation>
     </message>
     <message>
         <source>K28 Killer</source>
-        <translation type="unfinished">K28-killer</translation>
+        <translation>K28-killer</translation>
     </message>
     <message>
         <source>Produces K28 killer toxin</source>
-        <translation type="unfinished">Producerar K28-killertoxin</translation>
+        <translation>Producerar K28-killertoxin</translation>
     </message>
     <message>
         <source>Klus Killer</source>
-        <translation type="unfinished">Klus-killer</translation>
+        <translation>Klus-killer</translation>
     </message>
     <message>
         <source>Produces Klus killer toxin</source>
-        <translation type="unfinished">Producerar Klus-killertoxin</translation>
+        <translation>Producerar Klus-killertoxin</translation>
     </message>
     <message>
         <source>Killer Neutral</source>
-        <translation type="unfinished">Killer-neutral</translation>
+        <translation>Killer-neutral</translation>
     </message>
     <message>
         <source>Neutral strains do not produce toxins, nor are they killed by them</source>
-        <translation type="unfinished">Neutrala stammar producerar inga toxiner och dödas inte heller av dem</translation>
+        <translation>Neutrala stammar producerar inga toxiner och dödas inte heller av dem</translation>
     </message>
     <message>
         <source>Total amount in inventory</source>
-        <translation type="unfinished">Total mängd i förråd</translation>
+        <translation>Total mängd i lager</translation>
     </message>
     <message>
         <source>Amount Type</source>
@@ -17738,51 +18006,55 @@ Bara mIBU och SMPH ger IBU för humle som tillsätts efter flameout (t.ex. whirl
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished">ID i databasen</translation>
+        <translation>ID i databasen</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished">Detta kan du normalt ignorera, men det är ibland användbart vid felsökning.</translation>
+        <translation>Du kan oftast bortse från det här värdet, men det kan vara till hjälp vid felsökning.</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Ny</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Spara</translation>
+        <translation>Spara</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Avbryt</translation>
+        <translation>Avbryt</translation>
     </message>
     <message>
         <source>Total Inventory</source>
-        <translation type="unfinished">Totalt i förråd</translation>
+        <translation>Totalt i lager</translation>
     </message>
     <message>
         <source>Add Purchase</source>
-        <translation type="unfinished">Lägg till inköp</translation>
+        <translation>Lägg till inköp</translation>
     </message>
     <message>
         <source>Create a new stock purchase record for this yeast</source>
-        <translation type="unfinished">Skapa en ny inköpspost för denna jäst</translation>
+        <translation>Registrera ett nytt lagerinköp av den här jästen</translation>
     </message>
     <message>
         <source>Packet Size</source>
-        <translation type="unfinished"></translation>
+        <translation>Förpackningsstorlek</translation>
     </message>
     <message>
         <source>How much yeast is in one packet (eg sachet, pouch or vial), eg 11.5 g for many dry yeast sachets.  This is what one packet means when an amount of this yeast is measured in packets.  Leave blank if not known.</source>
-        <translation type="unfinished"></translation>
+        <translation>Mängden jäst i en förpackning (till exempel en påse eller flaska). Många torrjästpåsar innehåller 11,5 g. Det är den här mängden som avses när jästgivan anges i antal förpackningar. Lämna fältet tomt om du inte vet mängden.</translation>
     </message>
     <message>
         <source>Packet Size Type</source>
-        <translation type="unfinished"></translation>
+        <translation>Vikt eller volym</translation>
     </message>
     <message>
         <source>Whether the packet size is a weight or a volume</source>
-        <translation type="unfinished"></translation>
+        <translation>Om förpackningsstorleken anges som vikt eller volym</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>Allmänt</translation>
     </message>
 </context>
 </TS>
