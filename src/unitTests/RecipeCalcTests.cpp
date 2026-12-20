@@ -3526,6 +3526,17 @@ void RecipeCalcTests::testKettleSouring() {
    } restoreIbuFormula;
    IbuMethods::formula = Ibu::Formula::Smph;
 
+   //
+   // The fixtures need to be in the object store for additions to refer to them (by ID), but other tests might already
+   // have put them there
+   //
+   if (this->pimpl->m_twoRow->key() <= 0) {
+      ObjectStoreWrapper::insert(this->pimpl->m_twoRow);
+   }
+   if (this->pimpl->m_cascade_4pct->key() <= 0) {
+      ObjectStoreWrapper::insert(this->pimpl->m_cascade_4pct);
+   }
+
    auto recipe = std::make_shared<Recipe>("Kettle Souring Test");
    ObjectStoreWrapper::insert(recipe);
    recipe->setBatchSize_l(20.0);
