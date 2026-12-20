@@ -658,9 +658,16 @@ namespace {
          return 0.35 * std::exp(-0.073 * std::min(age_weeks, 15.0)) + 0.65;
       }
 
-      //! [Summary] Section 3.3.  (Clamped at 0 to avoid a negative loss factor at implausibly low pH.)
+      //
+      // NB: These two linear fits come from experiments on ordinary (unsoured) wort.  For a kettle sour, the pH is well
+      //     below that range (typically 3.2 - 3.6), so the results are an extrapolation, and should be taken with a
+      //     pinch of salt.  In particular, the non-IAA factor reaches zero at pH 4.9, so, for any soured wort, oxidized
+      //     alpha acids contribute no IBUs.  Like [Calculator] (from v1.0.7, "prevent negative loss factor with low
+      //     pH"), we clamp both at zero, but otherwise apply them as they are.
+      //
+      //! [Summary] Section 3.3.
       double lossFactorPhIaa(double const pH) { return std::max(0.0, 0.071 * pH + 0.592); }
-      //! From "The Effect of pH on Utilization and IBUs", per [Calculator].  (Clamped as above.)
+      //! From "The Effect of pH on Utilization and IBUs", per [Calculator].
       double lossFactorPhOAA(double const pH) { return std::max(0.0, 1.178506 * pH - 5.776411); }
 
       /**
@@ -1063,6 +1070,11 @@ double IbuMethods::recipeLevelIbus(double const originalGravity_sg, std::optiona
    double const pHFactor =
       (1.7348 * (Smph::unadjustedPh - postBoilPh.value_or(Smph::defaultPostBoilPh)) / 0.70) + 1.0;
    return points * 0.0190 * pHFactor;
+}
+
+double IbuMethods::smphPostBoilPh(double const preBoilPh, double const boilTime_mins) {
+   // Per [Calculator] -- see comment in header
+   return preBoilPh - (std::max(0.0, boilTime_mins) * 0.10 / 60.0);
 }
 
 std::vector<double> IbuMethods::smphDissolvedAlphaAcidsBeforeAdditions_ppm(

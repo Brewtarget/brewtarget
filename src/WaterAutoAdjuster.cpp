@@ -413,12 +413,22 @@ namespace {
          return Destination::MashWater;
       }
       //
-      // TODO: This relies on the step number still pointing at the right mash step, which is not (yet) guaranteed if
-      //       the user reorders, inserts or deletes mash steps.  See comment on Recipe::waterTreatedSeparately.
+      // NB: This relies on the step number pointing at the right mash step.  When mash steps are reordered, inserted or
+      //     deleted, Recipe::renumberAdditionSteps keeps it up to date.
       //
       auto const mashSteps = mash->mashSteps();
-      if (*step >= 1 && *step <= mashSteps.size() && mashSteps[*step - 1]->isSparge()) {
-         return Destination::SpargeWater;
+      if (*step >= 1 && *step <= mashSteps.size()) {
+         auto const & mashStep = mashSteps[*step - 1];
+         if (mashStep->isSparge()) {
+            return Destination::SpargeWater;
+         }
+         //
+         // By the time of a souring wort (ie kettle souring) step, the wort has been run off, so something added then
+         // (eg lactic acid to lower the pH before pitching) doesn't go into the mash or sparge water.
+         //
+         if (mashStep->isWortSouring()) {
+            return Destination::Elsewhere;
+         }
       }
       return Destination::MashWater;
    }
@@ -1007,7 +1017,11 @@ std::optional<double> WaterAutoAdjuster::suggestedTargetMashPh(Recipe const & re
       return std::nullopt;
    }
    for (auto const & mashStep : mash->mashSteps()) {
-      if (mashStep->isSparge()) {
+      //
+      // The pH of a souring step is what the souring culture starts from or brings the mash or wort down to, which is
+      // not what we want to aim for when working out the water.
+      //
+      if (mashStep->isSparge() || mashStep->isSouring()) {
          continue;
       }
       if (auto const pH = mashStep->startAcidity_pH(); pH) {

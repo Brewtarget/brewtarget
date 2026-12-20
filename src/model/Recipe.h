@@ -564,10 +564,12 @@ public:
     *           - \c true: each lot of water is treated separately.  Where a water agent addition goes is then given by
     *             its \c RecipeAddition::stage and \c RecipeAddition::step:
     *                - \c Stage::Mash with no step = the mash water (ie the strike water and any other infusions);
-    *                - \c Stage::Mash with a step that is not a sparge step = the mash water (we don't distinguish
-    *                  between different infusions);
     *                - \c Stage::Mash with a step that is a sparge step = the sparge water (all of it, as we don't
     *                  distinguish between different sparge steps);
+    *                - \c Stage::Mash with a step that is a souring wort (ie kettle souring) step = not in the
+    *                  mash, as the wort has been run off by then (so as for \c Stage::Boil below);
+    *                - \c Stage::Mash with any other step = the mash water (we don't distinguish between different
+    *                  infusions);
     *                - any other stage (eg \c Stage::Boil for salts added to the kettle) = not in the mash, so it
     *                  counts towards the final water profile but not the mash pH.
     *
@@ -924,6 +926,13 @@ public:
    QList<std::shared_ptr<RecipeAdditionYeast>>       yeastAdditions         () const;
    QList<std::shared_ptr<BrewLog>>                   brewLogs               () const;
    QList<std::shared_ptr<Instruction>>               instructions           () const;
+   /**
+    * \brief The yeast additions that ferment the beer, ie all of them except those at the \c Mash or \c Boil stage.
+    *        The latter are souring cultures (eg Lactobacillus pitched for a kettle sour -- see
+    *        \c MashStep::isSouring), which are killed in the boil, so they don't affect the attenuation (and hence FG)
+    *        or the flocculation used in IBU calculations.
+    */
+   QList<std::shared_ptr<RecipeAdditionYeast>>       fermentingYeastAdditions() const;
    QList<std::shared_ptr<Recipe>>                    ancestors              () const;
    QList<Recipe *>                                   ancestorsRaw           () const;
    std::shared_ptr<Equipment>                        equipment              () const;

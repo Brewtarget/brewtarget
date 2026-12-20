@@ -321,11 +321,17 @@ void BrewLog::populateNote(Recipe * recipe) {
    this->setComputedEfficiency_pct(recipe->efficiency_pct());
    this->setExpectedAlcoholByVolume_pct( recipe->ABV_pct());
 
+   //
+   // As in Recipe's FG calculation, we use the highest attenuation of the yeasts that ferment the beer (ie ignoring
+   // any souring culture pitched in the mash or kettle -- see Recipe::fermentingYeastAdditions), preferring the
+   // attenuation specified for the addition, if there is one, over the yeast's typical value.
+   //
    double atten_pct = -1.0;
-   auto const yeastAdditions = recipe->yeastAdditions();
-   for (auto const & yeastAddition : yeastAdditions) {
-      if (yeastAddition->attenuation_pct() > atten_pct ) {
-         atten_pct = yeastAddition->yeast()->attenuationTypical_pct();
+   for (auto const & yeastAddition : recipe->fermentingYeastAdditions()) {
+      double const additionAtten_pct =
+         yeastAddition->attenuation_pct().value_or(yeastAddition->yeast()->attenuationTypical_pct());
+      if (additionAtten_pct > atten_pct) {
+         atten_pct = additionAtten_pct;
       }
    }
 

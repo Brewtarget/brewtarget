@@ -340,38 +340,84 @@ public:
          // We shouldn't actually be called if there is no mash...
          return;
       }
+      //
+      // NB: Souring steps are not included in the mash's total time (see Mash::totalTime_mins), as they typically take
+      //     a day or more, so we don't count them in the time remaining either.
+      //
       double timeRemaining = mash->totalTime_mins();
 
       for (auto const & step : mash->mashSteps()) {
-         QString str;
+         QStringList sentences;
          if (step->isInfusion()) {
-            str = tr("Add %1 water at %2 to mash to bring it to %3.")
+            sentences << tr("Add %1 water at %2 to mash to bring it to %3.")
                   .arg(Measurement::displayAmount(Measurement::Amount{step->amount_l(), Measurement::Units::liters}, 1))
                   .arg(Measurement::displayAmount(Measurement::Amount{step->infuseTemp_c().value_or(step->startTemp_c()), Measurement::Units::celsius}, 1))
                   .arg(Measurement::displayAmount(Measurement::Amount{step->startTemp_c(), Measurement::Units::celsius}, 1));
             totalWaterAdded_l += step->amount_l();
          } else if (step->isTemperature()) {
-            str = tr("Heat mash to %1.").arg(Measurement::displayAmount(Measurement::Amount{step->startTemp_c(),
-                                                                                            Measurement::Units::celsius}, 1));
+            sentences << tr("Heat mash to %1.").arg(
+               Measurement::displayAmount(Measurement::Amount{step->startTemp_c(), Measurement::Units::celsius}, 1)
+            );
          } else if (step->isDecoction()) {
-            str = tr("Bring %1 of the mash to a boil and return to the mash tun to bring it to %2.")
+            sentences << tr("Bring %1 of the mash to a boil and return to the mash tun to bring it to %2.")
                   .arg(Measurement::displayAmount(Measurement::Amount{step->amount_l(),
                                                                       Measurement::Units::liters}, 1))
                   .arg(Measurement::displayAmount(Measurement::Amount{step->startTemp_c(),
                                                                       Measurement::Units::celsius}, 1));
+         } else if (step->isSouring()) {
+            //
+            // If the souring culture is in the recipe, as a yeast addition to this mash step, we name it
+            //
+            QStringList cultures;
+            for (auto const & yeastAddition : this->m_self.yeastAdditions()) {
+               if (yeastAddition->stage() == RecipeAddition::Stage::Mash &&
+                   yeastAddition->step() == step->sequenceNumber()) {
+                  if (auto const yeast = yeastAddition->yeast(); yeast) {
+                     cultures << tr("%1 of %2").arg(yeast->displayAmount(yeastAddition->amount()), yeast->name());
+                  }
+               }
+            }
+            QString const culture = cultures.isEmpty() ? tr("the souring culture") : cultures.join(tr(" and "));
+            QString const temperature =
+               Measurement::displayAmount(Measurement::Amount{step->startTemp_c(), Measurement::Units::celsius}, 1);
+            if (step->isWortSouring()) {
+               //
+               // Kettle souring.  Many brewers first boil the wort briefly (or at least bring it to pasteurisation
+               // temperature) to kill off whatever came in on the grain, but practice varies, so we just mention it.
+               //
+               sentences << tr("Cool the wort to %1 (after a short boil if you are pasteurising it first) and pitch "
+                               "%2.").arg(temperature, culture);
+            } else {
+               sentences << tr("Bring the mash to %1 and pitch %2.").arg(temperature, culture);
+            }
          }
 
-         str += tr(" Hold for %1.").arg(Measurement::displayAmount(Measurement::Amount{step->stepTime_mins(),
-                                                                                       Measurement::Units::minutes}, 0));
+         if (step->isSouring()) {
+            if (auto const startAcidity_pH = step->startAcidity_pH(); startAcidity_pH) {
+               sentences << tr("The pH at the start should be about %1.").arg(*startAcidity_pH, 0, 'f', 1);
+            }
+         }
+         QString const holdTime = Measurement::displayAmount(
+            Measurement::Amount{step->stepTime_mins(), Measurement::Units::minutes}, 0
+         );
+         if (auto const endAcidity_pH = step->endAcidity_pH(); step->isSouring() && endAcidity_pH) {
+            // For a souring step, the pH is what really matters; the time is just a guide
+            sentences << tr("Hold for about %1, or until the pH reaches %2.").arg(holdTime)
+                                                                             .arg(*endAcidity_pH, 0, 'f', 1);
+         } else {
+            sentences << tr("Hold for %1.").arg(holdTime);
+         }
 
          preInstructions.push_back(
             PreInstruction(RecipeAddition::Stage::Mash,
                            step->sequenceNumber(),
                            timeRemaining,
                            QString("%1 - %2").arg(MashStep::typeDisplayNames[step->type()]).arg(step->name()),
-                           str)
+                           sentences.join(" "))
          );
-         timeRemaining -= step->stepTime_mins();
+         if (!step->isSouring()) {
+            timeRemaining -= step->stepTime_mins();
+         }
       }
       return;
    }
@@ -1319,9 +1365,11 @@ public:
       }
 
       // Calculate FG
-      // First, get the yeast with the greatest attenuation.
+      // First, get the yeast with the greatest attenuation.  (We ignore any souring culture pitched in the mash or
+      // kettle -- see Recipe::fermentingYeastAdditions.)
       double attenuation_pct = 0.0;
-      for (auto yeastAddition : this->m_self.yeastAdditions()) {
+      auto const fermentingYeastAdditions = this->m_self.fermentingYeastAdditions();
+      for (auto yeastAddition : fermentingYeastAdditions) {
          // For each yeast addition, prefer the attenuation specified for that addition if available, otherwise as the
          // underlying yeast object for a typical value -- which in the worst case can be Yeast::DefaultAttenuation_pct,
          // but is usually the mean of Yeast::attenuationMin_pct() and Yeast::attenuationMax_pct().
@@ -1332,7 +1380,7 @@ public:
          }
       }
       // This means we have yeast, but they neglected to provide attenuation percentages.
-      if (this->m_self.yeastAdditions().size() > 0 && attenuation_pct <= 0.0)  {
+      if (fermentingYeastAdditions.size() > 0 && attenuation_pct <= 0.0)  {
          attenuation_pct = Yeast::DefaultAttenuation_pct; // Use an average attenuation.
       }
 
@@ -1716,6 +1764,22 @@ public:
          }
       }
       //
+      // If none of the boil steps has a pH, but the wort was kettle soured, then we start from the pH at the end of the
+      // souring (ie of the last souring wort step that has an end pH).  This is the pre-boil pH, so we estimate the
+      // post-boil pH from it the same way SMPH does (see IbuMethods::smphPostBoilPh).  This is a much better estimate
+      // than assuming the wort is unsoured, as the pH matters a lot in SMPH -- see comments in IbuMethods.cpp.
+      //
+      if (!parms.postBoilPh) {
+         if (auto const mash = this->m_self.mash(); mash) {
+            for (auto const & mashStep : mash->mashSteps()) {
+               if (mashStep->isWortSouring() && mashStep->endAcidity_pH()) {
+                  parms.postBoilPh = IbuMethods::smphPostBoilPh(*mashStep->endAcidity_pH(),
+                                                                boil ? boil->boilTime_mins() : 0.0);
+               }
+            }
+         }
+      }
+      //
       // For Tinseth (and other methods that use wortGravity_sg) we want "the average gravity value for the entire boil
       // to account for changes in the wort volume".  This is right for first wort and mash hops; for other boil
       // additions, ibuBreakdown() uses the average over the time the hops are actually in the boil.  For formulae that
@@ -1727,8 +1791,10 @@ public:
          Q_FUNC_INFO << "Average boil gravity:" << parms.wortGravity_sg << ", gravity at flameout:" <<
          *parms.flameoutWortGravity_sg;
 
-      // Normally there's only one yeast.  If there's more than one, we'll take the flocculation of the first one.
-      for (auto const & yeastAddition : this->m_self.yeastAdditions()) {
+      // Normally there's only one yeast.  If there's more than one, we'll take the flocculation of the first one.  (A
+      // souring culture pitched in the mash or kettle is gone by the time of fermentation, so we ignore it -- see
+      // Recipe::fermentingYeastAdditions.)
+      for (auto const & yeastAddition : this->m_self.fermentingYeastAdditions()) {
          if (auto const yeast = yeastAddition->yeast()) {
             parms.yeastFlocculation = yeast->flocculation();
             break;
@@ -2855,7 +2921,7 @@ void Recipe::generateInstructions() {
        fermentation) {
       /*** Primary yeast ***/
       QString str = tr("Cool wort and pitch ");
-      for (auto const & yeastAddition : this->yeastAdditions()) {
+      for (auto const & yeastAddition : this->fermentingYeastAdditions()) {
          if (1 == yeastAddition->step()) {
             auto const yeast = yeastAddition->yeast();
             str += tr("%1 of %2 %3 yeast, ").arg(yeast->displayAmount(yeastAddition->amount()),
@@ -3533,6 +3599,14 @@ QList<std::shared_ptr<RecipeAdditionFermentable>> Recipe::fermentableAdditions()
 QList<std::shared_ptr<RecipeAdditionHop        >> Recipe::        hopAdditions() const { return this->allOwned<RecipeAdditionHop        >(); }
 QList<std::shared_ptr<RecipeAdditionMisc       >> Recipe::       miscAdditions() const { return this->allOwned<RecipeAdditionMisc       >(); }
 QList<std::shared_ptr<RecipeAdditionYeast      >> Recipe::      yeastAdditions() const { return this->allOwned<RecipeAdditionYeast      >(); }
+
+QList<std::shared_ptr<RecipeAdditionYeast>> Recipe::fermentingYeastAdditions() const {
+   QList<std::shared_ptr<RecipeAdditionYeast>> result = this->yeastAdditions();
+   result.removeIf([](std::shared_ptr<RecipeAdditionYeast> const & addition) {
+      return addition->stage() == RecipeAddition::Stage::Mash || addition->stage() == RecipeAddition::Stage::Boil;
+   });
+   return result;
+}
 QList<std::shared_ptr<BrewLog                 >> Recipe::           brewLogs() const { return this->allOwned<BrewLog                 >(); }
 QList<std::shared_ptr<Instruction              >> Recipe::        instructions() const { return this->allOwned<Instruction              >(); }
 

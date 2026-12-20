@@ -211,6 +211,13 @@ private slots:
    void testMashFinalRestTemp();
 
    /**
+    * \brief Kettle souring (see \c MashStep::isWortSouring): a souring culture pitched in the mash or kettle doesn't
+    *        affect FG or the yeast flocculation used by SMPH; the souring step's end pH is used for the post-boil pH
+    *        for SMPH if no boil step has a pH; and the brewing instructions name the souring culture.
+    */
+   void testKettleSouring();
+
+   /**
     * \brief Verify that taking a snapshot of a recipe (ie copying it and making the copy the original's ancestor, as
     *        the "Snapshot Recipe" context menu action and automatic versioning both do) works for a recipe with first
     *        wort, boil and post-boil hop additions.  In particular:

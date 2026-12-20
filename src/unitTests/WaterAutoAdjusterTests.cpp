@@ -815,6 +815,71 @@ void WaterAutoAdjusterTests::testSuggestedTargetMashPh() {
    return;
 }
 
+void WaterAutoAdjusterTests::testKettleSouringAcid() {
+   auto lactic = std::make_shared<Misc>("Kettle souring test lactic acid");
+   lactic->setType(Misc::Type::WaterAgent);
+   lactic->setWaterAgentType(Salt::LacticAcid);
+   lactic->setWaterAgentPercentAcid(88.0);
+   ObjectStoreWrapper::insert(lactic);
+
+   auto twoRow = UnitTests::makeFermentable_TwoRow();
+   ObjectStoreWrapper::insert(twoRow);
+   auto recipe = std::make_shared<Recipe>("Kettle souring test recipe");
+   ObjectStoreWrapper::insert(recipe);
+   recipe->setBatchSize_l(23.0);
+   auto grain = std::make_shared<RecipeAdditionFermentable>("Kettle souring test grain");
+   grain->setFermentable(twoRow.get());
+   grain->setStage(RecipeAddition::Stage::Mash);
+   grain->setQuantity(5.0);
+   grain->setMeasure(Measurement::PhysicalQuantity::Mass);
+   recipe->addAddition(grain);
+
+   auto mash = std::make_shared<Mash>("Kettle souring test mash");
+   ObjectStoreWrapper::insert(mash);
+   auto makeStep = [&mash](QString const & name,
+                           MashStep::Type const type,
+                           double const temp_c,
+                           double const amount_l) {
+      auto step = std::make_shared<MashStep>(name);
+      step->setType(type);
+      step->setStartTemp_c(temp_c);
+      step->setStepTime_mins(30.0);
+      step->setAmount_l(amount_l);
+      mash->add(step);
+      return step;
+   };
+   makeStep("Strike", MashStep::Type::Infusion , 66.0, 15.0);
+   makeStep("Sparge", MashStep::Type::FlySparge, 76.0, 15.0);
+   auto kettleSour = makeStep("Kettle sour", MashStep::Type::SouringWort, 40.0, 0.0);
+   recipe->setMash(mash);
+   recipe->setWaterTreatedSeparately(true);
+
+   std::optional<double> const noAcidPh = WaterAutoAdjuster::predict(*recipe)->mash_pH;
+   QVERIFY(noAcidPh);
+
+   //
+   // 5 mL of lactic acid added at the kettle souring step (step 3) doesn't affect the mash pH ...
+   //
+   auto acidAddition = std::make_shared<RecipeAdditionMisc>(*recipe, *lactic);
+   acidAddition->setStage(RecipeAddition::Stage::Mash);
+   acidAddition->setStep(3);
+   acidAddition->setAmount(Measurement::Amount{0.005, Measurement::Units::liters});
+   acidAddition = recipe->addAddition(acidAddition);
+   QVERIFY(fuzzyComp(*WaterAutoAdjuster::predict(*recipe)->mash_pH, *noAcidPh, 0.0001));
+
+   // ... but the same acid in the mash water (step 1) does
+   acidAddition->setStep(1);
+   QVERIFY(*WaterAutoAdjuster::predict(*recipe)->mash_pH < *noAcidPh - 0.05);
+
+   //
+   // A souring step's pH isn't a suggestion for the mash pH
+   //
+   kettleSour->setStartAcidity_pH(4.5);
+   kettleSour->setEndAcidity_pH(3.4);
+   QVERIFY(!WaterAutoAdjuster::suggestedTargetMashPh(*recipe));
+   return;
+}
+
 void WaterAutoAdjusterTests::testExampleProfiles() {
    QString const filePath{QDir{CONFIG_TEST_DATA_DIR}.filePath("../data/DefaultContent006-MashAndWaterProfiles.beer")};
    QString userMessage;

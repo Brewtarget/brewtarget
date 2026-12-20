@@ -253,6 +253,16 @@ public:
    [[nodiscard]] bool isSparge     () const;
    [[nodiscard]] bool isTemperature() const;
    [[nodiscard]] bool isDecoction  () const;
+   /**
+    * \brief True for both types of souring step (\c SouringMash and \c SouringWort).  These typically last a day or
+    *        more, so they are not counted in \c Mash::totalTime_mins.
+    */
+   [[nodiscard]] bool isSouring    () const;
+   /**
+    * \brief True for \c SouringWort, ie kettle souring.  This happens after the wort has been run off from the mash, so
+    *        a souring wort step comes after all the other steps of the mash, including any sparge steps.
+    */
+   [[nodiscard]] bool isWortSouring() const;
 
 signals:
 

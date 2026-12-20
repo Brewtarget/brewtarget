@@ -87,6 +87,12 @@ class Recipe;
  *            the mash thickness, the last infusion that doesn't have a fixed amount makes up the total.  (If it's the
  *            only infusion, this means the strike water is all the water.)
  *
+ *          - Souring steps: nothing to calculate.  A souring mash step is part of the mash, so can come anywhere
+ *            before the sparge steps.  A souring wort step (ie kettle souring) happens after the wort has been run off,
+ *            so it has to come after all the other steps, including any sparge steps.  (If there is more than one, eg
+ *            to record the pH part way through, they all have to be at the end.)  It doesn't add any water and isn't
+ *            part of the mash's heat balance.
+ *
  *        Physics: we use the same model as the old Mash Wizard (adapted from https://jansson.us/MashPhysics.html),
  *        with the heat capacity (aka thermal mass) of the mash being the sum of those of the grain, the water and the
  *        mash tun.  As elsewhere, we take 1 liter of water to weigh 1 kg.  The tun starts at \c Inputs::tunTemp_c
@@ -178,8 +184,10 @@ public:
        */
       std::optional<double> mashVolume_l = std::nullopt;
 
-      bool isInfusion() const;
-      bool isSparge  () const;
+      bool isInfusion   () const;
+      bool isSparge     () const;
+      //! See \c MashStep::isWortSouring
+      bool isWortSouring() const;
 
       //! The temperature of the mash at the end of the step
       double finalTemp_c() const;
@@ -313,9 +321,9 @@ public:
 
    /**
     * \brief Change the sparge steps to match the supplied method.  Any existing sparge steps are removed, and new
-    *        ones (with amounts and temperatures to be calculated) are added at the end, except that, if the existing
-    *        sparge steps already match the method (and number of batches), they are left alone, so that any fixed
-    *        values on them are kept.
+    *        ones (with amounts and temperatures to be calculated) are added at the end (or, if there are any souring
+    *        wort steps, just before the first of them), except that, if the existing sparge steps already match the
+    *        method (and number of batches), they are left alone, so that any fixed values on them are kept.
     *
     * \param steps
     * \param method
@@ -353,11 +361,12 @@ public:
    /**
     * \brief Write the results of \c calculate back to the supplied \c Mash, which must either be the one we got the
     *        steps from (see \c stepsFrom) or a copy of it.  Steps with a \c sourceIndex are updated, steps of the mash
-    *        that are no longer in \c steps are removed, and steps without a \c sourceIndex are added at the end.
+    *        that are no longer in \c steps are removed, and steps without a \c sourceIndex are added in the position
+    *        they have in \c steps.
     *
-    *        Steps that came from the mash must be in the same relative order as they were in the mash, and new steps
-    *        must come after them.  (This is always the case with the steps returned by \c calculate after
-    *        \c setSparge.)
+    *        Steps that came from the mash must be in the same relative order as they were in the mash.  (This is always
+    *        the case with the steps returned by \c calculate after \c setSparge.)  New steps can come anywhere -- eg
+    *        \c setSparge puts new sparge steps before any souring wort steps.
     */
    static void apply(QList<Step> const & steps, Mash & mash);
 

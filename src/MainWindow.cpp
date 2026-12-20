@@ -3130,7 +3130,8 @@ void MainWindow::showPitchDialog() {
    if (this->pimpl->m_recipeObs) {
       this->pimpl->m_pitchDialog->setWortVolume_l( this->pimpl->m_recipeObs->finalVolume_l() );
       this->pimpl->m_pitchDialog->setWortDensity( this->pimpl->m_recipeObs->og() );
-      auto const yeastAdditions = this->pimpl->m_recipeObs->yeastAdditions();
+      // Pitch rate is about the yeast for fermentation, not any souring culture pitched in the mash or kettle
+      auto const yeastAdditions = this->pimpl->m_recipeObs->fermentingYeastAdditions();
       this->pimpl->m_pitchDialog->setRecipeYeast(yeastAdditions.isEmpty() ? nullptr : yeastAdditions.first().get(),
                                                  yeastAdditions.size());
    } else {

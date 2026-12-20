@@ -207,7 +207,10 @@ double Mash::totalSpargeAmount_l() const {
 double Mash::totalTime_mins() const {
    double totalTime = 0.0;
    for (auto const & step : this->mashSteps()) {
-      totalTime += step->stepTime_mins();
+      // See comment in model/Mash.h for why we don't count souring steps
+      if (!step->isSouring()) {
+         totalTime += step->stepTime_mins();
+      }
    }
    return totalTime;
 }
@@ -224,10 +227,12 @@ bool Mash::hasSparge() const {
 std::optional<double> Mash::finalRestTemp_c() const {
    QList<std::shared_ptr<MashStep>> restSteps;
    for (auto const & step : this->mashSteps()) {
-      if (step->isSparge()) {
+      if (step->isSparge() || step->isWortSouring()) {
          break;
       }
-      restSteps.append(step);
+      if (!step->isSouring()) {
+         restSteps.append(step);
+      }
    }
    if (restSteps.isEmpty()) {
       return std::nullopt;

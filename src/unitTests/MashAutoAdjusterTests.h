@@ -52,6 +52,13 @@ private slots:
    //! \brief With no sparge, all the water goes in as infusions
    void testNoSparge();
 
+   /**
+    * \brief Souring steps: souring mash steps are part of the mash; souring wort (kettle souring) steps come after the
+    *        sparge, including when \c MashAutoAdjuster::setSparge and \c MashAutoAdjuster::apply add sparge steps.
+    *        Also that souring steps are not counted in \c Mash::totalTime_mins or \c Mash::finalRestTemp_c.
+    */
+   void testSouring();
+
    //! \brief Things that can't be done, or that the user should check
    void testErrorsAndWarnings();
 

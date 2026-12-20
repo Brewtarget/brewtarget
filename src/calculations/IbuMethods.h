@@ -270,6 +270,17 @@ namespace IbuMethods {
    double recipeLevelIbus(double const originalGravity_sg, std::optional<double> const postBoilPh = std::nullopt);
 
    /**
+    * \brief Estimate the post-boil pH from the pre-boil pH, as SMPH does when the user only knows the pre-boil pH.
+    *        Per [Calculator] (\c compute_postBoil_pH in ibu_SMPH.js), this assumes the pH drops by 0.1 per hour of
+    *        boiling.  (Hosom notes there that a fit to his data "doesn't generalize as well", so he uses this simpler
+    *        rule.)
+    *
+    * \param preBoilPh
+    * \param boilTime_mins
+    */
+   double smphPostBoilPh(double const preBoilPh, double const boilTime_mins);
+
+   /**
     * \brief A kettle (ie boil, including first wort) hop addition, as far as SMPH's alpha-acid solubility limit is
     *        concerned -- see \c smphDissolvedAlphaAcidsBeforeAdditions_ppm.
     */

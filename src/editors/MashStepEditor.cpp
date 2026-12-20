@@ -70,27 +70,21 @@ MashStepEditor::MashStepEditor(QWidget* parent, QString const editorName) :
 MashStepEditor::~MashStepEditor() = default;
 
 void MashStepEditor::grayOutStuff([[maybe_unused]] QString const & text) {
+   //
+   // Use the same rules as the mash calculation, so that the editor doesn't offer fields that the calculation ignores
+   // (eg an infusion temperature on a souring step).
+   //
    auto const msType = this->comboBox_mashStepType->getNonOptValue<MashStep::Type>();
-   switch (msType) {
-      case MashStep::Type::Infusion:
-      case MashStep::Type::FlySparge  :
-      case MashStep::Type::BatchSparge:
-      case MashStep::Type::SouringMash:
-      case MashStep::Type::SouringWort:
-         lineEdit_infuseTemp->setEnabled(true);
-         checkBox_infuseTempFixed->setEnabled(true);
-         label_infuseTempFixed->setEnabled(true);
-         break;
+   bool const usesAmount     = MashAutoAdjuster::usesAmount    (msType);
+   bool const usesInfuseTemp = MashAutoAdjuster::usesInfuseTemp(msType);
 
-      case MashStep::Type::Decoction:
-      case MashStep::Type::Temperature:
-         lineEdit_infuseTemp->setEnabled(false);
-         checkBox_infuseTempFixed->setEnabled(false);
-         label_infuseTempFixed->setEnabled(false);
-         break;
+   this->lineEdit_amount         ->setEnabled(usesAmount);
+   this->checkBox_amountFixed    ->setEnabled(usesAmount);
+   this->label_amountFixed       ->setEnabled(usesAmount);
 
-      // No default case as we want the compiler to warn us if we missed one
-   }
+   this->lineEdit_infuseTemp     ->setEnabled(usesInfuseTemp);
+   this->checkBox_infuseTempFixed->setEnabled(usesInfuseTemp);
+   this->label_infuseTempFixed   ->setEnabled(usesInfuseTemp);
    return;
 }
 
