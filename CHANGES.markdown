@@ -54,7 +54,7 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   counted in the mash's total time, and the brewing instructions now say what to do for a souring step, including the
   target pH if set, and the souring culture if it's in the recipe (as a yeast added at the souring step).  A souring
   culture added in the mash or boil no longer affects the final gravity, and, with SMPH, a kettle souring step's end
-  pH is used for the boil pH if no boil step has one
+  pH is used to estimate the post-boil pH if no boil step has one
 
 ### Bug Fixes
 * Prices in currencies that don't have 2 decimal places (eg Japanese yen, which has none, or Kuwaiti dinar, which has 3)

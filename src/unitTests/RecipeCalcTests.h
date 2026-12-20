@@ -212,7 +212,7 @@ private slots:
 
    /**
     * \brief Kettle souring (see \c MashStep::isWortSouring): a souring culture pitched in the mash or kettle doesn't
-    *        affect FG or the yeast flocculation used by SMPH; the souring step's end pH is used as the post-boil pH
+    *        affect FG or the yeast flocculation used by SMPH; the souring step's end pH is used for the post-boil pH
     *        for SMPH if no boil step has a pH; and the brewing instructions name the souring culture.
     */
    void testKettleSouring();

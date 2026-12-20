@@ -3653,9 +3653,15 @@ void RecipeCalcTests::testKettleSouring() {
    kettleSour->setEndAcidity_pH(3.4);
    IbuMethods::formula = Ibu::Formula::Smph;
 
-   // A pH on a boil step takes precedence
+   //
+   // The souring pH is the pre-boil pH, so, per SMPH, after a 60 minute boil, the post-boil pH is 0.1 lower.  We can
+   // check this by putting that pH on the boil step instead.  A pH on a boil step takes precedence.
+   //
+   QVERIFY(fuzzyComp(IbuMethods::smphPostBoilPh(3.4, 60.0), 3.3, 0.0001));
    auto const boilSteps = boil->boilSteps();
    QVERIFY(boilSteps.size() >= 2);
+   boilSteps[1]->setEndAcidity_pH(3.3);
+   QVERIFY(fuzzyComp(recipe->ibuFromHopAddition(*hops), ibuSoured, 0.0001));
    boilSteps[1]->setEndAcidity_pH(5.75);
    QVERIFY(fuzzyComp(recipe->ibuFromHopAddition(*hops), ibuWithLacto, 0.0001));
    return;

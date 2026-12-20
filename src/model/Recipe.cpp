@@ -1764,17 +1764,17 @@ public:
          }
       }
       //
-      // If none of the boil steps has a pH, but the wort was kettle soured, then we use the pH at the end of the
-      // souring (ie of the last souring wort step that has an end pH).  This is the pH of the wort going into the boil,
-      // and boiling normally only lowers the pH by a few tenths at most (and less for a soured wort, as the lactic acid
-      // buffers it), so it's a much better estimate than assuming the wort is unsoured.  SMPH's pH loss factors are
-      // substantial at kettle sour pH -- eg for IAA, 0.071 × 3.4 + 0.592 = 0.83 -- see IbuMethods.cpp.
+      // If none of the boil steps has a pH, but the wort was kettle soured, then we start from the pH at the end of the
+      // souring (ie of the last souring wort step that has an end pH).  This is the pre-boil pH, so we estimate the
+      // post-boil pH from it the same way SMPH does (see IbuMethods::smphPostBoilPh).  This is a much better estimate
+      // than assuming the wort is unsoured, as the pH matters a lot in SMPH -- see comments in IbuMethods.cpp.
       //
       if (!parms.postBoilPh) {
          if (auto const mash = this->m_self.mash(); mash) {
             for (auto const & mashStep : mash->mashSteps()) {
                if (mashStep->isWortSouring() && mashStep->endAcidity_pH()) {
-                  parms.postBoilPh = mashStep->endAcidity_pH();
+                  parms.postBoilPh = IbuMethods::smphPostBoilPh(*mashStep->endAcidity_pH(),
+                                                                boil ? boil->boilTime_mins() : 0.0);
                }
             }
          }
