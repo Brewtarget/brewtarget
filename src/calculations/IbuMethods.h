@@ -247,6 +247,75 @@ namespace IbuMethods {
    bool usesHoppingRateFactor(Ibu::Formula const ibuFormula);
 
    /**
+    * \return \c true if \c ibuFormula takes account of hop form itself, \c false if we apply Brewken's generic
+    *         adjustment for pellets and plugs (see \c IbuCalculationParms::hopForm).
+    */
+   bool handlesHopForm(Ibu::Formula const ibuFormula);
+
+   /**
+    * \return \c true if \c ibuFormula gives IBUs for dry hops (ie hops added at the fermentation or packaging stage).
+    *         (Currently no formula does, but see https://github.com/Brewtarget/brewtarget/issues/1213.)
+    */
+   bool modelsDryHopBitterness(Ibu::Formula const ibuFormula);
+
+   /**
+    * \brief A table of utilization (or of a correction factor) by boil time and, optionally, wort gravity, as used by
+    *        the formulae that come as published tables rather than equations (Garetz, Daniels, etc).
+    *
+    *        Each axis says how to look up values between its keys:
+    *          - \c StepLowerBound: each key is the (inclusive) lower bound of its band, ie key[i] <= x < key[i+1].  Eg
+    *            Daniels' "0-9 minutes", "10-19 minutes", etc are keys 0, 10, ...
+    *          - \c StepUpperBound: each key is the (inclusive) upper bound of its band, ie key[i-1] < x <= key[i].  Eg
+    *            Garetz's "up to 10 minutes", "over 10 and up to 15 minutes", etc are keys 10, 15, ...
+    *          - \c Linear: linear interpolation between keys.
+    *
+    *        Outside the keys, we always clamp to the nearest key's value.  (So, eg, a boil longer than the last entry
+    *        gets the last entry's utilization.)
+    */
+   class UtilizationTable {
+   public:
+      enum class Lookup {
+         StepLowerBound,
+         StepUpperBound,
+         Linear        ,
+      };
+
+      struct Axis {
+         Lookup              lookup;
+         //! Must be in strictly increasing order
+         std::vector<double> keys;
+      };
+
+      /**
+       * \brief Table that depends only on boil time
+       *
+       * \param timeAxis
+       * \param values One per key of \c timeAxis
+       */
+      UtilizationTable(Axis timeAxis, std::vector<double> values);
+
+      /**
+       * \brief Table that depends on boil time and wort gravity
+       *
+       * \param timeAxis
+       * \param gravityAxis
+       * \param values One row per key of \c timeAxis, each with one value per key of \c gravityAxis
+       */
+      UtilizationTable(Axis timeAxis, Axis gravityAxis, std::vector<std::vector<double>> values);
+
+      /**
+       * \param time_minutes
+       * \param gravity_sg Ignored for a table that only depends on boil time
+       */
+      [[nodiscard]] double lookUp(double const time_minutes, double const gravity_sg = 1.0) const;
+
+   private:
+      Axis                             m_timeAxis;
+      std::optional<Axis>              m_gravityAxis;
+      std::vector<std::vector<double>> m_values;
+   };
+
+   /**
     * \brief The Garetz "hopping rate factor", HF = 1 + (CF × IBU / 260), where CF is the concentration factor (final
     *        volume / pre-boil volume) and IBU is the total ("desired") IBUs of the recipe.  Because the total IBUs
     *        themselves depend on HF (since every hop addition is divided by it), we solve for HF directly: if U is the

@@ -3514,6 +3514,79 @@ void RecipeCalcTests::testAdditionStepsFollowStepChanges() {
    return;
 }
 
+void RecipeCalcTests::testUtilizationTable() {
+   using UT = IbuMethods::UtilizationTable;
+
+   //
+   // Step lookup where the keys are lower bounds (as in Daniels): [0, 10) -> 5, [10, 20) -> 12, [20, ...) -> 15
+   //
+   UT const lowerBound{{UT::Lookup::StepLowerBound, {0.0, 10.0, 20.0}}, {5.0, 12.0, 15.0}};
+   QCOMPARE(lowerBound.lookUp(-5.0 ),  5.0); // Clamped
+   QCOMPARE(lowerBound.lookUp( 0.0 ),  5.0);
+   QCOMPARE(lowerBound.lookUp( 9.99),  5.0);
+   QCOMPARE(lowerBound.lookUp(10.0 ), 12.0);
+   QCOMPARE(lowerBound.lookUp(19.99), 12.0);
+   QCOMPARE(lowerBound.lookUp(20.0 ), 15.0);
+   QCOMPARE(lowerBound.lookUp(500.0), 15.0); // Clamped
+
+   //
+   // Step lookup where the keys are upper bounds (as in Garetz): (..., 10] -> 0, (10, 15] -> 2, (15, 20] -> 5
+   //
+   UT const upperBound{{UT::Lookup::StepUpperBound, {10.0, 15.0, 20.0}}, {0.0, 2.0, 5.0}};
+   QCOMPARE(upperBound.lookUp( 0.0 ), 0.0);
+   QCOMPARE(upperBound.lookUp(10.0 ), 0.0);
+   QCOMPARE(upperBound.lookUp(10.01), 2.0);
+   QCOMPARE(upperBound.lookUp(15.0 ), 2.0);
+   QCOMPARE(upperBound.lookUp(15.01), 5.0);
+   QCOMPARE(upperBound.lookUp(90.0 ), 5.0); // Clamped
+
+   //
+   // Linear interpolation
+   //
+   UT const linear{{UT::Lookup::Linear, {0.0, 10.0, 30.0}}, {5.0, 10.0, 30.0}};
+   QCOMPARE(linear.lookUp(-1.0), 5.0); // Clamped
+   QVERIFY(fuzzyComp(linear.lookUp( 5.0),  7.5, 1.0e-9));
+   QVERIFY(fuzzyComp(linear.lookUp(10.0), 10.0, 1.0e-9));
+   QVERIFY(fuzzyComp(linear.lookUp(20.0), 20.0, 1.0e-9));
+   QCOMPARE(linear.lookUp(60.0), 30.0); // Clamped
+
+   //
+   // Time and gravity, bilinear
+   //
+   UT const bilinear{{UT::Lookup::Linear, {0.0, 60.0}},
+                     {UT::Lookup::Linear, {1.030, 1.090}},
+                     {{0.0, 0.0},
+                      {30.0, 20.0}}};
+   QVERIFY(fuzzyComp(bilinear.lookUp(30.0, 1.030), 15.0, 1.0e-9));
+   QVERIFY(fuzzyComp(bilinear.lookUp(60.0, 1.060), 25.0, 1.0e-9));
+   QVERIFY(fuzzyComp(bilinear.lookUp(30.0, 1.060), 12.5, 1.0e-9));
+   QVERIFY(fuzzyComp(bilinear.lookUp(60.0, 1.200), 20.0, 1.0e-9)); // Gravity clamped
+   QVERIFY(fuzzyComp(bilinear.lookUp(90.0, 1.000), 30.0, 1.0e-9)); // Both clamped
+
+   //
+   // Time linear, gravity step (as Noonan's gravity correction will be)
+   //
+   UT const mixed{{UT::Lookup::Linear, {30.0, 60.0}},
+                  {UT::Lookup::StepUpperBound, {1.050, 1.065}},
+                  {{1.0, 0.9333},
+                   {1.0, 0.9286}}};
+   QVERIFY(fuzzyComp(mixed.lookUp(45.0, 1.050), 1.0, 1.0e-9));
+   QVERIFY(fuzzyComp(mixed.lookUp(45.0, 1.051), (0.9333 + 0.9286) / 2.0, 1.0e-9));
+   QVERIFY(fuzzyComp(mixed.lookUp(10.0, 1.060), 0.9333, 1.0e-9));
+
+   //
+   // The flags from IbuMethods' table of formulae
+   //
+   QVERIFY( IbuMethods::modelsPostBoilIsomerization(Ibu::Formula::Smph   ));
+   QVERIFY(!IbuMethods::modelsPostBoilIsomerization(Ibu::Formula::Tinseth));
+   QVERIFY( IbuMethods::usesHoppingRateFactor      (Ibu::Formula::Daniels));
+   QVERIFY(!IbuMethods::usesHoppingRateFactor      (Ibu::Formula::Smph   ));
+   QVERIFY( IbuMethods::handlesHopForm             (Ibu::Formula::Garetz ));
+   QVERIFY(!IbuMethods::handlesHopForm             (Ibu::Formula::Rager  ));
+   QVERIFY(!IbuMethods::modelsDryHopBitterness     (Ibu::Formula::Smph   ));
+   return;
+}
+
 void RecipeCalcTests::testKettleSouring() {
    qDebug() << Q_FUNC_INFO << "Starting";
 
