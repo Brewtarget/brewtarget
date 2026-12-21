@@ -12,7 +12,8 @@ happens, so I'm now setting it to a slightly arbitrary time early in the morning
 * We'll list other new features here...
 
 ## v5.5.0
-Bug fixes and new features
+Bug fixes and new features.
+Swedish translations have been updated by Jonatan Nyberg.
 Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that is more confusing than helpful.
 
 ### New Features
@@ -55,7 +56,6 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   target pH if set, and the souring culture if it's in the recipe (as a yeast added at the souring step).  A souring
   culture added in the mash or boil no longer affects the final gravity, and, with SMPH, a kettle souring step's end
   pH is used to estimate the post-boil pH if no boil step has one
-
 * Warning symbol on the IBU label when the recipe is outside the conditions the chosen IBU formula was designed
   for (eg wort pH outside the range of the data SMPH is based on, or a kettle sour with a formula that ignores pH)
 
