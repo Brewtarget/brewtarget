@@ -201,8 +201,8 @@ public:
          ne->hardDeleteOwnedEntities();
          // Base class does the heavy lifting on removing the NamedEntity from the DB
          this->ObjectStore::defaultHardDelete(id);
-         // If the database row was not removed, defaultHardDelete leaves the object in the cache.  Keep its key and
-         // related records so the in-memory object still matches the stored row.
+         // If the database row was not removed, defaultHardDelete leaves the object in the cache.  Keep its key so
+         // the in-memory object still matches the stored row.  Owned entities already deleted above are not restored.
          if (this->contains(id)) {
             return ne;
          }

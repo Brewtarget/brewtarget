@@ -2241,7 +2241,7 @@ std::shared_ptr<QObject> ObjectStore::defaultHardDelete(int id) {
 
    // exec() only means the statement ran.  SQLite can report success while deleting no rows, and dropping the cache
    // entry in that case would leave the object in the database but invisible to the rest of the program.
-   const auto rowsAffected = sqlQuery.numRowsAffected();
+   auto const rowsAffected = sqlQuery.numRowsAffected();
    if (rowsAffected != 1) {
       qWarning() <<
          Q_FUNC_INFO << "Hard delete of" << this->pimpl->m_className << "#" << id << "affected" << rowsAffected <<

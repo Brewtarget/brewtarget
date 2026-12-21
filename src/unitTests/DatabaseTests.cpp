@@ -34,6 +34,7 @@
 #include <QtTest/QtTest>
 
 #include "config.h"
+#include "database/BtSqlQuery.h"
 #include "database/Database.h"
 #include "database/DatabaseSchemaHelper.h"
 #include "database/ObjectStoreWrapper.h"
@@ -659,7 +660,7 @@ void DatabaseTests::testHardDeleteKeepsCacheWhenRowRemains() {
    QSqlDatabase db{Database::instance().sqlDatabase()};
 
    auto hopRowCount = [&db](int const id) {
-      QSqlQuery query{db};
+      BtSqlQuery query{db};
       query.prepare("SELECT COUNT(*) FROM hop WHERE id = ?");
       query.addBindValue(id);
       if (!query.exec() || !query.next()) {
@@ -688,14 +689,18 @@ void DatabaseTests::testHardDeleteKeepsCacheWhenRowRemains() {
    QCOMPARE(hopRowCount(id), 1);
    QVERIFY(ObjectStoreWrapper::contains<Hop>(id));
 
-   QVERIFY(QSqlQuery{db}.exec("CREATE TEMP TRIGGER refuse_hop_delete BEFORE DELETE ON hop "
-                              "BEGIN SELECT RAISE(IGNORE); END"));
+   BtSqlQuery createTrigger{db};
+   createTrigger.prepare("CREATE TEMP TRIGGER refuse_hop_delete BEFORE DELETE ON hop "
+                         "BEGIN SELECT RAISE(IGNORE); END");
+   QVERIFY(createTrigger.exec());
    auto cleanup = qScopeGuard([&db, hop, id]() {
-      QSqlQuery{db}.exec("DROP TRIGGER IF EXISTS refuse_hop_delete");
+      BtSqlQuery dropTrigger{db};
+      dropTrigger.prepare("DROP TRIGGER IF EXISTS refuse_hop_delete");
+      dropTrigger.exec();
       if (ObjectStoreWrapper::contains<Hop>(id)) {
          ObjectStoreWrapper::hardDelete(*hop);
       } else {
-         QSqlQuery query{db};
+         BtSqlQuery query{db};
          query.prepare("DELETE FROM hop WHERE id = ?");
          query.addBindValue(id);
          query.exec();
