@@ -109,14 +109,19 @@ class Recipe;
  *        By default, we assume all the water (mash and sparge) is treated together at the start of the brew day, so
  *        the salts are at the same concentration in the mash water as in all the water.
  *
+ *        Either way, water agents added after the water has been treated -- ie at a stage other than the mash (eg salts
+ *        in the kettle, or acid in the fermenter), or at a souring wort (ie kettle souring) step -- don't go in the
+ *        mash.  They count towards the final water profile, but not the mash pH, and we don't change them.  (See the
+ *        comment on \c Recipe::waterTreatedSeparately for the details.)
+ *
  *        If \c Recipe::waterTreatedSeparately is set, each water agent addition goes into one lot of water (see the
  *        comment on that property for how we tell which).  This makes no difference to the final water profile (all
  *        the water ends up mixed in the kettle), but it does to the mash pH, which only depends on what is in the mash
  *        water.  So:
  *          - Water agents in the mash water count towards the mash pH at their concentration in the mash water
- *            (\c Inputs::fixedMash_ppm), rather than at their concentration over all the water (\c Inputs::fixed_ppm).
- *          - Water agents in the sparge water, or added later (eg to the boil), don't count towards the mash pH at all.
- *            This includes acid, which brewers often add to sparge water to stop tannin extraction.
+ *            (\c Inputs::fixedMash_ppm), rather than at their concentration over all the water.
+ *          - Water agents in the sparge water don't count towards the mash pH at all.  This includes acid, which
+ *            brewers often add to sparge water to stop tannin extraction.
  *          - When we calculate the salts, we split each one between the mash water and the sparge water in proportion
  *            to their volumes.  This gives the same concentration in both, which is why, for the calculated salts, the
  *            mash pH calculation can use their concentration over all the water.  Acid always goes in the mash water.
@@ -272,13 +277,16 @@ public:
       //! Alkalinity of the base water (undiluted) in mEq/L -- see \c Water::alkalinity_mEqPerL
       double baseAlkalinity_mEqPerL = 0.0;
       /**
-       * \brief Whether the mash and sparge water are treated separately (see \c Recipe::waterTreatedSeparately).  If
-       *        so, the mash pH uses \c fixedMash_ppm instead of \c fixed_ppm for the additions we are not changing.
+       * \brief Whether the mash and sparge water are treated separately (see \c Recipe::waterTreatedSeparately), in
+       *        which case the salts we calculate are split between them.
        */
       bool treatedSeparately = false;
       /**
-       * \brief Only used if \c treatedSeparately is set.  Ions in the mash water from additions we are not changing,
-       *        already divided by \c mashWater_l.  Anything missing is taken as 0.  Like \c fixed_ppm, this can include
+       * \brief Ions in the mash water from additions we are not changing, at their concentration in the mash water.
+       *        This is what the mash pH uses for those additions.  If the water is treated together, it's the same as
+       *        \c fixed_ppm, except that it leaves out additions made after the water has been treated (eg salts in the
+       *        kettle).  If the water is treated separately, it only includes additions to the mash water, divided by
+       *        \c mashWater_l.  Anything missing is taken as 0.  Like \c fixed_ppm, this can include
        *        \c Water::MineralIon::Carbonate.
        */
       QMap<Water::MineralIon, double> fixedMash_ppm;
@@ -390,14 +398,16 @@ public:
     *        acid if it has one, or else add the first of \c acids that is in the database.
     *
     *        Other water agents (chalk, pickling lime, "other", acids other than the one we are adjusting) are not
-    *        changed, but their effects are taken into account.  So is any acidulated malt.  If there is more than one
-    *        addition of the same salt (or of the acid we are adjusting), we put the whole amount in the first one and
-    *        zero the others.
+    *        changed, but their effects are taken into account.  So is any acidulated malt.  The same goes for water
+    *        agents added after the water has been treated (eg to the boil -- see the comment on
+    *        \c Recipe::waterTreatedSeparately), except that they don't count towards the mash pH.  If there is more
+    *        than one addition of the same salt (or of the acid we are adjusting), we put the whole amount in the first
+    *        one and zero the others.
     *
     *        If \c Recipe::waterTreatedSeparately is set, the above applies separately to the additions in the mash
     *        water and those in the sparge water: each salt we calculate is split between the two in proportion to their
-    *        volumes, adding a mash or sparge addition where needed.  Salts added elsewhere (eg to the boil) are counted
-    *        but not changed.  Only acid in the mash water is adjusted, and acid elsewhere does not count towards mash pH.
+    *        volumes, adding a mash or sparge addition where needed.  Only acid in the mash water is adjusted, and acid
+    *        in the sparge water does not count towards mash pH.
     *
     *        Salts are only adjusted if the recipe has a target water profile, and acid only if it has a target mash pH.
     *        If it has neither, the result is an error.

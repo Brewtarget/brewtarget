@@ -69,6 +69,12 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 * Noonan IBU formula gave wrong results for boil times over 60 minutes (eg nearly three times too many IBUs at 80
   minutes, and negative IBUs above about 92 minutes), and was missing one of Noonan's gravity bands.  It now uses
   Noonan's tables, as given by Michael Hall
+* Water agents added after the brewing water is treated (eg salts in the kettle, acid in the fermenter, or acid during
+  kettle souring) were counted towards the mash pH, and could be changed by the water Auto-Adjust, if the mash and
+  sparge water were treated together.  They now count towards the final water profile only, and are left alone.  (This
+  changes the predicted mash pH of recipes with such additions, eg BeerXML recipes with salts marked for the boil.)
+* Souring mash steps are now exported to BeerXML as "Temperature" steps rather than "Decoction" (which means boiling
+  part of the mash).  BeerXML has no way to record souring or pH, so use dotBeer or BeerJSON to keep these
 
 ### Release Timestamp
 Sun, 13 Dec 2026 05:05:00 +0100

@@ -479,14 +479,15 @@ void WaterAutoAdjusterTests::testMashPhTreatedSeparately() {
    double constexpr calciumAllWater_ppm  = 27.2626;
    double constexpr calciumMashWater_ppm = 54.5252;
 
-   // Treated together: fixedMash_ppm is ignored
+   // Treated together: the salt is at the same concentration in the mash water as in all the water
    WaterAutoAdjuster::Inputs inputs = simpleMash();
    inputs.fixed_ppm    [Water::MineralIon::Calcium] = calciumAllWater_ppm;
-   inputs.fixedMash_ppm[Water::MineralIon::Calcium] = calciumMashWater_ppm;
+   inputs.fixedMash_ppm[Water::MineralIon::Calcium] = calciumAllWater_ppm;
    QVERIFY(fuzzyComp(*WaterAutoAdjuster::mashPh(inputs, {}, 0.0), 5.495 - 0.023322, phTolerance));
 
    // Treated separately, with the salt in the mash water
    inputs.treatedSeparately = true;
+   inputs.fixedMash_ppm[Water::MineralIon::Calcium] = calciumMashWater_ppm;
    QVERIFY(fuzzyComp(*WaterAutoAdjuster::mashPh(inputs, {}, 0.0), 5.495 - 0.046644, phTolerance));
    QVERIFY(fuzzyComp(WaterAutoAdjuster::predict(inputs, {})[Water::MineralIon::Calcium], calciumAllWater_ppm, 0.0001));
 
@@ -815,6 +816,109 @@ void WaterAutoAdjusterTests::testSuggestedTargetMashPh() {
    return;
 }
 
+void WaterAutoAdjusterTests::testLaterStageWaterAgents() {
+   auto settle = []() {
+      for (int ii = 0; ii < 3; ++ii) {
+         QCoreApplication::processEvents();
+      }
+   };
+   auto makeWaterAgent = [](QString const & name, Salt const type) {
+      auto misc = std::make_shared<Misc>(name);
+      misc->setType(Misc::Type::WaterAgent);
+      misc->setWaterAgentType(type);
+      ObjectStoreWrapper::insert(misc);
+      return misc;
+   };
+   auto gypsum = makeWaterAgent("Later stage test gypsum"      , Salt::CalciumSulfate_Dihydrate );
+   auto cacl2  = makeWaterAgent("Later stage test CaCl2 flake" , Salt::CalciumChloride_Dihydrate);
+
+   auto twoRow = UnitTests::makeFermentable_TwoRow();
+   ObjectStoreWrapper::insert(twoRow);
+   auto recipe = std::make_shared<Recipe>("Later stage test recipe");
+   ObjectStoreWrapper::insert(recipe);
+   recipe->setBatchSize_l(23.0);
+   auto grain = std::make_shared<RecipeAdditionFermentable>("Later stage test grain");
+   grain->setFermentable(twoRow.get());
+   grain->setStage(RecipeAddition::Stage::Mash);
+   grain->setQuantity(5.0);
+   grain->setMeasure(Measurement::PhysicalQuantity::Mass);
+   recipe->addAddition(grain);
+
+   auto mash = std::make_shared<Mash>("Later stage test mash");
+   ObjectStoreWrapper::insert(mash);
+   for (auto const & [name, type, temp_c] : {std::tuple{"Strike", MashStep::Type::Infusion , 66.0},
+                                             std::tuple{"Sparge", MashStep::Type::FlySparge, 76.0}}) {
+      auto step = std::make_shared<MashStep>(name);
+      step->setType(type);
+      step->setStartTemp_c(temp_c);
+      step->setStepTime_mins(30.0);
+      step->setAmount_l(15.0);
+      mash->add(step);
+   }
+   recipe->setMash(mash);
+   QVERIFY(!recipe->waterTreatedSeparately());
+
+   auto const before = WaterAutoAdjuster::predict(*recipe);
+   QVERIFY(before && before->mash_pH);
+
+   //
+   // 3 g of calcium chloride in the kettle: it's in the final water profile, but (whether or not the water is treated
+   // separately) it's not in the mash, so it doesn't lower the mash pH
+   //
+   auto kettleCacl2 = std::make_shared<RecipeAdditionMisc>(*recipe, *cacl2);
+   kettleCacl2->setStage(RecipeAddition::Stage::Boil);
+   kettleCacl2->setAmount(Measurement::Amount{0.003, Measurement::Units::kilograms});
+   kettleCacl2 = recipe->addAddition(kettleCacl2);
+   for (bool const treatedSeparately : {false, true}) {
+      recipe->setWaterTreatedSeparately(treatedSeparately);
+      auto const withKettleSalt = WaterAutoAdjuster::predict(*recipe);
+      QVERIFY(withKettleSalt->ions_ppm.value(Ion::Calcium) > before->ions_ppm.value(Ion::Calcium) + 5.0);
+      QVERIFY(fuzzyComp(*withKettleSalt->mash_pH, *before->mash_pH, 0.0001));
+   }
+   recipe->setWaterTreatedSeparately(false);
+
+   // In the mash, the same salt does lower the mash pH, and gives the same final profile
+   kettleCacl2->setStage(RecipeAddition::Stage::Mash);
+   auto const withMashSalt = WaterAutoAdjuster::predict(*recipe);
+   QVERIFY(*withMashSalt->mash_pH < *before->mash_pH - 0.005);
+   kettleCacl2->setStage(RecipeAddition::Stage::Boil);
+   QVERIFY(fuzzyComp(WaterAutoAdjuster::predict(*recipe)->ions_ppm.value(Ion::Calcium),
+                     withMashSalt->ions_ppm.value(Ion::Calcium), 0.0001));
+
+   //
+   // Auto-Adjust doesn't change the kettle addition: it uses the gypsum the user put in the mash, and treats the
+   // kettle calcium chloride as fixed (so the gypsum makes up the rest of the calcium)
+   //
+   auto target = std::make_shared<Water>("Later stage test target");
+   target->setIonConcentration_ppm(Ion::Calcium , 100.0);
+   target->setIonConcentration_ppm(Ion::Sulfate , 150.0);
+   for (auto const ion : {Ion::Magnesium, Ion::Sodium, Ion::Chloride, Ion::Bicarbonate}) {
+      target->setIonConcentration_ppm(ion, 0.0);
+   }
+   ObjectStoreWrapper::insert(target);
+   recipe->setWaterTarget(target);
+   auto mashGypsum = std::make_shared<RecipeAdditionMisc>(*recipe, *gypsum);
+   mashGypsum->setStage(RecipeAddition::Stage::Mash);
+   mashGypsum->setAmount(Measurement::Amount{0.001, Measurement::Units::kilograms});
+   mashGypsum = recipe->addAddition(mashGypsum);
+   settle();
+
+   QUndoStack undoStack;
+   auto * command = new UndoableAutoAdjust(
+      "Test auto-adjust",
+      [recipe]() { return recipe->waterKeptInSync(); },
+      [recipe](bool const val) { recipe->setWaterKeptInSync(val); return; }
+   );
+   WaterAutoAdjuster::Preparation const preparation = WaterAutoAdjuster::prepare(*recipe, *command);
+   QVERIFY2(preparation.ok(), qPrintable(preparation.result.error));
+   undoStack.push(command);
+   QVERIFY(fuzzyComp(kettleCacl2->amount().quantity, 0.003, 0.0000001));
+   QCOMPARE(kettleCacl2->stage(), RecipeAddition::Stage::Boil);
+   QVERIFY(mashGypsum->amount().quantity > 0.001);
+   QCOMPARE(recipe->miscAdditions().size(), 2);
+   return;
+}
+
 void WaterAutoAdjusterTests::testKettleSouringAcid() {
    auto lactic = std::make_shared<Misc>("Kettle souring test lactic acid");
    lactic->setType(Misc::Type::WaterAgent);
@@ -857,19 +961,37 @@ void WaterAutoAdjusterTests::testKettleSouringAcid() {
    std::optional<double> const noAcidPh = WaterAutoAdjuster::predict(*recipe)->mash_pH;
    QVERIFY(noAcidPh);
 
-   //
-   // 5 mL of lactic acid added at the kettle souring step (step 3) doesn't affect the mash pH ...
-   //
    auto acidAddition = std::make_shared<RecipeAdditionMisc>(*recipe, *lactic);
    acidAddition->setStage(RecipeAddition::Stage::Mash);
    acidAddition->setStep(3);
    acidAddition->setAmount(Measurement::Amount{0.005, Measurement::Units::liters});
    acidAddition = recipe->addAddition(acidAddition);
-   QVERIFY(fuzzyComp(*WaterAutoAdjuster::predict(*recipe)->mash_pH, *noAcidPh, 0.0001));
 
-   // ... but the same acid in the mash water (step 1) does
-   acidAddition->setStep(1);
-   QVERIFY(*WaterAutoAdjuster::predict(*recipe)->mash_pH < *noAcidPh - 0.05);
+   //
+   // Whether or not the water is treated separately...
+   //
+   for (bool const treatedSeparately : {true, false}) {
+      recipe->setWaterTreatedSeparately(treatedSeparately);
+      QString const mode = treatedSeparately ? "separately" : "together";
+
+      // ... 5 mL of lactic acid added at the kettle souring step (step 3) doesn't affect the mash pH ...
+      acidAddition->setStage(RecipeAddition::Stage::Mash);
+      acidAddition->setStep(3);
+      QVERIFY2(fuzzyComp(*WaterAutoAdjuster::predict(*recipe)->mash_pH, *noAcidPh, 0.0001), qPrintable(mode));
+
+      // ... nor does acid added to the boil or the fermenter ...
+      for (auto const stage : {RecipeAddition::Stage::Boil, RecipeAddition::Stage::Fermentation}) {
+         acidAddition->setStage(stage);
+         acidAddition->setStep(1);
+         QVERIFY2(fuzzyComp(*WaterAutoAdjuster::predict(*recipe)->mash_pH, *noAcidPh, 0.0001), qPrintable(mode));
+      }
+
+      // ... but the same acid in the mash water (step 1) does
+      acidAddition->setStage(RecipeAddition::Stage::Mash);
+      acidAddition->setStep(1);
+      QVERIFY2(*WaterAutoAdjuster::predict(*recipe)->mash_pH < *noAcidPh - 0.05, qPrintable(mode));
+   }
+   recipe->setWaterTreatedSeparately(true);
 
    //
    // A souring step's pH isn't a suggestion for the mash pH

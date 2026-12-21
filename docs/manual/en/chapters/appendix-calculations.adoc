@@ -220,6 +220,10 @@ measured as a percentage of the target for each ion, so that being 10 ppm out on
 The salts are assumed to go into all the water, mash and sparge, and the *% RO* figures dilute the base water with
 reverse osmosis water before anything is added.
 
+Water agents you add at a later stage than the mash (eg salts in the kettle, or acid in the fermenter), or at a
+*Souring Wort* mash step, count towards the final water profile, but not towards the mash pH, and Auto-Adjust doesn't
+change them.
+
 ==== Mash pH
 
 The mash pH is estimated using Kai Troester's model:
@@ -234,7 +238,7 @@ where:
   beer, and from how much of the colour comes from crystal and roasted malts, as dark malts are more acidic.
 * RA is the residual alkalinity of the mash water, in mEq/L, by Kolbach's formula: alkalinity − calcium/3.5 −
   magnesium/7 (all in mEq/L).
-* The acid is from acid additions and acidulated malt.
+* The acid is from acid additions in the mash and acidulated malt.
 * 50 is how many milliequivalents of acid it takes to lower the pH of the mash by 1 per kg of grain (in reality, this
   varies from about 30 to 60 depending on the malt).
 
