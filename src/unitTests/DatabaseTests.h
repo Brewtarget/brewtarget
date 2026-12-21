@@ -1,6 +1,7 @@
 /*======================================================================================================================
  * unitTests/DatabaseTests.h is part of Brewtarget, and is copyright the following authors 2026:
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -51,6 +52,12 @@ private slots:
     *        creates one new version (to which the BrewLogs move), and nothing else does.
     */
    void testAutomaticVersioning();
+
+   /**
+    * \brief A hard delete that does not remove exactly one database row must leave the object in the cache, with its
+    *        key unchanged, so the cache and the database cannot disagree.
+    */
+   void testHardDeleteKeepsCacheWhenRowRemains();
 };
 
 #endif
