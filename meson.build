@@ -2145,6 +2145,7 @@ test('Test post-boil IBUs'                   , testRunner, args : ['RecipeCalcTe
 test('Test post-boil ramp time'              , testRunner, args : ['RecipeCalcTests', 'testPostBoilRampTime'                 ], suite : 'recipe')
 test('Test IBU formulas'                     , testRunner, args : ['RecipeCalcTests', 'testIbuFormulas'                      ], suite : 'recipe')
 test('Test IBU utilization tables'           , testRunner, args : ['RecipeCalcTests', 'testUtilizationTable'                 ], suite : 'recipe')
+test('Test IBU input ranges'                 , testRunner, args : ['RecipeCalcTests', 'testIbuInputRanges'                   ], suite : 'recipe')
 test('Test kettle souring'                   , testRunner, args : ['RecipeCalcTests', 'testKettleSouring'                    ], suite : 'recipe')
 test('Test inventory'                        , testRunner, args : ['RecipeCalcTests', 'testInventory'                        ], suite : 'recipe')
 test('Test stock check'                      , testRunner, args : ['RecipeCalcTests', 'testStockCheck'                       ], suite : 'recipe')

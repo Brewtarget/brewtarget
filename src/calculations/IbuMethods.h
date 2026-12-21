@@ -22,7 +22,11 @@
 #include <optional>
 #include <vector>
 
+#include <QList>
+#include <QString>
+
 #include "measurement/Qualitative.h"
+#include "measurement/Unit.h"
 #include "model/Boil.h"
 #include "model/Fermentation.h"
 #include "model/Ibu.h"
@@ -257,6 +261,53 @@ namespace IbuMethods {
     *         (Currently no formula does, but see https://github.com/Brewtarget/brewtarget/issues/1213.)
     */
    bool modelsDryHopBitterness(Ibu::Formula const ibuFormula);
+
+   /**
+    * \return \c true if \c ibuFormula takes account of wort pH (\c IbuCalculationParms::postBoilPh), \c false if it
+    *         implicitly assumes the pH of ordinary wort.
+    */
+   bool modelsPh(Ibu::Formula const ibuFormula);
+
+   /**
+    * \brief An input to an IBU calculation that is outside the range a formula was designed for, so that the result is
+    *        less reliable than usual.  We only report problems where we know the range (and can say where it comes
+    *        from), so the absence of a problem means "no known problem" rather than "within range".
+    */
+   struct RangeProblem {
+      enum class Kind {
+         //! Outside the range of the data the formula (or the relevant part of it) was fitted to, so the result is an
+         //  extrapolation
+         OutsideData,
+         //! The formula doesn't take account of this input at all, so implicitly assumes a typical value, but the
+         //  value is well outside the typical range
+         NotModelled,
+      };
+
+      Kind         kind;
+      Ibu::Formula formula;
+      //! Name of the input (untranslated -- see \c description)
+      char const * input;
+      double       value;
+      double       min;
+      double       max;
+      //! For displaying \c value, \c min and \c max in the user's preferred units.  \c nullptr if unitless (eg pH).
+      Measurement::Unit const * unit;
+      //! Where the range comes from (untranslated, as it's a citation)
+      char const * source;
+
+      bool operator==(RangeProblem const & other) const = default;
+
+      //! \return One or two sentences, translated, saying what the problem is and where the range comes from
+      [[nodiscard]] QString description() const;
+   };
+
+   /**
+    * \brief Check the inputs for one hop addition against the ranges known for the current formula
+    *        (\c IbuMethods::formula)
+    *
+    * \return The problems found, if any
+    */
+   [[nodiscard]] QList<RangeProblem> checkInputRanges(IbuCalculationParms const & parms);
 
    /**
     * \brief A table of utilization (or of a correction factor) by boil time and, optionally, wort gravity, as used by

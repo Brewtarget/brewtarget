@@ -3634,6 +3634,81 @@ void RecipeCalcTests::testUtilizationTable() {
    return;
 }
 
+void RecipeCalcTests::testIbuInputRanges() {
+   struct RestoreIbuFormula {
+      Ibu::Formula const saved = IbuMethods::formula;
+      ~RestoreIbuFormula() { IbuMethods::formula = saved; }
+   } restoreIbuFormula;
+
+   auto makeParms = [](double const timeInBoil_minutes) {
+      return IbuMethods::IbuCalculationParms{
+         .AArating              = 0.10,
+         .hops_grams            = 30.0,
+         .postBoilVolume_liters = 20.0,
+         .wortGravity_sg        = 1.050,
+         .timeInBoil_minutes    = timeInBoil_minutes,
+         .originalGravity_sg    = 1.050,
+      };
+   };
+
+   //
+   // SMPH: pH and OG within the ranges of Hosom's data are fine; outside them, we get a problem
+   //
+   IbuMethods::formula = Ibu::Formula::Smph;
+   QVERIFY(IbuMethods::modelsPh(Ibu::Formula::Smph));
+   auto parms = makeParms(60.0);
+   QVERIFY(IbuMethods::checkInputRanges(parms).isEmpty()); // No pH set
+   parms.postBoilPh = 5.4;
+   QVERIFY(IbuMethods::checkInputRanges(parms).isEmpty());
+   parms.postBoilPh = 3.3;
+   auto problems = IbuMethods::checkInputRanges(parms);
+   QCOMPARE(problems.size(), 1);
+   QCOMPARE(problems.first().kind   , IbuMethods::RangeProblem::Kind::OutsideData);
+   QCOMPARE(problems.first().formula, Ibu::Formula::Smph);
+   QCOMPARE(problems.first().min    , 5.22);
+   QCOMPARE(problems.first().max    , 5.70);
+   QVERIFY(problems.first().description().contains("Hosom"));
+
+   parms = makeParms(60.0);
+   parms.originalGravity_sg = 1.090;
+   problems = IbuMethods::checkInputRanges(parms);
+   QCOMPARE(problems.size(), 1);
+   QVERIFY(fuzzyComp(problems.first().value, 1.090, 0.00001));
+   // SMPH's gravity adjustment only applies to hops in the boil for 30 minutes or more, and not to post-boil additions
+   parms.timeInBoil_minutes = 15.0;
+   QVERIFY(IbuMethods::checkInputRanges(parms).isEmpty());
+   parms.timeInBoil_minutes = 0.0;
+   parms.postBoilAddition   = true;
+   QVERIFY(IbuMethods::checkInputRanges(parms).isEmpty());
+
+   // Both at once
+   parms = makeParms(60.0);
+   parms.originalGravity_sg = 1.090;
+   parms.postBoilPh         = 3.3;
+   QCOMPARE(IbuMethods::checkInputRanges(parms).size(), 2);
+
+   //
+   // Formulae that don't model pH only complain if it's far from ordinary wort (5.0 - 6.0), and don't have any ranges
+   // for OG
+   //
+   for (auto const formula : {Ibu::Formula::Tinseth, Ibu::Formula::Rager, Ibu::Formula::Noonan,
+                              Ibu::Formula::Garetz , Ibu::Formula::Daniels, Ibu::Formula::mIbu}) {
+      IbuMethods::formula = formula;
+      QVERIFY(!IbuMethods::modelsPh(formula));
+      parms = makeParms(60.0);
+      parms.originalGravity_sg = 1.090;
+      parms.postBoilPh         = 5.1;
+      QVERIFY(IbuMethods::checkInputRanges(parms).isEmpty());
+      parms.postBoilPh = 3.3;
+      problems = IbuMethods::checkInputRanges(parms);
+      QCOMPARE(problems.size(), 1);
+      QCOMPARE(problems.first().kind, IbuMethods::RangeProblem::Kind::NotModelled);
+      QCOMPARE(problems.first().formula, formula);
+      QVERIFY(!problems.first().description().isEmpty());
+   }
+   return;
+}
+
 void RecipeCalcTests::testKettleSouring() {
    qDebug() << Q_FUNC_INFO << "Starting";
 
@@ -3760,18 +3835,36 @@ void RecipeCalcTests::testKettleSouring() {
    // With an end pH on the kettle souring step, and no pH on the boil steps, SMPH uses the souring pH as the post-boil
    // pH, which lowers the IBUs
    //
+   QVERIFY(recipe->ibuRangeWarning().isEmpty());
    kettleSour->setEndAcidity_pH(3.4);
    double const ibuSoured = recipe->ibuFromHopAddition(*hops);
    qDebug() << Q_FUNC_INFO << "SMPH IBUs: unsoured" << ibuWithLacto << ", soured to pH 3.4" << ibuSoured;
    QVERIFY(ibuSoured < ibuWithLacto * 0.95);
 
-   // Other formulae don't use pH
+   //
+   // A pH that low is far outside the data SMPH's pH adjustment is based on, so the recipe warns about it (once)
+   //
+   auto rangeProblems = recipe->ibuRangeProblems();
+   QCOMPARE(rangeProblems.size(), 1);
+   QCOMPARE(rangeProblems.first().kind, IbuMethods::RangeProblem::Kind::OutsideData);
+   QVERIFY(fuzzyComp(rangeProblems.first().value, 3.3, 0.0001));
+   qDebug() << Q_FUNC_INFO << "IBU range warning:" << recipe->ibuRangeWarning();
+   QVERIFY(recipe->ibuRangeWarning().contains("3.30"));
+
+   // Other formulae don't use pH, so warn that they don't take account of it
    IbuMethods::formula = Ibu::Formula::Tinseth;
+   recipe->recalcAll();
+   rangeProblems = recipe->ibuRangeProblems();
+   QCOMPARE(rangeProblems.size(), 1);
+   QCOMPARE(rangeProblems.first().kind, IbuMethods::RangeProblem::Kind::NotModelled);
    double const tinsethSoured = recipe->ibuFromHopAddition(*hops);
    kettleSour->setEndAcidity_pH(std::nullopt);
    QVERIFY(fuzzyComp(recipe->ibuFromHopAddition(*hops), tinsethSoured, 0.0001));
+   // With no pH, no warning
+   QVERIFY(recipe->ibuRangeWarning().isEmpty());
    kettleSour->setEndAcidity_pH(3.4);
    IbuMethods::formula = Ibu::Formula::Smph;
+   recipe->recalcAll();
 
    //
    // The souring pH is the pre-boil pH, so, per SMPH, after a 60 minute boil, the post-boil pH is 0.1 lower.  We can

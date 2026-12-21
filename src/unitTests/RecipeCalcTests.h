@@ -103,6 +103,9 @@ private slots:
     */
    void testUtilizationTable();
 
+   //! \brief \c IbuMethods::checkInputRanges, ie which IBU inputs are outside the range the formula was designed for
+   void testIbuInputRanges();
+
    //! \brief Unit test: verify we can set and read inventory via Qt Properties
    void testInventory();
 

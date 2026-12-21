@@ -1218,6 +1218,7 @@ add_test(NAME RecipeCalcTests.testPostBoilIbus                      COMMAND ./${
 add_test(NAME RecipeCalcTests.testPostBoilRampTime                  COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testPostBoilRampTime                 )
 add_test(NAME RecipeCalcTests.testIbuFormulas                       COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testIbuFormulas                      )
 add_test(NAME RecipeCalcTests.testUtilizationTable                  COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testUtilizationTable                 )
+add_test(NAME RecipeCalcTests.testIbuInputRanges                    COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testIbuInputRanges                   )
 add_test(NAME RecipeCalcTests.testKettleSouring                     COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testKettleSouring                    )
 add_test(NAME RecipeCalcTests.testInventory                         COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testInventory                        )
 add_test(NAME RecipeCalcTests.testStockCheck                        COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testStockCheck                       )

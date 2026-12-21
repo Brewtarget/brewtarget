@@ -65,6 +65,7 @@
 #include <QSpacerItem>
 #include <QSize>
 #include <QString>
+#include <QStyle>
 #include <QTextStream>
 #include <QtGui>
 #include <QToolButton>
@@ -1497,6 +1498,20 @@ void MainWindow::setupRanges() {
    styleRangeWidget_ibu->setPrecision(1);
    styleRangeWidget_ibu->setTickMarks(10, 2);
 
+   //
+   // The IBU range warning icon is only shown when there is something to warn about -- see showChanges().  We use the
+   // platform's standard warning icon (so it has a recognisable shape, not just a colour), sized to match the label.
+   //
+   {
+      int const iconSize = this->bitternessIBULabel->fontMetrics().height();
+      this->label_ibuRangeWarning->setPixmap(
+         this->style()->standardIcon(QStyle::SP_MessageBoxWarning).pixmap(QSize{iconSize, iconSize},
+                                                                          this->devicePixelRatioF())
+      );
+      this->label_ibuRangeWarning->setAccessibleName(tr("IBU range warning"));
+      this->label_ibuRangeWarning->hide();
+   }
+
    styleRangeWidget_srm->setRange(colorBarMin_srm, colorBarMax_srm);
    styleRangeWidget_srm->setPrecision(1);
    styleRangeWidget_srm->setTickMarks(10, 2);
@@ -2098,6 +2113,13 @@ void MainWindow::showChanges(QMetaProperty* prop) {
 
    this->styleRangeWidget_abv->setValue(this->pimpl->m_recipeObs->ABV_pct());
    this->styleRangeWidget_ibu->setValue(this->pimpl->m_recipeObs->IBU());
+
+   //
+   // Warn if any inputs to the IBU calculation are outside the range the IBU formula was designed for
+   //
+   QString const ibuRangeWarning = this->pimpl->m_recipeObs->ibuRangeWarning();
+   this->label_ibuRangeWarning->setToolTip(ibuRangeWarning);
+   this->label_ibuRangeWarning->setVisible(!ibuRangeWarning.isEmpty());
 
 
    this->value_finalVolume->setQuantity(this->pimpl->m_recipeObs->finalVolume_l());

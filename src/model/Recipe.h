@@ -52,6 +52,7 @@
 AddPropertyName(ABV_pct                )
 AddPropertyName(IBU                    )
 AddPropertyName(IBUs                   )
+AddPropertyName(ibuRangeWarning        )
 AddPropertyName(ageTemp_c              )
 AddPropertyName(age_days               )
 AddPropertyName(ancestorId             )
@@ -140,6 +141,9 @@ class RecipeAdditionYeast;
 class Style;
 class Water;
 class Yeast;
+namespace IbuMethods {
+   struct RangeProblem;
+}
 
 
 /*!
@@ -177,6 +181,7 @@ public:
    static QString localisedName_ABV_pct                ();
    static QString localisedName_IBU                    ();
    static QString localisedName_IBUs                   ();
+   static QString localisedName_ibuRangeWarning        ();
    static QString localisedName_ageTemp_c              ();
    static QString localisedName_age_days               ();
    static QString localisedName_ancestorId             ();
@@ -469,6 +474,11 @@ public:
 
    //! \brief IBU contributions from each hop.
    Q_PROPERTY(QList<double> IBUs          READ IBUs                STORED false)
+   /**
+    * \brief If any inputs to the IBU calculation are outside the range the IBU formula was designed for, a description
+    *        of each (translated), separated by blank lines; otherwise empty.  See \c IbuMethods::RangeProblem.
+    */
+   Q_PROPERTY(QString ibuRangeWarning    READ ibuRangeWarning     STORED false)
    //! \brief The calculated wort coming from the mash in liters.
    Q_PROPERTY(double  wortFromMash_l      READ wortFromMash_l      STORED false)
    //! \brief The calculated preboil volume in liters.
@@ -912,6 +922,9 @@ public:
    double        grainsInMash_kg         () const;
    double        grains_kg               () const;
    QList<double> IBUs                    () const;
+   QString       ibuRangeWarning         () const;
+   //! \brief Structured version of \c ibuRangeWarning
+   QList<IbuMethods::RangeProblem> ibuRangeProblems() const;
 
    /**
     * \brief It's useful to have this templated way of getting all the \c NamedEntity objects of a particular type (eg

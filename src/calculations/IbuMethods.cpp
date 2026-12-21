@@ -22,17 +22,20 @@
 #include <array>
 #include <limits>
 #include <numbers>          // For std::numbers::pi
+#include <span>
 #include <utility>          // For std::move
 #include <vector>
 
 #include <cmath>
 
+#include <QCoreApplication>
 #include <QDebug>
 #include <QObject>
 #include <QString>
 #include <qglobal.h> // For Q_ASSERT and Q_UNREACHABLE
 
 #include "calculations/Algorithms.h"
+#include "measurement/Measurement.h"
 #include "measurement/PhysicalConstants.h"
 #include "measurement/Unit.h"
 #include "model/Fermentation.h"
@@ -930,6 +933,76 @@ namespace {
    }
 
    /**
+    * \brief The range of an input to an IBU formula, outside which the formula is extrapolating.  See
+    *        \c IbuMethods::RangeProblem.
+    *
+    *        We only record ranges for which we have a source.  In particular, most of the older formulae (Tinseth,
+    *        Rager, Noonan, Garetz, Daniels) were published as tables or equations without saying what data they were
+    *        fitted to, so we have no ranges for them.  (The extent of a published table -- eg Tinseth's gravities of
+    *        1.030 to 1.130 -- is not the same thing, so we don't use it.)
+    */
+   struct InputRange {
+      //! Untranslated name of the input, marked with QT_TRANSLATE_NOOP("IbuMethods", ...)
+      char const * input;
+      //! The value to check, or \c std::nullopt if not known or the range doesn't apply to this addition
+      std::optional<double> (*valueOf)(IbuMethods::IbuCalculationParms const & parms);
+      double min;
+      double max;
+      Measurement::Unit const * unit;
+      char const * source;
+   };
+
+   constexpr char const * postBoilPhName = QT_TRANSLATE_NOOP("IbuMethods", "post-boil pH");
+
+   constexpr std::array smphInputRanges {
+      //
+      // SMPH's pH adjustments for IAA and oxidized alpha acids come from a single experiment over a narrow range of
+      // pH.  (The malt polyphenol adjustment is based on a similar range, 5.28 - 5.80 post-boil, per "The Contribution
+      // of Malt Polyphenols to the IBU".  We use the hop range, as hops give most of the IBUs.)
+      //
+      InputRange{
+         .input   = postBoilPhName,
+         .valueOf = [](IbuMethods::IbuCalculationParms const & parms) { return parms.postBoilPh; },
+         .min     = 5.22,
+         .max     = 5.70,
+         .unit    = nullptr,
+         .source  = "J-P Hosom, \"The Effect of pH on Utilization and IBUs\" (post-boil pH of the samples measured)",
+      },
+      //
+      // SMPH's gravity adjustment was fitted to data from about 1.030 to 1.075, and only affects hops in the boil for
+      // 30 minutes or more.
+      //
+      InputRange{
+         .input   = QT_TRANSLATE_NOOP("IbuMethods", "original gravity"),
+         .valueOf = [](IbuMethods::IbuCalculationParms const & parms) -> std::optional<double> {
+            if (parms.postBoilAddition || parms.timeInBoil_minutes < 30.0) {
+               return std::nullopt;
+            }
+            return parms.originalGravity_sg;
+         },
+         .min     = 1.030,
+         .max     = 1.075,
+         .unit    = &Measurement::Units::specificGravity,
+         .source  = "J-P Hosom, \"Specific Gravity and IBUs\"",
+      },
+   };
+
+   //
+   // Formulae that don't model pH assume ordinary wort.  For the range of "ordinary", we use the range of Kappler's
+   // data on pH and IAA utilization (pH 5.0 to 6.0), which Hosom uses as the basis for SMPH's IAA pH adjustment.
+   // This is our judgement rather than anything the authors of these formulae say, which is why we report it
+   // differently (see IbuMethods::RangeProblem::Kind::NotModelled).  In practice, it flags kettle sours.
+   //
+   constexpr InputRange ordinaryWortPh {
+      .input   = postBoilPhName,
+      .valueOf = [](IbuMethods::IbuCalculationParms const & parms) { return parms.postBoilPh; },
+      .min     = 5.0,
+      .max     = 6.0,
+      .unit    = nullptr,
+      .source  = "Kappler's data, as used in J-P Hosom, \"The Effect of pH on Utilization and IBUs\"",
+   };
+
+   /**
     * \brief What we need to know about each IBU formula itself (as opposed to its names, which are in the string and
     *        display name mappings below).  See https://github.com/Brewtarget/brewtarget/issues/1213.
     */
@@ -943,6 +1016,10 @@ namespace {
       bool usesHoppingRateFactor;
       //! See \c IbuMethods::modelsDryHopBitterness
       bool modelsDryHopBitterness;
+      //! See \c IbuMethods::modelsPh
+      bool modelsPh;
+      //! Ranges of inputs the formula was fitted to, where known -- see \c InputRange
+      std::span<InputRange const> inputRanges;
       Ibu::Breakdown (*calculate)(IbuMethods::IbuCalculationParms const & parms);
    };
 
@@ -956,6 +1033,8 @@ namespace {
          .handlesHopForm              = false,
          .usesHoppingRateFactor       = false,
          .modelsDryHopBitterness      = false,
+         .modelsPh                    = false,
+         .inputRanges                 = {},
          .calculate                   = tinseth,
       },
       FormulaInfo{
@@ -964,6 +1043,8 @@ namespace {
          .handlesHopForm              = false,
          .usesHoppingRateFactor       = false,
          .modelsDryHopBitterness      = false,
+         .modelsPh                    = false,
+         .inputRanges                 = {},
          .calculate                   = rager,
       },
       FormulaInfo{
@@ -972,6 +1053,8 @@ namespace {
          .handlesHopForm              = false,
          .usesHoppingRateFactor       = false,
          .modelsDryHopBitterness      = false,
+         .modelsPh                    = false,
+         .inputRanges                 = {},
          .calculate                   = noonan,
       },
       FormulaInfo{
@@ -980,6 +1063,8 @@ namespace {
          .handlesHopForm              = true,
          .usesHoppingRateFactor       = true,
          .modelsDryHopBitterness      = false,
+         .modelsPh                    = false,
+         .inputRanges                 = {},
          .calculate                   = garetz,
       },
       FormulaInfo{
@@ -988,6 +1073,8 @@ namespace {
          .handlesHopForm              = true,
          .usesHoppingRateFactor       = true,
          .modelsDryHopBitterness      = false,
+         .modelsPh                    = false,
+         .inputRanges                 = {},
          .calculate                   = daniels,
       },
       FormulaInfo{
@@ -996,6 +1083,8 @@ namespace {
          .handlesHopForm              = false,
          .usesHoppingRateFactor       = false,
          .modelsDryHopBitterness      = false,
+         .modelsPh                    = false,
+         .inputRanges                 = {},
          .calculate                   = mIbu,
       },
       FormulaInfo{
@@ -1004,6 +1093,8 @@ namespace {
          .handlesHopForm              = true,
          .usesHoppingRateFactor       = false,
          .modelsDryHopBitterness      = false,
+         .modelsPh                    = true,
+         .inputRanges                 = smphInputRanges,
          .calculate                   = smph,
       },
    };
@@ -1114,6 +1205,59 @@ bool IbuMethods::handlesHopForm(Ibu::Formula const ibuFormula) {
 
 bool IbuMethods::modelsDryHopBitterness(Ibu::Formula const ibuFormula) {
    return formulaInfo(ibuFormula).modelsDryHopBitterness;
+}
+
+bool IbuMethods::modelsPh(Ibu::Formula const ibuFormula) {
+   return formulaInfo(ibuFormula).modelsPh;
+}
+
+QList<IbuMethods::RangeProblem> IbuMethods::checkInputRanges(IbuMethods::IbuCalculationParms const & parms) {
+   QList<RangeProblem> problems;
+   auto check = [&](InputRange const & range, RangeProblem::Kind const kind) {
+      std::optional<double> const value = range.valueOf(parms);
+      if (value && (*value < range.min || *value > range.max)) {
+         problems.append(RangeProblem{
+            .kind    = kind,
+            .formula = IbuMethods::formula,
+            .input   = range.input,
+            .value   = *value,
+            .min     = range.min,
+            .max     = range.max,
+            .unit    = range.unit,
+            .source  = range.source,
+         });
+      }
+      return;
+   };
+
+   FormulaInfo const & info = formulaInfo(IbuMethods::formula);
+   for (InputRange const & range : info.inputRanges) {
+      check(range, RangeProblem::Kind::OutsideData);
+   }
+   if (!info.modelsPh) {
+      check(ordinaryWortPh, RangeProblem::Kind::NotModelled);
+   }
+   return problems;
+}
+
+QString IbuMethods::RangeProblem::description() const {
+   auto display = [this](double const amount) {
+      if (!this->unit) {
+         return QString::number(amount, 'f', 2);
+      }
+      return Measurement::displayAmount(Measurement::Amount{amount, *this->unit}, 3);
+   };
+   QString const formulaName  = IbuMethods::formulaDisplayNames[this->formula];
+   QString const inputName    = QCoreApplication::translate("IbuMethods", this->input);
+   QString const valueText    = display(this->value);
+   QString const rangeText    = QString("%1 – %2").arg(display(this->min), display(this->max));
+   QString const sourceText   = QObject::tr("Source: %1").arg(this->source);
+   if (this->kind == RangeProblem::Kind::NotModelled) {
+      return QObject::tr("%1 doesn't take account of %2, so assumes it is in the normal range for wort (%3), but it "
+                         "is %4.").arg(formulaName, inputName, rangeText, valueText) + " " + sourceText;
+   }
+   return QObject::tr("%1: %2 of %3 is outside the range of the data the formula is based on (%4), so the result is "
+                      "an extrapolation.").arg(formulaName, inputName, valueText, rangeText) + " " + sourceText;
 }
 
 double IbuMethods::garetzHoppingRateFactor(double const totalIbusBeforeHoppingRateFactor,
