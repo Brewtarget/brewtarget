@@ -1,6 +1,7 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * database/ObjectStoreTyped.h is part of Brewtarget, and is copyright the following authors 2021-2026:
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -200,6 +201,11 @@ public:
          ne->hardDeleteOwnedEntities();
          // Base class does the heavy lifting on removing the NamedEntity from the DB
          this->ObjectStore::defaultHardDelete(id);
+         // If the database row was not removed, defaultHardDelete leaves the object in the cache.  Keep its key so
+         // the in-memory object still matches the stored row.  Owned entities already deleted above are not restored.
+         if (this->contains(id)) {
+            return ne;
+         }
          // Some related entities can only be deleted after the thing to which they are related has been removed from
          // the database.  This is the opportunity to do that.
          ne->hardDeleteOrphanedEntities();

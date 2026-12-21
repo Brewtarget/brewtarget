@@ -1,6 +1,7 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
  * database/ObjectStore.cpp is part of Brewtarget, and is copyright the following authors 2021-2026:
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -2235,6 +2236,16 @@ std::shared_ptr<QObject> ObjectStore::defaultHardDelete(int id) {
       qCritical() <<
          Q_FUNC_INFO << "Error executing database query " << queryString << ": " << sqlQuery.lastError().text();
       qCritical().noquote() << Q_FUNC_INFO << Logging::getStackTrace();
+      return object;
+   }
+
+   // exec() only means the statement ran.  SQLite can report success while deleting no rows, and dropping the cache
+   // entry in that case would leave the object in the database but invisible to the rest of the program.
+   auto const rowsAffected = sqlQuery.numRowsAffected();
+   if (rowsAffected != 1) {
+      qWarning() <<
+         Q_FUNC_INFO << "Hard delete of" << this->pimpl->m_className << "#" << id << "affected" << rowsAffected <<
+         "rows; leaving the object in the cache";
       return object;
    }
 
