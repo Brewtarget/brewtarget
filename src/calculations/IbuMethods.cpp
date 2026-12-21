@@ -30,6 +30,7 @@
 
 #include <QCoreApplication>
 #include <QDebug>
+#include <QLocale>
 #include <QObject>
 #include <QString>
 #include <qglobal.h> // For Q_ASSERT and Q_UNREACHABLE
@@ -1243,7 +1244,8 @@ QList<IbuMethods::RangeProblem> IbuMethods::checkInputRanges(IbuMethods::IbuCalc
 QString IbuMethods::RangeProblem::description() const {
    auto display = [this](double const amount) {
       if (!this->unit) {
-         return QString::number(amount, 'f', 2);
+         // Use the locale, so the decimal separator matches the other figures in the UI
+         return QLocale().toString(amount, 'f', 2);
       }
       return Measurement::displayAmount(Measurement::Amount{amount, *this->unit}, 3);
    };
@@ -1254,10 +1256,10 @@ QString IbuMethods::RangeProblem::description() const {
    QString const sourceText   = QObject::tr("Source: %1").arg(this->source);
    if (this->kind == RangeProblem::Kind::NotModelled) {
       return QObject::tr("%1 doesn't take account of %2, so assumes it is in the normal range for wort (%3), but it "
-                         "is %4.").arg(formulaName, inputName, rangeText, valueText) + " " + sourceText;
+                         "is %4.").arg(formulaName, inputName, rangeText, valueText) + "\n" + sourceText;
    }
    return QObject::tr("%1: %2 of %3 is outside the range of the data the formula is based on (%4), so the result is "
-                      "an extrapolation.").arg(formulaName, inputName, valueText, rangeText) + " " + sourceText;
+                      "an extrapolation.").arg(formulaName, inputName, valueText, rangeText) + "\n" + sourceText;
 }
 
 double IbuMethods::garetzHoppingRateFactor(double const totalIbusBeforeHoppingRateFactor,

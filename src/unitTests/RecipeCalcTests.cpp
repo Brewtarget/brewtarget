@@ -3849,7 +3849,7 @@ void RecipeCalcTests::testKettleSouring() {
    QCOMPARE(rangeProblems.first().kind, IbuMethods::RangeProblem::Kind::OutsideData);
    QVERIFY(fuzzyComp(rangeProblems.first().value, 3.3, 0.0001));
    qDebug() << Q_FUNC_INFO << "IBU range warning:" << recipe->ibuRangeWarning();
-   QVERIFY(recipe->ibuRangeWarning().contains("3.30"));
+   QVERIFY(recipe->ibuRangeWarning().contains(QLocale().toString(3.3, 'f', 2)));
 
    // Other formulae don't use pH, so warn that they don't take account of it
    IbuMethods::formula = Ibu::Formula::Tinseth;

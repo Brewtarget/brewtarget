@@ -2101,14 +2101,27 @@ void MainWindow::showChanges(QMetaProperty* prop) {
 
    //
    // If any inputs to the IBU calculation are outside the range the IBU formula was designed for, we add a warning sign
-   // (U+26A0) to the IBU label, with the details in its tooltip.  (A separate icon would take up space in the layout
-   // even when hidden.)  NB: tr("IBU") needs to match the label's text in mainWindow.ui, so that it gets the same
-   // translation.
+   // to the IBU label, with the details in its tooltip.  (A separate icon would take up space in the layout even when
+   // hidden.)  NB: tr("IBU") needs to match the label's text in mainWindow.ui, so that it gets the same translation.
    //
    QString const ibuRangeWarning = this->pimpl->m_recipeObs->ibuRangeWarning();
-   this->bitternessIBULabel->setText(
-      ibuRangeWarning.isEmpty() ? tr("IBU") : QString("%1 %2").arg(tr("IBU")).arg(QChar{0x26A0})
-   );
+   if (ibuRangeWarning.isEmpty()) {
+      this->bitternessIBULabel->setText(tr("IBU"));
+   } else {
+      //
+      // I've tried a couple of approaches here.  Using Unicode character ⚠ (U+26A0) works, but is a bit bland.  The
+      // next character in the range (U+26A0) is more colourful, but doesn't render properly in every font.  So we go
+      // the hard way and use markup to insert our own image.
+      //
+      QFontMetrics const fontMetrics(this->bitternessIBULabel->font());
+      int const iconSize = fontMetrics.height(); // Alternatively, .capHeight() would be a bit smaller.
+      this->bitternessIBULabel->setText(
+         QString{
+            "%1 <img src=\":/images/warning.svg\" width=\"%2\" height=\"%2\" style=\"vertical-align: middle;\">"
+         }.arg(tr("IBU")).arg(iconSize)
+      );
+   }
+
    this->bitternessIBULabel->setToolTip(ibuRangeWarning);
    this->bitternessIBULabel->setAccessibleDescription(ibuRangeWarning);
 
