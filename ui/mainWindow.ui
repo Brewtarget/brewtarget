@@ -776,38 +776,11 @@
                      </widget>
                     </item>
                     <item row="3" column="0">
-                     <layout class="QHBoxLayout" name="horizontalLayout_bitternessIbu">
-                      <item>
-                       <widget class="QLabel" name="bitternessIBULabel">
-                        <property name="text">
-                         <string>IBU</string>
-                        </property>
-                       </widget>
-                      </item>
-                      <item>
-                       <widget class="QLabel" name="label_ibuRangeWarning">
-                        <property name="toolTip">
-                         <string/>
-                        </property>
-                        <property name="text">
-                         <string/>
-                        </property>
-                       </widget>
-                      </item>
-                      <item>
-                       <spacer name="horizontalSpacer_bitternessIbu">
-                        <property name="orientation">
-                         <enum>Qt::Horizontal</enum>
-                        </property>
-                        <property name="sizeHint" stdset="0">
-                         <size>
-                          <width>0</width>
-                          <height>0</height>
-                         </size>
-                        </property>
-                       </spacer>
-                      </item>
-                     </layout>
+                     <widget class="QLabel" name="bitternessIBULabel">
+                      <property name="text">
+                       <string>IBU</string>
+                      </property>
+                     </widget>
                     </item>
                     <item row="0" column="1">
                      <widget class="StyleRangeWidget" name="styleRangeWidget_og" native="true">

@@ -56,7 +56,7 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   culture added in the mash or boil no longer affects the final gravity, and, with SMPH, a kettle souring step's end
   pH is used to estimate the post-boil pH if no boil step has one
 
-* Warning symbol next to the IBU figure when the recipe is outside the conditions the chosen IBU formula was designed
+* Warning symbol on the IBU label when the recipe is outside the conditions the chosen IBU formula was designed
   for (eg wort pH outside the range of the data SMPH is based on, or a kettle sour with a formula that ignores pH)
 
 ### Bug Fixes

@@ -191,9 +191,9 @@ For all of the formulas:
 * Pre-hopped extracts are not counted.  To include the bitterness of a pre-hopped kit, add a hop to the recipe and
   adjust its amount until it gives the IBUs stated on the kit.
 
-If a warning symbol appears next to *Bitterness (IBU)* on the Recipe tab, the recipe is outside the conditions the
-chosen IBU formula was designed for, so treat the IBUs as a rough estimate.  Hover over the symbol for details.  There
-are two kinds of warning:
+If the *IBU* label on the Recipe tab has a warning symbol (⚠) after it, the recipe is outside the conditions the chosen
+IBU formula was designed for, so treat the IBUs as a rough estimate.  Hover over the label for details.  There are two
+kinds of warning:
 
 * An input is outside the range of the experimental data the formula is based on, so the formula is extrapolating.
   Currently, this is only checked for SMPH, whose author has published the data behind it: the pH of the wort, and
