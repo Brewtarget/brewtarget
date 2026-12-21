@@ -97,6 +97,15 @@ private slots:
     */
    void testIbuFormulas();
 
+   /**
+    * \brief \c IbuMethods::UtilizationTable lookups (both step conventions, linear interpolation, clamping, and tables
+    *        that depend on gravity as well as time), plus the flags from IbuMethods' table of formulae
+    */
+   void testUtilizationTable();
+
+   //! \brief \c IbuMethods::checkInputRanges, ie which IBU inputs are outside the range the formula was designed for
+   void testIbuInputRanges();
+
    //! \brief Unit test: verify we can set and read inventory via Qt Properties
    void testInventory();
 

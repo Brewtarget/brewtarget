@@ -118,6 +118,7 @@
       <file alias="images/testtube.svg"              >images/testtube.svg</file>
       <file alias="images/title.svg">images/title.svg</file>
       <file alias="images/title.png">images/title.png</file>
+      <file alias="images/warning.svg"               >images/warning.svg</file>
       <file alias="images/yeastVial.svg"             >images/yeastVial.svg</file>
       <!-- Schemas -->
       <file alias="schemas/beerxml/v1/BeerXml.xsd"             >schemas/beerxml/v1/BeerXml.xsd</file>

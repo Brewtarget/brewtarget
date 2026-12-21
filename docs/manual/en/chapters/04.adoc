@@ -34,7 +34,9 @@ another and with what came out of the fermenter.
 
 *IBU* is the formula for bitterness.  Click the small round *i* button next to it for a summary of each formula.  If you are not
 sure, Tinseth is the most widely used.  If you add hops after flameout (eg in the whirlpool), only mIBU and SMPH give
-them any bitterness, and they need the post-boil steps of the recipe's boil profile to do so.
+them any bitterness, and they need the post-boil steps of the recipe's boil profile to do so.  If a recipe is outside
+the conditions the chosen formula was designed for (eg a kettle sour, whose pH is far below that of ordinary wort), the
+*IBU* label on the Recipe tab has a warning symbol (⚠) after it -- see *Bitterness* in the appendix on calculations.
 
 *Color* is the formula for converting the colour of the grains and other fermentables into the colour of the beer.
 All three start from the same figure (malt colour units, ie the colour of each fermentable times its weight, divided

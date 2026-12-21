@@ -157,7 +157,7 @@ the boil in minutes and _G_ is the average gravity of the wort while the hops ar
 |Utilisation is a tanh curve of the boil time, reduced for wort gravities above 1.050.
 
 |Noonan
-|Utilisation is a polynomial of the boil time, reduced for wort gravities above 1.050.
+|Utilisation from Noonan's tables of boil times (as given by Michael Hall), reduced for wort gravities above 1.050.
 
 |Garetz
 |Utilisation from a table of boil times, with no bitterness from hops boiled for less than 10 minutes.  Corrections for
@@ -168,14 +168,14 @@ the gravity of the wort, for hop form, and for very heavy hopping (which gives l
 Rager and the same heavy-hopping correction as Garetz.
 
 |mIBU
-|By Mark Hosom.  As Tinseth, but also counts the bitterness from hops in the hot wort after the boil, eg while it
+|By John-Paul Hosom.  As Tinseth, but also counts the bitterness from hops in the hot wort after the boil, eg while it
 cools or during a whirlpool or hop stand.
 
 |SMPH
-|By Mark Hosom.  A much more detailed model, which counts bitterness from compounds other than iso-alpha acids as well,
-and allows for: how much alpha acid can dissolve in the wort; the age of the hops; the pH of the wort; and the
-bitterness lost during fermentation, which depends on the yeast's flocculation, the clarity of the wort and what
-happens to the krausen.
+|By John-Paul Hosom.  A much more detailed model, which counts bitterness from compounds other than iso-alpha acids
+as well, and allows for: how much alpha acid can dissolve in the wort; the age of the hops; the pH of the wort; and the
+bitterness lost during fermentation, which depends on the yeast's flocculation, the clarity of the wort and what happens
+to the krausen.
 |===
 
 For all of the formulas:
@@ -190,6 +190,19 @@ For all of the formulas:
   own brewery.
 * Pre-hopped extracts are not counted.  To include the bitterness of a pre-hopped kit, add a hop to the recipe and
   adjust its amount until it gives the IBUs stated on the kit.
+
+If the *IBU* label on the Recipe tab has a warning symbol (⚠) after it, the recipe is outside the conditions the chosen
+IBU formula was designed for, so treat the IBUs as a rough estimate.  Hover over the label for details.  There are two
+kinds of warning:
+
+* An input is outside the range of the experimental data the formula is based on, so the formula is extrapolating.
+  Currently, this is only checked for SMPH, whose author has published the data behind it: the pH of the wort, and
+  the original gravity (for hops boiled for 30 minutes or more).
+* The formula doesn't take account of an input at all, but the recipe's value is well outside what is normal.
+  Currently, this is the pH of the wort (eg for a kettle sour), for all the formulas except SMPH.
+
+Most of the other formulas were published without saying what data they were based on, so the absence of a warning
+means only that there is no _known_ problem, not that the IBUs are accurate.
 
 The IBU/GU ratio on the Recipe tab is the IBUs divided by the OG points, eg 35 IBU in a beer of 1.048 gives 0.73.
 
@@ -207,6 +220,10 @@ measured as a percentage of the target for each ion, so that being 10 ppm out on
 The salts are assumed to go into all the water, mash and sparge, and the *% RO* figures dilute the base water with
 reverse osmosis water before anything is added.
 
+Water agents you add at a later stage than the mash (eg salts in the kettle, or acid in the fermenter), or at a
+*Souring Wort* mash step, count towards the final water profile, but not towards the mash pH, and Auto-Adjust doesn't
+change them.
+
 ==== Mash pH
 
 The mash pH is estimated using Kai Troester's model:
@@ -221,7 +238,7 @@ where:
   beer, and from how much of the colour comes from crystal and roasted malts, as dark malts are more acidic.
 * RA is the residual alkalinity of the mash water, in mEq/L, by Kolbach's formula: alkalinity − calcium/3.5 −
   magnesium/7 (all in mEq/L).
-* The acid is from acid additions and acidulated malt.
+* The acid is from acid additions in the mash and acidulated malt.
 * 50 is how many milliequivalents of acid it takes to lower the pH of the mash by 1 per kg of grain (in reality, this
   varies from about 30 to 60 depending on the malt).
 

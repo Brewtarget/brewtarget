@@ -573,9 +573,12 @@ namespace {
       // Note that we include a comment here to ensure we don't have multiple mappings from "Infusion"
       {MashStep::Type::FlySparge  , "Infusion<!-- Fly Sparge -->"   },
       {MashStep::Type::BatchSparge, "Infusion<!-- Batch Sparge -->" },
-      // Similarly, BeerJSON adds another couple of mash step types
-      {MashStep::Type::SouringMash, "Decoction<!-- Souring Mash -->"},
-      {MashStep::Type::SouringWort, "Decoction<!-- Souring Wort -->"},
+      // Similarly, BeerJSON adds another couple of mash step types.  The nearest BeerXML type is "Temperature" (holding
+      // the mash or wort at a temperature, without adding water).  ("Decoction" would mean boiling part of the mash.)
+      // NB: BeerXML has no way to say a step is souring, and no pH fields, so this information is lost if a recipe is
+      //     exported to BeerXML.  Use dotBeer or BeerJSON to keep it.
+      {MashStep::Type::SouringMash, "Temperature<!-- Souring Mash -->"},
+      {MashStep::Type::SouringWort, "Temperature<!-- Souring Wort -->"},
    };
    template<> XmlRecordDefinition const BEER_XML_RECORD_DEFN<MashStep> {
       std::in_place_type_t<MashStep>{},

@@ -177,8 +177,8 @@ brewing instructions then name it, and it is not counted when working out the fi
 boil, it doesn't ferment the beer).  If none of the boil steps has an end pH, the SMPH IBU calculation works out the
 post-boil pH from the *End Acidity* of a *Souring Wort* step (assuming, as SMPH does, that boiling lowers the pH by
 0.1 an hour).  The low pH of soured wort noticeably reduces hop utilization, although it is outside the range of pH
-that SMPH's pH adjustments were measured over, so treat the result as a rough estimate.  If you treat mash and sparge water separately, acid added at a *Souring Wort* step doesn't count
-towards the mash pH.
+that SMPH's pH adjustments were measured over, so treat the result as a rough estimate.  (A warning symbol after the
+*IBU* label on the Recipe tab shows this.)  Acid added at a *Souring Wort* step doesn't count towards the mash pH.
 
 The main fields of a step are:
 

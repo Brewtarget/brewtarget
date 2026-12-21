@@ -52,6 +52,7 @@
 AddPropertyName(ABV_pct                )
 AddPropertyName(IBU                    )
 AddPropertyName(IBUs                   )
+AddPropertyName(ibuRangeWarning        )
 AddPropertyName(ageTemp_c              )
 AddPropertyName(age_days               )
 AddPropertyName(ancestorId             )
@@ -140,6 +141,9 @@ class RecipeAdditionYeast;
 class Style;
 class Water;
 class Yeast;
+namespace IbuMethods {
+   struct RangeProblem;
+}
 
 
 /*!
@@ -177,6 +181,7 @@ public:
    static QString localisedName_ABV_pct                ();
    static QString localisedName_IBU                    ();
    static QString localisedName_IBUs                   ();
+   static QString localisedName_ibuRangeWarning        ();
    static QString localisedName_ageTemp_c              ();
    static QString localisedName_age_days               ();
    static QString localisedName_ancestorId             ();
@@ -469,6 +474,11 @@ public:
 
    //! \brief IBU contributions from each hop.
    Q_PROPERTY(QList<double> IBUs          READ IBUs                STORED false)
+   /**
+    * \brief If any inputs to the IBU calculation are outside the range the IBU formula was designed for, a description
+    *        of each (translated), separated by blank lines; otherwise empty.  See \c IbuMethods::RangeProblem.
+    */
+   Q_PROPERTY(QString ibuRangeWarning    READ ibuRangeWarning     STORED false)
    //! \brief The calculated wort coming from the mash in liters.
    Q_PROPERTY(double  wortFromMash_l      READ wortFromMash_l      STORED false)
    //! \brief The calculated preboil volume in liters.
@@ -559,21 +569,24 @@ public:
    /**
     * \brief How the brewer adds water agents (salts and acids) to the brewing water:
     *           - \c false (the default): all the water (mash and sparge) is treated together, at the start of the
-    *             brew day, eg in the hot liquor tank.  Each water agent addition is dissolved in all the water, so its
-    *             \c RecipeAddition::step is ignored.
-    *           - \c true: each lot of water is treated separately.  Where a water agent addition goes is then given by
-    *             its \c RecipeAddition::stage and \c RecipeAddition::step:
-    *                - \c Stage::Mash with no step = the mash water (ie the strike water and any other infusions);
-    *                - \c Stage::Mash with a step that is a sparge step = the sparge water (all of it, as we don't
-    *                  distinguish between different sparge steps);
-    *                - \c Stage::Mash with a step that is a souring wort (ie kettle souring) step = not in the
-    *                  mash, as the wort has been run off by then (so as for \c Stage::Boil below);
-    *                - \c Stage::Mash with any other step = the mash water (we don't distinguish between different
-    *                  infusions);
-    *                - any other stage (eg \c Stage::Boil for salts added to the kettle) = not in the mash, so it
-    *                  counts towards the final water profile but not the mash pH.
+    *             brew day, eg in the hot liquor tank.  Each water agent addition at \c Stage::Mash is dissolved in all
+    *             the water, so (with one exception, below) its \c RecipeAddition::step is ignored.
+    *           - \c true: each lot of water is treated separately.  Where a \c Stage::Mash water agent addition goes is
+    *             then also given by its \c RecipeAddition::step.
     *
-    *        Either way, the final water profile (what we compare with \c waterTarget) is that of all the water mixed
+    *        Either way, an addition's \c RecipeAddition::stage and \c RecipeAddition::step say where it goes:
+    *                - any stage other than \c Stage::Mash (eg \c Stage::Boil for salts added to the kettle) = not in
+    *                  the mash, so it counts towards the final water profile but not the mash pH, and the water
+    *                  "Auto-Adjust" leaves it alone;
+    *                - \c Stage::Mash with a step that is a souring wort (ie kettle souring) step = also not in the
+    *                  mash, as the wort has been run off by then (whether or not the water is treated separately);
+    *                - otherwise, if the water is treated together, \c Stage::Mash = all the water;
+    *                - otherwise (ie treated separately), \c Stage::Mash with a step that is a sparge step = the sparge
+    *                  water (all of it, as we don't distinguish between different sparge steps);
+    *                - otherwise, \c Stage::Mash with any other step, or no step = the mash water (ie the strike water
+    *                  and any other infusions, as we don't distinguish between them).
+    *
+    *        In all cases, the final water profile (what we compare with \c waterTarget) is that of all the water mixed
     *        together.  What differs is the mash pH, which depends only on what is in the mash water.
     *
     *        This is stored in dotBeer (as \c water_treated_separately) but is not part of BeerXML or BeerJSON.
@@ -912,6 +925,9 @@ public:
    double        grainsInMash_kg         () const;
    double        grains_kg               () const;
    QList<double> IBUs                    () const;
+   QString       ibuRangeWarning         () const;
+   //! \brief Structured version of \c ibuRangeWarning
+   QList<IbuMethods::RangeProblem> ibuRangeProblems() const;
 
    /**
     * \brief It's useful to have this templated way of getting all the \c NamedEntity objects of a particular type (eg

@@ -82,6 +82,13 @@ private slots:
    void testKettleSouringAcid();
 
    /**
+    * \brief Water agents added after the water has been treated (eg salts in the kettle) count towards the final water
+    *        profile but not the mash pH, whether or not the water is treated separately, and Auto-Adjust leaves them
+    *        alone
+    */
+   void testLaterStageWaterAgents();
+
+   /**
     * \brief The water profiles in \c data/DefaultContent006-MashAndWaterProfiles.beer import, and Auto-Adjust can
     *        match all the style target profiles from RO water using its default salts
     */

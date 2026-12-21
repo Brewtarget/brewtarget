@@ -81,13 +81,12 @@ namespace {
     *
     *        The salts we are calculating are at the same concentration in the mash water as over all the water: either
     *        all the water is treated together, or we split the salts between mash and sparge water in proportion to
-    *        their volumes.  The fixed additions are different if the mash and sparge water are treated separately.
+    *        their volumes.  The fixed additions can be different -- see \c Inputs::fixedMash_ppm.
     */
    double mashAddedPpm(WaterAutoAdjuster::Inputs const & inputs,
                        QMap<Misc::WaterAgentType, double> const & amounts_g,
                        Water::MineralIon const ion) {
-      double const fixed_ppm = ppmOf(inputs.treatedSeparately ? inputs.fixedMash_ppm : inputs.fixed_ppm, ion);
-      return fixed_ppm + calculatedPpm(inputs, amounts_g, ion);
+      return ppmOf(inputs.fixedMash_ppm, ion) + calculatedPpm(inputs, amounts_g, ion);
    }
 
    double totalGrain_kg(WaterAutoAdjuster::Inputs const & inputs) {
@@ -401,34 +400,43 @@ namespace {
    }
 
    Destination destinationOf(Recipe const & recipe, RecipeAdditionMisc const & addition) {
-      if (!recipe.waterTreatedSeparately()) {
-         return Destination::AllWater;
-      }
+      //
+      // Whether the water is treated together or separately is about how the brewing water is treated.  Something the
+      // brewer adds at a later stage (eg calcium chloride in the kettle, or lactic acid in the fermenter) is not water
+      // treatment in either case, so never goes in the mash.
+      //
       if (addition.stage() != RecipeAddition::Stage::Mash) {
          return Destination::Elsewhere;
       }
-      auto const step = addition.step();
-      auto const mash = recipe.mash();
-      if (!step || !mash) {
-         return Destination::MashWater;
-      }
+
       //
       // NB: This relies on the step number pointing at the right mash step.  When mash steps are reordered, inserted or
       //     deleted, Recipe::renumberAdditionSteps keeps it up to date.
       //
-      auto const mashSteps = mash->mashSteps();
-      if (*step >= 1 && *step <= mashSteps.size()) {
-         auto const & mashStep = mashSteps[*step - 1];
-         if (mashStep->isSparge()) {
-            return Destination::SpargeWater;
+      auto const step = addition.step();
+      auto const mash = recipe.mash();
+      std::shared_ptr<MashStep> mashStep;
+      if (step && mash) {
+         auto const mashSteps = mash->mashSteps();
+         if (*step >= 1 && *step <= mashSteps.size()) {
+            mashStep = mashSteps[*step - 1];
          }
-         //
-         // By the time of a souring wort (ie kettle souring) step, the wort has been run off, so something added then
-         // (eg lactic acid to lower the pH before pitching) doesn't go into the mash or sparge water.
-         //
-         if (mashStep->isWortSouring()) {
-            return Destination::Elsewhere;
-         }
+      }
+
+      //
+      // By the time of a souring wort (ie kettle souring) step, the wort has been run off, so something added then (eg
+      // lactic acid to lower the pH before pitching) doesn't go into the mash or sparge water.  This is a point in the
+      // process rather than a question of how the water is treated, so it applies either way.
+      //
+      if (mashStep && mashStep->isWortSouring()) {
+         return Destination::Elsewhere;
+      }
+
+      if (!recipe.waterTreatedSeparately()) {
+         return Destination::AllWater;
+      }
+      if (mashStep && mashStep->isSparge()) {
+         return Destination::SpargeWater;
       }
       return Destination::MashWater;
    }
@@ -518,19 +526,25 @@ namespace {
       }
       double const amount_g = saltAmount_g(addition);
       //
-      // Whichever water it goes in, it all ends up mixed together, so it counts towards the final water profile.
-      // Carbonate (eg from chalk) counts towards alkalinity.
+      // Whichever water it goes in (or if it's added later, eg to the kettle), it all ends up mixed together, so it
+      // counts towards the final water profile.  Carbonate (eg from chalk) counts towards alkalinity.
       //
-      // If the water is treated separately, only additions to the mash water count towards the mash pH, at their
-      // concentration in the mash water.
+      // Only additions to the mash water count towards the mash pH, at their concentration in the mash water.
       //
-      bool const inMashWater = (destination == Destination::MashWater && inputs.mashWater_l > 0.0);
+      // If it's in the mash, this is the volume it's dissolved in.  (If the water is treated together, an addition is
+      // at the same concentration in the mash water as in all the water.)
+      double mashDilution_l = 0.0;
+      if (destination == Destination::AllWater) {
+         mashDilution_l = inputs.totalWater_l;
+      } else if (destination == Destination::MashWater) {
+         mashDilution_l = inputs.mashWater_l;
+      }
       auto addIon = [&](Water::MineralIon const ion) {
          // ppm × liters
          double const amount_ppmL = amount_g * WaterAutoAdjuster::concentrationPerGramPerLiter_ppm(ion, waterAgentType);
          inputs.fixed_ppm[ion] += amount_ppmL / inputs.totalWater_l;
-         if (inMashWater) {
-            inputs.fixedMash_ppm[ion] += amount_ppmL / inputs.mashWater_l;
+         if (mashDilution_l > 0.0) {
+            inputs.fixedMash_ppm[ion] += amount_ppmL / mashDilution_l;
          }
          return;
       };

@@ -19,19 +19,24 @@
 #include "calculations/IbuMethods.h"
 
 #include <algorithm>        // For std::max, std::min
-#include <initializer_list>
+#include <array>
 #include <limits>
 #include <numbers>          // For std::numbers::pi
-#include <utility>          // For std::pair
+#include <span>
+#include <utility>          // For std::move
+#include <vector>
 
 #include <cmath>
 
+#include <QCoreApplication>
 #include <QDebug>
+#include <QLocale>
 #include <QObject>
 #include <QString>
 #include <qglobal.h> // For Q_ASSERT and Q_UNREACHABLE
 
 #include "calculations/Algorithms.h"
+#include "measurement/Measurement.h"
 #include "measurement/PhysicalConstants.h"
 #include "measurement/Unit.h"
 #include "model/Fermentation.h"
@@ -214,51 +219,52 @@ namespace {
       if (parms.postBoilAddition) {
          return {};
       }
-      double const volumeFactor = (Measurement::Units::us_gallons.toCanonical(5.0).quantity)/ parms.postBoilVolume_liters;
-      double const hopsFactor = parms.hops_grams/ (Measurement::Units::ounces.toCanonical(1.0).quantity * 1000.0);
-      static const Polynomial p(Polynomial() << 0.7000029428 << -0.08868853463 << 0.02720809386 << -0.002340415323 << 0.00009925450081 << -0.000002102006144 << 0.00000002132644293 << -0.00000000008229488217);
 
-      //using 60 minutes as a general table
-      static double const utilizationFactorTable[4][2] =  {
-                        {1.050, 1},
-                        {1.065, 0.9286},
-                        {1.085, 0.8571},
-                        {1.100, 0.75}
-                     };
-
-      double utilizationFactor;
-
-      if (parms.wortGravity_sg <= utilizationFactorTable[0][0]) {
-         utilizationFactor = utilizationFactorTable[0][1];
-      } else if (parms.wortGravity_sg <= utilizationFactorTable[1][0]) {
-         utilizationFactor = utilizationFactorTable[1][1];
-      } else if (parms.wortGravity_sg <= utilizationFactorTable[2][0]) {
-         utilizationFactor = utilizationFactorTable[2][1];
-      } else {
-         utilizationFactor = utilizationFactorTable[3][1];
-      }
-
-      return {
-         .boil_ibus =
-            volumeFactor * ( hopsFactor * (100 * parms.AArating) * p.eval(parms.timeInBoil_minutes) ) * utilizationFactor
+      //
+      // Noonan's method comes as tables in his book ("New Brewing Lager Beer", Brewers Publications, 1996).  We use the
+      // values given by Michael L. Hall in "What's Your IBU?" (Zymurgy Special Edition, 1997), Table 1 (utilization by
+      // boil time) and Table 2 (boil gravity correction factors).  Per Hall, the overall utilization is the boil time
+      // utilization multiplied by the gravity correction.  (Hall notes that Noonan only gives his gravity correction
+      // implicitly, in table form, so this is Hall's reading of Noonan's tables.)
+      //
+      // NB: We used to use a degree 7 polynomial fitted to the utilization table.  This went badly wrong between table
+      //     points above 60 minutes -- eg giving nearly three times the IBUs for an 80 minute addition, and negative
+      //     IBUs above about 92 minutes.
+      //
+      // Hall gives utilization every 2.5 minutes, up to 90 minutes.  (His values are themselves linear between Noonan's
+      // points, so we interpolate linearly between them.)  Beyond 90 minutes, we assume no further increase.
+      //
+      static IbuMethods::UtilizationTable const utilizationTable{
+         {IbuMethods::UtilizationTable::Lookup::Linear,
+          { 0.0,  2.5,  5.0,  7.5, 10.0, 12.5, 15.0, 17.5, 20.0, 22.5, 25.0, 27.5, 30.0,
+                 32.5, 35.0, 37.5, 40.0, 42.5, 45.0, 47.5, 50.0, 52.5, 55.0, 57.5, 60.0,
+                 62.5, 65.0, 67.5, 70.0, 72.5, 75.0, 77.5, 80.0, 82.5, 85.0, 87.5, 90.0}},
+          { 5.0,  5.0,  5.0,  5.8,  6.5,  7.2,  8.0,  9.2, 10.3, 11.5, 12.7, 13.8, 15.0,
+                 16.1, 17.2, 18.2, 19.3, 20.4, 21.5, 22.6, 23.7, 24.8, 25.8, 26.9, 28.0,
+                 28.2, 28.5, 28.8, 29.0, 29.2, 29.5, 29.8, 30.0, 30.2, 30.5, 30.8, 31.0}
       };
-   }
 
-   /**
-    * \brief Look up a utilization (in percent) from a table of (upper bound of boil time, utilization) pairs, where the
-    *        boil time ranges are of the form (previous upper bound, this upper bound].  Boil times beyond the last
-    *        entry get the last entry's utilization.
-    */
-   double lookUpUtilization_pct(std::initializer_list<std::pair<double, double>> const table,
-                                double const timeInBoil_minutes) {
-      double utilization_pct = 0.0;
-      for (auto const & [upperBound_minutes, entryUtilization_pct] : table) {
-         utilization_pct = entryUtilization_pct;
-         if (timeInBoil_minutes <= upperBound_minutes) {
-            break;
+      //
+      // Hall gives Noonan's gravity correction for 30 and 60 minute boils.  The keys are the upper bounds of each
+      // gravity band -- eg 1.050 and below is 1.0, and above 1.050 up to 1.065 is 0.9333 (30 min) or 0.9286 (60 min).
+      // Above 1.100 (the end of Hall's table) we use the last band.  For boil times between 30 and 60 minutes, we
+      // interpolate linearly between the two columns; outside that, we use the nearer column.
+      //
+      static IbuMethods::UtilizationTable const gravityCorrectionTable{
+         {IbuMethods::UtilizationTable::Lookup::Linear, {30.0, 60.0}},
+         {IbuMethods::UtilizationTable::Lookup::StepUpperBound, {1.050 , 1.065 , 1.075 , 1.085 , 1.100 }},
+         {
+            {1.0000, 0.9333, 0.8667, 0.8667, 0.8000}, // 30 minutes
+            {1.0000, 0.9286, 0.8571, 0.8214, 0.7500}, // 60 minutes
          }
-      }
-      return utilization_pct;
+      };
+
+      double const utilization_pct   = utilizationTable.lookUp(parms.timeInBoil_minutes);
+      double const gravityCorrection = gravityCorrectionTable.lookUp(parms.timeInBoil_minutes, parms.wortGravity_sg);
+      double const result =
+         (utilization_pct / 100.0) * gravityCorrection * parms.AArating * parms.hops_grams * 1000.0 /
+         parms.postBoilVolume_liters;
+      return {.boil_ibus = result};
    }
 
    /**
@@ -308,20 +314,12 @@ namespace {
       // Garetz's utilization table.  Note that there is no utilization below 10 minutes.  Values are as tabulated by
       // Michael Hall, who gives values to 90 minutes; we assume no further increase beyond that.
       //
-      double utilization_pct = lookUpUtilization_pct({{10.0,  0.0},
-                                                      {15.0,  2.0},
-                                                      {20.0,  5.0},
-                                                      {25.0,  8.0},
-                                                      {30.0, 11.0},
-                                                      {35.0, 14.0},
-                                                      {40.0, 16.0},
-                                                      {45.0, 18.0},
-                                                      {50.0, 19.0},
-                                                      {60.0, 20.0},
-                                                      {70.0, 21.0},
-                                                      {80.0, 22.0},
-                                                      {90.0, 23.0}},
-                                                     parms.timeInBoil_minutes);
+      static IbuMethods::UtilizationTable const utilizationTable{
+         {IbuMethods::UtilizationTable::Lookup::StepUpperBound,
+          {10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 60.0, 70.0, 80.0, 90.0}},
+          { 0.0,  2.0,  5.0,  8.0, 11.0, 14.0, 16.0, 18.0, 19.0, 20.0, 21.0, 22.0, 23.0}
+      };
+      double utilization_pct = utilizationTable.lookUp(parms.timeInBoil_minutes);
       if (isPelletOrPowder(parms) && parms.timeInBoil_minutes <= 30.0) {
          utilization_pct *= 1.10;
       }
@@ -366,27 +364,17 @@ namespace {
       }
 
       //
-      // Here the time ranges are [lower bound, next lower bound), so we use "upper bound" values just below the next
-      // lower bound.  Eg 0-9 minutes (inclusive) is 5% for whole hops, and 10 minutes is in the next band.
+      // Here the time ranges are [lower bound, next lower bound), eg 0-9 minutes (inclusive) is 5% for whole hops, and
+      // 10 minutes is in the next band.
       //
-      static double constexpr justUnder = 1.0e-9;
-      double const utilization_pct = isPelletOrPowder(parms) ?
-         lookUpUtilization_pct({{10.0 - justUnder,  6.0},
-                                {20.0 - justUnder, 15.0},
-                                {30.0 - justUnder, 19.0},
-                                {45.0 - justUnder, 24.0},
-                                {60.0 - justUnder, 27.0},
-                                {75.0 - justUnder, 30.0},
-                                {std::numeric_limits<double>::max(), 34.0}},
-                               parms.timeInBoil_minutes) :
-         lookUpUtilization_pct({{10.0 - justUnder,  5.0},
-                                {20.0 - justUnder, 12.0},
-                                {30.0 - justUnder, 15.0},
-                                {45.0 - justUnder, 19.0},
-                                {60.0 - justUnder, 22.0},
-                                {75.0 - justUnder, 24.0},
-                                {std::numeric_limits<double>::max(), 27.0}},
-                               parms.timeInBoil_minutes);
+      static IbuMethods::UtilizationTable::Axis const timeAxis{
+         IbuMethods::UtilizationTable::Lookup::StepLowerBound,
+         {0.0, 10.0, 20.0, 30.0, 45.0, 60.0, 75.0}
+      };
+      static IbuMethods::UtilizationTable const pelletTable   {timeAxis, {6.0, 15.0, 19.0, 24.0, 27.0, 30.0, 34.0}};
+      static IbuMethods::UtilizationTable const wholeHopTable {timeAxis, {5.0, 12.0, 15.0, 19.0, 22.0, 24.0, 27.0}};
+      double const utilization_pct =
+         (isPelletOrPowder(parms) ? pelletTable : wholeHopTable).lookUp(parms.timeInBoil_minutes);
 
       double const gravityCorrection = ragerGravityCorrection(parms.wortGravity_sg);
       double const result =
@@ -946,20 +934,194 @@ namespace {
    }
 
    /**
-    * \return \c true if the formula takes account of hop form itself, \c false if we should apply
-    *         \c genericHopFormFactor
+    * \brief The range of an input to an IBU formula, outside which the formula is extrapolating.  See
+    *        \c IbuMethods::RangeProblem.
+    *
+    *        We only record ranges for which we have a source.  In particular, most of the older formulae (Tinseth,
+    *        Rager, Noonan, Garetz, Daniels) were published as tables or equations without saying what data they were
+    *        fitted to, so we have no ranges for them.  (The extent of a published table -- eg Tinseth's gravities of
+    *        1.030 to 1.130 -- is not the same thing, so we don't use it.)
     */
-   bool handlesHopForm(Ibu::Formula const ibuFormula) {
-      switch (ibuFormula) {
-         case Ibu::Formula::Tinseth: return false;
-         case Ibu::Formula::Rager  : return false;
-         case Ibu::Formula::Noonan : return false;
-         case Ibu::Formula::Garetz : return true;
-         case Ibu::Formula::Daniels: return true;
-         case Ibu::Formula::mIbu   : return false;
-         case Ibu::Formula::Smph   : return true;
+   struct InputRange {
+      //! Untranslated name of the input, marked with QT_TRANSLATE_NOOP("IbuMethods", ...)
+      char const * input;
+      //! The value to check, or \c std::nullopt if not known or the range doesn't apply to this addition
+      std::optional<double> (*valueOf)(IbuMethods::IbuCalculationParms const & parms);
+      double min;
+      double max;
+      Measurement::Unit const * unit;
+      char const * source;
+   };
+
+   constexpr char const * postBoilPhName = QT_TRANSLATE_NOOP("IbuMethods", "post-boil pH");
+
+   constexpr std::array smphInputRanges {
+      //
+      // SMPH's pH adjustments for IAA and oxidized alpha acids come from a single experiment over a narrow range of
+      // pH.  (The malt polyphenol adjustment is based on a similar range, 5.28 - 5.80 post-boil, per "The Contribution
+      // of Malt Polyphenols to the IBU".  We use the hop range, as hops give most of the IBUs.)
+      //
+      InputRange{
+         .input   = postBoilPhName,
+         .valueOf = [](IbuMethods::IbuCalculationParms const & parms) { return parms.postBoilPh; },
+         .min     = 5.22,
+         .max     = 5.70,
+         .unit    = nullptr,
+         .source  = "J-P Hosom, \"The Effect of pH on Utilization and IBUs\" (post-boil pH of the samples measured)",
+      },
+      //
+      // SMPH's gravity adjustment was fitted to data from about 1.030 to 1.075, and only affects hops in the boil for
+      // 30 minutes or more.
+      //
+      InputRange{
+         .input   = QT_TRANSLATE_NOOP("IbuMethods", "original gravity"),
+         .valueOf = [](IbuMethods::IbuCalculationParms const & parms) -> std::optional<double> {
+            if (parms.postBoilAddition || parms.timeInBoil_minutes < 30.0) {
+               return std::nullopt;
+            }
+            return parms.originalGravity_sg;
+         },
+         .min     = 1.030,
+         .max     = 1.075,
+         .unit    = &Measurement::Units::specificGravity,
+         .source  = "J-P Hosom, \"Specific Gravity and IBUs\"",
+      },
+   };
+
+   //
+   // Formulae that don't model pH assume ordinary wort.  For the range of "ordinary", we use the range of Kappler's
+   // data on pH and IAA utilization (pH 5.0 to 6.0), which Hosom uses as the basis for SMPH's IAA pH adjustment.
+   // This is our judgement rather than anything the authors of these formulae say, which is why we report it
+   // differently (see IbuMethods::RangeProblem::Kind::NotModelled).  In practice, it flags kettle sours.
+   //
+   constexpr InputRange ordinaryWortPh {
+      .input   = postBoilPhName,
+      .valueOf = [](IbuMethods::IbuCalculationParms const & parms) { return parms.postBoilPh; },
+      .min     = 5.0,
+      .max     = 6.0,
+      .unit    = nullptr,
+      .source  = "Kappler's data, as used in J-P Hosom, \"The Effect of pH on Utilization and IBUs\"",
+   };
+
+   /**
+    * \brief What we need to know about each IBU formula itself (as opposed to its names, which are in the string and
+    *        display name mappings below).  See https://github.com/Brewtarget/brewtarget/issues/1213.
+    */
+   struct FormulaInfo {
+      Ibu::Formula formula;
+      //! See \c IbuMethods::modelsPostBoilIsomerization
+      bool modelsPostBoilIsomerization;
+      //! See \c IbuMethods::handlesHopForm
+      bool handlesHopForm;
+      //! See \c IbuMethods::usesHoppingRateFactor
+      bool usesHoppingRateFactor;
+      //! See \c IbuMethods::modelsDryHopBitterness
+      bool modelsDryHopBitterness;
+      //! See \c IbuMethods::modelsPh
+      bool modelsPh;
+      //! Ranges of inputs the formula was fitted to, where known -- see \c InputRange
+      std::span<InputRange const> inputRanges;
+      Ibu::Breakdown (*calculate)(IbuMethods::IbuCalculationParms const & parms);
+   };
+
+   //
+   // Rows must be in enum order.  (This is checked at compile time below.)
+   //
+   constexpr std::array formulaInfos {
+      FormulaInfo{
+         .formula                     = Ibu::Formula::Tinseth,
+         .modelsPostBoilIsomerization = false,
+         .handlesHopForm              = false,
+         .usesHoppingRateFactor       = false,
+         .modelsDryHopBitterness      = false,
+         .modelsPh                    = false,
+         .inputRanges                 = {},
+         .calculate                   = tinseth,
+      },
+      FormulaInfo{
+         .formula                     = Ibu::Formula::Rager,
+         .modelsPostBoilIsomerization = false,
+         .handlesHopForm              = false,
+         .usesHoppingRateFactor       = false,
+         .modelsDryHopBitterness      = false,
+         .modelsPh                    = false,
+         .inputRanges                 = {},
+         .calculate                   = rager,
+      },
+      FormulaInfo{
+         .formula                     = Ibu::Formula::Noonan,
+         .modelsPostBoilIsomerization = false,
+         .handlesHopForm              = false,
+         .usesHoppingRateFactor       = false,
+         .modelsDryHopBitterness      = false,
+         .modelsPh                    = false,
+         .inputRanges                 = {},
+         .calculate                   = noonan,
+      },
+      FormulaInfo{
+         .formula                     = Ibu::Formula::Garetz,
+         .modelsPostBoilIsomerization = false,
+         .handlesHopForm              = true,
+         .usesHoppingRateFactor       = true,
+         .modelsDryHopBitterness      = false,
+         .modelsPh                    = false,
+         .inputRanges                 = {},
+         .calculate                   = garetz,
+      },
+      FormulaInfo{
+         .formula                     = Ibu::Formula::Daniels,
+         .modelsPostBoilIsomerization = false,
+         .handlesHopForm              = true,
+         .usesHoppingRateFactor       = true,
+         .modelsDryHopBitterness      = false,
+         .modelsPh                    = false,
+         .inputRanges                 = {},
+         .calculate                   = daniels,
+      },
+      FormulaInfo{
+         .formula                     = Ibu::Formula::mIbu,
+         .modelsPostBoilIsomerization = true,
+         .handlesHopForm              = false,
+         .usesHoppingRateFactor       = false,
+         .modelsDryHopBitterness      = false,
+         .modelsPh                    = false,
+         .inputRanges                 = {},
+         .calculate                   = mIbu,
+      },
+      FormulaInfo{
+         .formula                     = Ibu::Formula::Smph,
+         .modelsPostBoilIsomerization = true,
+         .handlesHopForm              = true,
+         .usesHoppingRateFactor       = false,
+         .modelsDryHopBitterness      = false,
+         .modelsPh                    = true,
+         .inputRanges                 = smphInputRanges,
+         .calculate                   = smph,
+      },
+   };
+
+   constexpr bool formulaInfosAreInEnumOrder() {
+      for (std::size_t ii = 0; ii < formulaInfos.size(); ++ii) {
+         if (static_cast<std::size_t>(formulaInfos[ii].formula) != ii) {
+            return false;
+         }
       }
-      Q_UNREACHABLE();
+      return true;
+   }
+   static_assert(formulaInfosAreInEnumOrder(), "formulaInfos rows must be in Ibu::Formula enum order");
+
+   /**
+    * \brief Look up the row for a formula.  It's a coding error if there isn't one (eg because a value was added to
+    *        \c Ibu::Formula without adding a row to \c formulaInfos).
+    */
+   FormulaInfo const & formulaInfo(Ibu::Formula const ibuFormula) {
+      auto const index = static_cast<std::size_t>(ibuFormula);
+      if (index >= formulaInfos.size()) {
+         qCritical() << Q_FUNC_INFO << "Coding error: no row in formulaInfos for formula" << index;
+         Q_ASSERT(false);
+         return formulaInfos[0];
+      }
+      return formulaInfos[index];
    }
 
 }
@@ -1031,20 +1193,73 @@ QString IbuMethods::localisedFormulaName() {
 }
 
 bool IbuMethods::modelsPostBoilIsomerization(Ibu::Formula const ibuFormula) {
-   switch(ibuFormula) {
-      case Ibu::Formula::Tinseth: return false;
-      case Ibu::Formula::Rager  : return false;
-      case Ibu::Formula::Noonan : return false;
-      case Ibu::Formula::Garetz : return false;
-      case Ibu::Formula::Daniels: return false;
-      case Ibu::Formula::mIbu   : return true;
-      case Ibu::Formula::Smph   : return true;
-   }
-   Q_UNREACHABLE();
+   return formulaInfo(ibuFormula).modelsPostBoilIsomerization;
 }
 
 bool IbuMethods::usesHoppingRateFactor(Ibu::Formula const ibuFormula) {
-   return ibuFormula == Ibu::Formula::Garetz || ibuFormula == Ibu::Formula::Daniels;
+   return formulaInfo(ibuFormula).usesHoppingRateFactor;
+}
+
+bool IbuMethods::handlesHopForm(Ibu::Formula const ibuFormula) {
+   return formulaInfo(ibuFormula).handlesHopForm;
+}
+
+bool IbuMethods::modelsDryHopBitterness(Ibu::Formula const ibuFormula) {
+   return formulaInfo(ibuFormula).modelsDryHopBitterness;
+}
+
+bool IbuMethods::modelsPh(Ibu::Formula const ibuFormula) {
+   return formulaInfo(ibuFormula).modelsPh;
+}
+
+QList<IbuMethods::RangeProblem> IbuMethods::checkInputRanges(IbuMethods::IbuCalculationParms const & parms) {
+   QList<RangeProblem> problems;
+   auto check = [&](InputRange const & range, RangeProblem::Kind const kind) {
+      std::optional<double> const value = range.valueOf(parms);
+      if (value && (*value < range.min || *value > range.max)) {
+         problems.append(RangeProblem{
+            .kind    = kind,
+            .formula = IbuMethods::formula,
+            .input   = range.input,
+            .value   = *value,
+            .min     = range.min,
+            .max     = range.max,
+            .unit    = range.unit,
+            .source  = range.source,
+         });
+      }
+      return;
+   };
+
+   FormulaInfo const & info = formulaInfo(IbuMethods::formula);
+   for (InputRange const & range : info.inputRanges) {
+      check(range, RangeProblem::Kind::OutsideData);
+   }
+   if (!info.modelsPh) {
+      check(ordinaryWortPh, RangeProblem::Kind::NotModelled);
+   }
+   return problems;
+}
+
+QString IbuMethods::RangeProblem::description() const {
+   auto display = [this](double const amount) {
+      if (!this->unit) {
+         // Use the locale, so the decimal separator matches the other figures in the UI
+         return QLocale().toString(amount, 'f', 2);
+      }
+      return Measurement::displayAmount(Measurement::Amount{amount, *this->unit}, 3);
+   };
+   QString const formulaName  = IbuMethods::formulaDisplayNames[this->formula];
+   QString const inputName    = QCoreApplication::translate("IbuMethods", this->input);
+   QString const valueText    = display(this->value);
+   QString const rangeText    = QString("%1 – %2").arg(display(this->min), display(this->max));
+   QString const sourceText   = QObject::tr("Source: %1").arg(this->source);
+   if (this->kind == RangeProblem::Kind::NotModelled) {
+      return QObject::tr("%1 doesn't take account of %2, so assumes it is in the normal range for wort (%3), but it "
+                         "is %4.").arg(formulaName, inputName, rangeText, valueText) + "\n" + sourceText;
+   }
+   return QObject::tr("%1: %2 of %3 is outside the range of the data the formula is based on (%4), so the result is "
+                      "an extrapolation.").arg(formulaName, inputName, valueText, rangeText) + "\n" + sourceText;
 }
 
 double IbuMethods::garetzHoppingRateFactor(double const totalIbusBeforeHoppingRateFactor,
@@ -1149,18 +1364,112 @@ std::vector<double> IbuMethods::smphDissolvedAlphaAcidsBeforeAdditions_ppm(
    return result;
 }
 
-Ibu::Breakdown IbuMethods::getIbuBreakdown(IbuMethods::IbuCalculationParms const & parms) {
-   Ibu::Breakdown result;
-   switch(IbuMethods::formula) {
-      case Ibu::Formula::Tinseth: result = tinseth(parms); break;
-      case Ibu::Formula::Rager  : result = rager  (parms); break;
-      case Ibu::Formula::Noonan : result = noonan (parms); break;
-      case Ibu::Formula::Garetz : result = garetz (parms); break;
-      case Ibu::Formula::Daniels: result = daniels(parms); break;
-      case Ibu::Formula::mIbu   : result = mIbu   (parms); break;
-      case Ibu::Formula::Smph   : result = smph   (parms); break;
+namespace {
+   /**
+    * \brief Where a value falls on a \c UtilizationTable axis: we interpolate between the values at \c lower and
+    *        \c upper, with \c fraction of the way from one to the other.  (For a step lookup, or outside the keys,
+    *        \c lower and \c upper are the same and \c fraction is 0.)
+    */
+   struct AxisPosition {
+      std::size_t lower;
+      std::size_t upper;
+      double      fraction;
+   };
+
+   AxisPosition positionOn(IbuMethods::UtilizationTable::Axis const & axis, double const value) {
+      auto const & keys = axis.keys;
+      std::size_t const last = keys.size() - 1;
+      switch (axis.lookup) {
+         case IbuMethods::UtilizationTable::Lookup::StepLowerBound: {
+            // Last key that is <= value, or the first key if there isn't one
+            std::size_t index = 0;
+            for (std::size_t ii = 0; ii <= last && keys[ii] <= value; ++ii) {
+               index = ii;
+            }
+            return {index, index, 0.0};
+         }
+         case IbuMethods::UtilizationTable::Lookup::StepUpperBound: {
+            // First key that is >= value, or the last key if there isn't one
+            for (std::size_t ii = 0; ii <= last; ++ii) {
+               if (value <= keys[ii]) {
+                  return {ii, ii, 0.0};
+               }
+            }
+            return {last, last, 0.0};
+         }
+         case IbuMethods::UtilizationTable::Lookup::Linear: {
+            if (value <= keys.front()) {
+               return {0, 0, 0.0};
+            }
+            if (value >= keys.back()) {
+               return {last, last, 0.0};
+            }
+            std::size_t index = 0;
+            while (keys[index + 1] <= value) {
+               ++index;
+            }
+            return {index, index + 1, (value - keys[index]) / (keys[index + 1] - keys[index])};
+         }
+      }
+      Q_UNREACHABLE();
    }
-   if (!handlesHopForm(IbuMethods::formula)) {
+
+   bool isValidAxis(IbuMethods::UtilizationTable::Axis const & axis) {
+      if (axis.keys.empty()) {
+         return false;
+      }
+      for (std::size_t ii = 1; ii < axis.keys.size(); ++ii) {
+         if (axis.keys[ii] <= axis.keys[ii - 1]) {
+            return false;
+         }
+      }
+      return true;
+   }
+}
+
+IbuMethods::UtilizationTable::UtilizationTable(Axis timeAxis, std::vector<double> values) :
+   m_timeAxis   {std::move(timeAxis)},
+   m_gravityAxis{std::nullopt},
+   m_values     {} {
+   Q_ASSERT(isValidAxis(this->m_timeAxis));
+   Q_ASSERT(values.size() == this->m_timeAxis.keys.size());
+   for (double const value : values) {
+      this->m_values.push_back({value});
+   }
+   return;
+}
+
+IbuMethods::UtilizationTable::UtilizationTable(Axis timeAxis,
+                                               Axis gravityAxis,
+                                               std::vector<std::vector<double>> values) :
+   m_timeAxis   {std::move(timeAxis   )},
+   m_gravityAxis{std::move(gravityAxis)},
+   m_values     {std::move(values     )} {
+   Q_ASSERT(isValidAxis(this->m_timeAxis));
+   Q_ASSERT(isValidAxis(*this->m_gravityAxis));
+   Q_ASSERT(this->m_values.size() == this->m_timeAxis.keys.size());
+   for ([[maybe_unused]] auto const & row : this->m_values) {
+      Q_ASSERT(row.size() == this->m_gravityAxis->keys.size());
+   }
+   return;
+}
+
+double IbuMethods::UtilizationTable::lookUp(double const time_minutes, double const gravity_sg) const {
+   AxisPosition const t = positionOn(this->m_timeAxis, time_minutes);
+   AxisPosition const g = this->m_gravityAxis ? positionOn(*this->m_gravityAxis, gravity_sg) : AxisPosition{0, 0, 0.0};
+
+   // Interpolate along the gravity axis for the two time rows, then along the time axis between them
+   auto valueAtTimeRow = [&](std::size_t const row) {
+      return this->m_values[row][g.lower] + g.fraction * (this->m_values[row][g.upper] - this->m_values[row][g.lower]);
+   };
+   double const lower = valueAtTimeRow(t.lower);
+   double const upper = valueAtTimeRow(t.upper);
+   return lower + t.fraction * (upper - lower);
+}
+
+Ibu::Breakdown IbuMethods::getIbuBreakdown(IbuMethods::IbuCalculationParms const & parms) {
+   Ibu::Breakdown result = formulaInfo(IbuMethods::formula).calculate(parms);
+   if (!IbuMethods::handlesHopForm(IbuMethods::formula)) {
       result *= genericHopFormFactor(parms.hopForm);
    }
    return result;

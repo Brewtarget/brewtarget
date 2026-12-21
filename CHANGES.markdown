@@ -56,6 +56,9 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   culture added in the mash or boil no longer affects the final gravity, and, with SMPH, a kettle souring step's end
   pH is used to estimate the post-boil pH if no boil step has one
 
+* Warning symbol on the IBU label when the recipe is outside the conditions the chosen IBU formula was designed
+  for (eg wort pH outside the range of the data SMPH is based on, or a kettle sour with a formula that ignores pH)
+
 ### Bug Fixes
 * Prices in currencies that don't have 2 decimal places (eg Japanese yen, which has none, or Kuwaiti dinar, which has 3)
   were stored and shown wrongly.  Existing prices in these currencies are corrected when you upgrade.  Also corrected
@@ -63,6 +66,15 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 * Recipe taste rating - UI does not allow decimals [1186](https://github.com/Brewtarget/brewtarget/issues/1186)
 * Creating new stock purchase - initial prompt for name is disconcerting [1207](https://github.com/Brewtarget/brewtarget/issues/1207)
 * Recipe::tasteRating should be an optional field [1222](https://github.com/Brewtarget/brewtarget/issues/1222)
+* Noonan IBU formula gave wrong results for boil times over 60 minutes (eg nearly three times too many IBUs at 80
+  minutes, and negative IBUs above about 92 minutes), and was missing one of Noonan's gravity bands.  It now uses
+  Noonan's tables, as given by Michael Hall
+* Water agents added after the brewing water is treated (eg salts in the kettle, acid in the fermenter, or acid during
+  kettle souring) were counted towards the mash pH, and could be changed by the water Auto-Adjust, if the mash and
+  sparge water were treated together.  They now count towards the final water profile only, and are left alone.  (This
+  changes the predicted mash pH of recipes with such additions, eg BeerXML recipes with salts marked for the boil.)
+* Souring mash steps are now exported to BeerXML as "Temperature" steps rather than "Decoction" (which means boiling
+  part of the mash).  BeerXML has no way to record souring or pH, so use dotBeer or BeerJSON to keep these
 
 ### Release Timestamp
 Sun, 13 Dec 2026 05:05:00 +0100

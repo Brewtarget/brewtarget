@@ -234,6 +234,7 @@ public:
       m_IBU                  {other.pimpl->m_IBU                  },
       m_ibuFormula           {other.pimpl->m_ibuFormula           },
       m_ibus                 {other.pimpl->m_ibus                 },
+      m_ibuRangeProblems     {other.pimpl->m_ibuRangeProblems     },
       m_wortFromMash_l       {other.pimpl->m_wortFromMash_l       },
       m_calculatedPreBoilVolume_l{other.pimpl->m_calculatedPreBoilVolume_l},
       m_postBoilVolume_l     {other.pimpl->m_postBoilVolume_l     },
@@ -1851,7 +1852,13 @@ public:
    /**
     * \brief IBUs from one hop addition, given the recipe-level inputs in \c context.
     */
-   Ibu::Breakdown ibuBreakdown(RecipeAdditionHop const & hopAddition, IbuContext const & context) const {
+   /**
+    * \param rangeProblems If not \c nullptr, any inputs that are outside the range the IBU formula was designed for
+    *                      (see \c IbuMethods::checkInputRanges) are appended to this list.
+    */
+   Ibu::Breakdown ibuBreakdown(RecipeAdditionHop const & hopAddition,
+                               IbuContext const & context,
+                               QList<IbuMethods::RangeProblem> * rangeProblems = nullptr) const {
       // It's a coding error to ask one recipe about another's hop additions!  Uncomment the log statement here if the
       // assert is firing.
 //      qDebug() << Q_FUNC_INFO << this->m_self << " / " << hopAddition << "; hopAddition.recipeId():" << hopAddition.recipeId();
@@ -1939,11 +1946,17 @@ public:
          }
 
          ibus = IbuMethods::getIbuBreakdown(parms);
+         if (rangeProblems) {
+            rangeProblems->append(IbuMethods::checkInputRanges(parms));
+         }
          if (hopAddition.isFirstWort(boil.get())) {
             ibus *= context.fwhAdjust;
          }
       } else if (hopAddition.stage() == RecipeAddition::Stage::Mash && context.mashHopAdjust > 0.0) {
          ibus = IbuMethods::getIbuBreakdown(parms);
+         if (rangeProblems) {
+            rangeProblems->append(IbuMethods::checkInputRanges(parms));
+         }
          ibus *= context.mashHopAdjust;
       } else {
          qDebug() << Q_FUNC_INFO << "No IBUs from " << hopAddition;
@@ -1968,9 +1981,10 @@ public:
       // Note that, normally, we don't want to take a reference to a smart pointer.  However, in this context, it's safe
       // (because the hop additions aren't going to change while we look at them) and it gets rid of a compiler warning.
       this->m_ibus.clear();
+      QList<IbuMethods::RangeProblem> rangeProblems;
       auto const context = this->ibuContext();
       for (auto const & hopAddition : this->m_self.hopAdditions()) {
-         double const tmp = this->ibuBreakdown(*hopAddition, context).total();
+         double const tmp = this->ibuBreakdown(*hopAddition, context, &rangeProblems).total();
          qDebug() << Q_FUNC_INFO << *hopAddition << "gave IBU" << tmp;
          this->m_ibus.append(tmp);
          calculatedIbu += tmp;
@@ -1997,6 +2011,25 @@ public:
          this->m_IBU = calculatedIbu;
          if (!this->m_self.m_uninitializedCalcs) {
             emit this->m_self.changed(this->m_self.metaProperty(*PropertyNames::Recipe::IBU), this->m_IBU);
+         }
+      }
+
+      //
+      // Most problems (eg pH or OG out of range) are the same for every hop addition, so we only want to report each
+      // one once.  NB: The range problems can change without the IBUs changing (eg if the pH changes and the formula
+      // doesn't use it), so we have to check them separately.
+      //
+      QList<IbuMethods::RangeProblem> uniqueRangeProblems;
+      for (auto const & problem : rangeProblems) {
+         if (!uniqueRangeProblems.contains(problem)) {
+            uniqueRangeProblems.append(problem);
+         }
+      }
+      if (uniqueRangeProblems != this->m_ibuRangeProblems) {
+         this->m_ibuRangeProblems = uniqueRangeProblems;
+         if (!this->m_self.m_uninitializedCalcs) {
+            emit this->m_self.changed(this->m_self.metaProperty(*PropertyNames::Recipe::ibuRangeWarning),
+                                      this->m_self.ibuRangeWarning());
          }
       }
 
@@ -2228,6 +2261,7 @@ public:
    double        m_IBU                  {0.0};
    Ibu::Formula m_ibuFormula{IbuMethods::formula};
    QList<double> m_ibus                 {};
+   QList<IbuMethods::RangeProblem> m_ibuRangeProblems{};
    double        m_wortFromMash_l       {0.0};
    double        m_calculatedPreBoilVolume_l{0.0};
    double        m_postBoilVolume_l     {0.0};
@@ -2335,6 +2369,7 @@ QString Recipe::localisedName_hopAdditions           () { return tr("Hop Additio
 QString Recipe::localisedName_ibuFormula             () { return tr("IBU Formula"            ); }
 QString Recipe::localisedName_IBU                    () { return tr("IBU"                    ); }
 QString Recipe::localisedName_IBUs                   () { return tr("IBUs"                   ); }
+QString Recipe::localisedName_ibuRangeWarning        () { return tr("IBU Range Warning"      ); }
 QString Recipe::localisedName_instructions           () { return tr("Instructions"           ); }
 QString Recipe::localisedName_kegPrimingFactor       () { return tr("Keg Priming Factor"     ); }
 QString Recipe::localisedName_locked                 () { return tr("Locked"                 ); }
@@ -3519,6 +3554,18 @@ double        Recipe::ABV_pct          () const { return this->pimpl->getCalcula
 double        Recipe::IBU              () const { return this->pimpl->getCalculated(this->pimpl->m_IBU             ); }
 Ibu::Formula  Recipe::ibuFormula() const { return this->pimpl->getCalculated(this->pimpl->m_ibuFormula   ); }
 QList<double> Recipe::IBUs             () const { return this->pimpl->getCalculated(this->pimpl->m_ibus            ); }
+
+QList<IbuMethods::RangeProblem> Recipe::ibuRangeProblems() const {
+   return this->pimpl->getCalculated(this->pimpl->m_ibuRangeProblems);
+}
+
+QString Recipe::ibuRangeWarning() const {
+   QStringList descriptions;
+   for (auto const & problem : this->ibuRangeProblems()) {
+      descriptions.append(problem.description());
+   }
+   return descriptions.join("\n\n");
+}
 double        Recipe::boilGrav         () const { return this->pimpl->getCalculated(this->pimpl->m_boilGrav        ); }
 double        Recipe::energyContent_kcalL() const { return this->pimpl->getCalculated(this->pimpl->m_caloriesPerLiter); }
 double        Recipe::caloriesPerUsPint() const {

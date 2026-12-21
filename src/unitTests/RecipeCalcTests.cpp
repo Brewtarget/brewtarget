@@ -1015,6 +1015,53 @@ void RecipeCalcTests::testIbuFormulas() {
    QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.24 / 1.05, 0.001));
 
    //
+   // Part 2a: Noonan, per Michael Hall's Tables 1 and 2.  Utilization is linear between Hall's values (every 2.5
+   // minutes), held at the 90 minute value beyond that, and multiplied by the gravity correction.  In particular,
+   // longer boils must never give fewer IBUs (which the polynomial we used to use did).
+   //
+   IbuMethods::formula = Ibu::Formula::Noonan;
+   QVERIFY(!IbuMethods::modelsPostBoilIsomerization(Ibu::Formula::Noonan));
+   QVERIFY(!IbuMethods::usesHoppingRateFactor      (Ibu::Formula::Noonan));
+   for (auto const & [minutes, utilization_pct] : {std::pair{ 0.0,  5.0}, std::pair{ 5.0,  5.0}, std::pair{11.25, 6.85},
+                                                   std::pair{30.0, 15.0}, std::pair{45.0, 21.5}, std::pair{60.0, 28.0},
+                                                   std::pair{80.0, 30.0}, std::pair{90.0, 31.0}, std::pair{100.0, 31.0},
+                                                   std::pair{150.0, 31.0}}) {
+      parms = makeParms(minutes);
+      parms.wortGravity_sg = 1.040;
+      QVERIFY2(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * utilization_pct / 100.0, 0.001),
+               QString("Noonan at %1 minutes").arg(minutes).toLocal8Bit().constData());
+   }
+   double previousIbus = 0.0;
+   for (double minutes = 0.0; minutes <= 120.0; minutes += 0.5) {
+      parms = makeParms(minutes);
+      double const ibus = IbuMethods::getIbus(parms);
+      QVERIFY2(ibus >= previousIbus, QString("Noonan IBUs fall at %1 minutes").arg(minutes).toLocal8Bit().constData());
+      previousIbus = ibus;
+   }
+   for (auto const & [minutes, gravity_sg, correction] : {
+      // Gravity bands: keys are upper bounds, so 1.050 is still 1.0
+      std::tuple{60.0, 1.050, 1.0000}, std::tuple{60.0, 1.051 , 0.9286}, std::tuple{60.0, 1.070, 0.8571},
+      std::tuple{60.0, 1.080, 0.8214}, std::tuple{60.0, 1.090 , 0.7500}, std::tuple{60.0, 1.120, 0.7500},
+      // 30 minute column, and at or below 30 minutes
+      std::tuple{30.0, 1.080, 0.8667}, std::tuple{15.0, 1.090 , 0.8000},
+      // Between 30 and 60 minutes, linear between the two columns
+      std::tuple{45.0, 1.080, (0.8667 + 0.8214) / 2.0},
+      // Beyond 60 minutes, the 60 minute column
+      std::tuple{90.0, 1.060, 0.9286},
+   }) {
+      double const utilization_pct = (minutes == 15.0) ? 8.0 : (minutes == 30.0) ? 15.0 : (minutes == 45.0) ? 21.5 :
+                                     (minutes == 60.0) ? 28.0 : 31.0;
+      parms = makeParms(minutes);
+      parms.wortGravity_sg = gravity_sg;
+      QVERIFY2(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * utilization_pct / 100.0 * correction, 0.001),
+               QString("Noonan at %1 minutes, SG %2").arg(minutes).arg(gravity_sg).toLocal8Bit().constData());
+   }
+   parms = makeParms(0.0);
+   parms.postBoilAddition = true;
+   parms.coolTime_minutes = 30.0;
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), 0.0, 0.0001));
+
+   //
    // For formulae that don't handle hop form themselves, we apply the generic adjustment
    //
    IbuMethods::formula = Ibu::Formula::Tinseth;
@@ -3514,6 +3561,154 @@ void RecipeCalcTests::testAdditionStepsFollowStepChanges() {
    return;
 }
 
+void RecipeCalcTests::testUtilizationTable() {
+   using UT = IbuMethods::UtilizationTable;
+
+   //
+   // Step lookup where the keys are lower bounds (as in Daniels): [0, 10) -> 5, [10, 20) -> 12, [20, ...) -> 15
+   //
+   UT const lowerBound{{UT::Lookup::StepLowerBound, {0.0, 10.0, 20.0}}, {5.0, 12.0, 15.0}};
+   QCOMPARE(lowerBound.lookUp(-5.0 ),  5.0); // Clamped
+   QCOMPARE(lowerBound.lookUp( 0.0 ),  5.0);
+   QCOMPARE(lowerBound.lookUp( 9.99),  5.0);
+   QCOMPARE(lowerBound.lookUp(10.0 ), 12.0);
+   QCOMPARE(lowerBound.lookUp(19.99), 12.0);
+   QCOMPARE(lowerBound.lookUp(20.0 ), 15.0);
+   QCOMPARE(lowerBound.lookUp(500.0), 15.0); // Clamped
+
+   //
+   // Step lookup where the keys are upper bounds (as in Garetz): (..., 10] -> 0, (10, 15] -> 2, (15, 20] -> 5
+   //
+   UT const upperBound{{UT::Lookup::StepUpperBound, {10.0, 15.0, 20.0}}, {0.0, 2.0, 5.0}};
+   QCOMPARE(upperBound.lookUp( 0.0 ), 0.0);
+   QCOMPARE(upperBound.lookUp(10.0 ), 0.0);
+   QCOMPARE(upperBound.lookUp(10.01), 2.0);
+   QCOMPARE(upperBound.lookUp(15.0 ), 2.0);
+   QCOMPARE(upperBound.lookUp(15.01), 5.0);
+   QCOMPARE(upperBound.lookUp(90.0 ), 5.0); // Clamped
+
+   //
+   // Linear interpolation
+   //
+   UT const linear{{UT::Lookup::Linear, {0.0, 10.0, 30.0}}, {5.0, 10.0, 30.0}};
+   QCOMPARE(linear.lookUp(-1.0), 5.0); // Clamped
+   QVERIFY(fuzzyComp(linear.lookUp( 5.0),  7.5, 1.0e-9));
+   QVERIFY(fuzzyComp(linear.lookUp(10.0), 10.0, 1.0e-9));
+   QVERIFY(fuzzyComp(linear.lookUp(20.0), 20.0, 1.0e-9));
+   QCOMPARE(linear.lookUp(60.0), 30.0); // Clamped
+
+   //
+   // Time and gravity, bilinear
+   //
+   UT const bilinear{{UT::Lookup::Linear, {0.0, 60.0}},
+                     {UT::Lookup::Linear, {1.030, 1.090}},
+                     {{0.0, 0.0},
+                      {30.0, 20.0}}};
+   QVERIFY(fuzzyComp(bilinear.lookUp(30.0, 1.030), 15.0, 1.0e-9));
+   QVERIFY(fuzzyComp(bilinear.lookUp(60.0, 1.060), 25.0, 1.0e-9));
+   QVERIFY(fuzzyComp(bilinear.lookUp(30.0, 1.060), 12.5, 1.0e-9));
+   QVERIFY(fuzzyComp(bilinear.lookUp(60.0, 1.200), 20.0, 1.0e-9)); // Gravity clamped
+   QVERIFY(fuzzyComp(bilinear.lookUp(90.0, 1.000), 30.0, 1.0e-9)); // Both clamped
+
+   //
+   // Time linear, gravity step (as Noonan's gravity correction will be)
+   //
+   UT const mixed{{UT::Lookup::Linear, {30.0, 60.0}},
+                  {UT::Lookup::StepUpperBound, {1.050, 1.065}},
+                  {{1.0, 0.9333},
+                   {1.0, 0.9286}}};
+   QVERIFY(fuzzyComp(mixed.lookUp(45.0, 1.050), 1.0, 1.0e-9));
+   QVERIFY(fuzzyComp(mixed.lookUp(45.0, 1.051), (0.9333 + 0.9286) / 2.0, 1.0e-9));
+   QVERIFY(fuzzyComp(mixed.lookUp(10.0, 1.060), 0.9333, 1.0e-9));
+
+   //
+   // The flags from IbuMethods' table of formulae
+   //
+   QVERIFY( IbuMethods::modelsPostBoilIsomerization(Ibu::Formula::Smph   ));
+   QVERIFY(!IbuMethods::modelsPostBoilIsomerization(Ibu::Formula::Tinseth));
+   QVERIFY( IbuMethods::usesHoppingRateFactor      (Ibu::Formula::Daniels));
+   QVERIFY(!IbuMethods::usesHoppingRateFactor      (Ibu::Formula::Smph   ));
+   QVERIFY( IbuMethods::handlesHopForm             (Ibu::Formula::Garetz ));
+   QVERIFY(!IbuMethods::handlesHopForm             (Ibu::Formula::Rager  ));
+   QVERIFY(!IbuMethods::modelsDryHopBitterness     (Ibu::Formula::Smph   ));
+   return;
+}
+
+void RecipeCalcTests::testIbuInputRanges() {
+   struct RestoreIbuFormula {
+      Ibu::Formula const saved = IbuMethods::formula;
+      ~RestoreIbuFormula() { IbuMethods::formula = saved; }
+   } restoreIbuFormula;
+
+   auto makeParms = [](double const timeInBoil_minutes) {
+      return IbuMethods::IbuCalculationParms{
+         .AArating              = 0.10,
+         .hops_grams            = 30.0,
+         .postBoilVolume_liters = 20.0,
+         .wortGravity_sg        = 1.050,
+         .timeInBoil_minutes    = timeInBoil_minutes,
+         .originalGravity_sg    = 1.050,
+      };
+   };
+
+   //
+   // SMPH: pH and OG within the ranges of Hosom's data are fine; outside them, we get a problem
+   //
+   IbuMethods::formula = Ibu::Formula::Smph;
+   QVERIFY(IbuMethods::modelsPh(Ibu::Formula::Smph));
+   auto parms = makeParms(60.0);
+   QVERIFY(IbuMethods::checkInputRanges(parms).isEmpty()); // No pH set
+   parms.postBoilPh = 5.4;
+   QVERIFY(IbuMethods::checkInputRanges(parms).isEmpty());
+   parms.postBoilPh = 3.3;
+   auto problems = IbuMethods::checkInputRanges(parms);
+   QCOMPARE(problems.size(), 1);
+   QCOMPARE(problems.first().kind   , IbuMethods::RangeProblem::Kind::OutsideData);
+   QCOMPARE(problems.first().formula, Ibu::Formula::Smph);
+   QCOMPARE(problems.first().min    , 5.22);
+   QCOMPARE(problems.first().max    , 5.70);
+   QVERIFY(problems.first().description().contains("Hosom"));
+
+   parms = makeParms(60.0);
+   parms.originalGravity_sg = 1.090;
+   problems = IbuMethods::checkInputRanges(parms);
+   QCOMPARE(problems.size(), 1);
+   QVERIFY(fuzzyComp(problems.first().value, 1.090, 0.00001));
+   // SMPH's gravity adjustment only applies to hops in the boil for 30 minutes or more, and not to post-boil additions
+   parms.timeInBoil_minutes = 15.0;
+   QVERIFY(IbuMethods::checkInputRanges(parms).isEmpty());
+   parms.timeInBoil_minutes = 0.0;
+   parms.postBoilAddition   = true;
+   QVERIFY(IbuMethods::checkInputRanges(parms).isEmpty());
+
+   // Both at once
+   parms = makeParms(60.0);
+   parms.originalGravity_sg = 1.090;
+   parms.postBoilPh         = 3.3;
+   QCOMPARE(IbuMethods::checkInputRanges(parms).size(), 2);
+
+   //
+   // Formulae that don't model pH only complain if it's far from ordinary wort (5.0 - 6.0), and don't have any ranges
+   // for OG
+   //
+   for (auto const formula : {Ibu::Formula::Tinseth, Ibu::Formula::Rager, Ibu::Formula::Noonan,
+                              Ibu::Formula::Garetz , Ibu::Formula::Daniels, Ibu::Formula::mIbu}) {
+      IbuMethods::formula = formula;
+      QVERIFY(!IbuMethods::modelsPh(formula));
+      parms = makeParms(60.0);
+      parms.originalGravity_sg = 1.090;
+      parms.postBoilPh         = 5.1;
+      QVERIFY(IbuMethods::checkInputRanges(parms).isEmpty());
+      parms.postBoilPh = 3.3;
+      problems = IbuMethods::checkInputRanges(parms);
+      QCOMPARE(problems.size(), 1);
+      QCOMPARE(problems.first().kind, IbuMethods::RangeProblem::Kind::NotModelled);
+      QCOMPARE(problems.first().formula, formula);
+      QVERIFY(!problems.first().description().isEmpty());
+   }
+   return;
+}
+
 void RecipeCalcTests::testKettleSouring() {
    qDebug() << Q_FUNC_INFO << "Starting";
 
@@ -3640,18 +3835,36 @@ void RecipeCalcTests::testKettleSouring() {
    // With an end pH on the kettle souring step, and no pH on the boil steps, SMPH uses the souring pH as the post-boil
    // pH, which lowers the IBUs
    //
+   QVERIFY(recipe->ibuRangeWarning().isEmpty());
    kettleSour->setEndAcidity_pH(3.4);
    double const ibuSoured = recipe->ibuFromHopAddition(*hops);
    qDebug() << Q_FUNC_INFO << "SMPH IBUs: unsoured" << ibuWithLacto << ", soured to pH 3.4" << ibuSoured;
    QVERIFY(ibuSoured < ibuWithLacto * 0.95);
 
-   // Other formulae don't use pH
+   //
+   // A pH that low is far outside the data SMPH's pH adjustment is based on, so the recipe warns about it (once)
+   //
+   auto rangeProblems = recipe->ibuRangeProblems();
+   QCOMPARE(rangeProblems.size(), 1);
+   QCOMPARE(rangeProblems.first().kind, IbuMethods::RangeProblem::Kind::OutsideData);
+   QVERIFY(fuzzyComp(rangeProblems.first().value, 3.3, 0.0001));
+   qDebug() << Q_FUNC_INFO << "IBU range warning:" << recipe->ibuRangeWarning();
+   QVERIFY(recipe->ibuRangeWarning().contains(QLocale().toString(3.3, 'f', 2)));
+
+   // Other formulae don't use pH, so warn that they don't take account of it
    IbuMethods::formula = Ibu::Formula::Tinseth;
+   recipe->recalcAll();
+   rangeProblems = recipe->ibuRangeProblems();
+   QCOMPARE(rangeProblems.size(), 1);
+   QCOMPARE(rangeProblems.first().kind, IbuMethods::RangeProblem::Kind::NotModelled);
    double const tinsethSoured = recipe->ibuFromHopAddition(*hops);
    kettleSour->setEndAcidity_pH(std::nullopt);
    QVERIFY(fuzzyComp(recipe->ibuFromHopAddition(*hops), tinsethSoured, 0.0001));
+   // With no pH, no warning
+   QVERIFY(recipe->ibuRangeWarning().isEmpty());
    kettleSour->setEndAcidity_pH(3.4);
    IbuMethods::formula = Ibu::Formula::Smph;
+   recipe->recalcAll();
 
    //
    // The souring pH is the pre-boil pH, so, per SMPH, after a 60 minute boil, the post-boil pH is 0.1 lower.  We can
