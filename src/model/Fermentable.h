@@ -584,12 +584,41 @@ public:
    bool hasYield() const;
 
    /**
+    * \brief Bounds for fine grind and coarse grind yields, as percentages.  These are the same as in dotBeer (and
+    *        BeerXML).
+    */
+   static constexpr double minYield_pct =   0.0;
+   static constexpr double maxYield_pct = 100.0;
+
+   /**
+    * \brief Bounds for potential yield.  At the bottom end, 1.000 is something that has no extract.  At the top end,
+    *        sucrose, which is 100% extract, is 1.046.  We allow a bit more than that for rounding, and because refined
+    *        starches can give slightly more than their own weight in extract (as converting starch to sugar adds water
+    *        to it).
+    */
+   static constexpr double minPotentialYield_sg = 1.000;
+   static constexpr double maxPotentialYield_sg = 1.050;
+
+   /**
+    * \brief Check whether a value is feasible as a fine grind or coarse grind yield.
+    */
+   [[nodiscard]] static bool isFeasibleYield_pct(double const value);
+
+   /**
+    * \brief Check whether a value is feasible as a potential yield.  We allow for rounding (eg if the user is entering
+    *        amounts in Plato).
+    *
+    *        The most likely mistake is entering points per pound per gallon, eg 37 instead of 1.037.
+    */
+   [[nodiscard]] static bool isFeasiblePotentialYield_sg(double const value);
+
+   /**
     * \brief The yield to use in calculations, expressed as a fine grind yield (ie what \c fineGrindYield_pct would
     *        be).  If \c fineGrindYield_pct is not set, this is derived from \c coarseGrindYield_pct (plus
     *        \c coarseFineDiff_pct if set), or, failing that, from \c potentialYield_sg.
     *
     *        A fermentable should always have at least one of these (see \c hasYield).  Returns \c std::nullopt if none
-    *        of them is set.
+    *        of them is set.  The result is never less than 0.
     */
    std::optional<double>     effectiveFineGrindYield_pct() const;
 

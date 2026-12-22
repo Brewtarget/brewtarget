@@ -25,7 +25,9 @@
 #include <QMessageBox>
 
 #include "database/ObjectStoreWrapper.h"
+#include "measurement/Measurement.h"
 #include "measurement/Unit.h"
+#include "measurement/UnitSystem.h"
 
 #ifdef MANUALLY_INCLUDE_MOC
    // Explicitly doing this include reduces potential problems with AUTOMOC when compiling with CMake
@@ -90,22 +92,79 @@ FermentableEditor::FermentableEditor(QWidget* parent, QString const editorName) 
 FermentableEditor::~FermentableEditor() = default;
 
 bool FermentableEditor::validateBeforeSave() {
-   if (Fermentable::Yields{.fineGrindYield_pct   = this->lineEdit_fineGrindYield_pct  ->getOptValue<double>(),
-                           .coarseGrindYield_pct = this->lineEdit_coarseGrindYield_pct->getOptValue<double>(),
-                           .potentialYield_sg    = this->lineEdit_potentialYield_sg   ->getOptCanonicalQty()}.valid()) {
-      return true;
+   // All the yield fields are on the first tab
+   auto refuseToSave = [this](SmartLineEdit & problemField, QString const & title, QString const & text) {
+      QMessageBox::warning(this, title, text);
+      this->tabWidget_editor->setCurrentWidget(this->tab_main);
+      problemField.setFocus();
+      problemField.selectAll();
+      return false;
+   };
+
+   Fermentable::Yields const yields{
+      .fineGrindYield_pct   = this->lineEdit_fineGrindYield_pct  ->getOptValue<double>(),
+      .coarseGrindYield_pct = this->lineEdit_coarseGrindYield_pct->getOptValue<double>(),
+      .potentialYield_sg    = this->lineEdit_potentialYield_sg   ->getOptCanonicalQty()
+   };
+   if (!yields.valid()) {
+      return refuseToSave(
+         *this->lineEdit_fineGrindYield_pct,
+         tr("Yield Required"),
+         tr("Please set at least one of fine grind yield, coarse grind yield and potential yield before saving.  "
+            "Otherwise we cannot calculate how much this fermentable contributes to gravity.\n\n"
+            "If it does not contribute anything (eg rice hulls), set the fine grind yield to 0.")
+      );
    }
 
-   QMessageBox::warning(
-      this,
-      tr("Yield Required"),
-      tr("Please set at least one of fine grind yield, coarse grind yield and potential yield before saving.  "
-         "Otherwise we cannot calculate how much this fermentable contributes to gravity.\n\n"
-         "If it does not contribute anything (eg rice hulls), set the fine grind yield to 0.")
-   );
-   this->tabWidget_editor->setCurrentWidget(this->tab_main);
-   this->lineEdit_fineGrindYield_pct->setFocus();
-   return false;
+   if (yields.fineGrindYield_pct && !Fermentable::isFeasibleYield_pct(*yields.fineGrindYield_pct)) {
+      return refuseToSave(*this->lineEdit_fineGrindYield_pct,
+                          tr("Invalid Yield"),
+                          tr("Fine grind yield needs to be between 0% and 100%."));
+   }
+
+   if (yields.coarseGrindYield_pct && !Fermentable::isFeasibleYield_pct(*yields.coarseGrindYield_pct)) {
+      return refuseToSave(*this->lineEdit_coarseGrindYield_pct,
+                          tr("Invalid Yield"),
+                          tr("Coarse grind yield needs to be between 0% and 100%."));
+   }
+
+   //
+   // By convention, 0 Plato (or Brix) is converted to 0 SG, rather than 1.000 SG (see measurement/Unit.cpp).  Here
+   // though, if the user enters 0 Plato, it's clear that it means no extract.
+   //
+   if (yields.potentialYield_sg && *yields.potentialYield_sg == 0.0) {
+      auto const & displayUnitSystem = this->lineEdit_potentialYield_sg->getDisplayUnitSystem();
+      if (displayUnitSystem == Measurement::UnitSystems::density_Plato ||
+          displayUnitSystem == Measurement::UnitSystems::density_Brix) {
+         this->lineEdit_potentialYield_sg->setAmount(
+            Measurement::Amount{Fermentable::minPotentialYield_sg, Measurement::Units::specificGravity}
+         );
+         return true;
+      }
+   }
+
+   if (yields.potentialYield_sg && !Fermentable::isFeasiblePotentialYield_sg(*yields.potentialYield_sg)) {
+      // The limits are shown in whatever units the field is using.  But PPG only makes sense with specific gravity.
+      auto displayLimit = [this](double const limit_sg) {
+         return this->lineEdit_potentialYield_sg->displayAmount(
+            Measurement::Amount{limit_sg, Measurement::Units::specificGravity},
+            3
+         );
+      };
+      return refuseToSave(
+         *this->lineEdit_potentialYield_sg,
+         tr("Invalid Yield"),
+         tr("Potential yield needs to be between %1 and %2.\n\n"
+            "If you have a figure in points per pound per gallon (PPG), divide it by 1000 and add 1 to get the "
+            "specific gravity.  For example, 37 PPG is %3 sg.").arg(
+               displayLimit(Fermentable::minPotentialYield_sg),
+               displayLimit(Fermentable::maxPotentialYield_sg),
+               Measurement::displayQuantity(1.037, 3)
+            )
+      );
+   }
+
+   return true;
 }
 
 // Insert the boiler-plate stuff that we cannot do in EditorBase

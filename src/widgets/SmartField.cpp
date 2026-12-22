@@ -176,9 +176,6 @@ public:
       if (!defaultUnit) {
          qWarning() << Q_FUNC_INFO << "previousScaleInfo.relativeScale invalid?" << previousScaleInfo.relativeScale;
          defaultUnit = unitSystem.unit();
-         if (ok) {
-            *ok = false;
-         }
       }
 
       //
@@ -193,11 +190,10 @@ public:
       // have old or current units then that helps with this - eg, if current units are US customary cups and user enters
       // gallons, then we'll go with US customary gallons over Imperial ones.)
       //
-      auto amount = unitSystem.qstringToSI(enteredText, *defaultUnit);
+      // If there isn't a number in the string then ok will be set to false and the amount will be 0.
+      //
+      auto amount = unitSystem.qstringToSI(enteredText, *defaultUnit, ok);
       qDebug() << Q_FUNC_INFO << "Converted to" << amount;
-      if (ok) {
-         *ok = true;
-      }
       return amount;
    }
 
@@ -628,7 +624,13 @@ std::optional<Measurement::Amount> SmartField::getOptCanonicalAmt() const {
       return std::nullopt;
    }
 
-   return this->pimpl->toCanonical(rawText, this->getScaleInfo());
+   bool parseOk = false;
+   auto const amount = this->pimpl->toCanonical(rawText, this->getScaleInfo(), &parseOk);
+   // As in getOptValue, if we couldn't parse something, return null
+   if (!parseOk) {
+      return std::nullopt;
+   }
+   return amount;
 }
 
 double SmartField::getNonOptCanonicalQty(bool * const ok) const {
@@ -715,8 +717,16 @@ template<typename T> std::optional<T> SmartField::getOptValue(bool * const ok) c
       return std::make_optional<T>(value);
    }
 
-   auto quantity = static_cast<T>(this->pimpl->toCanonical(rawText, this->getScaleInfo(), ok).quantity);
+   bool parseOk = false;
+   auto quantity = static_cast<T>(this->pimpl->toCanonical(rawText, this->getScaleInfo(), &parseOk).quantity);
 //   qDebug() << Q_FUNC_INFO << this->pimpl->m_fieldFqName << "Converted" << rawText << "to" << quantity;
+   if (ok) {
+      *ok = parseOk;
+   }
+   // As above, if we couldn't parse something, return null
+   if (!parseOk) {
+      return std::optional<T>{std::nullopt};
+   }
 
    return std::make_optional<T>(quantity);
 }
@@ -741,7 +751,19 @@ void SmartField::correctEnteredText(SmartAmounts::ScaleInfo const previousScaleI
 
    // The idea here is we need to first translate the field into a known
    // amount (aka to SI) and then into the unit we want.
-   Measurement::Amount amountAsCanonical = this->pimpl->toCanonical(enteredText, previousScaleInfo);
+   bool parseOk = false;
+   Measurement::Amount amountAsCanonical = this->pimpl->toCanonical(enteredText, previousScaleInfo, &parseOk);
+   if (!parseOk) {
+      qWarning() <<
+         Q_FUNC_INFO << this->pimpl->m_fieldFqName << ": Unable to extract number from" << enteredText << "for" <<
+         this->getTypeInfo();
+      // If the user entered something that isn't a number, then we blank an optional field and set a required one to 0,
+      // which is the same as what we do for NonPhysicalQuantity fields.
+      if (this->getTypeInfo().isOptional()) {
+         this->setRawText("");
+         return;
+      }
+   }
    amountAsCanonical.sanitise();
 
    QString const correctedText = this->displayQuantity(amountAsCanonical.quantity, this->pimpl->m_precision);

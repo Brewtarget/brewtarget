@@ -2129,7 +2129,9 @@ void RecipeCalcTests::testMashWaterVolumes() {
    double const lauterTunLoss_l   =  2.0;
 
    auto twoRow = this->pimpl->m_twoRow;
-   ObjectStoreWrapper::insert(twoRow);
+   if (twoRow->key() <= 0) {
+      ObjectStoreWrapper::insert(twoRow);
+   }
 
    auto makeEquipment = [&](QString const & name,
                             double const foundationVolume_l,
@@ -3954,6 +3956,10 @@ void RecipeCalcTests::testCannotRemoveOnlyYield() {
    QVERIFY2(!setYield(std::nullopt), "Should not be able to remove only yield");
    QVERIFY(fermentable->fineGrindYield_pct() && fuzzyComp(*fermentable->fineGrindYield_pct(), 80.0, 0.001));
 
+   QVERIFY2(!setYield(100.1), "Should not be able to set yield above 100%");
+   QVERIFY(fermentable->fineGrindYield_pct() && fuzzyComp(*fermentable->fineGrindYield_pct(), 80.0, 0.001));
+   QVERIFY2(setYield(100.0), "Should be able to set yield to 100%");
+
    QVERIFY2(setYield(0.0), "Should be able to set yield to 0");
    QVERIFY(fermentable->fineGrindYield_pct() && *fermentable->fineGrindYield_pct() == 0.0);
 
@@ -3963,5 +3969,36 @@ void RecipeCalcTests::testCannotRemoveOnlyYield() {
    QVERIFY(fermentable->hasYield());
 
    model.observeRecipe(nullptr);
+   return;
+}
+
+void RecipeCalcTests::testPotentialYield() {
+   QVERIFY( Fermentable::isFeasibleYield_pct(  0.0));
+   QVERIFY( Fermentable::isFeasibleYield_pct(100.0));
+   QVERIFY(!Fermentable::isFeasibleYield_pct( -0.1));
+   QVERIFY(!Fermentable::isFeasibleYield_pct(100.1));
+
+   QVERIFY( Fermentable::isFeasiblePotentialYield_sg(1.000));
+   QVERIFY( Fermentable::isFeasiblePotentialYield_sg(1.046)); // Sucrose
+   QVERIFY( Fermentable::isFeasiblePotentialYield_sg(1.050));
+   QVERIFY(!Fermentable::isFeasiblePotentialYield_sg(0.0  ));
+   QVERIFY(!Fermentable::isFeasiblePotentialYield_sg(0.990));
+   QVERIFY(!Fermentable::isFeasiblePotentialYield_sg(1.060));
+   QVERIFY(!Fermentable::isFeasiblePotentialYield_sg(37.0 )); // Points per pound per gallon
+
+   // Upper limit should still be OK if it is entered, rounded, in Plato.  (The lower limit needs special handling,
+   // which is in FermentableEditor, because 0°P is converted to 0 SG.)
+   QVERIFY(Fermentable::isFeasiblePotentialYield_sg(Measurement::Units::plato.toCanonical(12.4).quantity));
+
+   Fermentable fermentable{"Potential Yield Test Malt"};
+   fermentable.setPotentialYield_sg(1.046);
+   QVERIFY(fuzzyComp(fermentable.effectiveFineGrindYield_pct().value_or(-1.0), 100.0, 0.001));
+   fermentable.setPotentialYield_sg(1.000);
+   QVERIFY(fuzzyComp(fermentable.effectiveFineGrindYield_pct().value_or(-1.0), 0.0, 0.001));
+   // Values that shouldn't be there must not reduce the gravity
+   fermentable.setPotentialYield_sg(0.990);
+   QCOMPARE(fermentable.effectiveFineGrindYield_pct().value_or(-1.0), 0.0);
+   fermentable.setPotentialYield_sg(0.0);
+   QCOMPARE(fermentable.effectiveFineGrindYield_pct().value_or(-1.0), 0.0);
    return;
 }

@@ -351,7 +351,8 @@ QString Measurement::displayThickness(double const thick_lkg, bool const showUni
 Measurement::Amount Measurement::qStringToSI(QString const & qstr,
                                              Measurement::PhysicalQuantity const physicalQuantity,
                                              std::optional<Measurement::SystemOfMeasurement> forcedSystemOfMeasurement,
-                                             std::optional<Measurement::UnitSystem::RelativeScale> forcedScale) {
+                                             std::optional<Measurement::UnitSystem::RelativeScale> forcedScale,
+                                             bool * ok) {
    // Commented out this log statement as it otherwise takes up a lot of log space
 //   qDebug() <<
 //      Q_FUNC_INFO << "Input" << qstr << "of" << physicalQuantity << "; forcedSystemOfMeasurement=" <<
@@ -377,5 +378,5 @@ Measurement::Amount Measurement::qStringToSI(QString const & qstr,
       defaultUnit = &Measurement::Unit::getCanonicalUnit(physicalQuantity);
    }
 
-   return displayUnitSystem.qstringToSI(qstr, *defaultUnit);
+   return displayUnitSystem.qstringToSI(qstr, *defaultUnit, ok);
 }

@@ -78,6 +78,10 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   BeerXML or BeerJSON file has no yield, its yield is set to 0, and you are told about it if this looks like it might be
   wrong.  Existing fermentables with no yield are given a yield of 0, which does not change any recipes
   [1164](https://github.com/Brewtarget/brewtarget/issues/1164)
+* The fermentable editor no longer accepts yields that cannot be right (eg a fine grind yield over 100%, or a potential
+  yield of 37 instead of 1.037)
+* Entering something that isn't a number in an optional field that has units (eg potential yield) now leaves the field
+  blank instead of setting it to 0
 * Souring mash steps are now exported to BeerXML as "Temperature" steps rather than "Decoction" (which means boiling
   part of the mash).  BeerXML has no way to record souring or pH, so use dotBeer or BeerJSON to keep these
 

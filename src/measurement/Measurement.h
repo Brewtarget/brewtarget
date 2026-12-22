@@ -202,11 +202,14 @@ namespace Measurement {
     *                                  system default
     * \param forcedScale if supplied, which scale to use, otherwise we use the largest scale that generates a value > 1
     *                      the user is entering
+    * \param ok if supplied, used to return \c true if we were able to get a number from \c qstr and \c false otherwise
+    *           (in which case the return value is the same as if \c qstr were "0")
     */
    Measurement::Amount qStringToSI(QString const & qstr,
                                    Measurement::PhysicalQuantity const physicalQuantity,
                                    std::optional<Measurement::SystemOfMeasurement> forcedSystemOfMeasurement = std::nullopt,
-                                   std::optional<Measurement::UnitSystem::RelativeScale> forcedScale = std::nullopt);
+                                   std::optional<Measurement::UnitSystem::RelativeScale> forcedScale = std::nullopt,
+                                   bool * ok = nullptr);
 }
 
 /**

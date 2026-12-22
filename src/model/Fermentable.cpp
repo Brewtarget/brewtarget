@@ -23,6 +23,8 @@
  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
 #include "model/Fermentable.h"
 
+#include <algorithm>
+
 #include <QDebug>
 #include <QObject>
 #include <QVariant>
@@ -421,6 +423,17 @@ bool Fermentable::hasYield() const {
    return this->m_fineGrindYield_pct || this->m_coarseGrindYield_pct || this->m_potentialYield_sg;
 }
 
+[[nodiscard]] bool Fermentable::isFeasibleYield_pct(double const value) {
+   return value >= Fermentable::minYield_pct && value <= Fermentable::maxYield_pct;
+}
+
+[[nodiscard]] bool Fermentable::isFeasiblePotentialYield_sg(double const value) {
+   // Half of the last decimal place that we would normally show
+   static constexpr double tolerance = 0.0005;
+   return value >= Fermentable::minPotentialYield_sg - tolerance &&
+          value <= Fermentable::maxPotentialYield_sg + tolerance;
+}
+
 std::optional<double> Fermentable::effectiveFineGrindYield_pct() const {
    if (this->m_fineGrindYield_pct) {
       return this->m_fineGrindYield_pct;
@@ -440,7 +453,13 @@ std::optional<double> Fermentable::effectiveFineGrindYield_pct() const {
       if (dryFraction <= 0.0) {
          return std::nullopt;
       }
-      return (*this->m_potentialYield_sg - 1.0) / 0.046 * 100.0 / dryFraction;
+      //
+      // The fermentable editor won't let the user enter a potential yield below 1.000, but there might be one that was
+      // stored by an earlier version of the software or read in from a file.  It doesn't make sense for a fermentable
+      // to reduce the gravity (and, eg, a potential of 0 would give a yield of about -2174%), so we treat it as having
+      // no extract.
+      //
+      return std::max(0.0, (*this->m_potentialYield_sg - 1.0) / 0.046 * 100.0 / dryFraction);
    }
    return std::nullopt;
 }

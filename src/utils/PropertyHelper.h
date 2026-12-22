@@ -152,6 +152,7 @@ namespace PropertyHelper {
          // For the moment, I'm assuming any ChoiceOfPhysicalQuantity amount is never optional.  If we change our minds
          // about that in future then we'd need some additional logic here and in several other places.
          Q_ASSERT(isPhysicalQuantityChooser || physicalQuantity);
+         bool parseOk = true;
          Measurement::Amount amount{
             isPhysicalQuantityChooser ?
             // Drop-down
@@ -160,10 +161,16 @@ namespace PropertyHelper {
             Measurement::qStringToSI(value.toString(),
                                      *physicalQuantity,
                                      forcedSystemOfMeasurement,
-                                     forcedRelativeScale)
+                                     forcedRelativeScale,
+                                     &parseOk)
          };
+         //
+         // If the user entered something that isn't a number, treat it as though it were blank.  Per the comment on
+         // Optional::variantFromRaw, this means an optional field will be unset and a required one will be 0.
+         //
+         QString const inputString = parseOk ? value.toString() : QString{};
          if (typeInfo.typeIndex == TypeInfo::Index::Double) {
-            processedValue = Optional::variantFromRaw(value.toString(), amount.quantity, typeInfo.isOptional());
+            processedValue = Optional::variantFromRaw(inputString, amount.quantity, typeInfo.isOptional());
          } else {
             // Comments above in readDataFromModel apply equally here.  You can cast between MassOrVolumeAmt and
             // Measurement::Amount, but not between QVariant<MassOrVolumeAmt> and QVariant<Measurement::Amount>, so
@@ -190,7 +197,7 @@ namespace PropertyHelper {
                   amount.unit = &newUnit;
                }
 
-               processedValue = Optional::variantFromRaw(value.toString(),
+               processedValue = Optional::variantFromRaw(inputString,
                                                          static_cast<Measurement::Amount>(amount),
                                                          typeInfo.isOptional());
             } else {

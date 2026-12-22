@@ -19,6 +19,7 @@
 #include "unitTests/MeasurementTests.h"
 
 #include <cmath>
+#include <optional>
 #include <utility>
 #include <vector>
 
@@ -45,6 +46,7 @@
 #include "model/Recipe.h"
 #include "unitTests/TestData.h"
 #include "unitTests/TestRegistry.h"
+#include "utils/PropertyHelper.h"
 #include "utils/TypeInfo.h"
 #include "widgets/SmartAmounts.h"
 #include "widgets/SmartLabel.h"
@@ -72,6 +74,29 @@ namespace {
 
       SmartLabel    * label_percentage;
       SmartLineEdit * lineEdit_percentage;
+   };
+
+   /**
+    * \brief Similar stand-in, with an optional and a required field for physical quantities, for
+    *        \c testInputThatIsNotANumber.
+    */
+   class PhysicalQuantityTestWidget : public QWidget {
+   public:
+      PhysicalQuantityTestWidget() :
+         QWidget{},
+         label_optional   {new SmartLabel   {this}},
+         lineEdit_optional{new SmartLineEdit{this}},
+         label_required   {new SmartLabel   {this}},
+         lineEdit_required{new SmartLineEdit{this}} {
+         SMART_FIELD_INIT_FS(PhysicalQuantityTestWidget, label_optional, lineEdit_optional, std::optional<double>, Measurement::PhysicalQuantity::Gravity);
+         SMART_FIELD_INIT_FS(PhysicalQuantityTestWidget, label_required, lineEdit_required, double               , Measurement::PhysicalQuantity::Volume );
+         return;
+      }
+
+      SmartLabel    * label_optional;
+      SmartLineEdit * lineEdit_optional;
+      SmartLabel    * label_required;
+      SmartLineEdit * lineEdit_required;
    };
 
    struct SgBrixEquivalance {
@@ -413,6 +438,84 @@ void MeasurementTests::testNumberDisplayAndParsing() {
    QVERIFY(1    == Measurement::extractRawFromString<int>   ("1,23 %"));
    QVERIFY(3    == Measurement::extractRawFromString<int>   ("  03,45 srm  "));
    QVERIFY(6    == Measurement::extractRawFromString<int>   ("\t6,78000000    bananas!"));
+   return;
+}
+
+void MeasurementTests::testInputThatIsNotANumber() {
+   QStringList const invalidInputs{"junk", "sg", "-", ","};
+
+   //
+   // Parsing functions
+   //
+   bool ok = false;
+   auto const & volumeUnits = Measurement::UnitSystems::volume_Metric;
+   QVERIFY(fuzzyComp(volumeUnits.qstringToSI("5,5 L", Measurement::Units::liters, &ok).quantity, 5.5, 0.0001));
+   QVERIFY(ok);
+   QCOMPARE(volumeUnits.qstringToSI("0", Measurement::Units::liters, &ok).quantity, 0.0);
+   QVERIFY2(ok, "0 is a valid number");
+   for (QString const & input : invalidInputs + QStringList{""}) {
+      ok = true;
+      QCOMPARE(volumeUnits.qstringToSI(input, Measurement::Units::liters, &ok).quantity, 0.0);
+      QVERIFY2(!ok, qPrintable(input));
+      ok = true;
+      Measurement::qStringToSI(input, Measurement::PhysicalQuantity::Volume, std::nullopt, std::nullopt, &ok);
+      QVERIFY2(!ok, qPrintable(input));
+   }
+
+   //
+   // Fields in an editor.  In normal use, correctEnteredText is called when the user leaves the field.
+   //
+   PhysicalQuantityTestWidget widget;
+   SmartLineEdit & optionalField = *widget.lineEdit_optional;
+   SmartLineEdit & requiredField = *widget.lineEdit_required;
+   for (QString const & input : invalidInputs) {
+      optionalField.setAmount(Measurement::Amount{1.037, Measurement::Units::specificGravity});
+      QVERIFY(fuzzyComp(optionalField.getOptCanonicalQty().value_or(0.0), 1.037, 0.0001));
+      optionalField.setText(input);
+      QVERIFY2(!optionalField.getOptCanonicalQty(), qPrintable(input));
+      ok = true;
+      QVERIFY2(!optionalField.getOptValue<double>(&ok), qPrintable(input));
+      QVERIFY2(!ok, qPrintable(input));
+      optionalField.correctEnteredText(optionalField.getScaleInfo());
+      QVERIFY2(optionalField.isBlank(), qPrintable(input));
+
+      requiredField.setAmount(Measurement::Amount{20.0, Measurement::Units::liters});
+      requiredField.setText(input);
+      ok = true;
+      QCOMPARE(requiredField.getNonOptCanonicalQty(&ok), 0.0);
+      QVERIFY2(!ok, qPrintable(input));
+      requiredField.correctEnteredText(requiredField.getScaleInfo());
+      QVERIFY2(!requiredField.isBlank(), qPrintable(input));
+      QCOMPARE(requiredField.getNonOptCanonicalQty(&ok), 0.0);
+      QVERIFY2(ok, "Corrected text should be valid");
+   }
+   // 0 is a number, so it shouldn't get blanked
+   optionalField.setText("0");
+   optionalField.correctEnteredText(optionalField.getScaleInfo());
+   QVERIFY2(optionalField.getOptCanonicalQty(), "0 should be accepted");
+
+   //
+   // Editing in a table
+   //
+   Fermentable fermentable{"Not A Number Test Malt"};
+   auto writeProperty = [&fermentable](BtStringConst const & propertyName, QString const & input) {
+      // NB: PropertyPath{propertyName} would give us a different constructor
+      return PropertyHelper::writeDataToProperty(fermentable,
+                                                 PropertyPath(propertyName),
+                                                 Fermentable::typeLookup.getType(propertyName),
+                                                 QVariant{input});
+   };
+   for (QString const & input : invalidInputs) {
+      QVERIFY(writeProperty(PropertyNames::Fermentable::potentialYield_sg, "1,037 sg"));
+      QVERIFY(fuzzyComp(fermentable.potentialYield_sg().value_or(0.0), 1.037, 0.0001));
+      QVERIFY(writeProperty(PropertyNames::Fermentable::potentialYield_sg, input));
+      QVERIFY2(!fermentable.potentialYield_sg(), qPrintable(input));
+
+      QVERIFY(writeProperty(PropertyNames::Fermentable::color_srm, "5 srm"));
+      QVERIFY(fuzzyComp(fermentable.color_srm(), 5.0, 0.0001));
+      QVERIFY(writeProperty(PropertyNames::Fermentable::color_srm, input));
+      QCOMPARE(fermentable.color_srm(), 0.0);
+   }
    return;
 }
 

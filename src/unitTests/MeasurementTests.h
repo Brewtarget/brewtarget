@@ -54,6 +54,12 @@ private slots:
    void testNumberDisplayAndParsing();
 
    /**
+    * \brief Verify what happens when the user enters something that isn't a number for a physical quantity: an optional
+    *        field should end up blank and a required one should be 0.
+    */
+   void testInputThatIsNotANumber();
+
+   /**
     * \brief Verify other conversions that warrant their own algorithms.
     *
     *        This is usually things where we have a formula in one direction but do some root-finding for the inverse

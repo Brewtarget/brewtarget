@@ -193,10 +193,13 @@ namespace Measurement {
        * \param qstr    The string to convert
        * \param defUnit The units to use to interpret the string if none are specified in the string (ie if it's just a
        *                number)
+       * \param ok      If set, used to return \c true if we were able to get a number from \c qstr and \c false
+       *                otherwise (eg because it is blank or doesn't contain any digits)
        *
-       * \return Input value parsed and converted to the canonical \c Unit of this \c UnitSystem
+       * \return Input value parsed and converted to the canonical \c Unit of this \c UnitSystem.  If the input could
+       *         not be parsed, it is treated as though it were "0".
        */
-      Measurement::Amount qstringToSI(QString qstr, Unit const & defUnit) const;
+      Measurement::Amount qstringToSI(QString qstr, Unit const & defUnit, bool * ok = nullptr) const;
 
       /**
        * \brief returns all the \c UnitSystem::RelativeScale for this \c UnitSystem

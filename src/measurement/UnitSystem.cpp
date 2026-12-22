@@ -218,10 +218,10 @@ bool Measurement::UnitSystem::operator==(UnitSystem const & other) const {
    return (this == &other || this->uniqueName == other.uniqueName);
 }
 
-Measurement::Amount Measurement::UnitSystem::qstringToSI(QString qstr, Unit const & defUnit) const {
+Measurement::Amount Measurement::UnitSystem::qstringToSI(QString qstr, Unit const & defUnit, bool * ok) const {
    // Structured binding declarations are a pretty neat feature from C++17 that make it easier to have a function return
    // more than one thing.
-   auto const [amt, unitName] = Measurement::Unit::splitAmountString(qstr);
+   auto const [amt, unitName] = Measurement::Unit::splitAmountString(qstr, ok);
 
    // Look first in this unit system. If you can't find it here, find it
    // globally. I *think* this finally has all the weird magic right. If the
