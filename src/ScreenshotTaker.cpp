@@ -473,7 +473,7 @@ namespace {
          }
 
          //
-         // Chapter 5: ingredient editors.  For the fermentable, we show the Extras tab, as that's where the yield is.
+         // Chapter 5: ingredient editors.  We show the first tab of each, as it has the most important fields.
          // We haven't changed anything, so we just hide each editor afterwards, as for the equipment editor above.
          //
          {
@@ -481,7 +481,7 @@ namespace {
             editor.setEditItem(paleMalt);
             editor.resize(ingredientEditorSize);
             editor.show();
-            editor.tabWidget_editor->setCurrentWidget(editor.tab_extras);
+            editor.tabWidget_editor->setCurrentWidget(editor.tab_main);
             settle();
             if (!this->shoot(editor, "fermentableEditor.png")) { return false; }
             editor.hide();

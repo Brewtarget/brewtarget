@@ -22,6 +22,7 @@
 #include "editors/FermentableEditor.h"
 
 #include <QIcon>
+#include <QMessageBox>
 
 #include "database/ObjectStoreWrapper.h"
 #include "measurement/Unit.h"
@@ -87,6 +88,25 @@ FermentableEditor::FermentableEditor(QWidget* parent, QString const editorName) 
 }
 
 FermentableEditor::~FermentableEditor() = default;
+
+bool FermentableEditor::validateBeforeSave() {
+   if (Fermentable::Yields{.fineGrindYield_pct   = this->lineEdit_fineGrindYield_pct  ->getOptValue<double>(),
+                           .coarseGrindYield_pct = this->lineEdit_coarseGrindYield_pct->getOptValue<double>(),
+                           .potentialYield_sg    = this->lineEdit_potentialYield_sg   ->getOptCanonicalQty()}.valid()) {
+      return true;
+   }
+
+   QMessageBox::warning(
+      this,
+      tr("Yield Required"),
+      tr("Please set at least one of fine grind yield, coarse grind yield and potential yield before saving.  "
+         "Otherwise we cannot calculate how much this fermentable contributes to gravity.\n\n"
+         "If it does not contribute anything (eg rice hulls), set the fine grind yield to 0.")
+   );
+   this->tabWidget_editor->setCurrentWidget(this->tab_main);
+   this->lineEdit_fineGrindYield_pct->setFocus();
+   return false;
+}
 
 // Insert the boiler-plate stuff that we cannot do in EditorBase
 EDITOR_COMMON_CODE(Fermentable)

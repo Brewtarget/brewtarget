@@ -82,8 +82,8 @@ private slots:
 
    /**
     * \brief YIELD is required in BeerXML but \c Fermentable::fineGrindYield_pct is optional for us.  Check we write
-    *        YIELD of 0 if it's not set and, when reading, treat YIELD of 0 as not set.  Also check potential yield
-    *        survives a BeerXML round trip.
+    *        YIELD of 0 if it's not set and, when reading, treat YIELD of 0 as not set if (and only if) there is another
+    *        yield.  Also check potential yield survives a BeerXML round trip.
     */
    void testBeerXmlNullYield();
 
@@ -172,6 +172,13 @@ private slots:
     *        per-batch hop and fermentable fields added in dotBeer 1.3.0.
     */
    void testDotBeerStockPurchases();
+
+   /**
+    * \brief Check that a fermentable without a (non-zero) yield in a BeerXML or BeerJSON file ends up with a yield of
+    *        0, that the user is told about it when appropriate, and that it is recognised as a duplicate if we read it
+    *        in again (including from dotBeer).
+    */
+   void testFermentableYieldRequiredOnImport();
 };
 
 #endif

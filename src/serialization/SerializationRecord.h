@@ -311,6 +311,20 @@ protected:
    }
 
    /**
+    * \brief Subclasses can implement this to fill in anything that we require \c this->m_namedEntity to have, but which
+    *        was missing from the file and could not be caught by validating the file against its schema (eg because the
+    *        BeerXML or BeerJSON rules are less strict than ours).  It is called before we look for duplicates.
+    *
+    *        This is implemented by NAMED_ENTITY_RECORD_COMMON_DECL (see NamedEntityRecordBase.h)
+    *
+    * \return If we changed something the user should know about, a message to pass to
+    *         \c ImportRecordCount::changedOnImport, otherwise \c std::nullopt
+    */
+   virtual std::optional<QString> supplyMissingValues() {
+      return std::nullopt;
+   }
+
+   /**
     * \brief Subclasses need to implement this to set the containing folder (or ignore it for classes that do not
     *        support folders)
     *
@@ -401,10 +415,17 @@ public:
          suspendRecipeCalcs.emplace(recipe);
       }
 
+      std::optional<QString> missingValuesWarning = std::nullopt;
       if (this->m_namedEntity) {
          qDebug() <<
             Q_FUNC_INFO << "Normalise and store " << this->recordDefinition().m_namedEntityClassName << "(" <<
             this->m_namedEntity->metaObject()->className() << "):" << this->m_namedEntity->name();
+
+         //
+         // This needs to be before we look for duplicates, because what we already have in the DB should not be missing
+         // any values we require.
+         //
+         missingValuesWarning = this->supplyMissingValues();
 
          //
          // If the object we are reading in is a duplicate of something we already have (and duplicates are not allowed)
@@ -494,6 +515,10 @@ public:
                   this->m_namedEntity->key() << " (which" <<
                   (this->includedInStats() ? "will" : "won't") << "be included in stats)";
                stats.processedOk(this->recordDefinition().m_localisedEntityName);
+            }
+            if (SerializationRecord::ProcessingResult::Succeeded == processingResult && missingValuesWarning) {
+               // This is the name after any changes made by this->normaliseName(), so the user can find the item
+               stats.changedOnImport(*missingValuesWarning, this->m_namedEntity->name());
             }
          }
 

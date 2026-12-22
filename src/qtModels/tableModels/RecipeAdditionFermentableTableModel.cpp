@@ -27,11 +27,14 @@
 #include "qtModels/tableModels/RecipeAdditionFermentableTableModel.h"
 
 #include <QHeaderView>
+#include <QMessageBox>
+#include <QMetaObject>
 #include <QModelIndex>
 #include <QString>
 #include <QVariant>
 #include <QWidget>
 
+#include "Application.h"
 #include "measurement/Measurement.h"
 #include "measurement/Unit.h"
 #include "model/StockPurchaseFermentable.h"
@@ -134,6 +137,44 @@ QVariant RecipeAdditionFermentableTableModel::headerData(int section, Qt::Orient
 }
 
 bool RecipeAdditionFermentableTableModel::setData(QModelIndex const & index, QVariant const & value, int role) {
+   //
+   // The Yield column is the fine grind yield of the Fermentable (rather than of its use in this Recipe).  We don't
+   // want to let the user blank it out if that would leave the Fermentable without any yield at all -- see
+   // Fermentable::hasYield.  (Note that ItemDelegate::writeDataToModel also gives us std::nullopt if the user entered
+   // something that isn't a number.)
+   //
+   if (this->indexAndRoleOk(index, role) &&
+       static_cast<ColumnIndex>(index.column()) == ColumnIndex::Yield &&
+       !value.value<std::optional<double>>()) {
+      if (auto const fermentable = this->m_rows[index.row()]->fermentable()) {
+         Fermentable::Yields yields = fermentable->yields();
+         yields.fineGrindYield_pct = std::nullopt;
+         if (!yields.valid()) {
+            qDebug() << Q_FUNC_INFO << "Not removing only yield of" << *fermentable;
+            //
+            // We get called when the in-place editor is closing, so it's best not to open a dialog until that has
+            // finished, which is why we queue the call.
+            //
+            if (Application::isInteractive()) {
+               QMetaObject::invokeMethod(
+                  this->m_parentTableWidget,
+                  [parent = this->m_parentTableWidget, name = fermentable->name()]() {
+                     QMessageBox::warning(
+                        parent,
+                        tr("Yield Required"),
+                        tr("The yield of %1 has not been changed, because a fermentable needs to have a yield.  If it "
+                           "does not contribute anything to gravity (eg rice hulls), set the yield to 0.").arg(name)
+                     );
+                     return;
+                  },
+                  Qt::QueuedConnection
+               );
+            }
+            return false;
+         }
+      }
+   }
+
    // Template parameter is true as we might need to re-show header percentages
    return this->doSetDataDefault<true>(index, value, role);
 }

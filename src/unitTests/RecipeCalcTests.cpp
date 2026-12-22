@@ -30,6 +30,7 @@
 #include <QString>
 #include <QScopeGuard>
 #include <QStringList>
+#include <QTableView>
 #include <QtTest/QtTest>
 
 #include <algorithm>
@@ -62,6 +63,7 @@
 #include "model/StockPurchaseYeast.h"
 #include "model/Water.h"
 #include "model/Yeast.h"
+#include "qtModels/tableModels/RecipeAdditionFermentableTableModel.h"
 #include "qtModels/tableModels/StockCheckTableModel.h"
 #include "StockFormatter.h"
 #include "unitTests/TestData.h"
@@ -3914,5 +3916,52 @@ void RecipeCalcTests::testMashFinalRestTemp() {
    addStep("Sparge", MashStep::Type::FlySparge, 77.0);
    QVERIFY(fuzzyComp(mash->finalRestTemp_c().value_or(0.0), 70.0, 0.001));
 
+   return;
+}
+
+void RecipeCalcTests::testCannotRemoveOnlyYield() {
+   // We don't want the changes below to create new versions of the Recipe
+   RecipeUtils::SuspendRecipeVersioning suspendRecipeVersioning;
+
+   auto fermentable = std::make_shared<Fermentable>("Only Yield Test Malt");
+   fermentable->setType(Fermentable::Type::Grain);
+   QVERIFY2(!fermentable->hasYield(), "New fermentable should not have a yield");
+   fermentable->setCoarseFineDiff_pct(1.0);
+   QVERIFY2(!fermentable->hasYield(), "Coarse/fine difference does not count as a yield");
+   fermentable->setFineGrindYield_pct(0.0);
+   QVERIFY2(fermentable->hasYield(), "Yield of 0 is a yield");
+   fermentable->setFineGrindYield_pct(80.0);
+   ObjectStoreWrapper::insert(fermentable);
+
+   auto recipe = std::make_shared<Recipe>("Only Yield Test Recipe");
+   ObjectStoreWrapper::insert(recipe);
+   auto addition = std::make_shared<RecipeAdditionFermentable>("Only Yield Test Addition");
+   addition->setFermentable(fermentable.get());
+   addition->setStage(RecipeAddition::Stage::Mash);
+   addition->setAmount(Measurement::Amount{4.0, Measurement::Units::kilograms});
+   recipe->addAddition(addition);
+
+   QTableView tableView;
+   RecipeAdditionFermentableTableModel model{&tableView};
+   model.observeRecipe(recipe.get());
+   QCOMPARE(model.rowCount(), 1);
+   QModelIndex const yieldIndex =
+      model.index(0, static_cast<int>(RecipeAdditionFermentableTableModel::ColumnIndex::Yield));
+   auto setYield = [&](std::optional<double> const yield_pct) {
+      return model.setData(yieldIndex, QVariant::fromValue(yield_pct), Qt::EditRole);
+   };
+
+   QVERIFY2(!setYield(std::nullopt), "Should not be able to remove only yield");
+   QVERIFY(fermentable->fineGrindYield_pct() && fuzzyComp(*fermentable->fineGrindYield_pct(), 80.0, 0.001));
+
+   QVERIFY2(setYield(0.0), "Should be able to set yield to 0");
+   QVERIFY(fermentable->fineGrindYield_pct() && *fermentable->fineGrindYield_pct() == 0.0);
+
+   fermentable->setPotentialYield_sg(1.037);
+   QVERIFY2(setYield(std::nullopt), "Should be able to remove fine grind yield if there is a potential yield");
+   QVERIFY(!fermentable->fineGrindYield_pct());
+   QVERIFY(fermentable->hasYield());
+
+   model.observeRecipe(nullptr);
    return;
 }

@@ -41,7 +41,9 @@ namespace Serialization {
     *
     *        If \c mode is \c Mode::ReadAndWrite (the default), then, when reading a file, we also treat \c value as
     *        meaning "not set" -- ie we set the property to \c std::nullopt.  This makes round-tripping consistent.
-    *        That only applies to optional numeric properties.
+    *        That only applies to optional numeric properties.  (NB: For FERMENTABLE/YIELD, if it turns out that there
+    *        is no other yield, then we do subsequently use the 0 -- see
+    *        \c NamedEntityRecordBase::doSupplyMissingValues.)
     *
     *        However, there are some fields where \c value is also a perfectly normal value, so we cannot treat it as
     *        "not set" when reading, and \c mode should be \c Mode::WriteOnly.  Eg in BeerXML, HOP/TIME of 0 for a boil

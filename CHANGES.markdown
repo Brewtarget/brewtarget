@@ -73,6 +73,11 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   kettle souring) were counted towards the mash pH, and could be changed by the water Auto-Adjust, if the mash and
   sparge water were treated together.  They now count towards the final water profile only, and are left alone.  (This
   changes the predicted mash pH of recipes with such additions, eg BeerXML recipes with salts marked for the boil.)
+* Every fermentable now has to have at least one of fine grind yield, coarse grind yield and potential yield (which can
+  be 0, eg for rice hulls).  These fields are now on the first tab of the fermentable editor.  If a fermentable in a
+  BeerXML or BeerJSON file has no yield, its yield is set to 0, and you are told about it if this looks like it might be
+  wrong.  Existing fermentables with no yield are given a yield of 0, which does not change any recipes
+  [1164](https://github.com/Brewtarget/brewtarget/issues/1164)
 * Souring mash steps are now exported to BeerXML as "Temperature" steps rather than "Decoction" (which means boiling
   part of the mash).  BeerXML has no way to record souring or pH, so use dotBeer or BeerJSON to keep these
 

@@ -405,6 +405,22 @@ std::optional<double>                  Fermentable::betaGlucan_ppm           () 
 std::optional<double>                  Fermentable::lacticAcidByWeight_pct   () const { return                    this->m_lacticAcidByWeight_pct   ; }
 std::optional<double>                  Fermentable::fermentableFraction_pct  () const { return                    this->m_fermentableFraction_pct  ; }
 
+[[nodiscard]] Fermentable::Yields Fermentable::yields() const {
+   return Fermentable::Yields{
+      .fineGrindYield_pct   = this->m_fineGrindYield_pct  ,
+      .coarseGrindYield_pct = this->m_coarseGrindYield_pct,
+      .potentialYield_sg    = this->m_potentialYield_sg   ,
+   };
+}
+
+[[nodiscard]] bool Fermentable::Yields::valid() const {
+   return this->fineGrindYield_pct || this->coarseGrindYield_pct || this->potentialYield_sg;
+}
+
+bool Fermentable::hasYield() const {
+   return this->m_fineGrindYield_pct || this->m_coarseGrindYield_pct || this->m_potentialYield_sg;
+}
+
 std::optional<double> Fermentable::effectiveFineGrindYield_pct() const {
    if (this->m_fineGrindYield_pct) {
       return this->m_fineGrindYield_pct;

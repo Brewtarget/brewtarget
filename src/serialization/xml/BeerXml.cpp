@@ -220,6 +220,9 @@ namespace {
       //                                        should be recorded in the NOTES field.
       // NOTE too that the yield_pct property of Fermentable is retired, and we now map the required BeerXML YIELD field
       // to the optional internal fineGrindYield_pct property of Fermentable.  (Hence the need for a default value.)
+      // If YIELD is 0, then we initially treat it as "not set", because it might be that the fermentable has only a
+      // coarse grind yield or a potential yield (for both of which we have extension tags below).  If it turns out it
+      // has neither, then YIELD of 0 is taken at face value -- see NamedEntityRecordBase::doSupplyMissingValues.
       //
 
       // Type                                            XPath                             Q_PROPERTY                                             Value Decoder

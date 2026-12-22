@@ -3674,6 +3674,10 @@ Klicka på OK för att avsluta %2 så att du kan uppgradera till en nyare versio
         <source>Fermentable by yeast (%)</source>
         <translation>Andel som jästen kan förjäsa (%)</translation>
     </message>
+    <message>
+        <source>These fermentables have no yield in the file, so it has been set to 0</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>FermentableDialog</name>
@@ -3723,6 +3727,16 @@ Klicka på OK för att avsluta %2 så att du kan uppgradera till en nyare versio
     <message>
         <source>Fermentable name:</source>
         <translation type="obsolete">Jästnamn:</translation>
+    </message>
+    <message>
+        <source>Yield Required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Please set at least one of fine grind yield, coarse grind yield and potential yield before saving.  Otherwise we cannot calculate how much this fermentable contributes to gravity.
+
+If it does not contribute anything (eg rice hulls), set the fine grind yield to 0.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4528,6 +4542,17 @@ Klicka på OK för att avsluta %2 så att du kan uppgradera till en nyare versio
     </message>
 </context>
 <context>
+    <name>IbuMethods</name>
+    <message>
+        <source>post-boil pH</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>original gravity</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ImportExport</name>
     <message>
         <source>Open</source>
@@ -4563,6 +4588,13 @@ Klicka på OK för att avsluta %2 så att du kan uppgradera till en nyare versio
     <message>
         <source>↷ Skipped </source>
         <translation>↷ Hoppade över </translation>
+    </message>
+    <message numerus="yes">
+        <source>and %n more (see log file)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -5054,7 +5086,7 @@ Skapa ett ärende på %1 om du behöver hjälp.</translation>
     </message>
     <message>
         <source>Add %1 to recipe</source>
-        <translation type="obsolete">Lägg till %1 i receptet</translation>
+        <translation type="unfinished">Lägg till %1 i receptet</translation>
     </message>
     <message>
         <source>Edit %1…</source>
@@ -5155,6 +5187,10 @@ Skapa ett ärende på %1 om du behöver hjälp.</translation>
     <message>
         <source>Select one or more items in one of the trees on the left to export them</source>
         <translation>Markera ett eller flera objekt i någon av trädvyerna till vänster för att exportera dem.</translation>
+    </message>
+    <message>
+        <source>IBU</source>
+        <translation type="unfinished">IBU</translation>
     </message>
 </context>
 <context>
@@ -6139,7 +6175,7 @@ Vill du göra en kopia av mäskprofilen för det här receptet så att du kan ju
     </message>
     <message>
         <source>%1 (copy for %2)</source>
-        <translation>%1 (kopia för %2)</translation>
+        <translation type="vanished">%1 (kopia för %2)</translation>
     </message>
 </context>
 <context>
@@ -8123,6 +8159,18 @@ Programmet avslutas nu.</translation>
         <source>Whole-Value-With-Units</source>
         <translation>Heltalsvärde med enhet</translation>
     </message>
+    <message>
+        <source>Source: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 doesn&apos;t take account of %2, so assumes it is in the normal range for wort (%3), but it is %4.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1: %2 of %3 is outside the range of the data the formula is based on (%4), so the result is an extrapolation.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Recipe</name>
@@ -8839,6 +8887,10 @@ Räkna med en förlust på cirka %1 från jäsning till tappning. Det är det so
         <source>%1 of %2 %3 yeast, </source>
         <translation>%1 av jästen %2, som är av typen %3, </translation>
     </message>
+    <message>
+        <source>IBU Range Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RecipeAddition</name>
@@ -8951,6 +9003,14 @@ Räkna med en förlust på cirka %1 från jäsning till tappning. Det är det so
     <message>
         <source>Color</source>
         <translation type="obsolete">Färg</translation>
+    </message>
+    <message>
+        <source>Yield Required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The yield of %1 has not been changed, because a fermentable needs to have a yield.  If it does not contribute anything to gravity (eg rice hulls), set the yield to 0.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -9678,7 +9738,7 @@ Räkna med en förlust på cirka %1 från jäsning till tappning. Det är det so
     <name>RecipeUtilsTranslations</name>
     <message>
         <source>%1 (copy for %2)</source>
-        <translation type="obsolete">%1 (kopia för %2)</translation>
+        <translation type="unfinished">%1 (kopia för %2)</translation>
     </message>
     <message>
         <source>It is locked, so it cannot be changed.</source>
@@ -10922,7 +10982,7 @@ Räkna med en förlust på cirka %1 från jäsning till tappning. Det är det so
     <name>Undoable</name>
     <message>
         <source>Add %1 to recipe</source>
-        <translation>Lägg till %1 i receptet</translation>
+        <translation type="vanished">Lägg till %1 i receptet</translation>
     </message>
 </context>
 <context>
@@ -13229,6 +13289,10 @@ valfria kärl</translation>
         <source>General</source>
         <translation>Allmänt</translation>
     </message>
+    <message>
+        <source>At least one of fine grind yield, coarse grind yield and potential yield is required</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>fermentationEditor</name>
@@ -14219,7 +14283,7 @@ valfria kärl</translation>
     </message>
     <message>
         <source>Bitterness (IBU)</source>
-        <translation>Beska (IBU)</translation>
+        <translation type="vanished">Beska (IBU)</translation>
     </message>
     <message>
         <source>Color</source>
@@ -14904,6 +14968,10 @@ valfria kärl</translation>
     <message>
         <source>Export all recipes, ingredients, equipment, styles etc, and (to dotBeer only) all stock purchases, to a file</source>
         <translation>Exportera alla recept, ingredienser, utrustningsprofiler, ölstilar med mera till en fil. I dotBeer-formatet följer även alla lagerinköp med.</translation>
+    </message>
+    <message>
+        <source>IBU</source>
+        <translation type="unfinished">IBU</translation>
     </message>
 </context>
 <context>

@@ -689,7 +689,7 @@ void SerializationTests::testClearUnusedOptionalVessels() {
 }
 
 void SerializationTests::testBeerXmlNullYield() {
-   // A fermentable must have a yield in BeerXML, but need not for us
+   // Fermentables should always have a yield (see Fermentable::hasYield), but check we write a valid file if not
    auto noYield = std::make_shared<Fermentable>();
    noYield->setName("BeerXML Test Fermentable Without Yield");
    noYield->setType(Fermentable::Type::Other_Adjunct);
@@ -698,7 +698,7 @@ void SerializationTests::testBeerXmlNullYield() {
 
    //
    // YIELD is required in BeerXML but fineGrindYield_pct is optional for us.  If it's not set, we should write YIELD
-   // of 0, and, when reading, treat YIELD of 0 as not set.
+   // of 0.  When reading, we should treat YIELD of 0 as not set if there is another yield, and at face value otherwise.
    //
    QVERIFY(noYield && !noYield->fineGrindYield_pct());
    QString const beerXmlFilePath = UnitTests::TestEnvironment::tempDir().filePath("nullYield.xml");
@@ -737,12 +737,13 @@ void SerializationTests::testBeerXmlNullYield() {
       [](std::shared_ptr<Fermentable> f) { return f->name() == "BeerXML Test Fermentable Without Yield Reread"; }
    );
    QVERIFY2(reread, "Fermentable not read back from BeerXML");
-   QVERIFY2(!reread->fineGrindYield_pct(), "YIELD of 0 should be read as not set");
+   QVERIFY2(reread->fineGrindYield_pct() && *reread->fineGrindYield_pct() == 0.0,
+            "YIELD of 0 should be read as 0 if there is no other yield");
    auto const rereadMunich = ObjectStoreWrapper::findFirstMatching<Fermentable>(
       [](std::shared_ptr<Fermentable> f) { return f->name() == "Munich Malt From BeerXML"; }
    );
    QVERIFY2(rereadMunich, "Munich Malt not read back from BeerXML");
-   QVERIFY2(!rereadMunich->fineGrindYield_pct(), "YIELD of 0 should be read as not set");
+   QVERIFY2(!rereadMunich->fineGrindYield_pct(), "YIELD of 0 should be read as not set if there is another yield");
    QVERIFY2(rereadMunich->potentialYield_sg() && fuzzyComp(*rereadMunich->potentialYield_sg(), 1.035, 0.0001),
             "Potential yield lost in BeerXML round trip");
    QVERIFY2(rereadMunich->effectiveFineGrindYield_pct() &&
@@ -2417,5 +2418,148 @@ void SerializationTests::testDotBeerStockPurchases() {
       QVERIFY(oldOnOrder->amountOrdered());
       QVERIFY(fuzzyComp(oldOnOrder->amountOrdered()->quantity, 0.1133980925, 0.0000001));
    }
+   return;
+}
+
+void SerializationTests::testFermentableYieldRequiredOnImport() {
+   auto fermentablesNamed = [](QString const & name) {
+      return ObjectStoreWrapper::findAllMatching<Fermentable>(
+         [&name](Fermentable const * fermentable) { return fermentable->name() == name; }
+      );
+   };
+   auto hasZeroFineGrindYield = [](Fermentable const & fermentable) {
+      return fermentable.fineGrindYield_pct() && *fermentable.fineGrindYield_pct() == 0.0;
+   };
+
+   //
+   // BeerXML
+   //
+   auto makeFermentableXml = [](QString const & name, QString const & type, QString const & yieldFields) {
+      return QString{
+         " <FERMENTABLE>\n"
+         "  <NAME>%1</NAME><VERSION>1</VERSION><TYPE>%2</TYPE><AMOUNT>1</AMOUNT>%3<COLOR>2</COLOR>\n"
+         " </FERMENTABLE>\n"
+      }.arg(name, type, yieldFields);
+   };
+   auto importBeerXml = [](QString const & fermentablesXml, QString & message) {
+      QString const filePath = writeTempFile(
+         "fermentableYields.xml",
+         "<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?>\n<FERMENTABLES>\n" + fermentablesXml + "</FERMENTABLES>\n"
+      );
+      message.clear();
+      QTextStream messageStream{&message};
+      return BeerXML::getInstance().importFromXML("", filePath, messageStream);
+   };
+   QString const beerXmlFermentables =
+      makeFermentableXml("Yield Test Hulls"      , "Adjunct", "<YIELD>0</YIELD>") +
+      makeFermentableXml("Yield Test Zero Grain" , "Grain"  , "<YIELD>0</YIELD>") +
+      makeFermentableXml("Yield Test Normal"     , "Grain"  , "<YIELD>80</YIELD>") +
+      makeFermentableXml("Yield Test Coarse Only", "Grain"  , "<YIELD>0</YIELD>"
+                                                              "<COARSE_GRIND_YIELD>78</COARSE_GRIND_YIELD>");
+   QString message;
+   QVERIFY2(importBeerXml(beerXmlFermentables, message), qPrintable(message));
+
+   for (char const * const name : {"Yield Test Hulls", "Yield Test Zero Grain"}) {
+      auto const matches = fermentablesNamed(name);
+      QCOMPARE(matches.size(), 1);
+      QVERIFY2(hasZeroFineGrindYield(*matches.first()), qPrintable(QString{"Yield of %1 should be 0"}.arg(name)));
+   }
+   {
+      auto const matches = fermentablesNamed("Yield Test Coarse Only");
+      QCOMPARE(matches.size(), 1);
+      QVERIFY2(!matches.first()->fineGrindYield_pct(), "Fine grind yield should not be set when there is a coarse one");
+      QVERIFY(matches.first()->coarseGrindYield_pct() &&
+              fuzzyComp(*matches.first()->coarseGrindYield_pct(), 78.0, 0.001));
+   }
+   // The user should be told about the grain (as a yield of 0 is suspicious), but not about anything else
+   QVERIFY2( message.contains("Yield Test Zero Grain" ), qPrintable(message));
+   QVERIFY2(!message.contains("Yield Test Hulls"      ), qPrintable(message));
+   QVERIFY2(!message.contains("Yield Test Normal"     ), qPrintable(message));
+   QVERIFY2(!message.contains("Yield Test Coarse Only"), qPrintable(message));
+
+   // Reading the same file again should find only duplicates, and so should not give any warnings
+   QVERIFY2(importBeerXml(beerXmlFermentables, message), qPrintable(message));
+   QVERIFY2(!message.contains("Yield Test"), qPrintable(message));
+   for (char const * const name : {"Yield Test Hulls",
+                                   "Yield Test Zero Grain",
+                                   "Yield Test Normal",
+                                   "Yield Test Coarse Only"}) {
+      QVERIFY2(fermentablesNamed(QString{"%1 (1)"}.arg(name)).isEmpty(),
+               qPrintable(QString{"%1 duplicated"}.arg(name)));
+   }
+
+   //
+   // dotBeer: writing out something with a yield of 0 and reading it back in should give us a duplicate.  (This didn't
+   // work when we treated BeerXML YIELD of 0 as "not set", because "not set" is not the same as 0.)
+   //
+   QString const dotBeerFilePath = UnitTests::TestEnvironment::tempDir().filePath("fermentableYields.beer");
+   {
+      QFile dotBeerFile{dotBeerFilePath};
+      QVERIFY(dotBeerFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+      QTextStream messageStream{&message};
+      DotBeer::Exporter exporter{dotBeerFile, messageStream};
+      exporter.add("", QList<Fermentable const *>{fermentablesNamed("Yield Test Hulls").first()});
+      QVERIFY(exporter.close());
+   }
+   message.clear();
+   {
+      QTextStream messageStream{&message};
+      QVERIFY2(DotBeer::import("", dotBeerFilePath, messageStream), qPrintable(message));
+   }
+   QCOMPARE(fermentablesNamed("Yield Test Hulls").size(), 1);
+   QVERIFY2(fermentablesNamed("Yield Test Hulls (1)").isEmpty(),
+            "Fermentable with yield of 0 duplicated by dotBeer import");
+
+   //
+   // BeerJSON: fine_coarse_difference on its own is valid but isn't enough for us
+   //
+   QString const beerJsonFilePath = writeTempFile("fermentableYields.json", R"({
+      "beerjson": {
+         "version": 2.06,
+         "fermentables": [
+            {
+               "name": "Yield Test Difference Only",
+               "type": "other",
+               "yield": { "fine_coarse_difference": { "unit": "%", "value": 1.2 } },
+               "color": { "unit": "SRM", "value": 2 }
+            },
+            {
+               "name": "Yield Test Potential Only",
+               "type": "grain",
+               "yield": { "potential": { "unit": "sg", "value": 1.037 } },
+               "color": { "unit": "SRM", "value": 2 }
+            }
+         ]
+      }
+   })");
+   message.clear();
+   {
+      QTextStream messageStream{&message};
+      QVERIFY2(BeerJson::import("", beerJsonFilePath, messageStream), qPrintable(message));
+   }
+   {
+      auto const matches = fermentablesNamed("Yield Test Difference Only");
+      QCOMPARE(matches.size(), 1);
+      QVERIFY(hasZeroFineGrindYield(*matches.first()));
+      QVERIFY(matches.first()->coarseFineDiff_pct() && fuzzyComp(*matches.first()->coarseFineDiff_pct(), 1.2, 0.001));
+   }
+   {
+      auto const matches = fermentablesNamed("Yield Test Potential Only");
+      QCOMPARE(matches.size(), 1);
+      QVERIFY(!matches.first()->fineGrindYield_pct() && matches.first()->potentialYield_sg());
+   }
+   // Even though the type is "other", the difference implies that the yield isn't 0, so the user should be told
+   QVERIFY2( message.contains("Yield Test Difference Only"), qPrintable(message));
+   QVERIFY2(!message.contains("Yield Test Potential Only" ), qPrintable(message));
+
+   // Check long lists of names get cut short
+   QString manyFermentables;
+   for (int ii = 1; ii <= 13; ++ii) {
+      manyFermentables += makeFermentableXml(QString{"Yield Test Many #%1#"}.arg(ii), "Grain", "<YIELD>0</YIELD>");
+   }
+   QVERIFY2(importBeerXml(manyFermentables, message), qPrintable(message));
+   QVERIFY2( message.contains("Yield Test Many #10#"), qPrintable(message));
+   QVERIFY2(!message.contains("Yield Test Many #11#"), qPrintable(message));
+   QVERIFY2( message.contains("and 3 more"          ), qPrintable(message));
    return;
 }

@@ -28,7 +28,7 @@ recettes qui utilisent ce houblon changent aussi.
 
 === Fermentescibles
 
-image::screenshots/fermentableEditor.png["L'onglet Extras de l'éditeur de fermentescible",pdfwidth=75%]
+image::screenshots/fermentableEditor.png["L'éditeur de fermentescible",pdfwidth=75%]
 
 Les champs les plus importants sont :
 
@@ -45,13 +45,15 @@ La couleur du fermentescible, telle que l'indique le malteur.  En Europe, les ma
 en EBC, et en Amérique du Nord en degrés Lovibond.  Vous pouvez saisir l'une ou l'autre : cliquez avec le bouton droit
 sur le libellé *Couleur* pour choisir les unités (voir *Unités et précision* au chapitre 2).
 
-*Rendement d'extrait sur sec, mouture fine* (dans l'onglet *Extras*)::
+*Rendement d'extrait sur sec, mouture fine*::
 La quantité d'extrait que donne le fermentescible, en pourcentage de son poids sec.  Les fiches techniques des malteurs
 l'indiquent sous la forme « extrait sur sec, mouture fine » ou approchant ; les valeurs typiques sont d'environ 80 %
 pour un malt pâle et de 100 % pour le sucre.  Si vous n'avez que la valeur en mouture grossière, saisissez-la, ainsi
-que la *Diff. Grossier/Fin (%)* (dans le premier onglet).  Si vous n'avez qu'un *Rendement potentiel* (la densité
-d'une livre dans un gallon US, par exemple 1,037), saisissez-le.  {app-name} utilise la première de ces valeurs qu'il
-trouve, dans cet ordre.
+que la *Diff. Grossier/Fin (%)*.  Si vous n'avez qu'un *Rendement potentiel* (la densité d'une livre dans un gallon US,
+par exemple 1,037), saisissez-le.  {app-name} utilise la première de ces valeurs qu'il trouve, dans cet ordre.
++
+Vous devez saisir au moins une de ces valeurs, sans quoi {app-name} ne peut pas calculer la densité d'une recette qui
+utilise ce fermentescible.  Si un fermentescible n'apporte aucun extrait, par exemple les balles de riz, saisissez 0.
 
 *Humidité (%)*::
 Réduit le rendement, puisque celui-ci est exprimé par rapport au poids sec.  Généralement de 2 à 5 % pour le malt.

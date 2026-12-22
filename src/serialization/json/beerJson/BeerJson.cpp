@@ -1321,10 +1321,10 @@ namespace {
 
    //
    // A BeerJSON fermentable must have a yield object, with at least one of fine_grind, coarse_grind,
-   // fine_coarse_difference and potential.  All of these are optional for us, and, eg, a fermentable with a yield of 0
-   // (such as rice hulls) read in from BeerXML will have none of them set (because we treat BeerXML YIELD of 0 as "not
-   // set").  So, if there is no yield, we write a fine grind yield of 0, which is what
-   // Fermentable::effectiveFineGrindYield_pct and the calculations assume anyway.
+   // fine_coarse_difference and potential.  Our own rule is slightly stricter (see Fermentable::hasYield), so we
+   // shouldn't have any fermentables without a yield.  But this is a safety net to ensure that, if we do, we still
+   // write a valid file.  If there is no yield, we write a fine grind yield of 0, which is what the calculations assume
+   // anyway.
    //
    template<> void tidyJson<Fermentable>(boost::json::array & outputArray) {
       for (auto & fermentableValue : outputArray) {

@@ -1302,6 +1302,10 @@ Right-click to choose units.</source>
         <source>Import (from dotBeer, BeerXML or BeerJSON)</source>
         <translation type="unfinished">Importieren (aus dotBeer, BeerXML oder BeerJSON)</translation>
     </message>
+    <message>
+        <source>Export (to dotBeer)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>ConverterTool</name>
@@ -2798,6 +2802,34 @@ Klicken Sie auf „OK“, um %2 zu beenden und auf eine neuere Version zu aktual
         <source>%1 for %2</source>
         <translation type="unfinished">%1 für %2</translation>
     </message>
+    <message>
+        <source>Name Required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Please give this %1 a name before saving.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Step %1</source>
+        <translation type="unfinished">Schritt %1</translation>
+    </message>
+    <message>
+        <source>New %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New %1 &apos;%2&apos;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit %1 &apos;%2&apos;</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>EnumeratedItemsWidgetTranslations</name>
@@ -3580,6 +3612,10 @@ Klicken Sie auf „OK“, um %2 zu beenden und auf eine neuere Version zu aktual
         <source>Fermentable by yeast (%)</source>
         <translation type="unfinished">Von Hefe vergärbar (%)</translation>
     </message>
+    <message>
+        <source>These fermentables have no yield in the file, so it has been set to 0</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>FermentableDialog</name>
@@ -3629,6 +3665,16 @@ Klicken Sie auf „OK“, um %2 zu beenden und auf eine neuere Version zu aktual
     <message>
         <source>Fermentable name:</source>
         <translation type="obsolete">Gärgut Name:</translation>
+    </message>
+    <message>
+        <source>Yield Required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Please set at least one of fine grind yield, coarse grind yield and potential yield before saving.  Otherwise we cannot calculate how much this fermentable contributes to gravity.
+
+If it does not contribute anything (eg rice hulls), set the fine grind yield to 0.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4422,6 +4468,17 @@ Klicken Sie auf „OK“, um %2 zu beenden und auf eine neuere Version zu aktual
     </message>
 </context>
 <context>
+    <name>IbuMethods</name>
+    <message>
+        <source>post-boil pH</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>original gravity</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ImportExport</name>
     <message>
         <source>Open</source>
@@ -4457,6 +4514,13 @@ Klicken Sie auf „OK“, um %2 zu beenden und auf eine neuere Version zu aktual
     <message>
         <source>↷ Skipped </source>
         <translation type="unfinished">↷ Übersprungen: </translation>
+    </message>
+    <message numerus="yes">
+        <source>and %n more (see log file)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -4670,11 +4734,11 @@ Klicken Sie auf „OK“, um %2 zu beenden und auf eine neuere Version zu aktual
     </message>
     <message>
         <source>Recipe name</source>
-        <translation>Rezeptname</translation>
+        <translation type="vanished">Rezeptname</translation>
     </message>
     <message>
         <source>Recipe name:</source>
-        <translation>Rezeptname:</translation>
+        <translation type="vanished">Rezeptname:</translation>
     </message>
     <message>
         <source>Backup Database</source>
@@ -4826,7 +4890,7 @@ Klicken Sie auf „OK“, um %2 zu beenden und auf eine neuere Version zu aktual
     </message>
     <message>
         <source>None of the selected items is exportable</source>
-        <translation type="unfinished">Keines der ausgewählten Elemente kann exportiert werden</translation>
+        <translation type="obsolete">Keines der ausgewählten Elemente kann exportiert werden</translation>
     </message>
     <message>
         <source>Error Loading Data</source>
@@ -5033,6 +5097,26 @@ Wenn Sie Hilfe benötigen, melden Sie bitte ein Issue unter %1</translation>
     </message>
     <message>
         <source>To brew the latest version, open it from the recipe tree first.  Do you want to brew this snapshot anyway?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>IBU</source>
+        <translation type="unfinished">IBU</translation>
+    </message>
+    <message>
+        <source>There is nothing to export</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Wrote everything to file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Error writing to file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Select one or more items in one of the trees on the left to export them</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -5300,6 +5384,10 @@ Wenn Sie Hilfe benötigen, melden Sie bitte ein Issue unter %1</translation>
     <message>
         <source>Change mash steps</source>
         <translation type="unfinished">Maischschritte ändern</translation>
+    </message>
+    <message>
+        <source>Souring wort (ie kettle souring) steps must come after all the other steps, including any sparge steps.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -6022,6 +6110,53 @@ Möchten Sie eine Kopie dieser Maische für dieses Rezept erstellen, damit Sie d
     </message>
 </context>
 <context>
+    <name>NewRecipeDialog</name>
+    <message>
+        <source>New Recipe</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Name (required)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No mash</source>
+        <translation type="unfinished">Keine Maische</translation>
+    </message>
+    <message>
+        <source>New mash</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A new mash will be opened in the mash editor, so you can add steps to it, after the recipe is created.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New boil</source>
+        <translation type="unfinished">Neues Kochen</translation>
+    </message>
+    <message>
+        <source>New fermentation</source>
+        <translation type="unfinished">Neue Gärung</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mash:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Boil:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fermentation:</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ObjectStoreUtilsTranslations</name>
     <message>
         <source>Unnamed %1</source>
@@ -6364,6 +6499,38 @@ Möchten Sie eine Kopie dieser Maische für dieses Rezept erstellen, damit Sie d
     <message>
         <source>Items</source>
         <translation type="unfinished">Elemente</translation>
+    </message>
+</context>
+<context>
+    <name>PitchDialog</name>
+    <message numerus="yes">
+        <source>With %1, that is %n packet(s) (%2).</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>With %1, that is %n pack(s) without a starter.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>The recipe pitches %1 ≈ %L2 billion cells (%L3% of what is needed).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The recipe pitches %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>(The recipe has %n yeast additions.  This uses the first one.)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -7282,11 +7449,11 @@ Das Programm wird jetzt beendet.</translation>
     </message>
     <message>
         <source>%1 name</source>
-        <translation type="unfinished">Name (%1)</translation>
+        <translation type="obsolete">Name (%1)</translation>
     </message>
     <message>
         <source>%1 name:</source>
-        <translation type="unfinished">Name (%1):</translation>
+        <translation type="obsolete">Name (%1):</translation>
     </message>
     <message>
         <source>Merge Database</source>
@@ -7847,6 +8014,38 @@ Das Programm wird jetzt beendet.</translation>
         <source>FolderPath</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Source: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 doesn&apos;t take account of %2, so assumes it is in the normal range for wort (%3), but it is %4.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1: %2 of %3 is outside the range of the data the formula is based on (%4), so the result is an extrapolation.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DotBeer format (*.beer)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stock purchases were not exported, because only dotBeer (.beer) files support them.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Error writing &quot;%1&quot;: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The value for &quot;%1&quot; in %2 cannot be exported as a BeerJSON integer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Whole-Value-With-Units</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Recipe</name>
@@ -7892,7 +8091,7 @@ Das Programm wird jetzt beendet.</translation>
     </message>
     <message>
         <source> Hold for %1.</source>
-        <translation> Für %1 warten.</translation>
+        <translation type="vanished"> Für %1 warten.</translation>
     </message>
     <message>
         <source>Put %1 %2 into boil for %3.</source>
@@ -8034,7 +8233,7 @@ Das endgültige Volumen in der Hauptgärung beträgt %1.</translation>
     </message>
     <message>
         <source>%1 %2 yeast, </source>
-        <translation>%1 %2 Hefe, </translation>
+        <translation type="vanished">%1 %2 Hefe, </translation>
     </message>
     <message>
         <source>to the primary.</source>
@@ -8521,6 +8720,46 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
         <source>Treat Mash and Sparge Water Separately</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation type="unfinished">%1 von %2</translation>
+    </message>
+    <message>
+        <source>the souring culture</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> and </source>
+        <translation type="unfinished"> und </translation>
+    </message>
+    <message>
+        <source>Cool the wort to %1 (after a short boil if you are pasteurising it first) and pitch %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bring the mash to %1 and pitch %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The pH at the start should be about %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hold for about %1, or until the pH reaches %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hold for %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>IBU Range Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 of %2 %3 yeast, </source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RecipeAddition</name>
@@ -8637,6 +8876,14 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message>
         <source>Color</source>
         <translation type="obsolete">Farbe</translation>
+    </message>
+    <message>
+        <source>Yield Required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The yield of %1 has not been changed, because a fermentable needs to have a yield.  If it does not contribute anything to gravity (eg rice hulls), set the yield to 0.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -11297,6 +11544,25 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
         <source>Packet Size Unit</source>
         <translation type="unfinished"></translation>
     </message>
+    <message numerus="yes">
+        <source>%n packet(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%L1 packets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 (%2 = %3)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>YeastDialog</name>
@@ -12646,7 +12912,7 @@ Behälter</translation>
     </message>
     <message>
         <source>Main</source>
-        <translation type="unfinished">Allgemein</translation>
+        <translation type="obsolete">Allgemein</translation>
     </message>
     <message>
         <source>Required</source>
@@ -12858,6 +13124,14 @@ Behälter</translation>
     </message>
     <message>
         <source>Whether this needs to be mashed, rather than steeped.  For information only: whether it is actually mashed depends on the stage it is added at in the recipe.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation type="unfinished">Allgemein</translation>
+    </message>
+    <message>
+        <source>At least one of fine grind yield, coarse grind yield and potential yield is required</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -13203,7 +13477,7 @@ Behälter</translation>
     </message>
     <message>
         <source>Main</source>
-        <translation type="unfinished">Allgemein</translation>
+        <translation type="obsolete">Allgemein</translation>
     </message>
     <message>
         <source>Required</source>
@@ -13440,6 +13714,10 @@ Behälter</translation>
     <message>
         <source>α-Pinene</source>
         <translation type="unfinished">α-Pinen</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation type="unfinished">Allgemein</translation>
     </message>
 </context>
 <context>
@@ -13846,7 +14124,7 @@ Behälter</translation>
     </message>
     <message>
         <source>Bitterness (IBU)</source>
-        <translation>Bitterkeit (IBU)</translation>
+        <translation type="vanished">Bitterkeit (IBU)</translation>
     </message>
     <message>
         <source>Color</source>
@@ -14254,7 +14532,7 @@ Behälter</translation>
     </message>
     <message>
         <source>&amp;Export to File</source>
-        <translation type="unfinished">In Datei &amp;exportieren</translation>
+        <translation type="obsolete">In Datei &amp;exportieren</translation>
     </message>
     <message>
         <source>M&amp;iscs</source>
@@ -14500,6 +14778,34 @@ Behälter</translation>
         <source>Past Brews</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>IBU</source>
+        <translation type="unfinished">IBU</translation>
+    </message>
+    <message>
+        <source>Export &amp;Current Recipe to File</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export the recipe shown in the main window, and everything it uses, to a dotBeer, BeerJSON or BeerXML file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&amp;Export Selected to File</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export the items selected in the tree on the left to a dotBeer, BeerJSON or BeerXML file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export E&amp;verything to File</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export all recipes, ingredients, equipment, styles etc, and (to dotBeer only) all stock purchases, to a file</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>mashDesigner</name>
@@ -14636,7 +14942,7 @@ Behälter</translation>
     </message>
     <message>
         <source>Main</source>
-        <translation type="unfinished">Allgemein</translation>
+        <translation type="obsolete">Allgemein</translation>
     </message>
     <message>
         <source>ID in database</source>
@@ -14749,6 +15055,10 @@ Behälter</translation>
     <message>
         <source>Volume of strike water per mass of grain (not counting any water that sits below the grain bed) to aim for when adjusting the mash.  Most often around 2.5 to 3.2 L/kg (1.2 to 1.5 qt/lb).  Not used if there is no sparge, as then all the water goes in the mash, nor if the amount of strike water is pinned.  The Water:Grain column in the table of steps shows what the steps actually give.</source>
         <translation type="unfinished">Angestrebtes Volumen Einmaischwasser pro Masse Malz (ohne Wasser unterhalb des Malzbetts) beim Anpassen der Maische.  Meist etwa 2,5 bis 3,2 L/kg (1,2 bis 1,5 qt/lb).  Wird nicht verwendet, wenn nicht angeschwänzt wird, da dann das gesamte Wasser in die Maische geht, oder wenn die Einmaischwassermenge fixiert ist.  Die Spalte Wasser:Malz in der Schritttabelle zeigt, was die Schritte tatsächlich ergeben.</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation type="unfinished">Allgemein</translation>
     </message>
 </context>
 <context>
@@ -15017,7 +15327,7 @@ Behälter</translation>
     </message>
     <message>
         <source>Main</source>
-        <translation type="unfinished">Allgemein</translation>
+        <translation type="obsolete">Allgemein</translation>
     </message>
     <message>
         <source>Use for</source>
@@ -15090,6 +15400,10 @@ Behälter</translation>
     <message>
         <source>Percent Acid</source>
         <translation type="unfinished">Säureanteil in Prozent</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation type="unfinished">Allgemein</translation>
     </message>
 </context>
 <context>
@@ -15934,6 +16248,10 @@ Nur mIBU und SMPH ergeben IBU für Hopfen, der nach Kochende zugegeben wird (z. 
         <source>Starter size to reach pitch rate</source>
         <translation type="unfinished">Startergröße für die Anstellrate</translation>
     </message>
+    <message>
+        <source>How this compares with the yeast in the current recipe</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>primingDialog</name>
@@ -16598,7 +16916,7 @@ Nur mIBU und SMPH ergeben IBU für Hopfen, der nach Kochende zugegeben wird (z. 
     <name>stockPurchaseIngredientEditor</name>
     <message>
         <source>Main</source>
-        <translation type="unfinished">Allgemein</translation>
+        <translation type="obsolete">Allgemein</translation>
     </message>
     <message>
         <source>Supplier</source>
@@ -16699,6 +17017,10 @@ Nur mIBU und SMPH ergeben IBU für Hopfen, der nach Kochende zugegeben wird (z. 
     <message>
         <source>Note</source>
         <translation type="unfinished">Notiz</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation type="unfinished">Allgemein</translation>
     </message>
 </context>
 <context>
@@ -17151,7 +17473,7 @@ Nur mIBU und SMPH ergeben IBU für Hopfen, der nach Kochende zugegeben wird (z. 
     </message>
     <message>
         <source>Main</source>
-        <translation type="unfinished">Allgemein</translation>
+        <translation type="obsolete">Allgemein</translation>
     </message>
     <message>
         <source>Required</source>
@@ -17212,6 +17534,10 @@ Nur mIBU und SMPH ergeben IBU für Hopfen, der nach Kochende zugegeben wird (z. 
     <message>
         <source>ABV (%)</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation type="unfinished">Allgemein</translation>
     </message>
 </context>
 <context>
@@ -17521,7 +17847,7 @@ Nur mIBU und SMPH ergeben IBU für Hopfen, der nach Kochende zugegeben wird (z. 
     </message>
     <message>
         <source>Main</source>
-        <translation type="unfinished">Allgemein</translation>
+        <translation type="obsolete">Allgemein</translation>
     </message>
     <message>
         <source>Extras</source>
@@ -17682,6 +18008,10 @@ Nur mIBU und SMPH ergeben IBU für Hopfen, der nach Kochende zugegeben wird (z. 
     <message>
         <source>Whether the packet size is a weight or a volume</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation type="unfinished">Allgemein</translation>
     </message>
 </context>
 </TS>

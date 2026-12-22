@@ -102,6 +102,29 @@
          </property>
         </widget>
        </item>
+       <item row="3" column="4">
+        <widget class="SmartLabel" name="label_fineGrindYield_pct">
+         <property name="contextMenuPolicy">
+          <enum>Qt::CustomContextMenu</enum>
+         </property>
+         <property name="toolTip">
+          <string>At least one of fine grind yield, coarse grind yield and potential yield is required</string>
+         </property>
+         <property name="text">
+          <string>Extract Yield Dry Basis Fine Grind</string>
+         </property>
+         <property name="buddy">
+          <cstring>lineEdit_fineGrindYield_pct</cstring>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="5">
+        <widget class="SmartLineEdit" name="lineEdit_fineGrindYield_pct">
+         <property name="toolTip">
+          <string>Extract Yield Dry Basis Fine Grind (DBFG)</string>
+         </property>
+        </widget>
+       </item>
        <item row="5" column="1">
         <widget class="QLabel" name="label_grainGroup">
          <property name="toolTip">
@@ -119,6 +142,29 @@
         <widget class="BtComboBoxEnum" name="comboBox_grainGroup">
          <property name="toolTip">
           <string>Fermentable Grain Group</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="4">
+        <widget class="SmartLabel" name="label_coarseGrindYield_pct">
+         <property name="contextMenuPolicy">
+          <enum>Qt::CustomContextMenu</enum>
+         </property>
+         <property name="toolTip">
+          <string>At least one of fine grind yield, coarse grind yield and potential yield is required</string>
+         </property>
+         <property name="text">
+          <string>Extract Yield Dry Basis Coarse Grind</string>
+         </property>
+         <property name="buddy">
+          <cstring>lineEdit_coarseGrindYield_pct</cstring>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="5">
+        <widget class="SmartLineEdit" name="lineEdit_coarseGrindYield_pct">
+         <property name="toolTip">
+          <string>Extract Yield Dry Basis Coarse Grind (DBCG)</string>
          </property>
         </widget>
        </item>
@@ -160,6 +206,29 @@
          </item>
         </layout>
        </item>
+       <item row="6" column="4">
+        <widget class="SmartLabel" name="label_coarseFineDiff">
+         <property name="contextMenuPolicy">
+          <enum>Qt::CustomContextMenu</enum>
+         </property>
+         <property name="text">
+          <string>Coarse/Fine Diff (%)</string>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+         <property name="buddy">
+          <cstring>lineEdit_coarseFineDiff</cstring>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="5">
+        <widget class="SmartLineEdit" name="lineEdit_coarseFineDiff">
+         <property name="toolTip">
+          <string>Yield difference between coarse and fine grind</string>
+         </property>
+        </widget>
+       </item>
 
        <item row="7" column="1">
         <widget class="QLabel" name="label_origin">
@@ -179,6 +248,26 @@
         </widget>
        </item>
        <item row="7" column="4">
+        <widget class="SmartLabel" name="label_potentialYield_sg">
+         <property name="toolTip">
+          <string>At least one of fine grind yield, coarse grind yield and potential yield is required</string>
+         </property>
+         <property name="text">
+          <string>Potential yield</string>
+         </property>
+         <property name="buddy">
+          <cstring>lineEdit_potentialYield_sg</cstring>
+         </property>
+        </widget>
+       </item>
+       <item row="7" column="5">
+        <widget class="SmartLineEdit" name="lineEdit_potentialYield_sg">
+         <property name="toolTip">
+          <string>Potential yield</string>
+         </property>
+        </widget>
+       </item>
+       <item row="8" column="4">
         <widget class="SmartLabel" name="label_protein">
          <property name="contextMenuPolicy">
           <enum>Qt::CustomContextMenu</enum>
@@ -191,7 +280,7 @@
          </property>
         </widget>
        </item>
-       <item row="7" column="5">
+       <item row="8" column="5">
         <widget class="SmartLineEdit" name="lineEdit_protein">
          <property name="toolTip">
           <string>Protein percentage by mass</string>
@@ -215,7 +304,7 @@
          </property>
         </widget>
        </item>
-       <item row="8" column="4">
+       <item row="9" column="4">
         <widget class="SmartLabel" name="label_maxInBatch">
          <property name="contextMenuPolicy">
           <enum>Qt::CustomContextMenu</enum>
@@ -228,7 +317,7 @@
          </property>
         </widget>
        </item>
-       <item row="8" column="5">
+       <item row="9" column="5">
         <widget class="SmartLineEdit" name="lineEdit_maxInBatch">
          <property name="toolTip">
           <string>Maximum recommended percentage of total grist</string>
@@ -252,29 +341,6 @@
         <widget class="SmartLineEdit" name="lineEdit_moisture">
          <property name="toolTip">
           <string>Moisture percentage by mass</string>
-         </property>
-        </widget>
-       </item>
-       <item row="9" column="4">
-        <widget class="SmartLabel" name="label_coarseFineDiff">
-         <property name="contextMenuPolicy">
-          <enum>Qt::CustomContextMenu</enum>
-         </property>
-         <property name="text">
-          <string>Coarse/Fine Diff (%)</string>
-         </property>
-         <property name="wordWrap">
-          <bool>true</bool>
-         </property>
-         <property name="buddy">
-          <cstring>lineEdit_coarseFineDiff</cstring>
-         </property>
-        </widget>
-       </item>
-       <item row="9" column="5">
-        <widget class="SmartLineEdit" name="lineEdit_coarseFineDiff">
-         <property name="toolTip">
-          <string>Yield difference between coarse and fine grind</string>
          </property>
         </widget>
        </item>
@@ -381,83 +447,6 @@
           </size>
          </property>
         </spacer>
-       </item>
-       <item row="1" column="0">
-        <widget class="SmartLabel" name="label_fineGrindYield_pct">
-         <property name="contextMenuPolicy">
-          <enum>Qt::CustomContextMenu</enum>
-         </property>
-         <property name="text">
-          <string>Extract Yield Dry Basis Fine Grind</string>
-         </property>
-         <property name="buddy">
-          <cstring>lineEdit_fineGrindYield_pct</cstring>
-         </property>
-        </widget>
-       </item>
-       <item row="1" column="1">
-        <widget class="SmartLineEdit" name="lineEdit_fineGrindYield_pct">
-         <property name="toolTip">
-          <string>Extract Yield Dry Basis Fine Grind (DBFG)</string>
-         </property>
-        </widget>
-       </item>
-       <item row="1" column="3">
-        <widget class="SmartLabel" name="label_coarseGrindYield_pct">
-         <property name="contextMenuPolicy">
-          <enum>Qt::CustomContextMenu</enum>
-         </property>
-         <property name="text">
-          <string>Extract Yield Dry Basis Coarse Grind</string>
-         </property>
-         <property name="buddy">
-          <cstring>lineEdit_coarseGrindYield_pct</cstring>
-         </property>
-        </widget>
-       </item>
-       <item row="1" column="4">
-        <widget class="SmartLineEdit" name="lineEdit_coarseGrindYield_pct">
-         <property name="toolTip">
-          <string>Extract Yield Dry Basis Coarse Grind (DBCG)</string>
-         </property>
-        </widget>
-       </item>
-       <item row="2" column="0">
-        <widget class="SmartLabel" name="label_potentialYield_sg">
-         <property name="text">
-          <string>Potential yield</string>
-         </property>
-         <property name="buddy">
-          <cstring>lineEdit_potentialYield_sg</cstring>
-         </property>
-        </widget>
-       </item>
-       <item row="2" column="1">
-        <widget class="SmartLineEdit" name="lineEdit_potentialYield_sg">
-         <property name="toolTip">
-          <string>Potential yield</string>
-         </property>
-        </widget>
-       </item>
-       <item row="2" column="3">
-        <widget class="SmartLabel" name="label_alphaAmylase_dextUnits">
-         <property name="contextMenuPolicy">
-          <enum>Qt::CustomContextMenu</enum>
-         </property>
-         <property name="text">
-          <string>Total alpha-amylase in malted grain</string>
-         </property>
-         <property name="buddy">
-          <cstring>lineEdit_alphaAmylase_dextUnits</cstring>
-         </property>
-        </widget>
-       </item>
-       <item row="2" column="4">
-        <widget class="SmartLineEdit" name="lineEdit_alphaAmylase_dextUnits">
-         <property name="toolTip">
-          <string>Total alpha-amylase in the malted grain</string>
-         </property>
-        </widget>
        </item>
        <item row="3" column="0">
         <widget class="SmartLabel" name="label_kolbachIndex_pct">
@@ -750,6 +739,26 @@
          </property>
         </widget>
        </item>
+       <item row="10" column="3">
+        <widget class="SmartLabel" name="label_alphaAmylase_dextUnits">
+         <property name="contextMenuPolicy">
+          <enum>Qt::CustomContextMenu</enum>
+         </property>
+         <property name="text">
+          <string>Total alpha-amylase in malted grain</string>
+         </property>
+         <property name="buddy">
+          <cstring>lineEdit_alphaAmylase_dextUnits</cstring>
+         </property>
+        </widget>
+       </item>
+       <item row="10" column="4">
+        <widget class="SmartLineEdit" name="lineEdit_alphaAmylase_dextUnits">
+         <property name="toolTip">
+          <string>Total alpha-amylase in the malted grain</string>
+         </property>
+        </widget>
+       </item>
        <item row="11" column="1">
         <spacer name="verticalSpacer_2">
          <property name="orientation">
@@ -891,6 +900,8 @@
   <tabstop>comboBox_type</tabstop>
   <tabstop>lineEdit_color</tabstop>
   <tabstop>lineEdit_fineGrindYield_pct</tabstop>
+  <tabstop>lineEdit_coarseGrindYield_pct</tabstop>
+  <tabstop>lineEdit_potentialYield_sg</tabstop>
   <tabstop>display_totalInventory</tabstop>
   <tabstop>boolCombo_recommendMash</tabstop>
   <tabstop>lineEdit_origin</tabstop>

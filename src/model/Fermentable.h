@@ -323,10 +323,8 @@ public:
     *        the grain, or the raw yield by weight if this is an extract adjunct or sugar."  HOWEVER, note that the
     *        BeerXML field is required whereas internally, and in BeerJSON, this is an optional field.
     *
-    *        NOTE: Actually in BeerJSON, there is a required field of yield which is a record containing optional fields
-    *              fine_grind, coarse_grind, fine_coarse_difference and potential.  Technically if none of these fields
-    *              is set, then we should still write out an empty yield record, but we would not.  Hopefully this won't
-    *              be a problem in practice.
+    *        NOTE: Although each of \c fineGrindYield_pct, \c coarseGrindYield_pct and \c potentialYield_sg is optional,
+    *              a \c Fermentable is required to have at least one of them.  See \c hasYield.
     */
    Q_PROPERTY(std::optional<double> fineGrindYield_pct      READ fineGrindYield_pct      WRITE setFineGrindYield_pct    )
    //! \brief Extract Yield Dry Basis Coarse Grind (DBCG) - aka percentage yield, compared to sucrose, of a coarse grind.
@@ -562,12 +560,36 @@ public:
    std::optional<double>     potentialYield_sg        () const;
 
    /**
+    * \brief Every \c Fermentable is required to have at least one of fine grind yield, coarse grind yield and potential
+    *        yield, as otherwise we can't calculate its contribution to gravity.  (This is also what dotBeer requires.)
+    *        Note that:
+    *           - 0 is a valid yield (eg for rice hulls).  It is not the same thing as "not set".
+    *           - \c coarseFineDiff_pct does not count, because, on its own, it does not give us a yield.
+    *
+    *        We don't try to enforce this in the setters, because they each only change one property, and so, eg,
+    *        replacing a fine grind yield with a coarse grind one can involve a moment when neither is set.  Instead,
+    *        the places where a yield could end up missing (editing a \c Fermentable, editing the Yield column in a
+    *        recipe, and reading in a file) are responsible for checking.  The \c Yields struct and the associated
+    *        member functions here help with that.
+    */
+   struct Yields {
+      std::optional<double> fineGrindYield_pct;
+      std::optional<double> coarseGrindYield_pct;
+      std::optional<double> potentialYield_sg;
+      //! \return \c true if any of the members is set, \c false if none of them are
+      [[nodiscard]] bool valid() const;
+   };
+   [[nodiscard]] Yields yields() const;
+   //! \return \c true if this \c Fermentable has a yield
+   bool hasYield() const;
+
+   /**
     * \brief The yield to use in calculations, expressed as a fine grind yield (ie what \c fineGrindYield_pct would
     *        be).  If \c fineGrindYield_pct is not set, this is derived from \c coarseGrindYield_pct (plus
     *        \c coarseFineDiff_pct if set), or, failing that, from \c potentialYield_sg.
     *
-    *        A fermentable needs at least one of these to contribute to gravity, and dotBeer requires at least one of
-    *        them (but not any particular one) to be present.  Returns \c std::nullopt if none of them is set.
+    *        A fermentable should always have at least one of these (see \c hasYield).  Returns \c std::nullopt if none
+    *        of them is set.
     */
    std::optional<double>     effectiveFineGrindYield_pct() const;
 
