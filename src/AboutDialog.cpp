@@ -179,6 +179,7 @@ AboutDialog::AboutDialog(QWidget * parent) :
          " <p>The following people are amongst those who have provided translations:</p>"
          " <ul>"
          "  <li>André Rodrigues (Brazilian Portuguese)</li>"
+         "  <li>Jonatan Nyberg (Swedish)</li>"
          "  <li>Orla Valbjørn Møller (Danish)</li>"
          "  <li>Marcel Koek (Dutch)</li>"
          "  <li>Mattias Måhl (Swedish)</li>"
