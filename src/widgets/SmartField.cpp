@@ -153,11 +153,11 @@ public:
       // show) unless the user actually edits the field.
       //
       // We check the physical quantity because, for a field where the user can choose between, say, mass and volume,
-      // choosing the other one means we want to reinterpret the number shown.  (Changing SystemOfMeasurement or
-      // RelativeScale doesn't matter here, because we store the amount in canonical units.)
+      // choosing the other one means we want to reinterpret the number shown -- see below.  (Changing
+      // SystemOfMeasurement or RelativeScale doesn't matter here, because we store the amount in canonical units.)
       //
-      if (this->m_lastDisplayedCanonicalAmount &&
-          enteredText == this->m_lastDisplayedText &&
+      bool const isUnchangedText = this->m_lastDisplayedCanonicalAmount && enteredText == this->m_lastDisplayedText;
+      if (isUnchangedText &&
           this->m_lastDisplayedCanonicalAmount->unit->getPhysicalQuantity() == physicalQuantity) {
          if (ok) {
             *ok = true;
@@ -179,6 +179,15 @@ public:
       }
 
       //
+      // If the user just switched from, say, mass to volume, the text will still have the old units (eg "5 kg").  These
+      // are not valid for the new physical quantity, so qstringToSI would (rightly) reject them.  We only want the
+      // number.
+      //
+      if (isUnchangedText) {
+         return defaultUnit->toCanonical(Measurement::Unit::splitAmountString(enteredText, ok).first);
+      }
+
+      //
       // Normally, we display units with the text.  If the user just edits the number, then the units will still be there.
       // Alternatively, if the user specifies different units in the text, we should try to honour those.  Otherwise, if,
       // no units are specified in the text, we need to go to defaults.  Defaults are either what is "forced" for this
@@ -190,7 +199,8 @@ public:
       // have old or current units then that helps with this - eg, if current units are US customary cups and user enters
       // gallons, then we'll go with US customary gallons over Imperial ones.)
       //
-      // If there isn't a number in the string then ok will be set to false and the amount will be 0.
+      // If there isn't a valid amount in the string (eg there is no number, or we don't recognise the units) then ok
+      // will be set to false and the amount will be 0.
       //
       auto amount = unitSystem.qstringToSI(enteredText, *defaultUnit, ok);
       qDebug() << Q_FUNC_INFO << "Converted to" << amount;

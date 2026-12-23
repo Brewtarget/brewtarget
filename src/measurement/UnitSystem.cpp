@@ -21,6 +21,8 @@
 #include "measurement/UnitSystem.h"
 
 #include <cmath>
+#include <optional>
+#include <tuple>
 
 #include <QApplication>
 #include <QDebug>
@@ -102,6 +104,96 @@ public:
     */
    Unit const * getUnitForRelativeScale(Measurement::UnitSystem::RelativeScale const relativeScale) const {
       return this->scaleToUnit.value(relativeScale, nullptr);
+   }
+
+   /**
+    * \brief This does the work for \c qstringToSI.  Parameters are the same.
+    *
+    * \return Quantity in canonical units, or \c std::nullopt if the input isn't valid
+    */
+   std::optional<double> parseToSI(QString const & input, Measurement::Unit const & defUnit) const {
+      bool ok = false;
+      auto [quantity, remainder] = Measurement::Unit::splitAmountString(input, &ok);
+      if (!ok) {
+         return std::nullopt;
+      }
+
+      Measurement::Unit const * unit = &defUnit;
+      if (!Measurement::Unit::isBlankName(remainder)) {
+         //
+         // Look first in this unit system. If you can't find it here, find it globally. I *think* this finally has all
+         // the weird magic right. If the field is marked as "Imperial" and you enter "3 qt" you get 3 imperial qts, 3.6
+         // US qts, 3.41L. If you enter 3L, you get 2.64 imperial qts, 3.17 US qt. If you mean 3 US qt, you are SOL
+         // unless you mark the field as US Customary.
+         //
+         // This is because Unit::splitUnitName() will, by preference, match to a unit in the current UnitSystem if
+         // possible.  If not, it will match to a unit in another UnitSystem for the same PhysicalQuantity.  If there
+         // are no matches that way, it will return nullptr;
+         //
+         auto const [namedUnit, afterUnit] = Measurement::Unit::splitUnitName(remainder, this->self);
+         if (namedUnit) {
+            unit = namedUnit;
+            remainder = afterUnit;
+         } else if (this->physicalQuantity == Measurement::PhysicalQuantity::Count &&
+                    !Measurement::Unit::startsWithAnyUnitName(remainder)) {
+            // When we're counting things, the user can say what the things are, eg "3 packets" or "2 sticks"
+            remainder.clear();
+         } else {
+            //
+            // We don't want to assume the default unit here, otherwise, eg, "10 grains" in a field that shows kilograms
+            // would become 10 kg.
+            //
+            qDebug() << Q_FUNC_INFO << this->self.uniqueName << ": Unit not recognised in" << input;
+            return std::nullopt;
+         }
+      } else {
+         remainder.clear();
+      }
+
+      double siQuantity = unit->toCanonical(quantity).quantity;
+
+      //
+      // Negative numbers only make sense for temperature and, for well-attenuated beers, degrees Plato, degrees Brix or
+      // gravity points.  In the latter cases, the canonical amount (specific gravity) is still positive.
+      //
+      if (quantity < 0.0 &&
+          this->physicalQuantity != Measurement::PhysicalQuantity::Temperature &&
+          !(this->physicalQuantity == Measurement::PhysicalQuantity::Gravity && siQuantity > 0.0)) {
+         qDebug() << Q_FUNC_INFO << this->self.uniqueName << ": Negative amount not valid:" << input;
+         return std::nullopt;
+      }
+
+      //
+      // The rest of the text might be more of the same amount, eg "1 lb 4 oz".  We insist on each unit being smaller
+      // than the previous one, and we only do this for things where it makes sense to add amounts together.
+      // (Otherwise, we ignore the rest of the text, eg in "5 kg of malt".)
+      //
+      while (true) {
+         auto const nextNumber = Localization::findNumber(remainder);
+         if (!nextNumber || nextNumber->start != 0 || nextNumber->value < 0.0) {
+            return siQuantity;
+         }
+
+         bool const isAdditive = this->physicalQuantity == Measurement::PhysicalQuantity::Mass   ||
+                                 this->physicalQuantity == Measurement::PhysicalQuantity::Volume ||
+                                 this->physicalQuantity == Measurement::PhysicalQuantity::Length ||
+                                 this->physicalQuantity == Measurement::PhysicalQuantity::Time;
+         QString const afterNumber = remainder.mid(nextNumber->end).trimmed();
+         Measurement::Unit const * nextUnit = nullptr;
+         if (!Measurement::Unit::isBlankName(afterNumber)) {
+            std::tie(nextUnit, remainder) = Measurement::Unit::splitUnitName(afterNumber, this->self);
+         } else if (unit == &Measurement::Units::hours) {
+            // The one case where we don't need a unit is minutes after hours, eg "1h30"
+            nextUnit = &Measurement::Units::minutes;
+            remainder.clear();
+         }
+         if (!isAdditive || !nextUnit || nextUnit->toCanonical(1.0).quantity >= unit->toCanonical(1.0).quantity) {
+            qDebug() << Q_FUNC_INFO << this->self.uniqueName << ": Unable to make sense of all of" << input;
+            return std::nullopt;
+         }
+         siQuantity += nextUnit->toCanonical(nextNumber->value).quantity;
+         unit = nextUnit;
+      }
    }
 
    /**
@@ -219,42 +311,15 @@ bool Measurement::UnitSystem::operator==(UnitSystem const & other) const {
 }
 
 Measurement::Amount Measurement::UnitSystem::qstringToSI(QString qstr, Unit const & defUnit, bool * ok) const {
-   // Structured binding declarations are a pretty neat feature from C++17 that make it easier to have a function return
-   // more than one thing.
-   auto const [amt, unitName] = Measurement::Unit::splitAmountString(qstr, ok);
-
-   // Look first in this unit system. If you can't find it here, find it
-   // globally. I *think* this finally has all the weird magic right. If the
-   // field is marked as "Imperial" and you enter "3 qt" you get 3 imperial
-   // qts, 3.6 US qts, 3.41L. If you enter 3L, you get 2.64 imperial qts,
-   // 3.17 US qt. If you mean 3 US qt, you are SOL unless you mark the field
-   // as US Customary.
-
-   Unit const * unitToUse = nullptr;
-   if (!unitName.isEmpty()) {
-      // Unit::getUnit() will, by preference, match to a unit in the current UnitSystem if possible.  If not, it will
-      // match to a unit in another UnitSystem for the same PhysicalQuantity.  If there are no matches that way, it will
-      // return nullptr;
-      unitToUse = Unit::getUnit(unitName, *this, true);
-//      if (unitToUse) {
-//         qDebug() << Q_FUNC_INFO << this->uniqueName << ":" << unitName << "interpreted as" << unitToUse->name;
-//      } else {
-//         qDebug() <<
-//            Q_FUNC_INFO << this->uniqueName << ":" << unitName << "not recognised for" << this->pimpl->physicalQuantity;
-//      }
+   std::optional<double> const siQuantity = this->pimpl->parseToSI(qstr, defUnit);
+   if (ok) {
+      *ok = siQuantity.has_value();
    }
-
-   if (!unitToUse) {
-//      qDebug() << Q_FUNC_INFO << "Defaulting to" << defUnit;
-      unitToUse = &defUnit;
+   if (!siQuantity) {
+      qDebug() << Q_FUNC_INFO << this->uniqueName << ": Unable to parse" << qstr;
+      return defUnit.toCanonical(0.0);
    }
-
-   Measurement::Amount siAmount = unitToUse->toCanonical(amt);
-//   qDebug() <<
-//      Q_FUNC_INFO << this->uniqueName << ": " << qstr << "is" << amt << " " << unitToUse->name << "=" <<
-//      siAmount.quantity << "in" << siAmount.unit->name;
-
-   return siAmount;
+   return Measurement::Amount{*siQuantity, defUnit.getCanonical()};
 }
 
 [[nodiscard]] QString Measurement::UnitSystem::displayAmount(

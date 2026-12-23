@@ -190,11 +190,18 @@ namespace Measurement {
        *        Imperial volumes, but if the user enters "3 pints" in a field that's configured for metric/SI volumes
        *        then we can't know for certain whether Imperial or US pints were meant).
        *
+       *        We also accept amounts in more than one unit, eg "1 lb 4 oz", "5 ft 3 in", "1h30".
+       *
+       *        If the units are not ones we recognise for this \c PhysicalQuantity, we treat the input as invalid,
+       *        because we don't want to store the wrong amount.  (The exception is \c PhysicalQuantity::Count, where
+       *        the user can say what is being counted, eg "3 packets".)  Negative amounts are only valid for
+       *        temperature and gravity.
+       *
        * \param qstr    The string to convert
        * \param defUnit The units to use to interpret the string if none are specified in the string (ie if it's just a
        *                number)
-       * \param ok      If set, used to return \c true if we were able to get a number from \c qstr and \c false
-       *                otherwise (eg because it is blank or doesn't contain any digits)
+       * \param ok      If set, used to return \c true if we were able to get a valid amount from \c qstr and \c false
+       *                otherwise (eg because it is blank, doesn't contain any digits, or has units we don't recognise)
        *
        * \return Input value parsed and converted to the canonical \c Unit of this \c UnitSystem.  If the input could
        *         not be parsed, it is treated as though it were "0".

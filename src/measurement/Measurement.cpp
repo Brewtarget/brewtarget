@@ -66,6 +66,22 @@ namespace {
    QMap<Measurement::PhysicalQuantity,
         std::optional<Measurement::NumDecimalPlaces>> physicalQuantityToUserSpecifiedDecimalPlaces;
 
+   /**
+    * \brief See comment in \c measurement/Measurement.h for \c extractRawFromString
+    */
+   double parseNonNegative(QString const & input, bool * ok) {
+      bool parsedOk = false;
+      double const quantity = Measurement::Unit::splitAmountString(input, &parsedOk).first;
+      if (quantity < 0.0) {
+         qDebug() << Q_FUNC_INFO << "Negative number not valid:" << input;
+         parsedOk = false;
+      }
+      if (ok) {
+         *ok = parsedOk;
+      }
+      return parsedOk ? quantity : 0.0;
+   }
+
 }
 
 //
@@ -83,9 +99,9 @@ template<typename T> [[nodiscard]] T Measurement::extractRawFromString([[maybe_u
    static_assert(sizeof(T) == 0, "Only specializations of stringTo() can be used");
    return T{}; // We should never compile this line -- see static assert above -- but it keeps the linter quiet.
 }
-template<> [[nodiscard]] int          Measurement::extractRawFromString<int>         (QString const & input, bool * ok) { return static_cast<int         >(Measurement::Unit::splitAmountString(input, ok).first); }
-template<> [[nodiscard]] unsigned int Measurement::extractRawFromString<unsigned int>(QString const & input, bool * ok) { return static_cast<unsigned int>(Measurement::Unit::splitAmountString(input, ok).first); }
-template<> [[nodiscard]] double       Measurement::extractRawFromString<double>      (QString const & input, bool * ok) { return                           Measurement::Unit::splitAmountString(input, ok).first ; }
+template<> [[nodiscard]] int          Measurement::extractRawFromString<int>         (QString const & input, bool * ok) { return static_cast<int         >(parseNonNegative(input, ok)); }
+template<> [[nodiscard]] unsigned int Measurement::extractRawFromString<unsigned int>(QString const & input, bool * ok) { return static_cast<unsigned int>(parseNonNegative(input, ok)); }
+template<> [[nodiscard]] double       Measurement::extractRawFromString<double>      (QString const & input, bool * ok) { return                           parseNonNegative(input, ok) ; }
 
 [[nodiscard]] QVariant Measurement::extractRawFromString(QString const & input, TypeInfo const & typeInfo, bool * ok) {
    // Optional values are allowed to be blank
@@ -94,7 +110,7 @@ template<> [[nodiscard]] double       Measurement::extractRawFromString<double> 
    }
 
    bool myOk = false;
-   double valueAsDouble = Measurement::Unit::splitAmountString(input, &myOk).first;
+   double valueAsDouble = parseNonNegative(input, &myOk);
    if (ok) {
       *ok = myOk;
    }

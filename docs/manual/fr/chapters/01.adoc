@@ -37,7 +37,8 @@ la densité du moût.
 
 Pour changer les unités d'un seul champ, cliquez avec le bouton droit sur son libellé.  Vous pouvez aussi taper une
 unité après un nombre, et elle sera convertie -- par exemple, taper `5 gal` dans un champ de volume affiché en litres le
-convertit en litres.
+convertit en litres.  Les quantités telles que `1 lb 4 oz` et `1h30` fonctionnent aussi.  Si {app-name} ne reconnaît pas
+l'unité, il n'accepte pas la quantité : le champ devient vide ou, s'il ne peut pas l'être, passe à zéro.
 
 === Équipement
 

@@ -25,6 +25,7 @@
 
 #include <QDebug>
 #include <QString>
+#include <QTableView>
 #include <QTextStream>
 #include <QtTest/QtTest>
 #include <QVector>
@@ -44,6 +45,8 @@
 #include "model/Fermentable.h"
 #include "model/Hop.h"
 #include "model/Recipe.h"
+#include "model/Water.h"
+#include "qtModels/tableModels/WaterTableModel.h"
 #include "unitTests/TestData.h"
 #include "unitTests/TestRegistry.h"
 #include "utils/PropertyHelper.h"
@@ -57,6 +60,70 @@ REGISTER_TEST_CLASS(MeasurementTests)
 
 namespace {
    using UnitTests::fuzzyComp;
+
+   //
+   // There isn't a list of all units, so we have to make one.  (If you add a new Unit, please add it here!)
+   //
+   std::vector<std::pair<char const *, Measurement::Unit const *>> const allUnits {
+      {"kilograms"               , &Measurement::Units::kilograms               },
+      {"grams"                   , &Measurement::Units::grams                   },
+      {"milligrams"              , &Measurement::Units::milligrams              },
+      {"pounds"                  , &Measurement::Units::pounds                  },
+      {"ounces"                  , &Measurement::Units::ounces                  },
+      {"imperial_pounds"         , &Measurement::Units::imperial_pounds         },
+      {"imperial_ounces"         , &Measurement::Units::imperial_ounces         },
+      {"liters"                  , &Measurement::Units::liters                  },
+      {"milliliters"             , &Measurement::Units::milliliters             },
+      {"centiliters"             , &Measurement::Units::centiliters             },
+      {"hectoliters"             , &Measurement::Units::hectoliters             },
+      {"us_barrels"              , &Measurement::Units::us_barrels              },
+      {"us_gallons"              , &Measurement::Units::us_gallons              },
+      {"us_quarts"               , &Measurement::Units::us_quarts               },
+      {"us_pints"                , &Measurement::Units::us_pints                },
+      {"us_cups"                 , &Measurement::Units::us_cups                 },
+      {"us_fluidOunces"          , &Measurement::Units::us_fluidOunces          },
+      {"us_tablespoons"          , &Measurement::Units::us_tablespoons          },
+      {"us_teaspoons"            , &Measurement::Units::us_teaspoons            },
+      {"imperial_barrels"        , &Measurement::Units::imperial_barrels        },
+      {"imperial_gallons"        , &Measurement::Units::imperial_gallons        },
+      {"imperial_quarts"         , &Measurement::Units::imperial_quarts         },
+      {"imperial_pints"          , &Measurement::Units::imperial_pints          },
+      {"imperial_cups"           , &Measurement::Units::imperial_cups           },
+      {"imperial_fluidOunces"    , &Measurement::Units::imperial_fluidOunces    },
+      {"imperial_tablespoons"    , &Measurement::Units::imperial_tablespoons    },
+      {"imperial_teaspoons"      , &Measurement::Units::imperial_teaspoons      },
+      {"millimeters"             , &Measurement::Units::millimeters             },
+      {"centimeters"             , &Measurement::Units::centimeters             },
+      {"meters"                  , &Measurement::Units::meters                  },
+      {"inches"                  , &Measurement::Units::inches                  },
+      {"feet"                    , &Measurement::Units::feet                    },
+      {"numberOf"                , &Measurement::Units::numberOf                },
+      {"celsius"                 , &Measurement::Units::celsius                 },
+      {"fahrenheit"              , &Measurement::Units::fahrenheit              },
+      {"minutes"                 , &Measurement::Units::minutes                 },
+      {"weeks"                   , &Measurement::Units::weeks                   },
+      {"days"                    , &Measurement::Units::days                    },
+      {"hours"                   , &Measurement::Units::hours                   },
+      {"seconds"                 , &Measurement::Units::seconds                 },
+      {"srm"                     , &Measurement::Units::srm                     },
+      {"ebc"                     , &Measurement::Units::ebc                     },
+      {"lovibond"                , &Measurement::Units::lovibond                },
+      {"specificGravity"         , &Measurement::Units::specificGravity         },
+      {"gravityPoints"           , &Measurement::Units::gravityPoints           },
+      {"plato"                   , &Measurement::Units::plato                   },
+      {"brix"                    , &Measurement::Units::brix                    },
+      {"lintner"                 , &Measurement::Units::lintner                 },
+      {"wk"                      , &Measurement::Units::wk                      },
+      {"pH"                      , &Measurement::Units::pH                      },
+      {"ibu"                     , &Measurement::Units::ibu                     },
+      {"carbonationVolumes"      , &Measurement::Units::carbonationVolumes      },
+      {"carbonationGramsPerLiter", &Measurement::Units::carbonationGramsPerLiter},
+      {"partsPerMillionMass"     , &Measurement::Units::partsPerMillionMass     },
+      {"partsPerBillionMass"     , &Measurement::Units::partsPerBillionMass     },
+      {"milligramsPerLiter"      , &Measurement::Units::milligramsPerLiter      },
+      {"centipoise"              , &Measurement::Units::centipoise              },
+      {"millipascalSecond"       , &Measurement::Units::millipascalSecond       },
+   };
 
    /**
     * \brief Minimal stand-in for an editor with a percentage field, for \c testPercentageDecimalPlaces.  (We need the
@@ -74,6 +141,23 @@ namespace {
 
       SmartLabel    * label_percentage;
       SmartLineEdit * lineEdit_percentage;
+   };
+
+   /**
+    * \brief Similar stand-in, with a field that can be mass or volume, for \c testAmountParsing
+    */
+   class ChoiceOfPhysicalQuantityTestWidget : public QWidget {
+   public:
+      ChoiceOfPhysicalQuantityTestWidget() :
+         QWidget{},
+         label_amount   {new SmartLabel   {this}},
+         lineEdit_amount{new SmartLineEdit{this}} {
+         SMART_FIELD_INIT_FS(ChoiceOfPhysicalQuantityTestWidget, label_amount, lineEdit_amount, double, Measurement::ChoiceOfPhysicalQuantity::Mass_Volume);
+         return;
+      }
+
+      SmartLabel    * label_amount;
+      SmartLineEdit * lineEdit_amount;
    };
 
    /**
@@ -354,67 +438,6 @@ void MeasurementTests::testUnitConversions() {
 }
 
 void MeasurementTests::testUnitInverses() {
-   //
-   // There isn't a list of all units, so we have to make one.  (If you add a new Unit, please add it here!)
-   //
-   std::initializer_list<std::pair<char const *, Measurement::Unit const *>> const allUnits {
-      {"kilograms"               , &Measurement::Units::kilograms               },
-      {"grams"                   , &Measurement::Units::grams                   },
-      {"milligrams"              , &Measurement::Units::milligrams              },
-      {"pounds"                  , &Measurement::Units::pounds                  },
-      {"ounces"                  , &Measurement::Units::ounces                  },
-      {"imperial_pounds"         , &Measurement::Units::imperial_pounds         },
-      {"imperial_ounces"         , &Measurement::Units::imperial_ounces         },
-      {"liters"                  , &Measurement::Units::liters                  },
-      {"milliliters"             , &Measurement::Units::milliliters             },
-      {"us_barrels"              , &Measurement::Units::us_barrels              },
-      {"us_gallons"              , &Measurement::Units::us_gallons              },
-      {"us_quarts"               , &Measurement::Units::us_quarts               },
-      {"us_pints"                , &Measurement::Units::us_pints                },
-      {"us_cups"                 , &Measurement::Units::us_cups                 },
-      {"us_fluidOunces"          , &Measurement::Units::us_fluidOunces          },
-      {"us_tablespoons"          , &Measurement::Units::us_tablespoons          },
-      {"us_teaspoons"            , &Measurement::Units::us_teaspoons            },
-      {"imperial_barrels"        , &Measurement::Units::imperial_barrels        },
-      {"imperial_gallons"        , &Measurement::Units::imperial_gallons        },
-      {"imperial_quarts"         , &Measurement::Units::imperial_quarts         },
-      {"imperial_pints"          , &Measurement::Units::imperial_pints          },
-      {"imperial_cups"           , &Measurement::Units::imperial_cups           },
-      {"imperial_fluidOunces"    , &Measurement::Units::imperial_fluidOunces    },
-      {"imperial_tablespoons"    , &Measurement::Units::imperial_tablespoons    },
-      {"imperial_teaspoons"      , &Measurement::Units::imperial_teaspoons      },
-      {"millimeters"             , &Measurement::Units::millimeters             },
-      {"centimeters"             , &Measurement::Units::centimeters             },
-      {"meters"                  , &Measurement::Units::meters                  },
-      {"inches"                  , &Measurement::Units::inches                  },
-      {"feet"                    , &Measurement::Units::feet                    },
-      {"numberOf"                , &Measurement::Units::numberOf                },
-      {"celsius"                 , &Measurement::Units::celsius                 },
-      {"fahrenheit"              , &Measurement::Units::fahrenheit              },
-      {"minutes"                 , &Measurement::Units::minutes                 },
-      {"weeks"                   , &Measurement::Units::weeks                   },
-      {"days"                    , &Measurement::Units::days                    },
-      {"hours"                   , &Measurement::Units::hours                   },
-      {"seconds"                 , &Measurement::Units::seconds                 },
-      {"srm"                     , &Measurement::Units::srm                     },
-      {"ebc"                     , &Measurement::Units::ebc                     },
-      {"lovibond"                , &Measurement::Units::lovibond                },
-      {"specificGravity"         , &Measurement::Units::specificGravity         },
-      {"gravityPoints"           , &Measurement::Units::gravityPoints           },
-      {"plato"                   , &Measurement::Units::plato                   },
-      {"brix"                    , &Measurement::Units::brix                    },
-      {"lintner"                 , &Measurement::Units::lintner                 },
-      {"wk"                      , &Measurement::Units::wk                      },
-      {"pH"                      , &Measurement::Units::pH                      },
-      {"ibu"                     , &Measurement::Units::ibu                     },
-      {"carbonationVolumes"      , &Measurement::Units::carbonationVolumes      },
-      {"carbonationGramsPerLiter", &Measurement::Units::carbonationGramsPerLiter},
-      {"partsPerMillionMass"     , &Measurement::Units::partsPerMillionMass     },
-      {"partsPerBillionMass"     , &Measurement::Units::partsPerBillionMass     },
-      {"milligramsPerLiter"      , &Measurement::Units::milligramsPerLiter      },
-      {"centipoise"              , &Measurement::Units::centipoise              },
-      {"millipascalSecond"       , &Measurement::Units::millipascalSecond       },
-   };
    // Values in the range that makes sense for most units, including ones (eg Plato, Brix) where we interpolate
    for (auto const & [unitName, unit] : allUnits) {
       for (double const value : {1.05, 5.0, 12.3, 25.0}) {
@@ -515,6 +538,298 @@ void MeasurementTests::testInputThatIsNotANumber() {
       QVERIFY(fuzzyComp(fermentable.color_srm(), 5.0, 0.0001));
       QVERIFY(writeProperty(PropertyNames::Fermentable::color_srm, input));
       QCOMPARE(fermentable.color_srm(), 0.0);
+   }
+   return;
+}
+
+void MeasurementTests::testFindNumber() {
+   QLocale const usa    {QLocale::English, QLocale::UnitedStates};
+   QLocale const france {QLocale::French , QLocale::France      };
+   QLocale const germany{QLocale::German , QLocale::Germany     };
+   // Check our assumptions about these locales
+   QCOMPARE(QString{usa    .groupSeparator()}, QString{","});
+   QCOMPARE(QString{germany.groupSeparator()}, QString{"."});
+   QVERIFY(QString{france.groupSeparator()}.trimmed().isEmpty());
+
+   struct TestCase {
+      QString               input;
+      std::optional<double> inUsa;
+      std::optional<double> inFrance;
+      std::optional<double> inGermany;
+   };
+   std::vector<TestCase> const testCases {
+      // Same everywhere
+      {"12"               ,      12.0  ,      12.0  ,      12.0  },
+      {"5.2"              ,       5.2  ,       5.2  ,       5.2  },
+      {"5,2"              ,       5.2  ,       5.2  ,       5.2  },
+      {".5"               ,       0.5  ,       0.5  ,       0.5  },
+      {",5"               ,       0.5  ,       0.5  ,       0.5  },
+      {"5."               ,       5.0  ,       5.0  ,       5.0  },
+      {"0.018"            ,       0.018,       0.018,       0.018},
+      {"0,018"            ,       0.018,       0.018,       0.018},
+      {"1500,5"           ,    1500.5  ,    1500.5  ,    1500.5  },
+      {"1500.500"         ,    1500.5  ,    1500.5  ,    1500.5  },
+      {"1.234,56"         ,    1234.56 ,    1234.56 ,    1234.56 },
+      {"1,234.56"         ,    1234.56 ,    1234.56 ,    1234.56 },
+      {"1,234,567"        , 1234567.0  , 1234567.0  , 1234567.0  },
+      {"12,34,567.8"      , 1234567.8  , 1234567.8  , 1234567.8  }, // Indian style
+      {"1 000"            ,    1000.0  ,    1000.0  ,    1000.0  },
+      {"1 234,567"        ,    1234.567,    1234.567,    1234.567},
+      {"1'000.5"          ,    1000.5  ,    1000.5  ,    1000.5  },
+      {QString{"1"} + QChar{0x00A0} + "000", 1000.0, 1000.0, 1000.0}, // Non-breaking space
+      {QString{"1"} + QChar{0x202F} + "000", 1000.0, 1000.0, 1000.0}, // Narrow non-breaking space
+      {"1/2"              ,       0.5  ,       0.5  ,       0.5  },
+      {"2 3/4"            ,       2.75 ,       2.75 ,       2.75 },
+      {"½"                ,       0.5  ,       0.5  ,       0.5  },
+      {"1½"               ,       1.5  ,       1.5  ,       1.5  },
+      {"-1.5"             ,      -1.5  ,      -1.5  ,      -1.5  },
+      {"−1,5"             ,      -1.5  ,      -1.5  ,      -1.5  }, // Real minus sign
+      {"-0"               ,       0.0  ,       0.0  ,       0.0  },
+      // Depends on the locale
+      {"1,018"            ,    1018.0  ,       1.018,       1.018},
+      {"1.018"            ,       1.018,       1.018,    1018.0  },
+      {"1,500"            ,    1500.0  ,       1.5  ,       1.5  },
+      {"1.500"            ,       1.5  ,       1.5  ,    1500.0  },
+      // Not valid
+      {""                 , std::nullopt, std::nullopt, std::nullopt},
+      {"kg"               , std::nullopt, std::nullopt, std::nullopt},
+      {"1.2.3"            , std::nullopt, std::nullopt, std::nullopt},
+      {"1.5,3.2"          , std::nullopt, std::nullopt, std::nullopt},
+      {"3/2"              , std::nullopt, std::nullopt, std::nullopt},
+   };
+   for (auto const & testCase : testCases) {
+      for (auto const & [locale, expected] : std::initializer_list<std::pair<QLocale const &, std::optional<double>>>{
+              {usa    , testCase.inUsa    },
+              {france , testCase.inFrance },
+              {germany, testCase.inGermany}
+           }) {
+         auto const actual = Localization::findNumber(testCase.input, locale);
+         QString const message = QString{"%1 in %2 gave %3"}.arg(testCase.input,
+                                                                 locale.name(),
+                                                                 actual ? QString::number(actual->value, 'g', 10) :
+                                                                          QString{"nothing"});
+         QVERIFY2(actual.has_value() == expected.has_value(), qPrintable(message));
+         if (expected) {
+            QVERIFY2(fuzzyComp(actual->value, *expected, 1e-9), qPrintable(message));
+         }
+      }
+   }
+
+   // Check we give the right positions
+   QString const input{"about -1 234,5 kg"};
+   auto const number = Localization::findNumber(input);
+   QVERIFY(number);
+   QVERIFY(fuzzyComp(number->value, -1234.5, 1e-9));
+   QCOMPARE(input.left(number->start), QString{"about "});
+   QCOMPARE(input.mid (number->end  ), QString{" kg"});
+
+   //
+   // Any number that we (or Qt) might display needs to be read back correctly, whatever the locale (at least for those
+   // that use the digits 0-9)
+   //
+   for (auto const & locale : {usa, france, germany,
+                               QLocale{QLocale::Hindi     , QLocale::India      },
+                               QLocale{QLocale::English   , QLocale::India      },
+                               QLocale{QLocale::German    , QLocale::Switzerland},
+                               QLocale{QLocale::Spanish   , QLocale::Spain      },
+                               QLocale{QLocale::Portuguese, QLocale::Brazil     },
+                               QLocale{QLocale::Swedish   , QLocale::Sweden     }}) {
+      for (double const value : {0.0, 0.125, 1.018, 12.5, 999.0, 1000.0, 1500.0, 1234.567, 12345.0, 234567.125, -1.5}) {
+         for (int const decimalPlaces : {0, 1, 3}) {
+            QString const displayed = locale.toString(value, 'f', decimalPlaces);
+            double const expected = QString::number(value, 'f', decimalPlaces).toDouble();
+            auto const actual = Localization::findNumber(displayed, locale);
+            QVERIFY2(actual && fuzzyComp(actual->value, expected, 1e-9),
+                     qPrintable(QString{"%1 in %2"}.arg(displayed, locale.name())));
+            QCOMPARE(actual->end, displayed.length());
+         }
+      }
+   }
+   return;
+}
+
+void MeasurementTests::testAmountParsing() {
+   using namespace Measurement;
+
+   // Second parameter is the unit used if there isn't one in the input
+   auto const check = [](UnitSystem const & unitSystem,
+                         Unit const & defaultUnit,
+                         std::initializer_list<std::pair<char const *, std::optional<double>>> const testCases) {
+      for (auto const & [input, expected] : testCases) {
+         bool ok = false;
+         auto const amount = unitSystem.qstringToSI(input, defaultUnit, &ok);
+         QString const message = QString{"\"%1\" gave %2 (%3)"}.arg(input)
+                                                               .arg(amount.quantity, 0, 'g', 10)
+                                                               .arg(ok ? "ok" : "not ok");
+         QVERIFY2(ok == expected.has_value(), qPrintable(message));
+         QVERIFY2(fuzzyComp(amount.quantity, expected.value_or(0.0), 1e-6), qPrintable(message));
+         QVERIFY2(amount.unit->isCanonical(), qPrintable(message));
+      }
+   };
+
+   double constexpr lb = 0.45359237;
+   double constexpr oz = 0.0283495231;
+   check(UnitSystems::mass_Metric, Units::kilograms, {
+      {"10"            , 10.0         },
+      {"10."           , 10.0         },
+      {"10 g"          , 0.01         },
+      {"10g."          , 0.01         },
+      {"10 GRAMS"      , 0.01         },
+      {"10 gr"         , 0.01         },
+      {"1 000 g"       , 1.0          },
+      {"1.5 kg"        , 1.5          },
+      {"5 kg of malt"  , 5.0          },
+      {"2 lbs"         , 2.0 * lb     },
+      {"1/2 lb"        , 0.5 * lb     },
+      {"1 lb 4 oz"     , lb + 4.0 * oz},
+      {"1lb4oz"        , lb + 4.0 * oz},
+      {"1 lb 1/2 oz"   , lb + 0.5 * oz},
+      {"10 grains"     , std::nullopt }, // Not a unit we have
+      {"10 L"          , std::nullopt }, // Not a unit of mass
+      {"-1 kg"         , std::nullopt },
+      {"5-6 kg"        , std::nullopt },
+      {"4 oz 1 lb"     , std::nullopt }, // Largest unit has to be first
+      {"1 lb 4"        , std::nullopt },
+   });
+   check(UnitSystems::volume_Metric, Units::liters, {
+      {"500 ml"        , 0.5                      },
+      {"5 litres"      , 5.0                      },
+      {"50 cl"         , 0.5                      },
+      {"2 hl"          , 200.0                    },
+   });
+   check(UnitSystems::volume_UsCustomary, Units::us_gallons, {
+      {"5"             , 5.0 * 3.785411784        },
+      {"5 Gallons"     , 5.0 * 3.785411784        },
+      {"8 fl oz"       , 8.0 * 0.029573529564112  },
+      {"8 fl. oz."     , 8.0 * 0.029573529564112  },
+      {"1 gal 2 qts"   , 3.785411784 + 2.0 * 0.94635294599999},
+   });
+   check(UnitSystems::volume_Imperial, Units::imperial_gallons, {
+      {"5 gallons"     , 5.0 * 4.54609            },
+   });
+   check(UnitSystems::length_Metric, Units::centimeters, {
+      {"6\""           , 15.24                    },
+      {"5' 6\""        , 5.5 * 30.48              },
+   });
+   check(UnitSystems::temperature_MetricIsCelsius, Units::celsius, {
+      {"-1"            , -1.0                     },
+      {"-1.5 c"        , -1.5                     },
+      {"14 °F"         , -10.0                    },
+      {"212 ° F"       , 100.0                    },
+      {"-40 deg F"     , -40.0                    },
+      {"20°"           , 20.0                     },
+   });
+   check(UnitSystems::time_CoordinatedUniversalTime, Units::minutes, {
+      {"90"            , 90.0                     },
+      {"2 h"           , 120.0                    },
+      {"1h30"          , 90.0                     },
+      {"1 h 30 min"    , 90.0                     },
+      {"1 day"         , 1440.0                   },
+      {"14 d"          , 14.0 * 1440.0            },
+      {"90 seconds"    , 1.5                      },
+      {"1:30"          , std::nullopt             }, // Could be hours and minutes or minutes and seconds
+      {"-5 min"        , std::nullopt             },
+   });
+   check(UnitSystems::carbonation_Volumes, Units::carbonationVolumes, {
+      {"2.5 vols"      , 2.5                      },
+      {"2.5 vol CO2"   , 2.5                      },
+      {"4.9 g/L"       , 2.5                      },
+   });
+   check(UnitSystems::specificHeatCapacity_Calories, Units::caloriesPerCelsiusPerGram, {
+      {"4184 J/kg·K"   , 1.0                      },
+      {"4184 J/(kg K)" , 1.0                      },
+      {"4184 J/kg/K"   , 1.0                      },
+      {"0.5 cal/g/°C"  , 0.5                      },
+      {"4.184 kJ/kg·K" , std::nullopt             },
+   });
+   check(UnitSystems::color_StandardReferenceMethod, Units::srm, {
+      {"10 lovibond"   , 12.786                   },
+      {"10 °L"         , 12.786                   },
+      {"10L"           , 12.786                   },
+   });
+   check(UnitSystems::count_NumberOf, Units::numberOf, {
+      {"3"             , 3.0                      },
+      {"3 (№)"         , 3.0                      },
+      {"3 packets"     , 3.0                      },
+      {"3 g"           , std::nullopt             },
+   });
+
+   // Well-attenuated beers can have slightly negative apparent extract, but specific gravity itself is always positive
+   bool ok = false;
+   auto const finalGravity = UnitSystems::density_Plato.qstringToSI("-0,5 °P", Units::plato, &ok);
+   QVERIFY(ok);
+   QVERIFY2(finalGravity.quantity > 0.99 && finalGravity.quantity < 1.0,
+            qPrintable(QString::number(finalGravity.quantity)));
+   UnitSystems::density_SpecificGravity.qstringToSI("-1.010", Units::specificGravity, &ok);
+   QVERIFY(!ok);
+
+   // Numbers without units
+   QVERIFY(fuzzyComp(extractRawFromString<double>("75.5%", &ok), 75.5, 1e-9));
+   QVERIFY(ok);
+   QCOMPARE(extractRawFromString<double>("-3", &ok), 0.0);
+   QVERIFY(!ok);
+
+   // Converter tool
+   QCOMPARE(Unit::convertWithoutContext("2 lbs", "grams"), QString{"%1 g"}.arg(displayQuantity(2000.0 * lb, 3)));
+   QCOMPARE(Unit::convertWithoutContext("-40 C", "F"), QString{"%1 °F"}.arg(displayQuantity(-40.0, 3)));
+   QCOMPARE(Unit::convertWithoutContext("5 ft 6 in", "cm"), QString{"%1 cm"}.arg(displayQuantity(167.64, 3)));
+
+   //
+   // When the user switches a field between, eg, mass and volume, we should keep the number, even though the text has
+   // the old units.
+   //
+   ChoiceOfPhysicalQuantityTestWidget choiceWidget;
+   SmartLineEdit & amountField = *choiceWidget.lineEdit_amount;
+   amountField.setAmount(Amount{5.0, Units::kilograms});
+   amountField.selectPhysicalQuantity(PhysicalQuantity::Volume);
+   QCOMPARE(amountField.getPhysicalQuantity(), PhysicalQuantity::Volume);
+   QVERIFY(fuzzyComp(amountField.getNonOptCanonicalQty(&ok), 5.0, 1e-9));
+   QVERIFY(ok);
+   QVERIFY2(amountField.text().endsWith("L"), qPrintable(amountField.text()));
+   amountField.selectPhysicalQuantity(PhysicalQuantity::Mass);
+   QVERIFY(fuzzyComp(amountField.getNonOptCanonicalQty(&ok), 5.0, 1e-9));
+   QVERIFY2(amountField.text().endsWith("kg"), qPrintable(amountField.text()));
+
+   // The water table used to have its own code for this
+   QTableView tableView;
+   WaterTableModel waterTableModel{&tableView, true};
+   auto water = std::make_shared<Water>("Amount Parsing Test Water");
+   waterTableModel.add(water);
+   QModelIndex const calciumIndex = waterTableModel.index(0, static_cast<int>(WaterTableModel::ColumnIndex::Calcium));
+   for (auto const & [input, expected] : std::initializer_list<std::pair<char const *, double>>{
+           {"50"       , 50.0},
+           {"5,2"      ,  5.2},
+           {"5.2"      ,  5.2},
+           {"50 ppm"   , 50.0},
+           {"50 mg/L"  , 50.0},
+           {"1 000 ppb",  1.0},
+           {"junk"     ,  0.0}
+        }) {
+      water->setCalcium_ppm(99.0);
+      QVERIFY2(waterTableModel.setData(calciumIndex, QString{input}, Qt::EditRole), input);
+      QVERIFY2(fuzzyComp(water->calcium_ppm(), expected, 1e-9),
+               qPrintable(QString{"%1 gave %2"}.arg(input).arg(water->calcium_ppm())));
+   }
+
+   // What we display for carbonation should match what we store
+   QCOMPARE(UnitSystems::carbonation_MassPerVolume.displayAmount({2.5, Units::carbonationVolumes}, 1),
+            QString{"%1 g/L"}.arg(displayQuantity(4.9, 1)));
+   return;
+}
+
+void MeasurementTests::testUnitNamesAreUnique() {
+   for (auto const & [unitName, unit] : allUnits) {
+      Measurement::UnitSystem const & unitSystem = unit->getUnitSystem();
+      auto const [foundUnit, remainder] = Measurement::Unit::splitUnitName(unit->getDisplayAbbreviation(), unitSystem);
+      // NB: Need to compare pointers here, as operator== says US Customary and Imperial pounds (etc) are equal
+      QVERIFY2(foundUnit == unit, qPrintable(QString{"%1 (%2)"}.arg(unitName, unit->getDisplayAbbreviation())));
+      QVERIFY2(remainder.isEmpty(), unitName);
+      for (auto const & [otherUnitName, otherUnit] : allUnits) {
+         if (otherUnit != unit && &otherUnit->getUnitSystem() == &unitSystem) {
+            QVERIFY2(!unit->sharesNameWith(*otherUnit),
+                     qPrintable(QString{"%1 and %2"}.arg(unitName, otherUnitName)));
+         }
+      }
    }
    return;
 }
@@ -1090,6 +1405,13 @@ void MeasurementTests::testCurrencyAmount() {
    QCOMPARE((CurrencyAmount{QString{"JPY 1500"}}).m_totalAsCents, 1500);
    QCOMPARE((CurrencyAmount{QString{"KWD 1"} + decimalPoint + "234"}).m_totalAsCents, 1234);
    QCOMPARE((CurrencyAmount{QString{"EUR 7"} + decimalPoint + "90"}).m_totalAsCents, 790);
+   // We accept either decimal separator (as this test runs with French locale)
+   QCOMPARE((CurrencyAmount{QString{"7.90 €"}}).m_totalAsCents, 790);
+   QCOMPARE((CurrencyAmount{QString{"€7,90"}}).m_totalAsCents, 790);
+   QCOMPARE((CurrencyAmount{QString{"1 234,56 €"}}).m_totalAsCents, 123456);
+   // Whatever we display, we should be able to read back
+   CurrencyAmount const largeAmount{"EUR", 1234567.89};
+   QCOMPARE((CurrencyAmount{largeAmount.asDisplayable()}).m_totalAsCents, largeAmount.m_totalAsCents);
 
    //
    // Currency codes we corrected

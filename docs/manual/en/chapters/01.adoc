@@ -32,7 +32,9 @@ menu:Edit[Options], and choose your units on the *Units & Precision* tab -- eg l
 or Fahrenheit for temperature, specific gravity or Plato for density.
 
 To change the units for just one field, right-click its label.  You can also type a unit after a number, and it will be
-converted -- eg typing `5 gal` into a volume field that shows litres converts it to litres for you.
+converted -- eg typing `5 gal` into a volume field that shows litres converts it to litres for you.  Amounts such as
+`1 lb 4 oz` and `1h30` work too.  If {app-name} does not recognise the unit, it does not accept the amount: the field
+goes blank or, if it cannot be blank, to zero.
 
 === Equipment
 

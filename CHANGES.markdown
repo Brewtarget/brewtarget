@@ -82,6 +82,18 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   yield of 37 instead of 1.037)
 * Entering something that isn't a number in an optional field that has units (eg potential yield) now leaves the field
   blank instead of setting it to 0
+* When you type an amount:
+    - Many more ways of writing units are recognised, eg "10 grams", "2 lbs", "50 cl", "8 fl oz", "2 h", "12 °P",
+      "10 °L"
+    - If the units are not recognised (or are the wrong sort, eg litres for a mass), the amount is no longer accepted.
+      Previously, the units were ignored, so, eg, "10 grams" was treated as 10 kg in a field showing kilograms
+    - Amounts such as "1 lb 4 oz", "1h30" and "1 1/2 lb" now work.  Previously, everything after the first number and
+      unit was ignored
+    - You can use either "." or "," as the decimal separator, except where it would be a thousands separator in your
+      country (eg "1,500" is still 1500 in the USA).  This is also true for prices
+    - Minus signs are no longer ignored, so you can enter temperatures below zero.  Negative amounts are not accepted
+      for things that cannot be negative
+* Carbonation by mass is now correctly labelled as g/L instead of mg/L (the amounts themselves were already in g/L)
 * Souring mash steps are now exported to BeerXML as "Temperature" steps rather than "Decoction" (which means boiling
   part of the mash).  BeerXML has no way to record souring or pH, so use dotBeer or BeerJSON to keep these
 

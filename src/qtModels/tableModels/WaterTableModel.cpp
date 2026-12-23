@@ -25,8 +25,6 @@
 #include <QVariant>
 #include <QWidget>
 
-#include "Localization.h"
-
 #ifdef MANUALLY_INCLUDE_MOC
    // Explicitly doing this include reduces potential problems with AUTOMOC when compiling with CMake
    #include "moc_WaterTableModel.cpp"
@@ -63,47 +61,7 @@ QVariant WaterTableModel::data(const QModelIndex & index, int role) const {
 }
 
 bool WaterTableModel::setData(QModelIndex const & index, QVariant const & value, int role) {
-   if (!this->indexAndRoleOk(index, role)) {
-      return false;
-   }
-
-   bool retval = value.canConvert<QString>();
-   if (!retval) {
-      return retval;
-   }
-
-   auto row = this->m_rows[index.row()];
-
-   auto const columnIndex = static_cast<WaterTableModel::ColumnIndex>(index.column());
-   switch (columnIndex) {
-      case WaterTableModel::ColumnIndex::Name:
-         row->setName(value.toString());
-         break;
-      case WaterTableModel::ColumnIndex::Calcium:
-         row->setCalcium_ppm(Localization::toDouble(value.toString(), Q_FUNC_INFO));
-         break;
-      case WaterTableModel::ColumnIndex::Bicarbonate:
-         row->setBicarbonate_ppm(Localization::toDouble(value.toString(), Q_FUNC_INFO));
-         break;
-      case WaterTableModel::ColumnIndex::Sulfate:
-         row->setSulfate_ppm(Localization::toDouble(value.toString(), Q_FUNC_INFO));
-         break;
-      case WaterTableModel::ColumnIndex::Chloride:
-         row->setChloride_ppm(Localization::toDouble(value.toString(), Q_FUNC_INFO));
-         break;
-      case WaterTableModel::ColumnIndex::Sodium:
-         row->setSodium_ppm(Localization::toDouble(value.toString(), Q_FUNC_INFO));
-         break;
-      case WaterTableModel::ColumnIndex::Magnesium:
-         row->setMagnesium_ppm(Localization::toDouble(value.toString(), Q_FUNC_INFO));
-         break;
-      default:
-         retval = false;
-         qWarning() << Q_FUNC_INFO << "Bad column: " << index.column();
-         break;
-   }
-
-   return retval;
+   return this->doSetDataDefault(index, value, role);
 }
 
 // Insert the boiler-plate stuff that we cannot do in TableModelBase

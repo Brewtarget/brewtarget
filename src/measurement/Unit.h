@@ -61,6 +61,12 @@ namespace Measurement {
        *                      {"°C", "C"} means we will display 17 degrees Celsius as "17 °C" but we will also accept
        *                      "17 C" and "17 c" (in both cases with or without the space) for the same value.
        *
+       *                      Since we don't accept an amount if we don't recognise its units, it's good to be generous
+       *                      with the alternatives.  However, when we are matching, we ignore spaces, brackets, degree
+       *                      signs and most punctuation (see \c normaliseName in \c measurement/Unit.cpp).  So, eg,
+       *                      there is no need to have "fl. oz." or "fl oz" as alternatives to "floz", nor "J/(kg K)" as
+       *                      an alternative to "J/kg·K".
+       *
        *                      Note that each abbreviation needs to be unique within the \c UnitSystem to which this
        *                      \c Unit belongs.  However, abbreviations do \b not need to be globally unique, eg "qt"
        *                      refers to both Imperial quarts and US Customary quarts; "L" refers to liters and Lintner.
@@ -76,11 +82,6 @@ namespace Measurement {
        *                  \c convertFromCanonical are no-ops).  (Note that the canonical units may or may not be in the
        *                  same \c UnitSystem as this \c Unit.  Eg canonical units for mass are kilograms so there's a
        *                  conversion to do whether you're starting from pounds, grams, ounces or milligrams.)
-       *
-       * .:TODO:. Although we already do case-insensitive matching for unit names, I think we could do more on having
-       *          generous matching for the longer/more complex units (eg "c/g·C" and "mPa-s").  Even a knowledgeable
-       *          user isn't necessarily going to guess the exact abbreviation we've used, so it would be better to have
-       *          either a list of valid alternatives or, possibly, a list of regular expressions.
        */
       Unit(UnitSystem const & unitSystem,
            std::initializer_list<QString> const abbreviations,
@@ -121,11 +122,35 @@ namespace Measurement {
 
       /**
        * \brief Given a string of quantity plus optional units, this function breaks it down into the quantity (or 0.0
-       *        if none was found) and the units (or "" if none was found).  This is a bit fiddly to get right (partly
-       *        because of locale-specific thousands and decimal separators, and partly because unit names can contain
-       *        symbols such as '/').  So we only want to do it in one place!
+       *        if none was found) and everything after it (or "" if there is nothing).  See \c Localization::findNumber
+       *        for what we accept as a quantity.  Note that this can be negative.
+       *
+       *        Usually "everything after it" is just the units, but it can be more, eg for "1 lb 4 oz".  Use
+       *        \c splitUnitName to parse it.
        */
       static std::pair<double, QString> splitAmountString(QString const & inputString, bool * ok = nullptr);
+
+      /**
+       * \brief Given the second part of what \c splitAmountString returned, work out what unit it starts with.
+       *
+       * \param text Eg "oz", "fl. oz.", "lb 4 oz", "kg of malt"
+       * \param unitSystem As for \c getUnit
+       *
+       * \return The unit, or \c nullptr if we don't recognise it, and whatever text is left after it.
+       */
+      static std::pair<Unit const *, QString> splitUnitName(QString const & text,
+                                                            Measurement::UnitSystem const & unitSystem);
+
+      /**
+       * \brief Returns \c true if the supplied text has nothing in it that could be the name of a unit, eg because it
+       *        is blank, or is just a full stop.
+       */
+      static bool isBlankName(QString const & text);
+
+      /**
+       * \brief Returns \c true if the supplied text starts with the name of a unit of \b any \c PhysicalQuantity
+       */
+      static bool startsWithAnyUnitName(QString const & text);
 
       /**
        * \brief Test whether two \c Unit references are the same.  (This is by no means a full test for equality,
@@ -140,6 +165,12 @@ namespace Measurement {
 
       //! \return \c true if the Unit has the supplied abbreviation
       bool hasAbbreviation(QString const & abbreviation) const;
+
+      /**
+       * \brief Returns \c true if any of the names we accept for this unit is also accepted for the other one.  We only
+       *        use this in the unit tests, to check that names are unique within a \c UnitSystem.
+       */
+      bool sharesNameWith(Unit const & other) const;
 
       /**
        * \brief Returns details that can be output by \c operator<< (see below).  We can't implement this in the header
@@ -292,6 +323,8 @@ namespace Measurement {
       // === Volume ===
       extern Unit const liters;
       extern Unit const milliliters;
+      extern Unit const centiliters; // Only used for input
+      extern Unit const hectoliters; // Only used for input
       extern Unit const us_barrels;     // =  31 × us_gallons (for beer; different for other things!)
       extern Unit const us_gallons;     // =   4 × us_quarts
       extern Unit const us_quarts;      // =   2 × us_pints

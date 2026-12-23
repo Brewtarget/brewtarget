@@ -60,6 +60,23 @@ private slots:
    void testInputThatIsNotANumber();
 
    /**
+    * \brief Verify that \c Localization::findNumber does the right thing with different decimal and thousands
+    *        separators in different locales, and with fractions and negative numbers.
+    */
+   void testFindNumber();
+
+   /**
+    * \brief Verify that we accept different ways of writing the names of units, and amounts in more than one unit, but
+    *        that we don't accept units that we don't recognise or negative amounts that make no sense.
+    */
+   void testAmountParsing();
+
+   /**
+    * \brief Verify that all the names of a unit refer to it, and not to some other unit in the same \c UnitSystem
+    */
+   void testUnitNamesAreUnique();
+
+   /**
     * \brief Verify other conversions that warrant their own algorithms.
     *
     *        This is usually things where we have a formula in one direction but do some root-finding for the inverse
