@@ -654,6 +654,21 @@ std::optional<double> SmartField::getOptCanonicalQty() const {
 
 // We can't do the same trick on get-value-as as we do for set-amount because we can't overload base on return type,
 // hence two different function names.
+void SmartField::redisplayInNewLanguage() {
+   //
+   // We don't need to do anything for a field that is not initialised, is blank, or does not have units.  We also don't
+   // want to do anything if the user is in the middle of editing the field.
+   //
+   if (this->pimpl->m_initialised &&
+       this->pimpl->m_lastDisplayedCanonicalAmount &&
+       this->getRawText() == this->pimpl->m_lastDisplayedText) {
+      // Take a copy of the amount as showAndRemember will be overwriting the original
+      Measurement::Amount const amount = *this->pimpl->m_lastDisplayedCanonicalAmount;
+      this->pimpl->showAndRemember(this->displayAmount(amount, this->pimpl->m_precision), amount);
+   }
+   return;
+}
+
 template<typename T> T SmartField::getNonOptValue(bool * const ok) const {
    Q_ASSERT(this->pimpl->m_initialised);
 
@@ -674,7 +689,7 @@ template<typename T> T SmartField::getNonOptValue(bool * const ok) const {
          return static_cast<T>(*unchangedValue);
       }
       // Note that Measurement::extractRawFromString returns 0 if it can't parse the text
-      return Measurement::extractRawFromString<T>(rawText, ok);
+      return static_cast<T>(this->getTypeInfo().sanitiseInput(Measurement::extractRawFromString<T>(rawText, ok)));
    }
 
    return static_cast<T>(this->pimpl->toCanonical(rawText, this->getScaleInfo(), ok).quantity);
@@ -724,7 +739,7 @@ template<typename T> std::optional<T> SmartField::getOptValue(bool * const ok) c
          return std::optional<T>{std::nullopt};
       }
 
-      return std::make_optional<T>(value);
+      return std::make_optional<T>(static_cast<T>(this->getTypeInfo().sanitiseInput(value)));
    }
 
    bool parseOk = false;
@@ -762,7 +777,7 @@ void SmartField::correctEnteredText(SmartAmounts::ScaleInfo const previousScaleI
    // The idea here is we need to first translate the field into a known
    // amount (aka to SI) and then into the unit we want.
    bool parseOk = false;
-   Measurement::Amount amountAsCanonical = this->pimpl->toCanonical(enteredText, previousScaleInfo, &parseOk);
+   Measurement::Amount const amountAsCanonical = this->pimpl->toCanonical(enteredText, previousScaleInfo, &parseOk);
    if (!parseOk) {
       qWarning() <<
          Q_FUNC_INFO << this->pimpl->m_fieldFqName << ": Unable to extract number from" << enteredText << "for" <<
@@ -774,7 +789,6 @@ void SmartField::correctEnteredText(SmartAmounts::ScaleInfo const previousScaleI
          return;
       }
    }
-   amountAsCanonical.sanitise();
 
    QString const correctedText = this->displayQuantity(amountAsCanonical.quantity, this->pimpl->m_precision);
    qDebug() <<

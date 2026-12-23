@@ -197,6 +197,9 @@ namespace Measurement {
        *        the user can say what is being counted, eg "3 packets".)  Negative amounts are only valid for
        *        temperature and gravity.
        *
+       *        Where we can safely infer that the user meant something other than what they typed, we correct it, eg
+       *        1018 or 18 for a specific gravity.  See \c Measurement::Unit::Sanitiser.
+       *
        * \param qstr    The string to convert
        * \param defUnit The units to use to interpret the string if none are specified in the string (ie if it's just a
        *                number)

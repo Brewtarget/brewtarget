@@ -93,6 +93,17 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
       country (eg "1,500" is still 1500 in the USA).  This is also true for prices
     - Minus signs are no longer ignored, so you can enter temperatures below zero.  Negative amounts are not accepted
       for things that cannot be negative
+    - More typing shortcuts are recognised and corrected: 18 or 1018 for a specific gravity of 1.018, 52 for a pH of
+      5.2, 0.75 for an efficiency, yield or attenuation of 75%, and 500 for a specific heat capacity of 500 J/kg·K in a
+      field showing c/g·C.  This also works in tables now, not just in editors.  A number that is far too big for a
+      gravity or pH, and that we can't make sense of, is no longer accepted
+    - If you use metric units, "5 gal" now means US gallons.  Previously it meant Imperial gallons in most places, but
+      US gallons in the unit converter.  Similarly for pints, fluid ounces, etc.  If your settings are for Imperial
+      volumes then it means Imperial gallons, as before
+* The unit converter can now convert between two units that are both different from your settings, eg from gallons to
+  fluid ounces if you normally use litres
+* The names of units, such as "days", are now shown in your language, and you can type them in either your language or
+  English
 * Carbonation by mass is now correctly labelled as g/L instead of mg/L (the amounts themselves were already in g/L)
 * Souring mash steps are now exported to BeerXML as "Temperature" steps rather than "Decoction" (which means boiling
   part of the mash).  BeerXML has no way to record souring or pH, so use dotBeer or BeerJSON to keep these

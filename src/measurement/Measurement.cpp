@@ -110,7 +110,7 @@ template<> [[nodiscard]] double       Measurement::extractRawFromString<double> 
    }
 
    bool myOk = false;
-   double valueAsDouble = parseNonNegative(input, &myOk);
+   double const valueAsDouble = typeInfo.sanitiseInput(parseNonNegative(input, &myOk));
    if (ok) {
       *ok = myOk;
    }

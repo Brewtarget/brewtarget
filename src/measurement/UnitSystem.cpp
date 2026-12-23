@@ -150,6 +150,14 @@ public:
          remainder.clear();
       }
 
+      // Correct any obvious mistakes, eg 1023 for a specific gravity
+      if (auto const sanitisedQuantity = unit->sanitise(quantity)) {
+         quantity = *sanitisedQuantity;
+      } else {
+         qDebug() << Q_FUNC_INFO << this->self.uniqueName << ": Amount not valid:" << input;
+         return std::nullopt;
+      }
+
       double siQuantity = unit->toCanonical(quantity).quantity;
 
       //

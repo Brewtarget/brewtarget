@@ -122,6 +122,12 @@ signals:
     */
    void textModified();
 
+protected:
+   /**
+    * \brief Handles \c QEvent::LanguageChange, as the names of units can change with language.
+    */
+   virtual void changeEvent(QEvent * event) override;
+
 private:
    // Private implementation details - see https://herbsutter.com/gotw/_100/
    class impl;

@@ -40,6 +40,13 @@ unité après un nombre, et elle sera convertie -- par exemple, taper `5 gal` da
 convertit en litres.  Les quantités telles que `1 lb 4 oz` et `1h30` fonctionnent aussi.  Si {app-name} ne reconnaît pas
 l'unité, il n'accepte pas la quantité : le champ devient vide ou, s'il ne peut pas l'être, passe à zéro.
 
+Les unités telles que les gallons et les pintes sont considérées comme des unités américaines, sauf si vous avez choisi
+les unités impériales pour les volumes.
+
+Quelques raccourcis sont possibles pour saisir les nombres.  Pour une densité de 1,018, vous pouvez taper `1018` ou
+simplement `18` ; pour un pH de 5,2, vous pouvez taper `52` ; et, pour une efficacité, un rendement ou une atténuation
+de 75 %, vous pouvez taper `0,75`.
+
 === Équipement
 
 Une bonne partie de ce que calcule {app-name} -- la quantité d'eau nécessaire, le volume de moût qui arrive dans le

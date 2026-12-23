@@ -6956,7 +6956,7 @@ Kilépéshez nyomd meg az OK gombot.</translation>
     </message>
     <message>
         <source>min</source>
-        <translation type="unfinished">minimum</translation>
+        <translation type="unfinished">perc</translation>
     </message>
     <message>
         <source>s</source>
@@ -7162,11 +7162,11 @@ Log file may contain more details.</source>
     </message>
     <message>
         <source>IBU</source>
-        <translation type="unfinished">Keserűség (IBU)</translation>
+        <translation type="unfinished">IBU</translation>
     </message>
     <message>
         <source>vol</source>
-        <translation type="unfinished">űrtartalom</translation>
+        <translation type="unfinished">vol</translation>
     </message>
     <message>
         <source>mg/L</source>

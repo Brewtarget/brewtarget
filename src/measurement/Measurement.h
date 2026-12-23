@@ -79,7 +79,8 @@ namespace Measurement {
    template<typename T> [[nodiscard]] T extractRawFromString(QString const & input, bool * ok = nullptr);
 
    /**
-    * \brief Alternate version of \c extractRawFromString for when you need a \c QVariant
+    * \brief Alternate version of \c extractRawFromString for when you need a \c QVariant.  This also applies the
+    *        \c InputSanitiser, if any, for the field.
     */
    [[nodiscard]] QVariant extractRawFromString(QString const & input, TypeInfo const & typeInfo, bool * ok = nullptr);
 

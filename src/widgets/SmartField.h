@@ -360,6 +360,13 @@ public:
     */
    void redisplayWithNewPrecision();
 
+   /**
+    * \brief For a field holding a \c PhysicalQuantity, redisplay the current value after the user has changed language,
+    *        as the names of some units (eg "days") are different in different languages.  Subclasses call this from
+    *        their override of \c QWidget::changeEvent.
+    */
+   void redisplayInNewLanguage();
+
 private:
    // Private implementation details - see https://herbsutter.com/gotw/_100/
    class impl;

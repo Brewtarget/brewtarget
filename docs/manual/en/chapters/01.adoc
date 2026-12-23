@@ -36,6 +36,11 @@ converted -- eg typing `5 gal` into a volume field that shows litres converts it
 `1 lb 4 oz` and `1h30` work too.  If {app-name} does not recognise the unit, it does not accept the amount: the field
 goes blank or, if it cannot be blank, to zero.
 
+Units such as gallons and pints are taken to be the US ones, unless you have chosen Imperial units for volume.
+
+You can take a few short cuts when typing numbers.  For a specific gravity of 1.018, you can type `1018` or just `18`;
+for a pH of 5.2, you can type `52`; and, for an efficiency, yield or attenuation of 75%, you can type `0.75`.
+
 === Equipment
 
 Much of what {app-name} calculates -- how much water you need, how much wort ends up in the fermenter, how much beer you

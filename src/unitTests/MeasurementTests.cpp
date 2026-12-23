@@ -23,10 +23,15 @@
 #include <utility>
 #include <vector>
 
+#include <QApplication>
 #include <QDebug>
+#include <QEvent>
+#include <QMap>
+#include <QScopeGuard>
 #include <QString>
 #include <QTableView>
 #include <QTextStream>
+#include <QTranslator>
 #include <QtTest/QtTest>
 #include <QVector>
 #include <QWidget>
@@ -144,6 +149,28 @@ namespace {
    };
 
    /**
+    * \brief Pretends to be a French translation of a few unit names.  (We don't use the real translations because the
+    *        test would then depend on where they are installed, and whether they are complete.)
+    */
+   class UnitNamesTranslator : public QTranslator {
+   public:
+      virtual bool isEmpty() const override { return false; }
+      virtual QString translate([[maybe_unused]] char const * context,
+                                char const * sourceText,
+                                [[maybe_unused]] char const * disambiguation = nullptr,
+                                [[maybe_unused]] int n = -1) const override {
+         static QMap<QString, QString> const translations {
+            {"days"            , "jours"         },
+            {"d|day"           , "j|jour"        },
+            {"h|hrs|hour|hours", "h|heure|heures"},
+            {"weeks"           , "semaines"      },
+         };
+         // Per https://doc.qt.io/qt-6/qtranslator.html#translate, null string means no translation
+         return translations.value(QString::fromUtf8(sourceText), QString{});
+      }
+   };
+
+   /**
     * \brief Similar stand-in, with a field that can be mass or volume, for \c testAmountParsing
     */
    class ChoiceOfPhysicalQuantityTestWidget : public QWidget {
@@ -158,6 +185,38 @@ namespace {
 
       SmartLabel    * label_amount;
       SmartLineEdit * lineEdit_amount;
+   };
+
+   /**
+    * \brief Similar stand-in, with fields for \c testInputCorrection and \c testTranslatedUnitNames
+    */
+   class InputCorrectionTestWidget : public QWidget {
+   public:
+      InputCorrectionTestWidget() :
+         QWidget{},
+         label_efficiency   {new SmartLabel   {this}},
+         lineEdit_efficiency{new SmartLineEdit{this}},
+         label_yield        {new SmartLabel   {this}},
+         lineEdit_yield     {new SmartLineEdit{this}},
+         label_gravity      {new SmartLabel   {this}},
+         lineEdit_gravity   {new SmartLineEdit{this}},
+         label_time         {new SmartLabel   {this}},
+         lineEdit_time      {new SmartLineEdit{this}} {
+         SMART_FIELD_INIT(InputCorrectionTestWidget, label_efficiency, lineEdit_efficiency, Recipe     , PropertyNames::Recipe     ::efficiency_pct    , 1);
+         SMART_FIELD_INIT(InputCorrectionTestWidget, label_yield     , lineEdit_yield     , Fermentable, PropertyNames::Fermentable::fineGrindYield_pct, 1);
+         SMART_FIELD_INIT_FS(InputCorrectionTestWidget, label_gravity, lineEdit_gravity, double, Measurement::PhysicalQuantity::Gravity);
+         SMART_FIELD_INIT_FS(InputCorrectionTestWidget, label_time   , lineEdit_time   , double, Measurement::PhysicalQuantity::Time   );
+         return;
+      }
+
+      SmartLabel    * label_efficiency;
+      SmartLineEdit * lineEdit_efficiency;
+      SmartLabel    * label_yield;
+      SmartLineEdit * lineEdit_yield;
+      SmartLabel    * label_gravity;
+      SmartLineEdit * lineEdit_gravity;
+      SmartLabel    * label_time;
+      SmartLineEdit * lineEdit_time;
    };
 
    /**
@@ -397,8 +456,8 @@ void MeasurementTests::testUnitConversions() {
                       0.001),
             "Unit conversion error (US gallons to Litres v2)");
    // "5.500 gal"
-   // This is an ambiguous case where the units could be US gallons or Imperial gallons.  At the moment, we say either
-   // interpretation is valid (in the absence of any other context).
+   // This is an ambiguous case where the units could be US gallons or Imperial gallons.  In the absence of any other
+   // context, we choose the former as they are more widely used.  (See also testUsVersusImperial.)
    // 5.5 US gallons       ≈ 20.820 litres
    // 5.5 Imperial gallons ≈ 25.004 litres
    testInput.clear();
@@ -406,9 +465,7 @@ void MeasurementTests::testUnitConversions() {
    auto converted = Measurement::qStringToSI(testInput, // "5.500 gal"
                                              Measurement::PhysicalQuantity::Volume);
    qDebug() << Q_FUNC_INFO << testInput << "converted to" << converted;
-   QVERIFY2(fuzzyComp(converted.quantity, 20.820, 0.001) ||
-            fuzzyComp(converted.quantity, 25.004, 0.001),
-            "Unit conversion error (US or Imperial gallons to Litres v3)");
+   QVERIFY2(fuzzyComp(converted.quantity, 20.820, 0.001), "Unit conversion error (US gallons to Litres v3)");
    // "9.994 P"
    testInput.clear();
    testInputAsStream << "9" << decimalSeparator << "994 P";
@@ -831,6 +888,246 @@ void MeasurementTests::testUnitNamesAreUnique() {
          }
       }
    }
+   return;
+}
+
+void MeasurementTests::testInputCorrection() {
+   using namespace Measurement;
+
+   auto const check = [](Unit const & unit,
+                         std::initializer_list<std::pair<char const *, std::optional<double>>> const testCases) {
+      for (auto const & [input, expected] : testCases) {
+         bool ok = false;
+         auto const amount = unit.getUnitSystem().qstringToSI(input, unit, &ok);
+         QString const message = QString{"\"%1\" gave %2 (%3)"}.arg(input)
+                                                               .arg(amount.quantity, 0, 'g', 10)
+                                                               .arg(ok ? "ok" : "not ok");
+         QVERIFY2(ok == expected.has_value(), qPrintable(message));
+         if (expected) {
+            QVERIFY2(fuzzyComp(amount.quantity, *expected, 1e-9), qPrintable(message));
+         }
+      }
+   };
+
+   check(Units::specificGravity, {
+      // Already valid
+      {"0"         , 0.0         },
+      {"0.996"     , 0.996       },
+      {"1.018"     , 1.018       },
+      {"1.120"     , 1.12        },
+      // Decimal point missing
+      {"1018"      , 1.018       },
+      {"10185"     , 1.0185      },
+      {"105"       , 1.05        },
+      {"998"       , 0.998       },
+      {"0996"      , 0.996       },
+      {"9985"      , 0.9985      },
+      // Gravity points
+      {"8"         , 1.008       },
+      {"18"        , 1.018       },
+      {"18.5 sg"   , 1.0185      },
+      // Something else
+      {"500"       , std::nullopt},
+      {"5000"      , std::nullopt},
+      // Other units are not affected, even though the number would have been corrected if it were sg
+      {"18 points" , 1.018       },
+      {"150 points", 1.15        },
+   });
+   check(Units::gravityPoints, {
+      {"48"        , 1.048       },
+      {"-2"        , 0.998       },
+      {"1048"      , 1.048       },
+      {"998"       , 0.998       },
+   });
+   bool ok = false;
+   auto const twelvePlato = UnitSystems::density_Plato.qstringToSI("12", Units::plato, &ok);
+   QVERIFY(ok);
+   QVERIFY2(fuzzyComp(twelvePlato.quantity, 1.0484, 0.0001), qPrintable(QString::number(twelvePlato.quantity)));
+   check(Units::plato, {{"1048", std::nullopt}});
+   check(Units::brix , {{"1048", std::nullopt}});
+   check(Units::pH, {
+      {"5.2"       , 5.2         },
+      {"14"        , 14.0        },
+      {"52"        , 5.2         },
+      {"535"       , 5.35        },
+      {"5350"      , std::nullopt},
+   });
+   check(Units::caloriesPerCelsiusPerGram, {
+      {"0.12"      , 0.12        },
+      {"1"         , 1.0         },
+      {"4184"      , 1.0         },
+      {"502.08"    , 0.12        },
+   });
+   check(Units::btuPerFahrenheitPerPound, {{"4184", 1.0}});
+   check(Units::joulesPerKelvinPerKg    , {{"4184", 1.0}});
+
+   //
+   // Percentages.  Same input for all of these, but only some should be corrected.
+   //
+   TypeInfo const & efficiency   = Recipe     ::typeLookup.getType(PropertyNames::Recipe     ::efficiency_pct    );
+   TypeInfo const & yield        = Fermentable::typeLookup.getType(PropertyNames::Fermentable::fineGrindYield_pct);
+   TypeInfo const & alphaAcid    = Hop        ::typeLookup.getType(PropertyNames::Hop        ::alpha_pct         );
+   QCOMPARE(extractRawFromString("0,75", efficiency).value<double>(), 75.0);
+   QCOMPARE(extractRawFromString("1"   , efficiency).value<double>(), 100.0);
+   QCOMPARE(extractRawFromString("75"  , efficiency).value<double>(), 75.0);
+   QCOMPARE(extractRawFromString("0"   , efficiency).value<double>(), 0.0);
+   QCOMPARE(extractRawFromString("0,75", yield     ).value<std::optional<double>>(), std::optional<double>{75.0});
+   QCOMPARE(extractRawFromString(""    , yield     ).value<std::optional<double>>(), std::optional<double>{});
+   QCOMPARE(extractRawFromString("0,75", alphaAcid ).value<double>(), 0.75);
+
+   //
+   // The above is what we use in tables.  Now check that we get the same thing when typing in an editor field.
+   //
+   InputCorrectionTestWidget widget;
+   SmartLineEdit & efficiencyField = *widget.lineEdit_efficiency;
+   efficiencyField.setText("0,75");
+   efficiencyField.onLineChanged();
+   QCOMPARE(efficiencyField.getNonOptValue<double>(), 75.0);
+   QVERIFY2(efficiencyField.text().startsWith("75"), qPrintable(efficiencyField.text()));
+   SmartLineEdit & yieldField = *widget.lineEdit_yield;
+   yieldField.setText("0.8");
+   yieldField.onLineChanged();
+   QCOMPARE(yieldField.getOptValue<double>(), std::optional<double>{80.0});
+   SmartLineEdit & gravityField = *widget.lineEdit_gravity;
+   for (auto const input : {"1.018", "1018", "18"}) {
+      gravityField.setText(input);
+      // It shouldn't matter whether we read the value before or after the field has corrected the text
+      QVERIFY2(fuzzyComp(gravityField.getNonOptCanonicalQty(), 1.018, 1e-9), input);
+      gravityField.onLineChanged();
+      QVERIFY2(fuzzyComp(gravityField.getNonOptCanonicalQty(), 1.018, 1e-9), input);
+      QVERIFY2(gravityField.text().startsWith("1,018"), qPrintable(gravityField.text()));
+   }
+   gravityField.setText("500");
+   gravityField.onLineChanged();
+   QCOMPARE(gravityField.getNonOptCanonicalQty(), 0.0);
+
+   //
+   // If we are given an amount that we would have corrected if the user typed it, then we should leave it alone, as
+   // something like changing units or decimal places should not change the data.
+   //
+   efficiencyField.setQuantity(0.75);
+   efficiencyField.onLineChanged();
+   QCOMPARE(efficiencyField.getNonOptValue<double>(), 0.75);
+   return;
+}
+
+void MeasurementTests::testUsVersusImperial() {
+   using namespace Measurement;
+
+   double constexpr usGallon       = 3.785411784;
+   double constexpr imperialGallon = 4.54609;
+
+   // Restore the user's setting even if one of the tests below fails
+   UnitSystem const & originalUnitSystem = getDisplayUnitSystem(PhysicalQuantity::Volume);
+   auto const restoreUnitSystem = qScopeGuard([&originalUnitSystem]() {
+      setDisplayUnitSystem(PhysicalQuantity::Volume, originalUnitSystem);
+      return;
+   });
+
+   struct TestCase {
+      UnitSystem const & userSetting;
+      UnitSystem const & fieldUnitSystem;
+      Unit const & fieldUnit;
+      double expectedLitres;
+   };
+   std::vector<TestCase> const testCases {
+      {UnitSystems::volume_Metric     , UnitSystems::volume_Metric     , Units::liters          , usGallon      },
+      {UnitSystems::volume_UsCustomary, UnitSystems::volume_UsCustomary, Units::us_gallons      , usGallon      },
+      {UnitSystems::volume_Imperial   , UnitSystems::volume_Imperial   , Units::imperial_gallons, imperialGallon},
+      // Field has its own setting.  If it's metric, we should look at the user's general preference.
+      {UnitSystems::volume_Imperial   , UnitSystems::volume_Metric     , Units::liters          , imperialGallon},
+      {UnitSystems::volume_Imperial   , UnitSystems::volume_UsCustomary, Units::us_gallons      , usGallon      },
+      {UnitSystems::volume_Metric     , UnitSystems::volume_Imperial   , Units::imperial_gallons, imperialGallon},
+   };
+   for (auto const & testCase : testCases) {
+      setDisplayUnitSystem(PhysicalQuantity::Volume, testCase.userSetting);
+      double const actual = testCase.fieldUnitSystem.qstringToSI("1 gal", testCase.fieldUnit).quantity;
+      QVERIFY2(fuzzyComp(actual, testCase.expectedLitres, 1e-9),
+               qPrintable(QString{"User: %1; field: %2; got: %3"}.arg(testCase.userSetting.uniqueName,
+                                                                      testCase.fieldUnitSystem.uniqueName)
+                                                                 .arg(actual)));
+   }
+
+   // Converter tool should give consistent answers
+   auto const convert = [](char const * const from, char const * const to) {
+      return Unit::convertWithoutContext(from, to);
+   };
+   auto const expected = [](double const quantity, char const * const unitName) {
+      return QString{"%1 %2"}.arg(displayQuantity(quantity, 3), unitName);
+   };
+   setDisplayUnitSystem(PhysicalQuantity::Volume, UnitSystems::volume_Metric);
+   QCOMPARE(convert("5 gal"   , "L"   ), expected(5.0 * usGallon      , "L"   ));
+   QCOMPARE(convert("5 L"     , "gal" ), expected(5.0 / usGallon      , "gal" ));
+   QCOMPARE(convert("5 gal"   , "floz"), expected(640.0               , "floz"));
+   QCOMPARE(convert("5 gal"   , "qt"  ), expected(20.0                , "qt"  ));
+   setDisplayUnitSystem(PhysicalQuantity::Volume, UnitSystems::volume_Imperial);
+   QCOMPARE(convert("5 gal"   , "L"   ), expected(5.0 * imperialGallon, "L"   ));
+   QCOMPARE(convert("5 gal"   , "floz"), expected(800.0               , "floz"));
+   return;
+}
+
+void MeasurementTests::testTranslatedUnitNames() {
+   using namespace Measurement;
+
+   auto const & time = UnitSystems::time_CoordinatedUniversalTime;
+   Amount const twoWeeks{14.0, Units::days};
+
+   InputCorrectionTestWidget widget;
+   SmartLineEdit & timeField = *widget.lineEdit_time;
+   timeField.setAmount(twoWeeks);
+   QVERIFY2(timeField.text().endsWith("days"), qPrintable(timeField.text()));
+
+   auto const checkAll = [&time](std::initializer_list<std::pair<char const *, double>> const testCases) {
+      for (auto const & [input, expectedMinutes] : testCases) {
+         bool ok = false;
+         double const actual = time.qstringToSI(input, Units::minutes, &ok).quantity;
+         QVERIFY2(ok, input);
+         QVERIFY2(fuzzyComp(actual, expectedMinutes, 1e-9), input);
+      }
+   };
+
+   {
+      UnitNamesTranslator translator;
+      QVERIFY(qApp->installTranslator(&translator));
+      auto const removeTranslator = qScopeGuard([&translator]() {
+         qApp->removeTranslator(&translator);
+         return;
+      });
+
+      QCOMPARE(Units::days.getDisplayAbbreviation(), QString{"jours"});
+      QVERIFY(time.displayAmount(twoWeeks, 0).endsWith("jours"));
+      checkAll({
+         {"14 jours"  , 14.0 * 1440.0},
+         {"1 jour"    ,        1440.0},
+         {"1 J"       ,        1440.0},
+         {"2 semaines", 14.0 * 1440.0},
+         {"2 heures"  ,         120.0},
+         {"1h30"      ,          90.0},
+         // English should still work
+         {"14 days"   , 14.0 * 1440.0},
+         {"14 d"      , 14.0 * 1440.0},
+         {"2 hours"   ,         120.0},
+         // As should things that aren't translated
+         {"90 min"    ,          90.0},
+         {"90 seconds",           1.5},
+      });
+      QCOMPARE(Unit::convertWithoutContext("2 jours", "heures"), QString{"%1 hr"}.arg(displayQuantity(48.0, 3)));
+
+      // Field should update itself, without changing the amount
+      QEvent languageChange{QEvent::LanguageChange};
+      QApplication::sendEvent(&timeField, &languageChange);
+      QVERIFY2(timeField.text().endsWith("jours"), qPrintable(timeField.text()));
+      QCOMPARE(timeField.getNonOptCanonicalQty(), 14.0 * 1440.0);
+   }
+
+   // Now we're back in English
+   QCOMPARE(Units::days.getDisplayAbbreviation(), QString{"days"});
+   bool ok = true;
+   time.qstringToSI("14 jours", Units::minutes, &ok);
+   QVERIFY(!ok);
+   QEvent languageChange{QEvent::LanguageChange};
+   QApplication::sendEvent(&timeField, &languageChange);
+   QVERIFY2(timeField.text().endsWith("days"), qPrintable(timeField.text()));
    return;
 }
 

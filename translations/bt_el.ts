@@ -6839,7 +6839,7 @@ Press OK to quit.</source>
     </message>
     <message>
         <source>min</source>
-        <translation type="unfinished">ελαχ.</translation>
+        <translation type="unfinished">λεπ.</translation>
     </message>
     <message>
         <source>s</source>

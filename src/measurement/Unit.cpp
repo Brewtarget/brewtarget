@@ -37,6 +37,7 @@
 #include "Logging.h"
 #include "measurement/Measurement.h"
 #include "measurement/UnitSystem.h"
+#include "utils/TranslatableText.h"
 
 namespace {
 
@@ -64,18 +65,11 @@ namespace {
       Measurement::PhysicalQuantity physicalQuantity;
       QString                       normalisedUnitName; // See normaliseName() below
       //
-      // We need an ordering on the struct to use it as a key of QMap / QMultiMap.  AIUI, these two operators suffice
-      // for the compiler to deduce all the others.
+      // We need an ordering on the struct to use it as a key of QMap / QMultiMap.
       //
-      friend auto operator== (UnitLookupKey const & lhs, UnitLookupKey const & rhs);
       friend auto operator<=>(UnitLookupKey const & lhs, UnitLookupKey const & rhs);
 
    };
-
-   auto operator==(UnitLookupKey const & lhs, UnitLookupKey const & rhs) {
-      return lhs.physicalQuantity          == rhs.physicalQuantity &&
-             lhs.normalisedUnitName == rhs.normalisedUnitName;
-   }
 
    auto operator<=>(UnitLookupKey const & lhs, UnitLookupKey const & rhs) {
       if (lhs.physicalQuantity < rhs.physicalQuantity) { return std::strong_ordering::less; }
@@ -117,6 +111,9 @@ namespace {
     *                               though the correct name is "mL".  This should always be safe to do, as AFAICT there
     *                               are no current or foreseeable units that _we_ use whose names only differ by case --
     *                               or, at least, that's the case in English...
+    *
+    * \return Matches in the order that the units are defined below.  In particular, this means US Customary units come
+    *         before Imperial ones.
     */
    QList<Measurement::Unit const *> getMatchingUnits(QString const & abbreviation,
                                                      Measurement::PhysicalQuantity const & physicalQuantity,
@@ -124,7 +121,27 @@ namespace {
       // Need this before we reference unitNameLookup or physicalQuantityToCanonicalUnit
       std::call_once(initFlag_Lookups, &Measurement::Unit::initialiseLookups);
 
-      auto matches = unitAbbreviationLookup.values(UnitLookupKey{physicalQuantity, normaliseName(abbreviation)});
+      //
+      // First look at the names in the current language.  We can't use a lookup map for this as the user can change
+      // language while the program is running.  But it doesn't matter, as there are not many units for each
+      // PhysicalQuantity, and we only do this when we are parsing something the user typed.
+      //
+      QList<Measurement::Unit const *> matches;
+      for (auto const unit : listOfAllUnits) {
+         if (unit->getPhysicalQuantity() == physicalQuantity && unit->hasNameLike(abbreviation)) {
+            matches.append(unit);
+         }
+      }
+
+      //
+      // If that didn't find anything, try the English names, as these are always valid.  NB: QMultiMap::values returns
+      // the most recently inserted value first, so we need to reverse the list to get it in the order we promise.
+      //
+      if (matches.isEmpty()) {
+         matches = unitAbbreviationLookup.values(UnitLookupKey{physicalQuantity, normaliseName(abbreviation)});
+         std::ranges::reverse(matches);
+      }
+
       // Commented out this log statement as it otherwise takes up a lot of log space
 //      qDebug() << Q_FUNC_INFO << name << "has" << matches.length() << "case-insensitive match(es)";
 
@@ -154,16 +171,14 @@ namespace {
       // Need this before we reference unitNameLookup or physicalQuantityToCanonicalUnit
       std::call_once(initFlag_Lookups, &Measurement::Unit::initialiseLookups);
 
-      QString const normalisedName = normaliseName(abbreviation);
       QList<Measurement::Unit const *> allMatches;
-      for (auto const & key : unitAbbreviationLookup.uniqueKeys()) {
-
-         if (normalisedName == key.normalisedUnitName) {
-            auto matches = unitAbbreviationLookup.values(key);
+      for (auto const physicalQuantity : physicalQuantityToCanonicalUnit.keys()) {
+         auto const matches = getMatchingUnits(abbreviation, physicalQuantity, true);
+         if (!matches.isEmpty()) {
             allMatches.append(matches);
             qDebug() <<
-               Q_FUNC_INFO << "Added" << matches.length() << "matches for" << key.normalisedUnitName << "/" <<
-               key.physicalQuantity << ":";
+               Q_FUNC_INFO << "Added" << matches.length() << "matches for" << abbreviation << "/" << physicalQuantity <<
+               ":";
             for (auto const & match : matches) {
                qDebug() << Q_FUNC_INFO << " - " << match;
             }
@@ -243,15 +258,88 @@ namespace {
 
 
    /**
-    * Where we don't have any sanitising to do, this is the no-op function used.
+    * \brief Where we don't have any sanitising to do, this is the no-op function used.
     *
-    * @param val
-    * @return
+    *        See comment on \c Measurement::Unit::Sanitiser for more on what this and the following functions do.
     */
-   double defaultSanitiser(double const val) {
+   std::optional<double> defaultSanitiser(double const val) {
       return val;
    }
 
+   /**
+    * \brief What we're trying to do here is work out what the user meant when they typed something that cannot be a
+    *        specific gravity.  In practice, anything we have to deal with is going to be between about 0.985 (for
+    *        something with a lot of alcohol and no residual sugar) and 1.2, so there is not much ambiguity.
+    */
+   std::optional<double> specificGravitySanitiser(double val) {
+      if (val < 2.0) {
+         return val;
+      }
+
+      // Two digits before the decimal point (or one, for final gravities) are gravity points.  Eg 48 means 1.048 and 8
+      // means 1.008.
+      if (val < 100.0) {
+         return 1.0 + val / 1000.0;
+      }
+
+      //
+      // Otherwise, the most common thing is that the decimal point is missing.  Eg 1023 means 1.023.  But we also allow
+      // the user, to, eg, enter 10235 for 1.0235, 105 for 1.05 or 998 for 0.998.
+      //
+      while (val >= 10.0) {
+         val /= 10.0;
+      }
+      if (val < 2.0) {
+         return val;
+      }
+      if (val >= 9.85) {
+         return val / 10.0;
+      }
+
+      return std::nullopt;
+   }
+
+   /**
+    * \brief Eg "1048" in a field that is showing gravity points means 48 points
+    */
+   std::optional<double> gravityPointsSanitiser(double const val) {
+      if (val >= 985.0 && val < 1200.0) {
+         return val - 1000.0;
+      }
+      return val;
+   }
+
+   /**
+    * \brief Plato and Brix are both percentages by weight, so cannot be more than 100
+    */
+   std::optional<double> massPercentageSanitiser(double const val) {
+      return val <= 100.0 ? std::optional<double>{val} : std::nullopt;
+   }
+
+   /**
+    * \brief pH is between 0 and 14 for anything we deal with, so 52 means 5.2, and 535 means 5.35
+    */
+   std::optional<double> pHSanitiser(double const val) {
+      if (val <= 14.0) {
+         return val;
+      }
+      if (val >= 15.0 && val <= 140.0) {
+         return val / 10.0;
+      }
+      if (val >= 150.0 && val <= 1400.0) {
+         return val / 100.0;
+      }
+      return std::nullopt;
+   }
+
+   /**
+    * \brief The specific heat capacity of water is 1 c/g·C (or 1 BTU/lb·F, which is the same thing) and nearly
+    *        everything else is lower.  In J/kg·K, it is 4184, and metals are in the hundreds.  So, if someone types 500
+    *        in a field showing c/g·C, it has to be J/kg·K.
+    */
+   std::optional<double> specificHeatCapacitySanitiser(double const val) {
+      return val >= 100.0 ? val / 4184.0 : val;
+   }
 
 }
 
@@ -263,14 +351,15 @@ public:
     */
    impl(Unit const & self,
         UnitSystem const & unitSystem,
-        std::initializer_list<QString> const abbreviations,
-        std::function<double(double)> const & sanitiser,
+        std::initializer_list<char const *> const names,
+        Sanitiser const & sanitiser,
         double const multiplierToCanonical,
         double const boundaryValue,
         bool const isCanonical) :
       m_self                 {self},
       m_unitSystem           {unitSystem},
-      m_abbreviations        {abbreviations},
+      m_translatableNames    {makeTranslatable(names)},
+      m_englishNames         {splitNames(names)},
       m_sanitiser            {sanitiser},
       m_multiplierToCanonical{multiplierToCanonical},
       m_convertToCanonical   {},
@@ -289,7 +378,7 @@ public:
       // checking for source code error rather than "value is so close to zero it might as well be zero".
       Q_ASSERT(0.0 != multiplierToCanonical);
 
-      Q_ASSERT(!this->m_abbreviations.empty());
+      Q_ASSERT(!this->m_translatableNames.empty());
       return;
    }
 
@@ -299,21 +388,22 @@ public:
     */
    impl(Unit const & self,
         UnitSystem const & unitSystem,
-        std::initializer_list<QString> const abbreviations,
-        std::function<double(double)> const & sanitiser,
+        std::initializer_list<char const *> const names,
+        Sanitiser const & sanitiser,
         std::function<double(double)> const & convertToCanonical,
         std::function<double(double)> const & convertFromCanonical,
         double const boundaryValue) :
       m_self                 {self},
       m_unitSystem           {unitSystem},
-      m_abbreviations        {abbreviations},
+      m_translatableNames    {makeTranslatable(names)},
+      m_englishNames         {splitNames(names)},
       m_sanitiser            {sanitiser},
       m_multiplierToCanonical{std::nullopt},
       m_convertToCanonical   {convertToCanonical},
       m_convertFromCanonical {convertFromCanonical},
       m_boundaryValue        {boundaryValue},
       m_isCanonical          {false} {
-      Q_ASSERT(!this->m_abbreviations.empty());
+      Q_ASSERT(!this->m_translatableNames.empty());
       return;
    }
 
@@ -322,12 +412,42 @@ public:
     */
    ~impl() = default;
 
+   static QVector<TranslatableText> makeTranslatable(std::initializer_list<char const *> const names) {
+      QVector<TranslatableText> translatableNames;
+      for (char const * const name : names) {
+         translatableNames.append(TranslatableText{"QObject", name});
+      }
+      return translatableNames;
+   }
+
+   static QStringList splitNames(std::initializer_list<char const *> const names) {
+      QStringList splitUpNames;
+      for (char const * const name : names) {
+         splitUpNames.append(QString::fromUtf8(name).split('|'));
+      }
+      return splitUpNames;
+   }
+
+   /**
+    * \brief Returns all the names, in the current language
+    */
+   QStringList translatedNames() const {
+      QStringList names;
+      for (TranslatableText const & name : this->m_translatableNames) {
+         names.append(name.translated().split('|'));
+      }
+      return names;
+   }
+
    // Member variables for impl
    Unit const & m_self;
    UnitSystem const & m_unitSystem;
 
-   QVector<QString> const m_abbreviations;
-   std::function<double(double)> const m_sanitiser;
+   // See comments on constructor in measurement/Unit.h
+   QVector<TranslatableText> const m_translatableNames;
+   // Same names as in m_translatableNames, but not translated, and split up so there is one per item in the list
+   QStringList const m_englishNames;
+   Sanitiser const m_sanitiser;
 
    std::optional<double> const m_multiplierToCanonical = std::nullopt;
    // It's OK for these convert functions to be empty because they are only called if m_multiplierToCanonical is unset
@@ -341,14 +461,14 @@ public:
 };
 
 Measurement::Unit::Unit(UnitSystem const & unitSystem,
-                        std::initializer_list<QString> const abbreviations,
-                        std::function<double(double)> const & sanitiser,
+                        std::initializer_list<char const *> const names,
+                        Sanitiser const & sanitiser,
                         double const multiplierToCanonical,
                         Measurement::Unit const * canonical,
                         double const boundaryValue) :
    pimpl{std::make_unique<impl>(*this,
                                 unitSystem,
-                                abbreviations,
+                                names,
                                 sanitiser,
                                 multiplierToCanonical,
                                 boundaryValue,
@@ -365,15 +485,15 @@ Measurement::Unit::Unit(UnitSystem const & unitSystem,
 }
 
 Measurement::Unit::Unit(UnitSystem const & unitSystem,
-                        std::initializer_list<QString> const abbreviations,
-                        std::function<double(double)> const & sanitiser,
+                        std::initializer_list<char const *> const names,
+                        Sanitiser const & sanitiser,
                         std::function<double(double)> const & convertToCanonical,
                         std::function<double(double)> const & convertFromCanonical,
                         Measurement::Unit const * canonical,
                         double const boundaryValue) :
    pimpl{std::make_unique<impl>(*this,
                                 unitSystem,
-                                abbreviations,
+                                names,
                                 sanitiser,
                                 convertToCanonical,
                                 convertFromCanonical,
@@ -391,9 +511,9 @@ Measurement::Unit::~Unit() = default;
 void Measurement::Unit::initialiseLookups() {
    for (Unit const * unit : listOfAllUnits) {
       Measurement::PhysicalQuantity const physicalQuantity = unit->pimpl->m_unitSystem.getPhysicalQuantity();
-      for (QString const & abbreviation : unit->pimpl->m_abbreviations) {
+      for (QString const & name : unit->pimpl->m_englishNames) {
          // More than one of a unit's names can be the same once normalised, eg "°C" and "C"
-         UnitLookupKey const key{physicalQuantity, normaliseName(abbreviation)};
+         UnitLookupKey const key{physicalQuantity, normaliseName(name)};
          if (!unitAbbreviationLookup.contains(key, unit)) {
             unitAbbreviationLookup.insert(key, unit);
          }
@@ -443,24 +563,28 @@ bool Measurement::Unit::operator==(Unit const & other) const {
    // the addresses are equal, but, as belt-and-braces, we'll check the names & physical quantities are equal as a
    // fall-back.
    return (this == &other ||
-           (this->pimpl->m_abbreviations == other.pimpl->m_abbreviations &&
+           (this->pimpl->m_englishNames == other.pimpl->m_englishNames &&
             this->getPhysicalQuantity() == other.getPhysicalQuantity()));
 }
 
 QString Measurement::Unit::getDisplayAbbreviation() const {
-   return this->pimpl->m_abbreviations[0];
+   return this->pimpl->m_translatableNames[0].translated();
 }
 
-//! \return \c true if the Unit has the supplied abbreviation
 bool Measurement::Unit::hasAbbreviation(QString const & abbreviation) const {
-   return this->pimpl->m_abbreviations.contains(abbreviation);
+   return this->pimpl->translatedNames().contains(abbreviation) || this->pimpl->m_englishNames.contains(abbreviation);
+}
+
+bool Measurement::Unit::hasNameLike(QString const & name) const {
+   QString const normalisedName = normaliseName(name);
+   return std::ranges::any_of(this->pimpl->translatedNames(), [&normalisedName](QString const & myName) {
+      return normaliseName(myName) == normalisedName;
+   });
 }
 
 bool Measurement::Unit::sharesNameWith(Unit const & other) const {
-   return std::ranges::any_of(this->pimpl->m_abbreviations, [&other](QString const & mine) {
-      return std::ranges::any_of(other.pimpl->m_abbreviations, [&mine](QString const & theirs) {
-         return normaliseName(mine) == normaliseName(theirs);
-      });
+   return std::ranges::any_of(this->pimpl->translatedNames(), [&other](QString const & myName) {
+      return other.hasNameLike(myName);
    });
 }
 
@@ -547,6 +671,7 @@ QString Measurement::Unit::convertWithoutContext(QString const & qstr, QString c
       //
       Unit const * fromUnitBestMatch = nullptr;
       Unit const *   toUnitBestMatch = nullptr;
+      bool isGoodMatch = false;
       for (auto const fromUnit : fromUnits) {
          for (auto const toUnit : toUnits) {
             if (fromUnit->getPhysicalQuantity() == toUnit->getPhysicalQuantity()) {
@@ -568,21 +693,26 @@ QString Measurement::Unit::convertWithoutContext(QString const & qstr, QString c
                // Otherwise, if either the from or the to units match the user's preferred unit system (eg from is
                // "gal", to is "L", and display unit system is "US Customary", then that's a good candidate answer,
                // which should override any previous match (other than a perfect one which we would have already
-               // returned).  We don't return yet, because, conceivably, we might find a "perfect match" in the rest of
-               // the search.
+               // returned, or an equally good one, as we want to prefer US Customary to Imperial).  We don't return
+               // yet, because, conceivably, we might find a "perfect match" in the rest of the search.
                //
                if (fromUnit->getUnitSystem() == displayUnitSystem ||
                      toUnit->getUnitSystem() == displayUnitSystem) {
-                  fromUnitBestMatch = fromUnit;
-                    toUnitBestMatch =   toUnit;
+                  if (!isGoodMatch) {
+                     fromUnitBestMatch = fromUnit;
+                       toUnitBestMatch =   toUnit;
+                     isGoodMatch = true;
+                  }
                   continue;
                }
 
                //
                // If neither of the above conditions are true (eg from is "gal", to is "pt", and display unit system is
-               // "Metric"), then this is a potential match that's worth using if we don't already have one.
+               // "Metric"), then this is a potential match that's worth using if we don't already have one.  As US
+               // Customary units come before Imperial ones in both lists, we'll find a pair of US Customary units (if
+               // there is one) before anything else.
                //
-               if (!fromUnit && !toUnit) {
+               if (!fromUnitBestMatch && !toUnitBestMatch) {
                   fromUnitBestMatch = fromUnit;
                     toUnitBestMatch =   toUnit;
                }
@@ -646,8 +776,11 @@ Measurement::Unit const * Measurement::Unit::getUnit(QString const & name,
          return unit;
       }
 
-      // Save this for later if we need it - ie if we don't find a better match
-      defUnit = unit;
+      // Save this for later if we need it - ie if we don't find a better match.  US Customary units come first in the
+      // list, so they are what we'll use in preference to Imperial ones.
+      if (!defUnit) {
+         defUnit = unit;
+      }
    }
 
    // If we got here, we couldn't find a match. Unless something weird has
@@ -664,7 +797,7 @@ Measurement::Unit const * Measurement::Unit::getUnit(QString const & name,
    //
    // At this point, matches is a list of all units matching the supplied name and the PhysicalQuantity of the supplied
    // UnitSystem.  If we have more than one match, then we prefer the first one we find (if any) in the supplied
-   // UnitSystem, otherwise, first in the list will have to do.
+   // UnitSystem.
    //
 
    auto const numMatches = matches.length();
@@ -682,10 +815,14 @@ Measurement::Unit const * Measurement::Unit::getUnit(QString const & name,
       }
    }
 
-   return matches.at(0);
+   //
+   // Otherwise, eg if the user typed "gal" in a field showing litres, we leave it to the other version of this function
+   // to choose between US Customary and Imperial.
+   //
+   return Unit::getUnit(name, unitSystem.getPhysicalQuantity(), caseInensitiveMatching);
 }
 
-double Measurement::Unit::sanitise(double const quantity) const {
+std::optional<double> Measurement::Unit::sanitise(double const quantity) const {
    return this->pimpl->m_sanitiser(quantity);
 }
 
@@ -696,65 +833,68 @@ double Measurement::Unit::sanitise(double const quantity) const {
 // Note that we always need to define the canonical Unit for a given PhysicalQuantity before any others.
 //
 namespace Measurement::Units {
-   // The first name of each unit is the one we display.  The others are alternatives that we accept when the user
-   // types an amount.  See comment in measurement/Unit.h for what we ignore when we are matching names (eg case and
-   // spaces).
+   // The first name of each unit is the one we display.  The second parameter, if present, is a list, separated by '|',
+   // of alternatives that we accept when the user types an amount.  See comment in measurement/Unit.h for what we
+   // ignore when we are matching names (eg case and spaces).
    //
-   // The alternatives are deliberately not marked for translation, as it would have no effect.  All these objects are
-   // constructed before main() runs, which is before we load any translations, so QObject::tr() just returns its
-   // parameter here.
+   // All these objects are constructed before main() runs, which is before we load any translations, so there would be
+   // no point calling QObject::tr() here.  Instead, we mark the names for translation, and the member functions of Unit
+   // do the translation when it is needed.
    //
    // :NOTE FOR TRANSLATORS: The abbreviated name(s) of each unit (eg "kg" for kilograms, "g" for grams, etc) must be
    //                        unique for that type of unit.  Eg you cannot have two units of weight with the same
    //                        abbreviated name.  Ideally, this should also be true on a case-insensitive basis, eg it is
    //                        undesirable for "foo" and "Foo" to be the abbreviated names of two different units of
    //                        the same type.
+   //                        Where there are several names separated by '|' (eg "d|day"), these are other names that the
+   //                        user can type.  You can put as many or as few as make sense in your language, including
+   //                        singular, plural and abbreviations.  The user can always type the English names too.
    //
 
    // === Mass ===
    // See comment in measurement/UnitSystem.cpp for why we have separate entities for US Customary pounds/ounces and Imperials ones, even though they are, in fact, the same
-   Unit const kilograms      {Measurement::UnitSystems::mass_Metric     , {QObject::tr("kg"), "kgs", "kilo", "kilos", "kilogram", "kilograms", "kilogramme", "kilogrammes"}, defaultSanitiser};
-   Unit const grams          {Measurement::UnitSystems::mass_Metric     , {QObject::tr("g" ), "gr", "grs", "gm", "gms", "gram", "grams", "gramme", "grammes"}, defaultSanitiser, 1.0/1000.0   , &kilograms};
-   Unit const milligrams     {Measurement::UnitSystems::mass_Metric     , {QObject::tr("mg"), "milligram", "milligrams", "milligramme", "milligrammes"}, defaultSanitiser, 1.0/1000000.0, &kilograms};
-   Unit const pounds         {Measurement::UnitSystems::mass_UsCustomary, {QObject::tr("lb"), "lbs", "pound", "pounds"}, defaultSanitiser, 0.45359237   , &kilograms}; // See https://en.wikipedia.org/wiki/Pound_(mass)
-   Unit const ounces         {Measurement::UnitSystems::mass_UsCustomary, {QObject::tr("oz"), "ounce", "ounces"}, defaultSanitiser, 0.0283495231 , &kilograms};
-   Unit const imperial_pounds{Measurement::UnitSystems::mass_Imperial   , {QObject::tr("lb"), "lbs", "pound", "pounds"}, defaultSanitiser, 0.45359237   , &kilograms}; // See https://en.wikipedia.org/wiki/Pound_(mass)
-   Unit const imperial_ounces{Measurement::UnitSystems::mass_Imperial   , {QObject::tr("oz"), "ounce", "ounces"}, defaultSanitiser, 0.0283495231 , &kilograms};
+   Unit const kilograms      {Measurement::UnitSystems::mass_Metric     , {QT_TRANSLATE_NOOP("QObject", "kg"), QT_TRANSLATE_NOOP("QObject", "kgs|kilo|kilos|kilogram|kilograms|kilogramme|kilogrammes")}, defaultSanitiser};
+   Unit const grams          {Measurement::UnitSystems::mass_Metric     , {QT_TRANSLATE_NOOP("QObject", "g" ), QT_TRANSLATE_NOOP("QObject", "gr|grs|gm|gms|gram|grams|gramme|grammes")}, defaultSanitiser, 1.0/1000.0   , &kilograms};
+   Unit const milligrams     {Measurement::UnitSystems::mass_Metric     , {QT_TRANSLATE_NOOP("QObject", "mg"), QT_TRANSLATE_NOOP("QObject", "milligram|milligrams|milligramme|milligrammes")}, defaultSanitiser, 1.0/1000000.0, &kilograms};
+   Unit const pounds         {Measurement::UnitSystems::mass_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "lb"), QT_TRANSLATE_NOOP("QObject", "lbs|pound|pounds")}, defaultSanitiser, 0.45359237   , &kilograms}; // See https://en.wikipedia.org/wiki/Pound_(mass)
+   Unit const ounces         {Measurement::UnitSystems::mass_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "oz"), QT_TRANSLATE_NOOP("QObject", "ounce|ounces")}, defaultSanitiser, 0.0283495231 , &kilograms};
+   Unit const imperial_pounds{Measurement::UnitSystems::mass_Imperial   , {QT_TRANSLATE_NOOP("QObject", "lb"), QT_TRANSLATE_NOOP("QObject", "lbs|pound|pounds")}, defaultSanitiser, 0.45359237   , &kilograms}; // See https://en.wikipedia.org/wiki/Pound_(mass)
+   Unit const imperial_ounces{Measurement::UnitSystems::mass_Imperial   , {QT_TRANSLATE_NOOP("QObject", "oz"), QT_TRANSLATE_NOOP("QObject", "ounce|ounces")}, defaultSanitiser, 0.0283495231 , &kilograms};
 
    // === Volume ===
    // Where possible, the multipliers for going to and from litres come from www.conversion-metric.org as it seems to offer the most decimal places on its conversion tables
    // Info on tablespoons and teaspoons comes from https://en.wikipedia.org/wiki/Tablespoon and https://en.wikipedia.org/wiki/Teaspoon
-   Unit const liters              {Measurement::UnitSystems::volume_Metric     , {QObject::tr("L"   ), "ltr", "ltrs", "liter", "liters", "litre", "litres"}, defaultSanitiser};
-   Unit const milliliters         {Measurement::UnitSystems::volume_Metric     , {QObject::tr("mL"  ), "milliliter", "milliliters", "millilitre", "millilitres"}, defaultSanitiser, 1.0/1000.0          , &liters};
+   Unit const liters              {Measurement::UnitSystems::volume_Metric     , {QT_TRANSLATE_NOOP("QObject", "L"   ), QT_TRANSLATE_NOOP("QObject", "ltr|ltrs|liter|liters|litre|litres")}, defaultSanitiser};
+   Unit const milliliters         {Measurement::UnitSystems::volume_Metric     , {QT_TRANSLATE_NOOP("QObject", "mL"  ), QT_TRANSLATE_NOOP("QObject", "milliliter|milliliters|millilitre|millilitres")}, defaultSanitiser, 1.0/1000.0          , &liters};
    // Centiliters and hectoliters are only for input.  They are not in the scales of volume_Metric (in
    // measurement/UnitSystem.cpp), so we never use them for display.
-   Unit const centiliters         {Measurement::UnitSystems::volume_Metric     , {QObject::tr("cL"), "centiliter", "centiliters", "centilitre", "centilitres"}, defaultSanitiser, 1.0/100.0, &liters};
-   Unit const hectoliters         {Measurement::UnitSystems::volume_Metric     , {QObject::tr("hL"), "hectoliter", "hectoliters", "hectolitre", "hectolitres"}, defaultSanitiser, 100.0    , &liters};
-   Unit const us_barrels          {Measurement::UnitSystems::volume_UsCustomary, {QObject::tr("bbl" ), "bbls", "barrel", "barrels"}, defaultSanitiser, 117.34777           , &liters};
-   Unit const us_gallons          {Measurement::UnitSystems::volume_UsCustomary, {QObject::tr("gal" ), "gals", "gallon", "gallons"}, defaultSanitiser,   3.785411784       , &liters}; // See https://en.wikipedia.org/wiki/Gallon
-   Unit const us_quarts           {Measurement::UnitSystems::volume_UsCustomary, {QObject::tr("qt"  ), "qts", "quart", "quarts"}, defaultSanitiser,   0.94635294599999  , &liters};
-   Unit const us_pints            {Measurement::UnitSystems::volume_UsCustomary, {QObject::tr("pt"  ), "pts", "pint", "pints"}, defaultSanitiser,   0.473176473       , &liters};
-   Unit const us_cups             {Measurement::UnitSystems::volume_UsCustomary, {QObject::tr("cup" ), "cups"}, defaultSanitiser,   0.23658823648491  , &liters, 0.25};
-   Unit const us_fluidOunces      {Measurement::UnitSystems::volume_UsCustomary, {QObject::tr("floz"), "fluid ounce", "fluid ounces"}, defaultSanitiser,   0.029573529564112 , &liters}; // 1/16 of US pint
-   Unit const us_tablespoons      {Measurement::UnitSystems::volume_UsCustomary, {QObject::tr("tbsp"), "tbsps", "tablespoon", "tablespoons"}, defaultSanitiser,   0.014786764782056 , &liters}; // 1/2 US fluid ounce
-   Unit const us_teaspoons        {Measurement::UnitSystems::volume_UsCustomary, {QObject::tr("tsp" ), "tsps", "teaspoon", "teaspoons"}, defaultSanitiser,   0.0049289215940186, &liters}; // 1/3 US tablespoon
-   Unit const imperial_barrels    {Measurement::UnitSystems::volume_Imperial   , {QObject::tr("bbl" ), "bbls", "barrel", "barrels"}, defaultSanitiser, 163.659             , &liters};
-   Unit const imperial_gallons    {Measurement::UnitSystems::volume_Imperial   , {QObject::tr("gal" ), "gals", "gallon", "gallons"}, defaultSanitiser,   4.54609           , &liters}; // See https://en.wikipedia.org/wiki/Gallon
-   Unit const imperial_quarts     {Measurement::UnitSystems::volume_Imperial   , {QObject::tr("qt"  ), "qts", "quart", "quarts"}, defaultSanitiser,   1.1365225         , &liters};
-   Unit const imperial_pints      {Measurement::UnitSystems::volume_Imperial   , {QObject::tr("pt"  ), "pts", "pint", "pints"}, defaultSanitiser,   0.56826125        , &liters};
-   Unit const imperial_cups       {Measurement::UnitSystems::volume_Imperial   , {QObject::tr("cup" ), "cups"}, defaultSanitiser,   0.284130625       , &liters, 0.25};
-   Unit const imperial_fluidOunces{Measurement::UnitSystems::volume_Imperial   , {QObject::tr("floz"), "fluid ounce", "fluid ounces"}, defaultSanitiser,   0.0284130625      , &liters}; // 1/20 of imperial pint
-   Unit const imperial_tablespoons{Measurement::UnitSystems::volume_Imperial   , {QObject::tr("tbsp"), "tbsps", "tablespoon", "tablespoons"}, defaultSanitiser,   0.01420653125     , &liters}; // 1/2 imperial fluid ounce
-   Unit const imperial_teaspoons  {Measurement::UnitSystems::volume_Imperial   , {QObject::tr("tsp" ), "tsps", "teaspoon", "teaspoons"}, defaultSanitiser,   0.0035516328125   , &liters}; // 1⁄8 imperial fluid ounce
+   Unit const centiliters         {Measurement::UnitSystems::volume_Metric     , {QT_TRANSLATE_NOOP("QObject", "cL"), QT_TRANSLATE_NOOP("QObject", "centiliter|centiliters|centilitre|centilitres")}, defaultSanitiser, 1.0/100.0, &liters};
+   Unit const hectoliters         {Measurement::UnitSystems::volume_Metric     , {QT_TRANSLATE_NOOP("QObject", "hL"), QT_TRANSLATE_NOOP("QObject", "hectoliter|hectoliters|hectolitre|hectolitres")}, defaultSanitiser, 100.0    , &liters};
+   Unit const us_barrels          {Measurement::UnitSystems::volume_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "bbl" ), QT_TRANSLATE_NOOP("QObject", "bbls|barrel|barrels")}, defaultSanitiser, 117.34777           , &liters};
+   Unit const us_gallons          {Measurement::UnitSystems::volume_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "gal" ), QT_TRANSLATE_NOOP("QObject", "gals|gallon|gallons")}, defaultSanitiser,   3.785411784       , &liters}; // See https://en.wikipedia.org/wiki/Gallon
+   Unit const us_quarts           {Measurement::UnitSystems::volume_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "qt"  ), QT_TRANSLATE_NOOP("QObject", "qts|quart|quarts")}, defaultSanitiser,   0.94635294599999  , &liters};
+   Unit const us_pints            {Measurement::UnitSystems::volume_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "pt"  ), QT_TRANSLATE_NOOP("QObject", "pts|pint|pints")}, defaultSanitiser,   0.473176473       , &liters};
+   Unit const us_cups             {Measurement::UnitSystems::volume_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "cup" ), QT_TRANSLATE_NOOP("QObject", "cups")}, defaultSanitiser,   0.23658823648491  , &liters, 0.25};
+   Unit const us_fluidOunces      {Measurement::UnitSystems::volume_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "floz"), QT_TRANSLATE_NOOP("QObject", "fluid ounce|fluid ounces")}, defaultSanitiser,   0.029573529564112 , &liters}; // 1/16 of US pint
+   Unit const us_tablespoons      {Measurement::UnitSystems::volume_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "tbsp"), QT_TRANSLATE_NOOP("QObject", "tbsps|tablespoon|tablespoons")}, defaultSanitiser,   0.014786764782056 , &liters}; // 1/2 US fluid ounce
+   Unit const us_teaspoons        {Measurement::UnitSystems::volume_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "tsp" ), QT_TRANSLATE_NOOP("QObject", "tsps|teaspoon|teaspoons")}, defaultSanitiser,   0.0049289215940186, &liters}; // 1/3 US tablespoon
+   Unit const imperial_barrels    {Measurement::UnitSystems::volume_Imperial   , {QT_TRANSLATE_NOOP("QObject", "bbl" ), QT_TRANSLATE_NOOP("QObject", "bbls|barrel|barrels")}, defaultSanitiser, 163.659             , &liters};
+   Unit const imperial_gallons    {Measurement::UnitSystems::volume_Imperial   , {QT_TRANSLATE_NOOP("QObject", "gal" ), QT_TRANSLATE_NOOP("QObject", "gals|gallon|gallons")}, defaultSanitiser,   4.54609           , &liters}; // See https://en.wikipedia.org/wiki/Gallon
+   Unit const imperial_quarts     {Measurement::UnitSystems::volume_Imperial   , {QT_TRANSLATE_NOOP("QObject", "qt"  ), QT_TRANSLATE_NOOP("QObject", "qts|quart|quarts")}, defaultSanitiser,   1.1365225         , &liters};
+   Unit const imperial_pints      {Measurement::UnitSystems::volume_Imperial   , {QT_TRANSLATE_NOOP("QObject", "pt"  ), QT_TRANSLATE_NOOP("QObject", "pts|pint|pints")}, defaultSanitiser,   0.56826125        , &liters};
+   Unit const imperial_cups       {Measurement::UnitSystems::volume_Imperial   , {QT_TRANSLATE_NOOP("QObject", "cup" ), QT_TRANSLATE_NOOP("QObject", "cups")}, defaultSanitiser,   0.284130625       , &liters, 0.25};
+   Unit const imperial_fluidOunces{Measurement::UnitSystems::volume_Imperial   , {QT_TRANSLATE_NOOP("QObject", "floz"), QT_TRANSLATE_NOOP("QObject", "fluid ounce|fluid ounces")}, defaultSanitiser,   0.0284130625      , &liters}; // 1/20 of imperial pint
+   Unit const imperial_tablespoons{Measurement::UnitSystems::volume_Imperial   , {QT_TRANSLATE_NOOP("QObject", "tbsp"), QT_TRANSLATE_NOOP("QObject", "tbsps|tablespoon|tablespoons")}, defaultSanitiser,   0.01420653125     , &liters}; // 1/2 imperial fluid ounce
+   Unit const imperial_teaspoons  {Measurement::UnitSystems::volume_Imperial   , {QT_TRANSLATE_NOOP("QObject", "tsp" ), QT_TRANSLATE_NOOP("QObject", "tsps|teaspoon|teaspoons")}, defaultSanitiser,   0.0035516328125   , &liters}; // 1⁄8 imperial fluid ounce
 
    // === Length ===
    // For feet and inches we accept, but don't display, the other official abbreviations -- both the real ones (see
    // en.wikipedia.org/wiki/Prime_(symbol)) that no-one can type (′ and ″) and what people actually type (' and ").
-   Unit const centimeters{Measurement::UnitSystems::length_Metric     , {QObject::tr("cm"), "centimeter", "centimeters", "centimetre", "centimetres"}, defaultSanitiser};
-   Unit const millimeters{Measurement::UnitSystems::length_Metric     , {QObject::tr("mm"), "millimeter", "millimeters", "millimetre", "millimetres"}, defaultSanitiser,   0.1, &centimeters};
-   Unit const meters     {Measurement::UnitSystems::length_Metric     , {QObject::tr("m" ), "meter", "meters", "metre", "metres"}, defaultSanitiser, 100.0, &centimeters};
-   Unit const inches     {Measurement::UnitSystems::length_UsCustomary, {QObject::tr("in"), "inch", "inches", "\"", "″"}, defaultSanitiser,  2.54, &centimeters};
-   Unit const feet       {Measurement::UnitSystems::length_UsCustomary, {QObject::tr("ft"), "foot", "feet", "'", "′"}, defaultSanitiser, 30.48, &centimeters};
+   Unit const centimeters{Measurement::UnitSystems::length_Metric     , {QT_TRANSLATE_NOOP("QObject", "cm"), QT_TRANSLATE_NOOP("QObject", "centimeter|centimeters|centimetre|centimetres")}, defaultSanitiser};
+   Unit const millimeters{Measurement::UnitSystems::length_Metric     , {QT_TRANSLATE_NOOP("QObject", "mm"), QT_TRANSLATE_NOOP("QObject", "millimeter|millimeters|millimetre|millimetres")}, defaultSanitiser,   0.1, &centimeters};
+   Unit const meters     {Measurement::UnitSystems::length_Metric     , {QT_TRANSLATE_NOOP("QObject", "m" ), QT_TRANSLATE_NOOP("QObject", "meter|meters|metre|metres")}, defaultSanitiser, 100.0, &centimeters};
+   Unit const inches     {Measurement::UnitSystems::length_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "in"), QT_TRANSLATE_NOOP("QObject", "inch|inches|\"|″")}, defaultSanitiser,  2.54, &centimeters};
+   Unit const feet       {Measurement::UnitSystems::length_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "ft"), QT_TRANSLATE_NOOP("QObject", "foot|feet|'|′")}, defaultSanitiser, 30.48, &centimeters};
 
    // === Count ===
    // The choice of abbreviation here is a bit of a compromise, in English at least, because it's a bit unnatural to say
@@ -762,13 +902,11 @@ namespace Measurement::Units {
    // or "2.5 × cinnamon sticks".  "Cinnamon sticks: 2.5" would be more natural, but I'm reluctant to have no
    // abbreviation, as there are, arguably, circumstances where it could lead to ambiguity or confusion.  At very least
    // if we are showing an abbreviation for "number of" then we are showing that the units haven't been forgotten.
-   Unit const numberOf{Measurement::UnitSystems::count_NumberOf, {QObject::tr("(№)")}, defaultSanitiser};
+   Unit const numberOf{Measurement::UnitSystems::count_NumberOf, {QT_TRANSLATE_NOOP("QObject", "(№)")}, defaultSanitiser};
 
    // === Temperature ===
-   Unit const celsius   {Measurement::UnitSystems::temperature_MetricIsCelsius        , {QObject::tr("°C"),
-                                                                                         QObject::tr("C"), "celsius", "deg C"}, defaultSanitiser};
-   Unit const fahrenheit{Measurement::UnitSystems::temperature_UsCustomaryIsFahrenheit, {QObject::tr("°F"),
-                                                                                         QObject::tr("F"), "fahrenheit", "deg F"}, defaultSanitiser,
+   Unit const celsius   {Measurement::UnitSystems::temperature_MetricIsCelsius        , {QT_TRANSLATE_NOOP("QObject", "°C"), "C|celsius|deg C"}, defaultSanitiser};
+   Unit const fahrenheit{Measurement::UnitSystems::temperature_UsCustomaryIsFahrenheit, {QT_TRANSLATE_NOOP("QObject", "°F"), "F|fahrenheit|deg F"}, defaultSanitiser,
                          [](double const x){return (x - 32.0) * 5.0/9.0;},
                          [](double const y){return (y * 9.0/5.0) + 32.0;},
                          &celsius};
@@ -777,11 +915,11 @@ namespace Measurement::Units {
    // Weeks are available for BeerJSON, but automatic display stays in days.
    // TBD I've put days and weeks in plural here, because in practice it looks jarring to have them in singular, but
    //     maybe we should decide on abbreviations for them.
-   Unit const minutes{Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("min"  ), "m", "mins", "minute", "minutes"}, defaultSanitiser};
-   Unit const weeks  {Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("weeks"), "w", "wk", "wks", "week"}, defaultSanitiser, (7.0*24.0*60.0), &minutes, std::numeric_limits<double>::infinity()};
-   Unit const days   {Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("days" ), "d", "day"}, defaultSanitiser, (24.0*60.0)    , &minutes};
-   Unit const hours  {Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("hr"   ), "h", "hrs", "hour", "hours"}, defaultSanitiser, 60.0           , &minutes,  2.0};
-   Unit const seconds{Measurement::UnitSystems::time_CoordinatedUniversalTime, {QObject::tr("s"    ), "sec", "secs", "second", "seconds"}, defaultSanitiser, (1.0/60.0)     , &minutes, 90.0};
+   Unit const minutes{Measurement::UnitSystems::time_CoordinatedUniversalTime, {QT_TRANSLATE_NOOP("QObject", "min"  ), QT_TRANSLATE_NOOP("QObject", "m|mins|minute|minutes")}, defaultSanitiser};
+   Unit const weeks  {Measurement::UnitSystems::time_CoordinatedUniversalTime, {QT_TRANSLATE_NOOP("QObject", "weeks"), QT_TRANSLATE_NOOP("QObject", "w|wk|wks|week")}, defaultSanitiser, (7.0*24.0*60.0), &minutes, std::numeric_limits<double>::infinity()};
+   Unit const days   {Measurement::UnitSystems::time_CoordinatedUniversalTime, {QT_TRANSLATE_NOOP("QObject", "days" ), QT_TRANSLATE_NOOP("QObject", "d|day")}, defaultSanitiser, (24.0*60.0)    , &minutes};
+   Unit const hours  {Measurement::UnitSystems::time_CoordinatedUniversalTime, {QT_TRANSLATE_NOOP("QObject", "hr"   ), QT_TRANSLATE_NOOP("QObject", "h|hrs|hour|hours")}, defaultSanitiser, 60.0           , &minutes,  2.0};
+   Unit const seconds{Measurement::UnitSystems::time_CoordinatedUniversalTime, {QT_TRANSLATE_NOOP("QObject", "s"    ), QT_TRANSLATE_NOOP("QObject", "sec|secs|second|seconds")}, defaultSanitiser, (1.0/60.0)     , &minutes, 90.0};
 
    // === Color ===
    // Not sure how many people use Lovibond scale these days, but BeerJSON supports it, so we need to be able to read
@@ -795,9 +933,9 @@ namespace Measurement::Units {
    //    is:
    //       SRM = 1.3546 × °L - 0.76
    //
-   Unit const srm     {Measurement::UnitSystems::color_StandardReferenceMethod  , {QObject::tr("srm"     )}, defaultSanitiser};
-   Unit const ebc     {Measurement::UnitSystems::color_EuropeanBreweryConvention, {QObject::tr("ebc"     )}, defaultSanitiser, 12.7/25.0, &srm};
-   Unit const lovibond{Measurement::UnitSystems::color_Lovibond                 , {QObject::tr("lovibond"), "L"}, defaultSanitiser,
+   Unit const srm     {Measurement::UnitSystems::color_StandardReferenceMethod  , {QT_TRANSLATE_NOOP("QObject", "srm"     )}, defaultSanitiser};
+   Unit const ebc     {Measurement::UnitSystems::color_EuropeanBreweryConvention, {QT_TRANSLATE_NOOP("QObject", "ebc"     )}, defaultSanitiser, 12.7/25.0, &srm};
+   Unit const lovibond{Measurement::UnitSystems::color_Lovibond                 , {QT_TRANSLATE_NOOP("QObject", "lovibond"), "L"}, defaultSanitiser,
                        [](double const val_lovibond){return (1.3546 * val_lovibond) - 0.76;},
                        [](double const val_srm     ){return (val_srm + 0.76) / 1.3546;}, // NB: Must be inverse of the line above
                        &srm};
@@ -813,43 +951,39 @@ namespace Measurement::Units {
    //       gravity, it is "measured at 20°C and relative to the density of water at 20°C".
    //
    Unit const specificGravity{Measurement::UnitSystems::density_SpecificGravity,
-                              {QObject::tr("sg")},
-                              // Most common "correction" is to change eg "1023" to "1.023".  But we'll also allow the
-                              // user, to, eg, enter "10235" and have it corrected to "1.0235".  Simplest way to do this
-                              // is just to keep moving the decimal place until the value is less than 10 -- though TBH
-                              // even a value greater than 2 is pretty implausible.
-                              [](double val){ while (val >= 10.0) { val /= 10.0; } return val; }};
+                              {QT_TRANSLATE_NOOP("QObject", "sg")},
+                              specificGravitySanitiser};
    Unit const gravityPoints  {Measurement::UnitSystems::density_GravityPoints,
-                              {QObject::tr("points"), "point", "pt", "pts", "GU"},
-                              defaultSanitiser,
+                              {QT_TRANSLATE_NOOP("QObject", "points"), QT_TRANSLATE_NOOP("QObject", "point|pt|pts|GU")},
+                              gravityPointsSanitiser,
                               [](double const val_points){return 1.0 + (val_points / 1000.0);},
                               [](double const val_sg    ){return (val_sg - 1.0) * 1000.0;},
                               &specificGravity};
    Unit const plato          {Measurement::UnitSystems::density_Plato,
-                              {QObject::tr("P"), "Plato"},
-                              defaultSanitiser,
+                              {QT_TRANSLATE_NOOP("QObject", "P"), "Plato"},
+                              massPercentageSanitiser,
                               [](double const val_plato){return val_plato == 0.0 ? 0.0 : Algorithms::PlatoToSG_20C20C(val_plato);},
                               [](double const val_sg   ){return val_sg    == 0.0 ? 0.0 : Algorithms::SG_20C20C_toPlato(val_sg);},
                               &specificGravity};
    Unit const brix           {Measurement::UnitSystems::density_Brix,
-                              {QObject::tr("brix"), "Bx"},
-                              defaultSanitiser,
+                              {QT_TRANSLATE_NOOP("QObject", "brix"), "Bx"},
+                              massPercentageSanitiser,
                               [](double const val_brix){return val_brix == 0.0 ? 0.0 : Algorithms::BrixToSgAt20C(val_brix);},
                               [](double const val_sg  ){return val_sg   == 0.0 ? 0.0 : Algorithms::SgAt20CToBrix(val_sg);},
                               &specificGravity};
 
    // == Diastatic power ==
-   Unit const lintner{Measurement::UnitSystems::diastaticPower_Lintner        , {QObject::tr("L" ), "Lintner"}, defaultSanitiser};
-   Unit const wk     {Measurement::UnitSystems::diastaticPower_WindischKolbach, {QObject::tr("WK")}, defaultSanitiser,
+   Unit const lintner{Measurement::UnitSystems::diastaticPower_Lintner        , {QT_TRANSLATE_NOOP("QObject", "L" ), "Lintner"}, defaultSanitiser};
+   Unit const wk     {Measurement::UnitSystems::diastaticPower_WindischKolbach, {QT_TRANSLATE_NOOP("QObject", "WK")}, defaultSanitiser,
                       [](double const val_wk     ){return (val_wk + 16.0) / 3.5;},
                       [](double const val_lintner){return (3.5 * val_lintner) - 16.0;},
                       &lintner};
 
    // == Acidity ==
-   Unit const pH{Measurement::UnitSystems::acidity_pH, {QObject::tr("pH")}, defaultSanitiser};
+   Unit const pH{Measurement::UnitSystems::acidity_pH, {QT_TRANSLATE_NOOP("QObject", "pH")}, pHSanitiser};
 
    // == Bitterness ==
-   Unit const ibu{Measurement::UnitSystems::bitterness_InternationalBitternessUnits, {QObject::tr("IBU"), "IBUs"}, defaultSanitiser};
+   Unit const ibu{Measurement::UnitSystems::bitterness_InternationalBitternessUnits, {QT_TRANSLATE_NOOP("QObject", "IBU"), "IBUs"}, defaultSanitiser};
 
    // == Carbonation ==
    // Per http://www.uigi.com/co2_conv.html, 1 cubic metre (aka 1000 litres) of CO2 at 1 atmosphere pressure and 0°C
@@ -857,53 +991,53 @@ namespace Measurement::Units {
    // whether we should use 0°C or 20°C or some other temperature for the conversion from volumes to grams per litre.
    // A brewing-specific source, https://byo.com/article/master-the-action-carbonation/, gives the conversion factor as
    // 1.96, so we use that.
-   Unit const carbonationVolumes      {Measurement::UnitSystems::carbonation_Volumes      , {QObject::tr("vol" ), "vols", "volume", "volumes"}, defaultSanitiser};
-   Unit const carbonationGramsPerLiter{Measurement::UnitSystems::carbonation_MassPerVolume, {QObject::tr("g/L"), "g/liter", "g/litre"}, defaultSanitiser, 1.0/1.96, &carbonationVolumes};
+   Unit const carbonationVolumes      {Measurement::UnitSystems::carbonation_Volumes      , {QT_TRANSLATE_NOOP("QObject", "vol" ), QT_TRANSLATE_NOOP("QObject", "vols|volume|volumes")}, defaultSanitiser};
+   Unit const carbonationGramsPerLiter{Measurement::UnitSystems::carbonation_MassPerVolume, {QT_TRANSLATE_NOOP("QObject", "g/L"), "g/liter|g/litre"}, defaultSanitiser, 1.0/1.96, &carbonationVolumes};
 
    // == Mass Fraction & Mass Concentration ==
    //
    // One part per million (parts) = 1,000 parts per billion
    //
-   Unit const partsPerMillionMass {Measurement::UnitSystems::massFractionOrConc_Brewing, {QObject::tr("ppm" )}, defaultSanitiser};
-   Unit const partsPerBillionMass {Measurement::UnitSystems::massFractionOrConc_Brewing, {QObject::tr("ppb" )}, defaultSanitiser, 1.0/1000.0, &partsPerMillionMass};
-   Unit const milligramsPerLiter  {Measurement::UnitSystems::massFractionOrConc_Brewing, {QObject::tr("mg/L"), "mg/liter", "mg/litre"}, defaultSanitiser, 1.0       , &partsPerMillionMass};
+   Unit const partsPerMillionMass {Measurement::UnitSystems::massFractionOrConc_Brewing, {QT_TRANSLATE_NOOP("QObject", "ppm" )}, defaultSanitiser};
+   Unit const partsPerBillionMass {Measurement::UnitSystems::massFractionOrConc_Brewing, {QT_TRANSLATE_NOOP("QObject", "ppb" )}, defaultSanitiser, 1.0/1000.0, &partsPerMillionMass};
+   Unit const milligramsPerLiter  {Measurement::UnitSystems::massFractionOrConc_Brewing, {QT_TRANSLATE_NOOP("QObject", "mg/L"), "mg/liter|mg/litre"}, defaultSanitiser, 1.0       , &partsPerMillionMass};
 
    // == Viscosity ==
    // Yes, 1 centipoise = 1 millipascal-second.  See comment in measurement/Unit.h for more info
-   Unit const centipoise       {Measurement::UnitSystems::viscosity_Metric         , {QObject::tr("cP"   ), "centipoise"}, defaultSanitiser};
-   Unit const millipascalSecond{Measurement::UnitSystems::viscosity_MetricAlternate, {QObject::tr("mPa-s")}, defaultSanitiser, 1.0,  &centipoise};
+   Unit const centipoise       {Measurement::UnitSystems::viscosity_Metric         , {QT_TRANSLATE_NOOP("QObject", "cP"   ), "centipoise"}, defaultSanitiser};
+   Unit const millipascalSecond{Measurement::UnitSystems::viscosity_MetricAlternate, {QT_TRANSLATE_NOOP("QObject", "mPa-s")}, defaultSanitiser, 1.0,  &centipoise};
 
    // == Specific heat capacity ==
    // See comment in measurement/Unit.h for why the non-metric units are the canonical ones
-   Unit const caloriesPerCelsiusPerGram{Measurement::UnitSystems::specificHeatCapacity_Calories, {QObject::tr("c/g·C"   ), "c/g/C", "cal/g·C", "cal/g/C", "cal/g·K", "cal/g/K"}, defaultSanitiser};
-   Unit const joulesPerKelvinPerKg     {Measurement::UnitSystems::specificHeatCapacity_Joules  , {QObject::tr("J/kg·K"  ), "J/kg/K", "J/kg·C", "J/kg/C"}, defaultSanitiser, 1.0/4184.0, &caloriesPerCelsiusPerGram};
-   Unit const btuPerFahrenheitPerPound {Measurement::UnitSystems::specificHeatCapacity_Btus    , {QObject::tr("BTU/lb·F"), "BTU/lb/F"}, defaultSanitiser, 1.0       , &caloriesPerCelsiusPerGram};
+   Unit const caloriesPerCelsiusPerGram{Measurement::UnitSystems::specificHeatCapacity_Calories, {QT_TRANSLATE_NOOP("QObject", "c/g·C"   ), "c/g/C|cal/g·C|cal/g/C|cal/g·K|cal/g/K"}, specificHeatCapacitySanitiser};
+   Unit const joulesPerKelvinPerKg     {Measurement::UnitSystems::specificHeatCapacity_Joules  , {QT_TRANSLATE_NOOP("QObject", "J/kg·K"  ), "J/kg/K|J/kg·C|J/kg/C"}, defaultSanitiser, 1.0/4184.0, &caloriesPerCelsiusPerGram};
+   Unit const btuPerFahrenheitPerPound {Measurement::UnitSystems::specificHeatCapacity_Btus    , {QT_TRANSLATE_NOOP("QObject", "BTU/lb·F"), "BTU/lb/F"}, specificHeatCapacitySanitiser, 1.0       , &caloriesPerCelsiusPerGram};
 
    // == Heat Capacity ==
-   Unit const kilocaloriesPerCelsius{Measurement::UnitSystems::heatCapacity_Kilocalories, {QObject::tr("kc/C" ), "kcal/C", "kcal/K"}, defaultSanitiser};
-   Unit const joulesPerKelvin       {Measurement::UnitSystems::heatCapacity_Joules      , {QObject::tr("J/K"  ), "J/C"}, defaultSanitiser, 1.0/4184.0, &kilocaloriesPerCelsius};
-   Unit const btuPerFahrenheit      {Measurement::UnitSystems::heatCapacity_Btus        , {QObject::tr("BTU/F")}, defaultSanitiser, 0.45359237, &kilocaloriesPerCelsius};
+   Unit const kilocaloriesPerCelsius{Measurement::UnitSystems::heatCapacity_Kilocalories, {QT_TRANSLATE_NOOP("QObject", "kc/C" ), "kcal/C|kcal/K"}, defaultSanitiser};
+   Unit const joulesPerKelvin       {Measurement::UnitSystems::heatCapacity_Joules      , {QT_TRANSLATE_NOOP("QObject", "J/K"  ), "J/C"}, defaultSanitiser, 1.0/4184.0, &kilocaloriesPerCelsius};
+   Unit const btuPerFahrenheit      {Measurement::UnitSystems::heatCapacity_Btus        , {QT_TRANSLATE_NOOP("QObject", "BTU/F")}, defaultSanitiser, 0.45359237, &kilocaloriesPerCelsius};
 
    // == Volume Per Mass ==
-   Unit const litresPerKilogram     {Measurement::UnitSystems::volumePerMass_Metric     , {QObject::tr("L/kg"   ), "liters/kg", "litres/kg"}, defaultSanitiser};
-   Unit const litresPerGram         {Measurement::UnitSystems::volumePerMass_Metric     , {QObject::tr("L/g"    )}, defaultSanitiser, 1000.0             , &litresPerKilogram};
-   Unit const cubicMetersPerKilogram{Measurement::UnitSystems::volumePerMass_Metric     , {QObject::tr("m^3/kg" )}, defaultSanitiser, 1000.0             , &litresPerKilogram};
-   Unit const us_fluidOuncesPerOunce{Measurement::UnitSystems::volumePerMass_UsCustomary, {QObject::tr("floz/oz")}, defaultSanitiser,   66.7632356142    , &litresPerKilogram};
-   Unit const us_gallonsPerPound    {Measurement::UnitSystems::volumePerMass_UsCustomary, {QObject::tr("gal/lb" ), "gals/lb", "gallons/lb"}, defaultSanitiser,    8.34540445177617, &litresPerKilogram};
-   Unit const us_quartsPerPound     {Measurement::UnitSystems::volumePerMass_UsCustomary, {QObject::tr("qt/lb"  ), "qts/lb", "quarts/lb"}, defaultSanitiser,    2.08635111294   , &litresPerKilogram};
-   Unit const us_gallonsPerOunce    {Measurement::UnitSystems::volumePerMass_UsCustomary, {QObject::tr("gal/oz" )}, defaultSanitiser,    0.521587778236  , &litresPerKilogram};
-   Unit const cubicFeetPerPound     {Measurement::UnitSystems::volumePerMass_UsCustomary, {QObject::tr("ft^3/lb")}, defaultSanitiser,   62.4279605755126 , &litresPerKilogram};
+   Unit const litresPerKilogram     {Measurement::UnitSystems::volumePerMass_Metric     , {QT_TRANSLATE_NOOP("QObject", "L/kg"   ), "liters/kg|litres/kg"}, defaultSanitiser};
+   Unit const litresPerGram         {Measurement::UnitSystems::volumePerMass_Metric     , {QT_TRANSLATE_NOOP("QObject", "L/g"    )}, defaultSanitiser, 1000.0             , &litresPerKilogram};
+   Unit const cubicMetersPerKilogram{Measurement::UnitSystems::volumePerMass_Metric     , {QT_TRANSLATE_NOOP("QObject", "m^3/kg" )}, defaultSanitiser, 1000.0             , &litresPerKilogram};
+   Unit const us_fluidOuncesPerOunce{Measurement::UnitSystems::volumePerMass_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "floz/oz")}, defaultSanitiser,   66.7632356142    , &litresPerKilogram};
+   Unit const us_gallonsPerPound    {Measurement::UnitSystems::volumePerMass_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "gal/lb" ), "gals/lb|gallons/lb"}, defaultSanitiser,    8.34540445177617, &litresPerKilogram};
+   Unit const us_quartsPerPound     {Measurement::UnitSystems::volumePerMass_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "qt/lb"  ), "qts/lb|quarts/lb"}, defaultSanitiser,    2.08635111294   , &litresPerKilogram};
+   Unit const us_gallonsPerOunce    {Measurement::UnitSystems::volumePerMass_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "gal/oz" )}, defaultSanitiser,    0.521587778236  , &litresPerKilogram};
+   Unit const cubicFeetPerPound     {Measurement::UnitSystems::volumePerMass_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "ft^3/lb")}, defaultSanitiser,   62.4279605755126 , &litresPerKilogram};
 
    // == Energy Per Volume ==
-   Unit const kilocaloriesPerLiter     {Measurement::UnitSystems::energyPerVolume_Metric         , {QObject::tr("kcal/L"     )}, defaultSanitiser};
-   Unit const kilocaloriesPer50cl      {Measurement::UnitSystems::energyPerVolume_Metric         , {QObject::tr("kcal/50cl"  )}, defaultSanitiser, 100.0/50.0, &kilocaloriesPerLiter};
-   Unit const kilocaloriesPer33cl      {Measurement::UnitSystems::energyPerVolume_Metric         , {QObject::tr("kcal/33cl"  )}, defaultSanitiser, 100.0/33.0, &kilocaloriesPerLiter};
-   Unit const kilocaloriesPer25cl      {Measurement::UnitSystems::energyPerVolume_Metric         , {QObject::tr("kcal/25cl"  )}, defaultSanitiser, 100.0/25.0, &kilocaloriesPerLiter};
-   Unit const kilocaloriesPer100ml     {Measurement::UnitSystems::energyPerVolume_Metric         , {QObject::tr("kcal/100ml" )}, defaultSanitiser, 100.0/10.0, &kilocaloriesPerLiter};
-   Unit const kilocaloriesPer16us_floz {Measurement::UnitSystems::energyPerVolume_UsCustomary    , {QObject::tr("kcal/pt"    )}, defaultSanitiser,      2.113, &kilocaloriesPerLiter};
-   Unit const kilocaloriesPer12us_floz {Measurement::UnitSystems::energyPerVolume_UsCustomary    , {QObject::tr("kcal/12floz")}, defaultSanitiser,      2.818, &kilocaloriesPerLiter};
-   Unit const kilocaloriesPer20imp_floz{Measurement::UnitSystems::energyPerVolume_Imperial       , {QObject::tr("kcal/pt"    )}, defaultSanitiser,      1.760, &kilocaloriesPerLiter};
-   Unit const kilojoulesPer100ml       {Measurement::UnitSystems::energyPerVolume_MetricAlternate, {QObject::tr("kJ/100ml"   )}, defaultSanitiser, 10.0/4.184, &kilocaloriesPerLiter};
+   Unit const kilocaloriesPerLiter     {Measurement::UnitSystems::energyPerVolume_Metric         , {QT_TRANSLATE_NOOP("QObject", "kcal/L"     )}, defaultSanitiser};
+   Unit const kilocaloriesPer50cl      {Measurement::UnitSystems::energyPerVolume_Metric         , {QT_TRANSLATE_NOOP("QObject", "kcal/50cl"  )}, defaultSanitiser, 100.0/50.0, &kilocaloriesPerLiter};
+   Unit const kilocaloriesPer33cl      {Measurement::UnitSystems::energyPerVolume_Metric         , {QT_TRANSLATE_NOOP("QObject", "kcal/33cl"  )}, defaultSanitiser, 100.0/33.0, &kilocaloriesPerLiter};
+   Unit const kilocaloriesPer25cl      {Measurement::UnitSystems::energyPerVolume_Metric         , {QT_TRANSLATE_NOOP("QObject", "kcal/25cl"  )}, defaultSanitiser, 100.0/25.0, &kilocaloriesPerLiter};
+   Unit const kilocaloriesPer100ml     {Measurement::UnitSystems::energyPerVolume_Metric         , {QT_TRANSLATE_NOOP("QObject", "kcal/100ml" )}, defaultSanitiser, 100.0/10.0, &kilocaloriesPerLiter};
+   Unit const kilocaloriesPer16us_floz {Measurement::UnitSystems::energyPerVolume_UsCustomary    , {QT_TRANSLATE_NOOP("QObject", "kcal/pt"    )}, defaultSanitiser,      2.113, &kilocaloriesPerLiter};
+   Unit const kilocaloriesPer12us_floz {Measurement::UnitSystems::energyPerVolume_UsCustomary    , {QT_TRANSLATE_NOOP("QObject", "kcal/12floz")}, defaultSanitiser,      2.818, &kilocaloriesPerLiter};
+   Unit const kilocaloriesPer20imp_floz{Measurement::UnitSystems::energyPerVolume_Imperial       , {QT_TRANSLATE_NOOP("QObject", "kcal/pt"    )}, defaultSanitiser,      1.760, &kilocaloriesPerLiter};
+   Unit const kilojoulesPer100ml       {Measurement::UnitSystems::energyPerVolume_MetricAlternate, {QT_TRANSLATE_NOOP("QObject", "kJ/100ml"   )}, defaultSanitiser, 10.0/4.184, &kilocaloriesPerLiter};
 
    ObjectAddressStringMapping<Unit> const unitStringMapping {
       {
