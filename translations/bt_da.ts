@@ -3523,6 +3523,24 @@ Klik på &apos;OK&apos; for at afslutte %2, så du kan opgradere til en nyere ve
 If it does not contribute anything (eg rice hulls), set the fine grind yield to 0.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Invalid Yield</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fine grind yield needs to be between 0% and 100%.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Coarse grind yield needs to be between 0% and 100%.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Potential yield needs to be between %1 and %2.
+
+If you have a figure in points per pound per gallon (PPG), divide it by 1000 and add 1 to get the specific gravity.  For example, 37 PPG is %3 sg.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>FermentableItemDelegate</name>
@@ -3844,7 +3862,7 @@ If it does not contribute anything (eg rice hulls), set the fine grind yield to 
     </message>
     <message>
         <source>&lt;em&gt;If it&apos;s Brewtarget, we can fix it...&lt;/em&gt;</source>
-        <translation type="obsolete">&lt;em&gt;Hvis det er Brewtarget, kan vi rette det...&lt;/em&gt;</translation>
+        <translation type="unfinished">&lt;em&gt;Hvis det er Brewtarget, kan vi rette det...&lt;/em&gt;</translation>
     </message>
 </context>
 <context>
@@ -4874,10 +4892,6 @@ Hvis du har brug for hjælp, bedes du åbne en sag (issue) på %1</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>IBU</source>
-        <translation type="unfinished">IBU</translation>
-    </message>
-    <message>
         <source>There is nothing to export</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4892,6 +4906,10 @@ Hvis du har brug for hjælp, bedes du åbne en sag (issue) på %1</translation>
     <message>
         <source>Select one or more items in one of the trees on the left to export them</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>IBU</source>
+        <translation type="unfinished">IBU</translation>
     </message>
 </context>
 <context>
@@ -6960,11 +6978,11 @@ Programmet lukkes nu.</translation>
     </message>
     <message>
         <source>C</source>
-        <translation>C</translation>
+        <translation type="vanished">C</translation>
     </message>
     <message>
         <source>F</source>
-        <translation>F</translation>
+        <translation type="vanished">F</translation>
     </message>
     <message>
         <source>min</source>
@@ -7730,6 +7748,14 @@ Logfil indeholder evt. flere detaljer.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Unit</source>
+        <translation type="unfinished">Enhed</translation>
+    </message>
+    <message>
+        <source>FolderPath</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Novotný (quadratic)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7765,11 +7791,23 @@ Logfil indeholder evt. flere detaljer.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Unit</source>
-        <translation type="unfinished">Enhed</translation>
+        <source>DotBeer format (*.beer)</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>FolderPath</source>
+        <source>Stock purchases were not exported, because only dotBeer (.beer) files support them.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The value for &quot;%1&quot; in %2 cannot be exported as a BeerJSON integer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Whole-Value-With-Units</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Error writing &quot;%1&quot;: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -7785,23 +7823,131 @@ Logfil indeholder evt. flere detaljer.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>DotBeer format (*.beer)</source>
+        <source>cL</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Stock purchases were not exported, because only dotBeer (.beer) files support them.</source>
+        <source>hL</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Error writing &quot;%1&quot;: %2</source>
+        <source>g/L</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>The value for &quot;%1&quot; in %2 cannot be exported as a BeerJSON integer.</source>
+        <source>kgs|kilo|kilos|kilogram|kilograms|kilogramme|kilogrammes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Whole-Value-With-Units</source>
+        <source>gr|grs|gm|gms|gram|grams|gramme|grammes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>milligram|milligrams|milligramme|milligrammes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>lbs|pound|pounds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ounce|ounces</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ltr|ltrs|liter|liters|litre|litres</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>milliliter|milliliters|millilitre|millilitres</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>centiliter|centiliters|centilitre|centilitres</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>hectoliter|hectoliters|hectolitre|hectolitres</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>bbls|barrel|barrels</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>gals|gallon|gallons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>qts|quart|quarts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>pts|pint|pints</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>cups</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>fluid ounce|fluid ounces</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>tbsps|tablespoon|tablespoons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>tsps|teaspoon|teaspoons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>centimeter|centimeters|centimetre|centimetres</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>millimeter|millimeters|millimetre|millimetres</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>meter|meters|metre|metres</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>inch|inches|&quot;|″</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>foot|feet|&apos;|′</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>m|mins|minute|minutes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>w|wk|wks|week</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>d|day</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>h|hrs|hour|hours</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>sec|secs|second|seconds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>point|pt|pts|GU</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>vols|volume|volumes</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8496,11 +8642,15 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
         </translation>
     </message>
     <message>
+        <source>Treat Mash and Sparge Water Separately</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>%1 for %2</source>
         <translation type="unfinished">%1 til %2</translation>
     </message>
     <message>
-        <source>Treat Mash and Sparge Water Separately</source>
+        <source>%1 of %2 %3 yeast, </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8537,10 +8687,6 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>IBU Range Warning</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>%1 of %2 %3 yeast, </source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8682,6 +8828,14 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>The yield of %1 has not been changed, because a fermentable needs to have a yield.  If it does not contribute anything to gravity (eg rice hulls), set the yield to 0.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Invalid Yield</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The yield of %1 has not been changed, because it needs to be between 0% and 100%.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9877,41 +10031,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
 <context>
     <name>StockCheckTableModel</name>
     <message>
-        <source>No recipe selected.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>This recipe does not have any ingredients yet.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>You have enough of everything in stock to brew this.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message numerus="yes">
-        <source>%n ingredient(s) to buy.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>For %n ingredient(s), some stock is measured differently from the recipe.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>You need to check these yourself.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>%1 past best before date</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>%1 on order</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9955,6 +10075,36 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>No recipe selected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This recipe does not have any ingredients yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>You have enough of everything in stock to brew this.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n ingredient(s) to buy.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>For %n ingredient(s), some stock is measured differently from the recipe.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>You need to check these yourself.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Stock Check</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9964,6 +10114,10 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Only showing what needs to be bought</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 on order</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -14847,10 +15001,6 @@ faner</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>IBU</source>
-        <translation type="unfinished">IBU</translation>
-    </message>
-    <message>
         <source>Export &amp;Current Recipe to File</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14873,6 +15023,10 @@ faner</translation>
     <message>
         <source>Export all recipes, ingredients, equipment, styles etc, and (to dotBeer only) all stock purchases, to a file</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>IBU</source>
+        <translation type="unfinished">IBU</translation>
     </message>
 </context>
 <context>
@@ -15933,7 +16087,7 @@ faner</translation>
   &lt;a href=&quot;https://github.com/Brewtarget/brewtarget/wiki/Translations&quot;&gt;
   provide a translation&lt;/a&gt; so that your friends can use Brewtarget!
 &lt;/qt&gt;</source>
-        <translation>&lt;qt&gt;
+        <translation type="vanished">&lt;qt&gt;
    &lt;b&gt;Kendskab til et andet sprog?&lt;/b&gt;
    &lt;br&gt;&lt;br&gt;
    Eller har du lyst til at forbedre en oversættelse? Hjælp os og
@@ -15984,6 +16138,22 @@ faner</translation>
     <message>
         <source>How many times %1 needs to be run to trigger another backup: 1 means always backup</source>
         <translation>Hvor man gange %1 skal anvendes for at starte en ny sikkerhedskopiering: 1 betyder altid sikkerhedskopiering</translation>
+    </message>
+    <message>
+        <source>&lt;qt&gt;
+   &lt;b&gt;Know another language?&lt;/b&gt;
+   &lt;br&gt;&lt;br&gt;
+   Or, would you like to improve a translation? Help us out and
+  &lt;a href=&quot;https://github.com/Brewtarget/brewtarget/wiki/Translations&quot;&gt;
+  provide a translation&lt;/a&gt; so that your friends can use Brewtarget!
+&lt;/qt&gt;</source>
+        <translation type="unfinished">&lt;qt&gt;
+   &lt;b&gt;Kan du et andet sprog?&lt;/b&gt;
+   &lt;br&gt;&lt;br&gt;
+   Eller vil du forbedre en oversættelse? Hjælp os og
+  &lt;a href=&quot;https://github.com/Brewtarget/brewtarget/wiki/Translations&quot;&gt;
+  lav en oversættelse&lt;/a&gt;, så dine venner kan bruge Brewtarget!
+&lt;/qt&gt;</translation>
     </message>
     <message>
         <source>Default Values</source>
