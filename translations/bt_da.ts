@@ -3862,7 +3862,7 @@ If you have a figure in points per pound per gallon (PPG), divide it by 1000 and
     </message>
     <message>
         <source>&lt;em&gt;If it&apos;s Brewtarget, we can fix it...&lt;/em&gt;</source>
-        <translation type="unfinished">&lt;em&gt;Hvis det er Brewtarget, kan vi rette det...&lt;/em&gt;</translation>
+        <translation type="obsolete">&lt;em&gt;Hvis det er Brewtarget, kan vi rette det...&lt;/em&gt;</translation>
     </message>
 </context>
 <context>
@@ -16087,7 +16087,7 @@ faner</translation>
   &lt;a href=&quot;https://github.com/Brewtarget/brewtarget/wiki/Translations&quot;&gt;
   provide a translation&lt;/a&gt; so that your friends can use Brewtarget!
 &lt;/qt&gt;</source>
-        <translation type="vanished">&lt;qt&gt;
+        <translation>&lt;qt&gt;
    &lt;b&gt;Kendskab til et andet sprog?&lt;/b&gt;
    &lt;br&gt;&lt;br&gt;
    Eller har du lyst til at forbedre en oversættelse? Hjælp os og
@@ -16138,22 +16138,6 @@ faner</translation>
     <message>
         <source>How many times %1 needs to be run to trigger another backup: 1 means always backup</source>
         <translation>Hvor man gange %1 skal anvendes for at starte en ny sikkerhedskopiering: 1 betyder altid sikkerhedskopiering</translation>
-    </message>
-    <message>
-        <source>&lt;qt&gt;
-   &lt;b&gt;Know another language?&lt;/b&gt;
-   &lt;br&gt;&lt;br&gt;
-   Or, would you like to improve a translation? Help us out and
-  &lt;a href=&quot;https://github.com/Brewtarget/brewtarget/wiki/Translations&quot;&gt;
-  provide a translation&lt;/a&gt; so that your friends can use Brewtarget!
-&lt;/qt&gt;</source>
-        <translation type="unfinished">&lt;qt&gt;
-   &lt;b&gt;Kan du et andet sprog?&lt;/b&gt;
-   &lt;br&gt;&lt;br&gt;
-   Eller vil du forbedre en oversættelse? Hjælp os og
-  &lt;a href=&quot;https://github.com/Brewtarget/brewtarget/wiki/Translations&quot;&gt;
-  lav en oversættelse&lt;/a&gt;, så dine venner kan bruge Brewtarget!
-&lt;/qt&gt;</translation>
     </message>
     <message>
         <source>Default Values</source>

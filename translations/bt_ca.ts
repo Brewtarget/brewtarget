@@ -4030,7 +4030,7 @@ If you have a figure in points per pound per gallon (PPG), divide it by 1000 and
     </message>
     <message>
         <source>&lt;em&gt;If it&apos;s Brewtarget, we can fix it...&lt;/em&gt;</source>
-        <translation type="unfinished">&lt;em&gt;Si és Brewtarget, ho podem arreglar...&lt;/em&gt;</translation>
+        <translation type="obsolete">&lt;em&gt;Si és Brewtarget, ho podem arreglar...&lt;/em&gt;</translation>
     </message>
     <message>
         <source>Your Data</source>

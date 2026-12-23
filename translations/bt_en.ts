@@ -3000,10 +3000,6 @@ If you have a figure in points per pound per gallon (PPG), divide it by 1000 and
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>&lt;em&gt;If it&apos;s Brewtarget, we can fix it...&lt;/em&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Your Data</source>
         <translation type="unfinished"></translation>
     </message>
