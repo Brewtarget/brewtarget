@@ -19,6 +19,7 @@
 
 #include <functional>
 
+#include <QFlags> // For Q_DECLARE_FLAGS
 #include <QSqlDatabase>
 
 class Database;
@@ -47,20 +48,27 @@ class Database;
  */
 class DbTransaction {
 public:
-   enum SpecialBehaviours {
-      NONE = 0,
+   /**
+    * \brief Optional extra things that a transaction can do.
+    *
+    *        These are flags, ie they are independent of each other and can be combined via the | operator.  We can still
+    *        use an \c enum \c class because \c Q_DECLARE_FLAGS and \c Q_DECLARE_OPERATORS_FOR_FLAGS below give us
+    *        type-safe versions of the operators we need.
+    */
+   enum class SpecialBehaviour {
       /**
        * Disable foreign keys for the duration of this transaction.  This can only be done on an outermost transaction
        * because SQLite does not allow foreign keys to be turned on or off inside a transaction.
        */
-      DISABLE_FOREIGN_KEYS = 1,
+      DISABLE_FOREIGN_KEYS = (1 << 0),
       /**
        * If the transaction fails, show the user the message from \c Database::writeFailureMessage().  This has no
        * effect on an inner transaction, as it is then for whoever started the outermost transaction to decide what, if
        * anything, to tell the user.
        */
-      TELL_USER_ON_FAILURE = 2,
+      TELL_USER_ON_FAILURE = (1 << 1),
    };
+   Q_DECLARE_FLAGS(SpecialBehaviours, SpecialBehaviour)
 
    /**
     * \brief Constructing a \c DbTransaction will start a DB transaction (unless there is already one in progress on
@@ -69,7 +77,7 @@ public:
    DbTransaction(Database & database,
                  QSqlDatabase & connection,
                  QString const & nameForLogging = "???",
-                 SpecialBehaviours specialBehaviours = NONE);
+                 SpecialBehaviours specialBehaviours = {});
 
    /**
     * \brief When a \c DbTransaction goes out of scope and its destructor is called, the transaction started in the
@@ -139,5 +147,6 @@ private:
 
 };
 
+Q_DECLARE_OPERATORS_FOR_FLAGS(DbTransaction::SpecialBehaviours)
 
 #endif

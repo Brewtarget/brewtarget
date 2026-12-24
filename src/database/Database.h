@@ -208,7 +208,7 @@ public:
     *        only show it once per run of the program because, when there is a problem with the database, a single user
     *        action can result in a lot of failed writes.
     *
-    *        Normally this is called via \c DbTransaction::TELL_USER_ON_FAILURE
+    *        Normally this is called via \c DbTransaction::SpecialBehaviour::TELL_USER_ON_FAILURE
     */
    static void tellUserAboutWriteFailure();
 

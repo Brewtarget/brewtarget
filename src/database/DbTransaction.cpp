@@ -60,7 +60,7 @@ DbTransaction::DbTransaction(Database & database,
 
    if (!this->isOutermost) {
       // It's a coding error to try to disable foreign keys on an inner transaction -- see comment in header file
-      Q_ASSERT(!(this->specialBehaviours & DISABLE_FOREIGN_KEYS));
+      Q_ASSERT(!this->specialBehaviours.testFlag(SpecialBehaviour::DISABLE_FOREIGN_KEYS));
       TransactionState & state = transactionsInProgress[this->connection.connectionName()];
       ++state.depth;
       qDebug() <<
@@ -71,7 +71,7 @@ DbTransaction::DbTransaction(Database & database,
 
    // Note that, on SQLite at least, turning foreign keys on and off has to happen outside a transaction, so we have to
    // be careful about the order in which we do things.
-   if (this->specialBehaviours & DISABLE_FOREIGN_KEYS) {
+   if (this->specialBehaviours.testFlag(SpecialBehaviour::DISABLE_FOREIGN_KEYS)) {
       if (!this->database.setForeignKeysEnabled(false, connection)) {
          throw QString("Could not disable foreign keys for database");
       }
@@ -128,7 +128,7 @@ DbTransaction::~DbTransaction() {
    }
 
    // See comment above about why we need to do this _after_ the transaction has finished
-   if (this->specialBehaviours & DISABLE_FOREIGN_KEYS) {
+   if (this->specialBehaviours.testFlag(SpecialBehaviour::DISABLE_FOREIGN_KEYS)) {
       if (!this->database.setForeignKeysEnabled(true, connection)) {
          qCritical() <<
             Q_FUNC_INFO << "Unable to re-enable foreign keys" << this->nameForLogging << ":" <<
@@ -149,7 +149,7 @@ DbTransaction::~DbTransaction() {
       }
    }
 
-   if (!this->committed && (this->specialBehaviours & TELL_USER_ON_FAILURE)) {
+   if (!this->committed && this->specialBehaviours.testFlag(SpecialBehaviour::TELL_USER_ON_FAILURE)) {
       Database::tellUserAboutWriteFailure();
    }
    return;

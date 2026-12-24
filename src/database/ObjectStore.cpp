@@ -1954,7 +1954,7 @@ int ObjectStore::insert(std::shared_ptr<QObject> object) {
    DbTransaction dbTransaction{*this->pimpl->database,
                                connection,
                                QString("Insert %1").arg(*this->pimpl->primaryTable.tableName),
-                               DbTransaction::TELL_USER_ON_FAILURE};
+                               DbTransaction::SpecialBehaviour::TELL_USER_ON_FAILURE};
 
    int const primaryKey = dbTransaction.isOk() ? this->pimpl->insertObjectInDb(connection, *object, false) : -1;
 
@@ -2032,7 +2032,7 @@ void ObjectStore::update(std::shared_ptr<QObject> object) {
    DbTransaction dbTransaction{*this->pimpl->database,
                                connection,
                                QString("Update %1").arg(*this->pimpl->primaryTable.tableName),
-                               DbTransaction::TELL_USER_ON_FAILURE};
+                               DbTransaction::SpecialBehaviour::TELL_USER_ON_FAILURE};
    if (!dbTransaction.isOk()) {
       return;
    }
@@ -2209,7 +2209,7 @@ void ObjectStore::updateProperty(QObject const & object, BtStringConst const & p
       *this->pimpl->database,
       connection,
       QString("Update property %1 on %2").arg(*propertyName).arg(*this->pimpl->primaryTable.tableName),
-      DbTransaction::TELL_USER_ON_FAILURE
+      DbTransaction::SpecialBehaviour::TELL_USER_ON_FAILURE
    };
 
    if (!dbTransaction.isOk() ||
@@ -2256,7 +2256,7 @@ std::shared_ptr<QObject> ObjectStore::defaultHardDelete(int id) {
    DbTransaction dbTransaction{*this->pimpl->database,
                                connection,
                                QString("Hard delete %1").arg(*this->pimpl->primaryTable.tableName),
-                               DbTransaction::TELL_USER_ON_FAILURE};
+                               DbTransaction::SpecialBehaviour::TELL_USER_ON_FAILURE};
    if (!dbTransaction.isOk()) {
       return object;
    }
