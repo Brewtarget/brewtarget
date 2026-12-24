@@ -4167,9 +4167,7 @@ bool DatabaseSchemaHelper::create(Database & database, QSqlDatabase connection) 
 
    // If we got here, everything went well, so we can commit the DB transaction now, otherwise it will have aborted when
    // we returned from an error branch above.
-   dbTransaction.commit();
-
-   return true;
+   return dbTransaction.commit();
 }
 
 bool DatabaseSchemaHelper::migrate(Database & database, int oldVersion, int const newVersion, QSqlDatabase connection) {

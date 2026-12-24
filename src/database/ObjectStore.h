@@ -270,7 +270,8 @@ public:
    /**
     * \brief Insert a new object in the DB (and in our cache list)
     *
-    * \return The ID of what was inserted
+    * \return The ID of what was inserted, or -1 if the object could not be written to the DB (in which case it is not
+    *         added to our cache list, and its ID is not set).
     */
    virtual int insert(std::shared_ptr<QObject> object);
 

@@ -192,6 +192,27 @@ public:
                                             Database::DbType whichDb = Database::DbType::None);
 
    /**
+    * \brief What to tell the user when we were unable to write something to the database.
+    *
+    *        If a write to the database fails (eg because the disk is full, or the connection to a PostgreSQL server was
+    *        lost), then our in-memory objects no longer match what is in the database.  This should be very rare, so,
+    *        rather than have code everywhere to undo in-memory changes, we ask the user to fix the problem and restart
+    *        the program (which will read everything back in from the database).
+    */
+   [[nodiscard]] static QString writeFailureMessage();
+
+   /**
+    * \brief Show \c writeFailureMessage() to the user (if we are running interactively).
+    *
+    *        This is safe to call from anywhere, as the message is not shown until control returns to the event loop.  We
+    *        only show it once per run of the program because, when there is a problem with the database, a single user
+    *        action can result in a lot of failed writes.
+    *
+    *        Normally this is called via \c DbTransaction::TELL_USER_ON_FAILURE
+    */
+   static void tellUserAboutWriteFailure();
+
+   /**
     * \brief For a given base type, return the typename to use for the corresponding columns when creating tables.
     *
     *        Note that there is no general implementation of this template, just specialisations (defined in

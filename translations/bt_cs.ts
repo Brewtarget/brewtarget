@@ -2672,6 +2672,23 @@ Klikněte na „OK“ pro ukončení %2, abyste mohli aktualizovat na novější
         <source>PostgreSQL</source>
         <translation type="unfinished">PostgreSQL</translation>
     </message>
+    <message>
+        <source>%1 was unable to save something to its database.  This means that what you see on the screen might not match what is stored in the database, and any further changes you make might not be saved.
+
+Please:
+   1. Close %1
+   2. Fix the problem with the database (eg the disk might be full, or the database server might not be reachable)
+   3. Restart %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Database Failure</source>
+        <translation type="unfinished">Selhání databáze</translation>
+    </message>
+    <message>
+        <source>Log file may contain more details.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>DefaultContentLoader</name>

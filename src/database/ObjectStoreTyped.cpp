@@ -1203,6 +1203,5 @@ bool WriteAllObjectStoresToNewDb(Database & newDatabase, QSqlDatabase & connecti
       }
    }
 
-   dbTransaction.commit();
-   return true;
+   return dbTransaction.commit();
 }

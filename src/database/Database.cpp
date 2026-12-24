@@ -36,10 +36,12 @@
  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
 #include "database/Database.h"
 
+#include <atomic>
 #include <filesystem>
 #include <iostream> // For writing to std::cerr in destructor
 #include <mutex>    // For std::once_flag etc
 
+#include <QApplication>
 #include <QDateTime>
 #include <QDebug>
 #include <QFile>
@@ -47,6 +49,7 @@
 #include <QInputDialog>
 #include <QList>
 #include <QMessageBox>
+#include <QMetaObject>
 #include <QMutex>
 #include <QMutexLocker>
 #include <QObject>
@@ -1285,6 +1288,47 @@ Database::DbType Database::dbType() const {
    }
 
    return true;
+}
+
+QString Database::writeFailureMessage() {
+   return tr(
+      "%1 was unable to save something to its database.  This means that what you see on the screen might not match what "
+      "is stored in the database, and any further changes you make might not be saved.\n\n"
+      "Please:\n"
+      "   1. Close %1\n"
+      "   2. Fix the problem with the database (eg the disk might be full, or the database server might not be "
+      "reachable)\n"
+      "   3. Restart %1"
+   ).arg(CONFIG_APPLICATION_NAME_UC);
+}
+
+void Database::tellUserAboutWriteFailure() {
+   if (!Application::isInteractive()) {
+      return;
+   }
+
+   static std::atomic_flag alreadyTold = ATOMIC_FLAG_INIT;
+   if (alreadyTold.test_and_set()) {
+      return;
+   }
+
+   //
+   // We could be being called from more or less anywhere -- eg from deep inside the setter of some model object, half-way
+   // through a bigger update.  So, we don't want to show the dialog right now, as that would run a nested event loop.
+   // (Using qApp as the context object also means the dialog is always shown from the main thread.)
+   //
+   QMetaObject::invokeMethod(
+      qApp,
+      []() {
+         QMessageBox::critical(
+            QApplication::activeWindow(),
+            tr("Database Failure"),
+            QString{"%1\n\n%2"}.arg(Database::writeFailureMessage(), tr("Log file may contain more details."))
+         );
+      },
+      Qt::QueuedConnection
+   );
+   return;
 }
 
 template<typename T> char const * Database::getDbNativeTypeName() const {

@@ -30,6 +30,7 @@
 #include <QSqlRecord>
 #include <QString>
 #include <QStringList>
+#include <QTextStream>
 
 #include <QtTest/QtTest>
 
@@ -37,8 +38,11 @@
 #include "database/BtSqlQuery.h"
 #include "database/Database.h"
 #include "database/DatabaseSchemaHelper.h"
+#include "database/DbTransaction.h"
+#include "database/DefaultContentLoader.h"
 #include "database/ObjectStoreWrapper.h"
 #include "model/BrewLog.h"
+#include "model/Folder.h"
 #include "model/Hop.h"
 #include "model/Mash.h"
 #include "model/MashStep.h"
@@ -750,5 +754,247 @@ void DatabaseTests::testHardDeleteKeepsCacheWhenRowRemains() {
    QCOMPARE(hop->key(), id);
    QCOMPARE(ObjectStoreWrapper::getById<Hop>(id).get(), hop.get());
 
+   return;
+}
+
+void DatabaseTests::testNestedTransactions() {
+   Database & database = Database::instance();
+   QSqlDatabase db = database.sqlDatabase();
+   QVERIFY(runQuery(db, "CREATE TEMP TABLE test_nesting (id INTEGER)"));
+   auto cleanup = qScopeGuard([&db]() { runQuery(db, "DROP TABLE IF EXISTS test_nesting"); return; });
+
+   auto const insertRow = [&db](int const id) {
+      return runQuery(db, "INSERT INTO test_nesting (id) VALUES (?)", {id});
+   };
+   auto const rowCount = [&db]() {
+      BtSqlQuery query{db};
+      query.prepare("SELECT COUNT(*) FROM test_nesting");
+      return query.exec() && query.next() ? query.value(0).toInt() : -1;
+   };
+
+   // Everything succeeds
+   {
+      DbTransaction outer{database, db, "Outer 1"};
+      QVERIFY(outer.isOk());
+      QVERIFY(insertRow(1));
+      {
+         DbTransaction inner{database, db, "Inner 1"};
+         QVERIFY(inner.isOk());
+         QVERIFY(insertRow(2));
+         QVERIFY(inner.commit());
+      }
+      QVERIFY(outer.isOk());
+      QVERIFY(insertRow(3));
+      QVERIFY(outer.commit());
+   }
+   QCOMPARE(rowCount(), 3);
+
+   // Outer is not committed, so what was "committed" on inner should also be rolled back
+   {
+      DbTransaction outer{database, db, "Outer 2"};
+      {
+         DbTransaction inner{database, db, "Inner 2"};
+         QVERIFY(insertRow(4));
+         QVERIFY(inner.commit());
+      }
+   }
+   QCOMPARE(rowCount(), 3);
+
+   // One of the inner transactions is not committed, so nothing in the outer one can be, including what comes after
+   {
+      DbTransaction outer{database, db, "Outer 3"};
+      QVERIFY(insertRow(5));
+      {
+         DbTransaction inner{database, db, "Inner 3a"};
+         {
+            DbTransaction innermost{database, db, "Innermost 3a"};
+            QVERIFY(insertRow(6));
+         }
+         QVERIFY(!inner.isOk());
+         QVERIFY(!inner.commit());
+      }
+      {
+         DbTransaction inner{database, db, "Inner 3b"};
+         QVERIFY(!inner.isOk());
+         QVERIFY(!inner.commit());
+      }
+      QVERIFY(!outer.isOk());
+      QVERIFY(!outer.commit());
+   }
+   QCOMPARE(rowCount(), 3);
+
+   // The failure above should not affect subsequent transactions
+   {
+      DbTransaction outer{database, db, "Outer 4"};
+      QVERIFY(outer.isOk());
+      QVERIFY(insertRow(7));
+      QVERIFY(outer.commit());
+   }
+   QCOMPARE(rowCount(), 4);
+
+   // Once a transaction is committed, it's finished, even though the DbTransaction object is still in scope.  So, here,
+   // the second one is not inside the first one.
+   {
+      DbTransaction first{database, db, "First"};
+      QVERIFY(insertRow(8));
+      QVERIFY(first.commit());
+      {
+         DbTransaction second{database, db, "Second"};
+         QVERIFY(second.isOk());
+         QVERIFY(insertRow(9));
+         QVERIFY(insertRow(10));
+      }
+      QCOMPARE(rowCount(), 5);
+      {
+         DbTransaction third{database, db, "Third"};
+         QVERIFY(third.isOk());
+         QVERIFY(insertRow(11));
+         QVERIFY(third.commit());
+      }
+   }
+   QCOMPARE(rowCount(), 6);
+
+   return;
+}
+
+void DatabaseTests::testFailedWrites() {
+   QSqlDatabase db = Database::instance().sqlDatabase();
+   auto cleanup = qScopeGuard([&db]() {
+      runQuery(db, "DROP TRIGGER IF EXISTS refuse_hop_insert");
+      runQuery(db, "DROP TRIGGER IF EXISTS ignore_hop_update");
+      return;
+   });
+
+   ObjectStoreTyped<Hop> & hopStore = ObjectStoreTyped<Hop>::getInstance();
+   QSignalSpy insertedSpy{&hopStore, &ObjectStoreTyped<Hop>::signalObjectInserted};
+   QSignalSpy changedSpy {&hopStore, &ObjectStoreTyped<Hop>::signalPropertyChanged};
+   QVERIFY(insertedSpy.isValid());
+   QVERIFY(changedSpy.isValid());
+
+   //
+   // Insert that gives an error
+   //
+   QVERIFY(runQuery(db, "CREATE TEMP TRIGGER refuse_hop_insert BEFORE INSERT ON hop "
+                        "BEGIN SELECT RAISE(ABORT, 'Insert refused for unit test'); END"));
+   auto const numHops = hopStore.size();
+   auto hop = std::make_shared<Hop>("Failed Writes Hop");
+   QCOMPARE(ObjectStoreWrapper::insert(hop), -1);
+   QCOMPARE(hop->key(), -1);
+   QCOMPARE(hopStore.size(), numHops);
+   QVERIFY(!hopStore.contains(-1));
+   QCOMPARE(insertedSpy.count(), 0);
+
+   // Once the problem is fixed, the same object can be inserted
+   QVERIFY(runQuery(db, "DROP TRIGGER refuse_hop_insert"));
+   int const id = ObjectStoreWrapper::insert(hop);
+   QVERIFY(id > 0);
+   QCOMPARE(hop->key(), id);
+   QCOMPARE(hopStore.size(), numHops + 1);
+   QCOMPARE(insertedSpy.count(), 1);
+
+   //
+   // Update that does not give an error but does not change anything in the database
+   //
+   auto const nameInDb = [&db, id]() {
+      BtSqlQuery query{db};
+      query.prepare("SELECT name FROM hop WHERE id = ?");
+      query.addBindValue(id);
+      return query.exec() && query.next() ? query.value(0).toString() : QString{};
+   };
+   QVERIFY(runQuery(db, "CREATE TEMP TRIGGER ignore_hop_update BEFORE UPDATE ON hop "
+                        "BEGIN SELECT RAISE(IGNORE); END"));
+   changedSpy.clear();
+   hop->setName("Failed Writes Hop - Change 1");
+   QCOMPARE(changedSpy.count(), 0);
+   QCOMPARE(nameInDb(), QString{"Failed Writes Hop"});
+
+   QVERIFY(runQuery(db, "DROP TRIGGER ignore_hop_update"));
+   hop->setName("Failed Writes Hop - Change 2");
+   QCOMPARE(changedSpy.count(), 1);
+   QCOMPARE(nameInDb(), QString{"Failed Writes Hop - Change 2"});
+
+   ObjectStoreWrapper::hardDelete(*hop);
+   return;
+}
+
+void DatabaseTests::testFailedDefaultContentTidyUp() {
+   QSqlDatabase db = Database::instance().sqlDatabase();
+   int const savedContentVersion = DatabaseSchemaHelper::getDefaultContentVersionFromDb(db);
+   auto cleanup = qScopeGuard([&db, savedContentVersion]() {
+      runQuery(db, "DROP TRIGGER IF EXISTS ignore_recipe_move");
+      DatabaseSchemaHelper::setDefaultContentVersionFromDb(db, savedContentVersion);
+      return;
+   });
+
+   auto const folderIdInDb = [&db](Recipe const & recipe) {
+      BtSqlQuery query{db};
+      query.prepare("SELECT contained_in_folder_id FROM recipe WHERE id = ?");
+      query.addBindValue(recipe.key());
+      return query.exec() && query.next() ? query.value(0).toInt() : -1;
+   };
+
+   //
+   // These are the same folders as used by DefaultContentLoader
+   //
+   QString const importedPath{"New ⭐/default"};
+   int const suppliedFolderId = Folder<Recipe>::ensure(CONFIG_APPLICATION_NAME_LC)->key();
+   int const importedFolderId = Folder<Recipe>::ensure(importedPath)->key();
+   QVERIFY(suppliedFolderId > 0);
+   QVERIFY(importedFolderId > 0);
+
+   std::vector<std::shared_ptr<Recipe>> recipes;
+   for (QString const & name : {QString{"Tidy Up Recipe 1"}, QString{"Tidy Up Recipe 2"}, QString{"Tidy Up Recipe 3"}}) {
+      auto recipe = std::make_shared<Recipe>(name);
+      recipe->setContainedInFolderId(importedFolderId);
+      QVERIFY(ObjectStoreWrapper::insert(recipe) > 0);
+      recipes.push_back(recipe);
+   }
+
+   int const oldContentVersion = DefaultContentLoader::availableContentVersion - 1;
+   QVERIFY(DatabaseSchemaHelper::setDefaultContentVersionFromDb(db, oldContentVersion));
+
+   //
+   // Make moving just one of the recipes fail.  The database should end up as it was before, for all of them.
+   //
+   QVERIFY(runQuery(db, QString{"CREATE TEMP TRIGGER ignore_recipe_move BEFORE UPDATE ON recipe WHEN OLD.id = %1 "
+                                "BEGIN SELECT RAISE(IGNORE); END"}.arg(recipes[1]->key())));
+   {
+      QString userMessage;
+      QTextStream userMessageAsStream{&userMessage};
+      QVERIFY(!DefaultContentLoader::tidyUpAfterImport(db, userMessageAsStream));
+      userMessageAsStream.flush();
+      QVERIFY(userMessage.contains(Database::writeFailureMessage()));
+   }
+   for (auto const & recipe : recipes) {
+      QCOMPARE(folderIdInDb(*recipe), importedFolderId);
+   }
+   QVERIFY(ObjectStoreWrapper::contains<Folder<Recipe>>(importedFolderId));
+   QCOMPARE(DatabaseSchemaHelper::getDefaultContentVersionFromDb(db), oldContentVersion);
+
+   //
+   // We can't restart the program here, but we can mimic the effect by putting the recipes' in-memory data back to what
+   // is in the database.  After that, once the problem is fixed, everything should work.
+   //
+   QVERIFY(runQuery(db, "DROP TRIGGER ignore_recipe_move"));
+   for (auto const & recipe : recipes) {
+      recipe->setContainedInFolderId(importedFolderId);
+   }
+   {
+      QString userMessage;
+      QTextStream userMessageAsStream{&userMessage};
+      QVERIFY(DefaultContentLoader::tidyUpAfterImport(db, userMessageAsStream));
+      userMessageAsStream.flush();
+      QCOMPARE(userMessage, QString{});
+   }
+   for (auto const & recipe : recipes) {
+      QCOMPARE(folderIdInDb(*recipe), suppliedFolderId);
+      QCOMPARE(recipe->containedInFolderId(), suppliedFolderId);
+   }
+   QVERIFY(!Folder<Recipe>::get(importedPath));
+   QCOMPARE(DatabaseSchemaHelper::getDefaultContentVersionFromDb(db), DefaultContentLoader::availableContentVersion);
+
+   for (auto const & recipe : recipes) {
+      ObjectStoreWrapper::hardDelete(*recipe);
+   }
    return;
 }

@@ -58,6 +58,24 @@ private slots:
     *        key unchanged, so the cache and the database cannot disagree.
     */
    void testHardDeleteKeepsCacheWhenRowRemains();
+
+   /**
+    * \brief Check that \c DbTransaction objects can be nested, and that a set of nested transactions succeeds or fails as
+    *        a whole.
+    */
+   void testNestedTransactions();
+
+   /**
+    * \brief Check that, when an insert or update does not get written to the database, we don't behave as though it did.
+    */
+   void testFailedWrites();
+
+   /**
+    * \brief Check that, if moving newly-imported default Recipes to the right folder fails, the database is left as it
+    *        was before we started, so that the move can be done the next time the program is run.  See
+    *        https://github.com/Brewtarget/brewtarget/issues/1244.
+    */
+   void testFailedDefaultContentTidyUp();
 };
 
 #endif

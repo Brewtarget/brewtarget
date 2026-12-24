@@ -158,6 +158,7 @@ AboutDialog::AboutDialog(QWidget * parent) :
          "  <li>2009-2018 Philip Greggory Lee &lt;rocketman768@gmail.com&gt;</li>"
          //     2011      przybysh                                           // Commit is "przybysh <unsure>"
          //     2018      Priceless Brewing <shadowchao99@gmail.com>         // Probably https://pricelessbrewing.github.io/ = Mark, but don't have second name
+         "  <li>2026      Rodrigo F Andreoli &lt;rodrigoandriollo@gmail.com&gt;</li>"
          "  <li>2009-2010 Rob Taylor &lt;robtaylor@floopily.org&gt;</li>"
          "  <li>2016-2018 Ryan Hoobler &lt;rhoob@yahoo.com&gt;</li>"         // Probably https://github.com/rhoob
          "  <li>2014-2015 Samuel Östling &lt;MrOstling@gmail.com&gt;</li>"
