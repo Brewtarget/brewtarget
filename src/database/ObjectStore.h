@@ -262,6 +262,14 @@ public:
    void loadAll(Database * database = nullptr);
 
    /**
+    * \brief Forget everything we have cached in memory, and read it all in again from the database.  This is ONLY for use
+    *        in unit tests, to check that what we read back from the database is the same as what we stored in it.  In the
+    *        application, there will be all sorts of pointers to the existing objects, which would then not match what is
+    *        in the store.
+    */
+   void reloadAll();
+
+   /**
     * \brief Create a new object of the type we are handling, using the parameters read from the DB.  Subclass needs to
     *        implement.
     */

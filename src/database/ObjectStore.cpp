@@ -1580,6 +1580,12 @@ bool ObjectStore::addTableConstraints(Database & database, QSqlDatabase & connec
    return true;
 }
 
+void ObjectStore::reloadAll() {
+   this->pimpl->m_allObjects.clear();
+   this->loadAll(this->pimpl->database);
+   return;
+}
+
 void ObjectStore::loadAll(Database * database) {
    // Assume we failed until we succeed!  (This saves us having to remember to set the error state in every error
    // branch.  Instead, we just have to set the all OK state at the end of this function.)

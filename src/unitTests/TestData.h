@@ -22,6 +22,7 @@
 
 #include <QList>
 #include <QString>
+#include <QStringList>
 
 #include "database/ObjectStoreWrapper.h"
 
@@ -41,6 +42,16 @@ namespace UnitTests {
 
    //! \brief True iff b - tolerance <= a <= b + tolerance.  Logs the values if not.
    bool fuzzyComp(double const a, double const b, double const tolerance);
+
+   /**
+    * \brief For use with \c QVERIFY when a test collects a list of problems, rather than stopping at the first one.
+    *
+    *        Qt Test truncates long failure messages, and what we log with \c qDebug etc goes to a file that gets deleted at
+    *        the end of the test.  So we write the problems to stderr, which Meson and CTest include in their logs.
+    *
+    * \return \c true if there are no problems, \c false otherwise
+    */
+   bool noProblems(QStringList const & problems);
 
    //! \return Cascade pellets at 4% alpha acid (stored in the database)
    std::shared_ptr<Hop> makeHop_Cascade();

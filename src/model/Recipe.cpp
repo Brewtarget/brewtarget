@@ -2444,6 +2444,7 @@ bool Recipe::compareWith(NamedEntity const & other, QList<BtStringConst const *>
       AUTO_PROPERTY_COMPARE_ID(this, rhs, Style, m_styleId, PropertyNames::Recipe::styleId       , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE_ID(this, rhs, Mash , m_mashId , PropertyNames::Recipe::mashId        , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE_ID(this, rhs, Boil , m_boilId , PropertyNames::Recipe::boilId        , propertiesThatDiffer) &&
+      AUTO_PROPERTY_COMPARE_ID(this, rhs, Fermentation, m_fermentationId, PropertyNames::Recipe::fermentationId, propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE_ID(this, rhs, Water, m_waterBaseId  , PropertyNames::Recipe::waterBaseId  , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE_ID(this, rhs, Water, m_waterTargetId, PropertyNames::Recipe::waterTargetId, propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE   (this, rhs, m_wortClarity   , PropertyNames::Recipe::wortClarity   , propertiesThatDiffer) &&
@@ -2456,9 +2457,8 @@ bool Recipe::compareWith(NamedEntity const & other, QList<BtStringConst const *>
       //    - Instructions, since these are generated from the Recipe
       //    - Equipment, as you could brew the same recipe on different sets of equipment
       //
-      // The comparisons for each type of addition depend on them being in some canonical ordering that does not depend
-      // on their database IDs.  However, we don't have to worry about this here.  The AutoCompare does the sorting for
-      // us (on copies of the lists) using the operator<=> defined in RecipeAdditionBase.
+      // The order of the additions does not matter, but we don't have to worry about this here, as AutoCompare handles it
+      // for us.
       AUTO_PROPERTY_COMPARE_FN(this, rhs, fermentableAdditions, PropertyNames::Recipe::fermentableAdditions, propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE_FN(this, rhs,         hopAdditions, PropertyNames::Recipe::        hopAdditions, propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE_FN(this, rhs,        miscAdditions, PropertyNames::Recipe::       miscAdditions, propertiesThatDiffer) &&

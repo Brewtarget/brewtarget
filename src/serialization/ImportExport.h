@@ -137,6 +137,23 @@ namespace ImportExport {
    bool runImport(std::function<bool(QTextStream &)> const & loadFunction, QTextStream & userMessage);
 
    /**
+    * \brief In dotBeer and BeerJSON, a \c Mash or \c Fermentation must have at least one step (as must a \c Boil in
+    *        dotBeer), but our model does not insist on this.  So, if there are no steps, we add one (or, for \c Boil,
+    *        the standard profile), and log a warning, as otherwise the exported file would not be valid and could not be
+    *        read back in.
+    *
+    *        In practice, we try to make sure these always have steps (see \c Recipe::impl::nonOptionalItem and
+    *        \c MainWindow::newRecipe) but older data might not.
+    *
+    *        Callers should suspend recipe versioning, as this should not create a new version of a \c Recipe.
+    */
+   //! @{
+   void ensureHasSteps(Mash         & mash        );
+   void ensureHasSteps(Boil         & boil        );
+   void ensureHasSteps(Fermentation & fermentation);
+   //! @}
+
+   /**
     * \brief Export recipes, hops, equipment, etc to a BeerXML or BeerJSON file specified by the user
     *        (We'll work out whether it's BeerXML or BeerJSON based on the filename extension, so doesn't need to be
     *        specified in advance.)

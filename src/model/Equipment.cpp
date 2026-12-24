@@ -202,7 +202,9 @@ bool Equipment::compareWith(NamedEntity const & other, QList<BtStringConst const
       AUTO_PROPERTY_COMPARE(this, rhs, m_mashTunSpecificHeat_calGC , PropertyNames::Equipment::mashTunSpecificHeat_calGC , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE(this, rhs, m_topUpWater_l              , PropertyNames::Equipment::topUpWater_l              , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE(this, rhs, m_kettleTrubChillerLoss_l   , PropertyNames::Equipment::kettleTrubChillerLoss_l   , propertiesThatDiffer) &&
-      AUTO_PROPERTY_COMPARE(this, rhs, m_evapRate_pctHr            , PropertyNames::Equipment::evapRate_pctHr            , propertiesThatDiffer) &&
+      // We don't compare m_evapRate_pctHr as we never use it: per comments in evapRate_pctHr() and setEvapRate_pctHr(), it
+      // follows from kettleEvaporationPerHour_l and kettleBoilSize_l.  If we did compare it, equipment read in from a
+      // dotBeer file (where we only have kettleEvaporationPerHour_l) would never match equipment created in the program.
       AUTO_PROPERTY_COMPARE(this, rhs, m_kettleEvaporationPerHour_l, PropertyNames::Equipment::kettleEvaporationPerHour_l, propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE(this, rhs, m_lauterTunDeadspaceLoss_l  , PropertyNames::Equipment::lauterTunDeadspaceLoss_l  , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE(this, rhs, m_topUpKettle_l             , PropertyNames::Equipment::topUpKettle_l             , propertiesThatDiffer) &&
@@ -349,7 +351,7 @@ Equipment::Equipment(QString name) :
    m_mashTunSpecificHeat_calGC  {std::nullopt},
    m_topUpWater_l               {std::nullopt},
    m_kettleTrubChillerLoss_l    {1.0         },
-   m_evapRate_pctHr             {0.0         },
+   m_evapRate_pctHr             {std::nullopt}, // Previously 0.0
    m_kettleEvaporationPerHour_l {std::nullopt}, // Previously 4.0
    m_lauterTunDeadspaceLoss_l   {0.0         },
    m_topUpKettle_l              {std::nullopt},

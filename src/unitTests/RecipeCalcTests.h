@@ -46,11 +46,19 @@ private:
    std::unique_ptr<impl> pimpl;
 
 private slots:
-   //! \brief Verify standard all-grain recipe calculates properly
+   //! \brief Verify a simple all-grain recipe against independently-calculated OG, FG, ABV, energy, color and IBU
    void recipeCalcTest_allGrain();
 
    //! \brief Verify post-boil losses do not affect OG
    void postBoilLossOgTest();
+
+   /**
+    * \brief Verify that the calculated results (OG, FG, IBU, etc) for all the recipes in the default content are the same
+    *        as those in \c testData/defaultRecipeResults.csv.  This is to catch unintended changes.  If a change is
+    *        intended, then running this test with environment variable DEFAULT_RECIPE_RESULTS_FILE set will write a new
+    *        version of the file.  The diff will then show the effect of the change on a wide range of recipes.
+    */
+   void testDefaultRecipes();
 
    /**
     * \brief Verify that the timing of boil additions (including post-boil/whirlpool additions and additions with a

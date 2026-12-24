@@ -37,7 +37,8 @@ bool FermentationStep::compareWith(NamedEntity const & other, QList<BtStringCons
       AUTO_PROPERTY_COMPARE(this, rhs, m_freeRise, PropertyNames::FermentationStep::freeRise, propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE(this, rhs, m_vessel  , PropertyNames::FermentationStep::vessel  , propertiesThatDiffer) &&
       // Parent classes have to be equal too
-      this->StepExtended::compareWith(other, propertiesThatDiffer)
+      this->StepExtended::compareWith(other, propertiesThatDiffer) &&
+      this->StepBase<FermentationStep, Fermentation, FermentationStepOptions>::doCompareWith(rhs, propertiesThatDiffer)
    );
 }
 

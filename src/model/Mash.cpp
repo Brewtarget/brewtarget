@@ -99,7 +99,7 @@ Mash::Mash(QString name) :
    m_notes                {""  },
    m_initialTunTemp_c     {std::nullopt},
    m_spargeTemp_c         {std::nullopt},
-   m_ph                   {0.0 },
+   m_ph                   {std::nullopt}, // Previously 0.0
    m_keptInSync           {false} {
 
    CONSTRUCTOR_END

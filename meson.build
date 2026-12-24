@@ -1113,6 +1113,7 @@ unitTestExtraSourceFiles = files([
    'src/unitTests/MashAutoAdjusterTests.cpp',
    'src/unitTests/MashFermentabilityTests.cpp',
    'src/unitTests/MeasurementTests.cpp',
+   'src/unitTests/ModelPropertyTests.cpp',
    'src/unitTests/RecipeCalcTests.cpp',
    'src/unitTests/RecipeExtrasWidgetTests.cpp',
    'src/unitTests/SerializationTests.cpp',
@@ -1323,6 +1324,7 @@ unitTestMocHeaders = files([
    'src/unitTests/MashAutoAdjusterTests.h',
    'src/unitTests/MashFermentabilityTests.h',
    'src/unitTests/MeasurementTests.h',
+   'src/unitTests/ModelPropertyTests.h',
    'src/unitTests/RecipeCalcTests.h',
    'src/unitTests/RecipeExtrasWidgetTests.h',
    'src/unitTests/SerializationTests.h',
@@ -2162,8 +2164,14 @@ test('Test priming'                          , testRunner, args : ['MeasurementT
 test('Test percentage decimal places'        , testRunner, args : ['MeasurementTests', 'testPercentageDecimalPlaces'         ], suite : 'measurement')
 test('Test currency amount'                  , testRunner, args : ['MeasurementTests', 'testCurrencyAmount'                  ], suite : 'measurement')
 test('Test dimensionless decimal places'     , testRunner, args : ['MeasurementTests', 'testDimensionlessDecimalPlaces'      ], suite : 'measurement')
+test('Test model comparison'                 , testRunner, args : ['ModelPropertyTests', 'testComparison'                    ], suite : 'model')
+test('Test model copying'                    , testRunner, args : ['ModelPropertyTests', 'testCopying'                       ], suite : 'model')
+test('Test model database round trip'        , testRunner, args : ['ModelPropertyTests', 'testDatabase'                      ], suite : 'model')
+test('Test model dotBeer round trip'         , testRunner, args : ['ModelPropertyTests', 'testDotBeerRoundTrip'              ], suite : 'model')
+test('Test model BeerJSON round trip'        , testRunner, args : ['ModelPropertyTests', 'testBeerJsonRoundTrip'             ], suite : 'model')
 test('Test recipe calculations - all grain'  , testRunner, args : ['RecipeCalcTests', 'recipeCalcTest_allGrain'              ], suite : 'recipe')
 test('Test post boil loss OG'                , testRunner, args : ['RecipeCalcTests', 'postBoilLossOgTest'                   ], suite : 'recipe')
+test('Test default recipe calculations'      , testRunner, args : ['RecipeCalcTests', 'testDefaultRecipes'                   ], suite : 'recipe')
 test('Test boil addition timing'             , testRunner, args : ['RecipeCalcTests', 'testBoilAdditionTiming'               ], suite : 'recipe')
 test('Test boil steps without temperatures'  , testRunner, args : ['RecipeCalcTests', 'testBoilStepsWithoutTemperatures'     ], suite : 'recipe')
 test('Test boil step phases'                 , testRunner, args : ['RecipeCalcTests', 'testBoilStepPhases'                   ], suite : 'recipe')
@@ -2219,6 +2227,10 @@ test('Test BeerXML foundation volume'        , testRunner, args : ['Serializatio
 test('Test BeerXML mash tun figures'         , testRunner, args : ['SerializationTests', 'testBeerXmlMashTunFigures'         ], suite : 'serialization')
 test('Test folder paths'                     , testRunner, args : ['SerializationTests', 'testFolderPaths'                   ], suite : 'serialization')
 test('Test equipment comparison'             , testRunner, args : ['SerializationTests', 'testEquipmentComparison'           ], suite : 'serialization')
+test('Test boil and fermentation duplicates' , testRunner, args : ['SerializationTests', 'testStepDuplicates'                ], suite : 'serialization')
+test('Test JSON number precision'            , testRunner, args : ['SerializationTests', 'testJsonNumberPrecision'           ], suite : 'serialization')
+test('Test export of things without steps'   , testRunner, args : ['SerializationTests', 'testExportWithoutSteps'            ], suite : 'serialization')
+test('Test re-import of everything'          , testRunner, args : ['SerializationTests', 'testReimport'                      ], suite : 'serialization')
 test('Test equipment volumes'                , testRunner, args : ['SerializationTests', 'testEquipmentVolumes'              ], suite : 'serialization')
 test('Test clear unused mash tun'            , testRunner, args : ['SerializationTests', 'testClearUnusedMashTun'            ], suite : 'serialization')
 

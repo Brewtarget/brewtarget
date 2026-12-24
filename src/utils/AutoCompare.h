@@ -17,6 +17,7 @@
 #define UTILS_AUTOCOMPARE_H
 #pragma once
 
+#include <algorithm>
 #include <compare>
 #include <source_location>
 
@@ -89,38 +90,37 @@ namespace Utils {
    bool AutoCompare(D const lhs, E const rhs) { return lhs == rhs; }
 
    template<typename D, typename E, std::enable_if_t<std::is_same<D, E>::value && IsQListOfPointer<D>>* = nullptr>
-   bool AutoCompare(D lhs, E rhs) {
+   bool AutoCompare(D const & lhs, E const & rhs) {
       // If the lists are different lengths they can't possibly be the same!
       if (lhs.size() != rhs.size()) {
          return false;
       }
 
       //
-      // We first need to put the lists in order (mostly courtesy of NamedEntity::operator<=>).  This is why we take the
-      // parameters by value and not by reference, and why they aren't const!
-      //
-      // TODO: This is not entirely deterministic as we don't yet have a tie-break for two items that have the same
-      //       name.  We can't always used key() for this, as it wouldn't work for owned objects such as RecipeAddition
-      //       or Instruction.  So we probably want to do something similar to NamedEntity::compareWith, but for
-      //       sorting.
-      //
-      std::sort(lhs.begin(), lhs.end(), [](auto const & a, auto const & b){ return *a < *b; } );
-      std::sort(rhs.begin(), rhs.end(), [](auto const & a, auto const & b){ return *a < *b; } );
-
-      //
       // If we just use == on two QList items, they will be "considered equal if they contain the same values in the
       // same order".  This would work for a list of Hop, but not for a list of RecipeAdditionHop items.  So we need to
       // do the comparisons on the objects pointed to.
       //
-      // It would be cute to do the loop below with std::views::zip, but I'm not sure we yet have sufficient compiler
-      // support on all platforms.
+      // We also can't rely on the order of the lists, as it can be different each time the program is run.  Previously, we
+      // sorted both lists and then compared them item by item.  But that only works if there is always exactly one right
+      // order.  This is not the case if, eg, a recipe has two Misc additions at the same time, one measured by mass (eg
+      // calcium chloride) and one by volume (eg lactic acid), as neither amount is less than the other.  So it was random
+      // whether we said such lists were the same.
       //
-      for (auto ii = 0; ii < lhs.size(); ++ii) {
-         if (*lhs.at(ii) != *rhs.at(ii)) {
+      // So, for each item in the first list, we look for an equal one in the second list that we have not already used.
+      // This is not efficient for long lists, but the lists we compare are short (eg all the hop additions in a recipe).
+      //
+      auto unmatched{rhs};
+      for (auto const & lhsItem : lhs) {
+         auto const match = std::find_if(unmatched.begin(),
+                                         unmatched.end(),
+                                         [&lhsItem](auto const & rhsItem) { return *lhsItem == *rhsItem; });
+         if (match == unmatched.end()) {
             // Normally leave the next line commented out as it generates a lot of logging
-//            qDebug() << Q_FUNC_INFO << "LHS:" << *lhs.at(ii) << " NOT EQUAL TO RHS:" << *rhs.at(ii);
+//            qDebug() << Q_FUNC_INFO << "No match for" << *lhsItem;
             return false;
          }
+         unmatched.erase(match);
       }
       return true;
    }

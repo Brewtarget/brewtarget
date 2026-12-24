@@ -250,6 +250,11 @@ bool XmlRecipeRecord::normaliseAndStoreChildRecordsInDb(QString const & targetFo
       auto boil = std::make_shared<Boil>(boilBundle);
       // This call will also ensure the boil gets saved in the DB
       recipe->setBoil(boil);
+      // This has to be done after the boil is linked to the recipe, as it uses the recipe's mash to choose the starting
+      // temperature for the boil -- see Boil::ensureStandardProfile
+      if (boilBundle.contains(PropertyNames::Boil::boilTime_mins)) {
+         boil->setBoilTime_mins(boilBundle.val<double>(PropertyNames::Boil::boilTime_mins));
+      }
 
       qDebug() << Q_FUNC_INFO << "Created Boil #" << boil->key() << "on Recipe" << *recipe;
    }

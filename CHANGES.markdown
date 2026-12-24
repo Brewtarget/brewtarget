@@ -115,6 +115,17 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   time you run the program [1244](https://github.com/Brewtarget/brewtarget/issues/1244)
 * If there is a problem part-way through importing a file, nothing is now imported from it.  Previously, for dotBeer and
   BeerJSON files, everything before the item with the problem would be imported
+* When importing a recipe, its boil or fermentation could be mistaken for an existing one with the same name, even if its
+  times or temperatures were different, so the recipe ended up with the wrong boil time or fermentation temperature.
+  Also, a recipe that differed from an existing one only in its fermentation was not imported
+* Numbers in dotBeer and BeerJSON files were rounded to 6 significant figures, so re-importing something you had
+  exported could give you duplicates of, eg, equipment
+* Importing a recipe you already had sometimes gave you a duplicate, if it had additions at the same time that were
+  measured in different ways (eg calcium chloride by weight and lactic acid by volume).  Mashes and equipment created in
+  the program could also be duplicated if exported to a dotBeer file and then re-imported
+* A BeerJSON file could not be read back in if it was exported with a mash or fermentation that had no steps
+* When importing a recipe from BeerXML, the starting temperature and step names of its boil could come from a different
+  recipe, if you had any recipes without a boil
 
 ### Release Timestamp
 Wed, 23 Dec 2026 05:05:00 +0100

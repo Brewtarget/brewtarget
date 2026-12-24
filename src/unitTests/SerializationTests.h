@@ -137,6 +137,27 @@ private slots:
    void testEquipmentComparison();
 
    /**
+    * \brief Check that a boil or fermentation in a file is not mistaken for an existing one with the same name if its steps
+    *        have, eg, different times or temperatures.  Otherwise, a recipe in the file ends up using the wrong one.
+    */
+   void testStepDuplicates();
+
+   //! \brief Check that numbers are written to dotBeer and BeerJSON files with enough significant figures
+   void testJsonNumberPrecision();
+
+   /**
+    * \brief Check that, if we export a mash, boil or fermentation without any steps, whether on its own or as part of a
+    *        recipe, the file can be read back in.  (Both dotBeer and BeerJSON need some or all of these to have steps.)
+    */
+   void testExportWithoutSteps();
+
+   /**
+    * \brief Check that, if we export everything and then import the resulting file, everything in it is recognised as
+    *        already being in the database, ie we don't end up with duplicates.
+    */
+   void testReimport();
+
+   /**
     * \brief Check vessel capacities are kept separate from default batch size and pre-boil volume in dotBeer and
     *        BeerXML, and that equipment with no mash tun (ie where the mash happens in the kettle) is read and written
     *        correctly in dotBeer.

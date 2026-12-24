@@ -27,14 +27,19 @@
 #include <vector>
 
 #include <QDebug>
+#include <QDir>
+#include <QFile>
+#include <QMap>
 #include <QString>
 #include <QScopeGuard>
 #include <QStringList>
 #include <QTableView>
+#include <QTextStream>
 #include <QtTest/QtTest>
 
 #include <algorithm>
 
+#include "config.h"
 #include "database/ObjectStoreWrapper.h"
 #include "calculations/IbuMethods.h"
 #include "measurement/Measurement.h"
@@ -65,6 +70,8 @@
 #include "model/Yeast.h"
 #include "qtModels/tableModels/RecipeAdditionFermentableTableModel.h"
 #include "qtModels/tableModels/StockCheckTableModel.h"
+#include "serialization/json/dotBeer/DotBeer.h"
+#include "serialization/xml/BeerXml.h"
 #include "StockFormatter.h"
 #include "unitTests/TestData.h"
 #include "unitTests/TestRegistry.h"
@@ -86,6 +93,17 @@ public:
    std::shared_ptr<Hop>       m_cascade_4pct;
    //! \brief 70% yield, no moisture, 2 SRM
    std::shared_ptr<Fermentable> m_twoRow;
+
+   /**
+    * \brief The fixtures need to be in the object store for a \c Recipe or \c RecipeAddition to refer to them (by ID), but
+    *        other tests might already have put them there
+    */
+   void ensureFixturesStored() {
+      if (this->m_equipFiveGalNoLoss->key() <= 0) { ObjectStoreWrapper::insert(this->m_equipFiveGalNoLoss); }
+      if (this->m_cascade_4pct      ->key() <= 0) { ObjectStoreWrapper::insert(this->m_cascade_4pct      ); }
+      if (this->m_twoRow            ->key() <= 0) { ObjectStoreWrapper::insert(this->m_twoRow            ); }
+      return;
+   }
 };
 
 RecipeCalcTests::RecipeCalcTests() : UnitTests::TestClassBase(), pimpl{std::make_unique<impl>()} {
@@ -102,19 +120,26 @@ void RecipeCalcTests::initTestClass() {
 }
 
 void RecipeCalcTests::recipeCalcTest_allGrain() {
-   // .:TODO:. Would be good to fix and reinstate this test...
-   return;
+   //
+   // The expected values here are worked out from first principles, or from published equations other than the ones we use
+   // in the main code, so this is an independent check on the numbers that the user cares most about.  In contrast,
+   // testDefaultRecipes covers a lot more recipes, but only checks that the results have not changed.
+   //
+   this->pimpl->ensureFixturesStored();
    double const grain_kg = 5.0;
    double const conversion_l = grain_kg * 2.8; // 2.8 L/kg mash thickness
    auto rec = std::make_shared<Recipe>("TestRecipe");
+   ObjectStoreWrapper::insert(rec);
 
    // Basic recipe parameters
    rec->setBatchSize_l(this->pimpl->m_equipFiveGalNoLoss->fvBatchSize_l());
    rec->nonOptBoil()->setPreBoilSize_l(this->pimpl->m_equipFiveGalNoLoss->kettleBoilSize_l());
+   rec->nonOptBoil()->setBoilTime_mins(60.0); // This also ensures the standard boil profile
    rec->setEfficiency_pct(70.0);
 
    // Single conversion, single sparge
    auto singleConversion = std::make_shared<Mash>();
+   ObjectStoreWrapper::insert(singleConversion);
    singleConversion->setName("Single Conversion");
    singleConversion->setGrainTemp_c(20.0);
    singleConversion->setSpargeTemp_c(80.0);
@@ -125,7 +150,7 @@ void RecipeCalcTests::recipeCalcTest_allGrain() {
    singleConversion->add(singleConversion_convert);
    auto singleConversion_sparge = std::make_shared<MashStep>();
    singleConversion_sparge->setName("Sparge");
-   singleConversion_sparge->setType(MashStep::Type::Infusion);
+   singleConversion_sparge->setType(MashStep::Type::BatchSparge);
    singleConversion_sparge->setAmount_l(
       rec->boil()->preBoilSize_l().value_or(0.0)
       + this->pimpl->m_equipFiveGalNoLoss->grainAbsorption_LKg().value_or(Equipment::default_grainAbsorption_LKg) * grain_kg // Grain absorption
@@ -140,6 +165,7 @@ void RecipeCalcTests::recipeCalcTest_allGrain() {
    auto cascadeHopAddition = std::make_shared<RecipeAdditionHop>("Cascade 4% Hop Addition");
    cascadeHopAddition->setHop(this->pimpl->m_cascade_4pct.get());
    cascadeHopAddition->setStage(RecipeAddition::Stage::Boil);
+   cascadeHopAddition->setStep(2); // Main boil step in standard profile
    cascadeHopAddition->setAddAtTime_mins(60);
    cascadeHopAddition->setQuantity(0.085);
    cascadeHopAddition->setMeasure(Measurement::PhysicalQuantity::Mass);
@@ -153,56 +179,116 @@ void RecipeCalcTests::recipeCalcTest_allGrain() {
    twoRowFermentableAddition->setMeasure(Measurement::PhysicalQuantity::Mass);
    rec->addAddition(twoRowFermentableAddition);
 
+   // Add yeast
+   double const attenuation_pct = 75.0;
+   auto yeast = std::make_shared<Yeast>("75% Attenuation Yeast");
+   yeast->setAttenuationMin_pct(attenuation_pct);
+   yeast->setAttenuationMax_pct(attenuation_pct);
+   ObjectStoreWrapper::insert(yeast);
+   auto yeastAddition = std::make_shared<RecipeAdditionYeast>("Yeast Addition");
+   yeastAddition->setYeast(yeast.get());
+   yeastAddition->setStage(RecipeAddition::Stage::Fermentation);
+   yeastAddition->setQuantity(0.0115);
+   yeastAddition->setMeasure(Measurement::PhysicalQuantity::Mass);
+   rec->addAddition(yeastAddition);
+
    // Add mash
    rec->setMash(singleConversion);
 
-   // Malt color units
-   double mcus =
-      this->pimpl->m_twoRow->color_srm()
-      * (grain_kg * 2.205) // Grain in lb
-      / (rec->batchSize_l() * 0.2642); // Batch size in gal
-
-   // Morey formula
-   double srm = 1.49 * pow(mcus, 0.686);
-
-   // Initial og guess in kg/L.
-   double og = 1.050;
-
-   // Ground-truth plato (~12)
-   double plato =
-      grain_kg
-      * *this->pimpl->m_twoRow->fineGrindYield_pct()/100.0
-      * rec->efficiency_pct()/100.0
-      / (rec->batchSize_l() * og) // Total wort mass in kg (not L)
-      * 100; // Convert to percent
-
-   // Refine og estimate
-   og = 259.0/(259.0-plato);
-
-   // Ground-truth IBUs (mg/L of isomerized alpha acid)
-   //   ~40 IBUs
-   double ibus =
-      cascadeHopAddition->quantity()*1e6     // Hops in mg
-      * this->pimpl->m_cascade_4pct->alpha_pct()/100.0 // AA ratio
-      * 0.235 // Tinseth utilization (60 min @ 12 Plato)
-      / rec->batchSize_l();
-
-   // Verify calculated recipe parameters within some tolerance.
+   //
+   // Volumes
+   //
    QVERIFY2(fuzzyComp(rec->calculatedPreBoilVolume_l(), rec->boil()->preBoilSize_l().value_or(0.0), 0.1),
             "Wrong boil volume calculation");
-   QVERIFY2( fuzzyComp(rec->finalVolume_l(), rec->batchSize_l(), 0.1),     "Wrong final volume calculation" );
-   QVERIFY2( fuzzyComp(rec->og(),            og,                 0.002),   "Wrong OG calculation" );
-   QVERIFY2( fuzzyComp(rec->IBU(),           ibus,               5.0),     "Wrong IBU calculation" );
-   QVERIFY2( fuzzyComp(rec->color_srm(),     srm,                srm*0.1), "Wrong color calculation" );
+   QVERIFY2(fuzzyComp(rec->finalVolume_l(), rec->batchSize_l(), 0.1), "Wrong final volume calculation" );
+
+   //
+   // OG: 5 kg of grain at 70% yield and 70% efficiency gives 2.45 kg of extract in 20 litres of wort.
+   //
+   // To convert between SG and Plato, we use a best-fit polynomial for the ASBC tables (as given at
+   // https://www.brewersfriend.com/plato-to-sg-conversion-chart), whereas the main code interpolates USDA data.  The mass
+   // of the wort depends on its SG, so we need to iterate, but it converges quickly.
+   //
+   auto sgToPlato = [](double const sg) {
+      return -616.868 + 1111.14 * sg - 630.272 * sg * sg + 135.997 * sg * sg * sg;
+   };
+   double constexpr waterDensity_kgL = 0.9982; // At 20°C
+   double const extract_kg =
+      grain_kg * *this->pimpl->m_twoRow->fineGrindYield_pct() / 100.0 * rec->efficiency_pct() / 100.0;
+   double og = 1.050;
+   for (int ii = 0; ii < 50; ++ii) {
+      double const plato = 100.0 * extract_kg / (rec->batchSize_l() * og * waterDensity_kgL);
+      // Slope of the polynomial above is about 250 Plato per 1.0 SG in this range
+      og += (plato - sgToPlato(og)) / 250.0;
+   }
+   QVERIFY2(fuzzyComp(og, 1.0474, 0.0005), "Test's own calculation is wrong");
+   QVERIFY2(fuzzyComp(rec->og(), og, 0.0005), qPrintable(QString{"Wrong OG calculation: %1"}.arg(rec->og())));
+
+   //
+   // FG: apparent attenuation is, by definition, the percentage reduction in gravity points
+   //
+   double const fg = 1.0 + (og - 1.0) * (1.0 - attenuation_pct / 100.0);
+   QVERIFY2(fuzzyComp(rec->fg(), fg, 0.0005), qPrintable(QString{"Wrong FG calculation: %1"}.arg(rec->fg())));
+
+   //
+   // ABV: Balling's observation that 2.0665 g of extract makes 1 g of alcohol (plus 0.9565 g of carbon dioxide and 0.11 g
+   // of yeast).  In the main code, we use the HMRC tables, so we have to allow for a small difference.
+   //
+   double const originalExtract_plato = sgToPlato(og);
+   double const apparentExtract_plato = sgToPlato(fg);
+   double const realExtract_plato     = 0.1808 * originalExtract_plato + 0.8192 * apparentExtract_plato;
+   double const abw_pct = (originalExtract_plato - realExtract_plato) / (2.0665 - 1.0665 * originalExtract_plato / 100.0);
+   double constexpr ethanolSg = 0.7907; // At 20°C/20°C
+   double const abv_pct = abw_pct * fg / ethanolSg;
+   QVERIFY2(fuzzyComp(rec->ABV_pct(), abv_pct, 0.2),
+            qPrintable(QString{"Wrong ABV calculation: %1, expected %2"}.arg(rec->ABV_pct()).arg(abv_pct)));
+
+   //
+   // Energy: 6.9 kcal per gram of alcohol and 4 kcal per gram of what's left of the extract
+   //
+   double const energy_kcalL = (6.9 * abw_pct + 4.0 * realExtract_plato) * fg * waterDensity_kgL * 10.0;
+   QVERIFY2(fuzzyComp(rec->energyContent_kcalL(), energy_kcalL, energy_kcalL * 0.02),
+            qPrintable(QString{"Wrong energy calculation: %1, expected %2"}.arg(rec->energyContent_kcalL()).arg(energy_kcalL)));
+
+   //
+   // Color: Morey formula (see TestEnvironment), from malt color units
+   //
+   double const mcus =
+      ((this->pimpl->m_twoRow->color_srm() + 0.76) / 1.3546) // Lovibond
+      * (grain_kg * 2.20462)                                 // Grain in lb
+      / (rec->batchSize_l() * 0.264172);                     // Batch size in US gal
+   double const srm = 1.4922 * std::pow(mcus, 0.6859);
+   QVERIFY2(fuzzyComp(rec->color_srm(), srm, srm * 0.01),
+            qPrintable(QString{"Wrong color calculation: %1, expected %2"}.arg(rec->color_srm()).arg(srm)));
+
+   //
+   // IBU: Tinseth formula (see TestEnvironment), as given at https://realbeer.com/hops/research.html, plus 10% because the
+   // hops are pellets.  The wort gravity is the average over the boil, which starts with 24 litres and ends with 20.
+   //
+   double const boilStart_sg = 1.0 + (og - 1.0) * rec->batchSize_l() / *rec->boil()->preBoilSize_l();
+   double const averageBoil_sg = (boilStart_sg + og) / 2.0;
+   double const utilization =
+      1.65 * std::pow(0.000125, averageBoil_sg - 1.0) * (1.0 - std::exp(-0.04 * 60.0)) / 4.15;
+   double const ibus =
+      cascadeHopAddition->quantity() * 1e6                 // Hops in mg
+      * this->pimpl->m_cascade_4pct->alpha_pct() / 100.0   // AA ratio
+      * utilization
+      * 1.10
+      / rec->batchSize_l();
+   QVERIFY2(fuzzyComp(rec->IBU(), ibus, ibus * 0.01),
+            qPrintable(QString{"Wrong IBU calculation: %1, expected %2"}.arg(rec->IBU()).arg(ibus)));
+   return;
 }
 
 void RecipeCalcTests::postBoilLossOgTest() {
-   // .:TODO:. Would be good to fix and reinstate this test...
-   return;
+   this->pimpl->ensureFixturesStored();
    double const grain_kg = 5.0;
-   Recipe* recNoLoss = new Recipe(QString("TestRecipe_noLoss"));
-   Recipe* recLoss = new Recipe(QString("TestRecipe_loss"));
+   auto recNoLoss = std::make_shared<Recipe>("TestRecipe_noLoss");
+   auto recLoss   = std::make_shared<Recipe>("TestRecipe_loss"  );
+   ObjectStoreWrapper::insert(recNoLoss);
+   ObjectStoreWrapper::insert(recLoss  );
    auto eLoss = std::make_shared<Equipment>(*this->pimpl->m_equipFiveGalNoLoss.get());
+   ObjectStoreWrapper::insert(eLoss);
 
    // Only difference between the recipes:
    // - 2 L of post-boil loss
@@ -213,10 +299,12 @@ void RecipeCalcTests::postBoilLossOgTest() {
    // Basic recipe parameters
    recNoLoss->setBatchSize_l(this->pimpl->m_equipFiveGalNoLoss->fvBatchSize_l());
    recNoLoss->nonOptBoil()->setPreBoilSize_l(this->pimpl->m_equipFiveGalNoLoss->kettleBoilSize_l());
+   recNoLoss->nonOptBoil()->setBoilTime_mins(60.0); // This also ensures the standard boil profile
    recNoLoss->setEfficiency_pct(70.0);
 
    recLoss->setBatchSize_l(eLoss->fvBatchSize_l() - eLoss->kettleTrubChillerLoss_l()); // Adjust for trub losses
    recLoss->nonOptBoil()->setPreBoilSize_l(eLoss->kettleBoilSize_l() - eLoss->kettleTrubChillerLoss_l());
+   recLoss->nonOptBoil()->setBoilTime_mins(60.0);
    recLoss->setEfficiency_pct(70.0);
 
    double mashWaterNoLoss_l = *recNoLoss->nonOptBoil()->preBoilSize_l()
@@ -246,6 +334,7 @@ void RecipeCalcTests::postBoilLossOgTest() {
 
    // Single conversion, no sparge
    auto singleConversion = std::make_shared<Mash>();
+   ObjectStoreWrapper::insert(singleConversion);
    singleConversion->setName("Single Conversion");
    singleConversion->setGrainTemp_c(20.0);
    singleConversion->setSpargeTemp_c(80.0);
@@ -274,6 +363,124 @@ void RecipeCalcTests::postBoilLossOgTest() {
    // The OG calc itself is verified in recipeCalcTest_*(), so just verify that
    // the two OGs are the same
    QVERIFY2( fuzzyComp(recLoss->og(), recNoLoss->og(), 0.002), "OG of recipe with post-boil loss is different from no-loss recipe" );
+}
+
+namespace {
+   /**
+    * \brief One of the columns in the file read by \c testDefaultRecipes
+    */
+   struct RecipeResult {
+      char const * const  name;
+      double     (Recipe::*getter)() const;
+      int           const decimalPlaces;
+      //! \brief How much we allow for differences in rounding between compilers, processors, etc
+      double        const tolerance;
+   };
+   std::vector<RecipeResult> const recipeResults {
+      {.name = "og"          , .getter = &Recipe::og                 , .decimalPlaces = 5, .tolerance = 0.00002},
+      {.name = "fg"          , .getter = &Recipe::fg                 , .decimalPlaces = 5, .tolerance = 0.00002},
+      {.name = "abv_pct"     , .getter = &Recipe::ABV_pct            , .decimalPlaces = 3, .tolerance = 0.002  },
+      {.name = "ibu"         , .getter = &Recipe::IBU                , .decimalPlaces = 2, .tolerance = 0.02   },
+      {.name = "color_srm"   , .getter = &Recipe::color_srm          , .decimalPlaces = 2, .tolerance = 0.02   },
+      {.name = "energy_kcalL", .getter = &Recipe::energyContent_kcalL, .decimalPlaces = 1, .tolerance = 0.2    },
+      {.name = "boilGrav"    , .getter = &Recipe::boilGrav           , .decimalPlaces = 5, .tolerance = 0.00002},
+      {.name = "postBoil_l"  , .getter = &Recipe::postBoilVolume_l   , .decimalPlaces = 3, .tolerance = 0.002  },
+      {.name = "final_l"     , .getter = &Recipe::finalVolume_l      , .decimalPlaces = 3, .tolerance = 0.002  },
+   };
+}
+
+void RecipeCalcTests::testDefaultRecipes() {
+   //
+   // Read in the default content files that have recipes in them
+   //
+   QDir const dataDir{QDir{CONFIG_TEST_DATA_DIR}.filePath("../data")};
+   {
+      QString message;
+      QTextStream messageAsStream{&message};
+      QVERIFY2(BeerXML::getInstance().importFromXML("",
+                                                    dataDir.filePath("DefaultContent001-OriginalDefaultData.xml"),
+                                                    messageAsStream),
+               qPrintable(message));
+      QVERIFY2(DotBeer::import("",
+                               dataDir.filePath("DefaultContent005-Fermentables-Recipes.beer"),
+                               messageAsStream),
+               qPrintable(message));
+   }
+
+   //
+   // Get the expected results.  In the file, lines starting with # are comments, and the first other line has the column
+   // names.  (Semicolons are used to separate columns because some recipe names have commas in them.)
+   //
+   QString const expectedResultsFileName{QDir{CONFIG_TEST_DATA_DIR}.filePath("defaultRecipeResults.csv")};
+   QStringList columnNames;
+   QMap<QString, QStringList> expectedResults;
+   QStringList comments;
+   {
+      QFile file{expectedResultsFileName};
+      QVERIFY2(file.open(QIODevice::ReadOnly), qPrintable(expectedResultsFileName));
+      for (QString const & line : QString::fromUtf8(file.readAll()).split('\n', Qt::SkipEmptyParts)) {
+         if (line.startsWith('#')) {
+            comments.append(line.trimmed());
+         } else if (columnNames.isEmpty()) {
+            columnNames = line.trimmed().split(';');
+         } else {
+            QStringList const columns = line.trimmed().split(';');
+            QVERIFY2(columns.size() == columnNames.size(), qPrintable(line));
+            expectedResults.insert(columns.first(), columns);
+         }
+      }
+   }
+   QStringList ourColumnNames{"recipe"};
+   for (auto const & recipeResult : recipeResults) {
+      ourColumnNames.append(recipeResult.name);
+   }
+
+   //
+   // We want to report all the differences, rather than stop at the first one
+   //
+   QStringList differences;
+   QStringList actualResults;
+   for (QString const & recipeName : expectedResults.keys()) {
+      auto const recipe = UnitTests::findByName<Recipe>(recipeName);
+      if (!recipe) {
+         differences.append(QString{"%1: not found in default content"}.arg(recipeName));
+         continue;
+      }
+      QStringList const & expected = expectedResults[recipeName];
+      QStringList columns{recipeName};
+      for (auto const & recipeResult : recipeResults) {
+         double const actualValue = (recipe.get()->*recipeResult.getter)();
+         columns.append(QString::number(actualValue, 'f', recipeResult.decimalPlaces));
+         int const columnIndex = columnNames.indexOf(recipeResult.name);
+         double const expectedValue = columnIndex > 0 ? expected.at(columnIndex).toDouble() : 0.0;
+         // NB: This way round so that we also fail if the actual value is not a number
+         if (!(std::abs(actualValue - expectedValue) <= recipeResult.tolerance)) {
+            differences.append(
+               QString{"%1: %2 is %3 (expected %4)"}.arg(recipeName,
+                                                         recipeResult.name,
+                                                         columns.last(),
+                                                         columnIndex > 0 ? expected.at(columnIndex) : QString{"nothing"})
+            );
+         }
+      }
+      actualResults.append(columns.join(';'));
+   }
+
+   //
+   // If the change is deliberate, we need to be able to update the file
+   //
+   if (QString const outputFileName = qEnvironmentVariable("DEFAULT_RECIPE_RESULTS_FILE"); !outputFileName.isEmpty()) {
+      QFile file{outputFileName};
+      QVERIFY2(file.open(QIODevice::WriteOnly | QIODevice::Truncate), qPrintable(outputFileName));
+      file.write(((comments + QStringList{ourColumnNames.join(';')} + actualResults).join('\n') + "\n").toUtf8());
+   }
+
+   // Make sure we fail, rather than silently test nothing, if there is a problem with the file
+   QVERIFY(expectedResults.size() >= 38);
+   QVERIFY2(columnNames == ourColumnNames, "Columns in defaultRecipeResults.csv not as expected");
+   QVERIFY2(UnitTests::noProblems(differences),
+            "Results changed.  If this is deliberate, see comment in testData/defaultRecipeResults.csv for how to update");
+   return;
 }
 
 void RecipeCalcTests::testBoilAdditionTiming() {

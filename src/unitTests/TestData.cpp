@@ -17,6 +17,7 @@
 #include "unitTests/TestData.h"
 
 #include <cmath>
+#include <iostream>
 
 #include <QDebug>
 #include <QDir>
@@ -37,6 +38,17 @@ bool UnitTests::fuzzyComp(double const a, double const b, double const tolerance
          Q_FUNC_INFO << "a:" << a << ", b:" << b << ", diff:" << std::abs(a - b) << ", tolerance:" << tolerance;
    }
    return ret;
+}
+
+bool UnitTests::noProblems(QStringList const & problems) {
+   if (problems.isEmpty()) {
+      return true;
+   }
+   std::cerr << problems.size() << " problem(s):" << std::endl;
+   for (QString const & problem : problems) {
+      std::cerr << "   " << problem.toStdString() << std::endl;
+   }
+   return false;
 }
 
 std::shared_ptr<Hop> UnitTests::makeHop_Cascade() {

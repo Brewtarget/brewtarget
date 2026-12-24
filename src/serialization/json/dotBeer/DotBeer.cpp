@@ -1318,42 +1318,10 @@ namespace {
       return;
    }
 
-   // In dotBeer, a Mash must have at least one step
-   template<> void prepareForExport(Mash & mash) {
-      if (mash.numSteps() > 0) {
-         return;
-      }
-      qWarning() << Q_FUNC_INFO << mash << "has no steps, so adding a default one";
-      auto mashStep = std::make_shared<MashStep>(QObject::tr("Mash step for %1").arg(mash.name()));
-      // A temperature step rather than an infusion, as we don't know how much water would be used for an infusion
-      mashStep->setType(MashStep::Type::Temperature);
-      mashStep->setStartTemp_c(65.0);
-      mashStep->setStepTime_mins(60.0);
-      mash.add(mashStep);
-      return;
-   }
-
-   // Similarly for Boil and Fermentation.  (In practice, we now try to make sure these always have steps -- see
-   // Recipe::impl::nonOptionalItem and MainWindow::newRecipe -- but older data might not.)
-   template<> void prepareForExport(Boil & boil) {
-      if (boil.numSteps() > 0) {
-         return;
-      }
-      qWarning() << Q_FUNC_INFO << boil << "has no steps, so adding standard profile";
-      boil.ensureStandardProfile();
-      return;
-   }
-
-   template<> void prepareForExport(Fermentation & fermentation) {
-      if (fermentation.numSteps() > 0) {
-         return;
-      }
-      qWarning() << Q_FUNC_INFO << fermentation << "has no steps, so adding a primary fermentation step";
-      fermentation.add(
-         std::make_shared<FermentationStep>(QObject::tr("Primary fermentation for %1").arg(fermentation.name()))
-      );
-      return;
-   }
+   // In dotBeer, a Mash, Boil or Fermentation must have at least one step
+   template<> void prepareForExport(Mash         & mash        ) { ImportExport::ensureHasSteps(mash        ); return; }
+   template<> void prepareForExport(Boil         & boil        ) { ImportExport::ensureHasSteps(boil        ); return; }
+   template<> void prepareForExport(Fermentation & fermentation) { ImportExport::ensureHasSteps(fermentation); return; }
 
    // Ingredient additions must refer to steps that exist.  (This needs to be done after the Mash, Boil and Fermentation
    // have been prepared, which it will be because they are exported before Recipes.)

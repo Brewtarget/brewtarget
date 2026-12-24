@@ -46,7 +46,8 @@ bool BoilStep::compareWith(NamedEntity const & other, QList<BtStringConst const 
    return (
       AUTO_PROPERTY_COMPARE(this, rhs, m_chillingType, PropertyNames::BoilStep::chillingType, propertiesThatDiffer) &&
       // Parent classes have to be equal too
-      this->StepExtended::compareWith(other, propertiesThatDiffer)
+      this->StepExtended::compareWith(other, propertiesThatDiffer) &&
+      this->StepBase<BoilStep, Boil, BoilStepOptions>::doCompareWith(rhs, propertiesThatDiffer)
    );
 }
 

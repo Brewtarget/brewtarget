@@ -121,10 +121,15 @@ protected:
 
    //! Non-virtual equivalent of \c compareWith
    bool doCompareWith(StepBase const & other, QList<BtStringConst const *> * propertiesThatDiffer) const {
+      // If ramp time is not supported, then m_rampTime_mins is Empty, so there is nothing to compare
+      if constexpr (RampTimeSupported<stepBaseOptions>) {
+         if (!AUTO_PROPERTY_COMPARE(this, other, m_rampTime_mins, PropertyNames::StepBase::rampTime_mins, propertiesThatDiffer)) {
+            return false;
+         }
+      }
       return (
          AUTO_PROPERTY_COMPARE(this, other, m_stepTime_mins, PropertyNames::StepBase::stepTime_mins, propertiesThatDiffer) &&
          AUTO_PROPERTY_COMPARE(this, other, m_startTemp_c  , PropertyNames::StepBase::startTemp_c  , propertiesThatDiffer) &&
-         AUTO_PROPERTY_COMPARE(this, other, m_rampTime_mins, PropertyNames::StepBase::rampTime_mins, propertiesThatDiffer) &&
          // Parent classes have to be equal too
          this->EnumeratedBase<Derived, Owner>::doCompareWith(other, propertiesThatDiffer)
       );
