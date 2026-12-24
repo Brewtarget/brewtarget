@@ -367,6 +367,15 @@ QString Localization::getSystemLanguage() {
    return localeName.split("_")[0];
 }
 
+QString Localization::nameForMidSentence(QString const & name, QString const & twoLetterLanguage) {
+   if (twoLetterLanguage == "de") {
+      return name;
+   }
+   // We use QLocale::toLower rather than QString::toLower because the rules are different in some languages.  In
+   // particular, in Turkish, the lower case version of "I" is "ı", and "i" is the lower case version of "İ".
+   return QLocale{twoLetterLanguage}.toLower(name);
+}
+
 bool Localization::hasUnits(QString qstr) {
    QString decimal = QRegularExpression::escape(Localization::getLocale().decimalPoint());
    QString grouping = QRegularExpression::escape(Localization::getLocale().groupSeparator());

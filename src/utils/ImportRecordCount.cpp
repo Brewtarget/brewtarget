@@ -15,6 +15,8 @@
  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
 #include "utils/ImportRecordCount.h"
 
+#include "Localization.h"
+
 ImportRecordCount::ImportRecordCount() : skips{}, oks{}, warnings{} {
    return;
 }
@@ -62,7 +64,7 @@ bool ImportRecordCount::writeToUserMessage(QTextStream & userMessage) {
          }
          // NB key will typically be class name, so force lower case in the output to get "3 hop records" rather than
          // "3 Hop records" etc.
-         userMessage << ii.value() << " " << ii.key().toLower();
+         userMessage << ii.value() << " " << Localization::nameForMidSentence(ii.key());
          totalRecordsRead += ii.value();
       }
       userMessage << (1 == totalRecordsRead ? tr(" record") : tr(" records"));
@@ -84,7 +86,7 @@ bool ImportRecordCount::writeToUserMessage(QTextStream & userMessage) {
          }
          // NB key will typically be class name, so force lower case in the output to get "3 hop records" rather than
          // "3 Hop records" etc.
-         userMessage << ii.value() << " " << ii.key().toLower();
+         userMessage << ii.value() << " " << Localization::nameForMidSentence(ii.key());
          totalRecordsSkipped += ii.value();
       }
       userMessage <<

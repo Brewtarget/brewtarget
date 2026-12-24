@@ -90,13 +90,15 @@
     <name>BeerColorWidget</name>
     <message>
         <source>Glass Width</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pohár szélessége</translation>
     </message>
     <message>
         <source>Color bar (above) is as seen through %1 of beer.
 Double-click for default (as used in BJCP color guide).
 Right-click to choose units.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A (fenti) színsáv %1 vastag sörrétegen átnézve mutatja a színt.
+Dupla kattintás: alapértelmezett érték (a BJCP színútmutató szerint).
+Jobb kattintás: mértékegység kiválasztása.</translation>
     </message>
 </context>
 <context>
@@ -975,11 +977,11 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>What you have in stock of the ingredients for this recipe, and what you would need to buy to brew it.  This uses the number of batches and other settings from the Stock Check tab.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A recept összetevőiből meglévő készleted, és az, amit a főzéshez még meg kellene venned.  A főzetek számát és a többi beállítást a Készletellenőrzés lapról veszi.</translation>
     </message>
     <message>
         <source>Stock Check</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Készletellenőrzés</translation>
     </message>
 </context>
 <context>
@@ -993,7 +995,7 @@ Right-click to choose units.</source>
     <name>BtTableModel</name>
     <message>
         <source>Columns</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Oszlopok</translation>
     </message>
 </context>
 <context>
@@ -1333,7 +1335,7 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Export (to dotBeer)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Exportálás (dotBeer formátumba)</translation>
     </message>
 </context>
 <context>
@@ -2600,15 +2602,15 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Sierra Leonean Leone</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sierra Leone-i leone</translation>
     </message>
     <message>
         <source>Leone</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Leone</translation>
     </message>
     <message>
         <source>Venezuelan Digital Bolívar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Venezuelai digitális bolívar</translation>
     </message>
 </context>
 <context>
@@ -2782,11 +2784,11 @@ Kattints az &apos;OK&apos; gombra a(z) %2 bezárásához, hogy frissíthess egy 
     <name>EditorBase</name>
     <message>
         <source>Unsaved Changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nem mentett módosítások</translation>
     </message>
     <message>
         <source>You have made changes to %1 &quot;%2&quot; that have not been saved.  Discard them?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nem mentett módosításaid vannak (%1: &quot;%2&quot;).  Elveted őket?</translation>
     </message>
 </context>
 <context>
@@ -2833,11 +2835,11 @@ Kattints az &apos;OK&apos; gombra a(z) %2 bezárásához, hogy frissíthess egy 
     </message>
     <message>
         <source>Name Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Név szükséges</translation>
     </message>
     <message>
         <source>Please give this %1 a name before saving.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mentés előtt adj nevet ennek az elemnek (%1).</translation>
     </message>
     <message>
         <source>Step %1</source>
@@ -2845,19 +2847,19 @@ Kattints az &apos;OK&apos; gombra a(z) %2 bezárásához, hogy frissíthess egy 
     </message>
     <message>
         <source>New %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új %1</translation>
     </message>
     <message>
         <source>Edit %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 szerkesztése</translation>
     </message>
     <message>
         <source>New %1 &apos;%2&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új %1: &apos;%2&apos;</translation>
     </message>
     <message>
         <source>Edit %1 &apos;%2&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 szerkesztése: &apos;%2&apos;</translation>
     </message>
 </context>
 <context>
@@ -3130,11 +3132,11 @@ Kattints az &apos;OK&apos; gombra a(z) %2 bezárásához, hogy frissíthess egy 
     </message>
     <message>
         <source>Hop Absorption (Leaf)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Komló folyadékfelvétele (leveles)</translation>
     </message>
     <message>
         <source>Hop Absorption (Pellets)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Komló folyadékfelvétele (pellet)</translation>
     </message>
 </context>
 <context>
@@ -3651,7 +3653,7 @@ Kattints az &apos;OK&apos; gombra a(z) %2 bezárásához, hogy frissíthess egy 
     </message>
     <message>
         <source>These fermentables have no yield in the file, so it has been set to 0</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A fájlban ezekhez az erjeszthető anyagokhoz nincs hozam megadva, ezért az értéke 0 lett</translation>
     </message>
 </context>
 <context>
@@ -3705,31 +3707,35 @@ Kattints az &apos;OK&apos; gombra a(z) %2 bezárásához, hogy frissíthess egy 
     </message>
     <message>
         <source>Yield Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hozam szükséges</translation>
     </message>
     <message>
         <source>Please set at least one of fine grind yield, coarse grind yield and potential yield before saving.  Otherwise we cannot calculate how much this fermentable contributes to gravity.
 
 If it does not contribute anything (eg rice hulls), set the fine grind yield to 0.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mentés előtt add meg legalább az egyiket: finom őrlet hozama, durva őrlet hozama vagy potenciális hozam.  Enélkül nem számítható ki, mennyivel járul hozzá ez az erjeszthető anyag a fajsúlyhoz.
+
+Ha semmivel sem járul hozzá (pl. rizshéj), a finom őrlet hozamát állítsd 0-ra.</translation>
     </message>
     <message>
         <source>Invalid Yield</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Érvénytelen hozam</translation>
     </message>
     <message>
         <source>Fine grind yield needs to be between 0% and 100%.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A finom őrlet hozamának 0% és 100% között kell lennie.</translation>
     </message>
     <message>
         <source>Coarse grind yield needs to be between 0% and 100%.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A durva őrlet hozamának 0% és 100% között kell lennie.</translation>
     </message>
     <message>
         <source>Potential yield needs to be between %1 and %2.
 
 If you have a figure in points per pound per gallon (PPG), divide it by 1000 and add 1 to get the specific gravity.  For example, 37 PPG is %3 sg.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A potenciális hozamnak %1 és %2 között kell lennie.
+
+Ha az értéked pont/font/gallonban (PPG) van megadva, oszd el 1000-rel, és adj hozzá 1-et, így megkapod a fajsúlyt.  Például 37 PPG = %3 sg.</translation>
     </message>
 </context>
 <context>
@@ -4011,7 +4017,7 @@ If you have a figure in points per pound per gallon (PPG), divide it by 1000 and
     </message>
     <message>
         <source>&lt;em&gt;If it&apos;s Brewtarget, we can fix it...&lt;/em&gt;</source>
-        <translation type="obsolete">&lt;em&gt;Ha Brewtarget, meg tudjuk javítani...&lt;/em&gt;</translation>
+        <translation type="unfinished">&lt;em&gt;Ha Brewtarget, meg tudjuk javítani...&lt;/em&gt;</translation>
     </message>
     <message>
         <source>Your Data</source>
@@ -4278,7 +4284,7 @@ If you have a figure in points per pound per gallon (PPG), divide it by 1000 and
     </message>
     <message>
         <source>Wet Leaf</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nedves leveles</translation>
     </message>
 </context>
 <context>
@@ -4538,11 +4544,11 @@ If you have a figure in points per pound per gallon (PPG), divide it by 1000 and
     <name>IbuMethods</name>
     <message>
         <source>post-boil pH</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">forralás utáni pH</translation>
     </message>
     <message>
         <source>original gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">kezdeti fajsúly</translation>
     </message>
 </context>
 <context>
@@ -4585,7 +4591,7 @@ If you have a figure in points per pound per gallon (PPG), divide it by 1000 and
     <message numerus="yes">
         <source>and %n more (see log file)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>és még %n (lásd a naplófájlt)</numerusform>
         </translation>
     </message>
 </context>
@@ -5081,31 +5087,31 @@ Ha segítségre van szükséged, nyiss egy hibajegyet itt: %1</translation>
     </message>
     <message>
         <source>Add %1 to recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 hozzáadása a recepthez</translation>
     </message>
     <message>
         <source>Edit %1…</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 szerkesztése…</translation>
     </message>
     <message>
         <source>Remove from Recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eltávolítás a receptből</translation>
     </message>
     <message>
         <source>The mash in this recipe has %1 of water, but needs %2 to give the target pre-boil volume of %3 (allowing for grain absorption and losses in the mash tun).  So you would get less wort than the recipe expects.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A recept cefréjében %1 víz van, de %2 kellene a forralás előtti %3 célmennyiség eléréséhez (a gabona vízfelvételét és a cefrézőedény veszteségeit figyelembe véve).  Így kevesebb sörlevet kapnál, mint amennyivel a recept számol.</translation>
     </message>
     <message>
         <source>The mash in this recipe has %1 of water, but only needs %2 to give the target pre-boil volume of %3 (allowing for grain absorption and losses in the mash tun).  So you would get more wort than the recipe expects.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A recept cefréjében %1 víz van, pedig csak %2 kell a forralás előtti %3 célmennyiség eléréséhez (a gabona vízfelvételét és a cefrézőedény veszteségeit figyelembe véve).  Így több sörlevet kapnál, mint amennyivel a recept számol.</translation>
     </message>
     <message>
         <source>Mash water does not match recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A cefrézővíz nem felel meg a receptnek</translation>
     </message>
     <message>
         <source>You can fix this with Auto-Adjust in the mash editor.  Do you want to brew this recipe anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezt a cefrézés szerkesztő automatikus igazítás funkciójával javíthatod.  Így is megfőzöd ezt a receptet?</translation>
     </message>
     <message>
         <source>Change Pre-Boil Size</source>
@@ -5113,19 +5119,19 @@ Ha segítségre van szükséged, nyiss egy hibajegyet itt: %1</translation>
     </message>
     <message>
         <source>Pre-boil size not changed to match the new batch size, because the boil is locked.  You can change it on the Boil tab.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A forralás előtti mennyiség nem igazodott az új főzetmérethez, mert a forralás zárolva van.  A Forralás lapon módosíthatod.</translation>
     </message>
     <message>
         <source>Pre-boil size not changed to match the new batch size, because the boil is shared with other recipes.  You can change it on the Boil tab.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A forralás előtti mennyiség nem igazodott az új főzetmérethez, mert a forralást más receptek is használják.  A Forralás lapon módosíthatod.</translation>
     </message>
     <message>
         <source>Unable to open manual</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A kézikönyv nem nyitható meg</translation>
     </message>
     <message>
         <source>Could not open the user manual.  You can read it online at %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nem sikerült megnyitni a felhasználói kézikönyvet.  Online itt olvasható: %1</translation>
     </message>
     <message>
         <source>Change %1 on %2 Recipe</source>
@@ -5157,31 +5163,31 @@ Ha segítségre van szükséged, nyiss egy hibajegyet itt: %1</translation>
     </message>
     <message>
         <source>Recipe is a snapshot</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A recept egy pillanatkép</translation>
     </message>
     <message>
         <source>This is a snapshot of an earlier version of &quot;%1&quot;, not the latest version of the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ez a(z) &quot;%1&quot; recept egy korábbi változatának pillanatképe, nem a legújabb változat.</translation>
     </message>
     <message>
         <source>To brew the latest version, open it from the recipe tree first.  Do you want to brew this snapshot anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A legújabb változat főzéséhez előbb nyisd meg azt a receptfából.  Így is ezt a pillanatképet főzöd meg?</translation>
     </message>
     <message>
         <source>There is nothing to export</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nincs mit exportálni</translation>
     </message>
     <message>
         <source>Wrote everything to file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Minden adat fájlba írva</translation>
     </message>
     <message>
         <source>Error writing to file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hiba a fájl írásakor</translation>
     </message>
     <message>
         <source>Select one or more items in one of the trees on the left to export them</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az exportáláshoz jelölj ki egy vagy több elemet valamelyik bal oldali fában</translation>
     </message>
     <message>
         <source>IBU</source>
@@ -5455,7 +5461,7 @@ Ha segítségre van szükséged, nyiss egy hibajegyet itt: %1</translation>
     </message>
     <message>
         <source>Souring wort (ie kettle souring) steps must come after all the other steps, including any sparge steps.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A sörlé savanyítása (üstben savanyítás) lépéseinek az összes többi lépés után kell következniük, a máslási lépéseket is beleértve.</translation>
     </message>
 </context>
 <context>
@@ -5988,15 +5994,15 @@ Készítesz másolatot erről a cefréről ehhez a recepthez, hogy ezt anélkül
     </message>
     <message>
         <source>Phosphoric Acid (H₃PO₄)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Foszforsav (H₃PO₄)</translation>
     </message>
     <message>
         <source>Sulfuric Acid (H₂SO₄)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kénsav (H₂SO₄)</translation>
     </message>
     <message>
         <source>Hydrochloric Acid (HCl)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sósav (HCl)</translation>
     </message>
 </context>
 <context>
@@ -6177,11 +6183,11 @@ Készítesz másolatot erről a cefréről ehhez a recepthez, hogy ezt anélkül
     <name>NewRecipeDialog</name>
     <message>
         <source>New Recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új recept</translation>
     </message>
     <message>
         <source>Name (required)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Név (kötelező)</translation>
     </message>
     <message>
         <source>No mash</source>
@@ -6189,35 +6195,35 @@ Készítesz másolatot erről a cefréről ehhez a recepthez, hogy ezt anélkül
     </message>
     <message>
         <source>New mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új cefrézés</translation>
     </message>
     <message>
         <source>A new mash will be opened in the mash editor, so you can add steps to it, after the recipe is created.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A recept létrehozása után megnyílik egy új cefrézés a cefrézés szerkesztőben, hogy lépéseket adhass hozzá.</translation>
     </message>
     <message>
         <source>New boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új forralás</translation>
     </message>
     <message>
         <source>New fermentation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új erjesztés</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Név:</translation>
     </message>
     <message>
         <source>Mash:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cefrézés:</translation>
     </message>
     <message>
         <source>Boil:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Forralás:</translation>
     </message>
     <message>
         <source>Fermentation:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Erjesztés:</translation>
     </message>
 </context>
 <context>
@@ -6303,7 +6309,7 @@ Készítesz másolatot erről a cefréről ehhez a recepthez, hogy ezt anélkül
     </message>
     <message>
         <source>Recipe &quot;%1&quot; has no fermentables, so there is no OG to correct to.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) &quot;%1&quot; receptben nincs erjeszthető anyag, így nincs OG, amelyhez igazítani lehetne.</translation>
     </message>
 </context>
 <context>
@@ -6477,27 +6483,27 @@ Készítesz másolatot erről a cefréről ehhez a recepthez, hogy ezt anélkül
     </message>
     <message>
         <source>In advanced mode, you can choose units and decimal places separately for each type of measurement</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Haladó módban mérési típusonként külön választhatod ki a mértékegységeket és a tizedesjegyek számát</translation>
     </message>
     <message>
         <source>Units</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mértékegységek</translation>
     </message>
     <message>
         <source>Decimal places</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tizedesjegyek</translation>
     </message>
     <message>
         <source>Mixed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vegyes</translation>
     </message>
     <message>
         <source>Sets the units for weight, volume, length, temperature and other measurements that can be Metric or US Customary.  Units for color, gravity, etc can be set in advanced mode.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A tömeg, térfogat, hosszúság, hőmérséklet és más olyan mennyiségek mértékegységét állítja be, amelyek metrikus vagy amerikai (US) egységekben adhatók meg.  A szín, fajsúly stb. mértékegysége haladó módban állítható be.</translation>
     </message>
     <message>
         <source>Sets the number of decimal places for all measurements</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A tizedesjegyek számát állítja be minden mért értékhez</translation>
     </message>
 </context>
 <context>
@@ -6546,27 +6552,27 @@ Készítesz másolatot erről a cefréről ehhez a recepthez, hogy ezt anélkül
     <message numerus="yes">
         <source>With %1, that is %n packet(s) (%2).</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>Ezzel számolva: %1 – ez %n tasak (%2).</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>With %1, that is %n pack(s) without a starter.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>Ezzel számolva: %1 – ez %n csomag, starter nélkül.</numerusform>
         </translation>
     </message>
     <message>
         <source>The recipe pitches %1 ≈ %L2 billion cells (%L3% of what is needed).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A recept beoltási mennyisége: %1 ≈ %L2 milliárd sejt (a szükséges mennyiség %L3%-a).</translation>
     </message>
     <message>
         <source>The recipe pitches %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A recept beoltási mennyisége: %1.</translation>
     </message>
     <message numerus="yes">
         <source>(The recipe has %n yeast additions.  This uses the first one.)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>(A receptben %n élesztőadagolás van.  Itt az első számít.)</numerusform>
         </translation>
     </message>
 </context>
@@ -6574,39 +6580,39 @@ Készítesz másolatot erről a cefréről ehhez a recepthez, hogy ezt anélkül
     <name>PrimingDialog</name>
     <message>
         <source>Krausen Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kräusen fajsúlya</translation>
     </message>
     <message>
         <source>Speise Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Speise fajsúlya</translation>
     </message>
     <message>
         <source>At this temperature, the beer already has at least this much CO₂ dissolved in it, so needs no priming.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezen a hőmérsékleten a sörben már legalább ennyi CO₂ van oldott állapotban, ezért nincs szükség szénsavasító cukorra.</translation>
     </message>
     <message>
         <source>Please enter the beer&apos;s OG and FG (with the OG higher than the FG).  Dry malt extract ferments about as far as the beer did, so we need these to work out how much to use.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Add meg a sör OG és FG értékét (az OG legyen nagyobb az FG-nél).  A szárított malátakivonat nagyjából annyira erjed ki, mint a sör, ezért ezek kellenek a szükséges mennyiség kiszámításához.</translation>
     </message>
     <message>
         <source>krausen</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">kräusen</translation>
     </message>
     <message>
         <source>speise</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">speise</translation>
     </message>
     <message>
         <source>Please enter the gravity of the %1 and the gravity it will ferment down to (which must be lower).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Add meg a fajsúlyt (%1), valamint azt a fajsúlyt, ameddig ki fog erjedni (ennek alacsonyabbnak kell lennie).</translation>
     </message>
     <message>
         <source>This %1 is too weak to reach the desired carbonation: even pure %1 would not end up carbonated enough.  Use %1 with a higher gravity, or choose a different way of priming.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Túl gyenge ez az adalék (%1) a kívánt szénsavtartalom eléréséhez: önmagában (csak %1) sem lenne elég szénsavas.  Használj nagyobb fajsúlyút (%1), vagy válassz másik szénsavasítási módot.</translation>
     </message>
     <message>
         <source>This is a lot of %1 (%2% of the volume of beer), so small errors in measuring its gravity will make a big difference to the carbonation.  Please double-check the gravities.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ez nagy mennyiség (%1: a sör térfogatának %2%-a), így a fajsúly mérésének kis hibái is nagyban befolyásolják a szénsavtartalmat.  Ellenőrizd újra a fajsúlyokat.</translation>
     </message>
 </context>
 <context>
@@ -6898,19 +6904,19 @@ Kilépéshez nyomd meg az OK gombot.</translation>
     </message>
     <message>
         <source>Connection Test</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kapcsolat tesztelése</translation>
     </message>
     <message>
         <source>Connection to database was successful</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sikeres kapcsolódás az adatbázishoz</translation>
     </message>
     <message>
         <source>Plaintext</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Egyszerű szöveg</translation>
     </message>
     <message>
         <source>Passwords are saved in plaintext. We make no effort to hide, obscure or otherwise protect the password. By enabling this option, you take full responsibility for any potential problems.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A jelszavak titkosítatlan szövegként tárolódnak. A program semmilyen módon nem rejti el, nem kódolja és nem védi a jelszót. A beállítás bekapcsolásával teljes felelősséget vállalsz az esetleges problémákért.</translation>
     </message>
     <message>
         <source>Mash</source>
@@ -6922,55 +6928,55 @@ Kilépéshez nyomd meg az OK gombot.</translation>
     </message>
     <message>
         <source>kg</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">kg</translation>
     </message>
     <message>
         <source>g</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">g</translation>
     </message>
     <message>
         <source>mg</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">mg</translation>
     </message>
     <message>
         <source>lb</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">lb</translation>
     </message>
     <message>
         <source>oz</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">oz</translation>
     </message>
     <message>
         <source>L</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">L</translation>
     </message>
     <message>
         <source>mL</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">mL</translation>
     </message>
     <message>
         <source>bbl</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">bbl</translation>
     </message>
     <message>
         <source>gal</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gal</translation>
     </message>
     <message>
         <source>qt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">qt</translation>
     </message>
     <message>
         <source>cup</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cup</translation>
     </message>
     <message>
         <source>tbsp</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">tbsp</translation>
     </message>
     <message>
         <source>tsp</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">tsp</translation>
     </message>
     <message>
         <source>min</source>
@@ -6978,31 +6984,31 @@ Kilépéshez nyomd meg az OK gombot.</translation>
     </message>
     <message>
         <source>s</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">s</translation>
     </message>
     <message>
         <source>hr</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">óra</translation>
     </message>
     <message>
         <source>srm</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">srm</translation>
     </message>
     <message>
         <source>ebc</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ebc</translation>
     </message>
     <message>
         <source>sg</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">sg</translation>
     </message>
     <message>
         <source>P</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">P</translation>
     </message>
     <message>
         <source>WK</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">WK</translation>
     </message>
     <message>
         <source>British Imperial</source>
@@ -7014,27 +7020,27 @@ Kilépéshez nyomd meg az OK gombot.</translation>
     </message>
     <message>
         <source>Metric</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Metrikus</translation>
     </message>
     <message>
         <source>SRM (Standard Reference Method)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SRM (Standard Reference Method)</translation>
     </message>
     <message>
         <source>EBC (European Brewery Convention)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">EBC (European Brewery Convention)</translation>
     </message>
     <message>
         <source>SG (Specific Gravity)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SG (fajsúly)</translation>
     </message>
     <message>
         <source>Plato</source>
-        <translation type="unfinished">°B</translation>
+        <translation type="unfinished">Plato</translation>
     </message>
     <message>
         <source>Lintner</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lintner</translation>
     </message>
     <message>
         <source>Mass</source>
@@ -7054,7 +7060,7 @@ Kilépéshez nyomd meg az OK gombot.</translation>
     </message>
     <message>
         <source>Density</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sűrűség</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -7062,7 +7068,7 @@ Kilépéshez nyomd meg az OK gombot.</translation>
     </message>
     <message>
         <source>Detailed (for debugging)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Részletes (hibakereséshez)</translation>
     </message>
     <message>
         <source>Normal</source>
@@ -7070,27 +7076,27 @@ Kilépéshez nyomd meg az OK gombot.</translation>
     </message>
     <message>
         <source>Warnings and Errors only</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Csak figyelmeztetések és hibák</translation>
     </message>
     <message>
         <source>Errors only</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Csak hibák</translation>
     </message>
     <message>
         <source>Could not create new log file directory</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nem sikerült létrehozni az új naplómappát</translation>
     </message>
     <message>
         <source>Could not read new log file directory</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nem sikerült olvasni az új naplómappát</translation>
     </message>
     <message>
         <source>Could not write to new log file directory</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nem sikerült írni az új naplómappába</translation>
     </message>
     <message>
         <source> reverting to </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"> visszaállítás erre: </translation>
     </message>
     <message>
         <source>Inventory</source>
@@ -7111,24 +7117,30 @@ Kilépéshez nyomd meg az OK gombot.</translation>
     <message>
         <source>Could not open PostgreSQL DB connection to %1.
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nem sikerült megnyitni a PostgreSQL-adatbáziskapcsolatot ehhez: %1.
+%2</translation>
     </message>
     <message>
         <source>Could not open SQLite DB file %1.
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nem sikerült megnyitni az SQLite-adatbázisfájlt: %1.
+%2</translation>
     </message>
     <message>
         <source>Successfully read &quot;%1&quot;
 
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&quot;%1&quot; beolvasása sikerült
+
+%2</translation>
     </message>
     <message>
         <source>Successfully wrote &quot;%1&quot;
 
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&quot;%1&quot; írása sikerült
+
+%2</translation>
     </message>
     <message>
         <source>Unable to import data from &quot;%1&quot;
@@ -7136,7 +7148,11 @@ Kilépéshez nyomd meg az OK gombot.</translation>
 %2
 
 Log file may contain more details.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nem sikerült adatokat importálni innen: &quot;%1&quot;
+
+%2
+
+A naplófájlban további részletek lehetnek.</translation>
     </message>
     <message>
         <source>Unable to write data to &quot;%1&quot;
@@ -7144,27 +7160,31 @@ Log file may contain more details.</source>
 %2
 
 Log file may contain more details.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nem sikerült adatokat írni ide: &quot;%1&quot;
+
+%2
+
+A naplófájlban további részletek lehetnek.</translation>
     </message>
     <message>
         <source>Could not open %1 for reading (error # %2)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 nem nyitható meg olvasásra (hibakód: %2)</translation>
     </message>
     <message>
         <source>Universal Standard</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Univerzális szabvány</translation>
     </message>
     <message>
         <source>floz</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">floz</translation>
     </message>
     <message>
         <source>lovibond</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">lovibond</translation>
     </message>
     <message>
         <source>brix</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">brix</translation>
     </message>
     <message>
         <source>pH</source>
@@ -7180,47 +7200,47 @@ Log file may contain more details.</source>
     </message>
     <message>
         <source>mg/L</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">mg/L</translation>
     </message>
     <message>
         <source>ppm</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ppm</translation>
     </message>
     <message>
         <source>ppb</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ppb</translation>
     </message>
     <message>
         <source>cP</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cP</translation>
     </message>
     <message>
         <source>mPa-s</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">mPa-s</translation>
     </message>
     <message>
         <source>Bool</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bool</translation>
     </message>
     <message>
         <source>Int</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Int</translation>
     </message>
     <message>
         <source>UInt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">UInt</translation>
     </message>
     <message>
         <source>Double</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Double</translation>
     </message>
     <message>
         <source>String</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">String</translation>
     </message>
     <message>
         <source>Enum</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Enum</translation>
     </message>
     <message>
         <source>Date</source>
@@ -7228,7 +7248,7 @@ Log file may contain more details.</source>
     </message>
     <message>
         <source>RequiredConstant</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">RequiredConstant</translation>
     </message>
     <message>
         <source>Success!</source>
@@ -7248,15 +7268,15 @@ Log file may contain more details.</source>
     </message>
     <message>
         <source>Acidity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Savasság</translation>
     </message>
     <message>
         <source>Bitterness</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Keserűség</translation>
     </message>
     <message>
         <source>Carbonation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szénsavtartalom</translation>
     </message>
     <message>
         <source>Viscosity</source>
@@ -7264,27 +7284,27 @@ Log file may contain more details.</source>
     </message>
     <message>
         <source>Metric Alternate</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alternatív metrikus</translation>
     </message>
     <message>
         <source>Lovibond</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lovibond</translation>
     </message>
     <message>
         <source>Brix</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Brix</translation>
     </message>
     <message>
         <source>Windisch Kolbach</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Windisch Kolbach</translation>
     </message>
     <message>
         <source>Carbonation Volumes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szénsavtartalom (térfogat)</translation>
     </message>
     <message>
         <source>Carbonation Mass Per Volume</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szénsavtartalom (tömeg/térfogat)</translation>
     </message>
     <message>
         <source>Late</source>
@@ -7304,15 +7324,15 @@ Log file may contain more details.</source>
     </message>
     <message>
         <source>Specific Heat Capacity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fajhő</translation>
     </message>
     <message>
         <source>c/g·C</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">c/g·C</translation>
     </message>
     <message>
         <source>J/kg·K</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">J/kg·K</translation>
     </message>
     <message>
         <source>Add to Recipe</source>
@@ -7340,39 +7360,39 @@ Log file may contain more details.</source>
     </message>
     <message>
         <source>BTU/lb·F</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">BTU/lb·F</translation>
     </message>
     <message>
         <source>L/kg</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">L/kg</translation>
     </message>
     <message>
         <source>L/g</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">L/g</translation>
     </message>
     <message>
         <source>m^3/kg</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">m^3/kg</translation>
     </message>
     <message>
         <source>floz/oz</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">floz/oz</translation>
     </message>
     <message>
         <source>gal/lb</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gal/lb</translation>
     </message>
     <message>
         <source>qt/lb</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">qt/lb</translation>
     </message>
     <message>
         <source>gal/oz</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gal/oz</translation>
     </message>
     <message>
         <source>ft^3/lb</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ft^3/lb</translation>
     </message>
     <message>
         <source>Failed to update the database.
@@ -7380,67 +7400,71 @@ Log file may contain more details.</source>
 See log file for details.
 
 Program will now exit.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nem sikerült frissíteni az adatbázist.
+
+A részleteket lásd a naplófájlban.
+
+A program most kilép.</translation>
     </message>
     <message>
         <source>Record</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Rekord</translation>
     </message>
     <message>
         <source>ListOfRecords</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ListOfRecords</translation>
     </message>
     <message>
         <source>There were errors loading the following object store(s): %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hiba történt a következő objektumtároló(k) betöltésekor: %1</translation>
     </message>
     <message>
         <source>Count</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Darabszám</translation>
     </message>
     <message>
         <source>Mass or Volume</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tömeg vagy térfogat</translation>
     </message>
     <message>
         <source>Mass, Volume or Count</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tömeg, térfogat vagy darabszám</translation>
     </message>
     <message>
         <source>(№)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">(№)</translation>
     </message>
     <message>
         <source>Weight (Mass)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Súly (tömeg)</translation>
     </message>
     <message>
         <source>Mass Fraction or Concentration</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tömegtört vagy koncentráció</translation>
     </message>
     <message>
         <source>Brewing Concentration</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sörfőzési koncentráció</translation>
     </message>
     <message>
         <source>weeks</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">hét</translation>
     </message>
     <message>
         <source>days</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">nap</translation>
     </message>
     <message>
         <source>Resource directory %1 is missing.  Without this directory and its contents, the software will not operate correctly and may terminate abruptly.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 erőforrásmappa hiányzik.  E mappa és tartalma nélkül a program nem fog megfelelően működni, és váratlanul leállhat.</translation>
     </message>
     <message>
         <source>%1 Catalog / Database</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Katalógus / adatbázis: %1</translation>
     </message>
     <message>
         <source>Create new %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új %1 létrehozása</translation>
     </message>
     <message>
         <source>Edit selected %1</source>
@@ -7460,39 +7484,39 @@ Program will now exit.</source>
     </message>
     <message>
         <source>New ingredients etc are available. Would you like to add them to your database?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új összetevők és egyéb adatok érhetők el. Hozzáadod őket az adatbázisodhoz?</translation>
     </message>
     <message>
         <source>Error matching %1 file pattern in %2 directory</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hiba a(z) %1 fájlminta keresésekor ebben a mappában: %2</translation>
     </message>
     <message>
         <source>mIBU</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">mIBU</translation>
     </message>
     <message>
         <source>Length</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hosszúság</translation>
     </message>
     <message>
         <source>cm</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cm</translation>
     </message>
     <message>
         <source>mm</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">mm</translation>
     </message>
     <message>
         <source>m</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">m</translation>
     </message>
     <message>
         <source>in</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">in</translation>
     </message>
     <message>
         <source>ft</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ft</translation>
     </message>
     <message>
         <source>No</source>
@@ -7504,31 +7528,31 @@ Program will now exit.</source>
     </message>
     <message>
         <source>Boil for %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Forralás ehhez: %1</translation>
     </message>
     <message>
         <source>Automatically created by BeerXML import</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Automatikusan létrehozva BeerXML-importáláskor</translation>
     </message>
     <message>
         <source>Fermentation for %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Erjesztés ehhez: %1</translation>
     </message>
     <message>
         <source>Primary Fermentation Step for %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elsődleges erjesztési lépés ehhez: %1</translation>
     </message>
     <message>
         <source>Secondary Fermentation Step for %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Másodlagos erjesztési lépés ehhez: %1</translation>
     </message>
     <message>
         <source>Tertiary Fermentation Step for %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Harmadlagos erjesztési lépés ehhez: %1</translation>
     </message>
     <message>
         <source>Basque</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Baszk</translation>
     </message>
     <message>
         <source>Catalan</source>
@@ -7544,7 +7568,7 @@ Program will now exit.</source>
     </message>
     <message>
         <source>Danish</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dán</translation>
     </message>
     <message>
         <source>Dutch</source>
@@ -7556,7 +7580,7 @@ Program will now exit.</source>
     </message>
     <message>
         <source>Estonian</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Észt</translation>
     </message>
     <message>
         <source>French</source>
@@ -7564,7 +7588,7 @@ Program will now exit.</source>
     </message>
     <message>
         <source>Galician</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Galíciai</translation>
     </message>
     <message>
         <source>German</source>
@@ -7576,7 +7600,7 @@ Program will now exit.</source>
     </message>
     <message>
         <source>Hungarian</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Magyar</translation>
     </message>
     <message>
         <source>Italian</source>
@@ -7584,11 +7608,11 @@ Program will now exit.</source>
     </message>
     <message>
         <source>Latvian</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lett</translation>
     </message>
     <message>
         <source>Norwegian Bokmål</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Norvég (bokmål)</translation>
     </message>
     <message>
         <source>Polish</source>
@@ -7604,7 +7628,7 @@ Program will now exit.</source>
     </message>
     <message>
         <source>Serbian</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szerb</translation>
     </message>
     <message>
         <source>Spanish</source>
@@ -7612,87 +7636,87 @@ Program will now exit.</source>
     </message>
     <message>
         <source>Swedish</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Svéd</translation>
     </message>
     <message>
         <source>Turkish</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Török</translation>
     </message>
     <message>
         <source>None!</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nincs!</translation>
     </message>
     <message>
         <source>pt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pt</translation>
     </message>
     <message>
         <source>Mosher&apos;s approximation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mosher közelítése</translation>
     </message>
     <message>
         <source>Daniel&apos;s approximation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Daniel közelítése</translation>
     </message>
     <message>
         <source>Morey&apos;s approximation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Morey közelítése</translation>
     </message>
     <message>
         <source>Tinseth&apos;s approximation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tinseth közelítése</translation>
     </message>
     <message>
         <source>Rager&apos;s approximation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Rager közelítése</translation>
     </message>
     <message>
         <source>Noonan&apos;s approximation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Noonan közelítése</translation>
     </message>
     <message>
         <source>Filter search</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szűrő</translation>
     </message>
     <message>
         <source>Delete selected %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kijelölt %1 törlése</translation>
     </message>
     <message>
         <source>Heat Capacity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hőkapacitás</translation>
     </message>
     <message>
         <source>kc/C</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">kc/C</translation>
     </message>
     <message>
         <source>J/K</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">J/K</translation>
     </message>
     <message>
         <source>BTU/F</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">BTU/F</translation>
     </message>
     <message>
         <source>Set selected %1 for current recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kijelölt %1 beállítása az aktuális recepthez</translation>
     </message>
     <message>
         <source>Add selected %1 to current recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kijelölt %1 hozzáadása az aktuális recepthez</translation>
     </message>
     <message>
         <source>Formula</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Képlet</translation>
     </message>
     <message>
         <source>Could not open &quot;%1&quot; for writing</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&quot;%1&quot; nem nyitható meg írásra</translation>
     </message>
     <message>
         <source>Did not recognise file extension on &quot;%1&quot; so nothing read.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&quot;%1&quot; fájlkiterjesztése ismeretlen, ezért semmi sem lett beolvasva.</translation>
     </message>
     <message>
         <source>Yeasts</source>
@@ -7700,19 +7724,19 @@ Program will now exit.</source>
     </message>
     <message>
         <source>Enter filter</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szűrő megadása</translation>
     </message>
     <message>
         <source>Add %1 to %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 hozzáadása ehhez: %2</translation>
     </message>
     <message>
         <source>Stock</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Készlet</translation>
     </message>
     <message>
         <source>No stock available.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nincs készleten.</translation>
     </message>
     <message>
         <source>Show stock purchases</source>
@@ -7720,151 +7744,151 @@ Program will now exit.</source>
     </message>
     <message>
         <source>New stock purchase</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új készletbeszerzés</translation>
     </message>
     <message>
         <source>Stock Purchases (Inventory)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Készletbeszerzések (készlet)</translation>
     </message>
     <message>
         <source>New Data</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új adatok</translation>
     </message>
     <message>
         <source>Stop bothering you about new data?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kikapcsoljam az értesítést az új adatokról?</translation>
     </message>
     <message>
         <source>°C</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">°C</translation>
     </message>
     <message>
         <source>°F</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">°F</translation>
     </message>
     <message>
         <source>DotBeer, BeerJSON and BeerXML files (*.beer *.json *.xml);;DotBeer files (*.beer);;BeerJSON files (*.json);;BeerXML files (*.xml)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">DotBeer, BeerJSON és BeerXML fájlok (*.beer *.json *.xml);;DotBeer fájlok (*.beer);;BeerJSON fájlok (*.json);;BeerXML fájlok (*.xml)</translation>
     </message>
     <message>
         <source>DotBeer format (*.beer);;BeerJSON format (*.json);;BeerXML format (*.xml)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">DotBeer formátum (*.beer);;BeerJSON formátum (*.json);;BeerXML formátum (*.xml)</translation>
     </message>
     <message>
         <source>Gravity Points</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fajsúlypontok</translation>
     </message>
     <message>
         <source>points</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pont</translation>
     </message>
     <message>
         <source>Success (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sikeres (%1)</translation>
     </message>
     <message>
         <source>Warning (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Figyelmeztetés (%1)</translation>
     </message>
     <message>
         <source>Recoverable Error (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Helyreállítható hiba (%1)</translation>
     </message>
     <message>
         <source>Fatal Error (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Végzetes hiba (%1)</translation>
     </message>
     <message>
         <source>Unrecognised (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ismeretlen (%1)</translation>
     </message>
     <message>
         <source>List-Of-Records</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">List-Of-Records</translation>
     </message>
     <message>
         <source>Measurement-With-Units</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Measurement-With-Units</translation>
     </message>
     <message>
         <source>One-Of-Measurements-With-Units</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">One-Of-Measurements-With-Units</translation>
     </message>
     <message>
         <source>Single-Unit-Value</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Single-Unit-Value</translation>
     </message>
     <message>
         <source>Required-Constant</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Required-Constant</translation>
     </message>
     <message>
         <source>Folder-Path</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Folder-Path</translation>
     </message>
     <message>
         <source>%1 errors found in JSON file.  First error at %2: schema condition %3 is violated because &quot;%4&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 hiba található a JSON-fájlban.  Az első hiba helye: %2; a(z) %3 sémafeltétel nem teljesül, mert &quot;%4&quot;</translation>
     </message>
     <message>
         <source>Local-ID</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Local-ID</translation>
     </message>
     <message>
         <source>Volume per Mass</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Térfogat/tömeg</translation>
     </message>
     <message>
         <source>Energy per Volume</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Energia/térfogat</translation>
     </message>
     <message>
         <source>kcal/L</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">kcal/L</translation>
     </message>
     <message>
         <source>kcal/50cl</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">kcal/50cl</translation>
     </message>
     <message>
         <source>kcal/33cl</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">kcal/33cl</translation>
     </message>
     <message>
         <source>kcal/25cl</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">kcal/25cl</translation>
     </message>
     <message>
         <source>kcal/100ml</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">kcal/100ml</translation>
     </message>
     <message>
         <source>kcal/pt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">kcal/pt</translation>
     </message>
     <message>
         <source>kcal/12floz</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">kcal/12floz</translation>
     </message>
     <message>
         <source>kJ/100ml</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">kJ/100ml</translation>
     </message>
     <message>
         <source>Date-Time-With-Timezone</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Date-Time-With-Timezone</translation>
     </message>
     <message>
         <source>Date-or-Date-Time-Local</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Date-or-Date-Time-Local</translation>
     </message>
     <message>
         <source>This file was written using version %1 of the dotBeer format, which is newer than the version this version of %2 supports (%3).  You may need a newer version of %2 to read it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ez a fájl a dotBeer formátum %1 verziójával készült, amely újabb, mint amit a(z) %2 jelen verziója támogat (%3).  A beolvasásához a(z) %2 újabb verziójára lehet szükség.</translation>
     </message>
     <message>
         <source>Mash step for %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cefrézési lépés ehhez: %1</translation>
     </message>
     <message>
         <source>Primary fermentation for %1</source>
@@ -7872,87 +7896,87 @@ Program will now exit.</source>
     </message>
     <message>
         <source>Garetz&apos;s approximation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Garetz közelítése</translation>
     </message>
     <message>
         <source>Daniels&apos; approximation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Daniels közelítése</translation>
     </message>
     <message>
         <source>SMPH</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SMPH</translation>
     </message>
     <message>
         <source>Very Clear</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nagyon tiszta</translation>
     </message>
     <message>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tiszta</translation>
     </message>
     <message>
         <source>Somewhat Clear</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Többé-kevésbé tiszta</translation>
     </message>
     <message>
         <source>Average</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Átlagos</translation>
     </message>
     <message>
         <source>Somewhat Cloudy</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kissé zavaros</translation>
     </message>
     <message>
         <source>Cloudy</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zavaros</translation>
     </message>
     <message>
         <source>Very Cloudy</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nagyon zavaros</translation>
     </message>
     <message>
         <source>Extremely Cloudy</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Rendkívül zavaros</translation>
     </message>
     <message>
         <source>Could not load the %1 database driver (%2).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nem sikerült betölteni a(z) %1 adatbázis-illesztőprogramot (%2).</translation>
     </message>
     <message>
         <source>This usually means that the PostgreSQL client library (libpq.dll) or one of its dependencies is missing from the folder where %1 is installed.  Try re-installing %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ez általában azt jelenti, hogy a PostgreSQL klienskönyvtár (libpq.dll) vagy valamelyik függősége hiányzik a(z) %1 telepítési mappájából.  Próbáld újratelepíteni a(z) %1 programot.</translation>
     </message>
     <message>
         <source>PostgreSQL support is not currently included in the Mac version of %1.  For now, you will need to build %1 from source to use PostgreSQL.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 Mac-változata jelenleg nem támogatja a PostgreSQL használatát.  Egyelőre forráskódból kell lefordítanod a(z) %1 programot, ha PostgreSQL-t szeretnél használni.</translation>
     </message>
     <message>
         <source>This usually means that Qt&apos;s PostgreSQL driver, or the PostgreSQL client library (libpq) on which it depends, is not installed.  On Debian, Ubuntu and similar, try installing the libqt6sql6-psql package (eg with &apos;sudo apt install libqt6sql6-psql&apos;).  On openSUSE, the package is qt6-sql-postgresql.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ez általában azt jelenti, hogy a Qt PostgreSQL-illesztőprogramja vagy az ahhoz szükséges PostgreSQL klienskönyvtár (libpq) nincs telepítve.  Debian, Ubuntu és hasonló rendszereken próbáld telepíteni a libqt6sql6-psql csomagot (pl. &apos;sudo apt install libqt6sql6-psql&apos;).  openSUSE rendszeren a csomag neve qt6-sql-postgresql.</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Calories per ...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fajhő: kalória per ...</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Joules per ...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fajhő: joule per ...</translation>
     </message>
     <message>
         <source>Specific Heat Capacity BTUs per ...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fajhő: BTU per ...</translation>
     </message>
     <message>
         <source>Heat Capacity Kilocalories per ...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hőkapacitás: kilokalória per ...</translation>
     </message>
     <message>
         <source>Heat Capacity Joules per ...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hőkapacitás: joule per ...</translation>
     </message>
     <message>
         <source>Heat Capacity BTUs per ...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hőkapacitás: BTU per ...</translation>
     </message>
     <message>
         <source>Unit</source>
@@ -7960,201 +7984,201 @@ Program will now exit.</source>
     </message>
     <message>
         <source>FolderPath</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">FolderPath</translation>
     </message>
     <message>
         <source>Novotný (quadratic)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Novotný (kvadratikus)</translation>
     </message>
     <message>
         <source>Novotný (linear)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Novotný (lineáris)</translation>
     </message>
     <message>
         <source>Terrill (cubic)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Terrill (köbös)</translation>
     </message>
     <message>
         <source>Terrill (linear)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Terrill (lineáris)</translation>
     </message>
     <message>
         <source>Stock purchases can only be exported to dotBeer (.beer) files, so nothing was exported to &quot;%1&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A készletbeszerzések csak dotBeer (.beer) fájlba exportálhatók, ezért semmi sem lett exportálva ide: &quot;%1&quot;.</translation>
     </message>
     <message numerus="yes">
         <source>%n stock use(s) referred to a brew log of a recipe that was not exported with them, so those references to brew logs were not written.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>%n készletfelhasználás olyan recept főzési naplójára hivatkozott, amely nem lett velük együtt exportálva, ezért ezek a naplóhivatkozások nem lettek kiírva.</numerusform>
         </translation>
     </message>
     <message>
         <source>Stock purchase &quot;%1&quot; was not exported, because it has neither an order date nor a received date.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) &quot;%1&quot; készletbeszerzés nem lett exportálva, mert sem rendelési, sem beérkezési dátuma nincs.</translation>
     </message>
     <message>
         <source>Currency-Amount</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Currency-Amount</translation>
     </message>
     <message>
         <source>DotBeer format (*.beer)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">DotBeer formátum (*.beer)</translation>
     </message>
     <message>
         <source>Stock purchases were not exported, because only dotBeer (.beer) files support them.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A készletbeszerzések nem lettek exportálva, mert csak a dotBeer (.beer) fájlok támogatják őket.</translation>
     </message>
     <message>
         <source>The value for &quot;%1&quot; in %2 cannot be exported as a BeerJSON integer.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&quot;%1&quot; értéke (%2) nem exportálható BeerJSON egész számként.</translation>
     </message>
     <message>
         <source>Whole-Value-With-Units</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Whole-Value-With-Units</translation>
     </message>
     <message>
         <source>Error writing &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hiba &quot;%1&quot; írásakor: %2</translation>
     </message>
     <message>
         <source>Source: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Forrás: %1</translation>
     </message>
     <message>
         <source>%1 doesn&apos;t take account of %2, so assumes it is in the normal range for wort (%3), but it is %4.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1: a képlet nem veszi figyelembe ezt: %2, ezért a sörlére jellemző tartományt (%3) feltételezi, de az érték %4.</translation>
     </message>
     <message>
         <source>%1: %2 of %3 is outside the range of the data the formula is based on (%4), so the result is an extrapolation.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1: a megadott érték (%2: %3) kívül esik a képlet alapjául szolgáló adatok tartományán (%4), ezért az eredmény extrapoláció.</translation>
     </message>
     <message>
         <source>cL</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cL</translation>
     </message>
     <message>
         <source>hL</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">hL</translation>
     </message>
     <message>
         <source>g/L</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">g/L</translation>
     </message>
     <message>
         <source>kgs|kilo|kilos|kilogram|kilograms|kilogramme|kilogrammes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">kiló|kilogramm</translation>
     </message>
     <message>
         <source>gr|grs|gm|gms|gram|grams|gramme|grammes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gr|gramm</translation>
     </message>
     <message>
         <source>milligram|milligrams|milligramme|milligrammes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">milligramm</translation>
     </message>
     <message>
         <source>lbs|pound|pounds</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">font</translation>
     </message>
     <message>
         <source>ounce|ounces</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">uncia</translation>
     </message>
     <message>
         <source>ltr|ltrs|liter|liters|litre|litres</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">liter</translation>
     </message>
     <message>
         <source>milliliter|milliliters|millilitre|millilitres</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">milliliter</translation>
     </message>
     <message>
         <source>centiliter|centiliters|centilitre|centilitres</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">centiliter</translation>
     </message>
     <message>
         <source>hectoliter|hectoliters|hectolitre|hectolitres</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">hektoliter</translation>
     </message>
     <message>
         <source>bbls|barrel|barrels</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">barrel|barrels</translation>
     </message>
     <message>
         <source>gals|gallon|gallons</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gallon</translation>
     </message>
     <message>
         <source>qts|quart|quarts</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">kvart</translation>
     </message>
     <message>
         <source>pts|pint|pints</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pint</translation>
     </message>
     <message>
         <source>cups</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">csésze</translation>
     </message>
     <message>
         <source>fluid ounce|fluid ounces</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">folyékony uncia</translation>
     </message>
     <message>
         <source>tbsps|tablespoon|tablespoons</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ek|evőkanál</translation>
     </message>
     <message>
         <source>tsps|teaspoon|teaspoons</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">tk|teáskanál</translation>
     </message>
     <message>
         <source>centimeter|centimeters|centimetre|centimetres</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">centiméter|centi</translation>
     </message>
     <message>
         <source>millimeter|millimeters|millimetre|millimetres</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">milliméter|milli</translation>
     </message>
     <message>
         <source>meter|meters|metre|metres</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">méter</translation>
     </message>
     <message>
         <source>inch|inches|&quot;|″</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">hüvelyk|col</translation>
     </message>
     <message>
         <source>foot|feet|&apos;|′</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">láb</translation>
     </message>
     <message>
         <source>m|mins|minute|minutes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">p|min</translation>
     </message>
     <message>
         <source>w|wk|wks|week</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">hetek</translation>
     </message>
     <message>
         <source>d|day</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">napok</translation>
     </message>
     <message>
         <source>h|hrs|hour|hours</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ó|h</translation>
     </message>
     <message>
         <source>sec|secs|second|seconds</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">mp|másodperc</translation>
     </message>
     <message>
         <source>point|pt|pts|GU</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pt|pts</translation>
     </message>
     <message>
         <source>vols|volume|volumes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">térfogat</translation>
     </message>
 </context>
 <context>
@@ -8257,7 +8281,7 @@ Program will now exit.</source>
     </message>
     <message>
         <source>First wort hopping</source>
-        <translation>Cefrézve komlózás</translation>
+        <translation type="unfinished">Első sörlé komlózása</translation>
     </message>
     <message>
         <source>You should now have %1 wort.</source>
@@ -8273,11 +8297,11 @@ Program will now exit.</source>
     </message>
     <message>
         <source>Boil or steep </source>
-        <translation>Forralás vagy máslás </translation>
+        <translation type="unfinished">Forralás vagy áztatás </translation>
     </message>
     <message>
         <source>Boil/steep fermentables</source>
-        <translation>Erjeszthető anyagok forralása/máslása</translation>
+        <translation type="unfinished">Erjeszthető anyagok forralása/áztatása</translation>
     </message>
     <message>
         <source>to the boil at knockout.</source>
@@ -8395,23 +8419,23 @@ Végleges mennyiség az elsődleges erjesztőben: %1</translation>
     </message>
     <message>
         <source>Partial Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Részleges cefrézés</translation>
     </message>
     <message>
         <source>All Grain</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Csak malátából (all grain)</translation>
     </message>
     <message>
         <source>Cider</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Almabor</translation>
     </message>
     <message>
         <source>Kombucha</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kombucha</translation>
     </message>
     <message>
         <source>Soda</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Üdítőital</translation>
     </message>
     <message>
         <source>Other</source>
@@ -8419,7 +8443,7 @@ Végleges mennyiség az elsődleges erjesztőben: %1</translation>
     </message>
     <message>
         <source>Mead</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mézbor</translation>
     </message>
     <message>
         <source>Wine</source>
@@ -8467,11 +8491,11 @@ Végleges mennyiség az elsődleges erjesztőben: %1</translation>
     </message>
     <message>
         <source>Remove %1 from recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 eltávolítása a receptből</translation>
     </message>
     <message>
         <source>ID in DB</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Azonosító az adatbázisban</translation>
     </message>
     <message>
         <source>ABV</source>
@@ -8479,31 +8503,31 @@ Végleges mennyiség az elsődleges erjesztőben: %1</translation>
     </message>
     <message>
         <source>Age</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Érlelés</translation>
     </message>
     <message>
         <source>Age Temp</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Érlelési hőm.</translation>
     </message>
     <message>
         <source>Ancestor ID</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Előd azonosítója</translation>
     </message>
     <message>
         <source>Apparent Attenuation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Látszólagos erjedésfok</translation>
     </message>
     <message>
         <source>Assistant Brewer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Segédsörfőző</translation>
     </message>
     <message>
         <source>BatchSize</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Főzetméret</translation>
     </message>
     <message>
         <source>Beer Acidity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sör savassága</translation>
     </message>
     <message>
         <source>Boil</source>
@@ -8511,11 +8535,11 @@ Végleges mennyiség az elsődleges erjesztőben: %1</translation>
     </message>
     <message>
         <source>Boil Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fajsúly forraláskor</translation>
     </message>
     <message>
         <source>Boil ID</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Forralás azonosítója</translation>
     </message>
     <message>
         <source>Boil Volume</source>
@@ -8527,23 +8551,23 @@ Végleges mennyiség az elsődleges erjesztőben: %1</translation>
     </message>
     <message>
         <source>Calculations Enabled</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Számítások engedélyezve</translation>
     </message>
     <message>
         <source>Calories Per Liter</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Energiatartalom literenként</translation>
     </message>
     <message>
         <source>Calories Per US Pint</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Energiatartalom amerikai pintenként</translation>
     </message>
     <message>
         <source>Carbonation Temperature</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szénsavasítás hőmérséklete</translation>
     </message>
     <message>
         <source>Carbonation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szénsavtartalom</translation>
     </message>
     <message>
         <source>Date</source>
@@ -8559,11 +8583,11 @@ Végleges mennyiség az elsődleges erjesztőben: %1</translation>
     </message>
     <message>
         <source>Equipment ID</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Felszerelés azonosítója</translation>
     </message>
     <message>
         <source>Fermentable Additions</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Erjeszthető anyagok adagolása</translation>
     </message>
     <message>
         <source>Fermentation</source>
@@ -8571,7 +8595,7 @@ Végleges mennyiség az elsődleges erjesztőben: %1</translation>
     </message>
     <message>
         <source>Fermentation ID</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Erjesztés azonosítója</translation>
     </message>
     <message>
         <source>Final Volume</source>
@@ -8579,23 +8603,23 @@ Végleges mennyiség az elsődleges erjesztőben: %1</translation>
     </message>
     <message>
         <source>Forced Carbonation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kényszerített szénsavasítás</translation>
     </message>
     <message>
         <source>Grains In Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gabona a cefrében</translation>
     </message>
     <message>
         <source>Grains</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gabonák</translation>
     </message>
     <message>
         <source>Hop Additions</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Komlóadagolások</translation>
     </message>
     <message>
         <source>IBUs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">IBU</translation>
     </message>
     <message>
         <source>Instructions</source>
@@ -8603,7 +8627,7 @@ Végleges mennyiség az elsődleges erjesztőben: %1</translation>
     </message>
     <message>
         <source>Keg Priming Factor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hordós szénsavasítási tényező</translation>
     </message>
     <message>
         <source>Locked</source>
@@ -8615,11 +8639,11 @@ Végleges mennyiség az elsődleges erjesztőben: %1</translation>
     </message>
     <message>
         <source>Mash ID</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cefrézés azonosítója</translation>
     </message>
     <message>
         <source>Misc Additions</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Egyéb adagolások</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -8627,31 +8651,31 @@ Végleges mennyiség az elsődleges erjesztőben: %1</translation>
     </message>
     <message>
         <source>Points</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pont</translation>
     </message>
     <message>
         <source>Post Boil Volume</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Forralás utáni mennyiség</translation>
     </message>
     <message>
         <source>Priming Sugar Equiv</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szénsavasító cukor egyenérték</translation>
     </message>
     <message>
         <source>Priming Sugar Name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szénsavasító cukor neve</translation>
     </message>
     <message>
         <source>Style ID</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Stílus azonosítója</translation>
     </message>
     <message>
         <source>Taste Notes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kóstolási jegyzetek</translation>
     </message>
     <message>
         <source>Taste Rating</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ízértékelés</translation>
     </message>
     <message>
         <source>Type</source>
@@ -8659,11 +8683,11 @@ Végleges mennyiség az elsődleges erjesztőben: %1</translation>
     </message>
     <message>
         <source>Wort From Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sörlé a cefréből</translation>
     </message>
     <message>
         <source>Yeast Additions</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Élesztőadagolások</translation>
     </message>
     <message>
         <source>No</source>
@@ -8679,95 +8703,95 @@ Végleges mennyiség az elsődleges erjesztőben: %1</translation>
     </message>
     <message>
         <source>Put %1 %2 into mash%3.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Adj %1 %2 összetevőt a cefréhez%3.</translation>
     </message>
     <message>
         <source>Put %1 %2 into first wort%3.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Adj %1 %2 összetevőt az első sörléhez%3.</translation>
     </message>
     <message>
         <source>Steep %1 %2 in wort%3.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Áztass %1 %2 összetevőt a sörlében%3.</translation>
     </message>
     <message>
         <source>Put %1 %2 into boil%3.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Adj %1 %2 összetevőt a forraláshoz%3.</translation>
     </message>
     <message>
         <source>Put %1 %2 into primary%3.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Adj %1 %2 összetevőt az elsődleges erjesztőbe%3.</translation>
     </message>
     <message>
         <source>Put %1 %2 into secondary%3.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Adj %1 %2 összetevőt a másodlagos erjesztőbe%3.</translation>
     </message>
     <message>
         <source>Use %1 %2 at bottling%3.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Használj %1 %2 összetevőt palackozáskor%3.</translation>
     </message>
     <message>
         <source> at end of %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"> a szakasz végén (%1)</translation>
     </message>
     <message>
         <source> for %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"> %1 időtartamra</translation>
     </message>
     <message>
         <source>%1 addition</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 hozzáadása</translation>
     </message>
     <message>
         <source>Brew Logs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Főzési naplók</translation>
     </message>
     <message>
         <source>Date Created</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Létrehozás dátuma</translation>
     </message>
     <message>
         <source>Base Water Profile</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kiindulási vízprofil</translation>
     </message>
     <message>
         <source>Base Water Profile ID</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kiindulási vízprofil azonosítója</translation>
     </message>
     <message>
         <source>Target Water Profile</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cél vízprofil</translation>
     </message>
     <message>
         <source>Target Water Profile ID</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cél vízprofil azonosítója</translation>
     </message>
     <message>
         <source>IBU Formula</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">IBU-képlet</translation>
     </message>
     <message>
         <source>Percentage reverse-osmosis water in mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fordított ozmózisú víz aránya a cefrézővízben (%)</translation>
     </message>
     <message>
         <source>Percentage reverse-osmosis water in sparge</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fordított ozmózisú víz aránya a máslóvízben (%)</translation>
     </message>
     <message>
         <source>Put %1 %2 into fermentor%3.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Adj %1 %2 összetevőt az erjesztőbe%3.</translation>
     </message>
     <message>
         <source>Add %1 to the mash tun.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tedd a cefrézőedénybe: %1.</translation>
     </message>
     <message>
         <source>Bring %1 for upcoming infusions.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Melegíts vizet a következő infúziókhoz: %1.</translation>
     </message>
     <message>
         <source>Do first wort hopping with %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az első sörlé komlózásához használd: %1.</translation>
     </message>
     <message>
         <source>%1 water to %2</source>
@@ -8779,47 +8803,49 @@ Végleges mennyiség az elsődleges erjesztőben: %1</translation>
     </message>
     <message>
         <source>Target Mash pH</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cél cefre-pH</translation>
     </message>
     <message>
         <source>Keep Water in Sync</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Víz szinkronban tartása</translation>
     </message>
     <message>
         <source>Use Mash Profile in FG Calculation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cefrézési profil használata az FG számításában</translation>
     </message>
     <message>
         <source>Expected Wort Clarity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Várható sörlétisztaság</translation>
     </message>
     <message>
         <source>
 You anticipate losing %1 with the hops.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">
+A komlóval várhatóan elvesző mennyiség: %1.</translation>
     </message>
     <message>
         <source>Packaged Volume</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kiszerelt mennyiség</translation>
     </message>
     <message>
         <source>plus %1 extra, which will stay in the hot liquor tank</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">plusz %1 többlet, amely a forróvíztartályban marad</translation>
     </message>
     <message>
         <source>
 Allow for losing about %1 between the fermenter and packaging (what is left in the fermenter, including with any dry hops, and in any aging or packaging vessel).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">
+Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az erjesztőben marad, a hidegkomlóval együtt, illetve az érlelő- vagy kiszerelőtartályban).</translation>
     </message>
     <message numerus="yes">
         <source>Used in %n recipe(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>%n recept használja</numerusform>
         </translation>
     </message>
     <message>
         <source>Treat Mash and Sparge Water Separately</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cefrézővíz és máslóvíz külön kezelése</translation>
     </message>
     <message>
         <source>%1 for %2</source>
@@ -8827,50 +8853,50 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>%1 of %2 %3 yeast, </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 %2 élesztő (%3), </translation>
     </message>
     <message>
         <source>%1 of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 / %2</translation>
     </message>
     <message>
         <source>the souring culture</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">a savanyító kultúra</translation>
     </message>
     <message>
         <source> and </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"> és </translation>
     </message>
     <message>
         <source>Cool the wort to %1 (after a short boil if you are pasteurising it first) and pitch %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hűtsd le a sörlevet erre a hőmérsékletre: %1 (ha előbb pasztőrözöd, rövid forralás után), és oltsd be ezzel: %2.</translation>
     </message>
     <message>
         <source>Bring the mash to %1 and pitch %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Állítsd be a cefre hőmérsékletét (%1), és oltsd be ezzel: %2.</translation>
     </message>
     <message>
         <source>The pH at the start should be about %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A kezdeti pH kb. %1 legyen.</translation>
     </message>
     <message>
         <source>Hold for about %1, or until the pH reaches %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tartsd így kb. %1 ideig, vagy amíg a pH el nem éri a(z) %2 értéket.</translation>
     </message>
     <message>
         <source>Hold for %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tartsd így %1 ideig.</translation>
     </message>
     <message>
         <source>IBU Range Warning</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">IBU-tartomány figyelmeztetés</translation>
     </message>
 </context>
 <context>
     <name>RecipeAddition</name>
     <message>
         <source>Recipe Addition</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Receptadagolás</translation>
     </message>
     <message>
         <source>Stage</source>
@@ -8882,15 +8908,15 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Add At Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hozzáadás ennél a fajsúlynál</translation>
     </message>
     <message>
         <source>Add At Acidity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hozzáadás ennél a savasságnál</translation>
     </message>
     <message>
         <source>Duration</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Időtartam</translation>
     </message>
     <message>
         <source>Mash</source>
@@ -8906,7 +8932,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Package</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kiszerelés</translation>
     </message>
     <message>
         <source>Time</source>
@@ -8925,11 +8951,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>RecipeAdditionFermentable</name>
     <message>
         <source>Fermentable Addition</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Erjeszthető anyag adagolása</translation>
     </message>
     <message>
         <source>Addition of %1 fermentable</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 erjeszthető anyag adagolása</translation>
     </message>
     <message>
         <source>Fermentable</source>
@@ -8980,26 +9006,26 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Yield Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hozam szükséges</translation>
     </message>
     <message>
         <source>The yield of %1 has not been changed, because a fermentable needs to have a yield.  If it does not contribute anything to gravity (eg rice hulls), set the yield to 0.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 hozama nem változott, mert az erjeszthető anyagoknak kell, hogy legyen hozamuk.  Ha semmivel sem járul hozzá a fajsúlyhoz (pl. rizshéj), a hozamot állítsd 0-ra.</translation>
     </message>
     <message>
         <source>Invalid Yield</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Érvénytelen hozam</translation>
     </message>
     <message>
         <source>The yield of %1 has not been changed, because it needs to be between 0% and 100%.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 hozama nem változott, mert 0% és 100% között kell lennie.</translation>
     </message>
 </context>
 <context>
     <name>RecipeAdditionHop</name>
     <message>
         <source>Hop Addition</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Komlóadagolás</translation>
     </message>
     <message>
         <source>Mash</source>
@@ -9007,7 +9033,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>First Wort</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Első sörlé</translation>
     </message>
     <message>
         <source>Boil</source>
@@ -9015,7 +9041,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Post-Boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Forralás után</translation>
     </message>
     <message>
         <source>Dry Hop</source>
@@ -9023,7 +9049,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Addition of %1 hop</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 komló adagolása</translation>
     </message>
     <message>
         <source>Hop</source>
@@ -9087,28 +9113,31 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message>
         <source>%L1 IBU from isomerization during the boil
 %L2 IBU from isomerization after flameout</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%L1 IBU a forralás közbeni izomerizációból
+%L2 IBU a forralás befejezése utáni izomerizációból</translation>
     </message>
     <message>
         <source>
 %L1 IBU from other bittering compounds (mostly oxidized alpha acids)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">
+%L1 IBU egyéb keserítő vegyületekből (főleg oxidált alfasavakból)</translation>
     </message>
     <message>
         <source>
 (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">
+(%1)</translation>
     </message>
     <message>
         <source>%1 does not model bitterness from hops added after flameout, so this addition gives no IBUs.  Select the mIBU or SMPH formula in Edit &gt; Options to include it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1: ez a képlet nem modellezi a forralás befejezése után adagolt komló keserűségét, ezért ez az adagolás nem ad IBU-t.  Ha figyelembe szeretnéd venni, válaszd az mIBU vagy az SMPH képletet a Szerkesztés &gt; Beállítások menüpontban.</translation>
     </message>
 </context>
 <context>
     <name>RecipeAdditionMisc</name>
     <message>
         <source>Misc Addition</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Egyéb adagolás</translation>
     </message>
     <message>
         <source>Mash</source>
@@ -9120,7 +9149,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Addition of %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 adagolása</translation>
     </message>
     <message>
         <source>Primary</source>
@@ -9140,7 +9169,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Use </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Felhasználás </translation>
     </message>
 </context>
 <context>
@@ -9189,7 +9218,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>RecipeAdditionYeast</name>
     <message>
         <source>Yeast Addition</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Élesztőadagolás</translation>
     </message>
     <message>
         <source>Mash</source>
@@ -9201,11 +9230,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Addition of %1 yeast</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 élesztő adagolása</translation>
     </message>
     <message>
         <source>Add To Secondary</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Másodlagos erjesztőbe</translation>
     </message>
     <message>
         <source>Attenuation</source>
@@ -9217,11 +9246,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Times Cultured</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tenyésztések száma</translation>
     </message>
     <message>
         <source>Cell Count</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sejtszám</translation>
     </message>
     <message>
         <source>No</source>
@@ -9313,43 +9342,43 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>RecipeExtrasWidget</name>
     <message>
         <source>Change Brewer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sörfőző módosítása</translation>
     </message>
     <message>
         <source>Change Assistant Brewer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Segédsörfőző módosítása</translation>
     </message>
     <message>
         <source>Change Taste Rating</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ízértékelés módosítása</translation>
     </message>
     <message>
         <source>Change Age</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Érlelés módosítása</translation>
     </message>
     <message>
         <source>Change Age Temp</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Érlelési hőmérséklet módosítása</translation>
     </message>
     <message>
         <source>Change Date</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dátum módosítása</translation>
     </message>
     <message>
         <source>Change Carbonation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szénsavtartalom módosítása</translation>
     </message>
     <message>
         <source>Change pH</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pH módosítása</translation>
     </message>
     <message>
         <source>Change Apparent Attenuation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Látszólagos erjedésfok módosítása</translation>
     </message>
     <message>
         <source>Calories/33cl</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Energiatartalom/33 cl</translation>
     </message>
     <message>
         <source>Calories/12oz</source>
@@ -9357,7 +9386,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Change Expected Wort Clarity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Várható sörlétisztaság módosítása</translation>
     </message>
 </context>
 <context>
@@ -9440,7 +9469,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Yield</source>
-        <translation>Süllyedés</translation>
+        <translation type="unfinished">Hozam</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -9632,15 +9661,15 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Bitterness</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Keserűség</translation>
     </message>
     <message>
         <source>Target</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Célérték</translation>
     </message>
     <message>
         <source>Total</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Összesen</translation>
     </message>
     <message>
         <source>Recipe</source>
@@ -9648,7 +9677,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Add During</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Adagolás szakasza</translation>
     </message>
     <message>
         <source>Extract Yield Dry Basis Fine Grind (DBFG)</source>
@@ -9663,11 +9692,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>RecipeNotesWidget</name>
     <message>
         <source>Edit Notes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Megjegyzések szerkesztése</translation>
     </message>
     <message>
         <source>Edit Taste Notes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kóstolási jegyzetek szerkesztése</translation>
     </message>
 </context>
 <context>
@@ -9754,7 +9783,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message numerus="yes">
         <source>Note that this includes %n locked recipe(s): %1.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>Ebben %n zárolt recept is szerepel: %1.</numerusform>
         </translation>
     </message>
 </context>
@@ -9762,27 +9791,27 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>RecipeWaterWidget</name>
     <message>
         <source>Minimum expected concentration is %1 ppm</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A várható legkisebb koncentráció %1 ppm</translation>
     </message>
     <message>
         <source>In range for target profile.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A célprofilnak megfelelő.</translation>
     </message>
     <message>
         <source>Maximum expected concentration is %1 ppm</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A várható legnagyobb koncentráció %1 ppm</translation>
     </message>
     <message>
         <source>PPM</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">PPM</translation>
     </message>
     <message>
         <source>Too low for target profile.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A célprofilhoz képest túl alacsony.</translation>
     </message>
     <message>
         <source>Too high for target profile.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A célprofilhoz képest túl magas.</translation>
     </message>
     <message>
         <source>Auto-Adjust undone.</source>
@@ -9791,60 +9820,60 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message numerus="yes">
         <source>See the &lt;i&gt;Auto-Adjust Notes&lt;/i&gt; tab below for details (%n item(s)).</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>A részleteket (%n tétel) lásd lent, az &lt;i&gt;Automatikus igazítás megjegyzései&lt;/i&gt; lapon.</numerusform>
         </translation>
     </message>
     <message>
         <source>The value shown is the pH set on the recipe&apos;s mash.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A megjelenített érték a recept cefréjénél beállított pH.</translation>
     </message>
     <message>
         <source>Turn off keeping water agents in sync</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vízkezelő anyagok szinkronban tartásának kikapcsolása</translation>
     </message>
     <message>
         <source>Turn on keeping water agents in sync</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vízkezelő anyagok szinkronban tartásának bekapcsolása</translation>
     </message>
     <message>
         <source>Auto-adjust water agents</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vízkezelő anyagok automatikus igazítása</translation>
     </message>
     <message>
         <source>Could not adjust the water agents yet: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A vízkezelő anyagok még nem igazíthatók: %1</translation>
     </message>
     <message>
         <source>Could not adjust the water agents, so nothing has been changed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A vízkezelő anyagok igazítása nem sikerült, ezért semmi sem változott: %1</translation>
     </message>
     <message>
         <source>target profile &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">célprofil (&quot;%1&quot;)</translation>
     </message>
     <message>
         <source>target mash pH</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cél cefre-pH</translation>
     </message>
     <message>
         <source>The water agents already match %1 as closely as they can.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A vízkezelő anyagok már a lehető legjobban megfelelnek ennek: %1.</translation>
     </message>
     <message>
         <source>Water agents adjusted to match %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A vízkezelő anyagok igazítva ehhez: %1.</translation>
     </message>
     <message>
         <source>Water agents adjusted for %1, but some things need checking.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A vízkezelő anyagok igazítva ehhez: %1, de néhány dolgot ellenőrizni kell.</translation>
     </message>
     <message>
         <source>Predicted mash pH is %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A cefre várható pH-ja %1.</translation>
     </message>
     <message>
         <source>Change how water agents are added</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vízkezelő anyagok adagolási módjának módosítása</translation>
     </message>
 </context>
 <context>
@@ -9859,11 +9888,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Please enter a wort correction factor between %1 and %2.  (If you have not measured it for your refractometer, %3 is a typical value.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Adj meg egy %1 és %2 közötti sörlé-korrekciós tényezőt.  (Ha a refraktométeredhez nem mérted ki, %3 a jellemző érték.)</translation>
     </message>
     <message>
         <source>Your original reading and hydrometer OG imply a wort correction factor of %1.  (The calculations use the hydrometer OG.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A kezdeti leolvasás és a fajsúlymérővel mért OG alapján a sörlé-korrekciós tényező %1.  (A számítások a fajsúlymérővel mért OG-t használják.)</translation>
     </message>
 </context>
 <context>
@@ -9919,30 +9948,30 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>ScaleRecipeEquipmentPage</name>
     <message>
         <source>Select Equipment</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Felszerelés kiválasztása</translation>
     </message>
     <message>
         <source>The recipe will be scaled to match the batch size and efficiency of the selected equipment</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A program a recept mennyiségeit a kiválasztott felszerelés főzetméretéhez és kihozatali arányához igazítja</translation>
     </message>
     <message>
         <source>New Equipment</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új felszerelés</translation>
     </message>
     <message>
         <source>New Efficiency (%)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új kihozatali arány (%)</translation>
     </message>
 </context>
 <context>
     <name>ScaleRecipeIntroPage</name>
     <message>
         <source>Scale Recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Recept arányítása</translation>
     </message>
     <message>
         <source>This wizard will help you scale a recipe to another size or efficiency.  Select another equipment with the new batch size and/or efficiency and the wizard will scale the recipe ingredients automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ez a varázsló segít a recept átméretezésében más főzetméretre vagy kihozatali arányra.  Válassz egy másik felszerelést az új főzetmérettel és/vagy kihozatali aránnyal, és a varázsló automatikusan átszámítja a recept összetevőit.</translation>
     </message>
 </context>
 <context>
@@ -9957,15 +9986,15 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>The recipe has been scaled.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A recept arányítása megtörtént.</translation>
     </message>
     <message>
         <source>The mash is kept in sync with the recipe, so its water amounts and temperatures will be recalculated automatically.  Check the mash editor for any problems.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A cefre szinkronban van a recepttel, ezért a vízmennyiségek és hőmérsékletek automatikusan újraszámítódnak.  Ellenőrizd a cefrézés szerkesztőben, nincs-e valamilyen probléma.</translation>
     </message>
     <message>
         <source>The amounts of water in the mash have not been changed, so you will probably need to use Auto-Adjust in the mash editor to work out new ones.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A cefre vízmennyiségei nem változtak, ezért valószínűleg a cefrézés szerkesztő automatikus igazítás funkciójával kell újakat kiszámítanod.</translation>
     </message>
 </context>
 <context>
@@ -10002,30 +10031,30 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>End Acidity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Végső savasság</translation>
     </message>
     <message>
         <source>End Temperature</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Végső hőmérséklet</translation>
     </message>
     <message>
         <source>Start Acidity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kezdeti savasság</translation>
     </message>
 </context>
 <context>
     <name>StepExtended</name>
     <message>
         <source>Extended Step</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kibővített lépés</translation>
     </message>
     <message>
         <source>Start Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kezdeti fajsúly</translation>
     </message>
     <message>
         <source>End Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Végső fajsúly</translation>
     </message>
 </context>
 <context>
@@ -10058,11 +10087,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>StockCheckTableModel</name>
     <message>
         <source>%1 past best before date</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 lejárt minőségmegőrzési idejű</translation>
     </message>
     <message>
         <source>Also %1 in stock, measured differently</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">További %1 készleten, más mértékegységben mérve</translation>
     </message>
     <message>
         <source>None</source>
@@ -10070,15 +10099,15 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Can&apos;t compare</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nem összehasonlítható</translation>
     </message>
     <message>
         <source>Some of the stock of this ingredient is measured differently from the way it is measured in the recipe (eg by volume rather than by weight), so we can&apos;t tell how much more you need.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az összetevő készletének egy része másképp van mérve, mint a receptben (pl. térfogat szerint tömeg helyett), ezért nem állapítható meg, mennyire van még szükséged.</translation>
     </message>
     <message>
         <source>Type</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Típus</translation>
     </message>
     <message>
         <source>Ingredient</source>
@@ -10086,15 +10115,15 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Needed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szükséges</translation>
     </message>
     <message>
         <source>In Stock</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Készleten</translation>
     </message>
     <message>
         <source>To Buy</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Megveendő</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -10102,62 +10131,62 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>No recipe selected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nincs kiválasztott recept.</translation>
     </message>
     <message>
         <source>This recipe does not have any ingredients yet.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ebben a receptben még nincsenek összetevők.</translation>
     </message>
     <message>
         <source>You have enough of everything in stock to brew this.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mindenből van elég készleten a főzéshez.</translation>
     </message>
     <message numerus="yes">
         <source>%n ingredient(s) to buy.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>%n összetevőt kell megvenni.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>For %n ingredient(s), some stock is measured differently from the recipe.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>%n összetevő készletének egy része másképp van mérve, mint a receptben.</numerusform>
         </translation>
     </message>
     <message>
         <source>You need to check these yourself.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezeket neked kell ellenőrizned.</translation>
     </message>
     <message>
         <source>Stock Check</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Készletellenőrzés</translation>
     </message>
     <message>
         <source>Number of batches: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Főzetek száma: %1</translation>
     </message>
     <message>
         <source>Only showing what needs to be bought</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Csak a megveendő tételek láthatók</translation>
     </message>
     <message>
         <source>%1 on order</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 megrendelve</translation>
     </message>
 </context>
 <context>
     <name>StockPurchase</name>
     <message>
         <source>Date Ordered</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Rendelés dátuma</translation>
     </message>
     <message>
         <source>Date Received</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beérkezés dátuma</translation>
     </message>
     <message>
         <source>Best Before Date</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Minőségmegőrzési dátum</translation>
     </message>
     <message>
         <source>Supplier</source>
@@ -10165,19 +10194,19 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Quantity Ordered</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Rendelt mennyiség</translation>
     </message>
     <message>
         <source>Purchase Price</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beszerzési ár</translation>
     </message>
     <message>
         <source>Purchase Tax</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beszerzési adó</translation>
     </message>
     <message>
         <source>Shipping Cost</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szállítási költség</translation>
     </message>
     <message>
         <source>Ingredient</source>
@@ -10189,18 +10218,18 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Note</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Megjegyzés</translation>
     </message>
 </context>
 <context>
     <name>StockPurchaseEditor</name>
     <message>
         <source>Date Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dátum szükséges</translation>
     </message>
     <message>
         <source>Please set the date ordered or the date received (or both) before saving.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mentés előtt add meg a rendelés vagy a beérkezés dátumát (vagy mindkettőt).</translation>
     </message>
 </context>
 <context>
@@ -10214,14 +10243,14 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>StockPurchaseFermentableEditor</name>
     <message>
         <source>Fermentable Stock Purchase Editor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Erjeszthető anyag beszerzésének szerkesztése</translation>
     </message>
 </context>
 <context>
     <name>StockPurchaseHop</name>
     <message>
         <source>Alpha Acid</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alfasav</translation>
     </message>
     <message>
         <source>Form</source>
@@ -10236,14 +10265,14 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>StockPurchaseHopEditor</name>
     <message>
         <source>Hop Stock Purchase Editor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Komlóbeszerzés szerkesztése</translation>
     </message>
 </context>
 <context>
     <name>StockPurchaseMiscEditor</name>
     <message>
         <source>Misc Stock Purchase Editor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Egyéb beszerzés szerkesztése</translation>
     </message>
 </context>
 <context>
@@ -10281,7 +10310,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>StockPurchaseYeastEditor</name>
     <message>
         <source>Yeast Stock Purchase Editor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Élesztőbeszerzés szerkesztése</translation>
     </message>
 </context>
 <context>
@@ -10296,31 +10325,31 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Quantity Used</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Felhasznált mennyiség</translation>
     </message>
     <message>
         <source>Reason</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ok</translation>
     </message>
     <message>
         <source>Used</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Felhasználva</translation>
     </message>
     <message>
         <source>Lost</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elveszett</translation>
     </message>
     <message>
         <source>Disposed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kidobva</translation>
     </message>
     <message>
         <source>Stock Use</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Készletfelhasználás</translation>
     </message>
     <message>
         <source>Comment</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Megjegyzés</translation>
     </message>
     <message>
         <source>Brew Log</source>
@@ -10328,28 +10357,28 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Brew Log ID</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Főzési napló azonosítója</translation>
     </message>
 </context>
 <context>
     <name>StockUseFermentableEditor</name>
     <message>
         <source>%1 Stock Use Editor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Készletfelhasználás szerkesztése (%1)</translation>
     </message>
 </context>
 <context>
     <name>StockUseHopEditor</name>
     <message>
         <source>%1 Stock Use Editor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Készletfelhasználás szerkesztése (%1)</translation>
     </message>
 </context>
 <context>
     <name>StockUseMiscEditor</name>
     <message>
         <source>%1 Stock Use Editor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Készletfelhasználás szerkesztése (%1)</translation>
     </message>
 </context>
 <context>
@@ -10371,30 +10400,30 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>StockUseYeastEditor</name>
     <message>
         <source>%1 Stock Use Editor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Készletfelhasználás szerkesztése (%1)</translation>
     </message>
 </context>
 <context>
     <name>Style</name>
     <message>
         <source>Beer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sör</translation>
     </message>
     <message>
         <source>Cider</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Almabor</translation>
     </message>
     <message>
         <source>Mead</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mézbor</translation>
     </message>
     <message>
         <source>Kombucha</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kombucha</translation>
     </message>
     <message>
         <source>Soda</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Üdítőital</translation>
     </message>
     <message>
         <source>Wine</source>
@@ -10442,15 +10471,15 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Max ABV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Max. ABV</translation>
     </message>
     <message>
         <source>Min ABV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Min. ABV</translation>
     </message>
     <message>
         <source>Appearance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Megjelenés</translation>
     </message>
     <message>
         <source>Aroma</source>
@@ -10458,31 +10487,31 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Max Carb</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Max. szénsav</translation>
     </message>
     <message>
         <source>Min Carb</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Min. szénsav</translation>
     </message>
     <message>
         <source>Max Color</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Max. szín</translation>
     </message>
     <message>
         <source>Min Color</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Min. szín</translation>
     </message>
     <message>
         <source>Examples</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Példák</translation>
     </message>
     <message>
         <source>Max FG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Max. FG</translation>
     </message>
     <message>
         <source>Min FG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Min. FG</translation>
     </message>
     <message>
         <source>Flavor</source>
@@ -10490,19 +10519,19 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Max IBU</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Max. IBU</translation>
     </message>
     <message>
         <source>Min IBU</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Min. IBU</translation>
     </message>
     <message>
         <source>Ingredients</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Összetevők</translation>
     </message>
     <message>
         <source>Mouthfeel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szájérzet</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -10510,19 +10539,19 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Max OG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Max. OG</translation>
     </message>
     <message>
         <source>Min OG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Min. OG</translation>
     </message>
     <message>
         <source>Overall Impression</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Összbenyomás</translation>
     </message>
     <message>
         <source>Type String</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Típus szövege</translation>
     </message>
 </context>
 <context>
@@ -10551,31 +10580,31 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>TimerDialog</name>
     <message>
         <source>Addition Timer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Adagolási időzítő</translation>
     </message>
     <message>
         <source>Set Addition Time(min):</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Adagolás ideje (perc):</translation>
     </message>
     <message>
         <source>Time Remaining:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hátralévő idő:</translation>
     </message>
     <message>
         <source>Notes: </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Megjegyzések: </translation>
     </message>
     <message>
         <source>Notes...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Megjegyzések...</translation>
     </message>
     <message>
         <source>Set Alarm sound</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Riasztási hang beállítása</translation>
     </message>
     <message>
         <source>Stop Alarm</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Riasztás leállítása</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -10586,18 +10615,18 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>TimerListDialog</name>
     <message>
         <source>Addition Timers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Adagolási időzítők</translation>
     </message>
 </context>
 <context>
     <name>TimerMainDialog</name>
     <message>
         <source>Main Boil Timer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fő forralási időzítő</translation>
     </message>
     <message>
         <source>Add Timer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Időzítő hozzáadása</translation>
     </message>
     <message>
         <source>Start</source>
@@ -10609,91 +10638,91 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Reset</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Visszaállítás</translation>
     </message>
     <message>
         <source>Hide Timers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Időzítők elrejtése</translation>
     </message>
     <message>
         <source>Show Timers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Időzítők mutatása</translation>
     </message>
     <message>
         <source>Cancel Timers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Időzítők törlése</translation>
     </message>
     <message>
         <source>Load Current Recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aktuális recept betöltése</translation>
     </message>
     <message>
         <source>Set Boil Timer (mins):</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Forralási időzítő (perc):</translation>
     </message>
     <message>
         <source>Set Boil Time Here</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Itt add meg a forralási időt</translation>
     </message>
     <message>
         <source>Limit Alarm Ring Time </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Riasztás hosszának korlátozása </translation>
     </message>
     <message>
         <source>Alarm Ring Time (secs):</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Riasztás hossza (másodperc):</translation>
     </message>
     <message>
         <source>No Timers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nincsenek időzítők</translation>
     </message>
     <message>
         <source>There are currently no timers to show.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jelenleg nincs megjeleníthető időzítő.</translation>
     </message>
     <message>
         <source>KNOCKOUT</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">FORRALÁS VÉGE</translation>
     </message>
     <message>
         <source>Active Timers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aktív időzítők</translation>
     </message>
     <message>
         <source>You currently have active timers, would you like to replace them or add to them?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jelenleg vannak aktív időzítőid. Lecseréled őket, vagy hozzáadod az újakat?</translation>
     </message>
     <message>
         <source>Replace</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Csere</translation>
     </message>
     <message>
         <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hozzáadás</translation>
     </message>
     <message>
         <source>%1 of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 / %2</translation>
     </message>
     <message>
         <source>%1 hop addition is already timed and has been ignored.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 komlóadagoláshoz már van időzítő, ezért kimaradt.</translation>
     </message>
     <message>
         <source>%1 hop additions are already timed and have been ignored.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 komlóadagoláshoz már van időzítő, ezért kimaradtak.</translation>
     </message>
     <message>
         <source>Duplicate Timers Ignored</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ismétlődő időzítők kihagyva</translation>
     </message>
     <message>
         <source>No Addition Timers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nincsenek adagolási időzítők</translation>
     </message>
     <message>
         <source>There are no boil additions, so no timers were generated.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nincs adagolás a forraláshoz, ezért nem készült időzítő.</translation>
     </message>
 </context>
 <context>
@@ -10716,19 +10745,19 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source> and </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"> és </translation>
     </message>
     <message>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hiba</translation>
     </message>
     <message>
         <source>Addition time cannot be longer than remaining boil time</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az adagolás ideje nem lehet hosszabb a hátralévő forralási időnél</translation>
     </message>
     <message>
         <source>Audio Files (*.wav)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hangfájlok (*.wav)</translation>
     </message>
 </context>
 <context>
@@ -10954,7 +10983,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Decimal Places</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tizedesjegyek</translation>
     </message>
 </context>
 <context>
@@ -10996,14 +11025,14 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>UnitSystem</name>
     <message>
         <source>Scale</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Skála</translation>
     </message>
 </context>
 <context>
     <name>Water</name>
     <message>
         <source>Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Víz</translation>
     </message>
     <message>
         <source>Name</source>
@@ -11011,19 +11040,19 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Ca</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ca</translation>
     </message>
     <message>
         <source>Cl</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cl</translation>
     </message>
     <message>
         <source>Na</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Na</translation>
     </message>
     <message>
         <source>Mg</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mg</translation>
     </message>
     <message>
         <source>pH</source>
@@ -11031,59 +11060,59 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Waters</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vizek</translation>
     </message>
     <message>
         <source>SO&lt;sub&gt;4&lt;/sub&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SO&lt;sub&gt;4&lt;/sub&gt;</translation>
     </message>
     <message>
         <source>HCO&lt;sub&gt;3&lt;/sub&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">HCO&lt;sub&gt;3&lt;/sub&gt;</translation>
     </message>
     <message>
         <source>Alkalinity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lúgosság</translation>
     </message>
     <message>
         <source>Alkalinity As HCO3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lúgosság HCO3-ként</translation>
     </message>
     <message>
         <source>Bicarbonate</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hidrogén-karbonát</translation>
     </message>
     <message>
         <source>Calcium</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kalcium</translation>
     </message>
     <message>
         <source>Carbonate</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Karbonát</translation>
     </message>
     <message>
         <source>Chloride</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Klorid</translation>
     </message>
     <message>
         <source>Fluoride</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fluorid</translation>
     </message>
     <message>
         <source>Iron</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vas</translation>
     </message>
     <message>
         <source>Magnesium</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Magnézium</translation>
     </message>
     <message>
         <source>Nitrate</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nitrát</translation>
     </message>
     <message>
         <source>Nitrite</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nitrit</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -11091,15 +11120,15 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Potassium</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kálium</translation>
     </message>
     <message>
         <source>Sodium</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nátrium</translation>
     </message>
     <message>
         <source>Sulfate</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szulfát</translation>
     </message>
     <message>
         <source>No</source>
@@ -11111,63 +11140,63 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Bicarbonate (HCO₃⁻)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hidrogén-karbonát (HCO₃⁻)</translation>
     </message>
     <message>
         <source>Calcium (Ca²⁺)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kalcium (Ca²⁺)</translation>
     </message>
     <message>
         <source>Carbonate (CO₃²⁻)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Karbonát (CO₃²⁻)</translation>
     </message>
     <message>
         <source>Chloride (Cl⁻)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Klorid (Cl⁻)</translation>
     </message>
     <message>
         <source>Copper (Cu²⁺)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Réz (Cu²⁺)</translation>
     </message>
     <message>
         <source>Iron (Fe²⁺)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vas (Fe²⁺)</translation>
     </message>
     <message>
         <source>Magnesium (Mg²⁺)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Magnézium (Mg²⁺)</translation>
     </message>
     <message>
         <source>Manganese (Mn²⁺)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mangán (Mn²⁺)</translation>
     </message>
     <message>
         <source>Nitrate (NO₃⁻)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nitrát (NO₃⁻)</translation>
     </message>
     <message>
         <source>Nitrite (NO₂⁻)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nitrit (NO₂⁻)</translation>
     </message>
     <message>
         <source>Phosphate (PO₄³⁻)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Foszfát (PO₄³⁻)</translation>
     </message>
     <message>
         <source>Potassium (K⁺)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kálium (K⁺)</translation>
     </message>
     <message>
         <source>Sodium (Na⁺)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nátrium (Na⁺)</translation>
     </message>
     <message>
         <source>Sulfate (SO₄²⁻)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szulfát (SO₄²⁻)</translation>
     </message>
     <message>
         <source>Zinc (Zn²⁺)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cink (Zn²⁺)</translation>
     </message>
 </context>
 <context>
@@ -11200,126 +11229,126 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>WaterAutoAdjuster</name>
     <message>
         <source>The recipe&apos;s mash has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A recept cefréjében nincs víz, ezért nincs mihez sókat adni.  Előbb állítsd be a cefrét (pl. a cefrézés szerkesztő automatikus igazítás funkciójával).</translation>
     </message>
     <message>
         <source>There is nothing to adjust: none of the water agents can be used to match the target profile (chalk and pickling lime are left alone), and no acid is being adjusted for mash pH.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nincs mit igazítani: egyik vízkezelő anyag sem használható a célprofil eléréséhez (a kréta és az oltott mész változatlan marad), és a cefre-pH-hoz sem kell savat igazítani.</translation>
     </message>
     <message>
         <source>%1 will be %2 ppm, compared with a target of %3 ppm.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1: %2 ppm lesz, a célérték %3 ppm.</translation>
     </message>
     <message>
         <source>The water already has more than this before any salts are added, so you might want to use more RO or distilled water.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A vízben már a sók hozzáadása előtt is több van ebből, ezért érdemes lehet több fordított ozmózisú vagy desztillált vizet használni.</translation>
     </message>
     <message>
         <source>The salts that add other ions also add this one.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A többi iont bevivő sók ezt az iont is növelik.</translation>
     </message>
     <message>
         <source>None of the salts being used adds this ion.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A használt sók egyike sem tartalmazza ezt az iont.</translation>
     </message>
     <message>
         <source>Adding more would take other ions further from their targets.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">További adagolás más ionokat távolítana el a célértéküktől.</translation>
     </message>
     <message>
         <source>To add both calcium and bicarbonate, you could add chalk (dissolved with CO₂) or pickling lime to the recipe yourself.  Auto-Adjust takes these into account, but doesn&apos;t work out how much to add.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ha kalciumot és hidrogén-karbonátot is szeretnél bevinni, te magad adhatsz a recepthez krétát (CO₂-vel feloldva) vagy oltott meszet.  Az automatikus igazítás ezeket figyelembe veszi, de a szükséges mennyiségüket nem számítja ki.</translation>
     </message>
     <message>
         <source>The mash pH can&apos;t be worked out (there needs to be some grain and some water in the mash), so no acid has been added.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A cefre-pH nem számítható ki (kell, hogy legyen gabona és víz a cefrében), ezért nem lett sav hozzáadva.</translation>
     </message>
     <message>
         <source>The strength of the %1 is not set, so no acid has been added.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A sav (%1) töménysége nincs megadva, ezért nem lett sav hozzáadva.</translation>
     </message>
     <message>
         <source>The mash pH will be %1 without any added acid, which is already below the target of %2.  Acid can only lower the pH.  To raise it, you could use less acidulated malt or add some baking soda or pickling lime.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A cefre-pH hozzáadott sav nélkül %1 lesz, ami már a(z) %2 célérték alatt van.  A sav csak csökkenteni tudja a pH-t.  A növeléséhez használj kevesebb savanyú malátát, vagy adj hozzá szódabikarbónát vagy oltott meszet.</translation>
     </message>
     <message>
         <source>The recipe &quot;%1&quot; is locked, so its water agents cannot be changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) &quot;%1&quot; recept zárolva van, ezért a vízkezelő anyagai nem módosíthatók.</translation>
     </message>
     <message>
         <source>Please choose a target water profile and/or a target mash pH first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Először válassz cél vízprofilt és/vagy cél cefre-pH-t.</translation>
     </message>
     <message>
         <source>There is no water agent of type &quot;%1&quot; in the database, so it wasn&apos;t considered.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az adatbázisban nincs &quot;%1&quot; típusú vízkezelő anyag, ezért nem lett figyelembe véve.</translation>
     </message>
     <message>
         <source>There is no target water profile, so only the acid has been adjusted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nincs cél vízprofil, ezért csak a sav mennyisége lett igazítva.</translation>
     </message>
     <message>
         <source>The strength of &quot;%1&quot; is not set, so it has been assumed to be %2%.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&quot;%1&quot; töménysége nincs megadva, ezért a program %2%-ot feltételezett.</translation>
     </message>
     <message>
         <source>There is no acid (lactic, phosphoric, sulfuric or hydrochloric) in the database, so the mash pH could not be adjusted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nincs sav (tejsav, foszforsav, kénsav vagy sósav) az adatbázisban, ezért a cefre-pH nem igazítható.</translation>
     </message>
     <message>
         <source>Only the %1 has been adjusted.  The other acid in the recipe has been taken into account as it is.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Csak ennek a mennyisége lett igazítva: %1.  A receptben szereplő másik sav változatlanul lett figyelembe véve.</translation>
     </message>
     <message>
         <source>Change amount of %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 mennyiségének módosítása</translation>
     </message>
     <message>
         <source>Where the same salt was added more than once, the whole amount is now in the first addition.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ahol ugyanaz a só többször szerepelt, a teljes mennyiség most az első adagolásban van.</translation>
     </message>
     <message>
         <source>Where the same acid was added more than once, the whole amount is now in the first addition.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ahol ugyanaz a sav többször szerepelt, a teljes mennyiség most az első adagolásban van.</translation>
     </message>
     <message>
         <source>Add water agents</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vízkezelő anyagok hozzáadása</translation>
     </message>
 </context>
 <context>
     <name>WaterEditor</name>
     <message>
         <source>PPM</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">PPM</translation>
     </message>
     <message>
         <source>Current</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jelenlegi</translation>
     </message>
     <message>
         <source>Modified</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Módosított</translation>
     </message>
     <message>
         <source>CaCO3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">CaCO3</translation>
     </message>
     <message>
         <source>HCO3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">HCO3</translation>
     </message>
     <message>
         <source>Base Profile</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kiindulási profil</translation>
     </message>
     <message>
         <source>Target Profile</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Célprofil</translation>
     </message>
     <message>
         <source>Actual Profile</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tényleges profil</translation>
     </message>
 </context>
 <context>
@@ -11369,11 +11398,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>XmlCoding</name>
     <message>
         <source>Contents of file were not readable</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A fájl tartalma nem olvasható</translation>
     </message>
     <message>
         <source>Could not understand file format</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A fájlformátum nem értelmezhető</translation>
     </message>
 </context>
 <context>
@@ -11436,51 +11465,51 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Bacteria</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Baktérium</translation>
     </message>
     <message>
         <source>Brett</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Brett</translation>
     </message>
     <message>
         <source>Kveik</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kveik</translation>
     </message>
     <message>
         <source>Lacto</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lacto</translation>
     </message>
     <message>
         <source>Malolactic</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Almasavbontó</translation>
     </message>
     <message>
         <source>Mixed-culture</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vegyes kultúra</translation>
     </message>
     <message>
         <source>Pedio</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pedio</translation>
     </message>
     <message>
         <source>Spontaneous</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Spontán</translation>
     </message>
     <message>
         <source>Dregs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Palacküledék</translation>
     </message>
     <message>
         <source>Very Low</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nagyon alacsony</translation>
     </message>
     <message>
         <source>Medium Low</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Közepesen alacsony</translation>
     </message>
     <message>
         <source>Medium High</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Közepesen magas</translation>
     </message>
     <message>
         <source>Yeast</source>
@@ -11528,59 +11557,59 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Alcohol Tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alkoholtűrés</translation>
     </message>
     <message>
         <source>Typical Attenuation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jellemző erjedésfok</translation>
     </message>
     <message>
         <source>Max Attenuation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Max. erjedésfok</translation>
     </message>
     <message>
         <source>Min Attenuation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Min. erjedésfok</translation>
     </message>
     <message>
         <source>Best For</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Leginkább ehhez</translation>
     </message>
     <message>
         <source>Glucoamylase Positive</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Glükoamiláz-pozitív</translation>
     </message>
     <message>
         <source>Killer Neutral</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Killersemleges</translation>
     </message>
     <message>
         <source>Killer Producing K1 Toxin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">K1 toxint termelő (killer)</translation>
     </message>
     <message>
         <source>Killer Producing K28 Toxin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">K28 toxint termelő (killer)</translation>
     </message>
     <message>
         <source>Killer Producing K2 Toxin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">K2 toxint termelő (killer)</translation>
     </message>
     <message>
         <source>Killer Producing Klus Toxin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Klus toxint termelő (killer)</translation>
     </message>
     <message>
         <source>Max Reuse</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Max. újrafelhasználás</translation>
     </message>
     <message>
         <source>Max Temperature</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Max. hőmérséklet</translation>
     </message>
     <message>
         <source>Min Temperature</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Min. hőmérséklet</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -11588,7 +11617,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Phenolic Off Flavor Positive</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fenolos mellékíz (POF) pozitív</translation>
     </message>
     <message>
         <source>No</source>
@@ -11600,37 +11629,37 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Yeast Purchases</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Élesztőbeszerzések</translation>
     </message>
     <message>
         <source>Packet Size</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tasakméret</translation>
     </message>
     <message>
         <source>Packet Size Quantity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tasakméret mennyisége</translation>
     </message>
     <message>
         <source>Packet Size Unit</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tasakméret mértékegysége</translation>
     </message>
     <message numerus="yes">
         <source>%n packet(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>%n tasak</numerusform>
         </translation>
     </message>
     <message>
         <source>%L1 packets</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%L1 tasak</translation>
     </message>
     <message>
         <source>%1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 (%2)</translation>
     </message>
     <message>
         <source>%1 (%2 = %3)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 (%2 = %3)</translation>
     </message>
 </context>
 <context>
@@ -11684,17 +11713,17 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Packet Size Change</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tasakméret módosítása</translation>
     </message>
     <message numerus="yes">
         <source>%n recipe(s) measure %1 in packets.  Changing its packet size from %2 to %3 will change the amount of yeast in those recipes.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>%n recept tasakban méri ezt: %1.  Ha módosítod a tasakméretét (%2 helyett %3), az élesztő mennyisége is megváltozik ezekben a receptekben.</numerusform>
         </translation>
     </message>
     <message>
         <source>If you only want to use a different packet size in some recipes, cancel this change, and make a copy of this yeast with the new packet size instead.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ha csak néhány receptben szeretnél más tasakméretet használni, szakítsd meg ezt a módosítást, és készíts másolatot az élesztőről az új tasakmérettel.</translation>
     </message>
 </context>
 <context>
@@ -11783,30 +11812,30 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>ancestorDialog</name>
     <message>
         <source>Dialog</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Párbeszédablak</translation>
     </message>
     <message>
         <source>Save changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Módosítások mentése</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elvetés és bezárás</translation>
     </message>
     <message>
         <source>is a descendant of</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">leszármazottja ennek:</translation>
     </message>
 </context>
 <context>
     <name>boilEditor</name>
     <message>
         <source>Boil Editor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Forralás szerkesztő</translation>
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kötelező</translation>
     </message>
     <message>
         <source>Name</source>
@@ -11830,15 +11859,15 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mentés és bezárás</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elvetés és bezárás</translation>
     </message>
     <message>
         <source>New boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új forralás</translation>
     </message>
     <message>
         <source>New</source>
@@ -11854,18 +11883,18 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Azonosító az adatbázisban</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezt általában figyelmen kívül hagyhatod, de hibakereséskor néha hasznos.</translation>
     </message>
 </context>
 <context>
     <name>boilStepEditor</name>
     <message>
         <source>Boil Step Editor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Forralási lépés szerkesztő</translation>
     </message>
     <message>
         <source>Name</source>
@@ -11893,7 +11922,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Temp. lag time</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hőm. késleltetési ideje</translation>
     </message>
     <message>
         <source>Infuse temp.</source>
@@ -11905,19 +11934,19 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>End temp.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Végső hőm.</translation>
     </message>
     <message>
         <source>Start Acidity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kezdeti savasság</translation>
     </message>
     <message>
         <source>End Acidity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Végső savasság</translation>
     </message>
     <message>
         <source>Optional description of this boil step</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A forralási lépés leírása (nem kötelező)</translation>
     </message>
     <message>
         <source>Description</source>
@@ -11929,7 +11958,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mentés és bezárás</translation>
     </message>
     <message>
         <source>Save</source>
@@ -11937,7 +11966,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elvetés és bezárás</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -11949,31 +11978,31 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Start Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kezdeti fajsúly</translation>
     </message>
     <message>
         <source>End Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Végső fajsúly</translation>
     </message>
     <message>
         <source>Start temp.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kezdeti hőm.</translation>
     </message>
     <message>
         <source>Temperature at the start of this step.  If not set, the wort is assumed to be boiling.  Steps are classified as pre-boil, boil proper or post-boil by their temperatures.  For IBU formulae that model isomerization after flameout (eg mIBU and SMPH), a post-boil step that starts at boiling and ends below it is modelled as the wort cooling naturally (down to, but not below, the end temperature); any other post-boil step is modelled as the temperature changing linearly from the start temperature to the end temperature (so eg a hop stand held at 80°C (176°F) has start and end temperatures of 80°C).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A lépés kezdetén mért hőmérséklet.  Ha nincs megadva, a program forrásban lévő sörlevet feltételez.  A lépések besorolása (forralás előtti, tényleges forralás, forralás utáni) a hőmérsékletük alapján történik.  A forralás befejezése utáni izomerizációt is modellező IBU-képleteknél (pl. mIBU és SMPH) az a forralás utáni lépés, amely forrásponton kezdődik és az alatt végződik, a sörlé természetes lehűléseként van modellezve (a végső hőmérsékletig, de nem az alá); minden más forralás utáni lépésnél a hőmérséklet lineárisan változik a kezdeti hőmérséklettől a végsőig (így pl. a 80°C-on (176°F) tartott komlóáztatás kezdeti és végső hőmérséklete is 80°C).</translation>
     </message>
     <message>
         <source>How long this step lasts, not including any ramp time.  For a post-boil step (eg whirlpool or hop stand), hops added to this step with no time set steep for this long (plus the time of any subsequent steps).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A lépés hossza, a felfűtési/lehűtési idő nélkül.  Forralás utáni lépésnél (pl. whirlpool vagy komlóáztatás) az ehhez a lépéshez idő megadása nélkül hozzáadott komló ennyi ideig ázik (plusz a további lépések ideje).</translation>
     </message>
     <message>
         <source>Temperature at the end of this step.  If not set, the wort is assumed to be boiling.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A lépés végén mért hőmérséklet.  Ha nincs megadva, a program forrásban lévő sörlevet feltételez.</translation>
     </message>
     <message>
         <source>Ramp time: how long it takes, before this step begins, to get from the end temperature of the previous step to the start temperature of this one.  Eg, for a hop stand at 80°C (176°F), the time taken to chill the wort from boiling to that temperature.  For post-boil steps, the temperature is modelled as changing linearly during the ramp, and hops added to the step with no time set are added at the end of the ramp.  If not set, any temperature change between steps is treated as instantaneous.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Átmeneti idő: mennyi idő kell a lépés kezdete előtt ahhoz, hogy a hőmérséklet az előző lépés végső értékéről elérje e lépés kezdeti értékét.  Pl. 80°C-os (176°F) komlóáztatásnál az az idő, amíg a sörlé forráspontról erre a hőmérsékletre hűl.  Forralás utáni lépéseknél a hőmérséklet az átmenet alatt lineárisan változik, és az idő megadása nélkül hozzáadott komló az átmenet végén kerül a sörlébe.  Ha nincs megadva, a lépések közötti hőmérséklet-változás azonnalinak számít.</translation>
     </message>
 </context>
 <context>
@@ -12118,7 +12147,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Temperature of strike water before dough in</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A felöntővíz hőmérséklete a becefrézés előtt</translation>
     </message>
     <message>
         <source>Final Temp</source>
@@ -12142,7 +12171,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Postboil Volume</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Forralás utáni mennyiség</translation>
     </message>
     <message>
         <source>Volume of wort in BK after boil</source>
@@ -12178,11 +12207,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Percent efficiency into boil kettle</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Forralóüstbe kerülő sörlé kihozatali aránya százalékban</translation>
     </message>
     <message>
         <source>Efficiency into boil kettle</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Forralóüstbe kerülő sörlé kihozatali aránya</translation>
     </message>
     <message>
         <source>Projected OG</source>
@@ -12194,7 +12223,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Expected ABV based on recipe OG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Várható ABV a recept OG értéke alapján</translation>
     </message>
     <message>
         <source>Projected ABV</source>
@@ -12202,7 +12231,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>ABV based on user-reported FG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ABV a felhasználó által megadott FG alapján</translation>
     </message>
     <message>
         <source>ABV</source>
@@ -12210,15 +12239,15 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Yeast attenuation based on yeast specified in recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Erjedésfok a receptben megadott élesztő alapján</translation>
     </message>
     <message>
         <source>Projected yeast attenuation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tervezett erjedésfok</translation>
     </message>
     <message>
         <source>Measured yeast attenuation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mért erjedésfok</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -12234,35 +12263,35 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Batch Number</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Főzet száma</translation>
     </message>
     <message>
         <source>Expected OG, based on recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Várható OG a recept alapján</translation>
     </message>
     <message>
         <source>Recipe OG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Recept OG értéke</translation>
     </message>
     <message>
         <source>Projected OG, based on measured pre-boil gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tervezett OG a forralás előtt mért fajsúly alapján</translation>
     </message>
     <message>
         <source>Yeast attenuation based on user-reported OG and FG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Erjedésfok a felhasználó által megadott OG és FG alapján</translation>
     </message>
     <message>
         <source>How clear the wort was when it went into the fermenter</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mennyire volt tiszta a sörlé, amikor az erjesztőbe került</translation>
     </message>
     <message>
         <source>Wort clarity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sörlé tisztasága</translation>
     </message>
     <message>
         <source>How clear the wort was, judged by eye, when it went into the fermenter</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mennyire volt tiszta a sörlé szemre megítélve, amikor az erjesztőbe került</translation>
     </message>
 </context>
 <context>
@@ -12447,7 +12476,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kötelező</translation>
     </message>
     <message>
         <source>Time</source>
@@ -12475,11 +12504,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Default Absorption</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alapértelmezett vízfelvétel</translation>
     </message>
     <message>
         <source>Hop % Utilization</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Komlóhasznosulás %</translation>
     </message>
     <message>
         <source>Boiling Point of Water</source>
@@ -12499,23 +12528,23 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mentés és bezárás</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elvetés és bezárás</translation>
     </message>
     <message>
         <source>Name to identify this equipment profile</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A felszerelésprofil azonosítására szolgáló név</translation>
     </message>
     <message>
         <source>Hot Liquor Tank</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Forróvíztartály</translation>
     </message>
     <message>
         <source>Hot Liquor Tank Type</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Forróvíztartály típusa</translation>
     </message>
     <message>
         <source>Volume</source>
@@ -12527,7 +12556,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Specific Heat Capacity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fajhő</translation>
     </message>
     <message>
         <source>HLT Notes</source>
@@ -12547,7 +12576,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Lauter Tun</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szűrőkád</translation>
     </message>
     <message>
         <source>Lauter Tun Type</source>
@@ -12563,27 +12592,27 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Boil Kettle</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Forralóüst</translation>
     </message>
     <message>
         <source>Boil Kettle Type</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Forralóüst típusa</translation>
     </message>
     <message>
         <source>Evaporation rate per hour</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Óránkénti párolgási sebesség</translation>
     </message>
     <message>
         <source>Brew Kettle Notes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Forralóüst megjegyzései</translation>
     </message>
     <message>
         <source>Deadspace Losses</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Holttérveszteség</translation>
     </message>
     <message>
         <source>Aging Vessel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Érlelőtartály</translation>
     </message>
     <message>
         <source>Aging Vessel Type</source>
@@ -12595,7 +12624,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Packaging Vessel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kiszerelőtartály</translation>
     </message>
     <message>
         <source>Packaging Vessel Type</source>
@@ -12603,39 +12632,39 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>General</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Általános</translation>
     </message>
     <message>
         <source>Grain absorption</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gabona vízfelvétele</translation>
     </message>
     <message>
         <source>Default final top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alapértelmezett pótlóvíz a végén</translation>
     </message>
     <message>
         <source>Default Kettle top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alapértelmezett pótlóvíz az üstbe</translation>
     </message>
     <message>
         <source>The default value is 100°C (212°F), but the actual value will vary with altitude.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az alapértelmezett érték 100°C (212°F), de a tényleges érték a tengerszint feletti magasságtól függ.</translation>
     </message>
     <message>
         <source>This is equal to the vessel&apos;s Heat Capacity divided by its weight.  Typical values are • Aluminum - 0.215 c/g·C  • Copper - 0.092 c/g·C  • Iron/Steel - 0.108 c/g·C  • Plastic - 0.359 c/g·C.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az edény hőkapacitása osztva a tömegével.  Jellemző értékek: • Alumínium - 0,215 c/g·C  • Réz - 0,092 c/g·C  • Vas/acél - 0,108 c/g·C  • Műanyag - 0,359 c/g·C.</translation>
     </message>
     <message>
         <source>Outflow per minute</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kifolyás percenként</translation>
     </message>
     <message>
         <source>Internal Diameter</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Belső átmérő</translation>
     </message>
     <message>
         <source>Opening Diameter</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nyílás átmérője</translation>
     </message>
     <message>
         <source>New</source>
@@ -12651,23 +12680,23 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Azonosító az adatbázisban</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezt általában figyelmen kívül hagyhatod, de hibakereséskor néha hasznos.</translation>
     </message>
     <message>
         <source>Adjustment factor for large batch hop utilization.  This value should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Korrekciós tényező a nagy főzetek komlóhasznosulásához.  20 gallonnál (kb. 75 liter) kisebb főzeteknél 100% legyen, de nagyon nagy méretű felszerelésnél ennél magasabb (200% vagy több) is lehet.</translation>
     </message>
     <message>
         <source>Kettle to Fermentor Loss</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Veszteség az üst és az erjesztő között</translation>
     </message>
     <message>
         <source>Fermentor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Erjesztő</translation>
     </message>
     <message>
         <source>Fermentor Type</source>
@@ -12680,51 +12709,52 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message>
         <source>Optional Vessel
 Tabs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Választható
+edények lapjai</translation>
     </message>
     <message>
         <source>Total Capacity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Teljes űrtartalom</translation>
     </message>
     <message>
         <source>Total usable capacity of the mash tun, including any space below the false bottom or malt pipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A cefrézőedény teljes hasznos űrtartalma, az álfenék vagy malátakosár alatti térrel együtt</translation>
     </message>
     <message>
         <source>Foundation Water (recovered)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alapvíz (visszanyert)</translation>
     </message>
     <message>
         <source>Water below the false bottom or malt pipe that drains out with the wort</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az álfenék vagy malátakosár alatti víz, amely a sörlével együtt lefolyik</translation>
     </message>
     <message>
         <source>Mash Tun Loss (not recovered)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cefrézőedény vesztesége (nem visszanyert)</translation>
     </message>
     <message>
         <source>Liquid that stays behind in the mash tun and is never recovered</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A cefrézőedényben visszamaradó, vissza nem nyerhető folyadék</translation>
     </message>
     <message>
         <source>Lauter Tun Loss (not recovered)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szűrőkád vesztesége (nem visszanyert)</translation>
     </message>
     <message>
         <source>Wort that stays behind in the lauter tun and is never recovered</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A szűrőkádban visszamaradó, vissza nem nyerhető sörlé</translation>
     </message>
     <message>
         <source>Wort that stays behind in the lauter tun and its plumbing, and never reaches the boil.  This is only used if you have a separate lauter tun (ie the lauter tun has a volume set).  Otherwise, include lautering losses in the Mash Tun Loss on the Mash Tun tab.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A szűrőkádban és csöveiben visszamaradó sörlé, amely nem jut el a forralásig.  Csak akkor számít, ha külön szűrőkádat használsz (vagyis meg van adva a szűrőkád térfogata).  Egyébként a szűrési veszteségeket a Cefréző edény lapon, a cefrézőedény veszteségénél add meg.</translation>
     </message>
     <message>
         <source>Use a different name for each equipment profile.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Minden felszerelésprofilnak adj eltérő nevet.</translation>
     </message>
     <message>
         <source>These checkboxes control which vessel tabs are shown.  An asterisk after a vessel means it has a volume set, and so is used in calculations, even if its tab is hidden.  Attributes of &quot;optional&quot; vessels will not be saved if their volumes are left blank or set to 0.  If there is no mash tun, the mash happens in the boil kettle (as on all-in-one systems and for brew in a bag).  If there is no lauter tun, lautering happens wherever the mash happens.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezekkel a jelölőnégyzetekkel választhatod ki, mely edények lapjai láthatók.  Az edény neve utáni csillag azt jelzi, hogy meg van adva a térfogata, ezért a számítások akkor is figyelembe veszik, ha a lapja rejtett.  A „választható” edények adatai nem mentődnek, ha a térfogatuk üres vagy 0.  Ha nincs cefrézőedény, a cefrézés a forralóüstben történik (mint az egyedényes rendszereknél és a zsákos (BIAB) főzésnél).  Ha nincs szűrőkád, a szűrés ott történik, ahol a cefrézés.</translation>
     </message>
     <message>
         <source>Default Batch Size</source>
@@ -12732,19 +12762,19 @@ Tabs</source>
     </message>
     <message>
         <source>Volume into the fermentor that new recipes using this equipment start with</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az erjesztőbe kerülő mennyiség, amellyel az ezt a felszerelést használó új receptek indulnak</translation>
     </message>
     <message>
         <source>Default Pre-boil Volume</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alapértelmezett forralás előtti mennyiség</translation>
     </message>
     <message>
         <source>Volume in the kettle at the start of the boil that new recipes using this equipment start with</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az üstben a forralás kezdetén lévő mennyiség, amellyel az ezt a felszerelést használó új receptek indulnak</translation>
     </message>
     <message>
         <source>The batch size (ie the volume going into the fermentor) and pre-boil volume that a recipe starts with when you choose this equipment for it.  These are not the capacities of the fermentor and kettle, which are set on their own tabs.  If you brew different batch sizes on the same equipment, you can either change the batch size in each recipe, or have a separate equipment profile for each batch size.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A főzetméret (az erjesztőbe kerülő mennyiség) és a forralás előtti mennyiség, amellyel a recept indul, ha ezt a felszerelést választod hozzá.  Ezek nem az erjesztő és az üst űrtartalmát jelentik, azokat a saját lapjukon adhatod meg.  Ha ugyanazzal a felszereléssel különböző méretű főzeteket készítesz, vagy receptenként módosítod a főzetméretet, vagy minden főzetmérethez külön felszerelésprofilt hozol létre.</translation>
     </message>
     <message>
         <source>Mash</source>
@@ -12752,75 +12782,75 @@ Tabs</source>
     </message>
     <message>
         <source>These settings apply to whichever vessel the mash happens in: the mash tun or, if you do not have a separate mash tun (eg on an all-in-one system such as the Grainfather, or for brew in a bag), the boil kettle.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezek a beállítások arra az edényre vonatkoznak, amelyben a cefrézés történik: ez a cefrézőedény, illetve ha nincs külön cefrézőedényed (pl. a Grainfatherhez hasonló egyedényes rendszernél vagy zsákos (BIAB) főzésnél), a forralóüst.</translation>
     </message>
     <message>
         <source>The water that has to be below the false bottom (or malt pipe / basket) before the grain is covered, but which drains out with the wort and so is NOT lost.  (It is part of the Total Capacity of the mash tun or, if there is no mash tun, of the kettle.)  This is common in all-in-one systems -- eg about 3.5 liters for a Grainfather G30.  It is added to the strike water, so the mash thickness you choose applies just to the grain bed, and it is taken off the sparge water, so the total water needed does not change.  Leave at 0 if there is no such space (eg brew in a bag without a false bottom).  Other software calls this, eg, &quot;Mash-Tun Deadspace&quot; (Brewfather) or &quot;Mash Tun Addition&quot; (BeerSmith).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az a víz, amelynek az álfenék (vagy malátakosár) alatt kell lennie, mielőtt a gabonát ellepné, de a sörlével együtt lefolyik, így NEM vész el.  (A cefrézőedény, illetve ha az nincs, az üst teljes űrtartalmának része.)  Egyedényes rendszereknél gyakori – pl. a Grainfather G30 esetében kb. 3,5 liter.  A felöntővízhez adódik hozzá, így a megadott cefresűrűség csak a gabonaágyra vonatkozik, a máslóvízből viszont levonódik, így a teljes vízszükséglet nem változik.  Hagyd 0-n, ha nincs ilyen tér (pl. zsákos (BIAB) főzés álfenék nélkül).  Más programokban a neve pl. &quot;Mash-Tun Deadspace&quot; (Brewfather) vagy &quot;Mash Tun Addition&quot; (BeerSmith).</translation>
     </message>
     <message>
         <source>How much water is permanently lost to each unit of weight of grain during mashing (ie the water the spent grain retains).  This is separate from Foundation Water and Mash Tun Loss, which are about the vessel rather than the grain.  (For an all-in-one system, anything that does not drain from the malt pipe should be included here.)  The default value is about 1.085 liters per kilogram (0.13 US gallons per pound), which is typical for a conventional mash tun.  For an all-in-one system with a malt pipe, about 0.8 liters per kilogram is more typical, and for brew in a bag with the bag squeezed, about 0.66 liters per kilogram.  It can fluctuate due to the fineness of your grind, how well the grain is drained, the malt, and other factors.  Pressing the &quot;Default Absorption&quot; button will reset the value to the default.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mennyi víz vész el véglegesen a gabona egységnyi tömegére vetítve cefrézéskor (vagyis amennyit a törköly visszatart).  Ez független az alapvíztől és a cefrézőedény veszteségétől, amelyek az edényre, nem a gabonára vonatkoznak.  (Egyedényes rendszernél ide számítsd mindazt, ami nem csöpög le a malátakosárból.)  Az alapértelmezett érték kb. 1,085 liter kilogrammonként (0,13 amerikai gallon fontonként), ami hagyományos cefrézőedénynél jellemző.  Malátakosaras egyedényes rendszernél inkább kb. 0,8 liter, zsákos (BIAB) főzésnél kinyomkodott zsákkal kb. 0,66 liter kilogrammonként.  Az érték függ az őrlés finomságától, a gabona lecsöpögtetésétől, a malátától és egyéb tényezőktől.  Az &quot;Alapértelmezett vízfelvétel&quot; gomb visszaállítja az alapértelmezett értéket.</translation>
     </message>
     <message>
         <source>The most the mash tun can hold, including any space below the false bottom (or malt pipe / basket) and anything that stays behind in the vessel.  The space actually available for the grain and its strike water is this volume less the Foundation Water (on the Mash tab) and Mash Tun Loss below.  If you do not have a separate mash tun -- eg on an all-in-one system such as the Grainfather, or for brew in a bag -- leave this blank (and untick Mash Tun on the General tab): the mash then happens in the boil kettle.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A cefrézőedény legnagyobb űrtartalma, az álfenék (vagy malátakosár) alatti térrel és az edényben visszamaradó folyadékkal együtt.  A gabonának és a felöntővíznek ténylegesen rendelkezésre álló hely ennél kevesebb az alapvízzel (Cefrézés lap) és a cefrézőedény alább megadott veszteségével.  Ha nincs külön cefrézőedényed – pl. a Grainfatherhez hasonló egyedényes rendszernél vagy zsákos (BIAB) főzésnél –, hagyd üresen (és az Általános lapon töröld a Cefréző edény jelölését): ekkor a cefrézés a forralóüstben történik.</translation>
     </message>
     <message>
         <source>Liquid that stays behind in the mash tun (eg below the outlet or in pipework) and never reaches the boil.  It is added to the strike water and to the total water needed.  Do not include grain absorption or anything that drains out with the wort (put those under Grain Absorption and Foundation Water on the Mash tab).  If you do not have a separate lauter tun, include your lautering losses here.  If you do have a separate lauter tun, its losses go on the Lauter Tun tab.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A cefrézőedényben (pl. a kifolyó alatt vagy a csövekben) visszamaradó folyadék, amely nem jut el a forralásig.  Hozzáadódik a felöntővízhez és a teljes vízszükséglethez.  Ne számítsd bele a gabona vízfelvételét és azt, ami a sörlével együtt lefolyik (ezeket a Cefrézés lapon, a gabona vízfelvételénél és az alapvíznél add meg).  Ha nincs külön szűrőkádad, a szűrési veszteségeket is itt add meg.  Ha van, annak veszteségei a Szűrőkád lapra tartoznak.</translation>
     </message>
     <message>
         <source>The most the kettle can hold (not the pre-boil volume, which is on the General tab).  If there is no separate mash tun, this is also the space available for the mash.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az üst legnagyobb űrtartalma (nem a forralás előtti mennyiség, amely az Általános lapon van).  Ha nincs külön cefrézőedény, a cefrének is ennyi hely áll rendelkezésre.</translation>
     </message>
     <message>
         <source>The most the fermentor can hold, including headspace.  This is NOT the batch size, which is set on the General tab (as Default Batch Size).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az erjesztő legnagyobb űrtartalma, a légtérrel együtt.  Ez NEM a főzetméret, amelyet az Általános lapon adhatsz meg (Alapértelmezett főzetméret).</translation>
     </message>
     <message>
         <source>Internal diameter of the kettle at the surface of the wort.  Used, along with the opening diameter and the volume of wort in the kettle, to estimate how quickly the wort cools naturally after flameout, for IBU formulae that model isomerization after flameout (eg mIBU and SMPH).  If not set, 45 cm (about 18 inches) is assumed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az üst belső átmérője a sörlé felszínénél.  A nyílás átmérőjével és az üstben lévő sörlé mennyiségével együtt annak becslésére szolgál, milyen gyorsan hűl le természetesen a sörlé a forralás befejezése után; ezt a forralás utáni izomerizációt is modellező IBU-képletek (pl. mIBU és SMPH) használják.  Ha nincs megadva, a program 45 cm-t (kb. 18 hüvelyk) feltételez.</translation>
     </message>
     <message>
         <source>Internal diameter of the opening in the kettle through which steam can escape -- eg the same as the internal diameter if the kettle is uncovered, or smaller if it is partly covered.  Used, along with the internal diameter and the volume of wort in the kettle, to estimate how quickly the wort cools naturally after flameout, for IBU formulae that model isomerization after flameout (eg mIBU and SMPH).  If not set, 45 cm (about 18 inches) is assumed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az üst azon nyílásának belső átmérője, amelyen a gőz távozhat – fedetlen üstnél azonos a belső átmérővel, részben lefedett üstnél kisebb.  A belső átmérővel és az üstben lévő sörlé mennyiségével együtt annak becslésére szolgál, milyen gyorsan hűl le természetesen a sörlé a forralás befejezése után; ezt a forralás utáni izomerizációt is modellező IBU-képletek (pl. mIBU és SMPH) használják.  Ha nincs megadva, a program 45 cm-t (kb. 18 hüvelyk) feltételez.</translation>
     </message>
     <message>
         <source>Hop absorption (pellets)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Komló folyadékfelvétele (pellet)</translation>
     </message>
     <message>
         <source>Wort or beer you typically lose with pellet (and powder) hops, per weight of hops, including dry hops</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A pelletált (és por alakú) komlóval jellemzően elvesző sörlé vagy sör a komló tömegére vetítve, a hidegkomlót is beleértve</translation>
     </message>
     <message>
         <source>Hop absorption (leaf)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Komló folyadékfelvétele (leveles)</translation>
     </message>
     <message>
         <source>Wort or beer you typically lose with leaf (whole cone) and plug hops, per weight of hops, including dry hops</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A leveles (egész tobozos) és préselt (plug) komlóval jellemzően elvesző sörlé vagy sör a komló tömegére vetítve, a hidegkomlót is beleértve</translation>
     </message>
     <message>
         <source>Beer left behind in the fermentor (yeast cake, trub, etc), not counting what dry hops hold (see Hop absorption on the General tab).  Reduces the packaged volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az erjesztőben visszamaradó sör (élesztőüledék, seprő stb.), a hidegkomló által felvett folyadék nélkül (lásd a komló folyadékfelvételét az Általános lapon).  Csökkenti a kiszerelt mennyiséget.</translation>
     </message>
     <message>
         <source>Beer left behind in the aging vessel, if you use one.  Reduces the packaged volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az érlelőtartályban visszamaradó sör, ha használsz ilyet.  Csökkenti a kiszerelt mennyiséget.</translation>
     </message>
     <message>
         <source>Beer left behind in the packaging vessel (eg bottling bucket), if you use one.  Reduces the packaged volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A kiszerelőtartályban (pl. palackozóvödörben) visszamaradó sör, ha használsz ilyet.  Csökkenti a kiszerelt mennyiséget.</translation>
     </message>
     <message>
         <source>Water left behind in the hot liquor tank, if you use one.  It is added to the water to heat in the brew day instructions.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A forróvíztartályban visszamaradó víz, ha használsz ilyet.  A főzési útmutatóban hozzáadódik a melegítendő vízhez.</translation>
     </message>
     <message>
         <source>The wort or beer you typically lose with hop material, per weight of hops, when you transfer the liquid off the hops -- in addition to the kettle&apos;s (or fermentor&apos;s) own loss, which should therefore not include an allowance for hops.  This depends on your process (eg loose hops or a hop spider, whether you squeeze or drain the hops, whirlpooling) as well as the hops, so it is best measured, eg by weighing the wet hops left behind, or from the shortfall on a hoppy brew.  If left blank, typical values of about 7 ml per gram (6.7 fl oz per oz, or 3.4 qt per lb) for pellets and 5 ml per gram (4.8 fl oz per oz, or 2.4 qt per lb) for leaf hops are used.  (Right-click the field label to change the units shown.)  Wet (fresh) hops and hop extract are not counted.  Kettle hops increase the pre-boil volume a recipe needs; dry hops reduce the volume of beer you can package.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A komlóval jellemzően elvesző sörlé vagy sör a komló tömegére vetítve, amikor a folyadékot lefejted a komlóról – az üst (vagy az erjesztő) saját veszteségén felül, amelybe ezért a komlót ne számítsd bele.  Az eljárásodtól (pl. szabadon adagolt komló vagy komlószűrő kosár, a komló kinyomkodása vagy lecsöpögtetése, whirlpool) és a komlótól is függ, ezért a legjobb megmérni, pl. a visszamaradt nedves komló lemérésével vagy egy erősen komlós főzet hiányából.  Ha üresen hagyod, a program jellemző értékeket használ: pelletnél kb. 7 ml/gramm (6,7 fl oz/oz, azaz 3,4 qt/lb), leveles komlónál 5 ml/gramm (4,8 fl oz/oz, azaz 2,4 qt/lb).  (A mértékegység módosításához kattints jobb gombbal a mező címkéjére.)  A nedves (friss) komló és a komlókivonat nem számít bele.  Az üstkomló növeli a recepthez szükséges forralás előtti mennyiséget; a hidegkomló csökkenti a kiszerelhető sör mennyiségét.</translation>
     </message>
     <message>
         <source>Aging Vessel Notes</source>
@@ -12975,7 +13005,7 @@ Tabs</source>
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kötelező</translation>
     </message>
     <message>
         <source>Yield %</source>
@@ -12987,7 +13017,7 @@ Tabs</source>
     </message>
     <message>
         <source>Diastatic power</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Diasztatikus erő</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -12995,15 +13025,15 @@ Tabs</source>
     </message>
     <message>
         <source>New fermentable</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új erjeszthető anyag</translation>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mentés és bezárás</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elvetés és bezárás</translation>
     </message>
     <message>
         <source>Producer</source>
@@ -13019,11 +13049,11 @@ Tabs</source>
     </message>
     <message>
         <source>Extract Yield Dry Basis Coarse Grind (DBCG)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kivonathozam szárazanyagra, durva őrlet (DBCG)</translation>
     </message>
     <message>
         <source>Potential yield</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Potenciális hozam</translation>
     </message>
     <message>
         <source>Kolbach Index</source>
@@ -13031,19 +13061,19 @@ Tabs</source>
     </message>
     <message>
         <source>Percentage of malt that is &quot;glassy&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A maláta &quot;üveges&quot; részének aránya (%)</translation>
     </message>
     <message>
         <source>Percentage of malt that is &quot;half glassy&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A maláta &quot;félüveges&quot; részének aránya (%)</translation>
     </message>
     <message>
         <source>Percentage of malt that is &quot;mealy&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A maláta &quot;lisztes&quot; részének aránya (%)</translation>
     </message>
     <message>
         <source>Percentage of grain that is &quot;plump&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A gabona &quot;telt&quot; szemeinek aránya (%)</translation>
     </message>
     <message>
         <source>Friability</source>
@@ -13055,7 +13085,7 @@ Tabs</source>
     </message>
     <message>
         <source>Viscosity of this malt in a &quot;congress mash&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A maláta viszkozitása &quot;kongresszusi cefrében&quot;</translation>
     </message>
     <message>
         <source>Fermentability</source>
@@ -13067,23 +13097,23 @@ Tabs</source>
     </message>
     <message>
         <source>Beta-glucans</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Béta-glükánok</translation>
     </message>
     <message>
         <source>Extract Yield Dry Basis Fine Grind</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kivonathozam szárazanyagra, finom őrlet</translation>
     </message>
     <message>
         <source>Extract Yield Dry Basis Coarse Grind</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kivonathozam szárazanyagra, durva őrlet</translation>
     </message>
     <message>
         <source>Total alpha-amylase in malted grain</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A malátázott gabona összes alfa-amiláz-tartalma</translation>
     </message>
     <message>
         <source>Total alpha-amylase in the malted grain</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A malátázott gabona összes alfa-amiláz-tartalma</translation>
     </message>
     <message>
         <source>Free Amino Nitrogen (FAN)</source>
@@ -13095,11 +13125,11 @@ Tabs</source>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Azonosító az adatbázisban</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezt általában figyelmen kívül hagyhatod, de hibakereséskor néha hasznos.</translation>
     </message>
     <message>
         <source>Grain Group</source>
@@ -13119,7 +13149,7 @@ Tabs</source>
     </message>
     <message>
         <source>Fermentable Type</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Erjeszthető anyag típusa</translation>
     </message>
     <message>
         <source>Total Inventory</source>
@@ -13127,62 +13157,62 @@ Tabs</source>
     </message>
     <message>
         <source>Total amount in inventory</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Teljes készletmennyiség</translation>
     </message>
     <message>
         <source>Add Purchase</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beszerzés hozzáadása</translation>
     </message>
     <message>
         <source>Create a new stock purchase record for this fermentable</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új készletbeszerzés létrehozása ehhez az erjeszthető anyaghoz</translation>
     </message>
     <message>
         <source>% Lactic Acid (by weight)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">% tejsav (tömeg szerint)</translation>
     </message>
     <message>
         <source>For aciduated malts (aka acid malts)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Savanyú malátákhoz (acidulated / acid malt)</translation>
     </message>
     <message>
         <source>% Fermentable by yeast</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Élesztővel erjeszthető %</translation>
     </message>
     <message>
         <source>Percentage of this ingredient&apos;s extract that brewing yeast can ferment.  Leave blank for 100%.  Set to 0 for lactose, or about 10 for maltodextrin.  Not normally needed for malts.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az összetevő kivonatának a sörélesztő által erjeszthető hányada.  100% esetén hagyd üresen.  Laktóznál 0, maltodextrinnél kb. 10 legyen.  Malátáknál általában nem szükséges.</translation>
     </message>
     <message>
         <source>Fermentable Grain Group</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Erjeszthető anyag gabonacsoportja</translation>
     </message>
     <message>
         <source>Percentage of grain that is &quot;thin&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A gabona &quot;vékony&quot; szemeinek aránya (%)</translation>
     </message>
     <message>
         <source>Whether this needs to be mashed, rather than steeped.  For information only: whether it is actually mashed depends on the stage it is added at in the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cefrézni kell-e, vagy elég áztatni.  Csak tájékoztató adat: a tényleges cefrézés attól függ, hogy a recept melyik szakaszában adagolod.</translation>
     </message>
     <message>
         <source>General</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Általános</translation>
     </message>
     <message>
         <source>At least one of fine grind yield, coarse grind yield and potential yield is required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A finom őrlet hozama, a durva őrlet hozama és a potenciális hozam közül legalább az egyik kötelező</translation>
     </message>
 </context>
 <context>
     <name>fermentationEditor</name>
     <message>
         <source>Fermentation Editor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Erjesztés szerkesztő</translation>
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kötelező</translation>
     </message>
     <message>
         <source>Name</source>
@@ -13198,15 +13228,15 @@ Tabs</source>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mentés és bezárás</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elvetés és bezárás</translation>
     </message>
     <message>
         <source>New fermentation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új erjesztés</translation>
     </message>
     <message>
         <source>New</source>
@@ -13222,30 +13252,30 @@ Tabs</source>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Azonosító az adatbázisban</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezt általában figyelmen kívül hagyhatod, de hibakereséskor néha hasznos.</translation>
     </message>
     <message>
         <source>What happens to the krausen (the foam on top of the fermenting beer), which carries away some bitterness.  Only used by the SMPH IBU formula.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mi történik a kräusennel (az erjedő sör tetején lévő habbal), amely a keserűség egy részét magával viszi.  Csak az SMPH IBU-képlet használja.</translation>
     </message>
     <message>
         <source>Krausen</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kräusen</translation>
     </message>
     <message>
         <source>What happens to the krausen (the foam on top of the fermenting beer), which carries away some bitterness.  If the krausen is skimmed, choose one of the &quot;blown off&quot; options, according to how much is removed.  Only used by the SMPH IBU formula.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mi történik a kräusennel (az erjedő sör tetején lévő habbal), amely a keserűség egy részét magával viszi.  Ha lefölözöd a habot, válaszd a &quot;kifutott&quot; lehetőségek egyikét aszerint, mennyit távolítasz el.  Csak az SMPH IBU-képlet használja.</translation>
     </message>
 </context>
 <context>
     <name>fermentationStepEditor</name>
     <message>
         <source>Fermentation Step Editor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Erjesztési lépés szerkesztő</translation>
     </message>
     <message>
         <source>Name</source>
@@ -13265,7 +13295,7 @@ Tabs</source>
     </message>
     <message>
         <source>Time to conduct the step</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A lépés végrehajtásának ideje</translation>
     </message>
     <message>
         <source>Amount</source>
@@ -13285,23 +13315,23 @@ Tabs</source>
     </message>
     <message>
         <source>End temp.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Végső hőm.</translation>
     </message>
     <message>
         <source>Final temp. of this step</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A lépés végső hőmérséklete</translation>
     </message>
     <message>
         <source>Start Acidity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kezdeti savasság</translation>
     </message>
     <message>
         <source>End Acidity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Végső savasság</translation>
     </message>
     <message>
         <source>Optional description of this fermentation step</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az erjesztési lépés leírása (nem kötelező)</translation>
     </message>
     <message>
         <source>Description</source>
@@ -13313,7 +13343,7 @@ Tabs</source>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mentés és bezárás</translation>
     </message>
     <message>
         <source>Save</source>
@@ -13321,7 +13351,7 @@ Tabs</source>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elvetés és bezárás</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -13329,19 +13359,19 @@ Tabs</source>
     </message>
     <message>
         <source>Free rise</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szabad emelkedés</translation>
     </message>
     <message>
         <source>Free rise is used to indicate a fermentation step where the exothermic fermentation is allowed to raise the temperature without restriction</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szabad emelkedésnél a hőtermelő erjedés korlátozás nélkül emelheti a hőmérsékletet az erjesztési lépés során</translation>
     </message>
     <message>
         <source>Start Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kezdeti fajsúly</translation>
     </message>
     <message>
         <source>End Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Végső fajsúly</translation>
     </message>
     <message>
         <source>Vessel</source>
@@ -13504,7 +13534,7 @@ Tabs</source>
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kötelező</translation>
     </message>
     <message>
         <source>Alpha %</source>
@@ -13516,19 +13546,19 @@ Tabs</source>
     </message>
     <message>
         <source>Cohumulone %</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kohumulon %</translation>
     </message>
     <message>
         <source>Myrcene %</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mircén %</translation>
     </message>
     <message>
         <source>Humulene %</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Humulén %</translation>
     </message>
     <message>
         <source>Caryophyllene %</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kariofillén %</translation>
     </message>
     <message>
         <source>Substitutes</source>
@@ -13540,23 +13570,23 @@ Tabs</source>
     </message>
     <message>
         <source>New hop</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új komló</translation>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mentés és bezárás</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elvetés és bezárás</translation>
     </message>
     <message>
         <source>Hop Type</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Komló típusa</translation>
     </message>
     <message>
         <source>Hop Form</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Komló formája</translation>
     </message>
     <message>
         <source>Year</source>
@@ -13572,7 +13602,7 @@ Tabs</source>
     </message>
     <message>
         <source>Linalool %</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Linalool %</translation>
     </message>
     <message>
         <source>Linalool</source>
@@ -13580,7 +13610,7 @@ Tabs</source>
     </message>
     <message>
         <source>Limonene %</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Limonén %</translation>
     </message>
     <message>
         <source>Limonene</source>
@@ -13588,7 +13618,7 @@ Tabs</source>
     </message>
     <message>
         <source>Nerol %</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nerol %</translation>
     </message>
     <message>
         <source>Nerol</source>
@@ -13596,7 +13626,7 @@ Tabs</source>
     </message>
     <message>
         <source>Farnesene %</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Farnezén %</translation>
     </message>
     <message>
         <source>Farnesene</source>
@@ -13604,7 +13634,7 @@ Tabs</source>
     </message>
     <message>
         <source>Polyphenols %</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Polifenolok %</translation>
     </message>
     <message>
         <source>Polyphenols</source>
@@ -13612,7 +13642,7 @@ Tabs</source>
     </message>
     <message>
         <source>Geraniol %</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Geraniol %</translation>
     </message>
     <message>
         <source>Geraniol</source>
@@ -13620,7 +13650,7 @@ Tabs</source>
     </message>
     <message>
         <source>Xanthohumol %</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Xanthohumol %</translation>
     </message>
     <message>
         <source>Xanthohumol</source>
@@ -13628,19 +13658,19 @@ Tabs</source>
     </message>
     <message>
         <source>β-pinene %</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">β-pinén %</translation>
     </message>
     <message>
         <source>β-pinene</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">β-pinén</translation>
     </message>
     <message>
         <source>Total Oil ml/100g</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Összes olaj ml/100g</translation>
     </message>
     <message>
         <source>Total amount in inventory</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Teljes készletmennyiség</translation>
     </message>
     <message>
         <source>Amount Type</source>
@@ -13648,11 +13678,11 @@ Tabs</source>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Azonosító az adatbázisban</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezt általában figyelmen kívül hagyhatod, de hibakereséskor néha hasznos.</translation>
     </message>
     <message>
         <source>New</source>
@@ -13672,63 +13702,63 @@ Tabs</source>
     </message>
     <message>
         <source>Add Purchase</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beszerzés hozzáadása</translation>
     </message>
     <message>
         <source>Create a new stock purchase record for this hop</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új készletbeszerzés létrehozása ehhez a komlóhoz</translation>
     </message>
     <message>
         <source>Alpha Acid</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alfasav</translation>
     </message>
     <message>
         <source>Actual</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tényleges</translation>
     </message>
     <message>
         <source>Typical Range</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jellemző tartomány</translation>
     </message>
     <message>
         <source>Min alpha acids as percent by mass</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Min. alfasavtartalom tömegszázalékban</translation>
     </message>
     <message>
         <source>-</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">-</translation>
     </message>
     <message>
         <source>Max alpha acids as percent by mass</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Max. alfasavtartalom tömegszázalékban</translation>
     </message>
     <message>
         <source>Beta Acid</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bétasav</translation>
     </message>
     <message>
         <source>Min beta acids as percent by mass</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Min. bétasavtartalom tömegszázalékban</translation>
     </message>
     <message>
         <source>Max beta acids as percent by mass</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Max. bétasavtartalom tömegszázalékban</translation>
     </message>
     <message>
         <source>6 Month Alpha Loss</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alfasavveszteség 6 hónap alatt</translation>
     </message>
     <message>
         <source>α-Pinene %</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">α-pinén %</translation>
     </message>
     <message>
         <source>α-Pinene</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">α-pinén</translation>
     </message>
     <message>
         <source>General</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Általános</translation>
     </message>
 </context>
 <context>
@@ -14235,7 +14265,7 @@ Tabs</source>
     </message>
     <message>
         <source>&amp;About</source>
-        <translation>&amp;Névjegy</translation>
+        <translation type="unfinished">Névje&amp;gy</translation>
     </message>
     <message>
         <source>&amp;File</source>
@@ -14251,7 +14281,7 @@ Tabs</source>
     </message>
     <message>
         <source>&amp;Database</source>
-        <translation>&amp;Adatbázis</translation>
+        <translation type="unfinished">A&amp;datbázis</translation>
     </message>
     <message>
         <source>&amp;View</source>
@@ -14311,7 +14341,7 @@ Tabs</source>
     </message>
     <message>
         <source>&amp;Equipments</source>
-        <translation>&amp;Felszerelések</translation>
+        <translation type="unfinished">Felszere&amp;lések</translation>
     </message>
     <message>
         <source>Ctrl+E</source>
@@ -14375,7 +14405,7 @@ Tabs</source>
     </message>
     <message>
         <source>Pr&amp;iming Calculator</source>
-        <translation>Számológép palackos érleléshez</translation>
+        <translation type="unfinished">Szénsavasítás-számí&amp;tó</translation>
     </message>
     <message>
         <source>&amp;Refractometer Tools</source>
@@ -14443,7 +14473,7 @@ Tabs</source>
     </message>
     <message>
         <source>Show timers</source>
-        <translation>dőzítők</translation>
+        <translation type="unfinished">Időzítők mutatása</translation>
     </message>
     <message>
         <source>Save</source>
@@ -14475,27 +14505,27 @@ Tabs</source>
     </message>
     <message>
         <source>Export to &amp;BBCode</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Exportálás &amp;BBCode formátumba</translation>
     </message>
     <message>
         <source>Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Víz</translation>
     </message>
     <message>
         <source>&amp;Name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Név</translation>
     </message>
     <message>
         <source>E&amp;quipment</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">F&amp;elszerelés</translation>
     </message>
     <message>
         <source>&amp;Style</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Stílus</translation>
     </message>
     <message>
         <source>Recipe Locked</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zárolt recept</translation>
     </message>
     <message>
         <source>Batch Size</source>
@@ -14507,55 +14537,55 @@ Tabs</source>
     </message>
     <message>
         <source>M&amp;iscs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">E&amp;gyéb hozzávalók</translation>
     </message>
     <message>
         <source>&amp;Print and preview</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Nyomtatás és előnézet</translation>
     </message>
     <message>
         <source>Ctrl+P</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ctrl+P</translation>
     </message>
     <message>
         <source>E&amp;xit</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Kilépés</translation>
     </message>
     <message>
         <source>&amp;Import from File</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Importálás fájlból</translation>
     </message>
     <message>
         <source>Optio&amp;ns</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beállí&amp;tások</translation>
     </message>
     <message>
         <source>Ti&amp;mers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Időzítők</translation>
     </message>
     <message>
         <source>Strike &amp;Water Calculator</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Felöntő&amp;víz-számító</translation>
     </message>
     <message>
         <source>&amp;Hydrometer Temp Adjustment</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Fajsúlymérő hőmérséklet-korrekciója</translation>
     </message>
     <message>
         <source>Alcohol Percentage Tool</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alkoholszázalék-számító</translation>
     </message>
     <message>
         <source>Undo</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Visszavonás</translation>
     </message>
     <message>
         <source>Redo</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Újra</translation>
     </message>
     <message>
         <source>Ancestors</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elődök</translation>
     </message>
     <message>
         <source>Brew It!</source>
@@ -14571,7 +14601,7 @@ Tabs</source>
     </message>
     <message>
         <source>Boils</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Forralások</translation>
     </message>
     <message>
         <source>Fermentation</source>
@@ -14579,15 +14609,15 @@ Tabs</source>
     </message>
     <message>
         <source>Fermentations</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Erjesztések</translation>
     </message>
     <message>
         <source>See Boil tab below</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lásd lent a Forralás lapot</translation>
     </message>
     <message>
         <source>&amp;Copy Selected Item(s)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kijelölt elemek &amp;másolása</translation>
     </message>
     <message>
         <source>Mash Profiles</source>
@@ -14603,15 +14633,15 @@ Tabs</source>
     </message>
     <message>
         <source>&amp;Mash Profiles</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Cefrézési profilok</translation>
     </message>
     <message>
         <source>&amp;Boil Profiles</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Forralási profilok</translation>
     </message>
     <message>
         <source>&amp;Fermentation Profiles</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Er&amp;jesztési profilok</translation>
     </message>
     <message>
         <source>Mash Designer</source>
@@ -14623,83 +14653,83 @@ Tabs</source>
     </message>
     <message>
         <source>Step-by-step instructions for brew day</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lépésenkénti útmutató a főzés napjára</translation>
     </message>
     <message>
         <source>W&amp;aters</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Vizek</translation>
     </message>
     <message>
         <source>&amp;Unit Conversion Tool</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Mértékegység-átváltó</translation>
     </message>
     <message>
         <source>&amp;Gravity Correction Tool</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fajsúly-&amp;korrekciós eszköz</translation>
     </message>
     <message>
         <source>Edit this style</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Stílus szerkesztése</translation>
     </message>
     <message>
         <source>Edit this equipment</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Felszerelés szerkesztése</translation>
     </message>
     <message>
         <source>Edit this mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cefrézés szerkesztése</translation>
     </message>
     <message>
         <source>Edit this boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Forralás szerkesztése</translation>
     </message>
     <message>
         <source>Edit this fermentation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Erjesztés szerkesztése</translation>
     </message>
     <message>
         <source>&amp;Edit</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">S&amp;zerkesztés</translation>
     </message>
     <message>
         <source>Efficienc&amp;y</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Kihozatal</translation>
     </message>
     <message>
         <source>Target</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Célérték</translation>
     </message>
     <message>
         <source>Calculated</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Számított</translation>
     </message>
     <message>
         <source>Calculated final volume into the primary</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az elsődleges erjesztőbe kerülő számított végső mennyiség</translation>
     </message>
     <message>
         <source>Pre-Boil Volume</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Forralás előtti mennyiség</translation>
     </message>
     <message>
         <source>Info about, and any problems with, this mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A cefrézés adatai és esetleges problémái</translation>
     </message>
     <message>
         <source>Info about, and any problems with, this boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A forralás adatai és esetleges problémái</translation>
     </message>
     <message>
         <source>Info about, and any problems with, this fermentation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az erjesztés adatai és esetleges problémái</translation>
     </message>
     <message>
         <source>Use mash profile in FG calculation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cefrézési profil használata az FG számításában</translation>
     </message>
     <message>
         <source>Allow for how the mash temperatures and times make the wort more or less fermentable when estimating final gravity.  Leave this off if you have set yeast attenuation to reflect your own mash.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A végleges fajsúly becslésekor figyelembe veszi, hogy a cefrézési hőmérsékletek és idők mennyire teszik erjeszthetővé a sörlevet.  Hagyd kikapcsolva, ha az élesztő erjedésfokát már a saját cefrézésedhez igazítottad.</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -14707,63 +14737,63 @@ Tabs</source>
     </message>
     <message>
         <source>Notes and taste notes for the recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A recept megjegyzései és kóstolási jegyzetei</translation>
     </message>
     <message>
         <source>Packaged</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kiszerelve</translation>
     </message>
     <message>
         <source>Beer you can expect to package (bottle or keg): the target batch size, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A várhatóan kiszerelhető (palackozható vagy hordózható) sör: a tervezett főzetméret, levonva belőle az erjesztőben (a hidegkomlóval együtt), illetve az érlelő- vagy kiszerelőtartályban visszamaradó mennyiséget</translation>
     </message>
     <message>
         <source>Target pre-boil volume (which follows the target batch size) - See Boil tab below</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tervezett forralás előtti mennyiség (a tervezett főzetméretet követi) - Lásd lent a Forralás lapot</translation>
     </message>
     <message>
         <source>Manual (&amp;Online)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kézikönyv (&amp;online)</translation>
     </message>
     <message>
         <source>Open the online manual, which is for the latest release</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A legújabb kiadáshoz tartozó online kézikönyv megnyitása</translation>
     </message>
     <message>
         <source>Stock Check</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Készletellenőrzés</translation>
     </message>
     <message>
         <source>What you have in stock of the ingredients for this recipe, and what you would need to buy to brew it</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A recept összetevőiből meglévő készleted, és az, amit a főzéshez még meg kellene venned</translation>
     </message>
     <message>
         <source>Past Brews</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Korábbi főzések</translation>
     </message>
     <message>
         <source>Export &amp;Current Recipe to File</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Aktuális recept exportálása fájlba</translation>
     </message>
     <message>
         <source>Export the recipe shown in the main window, and everything it uses, to a dotBeer, BeerJSON or BeerXML file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A főablakban látható recept és minden általa használt elem exportálása dotBeer, BeerJSON vagy BeerXML fájlba</translation>
     </message>
     <message>
         <source>&amp;Export Selected to File</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ki&amp;jelöltek exportálása fájlba</translation>
     </message>
     <message>
         <source>Export the items selected in the tree on the left to a dotBeer, BeerJSON or BeerXML file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A bal oldali fában kijelölt elemek exportálása dotBeer, BeerJSON vagy BeerXML fájlba</translation>
     </message>
     <message>
         <source>Export E&amp;verything to File</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Minden exportálása fájlba</translation>
     </message>
     <message>
         <source>Export all recipes, ingredients, equipment, styles etc, and (to dotBeer only) all stock purchases, to a file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az összes recept, összetevő, felszerelés, stílus stb., valamint (csak dotBeer esetén) az összes készletbeszerzés exportálása fájlba</translation>
     </message>
     <message>
         <source>IBU</source>
@@ -14873,7 +14903,7 @@ Tabs</source>
     </message>
     <message>
         <source>Initial tun temp</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Edény kezdeti hőm.</translation>
     </message>
     <message>
         <source>Get following parameters from the recipe&apos;s equipment.</source>
@@ -14881,11 +14911,11 @@ Tabs</source>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Azonosító az adatbázisban</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezt általában figyelmen kívül hagyhatod, de hibakereséskor néha hasznos.</translation>
     </message>
     <message>
         <source>New</source>
@@ -14893,7 +14923,7 @@ Tabs</source>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mentés és bezárás</translation>
     </message>
     <message>
         <source>Save</source>
@@ -14901,7 +14931,7 @@ Tabs</source>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elvetés és bezárás</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -14909,7 +14939,7 @@ Tabs</source>
     </message>
     <message>
         <source>Total Mash Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Összes cefrézővíz</translation>
     </message>
     <message>
         <source>Total Time</source>
@@ -14917,75 +14947,75 @@ Tabs</source>
     </message>
     <message>
         <source>Legacy</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Régi beállítások</translation>
     </message>
     <message>
         <source>These are old settings that still work but might be retired in a future version of the software as there are now other ways to achieve the same same result.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezek régi beállítások, amelyek még működnek, de a program egy későbbi verziójából kikerülhetnek, mert ugyanez az eredmény ma már más módon is elérhető.</translation>
     </message>
     <message>
         <source>It is better to set this on the sparge step itself.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezt jobb magánál a máslási lépésnél beállítani.</translation>
     </message>
     <message>
         <source>Sparge</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Máslás</translation>
     </message>
     <message>
         <source>Batches</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Adagok</translation>
     </message>
     <message>
         <source>Number of batch sparges</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A szakaszos máslások száma</translation>
     </message>
     <message>
         <source>Initial temperature of the mash tun.  Used when calculating the strike water temperature, to allow for the strike water heating up the mash tun.  If left blank, the tun is assumed to be at the same temperature as the grain.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A cefrézőedény kezdeti hőmérséklete.  A felöntővíz hőmérsékletének kiszámításához kell, mert a felöntővíz a cefrézőedényt is felmelegíti.  Ha üresen hagyod, a program feltételezi, hogy az edény a gabonával azonos hőmérsékletű.</translation>
     </message>
     <message>
         <source>Adjust water amounts and temperatures</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vízmennyiségek és hőmérsékletek igazítása</translation>
     </message>
     <message>
         <source>Change the amounts and temperatures of the strike water and other infusions, the amounts of any decoctions, and the amounts and temperatures of sparge water, to suit this recipe&apos;s grain bill and equipment.  Values you have pinned in a step are not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A felöntővíz és a többi infúzió mennyiségét és hőmérsékletét, a dekokciók mennyiségét, valamint a máslóvíz mennyiségét és hőmérsékletét a recept gabonaösszetételéhez és felszereléséhez igazítja.  A lépésekben rögzített értékek nem változnak.</translation>
     </message>
     <message>
         <source>Used as the target grain bed temperature for new sparge steps when adjusting the mash.  It is better to set this on the sparge step itself.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A cefre igazításakor ez lesz az új máslási lépések cél gabonaágy-hőmérséklete.  Ezt jobb magánál a máslási lépésnél beállítani.</translation>
     </message>
     <message>
         <source>How the grain will be rinsed after the mash.  Changing this and clicking Auto-Adjust replaces any existing sparge steps.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A gabona átmosásának módja a cefrézés után.  Ha ezt módosítod, majd az Automatikus igazítás gombra kattintasz, a meglévő máslási lépések lecserélődnek.</translation>
     </message>
     <message>
         <source>Auto-Adjust</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Automatikus igazítás</translation>
     </message>
     <message>
         <source>Available when mash is used by exactly one recipe.  Keep mash in sync with recipe by doing an auto-adjust whenever changes happen, eg to the recipe&apos;s grain bill or equipment.  (Changing the steps themselves does not trigger an adjustment, so pin any values you want to keep.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Akkor érhető el, ha a cefrét pontosan egy recept használja.  Szinkronban tartja a cefrét a recepttel: minden változáskor (pl. a recept gabonaösszetétele vagy felszerelése) automatikus igazítást végez.  (Maguknak a lépéseknek a módosítása nem indít igazítást, ezért rögzítsd a megtartani kívánt értékeket.)</translation>
     </message>
     <message>
         <source>Keep mash in sync with recipe changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cefre szinkronban tartása a recept változásaival</translation>
     </message>
     <message>
         <source>How full the mash tun gets, and how much wort you can expect to collect from the mash, for the recipe using this mash.  Shown when the mash is used by exactly one recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A cefrézőedény telítettsége és a cefréből várhatóan összegyűjthető sörlé mennyisége az ezt a cefrét használó receptnél.  Akkor látható, ha a cefrét pontosan egy recept használja.</translation>
     </message>
     <message>
         <source>Target mash thickness</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cél cefresűrűség</translation>
     </message>
     <message>
         <source>Volume of strike water per mass of grain (not counting any water that sits below the grain bed) to aim for when adjusting the mash.  Most often around 2.5 to 3.2 L/kg (1.2 to 1.5 qt/lb).  Not used if there is no sparge, as then all the water goes in the mash, nor if the amount of strike water is pinned.  The Water:Grain column in the table of steps shows what the steps actually give.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A felöntővíz térfogata a gabona tömegéhez viszonyítva (a gabonaágy alatti víz nélkül), amelyre a cefre igazításakor törekedni kell.  Leggyakrabban kb. 2,5–3,2 L/kg (1,2–1,5 qt/lb).  Nem számít, ha nincs máslás, mert akkor az összes víz a cefrébe kerül, és akkor sem, ha a felöntővíz mennyisége rögzítve van.  A lépések táblázatának Víz:gabona oszlopa mutatja, mit adnak ténylegesen a lépések.</translation>
     </message>
     <message>
         <source>General</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Általános</translation>
     </message>
 </context>
 <context>
@@ -15052,23 +15082,23 @@ Tabs</source>
     </message>
     <message>
         <source>Time to conduct the step</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A lépés végrehajtásának ideje</translation>
     </message>
     <message>
         <source>Temp. lag time</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hőm. késleltetési ideje</translation>
     </message>
     <message>
         <source>Lag time</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Késleltetési idő</translation>
     </message>
     <message>
         <source>End temp.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Végső hőm.</translation>
     </message>
     <message>
         <source>Final temp. of this step</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A lépés végső hőmérséklete</translation>
     </message>
     <message>
         <source>Batch Sparge</source>
@@ -15080,23 +15110,23 @@ Tabs</source>
     </message>
     <message>
         <source>Thickness</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sűrűség</translation>
     </message>
     <message>
         <source>Mash thickness, aka liquor-to-grist ratio, is the volume of strike water divided by the mass of grist.  In metric units (liters and kilograms), its practical range is 2 to 4 and most often is around 2.5 to 3.2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A cefresűrűség (más néven víz/gabona arány) a felöntővíz térfogata osztva a dara tömegével.  Metrikus egységekben (liter és kilogramm) a gyakorlati tartománya 2–4, leggyakrabban kb. 2,5–3,2.</translation>
     </message>
     <message>
         <source>Start Acidity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kezdeti savasság</translation>
     </message>
     <message>
         <source>End Acidity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Végső savasság</translation>
     </message>
     <message>
         <source>Optional description of this mash step</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A cefrézési lépés leírása (nem kötelező)</translation>
     </message>
     <message>
         <source>Description</source>
@@ -15108,7 +15138,7 @@ Tabs</source>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mentés és bezárás</translation>
     </message>
     <message>
         <source>Save</source>
@@ -15116,7 +15146,7 @@ Tabs</source>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elvetés és bezárás</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -15124,26 +15154,26 @@ Tabs</source>
     </message>
     <message>
         <source>Step Number</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lépés száma</translation>
     </message>
     <message>
         <source>If ticked, adjusting the mash (in the Mash Editor) will not change this amount (but will use it to work out other values, eg the water temperature).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ha be van jelölve, a cefre igazítása (a cefrézés szerkesztőben) nem módosítja ezt a mennyiséget (de felhasználja más értékek, pl. a vízhőmérséklet kiszámításához).</translation>
     </message>
     <message>
         <source>Pinned</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Rögzítve</translation>
     </message>
     <message>
         <source>If ticked, adjusting the mash (in the Mash Editor) will not change this temperature (but will use it to work out other values, eg the amount of water).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ha be van jelölve, a cefre igazítása (a cefrézés szerkesztőben) nem módosítja ezt a hőmérsékletet (de felhasználja más értékek, pl. a vízmennyiség kiszámításához).</translation>
     </message>
 </context>
 <context>
     <name>miscEditor</name>
     <message>
         <source>Misc Editor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Egyéb hozzávaló szerkesztő</translation>
     </message>
     <message>
         <source>Name</source>
@@ -15227,7 +15257,7 @@ Tabs</source>
     </message>
     <message>
         <source>Use for</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Felhasználás célja</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -15235,11 +15265,11 @@ Tabs</source>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mentés és bezárás</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elvetés és bezárás</translation>
     </message>
     <message>
         <source>Producer</source>
@@ -15255,11 +15285,11 @@ Tabs</source>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Azonosító az adatbázisban</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezt általában figyelmen kívül hagyhatod, de hibakereséskor néha hasznos.</translation>
     </message>
     <message>
         <source>New</source>
@@ -15279,27 +15309,27 @@ Tabs</source>
     </message>
     <message>
         <source>Total amount in inventory</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Teljes készletmennyiség</translation>
     </message>
     <message>
         <source>Add Purchase</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beszerzés hozzáadása</translation>
     </message>
     <message>
         <source>Create a new stock purchase record for this ingredient</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új készletbeszerzés létrehozása ehhez az összetevőhöz</translation>
     </message>
     <message>
         <source>Water Agent Properties</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vízkezelő anyag tulajdonságai</translation>
     </message>
     <message>
         <source>Percent Acid</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sav százalékban</translation>
     </message>
     <message>
         <source>General</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Általános</translation>
     </message>
 </context>
 <context>
@@ -15376,35 +15406,35 @@ Tabs</source>
     <name>ogCorrectionTool</name>
     <message>
         <source>Gravity Correction Tool</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fajsúly-korrekciós eszköz</translation>
     </message>
     <message>
         <source>Target OG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cél OG</translation>
     </message>
     <message>
         <source>Measured Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mért fajsúly</translation>
     </message>
     <message>
         <source>A value in Plato will be used as-is.  An SG value can be corrected for actual vs calibrated temperature.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A Plato-érték változtatás nélkül kerül felhasználásra.  Az SG-érték a tényleges és a kalibrálási hőmérséklet eltérése szerint korrigálható.</translation>
     </message>
     <message>
         <source>@ temperature</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">@ hőmérséklet</translation>
     </message>
     <message>
         <source>Temperature of SG reading</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az SG mérésének hőmérséklete</translation>
     </message>
     <message>
         <source>Calibrated at</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kalibrálva ezen:</translation>
     </message>
     <message>
         <source>Temperature to which the hydrometer is calibrated</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A fajsúlymérő kalibrálási hőmérséklete</translation>
     </message>
     <message>
         <source>Plato</source>
@@ -15416,11 +15446,11 @@ Tabs</source>
     </message>
     <message>
         <source>Pre-Boil Volume</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Forralás előtti mennyiség</translation>
     </message>
     <message>
         <source>Measured pre-boil volume</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mért forralás előtti mennyiség</translation>
     </message>
     <message>
         <source>Output</source>
@@ -15428,39 +15458,39 @@ Tabs</source>
     </message>
     <message>
         <source>Final Batch Size</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Végleges főzetméret</translation>
     </message>
     <message>
         <source>Estimated batch size after correction</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Becsült főzetméret a korrekció után</translation>
     </message>
     <message>
         <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG in the boil.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ha a tényleges kihozatal eltér a várttól, ez az eszköz segít az OG korrigálásában a forralás során.</translation>
     </message>
     <message>
         <source>NB: this tool makes the assumption that you are not going to add any water post boil.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Megjegyzés: ez az eszköz feltételezi, hogy a forralás után nem adsz hozzá vizet.</translation>
     </message>
     <message>
         <source>From current recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az aktuális receptből</translation>
     </message>
     <message>
         <source>Actual SG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tényleges SG</translation>
     </message>
     <message>
         <source>Either converted from Plato/Brix, or adjusted for hydrometer calibration temperature</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Plato-/Brix-értékből átszámítva, vagy a fajsúlymérő kalibrálási hőmérséklete szerint korrigálva</translation>
     </message>
     <message>
         <source>Predicted OG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Várható OG</translation>
     </message>
     <message>
         <source>OG if you take no action, ie boil as originally planned</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">OG, ha nem teszel semmit, vagyis az eredeti terv szerint forralsz</translation>
     </message>
     <message>
         <source>Remedy: Add Water To Boil</source>
@@ -15476,30 +15506,30 @@ Tabs</source>
     </message>
     <message>
         <source>-- OR --</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">-- VAGY --</translation>
     </message>
     <message>
         <source>Remedy: Add Sugar or DME</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Megoldás: cukor vagy DME hozzáadása</translation>
     </message>
     <message>
         <source>Amount To Add</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hozzáadandó mennyiség</translation>
     </message>
     <message>
         <source>Amount of Sugar or DME to add to the boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A forraláshoz adandó cukor vagy DME mennyisége</translation>
     </message>
 </context>
 <context>
     <name>optionsDialog</name>
     <message>
         <source>Options</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beállítások</translation>
     </message>
     <message>
         <source>Units</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mértékegységek</translation>
     </message>
     <message>
         <source>Weight</source>
@@ -15527,7 +15557,7 @@ Tabs</source>
     </message>
     <message>
         <source>Formulas</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Képletek</translation>
     </message>
     <message>
         <source>IBU</source>
@@ -15535,7 +15565,7 @@ Tabs</source>
     </message>
     <message>
         <source>IBU Adjustments</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">IBU-korrekciók</translation>
     </message>
     <message>
         <source>First Wort</source>
@@ -15543,7 +15573,7 @@ Tabs</source>
     </message>
     <message>
         <source>Browse</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tallózás</translation>
     </message>
     <message>
         <source>Default</source>
@@ -15551,7 +15581,7 @@ Tabs</source>
     </message>
     <message>
         <source>Language</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nyelv</translation>
     </message>
     <message>
         <source>Date</source>
@@ -15559,43 +15589,43 @@ Tabs</source>
     </message>
     <message>
         <source>Mash Hop (%)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cefrekomló (%)</translation>
     </message>
     <message>
         <source>First Wort (%)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Első sörlé (%)</translation>
     </message>
     <message>
         <source>Databases</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Adatbázisok</translation>
     </message>
     <message>
         <source>Engines</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Motorok</translation>
     </message>
     <message>
         <source>RDBMS Engine</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">RDBMS-motor</translation>
     </message>
     <message>
         <source>Test Connection</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kapcsolat tesztelése</translation>
     </message>
     <message>
         <source>Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Konfiguráció</translation>
     </message>
     <message>
         <source>Restore defaults</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alapértékek visszaállítása</translation>
     </message>
     <message>
         <source>Hostname</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gépnév</translation>
     </message>
     <message>
         <source>Port</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Port</translation>
     </message>
     <message>
         <source>Schema</source>
@@ -15615,95 +15645,95 @@ Tabs</source>
     </message>
     <message>
         <source>Save password</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jelszó mentése</translation>
     </message>
     <message>
         <source>Data Directory</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Adatmappa</translation>
     </message>
     <message>
         <source>Backup Directory</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Biztonsági mentések mappája</translation>
     </message>
     <message>
         <source>Number of Backups</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Biztonsági mentések száma</translation>
     </message>
     <message>
         <source>Frequency of Backups</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Biztonsági mentések gyakorisága</translation>
     </message>
     <message>
         <source>PostgresSQL&apos;s host name or IP address</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A PostgreSQL-kiszolgáló gépneve vagy IP-címe</translation>
     </message>
     <message>
         <source>Port the PostgreSQL is listening on</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A port, amelyen a PostgreSQL figyel</translation>
     </message>
     <message>
         <source>The schema containing the database</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az adatbázist tartalmazó séma</translation>
     </message>
     <message>
         <source>User with create/delete table access</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Táblák létrehozására/törlésére jogosult felhasználó</translation>
     </message>
     <message>
         <source>Password for the user</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A felhasználó jelszava</translation>
     </message>
     <message>
         <source>The name of the database</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az adatbázis neve</translation>
     </message>
     <message>
         <source>Where your database file is</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az adatbázisfájl helye</translation>
     </message>
     <message>
         <source>Where to save your backups</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A biztonsági mentések helye</translation>
     </message>
     <message>
         <source>Number of backups to keep: -1 means never remove, 0 means never backup</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A megőrzendő biztonsági mentések száma: -1 = sosem törlődnek, 0 = sosem készül mentés</translation>
     </message>
     <message>
         <source>Logging</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Naplózás</translation>
     </message>
     <message>
         <source>Logging Level</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Naplózási szint</translation>
     </message>
     <message>
         <source>Log file location</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Naplófájl helye</translation>
     </message>
     <message>
         <source>Use Default location</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alapértelmezett hely használata</translation>
     </message>
     <message>
         <source>Recipe Snapshots</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Recept-pillanatképek</translation>
     </message>
     <message>
         <source>Enable Automatic Snapshots</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Automatikus pillanatképek engedélyezése</translation>
     </message>
     <message>
         <source>Deleting a recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Recept törlésekor</translation>
     </message>
     <message>
         <source>Deletes all the snapshots too</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az összes pillanatkép is törlődik</translation>
     </message>
     <message>
         <source>Deletes only the recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Csak a recept törlődik</translation>
     </message>
     <message>
         <source>&lt;qt&gt;
@@ -15713,15 +15743,21 @@ Tabs</source>
   &lt;a href=&quot;https://github.com/Brewtarget/brewtarget/wiki/Translations&quot;&gt;
   provide a translation&lt;/a&gt; so that your friends can use Brewtarget!
 &lt;/qt&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&lt;qt&gt;
+   &lt;b&gt;Tudsz más nyelven is?&lt;/b&gt;
+   &lt;br&gt;&lt;br&gt;
+   Vagy javítanál egy fordításon? Segíts nekünk, és
+  &lt;a href=&quot;https://github.com/Brewtarget/brewtarget/wiki/Translations&quot;&gt;
+  készíts fordítást&lt;/a&gt;, hogy a barátaid is használhassák a Brewtarget programot!
+&lt;/qt&gt;</translation>
     </message>
     <message>
         <source>How many times %1 needs to be run to trigger another backup: 1 means always backup</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hányszor kell elindítani a(z) %1 programot az újabb biztonsági mentéshez: 1 = mindig készül mentés</translation>
     </message>
     <message>
         <source>Default Values</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alapértelmezett értékek</translation>
     </message>
     <message>
         <source>Batch Size</source>
@@ -15729,7 +15765,7 @@ Tabs</source>
     </message>
     <message>
         <source>Default batch size to set on new recipes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az új receptek alapértelmezett főzetmérete</translation>
     </message>
     <message>
         <source>Pre-Boil Size</source>
@@ -15737,7 +15773,7 @@ Tabs</source>
     </message>
     <message>
         <source>Default pre-boil size to set on new recipes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az új receptek alapértelmezett forralás előtti mennyisége</translation>
     </message>
     <message>
         <source>Efficiency</source>
@@ -15745,7 +15781,7 @@ Tabs</source>
     </message>
     <message>
         <source>Default efficiency to set on new recipes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az új receptek alapértelmezett kihozatali aránya</translation>
     </message>
     <message>
         <source>Boil Time</source>
@@ -15753,27 +15789,27 @@ Tabs</source>
     </message>
     <message>
         <source>Default boil time to set on new recipes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az új receptek alapértelmezett forralási ideje</translation>
     </message>
     <message>
         <source>Show snapshots by default</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pillanatképek mutatása alapértelmezésként</translation>
     </message>
     <message>
         <source>Units &amp;&amp; Precision</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mértékegységek &amp;&amp; pontosság</translation>
     </message>
     <message>
         <source>Decimal places</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tizedesjegyek</translation>
     </message>
     <message>
         <source>By default, use mash profile in FG calculation for new and imported recipes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új és importált recepteknél alapértelmezésként a cefrézési profil használata az FG számításában</translation>
     </message>
     <message>
         <source>Whether new and imported recipes take account of the mash temperatures and times when estimating final gravity.  (This can be changed for each recipe on its Mash tab.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az új és importált receptek figyelembe vegyék-e a cefrézési hőmérsékleteket és időket a végleges fajsúly becslésekor.  (Ez receptenként módosítható a Cefrézés lapon.)</translation>
     </message>
     <message>
         <source>How bitterness (IBUs) is estimated from the recipe&apos;s hop additions.
@@ -15785,22 +15821,30 @@ Tabs</source>
  • mIBU: John-Paul Hosom&apos;s extension of Tinseth, adding bitterness from hops in hot wort after flameout.
  • SMPH: Hosom&apos;s detailed model, which also allows for oxidized alpha acids, polyphenols, hopping rate, wort pH and yeast flocculation.
 Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels and SMPH, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hogyan becsülje a program a keserűséget (IBU) a recept komlóadagolásaiból.
+ • Tinseth: a legelterjedtebb képlet.  Figyelembe veszi a forralási időt és a sörlé fajsúlyát.
+ • Rager: régebbi; általában magasabb IBU-t ad, mint a Tinseth.
+ • Noonan: Greg Noonan &quot;New Brewing Lager Beer&quot; című könyvéből.
+ • Garetz: Mark Garetz &quot;Using Hops&quot; című könyvéből.  Általában alacsonyabb IBU, legfeljebb 10 perc forralásnál nulla, és figyelembe veszi a nagy komlómennyiséget.
+ • Daniels: Ray Daniels &quot;Designing Great Beers&quot; című könyvéből.  Külön értékek a pelletált és az egész komlóhoz.
+ • mIBU: a Tinseth kibővítése John-Paul Hosomtól, amely a forralás befejezése után a forró sörlében lévő komló keserűségét is hozzáadja.
+ • SMPH: Hosom részletes modellje, amely az oxidált alfasavakat, a polifenolokat, a komló mennyiségét, a sörlé pH-ját és az élesztő flokkulációját is figyelembe veszi.
+Csak az mIBU és az SMPH ad IBU-t a forralás befejezése után adagolt komlóra (pl. whirlpool), a forralási profil forralás utáni lépései alapján.  A Garetz, a Daniels és az SMPH kivételével a képletek feltételezik, hogy a pellet 10%-kal (a préselt komló 2%-kal) több IBU-t ad, mint az egész komló.</translation>
     </message>
     <message>
         <source>IBUs from hops added to the mash, as a percentage of what the same hops would give if they were added at the start of the boil and boiled for its full length.  Mash hops contribute little or no bitterness, because alpha acids isomerize very slowly at mash temperatures and much of the hop material stays behind with the grain.  The default is 0%, ie mash hops are assumed to give no IBUs.  This applies whichever IBU formula is selected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A cefréhez adott komló IBU-értéke annak százalékában, amit ugyanaz a komló a forralás elején hozzáadva, a teljes forralási idő alatt adna.  A cefrekomló alig vagy egyáltalán nem ad keserűséget, mert az alfasavak a cefrézési hőmérsékleten nagyon lassan izomerizálódnak, és a komló nagy része a gabonával együtt visszamarad.  Az alapértelmezés 0%, vagyis a cefrekomló nem ad IBU-t.  Ez a kiválasztott IBU-képlettől függetlenül érvényes.</translation>
     </message>
     <message>
         <source>IBUs from first wort hops (hops put in the kettle as the wort is run off, before the boil starts), as a percentage of what the same hops would give if they were added at the start of the boil.  The default of 110% reflects the commonly reported finding that first wort hopping gives about 10% more bitterness than a full-length boil addition.  This applies whichever IBU formula is selected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az első sörléhez adott komló (amely a sörlé leeresztésekor, még a forralás kezdete előtt kerül az üstbe) IBU-értéke annak százalékában, amit ugyanaz a komló a forralás elején hozzáadva adna.  Az alapértelmezett 110% azt a gyakran közölt tapasztalatot tükrözi, hogy az első sörlé komlózása kb. 10%-kal több keserűséget ad, mint a teljes ideig tartó forralás.  Ez a kiválasztott IBU-képlettől függetlenül érvényes.</translation>
     </message>
 </context>
 <context>
     <name>pitchDialog</name>
     <message>
         <source>Pitch Rate Calculator</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beoltási arány számító</translation>
     </message>
     <message>
         <source>Input</source>
@@ -15808,7 +15852,7 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Wort Volume</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sörlé mennyisége</translation>
     </message>
     <message>
         <source>OG</source>
@@ -15816,23 +15860,23 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>For ales, 0.75-1. For lagers, 1.5-2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ale típusú söröknél 0,75–1, lagereknél 1,5–2.</translation>
     </message>
     <message>
         <source>Pitch Rate (M cells)/(mL*P)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beoltási arány (M sejt)/(mL*P)</translation>
     </message>
     <message>
         <source>Aeration Method</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Levegőztetés módja</translation>
     </message>
     <message>
         <source>Yeast Production Date</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Élesztő gyártási dátuma</translation>
     </message>
     <message>
         <source>Yeast Viability</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Élesztő életképessége</translation>
     </message>
     <message>
         <source>None</source>
@@ -15840,23 +15884,23 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>O2 At Start</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">O2 kezdetben</translation>
     </message>
     <message>
         <source>Stir Plate</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mágneses keverő</translation>
     </message>
     <message>
         <source>%</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%</translation>
     </message>
     <message>
         <source>Calculate Viability From Date</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Életképesség számítása a dátumból</translation>
     </message>
     <message>
         <source># Vials/Smack Packs Pitched</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beoltott fiolák/smack pack tasakok száma</translation>
     </message>
     <message>
         <source>Output</source>
@@ -15864,74 +15908,74 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Billions of Yeast Cells Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szükséges élesztősejtek (milliárd)</translation>
     </message>
     <message>
         <source># Vials/Smack Packs w/o Starter</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fiolák/smack pack tasakok száma starter nélkül</translation>
     </message>
     <message>
         <source>Dry Yeast</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szárított élesztő</translation>
     </message>
     <message>
         <source>Starter Volume</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Starter mennyisége</translation>
     </message>
     <message>
         <source>Volume of wort</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A sörlé mennyisége</translation>
     </message>
     <message>
         <source>Starting gravity of the wort</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A sörlé kezdeti fajsúlya</translation>
     </message>
     <message>
         <source>Aeration method</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A levegőztetés módja</translation>
     </message>
     <message>
         <source>Production date (Best By date less three months)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gyártási dátum (a minőségmegőrzési dátum mínusz három hónap)</translation>
     </message>
     <message>
         <source>Estimated viability of the yeast</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az élesztő becsült életképessége</translation>
     </message>
     <message>
         <source>Desired pitch rate</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kívánt beoltási arány</translation>
     </message>
     <message>
         <source>Number of vials/smack packs added to starter</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A starterhez adott fiolák/smack pack tasakok száma</translation>
     </message>
     <message>
         <source>How much yeast you will need</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mennyi élesztőre lesz szükséged</translation>
     </message>
     <message>
         <source>How many smack packs or vials required to reach pitch rate</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hány fiola vagy smack pack tasak kell a beoltási arány eléréséhez</translation>
     </message>
     <message>
         <source>Amount of dry yeast needed to reach pitch rate</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A beoltási arány eléréséhez szükséges szárított élesztő mennyisége</translation>
     </message>
     <message>
         <source>Starter size to reach pitch rate</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A beoltási arány eléréséhez szükséges starter mérete</translation>
     </message>
     <message>
         <source>How this compares with the yeast in the current recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Összehasonlítás az aktuális receptben lévő élesztővel</translation>
     </message>
 </context>
 <context>
     <name>primingDialog</name>
     <message>
         <source>Priming Calculator</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szénsavasítás-számító</translation>
     </message>
     <message>
         <source>Input</source>
@@ -15939,31 +15983,31 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Collected Beer Volume</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Összegyűjtött sör mennyisége</translation>
     </message>
     <message>
         <source>Amount of beer to prime</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A szénsavasítandó sör mennyisége</translation>
     </message>
     <message>
         <source>Desired Volumes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kívánt szénsavtartalom (térfogat)</translation>
     </message>
     <message>
         <source>Glucose Monohydrate (corn sugar)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Glükóz-monohidrát (kukoricacukor)</translation>
     </message>
     <message>
         <source>Anhydrous Glucose</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vízmentes glükóz</translation>
     </message>
     <message>
         <source>Sucrose (table sugar)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szacharóz (étkezési cukor)</translation>
     </message>
     <message>
         <source>Dry Malt Extract</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szárított malátakivonat</translation>
     </message>
     <message>
         <source>Output</source>
@@ -15971,107 +16015,107 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Prime with</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szénsavasítás ezzel</translation>
     </message>
     <message>
         <source>How much priming ingredient to use</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A szénsavasításhoz szükséges adalék mennyisége</translation>
     </message>
     <message>
         <source>Max Post-Fermentation Temp</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Max. hőm. az erjedés után</translation>
     </message>
     <message>
         <source>The highest temperature the beer has reached since fermentation finished.  This determines how much CO₂ is still dissolved in it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A legmagasabb hőmérséklet, amelyet a sör az erjedés befejezése óta elért.  Ez határozza meg, mennyi CO₂ maradt oldva benne.</translation>
     </message>
     <message>
         <source>How many volumes of CO₂ you want (1 L CO₂ @ STP per L beer)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hány térfogat CO₂-t szeretnél (1 L CO₂ normálállapotban (STP) 1 L sörre)</translation>
     </message>
     <message>
         <source>Prime with:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szénsavasítás ezzel:</translation>
     </message>
     <message>
         <source>Dextrose / corn sugar as usually sold for brewing</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A sörfőzéshez általában kapható dextróz / kukoricacukor</translation>
     </message>
     <message>
         <source>Pure glucose with no water of crystallisation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tiszta, kristályvizet nem tartalmazó glükóz</translation>
     </message>
     <message>
         <source>Ordinary white sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Közönséges fehér cukor</translation>
     </message>
     <message>
         <source>Dry malt extract.  This ferments about as far as the beer did, so we need the beer&apos;s OG and FG.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szárított malátakivonat.  Nagyjából annyira erjed ki, mint a sör, ezért kell a sör OG és FG értéke.</translation>
     </message>
     <message>
         <source>Speise / Gyle (unfermented wort)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Speise / gyle (erjesztetlen sörlé)</translation>
     </message>
     <message>
         <source>Wort set aside on brew day (or made up from malt extract) and added at packaging</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A főzés napján félretett (vagy malátakivonatból készített), kiszereléskor hozzáadott sörlé</translation>
     </message>
     <message>
         <source>Krausen (fermenting beer)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kräusen (erjedő sör)</translation>
     </message>
     <message>
         <source>Actively fermenting beer, usually from a later batch, added at packaging</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aktívan erjedő, általában egy későbbi főzetből származó, kiszereléskor hozzáadott sör</translation>
     </message>
     <message>
         <source>Beer OG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sör OG értéke</translation>
     </message>
     <message>
         <source>Original gravity of the beer being primed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A szénsavasítandó sör kezdeti fajsúlya</translation>
     </message>
     <message>
         <source>Beer FG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sör FG értéke</translation>
     </message>
     <message>
         <source>Final gravity of the beer being primed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A szénsavasítandó sör végleges fajsúlya</translation>
     </message>
     <message>
         <source>Speise Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Speise fajsúlya</translation>
     </message>
     <message>
         <source>Current gravity of the speise or krausen.  NB: if you measure krausen with a refractometer, use the Refractometer tool to correct the reading for alcohol first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A speise vagy a kräusen jelenlegi fajsúlya.  Megjegyzés: ha a kräusent refraktométerrel méred, előbb a refraktométereszközzel korrigáld a mért értéket az alkohol miatt.</translation>
     </message>
     <message>
         <source>Ferments Down To</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eddig erjed ki</translation>
     </message>
     <message>
         <source>Gravity the speise or krausen will ferment down to.  For speise from the same batch, this is the beer&apos;s final gravity.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A fajsúly, ameddig a speise vagy a kräusen kierjed.  Ugyanabból a főzetből származó speise esetén ez a sör végleges fajsúlya.</translation>
     </message>
     <message>
         <source>Residual CO₂</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Maradék CO₂</translation>
     </message>
     <message>
         <source>CO₂ already dissolved in the beer, from fermentation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A sörben az erjedésből már oldott CO₂</translation>
     </message>
     <message>
         <source>Equivalent Table Sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Egyenértékű étkezési cukor</translation>
     </message>
     <message>
         <source>The amount of table sugar (sucrose) that would give the same carbonation, for comparison</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Összehasonlításképpen: az azonos szénsavtartalmat adó étkezési cukor (szacharóz) mennyisége</translation>
     </message>
 </context>
 <context>
@@ -16086,19 +16130,19 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Taste Rating</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ízértékelés</translation>
     </message>
     <message>
         <source>Bottle/Keg Age (days)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Palack/hordó érlelése (nap)</translation>
     </message>
     <message>
         <source>Bottle/Keg Temp</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Palack/hordó hőm.</translation>
     </message>
     <message>
         <source>Carbonation Volumes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szénsavtartalom (térfogat)</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -16106,19 +16150,19 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Final beer pH</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A kész sör pH-ja</translation>
     </message>
     <message>
         <source>Total apparent attenuation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Teljes látszólagos erjedésfok</translation>
     </message>
     <message>
         <source>Date Created</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Létrehozás dátuma</translation>
     </message>
     <message>
         <source>Assistant Brewer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Segédsörfőző</translation>
     </message>
     <message>
         <source>Calories/12oz</source>
@@ -16130,15 +16174,15 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Expected wort clarity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Várható sörlétisztaság</translation>
     </message>
     <message>
         <source>&lt;p&gt;How clear you expect the wort to be when it goes into the fermenter (eg depending on whether you use kettle finings or whirlpool).&lt;/p&gt;&lt;p&gt;Cloudier wort loses more bitterness during fermentation.&lt;/p&gt;&lt;p&gt;Only used by the SMPH IBU formula.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&lt;p&gt;Várhatóan mennyire lesz tiszta a sörlé, amikor az erjesztőbe kerül (pl. attól függően, hogy használsz-e derítőszert az üstben vagy whirlpoolt).&lt;/p&gt;&lt;p&gt;A zavarosabb sörlé több keserűséget veszít az erjedés során.&lt;/p&gt;&lt;p&gt;Csak az SMPH IBU-képlet használja.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>0 to 50, as on a BJCP score sheet</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">0-tól 50-ig, mint a BJCP pontozólapján</translation>
     </message>
 </context>
 <context>
@@ -16153,98 +16197,98 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>General notes about the recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Általános megjegyzések a recepthez</translation>
     </message>
     <message>
         <source>Taste Notes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kóstolási jegyzetek</translation>
     </message>
     <message>
         <source>How the finished beer tastes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Milyen ízű a kész sör</translation>
     </message>
 </context>
 <context>
     <name>recipeWaterWidget</name>
     <message>
         <source>Base Profile</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kiindulási profil</translation>
     </message>
     <message>
         <source>Edit base water profile</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kiindulási vízprofil szerkesztése</translation>
     </message>
     <message>
         <source>% RO in Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">% RO víz a cefrében</translation>
     </message>
     <message>
         <source>% RO in Sparge</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">% RO víz a máslásnál</translation>
     </message>
     <message>
         <source>Target Profile</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Célprofil</translation>
     </message>
     <message>
         <source>Edit target water profile</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cél vízprofil szerkesztése</translation>
     </message>
     <message>
         <source>If ticked, Auto-Adjust also works out how much acid to add to get this mash pH.  It uses the acid already in the recipe if there is one, otherwise lactic acid (or another acid if there&apos;s no lactic acid in the database).  If not ticked, acids are left alone.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ha be van jelölve, az automatikus igazítás azt is kiszámítja, mennyi sav kell ennek a cefre-pH-nak az eléréséhez.  A receptben már szereplő savat használja, ha van ilyen, egyébként tejsavat (vagy más savat, ha nincs tejsav az adatbázisban).  Ha nincs bejelölve, a savak változatlanok maradnak.</translation>
     </message>
     <message>
         <source>Adjust acid for mash pH of</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sav igazítása ehhez a cefre-pH-hoz:</translation>
     </message>
     <message>
         <source>Target mash pH.  Most brewers aim for between 5.2 and 5.6, often 5.4.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cél cefre-pH.  A legtöbb sörfőző 5,2 és 5,6 közötti, gyakran 5,4 körüli értékre törekszik.</translation>
     </message>
     <message>
         <source>Work out the amounts of brewing salts to add to get as close as possible to the target profile and, if ticked above, the amount of acid to get the target mash pH.  If the recipe already has salts, only those are used and their amounts are changed (so remove any you don&apos;t want, or add just the ones you do want, first).  Otherwise, commonly-used salts are added as needed.  Chalk and pickling lime are left alone.  You can undo the changes in one go.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kiszámítja, mennyi sörfőző sót kell hozzáadni a célprofil lehető legjobb megközelítéséhez, és ha fent be van jelölve, mennyi sav kell a cél cefre-pH eléréséhez.  Ha a receptben már vannak sók, csak azokat használja, és a mennyiségüket módosítja (ezért előbb távolítsd el, amit nem szeretnél, vagy csak azokat add hozzá, amelyeket igen).  Egyébként szükség szerint a gyakran használt sókat adja hozzá.  A kréta és az oltott mész változatlan marad.  A módosításokat egy lépésben visszavonhatod.</translation>
     </message>
     <message>
         <source>Auto-Adjust</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Automatikus igazítás</translation>
     </message>
     <message>
         <source>Automatically redo Auto-Adjust whenever something it depends on changes, eg the water profiles, the amount of water in the mash or the grain bill.  Changes you make to the amounts of salts or acid yourself will then be overwritten, so this is best used once you have chosen which salts to use.  Undoing an Auto-Adjust turns this off.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Automatikusan megismétli az igazítást, valahányszor változik valami, amitől függ, pl. a vízprofilok, a cefre vízmennyisége vagy a gabonaösszetétel.  Ilyenkor a sók vagy savak mennyiségén általad végzett módosítások felülíródnak, ezért akkor érdemes használni, ha már kiválasztottad a használandó sókat.  Az automatikus igazítás visszavonása ezt kikapcsolja.</translation>
     </message>
     <message>
         <source>Keep water agents in sync with recipe changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vízkezelő anyagok szinkronban tartása a recept változásaival</translation>
     </message>
     <message>
         <source>Actual</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tényleges</translation>
     </message>
     <message>
         <source>Ca</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ca</translation>
     </message>
     <message>
         <source>Mg</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mg</translation>
     </message>
     <message>
         <source>Na</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Na</translation>
     </message>
     <message>
         <source>Cl</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cl</translation>
     </message>
     <message>
         <source>SO&lt;sub&gt;4&lt;/sub&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SO&lt;sub&gt;4&lt;/sub&gt;</translation>
     </message>
     <message>
         <source>HCO&lt;sub&gt;3&lt;/sub&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">HCO&lt;sub&gt;3&lt;/sub&gt;</translation>
     </message>
     <message>
         <source>pH</source>
@@ -16252,74 +16296,74 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Water Agents</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vízkezelő anyagok</translation>
     </message>
     <message>
         <source>Water Agents (Miscellaneous)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vízkezelő anyagok (egyéb hozzávalók)</translation>
     </message>
     <message>
         <source>Add a water agent</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vízkezelő anyag hozzáadása</translation>
     </message>
     <message>
         <source>Remove selected water agent</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kijelölt vízkezelő anyag eltávolítása</translation>
     </message>
     <message>
         <source>Acid Malts</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Savanyú maláták</translation>
     </message>
     <message>
         <source>Acid Malts (Fermentables)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Savanyú maláták (erjeszthető anyagok)</translation>
     </message>
     <message>
         <source>Add an acid malt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Savanyú maláta hozzáadása</translation>
     </message>
     <message>
         <source>Remove selected acid malt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kijelölt savanyú maláta eltávolítása</translation>
     </message>
     <message>
         <source>Auto-Adjust Notes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Automatikus igazítás megjegyzései</translation>
     </message>
     <message>
         <source>Things to check after the last Auto-Adjust, eg ions that couldn&apos;t be brought close to the target, and why</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A legutóbbi automatikus igazítás után ellenőrizendők, pl. mely ionokat nem sikerült a célérték közelébe hozni, és miért</translation>
     </message>
     <message>
         <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hogyan adod a sókat és a savat a sörfőző vízhez.  Ha az összes vizet (cefrézővíz és máslóvíz) a főzés elején együtt kezeled, minden vízkezelő anyag a teljes vízmennyiségbe kerül.  Ha a cefrézővizet és a máslóvizet külön kezeled, minden vízkezelő anyag oda kerül, amit az adagolása megad: a Cefrézés lépés nélkül (vagy nem máslási lépéssel) a cefrézővizet, a Cefrézés máslási lépéssel a máslóvizet, a Forralás pedig az üstöt jelenti.  A végső vízprofil mindkét esetben azonos, de a cefre pH-ját csak az befolyásolja, ami a cefrézővízben van.  Külön kezelésnél az automatikus igazítás minden sót a cefrézővíz és a máslóvíz mennyiségének arányában oszt el.</translation>
     </message>
     <message>
         <source>Treat all water together at start of brew</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az összes víz együttes kezelése a főzés elején</translation>
     </message>
     <message>
         <source>Treat mash and sparge water separately</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A cefrézővíz és a máslóvíz külön kezelése</translation>
     </message>
 </context>
 <context>
     <name>refractoDialog</name>
     <message>
         <source>Refractometer Tools</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Refraktométereszközök</translation>
     </message>
     <message>
         <source>Inputs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bemenet</translation>
     </message>
     <message>
         <source>Outputs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kimenet</translation>
     </message>
     <message>
         <source>SG (20C)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SG (20C)</translation>
     </message>
     <message>
         <source>ABV</source>
@@ -16327,67 +16371,67 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>ABW</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ABW</translation>
     </message>
     <message>
         <source>Refractive Index</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Törésmutató</translation>
     </message>
     <message>
         <source>Real Extract (Plato)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Valódi kivonat (Plato)</translation>
     </message>
     <message>
         <source>OG (20C)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">OG (20C)</translation>
     </message>
     <message>
         <source>Wort correction factor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sörlé-korrekciós tényező</translation>
     </message>
     <message>
         <source>Your refractometer&apos;s wort correction factor (WCF): its Brix reading of unfermented wort divided by the true Plato value (eg from a hydrometer).  Typically about 1.04.  To measure it, enter both an original reading and a hydrometer OG below.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A refraktométered sörlé-korrekciós tényezője (WCF): az erjesztetlen sörlé leolvasott Brix-értéke osztva a valódi (pl. fajsúlymérővel mért) Plato-értékkel.  Jellemzően kb. 1,04.  A meghatározásához add meg alább a kezdeti leolvasást és a fajsúlymérővel mért OG-t is.</translation>
     </message>
     <message>
         <source>Formula</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Képlet</translation>
     </message>
     <message>
         <source>Formula for estimating gravity once fermentation has started.  Novotný&apos;s formulae are intended to work throughout fermentation; Terrill&apos;s were fitted to well-fermented beer.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Képlet a fajsúly becsléséhez az erjedés megindulása után.  A Novotný-képletek az erjedés teljes ideje alatt használhatók; a Terrill-képletek jól kierjedt sörökre lettek illesztve.</translation>
     </message>
     <message>
         <source>Original reading (Brix)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kezdeti leolvasás (Brix)</translation>
     </message>
     <message>
         <source>Refractometer reading of the unfermented wort, as read off the instrument (ie before applying the wort correction factor)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az erjesztetlen sörlé refraktométeres értéke, ahogyan a műszerről leolvastad (vagyis a sörlé-korrekciós tényező alkalmazása előtt)</translation>
     </message>
     <message>
         <source>or hydrometer OG (20°C)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">vagy fajsúlymérővel mért OG (20°C)</translation>
     </message>
     <message>
         <source>Original gravity measured with a hydrometer.  If you give this as well as the original refractometer reading, it is used in preference, and we show the wort correction factor that the two readings imply.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fajsúlymérővel mért kezdeti fajsúly.  Ha a kezdeti refraktométeres érték mellett ezt is megadod, a program ezt részesíti előnyben, és megmutatja a két értékből adódó sörlé-korrekciós tényezőt.</translation>
     </message>
     <message>
         <source>Current reading (Brix)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jelenlegi leolvasás (Brix)</translation>
     </message>
     <message>
         <source>Current refractometer reading, as read off the instrument</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A refraktométer jelenlegi értéke, ahogyan a műszerről leolvastad</translation>
     </message>
     <message>
         <source>Use this factor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tényező használata</translation>
     </message>
     <message>
         <source>Set the wort correction factor to the value implied by your original refractometer reading and hydrometer OG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A sörlé-korrekciós tényező beállítása a kezdeti refraktométeres értékből és a fajsúlymérővel mért OG-ből adódó értékre</translation>
     </message>
 </context>
 <context>
@@ -16429,19 +16473,19 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Number of batches</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Főzetek száma</translation>
     </message>
     <message>
         <source>How many batches of this recipe you want to brew.  Use 2 for a double batch, 0.5 for a half batch, etc.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hány főzetet szeretnél készíteni ebből a receptből.  Dupla főzethez 2, fél főzethez 0,5 stb.</translation>
     </message>
     <message>
         <source>Hide ingredients of which you already have enough in stock</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A készleten elegendő mennyiségben lévő összetevők elrejtése</translation>
     </message>
     <message>
         <source>Only show what I need to buy</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Csak a megveendő tételek mutatása</translation>
     </message>
 </context>
 <context>
@@ -16498,7 +16542,7 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Ordered</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Megrendelve</translation>
     </message>
     <message>
         <source>Date</source>
@@ -16510,19 +16554,19 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Amount ordered</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Rendelt mennyiség</translation>
     </message>
     <message>
         <source>Received</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beérkezett</translation>
     </message>
     <message>
         <source>Amount received</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beérkezett mennyiség</translation>
     </message>
     <message>
         <source>Whether the amount is weight or volume</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A mennyiség tömeg vagy térfogat</translation>
     </message>
     <message>
         <source>Amount Type</source>
@@ -16530,7 +16574,7 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Uses</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Felhasználások</translation>
     </message>
     <message>
         <source>Amount Remaining</source>
@@ -16538,15 +16582,15 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Best Before</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Minőségmegőrzési idő</translation>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Azonosító az adatbázisban</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezt általában figyelmen kívül hagyhatod, de hibakereséskor néha hasznos.</translation>
     </message>
     <message>
         <source>Extras</source>
@@ -16554,15 +16598,15 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Purchase Price</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beszerzési ár</translation>
     </message>
     <message>
         <source>Purchase Tax</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beszerzési adó</translation>
     </message>
     <message>
         <source>Shipping Cost</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szállítási költség</translation>
     </message>
     <message>
         <source>New</source>
@@ -16570,7 +16614,7 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mentés és bezárás</translation>
     </message>
     <message>
         <source>Save</source>
@@ -16578,7 +16622,7 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elvetés és bezárás</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -16586,11 +16630,11 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Note</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Megjegyzés</translation>
     </message>
     <message>
         <source>General</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Általános</translation>
     </message>
 </context>
 <context>
@@ -16700,11 +16744,11 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Reason</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ok</translation>
     </message>
     <message>
         <source>Change type</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Módosítás típusa</translation>
     </message>
     <message>
         <source>Amount</source>
@@ -16712,15 +16756,15 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Amount used</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Felhasznált mennyiség</translation>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Azonosító az adatbázisban</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezt általában figyelmen kívül hagyhatod, de hibakereséskor néha hasznos.</translation>
     </message>
     <message>
         <source>New</source>
@@ -16728,7 +16772,7 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mentés és bezárás</translation>
     </message>
     <message>
         <source>Save</source>
@@ -16736,7 +16780,7 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elvetés és bezárás</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -16744,7 +16788,7 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Comment</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Megjegyzés</translation>
     </message>
     <message>
         <source>Recipe</source>
@@ -16816,62 +16860,62 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Initial Infusion</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Első infúzió</translation>
     </message>
     <message>
         <source>Original Grain Temperature</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gabona eredeti hőmérséklete</translation>
     </message>
     <message>
         <source>Target Mash Temperature</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cél cefrézési hőmérséklet</translation>
     </message>
     <message>
         <source>Weight of Grain</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gabona tömege</translation>
     </message>
     <message>
         <source>Volume of Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Víz mennyisége</translation>
     </message>
     <message>
         <source>Mash Infusion</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cefreinfúzió</translation>
     </message>
     <message>
         <source>Total Volume of Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Víz teljes mennyisége</translation>
     </message>
     <message>
         <source>Grain Weight</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gabona tömege</translation>
     </message>
     <message>
         <source>Actual Mash Temperature</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tényleges cefrehőmérséklet</translation>
     </message>
     <message>
         <source>Infusion Water Temperature</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Infúziós víz hőmérséklete</translation>
     </message>
     <message>
         <source>Strike Water Temperature</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Felöntővíz hőmérséklete</translation>
     </message>
     <message>
         <source>Volume to add</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hozzáadandó mennyiség</translation>
     </message>
     <message>
         <source>Note: This calculator assumes a preheated mash tun.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Megjegyzés: a számítás előmelegített cefrézőedényt feltételez.</translation>
     </message>
 </context>
 <context>
     <name>styleEditor</name>
     <message>
         <source>Style Editor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Stílus szerkesztő</translation>
     </message>
     <message>
         <source>Style</source>
@@ -16887,15 +16931,15 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Category number</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kategória száma</translation>
     </message>
     <message>
         <source>Style letter</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Stílus betűjele</translation>
     </message>
     <message>
         <source>Style guide</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Stílusútmutató</translation>
     </message>
     <message>
         <source>Type</source>
@@ -16903,7 +16947,7 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Type of beverage</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ital típusa</translation>
     </message>
     <message>
         <source>Lager</source>
@@ -16919,11 +16963,11 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Max</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Max.</translation>
     </message>
     <message>
         <source>Min</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Min.</translation>
     </message>
     <message>
         <source>OG</source>
@@ -16935,7 +16979,7 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>IBUs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">IBU</translation>
     </message>
     <message>
         <source>Color (SRM)</source>
@@ -16943,11 +16987,11 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Ingredients</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Összetevők</translation>
     </message>
     <message>
         <source>Examples</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Példák</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -16967,23 +17011,23 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kötelező</translation>
     </message>
     <message>
         <source>Ranges</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tartományok</translation>
     </message>
     <message>
         <source>New style</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új stílus</translation>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mentés és bezárás</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elvetés és bezárás</translation>
     </message>
     <message>
         <source>Aroma</source>
@@ -16991,7 +17035,7 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Appearance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Megjelenés</translation>
     </message>
     <message>
         <source>Flavor</source>
@@ -16999,19 +17043,19 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Mouthfeel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szájérzet</translation>
     </message>
     <message>
         <source>Overall Impression</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Összbenyomás</translation>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Azonosító az adatbázisban</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezt általában figyelmen kívül hagyhatod, de hibakereséskor néha hasznos.</translation>
     </message>
     <message>
         <source>Color</source>
@@ -17019,15 +17063,15 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Carbonation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szénsavtartalom</translation>
     </message>
     <message>
         <source>ABV (%)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ABV (%)</translation>
     </message>
     <message>
         <source>General</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Általános</translation>
     </message>
 </context>
 <context>
@@ -17038,7 +17082,7 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Addition Timers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Adagolási időzítők</translation>
     </message>
 </context>
 <context>
@@ -17049,19 +17093,19 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Add:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hozzáadás:</translation>
     </message>
     <message>
         <source>Notes...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Megjegyzések...</translation>
     </message>
     <message>
         <source>At:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ekkor:</translation>
     </message>
     <message>
         <source>mins</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">perc</translation>
     </message>
     <message>
         <source>Stop</source>
@@ -17073,11 +17117,11 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Set Sound</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hang beállítása</translation>
     </message>
     <message>
         <source>Play Alarm Sound</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Riasztási hang lejátszása</translation>
     </message>
 </context>
 <context>
@@ -17118,27 +17162,27 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Edit Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Víz szerkesztése</translation>
     </message>
     <message>
         <source>Alkalinity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lúgosság</translation>
     </message>
     <message>
         <source>Alkalinity measured as</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lúgosság mérési módja:</translation>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mentés és bezárás</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elvetés és bezárás</translation>
     </message>
     <message>
         <source>New water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új víz</translation>
     </message>
     <message>
         <source>New</source>
@@ -17154,18 +17198,18 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Azonosító az adatbázisban</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezt általában figyelmen kívül hagyhatod, de hibakereséskor néha hasznos.</translation>
     </message>
 </context>
 <context>
     <name>yeastEditor</name>
     <message>
         <source>Yeast Editor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Élesztő szerkesztő</translation>
     </message>
     <message>
         <source>Required Fields</source>
@@ -17233,19 +17277,19 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Min Temp</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Min. hőm.</translation>
     </message>
     <message>
         <source>Min temp</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Min. hőm.</translation>
     </message>
     <message>
         <source>Max Temp</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Max. hőm.</translation>
     </message>
     <message>
         <source>Max temp</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Max. hőm.</translation>
     </message>
     <message>
         <source>Flocculation</source>
@@ -17269,11 +17313,11 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Max Recultures</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Max. újratenyésztés</translation>
     </message>
     <message>
         <source>Max recultures</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Max. újratenyésztés</translation>
     </message>
     <message>
         <source>Notes:</source>
@@ -17289,7 +17333,7 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Best For</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Leginkább ehhez</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -17297,99 +17341,99 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>New yeast</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új élesztő</translation>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mentés és bezárás</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elvetés és bezárás</translation>
     </message>
     <message>
         <source>Min Attenuation (%)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Min. erjedésfok (%)</translation>
     </message>
     <message>
         <source>Minimum apparent attenuation as percentage of OG points</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Legkisebb látszólagos erjedésfok az OG-pontok százalékában</translation>
     </message>
     <message>
         <source>Max Attenuation (%)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Max. erjedésfok (%)</translation>
     </message>
     <message>
         <source>Maximum apparent attenuation as percentage of OG points</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Legnagyobb látszólagos erjedésfok az OG-pontok százalékában</translation>
     </message>
     <message>
         <source>Alcohol Tolerance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alkoholtűrés</translation>
     </message>
     <message>
         <source>Recommended limit of ABV by the culture producer before attenuation stops</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az az ABV-érték, amelynél a kultúra gyártója szerint az erjedés leáll</translation>
     </message>
     <message>
         <source>Phenolic Off-Flavor Positive</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fenolos mellékíz (POF) pozitív</translation>
     </message>
     <message>
         <source>Whether culture is capable of producing phenols, which is a common distinctive property of saison, and brett yeasts</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Képes-e a kultúra fenolok termelésére, ami a saison és brett élesztők gyakori jellegzetessége</translation>
     </message>
     <message>
         <source>Glucoamylase Positive</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Glükoamiláz-pozitív</translation>
     </message>
     <message>
         <source>A glucoamylase positive culture is capable of producing glucoamylase, the enzyme produced through expression of the diastatic gene, which allows yeast to attenuate dextrins and starches leading to a very low FG. This is positive in some saison/brett yeasts as well as the new gulo hybrid by Omega yeast labs.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A glükoamiláz-pozitív kultúra képes glükoamilázt termelni; ez a diasztatikus gén által kódolt enzim, amely lehetővé teszi, hogy az élesztő a dextrineket és a keményítőt is kierjessze, így nagyon alacsony lesz az FG. Néhány saison/brett élesztő, valamint az Omega Yeast Labs új gulo hibridje is ilyen.</translation>
     </message>
     <message>
         <source>K1 Killer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">K1 killer</translation>
     </message>
     <message>
         <source>Produces K1 killer toxin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">K1 killertoxint termel</translation>
     </message>
     <message>
         <source>K2 Killer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">K2 killer</translation>
     </message>
     <message>
         <source>Produces K2 killer toxin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">K2 killertoxint termel</translation>
     </message>
     <message>
         <source>K28 Killer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">K28 killer</translation>
     </message>
     <message>
         <source>Produces K28 killer toxin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">K28 killertoxint termel</translation>
     </message>
     <message>
         <source>Klus Killer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Klus killer</translation>
     </message>
     <message>
         <source>Produces Klus killer toxin</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Klus killertoxint termel</translation>
     </message>
     <message>
         <source>Killer Neutral</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Killersemleges</translation>
     </message>
     <message>
         <source>Neutral strains do not produce toxins, nor are they killed by them</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A semleges törzsek nem termelnek toxint, és a toxin sem pusztítja el őket</translation>
     </message>
     <message>
         <source>Total amount in inventory</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Teljes készletmennyiség</translation>
     </message>
     <message>
         <source>Amount Type</source>
@@ -17397,11 +17441,11 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Azonosító az adatbázisban</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezt általában figyelmen kívül hagyhatod, de hibakereséskor néha hasznos.</translation>
     </message>
     <message>
         <source>New</source>
@@ -17421,31 +17465,31 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Add Purchase</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beszerzés hozzáadása</translation>
     </message>
     <message>
         <source>Create a new stock purchase record for this yeast</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új készletbeszerzés létrehozása ehhez az élesztőhöz</translation>
     </message>
     <message>
         <source>Packet Size</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tasakméret</translation>
     </message>
     <message>
         <source>How much yeast is in one packet (eg sachet, pouch or vial), eg 11.5 g for many dry yeast sachets.  This is what one packet means when an amount of this yeast is measured in packets.  Leave blank if not known.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mennyi élesztő van egy tasakban (pl. zacskóban vagy fiolában), pl. sok szárított élesztőnél 11,5 g.  Ennyit jelent egy tasak, amikor az élesztő mennyisége tasakban van megadva.  Hagyd üresen, ha nem ismert.</translation>
     </message>
     <message>
         <source>Packet Size Type</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tasakméret típusa</translation>
     </message>
     <message>
         <source>Whether the packet size is a weight or a volume</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A tasakméret tömeg vagy térfogat</translation>
     </message>
     <message>
         <source>General</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Általános</translation>
     </message>
 </context>
 </TS>

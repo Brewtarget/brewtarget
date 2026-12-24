@@ -131,6 +131,20 @@ namespace Localization {
    QString getSystemLanguage();
 
    /**
+    * \brief Given the (translated) name of a type of thing, eg "Hop", returns the version of it to use in the middle of a
+    *        sentence, eg "hop" in "Please give this hop a name before saving."
+    *
+    *        For most languages, this just means converting to lower case, but, in German, nouns always start with a
+    *        capital letter, so we need to leave the name as it is.
+    *
+    * \param name
+    * \param twoLetterLanguage ISO 639-1 language code.  This is a parameter mainly so that we can unit test different
+    *                          languages.
+    */
+   QString nameForMidSentence(QString const & name,
+                              QString const & twoLetterLanguage = Localization::getCurrentLanguage());
+
+   /**
     * \brief Convert a \c QString to a \c double, if possible using the default locale and if not using the C locale.
     *
     *        Qt5 changed how QString::toDouble() works in that it will always convert in the C locale.  We are

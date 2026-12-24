@@ -1131,6 +1131,16 @@ void MeasurementTests::testTranslatedUnitNames() {
    return;
 }
 
+void MeasurementTests::testNameForMidSentence() {
+   QCOMPARE(Localization::nameForMidSentence("Hop"       , "en"), QString{"hop"       });
+   QCOMPARE(Localization::nameForMidSentence("Équipement", "fr"), QString{"équipement"});
+   QCOMPARE(Localization::nameForMidSentence("Хмель"     , "ru"), QString{"хмель"     });
+   QCOMPARE(Localization::nameForMidSentence("Hopfen"    , "de"), QString{"Hopfen"    });
+   // Unit tests are run with the language set to English
+   QCOMPARE(Localization::nameForMidSentence("Mash Step"), QString{"mash step"});
+   return;
+}
+
 void MeasurementTests::testAlgorithms() {
    for (auto const & ii : sgBrixEquivalances) {
       qDebug() <<

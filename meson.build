@@ -2137,6 +2137,7 @@ test('Test that unit names are unique'       , testRunner, args : ['MeasurementT
 test('Test correction of user input'         , testRunner, args : ['MeasurementTests', 'testInputCorrection'                 ], suite : 'measurement')
 test('Test US versus Imperial units'         , testRunner, args : ['MeasurementTests', 'testUsVersusImperial'                ], suite : 'measurement')
 test('Test translated unit names'            , testRunner, args : ['MeasurementTests', 'testTranslatedUnitNames'             ], suite : 'measurement')
+test('Test names in middle of sentences'     , testRunner, args : ['MeasurementTests', 'testNameForMidSentence'              ], suite : 'measurement')
 test('Test algorithms'                       , testRunner, args : ['MeasurementTests', 'testAlgorithms'                      ], suite : 'measurement')
 test('Test refractometer'                    , testRunner, args : ['MeasurementTests', 'testRefractometer'                   ], suite : 'measurement')
 test('Test Plato and Brix'                   , testRunner, args : ['MeasurementTests', 'testPlatoAndBrix'                    ], suite : 'measurement')

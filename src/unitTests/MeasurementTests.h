@@ -95,6 +95,11 @@ private slots:
    void testTranslatedUnitNames();
 
    /**
+    * \brief Verify that we put names in lower case in the middle of sentences, except in German
+    */
+   void testNameForMidSentence();
+
+   /**
     * \brief Verify other conversions that warrant their own algorithms.
     *
     *        This is usually things where we have a formula in one direction but do some root-finding for the inverse

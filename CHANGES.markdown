@@ -104,6 +104,8 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   fluid ounces if you normally use litres
 * The names of units, such as "days", are now shown in your language, and you can type them in either your language or
   English
+* Corrected many old translations, including ones that stopped keyboard shortcuts such as Ctrl+Q from working in Chinese
+  and Danish, and nouns losing their capital letters in some messages in German.  Also corrected currency names in Italian and Estonian, many of which were shown against the wrong currency.
 * Carbonation by mass is now correctly labelled as g/L instead of mg/L (the amounts themselves were already in g/L)
 * Souring mash steps are now exported to BeerXML as "Temperature" steps rather than "Decoction" (which means boiling
   part of the mash).  BeerXML has no way to record souring or pH, so use dotBeer or BeerJSON to keep these

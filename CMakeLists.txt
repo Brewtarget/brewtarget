@@ -1208,6 +1208,7 @@ add_test(NAME MeasurementTests.testUnitNamesAreUnique               COMMAND ./${
 add_test(NAME MeasurementTests.testInputCorrection                  COMMAND ./${fileName_unitTestRunner} MeasurementTests testInputCorrection                 )
 add_test(NAME MeasurementTests.testUsVersusImperial                 COMMAND ./${fileName_unitTestRunner} MeasurementTests testUsVersusImperial                )
 add_test(NAME MeasurementTests.testTranslatedUnitNames              COMMAND ./${fileName_unitTestRunner} MeasurementTests testTranslatedUnitNames             )
+add_test(NAME MeasurementTests.testNameForMidSentence               COMMAND ./${fileName_unitTestRunner} MeasurementTests testNameForMidSentence              )
 add_test(NAME MeasurementTests.testAlgorithms                       COMMAND ./${fileName_unitTestRunner} MeasurementTests testAlgorithms                      )
 add_test(NAME MeasurementTests.testRefractometer                    COMMAND ./${fileName_unitTestRunner} MeasurementTests testRefractometer                   )
 add_test(NAME MeasurementTests.testPlatoAndBrix                     COMMAND ./${fileName_unitTestRunner} MeasurementTests testPlatoAndBrix                    )

@@ -90,13 +90,15 @@
     <name>BeerColorWidget</name>
     <message>
         <source>Glass Width</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Glasbreedte</translation>
     </message>
     <message>
         <source>Color bar (above) is as seen through %1 of beer.
 Double-click for default (as used in BJCP color guide).
 Right-click to choose units.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De kleurenbalk (hierboven) toont de kleur zoals gezien door %1 bier.
+Dubbelklik voor de standaardwaarde (zoals gebruikt in de BJCP-kleurengids).
+Klik met de rechtermuisknop om eenheden te kiezen.</translation>
     </message>
 </context>
 <context>
@@ -967,11 +969,11 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>What you have in stock of the ingredients for this recipe, and what you would need to buy to brew it.  This uses the number of batches and other settings from the Stock Check tab.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Wat u op voorraad hebt van de ingrediënten voor dit recept en wat u nog zou moeten kopen om het te brouwen. Hierbij worden het aantal batches en de andere instellingen van het tabblad Voorraadcontrole gebruikt.</translation>
     </message>
     <message>
         <source>Stock Check</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voorraadcontrole</translation>
     </message>
 </context>
 <context>
@@ -985,7 +987,7 @@ Right-click to choose units.</source>
     <name>BtTableModel</name>
     <message>
         <source>Columns</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kolommen</translation>
     </message>
 </context>
 <context>
@@ -1344,7 +1346,7 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Export (to dotBeer)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Exporteren (naar dotBeer)</translation>
     </message>
 </context>
 <context>
@@ -2611,15 +2613,15 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Sierra Leonean Leone</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sierra Leoonse leone</translation>
     </message>
     <message>
         <source>Leone</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Leone</translation>
     </message>
     <message>
         <source>Venezuelan Digital Bolívar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Venezolaanse digitale bolívar</translation>
     </message>
 </context>
 <context>
@@ -2793,11 +2795,11 @@ Klik op &apos;OK&apos; om %2 af te sluiten, zodat u naar een nieuwere versie kun
     <name>EditorBase</name>
     <message>
         <source>Unsaved Changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Niet-opgeslagen wijzigingen</translation>
     </message>
     <message>
         <source>You have made changes to %1 &quot;%2&quot; that have not been saved.  Discard them?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">U hebt wijzigingen aangebracht in %1 &quot;%2&quot; die niet zijn opgeslagen. Wilt u deze verwerpen?</translation>
     </message>
 </context>
 <context>
@@ -2844,11 +2846,11 @@ Klik op &apos;OK&apos; om %2 af te sluiten, zodat u naar een nieuwere versie kun
     </message>
     <message>
         <source>Name Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Naam vereist</translation>
     </message>
     <message>
         <source>Please give this %1 a name before saving.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Geef eerst een naam op (%1) voordat u opslaat.</translation>
     </message>
     <message>
         <source>Step %1</source>
@@ -2856,19 +2858,19 @@ Klik op &apos;OK&apos; om %2 af te sluiten, zodat u naar een nieuwere versie kun
     </message>
     <message>
         <source>New %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nieuw: %1</translation>
     </message>
     <message>
         <source>Edit %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 bewerken</translation>
     </message>
     <message>
         <source>New %1 &apos;%2&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nieuw: %1 &apos;%2&apos;</translation>
     </message>
     <message>
         <source>Edit %1 &apos;%2&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 &apos;%2&apos; bewerken</translation>
     </message>
 </context>
 <context>
@@ -3137,11 +3139,11 @@ Klik op &apos;OK&apos; om %2 af te sluiten, zodat u naar een nieuwere versie kun
     </message>
     <message>
         <source>Hop Absorption (Leaf)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hopabsorptie (bladhop)</translation>
     </message>
     <message>
         <source>Hop Absorption (Pellets)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hopabsorptie (pellets)</translation>
     </message>
 </context>
 <context>
@@ -3654,7 +3656,7 @@ Klik op &apos;OK&apos; om %2 af te sluiten, zodat u naar een nieuwere versie kun
     </message>
     <message>
         <source>These fermentables have no yield in the file, so it has been set to 0</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voor deze vergistbare ingrediënten staat geen opbrengst in het bestand; deze is daarom op 0 gezet</translation>
     </message>
 </context>
 <context>
@@ -3708,31 +3710,35 @@ Klik op &apos;OK&apos; om %2 af te sluiten, zodat u naar een nieuwere versie kun
     </message>
     <message>
         <source>Yield Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Opbrengst vereist</translation>
     </message>
     <message>
         <source>Please set at least one of fine grind yield, coarse grind yield and potential yield before saving.  Otherwise we cannot calculate how much this fermentable contributes to gravity.
 
 If it does not contribute anything (eg rice hulls), set the fine grind yield to 0.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vul ten minste één van de volgende waarden in voordat u opslaat: opbrengst fijn geschroot, opbrengst grof geschroot of potentiële opbrengst. Anders kunnen we niet berekenen hoeveel dit vergistbare ingrediënt bijdraagt aan het SG.
+
+Als het niets bijdraagt (bijv. rijstvliezen), stel de opbrengst fijn geschroot dan in op 0.</translation>
     </message>
     <message>
         <source>Invalid Yield</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ongeldige opbrengst</translation>
     </message>
     <message>
         <source>Fine grind yield needs to be between 0% and 100%.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De opbrengst fijn geschroot moet tussen 0% en 100% liggen.</translation>
     </message>
     <message>
         <source>Coarse grind yield needs to be between 0% and 100%.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De opbrengst grof geschroot moet tussen 0% en 100% liggen.</translation>
     </message>
     <message>
         <source>Potential yield needs to be between %1 and %2.
 
 If you have a figure in points per pound per gallon (PPG), divide it by 1000 and add 1 to get the specific gravity.  For example, 37 PPG is %3 sg.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De potentiële opbrengst moet tussen %1 en %2 liggen.
+
+Als u een waarde hebt in punten per pond per gallon (PPG), deel deze dan door 1000 en tel er 1 bij op om het soortelijk gewicht te krijgen. Zo is 37 PPG gelijk aan %3 sg.</translation>
     </message>
 </context>
 <context>
@@ -4018,7 +4024,7 @@ If you have a figure in points per pound per gallon (PPG), divide it by 1000 and
     </message>
     <message>
         <source>&lt;em&gt;If it&apos;s Brewtarget, we can fix it...&lt;/em&gt;</source>
-        <translation type="obsolete">&lt;em&gt;Als het Brewtarget is, kunnen we het repareren...&lt;/em&gt;</translation>
+        <translation type="unfinished">&lt;em&gt;Als het Brewtarget is, kunnen we het repareren...&lt;/em&gt;</translation>
     </message>
     <message>
         <source>Your Data</source>
@@ -4285,7 +4291,7 @@ If you have a figure in points per pound per gallon (PPG), divide it by 1000 and
     </message>
     <message>
         <source>Wet Leaf</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Verse bladhop</translation>
     </message>
 </context>
 <context>
@@ -4549,11 +4555,11 @@ If you have a figure in points per pound per gallon (PPG), divide it by 1000 and
     <name>IbuMethods</name>
     <message>
         <source>post-boil pH</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pH na het koken</translation>
     </message>
     <message>
         <source>original gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">begin-SG</translation>
     </message>
 </context>
 <context>
@@ -4596,8 +4602,8 @@ If you have a figure in points per pound per gallon (PPG), divide it by 1000 and
     <message numerus="yes">
         <source>and %n more (see log file)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>en nog %n (zie logbestand)</numerusform>
+            <numerusform>en nog %n (zie logbestand)</numerusform>
         </translation>
     </message>
 </context>
@@ -5107,27 +5113,27 @@ Als u hulp nodig hebt, meld dan een probleem op %1</translation>
     </message>
     <message>
         <source>Edit %1…</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 bewerken…</translation>
     </message>
     <message>
         <source>Remove from Recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Uit recept verwijderen</translation>
     </message>
     <message>
         <source>The mash in this recipe has %1 of water, but needs %2 to give the target pre-boil volume of %3 (allowing for grain absorption and losses in the mash tun).  So you would get less wort than the recipe expects.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Het maischschema in dit recept bevat %1 water, maar er is %2 nodig om het beoogde volume vóór het koken van %3 te bereiken (rekening houdend met graanabsorptie en verliezen in de maischkuip). U zou dus minder wort krijgen dan het recept verwacht.</translation>
     </message>
     <message>
         <source>The mash in this recipe has %1 of water, but only needs %2 to give the target pre-boil volume of %3 (allowing for grain absorption and losses in the mash tun).  So you would get more wort than the recipe expects.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Het maischschema in dit recept bevat %1 water, maar er is slechts %2 nodig om het beoogde volume vóór het koken van %3 te bereiken (rekening houdend met graanabsorptie en verliezen in de maischkuip). U zou dus meer wort krijgen dan het recept verwacht.</translation>
     </message>
     <message>
         <source>Mash water does not match recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Maischwater komt niet overeen met recept</translation>
     </message>
     <message>
         <source>You can fix this with Auto-Adjust in the mash editor.  Do you want to brew this recipe anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">U kunt dit oplossen met Automatisch aanpassen in de maischeditor. Wilt u dit recept toch brouwen?</translation>
     </message>
     <message>
         <source>Change Pre-Boil Size</source>
@@ -5135,19 +5141,19 @@ Als u hulp nodig hebt, meld dan een probleem op %1</translation>
     </message>
     <message>
         <source>Pre-boil size not changed to match the new batch size, because the boil is locked.  You can change it on the Boil tab.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Het volume vóór het koken is niet aangepast aan de nieuwe batchgrootte, omdat het kookprofiel vergrendeld is. U kunt het wijzigen op het tabblad Koken.</translation>
     </message>
     <message>
         <source>Pre-boil size not changed to match the new batch size, because the boil is shared with other recipes.  You can change it on the Boil tab.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Het volume vóór het koken is niet aangepast aan de nieuwe batchgrootte, omdat het kookprofiel met andere recepten wordt gedeeld. U kunt het wijzigen op het tabblad Koken.</translation>
     </message>
     <message>
         <source>Unable to open manual</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kan handleiding niet openen</translation>
     </message>
     <message>
         <source>Could not open the user manual.  You can read it online at %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kon de gebruikershandleiding niet openen. U kunt deze online lezen op %1</translation>
     </message>
     <message>
         <source>Change %1 on %2 Recipe</source>
@@ -5179,31 +5185,31 @@ Als u hulp nodig hebt, meld dan een probleem op %1</translation>
     </message>
     <message>
         <source>Recipe is a snapshot</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Recept is een momentopname</translation>
     </message>
     <message>
         <source>This is a snapshot of an earlier version of &quot;%1&quot;, not the latest version of the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dit is een momentopname van een eerdere versie van &quot;%1&quot;, niet de nieuwste versie van het recept.</translation>
     </message>
     <message>
         <source>To brew the latest version, open it from the recipe tree first.  Do you want to brew this snapshot anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Om de nieuwste versie te brouwen, opent u deze eerst vanuit de receptenboom. Wilt u deze momentopname toch brouwen?</translation>
     </message>
     <message>
         <source>There is nothing to export</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Er is niets te exporteren</translation>
     </message>
     <message>
         <source>Wrote everything to file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alles naar bestand geschreven</translation>
     </message>
     <message>
         <source>Error writing to file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fout bij het schrijven naar bestand</translation>
     </message>
     <message>
         <source>Select one or more items in one of the trees on the left to export them</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Selecteer een of meer items in een van de boomstructuren links om ze te exporteren</translation>
     </message>
     <message>
         <source>IBU</source>
@@ -5477,7 +5483,7 @@ Als u hulp nodig hebt, meld dan een probleem op %1</translation>
     </message>
     <message>
         <source>Souring wort (ie kettle souring) steps must come after all the other steps, including any sparge steps.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Stappen voor zure wort (d.w.z. verzuren in de kookketel) moeten na alle andere stappen komen, ook na eventuele spoelstappen.</translation>
     </message>
 </context>
 <context>
@@ -6033,15 +6039,15 @@ Wilt u een kopie van dit maischschema maken voor dat recept, zodat u dit kunt do
     </message>
     <message>
         <source>Phosphoric Acid (H₃PO₄)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fosforzuur (H₃PO₄)</translation>
     </message>
     <message>
         <source>Sulfuric Acid (H₂SO₄)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zwavelzuur (H₂SO₄)</translation>
     </message>
     <message>
         <source>Hydrochloric Acid (HCl)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zoutzuur (HCl)</translation>
     </message>
 </context>
 <context>
@@ -6226,11 +6232,11 @@ Wilt u een kopie van dit maischschema maken voor dat recept, zodat u dit kunt do
     <name>NewRecipeDialog</name>
     <message>
         <source>New Recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nieuw recept</translation>
     </message>
     <message>
         <source>Name (required)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Naam (verplicht)</translation>
     </message>
     <message>
         <source>No mash</source>
@@ -6238,11 +6244,11 @@ Wilt u een kopie van dit maischschema maken voor dat recept, zodat u dit kunt do
     </message>
     <message>
         <source>New mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nieuw maischschema</translation>
     </message>
     <message>
         <source>A new mash will be opened in the mash editor, so you can add steps to it, after the recipe is created.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nadat het recept is aangemaakt, wordt een nieuw maischschema geopend in de maischeditor, zodat u er stappen aan kunt toevoegen.</translation>
     </message>
     <message>
         <source>New boil</source>
@@ -6254,19 +6260,19 @@ Wilt u een kopie van dit maischschema maken voor dat recept, zodat u dit kunt do
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Naam:</translation>
     </message>
     <message>
         <source>Mash:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Maisch:</translation>
     </message>
     <message>
         <source>Boil:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Koken:</translation>
     </message>
     <message>
         <source>Fermentation:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vergisting:</translation>
     </message>
 </context>
 <context>
@@ -6352,7 +6358,7 @@ Wilt u een kopie van dit maischschema maken voor dat recept, zodat u dit kunt do
     </message>
     <message>
         <source>Recipe &quot;%1&quot; has no fermentables, so there is no OG to correct to.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Recept &quot;%1&quot; bevat geen vergistbare ingrediënten, dus er is geen begin-SG om naartoe te corrigeren.</translation>
     </message>
 </context>
 <context>
@@ -6630,7 +6636,7 @@ Wilt u een kopie van dit maischschema maken voor dat recept, zodat u dit kunt do
     </message>
     <message>
         <source>In advanced mode, you can choose units and decimal places separately for each type of measurement</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">In de geavanceerde modus kunt u eenheden en decimalen voor elk type meting afzonderlijk kiezen</translation>
     </message>
     <message>
         <source>Units</source>
@@ -6646,11 +6652,11 @@ Wilt u een kopie van dit maischschema maken voor dat recept, zodat u dit kunt do
     </message>
     <message>
         <source>Sets the units for weight, volume, length, temperature and other measurements that can be Metric or US Customary.  Units for color, gravity, etc can be set in advanced mode.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Stelt de eenheden in voor gewicht, volume, lengte, temperatuur en andere metingen die metrisch of Amerikaans (US customary) kunnen zijn. Eenheden voor kleur, SG enz. kunnen in de geavanceerde modus worden ingesteld.</translation>
     </message>
     <message>
         <source>Sets the number of decimal places for all measurements</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Stelt het aantal decimalen in voor alle metingen</translation>
     </message>
 </context>
 <context>
@@ -6699,30 +6705,30 @@ Wilt u een kopie van dit maischschema maken voor dat recept, zodat u dit kunt do
     <message numerus="yes">
         <source>With %1, that is %n packet(s) (%2).</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Met %1 is dat %n pakje (%2).</numerusform>
+            <numerusform>Met %1 is dat %n pakjes (%2).</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>With %1, that is %n pack(s) without a starter.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Met %1 is dat %n pakje zonder starter.</numerusform>
+            <numerusform>Met %1 is dat %n pakjes zonder starter.</numerusform>
         </translation>
     </message>
     <message>
         <source>The recipe pitches %1 ≈ %L2 billion cells (%L3% of what is needed).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Het recept gebruikt een gistgift van %1 ≈ %L2 miljard cellen (%L3% van wat nodig is).</translation>
     </message>
     <message>
         <source>The recipe pitches %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Het recept gebruikt een gistgift van %1.</translation>
     </message>
     <message numerus="yes">
         <source>(The recipe has %n yeast additions.  This uses the first one.)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>(Het recept heeft %n gisttoevoeging. Hier wordt de eerste gebruikt.)</numerusform>
+            <numerusform>(Het recept heeft %n gisttoevoegingen. Hier wordt de eerste gebruikt.)</numerusform>
         </translation>
     </message>
 </context>
@@ -6730,39 +6736,39 @@ Wilt u een kopie van dit maischschema maken voor dat recept, zodat u dit kunt do
     <name>PrimingDialog</name>
     <message>
         <source>Krausen Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SG kräusen</translation>
     </message>
     <message>
         <source>Speise Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SG Speise</translation>
     </message>
     <message>
         <source>At this temperature, the beer already has at least this much CO₂ dissolved in it, so needs no priming.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bij deze temperatuur is er al minstens zoveel CO₂ in het bier opgelost, dus er hoeft niets te worden toegevoegd voor de hergisting.</translation>
     </message>
     <message>
         <source>Please enter the beer&apos;s OG and FG (with the OG higher than the FG).  Dry malt extract ferments about as far as the beer did, so we need these to work out how much to use.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voer het begin-SG en eind-SG van het bier in (waarbij het begin-SG hoger is dan het eind-SG). Droog moutextract vergist ongeveer even ver als het bier, dus we hebben deze waarden nodig om te berekenen hoeveel u moet gebruiken.</translation>
     </message>
     <message>
         <source>krausen</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">kräusen</translation>
     </message>
     <message>
         <source>speise</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Speise</translation>
     </message>
     <message>
         <source>Please enter the gravity of the %1 and the gravity it will ferment down to (which must be lower).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voer het SG van de %1 in en het SG tot waar deze zal vergisten (dat lager moet zijn).</translation>
     </message>
     <message>
         <source>This %1 is too weak to reach the desired carbonation: even pure %1 would not end up carbonated enough.  Use %1 with a higher gravity, or choose a different way of priming.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Deze %1 is te zwak om het gewenste koolzuurgehalte te bereiken: zelfs pure %1 zou niet genoeg koolzuur opleveren. Gebruik %1 met een hoger SG of kies een andere manier van hergisten.</translation>
     </message>
     <message>
         <source>This is a lot of %1 (%2% of the volume of beer), so small errors in measuring its gravity will make a big difference to the carbonation.  Please double-check the gravities.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dit is veel %1 (%2% van het biervolume), dus kleine fouten bij het meten van het SG hebben een groot effect op het koolzuurgehalte. Controleer de SG-waarden nogmaals.</translation>
     </message>
 </context>
 <context>
@@ -8098,43 +8104,43 @@ Het programma wordt nu afgesloten.</translation>
     </message>
     <message>
         <source>Could not load the %1 database driver (%2).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kon het databasestuurprogramma voor %1 niet laden (%2).</translation>
     </message>
     <message>
         <source>This usually means that the PostgreSQL client library (libpq.dll) or one of its dependencies is missing from the folder where %1 is installed.  Try re-installing %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dit betekent meestal dat de PostgreSQL-clientbibliotheek (libpq.dll) of een van de afhankelijkheden ervan ontbreekt in de map waarin %1 is geïnstalleerd. Probeer %1 opnieuw te installeren.</translation>
     </message>
     <message>
         <source>PostgreSQL support is not currently included in the Mac version of %1.  For now, you will need to build %1 from source to use PostgreSQL.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">PostgreSQL-ondersteuning is momenteel niet inbegrepen in de Mac-versie van %1. Voorlopig moet u %1 zelf vanuit de broncode bouwen om PostgreSQL te gebruiken.</translation>
     </message>
     <message>
         <source>This usually means that Qt&apos;s PostgreSQL driver, or the PostgreSQL client library (libpq) on which it depends, is not installed.  On Debian, Ubuntu and similar, try installing the libqt6sql6-psql package (eg with &apos;sudo apt install libqt6sql6-psql&apos;).  On openSUSE, the package is qt6-sql-postgresql.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dit betekent meestal dat het PostgreSQL-stuurprogramma van Qt, of de PostgreSQL-clientbibliotheek (libpq) waarvan het afhankelijk is, niet is geïnstalleerd. Probeer op Debian, Ubuntu en vergelijkbare systemen het pakket libqt6sql6-psql te installeren (bijv. met &apos;sudo apt install libqt6sql6-psql&apos;). Op openSUSE heet het pakket qt6-sql-postgresql.</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Calories per ...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Soortelijke warmtecapaciteit: calorieën per ...</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Joules per ...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Soortelijke warmtecapaciteit: joules per ...</translation>
     </message>
     <message>
         <source>Specific Heat Capacity BTUs per ...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Soortelijke warmtecapaciteit: BTU&apos;s per ...</translation>
     </message>
     <message>
         <source>Heat Capacity Kilocalories per ...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Warmtecapaciteit: kilocalorieën per ...</translation>
     </message>
     <message>
         <source>Heat Capacity Joules per ...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Warmtecapaciteit: joules per ...</translation>
     </message>
     <message>
         <source>Heat Capacity BTUs per ...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Warmtecapaciteit: BTU&apos;s per ...</translation>
     </message>
     <message>
         <source>Unit</source>
@@ -8142,202 +8148,202 @@ Het programma wordt nu afgesloten.</translation>
     </message>
     <message>
         <source>FolderPath</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">FolderPath</translation>
     </message>
     <message>
         <source>Novotný (quadratic)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Novotný (kwadratisch)</translation>
     </message>
     <message>
         <source>Novotný (linear)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Novotný (lineair)</translation>
     </message>
     <message>
         <source>Terrill (cubic)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Terrill (kubisch)</translation>
     </message>
     <message>
         <source>Terrill (linear)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Terrill (lineair)</translation>
     </message>
     <message>
         <source>Stock purchases can only be exported to dotBeer (.beer) files, so nothing was exported to &quot;%1&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voorraadaankopen kunnen alleen naar dotBeer-bestanden (.beer) worden geëxporteerd; er is dus niets geëxporteerd naar &quot;%1&quot;.</translation>
     </message>
     <message numerus="yes">
         <source>%n stock use(s) referred to a brew log of a recipe that was not exported with them, so those references to brew logs were not written.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n regel voorraadgebruik verwees naar een brouwlog van een recept dat niet mee is geëxporteerd; die verwijzing naar het brouwlog is daarom niet weggeschreven.</numerusform>
+            <numerusform>%n regels voorraadgebruik verwezen naar een brouwlog van een recept dat niet mee is geëxporteerd; die verwijzingen naar brouwlogs zijn daarom niet weggeschreven.</numerusform>
         </translation>
     </message>
     <message>
         <source>Stock purchase &quot;%1&quot; was not exported, because it has neither an order date nor a received date.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voorraadaankoop &quot;%1&quot; is niet geëxporteerd, omdat er geen besteldatum en geen ontvangstdatum is ingevuld.</translation>
     </message>
     <message>
         <source>Currency-Amount</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Currency-Amount</translation>
     </message>
     <message>
         <source>DotBeer format (*.beer)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">dotBeer-formaat (*.beer)</translation>
     </message>
     <message>
         <source>Stock purchases were not exported, because only dotBeer (.beer) files support them.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voorraadaankopen zijn niet geëxporteerd, omdat alleen dotBeer-bestanden (.beer) deze ondersteunen.</translation>
     </message>
     <message>
         <source>The value for &quot;%1&quot; in %2 cannot be exported as a BeerJSON integer.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De waarde voor &quot;%1&quot; in %2 kan niet als geheel getal naar BeerJSON worden geëxporteerd.</translation>
     </message>
     <message>
         <source>Whole-Value-With-Units</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Whole-Value-With-Units</translation>
     </message>
     <message>
         <source>Error writing &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fout bij het schrijven van &quot;%1&quot;: %2</translation>
     </message>
     <message>
         <source>Source: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bron: %1</translation>
     </message>
     <message>
         <source>%1 doesn&apos;t take account of %2, so assumes it is in the normal range for wort (%3), but it is %4.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 houdt geen rekening met %2 en gaat daarom uit van een normale waarde voor wort (%3), maar de werkelijke waarde is %4.</translation>
     </message>
     <message>
         <source>%1: %2 of %3 is outside the range of the data the formula is based on (%4), so the result is an extrapolation.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1: %2 van %3 valt buiten het bereik van de gegevens waarop de formule is gebaseerd (%4); het resultaat is dus een extrapolatie.</translation>
     </message>
     <message>
         <source>cL</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cL</translation>
     </message>
     <message>
         <source>hL</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">hL</translation>
     </message>
     <message>
         <source>g/L</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">g/L</translation>
     </message>
     <message>
         <source>kgs|kilo|kilos|kilogram|kilograms|kilogramme|kilogrammes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">kilo|kilogram</translation>
     </message>
     <message>
         <source>gr|grs|gm|gms|gram|grams|gramme|grammes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gr|gram</translation>
     </message>
     <message>
         <source>milligram|milligrams|milligramme|milligrammes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">milligram</translation>
     </message>
     <message>
         <source>lbs|pound|pounds</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">lbs</translation>
     </message>
     <message>
         <source>ounce|ounces</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ounce|ounces</translation>
     </message>
     <message>
         <source>ltr|ltrs|liter|liters|litre|litres</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">liter|liters</translation>
     </message>
     <message>
         <source>milliliter|milliliters|millilitre|millilitres</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">milliliter|milliliters</translation>
     </message>
     <message>
         <source>centiliter|centiliters|centilitre|centilitres</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">centiliter|centiliters</translation>
     </message>
     <message>
         <source>hectoliter|hectoliters|hectolitre|hectolitres</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">hectoliter|hectoliters</translation>
     </message>
     <message>
         <source>bbls|barrel|barrels</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">barrel|barrels</translation>
     </message>
     <message>
         <source>gals|gallon|gallons</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gallon|gallons</translation>
     </message>
     <message>
         <source>qts|quart|quarts</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">quart|quarts</translation>
     </message>
     <message>
         <source>pts|pint|pints</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pint|pints</translation>
     </message>
     <message>
         <source>cups</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">kop|kopje|kopjes|koppen</translation>
     </message>
     <message>
         <source>fluid ounce|fluid ounces</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">fluid ounce|fluid ounces</translation>
     </message>
     <message>
         <source>tbsps|tablespoon|tablespoons</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">el|eetlepel|eetlepels</translation>
     </message>
     <message>
         <source>tsps|teaspoon|teaspoons</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">tl|theelepel|theelepels</translation>
     </message>
     <message>
         <source>centimeter|centimeters|centimetre|centimetres</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">centimeter|centimeters</translation>
     </message>
     <message>
         <source>millimeter|millimeters|millimetre|millimetres</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">millimeter|millimeters</translation>
     </message>
     <message>
         <source>meter|meters|metre|metres</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">meter|meters</translation>
     </message>
     <message>
         <source>inch|inches|&quot;|″</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">inch|inches|duim</translation>
     </message>
     <message>
         <source>foot|feet|&apos;|′</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">voet</translation>
     </message>
     <message>
         <source>m|mins|minute|minutes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">m|minuut|minuten</translation>
     </message>
     <message>
         <source>w|wk|wks|week</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">wk|week</translation>
     </message>
     <message>
         <source>d|day</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">d|dag</translation>
     </message>
     <message>
         <source>h|hrs|hour|hours</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">h|u|uur|uren</translation>
     </message>
     <message>
         <source>sec|secs|second|seconds</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">sec|seconde|seconden</translation>
     </message>
     <message>
         <source>point|pt|pts|GU</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">punt|pt|pts</translation>
     </message>
     <message>
         <source>vols|volume|volumes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">volume|volumes</translation>
     </message>
 </context>
 <context>
@@ -8987,20 +8993,22 @@ Het uiteindelijke volume in de hoofdvergisting is %1.</translation>
     <message>
         <source>
 You anticipate losing %1 with the hops.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">
+U verwacht %1 te verliezen met de hop.</translation>
     </message>
     <message>
         <source>Packaged Volume</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Afgevuld volume</translation>
     </message>
     <message>
         <source>plus %1 extra, which will stay in the hot liquor tank</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">plus %1 extra, dat in de heetwaterketel achterblijft</translation>
     </message>
     <message>
         <source>
 Allow for losing about %1 between the fermenter and packaging (what is left in the fermenter, including with any dry hops, and in any aging or packaging vessel).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">
+Houd rekening met een verlies van ongeveer %1 tussen het gistvat en het afvullen (wat achterblijft in het gistvat, inclusief eventuele drooghop, en in een eventueel lagervat of afvulvat).</translation>
     </message>
     <message numerus="yes">
         <source>Used in %n recipe(s)</source>
@@ -9011,7 +9019,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Treat Mash and Sparge Water Separately</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Maisch- en spoelwater apart behandelen</translation>
     </message>
     <message>
         <source>%1 for %2</source>
@@ -9019,7 +9027,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>%1 of %2 %3 yeast, </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 %2 (%3-gist), </translation>
     </message>
     <message>
         <source>%1 of %2</source>
@@ -9027,7 +9035,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>the souring culture</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">de verzuringscultuur</translation>
     </message>
     <message>
         <source> and </source>
@@ -9035,27 +9043,27 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Cool the wort to %1 (after a short boil if you are pasteurising it first) and pitch %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Koel de wort tot %1 (na kort koken als u deze eerst pasteuriseert) en voeg %2 toe.</translation>
     </message>
     <message>
         <source>Bring the mash to %1 and pitch %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Breng het beslag op %1 en voeg %2 toe.</translation>
     </message>
     <message>
         <source>The pH at the start should be about %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De pH moet aan het begin ongeveer %1 zijn.</translation>
     </message>
     <message>
         <source>Hold for about %1, or until the pH reaches %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Houd dit ongeveer %1 aan, of totdat de pH %2 bereikt.</translation>
     </message>
     <message>
         <source>Hold for %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Houd dit %1 aan.</translation>
     </message>
     <message>
         <source>IBU Range Warning</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Waarschuwing IBU-bereik</translation>
     </message>
 </context>
 <context>
@@ -9176,19 +9184,19 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Yield Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Opbrengst vereist</translation>
     </message>
     <message>
         <source>The yield of %1 has not been changed, because a fermentable needs to have a yield.  If it does not contribute anything to gravity (eg rice hulls), set the yield to 0.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De opbrengst van %1 is niet gewijzigd, omdat een vergistbaar ingrediënt een opbrengst moet hebben. Als het niets bijdraagt aan het SG (bijv. rijstvliezen), stel de opbrengst dan in op 0.</translation>
     </message>
     <message>
         <source>Invalid Yield</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ongeldige opbrengst</translation>
     </message>
     <message>
         <source>The yield of %1 has not been changed, because it needs to be between 0% and 100%.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De opbrengst van %1 is niet gewijzigd, omdat deze tussen 0% en 100% moet liggen.</translation>
     </message>
 </context>
 <context>
@@ -9996,8 +10004,8 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message numerus="yes">
         <source>Note that this includes %n locked recipe(s): %1.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Let op: dit omvat %n vergrendeld recept: %1.</numerusform>
+            <numerusform>Let op: dit omvat %n vergrendelde recepten: %1.</numerusform>
         </translation>
     </message>
 </context>
@@ -10088,7 +10096,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Change how water agents are added</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Wijzigen hoe waterbehandelingsmiddelen worden toegevoegd</translation>
     </message>
 </context>
 <context>
@@ -10103,11 +10111,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Please enter a wort correction factor between %1 and %2.  (If you have not measured it for your refractometer, %3 is a typical value.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voer een wortcorrectiefactor tussen %1 en %2 in. (Als u deze niet voor uw refractometer hebt gemeten, is %3 een gebruikelijke waarde.)</translation>
     </message>
     <message>
         <source>Your original reading and hydrometer OG imply a wort correction factor of %1.  (The calculations use the hydrometer OG.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Uw oorspronkelijke meting en het begin-SG van de hydrometer impliceren een wortcorrectiefactor van %1. (De berekeningen gebruiken het begin-SG van de hydrometer.)</translation>
     </message>
 </context>
 <context>
@@ -10209,15 +10217,15 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>The recipe has been scaled.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Het recept is geschaald.</translation>
     </message>
     <message>
         <source>The mash is kept in sync with the recipe, so its water amounts and temperatures will be recalculated automatically.  Check the mash editor for any problems.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Het maischschema wordt synchroon gehouden met het recept, dus de waterhoeveelheden en temperaturen worden automatisch opnieuw berekend. Controleer de maischeditor op eventuele problemen.</translation>
     </message>
     <message>
         <source>The amounts of water in the mash have not been changed, so you will probably need to use Auto-Adjust in the mash editor to work out new ones.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De hoeveelheden water in het maischschema zijn niet gewijzigd, dus u moet waarschijnlijk Automatisch aanpassen in de maischeditor gebruiken om nieuwe te berekenen.</translation>
     </message>
 </context>
 <context>
@@ -10310,23 +10318,23 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>StockCheckTableModel</name>
     <message>
         <source>%1 past best before date</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 over de houdbaarheidsdatum</translation>
     </message>
     <message>
         <source>Also %1 in stock, measured differently</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ook %1 op voorraad, anders gemeten</translation>
     </message>
     <message>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Geen</translation>
     </message>
     <message>
         <source>Can&apos;t compare</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Niet te vergelijken</translation>
     </message>
     <message>
         <source>Some of the stock of this ingredient is measured differently from the way it is measured in the recipe (eg by volume rather than by weight), so we can&apos;t tell how much more you need.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Een deel van de voorraad van dit ingrediënt wordt anders gemeten dan in het recept (bijv. op volume in plaats van op gewicht), dus we kunnen niet bepalen hoeveel u nog nodig hebt.</translation>
     </message>
     <message>
         <source>Type</source>
@@ -10338,65 +10346,65 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Needed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Benodigd</translation>
     </message>
     <message>
         <source>In Stock</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Op voorraad</translation>
     </message>
     <message>
         <source>To Buy</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Te kopen</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aantekeningen</translation>
     </message>
     <message>
         <source>No recipe selected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Geen recept geselecteerd.</translation>
     </message>
     <message>
         <source>This recipe does not have any ingredients yet.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dit recept heeft nog geen ingrediënten.</translation>
     </message>
     <message>
         <source>You have enough of everything in stock to brew this.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">U hebt van alles genoeg op voorraad om dit te brouwen.</translation>
     </message>
     <message numerus="yes">
         <source>%n ingredient(s) to buy.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n ingrediënt te kopen.</numerusform>
+            <numerusform>%n ingrediënten te kopen.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>For %n ingredient(s), some stock is measured differently from the recipe.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Voor %n ingrediënt wordt een deel van de voorraad anders gemeten dan in het recept.</numerusform>
+            <numerusform>Voor %n ingrediënten wordt een deel van de voorraad anders gemeten dan in het recept.</numerusform>
         </translation>
     </message>
     <message>
         <source>You need to check these yourself.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">U moet dit zelf controleren.</translation>
     </message>
     <message>
         <source>Stock Check</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voorraadcontrole</translation>
     </message>
     <message>
         <source>Number of batches: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aantal batches: %1</translation>
     </message>
     <message>
         <source>Only showing what needs to be bought</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alleen wat nog gekocht moet worden, wordt getoond</translation>
     </message>
     <message>
         <source>%1 on order</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 in bestelling</translation>
     </message>
 </context>
 <context>
@@ -10450,11 +10458,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>StockPurchaseEditor</name>
     <message>
         <source>Date Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Datum vereist</translation>
     </message>
     <message>
         <source>Please set the date ordered or the date received (or both) before saving.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vul de besteldatum of de ontvangstdatum (of beide) in voordat u opslaat.</translation>
     </message>
 </context>
 <context>
@@ -10907,7 +10915,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>There are currently no timers to show.</source>
-        <translation>Er zijn timers om te laten zien.</translation>
+        <translation type="unfinished">Er zijn momenteel geen timers om te tonen.</translation>
     </message>
     <message>
         <source>KNOCKOUT</source>
@@ -10955,7 +10963,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>There are no boil additions, so no timers were generated.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Er zijn geen kooktoevoegingen, dus er zijn geen timers aangemaakt.</translation>
     </message>
 </context>
 <context>
@@ -11894,34 +11902,34 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Packet Size</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pakjesgrootte</translation>
     </message>
     <message>
         <source>Packet Size Quantity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hoeveelheid pakjesgrootte</translation>
     </message>
     <message>
         <source>Packet Size Unit</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eenheid pakjesgrootte</translation>
     </message>
     <message numerus="yes">
         <source>%n packet(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n pakje</numerusform>
+            <numerusform>%n pakjes</numerusform>
         </translation>
     </message>
     <message>
         <source>%L1 packets</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%L1 pakjes</translation>
     </message>
     <message>
         <source>%1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 (%2)</translation>
     </message>
     <message>
         <source>%1 (%2 = %3)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 (%2 = %3)</translation>
     </message>
 </context>
 <context>
@@ -11979,18 +11987,18 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Packet Size Change</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Wijziging pakjesgrootte</translation>
     </message>
     <message numerus="yes">
         <source>%n recipe(s) measure %1 in packets.  Changing its packet size from %2 to %3 will change the amount of yeast in those recipes.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n recept meet %1 in pakjes. Als u de pakjesgrootte wijzigt van %2 naar %3, verandert de hoeveelheid gist in dat recept.</numerusform>
+            <numerusform>%n recepten meten %1 in pakjes. Als u de pakjesgrootte wijzigt van %2 naar %3, verandert de hoeveelheid gist in die recepten.</numerusform>
         </translation>
     </message>
     <message>
         <source>If you only want to use a different packet size in some recipes, cancel this change, and make a copy of this yeast with the new packet size instead.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Als u alleen in sommige recepten een andere pakjesgrootte wilt gebruiken, annuleer dan deze wijziging en maak in plaats daarvan een kopie van deze gist met de nieuwe pakjesgrootte.</translation>
     </message>
 </context>
 <context>
@@ -12095,7 +12103,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>is a descendant of</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">stamt af van</translation>
     </message>
 </context>
 <context>
@@ -13121,39 +13129,39 @@ vaten</translation>
     </message>
     <message>
         <source>Hop absorption (pellets)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hopabsorptie (pellets)</translation>
     </message>
     <message>
         <source>Wort or beer you typically lose with pellet (and powder) hops, per weight of hops, including dry hops</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Wort of bier dat u gewoonlijk verliest met hoppellets (en hoppoeder), per gewichtseenheid hop, inclusief drooghop</translation>
     </message>
     <message>
         <source>Hop absorption (leaf)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hopabsorptie (bladhop)</translation>
     </message>
     <message>
         <source>Wort or beer you typically lose with leaf (whole cone) and plug hops, per weight of hops, including dry hops</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Wort of bier dat u gewoonlijk verliest met bladhop (hele hopbellen) en geperste hop, per gewichtseenheid hop, inclusief drooghop</translation>
     </message>
     <message>
         <source>Beer left behind in the fermentor (yeast cake, trub, etc), not counting what dry hops hold (see Hop absorption on the General tab).  Reduces the packaged volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bier dat achterblijft in het gistvat (gistkoek, trub enz.), exclusief wat drooghop vasthoudt (zie Hopabsorptie op het tabblad Algemeen). Verkleint het afgevulde volume.</translation>
     </message>
     <message>
         <source>Beer left behind in the aging vessel, if you use one.  Reduces the packaged volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bier dat achterblijft in het lagervat, als u er een gebruikt. Verkleint het afgevulde volume.</translation>
     </message>
     <message>
         <source>Beer left behind in the packaging vessel (eg bottling bucket), if you use one.  Reduces the packaged volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bier dat achterblijft in het afvulvat (bijv. bottelemmer), als u er een gebruikt. Verkleint het afgevulde volume.</translation>
     </message>
     <message>
         <source>Water left behind in the hot liquor tank, if you use one.  It is added to the water to heat in the brew day instructions.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Water dat achterblijft in de heetwaterketel, als u er een gebruikt. Het wordt in de brouwdaginstructies opgeteld bij het te verwarmen water.</translation>
     </message>
     <message>
         <source>The wort or beer you typically lose with hop material, per weight of hops, when you transfer the liquid off the hops -- in addition to the kettle&apos;s (or fermentor&apos;s) own loss, which should therefore not include an allowance for hops.  This depends on your process (eg loose hops or a hop spider, whether you squeeze or drain the hops, whirlpooling) as well as the hops, so it is best measured, eg by weighing the wet hops left behind, or from the shortfall on a hoppy brew.  If left blank, typical values of about 7 ml per gram (6.7 fl oz per oz, or 3.4 qt per lb) for pellets and 5 ml per gram (4.8 fl oz per oz, or 2.4 qt per lb) for leaf hops are used.  (Right-click the field label to change the units shown.)  Wet (fresh) hops and hop extract are not counted.  Kettle hops increase the pre-boil volume a recipe needs; dry hops reduce the volume of beer you can package.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De wort of het bier dat u gewoonlijk verliest met hopresten, per gewichtseenheid hop, wanneer u de vloeistof van de hop overhevelt -- bovenop het eigen verlies van de kookketel (of het gistvat), waarin dus geen marge voor hop moet zijn opgenomen. Dit hangt af van uw werkwijze (bijv. losse hop of een hopspider, of u de hop uitknijpt of laat uitlekken, whirlpoolen) en van de hop zelf, dus u kunt het het beste meten, bijv. door de achtergebleven natte hop te wegen, of afleiden uit het tekort bij een hoprijk brouwsel. Als u dit leeg laat, worden gebruikelijke waarden gebruikt van ongeveer 7 ml per gram (6,7 fl oz per oz, of 3,4 qt per lb) voor pellets en 5 ml per gram (4,8 fl oz per oz, of 2,4 qt per lb) voor bladhop. (Klik met de rechtermuisknop op het veldlabel om de getoonde eenheden te wijzigen.) Verse (natte) hop en hopextract worden niet meegeteld. Kookhop vergroot het volume vóór het koken dat een recept nodig heeft; drooghop verkleint het volume bier dat u kunt afvullen.</translation>
     </message>
     <message>
         <source>Aging Vessel Notes</source>
@@ -13508,15 +13516,15 @@ vaten</translation>
     </message>
     <message>
         <source>Fermentable Grain Group</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Graangroep vergistbaar ingrediënt</translation>
     </message>
     <message>
         <source>Percentage of grain that is &quot;thin&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Percentage graan dat &quot;dun&quot; is</translation>
     </message>
     <message>
         <source>Whether this needs to be mashed, rather than steeped.  For information only: whether it is actually mashed depends on the stage it is added at in the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Of dit gemaischt moet worden in plaats van geweekt. Alleen ter informatie: of het daadwerkelijk wordt gemaischt, hangt af van de fase waarin het in het recept wordt toegevoegd.</translation>
     </message>
     <message>
         <source>General</source>
@@ -13524,7 +13532,7 @@ vaten</translation>
     </message>
     <message>
         <source>At least one of fine grind yield, coarse grind yield and potential yield is required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ten minste één van opbrengst fijn geschroot, opbrengst grof geschroot en potentiële opbrengst is verplicht</translation>
     </message>
 </context>
 <context>
@@ -15112,67 +15120,67 @@ vaten</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aantekeningen</translation>
     </message>
     <message>
         <source>Notes and taste notes for the recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aantekeningen en proefnotities voor het recept</translation>
     </message>
     <message>
         <source>Packaged</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Afgevuld</translation>
     </message>
     <message>
         <source>Beer you can expect to package (bottle or keg): the target batch size, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bier dat u naar verwachting kunt afvullen (op fles of fust): de beoogde batchgrootte, min wat achterblijft in het gistvat (ook in drooghop) en in een eventueel lagervat of afvulvat</translation>
     </message>
     <message>
         <source>Target pre-boil volume (which follows the target batch size) - See Boil tab below</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beoogd volume vóór het koken (volgt de beoogde batchgrootte) - Zie tabblad Koken hieronder</translation>
     </message>
     <message>
         <source>Manual (&amp;Online)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Handleiding (&amp;online)</translation>
     </message>
     <message>
         <source>Open the online manual, which is for the latest release</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De online handleiding openen, die voor de nieuwste release geldt</translation>
     </message>
     <message>
         <source>Stock Check</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voorraadcontrole</translation>
     </message>
     <message>
         <source>What you have in stock of the ingredients for this recipe, and what you would need to buy to brew it</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Wat u op voorraad hebt van de ingrediënten voor dit recept en wat u nog zou moeten kopen om het te brouwen</translation>
     </message>
     <message>
         <source>Past Brews</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eerdere brouwsels</translation>
     </message>
     <message>
         <source>Export &amp;Current Recipe to File</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Huidig recept exporteren naar bestand</translation>
     </message>
     <message>
         <source>Export the recipe shown in the main window, and everything it uses, to a dotBeer, BeerJSON or BeerXML file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Het recept dat in het hoofdvenster wordt getoond, met alles wat het gebruikt, exporteren naar een dotBeer-, BeerJSON- of BeerXML-bestand</translation>
     </message>
     <message>
         <source>&amp;Export Selected to File</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">S&amp;electie exporteren naar bestand</translation>
     </message>
     <message>
         <source>Export the items selected in the tree on the left to a dotBeer, BeerJSON or BeerXML file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De items die in de boomstructuur links zijn geselecteerd exporteren naar een dotBeer-, BeerJSON- of BeerXML-bestand</translation>
     </message>
     <message>
         <source>Export E&amp;verything to File</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A&amp;lles exporteren naar bestand</translation>
     </message>
     <message>
         <source>Export all recipes, ingredients, equipment, styles etc, and (to dotBeer only) all stock purchases, to a file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alle recepten, ingrediënten, apparatuur, stijlen enz. en (alleen naar dotBeer) alle voorraadaankopen exporteren naar een bestand</translation>
     </message>
     <message>
         <source>IBU</source>
@@ -16522,7 +16530,7 @@ Alleen mIBU en SMPH geven IBU&apos;s voor hop die na vlam uit wordt toegevoegd (
     </message>
     <message>
         <source>Billions of Yeast Cells Required</source>
-        <translation>Miljoenen Benodigde Gist Cellen</translation>
+        <translation type="unfinished">Benodigde gistcellen (miljard)</translation>
     </message>
     <message>
         <source># Vials/Smack Packs w/o Starter</source>
@@ -16582,14 +16590,14 @@ Alleen mIBU en SMPH geven IBU&apos;s voor hop die na vlam uit wordt toegevoegd (
     </message>
     <message>
         <source>How this compares with the yeast in the current recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hoe dit zich verhoudt tot de gist in het huidige recept</translation>
     </message>
 </context>
 <context>
     <name>primingDialog</name>
     <message>
         <source>Priming Calculator</source>
-        <translation>Gistgift Rekenhulp</translation>
+        <translation type="unfinished">Rekenhulp hergisting</translation>
     </message>
     <message>
         <source>Input</source>
@@ -16601,7 +16609,7 @@ Alleen mIBU en SMPH geven IBU&apos;s voor hop die na vlam uit wordt toegevoegd (
     </message>
     <message>
         <source>Amount of beer to prime</source>
-        <translation>Hoeveelheid bier om gist toe te voegen</translation>
+        <translation type="unfinished">Hoeveelheid te hergisten bier</translation>
     </message>
     <message>
         <source>Beer Temperature</source>
@@ -16641,11 +16649,11 @@ Alleen mIBU en SMPH geven IBU&apos;s voor hop die na vlam uit wordt toegevoegd (
     </message>
     <message>
         <source>Prime with</source>
-        <translation>Gistgift met</translation>
+        <translation type="unfinished">Hergisting met</translation>
     </message>
     <message>
         <source>How much priming ingredient to use</source>
-        <translation>Hoeveel gist ingrediënt te gebruiken</translation>
+        <translation type="unfinished">Hoeveelheid te gebruiken hergistingsmiddel</translation>
     </message>
     <message>
         <source>Calculate</source>
@@ -16653,99 +16661,99 @@ Alleen mIBU en SMPH geven IBU&apos;s voor hop die na vlam uit wordt toegevoegd (
     </message>
     <message>
         <source>Max Post-Fermentation Temp</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Max. temp. na vergisting</translation>
     </message>
     <message>
         <source>The highest temperature the beer has reached since fermentation finished.  This determines how much CO₂ is still dissolved in it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De hoogste temperatuur die het bier heeft bereikt sinds de vergisting is afgelopen. Dit bepaalt hoeveel CO₂ er nog in is opgelost.</translation>
     </message>
     <message>
         <source>How many volumes of CO₂ you want (1 L CO₂ @ STP per L beer)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hoeveel volumes CO₂ u wilt (1 L CO₂ @ STP per L bier)</translation>
     </message>
     <message>
         <source>Prime with:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hergisting met:</translation>
     </message>
     <message>
         <source>Dextrose / corn sugar as usually sold for brewing</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dextrose / maissuiker zoals gewoonlijk verkocht voor het brouwen</translation>
     </message>
     <message>
         <source>Pure glucose with no water of crystallisation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zuivere glucose zonder kristalwater</translation>
     </message>
     <message>
         <source>Ordinary white sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gewone witte suiker</translation>
     </message>
     <message>
         <source>Dry malt extract.  This ferments about as far as the beer did, so we need the beer&apos;s OG and FG.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Droog moutextract. Dit vergist ongeveer even ver als het bier, dus we hebben het begin-SG en eind-SG van het bier nodig.</translation>
     </message>
     <message>
         <source>Speise / Gyle (unfermented wort)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Speise / gyle (onvergiste wort)</translation>
     </message>
     <message>
         <source>Wort set aside on brew day (or made up from malt extract) and added at packaging</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Wort die op de brouwdag apart is gehouden (of van moutextract is gemaakt) en bij het afvullen wordt toegevoegd</translation>
     </message>
     <message>
         <source>Krausen (fermenting beer)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kräusen (gistend bier)</translation>
     </message>
     <message>
         <source>Actively fermenting beer, usually from a later batch, added at packaging</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Actief gistend bier, meestal van een latere batch, dat bij het afvullen wordt toegevoegd</translation>
     </message>
     <message>
         <source>Beer OG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Begin-SG bier</translation>
     </message>
     <message>
         <source>Original gravity of the beer being primed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Begin-SG van het bier dat moet hergisten</translation>
     </message>
     <message>
         <source>Beer FG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eind-SG bier</translation>
     </message>
     <message>
         <source>Final gravity of the beer being primed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eind-SG van het bier dat moet hergisten</translation>
     </message>
     <message>
         <source>Speise Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SG Speise</translation>
     </message>
     <message>
         <source>Current gravity of the speise or krausen.  NB: if you measure krausen with a refractometer, use the Refractometer tool to correct the reading for alcohol first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Huidig SG van de Speise of kräusen. NB: als u kräusen met een refractometer meet, gebruik dan eerst het refractometergereedschap om de meting voor alcohol te corrigeren.</translation>
     </message>
     <message>
         <source>Ferments Down To</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vergist tot</translation>
     </message>
     <message>
         <source>Gravity the speise or krausen will ferment down to.  For speise from the same batch, this is the beer&apos;s final gravity.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SG tot waar de Speise of kräusen zal vergisten. Voor Speise van dezelfde batch is dit het eind-SG van het bier.</translation>
     </message>
     <message>
         <source>Residual CO₂</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Resterende CO₂</translation>
     </message>
     <message>
         <source>CO₂ already dissolved in the beer, from fermentation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">CO₂ die al in het bier is opgelost, afkomstig van de vergisting</translation>
     </message>
     <message>
         <source>Equivalent Table Sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Equivalent in kristalsuiker</translation>
     </message>
     <message>
         <source>The amount of table sugar (sucrose) that would give the same carbonation, for comparison</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De hoeveelheid kristalsuiker (sucrose) die hetzelfde koolzuurgehalte zou geven, ter vergelijking</translation>
     </message>
 </context>
 <context>
@@ -16852,30 +16860,30 @@ Alleen mIBU en SMPH geven IBU&apos;s voor hop die na vlam uit wordt toegevoegd (
     </message>
     <message>
         <source>0 to 50, as on a BJCP score sheet</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">0 tot 50, zoals op een BJCP-scoreformulier</translation>
     </message>
 </context>
 <context>
     <name>recipeNotesWidget</name>
     <message>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Form</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aantekeningen</translation>
     </message>
     <message>
         <source>General notes about the recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Algemene aantekeningen over het recept</translation>
     </message>
     <message>
         <source>Taste Notes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Proefnotities</translation>
     </message>
     <message>
         <source>How the finished beer tastes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hoe het voltooide bier smaakt</translation>
     </message>
 </context>
 <context>
@@ -17006,15 +17014,15 @@ Alleen mIBU en SMPH geven IBU&apos;s voor hop die na vlam uit wordt toegevoegd (
     </message>
     <message>
         <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hoe u zouten en zuur aan uw brouwwater toevoegt. Als u al het water (maisch- en spoelwater) aan het begin van het brouwen samen behandelt, gaat elk waterbehandelingsmiddel in al het water. Als u het maisch- en spoelwater apart behandelt, gaat elk waterbehandelingsmiddel naar de plek die de toevoeging aangeeft: Maisch zonder stap (of met een stap die geen spoelstap is) is het maischwater, Maisch met een spoelstap is het spoelwater en Koken is de kookketel. Het uiteindelijke waterprofiel is in beide gevallen hetzelfde, maar alleen wat in het maischwater zit, beïnvloedt de maisch-pH. Als u het water apart behandelt, verdeelt Automatisch aanpassen elk zout over het maisch- en spoelwater naar verhouding van de hoeveelheden.</translation>
     </message>
     <message>
         <source>Treat all water together at start of brew</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Al het water samen behandelen aan het begin van het brouwen</translation>
     </message>
     <message>
         <source>Treat mash and sparge water separately</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Maisch- en spoelwater apart behandelen</translation>
     </message>
 </context>
 <context>
@@ -17085,11 +17093,11 @@ Alleen mIBU en SMPH geven IBU&apos;s voor hop die na vlam uit wordt toegevoegd (
     </message>
     <message>
         <source>Wort correction factor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Wortcorrectiefactor</translation>
     </message>
     <message>
         <source>Your refractometer&apos;s wort correction factor (WCF): its Brix reading of unfermented wort divided by the true Plato value (eg from a hydrometer).  Typically about 1.04.  To measure it, enter both an original reading and a hydrometer OG below.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De wortcorrectiefactor (WCF) van uw refractometer: de Brix-meting van onvergiste wort gedeeld door de werkelijke Plato-waarde (bijv. van een hydrometer). Gewoonlijk ongeveer 1,04. Om deze te meten, voert u hieronder zowel een oorspronkelijke meting als een begin-SG van de hydrometer in.</translation>
     </message>
     <message>
         <source>Formula</source>
@@ -17097,39 +17105,39 @@ Alleen mIBU en SMPH geven IBU&apos;s voor hop die na vlam uit wordt toegevoegd (
     </message>
     <message>
         <source>Formula for estimating gravity once fermentation has started.  Novotný&apos;s formulae are intended to work throughout fermentation; Terrill&apos;s were fitted to well-fermented beer.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Formule om het SG te schatten zodra de vergisting is begonnen. De formules van Novotný zijn bedoeld voor de hele vergisting; die van Terrill zijn afgestemd op goed uitvergist bier.</translation>
     </message>
     <message>
         <source>Original reading (Brix)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Oorspronkelijke meting (Brix)</translation>
     </message>
     <message>
         <source>Refractometer reading of the unfermented wort, as read off the instrument (ie before applying the wort correction factor)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Refractometermeting van de onvergiste wort, zoals afgelezen van het instrument (d.w.z. vóór toepassing van de wortcorrectiefactor)</translation>
     </message>
     <message>
         <source>or hydrometer OG (20°C)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">of begin-SG hydrometer (20°C)</translation>
     </message>
     <message>
         <source>Original gravity measured with a hydrometer.  If you give this as well as the original refractometer reading, it is used in preference, and we show the wort correction factor that the two readings imply.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Begin-SG gemeten met een hydrometer. Als u dit naast de oorspronkelijke refractometermeting opgeeft, krijgt het de voorkeur en tonen we de wortcorrectiefactor die uit de twee metingen volgt.</translation>
     </message>
     <message>
         <source>Current reading (Brix)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Huidige meting (Brix)</translation>
     </message>
     <message>
         <source>Current refractometer reading, as read off the instrument</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Huidige refractometermeting, zoals afgelezen van het instrument</translation>
     </message>
     <message>
         <source>Use this factor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Deze factor gebruiken</translation>
     </message>
     <message>
         <source>Set the wort correction factor to the value implied by your original refractometer reading and hydrometer OG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De wortcorrectiefactor instellen op de waarde die volgt uit uw oorspronkelijke refractometermeting en het begin-SG van de hydrometer</translation>
     </message>
 </context>
 <context>
@@ -17167,23 +17175,23 @@ Alleen mIBU en SMPH geven IBU&apos;s voor hop die na vlam uit wordt toegevoegd (
     <name>stockCheckWidget</name>
     <message>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Form</translation>
     </message>
     <message>
         <source>Number of batches</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aantal batches</translation>
     </message>
     <message>
         <source>How many batches of this recipe you want to brew.  Use 2 for a double batch, 0.5 for a half batch, etc.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hoeveel batches van dit recept u wilt brouwen. Gebruik 2 voor een dubbele batch, 0,5 voor een halve batch, enz.</translation>
     </message>
     <message>
         <source>Hide ingredients of which you already have enough in stock</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ingrediënten verbergen waarvan u al genoeg op voorraad hebt</translation>
     </message>
     <message>
         <source>Only show what I need to buy</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alleen tonen wat ik moet kopen</translation>
     </message>
 </context>
 <context>
@@ -17861,7 +17869,7 @@ Alleen mIBU en SMPH geven IBU&apos;s voor hop die na vlam uit wordt toegevoegd (
     </message>
     <message>
         <source>ABV (%)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ABV (%)</translation>
     </message>
     <message>
         <source>General</source>
@@ -18323,19 +18331,19 @@ Alleen mIBU en SMPH geven IBU&apos;s voor hop die na vlam uit wordt toegevoegd (
     </message>
     <message>
         <source>Packet Size</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pakjesgrootte</translation>
     </message>
     <message>
         <source>How much yeast is in one packet (eg sachet, pouch or vial), eg 11.5 g for many dry yeast sachets.  This is what one packet means when an amount of this yeast is measured in packets.  Leave blank if not known.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hoeveel gist er in één pakje (bijv. sachet, zakje of buisje) zit, bijv. 11,5 g voor veel sachets droge gist. Dit is wat één pakje betekent wanneer een hoeveelheid van deze gist in pakjes wordt gemeten. Laat leeg indien onbekend.</translation>
     </message>
     <message>
         <source>Packet Size Type</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Type pakjesgrootte</translation>
     </message>
     <message>
         <source>Whether the packet size is a weight or a volume</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Of de pakjesgrootte een gewicht of een volume is</translation>
     </message>
     <message>
         <source>General</source>

@@ -86,13 +86,15 @@
     <name>BeerColorWidget</name>
     <message>
         <source>Glass Width</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ancho del vaso</translation>
     </message>
     <message>
         <source>Color bar (above) is as seen through %1 of beer.
 Double-click for default (as used in BJCP color guide).
 Right-click to choose units.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La barra de color (arriba) muestra el color visto a través de %1 de cerveza.
+Haz doble clic para el valor predeterminado (el de la guía de color del BJCP).
+Haz clic derecho para elegir las unidades.</translation>
     </message>
 </context>
 <context>
@@ -955,15 +957,15 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Miscellaneous</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Misceláneos</translation>
     </message>
     <message>
         <source>What you have in stock of the ingredients for this recipe, and what you would need to buy to brew it.  This uses the number of batches and other settings from the Stock Check tab.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Las existencias que tienes de los ingredientes de esta receta y lo que tendrías que comprar para elaborarla. Se usan el número de lotes y demás ajustes de la pestaña Comprobación de existencias.</translation>
     </message>
     <message>
         <source>Stock Check</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Comprobación de existencias</translation>
     </message>
 </context>
 <context>
@@ -977,7 +979,7 @@ Right-click to choose units.</source>
     <name>BtTableModel</name>
     <message>
         <source>Columns</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Columnas</translation>
     </message>
 </context>
 <context>
@@ -1316,7 +1318,7 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Export (to dotBeer)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Exportar (a dotBeer)</translation>
     </message>
 </context>
 <context>
@@ -2583,15 +2585,15 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Sierra Leonean Leone</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Leone de Sierra Leona</translation>
     </message>
     <message>
         <source>Leone</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Leone</translation>
     </message>
     <message>
         <source>Venezuelan Digital Bolívar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bolívar digital venezolano</translation>
     </message>
 </context>
 <context>
@@ -2765,11 +2767,11 @@ Haz clic en &apos;Aceptar&apos; para cerrar %2 y poder actualizar a una versión
     <name>EditorBase</name>
     <message>
         <source>Unsaved Changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cambios sin guardar</translation>
     </message>
     <message>
         <source>You have made changes to %1 &quot;%2&quot; that have not been saved.  Discard them?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Has hecho cambios en %1 &quot;%2&quot; que no se han guardado. ¿Descartarlos?</translation>
     </message>
 </context>
 <context>
@@ -2816,11 +2818,11 @@ Haz clic en &apos;Aceptar&apos; para cerrar %2 y poder actualizar a una versión
     </message>
     <message>
         <source>Name Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nombre obligatorio</translation>
     </message>
     <message>
         <source>Please give this %1 a name before saving.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Introduce un nombre (%1) antes de guardar.</translation>
     </message>
     <message>
         <source>Step %1</source>
@@ -2828,19 +2830,19 @@ Haz clic en &apos;Aceptar&apos; para cerrar %2 y poder actualizar a una versión
     </message>
     <message>
         <source>New %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Crear %1</translation>
     </message>
     <message>
         <source>Edit %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Editar %1</translation>
     </message>
     <message>
         <source>New %1 &apos;%2&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Crear %1 &apos;%2&apos;</translation>
     </message>
     <message>
         <source>Edit %1 &apos;%2&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Editar %1 &apos;%2&apos;</translation>
     </message>
 </context>
 <context>
@@ -3109,11 +3111,11 @@ Haz clic en &apos;Aceptar&apos; para cerrar %2 y poder actualizar a una versión
     </message>
     <message>
         <source>Hop Absorption (Leaf)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Absorción del lúpulo (flor)</translation>
     </message>
     <message>
         <source>Hop Absorption (Pellets)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Absorción del lúpulo (pellets)</translation>
     </message>
 </context>
 <context>
@@ -3638,7 +3640,7 @@ Haz clic en &apos;Aceptar&apos; para cerrar %2 y poder actualizar a una versión
     </message>
     <message>
         <source>These fermentables have no yield in the file, so it has been set to 0</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Estos fermentables no tienen rendimiento en el archivo, así que se ha establecido en 0</translation>
     </message>
 </context>
 <context>
@@ -3692,31 +3694,35 @@ Haz clic en &apos;Aceptar&apos; para cerrar %2 y poder actualizar a una versión
     </message>
     <message>
         <source>Yield Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Rendimiento obligatorio</translation>
     </message>
     <message>
         <source>Please set at least one of fine grind yield, coarse grind yield and potential yield before saving.  Otherwise we cannot calculate how much this fermentable contributes to gravity.
 
 If it does not contribute anything (eg rice hulls), set the fine grind yield to 0.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Introduce al menos uno de estos valores antes de guardar: rendimiento con molienda fina, rendimiento con molienda gruesa o rendimiento potencial. De lo contrario, no podemos calcular cuánto aporta este fermentable a la densidad.
+
+Si no aporta nada (p. ej., cascarilla de arroz), pon a 0 el rendimiento con molienda fina.</translation>
     </message>
     <message>
         <source>Invalid Yield</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Rendimiento no válido</translation>
     </message>
     <message>
         <source>Fine grind yield needs to be between 0% and 100%.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">El rendimiento con molienda fina debe estar entre 0% y 100%.</translation>
     </message>
     <message>
         <source>Coarse grind yield needs to be between 0% and 100%.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">El rendimiento con molienda gruesa debe estar entre 0% y 100%.</translation>
     </message>
     <message>
         <source>Potential yield needs to be between %1 and %2.
 
 If you have a figure in points per pound per gallon (PPG), divide it by 1000 and add 1 to get the specific gravity.  For example, 37 PPG is %3 sg.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">El rendimiento potencial debe estar entre %1 y %2.
+
+Si tienes un valor en puntos por libra por galón (PPG), divídelo entre 1000 y suma 1 para obtener la densidad específica. Por ejemplo, 37 PPG equivale a %3 sg.</translation>
     </message>
 </context>
 <context>
@@ -3990,7 +3996,7 @@ If you have a figure in points per pound per gallon (PPG), divide it by 1000 and
     </message>
     <message>
         <source>&lt;em&gt;If it&apos;s Brewtarget, we can fix it...&lt;/em&gt;</source>
-        <translation type="obsolete">&lt;em&gt;Si es Brewtarget, podemos arreglarlo...&lt;/em&gt;</translation>
+        <translation type="unfinished">&lt;em&gt;Si es Brewtarget, podemos arreglarlo...&lt;/em&gt;</translation>
     </message>
     <message>
         <source>Your Data</source>
@@ -4257,7 +4263,7 @@ If you have a figure in points per pound per gallon (PPG), divide it by 1000 and
     </message>
     <message>
         <source>Wet Leaf</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Flor fresca</translation>
     </message>
 </context>
 <context>
@@ -4497,11 +4503,11 @@ If you have a figure in points per pound per gallon (PPG), divide it by 1000 and
     <name>IbuMethods</name>
     <message>
         <source>post-boil pH</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">el pH después de hervir</translation>
     </message>
     <message>
         <source>original gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">la densidad inicial</translation>
     </message>
 </context>
 <context>
@@ -4544,8 +4550,8 @@ If you have a figure in points per pound per gallon (PPG), divide it by 1000 and
     <message numerus="yes">
         <source>and %n more (see log file)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>y %n más (consulta el archivo de registro)</numerusform>
+            <numerusform>y %n más (consulta el archivo de registro)</numerusform>
         </translation>
     </message>
 </context>
@@ -5039,27 +5045,27 @@ Si necesitas ayuda, abre una incidencia en %1</translation>
     </message>
     <message>
         <source>Edit %1…</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Editar %1…</translation>
     </message>
     <message>
         <source>Remove from Recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Quitar de la receta</translation>
     </message>
     <message>
         <source>The mash in this recipe has %1 of water, but needs %2 to give the target pre-boil volume of %3 (allowing for grain absorption and losses in the mash tun).  So you would get less wort than the recipe expects.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La maceración de esta receta tiene %1 de agua, pero necesita %2 para alcanzar el volumen objetivo antes de hervir de %3 (teniendo en cuenta la absorción del grano y las pérdidas en el macerador). Por tanto, obtendrías menos mosto del que espera la receta.</translation>
     </message>
     <message>
         <source>The mash in this recipe has %1 of water, but only needs %2 to give the target pre-boil volume of %3 (allowing for grain absorption and losses in the mash tun).  So you would get more wort than the recipe expects.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La maceración de esta receta tiene %1 de agua, pero solo necesita %2 para alcanzar el volumen objetivo antes de hervir de %3 (teniendo en cuenta la absorción del grano y las pérdidas en el macerador). Por tanto, obtendrías más mosto del que espera la receta.</translation>
     </message>
     <message>
         <source>Mash water does not match recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">El agua de maceración no concuerda con la receta</translation>
     </message>
     <message>
         <source>You can fix this with Auto-Adjust in the mash editor.  Do you want to brew this recipe anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Puedes corregirlo con Ajuste automático en el editor de maceración. ¿Quieres elaborar esta receta de todos modos?</translation>
     </message>
     <message>
         <source>Change Pre-Boil Size</source>
@@ -5067,19 +5073,19 @@ Si necesitas ayuda, abre una incidencia en %1</translation>
     </message>
     <message>
         <source>Pre-boil size not changed to match the new batch size, because the boil is locked.  You can change it on the Boil tab.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">El volumen antes de hervir no se ha adaptado al nuevo tamaño de lote porque el hervido está bloqueado. Puedes cambiarlo en la pestaña Hervido.</translation>
     </message>
     <message>
         <source>Pre-boil size not changed to match the new batch size, because the boil is shared with other recipes.  You can change it on the Boil tab.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">El volumen antes de hervir no se ha adaptado al nuevo tamaño de lote porque el hervido se comparte con otras recetas. Puedes cambiarlo en la pestaña Hervido.</translation>
     </message>
     <message>
         <source>Unable to open manual</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">No se pudo abrir el manual</translation>
     </message>
     <message>
         <source>Could not open the user manual.  You can read it online at %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">No se pudo abrir el manual de usuario. Puedes leerlo en línea en %1</translation>
     </message>
     <message>
         <source>Change %1 on %2 Recipe</source>
@@ -5111,35 +5117,35 @@ Si necesitas ayuda, abre una incidencia en %1</translation>
     </message>
     <message>
         <source>Recipe is a snapshot</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La receta es una instantánea</translation>
     </message>
     <message>
         <source>This is a snapshot of an earlier version of &quot;%1&quot;, not the latest version of the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Esta es una instantánea de una versión anterior de &quot;%1&quot;, no la última versión de la receta.</translation>
     </message>
     <message>
         <source>To brew the latest version, open it from the recipe tree first.  Do you want to brew this snapshot anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Para elaborar la última versión, ábrela primero desde el árbol de recetas. ¿Quieres elaborar esta instantánea de todos modos?</translation>
     </message>
     <message>
         <source>There is nothing to export</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">No hay nada que exportar</translation>
     </message>
     <message>
         <source>Wrote everything to file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Se guardó todo en el archivo</translation>
     </message>
     <message>
         <source>Error writing to file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Error al escribir en el archivo</translation>
     </message>
     <message>
         <source>Select one or more items in one of the trees on the left to export them</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Selecciona uno o más elementos en alguno de los árboles de la izquierda para exportarlos</translation>
     </message>
     <message>
         <source>IBU</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">IBU</translation>
     </message>
 </context>
 <context>
@@ -5409,7 +5415,7 @@ Si necesitas ayuda, abre una incidencia en %1</translation>
     </message>
     <message>
         <source>Souring wort (ie kettle souring) steps must come after all the other steps, including any sparge steps.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Los pasos de acidificación del mosto (es decir, en la olla) deben ir después de todos los demás pasos, incluidos los de lavado.</translation>
     </message>
 </context>
 <context>
@@ -5938,15 +5944,15 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     </message>
     <message>
         <source>Phosphoric Acid (H₃PO₄)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ácido fosfórico (H₃PO₄)</translation>
     </message>
     <message>
         <source>Sulfuric Acid (H₂SO₄)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ácido sulfúrico (H₂SO₄)</translation>
     </message>
     <message>
         <source>Hydrochloric Acid (HCl)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ácido clorhídrico (HCl)</translation>
     </message>
 </context>
 <context>
@@ -6123,11 +6129,11 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     <name>NewRecipeDialog</name>
     <message>
         <source>New Recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nueva receta</translation>
     </message>
     <message>
         <source>Name (required)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nombre (obligatorio)</translation>
     </message>
     <message>
         <source>No mash</source>
@@ -6135,11 +6141,11 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     </message>
     <message>
         <source>New mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nueva maceración</translation>
     </message>
     <message>
         <source>A new mash will be opened in the mash editor, so you can add steps to it, after the recipe is created.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Una vez creada la receta, se abrirá una nueva maceración en el editor de maceración para que puedas agregarle pasos.</translation>
     </message>
     <message>
         <source>New boil</source>
@@ -6151,19 +6157,19 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nombre:</translation>
     </message>
     <message>
         <source>Mash:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Maceración:</translation>
     </message>
     <message>
         <source>Boil:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hervido:</translation>
     </message>
     <message>
         <source>Fermentation:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fermentación:</translation>
     </message>
 </context>
 <context>
@@ -6249,7 +6255,7 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     </message>
     <message>
         <source>Recipe &quot;%1&quot; has no fermentables, so there is no OG to correct to.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La receta &quot;%1&quot; no tiene fermentables, así que no hay una DI objetivo para la corrección.</translation>
     </message>
 </context>
 <context>
@@ -6447,7 +6453,7 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     </message>
     <message>
         <source>In advanced mode, you can choose units and decimal places separately for each type of measurement</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">En el modo avanzado, puedes elegir las unidades y los decimales por separado para cada tipo de medida</translation>
     </message>
     <message>
         <source>Units</source>
@@ -6463,11 +6469,11 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     </message>
     <message>
         <source>Sets the units for weight, volume, length, temperature and other measurements that can be Metric or US Customary.  Units for color, gravity, etc can be set in advanced mode.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Establece las unidades de peso, volumen, longitud, temperatura y otras medidas que pueden usar el sistema métrico o el usual de EE. UU. Las unidades de color, densidad, etc. se pueden establecer en el modo avanzado.</translation>
     </message>
     <message>
         <source>Sets the number of decimal places for all measurements</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Establece el número de decimales para todas las medidas</translation>
     </message>
 </context>
 <context>
@@ -6516,30 +6522,30 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     <message numerus="yes">
         <source>With %1, that is %n packet(s) (%2).</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Con %1, eso equivale a %n sobre (%2).</numerusform>
+            <numerusform>Con %1, eso equivale a %n sobres (%2).</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>With %1, that is %n pack(s) without a starter.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Con %1, eso equivale a %n sobre sin starter.</numerusform>
+            <numerusform>Con %1, eso equivale a %n sobres sin starter.</numerusform>
         </translation>
     </message>
     <message>
         <source>The recipe pitches %1 ≈ %L2 billion cells (%L3% of what is needed).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La receta inocula %1 ≈ %L2 mil millones de células (%L3% de lo necesario).</translation>
     </message>
     <message>
         <source>The recipe pitches %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La receta inocula %1.</translation>
     </message>
     <message numerus="yes">
         <source>(The recipe has %n yeast additions.  This uses the first one.)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>(La receta tiene %n adición de levadura. Aquí se usa la primera).</numerusform>
+            <numerusform>(La receta tiene %n adiciones de levadura. Aquí se usa la primera).</numerusform>
         </translation>
     </message>
 </context>
@@ -6547,39 +6553,39 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     <name>PrimingDialog</name>
     <message>
         <source>Krausen Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Densidad del krausen</translation>
     </message>
     <message>
         <source>Speise Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Densidad del speise</translation>
     </message>
     <message>
         <source>At this temperature, the beer already has at least this much CO₂ dissolved in it, so needs no priming.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A esta temperatura, la cerveza ya tiene disuelto al menos ese CO₂, así que no necesita cebado.</translation>
     </message>
     <message>
         <source>Please enter the beer&apos;s OG and FG (with the OG higher than the FG).  Dry malt extract ferments about as far as the beer did, so we need these to work out how much to use.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Introduce la DI y la DF de la cerveza (la DI debe ser mayor que la DF). El extracto de malta seco fermenta más o menos hasta el mismo punto que la cerveza, así que necesitamos estos valores para calcular cuánto usar.</translation>
     </message>
     <message>
         <source>krausen</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">krausen</translation>
     </message>
     <message>
         <source>speise</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">speise</translation>
     </message>
     <message>
         <source>Please enter the gravity of the %1 and the gravity it will ferment down to (which must be lower).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Introduce la densidad del %1 y la densidad hasta la que fermentará (que debe ser menor).</translation>
     </message>
     <message>
         <source>This %1 is too weak to reach the desired carbonation: even pure %1 would not end up carbonated enough.  Use %1 with a higher gravity, or choose a different way of priming.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Este %1 es demasiado débil para alcanzar la carbonatación deseada: ni siquiera el %1 puro quedaría suficientemente carbonatado. Usa %1 con una densidad mayor o elige otra forma de cebado.</translation>
     </message>
     <message>
         <source>This is a lot of %1 (%2% of the volume of beer), so small errors in measuring its gravity will make a big difference to the carbonation.  Please double-check the gravities.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Es mucho %1 (%2% del volumen de cerveza), así que cualquier pequeño error al medir su densidad afectará mucho a la carbonatación. Vuelve a comprobar las densidades.</translation>
     </message>
 </context>
 <context>
@@ -7939,43 +7945,43 @@ El programa se cerrará ahora.</translation>
     </message>
     <message>
         <source>Could not load the %1 database driver (%2).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">No se pudo cargar el controlador de base de datos %1 (%2).</translation>
     </message>
     <message>
         <source>This usually means that the PostgreSQL client library (libpq.dll) or one of its dependencies is missing from the folder where %1 is installed.  Try re-installing %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Esto suele significar que falta la biblioteca cliente de PostgreSQL (libpq.dll) o una de sus dependencias en la carpeta donde está instalado %1. Prueba a reinstalar %1.</translation>
     </message>
     <message>
         <source>PostgreSQL support is not currently included in the Mac version of %1.  For now, you will need to build %1 from source to use PostgreSQL.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La versión para Mac de %1 no incluye por ahora compatibilidad con PostgreSQL. De momento, tendrás que compilar %1 desde el código fuente para usar PostgreSQL.</translation>
     </message>
     <message>
         <source>This usually means that Qt&apos;s PostgreSQL driver, or the PostgreSQL client library (libpq) on which it depends, is not installed.  On Debian, Ubuntu and similar, try installing the libqt6sql6-psql package (eg with &apos;sudo apt install libqt6sql6-psql&apos;).  On openSUSE, the package is qt6-sql-postgresql.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Esto suele significar que no está instalado el controlador de PostgreSQL de Qt o la biblioteca cliente de PostgreSQL (libpq) de la que depende. En Debian, Ubuntu y similares, prueba a instalar el paquete libqt6sql6-psql (p. ej., con &apos;sudo apt install libqt6sql6-psql&apos;). En openSUSE, el paquete es qt6-sql-postgresql.</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Calories per ...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Capacidad calorífica específica: calorías por ...</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Joules per ...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Capacidad calorífica específica: julios por ...</translation>
     </message>
     <message>
         <source>Specific Heat Capacity BTUs per ...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Capacidad calorífica específica: BTU por ...</translation>
     </message>
     <message>
         <source>Heat Capacity Kilocalories per ...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Capacidad calorífica: kilocalorías por ...</translation>
     </message>
     <message>
         <source>Heat Capacity Joules per ...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Capacidad calorífica: julios por ...</translation>
     </message>
     <message>
         <source>Heat Capacity BTUs per ...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Capacidad calorífica: BTU por ...</translation>
     </message>
     <message>
         <source>Unit</source>
@@ -7983,202 +7989,202 @@ El programa se cerrará ahora.</translation>
     </message>
     <message>
         <source>FolderPath</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">FolderPath</translation>
     </message>
     <message>
         <source>Novotný (quadratic)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Novotný (cuadrática)</translation>
     </message>
     <message>
         <source>Novotný (linear)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Novotný (lineal)</translation>
     </message>
     <message>
         <source>Terrill (cubic)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Terrill (cúbica)</translation>
     </message>
     <message>
         <source>Terrill (linear)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Terrill (lineal)</translation>
     </message>
     <message>
         <source>Stock purchases can only be exported to dotBeer (.beer) files, so nothing was exported to &quot;%1&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Las compras de existencias solo se pueden exportar a archivos dotBeer (.beer), así que no se exportó nada a &quot;%1&quot;.</translation>
     </message>
     <message numerus="yes">
         <source>%n stock use(s) referred to a brew log of a recipe that was not exported with them, so those references to brew logs were not written.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n uso de existencias hacía referencia a un registro de elaboración de una receta que no se exportó a la vez, así que esa referencia no se escribió.</numerusform>
+            <numerusform>%n usos de existencias hacían referencia a un registro de elaboración de una receta que no se exportó a la vez, así que esas referencias no se escribieron.</numerusform>
         </translation>
     </message>
     <message>
         <source>Stock purchase &quot;%1&quot; was not exported, because it has neither an order date nor a received date.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La compra de existencias &quot;%1&quot; no se exportó porque no tiene fecha de pedido ni fecha de recepción.</translation>
     </message>
     <message>
         <source>Currency-Amount</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Currency-Amount</translation>
     </message>
     <message>
         <source>DotBeer format (*.beer)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Formato DotBeer (*.beer)</translation>
     </message>
     <message>
         <source>Stock purchases were not exported, because only dotBeer (.beer) files support them.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Las compras de existencias no se exportaron porque solo los archivos dotBeer (.beer) las admiten.</translation>
     </message>
     <message>
         <source>The value for &quot;%1&quot; in %2 cannot be exported as a BeerJSON integer.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">El valor de &quot;%1&quot; en %2 no se puede exportar como un entero de BeerJSON.</translation>
     </message>
     <message>
         <source>Whole-Value-With-Units</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Whole-Value-With-Units</translation>
     </message>
     <message>
         <source>Error writing &quot;%1&quot;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Error al escribir &quot;%1&quot;: %2</translation>
     </message>
     <message>
         <source>Source: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fuente: %1</translation>
     </message>
     <message>
         <source>%1 doesn&apos;t take account of %2, so assumes it is in the normal range for wort (%3), but it is %4.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 no tiene en cuenta %2, así que supone que está en el rango normal para el mosto (%3), pero es %4.</translation>
     </message>
     <message>
         <source>%1: %2 of %3 is outside the range of the data the formula is based on (%4), so the result is an extrapolation.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1: %2 de %3 está fuera del rango de los datos en los que se basa la fórmula (%4), así que el resultado es una extrapolación.</translation>
     </message>
     <message>
         <source>cL</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cL</translation>
     </message>
     <message>
         <source>hL</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">hL</translation>
     </message>
     <message>
         <source>g/L</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">g/L</translation>
     </message>
     <message>
         <source>kgs|kilo|kilos|kilogram|kilograms|kilogramme|kilogrammes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">kilo|kilos|kilogramo|kilogramos</translation>
     </message>
     <message>
         <source>gr|grs|gm|gms|gram|grams|gramme|grammes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gr|gramo|gramos</translation>
     </message>
     <message>
         <source>milligram|milligrams|milligramme|milligrammes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">miligramo|miligramos</translation>
     </message>
     <message>
         <source>lbs|pound|pounds</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">libra|libras</translation>
     </message>
     <message>
         <source>ounce|ounces</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">onza|onzas</translation>
     </message>
     <message>
         <source>ltr|ltrs|liter|liters|litre|litres</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">litro|litros</translation>
     </message>
     <message>
         <source>milliliter|milliliters|millilitre|millilitres</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">mililitro|mililitros</translation>
     </message>
     <message>
         <source>centiliter|centiliters|centilitre|centilitres</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">centilitro|centilitros</translation>
     </message>
     <message>
         <source>hectoliter|hectoliters|hectolitre|hectolitres</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">hectolitro|hectolitros</translation>
     </message>
     <message>
         <source>bbls|barrel|barrels</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">barrel|barrels</translation>
     </message>
     <message>
         <source>gals|gallon|gallons</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">galón|galon|galones</translation>
     </message>
     <message>
         <source>qts|quart|quarts</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cuarto de galón|cuartos de galón</translation>
     </message>
     <message>
         <source>pts|pint|pints</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pinta|pintas</translation>
     </message>
     <message>
         <source>cups</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">taza|tazas</translation>
     </message>
     <message>
         <source>fluid ounce|fluid ounces</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">onza líquida|onzas líquidas</translation>
     </message>
     <message>
         <source>tbsps|tablespoon|tablespoons</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cda|cdas|cucharada|cucharadas</translation>
     </message>
     <message>
         <source>tsps|teaspoon|teaspoons</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cdta|cdtas|cucharadita|cucharaditas</translation>
     </message>
     <message>
         <source>centimeter|centimeters|centimetre|centimetres</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">centímetro|centímetros</translation>
     </message>
     <message>
         <source>millimeter|millimeters|millimetre|millimetres</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">milímetro|milímetros</translation>
     </message>
     <message>
         <source>meter|meters|metre|metres</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">metro|metros</translation>
     </message>
     <message>
         <source>inch|inches|&quot;|″</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pulg|pulgada|pulgadas</translation>
     </message>
     <message>
         <source>foot|feet|&apos;|′</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pie|pies</translation>
     </message>
     <message>
         <source>m|mins|minute|minutes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">m|minuto|minutos</translation>
     </message>
     <message>
         <source>w|wk|wks|week</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">sem|semana</translation>
     </message>
     <message>
         <source>d|day</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">d|día|dia|dias</translation>
     </message>
     <message>
         <source>h|hrs|hour|hours</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">h|hora|horas</translation>
     </message>
     <message>
         <source>sec|secs|second|seconds</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">seg|segundo|segundos</translation>
     </message>
     <message>
         <source>point|pt|pts|GU</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">punto|pt|pts</translation>
     </message>
     <message>
         <source>vols|volume|volumes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">volumen|volúmenes</translation>
     </message>
 </context>
 <context>
@@ -8828,20 +8834,22 @@ El volumen final en el primario es %1.</translation>
     <message>
         <source>
 You anticipate losing %1 with the hops.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">
+Prevés perder %1 con el lúpulo.</translation>
     </message>
     <message>
         <source>Packaged Volume</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Volumen envasado</translation>
     </message>
     <message>
         <source>plus %1 extra, which will stay in the hot liquor tank</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">más %1 adicionales, que se quedarán en el tanque de agua caliente</translation>
     </message>
     <message>
         <source>
 Allow for losing about %1 between the fermenter and packaging (what is left in the fermenter, including with any dry hops, and in any aging or packaging vessel).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">
+Cuenta con perder alrededor de %1 entre el fermentador y el envasado (lo que queda en el fermentador, incluido lo que retiene el dry hop, y en los recipientes de maduración o envasado).</translation>
     </message>
     <message numerus="yes">
         <source>Used in %n recipe(s)</source>
@@ -8852,7 +8860,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Treat Mash and Sparge Water Separately</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tratar el agua de maceración y de lavado por separado</translation>
     </message>
     <message>
         <source>%1 for %2</source>
@@ -8860,7 +8868,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>%1 of %2 %3 yeast, </source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 de levadura %2 %3, </translation>
     </message>
     <message>
         <source>%1 of %2</source>
@@ -8868,7 +8876,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>the souring culture</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">el cultivo acidificante</translation>
     </message>
     <message>
         <source> and </source>
@@ -8876,27 +8884,27 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Cool the wort to %1 (after a short boil if you are pasteurising it first) and pitch %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Enfriar el mosto a %1 (tras un hervido corto si primero vas a pasteurizarlo) y agregar %2.</translation>
     </message>
     <message>
         <source>Bring the mash to %1 and pitch %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Llevar la maceración a %1 y agregar %2.</translation>
     </message>
     <message>
         <source>The pH at the start should be about %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">El pH al principio debería ser de alrededor de %1.</translation>
     </message>
     <message>
         <source>Hold for about %1, or until the pH reaches %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mantener durante alrededor de %1 o hasta que el pH llegue a %2.</translation>
     </message>
     <message>
         <source>Hold for %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mantener durante %1.</translation>
     </message>
     <message>
         <source>IBU Range Warning</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Advertencia de rango de IBU</translation>
     </message>
 </context>
 <context>
@@ -9017,19 +9025,19 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Yield Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Rendimiento obligatorio</translation>
     </message>
     <message>
         <source>The yield of %1 has not been changed, because a fermentable needs to have a yield.  If it does not contribute anything to gravity (eg rice hulls), set the yield to 0.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">El rendimiento de %1 no se ha cambiado, porque un fermentable debe tener un rendimiento. Si no aporta nada a la densidad (p. ej., cascarilla de arroz), pon el rendimiento a 0.</translation>
     </message>
     <message>
         <source>Invalid Yield</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Rendimiento no válido</translation>
     </message>
     <message>
         <source>The yield of %1 has not been changed, because it needs to be between 0% and 100%.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">El rendimiento de %1 no se ha cambiado, porque debe estar entre 0% y 100%.</translation>
     </message>
 </context>
 <context>
@@ -9778,8 +9786,8 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message numerus="yes">
         <source>Note that this includes %n locked recipe(s): %1.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Ten en cuenta que esto incluye %n receta bloqueada: %1.</numerusform>
+            <numerusform>Ten en cuenta que esto incluye %n recetas bloqueadas: %1.</numerusform>
         </translation>
     </message>
 </context>
@@ -9870,7 +9878,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Change how water agents are added</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cambiar cómo se agregan los agentes para agua</translation>
     </message>
 </context>
 <context>
@@ -9885,11 +9893,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Please enter a wort correction factor between %1 and %2.  (If you have not measured it for your refractometer, %3 is a typical value.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Introduce un factor de corrección del mosto entre %1 y %2. (Si no lo has medido para tu refractómetro, %3 es un valor típico).</translation>
     </message>
     <message>
         <source>Your original reading and hydrometer OG imply a wort correction factor of %1.  (The calculations use the hydrometer OG.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tu lectura original y la DI del densímetro implican un factor de corrección del mosto de %1. (Los cálculos usan la DI del densímetro).</translation>
     </message>
 </context>
 <context>
@@ -9987,15 +9995,15 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>The recipe has been scaled.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La receta se ha escalado.</translation>
     </message>
     <message>
         <source>The mash is kept in sync with the recipe, so its water amounts and temperatures will be recalculated automatically.  Check the mash editor for any problems.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La maceración se mantiene sincronizada con la receta, así que sus cantidades y temperaturas de agua se recalcularán automáticamente. Comprueba en el editor de maceración si hay problemas.</translation>
     </message>
     <message>
         <source>The amounts of water in the mash have not been changed, so you will probably need to use Auto-Adjust in the mash editor to work out new ones.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Las cantidades de agua de la maceración no se han cambiado, así que probablemente tendrás que usar Ajuste automático en el editor de maceración para calcular las nuevas.</translation>
     </message>
 </context>
 <context>
@@ -10088,23 +10096,23 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>StockCheckTableModel</name>
     <message>
         <source>%1 past best before date</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 con la fecha de consumo preferente vencida</translation>
     </message>
     <message>
         <source>Also %1 in stock, measured differently</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">También %1 en existencias, con otro tipo de medida</translation>
     </message>
     <message>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ninguna</translation>
     </message>
     <message>
         <source>Can&apos;t compare</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">No se puede comparar</translation>
     </message>
     <message>
         <source>Some of the stock of this ingredient is measured differently from the way it is measured in the recipe (eg by volume rather than by weight), so we can&apos;t tell how much more you need.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Parte de las existencias de este ingrediente se mide de forma distinta que en la receta (p. ej., por volumen en lugar de por peso), así que no podemos saber cuánto más necesitas.</translation>
     </message>
     <message>
         <source>Type</source>
@@ -10116,15 +10124,15 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Needed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Necesario</translation>
     </message>
     <message>
         <source>In Stock</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">En existencias</translation>
     </message>
     <message>
         <source>To Buy</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Por comprar</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -10132,49 +10140,49 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>No recipe selected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">No hay ninguna receta seleccionada.</translation>
     </message>
     <message>
         <source>This recipe does not have any ingredients yet.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Esta receta todavía no tiene ingredientes.</translation>
     </message>
     <message>
         <source>You have enough of everything in stock to brew this.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tienes existencias suficientes de todo para elaborar esto.</translation>
     </message>
     <message numerus="yes">
         <source>%n ingredient(s) to buy.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n ingrediente por comprar.</numerusform>
+            <numerusform>%n ingredientes por comprar.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>For %n ingredient(s), some stock is measured differently from the recipe.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Para %n ingrediente, parte de las existencias se mide de forma distinta que en la receta.</numerusform>
+            <numerusform>Para %n ingredientes, parte de las existencias se mide de forma distinta que en la receta.</numerusform>
         </translation>
     </message>
     <message>
         <source>You need to check these yourself.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tienes que comprobarlo tú.</translation>
     </message>
     <message>
         <source>Stock Check</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Comprobación de existencias</translation>
     </message>
     <message>
         <source>Number of batches: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Número de lotes: %1</translation>
     </message>
     <message>
         <source>Only showing what needs to be bought</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Solo se muestra lo que hay que comprar</translation>
     </message>
     <message>
         <source>%1 on order</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 en pedido</translation>
     </message>
 </context>
 <context>
@@ -10228,11 +10236,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>StockPurchaseEditor</name>
     <message>
         <source>Date Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fecha obligatoria</translation>
     </message>
     <message>
         <source>Please set the date ordered or the date received (or both) before saving.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Introduce la fecha de pedido o la fecha de recepción (o ambas) antes de guardar.</translation>
     </message>
 </context>
 <context>
@@ -10733,7 +10741,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>There are no boil additions, so no timers were generated.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">No hay adiciones en el hervido, así que no se ha generado ningún temporizador.</translation>
     </message>
 </context>
 <context>
@@ -11680,34 +11688,34 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Packet Size</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tamaño del sobre</translation>
     </message>
     <message>
         <source>Packet Size Quantity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cantidad del tamaño del sobre</translation>
     </message>
     <message>
         <source>Packet Size Unit</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Unidad del tamaño del sobre</translation>
     </message>
     <message numerus="yes">
         <source>%n packet(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n sobre</numerusform>
+            <numerusform>%n sobres</numerusform>
         </translation>
     </message>
     <message>
         <source>%L1 packets</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%L1 sobres</translation>
     </message>
     <message>
         <source>%1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 (%2)</translation>
     </message>
     <message>
         <source>%1 (%2 = %3)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 (%2 = %3)</translation>
     </message>
 </context>
 <context>
@@ -11765,18 +11773,18 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Packet Size Change</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cambio del tamaño del sobre</translation>
     </message>
     <message numerus="yes">
         <source>%n recipe(s) measure %1 in packets.  Changing its packet size from %2 to %3 will change the amount of yeast in those recipes.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n receta mide %1 en sobres. Cambiar el tamaño del sobre de %2 a %3 modificará la cantidad de levadura en esa receta.</numerusform>
+            <numerusform>%n recetas miden %1 en sobres. Cambiar el tamaño del sobre de %2 a %3 modificará la cantidad de levadura en esas recetas.</numerusform>
         </translation>
     </message>
     <message>
         <source>If you only want to use a different packet size in some recipes, cancel this change, and make a copy of this yeast with the new packet size instead.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Si solo quieres usar otro tamaño de sobre en algunas recetas, cancela este cambio y haz una copia de esta levadura con el nuevo tamaño de sobre.</translation>
     </message>
 </context>
 <context>
@@ -11881,7 +11889,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>is a descendant of</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">es descendiente de</translation>
     </message>
 </context>
 <context>
@@ -12887,39 +12895,39 @@ recipientes opcionales</translation>
     </message>
     <message>
         <source>Hop absorption (pellets)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Absorción del lúpulo (pellets)</translation>
     </message>
     <message>
         <source>Wort or beer you typically lose with pellet (and powder) hops, per weight of hops, including dry hops</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mosto o cerveza que sueles perder con lúpulo en pellets (y en polvo), por peso de lúpulo, incluido el dry hop</translation>
     </message>
     <message>
         <source>Hop absorption (leaf)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Absorción del lúpulo (flor)</translation>
     </message>
     <message>
         <source>Wort or beer you typically lose with leaf (whole cone) and plug hops, per weight of hops, including dry hops</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mosto o cerveza que sueles perder con lúpulo en flor (conos enteros) y en tabletas, por peso de lúpulo, incluido el dry hop</translation>
     </message>
     <message>
         <source>Beer left behind in the fermentor (yeast cake, trub, etc), not counting what dry hops hold (see Hop absorption on the General tab).  Reduces the packaged volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cerveza que queda en el fermentador (torta de levadura, turbio, etc.), sin contar lo que retiene el dry hop (consulta Absorción del lúpulo en la pestaña General). Reduce el volumen envasado.</translation>
     </message>
     <message>
         <source>Beer left behind in the aging vessel, if you use one.  Reduces the packaged volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cerveza que queda en el recipiente de maduración, si usas uno. Reduce el volumen envasado.</translation>
     </message>
     <message>
         <source>Beer left behind in the packaging vessel (eg bottling bucket), if you use one.  Reduces the packaged volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cerveza que queda en el recipiente de envasado (p. ej., cubo de embotellado), si usas uno. Reduce el volumen envasado.</translation>
     </message>
     <message>
         <source>Water left behind in the hot liquor tank, if you use one.  It is added to the water to heat in the brew day instructions.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Agua que queda en el tanque de agua caliente, si usas uno. Se suma al agua que hay que calentar en las instrucciones del día de elaboración.</translation>
     </message>
     <message>
         <source>The wort or beer you typically lose with hop material, per weight of hops, when you transfer the liquid off the hops -- in addition to the kettle&apos;s (or fermentor&apos;s) own loss, which should therefore not include an allowance for hops.  This depends on your process (eg loose hops or a hop spider, whether you squeeze or drain the hops, whirlpooling) as well as the hops, so it is best measured, eg by weighing the wet hops left behind, or from the shortfall on a hoppy brew.  If left blank, typical values of about 7 ml per gram (6.7 fl oz per oz, or 3.4 qt per lb) for pellets and 5 ml per gram (4.8 fl oz per oz, or 2.4 qt per lb) for leaf hops are used.  (Right-click the field label to change the units shown.)  Wet (fresh) hops and hop extract are not counted.  Kettle hops increase the pre-boil volume a recipe needs; dry hops reduce the volume of beer you can package.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">El mosto o la cerveza que sueles perder con los restos de lúpulo, por peso de lúpulo, al separar el líquido del lúpulo, además de la pérdida propia de la olla (o del fermentador), que por tanto no debe incluir un margen para el lúpulo. Depende de tu proceso (p. ej., lúpulo suelto o en un filtro de lúpulo, si lo exprimes o lo escurres, si haces whirlpool) y también del lúpulo, así que lo mejor es medirlo, p. ej., pesando el lúpulo húmedo que queda o a partir del volumen que falta en una elaboración muy lupulada. Si se deja en blanco, se usan valores típicos de alrededor de 7 ml por gramo (6.7 fl oz por oz, o 3.4 qt por lb) para pellets y 5 ml por gramo (4.8 fl oz por oz, o 2.4 qt por lb) para lúpulo en flor. (Haz clic derecho en la etiqueta del campo para cambiar las unidades mostradas). El lúpulo fresco (húmedo) y el extracto de lúpulo no se cuentan. El lúpulo de olla aumenta el volumen antes de hervir que necesita una receta; el dry hop reduce el volumen de cerveza que puedes envasar.</translation>
     </message>
     <message>
         <source>Aging Vessel Notes</source>
@@ -13282,15 +13290,15 @@ recipientes opcionales</translation>
     </message>
     <message>
         <source>Fermentable Grain Group</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Grupo de grano del fermentable</translation>
     </message>
     <message>
         <source>Percentage of grain that is &quot;thin&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Porcentaje de grano que es &quot;delgado&quot;</translation>
     </message>
     <message>
         <source>Whether this needs to be mashed, rather than steeped.  For information only: whether it is actually mashed depends on the stage it is added at in the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Si es necesario macerarlo, en lugar de solo remojarlo. Solo a título informativo: que se macere o no depende de la etapa en la que se agrega en la receta.</translation>
     </message>
     <message>
         <source>General</source>
@@ -13298,7 +13306,7 @@ recipientes opcionales</translation>
     </message>
     <message>
         <source>At least one of fine grind yield, coarse grind yield and potential yield is required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Se requiere al menos uno de estos valores: rendimiento con molienda fina, rendimiento con molienda gruesa o rendimiento potencial</translation>
     </message>
 </context>
 <context>
@@ -14910,67 +14918,67 @@ recipientes opcionales</translation>
     </message>
     <message>
         <source>Notes and taste notes for the recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Notas y notas de cata de la receta</translation>
     </message>
     <message>
         <source>Packaged</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Envasado</translation>
     </message>
     <message>
         <source>Beer you can expect to package (bottle or keg): the target batch size, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cerveza que puedes esperar envasar (en botella o barril): el tamaño de lote objetivo menos lo que queda en el fermentador (incluido lo que retiene el dry hop) y en los recipientes de maduración o envasado</translation>
     </message>
     <message>
         <source>Target pre-boil volume (which follows the target batch size) - See Boil tab below</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Volumen objetivo antes de hervir (que depende del tamaño de lote objetivo) - Consulta la pestaña Hervido, más abajo</translation>
     </message>
     <message>
         <source>Manual (&amp;Online)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Manual (&amp;en línea)</translation>
     </message>
     <message>
         <source>Open the online manual, which is for the latest release</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Abrir el manual en línea, que corresponde a la última versión publicada</translation>
     </message>
     <message>
         <source>Stock Check</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Comprobación de existencias</translation>
     </message>
     <message>
         <source>What you have in stock of the ingredients for this recipe, and what you would need to buy to brew it</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Las existencias que tienes de los ingredientes de esta receta y lo que tendrías que comprar para elaborarla</translation>
     </message>
     <message>
         <source>Past Brews</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elaboraciones anteriores</translation>
     </message>
     <message>
         <source>Export &amp;Current Recipe to File</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Exportar receta a&amp;ctual a archivo</translation>
     </message>
     <message>
         <source>Export the recipe shown in the main window, and everything it uses, to a dotBeer, BeerJSON or BeerXML file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Exportar la receta que se muestra en la ventana principal, y todo lo que usa, a un archivo dotBeer, BeerJSON o BeerXML</translation>
     </message>
     <message>
         <source>&amp;Export Selected to File</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Exportar selección a archivo</translation>
     </message>
     <message>
         <source>Export the items selected in the tree on the left to a dotBeer, BeerJSON or BeerXML file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Exportar los elementos seleccionados en el árbol de la izquierda a un archivo dotBeer, BeerJSON o BeerXML</translation>
     </message>
     <message>
         <source>Export E&amp;verything to File</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Exportar &amp;todo a archivo</translation>
     </message>
     <message>
         <source>Export all recipes, ingredients, equipment, styles etc, and (to dotBeer only) all stock purchases, to a file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Exportar a un archivo todas las recetas, ingredientes, equipos, estilos, etc. y (solo a dotBeer) todas las compras de existencias</translation>
     </message>
     <message>
         <source>IBU</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">IBU</translation>
     </message>
 </context>
 <context>
@@ -16432,7 +16440,7 @@ Solo mIBU y SMPH dan IBU para los lúpulos agregados después del fin de hervido
     </message>
     <message>
         <source>How this compares with the yeast in the current recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Comparación con la levadura de la receta actual</translation>
     </message>
 </context>
 <context>
@@ -16503,99 +16511,99 @@ Solo mIBU y SMPH dan IBU para los lúpulos agregados después del fin de hervido
     </message>
     <message>
         <source>Max Post-Fermentation Temp</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Temp. máx. tras la fermentación</translation>
     </message>
     <message>
         <source>The highest temperature the beer has reached since fermentation finished.  This determines how much CO₂ is still dissolved in it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La temperatura más alta que ha alcanzado la cerveza desde que terminó la fermentación. Determina cuánto CO₂ sigue disuelto en ella.</translation>
     </message>
     <message>
         <source>How many volumes of CO₂ you want (1 L CO₂ @ STP per L beer)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cuántos volúmenes de CO₂ quieres (1 L de CO₂ a STP por L de cerveza)</translation>
     </message>
     <message>
         <source>Prime with:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cebar con:</translation>
     </message>
     <message>
         <source>Dextrose / corn sugar as usually sold for brewing</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dextrosa / azúcar de maíz tal como se suele vender para elaborar cerveza</translation>
     </message>
     <message>
         <source>Pure glucose with no water of crystallisation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Glucosa pura sin agua de cristalización</translation>
     </message>
     <message>
         <source>Ordinary white sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Azúcar blanco común</translation>
     </message>
     <message>
         <source>Dry malt extract.  This ferments about as far as the beer did, so we need the beer&apos;s OG and FG.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Extracto de malta seco. Fermenta más o menos hasta el mismo punto que la cerveza, así que necesitamos la DI y la DF de la cerveza.</translation>
     </message>
     <message>
         <source>Speise / Gyle (unfermented wort)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Speise / Gyle (mosto sin fermentar)</translation>
     </message>
     <message>
         <source>Wort set aside on brew day (or made up from malt extract) and added at packaging</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mosto reservado el día de elaboración (o preparado con extracto de malta) y agregado al envasar</translation>
     </message>
     <message>
         <source>Krausen (fermenting beer)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Krausen (cerveza en fermentación)</translation>
     </message>
     <message>
         <source>Actively fermenting beer, usually from a later batch, added at packaging</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cerveza en plena fermentación, normalmente de un lote posterior, agregada al envasar</translation>
     </message>
     <message>
         <source>Beer OG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">DI de la cerveza</translation>
     </message>
     <message>
         <source>Original gravity of the beer being primed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Densidad inicial de la cerveza que se va a cebar</translation>
     </message>
     <message>
         <source>Beer FG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">DF de la cerveza</translation>
     </message>
     <message>
         <source>Final gravity of the beer being primed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Densidad final de la cerveza que se va a cebar</translation>
     </message>
     <message>
         <source>Speise Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Densidad del speise</translation>
     </message>
     <message>
         <source>Current gravity of the speise or krausen.  NB: if you measure krausen with a refractometer, use the Refractometer tool to correct the reading for alcohol first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Densidad actual del speise o krausen. Nota: si mides el krausen con un refractómetro, usa primero la herramienta de refractómetro para corregir la lectura por el alcohol.</translation>
     </message>
     <message>
         <source>Ferments Down To</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fermenta hasta</translation>
     </message>
     <message>
         <source>Gravity the speise or krausen will ferment down to.  For speise from the same batch, this is the beer&apos;s final gravity.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Densidad hasta la que fermentará el speise o krausen. Para speise del mismo lote, es la densidad final de la cerveza.</translation>
     </message>
     <message>
         <source>Residual CO₂</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">CO₂ residual</translation>
     </message>
     <message>
         <source>CO₂ already dissolved in the beer, from fermentation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">CO₂ ya disuelto en la cerveza, procedente de la fermentación</translation>
     </message>
     <message>
         <source>Equivalent Table Sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Azúcar de mesa equivalente</translation>
     </message>
     <message>
         <source>The amount of table sugar (sucrose) that would give the same carbonation, for comparison</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La cantidad de azúcar de mesa (sacarosa) que daría la misma carbonatación, como comparación</translation>
     </message>
 </context>
 <context>
@@ -16702,14 +16710,14 @@ Solo mIBU y SMPH dan IBU para los lúpulos agregados después del fin de hervido
     </message>
     <message>
         <source>0 to 50, as on a BJCP score sheet</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De 0 a 50, como en una hoja de puntuación del BJCP</translation>
     </message>
 </context>
 <context>
     <name>recipeNotesWidget</name>
     <message>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Form</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -16717,15 +16725,15 @@ Solo mIBU y SMPH dan IBU para los lúpulos agregados después del fin de hervido
     </message>
     <message>
         <source>General notes about the recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Notas generales sobre la receta</translation>
     </message>
     <message>
         <source>Taste Notes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Notas de cata</translation>
     </message>
     <message>
         <source>How the finished beer tastes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A qué sabe la cerveza terminada</translation>
     </message>
 </context>
 <context>
@@ -16856,15 +16864,15 @@ Solo mIBU y SMPH dan IBU para los lúpulos agregados después del fin de hervido
     </message>
     <message>
         <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cómo agregas sales y ácido a tu agua de elaboración. Si tratas toda el agua (de maceración y de lavado) junta al principio de la elaboración, cada agente para agua se reparte en toda ella. Si tratas el agua de maceración y la de lavado por separado, cada agente para agua va donde indica su adición: Maceración sin paso (o con un paso que no sea de lavado) es el agua de maceración, Maceración con un paso de lavado es el agua de lavado y Hervido es la olla. El perfil de agua final es el mismo en ambos casos, pero solo lo que hay en el agua de maceración afecta al pH de la maceración. Al tratar el agua por separado, Ajuste automático reparte cada sal entre el agua de maceración y la de lavado según la cantidad que haya de cada una.</translation>
     </message>
     <message>
         <source>Treat all water together at start of brew</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tratar toda el agua junta al principio de la elaboración</translation>
     </message>
     <message>
         <source>Treat mash and sparge water separately</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tratar el agua de maceración y de lavado por separado</translation>
     </message>
 </context>
 <context>
@@ -16935,11 +16943,11 @@ Solo mIBU y SMPH dan IBU para los lúpulos agregados después del fin de hervido
     </message>
     <message>
         <source>Wort correction factor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Factor de corrección del mosto</translation>
     </message>
     <message>
         <source>Your refractometer&apos;s wort correction factor (WCF): its Brix reading of unfermented wort divided by the true Plato value (eg from a hydrometer).  Typically about 1.04.  To measure it, enter both an original reading and a hydrometer OG below.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">El factor de corrección del mosto (WCF) de tu refractómetro: su lectura Brix del mosto sin fermentar dividida entre el valor Plato real (p. ej., de un densímetro). Suele ser de alrededor de 1.04. Para medirlo, introduce abajo tanto una lectura original como una DI del densímetro.</translation>
     </message>
     <message>
         <source>Formula</source>
@@ -16947,39 +16955,39 @@ Solo mIBU y SMPH dan IBU para los lúpulos agregados después del fin de hervido
     </message>
     <message>
         <source>Formula for estimating gravity once fermentation has started.  Novotný&apos;s formulae are intended to work throughout fermentation; Terrill&apos;s were fitted to well-fermented beer.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fórmula para estimar la densidad una vez iniciada la fermentación. Las fórmulas de Novotný están pensadas para usarse durante toda la fermentación; las de Terrill se ajustaron a cerveza bien fermentada.</translation>
     </message>
     <message>
         <source>Original reading (Brix)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lectura original (Brix)</translation>
     </message>
     <message>
         <source>Refractometer reading of the unfermented wort, as read off the instrument (ie before applying the wort correction factor)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lectura del refractómetro del mosto sin fermentar, tal como la indica el instrumento (es decir, antes de aplicar el factor de corrección del mosto)</translation>
     </message>
     <message>
         <source>or hydrometer OG (20°C)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">o DI del densímetro (20°C)</translation>
     </message>
     <message>
         <source>Original gravity measured with a hydrometer.  If you give this as well as the original refractometer reading, it is used in preference, and we show the wort correction factor that the two readings imply.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Densidad inicial medida con un densímetro. Si la indicas además de la lectura original del refractómetro, se usa con preferencia y mostramos el factor de corrección del mosto que implican ambas lecturas.</translation>
     </message>
     <message>
         <source>Current reading (Brix)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lectura actual (Brix)</translation>
     </message>
     <message>
         <source>Current refractometer reading, as read off the instrument</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lectura actual del refractómetro, tal como la indica el instrumento</translation>
     </message>
     <message>
         <source>Use this factor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Usar este factor</translation>
     </message>
     <message>
         <source>Set the wort correction factor to the value implied by your original refractometer reading and hydrometer OG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Establecer el factor de corrección del mosto en el valor que implican la lectura original del refractómetro y la DI del densímetro</translation>
     </message>
 </context>
 <context>
@@ -17021,23 +17029,23 @@ Solo mIBU y SMPH dan IBU para los lúpulos agregados después del fin de hervido
     <name>stockCheckWidget</name>
     <message>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Form</translation>
     </message>
     <message>
         <source>Number of batches</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Número de lotes</translation>
     </message>
     <message>
         <source>How many batches of this recipe you want to brew.  Use 2 for a double batch, 0.5 for a half batch, etc.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cuántos lotes de esta receta quieres elaborar. Usa 2 para un lote doble, 0.5 para medio lote, etc.</translation>
     </message>
     <message>
         <source>Hide ingredients of which you already have enough in stock</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ocultar los ingredientes de los que ya tienes existencias suficientes</translation>
     </message>
     <message>
         <source>Only show what I need to buy</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mostrar solo lo que tengo que comprar</translation>
     </message>
 </context>
 <context>
@@ -17715,7 +17723,7 @@ Solo mIBU y SMPH dan IBU para los lúpulos agregados después del fin de hervido
     </message>
     <message>
         <source>ABV (%)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">APV (%)</translation>
     </message>
     <message>
         <source>General</source>
@@ -18173,19 +18181,19 @@ Solo mIBU y SMPH dan IBU para los lúpulos agregados después del fin de hervido
     </message>
     <message>
         <source>Packet Size</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tamaño del sobre</translation>
     </message>
     <message>
         <source>How much yeast is in one packet (eg sachet, pouch or vial), eg 11.5 g for many dry yeast sachets.  This is what one packet means when an amount of this yeast is measured in packets.  Leave blank if not known.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cuánta levadura hay en un sobre (o bolsa, vial, etc.), p. ej., 11.5 g en muchos sobres de levadura seca. Es lo que significa un sobre cuando una cantidad de esta levadura se mide en sobres. Déjalo en blanco si no lo sabes.</translation>
     </message>
     <message>
         <source>Packet Size Type</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tipo de tamaño del sobre</translation>
     </message>
     <message>
         <source>Whether the packet size is a weight or a volume</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Si el tamaño del sobre es un peso o un volumen</translation>
     </message>
     <message>
         <source>General</source>
