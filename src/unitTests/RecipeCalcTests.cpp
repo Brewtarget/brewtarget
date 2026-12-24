@@ -1643,6 +1643,9 @@ void RecipeCalcTests::testInventory() {
    auto recipe = std::make_shared<Recipe>("Inventory Test");
    ObjectStoreWrapper::insert(recipe);
    auto brewLog = std::make_shared<BrewLog>(*recipe);
+   // MainWindow always does this too, to fill in the required fields.  (See testKettleGravityAveragingInterval for why it
+   // matters that things we leave in the database are valid.)
+   brewLog->populateNote(recipe.get());
    ObjectStoreWrapper::insert(brewLog);
    Measurement::Amount const amountByVolume{0.5, Measurement::Units::liters};
    StockReductionResult const mismatched = StockPurchaseHop::reduceTotalInventory(*this->pimpl->m_cascade_4pct,
@@ -1740,6 +1743,7 @@ void RecipeCalcTests::testYeastPacketStock() {
    // Brewing the recipe takes the 1 packet, then the equivalent of 1 packet (11.5 g) from the stock measured by mass
    //
    auto brewLog = std::make_shared<BrewLog>(*recipe);
+   brewLog->populateNote(recipe.get());
    ObjectStoreWrapper::insert(brewLog);
    StockReductionResult const result = StockPurchaseYeast::reduceTotalInventory(*yeast, addition->amount(), *brewLog);
    QVERIFY(!result.mismatchedStockMeasure);
@@ -1822,6 +1826,7 @@ void RecipeCalcTests::testStockCheck() {
    auto gypsum     = std::make_shared<Misc       >("Stock Check Gypsum"     );
    auto lacticAcid = std::make_shared<Misc       >("Stock Check Lactic Acid");
    auto us05       = std::make_shared<Yeast      >("Stock Check US-05"      );
+   marisOtter->setFineGrindYield_pct(80.0); // Every fermentable should have a yield -- see Fermentable::hasYield
    ObjectStoreWrapper::insert(marisOtter);
    ObjectStoreWrapper::insert(fuggles   );
    ObjectStoreWrapper::insert(gypsum    );
@@ -3464,6 +3469,21 @@ void RecipeCalcTests::testKettleGravityAveragingInterval() {
    recipe->setBoil(boil);
    auto hop = std::make_shared<Hop>("Hop for addition cap");
    ObjectStoreWrapper::insert(hop);
+
+   //
+   // Some of the boil times here are deliberately things that should never happen (eg negative, or not a number), and
+   // that are not valid in dotBeer or BeerJSON.  So we don't want to leave them lying around for SerializationTests,
+   // which, if we are running all the tests in one go, will export everything in the database and check it can be read
+   // back in.
+   //
+   auto cleanup = qScopeGuard([&]() {
+      // Recipe needs to go first, as it refers to the other two
+      ObjectStoreWrapper::hardDelete(*recipe);
+      ObjectStoreWrapper::hardDelete(*boil);
+      ObjectStoreWrapper::hardDelete(*hop);
+      return;
+   });
+
    auto addition = std::make_shared<RecipeAdditionHop>("Capped hop addition");
    addition->setHop(hop.get());
    addition->setStage(RecipeAddition::Stage::Boil);
