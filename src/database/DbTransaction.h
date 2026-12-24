@@ -17,6 +17,8 @@
 #define DATABASE_DBTRANSACTION_H
 #pragma once
 
+#include <functional>
+
 #include <QSqlDatabase>
 
 class Database;
@@ -38,7 +40,10 @@ class Database;
  *        So, eg, if another \c DbTransaction is constructed after the outermost one was committed, then it is a new
  *        outermost transaction.
  *
- *        NOTE that rolling back a transaction does not undo any changes to objects in memory!
+ *        NOTE that rolling back a transaction does not, in itself, undo any changes to objects in memory.  However, if
+ *        new objects were stored inside the transaction, they are removed from the relevant \c ObjectStore -- see
+ *        \c onRollback and \c ObjectStore::insert.  Other changes (ie to objects that already existed) are not undone,
+ *        which is one of the reasons we ask the user to restart the program if there is a problem with the database.
  */
 class DbTransaction {
 public:
@@ -94,6 +99,22 @@ public:
     * \returns \c true if the commit succeeded, \c false otherwise
     */
    [[nodiscard]] bool commit();
+
+   /**
+    * \brief Register something that needs to be done if the transaction currently in progress on a DB connection gets
+    *        rolled back.  This is typically to undo something in memory that no longer makes sense if the corresponding
+    *        DB change did not happen.
+    *
+    *        If there is a rollback, then, once it is done, the registered functions are called in the reverse of the
+    *        order in which they were registered.  This means that, eg, things are removed before whatever contains them.
+    *
+    *        If there is no transaction in progress (eg because the caller's own transaction was not inside another one,
+    *        and has now been committed) then there is nothing that could be rolled back, so this does nothing.
+    *
+    * \param connection
+    * \param undoFunction Must not throw an exception
+    */
+   static void onRollback(QSqlDatabase const & connection, std::function<void()> undoFunction);
 
 private:
    //! Update our record of what transactions are in progress, now that this one is finished

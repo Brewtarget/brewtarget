@@ -66,6 +66,12 @@ private slots:
    void testNestedTransactions();
 
    /**
+    * \brief Check that functions registered with \c DbTransaction::onRollback are called when, and only when, they should
+    *        be, and that new objects are removed from memory if the transaction in which they were stored is rolled back.
+    */
+   void testOnRollback();
+
+   /**
     * \brief Check that, when an insert or update does not get written to the database, we don't behave as though it did.
     */
    void testFailedWrites();

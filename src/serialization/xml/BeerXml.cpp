@@ -1451,5 +1451,8 @@ template void BeerXML::toXml(QString const & baseFolderPath, QList<Recipe      c
 
 // fromXml ====================================================================
 bool BeerXML::importFromXML(QString const & targetFolderPath, QString const & filename, QTextStream & userMessage) {
-   return ImportExport::runImport([&]() { return validateAndLoad(targetFolderPath, filename, userMessage); });
+   return ImportExport::runImport(
+      [&](QTextStream & loadMessage) { return validateAndLoad(targetFolderPath, filename, loadMessage); },
+      userMessage
+   );
 }

@@ -179,6 +179,13 @@ private slots:
     *        in again (including from dotBeer).
     */
    void testFermentableYieldRequiredOnImport();
+
+   /**
+    * \brief Check that, if there is a problem part-way through importing a file, whether with the file or with the
+    *        database, nothing from the file is kept, either in the database or in memory; and that we can import it once
+    *        the problem is fixed.
+    */
+   void testFailedImport();
 };
 
 #endif

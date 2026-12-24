@@ -15,6 +15,9 @@
  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
 #include "database/DbTransaction.h"
 
+#include <utility>
+#include <vector>
+
 #include <QDebug>
 #include <QHash>
 #include <QSqlError>
@@ -31,6 +34,8 @@ namespace {
       int  depth  = 0;
       //! Set if we could not start the transaction, or if any inner transaction was not committed
       bool failed = false;
+      //! See \c DbTransaction::onRollback
+      std::vector<std::function<void()>> undoFunctions = {};
    };
 
    /**
@@ -105,7 +110,9 @@ DbTransaction::~DbTransaction() {
       return;
    }
 
+   std::vector<std::function<void()>> undoFunctions;
    if (!committed) {
+      undoFunctions = std::move(transactionsInProgress[this->connection.connectionName()].undoFunctions);
       this->markFinished();
       bool const succeeded = this->connection.rollback();
       qDebug() <<
@@ -126,6 +133,19 @@ DbTransaction::~DbTransaction() {
          qCritical() <<
             Q_FUNC_INFO << "Unable to re-enable foreign keys" << this->nameForLogging << ":" <<
             connection.lastError().text();
+      }
+   }
+
+   //
+   // By this point, there is no transaction in progress, so it doesn't matter if any of these functions starts a new one
+   // (eg because removing an object causes something else to be updated).
+   //
+   if (!undoFunctions.empty()) {
+      qInfo() <<
+         Q_FUNC_INFO << "Undoing" << undoFunctions.size() << "in-memory changes from database transaction" <<
+         this->nameForLogging;
+      for (auto undoFunction = undoFunctions.crbegin(); undoFunction != undoFunctions.crend(); ++undoFunction) {
+         (*undoFunction)();
       }
    }
 
@@ -178,4 +198,12 @@ bool DbTransaction::commit() {
          Q_FUNC_INFO << "Unable to commit database transaction" << this->nameForLogging << ":" << connection.lastError().text();
    }
    return this->committed;
+}
+
+void DbTransaction::onRollback(QSqlDatabase const & connection, std::function<void()> undoFunction) {
+   if (auto state = transactionsInProgress.find(connection.connectionName());
+       state != transactionsInProgress.end()) {
+      state->undoFunctions.push_back(std::move(undoFunction));
+   }
+   return;
 }

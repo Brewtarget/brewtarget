@@ -34,6 +34,7 @@
 #include "database/Database.h"
 #include "database/DbTransaction.h"
 #include "Logging.h"
+#include "model/NamedEntity.h"
 #include "model/NamedParameterBundle.h"
 #include "utils/MetaTypes.h"
 #include "utils/OptionalHelpers.h"
@@ -1984,6 +1985,38 @@ int ObjectStore::insert(std::shared_ptr<QObject> object) {
          Q_FUNC_INFO << "Unable to set property" << primaryKeyProperty << "on" << object->metaObject()->className();
       Q_ASSERT(false);
    }
+
+   //
+   // If we are inside a bigger transaction (eg importing a file), and that gets rolled back, then this object will no
+   // longer be in the DB, so we need to put things back to how they were before we stored it.  The steps are the same as
+   // for a hard delete (see defaultHardDelete() below and ObjectStoreTyped::deleteItem()), except that there is nothing
+   // to do in the DB.  We don't need to look for things that this object owns, or that own it, as they will also have
+   // been stored via this function.
+   //
+   // This needs to be before we emit the signal below, in case something receiving the signal stores another object.
+   //
+   DbTransaction::onRollback(
+      connection,
+      [this, primaryKey, object]() {
+         // The object might already have been deleted, in which case its ID could even have been reused
+         if (this->pimpl->m_allObjects.value(primaryKey) != object) {
+            return;
+         }
+         qDebug() << Q_FUNC_INFO << "Removing" << this->pimpl->m_className << "#" << primaryKey << "from cache";
+         this->pimpl->m_allObjects.remove(primaryKey);
+         emit this->signalObjectDeleted(primaryKey, object);
+         //
+         // We don't want to go via the property system here because setKey() is virtual, and classes that own other
+         // objects (eg Boil, Recipe) override it to tell those objects about their owner's new key.  Depending on the
+         // order in which things were stored, some of those objects might not have been removed from memory yet, in which
+         // case they would try to update themselves in the DB, where they no longer exist.
+         //
+         if (auto * namedEntity = qobject_cast<NamedEntity *>(object.get())) {
+            namedEntity->NamedEntity::setKey(-1);
+         }
+         return;
+      }
+   );
 
    //
    // Tell any bits of the UI that need to know that there's a new object

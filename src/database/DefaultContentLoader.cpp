@@ -231,8 +231,9 @@ bool DefaultContentLoader::tidyUpAfterImport(QSqlDatabase & db, QTextStream & us
 
    //
    // If we need to create the folder that the recipes are going to, we do so before starting the transaction below.
-   // Otherwise, if that transaction got rolled back, we'd have an object in memory whose ID doesn't exist in the DB (and
-   // which the DB could then give to something else).  If things go wrong, it doesn't matter if we leave an empty folder.
+   // Otherwise, if that transaction got rolled back, the recipes would, in memory, be in a folder that no longer exists
+   // (and whose ID the DB could then give to another folder).  If things go wrong, it doesn't matter if we leave an empty
+   // folder.
    //
    Folder<Recipe> const * suppliedRecipesFolder = nullptr;
    if (!allNewDefaultRecipes.isEmpty()) {
@@ -250,8 +251,8 @@ bool DefaultContentLoader::tidyUpAfterImport(QSqlDatabase & db, QTextStream & us
    // the next time the program is run.  (It's fine to import the same files again, as things we already have will be
    // skipped over as duplicates.)
    //
-   // Note that, if the transaction fails, the changes we made to objects in memory are not undone.  This is one of the
-   // reasons we ask the user to restart the program.
+   // Note that, if the transaction fails, the changes we made to existing objects in memory are not undone.  This is one
+   // of the reasons we ask the user to restart the program.
    //
    DbTransaction dbTransaction{Database::instance(), db, "Tidy up after importing default content"};
 

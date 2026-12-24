@@ -22,9 +22,12 @@
 #include <QMessageBox>
 #include <QObject>
 #include <QSaveFile>
+#include <QSqlDatabase>
 
 #include "Application.h"
 #include "MainWindow.h"
+#include "database/Database.h"
+#include "database/DbTransaction.h"
 #include "model/Equipment.h"
 #include "model/Fermentable.h"
 #include "model/Hop.h"
@@ -336,10 +339,37 @@ namespace {
    };
 }
 
-bool ImportExport::runImport(std::function<bool()> const & loadFunction) {
+bool ImportExport::runImport(std::function<bool(QTextStream &)> const & loadFunction, QTextStream & userMessage) {
    RecipeUtils::SuspendRecipeVersioning suspendRecipeVersioning;
    BusyCursor busyCursor;
-   return loadFunction();
+
+   // By the magic of RAII, everything will be rolled back if we return without successfully calling commit() -- or if an
+   // exception is thrown.
+   Database & database = Database::instance();
+   QSqlDatabase connection = database.sqlDatabase();
+   DbTransaction dbTransaction{database, connection, "Import file"};
+
+   // If the import succeeds but the commit fails, we don't want to tell the user how many things we read in
+   QString loadMessage;
+   QTextStream loadMessageAsStream{&loadMessage};
+   bool const loadedOk = loadFunction(loadMessageAsStream);
+   loadMessageAsStream.flush();
+
+   if (loadedOk && dbTransaction.commit()) {
+      userMessage << loadMessage;
+      return true;
+   }
+
+   qWarning() << Q_FUNC_INFO << "Import failed, so undoing any changes";
+   if (!loadedOk) {
+      userMessage << loadMessage;
+   }
+
+   // As well as a commit failing, this covers the case where something could not be stored during loadFunction
+   if (loadedOk || !dbTransaction.isOk()) {
+      userMessage << (loadedOk || loadMessage.isEmpty() ? "" : "\n\n") << Database::writeFailureMessage();
+   }
+   return false;
 }
 
 bool ImportExport::importFromFiles(QString const & targetFolderPath, std::optional<QStringList> inputFiles) {

@@ -857,6 +857,80 @@ void DatabaseTests::testNestedTransactions() {
    return;
 }
 
+void DatabaseTests::testOnRollback() {
+   Database & database = Database::instance();
+   QSqlDatabase db = database.sqlDatabase();
+
+   QStringList calls;
+   auto const registerCall = [&db, &calls](QString const & name) {
+      DbTransaction::onRollback(db, [&calls, name]() { calls.append(name); return; });
+      return;
+   };
+
+   // Not in a transaction
+   registerCall("A");
+   QCOMPARE(calls, QStringList{});
+
+   // Transaction that is committed
+   {
+      DbTransaction outer{database, db, "Outer 1"};
+      registerCall("B");
+      QVERIFY(outer.commit());
+      // At this point, the transaction is finished
+      registerCall("C");
+   }
+   QCOMPARE(calls, QStringList{});
+
+   // Transaction that is rolled back, including things from an inner transaction that was "committed"
+   {
+      DbTransaction outer{database, db, "Outer 2"};
+      registerCall("D");
+      {
+         DbTransaction inner{database, db, "Inner 2"};
+         registerCall("E");
+         QVERIFY(inner.commit());
+      }
+      registerCall("F");
+      // Nothing should happen until the outermost transaction finishes
+      QCOMPARE(calls, QStringList{});
+   }
+   QCOMPARE(calls, (QStringList{"F", "E", "D"}));
+
+   //
+   // Now some real objects.  We delete one of them before the rollback, and SQLite will then normally give the same ID to
+   // the next one.
+   //
+   ObjectStoreTyped<Hop> & hopStore = ObjectStoreTyped<Hop>::getInstance();
+   auto const numHops = hopStore.size();
+   auto hopA = std::make_shared<Hop>("Rollback Hop A");
+   auto hopB = std::make_shared<Hop>("Rollback Hop B");
+   auto hopC = std::make_shared<Hop>("Rollback Hop C");
+   QSignalSpy deletedSpy{&hopStore, &ObjectStoreTyped<Hop>::signalObjectDeleted};
+   QVERIFY(deletedSpy.isValid());
+   {
+      DbTransaction outer{database, db, "Outer 3"};
+      QVERIFY(ObjectStoreWrapper::insert(hopA) > 0);
+      QVERIFY(ObjectStoreWrapper::insert(hopB) > 0);
+      ObjectStoreWrapper::hardDelete(*hopB);
+      QCOMPARE(deletedSpy.count(), 1);
+      QVERIFY(ObjectStoreWrapper::insert(hopC) > 0);
+      QCOMPARE(hopStore.size(), numHops + 2);
+   }
+   QCOMPARE(hopStore.size(), numHops);
+   // One signal for each hop, ie nothing extra for the one that we had already deleted
+   QCOMPARE(deletedSpy.count(), 3);
+   for (auto const & hop : {hopA, hopB, hopC}) {
+      QCOMPARE(hop->key(), -1);
+   }
+
+   // The objects should still be usable
+   int const id = ObjectStoreWrapper::insert(hopA);
+   QVERIFY(id > 0);
+   QCOMPARE(hopStore.getById(id), hopA);
+   ObjectStoreWrapper::hardDelete(*hopA);
+   return;
+}
+
 void DatabaseTests::testFailedWrites() {
    QSqlDatabase db = Database::instance().sqlDatabase();
    auto cleanup = qScopeGuard([&db]() {

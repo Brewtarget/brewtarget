@@ -18,6 +18,7 @@
 
 #include <cmath>
 #include <limits>
+#include <map>
 #include <optional>
 
 #include <QDebug>
@@ -26,16 +27,21 @@
 #include <QSaveFile>
 #include <QString>
 #include <QRegularExpression>
+#include <QScopeGuard>
+#include <QSignalSpy>
 #include <QTextStream>
 #include <QtTest/QtTest>
 
 #include <boost/json.hpp>
 
 #include "config.h"
+#include "database/BtSqlQuery.h"
+#include "database/Database.h"
 #include "database/DefaultContentLoader.h"
 #include "database/ObjectStoreWrapper.h"
 #include "measurement/Unit.h"
 #include "model/Boil.h"
+#include "model/BoilStep.h"
 #include "model/BrewLog.h"
 #include "model/Equipment.h"
 #include "model/Fermentable.h"
@@ -2561,5 +2567,220 @@ void SerializationTests::testFermentableYieldRequiredOnImport() {
    QVERIFY2( message.contains("Yield Test Many #10#"), qPrintable(message));
    QVERIFY2(!message.contains("Yield Test Many #11#"), qPrintable(message));
    QVERIFY2( message.contains("and 3 more"          ), qPrintable(message));
+   return;
+}
+
+namespace {
+   //! \brief How many of each type of object we have in memory (for those that are used in \c testFailedImport)
+   std::map<QString, int> objectCounts() {
+      std::map<QString, int> counts;
+      auto const addCount = [&counts]<class NE>() {
+         counts.emplace(NE::staticMetaObject.className(), ObjectStoreTyped<NE>::getInstance().size());
+         return;
+      };
+      addCount.operator()<Boil                     >();
+      addCount.operator()<BoilStep                 >();
+      addCount.operator()<BrewLog                  >();
+      addCount.operator()<Equipment                >();
+      addCount.operator()<Fermentable              >();
+      addCount.operator()<Fermentation             >();
+      addCount.operator()<FermentationStep         >();
+      addCount.operator()<Hop                      >();
+      addCount.operator()<Mash                     >();
+      addCount.operator()<MashStep                 >();
+      addCount.operator()<Misc                     >();
+      addCount.operator()<Recipe                   >();
+      addCount.operator()<RecipeAdditionFermentable>();
+      addCount.operator()<RecipeAdditionHop        >();
+      addCount.operator()<RecipeAdditionMisc       >();
+      addCount.operator()<RecipeAdditionYeast      >();
+      addCount.operator()<Style                    >();
+      addCount.operator()<Water                    >();
+      addCount.operator()<Yeast                    >();
+      counts.emplace("Folder<Hop>"   , ObjectStoreTyped<Folder<Hop   >>::getInstance().size());
+      counts.emplace("Folder<Recipe>", ObjectStoreTyped<Folder<Recipe>>::getInstance().size());
+      return counts;
+   }
+
+   //! \brief How many rows there are in each table in the database
+   std::map<QString, int> tableRowCounts() {
+      std::map<QString, int> counts;
+      QSqlDatabase db = Database::instance().sqlDatabase();
+      for (QString const & tableName : db.tables()) {
+         BtSqlQuery query{db};
+         query.prepare(QString{"SELECT COUNT(*) FROM %1"}.arg(tableName));
+         counts.emplace(tableName, query.exec() && query.next() ? query.value(0).toInt() : -1);
+      }
+      return counts;
+   }
+
+   bool runSql(QString const & sql) {
+      QSqlDatabase db = Database::instance().sqlDatabase();
+      BtSqlQuery query{db};
+      query.prepare(sql);
+      return query.exec();
+   }
+}
+
+void SerializationTests::testFailedImport() {
+   //
+   // Start with a file that uses most of the features of dotBeer, and change the names in it so that things don't get
+   // skipped as duplicates of ones we already read in.
+   //
+   QString const nameSuffix{" - Failed Import Test"};
+   boost::json::value document = boost::json::parse(
+      readFile(QDir{CONFIG_TEST_DATA_DIR}.filePath("dotBeer/examples/recipes/AmericanPaleAle.beer")).toStdString(),
+      {},
+      boost::json::parse_options{.allow_comments = true}
+   );
+   for (auto & [sectionName, section] : document.at("DotBeer").as_object()) {
+      if (section.is_array()) {
+         for (auto & record : section.as_array()) {
+            record.at("name") = std::string{record.at("name").as_string()} + nameSuffix.toStdString();
+         }
+      }
+   }
+
+   //
+   // Now add a second recipe, and then make a copy of the file where that recipe refers to a hop that isn't in the file.
+   // This is something that the JSON schema can't catch, so we won't find the problem until after everything else in the
+   // file has been read in and stored.
+   //
+   boost::json::array & recipes = document.at("DotBeer").at("recipes").as_array();
+   // NB: Brace initialisation here would give us an array containing a copy of the recipe
+   boost::json::value const recipeCopy = recipes.at(0);
+   recipes.push_back(recipeCopy);
+   recipes.at(1).at("name") = "Second Recipe" + nameSuffix.toStdString();
+   QString const goodFile = writeTempFile("failedImportGood.beer",
+                                          QString::fromStdString(boost::json::serialize(document)));
+   recipes.at(1).at("ingredients").at("hop_additions").at(0).at("hop_id") = "no_such_hop";
+   QString const badFile = writeTempFile("failedImportBad.beer",
+                                         QString::fromStdString(boost::json::serialize(document)));
+
+   auto const recipeNamed = [&nameSuffix](QString const & name) {
+      return UnitTests::findByName<Recipe>(name + nameSuffix);
+   };
+
+   auto cleanup = qScopeGuard([]() {
+      runSql("DROP TRIGGER IF EXISTS refuse_second_recipe");
+      return;
+   });
+
+   auto const objectCountsBefore   = objectCounts();
+   auto const tableRowCountsBefore = tableRowCounts();
+   QString const targetFolder{"/Failed Import Test"};
+   auto const importFile = [&targetFolder](QString const & filePath, QString & message) {
+      message.clear();
+      QTextStream messageStream{&message};
+      return DotBeer::import(targetFolder, filePath, messageStream);
+   };
+   QString message;
+
+   //
+   // Undoing things in memory should not result in any attempt to update things that are no longer in the database.  We
+   // can't easily check for this directly, but, if there were one, ObjectStore would log an error, so we look out for
+   // that.  (We can't use QTest::failOnWarning because we are not using Qt Test's message handler -- see
+   // TestEnvironment::useApplicationLogging.)
+   //
+   static int numFailedUpdates = 0;
+   static QtMessageHandler previousMessageHandler = nullptr;
+   numFailedUpdates = 0;
+   previousMessageHandler = qInstallMessageHandler(
+      [](QtMsgType type, QMessageLogContext const & context, QString const & logMessage) {
+         if (logMessage.contains("affected 0 rows")) {
+            ++numFailedUpdates;
+         }
+         previousMessageHandler(type, context, logMessage);
+         return;
+      }
+   );
+   auto restoreMessageHandler = qScopeGuard([]() { qInstallMessageHandler(previousMessageHandler); return; });
+
+   //
+   // Problem with the file.  The first recipe will have been stored, so we also check that the UI gets told to remove it.
+   //
+   QSignalSpy insertedSpy{&ObjectStoreTyped<Recipe>::getInstance(), &ObjectStoreTyped<Recipe>::signalObjectInserted};
+   QSignalSpy deletedSpy {&ObjectStoreTyped<Recipe>::getInstance(), &ObjectStoreTyped<Recipe>::signalObjectDeleted };
+   QVERIFY(!importFile(badFile, message));
+   QVERIFY2( message.contains("no_such_hop"), qPrintable(message));
+   QVERIFY2(!message.contains(Database::writeFailureMessage()), qPrintable(message));
+   QCOMPARE(insertedSpy.count(), 1);
+   QCOMPARE(deletedSpy .count(), 1);
+   QVERIFY(objectCounts()   == objectCountsBefore  );
+   QVERIFY(tableRowCounts() == tableRowCountsBefore);
+   QVERIFY(!recipeNamed("Cascade Pale Ale"));
+   QVERIFY(!Folder<Recipe>::get(targetFolder));
+
+   //
+   // Problem with the database, but nothing wrong with the file.  Here we also need to ask the user to restart.
+   //
+   QVERIFY(runSql(
+      "CREATE TEMP TRIGGER refuse_second_recipe BEFORE INSERT ON recipe WHEN NEW.name LIKE 'Second Recipe%' "
+      "BEGIN SELECT RAISE(ABORT, 'Insert refused for unit test'); END"
+   ));
+   QVERIFY(!importFile(goodFile, message));
+   QVERIFY2(message.contains(Database::writeFailureMessage()), qPrintable(message));
+   QVERIFY(objectCounts()   == objectCountsBefore  );
+   QVERIFY(tableRowCounts() == tableRowCountsBefore);
+
+   // Same thing with BeerXML
+   QString const beerXmlRecipe{
+      "<RECIPE>\n"
+      " <NAME>%1</NAME><VERSION>1</VERSION><TYPE>All Grain</TYPE><BREWER>Test</BREWER>\n"
+      " <BATCH_SIZE>20</BATCH_SIZE><BOIL_SIZE>25</BOIL_SIZE><BOIL_TIME>60</BOIL_TIME><EFFICIENCY>70</EFFICIENCY>\n"
+      " <STYLE>\n"
+      "  <NAME>%1 Style</NAME><VERSION>1</VERSION><CATEGORY>Test</CATEGORY>\n"
+      "  <CATEGORY_NUMBER>1</CATEGORY_NUMBER><STYLE_LETTER>A</STYLE_LETTER><STYLE_GUIDE>Test</STYLE_GUIDE>\n"
+      "  <TYPE>Ale</TYPE><OG_MIN>1.040</OG_MIN><OG_MAX>1.060</OG_MAX><FG_MIN>1.008</FG_MIN><FG_MAX>1.014</FG_MAX>\n"
+      "  <IBU_MIN>20</IBU_MIN><IBU_MAX>40</IBU_MAX><COLOR_MIN>4</COLOR_MIN><COLOR_MAX>10</COLOR_MAX>\n"
+      " </STYLE>\n"
+      " <HOPS></HOPS><FERMENTABLES></FERMENTABLES><MISCS></MISCS><YEASTS></YEASTS><WATERS></WATERS>\n"
+      " <MASH>\n"
+      "  <NAME>%1 Mash</NAME><VERSION>1</VERSION><GRAIN_TEMP>20</GRAIN_TEMP><MASH_STEPS></MASH_STEPS>\n"
+      " </MASH>\n"
+      "</RECIPE>\n"
+   };
+   QString const beerXmlFile = writeTempFile(
+      "failedImport.xml",
+      QString{"<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?>\n<RECIPES>\n%1%2</RECIPES>\n"}.arg(
+         beerXmlRecipe.arg("First BeerXML Recipe"  + nameSuffix),
+         beerXmlRecipe.arg("Second Recipe BeerXML" + nameSuffix)
+      )
+   );
+   auto const importBeerXml = [&]() {
+      message.clear();
+      QTextStream messageStream{&message};
+      return BeerXML::getInstance().importFromXML(targetFolder, beerXmlFile, messageStream);
+   };
+   QVERIFY(!importBeerXml());
+   QVERIFY2(message.contains(Database::writeFailureMessage()), qPrintable(message));
+   QVERIFY(objectCounts()   == objectCountsBefore  );
+   QVERIFY(tableRowCounts() == tableRowCountsBefore);
+
+   //
+   // Once the problem is fixed, we should be able to import both files, without restarting
+   //
+   QVERIFY(runSql("DROP TRIGGER refuse_second_recipe"));
+   QVERIFY2(importFile(goodFile, message), qPrintable(message));
+   QVERIFY2(importBeerXml(), qPrintable(message));
+   for (QString const & name : {QString{"Cascade Pale Ale"}, QString{"Second Recipe"},
+                                QString{"First BeerXML Recipe"}, QString{"Second Recipe BeerXML"}}) {
+      auto const recipe = recipeNamed(name);
+      QVERIFY2(recipe, qPrintable(name));
+      QVERIFY(recipe->key() > 0);
+      QVERIFY(recipe->style());
+   }
+   auto const secondRecipe = recipeNamed("Second Recipe");
+   QCOMPARE(secondRecipe->hopAdditions().size(), recipeNamed("Cascade Pale Ale")->hopAdditions().size());
+   QVERIFY(secondRecipe->hopAdditions().size() > 0);
+   for (auto const & addition : secondRecipe->hopAdditions()) {
+      QVERIFY(addition->hop());
+   }
+   QVERIFY(Folder<Recipe>::get(targetFolder));
+   QVERIFY(objectCounts() != objectCountsBefore);
+   // Every recipe in memory should be in the database, and vice versa
+   QCOMPARE(tableRowCounts().at("recipe"), objectCounts().at("Recipe"));
+
+   QCOMPARE(numFailedUpdates, 0);
    return;
 }

@@ -272,6 +272,9 @@ public:
     *
     * \return The ID of what was inserted, or -1 if the object could not be written to the DB (in which case it is not
     *         added to our cache list, and its ID is not set).
+    *
+    *         Note that, if this is called inside a DB transaction that later gets rolled back, then the object is removed
+    *         from our cache list and its ID is reset to -1.
     */
    virtual int insert(std::shared_ptr<QObject> object);
 

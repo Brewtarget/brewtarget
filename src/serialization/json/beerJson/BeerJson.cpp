@@ -1362,7 +1362,10 @@ namespace {
 
 
 bool BeerJson::import(QString const & targetFolderPath, QString const & filename, QTextStream & userMessage) {
-   return ImportExport::runImport([&]() { return validateAndLoad(targetFolderPath, filename, userMessage); });
+   return ImportExport::runImport(
+      [&](QTextStream & loadMessage) { return validateAndLoad(targetFolderPath, filename, loadMessage); },
+      userMessage
+   );
 }
 
 namespace BeerJson {

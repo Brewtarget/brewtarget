@@ -113,6 +113,8 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 * If something can't be saved to the database (eg because the disk is full), you now get a message about it.  And, if
   this happens after loading new default content, moving the new recipes to the right folder is tried again the next
   time you run the program [1244](https://github.com/Brewtarget/brewtarget/issues/1244)
+* If there is a problem part-way through importing a file, nothing is now imported from it.  Previously, for dotBeer and
+  BeerJSON files, everything before the item with the problem would be imported
 
 ### Release Timestamp
 Wed, 23 Dec 2026 05:05:00 +0100
