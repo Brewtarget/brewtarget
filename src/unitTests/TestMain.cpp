@@ -125,7 +125,7 @@ int main(int argc, char * argv[]) {
       } else if (!firstArg.startsWith('-')) {
          //
          // It's most likely a test function name.  We used to have all the test functions in a single class, so
-         // invocations such as "brewken_tests testFooBar" used to work.  Now you need to say which class the
+         // invocations such as "brewtarget_tests testFooBar" used to work.  Now you need to say which class the
          // function is in.
          //
          std::cerr <<

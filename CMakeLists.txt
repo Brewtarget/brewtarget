@@ -137,7 +137,7 @@ string(TOUPPER "${CMAKE_PROJECT_NAME}" CONFIG_APPLICATION_NAME_AC)
 set(CONFIG_GITHUB_URL "https://github.com/${CONFIG_APPLICATION_NAME_UC}/${projectName}")
 set(CONFIG_WEBSITE_URL "https://www.brewtarget.beer/")
 # NB: The CMake build does not generate the PDF user manual, so About > Manual always opens this online version
-set(CONFIG_MANUAL_URL "https://${projectName}.github.io/${projectName}/${projectName}/")
+set(CONFIG_MANUAL_URL "https://${projectName}.github.io/${projectName}/")
 set(CONFIG_ORGANIZATION_DOMAIN "brewtarget.beer")
 
 #=======================================================================================================================
@@ -1057,7 +1057,7 @@ if(APPLE)
    set(MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION})
 
    # Sets the CFBundleIconFile bundle property key
-   set(MACOSX_BUNDLE_ICON_FILE "Brewtarget.icns")
+   set(MACOSX_BUNDLE_ICON_FILE "BrewtargetIcon.icns")
 
    # Sets the NSHumanReadableCopyright bundle property key, which is "a human-readable copyright notice for the bundle".
    set(MACOSX_BUNDLE_COPYRIGHT

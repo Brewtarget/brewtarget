@@ -48,12 +48,12 @@
  *
  *        The test runner is invoked as:
  *
- *           brewken_tests [TestClassName [Qt Test options and/or test function names]]
+ *           brewtarget_tests [TestClassName [Qt Test options and/or test function names]]
  *
- *        Eg \c "brewken_tests SerializationTests testBeerJsonRoundTrip" runs one test function (plus the class's
- *        \c initTestCase and \c cleanupTestCase), \c "brewken_tests SerializationTests" runs all the functions in that
- *        class, and \c "brewken_tests" runs all the test classes.  \c "brewken_tests --list-classes" lists the test
- *        classes, and \c "brewken_tests SerializationTests -functions" lists the functions in a class.
+ *        Eg \c "brewtarget_tests SerializationTests testBeerJsonRoundTrip" runs one test function (plus the class's
+ *        \c initTestCase and \c cleanupTestCase), \c "brewtarget_tests SerializationTests" runs all the functions in that
+ *        class, and \c "brewtarget_tests" runs all the test classes.  \c "brewtarget_tests --list-classes" lists the test
+ *        classes, and \c "brewtarget_tests SerializationTests -functions" lists the functions in a class.
  */
 namespace UnitTests {
 

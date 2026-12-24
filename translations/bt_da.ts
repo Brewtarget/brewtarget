@@ -114,27 +114,27 @@ Højreklik for at vælge enheder.</translation>
     </message>
     <message>
         <source>a recipe</source>
-        <translation type="unfinished">en opskrift</translation>
+        <translation>en opskrift</translation>
     </message>
     <message>
         <source>Pre-Boil Size</source>
-        <translation type="unfinished">Forkogning volumen</translation>
+        <translation>Volumen før kogning</translation>
     </message>
     <message>
         <source>Boil time (mins)</source>
-        <translation type="unfinished">Kogetid (min)</translation>
+        <translation>Varighed kogning (min)</translation>
     </message>
     <message>
         <source>Boil Profiles</source>
-        <translation type="unfinished">Kogeprofiler</translation>
+        <translation>Kogning profiler</translation>
     </message>
     <message>
         <source>Description</source>
-        <translation type="unfinished">Beskrivelse</translation>
+        <translation>Beskrivelse</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Notater</translation>
+        <translation>Notater</translation>
     </message>
     <message>
         <source>Time At Boiling</source>
@@ -157,11 +157,11 @@ Højreklik for at vælge enheder.</translation>
     </message>
     <message>
         <source>Step time (mins)</source>
-        <translation type="unfinished">Trinvarighed (min)</translation>
+        <translation>Varighed trin (min)</translation>
     </message>
     <message>
         <source>Chilling Type</source>
-        <translation type="unfinished">Afkølingstype</translation>
+        <translation>Afkølingstype</translation>
     </message>
 </context>
 <context>
@@ -266,11 +266,11 @@ Højreklik for at vælge enheder.</translation>
     </message>
     <message>
         <source>Estimated calories (per 33 cl)</source>
-        <translation>Forventet kalorieindhold (pr. 0,33 L)</translation>
+        <translation>Forventet energindhold (kcal/0,33 L)</translation>
     </message>
     <message>
         <source>Estimated calories (per 12 oz)</source>
-        <translation>Forventet kalorieindhold (pr. 12 oz)</translation>
+        <translation>Forventet energiindhold (kcal/12 oz)</translation>
     </message>
     <message>
         <source>Instructions</source>
@@ -429,11 +429,11 @@ Højreklik for at vælge enheder.</translation>
     </message>
     <message>
         <source>Estimated calories (per 33 cl)</source>
-        <translation>Forventet kalorieindhold (pr. 0,33 L)</translation>
+        <translation>Forventet energiindhold (kcal/0,33 L)</translation>
     </message>
     <message>
         <source>Estimated calories (per 12 oz)</source>
-        <translation>Forventet kalorieindhold (i 0.35 L)</translation>
+        <translation>Forventet energiindhold (kcal/12 oz)</translation>
     </message>
     <message>
         <source>Brewday</source>
@@ -441,11 +441,11 @@ Højreklik for at vælge enheder.</translation>
     </message>
     <message>
         <source>Overwrite Existing Instructions</source>
-        <translation type="unfinished">Overskriv eksisterende instrukser</translation>
+        <translation>Overskriv eksisterende instruktioner</translation>
     </message>
     <message>
         <source>Generating instructions will overwrite the existing ones.  This is not undoable.  Do you want to proceed?</source>
-        <translation type="unfinished">Generering af instrukser overskriver de eksisterende.  Dette kan ikke fortrydes.  Vil du fortsætte?</translation>
+        <translation>Ved generering af instruktioner vil eksisterende blive overskrevet.  Dette kan ikke fortrydes.  Vil du fortsætte?</translation>
     </message>
     <message>
         <source>not set</source>
@@ -1303,711 +1303,711 @@ Højreklik for at vælge enheder.</translation>
     <message>
         <source>United Arab Emirates Dirham</source>
         <extracomment>*</extracomment>
-        <translation type="unfinished">Emiratisk dirham</translation>
+        <translation>Forenerede Arabiske Emiraters dirham</translation>
     </message>
     <message>
         <source>Dirham</source>
-        <translation type="unfinished">Dirham</translation>
+        <translation>Dirham</translation>
     </message>
     <message>
         <source>Fils</source>
-        <translation type="unfinished">Fils</translation>
+        <translation>Fils</translation>
     </message>
     <message>
         <source>Afghan Afghani</source>
-        <translation type="unfinished">Afghansk afghani</translation>
+        <translation>Afghansk afghani</translation>
     </message>
     <message>
         <source>Afghani</source>
-        <translation type="unfinished">Afghani</translation>
+        <translation>Afghani</translation>
     </message>
     <message>
         <source>Pul</source>
-        <translation type="unfinished">Pul</translation>
+        <translation>Pula</translation>
     </message>
     <message>
         <source>Albanian Lek</source>
-        <translation type="unfinished">Albansk lek</translation>
+        <translation>Albansk lek</translation>
     </message>
     <message>
         <source>Lek</source>
-        <translation type="unfinished">Lek</translation>
+        <translation>Lek</translation>
     </message>
     <message>
         <source>Qindarka</source>
-        <translation type="unfinished">Qindarka</translation>
+        <translation>Quindarka</translation>
     </message>
     <message>
         <source>Armenian Dram</source>
-        <translation type="unfinished">Armensk dram</translation>
+        <translation>Armensk dram</translation>
     </message>
     <message>
         <source>Dram</source>
-        <translation type="unfinished">Dram</translation>
+        <translation>Dram</translation>
     </message>
     <message>
         <source>Luma</source>
-        <translation type="unfinished">Luma</translation>
+        <translation>Luma</translation>
     </message>
     <message>
         <source>Angolan Kwanza</source>
-        <translation type="unfinished">Angolansk kwanza</translation>
+        <translation>Angolansk kwanza</translation>
     </message>
     <message>
         <source>Kwanza</source>
-        <translation type="unfinished">Kwanza</translation>
+        <translation>Kwanza</translation>
     </message>
     <message>
         <source>Centimo</source>
-        <translation type="unfinished">Céntimo</translation>
+        <translation>Centimo</translation>
     </message>
     <message>
         <source>Argentine Peso</source>
-        <translation type="unfinished">Argentinsk peso</translation>
+        <translation>Argentinsk peso</translation>
     </message>
     <message>
         <source>Peso</source>
-        <translation type="unfinished">Peso</translation>
+        <translation>Peso</translation>
     </message>
     <message>
         <source>Centavo</source>
-        <translation type="unfinished">Centavo</translation>
+        <translation>Centavo</translation>
     </message>
     <message>
         <source>Australian Dollar</source>
-        <translation type="unfinished">Australsk dollar</translation>
+        <translation>Australsk dollar</translation>
     </message>
     <message>
         <source>Dollar</source>
-        <translation type="unfinished">Dollar</translation>
+        <translation>Dollar</translation>
     </message>
     <message>
         <source>Cent</source>
-        <translation type="unfinished">Cent</translation>
+        <translation>Cent</translation>
     </message>
     <message>
         <source>Aruban Florin</source>
-        <translation type="unfinished">Arubansk florin</translation>
+        <translation>Arubansk florin</translation>
     </message>
     <message>
         <source>Florin</source>
-        <translation type="unfinished">Florin</translation>
+        <translation>Florin</translation>
     </message>
     <message>
         <source>Azerbaijani Manat</source>
-        <translation type="unfinished">Aserbajdsjansk manat</translation>
+        <translation>Aserbajdsjansk manat</translation>
     </message>
     <message>
         <source>Manat</source>
-        <translation type="unfinished">Manat</translation>
+        <translation>Manat</translation>
     </message>
     <message>
         <source>Qapik</source>
-        <translation type="unfinished">Qəpik</translation>
+        <translation>Qəpik</translation>
     </message>
     <message>
         <source>Bosnia-Herzegovina Convertible Mark</source>
-        <translation type="unfinished">Bosnien-hercegovinsk konvertibel mark</translation>
+        <translation>Bosnien-Herzegovinansk konvertibel mark</translation>
     </message>
     <message>
         <source>Mark</source>
-        <translation type="unfinished">Mark</translation>
+        <translation>Mark</translation>
     </message>
     <message>
         <source>Fening</source>
-        <translation type="unfinished">Fening</translation>
+        <translation>Fening</translation>
     </message>
     <message>
         <source>Barbados Dollar</source>
-        <translation type="unfinished">Barbadisk dollar</translation>
+        <translation>Barbadiske dollar</translation>
     </message>
     <message>
         <source>Bangladeshi Taka</source>
-        <translation type="unfinished">Bangladeshisk taka</translation>
+        <translation>Bangladeshiske taka</translation>
     </message>
     <message>
         <source>Taka</source>
-        <translation type="unfinished">Taka</translation>
+        <translation>Taka</translation>
     </message>
     <message>
         <source>Poisha</source>
-        <translation type="unfinished">Poisha</translation>
+        <translation>Paisa</translation>
     </message>
     <message>
         <source>Bulgarian Lev</source>
-        <translation type="unfinished">Bulgarsk lev</translation>
+        <translation>Bulgariske lev</translation>
     </message>
     <message>
         <source>Lev</source>
-        <translation type="unfinished">Lev</translation>
+        <translation>Lev</translation>
     </message>
     <message>
         <source>Stotinka</source>
-        <translation type="unfinished">Stotinka</translation>
+        <translation>Stotinka</translation>
     </message>
     <message>
         <source>Bahraini Dinar</source>
-        <translation type="unfinished">Bahrainsk dinar</translation>
+        <translation>Bahrainsk dinar</translation>
     </message>
     <message>
         <source>Dinar</source>
-        <translation type="unfinished">Dinar</translation>
+        <translation>Dinar</translation>
     </message>
     <message>
         <source>Burundian Franc</source>
-        <translation type="unfinished">Burundisk franc</translation>
+        <translation>Burundisk franc</translation>
     </message>
     <message>
         <source>Franc</source>
-        <translation type="unfinished">Franc</translation>
+        <translation>Franc</translation>
     </message>
     <message>
         <source>Centime</source>
-        <translation type="unfinished">Centime</translation>
+        <translation>Centimer</translation>
     </message>
     <message>
         <source>Bermudian Dollar</source>
-        <translation type="unfinished">Bermudansk dollar</translation>
+        <translation>Bermudansk dollar</translation>
     </message>
     <message>
         <source>Brunei Dollar</source>
-        <translation type="unfinished">Bruneisk dollar</translation>
+        <translation>Bruneisk dollar</translation>
     </message>
     <message>
         <source>Bolivian Boliviano</source>
-        <translation type="unfinished">Boliviansk boliviano</translation>
+        <translation>Boliviansk boliviano</translation>
     </message>
     <message>
         <source>Boliviano</source>
-        <translation type="unfinished">Boliviano</translation>
+        <translation>Boliviano</translation>
     </message>
     <message>
         <source>Brazilian Real</source>
-        <translation type="unfinished">Brasiliansk real</translation>
+        <translation>Brasiliansk real</translation>
     </message>
     <message>
         <source>Real</source>
-        <translation type="unfinished">Real</translation>
+        <translation>Real</translation>
     </message>
     <message>
         <source>Bahamian Dollar</source>
-        <translation type="unfinished">Bahamansk dollar</translation>
+        <translation>Bahamansk dollar</translation>
     </message>
     <message>
         <source>Bhutanese Ngultrum</source>
-        <translation type="unfinished">Bhutansk ngultrum</translation>
+        <translation>Butanesiske ngultrum</translation>
     </message>
     <message>
         <source>Ngultrum</source>
-        <translation type="unfinished">Ngultrum</translation>
+        <translation>Ngultrum</translation>
     </message>
     <message>
         <source>Chetrum</source>
-        <translation type="unfinished">Chetrum</translation>
+        <translation>Chertrum</translation>
     </message>
     <message>
         <source>Botswana Pula</source>
-        <translation type="unfinished">Botswansk pula</translation>
+        <translation>Botswansk pula</translation>
     </message>
     <message>
         <source>Pula</source>
-        <translation type="unfinished">Pula</translation>
+        <translation>Pula</translation>
     </message>
     <message>
         <source>Thebe</source>
-        <translation type="unfinished">Thebe</translation>
+        <translation>thebe</translation>
     </message>
     <message>
         <source>Belarusian Ruble</source>
-        <translation type="unfinished">Hviderussisk rubel</translation>
+        <translation>Belarusisk rubel</translation>
     </message>
     <message>
         <source>Ruble</source>
-        <translation type="unfinished">Rubel</translation>
+        <translation>Rubel</translation>
     </message>
     <message>
         <source>Kapiejka</source>
-        <translation type="unfinished">Kapiejka</translation>
+        <translation>Kapiejka</translation>
     </message>
     <message>
         <source>Belize Dollar</source>
-        <translation type="unfinished">Belizisk dollar</translation>
+        <translation>Belizisk dollar</translation>
     </message>
     <message>
         <source>Canadian Dollar</source>
-        <translation type="unfinished">Canadisk dollar</translation>
+        <translation>Canadisk dollar</translation>
     </message>
     <message>
         <source>Congolese Franc</source>
-        <translation type="unfinished">Congolesisk franc</translation>
+        <translation>Congolesisk franc</translation>
     </message>
     <message>
         <source>Swiss Franc</source>
-        <translation type="unfinished">Schweizisk franc</translation>
+        <translation>Sweiziske franc</translation>
     </message>
     <message>
         <source>Chilean Peso</source>
-        <translation type="unfinished">Chilensk peso</translation>
+        <translation>Chilenske peso</translation>
     </message>
     <message>
         <source>Chinese Yuan</source>
-        <translation type="unfinished">Kinesisk yuan</translation>
+        <translation>Kinesiske yaun</translation>
     </message>
     <message>
         <source>Yuan</source>
-        <translation type="unfinished">Yuan</translation>
+        <translation>Yaun</translation>
     </message>
     <message>
         <source>Fen</source>
-        <translation type="unfinished">Fen</translation>
+        <translation>Fen</translation>
     </message>
     <message>
         <source>Colombian Peso</source>
-        <translation type="unfinished">Colombiansk peso</translation>
+        <translation>Columbiske peso</translation>
     </message>
     <message>
         <source>Costa Rican Colón</source>
-        <translation type="unfinished">Costaricansk colón</translation>
+        <translation>Costa Ricanske colón</translation>
     </message>
     <message>
         <source>Colón</source>
-        <translation type="unfinished">Colón</translation>
+        <translation>Colón</translation>
     </message>
     <message>
         <source>Cuban Peso</source>
-        <translation type="unfinished">Cubansk peso</translation>
+        <translation>Cubanske peso</translation>
     </message>
     <message>
         <source>Cabo Verdean Escudo</source>
-        <translation type="unfinished">Kapverdisk escudo</translation>
+        <translation>Kapverdiske escudo</translation>
     </message>
     <message>
         <source>Escudo</source>
-        <translation type="unfinished">Escudo</translation>
+        <translation>Escudo</translation>
     </message>
     <message>
         <source>Czech Koruna</source>
-        <translation type="unfinished">Tjekkisk koruna</translation>
+        <translation>Tjekkiske koruna</translation>
     </message>
     <message>
         <source>Koruna</source>
-        <translation type="unfinished">Koruna</translation>
+        <translation>Koruna</translation>
     </message>
     <message>
         <source>Haléř</source>
-        <translation type="unfinished">Haléř</translation>
+        <translation>Haléř</translation>
     </message>
     <message>
         <source>Djiboutian Franc</source>
-        <translation type="unfinished">Djiboutisk franc</translation>
+        <translation>Djiboutisk franc</translation>
     </message>
     <message>
         <source>Danish Krone</source>
-        <translation type="unfinished">Dansk krone</translation>
+        <translation>Dansk krone</translation>
     </message>
     <message>
         <source>Krone</source>
-        <translation type="unfinished">Krone</translation>
+        <translation>Krone</translation>
     </message>
     <message>
         <source>Øre</source>
-        <translation type="unfinished">Øre</translation>
+        <translation>Øre</translation>
     </message>
     <message>
         <source>Dominican Peso</source>
-        <translation type="unfinished">Dominikansk peso</translation>
+        <translation>Dominikanske peso</translation>
     </message>
     <message>
         <source>Algerian Dinar</source>
-        <translation type="unfinished">Algerisk dinar</translation>
+        <translation>Algerisk dinar</translation>
     </message>
     <message>
         <source>Santeem</source>
-        <translation type="unfinished">Santeem</translation>
+        <translation>Santeem</translation>
     </message>
     <message>
         <source>Egyptian Pound</source>
-        <translation type="unfinished">Egyptisk pund</translation>
+        <translation>Egyptisk pund</translation>
     </message>
     <message>
         <source>Pound</source>
-        <translation type="unfinished">Pund</translation>
+        <translation>Pund</translation>
     </message>
     <message>
         <source>Qirsh</source>
-        <translation type="unfinished">Qirsh</translation>
+        <translation>Qirsh</translation>
     </message>
     <message>
         <source>Eritrean Nakfa</source>
-        <translation type="unfinished">Eritreisk nakfa</translation>
+        <translation>Eritreansk nakfa</translation>
     </message>
     <message>
         <source>Nakfa</source>
-        <translation type="unfinished">Nakfa</translation>
+        <translation>Nakfa</translation>
     </message>
     <message>
         <source>Ethiopian Birr</source>
-        <translation type="unfinished">Etiopisk birr</translation>
+        <translation>Ethiopisk birr</translation>
     </message>
     <message>
         <source>Birr</source>
-        <translation type="unfinished">Birr</translation>
+        <translation>Birr</translation>
     </message>
     <message>
         <source>Santim</source>
-        <translation type="unfinished">Santim</translation>
+        <translation>Santim</translation>
     </message>
     <message>
         <source>Euro</source>
-        <translation type="unfinished">Euro</translation>
+        <translation>Euro</translation>
     </message>
     <message>
         <source>Fiji Dollar</source>
-        <translation type="unfinished">Fijiansk dollar</translation>
+        <translation>Fijiansk dollar</translation>
     </message>
     <message>
         <source>Falkland Islands Pound</source>
-        <translation type="unfinished">Falklandsøernes pund</translation>
+        <translation>Falklandsøisk pund</translation>
     </message>
     <message>
         <source>Penny</source>
-        <translation type="unfinished">Penny</translation>
+        <translation>Penny</translation>
     </message>
     <message>
         <source>Pound Sterling</source>
-        <translation type="unfinished">Britisk pund</translation>
+        <translation>Pund sterling</translation>
     </message>
     <message>
         <source>Georgian Lari</source>
-        <translation type="unfinished">Georgisk lari</translation>
+        <translation>Georgisk lari</translation>
     </message>
     <message>
         <source>Lari</source>
-        <translation type="unfinished">Lari</translation>
+        <translation>Lari</translation>
     </message>
     <message>
         <source>Tetri</source>
-        <translation type="unfinished">Tetri</translation>
+        <translation>Tetri</translation>
     </message>
     <message>
         <source>Ghanaian Cedi</source>
-        <translation type="unfinished">Ghanesisk cedi</translation>
+        <translation>Ghanesisk cedi</translation>
     </message>
     <message>
         <source>Cedi</source>
-        <translation type="unfinished">Cedi</translation>
+        <translation>Cedi</translation>
     </message>
     <message>
         <source>Pesewa</source>
-        <translation type="unfinished">Pesewa</translation>
+        <translation>Pesewa</translation>
     </message>
     <message>
         <source>Gibraltar Pound</source>
-        <translation type="unfinished">Gibraltarisk pund</translation>
+        <translation>Gibraltarisk pund</translation>
     </message>
     <message>
         <source>Gambian Dalasi</source>
-        <translation type="unfinished">Gambisk dalasi</translation>
+        <translation>Gambisk dalasi</translation>
     </message>
     <message>
         <source>Dalasi</source>
-        <translation type="unfinished">Dalasi</translation>
+        <translation>Dalasi</translation>
     </message>
     <message>
         <source>Butut</source>
-        <translation type="unfinished">Butut</translation>
+        <translation>Butut</translation>
     </message>
     <message>
         <source>Guinean Franc</source>
-        <translation type="unfinished">Guineansk franc</translation>
+        <translation>Gueniansk franc</translation>
     </message>
     <message>
         <source>Guatemalan Quetzal</source>
-        <translation type="unfinished">Guatemalansk quetzal</translation>
+        <translation>Guatemalisk quetzal</translation>
     </message>
     <message>
         <source>Quetzal</source>
-        <translation type="unfinished">Quetzal</translation>
+        <translation>Quetzal</translation>
     </message>
     <message>
         <source>Guyanese Dollar</source>
-        <translation type="unfinished">Guyansk dollar</translation>
+        <translation>Guyansk dollar</translation>
     </message>
     <message>
         <source>Hong Kong Dollar</source>
-        <translation type="unfinished">Hongkongsk dollar</translation>
+        <translation>Hong Kong dollar</translation>
     </message>
     <message>
         <source>Honduran Lempira</source>
-        <translation type="unfinished">Honduransk lempira</translation>
+        <translation>Honduransk lempira</translation>
     </message>
     <message>
         <source>Lempira</source>
-        <translation type="unfinished">Lempira</translation>
+        <translation>Lempira</translation>
     </message>
     <message>
         <source>Haitian Gourde</source>
-        <translation type="unfinished">Haitisk gourde</translation>
+        <translation>Haitiansk gourde</translation>
     </message>
     <message>
         <source>Gourde</source>
-        <translation type="unfinished">Gourde</translation>
+        <translation>Gourde</translation>
     </message>
     <message>
         <source>Hungarian Forint</source>
-        <translation type="unfinished">Ungarsk forint</translation>
+        <translation>Ungarsk forint</translation>
     </message>
     <message>
         <source>Forint</source>
-        <translation type="unfinished">Forint</translation>
+        <translation>Forint</translation>
     </message>
     <message>
         <source>fillér</source>
-        <translation type="unfinished">fillér</translation>
+        <translation>Fillér</translation>
     </message>
     <message>
         <source>Indonesian Rupiah</source>
-        <translation type="unfinished">Indonesisk rupiah</translation>
+        <translation>Indonesisk rupiah</translation>
     </message>
     <message>
         <source>Rupiah</source>
-        <translation type="unfinished">Rupiah</translation>
+        <translation>Rupiah</translation>
     </message>
     <message>
         <source>Sen</source>
-        <translation type="unfinished">Sen</translation>
+        <translation>Sen</translation>
     </message>
     <message>
         <source>Israeli Shekel</source>
-        <translation type="unfinished">Israelsk shekel</translation>
+        <translation>Israelsk shekel</translation>
     </message>
     <message>
         <source>Shekel</source>
-        <translation type="unfinished">Shekel</translation>
+        <translation>Shekel</translation>
     </message>
     <message>
         <source>Agora</source>
-        <translation type="unfinished">Agora</translation>
+        <translation>Agora</translation>
     </message>
     <message>
         <source>Indian Rupee</source>
-        <translation type="unfinished">Indisk rupee</translation>
+        <translation>Indisk rupee</translation>
     </message>
     <message>
         <source>Rupee</source>
-        <translation type="unfinished">Rupee</translation>
+        <translation>Rupee</translation>
     </message>
     <message>
         <source>Paisa</source>
-        <translation type="unfinished">Paisa</translation>
+        <translation>Paisa</translation>
     </message>
     <message>
         <source>Iraqi Dinar</source>
-        <translation type="unfinished">Irakisk dinar</translation>
+        <translation>Irakisk dinar</translation>
     </message>
     <message>
         <source>Iranian Rial</source>
-        <translation type="unfinished">Iransk rial</translation>
+        <translation>Iransk rial</translation>
     </message>
     <message>
         <source>Rial</source>
-        <translation type="unfinished">Rial</translation>
+        <translation>Rial</translation>
     </message>
     <message>
         <source>Icelandic Krona</source>
-        <translation type="unfinished">Islandsk krone</translation>
+        <translation>Islandsk krone</translation>
     </message>
     <message>
         <source>Krona</source>
-        <translation type="unfinished">Krone</translation>
+        <translation>Krone</translation>
     </message>
     <message>
         <source>Aurar</source>
-        <translation type="unfinished">Aurar</translation>
+        <translation>Øre</translation>
     </message>
     <message>
         <source>Jamaican Dollar</source>
-        <translation type="unfinished">Jamaicansk dollar</translation>
+        <translation>Jamaicansk dollar</translation>
     </message>
     <message>
         <source>Jordanian Dinar</source>
-        <translation type="unfinished">Jordansk dinar</translation>
+        <translation>Jordansk dinar</translation>
     </message>
     <message>
         <source>Japanese Yen</source>
-        <translation type="unfinished">Japansk yen</translation>
+        <translation>Japansk yen</translation>
     </message>
     <message>
         <source>Yen</source>
-        <translation type="unfinished">Yen</translation>
+        <translation>Yen</translation>
     </message>
     <message>
         <source>Kenyan Shilling</source>
-        <translation type="unfinished">Kenyansk shilling</translation>
+        <translation>Kenyansk shilling</translation>
     </message>
     <message>
         <source>Shilling</source>
-        <translation type="unfinished">Shilling</translation>
+        <translation>Shilling</translation>
     </message>
     <message>
         <source>Kyrgyzstani Som</source>
-        <translation type="unfinished">Kirgisisk som</translation>
+        <translation>Kirgizistansk som</translation>
     </message>
     <message>
         <source>Som</source>
-        <translation type="unfinished">Som</translation>
+        <translation>Som</translation>
     </message>
     <message>
         <source>Tyiyn</source>
-        <translation type="unfinished">Tyiyn</translation>
+        <translation>Tyiyn</translation>
     </message>
     <message>
         <source>Cambodian Riel</source>
-        <translation type="unfinished">Cambodjansk riel</translation>
+        <translation>Cambodiansk riel</translation>
     </message>
     <message>
         <source>Riel</source>
-        <translation type="unfinished">Riel</translation>
+        <translation>Riel</translation>
     </message>
     <message>
         <source>Comorian Franc</source>
-        <translation type="unfinished">Comorisk franc</translation>
+        <translation>Comorisk franc</translation>
     </message>
     <message>
         <source>North Korean Won</source>
-        <translation type="unfinished">Nordkoreansk won</translation>
+        <translation>Nordkoreansk won</translation>
     </message>
     <message>
         <source>Won</source>
-        <translation type="unfinished">Won</translation>
+        <translation>Won</translation>
     </message>
     <message>
         <source>Chon</source>
-        <translation type="unfinished">Chon</translation>
+        <translation>Chon</translation>
     </message>
     <message>
         <source>South Korean Won</source>
-        <translation type="unfinished">Sydkoreansk won</translation>
+        <translation>Sydkoreanske won</translation>
     </message>
     <message>
         <source>Jeon</source>
-        <translation type="unfinished">Jeon</translation>
+        <translation>Jeon</translation>
     </message>
     <message>
         <source>Kuwaiti Dinar</source>
-        <translation type="unfinished">Kuwaitisk dinar</translation>
+        <translation>Kuwaitisk dinar</translation>
     </message>
     <message>
         <source>Cayman Islands Dollar</source>
-        <translation type="unfinished">Caymanøernes dollar</translation>
+        <translation>Caymanøernes dollar</translation>
     </message>
     <message>
         <source>Kazakhstani Tenge</source>
-        <translation type="unfinished">Kasakhisk tenge</translation>
+        <translation>Kasakhstanske tenge</translation>
     </message>
     <message>
         <source>Tenge</source>
-        <translation type="unfinished">Tenge</translation>
+        <translation>Tenge</translation>
     </message>
     <message>
         <source>Tıyn</source>
-        <translation type="unfinished">Tıyn</translation>
+        <translation>Tiyn</translation>
     </message>
     <message>
         <source>Lao Kip</source>
-        <translation type="unfinished">Laotisk kip</translation>
+        <translation>Laotisk kip</translation>
     </message>
     <message>
         <source>Kip</source>
-        <translation type="unfinished">Kip</translation>
+        <translation>Kip</translation>
     </message>
     <message>
         <source>Att</source>
-        <translation type="unfinished">Att</translation>
+        <translation>Att</translation>
     </message>
     <message>
         <source>Lebanese Pound</source>
-        <translation type="unfinished">Libanesisk pund</translation>
+        <translation>Libanesisk pund</translation>
     </message>
     <message>
         <source>Sri Lankan Rupee</source>
-        <translation type="unfinished">Srilankansk rupee</translation>
+        <translation>Sri Lankansk rupee</translation>
     </message>
     <message>
         <source>Liberian Dollar</source>
-        <translation type="unfinished">Liberisk dollar</translation>
+        <translation>Liberisk dollar</translation>
     </message>
     <message>
         <source>Lesotho Loti</source>
-        <translation type="unfinished">Lesothisk loti</translation>
+        <translation>Lesothisk loti</translation>
     </message>
     <message>
         <source>Loti</source>
-        <translation type="unfinished">Loti</translation>
+        <translation>Loti</translation>
     </message>
     <message>
         <source>Sente</source>
-        <translation type="unfinished">Sente</translation>
+        <translation>Lisente</translation>
     </message>
     <message>
         <source>Libyan Dinar</source>
-        <translation type="unfinished">Libysk dinar</translation>
+        <translation>Libysk dinar</translation>
     </message>
     <message>
         <source>Moroccan Dirham</source>
-        <translation type="unfinished">Marokkansk dirham</translation>
+        <translation>Marokkansk dirham</translation>
     </message>
     <message>
         <source>Moldovan Leu</source>
-        <translation type="unfinished">Moldovisk leu</translation>
+        <translation>Moldovisk leu</translation>
     </message>
     <message>
         <source>Leu</source>
-        <translation type="unfinished">Leu</translation>
+        <translation>Leu</translation>
     </message>
     <message>
         <source>Ban</source>
-        <translation type="unfinished">Ban</translation>
+        <translation>Bani</translation>
     </message>
     <message>
         <source>Malagasy Ariary</source>
-        <translation type="unfinished">Madagaskisk ariary</translation>
+        <translation>Madagaskarsk ariary</translation>
     </message>
     <message>
         <source>Ariary</source>
-        <translation type="unfinished">Ariary</translation>
+        <translation>Ariary</translation>
     </message>
     <message>
         <source>Iraimbilanja</source>
-        <translation type="unfinished">Iraimbilanja</translation>
+        <translation>Irambilanja</translation>
     </message>
     <message>
         <source>Macedonian Denar</source>
-        <translation type="unfinished">Makedonsk denar</translation>
+        <translation>Makedonisk dinar</translation>
     </message>
     <message>
         <source>Denar</source>
-        <translation type="unfinished">Denar</translation>
+        <translation>Dinar</translation>
     </message>
     <message>
         <source>Deni</source>
-        <translation type="unfinished">Deni</translation>
+        <translation>Deni</translation>
     </message>
     <message>
         <source>Myanmar Kyat</source>
-        <translation type="unfinished">Myanmarsk kyat</translation>
+        <translation>Myanmarsk kyat</translation>
     </message>
     <message>
         <source>Kyat</source>
-        <translation type="unfinished">Kyat</translation>
+        <translation>Kyat</translation>
     </message>
     <message>
         <source>Pya</source>
-        <translation type="unfinished">Pya</translation>
+        <translation>Pya</translation>
     </message>
     <message>
         <source>Mongolian Tögrög</source>
-        <translation type="unfinished">Mongolsk tögrög</translation>
+        <translation>Mongolsk tögrög</translation>
     </message>
     <message>
         <source>Tögrög</source>
@@ -2015,263 +2015,263 @@ Højreklik for at vælge enheder.</translation>
     </message>
     <message>
         <source>möngö</source>
-        <translation type="unfinished">möngö</translation>
+        <translation>Möngö</translation>
     </message>
     <message>
         <source>Macanese Pataca</source>
-        <translation type="unfinished">Macaosk pataca</translation>
+        <translation>Macaoisk pataca</translation>
     </message>
     <message>
         <source>Pataca</source>
-        <translation type="unfinished">Pataca</translation>
+        <translation>Pataca</translation>
     </message>
     <message>
         <source>Avo</source>
-        <translation type="unfinished">Avo</translation>
+        <translation>Avo</translation>
     </message>
     <message>
         <source>Mauritanian Ouguiya</source>
-        <translation type="unfinished">Mauretansk ouguiya</translation>
+        <translation>Mauritansk ouguiya</translation>
     </message>
     <message>
         <source>Ouguiya</source>
-        <translation type="unfinished">Ouguiya</translation>
+        <translation>Ouguiya</translation>
     </message>
     <message>
         <source>Khoums</source>
-        <translation type="unfinished">Khoums</translation>
+        <translation>Khoums</translation>
     </message>
     <message>
         <source>Mauritian Rupee</source>
-        <translation type="unfinished">Mauritisk rupee</translation>
+        <translation>Mauritisk rupee</translation>
     </message>
     <message>
         <source>Maldivian Rufiyaa</source>
-        <translation type="unfinished">Maldivisk rufiyaa</translation>
+        <translation>Maldivisk rufiyaa</translation>
     </message>
     <message>
         <source>Rufiyaa</source>
-        <translation type="unfinished">Rufiyaa</translation>
+        <translation>Rufiyaa</translation>
     </message>
     <message>
         <source>laari</source>
-        <translation type="unfinished">laari</translation>
+        <translation>Laari</translation>
     </message>
     <message>
         <source>Malawian Kwacha</source>
-        <translation type="unfinished">Malawisk kwacha</translation>
+        <translation>Malawisk kwacha</translation>
     </message>
     <message>
         <source>Kwacha</source>
-        <translation type="unfinished">Kwacha</translation>
+        <translation>Kwacha</translation>
     </message>
     <message>
         <source>Tambala</source>
-        <translation type="unfinished">Tambala</translation>
+        <translation>Tambala</translation>
     </message>
     <message>
         <source>Mexican Peso</source>
-        <translation type="unfinished">Mexicansk peso</translation>
+        <translation>Mexikansk peso</translation>
     </message>
     <message>
         <source>Malaysian Ringgit</source>
-        <translation type="unfinished">Malaysisk ringgit</translation>
+        <translation>Malaysisk ringgit</translation>
     </message>
     <message>
         <source>Ringgit</source>
-        <translation type="unfinished">Ringgit</translation>
+        <translation>Ringgit</translation>
     </message>
     <message>
         <source>Mozambican Metical</source>
-        <translation type="unfinished">Mozambikisk metical</translation>
+        <translation>Mozambisk metical</translation>
     </message>
     <message>
         <source>Metical</source>
-        <translation type="unfinished">Metical</translation>
+        <translation>Metical</translation>
     </message>
     <message>
         <source>Namibian Dollar</source>
-        <translation type="unfinished">Namibisk dollar</translation>
+        <translation>Namibisk dollar</translation>
     </message>
     <message>
         <source>Nigerian Naira</source>
-        <translation type="unfinished">Nigeriansk naira</translation>
+        <translation>Nigeriansk naira</translation>
     </message>
     <message>
         <source>Naira</source>
-        <translation type="unfinished">Naira</translation>
+        <translation>Naira</translation>
     </message>
     <message>
         <source>Kobo</source>
-        <translation type="unfinished">Kobo</translation>
+        <translation>Kobo</translation>
     </message>
     <message>
         <source>Nicaraguan Córdoba</source>
-        <translation type="unfinished">Nicaraguansk córdoba</translation>
+        <translation>Nicaraguansk córdoba</translation>
     </message>
     <message>
         <source>Córdoba</source>
-        <translation type="unfinished">Córdoba</translation>
+        <translation>Córdoba</translation>
     </message>
     <message>
         <source>Norwegian Krone</source>
-        <translation type="unfinished">Norsk krone</translation>
+        <translation>Norsk krone</translation>
     </message>
     <message>
         <source>øre</source>
-        <translation type="unfinished">øre</translation>
+        <translation>Øre</translation>
     </message>
     <message>
         <source>Nepalese Rupee</source>
-        <translation type="unfinished">Nepalesisk rupee</translation>
+        <translation>Nepalesisk rupee</translation>
     </message>
     <message>
         <source>New Zealand Dollar</source>
-        <translation type="unfinished">New zealandsk dollar</translation>
+        <translation>New Zealandsk dollar</translation>
     </message>
     <message>
         <source>Omani Rial</source>
-        <translation type="unfinished">Omansk rial</translation>
+        <translation>Omansk rial</translation>
     </message>
     <message>
         <source>Baisa</source>
-        <translation type="unfinished">Baisa</translation>
+        <translation>Baisa</translation>
     </message>
     <message>
         <source>Panamanian Balboa</source>
-        <translation type="unfinished">Panamansk balboa</translation>
+        <translation>Panamansk balboa</translation>
     </message>
     <message>
         <source>Balboa</source>
-        <translation type="unfinished">Balboa</translation>
+        <translation>Balboa</translation>
     </message>
     <message>
         <source>Centésimo</source>
-        <translation type="unfinished">Centésimo</translation>
+        <translation>Centésimo</translation>
     </message>
     <message>
         <source>Peruvian Sol</source>
-        <translation type="unfinished">Peruviansk sol</translation>
+        <translation>Peruviansk sol</translation>
     </message>
     <message>
         <source>Sol</source>
-        <translation type="unfinished">Sol</translation>
+        <translation>Sol</translation>
     </message>
     <message>
         <source>Céntimo</source>
-        <translation type="unfinished">Céntimo</translation>
+        <translation>Céntimo</translation>
     </message>
     <message>
         <source>Papua New Guinean Kina</source>
-        <translation type="unfinished">Papua Ny Guinea-kina</translation>
+        <translation>Papuansk kina</translation>
     </message>
     <message>
         <source>Kina</source>
-        <translation type="unfinished">Kina</translation>
+        <translation>Kina</translation>
     </message>
     <message>
         <source>Toea</source>
-        <translation type="unfinished">Toea</translation>
+        <translation>Toea</translation>
     </message>
     <message>
         <source>Philippine Peso</source>
-        <translation type="unfinished">Filippinsk peso</translation>
+        <translation>Fillipinsk peso</translation>
     </message>
     <message>
         <source>Sentimo</source>
-        <translation type="unfinished">Sentimo</translation>
+        <translation>Sentimo</translation>
     </message>
     <message>
         <source>Pakistani Rupee</source>
-        <translation type="unfinished">Pakistansk rupee</translation>
+        <translation>Pakistansk rupee</translation>
     </message>
     <message>
         <source>Polish Zloty</source>
-        <translation type="unfinished">Polsk zloty</translation>
+        <translation>Polsk zloty</translation>
     </message>
     <message>
         <source>Zloty</source>
-        <translation type="unfinished">Zloty</translation>
+        <translation>Zloty</translation>
     </message>
     <message>
         <source>Grosz</source>
-        <translation type="unfinished">Grosz</translation>
+        <translation>Grosz</translation>
     </message>
     <message>
         <source>Paraguayan Guaraní</source>
-        <translation type="unfinished">Paraguayansk guaraní</translation>
+        <translation>Paraguayansk guarani</translation>
     </message>
     <message>
         <source>Guaraní</source>
-        <translation type="unfinished">Guaraní</translation>
+        <translation>Guarani</translation>
     </message>
     <message>
         <source>Qatari Riyal</source>
-        <translation type="unfinished">Qatarsk rial</translation>
+        <translation>Quatarsk riyal</translation>
     </message>
     <message>
         <source>Riyal</source>
-        <translation type="unfinished">Rial</translation>
+        <translation>Riyal</translation>
     </message>
     <message>
         <source>Romanian Leu</source>
-        <translation type="unfinished">Rumænsk leu</translation>
+        <translation>Rumænsk leu</translation>
     </message>
     <message>
         <source>Serbian Dinar</source>
-        <translation type="unfinished">Serbisk dinar</translation>
+        <translation>Serbisk dinar</translation>
     </message>
     <message>
         <source>Para</source>
-        <translation type="unfinished">Para</translation>
+        <translation>Para</translation>
     </message>
     <message>
         <source>Russian Ruble</source>
-        <translation type="unfinished">Russisk rubel</translation>
+        <translation>Russisk rubel</translation>
     </message>
     <message>
         <source>Kopek</source>
-        <translation type="unfinished">Kopek</translation>
+        <translation>Kopek</translation>
     </message>
     <message>
         <source>Rwandan Franc</source>
-        <translation type="unfinished">Rwandisk franc</translation>
+        <translation>Rwandisk franc</translation>
     </message>
     <message>
         <source>Saudi Riyal</source>
-        <translation type="unfinished">Saudiarabisk riyal</translation>
+        <translation>Saudisk riyal</translation>
     </message>
     <message>
         <source>Halalah</source>
-        <translation type="unfinished">Halalah</translation>
+        <translation>Halalah</translation>
     </message>
     <message>
         <source>Solomon Islands Dollar</source>
-        <translation type="unfinished">Salomonøernes dollar</translation>
+        <translation>Salamondollar</translation>
     </message>
     <message>
         <source>Seychelles Rupee</source>
-        <translation type="unfinished">Seychellisk rupee</translation>
+        <translation>Seychellisk rupee</translation>
     </message>
     <message>
         <source>Sudanese Pound</source>
-        <translation type="unfinished">Sudanesisk pund</translation>
+        <translation>Sudanesisk pund</translation>
     </message>
     <message>
         <source>Swedish Krona</source>
-        <translation type="unfinished">Svensk krone</translation>
+        <translation>Svensk krone</translation>
     </message>
     <message>
         <source>Öre</source>
-        <translation type="unfinished">Öre</translation>
+        <translation>Øre</translation>
     </message>
     <message>
         <source>Singapore Dollar</source>
-        <translation type="unfinished">Singaporeansk dollar</translation>
+        <translation>Singaporedollar</translation>
     </message>
     <message>
         <source>Saint Helena Pound</source>
-        <translation type="unfinished">Sankt Helena-pund</translation>
+        <translation>Sankt Helena-pund</translation>
     </message>
     <message>
         <source>Sierra Leonean New Leone</source>
@@ -2283,247 +2283,247 @@ Højreklik for at vælge enheder.</translation>
     </message>
     <message>
         <source>Somali Shilling</source>
-        <translation type="unfinished">Somalisk shilling</translation>
+        <translation>Somalisk shilling</translation>
     </message>
     <message>
         <source>Senti</source>
-        <translation type="unfinished">Senti</translation>
+        <translation>Senti</translation>
     </message>
     <message>
         <source>Surinamese Dollar</source>
-        <translation type="unfinished">Surinamsk dollar</translation>
+        <translation>Surinamdollar</translation>
     </message>
     <message>
         <source>South Sudanese Pound</source>
-        <translation type="unfinished">Sydsudanesisk pund</translation>
+        <translation>Sydsudanesisk pund</translation>
     </message>
     <message>
         <source>Sao Tome Dobra</source>
-        <translation type="unfinished">São Tomé og Príncipe-dobra</translation>
+        <translation>Sao Tomesisk dobra</translation>
     </message>
     <message>
         <source>Dobra</source>
-        <translation type="unfinished">Dobra</translation>
+        <translation>Dobra</translation>
     </message>
     <message>
         <source>Salvadoran Colón</source>
-        <translation type="unfinished">Salvadoransk colón</translation>
+        <translation>Salvadoransk colón</translation>
     </message>
     <message>
         <source>Syrian Pound</source>
-        <translation type="unfinished">Syrisk pund</translation>
+        <translation>Syrisk pund</translation>
     </message>
     <message>
         <source>Swazi Lilangeni</source>
-        <translation type="unfinished">Swazilandsk lilangeni</translation>
+        <translation>Swazisk lilangeni</translation>
     </message>
     <message>
         <source>Lilangeni</source>
-        <translation type="unfinished">Lilangeni</translation>
+        <translation>Lilangeni</translation>
     </message>
     <message>
         <source>Thai Baht</source>
-        <translation type="unfinished">Thailandsk baht</translation>
+        <translation>Thailansk baht</translation>
     </message>
     <message>
         <source>Baht</source>
-        <translation type="unfinished">Baht</translation>
+        <translation>Baht</translation>
     </message>
     <message>
         <source>Satang</source>
-        <translation type="unfinished">Satang</translation>
+        <translation>Satang</translation>
     </message>
     <message>
         <source>Tajikistani Somoni</source>
-        <translation type="unfinished">Tadsjikisk somoni</translation>
+        <translation>Tajikistansk somoni</translation>
     </message>
     <message>
         <source>Somoni</source>
-        <translation type="unfinished">Somoni</translation>
+        <translation>Somoni</translation>
     </message>
     <message>
         <source>Diram</source>
-        <translation type="unfinished">Diram</translation>
+        <translation>Diram</translation>
     </message>
     <message>
         <source>Turkmenistan Manat</source>
-        <translation type="unfinished">Turkmensk manat</translation>
+        <translation>Turkmenistansk manat</translation>
     </message>
     <message>
         <source>Tunisian Dinar</source>
-        <translation type="unfinished">Tunesisk dinar</translation>
+        <translation>Tunesisk dinar</translation>
     </message>
     <message>
         <source>Millime</source>
-        <translation type="unfinished">Millime</translation>
+        <translation>Millimes</translation>
     </message>
     <message>
         <source>Tongan Pa&apos;anga</source>
-        <translation type="unfinished">Tongansk pa&apos;anga</translation>
+        <translation>Tongansk pa&apos;anga</translation>
     </message>
     <message>
         <source>Pa&apos;anga</source>
-        <translation type="unfinished">Pa&apos;anga</translation>
+        <translation>Pa&apos;anga</translation>
     </message>
     <message>
         <source>Seniti</source>
-        <translation type="unfinished">Seniti</translation>
+        <translation>Seniti</translation>
     </message>
     <message>
         <source>Turkish Lira</source>
-        <translation type="unfinished">Tyrkisk lira</translation>
+        <translation>Tyrkisk lira</translation>
     </message>
     <message>
         <source>Lira</source>
-        <translation type="unfinished">Lira</translation>
+        <translation>Lira</translation>
     </message>
     <message>
         <source>Kuruş</source>
-        <translation type="unfinished">Kuruş</translation>
+        <translation>Kurus</translation>
     </message>
     <message>
         <source>Trinidad and Tobago Dollar</source>
-        <translation type="unfinished">Trinidad og Tobago-dollar</translation>
+        <translation>Trinidad og Tobago dollar</translation>
     </message>
     <message>
         <source>New Taiwan Dollar</source>
-        <translation type="unfinished">Ny taiwansk dollar</translation>
+        <translation>Ny taiwansk dollar</translation>
     </message>
     <message>
         <source>Tanzanian Shilling</source>
-        <translation type="unfinished">Tanzanisk shilling</translation>
+        <translation>Tanzaniansk shilling</translation>
     </message>
     <message>
         <source>Ukrainian Hryvnia</source>
-        <translation type="unfinished">Ukrainsk hryvnia</translation>
+        <translation>Ukrainsk hryvnia</translation>
     </message>
     <message>
         <source>Hryvnia</source>
-        <translation type="unfinished">Hryvnia</translation>
+        <translation>Hryvnia</translation>
     </message>
     <message>
         <source>Kopiyka</source>
-        <translation type="unfinished">Kopijka</translation>
+        <translation>Kopiyka</translation>
     </message>
     <message>
         <source>Ugandan Shilling</source>
-        <translation type="unfinished">Ugandisk shilling</translation>
+        <translation>Ugandisk shilling</translation>
     </message>
     <message>
         <source>US Dollar</source>
-        <translation type="unfinished">Amerikansk dollar</translation>
+        <translation>US dollar</translation>
     </message>
     <message>
         <source>Uruguayan Peso</source>
-        <translation type="unfinished">Uruguayansk peso</translation>
+        <translation>Urugyansk peso</translation>
     </message>
     <message>
         <source>Uzbekistani Som</source>
-        <translation type="unfinished">Usbekisk som</translation>
+        <translation>Uzbekistansk som</translation>
     </message>
     <message>
         <source>Tiyin</source>
-        <translation type="unfinished">Tiyin</translation>
+        <translation>Tiyin</translation>
     </message>
     <message>
         <source>Venezuelan Bolívar</source>
-        <translation type="unfinished">Venezuelansk bolívar</translation>
+        <translation>Venezuelansk bolívar</translation>
     </message>
     <message>
         <source>Bolívar</source>
-        <translation type="unfinished">Bolívar</translation>
+        <translation>Bolívar</translation>
     </message>
     <message>
         <source>Vietnamese Dong</source>
-        <translation type="unfinished">Vietnamesisk dong</translation>
+        <translation>Vietnamesisk dong</translation>
     </message>
     <message>
         <source>Dong</source>
-        <translation type="unfinished">Dong</translation>
+        <translation>Dong</translation>
     </message>
     <message>
         <source>Hào</source>
-        <translation type="unfinished">Hào</translation>
+        <translation>Hào</translation>
     </message>
     <message>
         <source>Vanuatu Vatu</source>
-        <translation type="unfinished">Vanuatisk vatu</translation>
+        <translation>Vanuatansk vatu</translation>
     </message>
     <message>
         <source>Vatu</source>
-        <translation type="unfinished">Vatu</translation>
+        <translation>Vatu</translation>
     </message>
     <message>
         <source>Samoan Tala</source>
-        <translation type="unfinished">Samoansk tala</translation>
+        <translation>Samoansk tala</translation>
     </message>
     <message>
         <source>Tala</source>
-        <translation type="unfinished">Tala</translation>
+        <translation>Tala</translation>
     </message>
     <message>
         <source>Sene</source>
-        <translation type="unfinished">Sene</translation>
+        <translation>Sene</translation>
     </message>
     <message>
         <source>Central African CFA Franc</source>
-        <translation type="unfinished">Centralafrikansk CFA-franc</translation>
+        <translation>Centralafrikansk CFA franc BEAC</translation>
     </message>
     <message>
         <source>East Caribbean Dollar</source>
-        <translation type="unfinished">Østkaribisk dollar</translation>
+        <translation>Østcaribisk dollar</translation>
     </message>
     <message>
         <source>Caribbean Guilder</source>
-        <translation type="unfinished">Caribisk gylden</translation>
+        <translation>Caribisk guilder</translation>
     </message>
     <message>
         <source>Guilder</source>
-        <translation type="unfinished">Gylden</translation>
+        <translation>Guilder</translation>
     </message>
     <message>
         <source>West African CFA Franc</source>
-        <translation type="unfinished">Vestafrikansk CFA-franc</translation>
+        <translation>Vestafrikansk CFA franc</translation>
     </message>
     <message>
         <source>CFP Franc</source>
-        <translation type="unfinished">CFP-franc</translation>
+        <translation>CFP Franc</translation>
     </message>
     <message>
         <source>No Currency</source>
-        <translation type="unfinished">Ingen valuta</translation>
+        <translation>Ingen valuta</translation>
     </message>
     <message>
         <source>None</source>
-        <translation type="unfinished">Ingen</translation>
+        <translation>Ingen</translation>
     </message>
     <message>
         <source>Yemeni Rial</source>
-        <translation type="unfinished">Yemenitisk rial</translation>
+        <translation>Yemenitisk rial</translation>
     </message>
     <message>
         <source>South African Rand</source>
-        <translation type="unfinished">Sydafrikansk rand</translation>
+        <translation>Sydafrikansk rand</translation>
     </message>
     <message>
         <source>Rand</source>
-        <translation type="unfinished">Rand</translation>
+        <translation>Rand</translation>
     </message>
     <message>
         <source>Zambian Kwacha</source>
-        <translation type="unfinished">Zambisk kwacha</translation>
+        <translation>Zambisk kwacha</translation>
     </message>
     <message>
         <source>Ngwee</source>
-        <translation type="unfinished">Ngwee</translation>
+        <translation>Ngwee</translation>
     </message>
     <message>
         <source>Zimbabwe Gold</source>
-        <translation type="unfinished">Zimbabwisk guld</translation>
+        <translation>Zimbabwisk gold</translation>
     </message>
     <message>
         <source>Gold</source>
-        <translation type="unfinished">Guld</translation>
+        <translation>Gold</translation>
     </message>
     <message>
         <source>Sierra Leonean Leone</source>
@@ -2670,16 +2670,16 @@ Logfil indeholder måske flere detaljer.</translation>
     </message>
     <message>
         <source>ERROR: Unsupported Database Schema</source>
-        <translation type="unfinished">FEJL: Databaseskema understøttes ikke</translation>
+        <translation>FEJL: Databaseformat ikke understøttet</translation>
     </message>
     <message>
         <source>Attempting to read a v%1 database, but %2 %3 only supports databases up to v%4.
 
 Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
 </source>
-        <translation type="unfinished">Forsøger at læse en v%1-database, men %2 %3 understøtter kun databaser op til v%4.
+        <translation>Forsøger at læse en v%1 database, men %2 %3 understøtter kun databaser op til v%4.
 
-Klik på &apos;OK&apos; for at afslutte %2, så du kan opgradere til en nyere version.
+Klik &apos;OK&apos;for at afslutte %2 så du kan opgradere til en nyere version.
 </translation>
     </message>
     <message>
@@ -2879,11 +2879,11 @@ Please:
     </message>
     <message>
         <source>Equipments</source>
-        <translation type="unfinished">Udstyr</translation>
+        <translation>Udstyr</translation>
     </message>
     <message>
         <source>Preboil</source>
-        <translation type="unfinished">Forkogning</translation>
+        <translation>Før kogning</translation>
     </message>
     <message>
         <source>BoilTime</source>
@@ -2891,27 +2891,27 @@ Please:
     </message>
     <message>
         <source>Aging Vessel Loss</source>
-        <translation type="unfinished">Tab i lagringsbeholder</translation>
+        <translation>Tab i lagringsbeholder</translation>
     </message>
     <message>
         <source>Aging Vessel Notes</source>
-        <translation type="unfinished">Lagringsbeholder notater</translation>
+        <translation>Lagringsbeholder notater</translation>
     </message>
     <message>
         <source>Aging Vessel Type</source>
-        <translation type="unfinished">Lagringsbeholder type</translation>
+        <translation>Type lagringsbeholder</translation>
     </message>
     <message>
         <source>Aging Vessel Volume</source>
-        <translation type="unfinished">Lagringsbeholder volumen</translation>
+        <translation>Volumen af lagringsbeholder</translation>
     </message>
     <message>
         <source>Boiling Point</source>
-        <translation type="unfinished">Kogepunkt</translation>
+        <translation>Kogepunkt</translation>
     </message>
     <message>
         <source>Evaporation Rate</source>
-        <translation type="unfinished">Fordampningshastighed</translation>
+        <translation>Fordampningshastighed</translation>
     </message>
     <message>
         <source>Fermenter Notes</source>
@@ -2923,139 +2923,139 @@ Please:
     </message>
     <message>
         <source>HLT Loss</source>
-        <translation type="unfinished">Tab i varmtvandsbeholder</translation>
+        <translation>Varmtvandsbeholder tab</translation>
     </message>
     <message>
         <source>HLT Notes</source>
-        <translation type="unfinished">Varmtvandsbeholder notater</translation>
+        <translation>Varmtvandsbeholder notater</translation>
     </message>
     <message>
         <source>HLT Specific Heat</source>
-        <translation type="unfinished">Varmtvandsbeholder specifik varme</translation>
+        <translation>Varmtvandsbeholder specifik varmekapacitet</translation>
     </message>
     <message>
         <source>HLT Type</source>
-        <translation type="unfinished">Varmtvandsbeholder type</translation>
+        <translation>Varmtvandsbeholder type</translation>
     </message>
     <message>
         <source>HLT Volume</source>
-        <translation type="unfinished">Varmtvandsbeholder volumen</translation>
+        <translation>Varmtvandsbeholder volumen</translation>
     </message>
     <message>
         <source>HLT Weight</source>
-        <translation type="unfinished">Varmtvandsbeholder masse</translation>
+        <translation>Varmtvandsbeholder masse</translation>
     </message>
     <message>
         <source>Hop Utilization</source>
-        <translation type="unfinished">Humleudnyttelse</translation>
+        <translation>Udnyttelse af humle</translation>
     </message>
     <message>
         <source>Kettle Evaporation Per Hour</source>
-        <translation type="unfinished">Fordampning fra kogekar pr. time</translation>
+        <translation>Kogekar fordampning pr. time</translation>
     </message>
     <message>
         <source>Kettle Internal Diameter</source>
-        <translation type="unfinished">Kogekar indvendig diameter</translation>
+        <translation>Kogekar indre diameter</translation>
     </message>
     <message>
         <source>Kettle Notes</source>
-        <translation type="unfinished">Kogekar notater</translation>
+        <translation>Kogekar notater</translation>
     </message>
     <message>
         <source>Kettle Opening Diameter</source>
-        <translation type="unfinished">Kogekar åbningsdiameter</translation>
+        <translation>Kogekar ydre diameter</translation>
     </message>
     <message>
         <source>Kettle Outflow Per Minute</source>
-        <translation type="unfinished">Aftapning fra kogekar pr. minut</translation>
+        <translation>Kogekar tappevolumen pr. minut</translation>
     </message>
     <message>
         <source>Kettle Specific Heat</source>
-        <translation type="unfinished">Kogekar specifik varme</translation>
+        <translation>Kogekar specifik varmekapacitet</translation>
     </message>
     <message>
         <source>Kettle Trub Chiller Loss</source>
-        <translation type="unfinished">Tab i kogekar til bundfald og køler</translation>
+        <translation>Kogekar kølespiral tab</translation>
     </message>
     <message>
         <source>Kettle Type</source>
-        <translation type="unfinished">Kogekar type</translation>
+        <translation>Kogekar type</translation>
     </message>
     <message>
         <source>Kettle Weight</source>
-        <translation type="unfinished">Kogekar masse</translation>
+        <translation>Kogekar masse</translation>
     </message>
     <message>
         <source>Lauter Tun Deadspace Loss</source>
-        <translation type="unfinished">Urtfiltreringsbeholder dødvolumentab</translation>
+        <translation>Urtfiltreringsbeholder dødvolumen tab</translation>
     </message>
     <message>
         <source>Lauter Tun Notes</source>
-        <translation type="unfinished">Urtfiltreringsbeholder notater</translation>
+        <translation>Urtfiltreringsbeholder notater</translation>
     </message>
     <message>
         <source>Lauter Tun Specific Heat</source>
-        <translation type="unfinished">Urtfiltreringsbeholder specifik varme</translation>
+        <translation>Urtfiltreringsbeholder specifik varmekapacitet</translation>
     </message>
     <message>
         <source>Lauter Tun Type</source>
-        <translation type="unfinished">Urtfiltreringsbeholder type</translation>
+        <translation>Urtfiltreringsbeholder type</translation>
     </message>
     <message>
         <source>Lauter Tun Volume</source>
-        <translation type="unfinished">Urtfiltreringsbeholder volumen</translation>
+        <translation>Urtfiltreringsbeholder volumen</translation>
     </message>
     <message>
         <source>Lauter Tun Weight</source>
-        <translation type="unfinished">Urtfiltreringsbeholder masse</translation>
+        <translation>Urtfiltreringsbeholder masse</translation>
     </message>
     <message>
         <source>Mash Tun Loss</source>
-        <translation type="unfinished">Tab i mæskekar</translation>
+        <translation>Mæskningsbeholder tab</translation>
     </message>
     <message>
         <source>Mash Tun Notes</source>
-        <translation type="unfinished">Mæskekar notater</translation>
+        <translation>Mæskningsbeholder notater</translation>
     </message>
     <message>
         <source>Mash Tun Specific Heat</source>
-        <translation type="unfinished">Mæskekar specifik varme</translation>
+        <translation>Mæskningsbeholder specifik varmekapacitet</translation>
     </message>
     <message>
         <source>Mash Tun Type</source>
-        <translation type="unfinished">Type af mæskekar</translation>
+        <translation>Mæskningsbeholder type</translation>
     </message>
     <message>
         <source>Mash Tun Volume</source>
-        <translation type="unfinished">Mæskekar volumen</translation>
+        <translation>Mæskningsbeholder volumen</translation>
     </message>
     <message>
         <source>Mash Tun Weight</source>
-        <translation type="unfinished">Mæskekar masse</translation>
+        <translation>Mæskningsbeholder masse</translation>
     </message>
     <message>
         <source>Packaging Vessel Loss</source>
-        <translation type="unfinished">Tab i opbevaringsbeholder</translation>
+        <translation>Opbevaringsbeholder tab</translation>
     </message>
     <message>
         <source>Packaging Vessel Notes</source>
-        <translation type="unfinished">Opbevaringsbeholder notater</translation>
+        <translation>Opbevaringsbeholder notater</translation>
     </message>
     <message>
         <source>Packaging Vessel Type</source>
-        <translation type="unfinished">Opbevaringsbeholder type</translation>
+        <translation>Opbevaringsbeholder type</translation>
     </message>
     <message>
         <source>Packaging Vessel Volume</source>
-        <translation type="unfinished">Opbevaringsbeholder volumen</translation>
+        <translation>Opbevaringsbeholder volumen</translation>
     </message>
     <message>
         <source>Top Up Kettle</source>
-        <translation type="unfinished">Efterfyldning i kogekar</translation>
+        <translation>Opfyldning kogekar</translation>
     </message>
     <message>
         <source>Top Up Water</source>
-        <translation type="unfinished">Efterfyldningsvand</translation>
+        <translation>Opfyldning vand</translation>
     </message>
     <message>
         <source>Fermentor Loss</source>
@@ -3376,131 +3376,131 @@ Please:
     </message>
     <message>
         <source>Fermentables</source>
-        <translation type="unfinished">Gærbare ingredienser</translation>
+        <translation>Gærbare ingredienser</translation>
     </message>
     <message>
         <source>Extract Yield Dry Basis Fine Grind (DBFG)</source>
-        <translation type="unfinished">Udbytte af ekstrakt fra finmalet malt (DBFG)</translation>
+        <translation>Udbytte af ekstrakt fra finmalet malt (DBFG)</translation>
     </message>
     <message>
         <source>Alpha Amylase</source>
-        <translation type="unfinished">Alfa-amylase</translation>
+        <translation>Alfa-amylase</translation>
     </message>
     <message>
         <source>Beta Glucan</source>
-        <translation type="unfinished">Beta-glucan</translation>
+        <translation>Beta-glucan</translation>
     </message>
     <message>
         <source>Coarse Fine Diff</source>
-        <translation type="unfinished">Forskel grov/fin</translation>
+        <translation>Grovmalet/finmalet forskel (%)</translation>
     </message>
     <message>
         <source>Coarse Grind Yield</source>
-        <translation type="unfinished">Udbytte ved grov formaling</translation>
+        <translation>Udbytte grovmalet</translation>
     </message>
     <message>
         <source>Diastatic Power</source>
-        <translation type="unfinished">Diastatisk kraft</translation>
+        <translation>Diastatisk kraft</translation>
     </message>
     <message>
         <source>DI pH</source>
-        <translation type="unfinished">Deioniseret vand pH</translation>
+        <translation>Deioniseret vand pH</translation>
     </message>
     <message>
         <source>DMS precursors</source>
-        <translation type="unfinished">DMS-forstadier</translation>
+        <translation>Dimethylsulfoxid udgangsstoffer</translation>
     </message>
     <message>
         <source>Free Amino Nitrogen (FAN)</source>
-        <translation type="unfinished">Fri aminosyre-nitrogen (FAN)</translation>
+        <translation>Fri aminosyre-nitrogen (FAN)</translation>
     </message>
     <message>
         <source>Fermentability</source>
-        <translation type="unfinished">Gærbarhed</translation>
+        <translation>Gærbarhed</translation>
     </message>
     <message>
         <source>Friability</source>
-        <translation type="unfinished">Sprødhed</translation>
+        <translation>Sprødhed</translation>
     </message>
     <message>
         <source>Grain Group</source>
-        <translation type="unfinished">Maltgruppe</translation>
+        <translation>Maltgruppe</translation>
     </message>
     <message>
         <source>Hardness Proportion Glassy</source>
-        <translation type="unfinished">Hårdhed andel glasagtig</translation>
+        <translation>Hårdhed forholdsvis sprød</translation>
     </message>
     <message>
         <source>Hardness Proportion Half</source>
-        <translation type="unfinished">Hårdhed andel halvglasagtig</translation>
+        <translation>Hårdhed midt imellem</translation>
     </message>
     <message>
         <source>Hardness Proportion Mealy</source>
-        <translation type="unfinished">Hårdhed andel melet</translation>
+        <translation>Hårdhed forholdsvis blødt</translation>
     </message>
     <message>
         <source>Kernel Size Proportion Plump</source>
-        <translation type="unfinished">Kernestørrelse andel fyldig</translation>
+        <translation>Kernestørrelse forholdsvis rund</translation>
     </message>
     <message>
         <source>Kernel Size Proportion Thin</source>
-        <translation type="unfinished">Kernestørrelse andel tynd</translation>
+        <translation>Kerneestørrelse forholdsvis aflang</translation>
     </message>
     <message>
         <source>Kolbach Index</source>
-        <translation type="unfinished">Kolbach indeks</translation>
+        <translation>Kolbach indeks</translation>
     </message>
     <message>
         <source>Max In Batch</source>
-        <translation type="unfinished">Maks. i batch</translation>
+        <translation>Maksimal portionsstørrelse</translation>
     </message>
     <message>
         <source>Moisture</source>
-        <translation type="unfinished">Vandindhold</translation>
+        <translation>Vandindhold</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Notater</translation>
+        <translation>Notater</translation>
     </message>
     <message>
         <source>Origin</source>
-        <translation type="unfinished">Oprindelsessted</translation>
+        <translation>Oprindelsessted</translation>
     </message>
     <message>
         <source>Potential Yield</source>
-        <translation type="unfinished">Teoretisk udbytte</translation>
+        <translation>Maksimal udbytte</translation>
     </message>
     <message>
         <source>Producer</source>
-        <translation type="unfinished">Producent</translation>
+        <translation>Producent</translation>
     </message>
     <message>
         <source>Product ID</source>
-        <translation type="unfinished">Produkt-ID</translation>
+        <translation>Produkt-ID</translation>
     </message>
     <message>
         <source>Protein</source>
-        <translation type="unfinished">Protein</translation>
+        <translation>Protein</translation>
     </message>
     <message>
         <source>Recommend Mash</source>
-        <translation type="unfinished">Mæskning anbefalet</translation>
+        <translation>Mæskning anbefalet</translation>
     </message>
     <message>
         <source>Supplier</source>
-        <translation type="unfinished">Forhandler</translation>
+        <translation>Forhandler</translation>
     </message>
     <message>
         <source>Viscosity</source>
-        <translation type="unfinished">Viskositet</translation>
+        <translation>Viskositet</translation>
     </message>
     <message>
         <source>Fermentable Purchases</source>
-        <translation type="unfinished">Køb af gærbare ingredienser</translation>
+        <translation>Gærbare ingredienser køb</translation>
     </message>
     <message>
         <source>Yield (DBFG) %</source>
-        <translation type="unfinished">Udbytte (DBFG) %</translation>
+        <translation>Udbytte af ekstrakt med fint kværnet malt (DBFG) %</translation>
     </message>
     <message>
         <source>IBU Gal Per Lb</source>
@@ -3647,27 +3647,27 @@ Hvis du har et tal i point pr. pund pr. gallon (PPG), skal du dividere det med 1
     </message>
     <message>
         <source>Description</source>
-        <translation type="unfinished">Beskrivelse</translation>
+        <translation>Beskrivelse</translation>
     </message>
     <message>
         <source>Fermentation Profiles</source>
-        <translation type="unfinished">Gæringsprofiler</translation>
+        <translation>Gæring profil</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Notater</translation>
+        <translation>Notater</translation>
     </message>
     <message>
         <source>Primary</source>
-        <translation type="unfinished">Første</translation>
+        <translation>Første</translation>
     </message>
     <message>
         <source>Secondary</source>
-        <translation type="unfinished">Anden</translation>
+        <translation>Anden</translation>
     </message>
     <message>
         <source>Tertiary</source>
-        <translation type="unfinished">Tredje</translation>
+        <translation>Tredje</translation>
     </message>
     <message>
         <source>Krausen Handling</source>
@@ -3714,15 +3714,15 @@ Hvis du har et tal i point pr. pund pr. gallon (PPG), skal du dividere det med 1
     </message>
     <message>
         <source>Step time (days)</source>
-        <translation type="unfinished">Trinvarighed (dage)</translation>
+        <translation>Varighed trin (dage)</translation>
     </message>
     <message>
         <source>Free Rise</source>
-        <translation type="unfinished">Fri temperaturstigning</translation>
+        <translation>Frivillig temp.stigning</translation>
     </message>
     <message>
         <source>Vessel</source>
-        <translation type="unfinished">Beholder</translation>
+        <translation>Beholder</translation>
     </message>
     <message>
         <source>No</source>
@@ -3984,99 +3984,99 @@ Hvis du har et tal i point pr. pund pr. gallon (PPG), skal du dividere det med 1
     </message>
     <message>
         <source>Hops</source>
-        <translation type="unfinished">Humle</translation>
+        <translation>Humle</translation>
     </message>
     <message>
         <source>Alpha</source>
-        <translation type="unfinished">Alfa</translation>
+        <translation>Alfa</translation>
     </message>
     <message>
         <source>Beta</source>
-        <translation type="unfinished">Beta</translation>
+        <translation>Beta</translation>
     </message>
     <message>
         <source>Form</source>
-        <translation type="unfinished">Form</translation>
+        <translation>Type</translation>
     </message>
     <message>
         <source>β-Pinene</source>
-        <translation type="unfinished">β-pinen</translation>
+        <translation>β-pinen</translation>
     </message>
     <message>
         <source>Caryophyllene</source>
-        <translation type="unfinished">Caryophyllen</translation>
+        <translation>Caryophyllen %</translation>
     </message>
     <message>
         <source>Cohumulone</source>
-        <translation type="unfinished">Cohumulon</translation>
+        <translation>Cohumulen</translation>
     </message>
     <message>
         <source>Farnesene</source>
-        <translation type="unfinished">Farnesen</translation>
+        <translation>Farnesen</translation>
     </message>
     <message>
         <source>Geraniol</source>
-        <translation type="unfinished">Geraniol</translation>
+        <translation>Geraniol</translation>
     </message>
     <message>
         <source>Humulene</source>
-        <translation type="unfinished">Humulen</translation>
+        <translation>Humulen</translation>
     </message>
     <message>
         <source>Limonene</source>
-        <translation type="unfinished">Limonen</translation>
+        <translation>Limonen</translation>
     </message>
     <message>
         <source>Linalool</source>
-        <translation type="unfinished">Linalool</translation>
+        <translation>Linalool</translation>
     </message>
     <message>
         <source>Myrcene</source>
-        <translation type="unfinished">Myrcen</translation>
+        <translation>Myrcen</translation>
     </message>
     <message>
         <source>Nerol</source>
-        <translation type="unfinished">Nerol</translation>
+        <translation>Nerol</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Notater</translation>
+        <translation>Notater</translation>
     </message>
     <message>
         <source>Pinene</source>
-        <translation type="unfinished">Pinen</translation>
+        <translation>Pinen</translation>
     </message>
     <message>
         <source>Polyphenols</source>
-        <translation type="unfinished">Polyphenoler</translation>
+        <translation>Polyphenoler</translation>
     </message>
     <message>
         <source>Producer</source>
-        <translation type="unfinished">Producent</translation>
+        <translation>Producent</translation>
     </message>
     <message>
         <source>Product ID</source>
-        <translation type="unfinished">Produkt-ID</translation>
+        <translation>Produkt-ID</translation>
     </message>
     <message>
         <source>Substitutes</source>
-        <translation type="unfinished">Erstatninger</translation>
+        <translation>Erstatninger</translation>
     </message>
     <message>
         <source>Total Oil</source>
-        <translation type="unfinished">Samlet olie</translation>
+        <translation>Total olie</translation>
     </message>
     <message>
         <source>Xanthohumol</source>
-        <translation type="unfinished">Xanthohumol</translation>
+        <translation>Xanthohumol</translation>
     </message>
     <message>
         <source>Year</source>
-        <translation type="unfinished">År</translation>
+        <translation>År</translation>
     </message>
     <message>
         <source>Hop Purchases</source>
-        <translation type="unfinished">Humlekøb</translation>
+        <translation>Humle køb</translation>
     </message>
     <message>
         <source>% Beta</source>
@@ -4318,11 +4318,11 @@ Hvis du har et tal i point pr. pund pr. gallon (PPG), skal du dividere det med 1
     </message>
     <message>
         <source>Total Inventory</source>
-        <translation type="unfinished">Samlet lagerbeholdning</translation>
+        <translation>Total på lager</translation>
     </message>
     <message>
         <source>Amount Type</source>
-        <translation type="unfinished">Mængdetype</translation>
+        <translation>Mængdeangivelse</translation>
     </message>
 </context>
 <context>
@@ -4375,7 +4375,7 @@ Hvis du har et tal i point pr. pund pr. gallon (PPG), skal du dividere det med 1
     </message>
     <message>
         <source>Directions</source>
-        <translation type="unfinished">Fremgangsmåde</translation>
+        <translation>Instrukser</translation>
     </message>
     <message>
         <source>Has Timer</source>
@@ -4383,7 +4383,7 @@ Hvis du har et tal i point pr. pund pr. gallon (PPG), skal du dividere det med 1
     </message>
     <message>
         <source>Interval</source>
-        <translation type="unfinished">Interval</translation>
+        <translation>Interval</translation>
     </message>
     <message>
         <source>Timer Value</source>
@@ -4765,11 +4765,11 @@ Hvis du har brug for hjælp, bedes du åbne en sag (issue) på %1</translation>
     </message>
     <message>
         <source>Wrote recipe to file</source>
-        <translation type="unfinished">Opskrift skrevet til fil</translation>
+        <translation>Opskriften blev skrevet til fil</translation>
     </message>
     <message>
         <source>Error writing recipe to file</source>
-        <translation type="unfinished">Fejl ved skrivning af opskrift til fil</translation>
+        <translation>Fejl ved skrivning af opskrift til fil</translation>
     </message>
     <message>
         <source>Change Brew Date</source>
@@ -4943,11 +4943,11 @@ Hvis du har brug for hjælp, bedes du åbne en sag (issue) på %1</translation>
     </message>
     <message>
         <source>Total Time</source>
-        <translation type="unfinished">Samlet tid</translation>
+        <translation>Samlet varighed</translation>
     </message>
     <message>
         <source>Total time (mins)</source>
-        <translation type="unfinished">Samlet tid (min)</translation>
+        <translation>Samlet varighed (min)</translation>
     </message>
     <message>
         <source>Mashes</source>
@@ -4955,7 +4955,7 @@ Hvis du har brug for hjælp, bedes du åbne en sag (issue) på %1</translation>
     </message>
     <message>
         <source>Mash Profiles</source>
-        <translation type="unfinished">Mæskeprofiler</translation>
+        <translation>Mæskning profiler</translation>
     </message>
     <message>
         <source>Adjust For Equipment</source>
@@ -4971,19 +4971,19 @@ Hvis du har brug for hjælp, bedes du åbne en sag (issue) på %1</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Notater</translation>
+        <translation>Notater</translation>
     </message>
     <message>
         <source>pH</source>
-        <translation type="unfinished">pH</translation>
+        <translation>pH</translation>
     </message>
     <message>
         <source>Sparge Temperature</source>
-        <translation type="unfinished">Spargningstemperatur</translation>
+        <translation>Eftergydningstemperatur</translation>
     </message>
     <message>
         <source>Tun Temperature</source>
-        <translation type="unfinished">Karrets temperatur</translation>
+        <translation>Beholder temperatur</translation>
     </message>
     <message>
         <source>No</source>
@@ -4991,7 +4991,7 @@ Hvis du har brug for hjælp, bedes du åbne en sag (issue) på %1</translation>
     </message>
     <message>
         <source>Initial Grain Temperature</source>
-        <translation type="unfinished">Maltens starttemperatur</translation>
+        <translation>Malttemperatur ved start</translation>
     </message>
     <message>
         <source>Mash Water</source>
@@ -5378,31 +5378,31 @@ Vil du lave en kopi af denne mæskning til den opskrift, så du kan gøre dette 
     </message>
     <message>
         <source>Step time (mins)</source>
-        <translation type="unfinished">Trinvarighed (min)</translation>
+        <translation>Varighed trin (min)</translation>
     </message>
     <message>
         <source>Amount</source>
-        <translation type="unfinished">Mængde</translation>
+        <translation>Mængde</translation>
     </message>
     <message>
         <source>Decoction Amount</source>
-        <translation type="unfinished">Dekoktionsmængde</translation>
+        <translation>Dekoktion mængde</translation>
     </message>
     <message>
         <source>Infuse Amount</source>
-        <translation type="unfinished">Infusionsmængde</translation>
+        <translation>Infusion mængde</translation>
     </message>
     <message>
         <source>Infuse Temperature</source>
-        <translation type="unfinished">Infusionstemperatur</translation>
+        <translation>Infusion temperatur</translation>
     </message>
     <message>
         <source>Type</source>
-        <translation type="unfinished">Type</translation>
+        <translation>Type</translation>
     </message>
     <message>
         <source>Water:Grain</source>
-        <translation type="unfinished">Vand:malt</translation>
+        <translation>Vand:malt</translation>
     </message>
     <message>
         <source>Amount Fixed</source>
@@ -5663,23 +5663,23 @@ Vil du lave en kopi af denne mæskning til den opskrift, så du kan gøre dette 
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Notater</translation>
+        <translation>Notater</translation>
     </message>
     <message>
         <source>Producer</source>
-        <translation type="unfinished">Producent</translation>
+        <translation>Producent</translation>
     </message>
     <message>
         <source>Product ID</source>
-        <translation type="unfinished">Produkt-ID</translation>
+        <translation>Produkt-ID</translation>
     </message>
     <message>
         <source>Use For</source>
-        <translation type="unfinished">Bruges til</translation>
+        <translation>Anvend til</translation>
     </message>
     <message>
         <source>Misc Purchases</source>
-        <translation type="unfinished">Køb af diverse ingredienser</translation>
+        <translation>Diverse køb</translation>
     </message>
     <message>
         <source>Water Agent Is Acid</source>
@@ -5930,19 +5930,19 @@ Vil du lave en kopi af denne mæskning til den opskrift, så du kan gøre dette 
     </message>
     <message>
         <source>Deleted</source>
-        <translation type="unfinished">Slettet</translation>
+        <translation>Slettet</translation>
     </message>
     <message>
         <source>Key</source>
-        <translation type="unfinished">Nøgle</translation>
+        <translation>Nøgle</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Navn</translation>
+        <translation>Navn</translation>
     </message>
     <message>
         <source>Subsidiary</source>
-        <translation type="unfinished">Underordnet</translation>
+        <translation>Som erstatning</translation>
     </message>
     <message>
         <source>N° Recipes</source>
@@ -6094,7 +6094,7 @@ Vil du lave en kopi af denne mæskning til den opskrift, så du kan gøre dette 
     </message>
     <message>
         <source>Restart</source>
-        <translation>Start igen</translation>
+        <translation>Genstart</translation>
     </message>
     <message>
         <source>Please restart Brewtarget.</source>
@@ -6310,11 +6310,11 @@ Vil du lave en kopi af denne mæskning til den opskrift, så du kan gøre dette 
     </message>
     <message>
         <source>Please restart %1 to connect to the new database</source>
-        <translation>Genstart venligst %1 for at forbinde til den nye database</translation>
+        <translation>Genstart %1 for at forbinde til den nye database</translation>
     </message>
     <message>
         <source>Please restart %1.</source>
-        <translation>Genstart venligst %1.</translation>
+        <translation>Genstart %1.</translation>
     </message>
     <message>
         <source>Lovibond</source>
@@ -6369,7 +6369,7 @@ Vil du lave en kopi af denne mæskning til den opskrift, så du kan gøre dette 
     </message>
     <message>
         <source>Is Outline</source>
-        <translation type="unfinished">Er disposition</translation>
+        <translation>Er overskuelig</translation>
     </message>
     <message>
         <source>No</source>
@@ -6384,11 +6384,11 @@ Vil du lave en kopi af denne mæskning til den opskrift, så du kan gøre dette 
     </message>
     <message>
         <source>Recipe ID</source>
-        <translation type="unfinished">Opskrift-ID</translation>
+        <translation>Opskrift ID</translation>
     </message>
     <message>
         <source>Recipe</source>
-        <translation type="unfinished">Opskrift</translation>
+        <translation>Opskrift</translation>
     </message>
 </context>
 <context>
@@ -6507,7 +6507,7 @@ Vil du lave en kopi af denne mæskning til den opskrift, så du kan gøre dette 
     <name>QApplication</name>
     <message>
         <source>%1 is already running!</source>
-        <translation type="unfinished">%1 kører allerede!</translation>
+        <translation>%1 kører allerede!</translation>
     </message>
     <message>
         <source>Another instance of %1 is already running.
@@ -6515,15 +6515,15 @@ Vil du lave en kopi af denne mæskning til den opskrift, så du kan gøre dette 
 Running two copies of the program at once may lead to data loss.
 
 Press OK to quit.</source>
-        <translation type="unfinished">En anden forekomst af %1 kører allerede.
+        <translation>En anden udgave af %1 kører allerede.
 
-Hvis to kopier af programmet kører samtidig, kan det føre til tab af data.
+At køre 2 kopier af programmet samtidig kan medføre datatab.
 
-Tryk på OK for at afslutte.</translation>
+Tryk OK for at stoppe.</translation>
     </message>
     <message>
         <source>Application terminates</source>
-        <translation type="unfinished">Programmet afsluttes</translation>
+        <translation>Program stopper</translation>
     </message>
     <message>
         <source>The application encountered a fatal error.
@@ -6535,7 +6535,7 @@ Fejlmeddelelse:
     </message>
     <message>
         <source>The application encountered a fatal error.</source>
-        <translation type="unfinished">Programmet stødte på en alvorlig fejl.</translation>
+        <translation>Programmet løb ind i en fatal fejl.</translation>
     </message>
     <message>
         <source>Creation of empty Database file &apos;%1&apos; %2.</source>
@@ -7089,7 +7089,7 @@ Programmet lukkes nu.</translation>
     </message>
     <message>
         <source>c/g·C</source>
-        <translation>c/°C</translation>
+        <translation>cal/°C</translation>
     </message>
     <message>
         <source>J/kg·K</source>
@@ -7097,7 +7097,7 @@ Programmet lukkes nu.</translation>
     </message>
     <message>
         <source>BTU/lb·F</source>
-        <translation>BTU/lb·F</translation>
+        <translation>BTU/lb·°F</translation>
     </message>
     <message>
         <source>L/kg</source>
@@ -7288,7 +7288,7 @@ Logfil indeholder evt. flere detaljer.</translation>
     </message>
     <message>
         <source>%1 Catalog / Database</source>
-        <translation type="unfinished">%1 katalog/database</translation>
+        <translation>%1 Katalog / Database</translation>
     </message>
     <message>
         <source>Add to Recipe</source>
@@ -7300,11 +7300,11 @@ Logfil indeholder evt. flere detaljer.</translation>
     </message>
     <message>
         <source>Create new %1</source>
-        <translation type="unfinished">Opret ny %1</translation>
+        <translation>Lav ny %1</translation>
     </message>
     <message>
         <source>Edit selected %1</source>
-        <translation type="unfinished">Rediger markeret %1</translation>
+        <translation>Rediger markeret %1</translation>
     </message>
     <message>
         <source>%1 name</source>
@@ -7316,107 +7316,107 @@ Logfil indeholder evt. flere detaljer.</translation>
     </message>
     <message>
         <source>No</source>
-        <translation type="unfinished">Nej</translation>
+        <translation>Nej</translation>
     </message>
     <message>
         <source>Yes</source>
-        <translation type="unfinished">Ja</translation>
+        <translation>Ja</translation>
     </message>
     <message>
         <source>Basque</source>
-        <translation type="unfinished">Baskisk</translation>
+        <translation>Baskisk</translation>
     </message>
     <message>
         <source>Catalan</source>
-        <translation type="unfinished">Katalansk</translation>
+        <translation>Katalansk</translation>
     </message>
     <message>
         <source>Chinese</source>
-        <translation type="unfinished">Kinesisk</translation>
+        <translation>Kinesisk</translation>
     </message>
     <message>
         <source>Czech</source>
-        <translation type="unfinished">Tjekkisk</translation>
+        <translation>Tjekkisk</translation>
     </message>
     <message>
         <source>Danish</source>
-        <translation type="unfinished">Dansk</translation>
+        <translation>Dansk</translation>
     </message>
     <message>
         <source>Dutch</source>
-        <translation type="unfinished">Nederlandsk</translation>
+        <translation>Hollandsk</translation>
     </message>
     <message>
         <source>English</source>
-        <translation type="unfinished">Engelsk</translation>
+        <translation>Engelsk</translation>
     </message>
     <message>
         <source>Estonian</source>
-        <translation type="unfinished">Estisk</translation>
+        <translation>Estisk</translation>
     </message>
     <message>
         <source>French</source>
-        <translation type="unfinished">Fransk</translation>
+        <translation>Fransk</translation>
     </message>
     <message>
         <source>Galician</source>
-        <translation type="unfinished">Galicisk</translation>
+        <translation>Galisisk</translation>
     </message>
     <message>
         <source>German</source>
-        <translation type="unfinished">Tysk</translation>
+        <translation>Tysk</translation>
     </message>
     <message>
         <source>Greek</source>
-        <translation type="unfinished">Græsk</translation>
+        <translation>Græsk</translation>
     </message>
     <message>
         <source>Hungarian</source>
-        <translation type="unfinished">Ungarsk</translation>
+        <translation>Ungarsk</translation>
     </message>
     <message>
         <source>Italian</source>
-        <translation type="unfinished">Italiensk</translation>
+        <translation>Italiensk</translation>
     </message>
     <message>
         <source>Latvian</source>
-        <translation type="unfinished">Lettisk</translation>
+        <translation>Litauisk</translation>
     </message>
     <message>
         <source>Norwegian Bokmål</source>
-        <translation type="unfinished">Norsk bokmål</translation>
+        <translation>Norsk bokmål</translation>
     </message>
     <message>
         <source>Polish</source>
-        <translation type="unfinished">Polsk</translation>
+        <translation>Polsk</translation>
     </message>
     <message>
         <source>Portuguese</source>
-        <translation type="unfinished">Portugisisk</translation>
+        <translation>Portugisisk</translation>
     </message>
     <message>
         <source>Russian</source>
-        <translation type="unfinished">Russisk</translation>
+        <translation>Russisk</translation>
     </message>
     <message>
         <source>Serbian</source>
-        <translation type="unfinished">Serbisk</translation>
+        <translation>Serbisk</translation>
     </message>
     <message>
         <source>Spanish</source>
-        <translation type="unfinished">Spansk</translation>
+        <translation>Spansk</translation>
     </message>
     <message>
         <source>Swedish</source>
-        <translation type="unfinished">Svensk</translation>
+        <translation>Svensk</translation>
     </message>
     <message>
         <source>Turkish</source>
-        <translation type="unfinished">Tyrkisk</translation>
+        <translation>Tyrkisk</translation>
     </message>
     <message>
         <source>None!</source>
-        <translation type="unfinished">Ingen!</translation>
+        <translation>Ingen!</translation>
     </message>
     <message>
         <source>Add %1 step to recipe</source>
@@ -7424,43 +7424,43 @@ Logfil indeholder evt. flere detaljer.</translation>
     </message>
     <message>
         <source>pt</source>
-        <translation type="unfinished">pt</translation>
+        <translation>pint</translation>
     </message>
     <message>
         <source>Mosher&apos;s approximation</source>
-        <translation type="unfinished">Moshers approksimation</translation>
+        <translation>Mosher&apos;s approksimation</translation>
     </message>
     <message>
         <source>Daniel&apos;s approximation</source>
-        <translation type="unfinished">Daniels approksimation</translation>
+        <translation>Daniel&apos;s approksimation</translation>
     </message>
     <message>
         <source>Morey&apos;s approximation</source>
-        <translation type="unfinished">Moreys approksimation</translation>
+        <translation>Morey&apos;s approksimation</translation>
     </message>
     <message>
         <source>Tinseth&apos;s approximation</source>
-        <translation type="unfinished">Tinseths approksimation</translation>
+        <translation>Tinseth&apos;s approksimation</translation>
     </message>
     <message>
         <source>Rager&apos;s approximation</source>
-        <translation type="unfinished">Ragers approksimation</translation>
+        <translation>Ragers approksimation</translation>
     </message>
     <message>
         <source>Noonan&apos;s approximation</source>
-        <translation type="unfinished">Noonans approksimation</translation>
+        <translation>Noonans&apos;s approksiation</translation>
     </message>
     <message>
         <source>Filter search</source>
-        <translation type="unfinished">Filtrer søgning</translation>
+        <translation>Filtrer søgning</translation>
     </message>
     <message>
         <source>Delete selected %1</source>
-        <translation type="unfinished">Slet markeret %1</translation>
+        <translation>Slet markeret %1</translation>
     </message>
     <message>
         <source>Heat Capacity</source>
-        <translation type="unfinished">Varmekapacitet</translation>
+        <translation>Varmekapacitet</translation>
     </message>
     <message>
         <source>Heat Capacity Kilocalories per</source>
@@ -7472,35 +7472,35 @@ Logfil indeholder evt. flere detaljer.</translation>
     </message>
     <message>
         <source>kc/C</source>
-        <translation type="unfinished">kc/C</translation>
+        <translation>kcal/°C</translation>
     </message>
     <message>
         <source>J/K</source>
-        <translation type="unfinished">J/K</translation>
+        <translation>J/K</translation>
     </message>
     <message>
         <source>BTU/F</source>
-        <translation type="unfinished">BTU/F</translation>
+        <translation>BTU/°F</translation>
     </message>
     <message>
         <source>Set selected %1 for current recipe</source>
-        <translation type="unfinished">Angiv markeret %1 for aktuel opskrift</translation>
+        <translation>Vælg markeret %1 til aktuel opskrift</translation>
     </message>
     <message>
         <source>Add selected %1 to current recipe</source>
-        <translation type="unfinished">Føj markeret %1 til aktuel opskrift</translation>
+        <translation>Tilføj markeret %1 til aktuel opskrift</translation>
     </message>
     <message>
         <source>Formula</source>
-        <translation type="unfinished">Formel</translation>
+        <translation>Beregningsudtryk</translation>
     </message>
     <message>
         <source>Could not open &quot;%1&quot; for writing</source>
-        <translation type="unfinished">Kunne ikke åbne &quot;%1&quot; til skrivning</translation>
+        <translation>Kunne ikke åbne &quot;%1&quot; for læsning</translation>
     </message>
     <message>
         <source>Did not recognise file extension on &quot;%1&quot; so nothing read.</source>
-        <translation type="unfinished">Filtypenavnet på &quot;%1&quot; blev ikke genkendt, så intet blev læst.</translation>
+        <translation>Kunne ikke genkende filtypenavn for &quot;%1&quot;, så intet blev hentet.</translation>
     </message>
     <message>
         <source>Salts</source>
@@ -7508,23 +7508,23 @@ Logfil indeholder evt. flere detaljer.</translation>
     </message>
     <message>
         <source>Yeasts</source>
-        <translation type="unfinished">Gær</translation>
+        <translation>Gær</translation>
     </message>
     <message>
         <source>Enter filter</source>
-        <translation type="unfinished">Angiv filter</translation>
+        <translation>Angiv filter</translation>
     </message>
     <message>
         <source>Add %1 to %2</source>
-        <translation type="unfinished">Føj %1 til %2</translation>
+        <translation>Tilføj %1 til %2</translation>
     </message>
     <message>
         <source>Stock</source>
-        <translation type="unfinished">Lager</translation>
+        <translation>Lager</translation>
     </message>
     <message>
         <source>No stock available.</source>
-        <translation type="unfinished">Intet på lager.</translation>
+        <translation>Inget tilgængelig på lager</translation>
     </message>
     <message>
         <source>Show stock purchases</source>
@@ -8273,7 +8273,7 @@ The final volume in the primary is %1.</source>
     </message>
     <message>
         <source>Snapshots</source>
-        <translation>Oversigter</translation>
+        <translation>Snapshots</translation>
     </message>
     <message>
         <source>Brew Date</source>
@@ -8285,95 +8285,95 @@ The final volume in the primary is %1.</source>
     </message>
     <message>
         <source>Recipes</source>
-        <translation type="unfinished">Opskrifter</translation>
+        <translation>Opskrifter</translation>
     </message>
     <message>
         <source>unknown style</source>
-        <translation type="unfinished">ukendt stilart</translation>
+        <translation>ukendt stilart</translation>
     </message>
     <message>
         <source>N/A</source>
-        <translation type="unfinished">Ikke tilgængelig</translation>
+        <translation>Ikke tilgængelig</translation>
     </message>
     <message>
         <source>OG</source>
-        <translation type="unfinished">Startmassefylde (OG)</translation>
+        <translation>Startmassefylde (OG)</translation>
     </message>
     <message>
         <source>FG</source>
-        <translation type="unfinished">Slutmassefylde (FG)</translation>
+        <translation>Slutmassefylde (FG)</translation>
     </message>
     <message>
         <source>Color</source>
-        <translation type="unfinished">Farve</translation>
+        <translation>Farve</translation>
     </message>
     <message>
         <source>IBU</source>
-        <translation type="unfinished">IBU</translation>
+        <translation>IBU</translation>
     </message>
     <message>
         <source>Remove %1 from recipe</source>
-        <translation type="unfinished">Fjern %1 fra opskrift</translation>
+        <translation>Fjern %1 fra opskrift</translation>
     </message>
     <message>
         <source>ID in DB</source>
-        <translation type="unfinished">ID i DB</translation>
+        <translation>ID i database</translation>
     </message>
     <message>
         <source>ABV</source>
-        <translation type="unfinished">Alkohol per volumen</translation>
+        <translation>Alkoholprocent volumen (ABV)</translation>
     </message>
     <message>
         <source>Age</source>
-        <translation type="unfinished">Lagringstid</translation>
+        <translation>Lagringstid</translation>
     </message>
     <message>
         <source>Age Temp</source>
-        <translation type="unfinished">Lagringstemperatur</translation>
+        <translation>Lagring temperatur</translation>
     </message>
     <message>
         <source>Ancestor ID</source>
-        <translation type="unfinished">Forfader-ID</translation>
+        <translation>Ophav ID</translation>
     </message>
     <message>
         <source>Apparent Attenuation</source>
-        <translation type="unfinished">Tilsyneladende forgæringsgrad</translation>
+        <translation>Tilsyneladende forgæringsgrad</translation>
     </message>
     <message>
         <source>Assistant Brewer</source>
-        <translation type="unfinished">Bryggermedhjælper</translation>
+        <translation>Bryggermedhjælper</translation>
     </message>
     <message>
         <source>BatchSize</source>
-        <translation type="unfinished">Batchstørrelse</translation>
+        <translation>Portionsstørrelse</translation>
     </message>
     <message>
         <source>Beer Acidity</source>
-        <translation type="unfinished">Ølets surhedsgrad</translation>
+        <translation>Surhedsgrad af øllet</translation>
     </message>
     <message>
         <source>Boil</source>
-        <translation type="unfinished">Kogning</translation>
+        <translation>Kogning</translation>
     </message>
     <message>
         <source>Boil Gravity</source>
-        <translation type="unfinished">Massefylde ved kogning</translation>
+        <translation>Kogning massefylde</translation>
     </message>
     <message>
         <source>Boil ID</source>
-        <translation type="unfinished">Kogning-ID</translation>
+        <translation>Kogning ID</translation>
     </message>
     <message>
         <source>Boil Volume</source>
-        <translation type="unfinished">Volumen i kogekar</translation>
+        <translation>Kogning volumen</translation>
     </message>
     <message>
         <source>Brewer</source>
-        <translation type="unfinished">Brygger</translation>
+        <translation>Brygger</translation>
     </message>
     <message>
         <source>Calculations Enabled</source>
-        <translation type="unfinished">Beregninger slået til</translation>
+        <translation>Beregning aktiveret</translation>
     </message>
     <message>
         <source>Calories Per 33cl</source>
@@ -8381,7 +8381,7 @@ The final volume in the primary is %1.</source>
     </message>
     <message>
         <source>Calories Per Liter</source>
-        <translation type="unfinished">Kalorier pr. liter</translation>
+        <translation>kcal/L</translation>
     </message>
     <message>
         <source>Calories Per US 12oz</source>
@@ -8389,15 +8389,15 @@ The final volume in the primary is %1.</source>
     </message>
     <message>
         <source>Calories Per US Pint</source>
-        <translation type="unfinished">Kalorier pr. US pint</translation>
+        <translation>kcal/pint (US)</translation>
     </message>
     <message>
         <source>Carbonation Temperature</source>
-        <translation type="unfinished">Kulsyringstemperatur</translation>
+        <translation>Temperatur ved carbonering</translation>
     </message>
     <message>
         <source>Carbonation</source>
-        <translation type="unfinished">Carbondioxidindhold</translation>
+        <translation>Carbondioxidindhold</translation>
     </message>
     <message>
         <source>Date</source>
@@ -8405,75 +8405,75 @@ The final volume in the primary is %1.</source>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Effektivitet</translation>
+        <translation>Effektivitet</translation>
     </message>
     <message>
         <source>Equipment</source>
-        <translation type="unfinished">Udstyr</translation>
+        <translation>Udstyr</translation>
     </message>
     <message>
         <source>Equipment ID</source>
-        <translation type="unfinished">Udstyr-ID</translation>
+        <translation>udstyr ID</translation>
     </message>
     <message>
         <source>Fermentable Additions</source>
-        <translation type="unfinished">Tilsætninger af gærbare ingredienser</translation>
+        <translation>Gærbare ingredienser tilsætning</translation>
     </message>
     <message>
         <source>Fermentation</source>
-        <translation type="unfinished">Gæring</translation>
+        <translation>Gæring</translation>
     </message>
     <message>
         <source>Fermentation ID</source>
-        <translation type="unfinished">Gæring-ID</translation>
+        <translation>Gæring ID</translation>
     </message>
     <message>
         <source>Final Volume</source>
-        <translation type="unfinished">Slutvolumen</translation>
+        <translation>Slutvolumen</translation>
     </message>
     <message>
         <source>Forced Carbonation</source>
-        <translation type="unfinished">Tvangskulsyring</translation>
+        <translation>Tvungen carbonering</translation>
     </message>
     <message>
         <source>Grains In Mash</source>
-        <translation type="unfinished">Malt i mæsken</translation>
+        <translation>Malt i mæskning</translation>
     </message>
     <message>
         <source>Grains</source>
-        <translation type="unfinished">Malt</translation>
+        <translation>Malt</translation>
     </message>
     <message>
         <source>Hop Additions</source>
-        <translation type="unfinished">Humletilsætninger</translation>
+        <translation>Humletilsætninger</translation>
     </message>
     <message>
         <source>IBUs</source>
-        <translation type="unfinished">IBU</translation>
+        <translation>IBU</translation>
     </message>
     <message>
         <source>Instructions</source>
-        <translation type="unfinished">Instrukser</translation>
+        <translation>Instrukser</translation>
     </message>
     <message>
         <source>Keg Priming Factor</source>
-        <translation type="unfinished">Primingfaktor for fustage</translation>
+        <translation>Fad sukkertilsætning</translation>
     </message>
     <message>
         <source>Locked</source>
-        <translation type="unfinished">Låst</translation>
+        <translation>Låst</translation>
     </message>
     <message>
         <source>Mash</source>
-        <translation type="unfinished">Mæskning</translation>
+        <translation>Mæskning</translation>
     </message>
     <message>
         <source>Mash ID</source>
-        <translation type="unfinished">Mæskning-ID</translation>
+        <translation>Mæskning ID</translation>
     </message>
     <message>
         <source>Misc Additions</source>
-        <translation type="unfinished">Tilsætninger af diverse ingredienser</translation>
+        <translation>Diverse tilsætninger</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -8481,43 +8481,43 @@ The final volume in the primary is %1.</source>
     </message>
     <message>
         <source>Points</source>
-        <translation type="unfinished">Point</translation>
+        <translation>Procentpoint</translation>
     </message>
     <message>
         <source>Post Boil Volume</source>
-        <translation type="unfinished">Volumen efter kogning</translation>
+        <translation>Volumen efter kogning</translation>
     </message>
     <message>
         <source>Priming Sugar Equiv</source>
-        <translation type="unfinished">Primingsukker-ækvivalent</translation>
+        <translation>Sukkertilsætning sukker ækvivalent</translation>
     </message>
     <message>
         <source>Priming Sugar Name</source>
-        <translation type="unfinished">Primingsukkerets navn</translation>
+        <translation>Sukkertilsætning sukkernavn</translation>
     </message>
     <message>
         <source>Style ID</source>
-        <translation type="unfinished">Stilart-ID</translation>
+        <translation>Stilart ID</translation>
     </message>
     <message>
         <source>Taste Notes</source>
-        <translation type="unfinished">Smagsnotater</translation>
+        <translation>Smagsnotater</translation>
     </message>
     <message>
         <source>Taste Rating</source>
-        <translation type="unfinished">Smagsbedømmelse</translation>
+        <translation>Smagsbedømmelse</translation>
     </message>
     <message>
         <source>Type</source>
-        <translation type="unfinished">Type</translation>
+        <translation>Type</translation>
     </message>
     <message>
         <source>Wort From Mash</source>
-        <translation type="unfinished">Urt fra mæskning</translation>
+        <translation>Urt fra mæskning</translation>
     </message>
     <message>
         <source>Yeast Additions</source>
-        <translation type="unfinished">Gærtilsætninger</translation>
+        <translation>Gærtilsætning</translation>
     </message>
     <message>
         <source>No</source>
@@ -8739,23 +8739,23 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Stage</source>
-        <translation type="unfinished">Fase</translation>
+        <translation>Trin</translation>
     </message>
     <message>
         <source>Step</source>
-        <translation type="unfinished">Trin</translation>
+        <translation>Trin</translation>
     </message>
     <message>
         <source>Add At Gravity</source>
-        <translation type="unfinished">Tilsæt ved massefylde</translation>
+        <translation>Tilsæt ved massefylde</translation>
     </message>
     <message>
         <source>Add At Acidity</source>
-        <translation type="unfinished">Tilsæt ved surhedsgrad</translation>
+        <translation>Tilsæt ved surhedsgrad</translation>
     </message>
     <message>
         <source>Duration</source>
-        <translation type="unfinished">Varighed</translation>
+        <translation>Varighed</translation>
     </message>
     <message>
         <source>Mash</source>
@@ -8802,11 +8802,11 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Addition of %1 fermentable</source>
-        <translation type="unfinished">Tilsætning af gærbar ingrediens %1</translation>
+        <translation>Tilføjelse af %1 gærbar ingrediens</translation>
     </message>
     <message>
         <source>Fermentable</source>
-        <translation type="unfinished">Gærbar ingrediens</translation>
+        <translation>Gærbar</translation>
     </message>
 </context>
 <context>
@@ -8900,15 +8900,15 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Addition of %1 hop</source>
-        <translation type="unfinished">Tilsætning af humle %1</translation>
+        <translation>Tilføjelse af %1 humle</translation>
     </message>
     <message>
         <source>Hop</source>
-        <translation type="unfinished">Humle</translation>
+        <translation>Humle</translation>
     </message>
     <message>
         <source>Use</source>
-        <translation type="unfinished">Brug</translation>
+        <translation>Anvendelse</translation>
     </message>
     <message>
         <source>Time</source>
@@ -9012,11 +9012,11 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Misc</source>
-        <translation type="unfinished">Diverse</translation>
+        <translation>Diverse</translation>
     </message>
     <message>
         <source>Use </source>
-        <translation type="unfinished">Brug </translation>
+        <translation>Anvendelse</translation>
     </message>
 </context>
 <context>
@@ -9081,27 +9081,27 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Addition of %1 yeast</source>
-        <translation type="unfinished">Tilsætning af gær %1</translation>
+        <translation>Tilføjelse af %1 gær</translation>
     </message>
     <message>
         <source>Add To Secondary</source>
-        <translation type="unfinished">Tilsæt til anden gæring</translation>
+        <translation>Tilføj til anden</translation>
     </message>
     <message>
         <source>Attenuation</source>
-        <translation type="unfinished">Forgæringsgrad</translation>
+        <translation>Forgæringsgrad</translation>
     </message>
     <message>
         <source>Yeast</source>
-        <translation type="unfinished">Gær</translation>
+        <translation>Gær</translation>
     </message>
     <message>
         <source>Times Cultured</source>
-        <translation type="unfinished">Antal gange dyrket</translation>
+        <translation>Antal gange genhøstet</translation>
     </message>
     <message>
         <source>Cell Count</source>
-        <translation type="unfinished">Celleantal</translation>
+        <translation>Tælling af celler</translation>
     </message>
     <message>
         <source>No</source>
@@ -9544,7 +9544,7 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Estimated calories (per 33 cl)</source>
-        <translation>Forventet kalorieindhold (pr. 0,33 L)</translation>
+        <translation>Forventet energiindhold (kcal/0,33 L)</translation>
     </message>
     <message>
         <source>Estimated calories (per 12 oz)</source>
@@ -9990,19 +9990,19 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Description</source>
-        <translation type="unfinished">Beskrivelse</translation>
+        <translation>Beskrivelse</translation>
     </message>
     <message>
         <source>End Acidity</source>
-        <translation type="unfinished">Slutsurhedsgrad</translation>
+        <translation>Slutsurhedsgrad</translation>
     </message>
     <message>
         <source>End Temperature</source>
-        <translation type="unfinished">Sluttemperatur</translation>
+        <translation>Sluttemperatur</translation>
     </message>
     <message>
         <source>Start Acidity</source>
-        <translation type="unfinished">Startsurhedsgrad</translation>
+        <translation>Startsurhedsgrad</translation>
     </message>
 </context>
 <context>
@@ -10020,11 +10020,11 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Start Gravity</source>
-        <translation type="unfinished">Startmassefylde</translation>
+        <translation>Startmassefylde</translation>
     </message>
     <message>
         <source>End Gravity</source>
-        <translation type="unfinished">Slutmassefylde</translation>
+        <translation>Slutmassefylde</translation>
     </message>
 </context>
 <context>
@@ -10150,19 +10150,19 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     <name>StockPurchase</name>
     <message>
         <source>Date Ordered</source>
-        <translation type="unfinished">Bestillingsdato</translation>
+        <translation>Bestillingsdato</translation>
     </message>
     <message>
         <source>Date Received</source>
-        <translation type="unfinished">Modtagelsesdato</translation>
+        <translation>Dato for modtagelse</translation>
     </message>
     <message>
         <source>Best Before Date</source>
-        <translation type="unfinished">Bedst før-dato</translation>
+        <translation>Bedst før dato</translation>
     </message>
     <message>
         <source>Supplier</source>
-        <translation type="unfinished">Forhandler</translation>
+        <translation>Forhandler</translation>
     </message>
     <message>
         <source>Quantity Ordered</source>
@@ -10182,7 +10182,7 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Ingredient</source>
-        <translation type="unfinished">Ingrediens</translation>
+        <translation>Ingrediens</translation>
     </message>
     <message>
         <source>Stock Purchase</source>
@@ -10208,43 +10208,43 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     <name>StockPurchaseFermentable</name>
     <message>
         <source>Color</source>
-        <translation type="unfinished">Farve</translation>
+        <translation>Farve</translation>
     </message>
 </context>
 <context>
     <name>StockPurchaseFermentableEditor</name>
     <message>
         <source>Fermentable Stock Purchase Editor</source>
-        <translation type="unfinished">Redigering af lagerkøb af gærbare ingredienser</translation>
+        <translation>Gærbare ingredienser lager køb editor</translation>
     </message>
 </context>
 <context>
     <name>StockPurchaseHop</name>
     <message>
         <source>Alpha Acid</source>
-        <translation type="unfinished">Alfasyre</translation>
+        <translation>Alfa-syre</translation>
     </message>
     <message>
         <source>Form</source>
-        <translation type="unfinished">Form</translation>
+        <translation>Type</translation>
     </message>
     <message>
         <source>Year</source>
-        <translation type="unfinished">År</translation>
+        <translation>År</translation>
     </message>
 </context>
 <context>
     <name>StockPurchaseHopEditor</name>
     <message>
         <source>Hop Stock Purchase Editor</source>
-        <translation type="unfinished">Redigering af lagerkøb af humle</translation>
+        <translation>Humle lager køb editor</translation>
     </message>
 </context>
 <context>
     <name>StockPurchaseMiscEditor</name>
     <message>
         <source>Misc Stock Purchase Editor</source>
-        <translation type="unfinished">Redigering af lagerkøb af diverse ingredienser</translation>
+        <translation>Diverse ingredienser lager køb editor</translation>
     </message>
 </context>
 <context>
@@ -10282,14 +10282,14 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     <name>StockPurchaseYeastEditor</name>
     <message>
         <source>Yeast Stock Purchase Editor</source>
-        <translation type="unfinished">Redigering af lagerkøb af gær</translation>
+        <translation>Gær lager køb editor</translation>
     </message>
 </context>
 <context>
     <name>StockUse</name>
     <message>
         <source>Date</source>
-        <translation type="unfinished">Dato</translation>
+        <translation>Dato</translation>
     </message>
     <message>
         <source>Description</source>
@@ -10297,27 +10297,27 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Owner ID</source>
-        <translation type="unfinished">Ejer-ID</translation>
+        <translation>Ejer-ID</translation>
     </message>
     <message>
         <source>Quantity Used</source>
-        <translation type="unfinished">Brugt antal</translation>
+        <translation>Mængde anvendt</translation>
     </message>
     <message>
         <source>Reason</source>
-        <translation type="unfinished">Årsag</translation>
+        <translation>Årsag</translation>
     </message>
     <message>
         <source>Used</source>
-        <translation type="unfinished">Brugt</translation>
+        <translation>Anvendt</translation>
     </message>
     <message>
         <source>Lost</source>
-        <translation type="unfinished">Tabt</translation>
+        <translation>Tabt</translation>
     </message>
     <message>
         <source>Disposed</source>
-        <translation type="unfinished">Kasseret</translation>
+        <translation>Forsvundet</translation>
     </message>
     <message>
         <source>Stock Use</source>
@@ -10329,7 +10329,7 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Comment</source>
-        <translation type="unfinished">Kommentar</translation>
+        <translation>Kommentar</translation>
     </message>
     <message>
         <source>Brew Log</source>
@@ -10344,21 +10344,21 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     <name>StockUseFermentableEditor</name>
     <message>
         <source>%1 Stock Use Editor</source>
-        <translation type="unfinished">Redigering af lagerforbrug for %1</translation>
+        <translation>%1 lager anvendelse editor</translation>
     </message>
 </context>
 <context>
     <name>StockUseHopEditor</name>
     <message>
         <source>%1 Stock Use Editor</source>
-        <translation type="unfinished">Redigering af lagerforbrug for %1</translation>
+        <translation>%1 lager anvendelse editor</translation>
     </message>
 </context>
 <context>
     <name>StockUseMiscEditor</name>
     <message>
         <source>%1 Stock Use Editor</source>
-        <translation type="unfinished">Redigering af lagerforbrug for %1</translation>
+        <translation>%1 lager anvendelse editor</translation>
     </message>
 </context>
 <context>
@@ -10380,7 +10380,7 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     <name>StockUseYeastEditor</name>
     <message>
         <source>%1 Stock Use Editor</source>
-        <translation type="unfinished">Redigering af lagerforbrug for %1</translation>
+        <translation>%1 lager anvendelse editor</translation>
     </message>
 </context>
 <context>
@@ -10439,39 +10439,39 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Styles</source>
-        <translation type="unfinished">Stilarter</translation>
+        <translation>Stilarter</translation>
     </message>
     <message>
         <source>Code</source>
-        <translation type="unfinished">Kode</translation>
+        <translation>Kode</translation>
     </message>
     <message>
         <source>Type</source>
-        <translation type="unfinished">Type</translation>
+        <translation>Type</translation>
     </message>
     <message>
         <source>Max ABV</source>
-        <translation type="unfinished">Maks. ABV</translation>
+        <translation>Maksimal ABV</translation>
     </message>
     <message>
         <source>Min ABV</source>
-        <translation type="unfinished">Min. ABV</translation>
+        <translation>Minimal ABV</translation>
     </message>
     <message>
         <source>Appearance</source>
-        <translation type="unfinished">Udseende</translation>
+        <translation>Udseende</translation>
     </message>
     <message>
         <source>Aroma</source>
-        <translation type="unfinished">Aroma</translation>
+        <translation>Aroma</translation>
     </message>
     <message>
         <source>Max Carb</source>
-        <translation type="unfinished">Maks. kulsyre</translation>
+        <translation>Maks. carbonering</translation>
     </message>
     <message>
         <source>Min Carb</source>
-        <translation type="unfinished">Min. kulsyre</translation>
+        <translation>Min. carbonering</translation>
     </message>
     <message>
         <source>Category Number</source>
@@ -10479,59 +10479,59 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Max Color</source>
-        <translation type="unfinished">Maks. farve</translation>
+        <translation>Maks. farve</translation>
     </message>
     <message>
         <source>Min Color</source>
-        <translation type="unfinished">Min. farve</translation>
+        <translation>Min. farve</translation>
     </message>
     <message>
         <source>Examples</source>
-        <translation type="unfinished">Eksempler</translation>
+        <translation>Eksempler</translation>
     </message>
     <message>
         <source>Max FG</source>
-        <translation type="unfinished">Maks. FG</translation>
+        <translation>Maks. FG</translation>
     </message>
     <message>
         <source>Min FG</source>
-        <translation type="unfinished">Min. FG</translation>
+        <translation>Min. FG</translation>
     </message>
     <message>
         <source>Flavor</source>
-        <translation type="unfinished">Smag</translation>
+        <translation>Duft</translation>
     </message>
     <message>
         <source>Max IBU</source>
-        <translation type="unfinished">Maks. IBU</translation>
+        <translation>Maks. IBU</translation>
     </message>
     <message>
         <source>Min IBU</source>
-        <translation type="unfinished">Min. IBU</translation>
+        <translation>Min. IBU</translation>
     </message>
     <message>
         <source>Ingredients</source>
-        <translation type="unfinished">Ingredienser</translation>
+        <translation>Ingredienser</translation>
     </message>
     <message>
         <source>Mouthfeel</source>
-        <translation type="unfinished">Mundfølelse</translation>
+        <translation>Mundfølelse</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Notater</translation>
+        <translation>Notater</translation>
     </message>
     <message>
         <source>Max OG</source>
-        <translation type="unfinished">Maks. OG</translation>
+        <translation>Maks. OG</translation>
     </message>
     <message>
         <source>Min OG</source>
-        <translation type="unfinished">Min. OG</translation>
+        <translation>Min. OG</translation>
     </message>
     <message>
         <source>Overall Impression</source>
-        <translation type="unfinished">Helhedsindtryk</translation>
+        <translation>Helhedsindtryk</translation>
     </message>
     <message>
         <source>Style Guide</source>
@@ -10543,7 +10543,7 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Type String</source>
-        <translation type="unfinished">Typestreng</translation>
+        <translation>Type streng</translation>
     </message>
 </context>
 <context>
@@ -11081,7 +11081,7 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Waters</source>
-        <translation type="unfinished">Vand</translation>
+        <translation>Vand</translation>
     </message>
     <message>
         <source>SO&lt;sub&gt;4&lt;/sub&gt;</source>
@@ -11093,63 +11093,63 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Alkalinity</source>
-        <translation type="unfinished">Alkalinitet</translation>
+        <translation>Basicitet</translation>
     </message>
     <message>
         <source>Alkalinity As HCO3</source>
-        <translation type="unfinished">Alkalinitet som HCO3</translation>
+        <translation>Basicitet som HCO₃</translation>
     </message>
     <message>
         <source>Bicarbonate</source>
-        <translation type="unfinished">Hydrogencarbonat</translation>
+        <translation>Hydrogencarbonat</translation>
     </message>
     <message>
         <source>Calcium</source>
-        <translation type="unfinished">Calcium</translation>
+        <translation>Calcium</translation>
     </message>
     <message>
         <source>Carbonate</source>
-        <translation type="unfinished">Carbonat</translation>
+        <translation>Carbonat</translation>
     </message>
     <message>
         <source>Chloride</source>
-        <translation type="unfinished">Chlorid</translation>
+        <translation>Chlorid</translation>
     </message>
     <message>
         <source>Fluoride</source>
-        <translation type="unfinished">Fluorid</translation>
+        <translation>Fluorid</translation>
     </message>
     <message>
         <source>Iron</source>
-        <translation type="unfinished">Jern</translation>
+        <translation>Jern</translation>
     </message>
     <message>
         <source>Magnesium</source>
-        <translation type="unfinished">Magnesium</translation>
+        <translation>Magnesium</translation>
     </message>
     <message>
         <source>Nitrate</source>
-        <translation type="unfinished">Nitrat</translation>
+        <translation>Nitrat</translation>
     </message>
     <message>
         <source>Nitrite</source>
-        <translation type="unfinished">Nitrit</translation>
+        <translation>Nitrit</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Notater</translation>
+        <translation>Notater</translation>
     </message>
     <message>
         <source>Potassium</source>
-        <translation type="unfinished">Kalium</translation>
+        <translation>Kalium</translation>
     </message>
     <message>
         <source>Sodium</source>
-        <translation type="unfinished">Natrium</translation>
+        <translation>Natrium</translation>
     </message>
     <message>
         <source>Sulfate</source>
-        <translation type="unfinished">Sulfat</translation>
+        <translation>sulfat</translation>
     </message>
     <message>
         <source>No</source>
@@ -11719,87 +11719,87 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Yeasts</source>
-        <translation type="unfinished">Gær</translation>
+        <translation>Gær</translation>
     </message>
     <message>
         <source>Lab</source>
-        <translation type="unfinished">Producent</translation>
+        <translation>Producent</translation>
     </message>
     <message>
         <source>Attenuation</source>
-        <translation type="unfinished">Forgæringsgrad</translation>
+        <translation>Forgæring</translation>
     </message>
     <message>
         <source>Id</source>
-        <translation type="unfinished">Id</translation>
+        <translation>Id</translation>
     </message>
     <message>
         <source>Flocculation</source>
-        <translation type="unfinished">Flokkulering</translation>
+        <translation>Flokkulering</translation>
     </message>
     <message>
         <source>Alcohol Tolerance</source>
-        <translation type="unfinished">Alkoholtolerance</translation>
+        <translation>Alkoholtolerance</translation>
     </message>
     <message>
         <source>Typical Attenuation</source>
-        <translation type="unfinished">Typisk forgæringsgrad</translation>
+        <translation>Typisk forgæringsgrad</translation>
     </message>
     <message>
         <source>Max Attenuation</source>
-        <translation type="unfinished">Maks. forgæringsgrad</translation>
+        <translation>Maks. forgæringsgrad</translation>
     </message>
     <message>
         <source>Min Attenuation</source>
-        <translation type="unfinished">Min. forgæringsgrad</translation>
+        <translation>Min. forgæringsgrad</translation>
     </message>
     <message>
         <source>Best For</source>
-        <translation type="unfinished">Bedst til</translation>
+        <translation>Bedst til</translation>
     </message>
     <message>
         <source>Glucoamylase Positive</source>
-        <translation type="unfinished">Glucoamylase-positiv</translation>
+        <translation>Glucoamylase-positiv</translation>
     </message>
     <message>
         <source>Killer Neutral</source>
-        <translation type="unfinished">Dræberneutral</translation>
+        <translation>Dræberneutral</translation>
     </message>
     <message>
         <source>Killer Producing K1 Toxin</source>
-        <translation type="unfinished">Dræber, producerer K1-toksin</translation>
+        <translation>Frembringer K1 dræbertoxin</translation>
     </message>
     <message>
         <source>Killer Producing K28 Toxin</source>
-        <translation type="unfinished">Dræber, producerer K28-toksin</translation>
+        <translation>Frembringer K28 dræbertoxin</translation>
     </message>
     <message>
         <source>Killer Producing K2 Toxin</source>
-        <translation type="unfinished">Dræber, producerer K2-toksin</translation>
+        <translation>Frembringer K2 dræbertoxin</translation>
     </message>
     <message>
         <source>Killer Producing Klus Toxin</source>
-        <translation type="unfinished">Dræber, producerer Klus-toksin</translation>
+        <translation>Frembringer Klus dræbetoxin</translation>
     </message>
     <message>
         <source>Max Reuse</source>
-        <translation type="unfinished">Maks. genbrug</translation>
+        <translation>Maks. genanvendelse</translation>
     </message>
     <message>
         <source>Max Temperature</source>
-        <translation type="unfinished">Maks. temperatur</translation>
+        <translation>Maks. temperature</translation>
     </message>
     <message>
         <source>Min Temperature</source>
-        <translation type="unfinished">Min. temperatur</translation>
+        <translation>Min. temperatur</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished">Notater</translation>
+        <translation>Notater</translation>
     </message>
     <message>
         <source>Phenolic Off Flavor Positive</source>
-        <translation type="unfinished">Phenolisk bismag (POF+)</translation>
+        <translation>Phenoliske afvigende dufte positiv</translation>
     </message>
     <message>
         <source>No</source>
@@ -11807,7 +11807,7 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Yeast Purchases</source>
-        <translation type="unfinished">Gærkøb</translation>
+        <translation>Gær køb</translation>
     </message>
     <message>
         <source>Packet Size</source>
@@ -11969,27 +11969,27 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>New boil</source>
-        <translation type="unfinished">Ny kogning</translation>
+        <translation>Ny kogningsprofil</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Ny</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Gem</translation>
+        <translation>Gem</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished">ID i database</translation>
+        <translation>ID i database</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished">Du kan normalt ignorere dette, men det er nogle gange nyttigt til fejlfinding.</translation>
+        <translation>Du kan normalt ignorere dette, men det er nogle gange nyttigt til fejlfinding.</translation>
     </message>
 </context>
 <context>
@@ -12762,31 +12762,31 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Internal Diameter</source>
-        <translation type="unfinished">Indvendig diameter</translation>
+        <translation>Indre diameter</translation>
     </message>
     <message>
         <source>Opening Diameter</source>
-        <translation type="unfinished">Åbningsdiameter</translation>
+        <translation>Diameter af åbning</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Ny</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Gem</translation>
+        <translation>Gem</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished">ID i database</translation>
+        <translation>ID i database</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished">Du kan normalt ignorere dette, men det er nogle gange nyttigt til fejlfinding.</translation>
+        <translation>Du kan normalt ignorere dette, men det er nogle gange nyttigt til fejlfinding.</translation>
     </message>
     <message>
         <source>Adjustment factor for large batch hop utilization.  This value should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.</source>
@@ -13235,35 +13235,35 @@ faner</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Ny</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Gem</translation>
+        <translation>Gem</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <source>Fermentable Type</source>
-        <translation type="unfinished">Type af gærbar ingrediens</translation>
+        <translation>Gærbar ingrediens type</translation>
     </message>
     <message>
         <source>Total Inventory</source>
-        <translation type="unfinished">Samlet lagerbeholdning</translation>
+        <translation>Total på lager</translation>
     </message>
     <message>
         <source>Total amount in inventory</source>
-        <translation type="unfinished">Total mængde på lager</translation>
+        <translation>Total mængde på lager</translation>
     </message>
     <message>
         <source>Add Purchase</source>
-        <translation type="unfinished">Tilføj køb</translation>
+        <translation>Tilføj køb</translation>
     </message>
     <message>
         <source>Create a new stock purchase record for this fermentable</source>
-        <translation type="unfinished">Opret en ny registrering af lagerkøb for denne gærbare ingrediens</translation>
+        <translation>Lav en ny lager køb post for denne gærbare ingrediens</translation>
     </message>
     <message>
         <source>% Lactic Acid (by weight)</source>
@@ -13338,27 +13338,27 @@ faner</translation>
     </message>
     <message>
         <source>New fermentation</source>
-        <translation type="unfinished">Ny gæring</translation>
+        <translation>Ny gæringsprofil</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Ny</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Gem</translation>
+        <translation>Gem</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished">ID i database</translation>
+        <translation>ID i database</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished">Du kan normalt ignorere dette, men det er nogle gange nyttigt til fejlfinding.</translation>
+        <translation>Du kan normalt ignorere dette, men det er nogle gange nyttigt til fejlfinding.</translation>
     </message>
     <message>
         <source>What happens to the krausen (the foam on top of the fermenting beer), which carries away some bitterness.  Only used by the SMPH IBU formula.</source>
@@ -13740,27 +13740,27 @@ faner</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Ny</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Gem</translation>
+        <translation>Gem</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <source>Total Inventory</source>
-        <translation type="unfinished">Samlet lagerbeholdning</translation>
+        <translation>Total på lager</translation>
     </message>
     <message>
         <source>Add Purchase</source>
-        <translation type="unfinished">Tilføj køb</translation>
+        <translation>Tilføj køb</translation>
     </message>
     <message>
         <source>Create a new stock purchase record for this hop</source>
-        <translation type="unfinished">Opret en ny registrering af lagerkøb for denne humle</translation>
+        <translation>Lav en ny lager køb post for denne humle</translation>
     </message>
     <message>
         <source>Alpha Acid</source>
@@ -14327,7 +14327,7 @@ faner</translation>
     </message>
     <message>
         <source>Boil SG</source>
-        <translation>Massefylde ved kogning</translation>
+        <translation>Massefylde før kogning</translation>
     </message>
     <message>
         <source>FG</source>
@@ -14355,7 +14355,7 @@ faner</translation>
     </message>
     <message>
         <source>Extras</source>
-        <translation>Ekstra</translation>
+        <translation>Mere</translation>
     </message>
     <message>
         <source>Brewday</source>
@@ -14807,7 +14807,7 @@ faner</translation>
     </message>
     <message>
         <source>Optio&amp;ns</source>
-        <translation>&amp;Valgmuligheder</translation>
+        <translation>I&amp;ndstillinger</translation>
     </message>
     <message>
         <source>Ti&amp;mers</source>
@@ -14847,7 +14847,7 @@ faner</translation>
     </message>
     <message>
         <source>See Boil tab below</source>
-        <translation type="unfinished">Se fanen Kogning nedenfor</translation>
+        <translation>Se faneblad Kogning herunder</translation>
     </message>
     <message>
         <source>&amp;Copy Selected Item(s)</source>
@@ -14863,19 +14863,19 @@ faner</translation>
     </message>
     <message>
         <source>Mash Profiles</source>
-        <translation type="unfinished">Mæskeprofiler</translation>
+        <translation>Mæskning profiler</translation>
     </message>
     <message>
         <source>Boil Profiles</source>
-        <translation type="unfinished">Kogeprofiler</translation>
+        <translation>Kogning profiler</translation>
     </message>
     <message>
         <source>Fermentation Profiles</source>
-        <translation type="unfinished">Gæringsprofiler</translation>
+        <translation>Gæring profiler</translation>
     </message>
     <message>
         <source>&amp;Mash Profiles</source>
-        <translation type="unfinished">&amp;Mæskeprofiler</translation>
+        <translation>&amp;Mæskning profiler</translation>
     </message>
     <message>
         <source>&amp;Boil Profiles</source>
@@ -14895,15 +14895,15 @@ faner</translation>
     </message>
     <message>
         <source>Inventory</source>
-        <translation type="unfinished">Lager</translation>
+        <translation>Lager</translation>
     </message>
     <message>
         <source>Step-by-step instructions for brew day</source>
-        <translation type="unfinished">Trinvise instruktioner til bryggedagen</translation>
+        <translation>Trin for trin instruktioner for bryggedagen</translation>
     </message>
     <message>
         <source>W&amp;aters</source>
-        <translation type="unfinished">&amp;Vand</translation>
+        <translation>V&amp;and</translation>
     </message>
     <message>
         <source>&amp;Unit Conversion Tool</source>
@@ -15197,11 +15197,11 @@ faner</translation>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished">ID i database</translation>
+        <translation>ID i database</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished">Du kan normalt ignorere dette, men det er nogle gange nyttigt til fejlfinding.</translation>
+        <translation>Du kan normalt ignorere dette, men det er nogle gange nyttigt til fejlfinding.</translation>
     </message>
     <message>
         <source>Use for</source>
@@ -15213,43 +15213,43 @@ faner</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Ny</translation>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished">Gem og luk</translation>
+        <translation>Gem og luk</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Gem</translation>
+        <translation>Gem</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Annuller og luk</translation>
+        <translation>Annuller og luk</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <source>Total Mash Water</source>
-        <translation type="unfinished">Samlet mæskevand</translation>
+        <translation>Samlet volumen vand til mæskning</translation>
     </message>
     <message>
         <source>Total Time</source>
-        <translation type="unfinished">Samlet tid</translation>
+        <translation>Samlet varighed</translation>
     </message>
     <message>
         <source>Legacy</source>
-        <translation type="unfinished">Ældre</translation>
+        <translation>Forældet</translation>
     </message>
     <message>
         <source>These are old settings that still work but might be retired in a future version of the software as there are now other ways to achieve the same same result.</source>
-        <translation type="unfinished">Dette er gamle indstillinger, som stadig virker, men som måske udgår i en fremtidig version af programmet, da der nu er andre måder at opnå det samme resultat på.</translation>
+        <translation>Dette er gamle værdier, som stadig fungerer, men som evt. fjernes i fremtidige versioner af programmet, idet der nu er andre veje til at opnå samme resultat.</translation>
     </message>
     <message>
         <source>It is better to set this on the sparge step itself.</source>
-        <translation type="unfinished">Det er bedre at angive dette på selve spargningstrinnet.</translation>
+        <translation>Det anbefales at vælge denne i eftergydningstrinet.</translation>
     </message>
     <message>
         <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
@@ -15428,7 +15428,7 @@ faner</translation>
     </message>
     <message>
         <source>Step Number</source>
-        <translation type="unfinished">Trinnummer</translation>
+        <translation>Trin nr</translation>
     </message>
     <message>
         <source>If ticked, adjusting the mash (in the Mash Editor) will not change this amount (but will use it to work out other values, eg the water temperature).</source>
@@ -15566,31 +15566,31 @@ faner</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Ny</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Gem</translation>
+        <translation>Gem</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <source>Total Inventory</source>
-        <translation type="unfinished">Samlet lagerbeholdning</translation>
+        <translation>Total på lager</translation>
     </message>
     <message>
         <source>Total amount in inventory</source>
-        <translation type="unfinished">Total mængde på lager</translation>
+        <translation>Total mængde på lager</translation>
     </message>
     <message>
         <source>Add Purchase</source>
-        <translation type="unfinished">Tilføj køb</translation>
+        <translation>Tilføj køb</translation>
     </message>
     <message>
         <source>Create a new stock purchase record for this ingredient</source>
-        <translation type="unfinished">Opret en ny registrering af lagerkøb for denne ingrediens</translation>
+        <translation>Lav en ny lager køb post for denne ingrediens</translation>
     </message>
     <message>
         <source>Water Agent Properties</source>
@@ -16138,11 +16138,11 @@ faner</translation>
     </message>
     <message>
         <source>Recipe Snapshots</source>
-        <translation>Opskrift oversigt</translation>
+        <translation>Opskrift snapshot</translation>
     </message>
     <message>
         <source>Enable Automatic Snapshots</source>
-        <translation>Aktiver automatisk oversigt</translation>
+        <translation>Aktiver automatisk snapshot</translation>
     </message>
     <message>
         <source>Deleting a recipe</source>
@@ -16150,7 +16150,7 @@ faner</translation>
     </message>
     <message>
         <source>Deletes all the snapshots too</source>
-        <translation>Sletter også alle oversigter</translation>
+        <translation>Sletter også alle snapshots</translation>
     </message>
     <message>
         <source>Deletes only the recipe</source>
@@ -16182,31 +16182,31 @@ faner</translation>
     </message>
     <message>
         <source>Default Values</source>
-        <translation type="unfinished">Standardværdier</translation>
+        <translation>Standardværdier</translation>
     </message>
     <message>
         <source>Batch Size</source>
-        <translation type="unfinished">Batchstørrelse</translation>
+        <translation>Volumen af portion</translation>
     </message>
     <message>
         <source>Default batch size to set on new recipes</source>
-        <translation type="unfinished">Standard batchstørrelse for nye opskrifter</translation>
+        <translation>Standardvolumen for portion til nye opskrifter</translation>
     </message>
     <message>
         <source>Pre-Boil Size</source>
-        <translation type="unfinished">Forkogning volumen</translation>
+        <translation>Volumen før kogning</translation>
     </message>
     <message>
         <source>Default pre-boil size to set on new recipes</source>
-        <translation type="unfinished">Standard forkogningsvolumen for nye opskrifter</translation>
+        <translation>Standardvolumen før kogning til nye opskrifter</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Effektivitet</translation>
+        <translation>Effektivitet</translation>
     </message>
     <message>
         <source>Default efficiency to set on new recipes</source>
-        <translation type="unfinished">Standard effektivitet for nye opskrifter</translation>
+        <translation>Standardeffektivitet til nye opskrifter</translation>
     </message>
     <message>
         <source>Boil Time</source>
@@ -16337,7 +16337,7 @@ Kun mIBU og SMPH giver IBU for humle tilsat efter slukning af varmen (fx whirlpo
     </message>
     <message>
         <source>Output</source>
-        <translation>Udskrift</translation>
+        <translation>Uddata</translation>
     </message>
     <message>
         <source>Billions of Yeast Cells Required</source>
@@ -17079,15 +17079,15 @@ Kun mIBU og SMPH giver IBU for humle tilsat efter slukning af varmen (fx whirlpo
     </message>
     <message>
         <source>Supplier</source>
-        <translation type="unfinished">Forhandler</translation>
+        <translation>Forhandler</translation>
     </message>
     <message>
         <source>Ordered</source>
-        <translation type="unfinished">Bestilt</translation>
+        <translation>Bestilt</translation>
     </message>
     <message>
         <source>Date</source>
-        <translation type="unfinished">Dato</translation>
+        <translation>Dato</translation>
     </message>
     <message>
         <source>dd MMM yyyy</source>
@@ -17095,43 +17095,43 @@ Kun mIBU og SMPH giver IBU for humle tilsat efter slukning af varmen (fx whirlpo
     </message>
     <message>
         <source>Amount</source>
-        <translation type="unfinished">Mængde</translation>
+        <translation>Mængde</translation>
     </message>
     <message>
         <source>Amount ordered</source>
-        <translation type="unfinished">Bestilt mængde</translation>
+        <translation>Mængde bestilt</translation>
     </message>
     <message>
         <source>Received</source>
-        <translation type="unfinished">Modtaget</translation>
+        <translation>Modtaget</translation>
     </message>
     <message>
         <source>Amount received</source>
-        <translation type="unfinished">Modtaget mængde</translation>
+        <translation>Mængde modtaget</translation>
     </message>
     <message>
         <source>Whether the amount is weight or volume</source>
-        <translation type="unfinished">Om mængden er vægt eller volumen</translation>
+        <translation>Om mængde er masse eller volumen</translation>
     </message>
     <message>
         <source>Amount Type</source>
-        <translation type="unfinished">Mængdetype</translation>
+        <translation>Mængdeangivelse</translation>
     </message>
     <message>
         <source>Uses</source>
-        <translation type="unfinished">Forbrug</translation>
+        <translation>Anvendelse</translation>
     </message>
     <message>
         <source>Amount Remaining</source>
-        <translation type="unfinished">Resterende mængde</translation>
+        <translation>Mængde til overs</translation>
     </message>
     <message>
         <source>Best Before</source>
-        <translation type="unfinished">Bedst før</translation>
+        <translation>Bedst før dato</translation>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished">ID i database</translation>
+        <translation>ID i database</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
@@ -17151,27 +17151,27 @@ Kun mIBU og SMPH giver IBU for humle tilsat efter slukning af varmen (fx whirlpo
     </message>
     <message>
         <source>Shipping Cost</source>
-        <translation type="unfinished">Forsendelsesomkostninger</translation>
+        <translation>Forsendelsesomkostninger</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Ny</translation>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished">Gem og luk</translation>
+        <translation>Gem og luk</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Gem</translation>
+        <translation>Gem</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Annuller og luk</translation>
+        <translation>Annuller og luk</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <source>Note</source>
@@ -17377,7 +17377,7 @@ Kun mIBU og SMPH giver IBU for humle tilsat efter slukning af varmen (fx whirlpo
     <name>stockUseIngredientEditor</name>
     <message>
         <source>Date</source>
-        <translation type="unfinished">Dato</translation>
+        <translation>Dato</translation>
     </message>
     <message>
         <source>dd MMM yyyy</source>
@@ -17385,55 +17385,55 @@ Kun mIBU og SMPH giver IBU for humle tilsat efter slukning af varmen (fx whirlpo
     </message>
     <message>
         <source>Reason</source>
-        <translation type="unfinished">Årsag</translation>
+        <translation>Årsag</translation>
     </message>
     <message>
         <source>Change type</source>
-        <translation type="unfinished">Skift type</translation>
+        <translation>Skift type</translation>
     </message>
     <message>
         <source>Amount</source>
-        <translation type="unfinished">Mængde</translation>
+        <translation>Mængde</translation>
     </message>
     <message>
         <source>Amount used</source>
-        <translation type="unfinished">Brugt mængde</translation>
+        <translation>Mængde brugt</translation>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished">ID i database</translation>
+        <translation>ID i database</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished">Du kan normalt ignorere dette, men det er nogle gange nyttigt til fejlfinding.</translation>
+        <translation>Du kan normalt ignorere dette, men det er nogle gange nyttigt til fejlfinding.</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Ny</translation>
     </message>
     <message>
         <source>Save and close</source>
-        <translation type="unfinished">Gem og luk</translation>
+        <translation>Gem og luk</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Gem</translation>
+        <translation>Gem</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Annuller og luk</translation>
+        <translation>Annuller og luk</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <source>Comment</source>
-        <translation type="unfinished">Kommentar</translation>
+        <translation>Kommentar</translation>
     </message>
     <message>
         <source>Recipe</source>
-        <translation type="unfinished">Opskrift</translation>
+        <translation>Opskrift</translation>
     </message>
 </context>
 <context>
@@ -17545,7 +17545,7 @@ Kun mIBU og SMPH giver IBU for humle tilsat efter slukning af varmen (fx whirlpo
     <name>strikeWaterDialog</name>
     <message>
         <source>Strike Water Calculator</source>
-        <translation>Vand til tilsætning til malt beregner</translation>
+        <translation>Beregning af vand til tilsætning af malt</translation>
     </message>
     <message>
         <source>Initial Infusion</source>
@@ -17736,19 +17736,19 @@ Kun mIBU og SMPH giver IBU for humle tilsat efter slukning af varmen (fx whirlpo
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Ny</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished">ID i database</translation>
+        <translation>ID i database</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished">Du kan normalt ignorere dette, men det er nogle gange nyttigt til fejlfinding.</translation>
+        <translation>Du kan normalt ignorere dette, men det er nogle gange nyttigt til fejlfinding.</translation>
     </message>
     <message>
         <source>Color</source>
@@ -18030,27 +18030,27 @@ Kun mIBU og SMPH giver IBU for humle tilsat efter slukning af varmen (fx whirlpo
     </message>
     <message>
         <source>New water</source>
-        <translation type="unfinished">Nyt vand</translation>
+        <translation>Ny vandprofil</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Ny</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Gem</translation>
+        <translation>Gem</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <source>ID in database</source>
-        <translation type="unfinished">ID i database</translation>
+        <translation>ID i database</translation>
     </message>
     <message>
         <source>You can normally ignore this, but it&apos;s sometimes useful for debugging.</source>
-        <translation type="unfinished">Du kan normalt ignorere dette, men det er nogle gange nyttigt til fejlfinding.</translation>
+        <translation>Du kan normalt ignorere dette, men det er nogle gange nyttigt til fejlfinding.</translation>
     </message>
 </context>
 <context>
@@ -18240,7 +18240,7 @@ Kun mIBU og SMPH giver IBU for humle tilsat efter slukning af varmen (fx whirlpo
     </message>
     <message>
         <source>Extras</source>
-        <translation>Ekstra</translation>
+        <translation>Mere</translation>
     </message>
     <message>
         <source>Min Attenuation (%)</source>
@@ -18344,27 +18344,27 @@ Kun mIBU og SMPH giver IBU for humle tilsat efter slukning af varmen (fx whirlpo
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">Ny</translation>
+        <translation>Ny</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Gem</translation>
+        <translation>Gem</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <source>Total Inventory</source>
-        <translation type="unfinished">Samlet lagerbeholdning</translation>
+        <translation>Total på lager</translation>
     </message>
     <message>
         <source>Add Purchase</source>
-        <translation type="unfinished">Tilføj køb</translation>
+        <translation>Tilføj køb</translation>
     </message>
     <message>
         <source>Create a new stock purchase record for this yeast</source>
-        <translation type="unfinished">Opret en ny registrering af lagerkøb for denne gær</translation>
+        <translation>Lav en ny lager køb post for denne gær</translation>
     </message>
     <message>
         <source>Packet Size</source>

@@ -5,7 +5,7 @@
 # So, if a change is deliberate (eg because we have corrected or improved a formula) then update this file by running, from
 # the build directory:
 #
-#    DEFAULT_RECIPE_RESULTS_FILE=../testData/defaultRecipeResults.csv ./brewken_tests RecipeCalcTests testDefaultRecipes
+#    DEFAULT_RECIPE_RESULTS_FILE=../testData/defaultRecipeResults.csv ./brewtarget_tests RecipeCalcTests testDefaultRecipes
 #
 # (setting QT_QPA_PLATFORM=offscreen if there is no display).  The test will still fail that time, but should pass the next
 # time it is run.  Then check that the differences in this file are what you would expect before committing it.
