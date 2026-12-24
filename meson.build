@@ -1701,6 +1701,17 @@ exportedVariables = {
    'CONFIG_APPLICATION_ID' : applicationId,
 
    #
+   # Version of the KDE Platform and SDK (which give us Qt) to use for building the Flatpak.  This is needed both in the
+   # Flatpak manifest (see packaging/linux/flatpackManifest.in.yml) and in the script that installs the Platform and SDK
+   # before the build (see scripts/btContainerApps.py), so we set it here, and only here, to ensure they always match.
+   #
+   # Flatpak has no way of saying "use the latest version", so we have to update this by hand from time to time.  When
+   # there is a newer version, Flatpak Linter (which we run as part of the Flatpak build) gives a warning, but not an
+   # error: "runtime-update-available-to-org.kde.Platform-...".
+   #
+   'CONFIG_FLATPAK_KDE_VERSION' : '6.12',
+
+   #
    # On Windows and Mac, the external packaging step (managed by the `bt` build tool script) needs to know about all the
    # non-Qt shared libraries on which we depend.
    #

@@ -23,7 +23,7 @@
 #
 id:  @CONFIG_APPLICATION_ID@
 runtime: org.kde.Platform   # Using KDE here gives us Qt libraries
-runtime-version: "6.11"     # Should match runtimeVersion in scripts/btContainerApps.py
+runtime-version: "@CONFIG_FLATPAK_KDE_VERSION@"     # Set in meson.build
 sdk: org.kde.Sdk            # SDK needs to correspond with runtime
 command: @CONFIG_APPLICATION_NAME_LC@     # This is just the executable called to run the application -- in our case the
                                           # application itself
