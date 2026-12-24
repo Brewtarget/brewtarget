@@ -1409,10 +1409,10 @@ namespace {
    }
 
    //
-   // A dotBeer fermentable must have at least one of yield_fine_grind, yield_coarse_grind and yield_potential.  All
-   // three are optional for us, and, eg, a fermentable with a yield of 0 (such as rice hulls) read in from BeerXML will
-   // have none of them set (because we treat BeerXML YIELD of 0 as "not set").  So, if none is set, we write a fine
-   // grind yield of 0, which is what Fermentable::effectiveFineGrindYield_pct and the calculations assume anyway.
+   // A dotBeer fermentable must have at least one of yield_fine_grind, yield_coarse_grind and yield_potential.  We have
+   // the same rule (see Fermentable::hasYield), so we shouldn't have any fermentables without a yield.  But this is a
+   // safety net to ensure that, if we do, we still write a valid file.  If no yield is set, we write a fine grind yield
+   // of 0, which is what the calculations assume anyway.
    //
    template<> void tidyJson<Fermentable>(boost::json::array & outputArray) {
       for (auto & fermentableValue : outputArray) {

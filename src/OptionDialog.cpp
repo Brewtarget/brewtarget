@@ -1031,7 +1031,7 @@ OptionDialog::OptionDialog(QWidget * parent) :
    SMART_FIELD_INIT_FS(OptionDialog, label_defaultBatchSize_l  , lineEdit_defaultBatchSize_l  , double, Measurement::PhysicalQuantity::Volume, 2);
    SMART_FIELD_INIT_FS(OptionDialog, label_defaultPreBoilSize_l, lineEdit_defaultPreBoilSize_l, double, Measurement::PhysicalQuantity::Volume, 2);
    SMART_FIELD_INIT_FS(OptionDialog, label_defaultBoilTime     , lineEdit_defaultBoilTime     , double, Measurement::PhysicalQuantity::Time  , 0);
-   SMART_FIELD_INIT_FS(OptionDialog, label_defaultEfficiency   , lineEdit_defaultEfficiency   , double, NonPhysicalQuantity::Percentage      , 1);
+   SMART_FIELD_INIT   (OptionDialog, label_defaultEfficiency   , lineEdit_defaultEfficiency   , Recipe, PropertyNames::Recipe::efficiency_pct, 1);
 
    // populate the combo boxes on the logging tab
    this->pimpl->configure_logging();

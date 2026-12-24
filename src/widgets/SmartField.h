@@ -285,7 +285,8 @@ public:
    Measurement::Amount getNonOptCanonicalAmt(bool * ok = nullptr) const;
 
    /**
-    * \brief As \c getNonOptCanonicalAmt but for optional fields
+    * \brief As \c getNonOptCanonicalAmt but for optional fields.  Returns \c std::nullopt if the field is blank or
+    *        if we can't get a number from what's in it.
     */
    std::optional<Measurement::Amount> getOptCanonicalAmt() const;
 
@@ -323,8 +324,8 @@ public:
     * \brief As \c getNonOptValue but for std::optional values
     *
     *        NOTE: If the field holds a \c PhysicalQuantity or \c PhysicalQuantities then this will return the same
-    *              value as \c this->toCanonical().quantity() for a non-blank field and \c std::nullopt for a blank
-    *              field.
+    *              value as \c this->toCanonical().quantity() for a field containing a valid amount and \c std::nullopt
+    *              for a field that is blank or that we can't parse.
     *
     *        Valid instantiations are \c int, \c unsigned \c int, \c double
     *
@@ -337,6 +338,8 @@ public:
     * \brief When the user has finished entering some text, this function does the corrections, eg if the field is set
     *        to show US Customary volumes and user enters an amount in liters (aka litres) then we need to convert it to
     *        display in pints or quarts etc.
+    *
+    *        If the text does not contain a number, then an optional field will be blanked and a required one set to 0.
     *
     *        It is a coding error to call this version of the function when field type is \c NonPhysicalQuantity
     *
@@ -356,6 +359,13 @@ public:
     *        \c correctEnteredText(SmartAmounts::ScaleInfo), via \c SmartLabel::changedUnitsOrPrecision.)
     */
    void redisplayWithNewPrecision();
+
+   /**
+    * \brief For a field holding a \c PhysicalQuantity, redisplay the current value after the user has changed language,
+    *        as the names of some units (eg "days") are different in different languages.  Subclasses call this from
+    *        their override of \c QWidget::changeEvent.
+    */
+   void redisplayInNewLanguage();
 
 private:
    // Private implementation details - see https://herbsutter.com/gotw/_100/

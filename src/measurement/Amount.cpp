@@ -101,11 +101,6 @@ namespace Measurement {
       return this->unit->toCanonical(this->quantity);
    }
 
-   void Amount::sanitise() {
-      this->quantity = this->unit->sanitise(this->quantity);
-      return;
-   }
-
    Amount Amount::operator+(Amount const & other) const {
       PhysicalQuantity const physicalQuantity = this->unit->getPhysicalQuantity();
       if (physicalQuantity != other.unit->getPhysicalQuantity()) {

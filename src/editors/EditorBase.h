@@ -35,6 +35,7 @@
 #include "BtHorizontalTabs.h"
 #include "database/ObjectStoreWrapper.h"
 #include "editors/EditorBaseField.h"
+#include "Localization.h"
 #include "model/Folder.h"
 #include "model/LockablePropertyBase.h"
 #include "model/NamedEntity.h"
@@ -570,7 +571,7 @@ public:
       if (this->m_newItemForRecipe == this->m_editItem) {
          // Special case where we created a new item that will be added to the current recipe when the user clicks Save
          bar.setState(
-            EditorTranslations::tr("This new %1 will be used by this recipe when you click Save.").arg(NE::localisedName().toLower()),
+            EditorTranslations::tr("This new %1 will be used by this recipe when you click Save.").arg(Localization::nameForMidSentence(NE::localisedName())),
             false,
             false,
             false
@@ -711,7 +712,7 @@ public:
       if (!this->m_editItem) {
          return;
       }
-      QString const itemType = NE::localisedName().toLower();
+      QString const itemType = Localization::nameForMidSentence(NE::localisedName());
       QMessageBox messageBox{&this->derived()};
       messageBox.setIcon(QMessageBox::Warning);
       messageBox.setWindowTitle(EditorTranslations::tr("Unlock %1?").arg(itemType));
@@ -832,7 +833,7 @@ public:
             QMessageBox::warning(
                &this->derived(),
                EditorTranslations::tr("Name Required"),
-               EditorTranslations::tr("Please give this %1 a name before saving.").arg(NE::localisedName().toLower())
+               EditorTranslations::tr("Please give this %1 a name before saving.").arg(Localization::nameForMidSentence(NE::localisedName()))
             );
             nameEdit->setFocus();
             return false;
@@ -1268,7 +1269,7 @@ public:
             QMessageBox::information(
                &this->derived(),
                EditorTranslations::tr("Recipe is locked"),
-               EditorTranslations::tr("This recipe is locked, so you cannot add a %1 to it.").arg(NE::localisedName().toLower())
+               EditorTranslations::tr("This recipe is locked, so you cannot add a %1 to it.").arg(Localization::nameForMidSentence(NE::localisedName()))
             );
             return;
          }

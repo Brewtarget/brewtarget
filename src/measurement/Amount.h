@@ -95,9 +95,6 @@ namespace Measurement {
       //! Convenience function for converting this Amount to canonical units (via \c Unit::toCanonical)
       Amount toCanonical() const;
 
-      //! Convenience function for sanitising \c quantity via \c unit->sanitise.  NB Not const!
-      void sanitise();
-
       /**
        * \brief We allow addition of two Amounts.  The result will be in canonical units.
        *

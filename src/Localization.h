@@ -20,6 +20,8 @@
 #define LOCALIZATION_H
 #pragma once
 
+#include <optional>
+
 #include <QDate>
 #include <QIcon>
 #include <QLocale>
@@ -129,6 +131,20 @@ namespace Localization {
    QString getSystemLanguage();
 
    /**
+    * \brief Given the (translated) name of a type of thing, eg "Hop", returns the version of it to use in the middle of a
+    *        sentence, eg "hop" in "Please give this hop a name before saving."
+    *
+    *        For most languages, this just means converting to lower case, but, in German, nouns always start with a
+    *        capital letter, so we need to leave the name as it is.
+    *
+    * \param name
+    * \param twoLetterLanguage ISO 639-1 language code.  This is a parameter mainly so that we can unit test different
+    *                          languages.
+    */
+   QString nameForMidSentence(QString const & name,
+                              QString const & twoLetterLanguage = Localization::getCurrentLanguage());
+
+   /**
     * \brief Convert a \c QString to a \c double, if possible using the default locale and if not using the C locale.
     *
     *        Qt5 changed how QString::toDouble() works in that it will always convert in the C locale.  We are
@@ -175,6 +191,38 @@ namespace Localization {
     * \returns \c true if the supplied string has units, \c false otherwise
     */
    bool hasUnits(QString qstr);
+
+   /**
+    * \brief Return type for \c findNumber
+    */
+   struct NumberInText {
+      //! The number, including its sign, if any
+      double value;
+      //! Where in the text the number (including its sign, if any) starts
+      qsizetype start;
+      //! Index of the first character after the number
+      qsizetype end;
+   };
+
+   /**
+    * \brief Find the first number in some text typed in by the user.  This is a lot more forgiving than \c toDouble.
+    *        Specifically:
+    *
+    *           • Either '.' or ',' is accepted as the decimal separator, whatever the locale, \b unless what the user
+    *             typed is a valid way of writing a whole number with thousands separators in the current locale.  Eg
+    *             "5,2" is always 5.2, but "1,500" is 1500 in the USA and 1.5 in France.  Note that "0,750" is always
+    *             0.75, because no-one writes a thousands separator after a leading 0.
+    *           • Spaces and apostrophes are always accepted as thousands separators, eg "1 000" and "1'000".
+    *           • Common fractions are accepted, eg "1/2", "1 1/2", "½" and "1½".
+    *           • The number can be negative.  (It is for the caller to decide whether this is valid.)
+    *
+    * \param text
+    * \param locale This is a parameter mainly so that we can unit test different locales
+    *
+    * \return \c std::nullopt if there is no number, or if the first thing that looks like a number does not make sense
+    *         (eg "1.2.3")
+    */
+   std::optional<NumberInText> findNumber(QString const & text, QLocale const & locale = Localization::getLocale());
 
    /**
     * \brief Load default translation file if necessary (usually only the first time ever the software is run).

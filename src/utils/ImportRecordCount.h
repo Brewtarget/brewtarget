@@ -20,6 +20,7 @@
 #include <QCoreApplication> // For Q_DECLARE_TR_FUNCTIONS
 #include <QMap>
 #include <QString>
+#include <QStringList>
 #include <QTextStream>
 
 /**
@@ -56,8 +57,18 @@ public:
    void processedOk(QString recordName);
 
    /**
+    * \brief Call this to mark that we successfully saved a record, but had to change something in it that the user
+    *        should know about.  (This is in addition to calling \c processedOk.)
+    * \param warning    Description, already translated, of what we did, worded so that it makes sense when followed by
+    *                   a colon and a list of names -- eg "These fermentables have no yield in the file, so it has been
+    *                   set to 0".  Records with the same warning are grouped together.
+    * \param entityName The name of the individual thing we changed -- eg "Pale Malt"
+    */
+   void changedOnImport(QString const & warning, QString const & entityName);
+
+   /**
     * \brief Construct a user-readable string summarising how many records of each type were skipped and/or successfully
-    *        processed.
+    *        processed, plus any warnings from \c changedOnImport.
     * \param userMessage Where to write the text suitable for showing on-screen to the user
     * \return \b false if no records at all were skipped or processed, \b true otherwise
     */
@@ -66,6 +77,8 @@ public:
 private:
    QMap<QString, int> skips;
    QMap<QString, int> oks;
+   //! Key is the warning, value is the names of the things to which it applies
+   QMap<QString, QStringList> warnings;
 };
 
 #endif

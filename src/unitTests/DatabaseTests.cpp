@@ -327,6 +327,27 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    QVERIFY(setUpMash(7, notSet, 0.12));
    QVERIFY(setUpRecipe(9, 7, 7));
 
+   //
+   // Fermentables with different combinations of yields.  Only the first one, which has none, should get changed.
+   //
+   QList<int> const fermentableIds = firstIds(connection, "fermentable", 4);
+   QCOMPARE(fermentableIds.size(), 4);
+   auto setUpFermentable = [&](int const index,
+                               QVariant const fineGrindYield,
+                               QVariant const coarseGrindYield,
+                               QVariant const potentialYield) {
+      return runQuery(
+         connection,
+         "UPDATE fermentable SET fine_grind_yield_pct = ?, coarse_grind_yield_pct = ?, potential_yield_sg = ? "
+         "WHERE id = ?",
+         {fineGrindYield, coarseGrindYield, potentialYield, fermentableIds.at(index)}
+      );
+   };
+   QVERIFY(setUpFermentable(0, notSet, notSet, notSet));
+   QVERIFY(setUpFermentable(1, 80.0  , notSet, notSet));
+   QVERIFY(setUpFermentable(2, notSet, 78.0  , notSet));
+   QVERIFY(setUpFermentable(3, notSet, notSet, 1.037 ));
+
    QVERIFY(DatabaseSchemaHelper::migrate(Database::instance(Database::DbType::SQLite),
                                          lastSchemaVersionWithMashTunFigures,
                                          DatabaseSchemaHelper::latestVersion,
@@ -473,6 +494,21 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    QVERIFY(packetSizeCheck.next());
    QVERIFY2(packetSizeCheck.value(0).toInt() == 0,
             "Upgraded yeasts should have no packet size and a packet size unit of kilograms");
+
+   //
+   // Fermentables with no yield should have been given a fine grind yield of 0, and others left alone -- see
+   // migrate_to_25.
+   //
+   auto fineGrindYield = [&](int const index) {
+      QSqlQuery query{connection};
+      query.prepare("SELECT fine_grind_yield_pct FROM fermentable WHERE id = ?");
+      query.addBindValue(fermentableIds.at(index));
+      return (query.exec() && query.next()) ? query.value(0) : QVariant{"Error reading yield"};
+   };
+   QVERIFY2(isValue(fineGrindYield(0),  0.0), "Fermentable without yield not given a yield of 0");
+   QVERIFY2(isValue(fineGrindYield(1), 80.0), "Existing fine grind yield changed");
+   QVERIFY2(isUnset(fineGrindYield(2)), "Fine grind yield set on fermentable with coarse grind yield");
+   QVERIFY2(isUnset(fineGrindYield(3)), "Fine grind yield set on fermentable with potential yield");
 
    //
    // Every stock purchase should have at least one of date ordered and date received -- see migrate_to_25.  (Old

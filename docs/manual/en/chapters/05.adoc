@@ -25,7 +25,7 @@ Chapter 2).  If you change, say, a hop's alpha acid, every recipe that uses that
 
 === Fermentables
 
-image::screenshots/fermentableEditor.png["The Extras tab of the Fermentable editor",pdfwidth=75%]
+image::screenshots/fermentableEditor.png["The Fermentable editor",pdfwidth=75%]
 
 The fields that matter most are:
 
@@ -42,12 +42,15 @@ The colour of the fermentable, as given by the maltster.  Maltsters in Europe us
 °Lovibond.  You can enter either: right-click the *Color* label to choose the units (see *Units and Precision* in
 Chapter 2).
 
-*Extract Yield Dry Basis Fine Grind* (on the *Extras* tab)::
+*Extract Yield Dry Basis Fine Grind*::
 How much extract the fermentable gives, as a percentage of its dry weight.  Maltsters' specification sheets give this
 as "extract, fine grind, dry basis" or similar, often abbreviated to DBFG; typical figures are around 80% for pale malt
-and 100% for sugar.  If you only have the coarse grind figure, enter that and the *Coarse/Fine Diff* (on the first
-tab) instead.  If you only have a *Potential yield* (the gravity of one pound in one US gallon, eg 1.037), enter that.
-{app-name} uses the first of these it finds, in that order.
+and 100% for sugar.  If you only have the coarse grind figure, enter that and the *Coarse/Fine Diff* instead.  If you
+only have a *Potential yield* (the gravity of one pound in one US gallon, eg 1.037), enter that.  {app-name} uses the
+first of these it finds, in that order.
++
+You have to enter at least one of these, as otherwise {app-name} cannot calculate the gravity of a recipe that uses the
+fermentable.  If a fermentable does not add any extract, eg rice hulls, enter 0.
 
 *Moisture (%)*::
 Reduces the yield, as the yield is per dry weight.  Usually 2--5% for malt.

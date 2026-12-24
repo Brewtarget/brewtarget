@@ -73,6 +73,40 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   kettle souring) were counted towards the mash pH, and could be changed by the water Auto-Adjust, if the mash and
   sparge water were treated together.  They now count towards the final water profile only, and are left alone.  (This
   changes the predicted mash pH of recipes with such additions, eg BeerXML recipes with salts marked for the boil.)
+* Every fermentable now has to have at least one of fine grind yield, coarse grind yield and potential yield (which can
+  be 0, eg for rice hulls).  These fields are now on the first tab of the fermentable editor.  If a fermentable in a
+  BeerXML or BeerJSON file has no yield, its yield is set to 0, and you are told about it if this looks like it might be
+  wrong.  Existing fermentables with no yield are given a yield of 0, which does not change any recipes
+  [1164](https://github.com/Brewtarget/brewtarget/issues/1164)
+* The fermentable editor no longer accepts yields that cannot be right (eg a fine grind yield over 100%, or a potential
+  yield of 37 instead of 1.037)
+* Entering something that isn't a number in an optional field that has units (eg potential yield) now leaves the field
+  blank instead of setting it to 0
+* When you type an amount:
+    - Many more ways of writing units are recognised, eg "10 grams", "2 lbs", "50 cl", "8 fl oz", "2 h", "12 °P",
+      "10 °L"
+    - If the units are not recognised (or are the wrong sort, eg litres for a mass), the amount is no longer accepted.
+      Previously, the units were ignored, so, eg, "10 grams" was treated as 10 kg in a field showing kilograms
+    - Amounts such as "1 lb 4 oz", "1h30" and "1 1/2 lb" now work.  Previously, everything after the first number and
+      unit was ignored
+    - You can use either "." or "," as the decimal separator, except where it would be a thousands separator in your
+      country (eg "1,500" is still 1500 in the USA).  This is also true for prices
+    - Minus signs are no longer ignored, so you can enter temperatures below zero.  Negative amounts are not accepted
+      for things that cannot be negative
+    - More typing shortcuts are recognised and corrected: 18 or 1018 for a specific gravity of 1.018, 52 for a pH of
+      5.2, 0.75 for an efficiency, yield or attenuation of 75%, and 500 for a specific heat capacity of 500 J/kg·K in a
+      field showing c/g·C.  This also works in tables now, not just in editors.  A number that is far too big for a
+      gravity or pH, and that we can't make sense of, is no longer accepted
+    - If you use metric units, "5 gal" now means US gallons.  Previously it meant Imperial gallons in most places, but
+      US gallons in the unit converter.  Similarly for pints, fluid ounces, etc.  If your settings are for Imperial
+      volumes then it means Imperial gallons, as before
+* The unit converter can now convert between two units that are both different from your settings, eg from gallons to
+  fluid ounces if you normally use litres
+* The names of units, such as "days", are now shown in your language, and you can type them in either your language or
+  English
+* Corrected many old translations, including ones that stopped keyboard shortcuts such as Ctrl+Q from working in Chinese
+  and Danish, and nouns losing their capital letters in some messages in German.  Also corrected currency names in Italian and Estonian, many of which were shown against the wrong currency.
+* Carbonation by mass is now correctly labelled as g/L instead of mg/L (the amounts themselves were already in g/L)
 * Souring mash steps are now exported to BeerXML as "Temperature" steps rather than "Decoction" (which means boiling
   part of the mash).  BeerXML has no way to record souring or pH, so use dotBeer or BeerJSON to keep these
 

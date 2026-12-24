@@ -45,6 +45,13 @@ class FermentableEditor : public QDialog,
    Q_OBJECT
 
    EDITOR_COMMON_DECL(Fermentable, FermentableEditorOptions)
+
+public:
+   /**
+    * \brief Overrides \c EditorBase::validateBeforeSave to insist that the fermentable has a yield.  See
+    *        \c Fermentable::hasYield.
+    */
+   bool validateBeforeSave();
 };
 
 #endif

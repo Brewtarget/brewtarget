@@ -90,13 +90,15 @@
     <name>BeerColorWidget</name>
     <message>
         <source>Glass Width</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Šířka sklenice</translation>
     </message>
     <message>
         <source>Color bar (above) is as seen through %1 of beer.
 Double-click for default (as used in BJCP color guide).
 Right-click to choose units.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Barevný pruh (výše) ukazuje barvu při pohledu skrz %1 piva.
+Dvojitým kliknutím nastavíte výchozí hodnotu (podle barevné příručky BJCP).
+Kliknutím pravým tlačítkem zvolíte jednotky.</translation>
     </message>
 </context>
 <context>
@@ -912,11 +914,11 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>What you have in stock of the ingredients for this recipe, and what you would need to buy to brew it.  This uses the number of batches and other settings from the Stock Check tab.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jaké přísady pro tento recept máte v zásobě a co byste museli dokoupit, abyste ho mohli uvařit. Použije se počet várek a další nastavení z karty Kontrola zásob.</translation>
     </message>
     <message>
         <source>Stock Check</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kontrola zásob</translation>
     </message>
 </context>
 <context>
@@ -930,7 +932,7 @@ Right-click to choose units.</source>
     <name>BtTableModel</name>
     <message>
         <source>Columns</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sloupce</translation>
     </message>
 </context>
 <context>
@@ -1245,6 +1247,10 @@ Right-click to choose units.</source>
     <message>
         <source>Import (from dotBeer, BeerXML or BeerJSON)</source>
         <translation type="unfinished">Import (z dotBeer, BeerXML nebo BeerJSON)</translation>
+    </message>
+    <message>
+        <source>Export (to dotBeer)</source>
+        <translation type="unfinished">Export (do dotBeer)</translation>
     </message>
 </context>
 <context>
@@ -2511,15 +2517,15 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Sierra Leonean Leone</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sierraleonský leone</translation>
     </message>
     <message>
         <source>Leone</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Leone</translation>
     </message>
     <message>
         <source>Venezuelan Digital Bolívar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Venezuelský digitální bolívar</translation>
     </message>
 </context>
 <context>
@@ -2693,11 +2699,11 @@ Klikněte na „OK“ pro ukončení %2, abyste mohli aktualizovat na novější
     <name>EditorBase</name>
     <message>
         <source>Unsaved Changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Neuložené změny</translation>
     </message>
     <message>
         <source>You have made changes to %1 &quot;%2&quot; that have not been saved.  Discard them?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Položka %1 „%2“ obsahuje neuložené změny. Zahodit je?</translation>
     </message>
 </context>
 <context>
@@ -2741,6 +2747,34 @@ Klikněte na „OK“ pro ukončení %2, abyste mohli aktualizovat na novější
     <message>
         <source>%1 for %2</source>
         <translation type="unfinished">%1 pro %2</translation>
+    </message>
+    <message>
+        <source>Name Required</source>
+        <translation type="unfinished">Název je povinný</translation>
+    </message>
+    <message>
+        <source>Please give this %1 a name before saving.</source>
+        <translation type="unfinished">Před uložením zadejte název (%1).</translation>
+    </message>
+    <message>
+        <source>Step %1</source>
+        <translation type="unfinished">Krok %1</translation>
+    </message>
+    <message>
+        <source>New %1</source>
+        <translation type="unfinished">Nová položka: %1</translation>
+    </message>
+    <message>
+        <source>Edit %1</source>
+        <translation type="unfinished">Upravit %1</translation>
+    </message>
+    <message>
+        <source>New %1 &apos;%2&apos;</source>
+        <translation type="unfinished">Nová položka: %1 „%2“</translation>
+    </message>
+    <message>
+        <source>Edit %1 &apos;%2&apos;</source>
+        <translation type="unfinished">Upravit %1 „%2“</translation>
     </message>
 </context>
 <context>
@@ -3009,11 +3043,11 @@ Klikněte na „OK“ pro ukončení %2, abyste mohli aktualizovat na novější
     </message>
     <message>
         <source>Hop Absorption (Leaf)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Absorpce chmelem (hlávky)</translation>
     </message>
     <message>
         <source>Hop Absorption (Pellets)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Absorpce chmelem (granule)</translation>
     </message>
 </context>
 <context>
@@ -3528,6 +3562,10 @@ Klikněte na „OK“ pro ukončení %2, abyste mohli aktualizovat na novější
         <source>Fermentable by yeast (%)</source>
         <translation type="unfinished">Zkvasitelné kvasnicemi (%)</translation>
     </message>
+    <message>
+        <source>These fermentables have no yield in the file, so it has been set to 0</source>
+        <translation type="unfinished">U těchto surovin není v souboru uvedena výtěžnost, proto byla nastavena na 0</translation>
+    </message>
 </context>
 <context>
     <name>FermentableDialog</name>
@@ -3577,6 +3615,38 @@ Klikněte na „OK“ pro ukončení %2, abyste mohli aktualizovat na novější
     <message>
         <source>Fermentable name:</source>
         <translation type="obsolete">Název suroviny:</translation>
+    </message>
+    <message>
+        <source>Yield Required</source>
+        <translation type="unfinished">Výtěžnost je povinná</translation>
+    </message>
+    <message>
+        <source>Please set at least one of fine grind yield, coarse grind yield and potential yield before saving.  Otherwise we cannot calculate how much this fermentable contributes to gravity.
+
+If it does not contribute anything (eg rice hulls), set the fine grind yield to 0.</source>
+        <translation type="unfinished">Před uložením zadejte alespoň jednu z hodnot: výtěžnost jemného šrotu, výtěžnost hrubého šrotu nebo potenciální výtěžnost. Jinak nelze vypočítat, jak tato surovina přispívá k hustotě.
+
+Pokud k ní nepřispívá vůbec (např. rýžové slupky), nastavte výtěžnost jemného šrotu na 0.</translation>
+    </message>
+    <message>
+        <source>Invalid Yield</source>
+        <translation type="unfinished">Neplatná výtěžnost</translation>
+    </message>
+    <message>
+        <source>Fine grind yield needs to be between 0% and 100%.</source>
+        <translation type="unfinished">Výtěžnost jemného šrotu musí být mezi 0% a 100%.</translation>
+    </message>
+    <message>
+        <source>Coarse grind yield needs to be between 0% and 100%.</source>
+        <translation type="unfinished">Výtěžnost hrubého šrotu musí být mezi 0% a 100%.</translation>
+    </message>
+    <message>
+        <source>Potential yield needs to be between %1 and %2.
+
+If you have a figure in points per pound per gallon (PPG), divide it by 1000 and add 1 to get the specific gravity.  For example, 37 PPG is %3 sg.</source>
+        <translation type="unfinished">Potenciální výtěžnost musí být mezi %1 a %2.
+
+Pokud máte údaj v bodech na libru na galon (PPG), vydělte ho 1000 a přičtěte 1, čímž získáte měrnou hmotnost. Například 37 PPG je %3 sg.</translation>
     </message>
 </context>
 <context>
@@ -3834,7 +3904,7 @@ Klikněte na „OK“ pro ukončení %2, abyste mohli aktualizovat na novější
     </message>
     <message>
         <source>&lt;em&gt;If it&apos;s Brewtarget, we can fix it...&lt;/em&gt;</source>
-        <translation type="obsolete">&lt;em&gt;Pokud je to Brewtarget, umíme to opravit...&lt;/em&gt;</translation>
+        <translation type="unfinished">&lt;em&gt;Pokud je to Brewtarget, umíme to opravit...&lt;/em&gt;</translation>
     </message>
     <message>
         <source>Your Data</source>
@@ -4101,7 +4171,7 @@ Klikněte na „OK“ pro ukončení %2, abyste mohli aktualizovat na novější
     </message>
     <message>
         <source>Wet Leaf</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Čerstvý hlávkový</translation>
     </message>
 </context>
 <context>
@@ -4350,6 +4420,17 @@ Klikněte na „OK“ pro ukončení %2, abyste mohli aktualizovat na novější
     </message>
 </context>
 <context>
+    <name>IbuMethods</name>
+    <message>
+        <source>post-boil pH</source>
+        <translation type="unfinished">pH po chmelovaru</translation>
+    </message>
+    <message>
+        <source>original gravity</source>
+        <translation type="unfinished">počáteční hustota</translation>
+    </message>
+</context>
+<context>
     <name>ImportExport</name>
     <message>
         <source>Open</source>
@@ -4385,6 +4466,14 @@ Klikněte na „OK“ pro ukončení %2, abyste mohli aktualizovat na novější
     <message>
         <source>↷ Skipped </source>
         <translation type="unfinished">↷ Přeskočeno </translation>
+    </message>
+    <message numerus="yes">
+        <source>and %n more (see log file)</source>
+        <translation type="unfinished">
+            <numerusform>a %n další (viz soubor protokolu)</numerusform>
+            <numerusform>a %n další (viz soubor protokolu)</numerusform>
+            <numerusform>a %n dalších (viz soubor protokolu)</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -4602,11 +4691,11 @@ Klikněte na „OK“ pro ukončení %2, abyste mohli aktualizovat na novější
     </message>
     <message>
         <source>Recipe name</source>
-        <translation>Název receptu</translation>
+        <translation type="vanished">Název receptu</translation>
     </message>
     <message>
         <source>Recipe name:</source>
-        <translation>Název receptu:</translation>
+        <translation type="vanished">Název receptu:</translation>
     </message>
     <message>
         <source>Backup Database</source>
@@ -4758,7 +4847,7 @@ Klikněte na „OK“ pro ukončení %2, abyste mohli aktualizovat na novější
     </message>
     <message>
         <source>None of the selected items is exportable</source>
-        <translation type="unfinished">Žádnou z vybraných položek nelze exportovat</translation>
+        <translation type="obsolete">Žádnou z vybraných položek nelze exportovat</translation>
     </message>
     <message>
         <source>Error Loading Data</source>
@@ -4886,27 +4975,27 @@ Pokud potřebujete pomoc, založte prosím issue na %1</translation>
     </message>
     <message>
         <source>Edit %1…</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Upravit %1…</translation>
     </message>
     <message>
         <source>Remove from Recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Odebrat z receptu</translation>
     </message>
     <message>
         <source>The mash in this recipe has %1 of water, but needs %2 to give the target pre-boil volume of %3 (allowing for grain absorption and losses in the mash tun).  So you would get less wort than the recipe expects.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Rmut v tomto receptu obsahuje %1 vody, ale k dosažení cílového objemu před chmelovarem %3 je potřeba %2 (se započtením absorpce vody sladem a ztrát v rmutovací pánvi). Získali byste tedy méně mladiny, než recept předpokládá.</translation>
     </message>
     <message>
         <source>The mash in this recipe has %1 of water, but only needs %2 to give the target pre-boil volume of %3 (allowing for grain absorption and losses in the mash tun).  So you would get more wort than the recipe expects.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Rmut v tomto receptu obsahuje %1 vody, ale k dosažení cílového objemu před chmelovarem %3 stačí %2 (se započtením absorpce vody sladem a ztrát v rmutovací pánvi). Získali byste tedy více mladiny, než recept předpokládá.</translation>
     </message>
     <message>
         <source>Mash water does not match recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voda na rmutování neodpovídá receptu</translation>
     </message>
     <message>
         <source>You can fix this with Auto-Adjust in the mash editor.  Do you want to brew this recipe anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Můžete to napravit tlačítkem Automaticky upravit v editoru rmutů. Chcete tento recept přesto uvařit?</translation>
     </message>
     <message>
         <source>Change Pre-Boil Size</source>
@@ -4914,19 +5003,19 @@ Pokud potřebujete pomoc, založte prosím issue na %1</translation>
     </message>
     <message>
         <source>Pre-boil size not changed to match the new batch size, because the boil is locked.  You can change it on the Boil tab.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Objem před chmelovarem nebyl přizpůsoben novému objemu várky, protože chmelovar je zamčený. Můžete ho změnit na kartě Chmelovar.</translation>
     </message>
     <message>
         <source>Pre-boil size not changed to match the new batch size, because the boil is shared with other recipes.  You can change it on the Boil tab.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Objem před chmelovarem nebyl přizpůsoben novému objemu várky, protože chmelovar používají i jiné recepty. Můžete ho změnit na kartě Chmelovar.</translation>
     </message>
     <message>
         <source>Unable to open manual</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Návod nelze otevřít</translation>
     </message>
     <message>
         <source>Could not open the user manual.  You can read it online at %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Uživatelský návod se nepodařilo otevřít. Můžete si ho přečíst online na %1</translation>
     </message>
     <message>
         <source>Change %1 on %2 Recipe</source>
@@ -4958,15 +5047,35 @@ Pokud potřebujete pomoc, založte prosím issue na %1</translation>
     </message>
     <message>
         <source>Recipe is a snapshot</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Recept je snímek</translation>
     </message>
     <message>
         <source>This is a snapshot of an earlier version of &quot;%1&quot;, not the latest version of the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Toto je snímek starší verze receptu „%1“, nikoli jeho nejnovější verze.</translation>
     </message>
     <message>
         <source>To brew the latest version, open it from the recipe tree first.  Do you want to brew this snapshot anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Chcete-li uvařit nejnovější verzi, nejprve ji otevřete ze stromu receptů. Chcete přesto uvařit tento snímek?</translation>
+    </message>
+    <message>
+        <source>There is nothing to export</source>
+        <translation type="unfinished">Není co exportovat</translation>
+    </message>
+    <message>
+        <source>Wrote everything to file</source>
+        <translation type="unfinished">Vše bylo zapsáno do souboru</translation>
+    </message>
+    <message>
+        <source>Error writing to file</source>
+        <translation type="unfinished">Chyba při zápisu do souboru</translation>
+    </message>
+    <message>
+        <source>Select one or more items in one of the trees on the left to export them</source>
+        <translation type="unfinished">Chcete-li exportovat položky, vyberte jednu nebo více v některém ze stromů vlevo</translation>
+    </message>
+    <message>
+        <source>IBU</source>
+        <translation type="unfinished">IBU</translation>
     </message>
 </context>
 <context>
@@ -5233,6 +5342,10 @@ Pokud potřebujete pomoc, založte prosím issue na %1</translation>
     <message>
         <source>Change mash steps</source>
         <translation type="unfinished">Změnit rmutovací kroky</translation>
+    </message>
+    <message>
+        <source>Souring wort (ie kettle souring) steps must come after all the other steps, including any sparge steps.</source>
+        <translation type="unfinished">Kroky kyselení mladiny (tj. kyselení v mladinové pánvi) musí následovat až po všech ostatních krocích včetně vyslazování.</translation>
     </message>
 </context>
 <context>
@@ -5761,15 +5874,15 @@ Chcete vytvořit kopii tohoto rmutu pro tento recept, abyste to mohli udělat, a
     </message>
     <message>
         <source>Phosphoric Acid (H₃PO₄)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kyselina fosforečná (H₃PO₄)</translation>
     </message>
     <message>
         <source>Sulfuric Acid (H₂SO₄)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kyselina sírová (H₂SO₄)</translation>
     </message>
     <message>
         <source>Hydrochloric Acid (HCl)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kyselina chlorovodíková (HCl)</translation>
     </message>
 </context>
 <context>
@@ -5951,6 +6064,53 @@ Chcete vytvořit kopii tohoto rmutu pro tento recept, abyste to mohli udělat, a
     </message>
 </context>
 <context>
+    <name>NewRecipeDialog</name>
+    <message>
+        <source>New Recipe</source>
+        <translation type="unfinished">Nový recept</translation>
+    </message>
+    <message>
+        <source>Name (required)</source>
+        <translation type="unfinished">Název (povinný)</translation>
+    </message>
+    <message>
+        <source>No mash</source>
+        <translation type="unfinished">Žádný rmut</translation>
+    </message>
+    <message>
+        <source>New mash</source>
+        <translation type="unfinished">Nový rmut</translation>
+    </message>
+    <message>
+        <source>A new mash will be opened in the mash editor, so you can add steps to it, after the recipe is created.</source>
+        <translation type="unfinished">Po vytvoření receptu se v editoru rmutů otevře nový rmut, abyste do něj mohli přidat kroky.</translation>
+    </message>
+    <message>
+        <source>New boil</source>
+        <translation type="unfinished">Nový chmelovar</translation>
+    </message>
+    <message>
+        <source>New fermentation</source>
+        <translation type="unfinished">Nové kvašení</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation type="unfinished">Název:</translation>
+    </message>
+    <message>
+        <source>Mash:</source>
+        <translation type="unfinished">Rmut:</translation>
+    </message>
+    <message>
+        <source>Boil:</source>
+        <translation type="unfinished">Chmelovar:</translation>
+    </message>
+    <message>
+        <source>Fermentation:</source>
+        <translation type="unfinished">Kvašení:</translation>
+    </message>
+</context>
+<context>
     <name>ObjectStoreUtilsTranslations</name>
     <message>
         <source>Unnamed %1</source>
@@ -6033,7 +6193,7 @@ Chcete vytvořit kopii tohoto rmutu pro tento recept, abyste to mohli udělat, a
     </message>
     <message>
         <source>Recipe &quot;%1&quot; has no fermentables, so there is no OG to correct to.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Recept „%1“ neobsahuje žádné suroviny, takže nemá počáteční hustotu, na kterou by se dalo korigovat.</translation>
     </message>
 </context>
 <context>
@@ -6231,7 +6391,7 @@ Chcete vytvořit kopii tohoto rmutu pro tento recept, abyste to mohli udělat, a
     </message>
     <message>
         <source>In advanced mode, you can choose units and decimal places separately for each type of measurement</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">V pokročilém režimu můžete zvolit jednotky a počet desetinných míst zvlášť pro každou veličinu</translation>
     </message>
     <message>
         <source>Units</source>
@@ -6247,11 +6407,11 @@ Chcete vytvořit kopii tohoto rmutu pro tento recept, abyste to mohli udělat, a
     </message>
     <message>
         <source>Sets the units for weight, volume, length, temperature and other measurements that can be Metric or US Customary.  Units for color, gravity, etc can be set in advanced mode.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nastaví jednotky hmotnosti, objemu, délky, teploty a dalších veličin, které mohou být metrické nebo americké. Jednotky barvy, hustoty apod. lze nastavit v pokročilém režimu.</translation>
     </message>
     <message>
         <source>Sets the number of decimal places for all measurements</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nastaví počet desetinných míst pro všechny veličiny</translation>
     </message>
 </context>
 <context>
@@ -6296,42 +6456,77 @@ Chcete vytvořit kopii tohoto rmutu pro tento recept, abyste to mohli udělat, a
     </message>
 </context>
 <context>
+    <name>PitchDialog</name>
+    <message numerus="yes">
+        <source>With %1, that is %n packet(s) (%2).</source>
+        <translation type="unfinished">
+            <numerusform>Při použití %1 je to %n balíček (%2).</numerusform>
+            <numerusform>Při použití %1 jsou to %n balíčky (%2).</numerusform>
+            <numerusform>Při použití %1 je to %n balíčků (%2).</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>With %1, that is %n pack(s) without a starter.</source>
+        <translation type="unfinished">
+            <numerusform>Při použití %1 je to %n balíček bez startéru.</numerusform>
+            <numerusform>Při použití %1 jsou to %n balíčky bez startéru.</numerusform>
+            <numerusform>Při použití %1 je to %n balíčků bez startéru.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>The recipe pitches %1 ≈ %L2 billion cells (%L3% of what is needed).</source>
+        <translation type="unfinished">Recept počítá s dávkou %1 ≈ %L2 miliard buněk (%L3% potřebného množství).</translation>
+    </message>
+    <message>
+        <source>The recipe pitches %1.</source>
+        <translation type="unfinished">Recept počítá s dávkou %1.</translation>
+    </message>
+    <message numerus="yes">
+        <source>(The recipe has %n yeast additions.  This uses the first one.)</source>
+        <translation type="unfinished">
+            <numerusform>(Recept má %n přídavek kvasnic. Použije se první z nich.)</numerusform>
+            <numerusform>(Recept má %n přídavky kvasnic. Použije se první z nich.)</numerusform>
+            <numerusform>(Recept má %n přídavků kvasnic. Použije se první z nich.)</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>PrimingDialog</name>
     <message>
         <source>Krausen Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hustota krausen</translation>
     </message>
     <message>
         <source>Speise Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hustota speise</translation>
     </message>
     <message>
         <source>At this temperature, the beer already has at least this much CO₂ dissolved in it, so needs no priming.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Při této teplotě je v pivu rozpuštěno již nejméně tolik CO₂, takže není třeba nic přidávat.</translation>
     </message>
     <message>
         <source>Please enter the beer&apos;s OG and FG (with the OG higher than the FG).  Dry malt extract ferments about as far as the beer did, so we need these to work out how much to use.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zadejte počáteční a konečnou hustotu piva (počáteční musí být vyšší než konečná). Sušený sladový výtažek prokvasí přibližně stejně jako pivo, proto jsou tyto hodnoty potřeba k výpočtu množství.</translation>
     </message>
     <message>
         <source>krausen</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">krausen</translation>
     </message>
     <message>
         <source>speise</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">speise</translation>
     </message>
     <message>
         <source>Please enter the gravity of the %1 and the gravity it will ferment down to (which must be lower).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zadejte hustotu %1 a hustotu, na kterou prokvasí (musí být nižší).</translation>
     </message>
     <message>
         <source>This %1 is too weak to reach the desired carbonation: even pure %1 would not end up carbonated enough.  Use %1 with a higher gravity, or choose a different way of priming.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hustota %1 je na dosažení požadovaného nasycení příliš nízká: nestačilo by ani použít pouze %1. Použijte %1 s vyšší hustotou, nebo zvolte jiný způsob dosycení.</translation>
     </message>
     <message>
         <source>This is a lot of %1 (%2% of the volume of beer), so small errors in measuring its gravity will make a big difference to the carbonation.  Please double-check the gravities.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">To je velké množství %1 (%2% objemu piva), takže i malé chyby při měření hustoty výrazně ovlivní nasycení. Hustoty raději znovu zkontrolujte.</translation>
     </message>
 </context>
 <context>
@@ -6711,11 +6906,11 @@ Stiskněte OK pro ukončení.</translation>
     </message>
     <message>
         <source>C</source>
-        <translation type="unfinished">C</translation>
+        <translation type="obsolete">C</translation>
     </message>
     <message>
         <source>F</source>
-        <translation type="unfinished">F</translation>
+        <translation type="obsolete">F</translation>
     </message>
     <message>
         <source>srm</source>
@@ -7211,11 +7406,11 @@ Program se nyní ukončí.</translation>
     </message>
     <message>
         <source>%1 name</source>
-        <translation type="unfinished">Název %1</translation>
+        <translation type="obsolete">Název %1</translation>
     </message>
     <message>
         <source>%1 name:</source>
-        <translation type="unfinished">Název %1:</translation>
+        <translation type="obsolete">Název %1:</translation>
     </message>
     <message>
         <source>Merge Database</source>
@@ -7695,79 +7890,43 @@ Program se nyní ukončí.</translation>
     </message>
     <message>
         <source>Could not load the %1 database driver (%2).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nelze načíst databázový ovladač %1 (%2).</translation>
     </message>
     <message>
         <source>This usually means that the PostgreSQL client library (libpq.dll) or one of its dependencies is missing from the folder where %1 is installed.  Try re-installing %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Obvykle to znamená, že ve složce, kde je nainstalován %1, chybí klientská knihovna PostgreSQL (libpq.dll) nebo některá z jejích závislostí. Zkuste %1 přeinstalovat.</translation>
     </message>
     <message>
         <source>PostgreSQL support is not currently included in the Mac version of %1.  For now, you will need to build %1 from source to use PostgreSQL.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Verze %1 pro Mac zatím neobsahuje podporu PostgreSQL. Chcete-li PostgreSQL používat, musíte prozatím %1 sestavit ze zdrojového kódu.</translation>
     </message>
     <message>
         <source>This usually means that Qt&apos;s PostgreSQL driver, or the PostgreSQL client library (libpq) on which it depends, is not installed.  On Debian, Ubuntu and similar, try installing the libqt6sql6-psql package (eg with &apos;sudo apt install libqt6sql6-psql&apos;).  On openSUSE, the package is qt6-sql-postgresql.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Obvykle to znamená, že není nainstalován ovladač PostgreSQL pro Qt nebo klientská knihovna PostgreSQL (libpq), na které závisí. V Debianu, Ubuntu a podobných systémech zkuste nainstalovat balíček libqt6sql6-psql (např. příkazem &apos;sudo apt install libqt6sql6-psql&apos;). V openSUSE se balíček jmenuje qt6-sql-postgresql.</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Calories per ...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Měrná tepelná kapacita: kalorie na ...</translation>
     </message>
     <message>
         <source>Specific Heat Capacity Joules per ...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Měrná tepelná kapacita: jouly na ...</translation>
     </message>
     <message>
         <source>Specific Heat Capacity BTUs per ...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Měrná tepelná kapacita: BTU na ...</translation>
     </message>
     <message>
         <source>Heat Capacity Kilocalories per ...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tepelná kapacita: kilokalorie na ...</translation>
     </message>
     <message>
         <source>Heat Capacity Joules per ...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tepelná kapacita: jouly na ...</translation>
     </message>
     <message>
         <source>Heat Capacity BTUs per ...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Novotný (quadratic)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Novotný (linear)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Terrill (cubic)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Terrill (linear)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Stock purchases can only be exported to dotBeer (.beer) files, so nothing was exported to &quot;%1&quot;.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message numerus="yes">
-        <source>%n stock use(s) referred to a brew log of a recipe that was not exported with them, so those references to brew logs were not written.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Stock purchase &quot;%1&quot; was not exported, because it has neither an order date nor a received date.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Currency-Amount</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tepelná kapacita: BTU na ...</translation>
     </message>
     <message>
         <source>Unit</source>
@@ -7775,7 +7934,203 @@ Program se nyní ukončí.</translation>
     </message>
     <message>
         <source>FolderPath</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">FolderPath</translation>
+    </message>
+    <message>
+        <source>Novotný (quadratic)</source>
+        <translation type="unfinished">Novotný (kvadratický)</translation>
+    </message>
+    <message>
+        <source>Novotný (linear)</source>
+        <translation type="unfinished">Novotný (lineární)</translation>
+    </message>
+    <message>
+        <source>Terrill (cubic)</source>
+        <translation type="unfinished">Terrill (kubický)</translation>
+    </message>
+    <message>
+        <source>Terrill (linear)</source>
+        <translation type="unfinished">Terrill (lineární)</translation>
+    </message>
+    <message>
+        <source>Stock purchases can only be exported to dotBeer (.beer) files, so nothing was exported to &quot;%1&quot;.</source>
+        <translation type="unfinished">Nákupy zásob lze exportovat pouze do souborů dotBeer (.beer), takže do „%1“ nebylo nic exportováno.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n stock use(s) referred to a brew log of a recipe that was not exported with them, so those references to brew logs were not written.</source>
+        <translation type="unfinished">
+            <numerusform>%n spotřeba zásob odkazovala na varní záznam receptu, který s ní nebyl exportován, takže tento odkaz na varní záznam nebyl zapsán.</numerusform>
+            <numerusform>%n spotřeby zásob odkazovaly na varní záznam receptu, který s nimi nebyl exportován, takže tyto odkazy na varní záznamy nebyly zapsány.</numerusform>
+            <numerusform>%n spotřeb zásob odkazovalo na varní záznam receptu, který s nimi nebyl exportován, takže tyto odkazy na varní záznamy nebyly zapsány.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Stock purchase &quot;%1&quot; was not exported, because it has neither an order date nor a received date.</source>
+        <translation type="unfinished">Nákup zásob „%1“ nebyl exportován, protože nemá datum objednání ani datum přijetí.</translation>
+    </message>
+    <message>
+        <source>Currency-Amount</source>
+        <translation type="unfinished">Currency-Amount</translation>
+    </message>
+    <message>
+        <source>DotBeer format (*.beer)</source>
+        <translation type="unfinished">Formát dotBeer (*.beer)</translation>
+    </message>
+    <message>
+        <source>Stock purchases were not exported, because only dotBeer (.beer) files support them.</source>
+        <translation type="unfinished">Nákupy zásob nebyly exportovány, protože je podporují pouze soubory dotBeer (.beer).</translation>
+    </message>
+    <message>
+        <source>The value for &quot;%1&quot; in %2 cannot be exported as a BeerJSON integer.</source>
+        <translation type="unfinished">Hodnotu „%1“ v %2 nelze exportovat jako celé číslo BeerJSON.</translation>
+    </message>
+    <message>
+        <source>Whole-Value-With-Units</source>
+        <translation type="unfinished">Whole-Value-With-Units</translation>
+    </message>
+    <message>
+        <source>Error writing &quot;%1&quot;: %2</source>
+        <translation type="unfinished">Chyba při zápisu „%1“: %2</translation>
+    </message>
+    <message>
+        <source>Source: %1</source>
+        <translation type="unfinished">Zdroj: %1</translation>
+    </message>
+    <message>
+        <source>%1 doesn&apos;t take account of %2, so assumes it is in the normal range for wort (%3), but it is %4.</source>
+        <translation type="unfinished">%1 nezohledňuje veličinu „%2“, a proto předpokládá hodnotu v běžném rozsahu pro mladinu (%3), ve skutečnosti je však %4.</translation>
+    </message>
+    <message>
+        <source>%1: %2 of %3 is outside the range of the data the formula is based on (%4), so the result is an extrapolation.</source>
+        <translation type="unfinished">%1: %2 %3 je mimo rozsah dat, ze kterých vzorec vychází (%4), takže výsledek je extrapolací.</translation>
+    </message>
+    <message>
+        <source>cL</source>
+        <translation type="unfinished">cL</translation>
+    </message>
+    <message>
+        <source>hL</source>
+        <translation type="unfinished">hL</translation>
+    </message>
+    <message>
+        <source>g/L</source>
+        <translation type="unfinished">g/L</translation>
+    </message>
+    <message>
+        <source>kgs|kilo|kilos|kilogram|kilograms|kilogramme|kilogrammes</source>
+        <translation type="unfinished">kilo|kila|kilogram|kilogramy|kilogramů</translation>
+    </message>
+    <message>
+        <source>gr|grs|gm|gms|gram|grams|gramme|grammes</source>
+        <translation type="unfinished">gr|gram|gramy|gramů</translation>
+    </message>
+    <message>
+        <source>milligram|milligrams|milligramme|milligrammes</source>
+        <translation type="unfinished">miligram|miligramy|miligramů</translation>
+    </message>
+    <message>
+        <source>lbs|pound|pounds</source>
+        <translation type="unfinished">libra|libry|liber</translation>
+    </message>
+    <message>
+        <source>ounce|ounces</source>
+        <translation type="unfinished">unce|uncí</translation>
+    </message>
+    <message>
+        <source>ltr|ltrs|liter|liters|litre|litres</source>
+        <translation type="unfinished">litr|litry|litrů</translation>
+    </message>
+    <message>
+        <source>milliliter|milliliters|millilitre|millilitres</source>
+        <translation type="unfinished">mililitr|mililitry|mililitrů</translation>
+    </message>
+    <message>
+        <source>centiliter|centiliters|centilitre|centilitres</source>
+        <translation type="unfinished">centilitr|centilitry|centilitrů</translation>
+    </message>
+    <message>
+        <source>hectoliter|hectoliters|hectolitre|hectolitres</source>
+        <translation type="unfinished">hektolitr|hektolitry|hektolitrů</translation>
+    </message>
+    <message>
+        <source>bbls|barrel|barrels</source>
+        <translation type="unfinished">barel|barely|barelů</translation>
+    </message>
+    <message>
+        <source>gals|gallon|gallons</source>
+        <translation type="unfinished">galon|galony|galonů</translation>
+    </message>
+    <message>
+        <source>qts|quart|quarts</source>
+        <translation type="unfinished">kvart|kvarty|kvartů</translation>
+    </message>
+    <message>
+        <source>pts|pint|pints</source>
+        <translation type="unfinished">pinta|pinty|pint</translation>
+    </message>
+    <message>
+        <source>cups</source>
+        <translation type="unfinished">hrnek|hrnky|hrnků|šálek|šálky|šálků</translation>
+    </message>
+    <message>
+        <source>fluid ounce|fluid ounces</source>
+        <translation type="unfinished">tekutá unce|tekuté unce|tekutých uncí</translation>
+    </message>
+    <message>
+        <source>tbsps|tablespoon|tablespoons</source>
+        <translation type="unfinished">polévková lžíce|polévkové lžíce|polévkových lžic</translation>
+    </message>
+    <message>
+        <source>tsps|teaspoon|teaspoons</source>
+        <translation type="unfinished">čajová lžička|čajové lžičky|čajových lžiček|lžička|lžičky|lžiček</translation>
+    </message>
+    <message>
+        <source>centimeter|centimeters|centimetre|centimetres</source>
+        <translation type="unfinished">centimetr|centimetry|centimetrů</translation>
+    </message>
+    <message>
+        <source>millimeter|millimeters|millimetre|millimetres</source>
+        <translation type="unfinished">milimetr|milimetry|milimetrů</translation>
+    </message>
+    <message>
+        <source>meter|meters|metre|metres</source>
+        <translation type="unfinished">metr|metry|metrů</translation>
+    </message>
+    <message>
+        <source>inch|inches|&quot;|″</source>
+        <translation type="unfinished">palec|palce|palců</translation>
+    </message>
+    <message>
+        <source>foot|feet|&apos;|′</source>
+        <translation type="unfinished">stopa|stopy|stop</translation>
+    </message>
+    <message>
+        <source>m|mins|minute|minutes</source>
+        <translation type="unfinished">m|minuta|minuty|minut</translation>
+    </message>
+    <message>
+        <source>w|wk|wks|week</source>
+        <translation type="unfinished">týd|týden|týdnů</translation>
+    </message>
+    <message>
+        <source>d|day</source>
+        <translation type="unfinished">d|den|dní</translation>
+    </message>
+    <message>
+        <source>h|hrs|hour|hours</source>
+        <translation type="unfinished">h|hod|hodina|hodiny|hodin</translation>
+    </message>
+    <message>
+        <source>sec|secs|second|seconds</source>
+        <translation type="unfinished">sek|sekunda|sekundy|sekund|vteřina|vteřiny|vteřin</translation>
+    </message>
+    <message>
+        <source>point|pt|pts|GU</source>
+        <translation type="unfinished">bod|bodů|pt|pts</translation>
+    </message>
+    <message>
+        <source>vols|volume|volumes</source>
+        <translation type="unfinished">objem|objemy|objemů</translation>
     </message>
 </context>
 <context>
@@ -7822,7 +8177,7 @@ Program se nyní ukončí.</translation>
     </message>
     <message>
         <source> Hold for %1.</source>
-        <translation> Počkejte %1.</translation>
+        <translation type="vanished"> Počkejte %1.</translation>
     </message>
     <message>
         <source>Put %1 %2 into boil for %3.</source>
@@ -7964,7 +8319,7 @@ Celkový objem pro hlavní kvašení je %1.</translation>
     </message>
     <message>
         <source>%1 %2 yeast, </source>
-        <translation>%1 (%2) yeast, </translation>
+        <translation type="vanished">%1 (%2) yeast, </translation>
     </message>
     <message>
         <source>to the primary.</source>
@@ -8425,20 +8780,22 @@ Celkový objem pro hlavní kvašení je %1.</translation>
     <message>
         <source>
 You anticipate losing %1 with the hops.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">
+Očekávaná ztráta s chmelem je %1.</translation>
     </message>
     <message>
         <source>Packaged Volume</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Stočený objem</translation>
     </message>
     <message>
         <source>plus %1 extra, which will stay in the hot liquor tank</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">plus %1 navíc (zůstane v nádrži na horkou vodu)</translation>
     </message>
     <message>
         <source>
 Allow for losing about %1 between the fermenter and packaging (what is left in the fermenter, including with any dry hops, and in any aging or packaging vessel).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">
+Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co zůstane v kvasné nádobě, včetně piva v chmelu ze studeného chmelení, a v případné nádobě na zrání nebo na stáčení).</translation>
     </message>
     <message numerus="yes">
         <source>Used in %n recipe(s)</source>
@@ -8449,12 +8806,52 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
         </translation>
     </message>
     <message>
+        <source>Treat Mash and Sparge Water Separately</source>
+        <translation type="unfinished">Upravovat vodu na rmutování a vyslazování zvlášť</translation>
+    </message>
+    <message>
         <source>%1 for %2</source>
         <translation type="unfinished">%1 pro %2</translation>
     </message>
     <message>
-        <source>Treat Mash and Sparge Water Separately</source>
-        <translation type="unfinished"></translation>
+        <source>%1 of %2 %3 yeast, </source>
+        <translation type="unfinished">%1 kvasnic %2 %3, </translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation type="unfinished">%1 z %2</translation>
+    </message>
+    <message>
+        <source>the souring culture</source>
+        <translation type="unfinished">kyselicí kulturu</translation>
+    </message>
+    <message>
+        <source> and </source>
+        <translation type="unfinished"> a </translation>
+    </message>
+    <message>
+        <source>Cool the wort to %1 (after a short boil if you are pasteurising it first) and pitch %2.</source>
+        <translation type="unfinished">Schlaďte mladinu na %1 (po krátkém varu, pokud ji nejprve pasterizujete) a přidejte %2.</translation>
+    </message>
+    <message>
+        <source>Bring the mash to %1 and pitch %2.</source>
+        <translation type="unfinished">Upravte teplotu rmutu na %1 a přidejte %2.</translation>
+    </message>
+    <message>
+        <source>The pH at the start should be about %1.</source>
+        <translation type="unfinished">Počáteční pH by mělo být přibližně %1.</translation>
+    </message>
+    <message>
+        <source>Hold for about %1, or until the pH reaches %2.</source>
+        <translation type="unfinished">Udržujte přibližně %1, nebo dokud pH nedosáhne %2.</translation>
+    </message>
+    <message>
+        <source>Hold for %1.</source>
+        <translation type="unfinished">Udržujte %1.</translation>
+    </message>
+    <message>
+        <source>IBU Range Warning</source>
+        <translation type="unfinished">Varování o rozsahu IBU</translation>
     </message>
 </context>
 <context>
@@ -8572,6 +8969,22 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message>
         <source>Color</source>
         <translation type="obsolete">Barva</translation>
+    </message>
+    <message>
+        <source>Yield Required</source>
+        <translation type="unfinished">Výtěžnost je povinná</translation>
+    </message>
+    <message>
+        <source>The yield of %1 has not been changed, because a fermentable needs to have a yield.  If it does not contribute anything to gravity (eg rice hulls), set the yield to 0.</source>
+        <translation type="unfinished">Výtěžnost suroviny %1 nebyla změněna, protože surovina musí mít výtěžnost zadánu. Pokud k hustotě nijak nepřispívá (např. rýžové slupky), nastavte výtěžnost na 0.</translation>
+    </message>
+    <message>
+        <source>Invalid Yield</source>
+        <translation type="unfinished">Neplatná výtěžnost</translation>
+    </message>
+    <message>
+        <source>The yield of %1 has not been changed, because it needs to be between 0% and 100%.</source>
+        <translation type="unfinished">Výtěžnost suroviny %1 nebyla změněna, protože musí být mezi 0% a 100%.</translation>
     </message>
 </context>
 <context>
@@ -9328,9 +9741,9 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message numerus="yes">
         <source>Note that this includes %n locked recipe(s): %1.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Pozor, zahrnuje to %n zamčený recept: %1.</numerusform>
+            <numerusform>Pozor, zahrnuje to %n zamčené recepty: %1.</numerusform>
+            <numerusform>Pozor, zahrnuje to %n zamčených receptů: %1.</numerusform>
         </translation>
     </message>
 </context>
@@ -9422,7 +9835,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Change how water agents are added</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Změnit způsob přidávání přípravků na úpravu vody</translation>
     </message>
 </context>
 <context>
@@ -9437,11 +9850,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Please enter a wort correction factor between %1 and %2.  (If you have not measured it for your refractometer, %3 is a typical value.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zadejte korekční faktor mladiny mezi %1 a %2. (Pokud jste ho pro svůj refraktometr neměřili, typická hodnota je %3.)</translation>
     </message>
     <message>
         <source>Your original reading and hydrometer OG imply a wort correction factor of %1.  (The calculations use the hydrometer OG.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Z původního měření refraktometrem a počáteční hustoty z hustoměru vyplývá korekční faktor mladiny %1. (Ve výpočtech se používá počáteční hustota z hustoměru.)</translation>
     </message>
 </context>
 <context>
@@ -9532,15 +9945,15 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>The recipe has been scaled.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Objem receptu byl přepočítán.</translation>
     </message>
     <message>
         <source>The mash is kept in sync with the recipe, so its water amounts and temperatures will be recalculated automatically.  Check the mash editor for any problems.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Rmut je synchronizován s receptem, takže se množství a teploty vody přepočítají automaticky. Zkontrolujte v editoru rmutů, zda nejsou nějaké problémy.</translation>
     </message>
     <message>
         <source>The amounts of water in the mash have not been changed, so you will probably need to use Auto-Adjust in the mash editor to work out new ones.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Množství vody ve rmutu se nezměnila, takže bude pravděpodobně nutné vypočítat nová pomocí tlačítka Automaticky upravit v editoru rmutů.</translation>
     </message>
 </context>
 <context>
@@ -9625,48 +10038,12 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
 <context>
     <name>StockCheckTableModel</name>
     <message>
-        <source>No recipe selected.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>This recipe does not have any ingredients yet.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>You have enough of everything in stock to brew this.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message numerus="yes">
-        <source>%n ingredient(s) to buy.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>For %n ingredient(s), some stock is measured differently from the recipe.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>You need to check these yourself.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>%1 past best before date</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>%1 on order</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 po datu minimální trvanlivosti</translation>
     </message>
     <message>
         <source>Also %1 in stock, measured differently</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">V zásobě také %1, měřeno jinak</translation>
     </message>
     <message>
         <source>None</source>
@@ -9674,11 +10051,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Can&apos;t compare</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nelze porovnat</translation>
     </message>
     <message>
         <source>Some of the stock of this ingredient is measured differently from the way it is measured in the recipe (eg by volume rather than by weight), so we can&apos;t tell how much more you need.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Část zásob této přísady se měří jinak než v receptu (např. objemem místo hmotnosti), takže nelze určit, kolik jí ještě potřebujete.</translation>
     </message>
     <message>
         <source>Type</source>
@@ -9690,31 +10067,67 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Needed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Potřeba</translation>
     </message>
     <message>
         <source>In Stock</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">V zásobě</translation>
     </message>
     <message>
         <source>To Buy</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Koupit</translation>
     </message>
     <message>
         <source>Notes</source>
         <translation type="unfinished">Poznámky</translation>
     </message>
     <message>
+        <source>No recipe selected.</source>
+        <translation type="unfinished">Není vybrán žádný recept.</translation>
+    </message>
+    <message>
+        <source>This recipe does not have any ingredients yet.</source>
+        <translation type="unfinished">Tento recept zatím nemá žádné přísady.</translation>
+    </message>
+    <message>
+        <source>You have enough of everything in stock to brew this.</source>
+        <translation type="unfinished">K uvaření tohoto receptu máte všeho v zásobě dost.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n ingredient(s) to buy.</source>
+        <translation type="unfinished">
+            <numerusform>Je třeba koupit %n přísadu.</numerusform>
+            <numerusform>Je třeba koupit %n přísady.</numerusform>
+            <numerusform>Je třeba koupit %n přísad.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>For %n ingredient(s), some stock is measured differently from the recipe.</source>
+        <translation type="unfinished">
+            <numerusform>U %n přísady se část zásob měří jinak než v receptu.</numerusform>
+            <numerusform>U %n přísad se část zásob měří jinak než v receptu.</numerusform>
+            <numerusform>U %n přísad se část zásob měří jinak než v receptu.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>You need to check these yourself.</source>
+        <translation type="unfinished">To musíte zkontrolovat sami.</translation>
+    </message>
+    <message>
         <source>Stock Check</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kontrola zásob</translation>
     </message>
     <message>
         <source>Number of batches: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Počet várek: %1</translation>
     </message>
     <message>
         <source>Only showing what needs to be bought</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zobrazeno pouze to, co je třeba koupit</translation>
+    </message>
+    <message>
+        <source>%1 on order</source>
+        <translation type="unfinished">%1 objednáno</translation>
     </message>
 </context>
 <context>
@@ -9768,11 +10181,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>StockPurchaseEditor</name>
     <message>
         <source>Date Required</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Datum je povinné</translation>
     </message>
     <message>
         <source>Please set the date ordered or the date received (or both) before saving.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Před uložením zadejte datum objednání nebo datum přijetí (nebo obojí).</translation>
     </message>
 </context>
 <context>
@@ -10273,7 +10686,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>There are no boil additions, so no timers were generated.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Do chmelovaru se nic nepřidává, takže nebyly vytvořeny žádné časovače.</translation>
     </message>
 </context>
 <context>
@@ -11205,15 +11618,35 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Packet Size</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Velikost balíčku</translation>
     </message>
     <message>
         <source>Packet Size Quantity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Velikost balíčku – množství</translation>
     </message>
     <message>
         <source>Packet Size Unit</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Velikost balíčku – jednotka</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n packet(s)</source>
+        <translation type="unfinished">
+            <numerusform>%n balíček</numerusform>
+            <numerusform>%n balíčky</numerusform>
+            <numerusform>%n balíčků</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%L1 packets</source>
+        <translation type="unfinished">%L1 balíčku</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation type="unfinished">%1 (%2)</translation>
+    </message>
+    <message>
+        <source>%1 (%2 = %3)</source>
+        <translation type="unfinished">%1 (%2 = %3)</translation>
     </message>
 </context>
 <context>
@@ -11271,19 +11704,19 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Packet Size Change</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Změna velikosti balíčku</translation>
     </message>
     <message numerus="yes">
         <source>%n recipe(s) measure %1 in packets.  Changing its packet size from %2 to %3 will change the amount of yeast in those recipes.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n recept měří %1 na balíčky. Změnou velikosti balíčku z %2 na %3 se změní množství kvasnic v tomto receptu.</numerusform>
+            <numerusform>%n recepty měří %1 na balíčky. Změnou velikosti balíčku z %2 na %3 se změní množství kvasnic v těchto receptech.</numerusform>
+            <numerusform>%n receptů měří %1 na balíčky. Změnou velikosti balíčku z %2 na %3 se změní množství kvasnic v těchto receptech.</numerusform>
         </translation>
     </message>
     <message>
         <source>If you only want to use a different packet size in some recipes, cancel this change, and make a copy of this yeast with the new packet size instead.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pokud chcete jinou velikost balíčku použít jen v některých receptech, zrušte tuto změnu a místo toho vytvořte kopii těchto kvasnic s novou velikostí balíčku.</translation>
     </message>
 </context>
 <context>
@@ -11388,7 +11821,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>is a descendant of</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">je potomkem</translation>
     </message>
 </context>
 <context>
@@ -12398,39 +12831,39 @@ nádob</translation>
     </message>
     <message>
         <source>Hop absorption (pellets)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Absorpce chmelem (granule)</translation>
     </message>
     <message>
         <source>Wort or beer you typically lose with pellet (and powder) hops, per weight of hops, including dry hops</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Množství mladiny nebo piva, které obvykle ztratíte s granulovaným (a práškovým) chmelem, na jednotku hmotnosti chmele, včetně studeného chmelení</translation>
     </message>
     <message>
         <source>Hop absorption (leaf)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Absorpce chmelem (hlávky)</translation>
     </message>
     <message>
         <source>Wort or beer you typically lose with leaf (whole cone) and plug hops, per weight of hops, including dry hops</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Množství mladiny nebo piva, které obvykle ztratíte s hlávkovým a lisovaným chmelem, na jednotku hmotnosti chmele, včetně studeného chmelení</translation>
     </message>
     <message>
         <source>Beer left behind in the fermentor (yeast cake, trub, etc), not counting what dry hops hold (see Hop absorption on the General tab).  Reduces the packaged volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pivo, které zůstane v kvasné nádobě (usazené kvasnice, kaly atd.), bez piva zadrženého v chmelu ze studeného chmelení (viz Absorpce chmelem na kartě Obecné). Snižuje stočený objem.</translation>
     </message>
     <message>
         <source>Beer left behind in the aging vessel, if you use one.  Reduces the packaged volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pivo, které zůstane v nádobě na zrání, pokud ji používáte. Snižuje stočený objem.</translation>
     </message>
     <message>
         <source>Beer left behind in the packaging vessel (eg bottling bucket), if you use one.  Reduces the packaged volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pivo, které zůstane v nádobě na stáčení (např. stáčecím kbelíku), pokud ji používáte. Snižuje stočený objem.</translation>
     </message>
     <message>
         <source>Water left behind in the hot liquor tank, if you use one.  It is added to the water to heat in the brew day instructions.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voda, která zůstane v nádrži na horkou vodu, pokud ji používáte. V instrukcích pro vaření se přičítá k vodě, kterou je třeba ohřát.</translation>
     </message>
     <message>
         <source>The wort or beer you typically lose with hop material, per weight of hops, when you transfer the liquid off the hops -- in addition to the kettle&apos;s (or fermentor&apos;s) own loss, which should therefore not include an allowance for hops.  This depends on your process (eg loose hops or a hop spider, whether you squeeze or drain the hops, whirlpooling) as well as the hops, so it is best measured, eg by weighing the wet hops left behind, or from the shortfall on a hoppy brew.  If left blank, typical values of about 7 ml per gram (6.7 fl oz per oz, or 3.4 qt per lb) for pellets and 5 ml per gram (4.8 fl oz per oz, or 2.4 qt per lb) for leaf hops are used.  (Right-click the field label to change the units shown.)  Wet (fresh) hops and hop extract are not counted.  Kettle hops increase the pre-boil volume a recipe needs; dry hops reduce the volume of beer you can package.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Množství mladiny nebo piva, které obvykle ztratíte s chmelovým materiálem, na jednotku hmotnosti chmele, když tekutinu z chmele stahujete -- navíc ke ztrátám samotné mladinové pánve (nebo kvasné nádoby), do kterých by se proto chmel neměl započítávat. Závisí na vašem postupu (např. volně sypaný chmel nebo chmelový koš, zda chmel vymačkáváte nebo necháváte okapat, použití vířivé kádě) i na chmelu, takže je nejlepší hodnotu změřit, např. zvážením zbylého mokrého chmele nebo podle chybějícího objemu u silně chmelené várky. Pokud pole necháte prázdné, použijí se typické hodnoty: přibližně 7 ml na gram (6,7 fl oz na oz nebo 3,4 qt na lb) pro granule a 5 ml na gram (4,8 fl oz na oz nebo 2,4 qt na lb) pro hlávkový chmel. (Zobrazené jednotky změníte kliknutím pravým tlačítkem na popisek pole.) Čerstvý (nesušený) chmel a chmelový extrakt se nezapočítávají. Chmel do chmelovaru zvyšuje objem před chmelovarem, který recept vyžaduje; studené chmelení snižuje objem piva, které můžete stočit.</translation>
     </message>
     <message>
         <source>Aging Vessel Notes</source>
@@ -12595,7 +13028,7 @@ nádob</translation>
     </message>
     <message>
         <source>Main</source>
-        <translation type="unfinished">Hlavní</translation>
+        <translation type="obsolete">Hlavní</translation>
     </message>
     <message>
         <source>Required</source>
@@ -12791,15 +13224,23 @@ nádob</translation>
     </message>
     <message>
         <source>Fermentable Grain Group</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Skupina sladu suroviny</translation>
     </message>
     <message>
         <source>Percentage of grain that is &quot;thin&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Procento zrn, která jsou „tenká“</translation>
     </message>
     <message>
         <source>Whether this needs to be mashed, rather than steeped.  For information only: whether it is actually mashed depends on the stage it is added at in the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zda je nutné surovinu rmutovat, a nikoli jen máčet. Pouze pro informaci: zda se skutečně rmutuje, závisí na etapě, ve které se v receptu přidává.</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation type="unfinished">Obecné</translation>
+    </message>
+    <message>
+        <source>At least one of fine grind yield, coarse grind yield and potential yield is required</source>
+        <translation type="unfinished">Je nutné zadat alespoň jednu z hodnot: výtěžnost jemného šrotu, výtěžnost hrubého šrotu nebo potenciální výtěžnost</translation>
     </message>
 </context>
 <context>
@@ -13144,7 +13585,7 @@ nádob</translation>
     </message>
     <message>
         <source>Main</source>
-        <translation type="unfinished">Hlavní</translation>
+        <translation type="obsolete">Hlavní</translation>
     </message>
     <message>
         <source>Required</source>
@@ -13373,6 +13814,10 @@ nádob</translation>
     <message>
         <source>α-Pinene</source>
         <translation type="unfinished">α-pinen</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation type="unfinished">Obecné</translation>
     </message>
 </context>
 <context>
@@ -13791,7 +14236,7 @@ nádob</translation>
     </message>
     <message>
         <source>Bitterness (IBU)</source>
-        <translation>Hořkost (IBU)</translation>
+        <translation type="vanished">Hořkost (IBU)</translation>
     </message>
     <message>
         <source>Color</source>
@@ -14199,7 +14644,7 @@ nádob</translation>
     </message>
     <message>
         <source>&amp;Export to File</source>
-        <translation type="unfinished">&amp;Export do souboru</translation>
+        <translation type="obsolete">&amp;Export do souboru</translation>
     </message>
     <message>
         <source>M&amp;iscs</source>
@@ -14411,39 +14856,67 @@ nádob</translation>
     </message>
     <message>
         <source>Notes and taste notes for the recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Poznámky k receptu a k chuti</translation>
     </message>
     <message>
         <source>Packaged</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Stočeno</translation>
     </message>
     <message>
         <source>Beer you can expect to package (bottle or keg): the target batch size, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pivo, které můžete očekávat ke stočení (do lahví nebo sudu): cílový objem várky po odečtení toho, co zůstane v kvasné nádobě (včetně piva v chmelu ze studeného chmelení) a v případné nádobě na zrání nebo na stáčení</translation>
     </message>
     <message>
         <source>Target pre-boil volume (which follows the target batch size) - See Boil tab below</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cílový objem před chmelovarem (odvozuje se od cílového objemu várky) - viz karta Chmelovar níže</translation>
     </message>
     <message>
         <source>Manual (&amp;Online)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Návod (&amp;online)</translation>
     </message>
     <message>
         <source>Open the online manual, which is for the latest release</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Otevřít online návod, který odpovídá nejnovější vydané verzi</translation>
     </message>
     <message>
         <source>Stock Check</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kontrola zásob</translation>
     </message>
     <message>
         <source>What you have in stock of the ingredients for this recipe, and what you would need to buy to brew it</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jaké přísady pro tento recept máte v zásobě a co byste museli dokoupit, abyste ho mohli uvařit</translation>
     </message>
     <message>
         <source>Past Brews</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Minulé várky</translation>
+    </message>
+    <message>
+        <source>Export &amp;Current Recipe to File</source>
+        <translation type="unfinished">Exportovat &amp;aktuální recept do souboru</translation>
+    </message>
+    <message>
+        <source>Export the recipe shown in the main window, and everything it uses, to a dotBeer, BeerJSON or BeerXML file</source>
+        <translation type="unfinished">Exportovat recept zobrazený v hlavním okně a vše, co používá, do souboru dotBeer, BeerJSON nebo BeerXML</translation>
+    </message>
+    <message>
+        <source>&amp;Export Selected to File</source>
+        <translation type="unfinished">&amp;Exportovat vybrané do souboru</translation>
+    </message>
+    <message>
+        <source>Export the items selected in the tree on the left to a dotBeer, BeerJSON or BeerXML file</source>
+        <translation type="unfinished">Exportovat položky vybrané ve stromu vlevo do souboru dotBeer, BeerJSON nebo BeerXML</translation>
+    </message>
+    <message>
+        <source>Export E&amp;verything to File</source>
+        <translation type="unfinished">Exportovat &amp;vše do souboru</translation>
+    </message>
+    <message>
+        <source>Export all recipes, ingredients, equipment, styles etc, and (to dotBeer only) all stock purchases, to a file</source>
+        <translation type="unfinished">Exportovat všechny recepty, přísady, vybavení, styly atd. a (pouze do dotBeer) všechny nákupy zásob do souboru</translation>
+    </message>
+    <message>
+        <source>IBU</source>
+        <translation type="unfinished">IBU</translation>
     </message>
 </context>
 <context>
@@ -14581,7 +15054,7 @@ nádob</translation>
     </message>
     <message>
         <source>Main</source>
-        <translation type="unfinished">Hlavní</translation>
+        <translation type="obsolete">Hlavní</translation>
     </message>
     <message>
         <source>ID in database</source>
@@ -14694,6 +15167,10 @@ nádob</translation>
     <message>
         <source>Volume of strike water per mass of grain (not counting any water that sits below the grain bed) to aim for when adjusting the mash.  Most often around 2.5 to 3.2 L/kg (1.2 to 1.5 qt/lb).  Not used if there is no sparge, as then all the water goes in the mash, nor if the amount of strike water is pinned.  The Water:Grain column in the table of steps shows what the steps actually give.</source>
         <translation type="unfinished">Objem vystírací vody na hmotnost sladu (bez vody pod vrstvou sladu), ke kterému se má při úpravě rmutu směřovat.  Nejčastěji kolem 2,5 až 3,2 L/kg (1,2 až 1,5 qt/lb).  Nepoužívá se, pokud se nevyslazuje, protože pak jde veškerá voda do rmutu, ani pokud je množství vystírací vody zafixováno.  Sloupec Voda:slad v tabulce kroků ukazuje, co kroky skutečně dávají.</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation type="unfinished">Obecné</translation>
     </message>
 </context>
 <context>
@@ -14966,7 +15443,7 @@ nádob</translation>
     </message>
     <message>
         <source>Main</source>
-        <translation type="unfinished">Hlavní</translation>
+        <translation type="obsolete">Hlavní</translation>
     </message>
     <message>
         <source>Use for</source>
@@ -15039,6 +15516,10 @@ nádob</translation>
     <message>
         <source>Percent Acid</source>
         <translation type="unfinished">Procento kyseliny</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation type="unfinished">Obecné</translation>
     </message>
 </context>
 <context>
@@ -15895,6 +16376,10 @@ Pouze mIBU a SMPH dávají IBU pro chmel přidaný po vypnutí plamene (např. w
         <source>Starter size to reach pitch rate</source>
         <translation type="unfinished">Objem startéru k dosažení dávky zakvašení</translation>
     </message>
+    <message>
+        <source>How this compares with the yeast in the current recipe</source>
+        <translation type="unfinished">Porovnání s kvasnicemi v aktuálním receptu</translation>
+    </message>
 </context>
 <context>
     <name>primingDialog</name>
@@ -15964,99 +16449,99 @@ Pouze mIBU a SMPH dávají IBU pro chmel přidaný po vypnutí plamene (např. w
     </message>
     <message>
         <source>Max Post-Fermentation Temp</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Max. teplota po dokvašení</translation>
     </message>
     <message>
         <source>The highest temperature the beer has reached since fermentation finished.  This determines how much CO₂ is still dissolved in it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nejvyšší teplota, které pivo dosáhlo od ukončení kvašení. Určuje, kolik CO₂ je v něm stále rozpuštěno.</translation>
     </message>
     <message>
         <source>How many volumes of CO₂ you want (1 L CO₂ @ STP per L beer)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kolik objemů CO₂ požadujete (1 L CO₂ @ STP na L piva)</translation>
     </message>
     <message>
         <source>Prime with:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Přidejte:</translation>
     </message>
     <message>
         <source>Dextrose / corn sugar as usually sold for brewing</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dextróza / kukuřičný cukr, jak se běžně prodává pro vaření piva</translation>
     </message>
     <message>
         <source>Pure glucose with no water of crystallisation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Čistá glukóza bez krystalové vody</translation>
     </message>
     <message>
         <source>Ordinary white sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Běžný bílý cukr</translation>
     </message>
     <message>
         <source>Dry malt extract.  This ferments about as far as the beer did, so we need the beer&apos;s OG and FG.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sušený sladový výtažek. Prokvasí přibližně stejně jako pivo, proto je potřeba počáteční a konečná hustota piva.</translation>
     </message>
     <message>
         <source>Speise / Gyle (unfermented wort)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Speise / Gyle (nezakvašená mladina)</translation>
     </message>
     <message>
         <source>Wort set aside on brew day (or made up from malt extract) and added at packaging</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mladina odložená ve varný den (nebo připravená ze sladového výtažku) a přidaná při stáčení</translation>
     </message>
     <message>
         <source>Krausen (fermenting beer)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Krausen / kroužky (kvasící pivo)</translation>
     </message>
     <message>
         <source>Actively fermenting beer, usually from a later batch, added at packaging</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aktivně kvasící pivo, obvykle z pozdější várky, přidané při stáčení</translation>
     </message>
     <message>
         <source>Beer OG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Počáteční hustota piva</translation>
     </message>
     <message>
         <source>Original gravity of the beer being primed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Počáteční hustota piva, které chcete dosytit</translation>
     </message>
     <message>
         <source>Beer FG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Konečná hustota piva</translation>
     </message>
     <message>
         <source>Final gravity of the beer being primed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Konečná hustota piva, které chcete dosytit</translation>
     </message>
     <message>
         <source>Speise Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hustota speise</translation>
     </message>
     <message>
         <source>Current gravity of the speise or krausen.  NB: if you measure krausen with a refractometer, use the Refractometer tool to correct the reading for alcohol first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aktuální hustota speise nebo krausen. Pozn.: pokud měříte krausen refraktometrem, nejprve opravte naměřenou hodnotu o vliv alkoholu pomocí nástroje Refraktometr.</translation>
     </message>
     <message>
         <source>Ferments Down To</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Prokvasí na</translation>
     </message>
     <message>
         <source>Gravity the speise or krausen will ferment down to.  For speise from the same batch, this is the beer&apos;s final gravity.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hustota, na kterou speise nebo krausen prokvasí. U speise ze stejné várky je to konečná hustota piva.</translation>
     </message>
     <message>
         <source>Residual CO₂</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zbytkový CO₂</translation>
     </message>
     <message>
         <source>CO₂ already dissolved in the beer, from fermentation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">CO₂ z kvašení, který je již v pivu rozpuštěn</translation>
     </message>
     <message>
         <source>Equivalent Table Sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ekvivalent řepného cukru</translation>
     </message>
     <message>
         <source>The amount of table sugar (sucrose) that would give the same carbonation, for comparison</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Množství řepného cukru (sacharózy), které by dalo stejné nasycení, pro porovnání</translation>
     </message>
 </context>
 <context>
@@ -16163,14 +16648,14 @@ Pouze mIBU a SMPH dávají IBU pro chmel přidaný po vypnutí plamene (např. w
     </message>
     <message>
         <source>0 to 50, as on a BJCP score sheet</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">0 až 50, jako na bodovacím formuláři BJCP</translation>
     </message>
 </context>
 <context>
     <name>recipeNotesWidget</name>
     <message>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Form</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -16178,7 +16663,7 @@ Pouze mIBU a SMPH dávají IBU pro chmel přidaný po vypnutí plamene (např. w
     </message>
     <message>
         <source>General notes about the recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Obecné poznámky k receptu</translation>
     </message>
     <message>
         <source>Taste Notes</source>
@@ -16186,7 +16671,7 @@ Pouze mIBU a SMPH dávají IBU pro chmel přidaný po vypnutí plamene (např. w
     </message>
     <message>
         <source>How the finished beer tastes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jak chutná hotové pivo</translation>
     </message>
 </context>
 <context>
@@ -16317,15 +16802,15 @@ Pouze mIBU a SMPH dávají IBU pro chmel přidaný po vypnutí plamene (např. w
     </message>
     <message>
         <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jak přidáváte soli a kyselinu do varní vody. Pokud upravujete veškerou vodu (na rmutování i vyslazování) společně na začátku vaření, přidá se každý přípravek na úpravu vody do celého objemu. Pokud upravujete vodu na rmutování a vyslazování zvlášť, přidá se každý přípravek tam, kam určuje jeho přídavek: Rmutování bez kroku (nebo s krokem, který není vyslazovací) znamená vodu na rmutování, Rmutování s vyslazovacím krokem znamená vyslazovací vodu a Chmelovar znamená mladinovou pánev. Výsledný profil vody je v obou případech stejný, ale pH rmutu ovlivňuje pouze to, co je ve vodě na rmutování. Při oddělené úpravě vody rozdělí funkce Automaticky upravit každou sůl mezi vodu na rmutování a vyslazovací vodu podle jejich množství.</translation>
     </message>
     <message>
         <source>Treat all water together at start of brew</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Upravit veškerou vodu společně na začátku vaření</translation>
     </message>
     <message>
         <source>Treat mash and sparge water separately</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Upravovat vodu na rmutování a vyslazování zvlášť</translation>
     </message>
 </context>
 <context>
@@ -16396,11 +16881,11 @@ Pouze mIBU a SMPH dávají IBU pro chmel přidaný po vypnutí plamene (např. w
     </message>
     <message>
         <source>Wort correction factor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Korekční faktor mladiny</translation>
     </message>
     <message>
         <source>Your refractometer&apos;s wort correction factor (WCF): its Brix reading of unfermented wort divided by the true Plato value (eg from a hydrometer).  Typically about 1.04.  To measure it, enter both an original reading and a hydrometer OG below.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Korekční faktor mladiny (WCF) vašeho refraktometru: hodnota Brix naměřená u nezakvašené mladiny vydělená skutečnou hodnotou Plato (např. z hustoměru). Obvykle přibližně 1,04. Chcete-li ho změřit, zadejte níže původní naměřenou hodnotu i počáteční hustotu z hustoměru.</translation>
     </message>
     <message>
         <source>Formula</source>
@@ -16408,39 +16893,39 @@ Pouze mIBU a SMPH dávají IBU pro chmel přidaný po vypnutí plamene (např. w
     </message>
     <message>
         <source>Formula for estimating gravity once fermentation has started.  Novotný&apos;s formulae are intended to work throughout fermentation; Terrill&apos;s were fitted to well-fermented beer.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vzorec pro odhad hustoty po začátku kvašení. Novotného vzorce mají platit v celém průběhu kvašení; Terrillovy byly odvozeny z dobře prokvašeného piva.</translation>
     </message>
     <message>
         <source>Original reading (Brix)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Původní naměřená hodnota (Brix)</translation>
     </message>
     <message>
         <source>Refractometer reading of the unfermented wort, as read off the instrument (ie before applying the wort correction factor)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hodnota naměřená refraktometrem u nezakvašené mladiny, jak ji ukazuje přístroj (tj. před použitím korekčního faktoru mladiny)</translation>
     </message>
     <message>
         <source>or hydrometer OG (20°C)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">nebo poč. hustota z hustoměru (20°C)</translation>
     </message>
     <message>
         <source>Original gravity measured with a hydrometer.  If you give this as well as the original refractometer reading, it is used in preference, and we show the wort correction factor that the two readings imply.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Počáteční hustota naměřená hustoměrem. Pokud ji zadáte spolu s původní hodnotou z refraktometru, má přednost a zobrazí se korekční faktor mladiny, který z obou měření vyplývá.</translation>
     </message>
     <message>
         <source>Current reading (Brix)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aktuální naměřená hodnota (Brix)</translation>
     </message>
     <message>
         <source>Current refractometer reading, as read off the instrument</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aktuální hodnota naměřená refraktometrem, jak ji ukazuje přístroj</translation>
     </message>
     <message>
         <source>Use this factor</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Použít tento faktor</translation>
     </message>
     <message>
         <source>Set the wort correction factor to the value implied by your original refractometer reading and hydrometer OG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nastavit korekční faktor mladiny na hodnotu vyplývající z původní hodnoty z refraktometru a počáteční hustoty z hustoměru</translation>
     </message>
 </context>
 <context>
@@ -16482,23 +16967,23 @@ Pouze mIBU a SMPH dávají IBU pro chmel přidaný po vypnutí plamene (např. w
     <name>stockCheckWidget</name>
     <message>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Form</translation>
     </message>
     <message>
         <source>Number of batches</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Počet várek</translation>
     </message>
     <message>
         <source>How many batches of this recipe you want to brew.  Use 2 for a double batch, 0.5 for a half batch, etc.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kolik várek tohoto receptu chcete uvařit. Zadejte 2 pro dvojitou várku, 0,5 pro poloviční várku atd.</translation>
     </message>
     <message>
         <source>Hide ingredients of which you already have enough in stock</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Skrýt přísady, kterých už máte v zásobě dost</translation>
     </message>
     <message>
         <source>Only show what I need to buy</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zobrazit pouze to, co je třeba koupit</translation>
     </message>
 </context>
 <context>
@@ -16559,7 +17044,7 @@ Pouze mIBU a SMPH dávají IBU pro chmel přidaný po vypnutí plamene (např. w
     <name>stockPurchaseIngredientEditor</name>
     <message>
         <source>Main</source>
-        <translation type="unfinished">Hlavní</translation>
+        <translation type="obsolete">Hlavní</translation>
     </message>
     <message>
         <source>Supplier</source>
@@ -16660,6 +17145,10 @@ Pouze mIBU a SMPH dávají IBU pro chmel přidaný po vypnutí plamene (např. w
     <message>
         <source>Note</source>
         <translation type="unfinished">Poznámka</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation type="unfinished">Obecné</translation>
     </message>
 </context>
 <context>
@@ -17112,7 +17601,7 @@ Pouze mIBU a SMPH dávají IBU pro chmel přidaný po vypnutí plamene (např. w
     </message>
     <message>
         <source>Main</source>
-        <translation type="unfinished">Hlavní</translation>
+        <translation type="obsolete">Hlavní</translation>
     </message>
     <message>
         <source>Required</source>
@@ -17172,7 +17661,11 @@ Pouze mIBU a SMPH dávají IBU pro chmel přidaný po vypnutí plamene (např. w
     </message>
     <message>
         <source>ABV (%)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Obsah alk. (%)</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation type="unfinished">Obecné</translation>
     </message>
 </context>
 <context>
@@ -17478,7 +17971,7 @@ Pouze mIBU a SMPH dávají IBU pro chmel přidaný po vypnutí plamene (např. w
     </message>
     <message>
         <source>Main</source>
-        <translation type="unfinished">Hlavní</translation>
+        <translation type="obsolete">Hlavní</translation>
     </message>
     <message>
         <source>Extras</source>
@@ -17626,19 +18119,23 @@ Pouze mIBU a SMPH dávají IBU pro chmel přidaný po vypnutí plamene (např. w
     </message>
     <message>
         <source>Packet Size</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Velikost balíčku</translation>
     </message>
     <message>
         <source>How much yeast is in one packet (eg sachet, pouch or vial), eg 11.5 g for many dry yeast sachets.  This is what one packet means when an amount of this yeast is measured in packets.  Leave blank if not known.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kolik kvasnic je v jednom balíčku (např. sáčku, kapse nebo ampuli), např. 11,5 g u mnoha sáčků sušených kvasnic. Tolik odpovídá jednomu balíčku, když se množství těchto kvasnic měří na balíčky. Pokud hodnotu neznáte, nechte pole prázdné.</translation>
     </message>
     <message>
         <source>Packet Size Type</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Druh velikosti balíčku</translation>
     </message>
     <message>
         <source>Whether the packet size is a weight or a volume</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zda je velikost balíčku hmotnost, nebo objem</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation type="unfinished">Obecné</translation>
     </message>
 </context>
 </TS>

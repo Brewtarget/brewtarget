@@ -23,6 +23,7 @@
 #include "widgets/SmartLineEdit.h"
 
 #include <QDebug>
+#include <QEvent>
 #include <QFontMetrics>
 #include <QMargins>
 #include <QRect>
@@ -143,6 +144,14 @@ void SmartLineEdit::connectSmartLabelSignal(SmartLabel & smartLabel) {
    // Only one of these signals will be sent, depending on whether we hold a PhysicalQuantity or a NonPhysicalQuantity
    connect(&smartLabel, &SmartLabel::changedUnitsOrPrecision, this, &SmartLineEdit::lineChanged     );
    connect(&smartLabel, &SmartLabel::changedPrecision       , this, &SmartLineEdit::precisionChanged);
+   return;
+}
+
+void SmartLineEdit::changeEvent(QEvent * event) {
+   if (event->type() == QEvent::LanguageChange) {
+      this->redisplayInNewLanguage();
+   }
+   this->QLineEdit::changeEvent(event);
    return;
 }
 

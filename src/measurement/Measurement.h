@@ -71,13 +71,16 @@ namespace Measurement {
     * \brief Use this when you want to get the text as a number (and ignore any units or other trailling letters or
     *        symbols).  Valid specialisations are \c int, \c unsigned \c int, and \c double.
     *
+    *        None of the fields where we use this can be negative, so we treat negative numbers as invalid.
+    *
     * \param ok If set, used to return \c true if parsing of raw text went OK and \c false otherwise (in which case,
     *           function return value will be 0).
     */
    template<typename T> [[nodiscard]] T extractRawFromString(QString const & input, bool * ok = nullptr);
 
    /**
-    * \brief Alternate version of \c extractRawFromString for when you need a \c QVariant
+    * \brief Alternate version of \c extractRawFromString for when you need a \c QVariant.  This also applies the
+    *        \c InputSanitiser, if any, for the field.
     */
    [[nodiscard]] QVariant extractRawFromString(QString const & input, TypeInfo const & typeInfo, bool * ok = nullptr);
 
@@ -202,11 +205,14 @@ namespace Measurement {
     *                                  system default
     * \param forcedScale if supplied, which scale to use, otherwise we use the largest scale that generates a value > 1
     *                      the user is entering
+    * \param ok if supplied, used to return \c true if we were able to get a valid amount from \c qstr and \c false
+    *           otherwise (in which case the return value is the same as if \c qstr were "0")
     */
    Measurement::Amount qStringToSI(QString const & qstr,
                                    Measurement::PhysicalQuantity const physicalQuantity,
                                    std::optional<Measurement::SystemOfMeasurement> forcedSystemOfMeasurement = std::nullopt,
-                                   std::optional<Measurement::UnitSystem::RelativeScale> forcedScale = std::nullopt);
+                                   std::optional<Measurement::UnitSystem::RelativeScale> forcedScale = std::nullopt,
+                                   bool * ok = nullptr);
 }
 
 /**

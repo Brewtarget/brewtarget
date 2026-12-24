@@ -20,8 +20,6 @@
 
 #include <QDebug>
 #include <QLocale>
-#include <QRegularExpression>
-#include <QRegularExpressionMatch>
 
 #include "Localization.h"
 
@@ -341,43 +339,11 @@ CurrencyAmount::CurrencyAmount(QString const & inputString) {
    //
    // Sadly Qt does not offer us the inverse of QLocale::toCurrencyString, so we have to roll it ourselves
    //
-   // Approach here is similar to that in Measurement::Unit::splitAmountString, and some of the comments there also
-   // apply here.  The extra complication is that the currency symbol or code could be at the start (eg "€ 1,23" or
-   // "EUR 1,23") or the end (eg "1,23 €" or "1,23 EUR").
+   // Localization::findNumber does most of the work.  The extra complication is that the currency symbol or code
+   // could be at the start (eg "€ 1,23" or "EUR 1,23") or the end (eg "1,23 €" or "1,23 EUR").
    //
-   // NOTE: For the moment, we only initialise this regexp once, which means that, if the user changes locale, the new
-   //       settings for thousands ("group") separator and decimal point will not take effect until the program is
-   //       restarted.
-   //
-   static const QString groupSeparator {Localization::getLocale().groupSeparator()};
-   static const QString symbolCaptureRegexp {
-      "(" // Capture group start
-         "[^" // Characters that are not...
-            "\\s"   // whitespace -- which may include group separator if that is " "
-            "\\d" + // digits
-            (groupSeparator == " " ? QString{} : QRegularExpression::escape(groupSeparator)) + // group separator if not " "
-            QRegularExpression::escape(Localization::getLocale().decimalPoint()) + // decimal separator
-         "]*" // Zero or more of them
-      ")" // Capture group end
-   };
-   static QRegularExpression const moneyRegexp {
-      symbolCaptureRegexp + // Capture group 1
-      "\\s*" // Any spaces etc before the amount
-      "("    // Start of capture group 2 = amount
-         "["   // Characters that are...
-            "\\d" + // digits
-            QRegularExpression::escape(Localization::getLocale().groupSeparator()) +
-            QRegularExpression::escape(Localization::getLocale().decimalPoint()) +
-         "]+" // One ore more of them
-      ")" // End of capture group 2 = Any combination of digits, decimal points etc = the amount
-          // (NB: We leave it to Localization::toDouble() below to do full parsing.)
-      "\\s*" +  // Any spaces etc after the amount
-      symbolCaptureRegexp, // Capture group 3
-      QRegularExpression::CaseInsensitiveOption
-   };
-
-   QRegularExpressionMatch match = moneyRegexp.match(inputString);
-   if (!match.hasMatch()) {
+   auto const number = Localization::findNumber(inputString);
+   if (!number) {
       qDebug() << Q_FUNC_INFO << "Unable to parse" << inputString << "so treating as 0.00";
       this->m_currencyInfo = currencyForCurrentLocale();
       this->m_totalAsCents = 0;
@@ -388,16 +354,13 @@ CurrencyAmount::CurrencyAmount(QString const & inputString) {
    // Currency symbol (eg $, €, £) or code (eg USD, EUR, GBP) can be at beginning or end.  (If there is one at the start
    // and the end, we just take the one at the start!)
    //
-   // In theory the call to QString::trimmed() here isn't necessary if we got the regexp correct above.  In practice, in
-   // some locales I'm getting a preceding space on group 3 when I match, say, "1,23 €".
-   //
-   QString currencySymbol = match.captured(1).trimmed();
+   QString currencySymbol = inputString.left(number->start).trimmed();
    if (currencySymbol.isEmpty()) {
-      currencySymbol = match.captured(3).trimmed();
+      currencySymbol = inputString.mid(number->end).trimmed();
    }
 
-   QString numericPartOfInput{match.captured(2)};
-   double const amount = Localization::toDouble(numericPartOfInput, Q_FUNC_INFO, nullptr);
+   // Negative prices don't make sense, so we ignore any minus sign
+   double const amount = std::abs(number->value);
 
    // We need to know the currency before we can convert the amount to "cents" -- see comment on m_totalAsCents.  As
    // below, we need to round rather than truncate.

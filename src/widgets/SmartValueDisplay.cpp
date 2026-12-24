@@ -15,6 +15,8 @@
  =====================================================================================================================*/
 #include "widgets/SmartValueDisplay.h"
 
+#include <QEvent>
+
 #include "widgets/SmartLabel.h"
 
 SmartValueDisplay::SmartValueDisplay(QWidget *parent) :
@@ -38,6 +40,14 @@ void SmartValueDisplay::connectSmartLabelSignal(SmartLabel & smartLabel) {
    // Only one of these signals will be sent, depending on whether we hold a PhysicalQuantity or a NonPhysicalQuantity
    connect(&smartLabel, &SmartLabel::changedUnitsOrPrecision, this, &SmartValueDisplay::displayChanged  );
    connect(&smartLabel, &SmartLabel::changedPrecision       , this, &SmartValueDisplay::precisionChanged);
+   return;
+}
+
+void SmartValueDisplay::changeEvent(QEvent * event) {
+   if (event->type() == QEvent::LanguageChange) {
+      this->redisplayInNewLanguage();
+   }
+   this->QLabel::changeEvent(event);
    return;
 }
 

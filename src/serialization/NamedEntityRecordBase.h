@@ -17,7 +17,14 @@
 #define SERIALIZATION_NAMEDENTITYRECORDBASE_H
 #pragma once
 
+#include <concepts>
+#include <memory>
+#include <optional>
+
+#include <QString>
+
 #include "database/ObjectStoreUtils.h"
+#include "model/Fermentable.h"
 #include "model/Folder.h"
 #include "serialization/SerializationRecord.h"
 #include "utils/CuriouslyRecurringTemplateBase.h"
@@ -47,6 +54,45 @@ namespace Serialization {
 
          this->derived().m_namedEntity = std::make_shared<NE>(this->derived().m_namedParameterBundle);
          return;
+      }
+
+      //! No-op version
+      std::optional<QString> doSupplyMissingValues() {
+         return std::nullopt;
+      }
+
+      /**
+       * \brief Substantive version for \c Fermentable, which must have a yield (see \c Fermentable::hasYield)
+       *
+       *        The dotBeer schema has the same rule as us, so this is about BeerXML and BeerJSON.  Those formats'
+       *        schemas reject a fermentable that does not mention yield at all, so there are only two cases:
+       *           - BeerXML with YIELD of 0 and neither of our COARSE_GRIND_YIELD and POTENTIAL_YIELD extension tags.
+       *             YIELD is required in BeerXML, so we can't tell whether 0 is a real value (eg for rice hulls) or
+       *             means "unknown", and the null sentinel in the field mapping in BeerXml.cpp has treated it as "not
+       *             set".
+       *           - BeerJSON with only fine_coarse_difference, which does not, on its own, give us a yield.
+       *
+       *        Either way, we set the yield to 0.  For BeerXML, it is what the file said.  For BeerJSON, there isn't
+       *        anything better we can do without inventing a number.
+       *
+       *        We tell the user, so that they can correct the yield if need be, except where 0 is very likely to be
+       *        right.  That's to say when the type is "Other Adjunct" (called "Adjunct" in BeerXML), which is what rice
+       *        hulls and barley hulls are (including in our default content), and there isn't a non-zero difference
+       *        between fine and coarse grind yields, as that would imply the yield isn't 0.
+       */
+      std::optional<QString> doSupplyMissingValues() requires std::same_as<NE, Fermentable> {
+         auto fermentable = std::static_pointer_cast<Fermentable>(this->derived().m_namedEntity);
+         if (fermentable->hasYield()) {
+            return std::nullopt;
+         }
+         fermentable->setFineGrindYield_pct(0.0);
+         if (fermentable->type() == Fermentable::Type::Other_Adjunct &&
+             qFuzzyIsNull(fermentable->coarseFineDiff_pct().value_or(0.0))) {
+            qInfo() << Q_FUNC_INFO << "Yield of" << fermentable->name() << "taken to be 0";
+            return std::nullopt;
+         }
+         qWarning() << Q_FUNC_INFO << "No yield for" << fermentable->name() << "so setting to 0";
+         return Fermentable::tr("These fermentables have no yield in the file, so it has been set to 0");
       }
 
       //! No-op version
@@ -256,6 +302,9 @@ namespace Serialization {
                                                                                                      \
    protected:                                                                                        \
       virtual void constructNamedEntity() override { this->doConstructNamedEntity(); return; }       \
+      virtual std::optional<QString> supplyMissingValues() override {                                \
+         return this->doSupplyMissingValues();                                                       \
+      }                                                                                              \
       virtual void setFolderPath([[maybe_unused]] QString const & targetFolderPath) {                \
         this->doSetFolderPath(targetFolderPath);                                                     \
         return;                                                                                      \

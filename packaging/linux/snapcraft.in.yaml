@@ -20,8 +20,9 @@
 # See https://documentation.ubuntu.com/snapcraft/stable/reference/project-file/snapcraft-yaml/ for details of fields
 # below.
 #
-# NB: Because Meson's configure_file() substitutes @VARIABLE@ tokens, we can freely use ${VARIABLE} shell syntax in the
-#     override-build script below.
+# NB: Because Meson's configure_file() substitutes \@VARIABLE\@ tokens (including in comments, hence why we prevent it
+#     here with backslashes before the "at" symbols!), we can freely use ${VARIABLE} shell syntax in the override-build
+#     script below.
 #
 
 # This is registered with the Snap Store by Matt Young

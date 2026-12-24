@@ -1,6 +1,6 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * qtModels/tableModels/RecipeAdditionFermentableTableModel.cpp is part of Brewtarget, and is copyright the following authors
- * 2009-2026:
+ * qtModels/tableModels/RecipeAdditionFermentableTableModel.cpp is part of Brewtarget, and is copyright the following
+ * authors 2009-2026:
  *   • Brian Rower <brian.rower@gmail.com>
  *   • Daniel Pettersson <pettson81@gmail.com>
  *   • Luke Vincent <luke.r.vincent@gmail.com>
@@ -27,11 +27,14 @@
 #include "qtModels/tableModels/RecipeAdditionFermentableTableModel.h"
 
 #include <QHeaderView>
+#include <QMessageBox>
+#include <QMetaObject>
 #include <QModelIndex>
 #include <QString>
 #include <QVariant>
 #include <QWidget>
 
+#include "Application.h"
 #include "measurement/Measurement.h"
 #include "measurement/Unit.h"
 #include "model/StockPurchaseFermentable.h"
@@ -134,6 +137,50 @@ QVariant RecipeAdditionFermentableTableModel::headerData(int section, Qt::Orient
 }
 
 bool RecipeAdditionFermentableTableModel::setData(QModelIndex const & index, QVariant const & value, int role) {
+   //
+   // The Yield column is the fine grind yield of the Fermentable (rather than of its use in this Recipe).  We don't
+   // want to let the user blank it out if that would leave the Fermentable without any yield at all -- see
+   // Fermentable::hasYield -- or set it to something that isn't feasible.  (Note that ItemDelegate::writeDataToModel
+   // also gives us std::nullopt if the user entered something that isn't a number.)
+   //
+   if (this->indexAndRoleOk(index, role) && static_cast<ColumnIndex>(index.column()) == ColumnIndex::Yield) {
+      if (auto const fermentable = this->m_rows[index.row()]->fermentable()) {
+         Fermentable::Yields yields = fermentable->yields();
+         yields.fineGrindYield_pct = value.value<std::optional<double>>();
+
+         QString title{};
+         QString message{};
+         if (!yields.valid()) {
+            title = tr("Yield Required");
+            message = tr("The yield of %1 has not been changed, because a fermentable needs to have a yield.  If it "
+                         "does not contribute anything to gravity (eg rice hulls), set the yield to 0.");
+         } else if (yields.fineGrindYield_pct && !Fermentable::isFeasibleYield_pct(*yields.fineGrindYield_pct)) {
+            title = tr("Invalid Yield");
+            message = tr("The yield of %1 has not been changed, because it needs to be between 0% and 100%.");
+         }
+
+         if (!message.isEmpty()) {
+            qDebug() <<
+               Q_FUNC_INFO << "Not changing yield of" << *fermentable << "to" << yields.fineGrindYield_pct;
+            //
+            // We get called when the in-place editor is closing, so it's best not to open a dialog until that has
+            // finished, which is why we queue the call.
+            //
+            if (Application::isInteractive()) {
+               QMetaObject::invokeMethod(
+                  this->m_parentTableWidget,
+                  [parent = this->m_parentTableWidget, title, text = message.arg(fermentable->name())]() {
+                     QMessageBox::warning(parent, title, text);
+                     return;
+                  },
+                  Qt::QueuedConnection
+               );
+            }
+            return false;
+         }
+      }
+   }
+
    // Template parameter is true as we might need to re-show header percentages
    return this->doSetDataDefault<true>(index, value, role);
 }

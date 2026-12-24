@@ -3674,6 +3674,10 @@ Klicka på OK för att avsluta %2 så att du kan uppgradera till en nyare versio
         <source>Fermentable by yeast (%)</source>
         <translation>Andel som jästen kan förjäsa (%)</translation>
     </message>
+    <message>
+        <source>These fermentables have no yield in the file, so it has been set to 0</source>
+        <translation type="unfinished">De här jäsbara råvarorna saknar utbyte i filen, så värdet har satts till 0</translation>
+    </message>
 </context>
 <context>
     <name>FermentableDialog</name>
@@ -3723,6 +3727,38 @@ Klicka på OK för att avsluta %2 så att du kan uppgradera till en nyare versio
     <message>
         <source>Fermentable name:</source>
         <translation type="obsolete">Jästnamn:</translation>
+    </message>
+    <message>
+        <source>Yield Required</source>
+        <translation type="unfinished">Utbyte krävs</translation>
+    </message>
+    <message>
+        <source>Please set at least one of fine grind yield, coarse grind yield and potential yield before saving.  Otherwise we cannot calculate how much this fermentable contributes to gravity.
+
+If it does not contribute anything (eg rice hulls), set the fine grind yield to 0.</source>
+        <translation type="unfinished">Ange minst ett av utbyte vid finmalning, utbyte vid grovmalning och potentiellt utbyte innan du sparar.  Annars går det inte att beräkna hur mycket den här jäsbara råvaran bidrar till densiteten.
+
+Om den inte bidrar alls (t.ex. risskal) anger du 0 som utbyte vid finmalning.</translation>
+    </message>
+    <message>
+        <source>Invalid Yield</source>
+        <translation type="unfinished">Ogiltigt utbyte</translation>
+    </message>
+    <message>
+        <source>Fine grind yield needs to be between 0% and 100%.</source>
+        <translation type="unfinished">Utbytet vid finmalning måste vara mellan 0% och 100%.</translation>
+    </message>
+    <message>
+        <source>Coarse grind yield needs to be between 0% and 100%.</source>
+        <translation type="unfinished">Utbytet vid grovmalning måste vara mellan 0% och 100%.</translation>
+    </message>
+    <message>
+        <source>Potential yield needs to be between %1 and %2.
+
+If you have a figure in points per pound per gallon (PPG), divide it by 1000 and add 1 to get the specific gravity.  For example, 37 PPG is %3 sg.</source>
+        <translation type="unfinished">Potentiellt utbyte måste vara mellan %1 och %2.
+
+Om du har ett värde i poäng per pound per gallon (PPG) delar du det med 1000 och lägger till 1 för att få den relativa densiteten.  Till exempel motsvarar 37 PPG %3 sg.</translation>
     </message>
 </context>
 <context>
@@ -4004,7 +4040,7 @@ Klicka på OK för att avsluta %2 så att du kan uppgradera till en nyare versio
     </message>
     <message>
         <source>&lt;em&gt;If it&apos;s Brewtarget, we can fix it...&lt;/em&gt;</source>
-        <translation type="obsolete">&lt;em&gt;Om det är Brewtarget kan vi fixa det...&lt;/em&gt;</translation>
+        <translation type="unfinished">&lt;em&gt;Om det är Brewtarget kan vi fixa det...&lt;/em&gt;</translation>
     </message>
     <message>
         <source>Your Data</source>
@@ -4528,6 +4564,17 @@ Klicka på OK för att avsluta %2 så att du kan uppgradera till en nyare versio
     </message>
 </context>
 <context>
+    <name>IbuMethods</name>
+    <message>
+        <source>post-boil pH</source>
+        <translation type="unfinished">pH efter kok</translation>
+    </message>
+    <message>
+        <source>original gravity</source>
+        <translation type="unfinished">startdensitet</translation>
+    </message>
+</context>
+<context>
     <name>ImportExport</name>
     <message>
         <source>Open</source>
@@ -4563,6 +4610,13 @@ Klicka på OK för att avsluta %2 så att du kan uppgradera till en nyare versio
     <message>
         <source>↷ Skipped </source>
         <translation>↷ Hoppade över </translation>
+    </message>
+    <message numerus="yes">
+        <source>and %n more (see log file)</source>
+        <translation type="unfinished">
+            <numerusform>och %n till (se loggfilen)</numerusform>
+            <numerusform>och %n till (se loggfilen)</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -5054,7 +5108,7 @@ Skapa ett ärende på %1 om du behöver hjälp.</translation>
     </message>
     <message>
         <source>Add %1 to recipe</source>
-        <translation type="obsolete">Lägg till %1 i receptet</translation>
+        <translation type="unfinished">Lägg till %1 i receptet</translation>
     </message>
     <message>
         <source>Edit %1…</source>
@@ -5155,6 +5209,10 @@ Skapa ett ärende på %1 om du behöver hjälp.</translation>
     <message>
         <source>Select one or more items in one of the trees on the left to export them</source>
         <translation>Markera ett eller flera objekt i någon av trädvyerna till vänster för att exportera dem.</translation>
+    </message>
+    <message>
+        <source>IBU</source>
+        <translation type="unfinished">IBU</translation>
     </message>
 </context>
 <context>
@@ -6139,7 +6197,7 @@ Vill du göra en kopia av mäskprofilen för det här receptet så att du kan ju
     </message>
     <message>
         <source>%1 (copy for %2)</source>
-        <translation>%1 (kopia för %2)</translation>
+        <translation type="vanished">%1 (kopia för %2)</translation>
     </message>
 </context>
 <context>
@@ -7046,11 +7104,11 @@ Tryck på OK för att avsluta.</translation>
     </message>
     <message>
         <source>C</source>
-        <translation>C</translation>
+        <translation type="vanished">C</translation>
     </message>
     <message>
         <source>F</source>
-        <translation>F</translation>
+        <translation type="vanished">F</translation>
     </message>
     <message>
         <source>srm</source>
@@ -8123,6 +8181,146 @@ Programmet avslutas nu.</translation>
         <source>Whole-Value-With-Units</source>
         <translation>Heltalsvärde med enhet</translation>
     </message>
+    <message>
+        <source>Source: %1</source>
+        <translation type="unfinished">Källa: %1</translation>
+    </message>
+    <message>
+        <source>%1 doesn&apos;t take account of %2, so assumes it is in the normal range for wort (%3), but it is %4.</source>
+        <translation type="unfinished">%1 tar inte hänsyn till %2 och utgår därför från att värdet ligger i det normala intervallet för vört (%3), men det är %4.</translation>
+    </message>
+    <message>
+        <source>%1: %2 of %3 is outside the range of the data the formula is based on (%4), so the result is an extrapolation.</source>
+        <translation type="unfinished">%1: %2 på %3 ligger utanför intervallet för de data som formeln bygger på (%4), så resultatet är en extrapolering.</translation>
+    </message>
+    <message>
+        <source>cL</source>
+        <translation type="unfinished">cL</translation>
+    </message>
+    <message>
+        <source>hL</source>
+        <translation type="unfinished">hL</translation>
+    </message>
+    <message>
+        <source>g/L</source>
+        <translation type="unfinished">g/L</translation>
+    </message>
+    <message>
+        <source>kgs|kilo|kilos|kilogram|kilograms|kilogramme|kilogrammes</source>
+        <translation type="unfinished">kilo|kilogram</translation>
+    </message>
+    <message>
+        <source>gr|grs|gm|gms|gram|grams|gramme|grammes</source>
+        <translation type="unfinished">gr|gram</translation>
+    </message>
+    <message>
+        <source>milligram|milligrams|milligramme|milligrammes</source>
+        <translation type="unfinished">milligram</translation>
+    </message>
+    <message>
+        <source>lbs|pound|pounds</source>
+        <translation type="unfinished">pund</translation>
+    </message>
+    <message>
+        <source>ounce|ounces</source>
+        <translation type="unfinished">uns</translation>
+    </message>
+    <message>
+        <source>ltr|ltrs|liter|liters|litre|litres</source>
+        <translation type="unfinished">liter</translation>
+    </message>
+    <message>
+        <source>milliliter|milliliters|millilitre|millilitres</source>
+        <translation type="unfinished">milliliter</translation>
+    </message>
+    <message>
+        <source>centiliter|centiliters|centilitre|centilitres</source>
+        <translation type="unfinished">centiliter</translation>
+    </message>
+    <message>
+        <source>hectoliter|hectoliters|hectolitre|hectolitres</source>
+        <translation type="unfinished">hektoliter</translation>
+    </message>
+    <message>
+        <source>bbls|barrel|barrels</source>
+        <translation type="unfinished">barrel|barrels</translation>
+    </message>
+    <message>
+        <source>gals|gallon|gallons</source>
+        <translation type="unfinished">gallon|gallons</translation>
+    </message>
+    <message>
+        <source>qts|quart|quarts</source>
+        <translation type="unfinished">quart|quarts</translation>
+    </message>
+    <message>
+        <source>pts|pint|pints</source>
+        <translation type="unfinished">pint|pints</translation>
+    </message>
+    <message>
+        <source>cups</source>
+        <translation type="unfinished">kopp|koppar</translation>
+    </message>
+    <message>
+        <source>fluid ounce|fluid ounces</source>
+        <translation type="unfinished">vätskeuns</translation>
+    </message>
+    <message>
+        <source>tbsps|tablespoon|tablespoons</source>
+        <translation type="unfinished">msk|matsked|matskedar</translation>
+    </message>
+    <message>
+        <source>tsps|teaspoon|teaspoons</source>
+        <translation type="unfinished">tsk|tesked|teskedar</translation>
+    </message>
+    <message>
+        <source>centimeter|centimeters|centimetre|centimetres</source>
+        <translation type="unfinished">centimeter</translation>
+    </message>
+    <message>
+        <source>millimeter|millimeters|millimetre|millimetres</source>
+        <translation type="unfinished">millimeter</translation>
+    </message>
+    <message>
+        <source>meter|meters|metre|metres</source>
+        <translation type="unfinished">meter</translation>
+    </message>
+    <message>
+        <source>inch|inches|&quot;|″</source>
+        <translation type="unfinished">tum</translation>
+    </message>
+    <message>
+        <source>foot|feet|&apos;|′</source>
+        <translation type="unfinished">fot</translation>
+    </message>
+    <message>
+        <source>m|mins|minute|minutes</source>
+        <translation type="unfinished">m|minut|minuter</translation>
+    </message>
+    <message>
+        <source>w|wk|wks|week</source>
+        <translation type="unfinished">v|vecka</translation>
+    </message>
+    <message>
+        <source>d|day</source>
+        <translation type="unfinished">d|dag|dygn</translation>
+    </message>
+    <message>
+        <source>h|hrs|hour|hours</source>
+        <translation type="unfinished">h|tim|timme|timmar</translation>
+    </message>
+    <message>
+        <source>sec|secs|second|seconds</source>
+        <translation type="unfinished">sek|sekund|sekunder</translation>
+    </message>
+    <message>
+        <source>point|pt|pts|GU</source>
+        <translation type="unfinished">pt|pts</translation>
+    </message>
+    <message>
+        <source>vols|volume|volumes</source>
+        <translation type="unfinished">volym|volymer</translation>
+    </message>
 </context>
 <context>
     <name>Recipe</name>
@@ -8839,6 +9037,10 @@ Räkna med en förlust på cirka %1 från jäsning till tappning. Det är det so
         <source>%1 of %2 %3 yeast, </source>
         <translation>%1 av jästen %2, som är av typen %3, </translation>
     </message>
+    <message>
+        <source>IBU Range Warning</source>
+        <translation type="unfinished">Varning om IBU-intervall</translation>
+    </message>
 </context>
 <context>
     <name>RecipeAddition</name>
@@ -8951,6 +9153,22 @@ Räkna med en förlust på cirka %1 från jäsning till tappning. Det är det so
     <message>
         <source>Color</source>
         <translation type="obsolete">Färg</translation>
+    </message>
+    <message>
+        <source>Yield Required</source>
+        <translation type="unfinished">Utbyte krävs</translation>
+    </message>
+    <message>
+        <source>The yield of %1 has not been changed, because a fermentable needs to have a yield.  If it does not contribute anything to gravity (eg rice hulls), set the yield to 0.</source>
+        <translation type="unfinished">Utbytet för %1 har inte ändrats, eftersom en jäsbar råvara måste ha ett utbyte.  Om den inte bidrar till densiteten (t.ex. risskal) anger du 0 som utbyte.</translation>
+    </message>
+    <message>
+        <source>Invalid Yield</source>
+        <translation type="unfinished">Ogiltigt utbyte</translation>
+    </message>
+    <message>
+        <source>The yield of %1 has not been changed, because it needs to be between 0% and 100%.</source>
+        <translation type="unfinished">Utbytet för %1 har inte ändrats, eftersom det måste vara mellan 0% och 100%.</translation>
     </message>
 </context>
 <context>
@@ -9678,7 +9896,7 @@ Räkna med en förlust på cirka %1 från jäsning till tappning. Det är det so
     <name>RecipeUtilsTranslations</name>
     <message>
         <source>%1 (copy for %2)</source>
-        <translation type="obsolete">%1 (kopia för %2)</translation>
+        <translation type="unfinished">%1 (kopia för %2)</translation>
     </message>
     <message>
         <source>It is locked, so it cannot be changed.</source>
@@ -10922,7 +11140,7 @@ Räkna med en förlust på cirka %1 från jäsning till tappning. Det är det so
     <name>Undoable</name>
     <message>
         <source>Add %1 to recipe</source>
-        <translation>Lägg till %1 i receptet</translation>
+        <translation type="vanished">Lägg till %1 i receptet</translation>
     </message>
 </context>
 <context>
@@ -13229,6 +13447,10 @@ valfria kärl</translation>
         <source>General</source>
         <translation>Allmänt</translation>
     </message>
+    <message>
+        <source>At least one of fine grind yield, coarse grind yield and potential yield is required</source>
+        <translation type="unfinished">Minst ett av utbyte vid finmalning, utbyte vid grovmalning och potentiellt utbyte krävs</translation>
+    </message>
 </context>
 <context>
     <name>fermentationEditor</name>
@@ -14219,7 +14441,7 @@ valfria kärl</translation>
     </message>
     <message>
         <source>Bitterness (IBU)</source>
-        <translation>Beska (IBU)</translation>
+        <translation type="vanished">Beska (IBU)</translation>
     </message>
     <message>
         <source>Color</source>
@@ -14386,8 +14608,8 @@ valfria kärl</translation>
         <translation>Verktygsrad</translation>
     </message>
     <message>
-        <source>About &amp;BrewTarget</source>
-        <translation type="vanished">Om &amp;BrewTarget</translation>
+        <source>About &amp;Brewtarget</source>
+        <translation type="vanished">Om &amp;Brewtarget</translation>
     </message>
     <message>
         <source>About Brewtarget</source>
@@ -14904,6 +15126,10 @@ valfria kärl</translation>
     <message>
         <source>Export all recipes, ingredients, equipment, styles etc, and (to dotBeer only) all stock purchases, to a file</source>
         <translation>Exportera alla recept, ingredienser, utrustningsprofiler, ölstilar med mera till en fil. I dotBeer-formatet följer även alla lagerinköp med.</translation>
+    </message>
+    <message>
+        <source>IBU</source>
+        <translation type="unfinished">IBU</translation>
     </message>
 </context>
 <context>

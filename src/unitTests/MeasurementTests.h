@@ -54,6 +54,52 @@ private slots:
    void testNumberDisplayAndParsing();
 
    /**
+    * \brief Verify what happens when the user enters something that isn't a number for a physical quantity: an optional
+    *        field should end up blank and a required one should be 0.
+    */
+   void testInputThatIsNotANumber();
+
+   /**
+    * \brief Verify that \c Localization::findNumber does the right thing with different decimal and thousands
+    *        separators in different locales, and with fractions and negative numbers.
+    */
+   void testFindNumber();
+
+   /**
+    * \brief Verify that we accept different ways of writing the names of units, and amounts in more than one unit, but
+    *        that we don't accept units that we don't recognise or negative amounts that make no sense.
+    */
+   void testAmountParsing();
+
+   /**
+    * \brief Verify that all the names of a unit refer to it, and not to some other unit in the same \c UnitSystem
+    */
+   void testUnitNamesAreUnique();
+
+   /**
+    * \brief Verify that we correct input where it is safe to infer what the user meant, eg 1018 or 18 for a specific
+    *        gravity, or 0.75 for an efficiency, that we refuse it when we know it is wrong but can't tell what was
+    *        meant, and that we don't change anything that is already valid.
+    */
+   void testInputCorrection();
+
+   /**
+    * \brief Verify that names that are in both US Customary and Imperial units (eg "gal") mean what they should
+    */
+   void testUsVersusImperial();
+
+   /**
+    * \brief Verify that we display unit names in the current language, and accept them in both that language and
+    * English
+    */
+   void testTranslatedUnitNames();
+
+   /**
+    * \brief Verify that we put names in lower case in the middle of sentences, except in German
+    */
+   void testNameForMidSentence();
+
+   /**
     * \brief Verify other conversions that warrant their own algorithms.
     *
     *        This is usually things where we have a formula in one direction but do some root-finding for the inverse

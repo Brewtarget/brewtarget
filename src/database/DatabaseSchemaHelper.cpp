@@ -3905,6 +3905,9 @@ namespace {
     *        Every stock purchase now needs at least one of date ordered and date received (as enforced by the stock
     *        purchase editors and required by dotBeer).
     *
+    *        Similarly, every fermentable now needs a yield (as enforced by the fermentable editor and required by
+    *        dotBeer).
+    *
     *        Also fix some errors in how we store money amounts for certain currencies.
     */
    bool migrate_to_25([[maybe_unused]] Database & db, BtSqlQuery & q) {
@@ -3950,6 +3953,17 @@ namespace {
          {QString("ALTER TABLE yeast ADD COLUMN packet_size_quantity %1").arg(db.getDbNativeTypeName<double>())},
          {QString("ALTER TABLE yeast ADD COLUMN packet_size_unit     %1").arg(db.getDbNativeTypeName<QString>())},
          {QString("UPDATE yeast SET packet_size_unit = ?"), {QVariant{QString{"kilograms"}}}},
+
+         //
+         // Every fermentable now needs at least one of fine grind yield, coarse grind yield and potential yield (see
+         // Fermentable::hasYield).  Where a fermentable has none of these (eg rice hulls, because, for a while, we read
+         // in YIELD of 0 in BeerXML, including in our own default content, as "not set"), we set the fine grind yield
+         // to 0.  This doesn't change any recipes, as we already treated "no yield" as 0 in calculations.
+         //
+         {QString("UPDATE fermentable SET fine_grind_yield_pct = 0 "
+                  "WHERE fine_grind_yield_pct IS NULL "
+                  "AND coarse_grind_yield_pct IS NULL "
+                  "AND potential_yield_sg IS NULL")},
       };
       //
       // In earlier versions of the code, it was possible to create a purchase with neither date ordered nor date

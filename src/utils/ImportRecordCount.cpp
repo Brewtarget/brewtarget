@@ -15,7 +15,9 @@
  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
 #include "utils/ImportRecordCount.h"
 
-ImportRecordCount::ImportRecordCount() : skips{}, oks{} {
+#include "Localization.h"
+
+ImportRecordCount::ImportRecordCount() : skips{}, oks{}, warnings{} {
    return;
 }
 
@@ -32,6 +34,12 @@ void ImportRecordCount::processedOk(QString recordName) {
    // function
    this->oks.insert(recordName,
                     this->oks.contains(recordName) ? (this->oks.value(recordName) + 1) : 1);
+   return;
+}
+
+void ImportRecordCount::changedOnImport(QString const & warning, QString const & entityName) {
+   // QMap::operator[] inserts an empty list if there isn't already an entry for this warning
+   this->warnings[warning].append(entityName);
    return;
 }
 
@@ -56,7 +64,7 @@ bool ImportRecordCount::writeToUserMessage(QTextStream & userMessage) {
          }
          // NB key will typically be class name, so force lower case in the output to get "3 hop records" rather than
          // "3 Hop records" etc.
-         userMessage << ii.value() << " " << ii.key().toLower();
+         userMessage << ii.value() << " " << Localization::nameForMidSentence(ii.key());
          totalRecordsRead += ii.value();
       }
       userMessage << (1 == totalRecordsRead ? tr(" record") : tr(" records"));
@@ -78,11 +86,24 @@ bool ImportRecordCount::writeToUserMessage(QTextStream & userMessage) {
          }
          // NB key will typically be class name, so force lower case in the output to get "3 hop records" rather than
          // "3 Hop records" etc.
-         userMessage << ii.value() << " " << ii.key().toLower();
+         userMessage << ii.value() << " " << Localization::nameForMidSentence(ii.key());
          totalRecordsSkipped += ii.value();
       }
       userMessage <<
          (1 == totalRecordsSkipped ? tr(" record") : tr(" records")) << " already in database";
+   }
+
+   //
+   // If there are a lot of things with the same warning, we don't want the message box to end up bigger than the
+   // screen, so we only show the first few.  The log file will have the rest.
+   //
+   static constexpr int maxNamesToShow = 10;
+   for (auto ii = this->warnings.constBegin(); ii != this->warnings.constEnd(); ++ii) {
+      QStringList const & names = ii.value();
+      userMessage << "\n\n⚠ " << ii.key() << ": " << names.mid(0, maxNamesToShow).join(", ");
+      if (names.size() > maxNamesToShow) {
+         userMessage << " " << tr("and %n more (see log file)", "", static_cast<int>(names.size()) - maxNamesToShow);
+      }
    }
 
    return true;

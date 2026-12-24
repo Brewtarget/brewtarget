@@ -246,6 +246,18 @@ private slots:
     */
    void testKettleGravityAveragingInterval_data();
    void testKettleGravityAveragingInterval();
+
+   /**
+    * \brief Check that, in a recipe's table of fermentables, we can't blank out the yield of a fermentable that has no
+    *        other yield -- see \c Fermentable::hasYield -- or set it to more than 100%.
+    */
+   void testCannotRemoveOnlyYield();
+
+   /**
+    * \brief Check the limits on the yields of a fermentable, and that a potential yield below 1.000 does not give a
+    *        negative yield.
+    */
+   void testPotentialYield();
 };
 
 #endif

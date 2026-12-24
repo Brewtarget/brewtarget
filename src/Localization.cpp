@@ -367,6 +367,15 @@ QString Localization::getSystemLanguage() {
    return localeName.split("_")[0];
 }
 
+QString Localization::nameForMidSentence(QString const & name, QString const & twoLetterLanguage) {
+   if (twoLetterLanguage == "de") {
+      return name;
+   }
+   // We use QLocale::toLower rather than QString::toLower because the rules are different in some languages.  In
+   // particular, in Turkish, the lower case version of "I" is "ı", and "i" is the lower case version of "İ".
+   return QLocale{twoLetterLanguage}.toLower(name);
+}
+
 bool Localization::hasUnits(QString qstr) {
    QString decimal = QRegularExpression::escape(Localization::getLocale().decimalPoint());
    QString grouping = QRegularExpression::escape(Localization::getLocale().groupSeparator());
@@ -380,6 +389,118 @@ bool Localization::hasUnits(QString qstr) {
    qDebug() << Q_FUNC_INFO << qstr << (result ? "has" : "does not have") << "units:" << units;
 
    return result;
+}
+
+std::optional<Localization::NumberInText> Localization::findNumber(QString const & text, QLocale const & locale) {
+   //
+   // All functions in QRegularExpression are reentrant, so it should be safe to use as a shared const in multi-threaded
+   // code.
+   //
+   // UseUnicodePropertiesOption means that "\\s" includes the various non-breaking spaces that QLocale uses as
+   // thousands separators in some locales.  (It also means "\\d" would include digits that QString::toDouble cannot
+   // parse, which is why we use "[0-9]" instead.)
+   //
+   static QRegularExpression const numberRegExp {
+      // Hyphen, non-breaking hyphen, en dash, or real minus sign
+      "(?<sign>[\\-\\x{2011}\\x{2013}\\x{2212}]\\s*)?"
+      "(?:"
+         // Fraction, eg "1/2" or "1 1/2".  We only allow the denominators that people use for measuring things, as
+         // something such as "10/20" is more likely to be a range.
+         "(?:(?<wholePart>[0-9]+)\\s+)?(?<numerator>[0-9]{1,2})\\s*[/\\x{2044}]\\s*"
+            "(?<denominator>16|8|4|3|2)(?![0-9.,])|"
+         // Fraction as a single character, eg "½" or "1½"
+         "(?<wholePart2>[0-9]+)?\\s*(?<fraction>[¼½¾⅓⅔⅛⅜⅝⅞])|"
+         // Spaces or apostrophes as thousands separators, eg "1 000,5"
+         "(?<spaced>[0-9]{1,3}(?:[\\s'’][0-9]{3})+(?![0-9])(?:[.,][0-9]+)?)|"
+         // Everything else: we'll work out below what any dots and commas mean
+         "(?<plain>[0-9]+(?:[.,][0-9]+)*|(?<![\\p{L}/])[.,][0-9]+)"
+      ")",
+      QRegularExpression::UseUnicodePropertiesOption
+   };
+
+   QRegularExpressionMatch const match = numberRegExp.match(text);
+   if (!match.hasMatch()) {
+      return std::nullopt;
+   }
+
+   double value = 0.0;
+   if (match.hasCaptured(u"numerator")) {
+      double const numerator   = match.captured(u"numerator"  ).toDouble();
+      double const denominator = match.captured(u"denominator").toDouble();
+      if (numerator >= denominator) {
+         return std::nullopt;
+      }
+      value = match.captured(u"wholePart").toDouble() + numerator / denominator;
+
+   } else if (match.hasCaptured(u"fraction")) {
+      static QMap<QString, double> const fractions {
+         {"¼", 1.0/4.0}, {"½", 1.0/2.0}, {"¾", 3.0/4.0},
+         {"⅓", 1.0/3.0}, {"⅔", 2.0/3.0},
+         {"⅛", 1.0/8.0}, {"⅜", 3.0/8.0}, {"⅝", 5.0/8.0}, {"⅞", 7.0/8.0},
+      };
+      value = match.captured(u"wholePart2").toDouble() + fractions.value(match.captured(u"fraction"));
+
+   } else {
+      bool const isSpaced = match.hasCaptured(u"spaced");
+      QString digits = match.captured(isSpaced ? u"spaced" : u"plain");
+      if (isSpaced) {
+         static QRegularExpression const spacesAndApostrophes{"[\\s'’]",
+                                                              QRegularExpression::UseUnicodePropertiesOption};
+         digits.remove(spacesAndApostrophes);
+      }
+
+      //
+      // The last dot or comma is the decimal separator, unless it's a thousands separator
+      //
+      qsizetype const lastDot   = digits.lastIndexOf('.');
+      qsizetype const lastComma = digits.lastIndexOf(',');
+      qsizetype const lastSeparator = std::max(lastDot, lastComma);
+
+      // Usually groups are 3 digits, but, eg, in India, all except the last one are 2 digits
+      static QRegularExpression const thousandsRegExp{"^[1-9][0-9]{0,2}(?:([.,])[0-9]{2,3}(?:\\1[0-9]{2,3})*)?$"};
+      static QRegularExpression const lastGroupRegExp{"[.,][0-9]{3}$"};
+      auto const isValidWithThousands = [](QString const & number) {
+         return thousandsRegExp.match(number).hasMatch() && lastGroupRegExp.match(number).hasMatch();
+      };
+
+      QString wholePart = digits;
+      QString decimalPart;
+      if (lastSeparator >= 0) {
+         QChar const separator = digits.at(lastSeparator);
+         bool const isDecimal =
+            // We have both dots and commas, or we already saw some thousands separators
+            (lastDot >= 0 && lastComma >= 0) || isSpaced ||
+            // We have exactly one dot or comma, and it can't be a thousands separator
+            (digits.count(separator) == 1 &&
+             (separator != locale.groupSeparator() || !isValidWithThousands(digits)));
+         if (isDecimal) {
+            wholePart   = digits.left(lastSeparator);
+            decimalPart = digits.mid(lastSeparator + 1);
+         }
+      }
+
+      if (wholePart.contains('.') || wholePart.contains(',')) {
+         if (!isValidWithThousands(wholePart)) {
+            qDebug() << Q_FUNC_INFO << "Unable to make sense of" << digits;
+            return std::nullopt;
+         }
+         wholePart.remove('.').remove(',');
+      }
+
+      bool parsedOk = false;
+      value = QString{"%1.%2"}.arg(wholePart.isEmpty() ? "0" : wholePart,
+                                   decimalPart.isEmpty() ? "0" : decimalPart).toDouble(&parsedOk);
+      if (!parsedOk) {
+         return std::nullopt;
+      }
+   }
+
+   // The check for 0 is because we don't want to end up displaying "-0"
+   if (match.hasCaptured(u"sign") && value != 0.0) {
+      value = -value;
+   }
+
+   return NumberInText{value, match.capturedStart(), match.capturedEnd()};
 }
 
 double Localization::toDouble(QString text, bool * ok) {

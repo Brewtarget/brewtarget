@@ -153,11 +153,11 @@ public:
       // show) unless the user actually edits the field.
       //
       // We check the physical quantity because, for a field where the user can choose between, say, mass and volume,
-      // choosing the other one means we want to reinterpret the number shown.  (Changing SystemOfMeasurement or
-      // RelativeScale doesn't matter here, because we store the amount in canonical units.)
+      // choosing the other one means we want to reinterpret the number shown -- see below.  (Changing
+      // SystemOfMeasurement or RelativeScale doesn't matter here, because we store the amount in canonical units.)
       //
-      if (this->m_lastDisplayedCanonicalAmount &&
-          enteredText == this->m_lastDisplayedText &&
+      bool const isUnchangedText = this->m_lastDisplayedCanonicalAmount && enteredText == this->m_lastDisplayedText;
+      if (isUnchangedText &&
           this->m_lastDisplayedCanonicalAmount->unit->getPhysicalQuantity() == physicalQuantity) {
          if (ok) {
             *ok = true;
@@ -176,9 +176,15 @@ public:
       if (!defaultUnit) {
          qWarning() << Q_FUNC_INFO << "previousScaleInfo.relativeScale invalid?" << previousScaleInfo.relativeScale;
          defaultUnit = unitSystem.unit();
-         if (ok) {
-            *ok = false;
-         }
+      }
+
+      //
+      // If the user just switched from, say, mass to volume, the text will still have the old units (eg "5 kg").  These
+      // are not valid for the new physical quantity, so qstringToSI would (rightly) reject them.  We only want the
+      // number.
+      //
+      if (isUnchangedText) {
+         return defaultUnit->toCanonical(Measurement::Unit::splitAmountString(enteredText, ok).first);
       }
 
       //
@@ -193,11 +199,11 @@ public:
       // have old or current units then that helps with this - eg, if current units are US customary cups and user enters
       // gallons, then we'll go with US customary gallons over Imperial ones.)
       //
-      auto amount = unitSystem.qstringToSI(enteredText, *defaultUnit);
+      // If there isn't a valid amount in the string (eg there is no number, or we don't recognise the units) then ok
+      // will be set to false and the amount will be 0.
+      //
+      auto amount = unitSystem.qstringToSI(enteredText, *defaultUnit, ok);
       qDebug() << Q_FUNC_INFO << "Converted to" << amount;
-      if (ok) {
-         *ok = true;
-      }
       return amount;
    }
 
@@ -628,7 +634,13 @@ std::optional<Measurement::Amount> SmartField::getOptCanonicalAmt() const {
       return std::nullopt;
    }
 
-   return this->pimpl->toCanonical(rawText, this->getScaleInfo());
+   bool parseOk = false;
+   auto const amount = this->pimpl->toCanonical(rawText, this->getScaleInfo(), &parseOk);
+   // As in getOptValue, if we couldn't parse something, return null
+   if (!parseOk) {
+      return std::nullopt;
+   }
+   return amount;
 }
 
 double SmartField::getNonOptCanonicalQty(bool * const ok) const {
@@ -642,6 +654,21 @@ std::optional<double> SmartField::getOptCanonicalQty() const {
 
 // We can't do the same trick on get-value-as as we do for set-amount because we can't overload base on return type,
 // hence two different function names.
+void SmartField::redisplayInNewLanguage() {
+   //
+   // We don't need to do anything for a field that is not initialised, is blank, or does not have units.  We also don't
+   // want to do anything if the user is in the middle of editing the field.
+   //
+   if (this->pimpl->m_initialised &&
+       this->pimpl->m_lastDisplayedCanonicalAmount &&
+       this->getRawText() == this->pimpl->m_lastDisplayedText) {
+      // Take a copy of the amount as showAndRemember will be overwriting the original
+      Measurement::Amount const amount = *this->pimpl->m_lastDisplayedCanonicalAmount;
+      this->pimpl->showAndRemember(this->displayAmount(amount, this->pimpl->m_precision), amount);
+   }
+   return;
+}
+
 template<typename T> T SmartField::getNonOptValue(bool * const ok) const {
    Q_ASSERT(this->pimpl->m_initialised);
 
@@ -662,7 +689,7 @@ template<typename T> T SmartField::getNonOptValue(bool * const ok) const {
          return static_cast<T>(*unchangedValue);
       }
       // Note that Measurement::extractRawFromString returns 0 if it can't parse the text
-      return Measurement::extractRawFromString<T>(rawText, ok);
+      return static_cast<T>(this->getTypeInfo().sanitiseInput(Measurement::extractRawFromString<T>(rawText, ok)));
    }
 
    return static_cast<T>(this->pimpl->toCanonical(rawText, this->getScaleInfo(), ok).quantity);
@@ -712,11 +739,19 @@ template<typename T> std::optional<T> SmartField::getOptValue(bool * const ok) c
          return std::optional<T>{std::nullopt};
       }
 
-      return std::make_optional<T>(value);
+      return std::make_optional<T>(static_cast<T>(this->getTypeInfo().sanitiseInput(value)));
    }
 
-   auto quantity = static_cast<T>(this->pimpl->toCanonical(rawText, this->getScaleInfo(), ok).quantity);
+   bool parseOk = false;
+   auto quantity = static_cast<T>(this->pimpl->toCanonical(rawText, this->getScaleInfo(), &parseOk).quantity);
 //   qDebug() << Q_FUNC_INFO << this->pimpl->m_fieldFqName << "Converted" << rawText << "to" << quantity;
+   if (ok) {
+      *ok = parseOk;
+   }
+   // As above, if we couldn't parse something, return null
+   if (!parseOk) {
+      return std::optional<T>{std::nullopt};
+   }
 
    return std::make_optional<T>(quantity);
 }
@@ -741,8 +776,19 @@ void SmartField::correctEnteredText(SmartAmounts::ScaleInfo const previousScaleI
 
    // The idea here is we need to first translate the field into a known
    // amount (aka to SI) and then into the unit we want.
-   Measurement::Amount amountAsCanonical = this->pimpl->toCanonical(enteredText, previousScaleInfo);
-   amountAsCanonical.sanitise();
+   bool parseOk = false;
+   Measurement::Amount const amountAsCanonical = this->pimpl->toCanonical(enteredText, previousScaleInfo, &parseOk);
+   if (!parseOk) {
+      qWarning() <<
+         Q_FUNC_INFO << this->pimpl->m_fieldFqName << ": Unable to extract number from" << enteredText << "for" <<
+         this->getTypeInfo();
+      // If the user entered something that isn't a number, then we blank an optional field and set a required one to 0,
+      // which is the same as what we do for NonPhysicalQuantity fields.
+      if (this->getTypeInfo().isOptional()) {
+         this->setRawText("");
+         return;
+      }
+   }
 
    QString const correctedText = this->displayQuantity(amountAsCanonical.quantity, this->pimpl->m_precision);
    qDebug() <<

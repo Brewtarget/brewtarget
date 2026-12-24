@@ -61,6 +61,11 @@ public slots:
     */
    void precisionChanged();
 
+protected:
+   /**
+    * \brief Handles \c QEvent::LanguageChange, as the names of units can change with language.
+    */
+   virtual void changeEvent(QEvent * event) override;
 };
 
 #endif

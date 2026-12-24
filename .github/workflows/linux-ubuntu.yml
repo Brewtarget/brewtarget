@@ -193,13 +193,16 @@ jobs:
         run: |
            cmake --build . --parallel 3
 
+      # As above, we need to stop Qt trying to connect to a non-existent display.  NB: This has to be "offscreen" rather
+      # than "minimal", as the latter does not support QFontDatabase::addApplicationFont, which we need for any test that
+      # causes MainWindow to be created.
       - name: Test (via CMake)
         id: cmake-test
         working-directory: ${{github.workspace}}/build
         shell: bash
         env:
           CTEST_OUTPUT_ON_FAILURE: TRUE
-          QT_QPA_PLATFORM: minimal
+          QT_QPA_PLATFORM: offscreen
         run: |
           make test
 
