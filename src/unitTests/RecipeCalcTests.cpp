@@ -66,6 +66,7 @@
 #include "model/StockPurchaseHop.h"
 #include "model/StockPurchaseMisc.h"
 #include "model/StockPurchaseYeast.h"
+#include "model/Style.h"
 #include "model/Water.h"
 #include "model/Yeast.h"
 #include "qtModels/tableModels/RecipeAdditionFermentableTableModel.h"
@@ -405,6 +406,12 @@ void RecipeCalcTests::testDefaultRecipes() {
                                dataDir.filePath("DefaultContent005-Fermentables-Recipes.beer"),
                                messageAsStream),
                qPrintable(message));
+      // Check that accented characters survived.  (StartsWith because there would be a number after the name if we already
+      // had a style with the same name.)
+      auto const altbier = ObjectStoreWrapper::findFirstMatching<Style>(
+         [](std::shared_ptr<Style> style) { return style->name().startsWith("Düsseldorf Altbier"); }
+      );
+      QVERIFY2(altbier, "Style with accented character in its name not read in correctly");
    }
 
    //

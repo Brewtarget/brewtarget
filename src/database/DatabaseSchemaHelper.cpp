@@ -19,13 +19,14 @@
  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
 #include "database/DatabaseSchemaHelper.h"
 
-#include <algorithm> // For std::sort, std::set_difference, std::max and std::none_of
+#include <algorithm> // For std::sort, std::stable_sort, std::set_difference, std::max and std::none_of
 #include <cmath>     // For std::abs
 #include <optional>
 #include <utility>   // For std::pair
 
 #include <QDebug>
 #include <QMessageBox>
+#include <QRegularExpression>
 #include <QSqlDriver>
 #include <QSqlError>
 #include <QSqlField>
@@ -39,6 +40,7 @@
 #include "database/Database.h"
 #include "database/DbTransaction.h"
 #include "database/ObjectStoreTyped.h"
+#include "model/NamedEntity.h"
 #include "utils/AutoCompare.h"
 
 int constexpr DatabaseSchemaHelper::latestVersion = 25;
@@ -3892,6 +3894,108 @@ namespace {
    }
 
    /**
+    * \brief In various releases (Brewtarget 4.0.0 to 4.0.15 and 5.2.0 to 5.4.1), every accented character in
+    *        DefaultContent001-OriginalDefaultData.xml had been replaced by the three bytes EF BF BD (which is how UTF-8
+    *        encodes U+FFFD REPLACEMENT CHARACTER).  As the file was marked as ISO-8859-1, these got read in as "ï¿½", so
+    *        we ended up with, eg, a style called "Kï¿½lsch".  Here, we repair the records that were read in from those
+    *        files.
+    *
+    *        We can't tell from "ï¿½" what the original character was.  But there are not that many affected words, and
+    *        each damaged word corresponds to only one correct one, so we just need a list of the correct words.  It
+    *        covers all the versions of the file that were released.  Anything else containing "ï¿½" is left alone.
+    */
+   bool repairDefaultContentAccents(BtSqlQuery & q) {
+      static QString const damagedCharacter{"ï¿½"};
+
+      //
+      // We try the longest words first because some short ones could match part of a longer one.  "Nøgne ø" etc are here
+      // because, on its own, a one-letter word would be ambiguous.
+      //
+      static QStringList const correctWords{
+         "Característica", "contribuição", "fermentações", "Blackprinz®", "Reichelbräu", "fermentação", "É excelente",
+         "Austríacos", "Bürgerbräu", "Düsseldorf", "Köstritzer", "Tolerância", "alcoólicas", "aromáticos",
+         "défécation", "floculação", "sulfúricos", "Autêntica", "Barriquée", "Füchschen", "Löwenbräu", "Malzmühle",
+         "Mönchshof", "Naturtrüb", "Schlösser", "Schlüssel", "aplicação", "atenuação", "fenólicos", "kräusened",
+         "maturação", "Clássica", "Hefetrüb", "Münchner", "cítricas", "incrível", "primária", "produção", "sensação",
+         "versátil", "Benoîte", "Curaçao", "Fantôme", "Grains®", "Hofbräu", "Mélilot", "Méthode", "Münster",
+         "Nøgne ø", "balanço", "É capaz", "ésteres", "Erezée", "Kölsch", "Märzen", "Rübæus", "Tröegs", "alemãs",
+         "ambrée", "espaço", "lúpulo", "mantém", "Bière", "Cuvée", "Julöl", "König", "Média", "Rosée", "média",
+         "porém", "Âmbar", "Ótimo", "Bräu", "Früh", "Köln", "Noël", "Nöel", "René", "após", "12°", "até", "são", "°C",
+      };
+
+      static QList<std::pair<QString, QString>> const damagedToCorrect = [] {
+         static QRegularExpression const nonAscii{"[^\\x00-\\x7F]"};
+         QList<std::pair<QString, QString>> replacements;
+         for (QString const & correct : correctWords) {
+            replacements.append({QString{correct}.replace(nonAscii, damagedCharacter), correct});
+         }
+         std::stable_sort(replacements.begin(),
+                          replacements.end(),
+                          [](auto const & lhs, auto const & rhs) { return lhs.first.size() > rhs.first.size(); });
+         return replacements;
+      }();
+
+      //
+      // These are the only columns that are affected.  (PROFILE in BeerXML is stored in the flavor column.)
+      //
+      struct TableAndColumn {
+         QString tableName;
+         QString columnName;
+      };
+      for (auto const & [tableName, columnName] : {TableAndColumn{"style"      , "name"       },
+                                                   TableAndColumn{"style"      , "examples"   },
+                                                   TableAndColumn{"style"      , "flavor"     },
+                                                   TableAndColumn{"style"      , "ingredients"},
+                                                   TableAndColumn{"style"      , "notes"      },
+                                                   TableAndColumn{"fermentable", "notes"      },
+                                                   TableAndColumn{"yeast"      , "best_for"   },
+                                                   TableAndColumn{"yeast"      , "notes"      }}) {
+         bool const isName = (columnName == "name");
+         if (!executeQuery(q, QString{"SELECT id, %1 FROM %2 ORDER BY id"}.arg(columnName, tableName), {})) {
+            return false;
+         }
+         QMap<int, QString> damagedValues;
+         QSet<QString> undamagedValues;
+         while (q.next()) {
+            QString const value = q.value(1).toString();
+            if (value.contains(damagedCharacter)) {
+               damagedValues.insert(q.value(0).toInt(), value);
+            } else if (isName) {
+               undamagedValues.insert(value);
+            }
+         }
+
+         QVector<QueryAndParameters> updateQueries;
+         for (auto const & [id, damagedValue] : damagedValues.asKeyValueRange()) {
+            QString value = damagedValue;
+            for (auto const & [damaged, correct] : damagedToCorrect) {
+               value.replace(damaged, correct);
+            }
+            if (value == damagedValue) {
+               continue;
+            }
+            if (isName) {
+               //
+               // The user might well already have, eg, "Kölsch" from another version of the default content.  In that case we
+               // do the same as we would when importing, ie call the repaired one "Kölsch (1)".
+               //
+               while (undamagedValues.contains(value)) {
+                  NamedEntity::modifyClashingName(value);
+               }
+               undamagedValues.insert(value);
+               qInfo() << Q_FUNC_INFO << "Renaming" << tableName << "#" << id << "from" << damagedValue << "to" << value;
+            }
+            updateQueries.append({QString{"UPDATE %1 SET %2 = ? WHERE id = ?"}.arg(tableName, columnName),
+                                  {QVariant{value}, QVariant{id}}});
+         }
+         if (!executeSqlQueries(q, updateQueries)) {
+            return false;
+         }
+      }
+      return true;
+   }
+
+   /**
     * \brief Some numeric fields that used to default to 0 are now optional (ie can be "not set"):
     *          - Recipe::tasteRating, Recipe::carbonationTemp_c, Recipe::primingSugarEquiv, Recipe::kegPrimingFactor
     *          - Style::ogMin, Style::ogMax, Style::fgMin, Style::fgMax, Style::ibuMin, Style::ibuMax,
@@ -3908,7 +4012,8 @@ namespace {
     *        Similarly, every fermentable now needs a yield (as enforced by the fermentable editor and required by
     *        dotBeer).
     *
-    *        Also fix some errors in how we store money amounts for certain currencies.
+    *        Also fix some errors in how we store money amounts for certain currencies, and repair damaged accented
+    *        characters in records read in from some versions of the default content.
     */
    bool migrate_to_25([[maybe_unused]] Database & db, BtSqlQuery & q) {
       QVector<QueryAndParameters> const migrationQueries{
@@ -4030,7 +4135,9 @@ namespace {
             );
          }
       }
-      return executeSqlQueries(q, migrationQueries) && executeSqlQueries(q, stockPurchaseQueries);
+      return executeSqlQueries(q, migrationQueries) &&
+             executeSqlQueries(q, stockPurchaseQueries) &&
+             repairDefaultContentAccents(q);
    }
 
    //

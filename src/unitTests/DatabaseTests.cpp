@@ -352,6 +352,35 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    QVERIFY(setUpFermentable(2, notSet, 78.0  , notSet));
    QVERIFY(setUpFermentable(3, notSet, notSet, 1.037 ));
 
+   //
+   // Styles, a yeast and a fermentable with accented characters damaged in the same way as in some releases' default
+   // content (see repairDefaultContentAccents in DatabaseSchemaHelper.cpp)
+   //
+   // First make sure there aren't already styles with the names we want to use
+   QVERIFY(runQuery(connection, "UPDATE style SET name = 'Style ' || id"));
+   QList<int> const styleIds = firstIds(connection, "style", 5);
+   QCOMPARE(styleIds.size(), 5);
+   auto setUpStyle = [&](int const index, QString const & name, QString const & notes) {
+      return runQuery(connection,
+                      "UPDATE style SET name = ?, notes = ? WHERE id = ?",
+                      {name, notes, styleIds.at(index)});
+   };
+   QVERIFY(setUpStyle(0, "Kï¿½lsch"            , "Kï¿½lsch-style beers; Nï¿½gne ï¿½ porter; Nï¿½el"));
+   QVERIFY(setUpStyle(1, "Oktoberfest/Mï¿½rzen", "Vï¿½nern is not one of our words"));
+   // Name clash, so the repaired version should get a number after its name
+   QVERIFY(setUpStyle(2, "Bière de Garde"         , "Kölsch was always right here"));
+   QVERIFY(setUpStyle(3, "Biï¿½re de Garde"      , ""));
+   // One we don't know how to repair
+   QVERIFY(setUpStyle(4, "Unknown ï¿½"           , ""));
+   QList<int> const yeastIds = firstIds(connection, "yeast", 1);
+   QCOMPARE(yeastIds.size(), 1);
+   QVERIFY(runQuery(connection,
+                    "UPDATE yeast SET best_for = ?, notes = ? WHERE id = ?",
+                    {"Dï¿½sseldorf Altbier", "fermentaï¿½ï¿½es. ï¿½ excelente atï¿½ 15ï¿½C", yeastIds.at(0)}));
+   QVERIFY(runQuery(connection,
+                    "UPDATE fermentable SET notes = ? WHERE id = ?",
+                    {"Blackprinzï¿½ malt", fermentableIds.at(0)}));
+
    QVERIFY(DatabaseSchemaHelper::migrate(Database::instance(Database::DbType::SQLite),
                                          lastSchemaVersionWithMashTunFigures,
                                          DatabaseSchemaHelper::latestVersion,
@@ -398,6 +427,27 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
       QVERIFY2(isValue(figures.weight, 3.0) && isUnset(figures.specificHeat),
                "Incomplete mash tun figures wrongly combined with incomplete equipment figures");
    }
+
+   //
+   // Check damaged accents were repaired
+   //
+   auto getText = [&](QString const & tableName, QString const & columnName, int const id) {
+      QSqlQuery query{connection};
+      query.prepare(QString{"SELECT %1 FROM %2 WHERE id = ?"}.arg(columnName, tableName));
+      query.addBindValue(id);
+      return query.exec() && query.next() ? query.value(0).toString() : QString{"[ERROR]"};
+   };
+   QCOMPARE(getText("style", "name" , styleIds.at(0)), QString{"Kölsch"});
+   QCOMPARE(getText("style", "notes", styleIds.at(0)), QString{"Kölsch-style beers; Nøgne ø porter; Nöel"});
+   QCOMPARE(getText("style", "name" , styleIds.at(1)), QString{"Oktoberfest/Märzen"});
+   QCOMPARE(getText("style", "notes", styleIds.at(1)), QString{"Vï¿½nern is not one of our words"});
+   QCOMPARE(getText("style", "name" , styleIds.at(2)), QString{"Bière de Garde"});
+   QCOMPARE(getText("style", "notes", styleIds.at(2)), QString{"Kölsch was always right here"});
+   QCOMPARE(getText("style", "name" , styleIds.at(3)), QString{"Bière de Garde (1)"});
+   QCOMPARE(getText("style", "name" , styleIds.at(4)), QString{"Unknown ï¿½"});
+   QCOMPARE(getText("yeast", "best_for", yeastIds.at(0)), QString{"Düsseldorf Altbier"});
+   QCOMPARE(getText("yeast", "notes"   , yeastIds.at(0)), QString{"fermentações. É excelente até 15°C"});
+   QCOMPARE(getText("fermentable", "notes", fermentableIds.at(0)), QString{"Blackprinz® malt"});
 
    //
    // Every table and column in a freshly-created database should be present in the upgraded one.  (We report all the

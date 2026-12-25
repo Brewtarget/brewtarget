@@ -4,6 +4,10 @@
      versions of them in BeerJSON or dotBeer format in other DefaultContent files.  (Eg the water agents Calcium
      Carbonate, Calcium Chloride, Campden Tablet, Epsom Salt, Gypsum, Lactic Acid and Phosphoric Acid are now in
      DefaultContent005, where, unlike in BeerXML, we can say which compound each one is.) -->
+<!-- Please keep this file as UTF-8 (which is what the first line says it is).  The BeerXML 1.0 standard does not explicitly
+     say which encoding to use, but the XML header line it shows has ISO-8859-1 (aka Latin 1).  We can read either.  This
+     file used to be ISO-8859-1, but then its accented characters kept getting corrupted by tools that assume everything
+     is UTF-8. -->
 <EQUIPMENTS>
   <EQUIPMENT>
     <NAME>5.5 gal - All Grain - 10 gal Igloo Cooler</NAME>

@@ -1418,7 +1418,6 @@ filesToInstall_docs = files([
 ])
 
 filesToInstall_data = files([
-   'data/default_db.sqlite',
    'data/DefaultContent001-OriginalDefaultData.xml',
    'data/DefaultContent002-BJCP_2021_Styles.json',
    'data/DefaultContent003-Ingredients-Hops-Yeasts.json',
@@ -1469,9 +1468,6 @@ if host_machine.system() == 'windows'
       'win/icon.rc'
    ])
 elif host_machine.system() == 'darwin'
-   filesToInstall_macPropertyList = files([
-      'mac/Info.plist'
-   ])
    filesToInstall_macIcons = files([
       'mac/' + capitalisedProjectName + 'Icon.icns'
    ])
@@ -2222,6 +2218,8 @@ test('Test yeast packet size'                , testRunner, args : ['Serializatio
 test('Test dotBeer stock purchases'          , testRunner, args : ['SerializationTests', 'testDotBeerStockPurchases'         ], suite : 'serialization')
 test('Test fermentable yield required on import', testRunner, args : ['SerializationTests', 'testFermentableYieldRequiredOnImport'], suite : 'serialization')
 test('Test failed import leaves nothing behind', testRunner, args : ['SerializationTests', 'testFailedImport'], suite : 'serialization')
+test('Test default content encoding'         , testRunner, args : ['SerializationTests', 'testDefaultContentEncoding'        ], suite : 'serialization')
+test('Test BeerXML encodings'                , testRunner, args : ['SerializationTests', 'testBeerXmlEncodings'              ], suite : 'serialization')
 test('Test all-in-one equipment import'      , testRunner, args : ['SerializationTests', 'testAllInOneEquipmentImport'       ], suite : 'serialization')
 test('Test BeerXML foundation volume'        , testRunner, args : ['SerializationTests', 'testBeerXmlFoundationVolume'       ], suite : 'serialization')
 test('Test BeerXML mash tun figures'         , testRunner, args : ['SerializationTests', 'testBeerXmlMashTunFigures'         ], suite : 'serialization')

@@ -825,8 +825,7 @@ set(filesToCompile_qrc "${CMAKE_CURRENT_SOURCE_DIR}/resources.qrc")
 set(filesToInstall_docs ${repoDir}/README.md)
 
 # List of data files to be installed.
-set(filesToInstall_data ${repoDir}/data/default_db.sqlite
-                        ${repoDir}/data/DefaultContent001-OriginalDefaultData.xml
+set(filesToInstall_data ${repoDir}/data/DefaultContent001-OriginalDefaultData.xml
                         ${repoDir}/data/DefaultContent002-BJCP_2021_Styles.json
                         ${repoDir}/data/DefaultContent003-Ingredients-Hops-Yeasts.json
                         ${repoDir}/data/DefaultContent004-MoreYeasts.json
@@ -906,8 +905,6 @@ set(filesToInstall_sounds ${repoDir}/data/sounds/45minLeft.wav
 # haven't found a way to connect AUTOUIC with the translation stuff below, so grab a list of all the .ui files here for
 # that.
 file(GLOB_RECURSE filesToCompile_ui "${repoDir}/ui/*.ui")
-
-set(filesToInstall_macPropertyList "${repoDir}/mac/Info.plist")
 
 set(filesToInstall_macIcons "${repoDir}/mac/BrewtargetIcon.icns")
 
@@ -1279,6 +1276,8 @@ add_test(NAME SerializationTests.testYeastPacketSize                COMMAND ./${
 add_test(NAME SerializationTests.testDotBeerStockPurchases          COMMAND ./${fileName_unitTestRunner} SerializationTests testDotBeerStockPurchases         )
 add_test(NAME SerializationTests.testFermentableYieldRequiredOnImport COMMAND ./${fileName_unitTestRunner} SerializationTests testFermentableYieldRequiredOnImport)
 add_test(NAME SerializationTests.testFailedImport                   COMMAND ./${fileName_unitTestRunner} SerializationTests testFailedImport                  )
+add_test(NAME SerializationTests.testDefaultContentEncoding         COMMAND ./${fileName_unitTestRunner} SerializationTests testDefaultContentEncoding        )
+add_test(NAME SerializationTests.testBeerXmlEncodings               COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerXmlEncodings              )
 add_test(NAME SerializationTests.testAllInOneEquipmentImport        COMMAND ./${fileName_unitTestRunner} SerializationTests testAllInOneEquipmentImport       )
 add_test(NAME SerializationTests.testBeerXmlFoundationVolume        COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerXmlFoundationVolume       )
 add_test(NAME SerializationTests.testBeerXmlMashTunFigures          COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerXmlMashTunFigures         )

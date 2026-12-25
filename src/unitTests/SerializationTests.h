@@ -207,6 +207,20 @@ private slots:
     *        the problem is fixed.
     */
    void testFailedImport();
+
+   /**
+    * \brief Check that all the default content files are valid UTF-8 and that none of their accented characters have been
+    *        replaced by U+FFFD REPLACEMENT CHARACTER.  (This happened to DefaultContent001-OriginalDefaultData.xml in
+    *        several Brewtarget releases, when a tool that assumed UTF-8 was used on the file, which was then
+    *        ISO-8859-1.)
+    */
+   void testDefaultContentEncoding();
+
+   /**
+    * \brief Check that accented characters are read in correctly from BeerXML files in ISO-8859-1 (which is what the
+    *        example XML header line in the BeerXML 1.0 standard has) and in UTF-8.
+    */
+   void testBeerXmlEncodings();
 };
 
 #endif

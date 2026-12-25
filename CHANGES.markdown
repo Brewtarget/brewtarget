@@ -126,6 +126,9 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 * A BeerJSON file could not be read back in if it was exported with a mash or fermentation that had no steps
 * When importing a recipe from BeerXML, the starting temperature and step names of its boil could come from a different
   recipe, if you had any recipes without a boil
+* Accented characters were shown wrongly in some of the default styles, yeasts and fermentables, eg "Kï¿½lsch" instead of
+  "Kölsch".  Existing records are corrected when you upgrade
+* Many Danish translations that had been lost in an earlier release have been restored
 
 ### Release Timestamp
 Wed, 23 Dec 2026 05:05:00 +0100

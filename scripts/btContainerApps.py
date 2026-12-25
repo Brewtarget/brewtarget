@@ -158,8 +158,7 @@ def doAppImage():
    #            ├── applications   <── dir_applications
    #            │   └── [reverseDomain].[projectName].desktop ✅
    #            ├── [projectName]
-   #            │   ├── DefaultData.xml           ✅  <──┬── [filesToInstall_data]
-   #            │   ├── default_db.sqlite         ✅  <──┘
+   #            │   ├── DefaultData.xml           ✅  <── [filesToInstall_data]
    #            │   ├── sounds
    #            │   │   └── [All the filesToInstall_sounds .wav files] ✅
    #            │   └── translations_qm

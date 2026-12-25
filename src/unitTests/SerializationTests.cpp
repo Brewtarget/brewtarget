@@ -3148,3 +3148,76 @@ void SerializationTests::testFailedImport() {
    QCOMPARE(numFailedUpdates, 0);
    return;
 }
+
+void SerializationTests::testDefaultContentEncoding() {
+   //
+   // Same way of finding the data directory as in RecipeCalcTests::testDefaultRecipes
+   //
+   QDir const dataDir{QDir{CONFIG_TEST_DATA_DIR}.filePath("../data")};
+   QFileInfoList const files = dataDir.entryInfoList({"DefaultContent*"}, QDir::Files, QDir::Name);
+   QVERIFY(!files.isEmpty());
+   for (QFileInfo const & fileInfo : files) {
+      QFile file{fileInfo.absoluteFilePath()};
+      QVERIFY2(file.open(QIODevice::ReadOnly), qPrintable(fileInfo.fileName()));
+      QByteArray const contents = file.readAll();
+      QStringDecoder decoder{QStringDecoder::Utf8};
+      QString const text = decoder(contents);
+      QVERIFY2(!decoder.hasError(), qPrintable(fileInfo.fileName() + " is not valid UTF-8"));
+      for (QString const & damage : {QString{QChar{QChar::ReplacementCharacter}}, QString{"ï¿½"}}) {
+         qsizetype const position = text.indexOf(damage);
+         QVERIFY2(position < 0,
+                  qPrintable(QString{"Damaged character in %1, near: %2"}.arg(fileInfo.fileName(),
+                                                                              text.mid(qMax(0, position - 40), 80))));
+      }
+      if (fileInfo.suffix() == "xml") {
+         QVERIFY2(text.startsWith("<?xml version=\"1.0\" encoding=\"UTF-8\"?>"), qPrintable(fileInfo.fileName()));
+      }
+   }
+   return;
+}
+
+void SerializationTests::testBeerXmlEncodings() {
+   //
+   // The BeerXML 1.0 standard does not explicitly say which encoding to use, but the XML header line it shows has
+   // ISO-8859-1.  However, UTF-8 is more usual these days, and is what we use in our own default content.  We should honour
+   // whatever the XML declaration says.  (In XML, no encoding in the declaration means UTF-8.)
+   //
+   QString const accentedNotes{"Kölsch, Bière de Garde, Nøgne Ø, 15°C, ½"};
+   struct Encoding {
+      QString                     fermentableName;
+      QString                     declaration;
+      QStringConverter::Encoding  encoding;
+   };
+   for (auto const & [fermentableName, declaration, encoding] : {
+      Encoding{"Mälz ISO-8859-1" , "<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?>", QStringConverter::Latin1},
+      Encoding{"Mälz UTF-8"      , "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"     , QStringConverter::Utf8  },
+      Encoding{"Mälz no encoding", "<?xml version=\"1.0\"?>"                        , QStringConverter::Utf8  },
+   }) {
+      QString const xml = declaration + QString{
+         "\n<FERMENTABLES>\n"
+         " <FERMENTABLE>\n"
+         "  <NAME>%1</NAME><VERSION>1</VERSION><TYPE>Grain</TYPE><AMOUNT>1</AMOUNT><YIELD>80</YIELD><COLOR>2</COLOR>\n"
+         "  <NOTES>%2</NOTES>\n"
+         " </FERMENTABLE>\n"
+         "</FERMENTABLES>\n"
+      }.arg(fermentableName, accentedNotes);
+      QString const filePath = UnitTests::TestEnvironment::tempDir().filePath("beerXmlEncoding.xml");
+      {
+         QFile file{filePath};
+         QVERIFY(file.open(QIODevice::WriteOnly | QIODevice::Truncate));
+         QStringEncoder encoder{encoding};
+         QByteArray const encodedXml = encoder(xml);
+         QVERIFY(!encoder.hasError());
+         QCOMPARE(file.write(encodedXml), encodedXml.size());
+      }
+      QString message;
+      QTextStream messageStream{&message};
+      QVERIFY2(BeerXML::getInstance().importFromXML("", filePath, messageStream), qPrintable(message));
+      auto const matches = ObjectStoreWrapper::findAllMatching<Fermentable>(
+         [&name = fermentableName](Fermentable const * fermentable) { return fermentable->name() == name; }
+      );
+      QVERIFY2(matches.size() == 1, qPrintable(QString{"Name wrong for %1"}.arg(declaration)));
+      QCOMPARE(matches.first()->notes(), accentedNotes);
+   }
+   return;
+}

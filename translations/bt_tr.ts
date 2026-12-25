@@ -252,7 +252,7 @@ Birimleri seçmek için sağ tıklayın.</translation>
     </message>
     <message>
         <source>Actual PreBoil Gravity</source>
-        <translation type="unfinished">Gerçek Kaynama Öncesi Yoğunluk</translation>
+        <translation type="unfinished">Gerçek Kaynatma Öncesi Yoğunluk</translation>
     </message>
     <message>
         <source>PostBoil Volume</source>
@@ -260,7 +260,7 @@ Birimleri seçmek için sağ tıklayın.</translation>
     </message>
     <message>
         <source>PostBoil Gravity</source>
-        <translation type="unfinished">Kaynama Sonrası Yoğunluk</translation>
+        <translation type="unfinished">Kaynatma Sonrası Yoğunluk</translation>
     </message>
     <message>
         <source>unknown</source>
@@ -295,7 +295,7 @@ Birimleri seçmek için sağ tıklayın.</translation>
     </message>
     <message>
         <source>Preboil Gravity</source>
-        <translation>Kaynama Öncesi Ağırlığı</translation>
+        <translation type="unfinished">Kaynatma Öncesi Yoğunluk</translation>
     </message>
     <message>
         <source>Final Volume</source>
@@ -303,7 +303,7 @@ Birimleri seçmek için sağ tıklayın.</translation>
     </message>
     <message>
         <source>Starting Gravity</source>
-        <translation>Başlangıç Ağırlığı</translation>
+        <translation type="unfinished">Başlangıç Yoğunluğu</translation>
     </message>
     <message>
         <source>IBU</source>
@@ -311,7 +311,7 @@ Birimleri seçmek için sağ tıklayın.</translation>
     </message>
     <message>
         <source>Final Gravity</source>
-        <translation>Son Ağırlık</translation>
+        <translation type="unfinished">Son Yoğunluk</translation>
     </message>
     <message>
         <source>ABV</source>
@@ -339,7 +339,7 @@ Birimleri seçmek için sağ tıklayın.</translation>
     </message>
     <message>
         <source>Actual PreBoil Gravity</source>
-        <translation>Gerçek Kaynama Öncesi Ağırlık</translation>
+        <translation type="unfinished">Gerçek Kaynatma Öncesi Yoğunluk</translation>
     </message>
     <message>
         <source>PostBoil Volume</source>
@@ -347,7 +347,7 @@ Birimleri seçmek için sağ tıklayın.</translation>
     </message>
     <message>
         <source>PostBoil Gravity</source>
-        <translation>Kaynama Sonrası Ağırlık</translation>
+        <translation type="unfinished">Kaynatma Sonrası Yoğunluk</translation>
     </message>
     <message>
         <source>Print Document</source>
@@ -469,7 +469,7 @@ Birimleri seçmek için sağ tıklayın.</translation>
     </message>
     <message>
         <source>Brewhouse Efficiency</source>
-        <translation type="unfinished">Demlemehane Verimi</translation>
+        <translation type="unfinished">Bira Evi Verimi</translation>
     </message>
     <message>
         <source>Efficiency Into Boil Kettle</source>
@@ -3411,7 +3411,7 @@ Elinizde galon başına pound başına puan (PPG) cinsinden bir değer varsa öz
     </message>
     <message>
         <source>Adjust SG</source>
-        <translation type="unfinished">SG Düzelt</translation>
+        <translation type="unfinished">SG Değerini Düzelt</translation>
     </message>
     <message>
         <source>Convert</source>
@@ -3434,7 +3434,7 @@ Elinizde galon başına pound başına puan (PPG) cinsinden bir değer varsa öz
     <name>IbuGuSlider</name>
     <message>
         <source>Cloying</source>
-        <translation type="unfinished">Bayıltıcı</translation>
+        <translation type="unfinished">Bayıcı</translation>
     </message>
     <message>
         <source>Extra Malty</source>
@@ -3710,11 +3710,11 @@ Elinizde galon başına pound başına puan (PPG) cinsinden bir değer varsa öz
     </message>
     <message>
         <source>Undo %1</source>
-        <translation type="unfinished">%1 geri al</translation>
+        <translation type="unfinished">Geri Al: %1</translation>
     </message>
     <message>
         <source>Redo %1</source>
-        <translation type="unfinished">%1 yinele</translation>
+        <translation type="unfinished">Yinele: %1</translation>
     </message>
     <message>
         <source>Error creating recipe</source>
@@ -4752,15 +4752,15 @@ Başka hiçbir şeyi etkilemeden bunu yapabilmek için bu mayşenin o reçeteye 
     </message>
     <message>
         <source>mm-dd-YYYY</source>
-        <translation type="unfinished">mm-dd-YYYY</translation>
+        <translation>aa-gg-YYYY</translation>
     </message>
     <message>
         <source>dd-mm-YYYY</source>
-        <translation type="unfinished">dd-mm-YYYY</translation>
+        <translation>gg-aa-YYYY</translation>
     </message>
     <message>
         <source>YYYY-mm-dd</source>
-        <translation type="unfinished">YYYY-mm-dd</translation>
+        <translation>YYYY-aa-gg</translation>
     </message>
     <message>
         <source>SQLite (default)</source>
@@ -4921,7 +4921,7 @@ Başka hiçbir şeyi etkilemeden bunu yapabilmek için bu mayşenin o reçeteye 
     </message>
     <message>
         <source>At this temperature, the beer already has at least this much CO₂ dissolved in it, so needs no priming.</source>
-        <translation type="unfinished">Bu sıcaklıkta biranın içinde zaten en az bu kadar CO₂ çözünmüş durumda, bu nedenle karbonatlama malzemesi eklenmesine gerek yok.</translation>
+        <translation type="unfinished">Bu sıcaklıkta biranın içinde zaten en az bu kadar CO₂ çözünmüş durumda, bu nedenle gazlandırma malzemesi eklenmesine gerek yok.</translation>
     </message>
     <message>
         <source>Please enter the beer&apos;s OG and FG (with the OG higher than the FG).  Dry malt extract ferments about as far as the beer did, so we need these to work out how much to use.</source>
@@ -4941,7 +4941,7 @@ Başka hiçbir şeyi etkilemeden bunu yapabilmek için bu mayşenin o reçeteye 
     </message>
     <message>
         <source>This %1 is too weak to reach the desired carbonation: even pure %1 would not end up carbonated enough.  Use %1 with a higher gravity, or choose a different way of priming.</source>
-        <translation type="unfinished">Bu %1 istenen karbonasyona ulaşmak için çok zayıf: saf %1 bile yeterince karbonatlanmaz.  Yoğunluğu daha yüksek %1 kullanın veya başka bir karbonatlama yöntemi seçin.</translation>
+        <translation type="unfinished">Bu %1 istenen karbonasyona ulaşmak için çok zayıf: saf %1 bile yeterince gazlanmaz.  Yoğunluğu daha yüksek %1 kullanın veya başka bir gazlandırma yöntemi seçin.</translation>
     </message>
     <message>
         <source>This is a lot of %1 (%2% of the volume of beer), so small errors in measuring its gravity will make a big difference to the carbonation.  Please double-check the gravities.</source>
@@ -5145,27 +5145,27 @@ Programın iki kopyasını aynı anda çalıştırmak veri kaybına yol açabili
     </message>
     <message>
         <source>cup</source>
-        <translation type="unfinished">cup</translation>
+        <translation>bardak</translation>
     </message>
     <message>
         <source>tbsp</source>
-        <translation type="unfinished">tbsp</translation>
+        <translation>yemek kaşığı</translation>
     </message>
     <message>
         <source>tsp</source>
-        <translation type="unfinished">tsp</translation>
+        <translation>çay kaşığı</translation>
     </message>
     <message>
         <source>min</source>
-        <translation type="unfinished">min</translation>
+        <translation>dk</translation>
     </message>
     <message>
         <source>s</source>
-        <translation type="unfinished">s</translation>
+        <translation>sn</translation>
     </message>
     <message>
         <source>hr</source>
-        <translation type="unfinished">hr</translation>
+        <translation>saat</translation>
     </message>
     <message>
         <source>C</source>
@@ -7405,7 +7405,7 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>Eff into BK</source>
-        <translation type="unfinished">Kazana Verim</translation>
+        <translation type="unfinished">Kaynatma Kazanı Verimi</translation>
     </message>
     <message>
         <source>Projected OG</source>
@@ -7417,7 +7417,7 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>Brewhouse Eff</source>
-        <translation type="unfinished">Demlemehane Verimi</translation>
+        <translation type="unfinished">Bira Evi Verimi</translation>
     </message>
     <message>
         <source>Projected ABV</source>
@@ -9111,7 +9111,7 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Vazgeç ve kapat</translation>
+        <translation type="unfinished">Kaydetmeden kapat</translation>
     </message>
     <message>
         <source>is a descendant of</source>
@@ -9154,7 +9154,7 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Vazgeç ve kapat</translation>
+        <translation type="unfinished">Kaydetmeden kapat</translation>
     </message>
     <message>
         <source>New boil</source>
@@ -9233,7 +9233,7 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Vazgeç ve kapat</translation>
+        <translation type="unfinished">Kaydetmeden kapat</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -9423,7 +9423,7 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>Brewhouse efficiency</source>
-        <translation type="unfinished">Demlemehane verimi</translation>
+        <translation type="unfinished">Bira evi verimi</translation>
     </message>
     <message>
         <source>Expected ABV based on recipe OG</source>
@@ -9546,7 +9546,7 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Vazgeç ve kapat</translation>
+        <translation type="unfinished">Kaydetmeden kapat</translation>
     </message>
     <message>
         <source>Name to identify this equipment profile</source>
@@ -9967,7 +9967,7 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Vazgeç ve kapat</translation>
+        <translation type="unfinished">Kaydetmeden kapat</translation>
     </message>
     <message>
         <source>Producer</source>
@@ -10162,7 +10162,7 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Vazgeç ve kapat</translation>
+        <translation type="unfinished">Kaydetmeden kapat</translation>
     </message>
     <message>
         <source>New fermentation</source>
@@ -10265,7 +10265,7 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Vazgeç ve kapat</translation>
+        <translation type="unfinished">Kaydetmeden kapat</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -10360,7 +10360,7 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Caryophyllene %</source>
-        <translation type="unfinished">Karyofillen %</translation>
+        <translation type="unfinished">Karyofilen %</translation>
     </message>
     <message>
         <source>Substitutes</source>
@@ -10380,7 +10380,7 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Vazgeç ve kapat</translation>
+        <translation type="unfinished">Kaydetmeden kapat</translation>
     </message>
     <message>
         <source>Hop Type</source>
@@ -11203,7 +11203,7 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Initial grain temp</source>
-        <translation type="unfinished">Başlangıç tahıl sıcaklığı</translation>
+        <translation>Tahılın ilk sıcaklığı</translation>
     </message>
     <message>
         <source>Sparge temp</source>
@@ -11223,7 +11223,7 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Initial tun temp</source>
-        <translation type="unfinished">Başlangıç kazan sıcaklığı</translation>
+        <translation>Kazanın ilk sıcaklığı</translation>
     </message>
     <message>
         <source>ID in database</source>
@@ -11247,7 +11247,7 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Vazgeç ve kapat</translation>
+        <translation type="unfinished">Kaydetmeden kapat</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -11434,7 +11434,7 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Vazgeç ve kapat</translation>
+        <translation type="unfinished">Kaydetmeden kapat</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -11489,7 +11489,7 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Vazgeç ve kapat</translation>
+        <translation type="unfinished">Kaydetmeden kapat</translation>
     </message>
     <message>
         <source>Producer</source>
@@ -11707,11 +11707,11 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Engines</source>
-        <translation type="unfinished">Altyapılar</translation>
+        <translation>Motorlar</translation>
     </message>
     <message>
         <source>RDBMS Engine</source>
-        <translation type="unfinished">Veritabanı Altyapısı</translation>
+        <translation type="unfinished">Veritabanı Motoru</translation>
     </message>
     <message>
         <source>Test Connection</source>
@@ -12093,7 +12093,7 @@ Ateş kapatıldıktan sonra eklenen şerbetçiotları (ör. whirlpool) için yal
     </message>
     <message>
         <source>Amount of beer to prime</source>
-        <translation type="unfinished">Karbonatlanacak bira miktarı</translation>
+        <translation>Gazlandırılacak bira miktarı</translation>
     </message>
     <message>
         <source>Desired Volumes</source>
@@ -12121,11 +12121,11 @@ Ateş kapatıldıktan sonra eklenen şerbetçiotları (ör. whirlpool) için yal
     </message>
     <message>
         <source>Prime with</source>
-        <translation type="unfinished">Karbonatlama malzemesi</translation>
+        <translation type="unfinished">Gazlandırma malzemesi</translation>
     </message>
     <message>
         <source>How much priming ingredient to use</source>
-        <translation type="unfinished">Kullanılacak karbonatlama malzemesi miktarı</translation>
+        <translation type="unfinished">Kullanılacak gazlandırma malzemesi miktarı</translation>
     </message>
     <message>
         <source>Max Post-Fermentation Temp</source>
@@ -12141,7 +12141,7 @@ Ateş kapatıldıktan sonra eklenen şerbetçiotları (ör. whirlpool) için yal
     </message>
     <message>
         <source>Prime with:</source>
-        <translation type="unfinished">Karbonatlama malzemesi:</translation>
+        <translation type="unfinished">Gazlandırma malzemesi:</translation>
     </message>
     <message>
         <source>Dextrose / corn sugar as usually sold for brewing</source>
@@ -12181,7 +12181,7 @@ Ateş kapatıldıktan sonra eklenen şerbetçiotları (ör. whirlpool) için yal
     </message>
     <message>
         <source>Original gravity of the beer being primed</source>
-        <translation type="unfinished">Karbonatlanan biranın ilk yoğunluğu</translation>
+        <translation type="unfinished">Gazlandırılan biranın ilk yoğunluğu</translation>
     </message>
     <message>
         <source>Beer FG</source>
@@ -12189,7 +12189,7 @@ Ateş kapatıldıktan sonra eklenen şerbetçiotları (ör. whirlpool) için yal
     </message>
     <message>
         <source>Final gravity of the beer being primed</source>
-        <translation type="unfinished">Karbonatlanan biranın son yoğunluğu</translation>
+        <translation type="unfinished">Gazlandırılan biranın son yoğunluğu</translation>
     </message>
     <message>
         <source>Speise Gravity</source>
@@ -12651,7 +12651,7 @@ Ateş kapatıldıktan sonra eklenen şerbetçiotları (ör. whirlpool) için yal
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Vazgeç ve kapat</translation>
+        <translation type="unfinished">Kaydetmeden kapat</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -12724,7 +12724,7 @@ Ateş kapatıldıktan sonra eklenen şerbetçiotları (ör. whirlpool) için yal
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Vazgeç ve kapat</translation>
+        <translation type="unfinished">Kaydetmeden kapat</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -12772,7 +12772,7 @@ Ateş kapatıldıktan sonra eklenen şerbetçiotları (ör. whirlpool) için yal
     </message>
     <message>
         <source>Original Grain Temperature</source>
-        <translation type="unfinished">İlk Tahıl Sıcaklığı</translation>
+        <translation type="unfinished">Tahılın İlk Sıcaklığı</translation>
     </message>
     <message>
         <source>Target Mash Temperature</source>
@@ -12907,7 +12907,7 @@ Ateş kapatıldıktan sonra eklenen şerbetçiotları (ör. whirlpool) için yal
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Vazgeç ve kapat</translation>
+        <translation type="unfinished">Kaydetmeden kapat</translation>
     </message>
     <message>
         <source>Aroma</source>
@@ -13040,7 +13040,7 @@ Ateş kapatıldıktan sonra eklenen şerbetçiotları (ör. whirlpool) için yal
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Vazgeç ve kapat</translation>
+        <translation type="unfinished">Kaydetmeden kapat</translation>
     </message>
     <message>
         <source>New water</source>
@@ -13143,7 +13143,7 @@ Ateş kapatıldıktan sonra eklenen şerbetçiotları (ör. whirlpool) için yal
     </message>
     <message>
         <source>Discard and close</source>
-        <translation type="unfinished">Vazgeç ve kapat</translation>
+        <translation type="unfinished">Kaydetmeden kapat</translation>
     </message>
     <message>
         <source>Min Attenuation (%)</source>
