@@ -2448,11 +2448,11 @@ bool ObjectStore::writeAllToNewDb(Database & databaseNew, QSqlDatabase & connect
    // This is primarily used when someone is migrating data from, say, SQLite to PostgreSQL.
    //
    // We've got all the data cached in memory, so we just need to write it to the new database ... with a couple of
-   // twists.  The assumption here is that we're already inside a transaction and that foreign key constraints are
-   // turned off.  So we just need to tell our insert member function to write to a different DB than normal and not to
-   // try to do anything with transactions ... AND we want to keep all the existing primary key values the same, rather
-   // than let the DB generate new ones when we do the inserts, so the third parameter to this->pimpl->insertObjectInDb
-   // is true.
+   // twists.  The assumption here is that we're already inside a transaction and that foreign key constraints won't be
+   // checked until the end of it.  So we just need to tell our insert member function to write to a different DB than
+   // normal and not to try to do anything with transactions ... AND we want to keep all the existing primary key values
+   // the same, rather than let the DB generate new ones when we do the inserts, so the third parameter to
+   // this->pimpl->insertObjectInDb is true.
    //
    for (auto object : this->pimpl->m_allObjects) {
       if (this->pimpl->insertObjectInDb(connectionNew, *object, true) <= 0) {
@@ -2471,9 +2471,7 @@ bool ObjectStore::writeAllToNewDb(Database & databaseNew, QSqlDatabase & connect
    // explicitly insert an ID in primaryTable, but it's currently not necessary as this is the only place we ask
    // this->pimpl->insertObjectInDb() to do that.
    //
-   databaseNew.updatePrimaryKeySequenceIfNecessary(connectionNew,
-                                                   this->pimpl->primaryTable.tableName,
-                                                   this->pimpl->getPrimaryKeyColumn());
-
-   return true;
+   return databaseNew.updatePrimaryKeySequenceIfNecessary(connectionNew,
+                                                          this->pimpl->primaryTable.tableName,
+                                                          this->pimpl->getPrimaryKeyColumn());
 }

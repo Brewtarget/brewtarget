@@ -467,7 +467,8 @@ bool CreateAllDatabaseTables(Database & database, QSqlDatabase & connection);
 /**
  * \brief Write all data in all object stores to a new database
  *
- *        Caller's responsibility to have called \c CreateAllDatabaseTables
+ *        Caller's responsibility to have called \c CreateAllDatabaseTables, and to have started a transaction with
+ *        \c DbTransaction::SpecialBehaviour::DEFER_FOREIGN_KEYS
  *
  * \return \c true if succeeded \c false otherwise
  */

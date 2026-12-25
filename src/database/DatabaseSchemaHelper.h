@@ -56,11 +56,22 @@ namespace DatabaseSchemaHelper {
    int schemaVersion(QSqlDatabase & db);
 
    /**
-    * \brief does the heavy lifting to copy the contents from one db to the next
+    * \brief Does the heavy lifting to copy the contents from one DB to the next.  This is all done in one transaction,
+    *        so, if there is an error, the new DB is left as it was.
+    *
+    * \param connectionOld  Connection to the DB we are copying from.  (NB: Most data is actually copied from the object
+    *                       stores in memory rather than read from here.)
+    * \param newDatabase
+    * \param connectionNew  Connection to the DB we are copying to
+    * \param userMessage    If there is an error, then an explanation, suitable for showing to the user, will be
+    *                       appended to this
     *
     * \return \c true if succeeded, \c false if an error was encountered
     */
-   [[nodiscard]] bool copyToNewDatabase(Database & newDatabase, QSqlDatabase & connectionNew);
+   [[nodiscard]] bool copyToNewDatabase(QSqlDatabase const & connectionOld,
+                                        Database & newDatabase,
+                                        QSqlDatabase & connectionNew,
+                                        QTextStream & userMessage);
 }
 
 #endif

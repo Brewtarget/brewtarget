@@ -57,6 +57,7 @@
 #include <QSqlError>
 #include <QSqlField>
 #include <QString>
+#include <QTextStream>
 #include <QThread>
 
 #include "Application.h"
@@ -123,7 +124,9 @@ namespace {
 
    DbNativeVariants const sqlToAddColumnAsForeignKey {
       "ALTER TABLE %1 ADD COLUMN %2 INTEGER REFERENCES %3(%4);", // SQLite
-      "ALTER TABLE %1 ADD COLUMN %2 INTEGER REFERENCES %3(%4);"  // PostgreSQL
+      // For PostgreSQL, we need to say the foreign key is DEFERRABLE for Database::deferForeignKeyChecks() to work.  It
+      // doesn't otherwise change anything, as the default for DEFERRABLE is INITIALLY IMMEDIATE.
+      "ALTER TABLE %1 ADD COLUMN %2 INTEGER REFERENCES %3(%4) DEFERRABLE;"  // PostgreSQL
       // MySQL would be ALTER TABLE %1 ADD COLUMN %2 int, FOREIGN KEY (%2) REFERENCES %3(%4)
    };
 
@@ -209,11 +212,14 @@ namespace {
    //
    Database::DbType currentDbType = Database::DbType::None;
 
+   //! \brief Name of the connection we use, in \c Database::convertDatabase, for the database to which we are copying
+   QString const newDbConnectionName{"altdb"};
+
    // May St. Stevens intercede on my behalf.
    //
    //! \brief opens an SQLite db for transfer
    QSqlDatabase openSQLite(QString filePath) {
-      QSqlDatabase newConnection = QSqlDatabase::addDatabase("QSQLITE", "altdb");
+      QSqlDatabase newConnection = QSqlDatabase::addDatabase("QSQLITE", newDbConnectionName);
 
       try {
          if (filePath.isEmpty()) {
@@ -224,6 +230,13 @@ namespace {
 
          if (!newConnection.open()) {
             throw QString("Could not open %1 : %2").arg(filePath).arg(newConnection.lastError().text());
+         }
+
+         // SQLite has foreign keys turned off by default on every new connection.  Without this, we wouldn't find out if
+         // there were invalid ones in the data we are copying.
+         BtSqlQuery pragma{newConnection};
+         if (!pragma.exec("PRAGMA foreign_keys = on")) {
+            throw QString("Could not enable foreign keys on %1 : %2").arg(filePath).arg(pragma.lastError().text());
          }
       } catch (QString e) {
          qCritical() << Q_FUNC_INFO << e;
@@ -237,7 +250,7 @@ namespace {
    QSqlDatabase openPostgres(QString const& Hostname, QString const& DbName,
                              QString const& Username, QString const& Password,
                              int Portnum) {
-      QSqlDatabase newConnection = QSqlDatabase::addDatabase("QPSQL", "altdb");
+      QSqlDatabase newConnection = QSqlDatabase::addDatabase("QPSQL", newDbConnectionName);
 
       try {
          newConnection.setHostName(Hostname);
@@ -1134,7 +1147,8 @@ bool Database::verifyDbConnection(Database::DbType testDb,
                                   [[maybe_unused]] QString const &  schema,
                                   QString const &  database,
                                   QString const &  username,
-                                  QString const &  password) {
+                                  QString const &  password,
+                                  bool    const    checkCanCreateTables) {
    QString const testConnectionName{"testConnDb"};
 
    QString driverName;
@@ -1180,6 +1194,19 @@ bool Database::verifyDbConnection(Database::DbType testDb,
       }
 
       if (results) {
+         if (checkCanCreateTables &&
+             !connDb.tables().contains("settings") &&
+             !Database::canCreateTables(connDb)) {
+            qCritical() <<
+               Q_FUNC_INFO << "User" << username << "does not have permission to create tables in database" << database;
+            QMessageBox::critical(
+               nullptr,
+               tr("Connection failed"),
+               tr("Connected to database \"%1\" OK, but user \"%2\" does not have permission to create tables in it.\n\n"
+                  "The simplest way to fix this is usually to make \"%2\" the owner of the database.").arg(database, username)
+            );
+            results = false;
+         }
          connDb.close();
       } else if (connDb.isValid()) {
          QMessageBox::critical(
@@ -1195,40 +1222,62 @@ bool Database::verifyDbConnection(Database::DbType testDb,
    return results;
 }
 
-[[nodiscard]] bool Database::convertDatabase(QString const & hostname,
-                                             QString const & dbName,
-                                             QString const & username,
-                                             QString const & password,
-                                             int const portNumber,
-                                             Database::DbType const newType) {
+bool Database::canCreateTables(QSqlDatabase const & connection) {
+   if (connection.driverName() != "QPSQL") {
+      return true;
+   }
+
+   //
+   // New tables get created in the "current" schema, which is usually "public".  If there isn't a current schema
+   // (because none of the ones in the user's search path exists), then current_schema() is NULL, and so is the result
+   // of the query.
+   //
+   BtSqlQuery sqlQuery{connection};
+   QString const queryString{"SELECT has_schema_privilege(current_schema(), 'CREATE') AS can_create"};
+   sqlQuery.prepare(queryString);
+   if (!sqlQuery.exec() || !sqlQuery.next()) {
+      qCritical() <<
+         Q_FUNC_INFO << "Error executing database query " << queryString << ": " << sqlQuery.lastError().text();
+      return false;
+   }
+   return sqlQuery.value("can_create").toBool();
+}
+
+bool Database::convertDatabase(QString const & hostname,
+                               QString const & dbName,
+                               QString const & username,
+                               QString const & password,
+                               int const portNumber,
+                               Database::DbType const newType,
+                               QTextStream & userMessage) {
+   // It's a coding error if we didn't say what sort of database we want
+   Q_ASSERT(newType != Database::DbType::None);
+
+   bool succeeded = false;
    try {
-      if (newType == Database::DbType::None) {
-         throw QString("No type found for the new database.");
-      }
-
-      QSqlDatabase connectionNew;
-      switch (newType) {
-         case Database::DbType::PostgreSQL:
-            connectionNew = openPostgres(hostname, dbName, username, password, portNumber);
-            break;
-         default:
-            // .:TBD:. Feels like we should have filePath passed in rather than coming from PersistentSettings
-            QString const filePath = PersistentSettings::getUserDataDir().filePath(Database::sqliteDbFileName);
-            connectionNew = openSQLite(filePath);
-      }
-
-      if (!connectionNew.isOpen()) {
-         throw QString("Could not open new database: %1").arg(connectionNew.lastError().text());
-      }
+      // As elsewhere, all QSqlDatabase objects for the connection need to be out of scope before the call to
+      // QSqlDatabase::removeDatabase() below.
+      QSqlDatabase connectionNew =
+         newType == Database::DbType::PostgreSQL ? openPostgres(hostname, dbName, username, password, portNumber) :
+                                                   openSQLite(hostname);
 
       // Don't get newDatabase via Database::instance() as we don't want to use the connection details from
       // PersistentSettings (or to attempt to read data from newDatabase)
       Database newDatabase{newType};
-      return DatabaseSchemaHelper::copyToNewDatabase(newDatabase, connectionNew);
-   } catch (QString e) {
-      qCritical() << QString("%1 %2").arg(Q_FUNC_INFO).arg(e);
-      throw;
+      succeeded = DatabaseSchemaHelper::copyToNewDatabase(this->sqlDatabase(), newDatabase, connectionNew, userMessage);
+      connectionNew.close();
+   } catch (QString const & errorMessage) {
+      // This is what openPostgres() and openSQLite() throw
+      qCritical() << Q_FUNC_INFO << errorMessage;
+      userMessage << errorMessage;
+   } catch (std::exception const & exception) {
+      // This is what BtSqlQuery throws if there is an error preparing a query
+      qCritical() << Q_FUNC_INFO << exception.what();
+      userMessage << exception.what();
    }
+
+   QSqlDatabase::removeDatabase(newDbConnectionName);
+   return succeeded;
 }
 
 Database::DbType Database::dbType() const {
@@ -1273,6 +1322,35 @@ Database::DbType Database::dbType() const {
          //    (1 row)
          //
          queryString = QString{"SET session_replication_role TO '%1'"}.arg(enabled ? "origin": "replica");
+         break;
+      default:
+         // It's a coding error (somewhere) if we get here!
+         Q_ASSERT(false);
+   }
+
+   BtSqlQuery sqlQuery{connection};
+   sqlQuery.prepare(queryString);
+   if (!sqlQuery.exec()) {
+      qCritical() <<
+         Q_FUNC_INFO << "Error executing database query " << queryString << ": " << sqlQuery.lastError().text();
+      return false;
+   }
+
+   return true;
+}
+
+bool Database::deferForeignKeyChecks(QSqlDatabase connection) const {
+   QString queryString{""};
+   switch (this->dbType()) {
+      case Database::DbType::SQLite:
+         // See https://www.sqlite.org/pragma.html#pragma_defer_foreign_keys.  This is automatically turned off at the
+         // end of the transaction.
+         queryString = "PRAGMA defer_foreign_keys=on";
+         break;
+      case Database::DbType::PostgreSQL:
+         // See https://www.postgresql.org/docs/current/sql-set-constraints.html.  This only affects the current
+         // transaction, but it does include any constraints subsequently created in that transaction.
+         queryString = "SET CONSTRAINTS ALL DEFERRED";
          break;
       default:
          // It's a coding error (somewhere) if we get here!

@@ -16,12 +16,16 @@
  =====================================================================================================================*/
 #include "unitTests/DatabaseTests.h"
 
+#include <algorithm>
 #include <cmath>
 
+#include <QDate>
 #include <QDebug>
 #include <QDir>
 #include <QFile>
 #include <QMap>
+#include <QMetaType>
+#include <QRandomGenerator>
 #include <QScopeGuard>
 #include <QSet>
 #include <QSqlDatabase>
@@ -41,6 +45,8 @@
 #include "database/DbTransaction.h"
 #include "database/DefaultContentLoader.h"
 #include "database/ObjectStoreWrapper.h"
+#include "measurement/Amount.h"
+#include "measurement/Unit.h"
 #include "model/BrewLog.h"
 #include "model/Folder.h"
 #include "model/Hop.h"
@@ -50,6 +56,8 @@
 #include "model/Recipe.h"
 #include "model/RecipeAdditionMisc.h"
 #include "model/RecipeUtils.h"
+#include "model/StockPurchaseHop.h"
+#include "serialization/json/dotBeer/DotBeer.h"
 #include "unitTests/TestEnvironment.h"
 #include "unitTests/TestRegistry.h"
 
@@ -77,7 +85,8 @@ namespace {
     * \brief Run a query that we don't expect to fail, logging if it does
     */
    bool runQuery(QSqlDatabase const & connection, QString const & sql, QVariantList const & bindValues = {}) {
-      QSqlQuery query{connection};
+      // We need BtSqlQuery, rather than QSqlQuery, for things without bind values to work on PostgreSQL
+      BtSqlQuery query{connection};
       query.prepare(sql);
       for (QVariant const & bindValue : bindValues) {
          query.addBindValue(bindValue);
@@ -201,7 +210,192 @@ namespace {
       }
       return query.value(0).toInt();
    }
+
+   /**
+    * \return The contents of \c tableName, with one string for each row, sorted by ID.  Things are converted to strings
+    *         in such a way that the same data gives the same result on SQLite and PostgreSQL.  (Eg SQLite doesn't have
+    *         separate types for booleans and dates.)
+    */
+   QStringList getRows(QSqlDatabase const & connection, QString const & tableName, QSet<QString> const & columnNames) {
+      QStringList sortedColumnNames{columnNames.cbegin(), columnNames.cend()};
+      sortedColumnNames.sort();
+      QStringList rows;
+      QSqlQuery query{connection};
+      if (!query.exec(QString{"SELECT %1 FROM %2 ORDER BY id"}.arg(sortedColumnNames.join(", "), tableName))) {
+         qCritical() << Q_FUNC_INFO << "Error reading" << tableName << ":" << query.lastError().text();
+         return rows;
+      }
+      while (query.next()) {
+         QStringList fields;
+         for (int ii = 0; ii < sortedColumnNames.size(); ++ii) {
+            QVariant const value = query.value(ii);
+            QString valueAsString;
+            if (value.isNull()) {
+               valueAsString = "NULL";
+            } else if (value.userType() == QMetaType::Bool) {
+               valueAsString = value.toBool() ? "1" : "0";
+            } else if (value.userType() == QMetaType::Double) {
+               valueAsString = QString::number(value.toDouble(), 'g', 14);
+            } else if (value.userType() == QMetaType::QDate) {
+               valueAsString = value.toDate().toString(Qt::ISODate);
+            } else {
+               valueAsString = value.toString();
+            }
+            fields.append(QString{"%1=%2"}.arg(sortedColumnNames[ii], valueAsString));
+         }
+         rows.append(fields.join("; "));
+      }
+      return rows;
+   }
+
+   /**
+    * \brief RAII class for a new empty database to which we can copy our data.
+    *
+    *        For PostgreSQL, we connect to the "postgres" database, and, from there, create a new database, which we
+    *        delete in our destructor.  We deliberately do not specify any other connection details, so that the
+    *        PostgreSQL client library uses its defaults: ie the server on the local machine, and a database user with
+    *        the same name as the operating system user, unless otherwise specified by the standard PostgreSQL
+    *        environment variables (PGHOST, PGPORT, PGUSER, PGPASSWORD, etc -- see
+    *        https://www.postgresql.org/docs/current/libpq-envars.html).
+    *
+    *        So, if PostgreSQL is installed, all that is usually needed for these tests to be able to use it is to
+    *        create a database user for yourself with permission to create databases.  Eg, on Linux:
+    *
+    *           sudo -u postgres createuser --createdb $USER
+    *
+    *        It's better \b not to make this user a "superuser", as then the tests would not pick up when we do
+    *        something that an ordinary user does not have permission to do.
+    */
+   class ScratchDatabase {
+   public:
+      explicit ScratchDatabase(Database::DbType const dbType) :
+         m_dbType{dbType},
+         m_name{
+            QString{"%1_unit_test_%2"}.arg(CONFIG_APPLICATION_NAME_LC).arg(QRandomGenerator::securelySeeded().generate())
+         } {
+         if (m_dbType == Database::DbType::SQLite) {
+            m_created = true;
+            return;
+         }
+
+         if (!QSqlDatabase::isDriverAvailable("QPSQL")) {
+            m_whyNotCreated = "Qt PostgreSQL driver not available";
+            return;
+         }
+         m_created = this->runOnPostgresDatabase(QString{"CREATE DATABASE %1"}.arg(m_name));
+         return;
+      }
+
+      ~ScratchDatabase() {
+         this->disconnect();
+         if (m_dbType == Database::DbType::SQLite) {
+            QFile::remove(this->filePath());
+         } else if (m_created && !this->runOnPostgresDatabase(QString{"DROP DATABASE %1"}.arg(m_name))) {
+            qCritical() << Q_FUNC_INFO << "Unable to delete" << m_name << ":" << m_whyNotCreated;
+         }
+         return;
+      }
+
+      bool    isCreated()     const { return m_created;       }
+      QString whyNotCreated() const { return m_whyNotCreated; }
+
+      /**
+       * \brief Do the same as when the user asks to copy all their data to this database
+       */
+      bool copyDataHere(QString & userMessage) const {
+         userMessage.clear();
+         QTextStream userMessageAsStream{&userMessage};
+         return Database::instance().convertDatabase(
+            m_dbType == Database::DbType::SQLite ? this->filePath() : QString{},
+            m_name,
+            QString{},
+            QString{},
+            -1, // This is what QSqlDatabase uses for "default port number"
+            m_dbType,
+            userMessageAsStream
+         );
+      }
+
+      /**
+       * \brief Our own connection for looking at what's in the database (separate from what is used in \c
+       *        copyDataHere).  Callers must not hold on to this (or anything using it) after the \c ScratchDatabase is
+       *        destroyed.
+       */
+      QSqlDatabase connection() const {
+         if (!QSqlDatabase::contains(m_name)) {
+            bool const isSqlite = m_dbType == Database::DbType::SQLite;
+            QSqlDatabase newConnection = QSqlDatabase::addDatabase(isSqlite ? "QSQLITE" : "QPSQL", m_name);
+            newConnection.setDatabaseName(isSqlite ? this->filePath() : m_name);
+            if (!newConnection.open()) {
+               qCritical() << Q_FUNC_INFO << "Error opening" << m_name << ":" << newConnection.lastError().text();
+            } else if (isSqlite) {
+               runQuery(newConnection, "PRAGMA foreign_keys = on");
+            }
+         }
+         return QSqlDatabase::database(m_name);
+      }
+
+   private:
+      QString filePath() const {
+         return UnitTests::TestEnvironment::tempDir().filePath(QString{"%1.sqlite"}.arg(m_name));
+      }
+
+      void disconnect() const {
+         if (QSqlDatabase::contains(m_name)) {
+            QSqlDatabase::database(m_name, false).close();
+            QSqlDatabase::removeDatabase(m_name);
+         }
+         return;
+      }
+
+      bool runOnPostgresDatabase(QString const & sql) {
+         QString const connectionName{"ScratchDatabase admin"};
+         bool succeeded = false;
+         {
+            QSqlDatabase adminConnection = QSqlDatabase::addDatabase("QPSQL", connectionName);
+            adminConnection.setDatabaseName("postgres");
+            adminConnection.setConnectOptions("connect_timeout=5");
+            if (!adminConnection.open()) {
+               m_whyNotCreated = adminConnection.lastError().text();
+            } else {
+               QSqlQuery query{adminConnection};
+               succeeded = query.exec(sql);
+               if (!succeeded) {
+                  m_whyNotCreated = query.lastError().text();
+               }
+            }
+         }
+         QSqlDatabase::removeDatabase(connectionName);
+         return succeeded;
+      }
+
+      Database::DbType const m_dbType;
+      QString          const m_name;
+      bool                   m_created = false;
+      QString                m_whyNotCreated;
+
+      // RAII class shouldn't be getting copied or moved
+      NO_COPY_DECLARATIONS(ScratchDatabase)
+   };
+
+   void addScratchDatabaseTypes() {
+      // We have to cast the enum values to int because the generic logging operator<< in database/Database.h makes it
+      // ambiguous what to do with "QTest::newRow(...) << Database::DbType::SQLite"
+      QTest::addColumn<int>("dbType");
+      QTest::newRow("PostgreSQL") << static_cast<int>(Database::DbType::PostgreSQL);
+      QTest::newRow("SQLite"    ) << static_cast<int>(Database::DbType::SQLite    );
+      return;
+   }
 }
+
+/**
+ * \brief Put this at the start of a test that needs a \c ScratchDatabase.  (It has to be a macro because \c QSKIP
+ *        returns from the function it is in.)
+ */
+#define SKIP_IF_NOT_CREATED(scratchDatabase) \
+   if (!scratchDatabase.isCreated()) { \
+      QSKIP(qPrintable(QString{"Unable to create a PostgreSQL database: %1"}.arg(scratchDatabase.whyNotCreated()))); \
+   }
 
 DatabaseTests::DatabaseTests() = default;
 
@@ -1120,5 +1314,154 @@ void DatabaseTests::testFailedDefaultContentTidyUp() {
    for (auto const & recipe : recipes) {
       ObjectStoreWrapper::hardDelete(*recipe);
    }
+   return;
+}
+
+void DatabaseTests::testCopyToNewDatabase_data() {
+   addScratchDatabaseTypes();
+   return;
+}
+
+void DatabaseTests::testCopyToNewDatabase() {
+   QFETCH(int, dbType);
+   ScratchDatabase scratchDatabase{static_cast<Database::DbType>(dbType)};
+   SKIP_IF_NOT_CREATED(scratchDatabase);
+
+   QSqlDatabase oldDb = Database::instance().sqlDatabase();
+
+   //
+   // Get a decent amount of data to copy.  It doesn't matter that this gets run more than once, as we just end up with
+   // extra copies of a few things.
+   //
+   {
+      QString message;
+      QTextStream messageAsStream{&message};
+      QString const filePath{QDir{CONFIG_TEST_DATA_DIR}.filePath("../data/DefaultContent005-Fermentables-Recipes.beer")};
+      QVERIFY2(DotBeer::import("Copied/Example", filePath, messageAsStream), qPrintable(message));
+   }
+   auto hop = std::make_shared<Hop>("Copied Hop - Žatecký poloraný červeňák");
+   QVERIFY(ObjectStoreWrapper::insert(hop) > 0);
+   auto hopPurchase = std::make_shared<StockPurchaseHop>("Copied Hop Purchase");
+   hopPurchase->setHop(hop.get());
+   hopPurchase->setAmount(Measurement::Amount{0.25, Measurement::Units::kilograms});
+   hopPurchase->setDateReceived(QDate{2026, 12, 25});
+   QVERIFY(ObjectStoreWrapper::insert(hopPurchase) > 0);
+
+   // Pick a value that isn't the default for a new database (which is 0)
+   int const defaultContentVersion = 3;
+   QVERIFY(DatabaseSchemaHelper::setDefaultContentVersionFromDb(oldDb, defaultContentVersion));
+
+   QString userMessage;
+   QVERIFY2(scratchDatabase.copyDataHere(userMessage), qPrintable(userMessage));
+   QCOMPARE(userMessage, QString{});
+
+   //
+   // Everything in every table should be the same in both databases
+   //
+   QSqlDatabase newDb = scratchDatabase.connection();
+   auto schema = getSchema(oldDb);
+   QCOMPARE(getSchema(newDb), schema);
+   // The exception is that OG and FG are calculated whenever they are needed (which includes when they are written to a new
+   // database) and, if they have changed, this does not update what is stored in the current database
+   schema["recipe"].subtract({"og", "fg"});
+   for (auto table = schema.cbegin(); table != schema.cend(); ++table) {
+      QStringList const oldRows = getRows(oldDb, table.key(), table.value());
+      QStringList const newRows = getRows(newDb, table.key(), table.value());
+      QCOMPARE(newRows.size(), oldRows.size());
+      // Rather than compare the whole lists, we do one row at a time, as Qt otherwise truncates what it shows
+      for (int ii = 0; ii < oldRows.size(); ++ii) {
+         QVERIFY2(newRows[ii] == oldRows[ii],
+                  qPrintable(QString{"%1\nNew: %2\nOld: %3"}.arg(table.key(), newRows[ii], oldRows[ii])));
+      }
+   }
+   for (char const * const tableName : {"recipe", "fermentable_in_recipe", "folder_for_recipe", "hop_stock_purchase"}) {
+      QVERIFY2(countRows(newDb, tableName) > 0, tableName);
+   }
+   QCOMPARE(DatabaseSchemaHelper::schemaVersion(newDb), DatabaseSchemaHelper::latestVersion);
+   QCOMPARE(DatabaseSchemaHelper::getDefaultContentVersionFromDb(newDb), defaultContentVersion);
+
+   //
+   // It should be possible to use the new database normally.  Specifically, new things need to get IDs that aren't
+   // already in use, and, although we don't check foreign keys until the end when copying, they should otherwise get
+   // checked immediately.
+   //
+   int const numHops = countRows(newDb, "hop");
+   QVERIFY(runQuery(newDb, "INSERT INTO hop (name) VALUES ('New Hop')"));
+   QCOMPARE(countRows(newDb, "hop"), numHops + 1);
+   {
+      DbTransaction dbTransaction{Database::instance(), newDb, "Invalid foreign key"};
+      QVERIFY(!runQuery(newDb, "UPDATE recipe SET contained_in_folder_id = 999999"));
+   }
+
+   //
+   // We should refuse to copy to a database that already has our tables in it, and leave its contents alone
+   //
+   QVERIFY(!scratchDatabase.copyDataHere(userMessage));
+   QVERIFY2(userMessage.contains("already"), qPrintable(userMessage));
+   QCOMPARE(countRows(newDb, "hop"), numHops + 1);
+   return;
+}
+
+void DatabaseTests::testFailedCopyToNewDatabase_data() {
+   addScratchDatabaseTypes();
+   return;
+}
+
+void DatabaseTests::testFailedCopyToNewDatabase() {
+   QFETCH(int, dbType);
+   ScratchDatabase scratchDatabase{static_cast<Database::DbType>(dbType)};
+   SKIP_IF_NOT_CREATED(scratchDatabase);
+
+   QSqlDatabase newDb = scratchDatabase.connection();
+   QString userMessage;
+
+   //
+   // Error creating tables, because there is already an unrelated table with the same name as one of ours
+   //
+   QVERIFY(runQuery(newDb, "CREATE TABLE hop (skip INTEGER, jump INTEGER)"));
+   QVERIFY(!scratchDatabase.copyDataHere(userMessage));
+   QVERIFY2(userMessage.contains("hop") && userMessage.contains("already exists"), qPrintable(userMessage));
+   QCOMPARE(newDb.tables(QSql::Tables), QStringList{"hop"});
+   QVERIFY(runQuery(newDb, "DROP TABLE hop"));
+
+   //
+   // Error in the data, which we don't find out about until everything has been written.  Note that the database won't
+   // let us store an invalid folder ID, but it still gets set in memory, which is where we copy from.
+   //
+   auto recipe = std::make_shared<Recipe>("Failed Copy Recipe");
+   QVERIFY(ObjectStoreWrapper::insert(recipe) > 0);
+   recipe->setContainedInFolderId(999999);
+   QCOMPARE(recipe->containedInFolderId(), 999999);
+   QVERIFY(!scratchDatabase.copyDataHere(userMessage));
+   QVERIFY2(userMessage.contains("foreign key", Qt::CaseInsensitive), qPrintable(userMessage));
+   QCOMPARE(newDb.tables(QSql::Tables), QStringList{});
+
+   //
+   // Once the problem is fixed, we should be able to copy to the same database
+   //
+   ObjectStoreWrapper::hardDelete(*recipe);
+   QVERIFY2(scratchDatabase.copyDataHere(userMessage), qPrintable(userMessage));
+   QCOMPARE(userMessage, QString{});
+   QVERIFY(newDb.tables(QSql::Tables).contains("settings"));
+   return;
+}
+
+void DatabaseTests::testCanCreateTables() {
+   ScratchDatabase scratchDatabase{Database::DbType::PostgreSQL};
+   SKIP_IF_NOT_CREATED(scratchDatabase);
+
+   // We own the database, so we should be able to create tables in it
+   QSqlDatabase newDb = scratchDatabase.connection();
+   QVERIFY(Database::canCreateTables(newDb));
+
+   // New tables are created in the first schema that exists in the search path
+   QVERIFY(runQuery(newDb, "SET search_path TO no_such_schema"));
+   QVERIFY(!Database::canCreateTables(newDb));
+
+   QVERIFY(runQuery(newDb, "CREATE SCHEMA read_only"));
+   QVERIFY(runQuery(newDb, "REVOKE CREATE ON SCHEMA read_only FROM CURRENT_USER"));
+   QVERIFY(runQuery(newDb, "SET search_path TO read_only"));
+   QVERIFY(!Database::canCreateTables(newDb));
+   QVERIFY(!runQuery(newDb, "CREATE TABLE not_allowed (id INTEGER)"));
    return;
 }

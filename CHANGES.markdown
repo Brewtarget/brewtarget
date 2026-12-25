@@ -74,6 +74,13 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 * Recipe taste rating - UI does not allow decimals [1186](https://github.com/Brewtarget/brewtarget/issues/1186)
 * Creating new stock purchase - initial prompt for name is disconcerting [1207](https://github.com/Brewtarget/brewtarget/issues/1207)
 * Recipe::tasteRating should be an optional field [1222](https://github.com/Brewtarget/brewtarget/issues/1222)
+* Errors transferring data from SQLite to PostgreSQL are not reported in the UI
+  [1127](https://github.com/Brewtarget/brewtarget/issues/1127).  If there is a problem transferring your data to a new
+  database, you are now told what it is, nothing is left behind in the new database, and your settings are not changed,
+  so you can fix the problem and try again
+* Transferring data to PostgreSQL no longer needs any special permissions beyond being able to create tables, and "Test
+  Connection" now checks for this
+* Transferring data to a new database no longer results in being asked to add all the default ingredients etc again
 * Noonan IBU formula gave wrong results for boil times over 60 minutes (eg nearly three times too many IBUs at 80
   minutes, and negative IBUs above about 92 minutes), and was missing one of Noonan's gravity bands.  It now uses
   Noonan's tables, as given by Michael Hall

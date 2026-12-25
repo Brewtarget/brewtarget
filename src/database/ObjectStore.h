@@ -459,7 +459,7 @@ public:
 
    /**
     * \brief Write everything in this object store to a new database.  Caller's responsibility to wrap everything in a
-    *        transaction and turn off foreign key constraints.
+    *        transaction with \c DbTransaction::SpecialBehaviour::DEFER_FOREIGN_KEYS.
     *
     * \param databaseNew
     * \param connectionNew

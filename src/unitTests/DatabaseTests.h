@@ -82,6 +82,31 @@ private slots:
     *        https://github.com/Brewtarget/brewtarget/issues/1244.
     */
    void testFailedDefaultContentTidyUp();
+
+   /**
+    * \brief Check that we can copy all our data to a new database, as happens when the user switches from SQLite to
+    *        PostgreSQL (or vice versa).
+    *
+    *        This, and \c testFailedCopyToNewDatabase, are run once with a new PostgreSQL database and once with a new
+    *        SQLite one.  The former is skipped if we can't create a PostgreSQL database.  See comment on
+    *        \c ScratchDatabase in DatabaseTests.cpp for what is needed.
+    */
+   void testCopyToNewDatabase_data();
+   void testCopyToNewDatabase();
+
+   /**
+    * \brief Check that, if there is an error copying our data to a new database, we get told why, and the new database
+    *        is left as it was, so it's possible to fix the problem and try again.  See
+    *        https://github.com/Brewtarget/brewtarget/issues/1127.
+    */
+   void testFailedCopyToNewDatabase_data();
+   void testFailedCopyToNewDatabase();
+
+   /**
+    * \brief Check that we can tell whether a PostgreSQL user is allowed to create tables.  (Skipped if we can't create
+    *        a PostgreSQL database.)
+    */
+   void testCanCreateTables();
 };
 
 #endif

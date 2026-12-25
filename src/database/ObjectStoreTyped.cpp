@@ -18,7 +18,6 @@
 #include <array>
 #include <mutex> // for std::once_flag
 
-#include "database/DbTransaction.h"
 #include "measurement/Unit.h"
 #include "model/Boil.h"
 #include "model/BoilStep.h"
@@ -1189,22 +1188,11 @@ bool CreateAllDatabaseTables(Database & database, QSqlDatabase & connection) {
 }
 
 bool WriteAllObjectStoresToNewDb(Database & newDatabase, QSqlDatabase & connectionNew) {
-   //
-   // Start transaction
-   // By the magic of RAII, this will abort if we exit this function (including by throwing an exception) without
-   // having called dbTransaction.commit().  (It will also turn foreign keys back on either way -- whether the
-   // transaction is committed or rolled back.)
-   //
-   DbTransaction dbTransaction{newDatabase,
-                               connectionNew,
-                               "Write All",
-                               DbTransaction::SpecialBehaviour::DISABLE_FOREIGN_KEYS};
-
    for (ObjectStore const * objectStore : getAllObjectStores()) {
       if (!objectStore->writeAllToNewDb(newDatabase, connectionNew)) {
          return false;
       }
    }
 
-   return dbTransaction.commit();
+   return true;
 }

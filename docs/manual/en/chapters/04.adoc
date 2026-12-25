@@ -93,8 +93,17 @@ Enter the *Hostname*, *Port*, *Database*, *Schema*, *Username* and *Password* fo
 btn:[Test Connection].  Whenever you change the engine or these details, you have to test the connection before
 clicking btn:[OK].  If you tick *Save password*, note that it is saved as plain text in {app-name}'s settings file.
 
+The user has to be allowed to create tables in the database.  The simplest way to do this is to make the user the owner
+of the database.  No other special permissions are needed.
+
 When you click btn:[OK] after switching from one engine to the other, {app-name} offers to copy all your data into
 the new database.  Say yes, unless the new database already has your data in it.  Then restart {app-name}.
+
+If there is a problem copying your data, {app-name} tells you what it is, leaves the new database as it was, and carries
+on using your current one.  You can then fix the problem and click btn:[OK] again, or click btn:[Cancel].  In
+particular, {app-name} won't copy to a database that already has {app-name} data in it.  So, if you switch back to
+SQLite, you need to move or rename your old `database.sqlite` file first (or say no, if you want to go back to using the
+data that's in it).
 
 btn:[Restore defaults] puts back the default settings for whichever engine is selected.
 

@@ -22,6 +22,20 @@
 
 #include "Logging.h"
 
+namespace {
+   //! See \c BtSqlQuery::mostRecentError
+   thread_local QString mostRecentErrorInThisThread;
+}
+
+QString BtSqlQuery::mostRecentError() {
+   return mostRecentErrorInThisThread;
+}
+
+void BtSqlQuery::clearMostRecentError() {
+   mostRecentErrorInThisThread.clear();
+   return;
+}
+
 bool BtSqlQuery::prepare(const QString & query) {
    //
    // We don't want to call QSqlQuery::prepare() because if there are no bind values and the DB is PostgreSQL then we'll
@@ -40,6 +54,7 @@ void BtSqlQuery::reallyPrepare() {
    if (!this->bt_boundValues) {
       this->bt_boundValues = true;
       if (!this->QSqlQuery::prepare(this->bt_query)) {
+         mostRecentErrorInThisThread = this->lastError().text();
          qCritical() <<
                Q_FUNC_INFO << "For query" << this->bt_query << ", call to QSqlQuery::prepare() failed: " <<
                this->lastError().text();
@@ -80,6 +95,10 @@ bool BtSqlQuery::exec() {
       // If we never bound any values then the SQL was not a prepared statement and this is the point we can safely
       // pass it to QSqlQuery for execution
       result = this->QSqlQuery::exec(this->bt_query);
+   }
+
+   if (!result) {
+      mostRecentErrorInThisThread = this->lastError().text();
    }
 
    // If someone wants to reuse the object, eg to insert multiple rows with the same query, it's already in the correct

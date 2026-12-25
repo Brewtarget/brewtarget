@@ -59,8 +59,10 @@ DbTransaction::DbTransaction(Database & database,
    isOutermost{!transactionsInProgress.contains(connection.connectionName())} {
 
    if (!this->isOutermost) {
-      // It's a coding error to try to disable foreign keys on an inner transaction -- see comment in header file
+      // It's a coding error to try to disable or defer foreign keys on an inner transaction -- see comments in header
+      // file
       Q_ASSERT(!this->specialBehaviours.testFlag(SpecialBehaviour::DISABLE_FOREIGN_KEYS));
+      Q_ASSERT(!this->specialBehaviours.testFlag(SpecialBehaviour::DEFER_FOREIGN_KEYS));
       TransactionState & state = transactionsInProgress[this->connection.connectionName()];
       ++state.depth;
       qDebug() <<
@@ -80,13 +82,18 @@ DbTransaction::DbTransaction(Database & database,
    // Normally leave the next line commented out
 //   qDebug().noquote() << Q_FUNC_INFO << Logging::getStackTrace();
 
-   bool const succeeded = this->connection.transaction();
+   bool succeeded = this->connection.transaction();
    qDebug() <<
       Q_FUNC_INFO << "Database transaction" << this->nameForLogging << "begin: " << (succeeded ? "succeeded" : "failed");
    if (!succeeded) {
       qCritical() <<
          Q_FUNC_INFO << "Unable to start database transaction" << this->nameForLogging << ":" << connection.lastError().text();
       qCritical().noquote() << Q_FUNC_INFO << Logging::getStackTrace();
+   }
+
+   // Unlike disabling foreign keys, deferring them has to happen inside the transaction
+   if (succeeded && this->specialBehaviours.testFlag(SpecialBehaviour::DEFER_FOREIGN_KEYS)) {
+      succeeded = this->database.deferForeignKeyChecks(connection);
    }
 
    // NB: This needs to come after the throw above, because our destructor does not run if the constructor throws

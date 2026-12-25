@@ -4350,23 +4350,88 @@ int DatabaseSchemaHelper::schemaVersion(QSqlDatabase & db) {
    return -1;
 }
 
-[[nodiscard]] bool DatabaseSchemaHelper::copyToNewDatabase(Database & newDatabase, QSqlDatabase & connectionNew) {
+bool DatabaseSchemaHelper::copyToNewDatabase(QSqlDatabase const & connectionOld,
+                                             Database & newDatabase,
+                                             QSqlDatabase & connectionNew,
+                                             QTextStream & userMessage) {
 
    // this is to prevent us from over-writing or doing heavens knows what to an existing db
    if (connectionNew.tables().contains(QLatin1String("settings"))) {
       qWarning() << Q_FUNC_INFO << "It appears the database is already configured.";
+      if (newDatabase.dbType() == Database::DbType::SQLite) {
+         userMessage << QObject::tr(
+            "There is already a database in %1.\n\n"
+            "If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, "
+            "please move or rename that file first."
+         ).arg(connectionNew.databaseName());
+      } else {
+         userMessage << QObject::tr(
+            "Database \"%1\" already contains %2 tables (perhaps from an earlier attempt to transfer your data).\n\n"
+            "If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, "
+            "please use an empty database."
+         ).arg(connectionNew.databaseName(), CONFIG_APPLICATION_NAME_UC);
+      }
       return false;
    }
 
-   // The crucial bit is creating the new tables in the new DB.  Once that is done then, assuming disabling of foreign
-   // keys works OK, it should be turn-the-handle to write out all the data.
-   if (!DatabaseSchemaHelper::create(newDatabase, connectionNew)) {
-      qCritical() << Q_FUNC_INFO << "Error creating tables in new DB";
-      return false;
-   }
+   BtSqlQuery::clearMostRecentError();
 
-   if (!WriteAllObjectStoresToNewDb(newDatabase, connectionNew)) {
-      qCritical() << Q_FUNC_INFO << "Error writing data to new DB";
+   //
+   // We want creating the tables and writing the data to succeed or fail as a whole.  Otherwise, if there were a
+   // problem writing the data, we would leave behind a set of empty tables, and it would not be possible to try again.
+   // (Both SQLite and PostgreSQL allow tables to be created inside a transaction.)
+   //
+   // We write things out in an arbitrary order, so foreign keys will not all be valid until we have finished.
+   //
+   // By the magic of RAII, this will abort if we exit this function (including by throwing an exception) without
+   // having called dbTransaction.commit().
+   //
+   DbTransaction dbTransaction{newDatabase,
+                               connectionNew,
+                               "DatabaseSchemaHelper::copyToNewDatabase",
+                               DbTransaction::SpecialBehaviour::DEFER_FOREIGN_KEYS};
+
+   auto const copyEverything = [&]() {
+      if (!dbTransaction.isOk()) {
+         qCritical() << Q_FUNC_INFO << "Error starting transaction on new DB";
+         return false;
+      }
+
+      if (!DatabaseSchemaHelper::create(newDatabase, connectionNew)) {
+         qCritical() << Q_FUNC_INFO << "Error creating tables in new DB";
+         return false;
+      }
+
+      if (!WriteAllObjectStoresToNewDb(newDatabase, connectionNew)) {
+         qCritical() << Q_FUNC_INFO << "Error writing data to new DB";
+         return false;
+      }
+
+      //
+      // The settings table is not in an object store, and create() will have set the default content version to 0.  If
+      // we left it like that then, the next time the program is run, the user would be asked about adding all the
+      // default content again.
+      //
+      int const defaultContentVersion = DatabaseSchemaHelper::getDefaultContentVersionFromDb(connectionOld);
+      if (defaultContentVersion > 0 &&
+          !DatabaseSchemaHelper::setDefaultContentVersionFromDb(connectionNew, defaultContentVersion)) {
+         qCritical() << Q_FUNC_INFO << "Error setting default content version in new DB";
+         return false;
+      }
+
+      // If there are any invalid foreign keys, this is where we'll find out
+      if (!dbTransaction.commit()) {
+         qCritical() << Q_FUNC_INFO << "Error committing data to new DB";
+         return false;
+      }
+
+      return true;
+   };
+
+   if (!copyEverything()) {
+      // Errors starting or committing a transaction are on the connection.  All others are on a query.
+      QString const queryError = BtSqlQuery::mostRecentError();
+      userMessage << (queryError.isEmpty() ? connectionNew.lastError().text() : queryError);
       return false;
    }
 

@@ -59,6 +59,9 @@ public:
       /**
        * Disable foreign keys for the duration of this transaction.  This can only be done on an outermost transaction
        * because SQLite does not allow foreign keys to be turned on or off inside a transaction.
+       *
+       * On PostgreSQL, this needs permissions that a DB user does not normally have -- see comment in
+       * \c Database::setForeignKeysEnabled.
        */
       DISABLE_FOREIGN_KEYS = (1 << 0),
       /**
@@ -67,6 +70,15 @@ public:
        * anything, to tell the user.
        */
       TELL_USER_ON_FAILURE = (1 << 1),
+      /**
+       * Don't check foreign keys until the transaction is committed, so that, eg, things can be inserted in any order.
+       * If there are any invalid foreign keys at that point, then the commit fails.  Unlike \c DISABLE_FOREIGN_KEYS,
+       * this does not need any special permissions on PostgreSQL.  However, there, it only has an effect on foreign
+       * keys that were created as DEFERRABLE -- see comment in \c Database::deferForeignKeyChecks.
+       *
+       * This can only be done on an outermost transaction because it affects everything up to the final commit.
+       */
+      DEFER_FOREIGN_KEYS   = (1 << 2),
    };
    Q_DECLARE_FLAGS(SpecialBehaviours, SpecialBehaviour)
 
