@@ -968,10 +968,13 @@ void MeasurementTests::testInputCorrection() {
    TypeInfo const & yield        = Fermentable::typeLookup.getType(PropertyNames::Fermentable::fineGrindYield_pct);
    TypeInfo const & alphaAcid    = Hop        ::typeLookup.getType(PropertyNames::Hop        ::alpha_pct         );
    QCOMPARE(extractRawFromString("0,75", efficiency).value<double>(), 75.0);
-   QCOMPARE(extractRawFromString("1"   , efficiency).value<double>(), 100.0);
+   QCOMPARE(extractRawFromString("0,99", efficiency).value<double>(), 99.0);
+   // 1 is ambiguous, so we leave it alone.  (In our default content, rhubarb has a yield of 1%.)
+   QCOMPARE(extractRawFromString("1"   , efficiency).value<double>(), 1.0);
    QCOMPARE(extractRawFromString("75"  , efficiency).value<double>(), 75.0);
    QCOMPARE(extractRawFromString("0"   , efficiency).value<double>(), 0.0);
    QCOMPARE(extractRawFromString("0,75", yield     ).value<std::optional<double>>(), std::optional<double>{75.0});
+   QCOMPARE(extractRawFromString("1"   , yield     ).value<std::optional<double>>(), std::optional<double>{1.0});
    QCOMPARE(extractRawFromString(""    , yield     ).value<std::optional<double>>(), std::optional<double>{});
    QCOMPARE(extractRawFromString("0,75", alphaAcid ).value<double>(), 0.75);
 
@@ -988,6 +991,9 @@ void MeasurementTests::testInputCorrection() {
    yieldField.setText("0.8");
    yieldField.onLineChanged();
    QCOMPARE(yieldField.getOptValue<double>(), std::optional<double>{80.0});
+   yieldField.setText("1");
+   yieldField.onLineChanged();
+   QCOMPARE(yieldField.getOptValue<double>(), std::optional<double>{1.0});
    SmartLineEdit & gravityField = *widget.lineEdit_gravity;
    for (auto const input : {"1.018", "1018", "18"}) {
       gravityField.setText(input);

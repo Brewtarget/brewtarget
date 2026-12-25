@@ -900,11 +900,8 @@ namespace {
                isGuess = true;
             }
          } else if (isNeverFraction(type.name) && parsed->unitName.isEmpty()) {
-            // This is also similar to what we do in the UI.  But, here, we don't assume that 1 means 100%, as there are a few
-            // things, such as rhubarb, where 1% is a sensible yield.
-            if (value < 1.0) {
-               value = InputSanitiser::fractionToPercentage(value);
-            }
+            // This is also the same as in the UI
+            value = InputSanitiser::fractionToPercentage(value);
             isGuess = value != parsed->value;
          }
 
@@ -952,8 +949,8 @@ namespace {
          if (Measurement::Unit const * const unit = Measurement::Unit::getUnit(name, physicalQuantity)) {
             if (physicalQuantity == Measurement::PhysicalQuantity::Color && unit != &Measurement::Units::ebc) {
                //
-               // A lot of brewing software treats SRM and Lovibond as the same thing.  Eg, BeerSmith shows 60°L crystal malt
-               // as "60.0 SRM".  So we can't conclude anything from which one is used.
+               // A lot of brewing software treats SRM and Lovibond as the same thing.  Eg, BeerSmith shows 60°L crystal
+               // malt as "60.0 SRM".  So we can't conclude anything from which one is used.
                //
                return similarTo;
             }
@@ -1059,8 +1056,9 @@ namespace {
             return;
          }
          //
-         // Check we'll get sensible results.  For mash steps, it should be all or nothing.  Otherwise it's quite common for
-         // only some of the temperatures to be wrong (eg because the program has a default for grain temperature).
+         // Check we'll get sensible results.  For mash steps, it should be all or nothing.  Otherwise, it's quite
+         // common for only some of the temperatures to be wrong (eg because the program has a default for grain
+         // temperature).
          //
          auto const isLikely = [](Temperature const & temperature) {
             double const inCelsius = toCelsius(temperature.value);

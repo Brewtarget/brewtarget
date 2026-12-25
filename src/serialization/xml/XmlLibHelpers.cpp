@@ -70,7 +70,7 @@ XmlLibHelpers::XPathResult::XPathResult(xmlXPathObject * xPathObject) :
 XmlLibHelpers::XPathResult::~XPathResult() = default;
 
 std::size_t XmlLibHelpers::XPathResult::numNodes() const {
-   return this->m_xPathObject->nodesetval ? this->m_xPathObject->nodesetval->nodeNr : 0;
+   return this->m_xPathObject && this->m_xPathObject->nodesetval ? this->m_xPathObject->nodesetval->nodeNr : 0;
 }
 
 xmlNode * XmlLibHelpers::XPathResult::node(int index) const {
@@ -95,6 +95,34 @@ std::vector<xmlNode *> XmlLibHelpers::childNodes(xmlNode const * node) {
    std::vector<xmlNode *> result;
    for (xmlNode * child = node->children; child != nullptr; child = child->next) {
       result.push_back(child);
+   }
+   return result;
+}
+
+QString XmlLibHelpers::attribute(xmlNode const & node, char const * const attributeName) {
+   // This is one of the places where libxml2 allocates memory that we have to free
+   xmlChar * const value = xmlGetNoNsProp(&node, reinterpret_cast<xmlChar const *>(attributeName));
+   QString const result = toQString(value);
+   xmlFree(value);
+   return result;
+}
+
+QString XmlLibHelpers::textContent(xmlNode const & node) {
+   // As above, we have to free what we're given
+   xmlChar * const content = xmlNodeGetContent(&node);
+   QString const result = toQString(content);
+   xmlFree(content);
+   return result;
+}
+
+QString XmlLibHelpers::textContentWithComments(xmlNode const & node) {
+   QString result;
+   for (xmlNode const * const child : XmlLibHelpers::childNodes(&node)) {
+      if (child->type == XML_COMMENT_NODE) {
+         result += "<!--" + toQString(child->content) + "-->";
+      } else {
+         result += XmlLibHelpers::textContent(*child);
+      }
    }
    return result;
 }

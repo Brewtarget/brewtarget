@@ -88,11 +88,14 @@ namespace DisplayInfo {
  */
 namespace InputSanitiser {
    /**
-    * \brief For use with those percentages, such as yield and efficiency, that are never 1% or less in practice.  We
-    *        can assume that, eg, 0.75 means 75%.
+    * \brief For use with those percentages, such as yield and efficiency, that are never less than 1% in practice (except
+    *        when they are 0).  We can assume that, eg, 0.75 means 75%.
+    *
+    *        NB: We don't assume that 1 means 100%, because there are a few things for which 1% is correct.  Eg, that is
+    *        the yield of rhubarb in our default content.
     */
    inline double fractionToPercentage(double const val) {
-      return (val > 0.0 && val <= 1.0) ? val * 100.0 : val;
+      return (val > 0.0 && val < 1.0) ? val * 100.0 : val;
    }
 }
 

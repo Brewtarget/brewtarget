@@ -1712,7 +1712,14 @@ exportedVariables = {
    # there is a newer version, Flatpak Linter (which we run as part of the Flatpak build) gives a warning, but not an
    # error: "runtime-update-available-to-org.kde.Platform-...".
    #
-   'CONFIG_FLATPAK_KDE_VERSION' : '6.12',
+   # NB: For the moment, we need to ignore that warning and stay on 6.11.  As of 25 December 2026, the 6.12 versions of
+   # the KDE Platform and SDK on Flathub (published 24 December 2026) do not have any of the Qt libraries in them, so our
+   # build fails with 'Dependency "qt6" not found'.  See https://github.com/flatpark/flatpark/issues/2456.  This is
+   # presumably a mistake that will be corrected.  To check whether it has been, install the SDK and look for Qt in it:
+   #    flatpak --user install org.kde.Sdk//6.12
+   #    flatpak run --command=sh org.kde.Sdk//6.12 -c 'find /usr/lib -name "libQt6Core.so*"'
+   #
+   'CONFIG_FLATPAK_KDE_VERSION' : '6.11',
 
    #
    # On Windows and Mac, the external packaging step (managed by the `bt` build tool script) needs to know about all the
