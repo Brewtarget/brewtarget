@@ -17,6 +17,7 @@
 #define SERIALIZATION_XML_XMLRECORD_H
 #pragma once
 
+#include <optional>
 #include <vector>
 
 #include <libxml2/libxml/tree.h>
@@ -112,6 +113,22 @@ private:
                          QTextStream & userMessage);
 
 protected:
+   /**
+    * \brief Derived classes can override this if, for some of the fields, what we need to write is not simply the value of
+    *        the corresponding property.  This gets called for all simple fields, even the ones that don't have a property.
+    *
+    * \return Text to write (which needs to be valid XML -- eg if it could contain '&' then this needs to be escaped), or
+    *         empty string if the field should be left out, or \c std::nullopt if it should be written (or not) in the
+    *         normal way.
+    */
+   virtual std::optional<QString> getValueToWrite(XmlRecordDefinition::FieldDefinition const & fieldDefinition,
+                                                  NamedEntity const & namedEntityToExport) const;
+
+   /**
+    * \brief Convert a number to text in the format we need for XML.  In particular, we don't want scientific notation.
+    */
+   static QString numberToText(double const value);
+
    /**
     * \brief Writes a comment to the XML output when there is no contained record to output (to make it explicit that
     *        the omission was not by accident.
