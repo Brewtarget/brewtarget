@@ -1019,6 +1019,8 @@ commonSourceFiles = files([
    'src/serialization/json/beerJson/BeerJson.cpp',
    'src/serialization/json/dotBeer/DotBeer.cpp',
    'src/serialization/xml/BeerXml.cpp',
+   'src/serialization/xml/BeerXmlPreprocessor.cpp',
+   'src/serialization/xml/BeerXmlRepairer.cpp',
    'src/serialization/xml/XmlCoding.cpp',
    'src/serialization/xml/XmlDocument.cpp',
    'src/serialization/xml/XmlErrorHandler.cpp',
@@ -1028,6 +1030,7 @@ commonSourceFiles = files([
    'src/serialization/xml/XmlRecord.cpp',
    'src/serialization/xml/XmlRecordDefinition.cpp',
    'src/serialization/xml/XmlSchema.cpp',
+   'src/serialization/xml/XmlSchemaOutline.cpp',
    'src/tools/AlcoholTool.cpp',
    'src/tools/AncestorDialog.cpp',
    'src/tools/HydrometerTool.cpp',
@@ -1108,6 +1111,7 @@ applicationMainSourceFile = files([
 # Extra files we compile for unit testing
 #
 unitTestExtraSourceFiles = files([
+   'src/unitTests/BeerXmlTests.cpp',
    'src/unitTests/CoreTests.cpp',
    'src/unitTests/DatabaseTests.cpp',
    'src/unitTests/MashAutoAdjusterTests.cpp',
@@ -1319,6 +1323,7 @@ mocHeaders = files([
 ])
 
 unitTestMocHeaders = files([
+   'src/unitTests/BeerXmlTests.h',
    'src/unitTests/CoreTests.h',
    'src/unitTests/DatabaseTests.h',
    'src/unitTests/MashAutoAdjusterTests.h',
@@ -2221,6 +2226,17 @@ test('Test failed import leaves nothing behind', testRunner, args : ['Serializat
 test('Test default content encoding'         , testRunner, args : ['SerializationTests', 'testDefaultContentEncoding'        ], suite : 'serialization')
 test('Test BeerXML encodings'                , testRunner, args : ['SerializationTests', 'testBeerXmlEncodings'              ], suite : 'serialization')
 test('Test BeerXML export non-ASCII'         , testRunner, args : ['SerializationTests', 'testBeerXmlExportNonAscii'         ], suite : 'serialization')
+# A couple of these process everything in the default content, so might take a while on a slow machine
+test('Test BeerXML export strictly valid'   , testRunner, args : ['BeerXmlTests', 'testExportIsStrictlyValid'         ], suite : 'serialization', timeout : 60)
+test('Test BeerXML schemas consistent'      , testRunner, args : ['BeerXmlTests', 'testSchemasConsistent'             ], suite : 'serialization')
+test('Test BeerXML repairs'                 , testRunner, args : ['BeerXmlTests', 'testRepairs'                       ], suite : 'serialization')
+test('Test BeerXML no repairs to own files' , testRunner, args : ['BeerXmlTests', 'testNoRepairsToOwnFiles'           ], suite : 'serialization', timeout : 60)
+test('Test BeerXML amounts'                 , testRunner, args : ['BeerXmlTests', 'testAmounts'                       ], suite : 'serialization')
+test('Test BeerXML round trip details'      , testRunner, args : ['BeerXmlTests', 'testRoundTripDetails'              ], suite : 'serialization')
+test('Test BeerXML preprocessor'            , testRunner, args : ['BeerXmlTests', 'testPreprocessor'                  ], suite : 'serialization')
+test('Test BeerXML unreadable files'        , testRunner, args : ['BeerXmlTests', 'testUnreadableFiles'               ], suite : 'serialization')
+test('Test BeerXML missing fields'          , testRunner, args : ['BeerXmlTests', 'testMissingFields'                 ], suite : 'serialization')
+test('Test BeerXML from other programs'     , testRunner, args : ['BeerXmlTests', 'testImportFromOtherPrograms'       ], suite : 'serialization')
 test('Test all-in-one equipment import'      , testRunner, args : ['SerializationTests', 'testAllInOneEquipmentImport'       ], suite : 'serialization')
 test('Test BeerXML foundation volume'        , testRunner, args : ['SerializationTests', 'testBeerXmlFoundationVolume'       ], suite : 'serialization')
 test('Test BeerXML mash tun figures'         , testRunner, args : ['SerializationTests', 'testBeerXmlMashTunFigures'         ], suite : 'serialization')

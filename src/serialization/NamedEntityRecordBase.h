@@ -64,16 +64,18 @@ namespace Serialization {
       /**
        * \brief Substantive version for \c Fermentable, which must have a yield (see \c Fermentable::hasYield)
        *
-       *        The dotBeer schema has the same rule as us, so this is about BeerXML and BeerJSON.  Those formats'
-       *        schemas reject a fermentable that does not mention yield at all, so there are only two cases:
+       *        The dotBeer schema has the same rule as us, so this is about BeerXML and BeerJSON.  The BeerJSON schema
+       *        rejects a fermentable that does not mention yield at all, so there are only three cases:
+       *           - BeerXML with no usable YIELD.  It is a required field in the BeerXML standard, but we don't want to
+       *             reject the whole file because of one missing value.
        *           - BeerXML with YIELD of 0 and neither of our COARSE_GRIND_YIELD and POTENTIAL_YIELD extension tags.
        *             YIELD is required in BeerXML, so we can't tell whether 0 is a real value (eg for rice hulls) or
        *             means "unknown", and the null sentinel in the field mapping in BeerXml.cpp has treated it as "not
        *             set".
        *           - BeerJSON with only fine_coarse_difference, which does not, on its own, give us a yield.
        *
-       *        Either way, we set the yield to 0.  For BeerXML, it is what the file said.  For BeerJSON, there isn't
-       *        anything better we can do without inventing a number.
+       *        In all cases, we set the yield to 0.  Either it is what the file said, or there isn't anything better we
+       *        can do without inventing a number.
        *
        *        We tell the user, so that they can correct the yield if need be, except where 0 is very likely to be
        *        right.  That's to say when the type is "Other Adjunct" (called "Adjunct" in BeerXML), which is what rice

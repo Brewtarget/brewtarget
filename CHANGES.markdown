@@ -58,6 +58,14 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   pH is used to estimate the post-boil pH if no boil step has one
 * Warning symbol on the IBU label when the recipe is outside the conditions the chosen IBU formula was designed
   for (eg wort pH outside the range of the data SMPH is based on, or a kettle sour with a formula that ignores pH)
+* Many more BeerXML files from other programs can now be imported.  Missing or empty fields, unusual spellings (eg
+  "Whirlpool" for when to add a hop), wrong character encodings and various other errors no longer stop a file from being
+  read.  Where a value is clearly in the wrong units (eg a specific gravity of 13, a mash temperature of 152, or an
+  efficiency of 0.75), it is corrected in the same way as if you had typed it.  After the import, you are shown what was
+  changed or ignored, so that you can check it
+* If a BeerXML file can't be imported, the message now says what's wrong and on which line
+* When a recipe with yeast measured in packets is exported to BeerXML, the amount is converted to mass or volume if the
+  yeast has a packet size.  (BeerXML has no way to say "2 packets", so other programs would read it as 2 liters.)
 
 ### Bug Fixes
 * Prices in currencies that don't have 2 decimal places (eg Japanese yen, which has none, or Kuwaiti dinar, which has 3)
@@ -118,6 +126,14 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 * When importing a recipe, its boil or fermentation could be mistaken for an existing one with the same name, even if its
   times or temperatures were different, so the recipe ended up with the wrong boil time or fermentation temperature.
   Also, a recipe that differed from an existing one only in its fermentation was not imported
+* Liquid yeast, and other ingredients measured by volume, in a BeerXML file from another program were imported as though
+  they were measured by weight (eg 125 ml of yeast became 125 g)
+* If a BeerXML file had a field we didn't recognise, then any errors after it (in the same recipe, hop, etc) were not
+  noticed.  Eg, an alpha acid of "banana" was imported as 0
+* BeerXML files we write are now valid in some cases where they weren't before: recipes with no miscellaneous ingredients,
+  miscellaneous ingredients without a time, mash steps without a time or temperature
+* The names of folders with characters not used in western European languages were lost when exporting to BeerXML
+* Details that BeerXML only allows to be written as a comment (eg that a yeast is Kveik) are now read back in
 * Numbers in dotBeer and BeerJSON files were rounded to 6 significant figures, so re-importing something you had
   exported could give you duplicates of, eg, equipment
 * Importing a recipe you already had sometimes gave you a duplicate, if it had additions at the same time that were
