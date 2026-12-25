@@ -128,6 +128,7 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   recipe, if you had any recipes without a boil
 * Accented characters were shown wrongly in some of the default styles, yeasts and fermentables, eg "Kï¿½lsch" instead of
   "Kölsch".  Existing records are corrected when you upgrade
+* Exporting to BeerXML lost any characters not in the ISO-8859-1 character set, eg the first letter of "Žatec"
 * Many Danish translations that had been lost in an earlier release have been restored
 
 ### Release Timestamp

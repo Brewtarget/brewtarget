@@ -40,6 +40,38 @@ namespace {
       };
       return;
    }
+
+   /**
+    * \brief Helper function for writing text content.  As well as escaping "&" to "&amp;" and so on, we write every
+    *        non-ASCII character as an XML numeric character reference, eg "Ž" as "&#381;".
+    *
+    *        This means the file we write is pure ASCII, so it can be read correctly regardless of whether the program
+    *        reading it uses, ignores or doesn't support the encoding in the XML declaration.  It is also what other
+    *        programs do: BeerSmith 2 (with ISO-8859-1 in the XML declaration) and Brewfather (with UTF-8) both write
+    *        numeric character references.  In particular:
+    *           - BeerSmith has been known to crash on BeerXML files with non-ASCII characters encoded in UTF-8 -- eg see
+    *             http://www.beersmith.com/forum/index.php?topic=13044.0.
+    *           - CraftBeerPi 4 assumes BeerXML files are UTF-8, even if the XML declaration says ISO-8859-1 -- see
+    *             FileUpload in
+    *             https://github.com/PiBrewing/craftbeerpi4/blob/master/cbpi/controller/upload_controller.py.
+    */
+   QString toXmlText(QString const & text) {
+      QString escaped;
+      QXmlStreamWriter qXmlStreamWriter(&escaped);
+      qXmlStreamWriter.writeCharacters(text);
+
+      QString result;
+      result.reserve(escaped.size());
+      // Need to go via UCS-4 because a character outside the Basic Multilingual Plane is two QChars but one reference
+      for (auto const codePoint : escaped.toUcs4()) {
+         if (codePoint < 0x80) {
+            result += QChar{static_cast<char16_t>(codePoint)};
+         } else {
+            result += QString{"&#%1;"}.arg(codePoint);
+         }
+      }
+      return result;
+   }
 }
 
 XmlRecord::XmlRecord(XmlCoding           const & xmlCoding,
@@ -816,15 +848,11 @@ void XmlRecord::toXml(QString const & baseFolderPath,
                      continue;
                   }
                   QString const sentinelText = fieldDefinition.nullSentinel->m_value.toString();
-                  if (!sentinelText.isEmpty()) {
-                     QXmlStreamWriter qXmlStreamWriter(&valueAsText);
-                     qXmlStreamWriter.writeCharacters(sentinelText);
-                  }
+                  valueAsText = toXmlText(sentinelText);
                } else {
-                  // We use this to escape "&" to "&amp;" and so on in string content.  (Other data types should not
-                  // have anything in their string representation that needs escaping in XML.)
-                  QXmlStreamWriter qXmlStreamWriter(&valueAsText);
-                  qXmlStreamWriter.writeCharacters(asText);
+                  // We only need this for string content.  (Other data types should not have anything in their string
+                  // representation that needs escaping in XML.)
+                  valueAsText = toXmlText(asText);
                }
                break;
          }

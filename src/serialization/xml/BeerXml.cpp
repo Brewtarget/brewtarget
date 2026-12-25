@@ -1394,7 +1394,8 @@ BeerXML::~BeerXML() = default;
 
 void BeerXML::createXmlFile(QIODevice & outFile) const {
    QTextStream out(&outFile);
-   // BeerXML specifies the ISO-8859-1 (Latin 1) encoding
+   // The XML header line shown in the BeerXML standard has ISO-8859-1 (Latin 1), so we do the same.  However, we don't
+   // actually write any non-ASCII characters (see toXmlText in XmlRecord.cpp).
    out.setEncoding(QStringConverter::Latin1);
 
    out <<
@@ -1418,7 +1419,7 @@ template<class NE> void BeerXML::toXml(QString const & baseFolderPath,
    // is contained inside <HOPS>...</HOPS> tags, a list of <MISC>...</MISC> records is contained inside
    // <MISCS>...</MISCS> tags and so on.
    QTextStream out(&outFile);
-   // BeerXML specifies the ISO-8859-1 encoding
+   // See comment in createXmlFile
    out.setEncoding(QStringConverter::Latin1);
    out << "<" << BEER_XML_RECORD_DEFN<NE>.m_recordName << "S>\n";
    for (NE const * ne : nes) {

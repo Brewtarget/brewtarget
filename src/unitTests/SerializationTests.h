@@ -221,6 +221,12 @@ private slots:
     *        example XML header line in the BeerXML 1.0 standard has) and in UTF-8.
     */
    void testBeerXmlEncodings();
+
+   /**
+    * \brief Check that non-ASCII characters are written to BeerXML files as numeric character references, and that they are
+    *        read back in correctly.
+    */
+   void testBeerXmlExportNonAscii();
 };
 
 #endif

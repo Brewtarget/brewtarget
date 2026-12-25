@@ -1278,6 +1278,7 @@ add_test(NAME SerializationTests.testFermentableYieldRequiredOnImport COMMAND ./
 add_test(NAME SerializationTests.testFailedImport                   COMMAND ./${fileName_unitTestRunner} SerializationTests testFailedImport                  )
 add_test(NAME SerializationTests.testDefaultContentEncoding         COMMAND ./${fileName_unitTestRunner} SerializationTests testDefaultContentEncoding        )
 add_test(NAME SerializationTests.testBeerXmlEncodings               COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerXmlEncodings              )
+add_test(NAME SerializationTests.testBeerXmlExportNonAscii          COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerXmlExportNonAscii         )
 add_test(NAME SerializationTests.testAllInOneEquipmentImport        COMMAND ./${fileName_unitTestRunner} SerializationTests testAllInOneEquipmentImport       )
 add_test(NAME SerializationTests.testBeerXmlFoundationVolume        COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerXmlFoundationVolume       )
 add_test(NAME SerializationTests.testBeerXmlMashTunFigures          COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerXmlMashTunFigures         )

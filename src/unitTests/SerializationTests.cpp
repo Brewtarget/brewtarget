@@ -3221,3 +3221,51 @@ void SerializationTests::testBeerXmlEncodings() {
    }
    return;
 }
+
+void SerializationTests::testBeerXmlExportNonAscii() {
+   // One character in ISO-8859-1, one in the rest of the Basic Multilingual Plane, one outside it
+   QString const name {"Kölsch Žatec 🍺 & <Co>"};
+   QString const notes{"15°C, ⭐, ï¿½"};
+   auto fermentable = std::make_shared<Fermentable>(name);
+   fermentable->setType(Fermentable::Type::Grain);
+   fermentable->setColor_srm(3.0);
+   fermentable->setFineGrindYield_pct(80.0);
+   fermentable->setNotes(notes);
+   ObjectStoreWrapper::insert(fermentable);
+
+   QString const filePath = UnitTests::TestEnvironment::tempDir().filePath("nonAscii.xml");
+   {
+      QFile beerXmlFile{filePath};
+      QVERIFY(beerXmlFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+      BeerXML::getInstance().createXmlFile(beerXmlFile);
+      BeerXML::getInstance().toXml("", QList<Fermentable const *>{fermentable.get()}, beerXmlFile);
+   }
+   QByteArray contents;
+   {
+      QFile beerXmlFile{filePath};
+      QVERIFY(beerXmlFile.open(QIODevice::ReadOnly));
+      contents = beerXmlFile.readAll();
+   }
+   QVERIFY2(std::all_of(contents.cbegin(), contents.cend(), [](char const c) { return static_cast<unsigned char>(c) < 0x80; }),
+            contents.constData());
+   QVERIFY2(contents.contains("<NAME>K&#246;lsch &#381;atec &#127866; &amp; &lt;Co&gt;</NAME>"), contents.constData());
+
+   //
+   // Check we can read back what we wrote.  We change the ASCII part of the name so that it's not treated as a duplicate.
+   //
+   contents.replace("&lt;Co&gt;", "Reread");
+   {
+      QFile beerXmlFile{filePath};
+      QVERIFY(beerXmlFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+      QCOMPARE(beerXmlFile.write(contents), contents.size());
+   }
+   QString message;
+   QTextStream messageStream{&message};
+   QVERIFY2(BeerXML::getInstance().importFromXML("", filePath, messageStream), qPrintable(message));
+   auto const reread = ObjectStoreWrapper::findFirstMatching<Fermentable>(
+      [](std::shared_ptr<Fermentable> f) { return f->name() == "Kölsch Žatec 🍺 & Reread"; }
+   );
+   QVERIFY2(reread, contents.constData());
+   QCOMPARE(reread->notes(), notes);
+   return;
+}
