@@ -4040,10 +4040,33 @@ namespace {
    }
 
    /**
+    * \brief Used by \c correctSuppliedMashes and \c correctSuppliedExtractRecipes to get a query to increase the
+    *        pre-boil size of a recipe, provided it is what we shipped, and the boil is neither locked nor shared with
+    *        another recipe.
+    */
+   QueryAndParameters increasePreBoilSize(int const recipeId, double const shipped_l, double const increase_l) {
+      return {
+         QString("UPDATE boil SET pre_boil_size_l = ? "
+                 "WHERE id = (SELECT boil_id FROM recipe WHERE id = ?) "
+                 "AND ABS(pre_boil_size_l - ?) < 0.001 "
+                 "AND (locked IS NULL OR locked = ?) "
+                 "AND NOT EXISTS (SELECT 1 FROM recipe WHERE recipe.boil_id = boil.id AND recipe.id <> ?)"),
+         {QVariant{shipped_l + increase_l},
+          QVariant{recipeId},
+          QVariant{shipped_l},
+          QVariant{false},
+          QVariant{recipeId}}
+      };
+   }
+
+   /**
     * \brief The Canadian Homebrewers Association recipes in the default content (from Brewken/Brewtarget 5.2.0 to
     *        5.4.1, all of which had the same version of DefaultContent005-Fermentables-Recipes.beer) had no sparge
     *        steps, so did not have enough water, and the one equipment profile they used had no evaporation rate.
     *        Here, we make the same corrections to the user's copies as we made in that file.
+    *
+    *        We also correct the sparge amount of Bt: American Barleywine, which didn't allow for wort lost with the
+    *        hops.
     *
     *        We are changing things the user might have edited, so we only touch a mash if:
     *          - its steps are exactly what we shipped;
@@ -4058,12 +4081,13 @@ namespace {
     *        NB: The values here are deliberately hard-coded, rather than read from the default content file, so that
     *            this migration does not change if that file changes in future.
     */
-   bool addMissingSpargeSteps(BtSqlQuery & q) {
+   bool correctSuppliedMashes(BtSqlQuery & q) {
       struct Step {
          QString type;
          double  amount_l;
          double  temp_c;
          double  time_mins;
+         int     id = 0; // Only set for steps we read from the DB
       };
       struct Correction {
          QString     recipeName; // Just for logging.  It doesn't matter if the user renamed the recipe.
@@ -4072,12 +4096,15 @@ namespace {
          QString     spargeName;
          double      spargeAmount_l;
          double      extraForHops_l = 0.0; // See below
+         double      shippedPreBoil_l = 0.0; // Only needed if extraForHops_l is set
          QString     spargeDescription = "Add %1 L of water at 76 C";
+         bool        hasSparge = false; // If set, the last of shippedSteps is the sparge, and we just change its amount
       };
       //
       // For Love Lies Bleeding (Blue), we now supply it with 16.7 L of sparge water, to allow for wort lost with the
       // hops.  But, for any equipment that existed before we introduced hop absorption, migrate_to_24 set it to 0.  In
       // that case, 15.5 L is the right amount.  (The other recipes have few enough hops that it doesn't matter.)
+      // Similarly for Bt: American Barleywine, where the amount we shipped is right if hop absorption is 0.
       //
       static QList<Correction> const corrections{
          {.recipeName = "Betty Blonde", .batchSize_l = 19.0,
@@ -4091,7 +4118,8 @@ namespace {
           .spargeName = "Fly Sparge", .spargeAmount_l = 18.3},
          {.recipeName = "Love Lies Bleeding (Blue)", .batchSize_l = 19.0,
           .shippedSteps = {{.type = "infusion", .amount_l = 17.1249, .temp_c = 67.0, .time_mins = 60.0}},
-          .spargeName = "Fly Sparge", .spargeAmount_l = 15.5, .extraForHops_l = 1.2},
+          .spargeName = "Fly Sparge", .spargeAmount_l = 15.5, .extraForHops_l = 1.2,
+          .shippedPreBoil_l = 24.7931},
          {.recipeName = "Oneborg Pilsner", .batchSize_l = 20.0,
           .shippedSteps = {{.type = "infusion"   , .amount_l = 17.2644  , .temp_c = 66.0, .time_mins = 60.0},
                            {.type = "temperature", .amount_l =  4.79e-05, .temp_c = 76.0, .time_mins =  1.0}},
@@ -4110,6 +4138,11 @@ namespace {
          {.recipeName = "Diamond Park Mild", .batchSize_l = 19.0,
           .shippedSteps = {{.type = "infusion", .amount_l = 8.0463, .temp_c = 69.0, .time_mins = 45.0}},
           .spargeName = "Fly Sparge", .spargeAmount_l = 20.0},
+         {.recipeName = "Bt: American Barleywine", .batchSize_l = 20.8198,
+          .shippedSteps = {{.type = "infusion", .amount_l = 28.8342, .temp_c = 65.0, .time_mins = 90.0},
+                           {.type = "infusion", .amount_l =  8.4263, .temp_c = 74.0, .time_mins = 15.0}},
+          .spargeName = "Final Batch Sparge", .spargeAmount_l = 8.4263, .extraForHops_l = 1.59,
+          .shippedPreBoil_l = 25.5515, .hasSparge = true},
       };
       auto isSame = [](double const lhs, double const rhs) { return std::abs(lhs - rhs) < 0.001; };
 
@@ -4119,7 +4152,7 @@ namespace {
       //
       QMap<int, QList<Step>> mashSteps;
       if (!executeQuery(q,
-                        "SELECT mash_id, mstype, amount_l, step_temp_c, step_time_mins, deleted FROM mash_step "
+                        "SELECT mash_id, mstype, amount_l, step_temp_c, step_time_mins, deleted, id FROM mash_step "
                         "WHERE mash_id IS NOT NULL ORDER BY mash_id, step_number",
                         {})) {
          return false;
@@ -4129,11 +4162,13 @@ namespace {
             mashSteps[q.value(0).toInt()].append({.type      = q.value(1).toString(),
                                                   .amount_l  = q.value(2).toDouble(),
                                                   .temp_c    = q.value(3).toDouble(),
-                                                  .time_mins = q.value(4).toDouble()});
+                                                  .time_mins = q.value(4).toDouble(),
+                                                  .id        = q.value(6).toInt()});
          }
       }
 
       struct RecipeDetails {
+         int    id;
          double batchSize_l;
          int    mashId;
          int    equipmentId;   // 0 if none
@@ -4143,7 +4178,7 @@ namespace {
       QList<RecipeDetails> recipes;
       if (!executeQuery(q,
                         "SELECT recipe.batch_size, recipe.mash_id, recipe.equipment_id, recipe.locked, mash.locked, "
-                               "recipe.deleted, equipment.hop_absorption_pellet_lkg "
+                               "recipe.deleted, equipment.hop_absorption_pellet_lkg, recipe.id "
                         "FROM recipe "
                         "LEFT JOIN mash ON mash.id = recipe.mash_id "
                         "LEFT JOIN equipment ON equipment.id = recipe.equipment_id "
@@ -4154,7 +4189,8 @@ namespace {
       while (q.next()) {
          if (!q.value(5).toBool()) {
             int const equipmentId = q.value(2).toInt();
-            recipes.append({.batchSize_l  = q.value(0).toDouble(),
+            recipes.append({.id           = q.value(7).toInt(),
+                            .batchSize_l  = q.value(0).toDouble(),
                             .mashId       = q.value(1).toInt(),
                             .equipmentId  = equipmentId,
                             .losesHopWort = equipmentId > 0 && (q.value(6).isNull() || q.value(6).toDouble() > 0.0),
@@ -4188,22 +4224,37 @@ namespace {
          bool usedByRecipe = false;
          bool usedByChangedRecipe = false;
          double spargeAmount_l = correction->spargeAmount_l;
+         QVector<QueryAndParameters> preBoilQueries;
          for (auto const & recipe : recipes) {
             if (recipe.mashId == mashId) {
                usedByRecipe = true;
                if (recipe.locked || !isSame(recipe.batchSize_l, correction->batchSize_l)) {
                   usedByChangedRecipe = true;
                }
-               if (recipe.losesHopWort) {
+               if (recipe.losesHopWort && correction->extraForHops_l > 0.0) {
                   spargeAmount_l = correction->spargeAmount_l + correction->extraForHops_l;
+                  preBoilQueries.append(
+                     increasePreBoilSize(recipe.id, correction->shippedPreBoil_l, correction->extraForHops_l)
+                  );
                }
             }
          }
          if (!usedByRecipe || usedByChangedRecipe) {
             qInfo() <<
-               Q_FUNC_INFO << "Not adding missing sparge step to mash #" << mashId << "(from" <<
+               Q_FUNC_INFO << "Not correcting mash #" << mashId << "(from" <<
                correction->recipeName << ") as it is" <<
                (usedByRecipe ? "used in a changed or locked recipe" : "not used");
+            continue;
+         }
+
+         updateQueries.append(preBoilQueries);
+         if (correction->hasSparge) {
+            if (spargeAmount_l > correction->spargeAmount_l) {
+               qInfo() <<
+                  Q_FUNC_INFO << "Correcting sparge amount for mash #" << mashId << "from" << correction->recipeName;
+               updateQueries.append({QString("UPDATE mash_step SET amount_l = ? WHERE id = ?"),
+                                     {QVariant{spargeAmount_l}, QVariant{steps.last().id}}});
+            }
             continue;
          }
 
@@ -4255,6 +4306,183 @@ namespace {
                     "AND ABS(mash_tun_loss_l - 0.946353) < 0.001"),
             {QVariant{equipmentId}}
          });
+      }
+      return executeSqlQueries(q, updateQueries);
+   }
+
+   /**
+    * \brief The "Bt: ... - Extract" recipes in the default content (up to and including version 5.4.1) had two errors:
+    *
+    *          - From version 4.0.12, all their hops had a BeerXML "USE" of "Aroma" instead of "Boil".  Depending on
+    *            which version of the software read them in, they ended up as one of the following:
+    *             + Added at the start of the boil, because they have a duration but no "add at" time.  So late hops
+    *               give far too many IBUs.
+    *             + Added after the boil, with the right "add at" time but in the post-boil step (eg because the hops
+    *               were read in by version 4.0.x, and we interpreted "Aroma" in migrate_to_11).  So bittering hops
+    *               give hardly any IBUs.
+    *
+    *          - There was not enough top-up water in the kettle, because it did not allow for wort absorbed by the
+    *            steeping grains.  Nor did it allow for wort lost with the hops -- which, per comment in \c
+    *            correctSuppliedMashes, we only want to do if there is a non-zero hop absorption on the equipment.
+    *
+    *        As in \c correctSuppliedMashes, we only want to change things that the user hasn't.  So we ignore locked
+    *        recipes, and ones where the batch size is not what we shipped.  Then we deal separately with the two
+    *        errors:
+    *          - We only correct the hops if they are all there, with the amounts and (incorrectly recorded) times that
+    *            we shipped, and there are no others.
+    *          - We only correct the top-up water if it is what we shipped.
+    *
+    *        Some of these recipes have only one hop, which might not be enough to tell them apart from something the
+    *        user created.  So, unlike in \c correctSuppliedMashes, we need the name of the recipe to match.
+    *
+    *        This needs to be called after we have moved top-up water from equipment to recipe.
+    */
+   bool correctSuppliedExtractRecipes(BtSqlQuery & q) {
+      struct HopAddition {
+         double quantity_kg;
+         double time_mins; // Before the end of the boil
+         int    id = 0;    // Only set for hop additions we read from the DB
+      };
+      struct Correction {
+         QString            name;
+         double             shippedTopUp_l;
+         double             correctTopUp_l; // If there's no hop absorption ...
+         double             lostWithHops_l; // ... otherwise, we need to add this as well
+         QList<HopAddition> hops;
+      };
+      static constexpr double shippedBatchSize_l = 20.8198; // 5.5 US gallons
+      static constexpr double shippedPreBoil_l   = 23.6588; // 6.25 US gallons
+      static QList<Correction> const corrections{
+         {.name = "Bt: American Barleywine - Extract",
+          .shippedTopUp_l = 18.6772, .correctTopUp_l = 19.78, .lostWithHops_l = 1.59,
+          .hops = {{0.0283,  0.0}, {0.0425,  0.0}, {0.0425,  0.0}, {0.1134, 60.0}}},
+         {.name = "Bt: American IPA - Extract",
+          .shippedTopUp_l = 21.4254, .correctTopUp_l = 22.04, .lostWithHops_l = 0.83,
+          .hops = {{0.0340, 60.0}, {0.0283, 10.0}, {0.0283,  5.0}, {0.0283,  0.0}}},
+         {.name = "Bt: American Pale Ale - Extract",
+          .shippedTopUp_l = 22.0008, .correctTopUp_l = 22.37, .lostWithHops_l = 0.52,
+          .hops = {{0.0142,  0.0}, {0.0142,  0.0}, {0.0170, 60.0}, {0.0142, 10.0}, {0.0142, 10.0}}},
+         {.name = "Bt: Belgian Blonde Ale - Extract",
+          .shippedTopUp_l = 21.3005, .correctTopUp_l = 21.55, .lostWithHops_l = 0.40,
+          .hops = {{0.0567, 60.0}}},
+         {.name = "Bt: Berliner Weisse - Extract",
+          .shippedTopUp_l = 22.5156, .correctTopUp_l = 22.52, .lostWithHops_l = 0.15,
+          .hops = {{0.0213, 15.0}}},
+         {.name = "Bt: Blonde Ale - Extract",
+          .shippedTopUp_l = 22.0576, .correctTopUp_l = 22.30, .lostWithHops_l = 0.24,
+          .hops = {{0.0340, 60.0}}},
+         {.name = "Bt: California Common - Extract",
+          .shippedTopUp_l = 21.9781, .correctTopUp_l = 22.78, .lostWithHops_l = 0.71,
+          .hops = {{0.0425, 15.0}, {0.0170, 60.0}, {0.0425,  1.0}}},
+         {.name = "Bt: Extra Special Bitter - Extract",
+          .shippedTopUp_l = 21.8721, .correctTopUp_l = 22.24, .lostWithHops_l = 0.67,
+          .hops = {{0.0283,  0.0}, {0.0680, 60.0}}},
+         {.name = "Bt: Nut Brown - Extract",
+          .shippedTopUp_l = 22.2279, .correctTopUp_l = 23.21, .lostWithHops_l = 0.34,
+          .hops = {{0.0340, 60.0}, {0.0142,  5.0}}},
+         {.name = "Bt: Oatmeal Stout - Extract",
+          .shippedTopUp_l = 22.0160, .correctTopUp_l = 23.74, .lostWithHops_l = 0.40,
+          .hops = {{0.0567, 60.0}}},
+         {.name = "Bt: Robust Porter - Extract",
+          .shippedTopUp_l = 21.6942, .correctTopUp_l = 22.80, .lostWithHops_l = 0.69,
+          .hops = {{0.0567, 60.0}, {0.0213,  0.0}, {0.0213, 15.0}}},
+         {.name = "Bt: Saison - Extract",
+          .shippedTopUp_l = 21.4974, .correctTopUp_l = 21.56, .lostWithHops_l = 0.55,
+          .hops = {{0.0213,  0.0}, {0.0567, 60.0}}},
+         {.name = "Bt: Scottish 70 Shilling - Extract",
+          .shippedTopUp_l = 22.4551, .correctTopUp_l = 23.41, .lostWithHops_l = 0.15,
+          .hops = {{0.0213, 60.0}}},
+         {.name = "Bt: Weizen - Extract",
+          .shippedTopUp_l = 21.9440, .correctTopUp_l = 21.94, .lostWithHops_l = 0.20,
+          .hops = {{0.0283, 60.0}}},
+      };
+      auto isSame = [](double const lhs, double const rhs) { return std::abs(lhs - rhs) < 0.001; };
+
+      //
+      // Get all the hop additions for each recipe.  Where one is not wrong in one of the ways described above, we
+      // record it as having a negative time, so that it won't match what we're looking for.
+      //
+      QMap<int, QList<HopAddition>> recipeHops;
+      if (!executeQuery(q,
+                        "SELECT recipe_id, id, quantity, unit, stage, step, add_at_time_mins, duration_mins, deleted "
+                        "FROM hop_in_recipe WHERE recipe_id IS NOT NULL ORDER BY id",
+                        {})) {
+         return false;
+      }
+      while (q.next()) {
+         if (q.value(8).toBool()) {
+            continue;
+         }
+         bool const inBoil    = q.value(3).toString() == "kilograms" && q.value(4).toString() == "add_to_boil";
+         int  const step      = q.value(5).toInt(); // 0 if not set
+         bool const hasTime   = !q.value(6).isNull();
+         bool const hasLength = !q.value(7).isNull();
+         double time_mins = -1.0;
+         if (inBoil && !hasTime && hasLength && step != 1) {
+            time_mins = q.value(7).toDouble();
+         } else if (inBoil && hasTime && step == 3) {
+            time_mins = q.value(6).toDouble();
+         }
+         recipeHops[q.value(0).toInt()].append({.quantity_kg = q.value(2).toDouble(),
+                                                .time_mins   = time_mins,
+                                                .id          = q.value(1).toInt()});
+      }
+
+      QVector<QueryAndParameters> updateQueries;
+      if (!executeQuery(q,
+                        "SELECT recipe.id, recipe.name, recipe.batch_size, recipe.locked, recipe.deleted, "
+                               "recipe.top_up_kettle_l, recipe.equipment_id, equipment.hop_absorption_pellet_lkg "
+                        "FROM recipe "
+                        "LEFT JOIN equipment ON equipment.id = recipe.equipment_id "
+                        "ORDER BY recipe.id",
+                        {})) {
+         return false;
+      }
+      while (q.next()) {
+         int     const recipeId   = q.value(0).toInt();
+         QString const recipeName = q.value(1).toString();
+         // We use startsWith because there would be a number after the name if there was already a recipe with the same
+         // name
+         auto const correction = std::find_if(
+            corrections.cbegin(),
+            corrections.cend(),
+            [&](Correction const & candidate) { return recipeName.startsWith(candidate.name); }
+         );
+         if (correction == corrections.cend() ||
+             q.value(3).toBool() ||
+             q.value(4).toBool() ||
+             !isSame(q.value(2).toDouble(), shippedBatchSize_l)) {
+            continue;
+         }
+
+         // The order of the hops varied between versions
+         QList<HopAddition> const hops = recipeHops.value(recipeId);
+         if (std::is_permutation(hops.cbegin(), hops.cend(),
+                                 correction->hops.cbegin(), correction->hops.cend(),
+                                 [&](HopAddition const & lhs, HopAddition const & rhs) {
+                                    return std::abs(lhs.quantity_kg - rhs.quantity_kg) < 0.0002 &&
+                                           isSame(lhs.time_mins, rhs.time_mins);
+                                 })) {
+            qInfo() << Q_FUNC_INFO << "Correcting hop times for recipe #" << recipeId << ":" << recipeName;
+            for (HopAddition const & hop : hops) {
+               updateQueries.append({
+                  QString("UPDATE hop_in_recipe SET step = 2, add_at_time_mins = ?, duration_mins = NULL WHERE id = ?"),
+                  {QVariant{hop.time_mins}, QVariant{hop.id}}
+               });
+            }
+         }
+
+         if (!q.value(5).isNull() && isSame(q.value(5).toDouble(), correction->shippedTopUp_l)) {
+            qInfo() << Q_FUNC_INFO << "Correcting top-up water for recipe #" << recipeId << ":" << recipeName;
+            // As elsewhere, hop absorption "not set" means we use the default
+            bool const losesHopWort = q.value(6).toInt() > 0 && (q.value(7).isNull() || q.value(7).toDouble() > 0.0);
+            double const topUp_l = correction->correctTopUp_l + (losesHopWort ? correction->lostWithHops_l : 0.0);
+            updateQueries.append({QString("UPDATE recipe SET top_up_kettle_l = ? WHERE id = ?"),
+                                  {QVariant{topUp_l}, QVariant{recipeId}}});
+            if (losesHopWort) {
+               updateQueries.append(increasePreBoilSize(recipeId, shippedPreBoil_l, correction->lostWithHops_l));
+            }
+         }
       }
       return executeSqlQueries(q, updateQueries);
    }
@@ -4347,8 +4575,8 @@ namespace {
     *        https://github.com/beerjson/beerjson/pull/135).  Who you bought something from is on the stock purchase.
     *
     *        Also fix some errors in how we store money amounts for certain currencies, and in the default content
-    *        (including repairing damaged accented characters in records read in from some versions of it, and adding
-    *        missing sparge steps to some recipes).
+    *        (including repairing damaged accented characters in records read in from some versions of it, and
+    *        correcting the water and hop additions in some recipes).
     */
    bool migrate_to_25([[maybe_unused]] Database & db, BtSqlQuery & q) {
       if (!copyBoilingPointToSettings(q) || !logSuppliersToDrop(q)) {
@@ -4560,7 +4788,8 @@ namespace {
       return executeSqlQueries(q, migrationQueries) &&
              executeSqlQueries(q, stockPurchaseQueries) &&
              repairDefaultContentAccents(q) &&
-             addMissingSpargeSteps(q);
+             correctSuppliedMashes(q) &&
+             correctSuppliedExtractRecipes(q);
    }
 
    //

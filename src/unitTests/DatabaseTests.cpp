@@ -777,7 +777,7 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
                     {"Blackprinzï¿½ malt", fermentableIds.at(0)}));
 
    //
-   // Copies of some recipes that we used to ship without a sparge step (see addMissingSpargeSteps in
+   // Copies of some recipes that we used to ship without a sparge step (see correctSuppliedMashes in
    // DatabaseSchemaHelper.cpp).  We use new records so as not to interfere with the other things we are testing.
    //
    auto addSpargeRecipe = [&](QString const & name,
@@ -828,8 +828,111 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    QVERIFY(addSpargeRecipe("Sparge test: unused"            , ""                            , 19.0, 11.4752, 68.0));
    QVERIFY(runQuery(connection, "UPDATE recipe SET mash_id = NULL WHERE name = 'Sparge test: unused'"));
 
+   //
+   // Copies of the extract recipe for American IPA that we used to ship with the wrong hop times and top-up water (see
+   // correctSuppliedExtractRecipes in DatabaseSchemaHelper.cpp).
+   //
+   // Hop absorption didn't exist until schema version 24.  Upgrading to that sets it to 0 on existing equipment, but it
+   // is not set on equipment that was created in that version.
+   //
+   int constexpr firstSchemaVersionWithHopAbsorption = 24;
+   QString const noHopAbsorption{"Extract test equipment"};
+   QString const hopAbsorption  {"Extract test equipment with hop absorption"};
+   QString const changedTopUp   {"Extract test equipment with different top-up"};
+   for (QString const & name : {noHopAbsorption, hopAbsorption, changedTopUp}) {
+      QVERIFY(runQuery(connection,
+                       "INSERT INTO equipment (name, deleted, top_up_kettle, top_up_water, boiling_point) "
+                       "VALUES (?, ?, ?, 0, 100)",
+                       {name, false, name == changedTopUp ? 20.0 : 21.4254306748}));
+   }
+   struct TestHop {
+      double   quantity_kg;
+      int      step;
+      QVariant addAtTime_mins;
+      QVariant duration_mins;
+   };
+   auto addRecipeWithBoil = [&](QString const & name,
+                                QString const & equipmentName,
+                                double const preBoil_l,
+                                QList<TestHop> const & hops,
+                                double const batchSize_l = 20.81976479,
+                                bool const locked = false) {
+      bool succeeded =
+         runQuery(connection,
+                  "INSERT INTO boil (name, deleted, pre_boil_size_l) VALUES (?, ?, ?)",
+                  {name, false, preBoil_l}) &&
+         runQuery(connection,
+                  "INSERT INTO recipe (name, deleted, locked, batch_size, boil_id, equipment_id) "
+                  "VALUES (?, ?, ?, ?, (SELECT id FROM boil WHERE name = ?), "
+                          "(SELECT id FROM equipment WHERE name = ?))",
+                  {name, false, locked, batchSize_l, name, equipmentName});
+      for (auto const & hop : hops) {
+         succeeded = succeeded &&
+                     runQuery(connection,
+                              "INSERT INTO hop_in_recipe (name, deleted, recipe_id, quantity, unit, stage, step, "
+                                                         "add_at_time_mins, duration_mins) "
+                              "VALUES ('Extract test hop', ?, (SELECT id FROM recipe WHERE name = ?), ?, 'kilograms', "
+                                      "'add_to_boil', ?, ?, ?)",
+                              {false, name, hop.quantity_kg, hop.step, hop.addAtTime_mins, hop.duration_mins});
+      }
+      return succeeded;
+   };
+   double constexpr extractPreBoil_l = 23.658823628;
+   QList<TestHop> const hopsWithDuration{{0.034019428, 2, notSet, 60.0},
+                                         {0.028349523, 2, notSet, 10.0},
+                                         {0.028349523, 2, notSet,  5.0},
+                                         {0.028349523, 2, notSet,  0.0}};
+   // Same thing in a different order, and with the other sort of error
+   QList<TestHop> const hopsInPostBoil{{0.028349523, 3,  0.0, notSet},
+                                       {0.028349523, 3,  5.0, notSet},
+                                       {0.028349523, 3, 10.0, notSet},
+                                       {0.034019428, 3, 60.0, notSet}};
+   QList<TestHop> const correctHops{{0.034019428, 2, 60.0, notSet},
+                                    {0.028349523, 2, 10.0, notSet},
+                                    {0.028349523, 2,  5.0, notSet},
+                                    {0.028349523, 2,  0.0, notSet}};
+   QList<TestHop> changedHops{hopsWithDuration};
+   changedHops[1].quantity_kg = 0.05;
+   QString const extractName{"Bt: American IPA - Extract"};
+   QVERIFY(addRecipeWithBoil(extractName + " (duration)"  , noHopAbsorption, extractPreBoil_l, hopsWithDuration));
+   QVERIFY(addRecipeWithBoil(extractName + " (post-boil)" , hopAbsorption  , extractPreBoil_l, hopsInPostBoil  ));
+   QVERIFY(addRecipeWithBoil(extractName + " (hops OK)"   , noHopAbsorption, extractPreBoil_l, correctHops     ));
+   QVERIFY(addRecipeWithBoil(extractName + " (new hops)"  , noHopAbsorption, extractPreBoil_l, changedHops     ));
+   QVERIFY(addRecipeWithBoil(extractName + " (new top-up)", changedTopUp   , extractPreBoil_l, hopsWithDuration));
+   QVERIFY(addRecipeWithBoil(extractName + " (new boil)"  , hopAbsorption  , 26.0            , hopsWithDuration));
+   QVERIFY(addRecipeWithBoil(extractName + " (new size)"  , hopAbsorption  , extractPreBoil_l, hopsWithDuration, 10.0));
+   QVERIFY(addRecipeWithBoil(extractName + " (locked)"    , hopAbsorption  , extractPreBoil_l, hopsWithDuration,
+                             20.81976479, true));
+   QVERIFY(addRecipeWithBoil("My recipe"                  , hopAbsorption  , extractPreBoil_l, hopsWithDuration));
+
+   //
+   // The all-grain Barleywine only needs correcting if there is hop absorption
+   //
+   for (QString const & equipmentName : {noHopAbsorption, hopAbsorption}) {
+      QString const name = "Barleywine test: " + equipmentName;
+      QVERIFY(addRecipeWithBoil(name, equipmentName, 25.55152952, {}));
+      QVERIFY(runQuery(connection, "INSERT INTO mash (name, deleted) VALUES (?, ?)", {name, false}));
+      QVERIFY(runQuery(connection,
+                       "UPDATE recipe SET mash_id = (SELECT id FROM mash WHERE name = ?) WHERE name = ?",
+                       {name, name}));
+      QVERIFY(runQuery(connection,
+                       "INSERT INTO mash_step (name, deleted, mash_id, step_number, mstype, amount_l, step_temp_c, "
+                                              "step_time_mins) "
+                       "VALUES ('Mash'  , ?, (SELECT id FROM mash WHERE name = ?), 1, 'infusion', 28.8341913, 65, 90), "
+                              "('Sparge', ?, (SELECT id FROM mash WHERE name = ?), 2, 'infusion', 8.42632662, 74, 15)",
+                       {false, name, false, name}));
+   }
+
    QVERIFY(DatabaseSchemaHelper::migrate(Database::instance(Database::DbType::SQLite),
                                          lastSchemaVersionWithMashTunFigures,
+                                         firstSchemaVersionWithHopAbsorption,
+                                         connection));
+   QVERIFY(runQuery(connection,
+                    "UPDATE equipment SET hop_absorption_pellet_lkg = NULL, hop_absorption_leaf_lkg = NULL "
+                    "WHERE name = ?",
+                    {hopAbsorption}));
+   QVERIFY(DatabaseSchemaHelper::migrate(Database::instance(Database::DbType::SQLite),
+                                         firstSchemaVersionWithHopAbsorption,
                                          DatabaseSchemaHelper::latestVersion,
                                          connection));
    QCOMPARE(DatabaseSchemaHelper::schemaVersion(connection), DatabaseSchemaHelper::latestVersion);
@@ -880,6 +983,65 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    QVERIFY(isValue(evaporationFor("evap_rate"                    , "Sparge test equipment"), 12.5));
    QVERIFY2(isUnset(evaporationFor("kettle_evaporation_per_hour_l", "Sparge test shared equipment")),
             "Evaporation rate wrongly set on equipment also used by another recipe");
+
+   //
+   // Check the extract recipes.  We show each hop as step, "add at" time and duration.
+   //
+   auto describe = [&](QString const & recipeName) {
+      QSqlQuery query{connection};
+      query.prepare("SELECT top_up_kettle_l, pre_boil_size_l FROM recipe INNER JOIN boil ON boil.id = recipe.boil_id "
+                    "WHERE recipe.name = ?");
+      query.addBindValue(recipeName);
+      if (!query.exec() || !query.next()) {
+         return QString{"Error reading recipe"};
+      }
+      QString description = QString{"Top-up %1, pre-boil %2, hops"}.arg(query.value(0).toDouble(), 0, 'f', 2)
+                                                                   .arg(query.value(1).toDouble(), 0, 'f', 2);
+      query.prepare("SELECT step, add_at_time_mins, duration_mins FROM hop_in_recipe "
+                    "WHERE recipe_id = (SELECT id FROM recipe WHERE name = ?) ORDER BY id");
+      query.addBindValue(recipeName);
+      if (!query.exec()) {
+         return QString{"Error reading hops"};
+      }
+      while (query.next()) {
+         description += " " + query.value(0).toString();
+         for (int const ii : {1, 2}) {
+            description += "/" + (query.value(ii).isNull() ? QString{"-"} : query.value(ii).toString());
+         }
+      }
+      return description;
+   };
+   QString const correctedHops{"hops 2/60/- 2/10/- 2/5/- 2/0/-"};
+   QString const originalHops {"hops 2/-/60 2/-/10 2/-/5 2/-/0"};
+   QCOMPARE(describe(extractName + " (duration)"  ), "Top-up 22.04, pre-boil 23.66, " + correctedHops);
+   QCOMPARE(describe(extractName + " (post-boil)" ),
+            QString{"Top-up 22.87, pre-boil 24.49, hops 2/0/- 2/5/- 2/10/- 2/60/-"});
+   QCOMPARE(describe(extractName + " (hops OK)"   ), "Top-up 22.04, pre-boil 23.66, " + correctedHops);
+   QCOMPARE(describe(extractName + " (new hops)"  ), "Top-up 22.04, pre-boil 23.66, " + originalHops);
+   QCOMPARE(describe(extractName + " (new top-up)"), "Top-up 20.00, pre-boil 23.66, " + correctedHops);
+   QCOMPARE(describe(extractName + " (new boil)"  ), "Top-up 22.87, pre-boil 26.00, " + correctedHops);
+   QCOMPARE(describe(extractName + " (new size)"  ), "Top-up 21.43, pre-boil 23.66, " + originalHops);
+   QCOMPARE(describe(extractName + " (locked)"    ), "Top-up 21.43, pre-boil 23.66, " + originalHops);
+   QCOMPARE(describe("My recipe"                  ), "Top-up 21.43, pre-boil 23.66, " + originalHops);
+
+   //
+   // Check the all-grain Barleywine
+   //
+   auto isBarleywine = [&](QString const & equipmentName, double const sparge_l, double const preBoil_l) {
+      QSqlQuery query{connection};
+      query.prepare("SELECT amount_l, pre_boil_size_l FROM recipe "
+                    "INNER JOIN boil ON boil.id = recipe.boil_id "
+                    "INNER JOIN mash_step ON mash_step.mash_id = recipe.mash_id "
+                    "WHERE recipe.name = ? ORDER BY step_number");
+      query.addBindValue("Barleywine test: " + equipmentName);
+      return query.exec() &&
+             query.next() && std::abs(query.value(0).toDouble() - 28.8342  ) < 0.001 &&
+             query.next() && std::abs(query.value(0).toDouble() - sparge_l ) < 0.001 &&
+                             std::abs(query.value(1).toDouble() - preBoil_l) < 0.001 &&
+             !query.next();
+   };
+   QVERIFY(isBarleywine(noHopAbsorption,  8.4263, 25.5515));
+   QVERIFY(isBarleywine(hopAbsorption  , 10.0163, 27.1415));
 
    {
       EquipmentTunFigures const figures = equipmentTunFigures(connection, equipmentIds.at(0));
@@ -1094,14 +1256,18 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
 
    //
    // Existing equipment should get hop absorption rates of zero (rather than NULL, which would mean typical values), so
-   // that upgrading doesn't change the volumes of existing recipes -- see migrate_to_24.
+   // that upgrading doesn't change the volumes of existing recipes -- see migrate_to_24.  (We exclude the equipment for
+   // which we reset the rates above.)
    //
    QSqlQuery hopAbsorptionCheck{connection};
-   QVERIFY(hopAbsorptionCheck.exec(
+   hopAbsorptionCheck.prepare(
       "SELECT COUNT(*) FROM equipment "
-      "WHERE hop_absorption_pellet_lkg IS NULL OR hop_absorption_pellet_lkg <> 0 "
-      "OR hop_absorption_leaf_lkg IS NULL OR hop_absorption_leaf_lkg <> 0"
-   ));
+      "WHERE (hop_absorption_pellet_lkg IS NULL OR hop_absorption_pellet_lkg <> 0 "
+             "OR hop_absorption_leaf_lkg IS NULL OR hop_absorption_leaf_lkg <> 0) "
+      "AND name <> ?"
+   );
+   hopAbsorptionCheck.addBindValue(hopAbsorption);
+   QVERIFY(hopAbsorptionCheck.exec());
    QVERIFY(hopAbsorptionCheck.next());
    QVERIFY2(hopAbsorptionCheck.value(0).toInt() == 0, "Upgraded equipment should have zero hop absorption rates");
    QVERIFY2(countRows(connection, "equipment") > 0, "No equipment to check hop absorption rates on");
