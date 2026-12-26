@@ -162,6 +162,9 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   time you run the program [1244](https://github.com/Brewtarget/brewtarget/issues/1244)
 * If there is a problem part-way through importing a file, nothing is now imported from it.  Previously, for dotBeer and
   BeerJSON files, everything before the item with the problem would be imported
+* If a whole number in a dotBeer or BeerJSON file is far too big (eg a yeast's maximum number of reuses is 5 billion),
+  you now get a message saying which field is wrong.  Previously, it could be imported as a completely different number,
+  or make the program crash
 * When importing a recipe, its boil or fermentation could be mistaken for an existing one with the same name, even if its
   times or temperatures were different, so the recipe ended up with the wrong boil time or fermentation temperature.
   Also, a recipe that differed from an existing one only in its fermentation was not imported

@@ -194,6 +194,13 @@ private slots:
     */
    void testBeerJsonIntegerTimes_data();
    void testBeerJsonIntegerTimes();
+   /**
+    * \brief Check that, when reading a whole number from dotBeer or BeerJSON, we accept anything that fits in an
+    *        \c int, however it is written (eg 5, 5.0 or 5e0), and that a number that does not fit gives an error, rather
+    *        than being silently changed to some other number (or crashing).
+    */
+   void testJsonIntegerRange_data();
+   void testJsonIntegerRange();
    //! Verify BeerJSON hop additions export the addition time and duration independently.
    void testBeerJsonHopAdditionTiming();
 
