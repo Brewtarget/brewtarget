@@ -961,6 +961,11 @@ void MeasurementTests::testInputCorrection() {
    check(Units::btuPerFahrenheitPerPound, {{"4184", 1.0}});
    check(Units::joulesPerKelvinPerKg    , {{"4184", 1.0}});
 
+   // Volume per mass: 1 floz/oz = 0.5 qt/lb, and 1 gal/oz = 64 qt/lb = 128 floz/oz
+   check(Units::us_quartsPerPound       , {{"1"   , 2.08635111294}});
+   check(Units::us_fluidOuncesPerOunce  , {{"1"   , 1.0431755565 }});
+   check(Units::us_gallonsPerOunce      , {{"1"   , 133.526471232309}});
+
    //
    // Percentages.  Same input for all of these, but only some should be corrected.
    //
