@@ -282,5 +282,9 @@ l'installation et l'atténuation, et les affiche à côté des valeurs prévues 
 de l'installation pour corriger l'efficacité de la recette la prochaine fois, et de tout écart de volume pour corriger
 les pertes du profil d'équipement.
 
+Les deux efficacités sont la part de l'extrait potentiel des ingrédients fermentescibles que vous avez obtenue.
+L'efficacité jusqu'à la chaudière vous dit donc si l'empâtage et le rinçage se sont bien passés, et l'écart entre les
+deux est surtout ce qui est resté dans la chaudière.
+
 Une fois une recette brassée, vous voudrez peut-être cocher *Recette verrouillée* dans l'onglet Recette, pour qu'elle ne
 puisse pas être modifiée par mégarde.  Pour brasser une variante, copiez-la et modifiez la copie.

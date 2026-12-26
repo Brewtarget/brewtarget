@@ -148,6 +148,12 @@ private slots:
    void testBrewLogVolumes();
 
    /**
+    * \brief Check that a brew log's efficiency into the boil kettle is a percentage of all the sugar available from
+    *        what's in the wort at the start of the boil (and not, eg, of what the recipe expects)
+    */
+   void testPreBoilEfficiency();
+
+   /**
     * \brief Check that wort lost with kettle hops (Equipment hop absorption rates) is counted as a kettle loss, that
     *        only boil-stage hops of the relevant forms count, and that a calculated pre-boil size follows the kettle
     *        hops, but a pre-boil size the user has chosen, or a locked boil, does not.  See

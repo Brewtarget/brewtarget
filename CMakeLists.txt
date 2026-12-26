@@ -1249,6 +1249,7 @@ add_test(NAME RecipeCalcTests.testStockCheck                        COMMAND ./${
 add_test(NAME RecipeCalcTests.testYeastPacketStock                  COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testYeastPacketStock                 )
 add_test(NAME RecipeCalcTests.testMashWaterVolumes                  COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testMashWaterVolumes                 )
 add_test(NAME RecipeCalcTests.testBrewLogVolumes                    COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testBrewLogVolumes                   )
+add_test(NAME RecipeCalcTests.testPreBoilEfficiency                 COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testPreBoilEfficiency                )
 add_test(NAME RecipeCalcTests.testKettleHopAbsorption               COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testKettleHopAbsorption              )
 add_test(NAME RecipeCalcTests.testPreBoilFollowsBatchSize           COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testPreBoilFollowsBatchSize          )
 add_test(NAME RecipeCalcTests.testPackagedVolume                    COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testPackagedVolume                   )

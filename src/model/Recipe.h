@@ -1286,6 +1286,12 @@ public:
 
    Sugars sugarTotals() const;
 
+   /**
+    * \brief The most sugar there could be in the kettle at the start of the boil, ie if the efficiency were 100%.  This
+    *        does not include any fermentables added later (eg extract added near the end of the boil).
+    */
+   double maxPreBoilSugar_kg() const;
+
    // Setters that are not slots
    void setType              (Type    const   val);
    void setBrewer            (QString const & val);

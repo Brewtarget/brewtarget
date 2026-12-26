@@ -739,6 +739,15 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
                     {recipeIds.at(0), recipeIds.at(0)}));
 
    //
+   // Efficiency into the boil kettle gets reset, but only where we have what we need to calculate it
+   //
+   QVERIFY(runQuery(connection,
+                    "INSERT INTO brew_log (recipe_id, computed_pre_boil_efficiency_pct, "
+                                          "measured_pre_boil_gravity_sg, measured_pre_boil_volume_l) "
+                    "VALUES (?, 101.5, 1.045, 25.0), (?, 102.5, 0.0, 25.0), (?, 103.5, 1.045, 0.0)",
+                    {recipeIds.at(0), recipeIds.at(0), recipeIds.at(0)}));
+
+   //
    // Styles, a yeast and a fermentable with accented characters damaged in the same way as in some releases' default
    // content (see repairDefaultContentAccents in DatabaseSchemaHelper.cpp)
    //
@@ -998,6 +1007,13 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    QVERIFY(attenuationQuery.next());
    QVERIFY2(isValue(attenuationQuery.value(0),  0.0), "Negative attenuation not removed");
    QVERIFY2(isValue(attenuationQuery.value(1), 75.5), "Attenuation changed");
+   QSqlQuery preBoilEfficiencyQuery{connection};
+   QVERIFY(preBoilEfficiencyQuery.exec("SELECT computed_pre_boil_efficiency_pct FROM brew_log "
+                                       "WHERE computed_pre_boil_efficiency_pct IS NOT NULL ORDER BY id"));
+   for (double const expected : {0.0, 102.5, 103.5}) {
+      QVERIFY(preBoilEfficiencyQuery.next());
+      QVERIFY2(isValue(preBoilEfficiencyQuery.value(0), expected), "Wrong efficiency into boil kettle after upgrade");
+   }
 
    //
    // Every table and column in a freshly-created database should be present in the upgraded one.  (We report all the

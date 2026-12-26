@@ -1118,6 +1118,8 @@ bool InitialiseAllObjectStores(QString & errorMessage) {
    postLoadInit(ObjectStoreTyped<Water                    >::getInstance());
    postLoadInit(ObjectStoreTyped<Yeast                    >::getInstance());
 
+   BrewLog::calculateMissingPreBoilEfficiencies();
+
    return true;
 }
 

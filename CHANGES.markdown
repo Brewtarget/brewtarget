@@ -110,6 +110,9 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   fermentation, except for bacteria and mixed cultures (which could be for souring)
 * A brew log no longer has a negative attenuation if the measured FG is higher than the measured OG.  If you exported
   such a brew log to a dotBeer file, the file could not be read back in
+* The efficiency into the boil kettle in a brew log was calculated as a percentage of what the recipe expected, so was
+  100% if everything went to plan.  As in versions before 5.2.0, it is now a percentage of all the sugar available from
+  the fermentables, so you can compare it with the brewhouse efficiency.  Existing brew logs are corrected
 * A dotBeer file containing a brew log with an efficiency over 100% (eg because of an error in measuring the gravity or
   volume) can now be read back in
 * Transferring data to a new database no longer results in being asked to add all the default ingredients etc again

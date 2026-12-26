@@ -4455,6 +4455,14 @@ namespace {
          // known" -- see BrewLog::calculateAttenuation_pct
          //
          {QString("UPDATE brew_log SET computed_attenuation_pct = 0 WHERE computed_attenuation_pct < 0")},
+         //
+         // Between versions 5.2.0 and 5.4.0, efficiency into the boil kettle was wrongly calculated as a percentage of
+         // what the recipe expected, instead of the total amount of sugar available.  It's not practical to do the
+         // right calculation here, so we reset it to "not known" wherever we'll be able to calculate it once everything
+         // has been loaded -- see BrewLog::calculateMissingPreBoilEfficiencies.
+         //
+         {QString("UPDATE brew_log SET computed_pre_boil_efficiency_pct = 0 "
+                  "WHERE measured_pre_boil_gravity_sg > 1 AND measured_pre_boil_volume_l > 0")},
 
          //
          // Every fermentable now needs at least one of fine grind yield, coarse grind yield and potential yield (see
