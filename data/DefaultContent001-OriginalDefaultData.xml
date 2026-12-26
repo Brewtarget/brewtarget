@@ -300,7 +300,7 @@
     <MAX_IN_BATCH>10</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -324,7 +324,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
     <MAX_IN_BATCH>100</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -343,7 +343,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
     <MAX_IN_BATCH>15</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -362,7 +362,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
     <MAX_IN_BATCH>15</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -381,7 +381,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
     <MAX_IN_BATCH>15</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -400,7 +400,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
     <MAX_IN_BATCH>15</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -419,7 +419,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
     <MAX_IN_BATCH>15</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -438,7 +438,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
     <MAX_IN_BATCH>15</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -457,7 +457,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
     <MAX_IN_BATCH>5</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -476,7 +476,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
     <MAX_IN_BATCH>10</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -496,7 +496,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
     <MAX_IN_BATCH>100</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -516,7 +516,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
     <MAX_IN_BATCH>50</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -540,7 +540,7 @@ Will lend a higher residual maltiness/ mouthfeel.</NOTES>
     <MAX_IN_BATCH>50</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -559,7 +559,7 @@ Will lend a higher residual maltiness/ mouthfeel.</NOTES>
     <MAX_IN_BATCH>100</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -578,7 +578,7 @@ Will lend a higher residual maltiness/ mouthfeel.</NOTES>
     <MAX_IN_BATCH>7</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -597,7 +597,7 @@ Will lend a higher residual maltiness/ mouthfeel.</NOTES>
     <MAX_IN_BATCH>10</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -616,7 +616,7 @@ Will lend a higher residual maltiness/ mouthfeel.</NOTES>
     <MAX_IN_BATCH>10</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -635,7 +635,7 @@ Will lend a higher residual maltiness/ mouthfeel.</NOTES>
     <MAX_IN_BATCH>10</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -655,7 +655,7 @@ Will lend a higher residual maltiness/ mouthfeel.</NOTES>
     <MAX_IN_BATCH>50</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -674,7 +674,7 @@ Will lend a higher residual maltiness/ mouthfeel.</NOTES>
     <MAX_IN_BATCH>40</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -696,7 +696,7 @@ Light brown/orange color contributions. </NOTES>
     <MAX_IN_BATCH>25</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -717,7 +717,7 @@ Orange to mahogany color.</NOTES>
     <MAX_IN_BATCH>25</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -736,7 +736,7 @@ Orange to mahogany color.</NOTES>
     <MAX_IN_BATCH>15</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -755,7 +755,7 @@ Orange to mahogany color.</NOTES>
     <MAX_IN_BATCH>15</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -774,7 +774,7 @@ Orange to mahogany color.</NOTES>
     <MAX_IN_BATCH>15</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -793,7 +793,7 @@ Orange to mahogany color.</NOTES>
     <MAX_IN_BATCH>15</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -831,7 +831,7 @@ Orange to mahogany color.</NOTES>
     <MAX_IN_BATCH>15</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -850,7 +850,7 @@ Orange to mahogany color.</NOTES>
     <MAX_IN_BATCH>15</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -869,7 +869,7 @@ Orange to mahogany color.</NOTES>
     <MAX_IN_BATCH>15</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -888,7 +888,7 @@ Orange to mahogany color.</NOTES>
     <MAX_IN_BATCH>10</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -907,7 +907,7 @@ Orange to mahogany color.</NOTES>
     <MAX_IN_BATCH>5</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -926,7 +926,7 @@ Orange to mahogany color.</NOTES>
     <MAX_IN_BATCH>10</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -945,7 +945,7 @@ Orange to mahogany color.</NOTES>
     <MAX_IN_BATCH>10</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -964,7 +964,7 @@ Orange to mahogany color.</NOTES>
     <MAX_IN_BATCH>15</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -987,7 +987,7 @@ Use in any beer for rich malty flavor.</NOTES>
     <MAX_IN_BATCH>100</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -1006,7 +1006,7 @@ Use in any beer for rich malty flavor.</NOTES>
     <MAX_IN_BATCH>10</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -1026,7 +1026,7 @@ Use in any beer for rich malty flavor.</NOTES>
     <MAX_IN_BATCH>50</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -1046,7 +1046,7 @@ Use in any beer for rich malty flavor.</NOTES>
     <MAX_IN_BATCH>50</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -1065,7 +1065,7 @@ Use in any beer for rich malty flavor.</NOTES>
     <MAX_IN_BATCH>25</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -1086,7 +1086,7 @@ Not just a darker 2-Row Base Malt. Its very unique recipe results in the develop
     <MAX_IN_BATCH>100</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -1108,7 +1108,7 @@ Use as 2-Row base malt for all beer styles.  Excellent choice for lagers. Allows
     <MAX_IN_BATCH>100</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -1127,7 +1127,7 @@ Use as 2-Row base malt for all beer styles.  Excellent choice for lagers. Allows
     <MAX_IN_BATCH>40</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -1146,7 +1146,7 @@ Use as 2-Row base malt for all beer styles.  Excellent choice for lagers. Allows
     <MAX_IN_BATCH>7</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -1165,7 +1165,7 @@ Use as 2-Row base malt for all beer styles.  Excellent choice for lagers. Allows
     <MAX_IN_BATCH>40</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -1185,7 +1185,7 @@ Use as 2-Row base malt for all beer styles.  Excellent choice for lagers. Allows
     <MAX_IN_BATCH>35</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -1205,7 +1205,7 @@ Use as 2-Row base malt for all beer styles.  Excellent choice for lagers. Allows
     <MAX_IN_BATCH>60</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -1224,7 +1224,7 @@ Use as 2-Row base malt for all beer styles.  Excellent choice for lagers. Allows
     <MAX_IN_BATCH>10</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -1244,7 +1244,7 @@ Use as 2-Row base malt for all beer styles.  Excellent choice for lagers. Allows
     <MAX_IN_BATCH>40</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -1263,7 +1263,7 @@ Use as 2-Row base malt for all beer styles.  Excellent choice for lagers. Allows
     <MAX_IN_BATCH>25</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -1285,7 +1285,7 @@ Typically used in Vienna, Oktoberfest, Marzen, Alt and all dark lagers.</NOTES>
     <MAX_IN_BATCH>90</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -1309,7 +1309,7 @@ Improves head and foam retention in any beer style.</NOTES>
     <MAX_IN_BATCH>40</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -1329,7 +1329,7 @@ Improves head and foam retention in any beer style.</NOTES>
     <MAX_IN_BATCH>100</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -1348,7 +1348,7 @@ Improves head and foam retention in any beer style.</NOTES>
     <MAX_IN_BATCH>40</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2417,7 +2417,7 @@ A single step mash of between 66 and 68C is sufficient to avoid any lautering pr
     <MAX_IN_BATCH>100</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2437,7 +2437,7 @@ A single step mash of between 66 and 68C is sufficient to avoid any lautering pr
     <MAX_IN_BATCH>100</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2457,7 +2457,7 @@ A single step mash of between 66 and 68C is sufficient to avoid any lautering pr
     <MAX_IN_BATCH>30</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2476,7 +2476,7 @@ A single step mash of between 66 and 68C is sufficient to avoid any lautering pr
     <MAX_IN_BATCH>20</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2495,7 +2495,7 @@ A single step mash of between 66 and 68C is sufficient to avoid any lautering pr
     <MAX_IN_BATCH>10</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2514,7 +2514,7 @@ A single step mash of between 66 and 68C is sufficient to avoid any lautering pr
     <MAX_IN_BATCH>10</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2534,7 +2534,7 @@ The evenness of colour is achieved by using the latest technology in malt roasti
     <MAX_IN_BATCH>20</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2554,7 +2554,7 @@ The evenness of colour is achieved by using the latest technology in malt roasti
     <MAX_IN_BATCH>100</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2574,7 +2574,7 @@ The evenness of colour is achieved by using the latest technology in malt roasti
     <MAX_IN_BATCH>100</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2593,7 +2593,7 @@ The evenness of colour is achieved by using the latest technology in malt roasti
     <MAX_IN_BATCH>10</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2613,7 +2613,7 @@ The evenness of colour is achieved by using the latest technology in malt roasti
     <MAX_IN_BATCH>20</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2633,7 +2633,7 @@ The evenness of colour is achieved by using the latest technology in malt roasti
     <MAX_IN_BATCH>100</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2653,7 +2653,7 @@ The evenness of colour is achieved by using the latest technology in malt roasti
     <MAX_IN_BATCH>100</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2673,7 +2673,7 @@ The evenness of colour is achieved by using the latest technology in malt roasti
     <MAX_IN_BATCH>20</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2694,7 +2694,7 @@ This malt is ideal for darker style Lagers or Ales and high alcohol beers.</NOTE
     <MAX_IN_BATCH>100</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2714,7 +2714,7 @@ This malt is ideal for darker style Lagers or Ales and high alcohol beers.</NOTE
     <MAX_IN_BATCH>100</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2738,7 +2738,7 @@ Carefully controlled kilning gives a nice malty character with out too much colo
     <MAX_IN_BATCH>100</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2757,7 +2757,7 @@ Carefully controlled kilning gives a nice malty character with out too much colo
     <MAX_IN_BATCH>20</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2776,7 +2776,7 @@ Carefully controlled kilning gives a nice malty character with out too much colo
     <MAX_IN_BATCH>10</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2796,7 +2796,7 @@ Carefully controlled kilning gives a nice malty character with out too much colo
     <MAX_IN_BATCH>10</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2815,7 +2815,7 @@ Carefully controlled kilning gives a nice malty character with out too much colo
     <MAX_IN_BATCH>15</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2835,7 +2835,7 @@ Carefully controlled kilning gives a nice malty character with out too much colo
     <MAX_IN_BATCH>100</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2857,7 +2857,7 @@ This is a great malt to be used in any beer style. We have already seen it used 
     <MAX_IN_BATCH>100</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2876,7 +2876,7 @@ This is a great malt to be used in any beer style. We have already seen it used 
     <MAX_IN_BATCH>20</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2896,7 +2896,7 @@ This is a great malt to be used in any beer style. We have already seen it used 
     <MAX_IN_BATCH>100</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2916,7 +2916,7 @@ This is a great malt to be used in any beer style. We have already seen it used 
     <MAX_IN_BATCH>100</MAX_IN_BATCH>
     <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Gladfield Malt</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2954,7 +2954,7 @@ This is a great malt to be used in any beer style. We have already seen it used 
     <MAX_IN_BATCH>0</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Harraways / Gladfield</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -2973,7 +2973,7 @@ This is a great malt to be used in any beer style. We have already seen it used 
     <MAX_IN_BATCH>0</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Harraways / Gladfield</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -4256,7 +4256,7 @@ Intensely sweet - adds a sweet malty flavor sometimes associated with honey. </N
     <MAX_IN_BATCH>10</MAX_IN_BATCH>
     <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
     <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-    <PRODUCER></PRODUCER>
+    <PRODUCER>Briess</PRODUCER>
     <PRODUCT_ID></PRODUCT_ID>
     <AMOUNT>0.123</AMOUNT>
   </FERMENTABLE>
@@ -10021,7 +10021,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
         <MAX_IN_BATCH>100</MAX_IN_BATCH>
         <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -10087,7 +10087,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
         <MAX_IN_BATCH>10</MAX_IN_BATCH>
         <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -10321,7 +10321,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.0283495231</AMOUNT>
         <TIME>0</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Chinook</NAME>
         <VERSION>1</VERSION>
         <ALPHA>13</ALPHA>
@@ -10346,7 +10346,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.04252428465</AMOUNT>
         <TIME>0</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Centennial</NAME>
         <VERSION>1</VERSION>
         <ALPHA>10.5</ALPHA>
@@ -10371,7 +10371,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.04252428465</AMOUNT>
         <TIME>0</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Amarillo</NAME>
         <VERSION>1</VERSION>
         <ALPHA>9.5</ALPHA>
@@ -10396,7 +10396,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.1133980924</AMOUNT>
         <TIME>60</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Nugget</NAME>
         <VERSION>1</VERSION>
         <ALPHA>13</ALPHA>
@@ -10525,7 +10525,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
         <MAX_IN_BATCH>10</MAX_IN_BATCH>
         <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -10874,7 +10874,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
         <MAX_IN_BATCH>50</MAX_IN_BATCH>
         <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -10901,7 +10901,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
         <MAX_IN_BATCH>100</MAX_IN_BATCH>
         <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -11091,7 +11091,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.03401942772</AMOUNT>
         <TIME>60</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Nugget</NAME>
         <VERSION>1</VERSION>
         <ALPHA>13</ALPHA>
@@ -11116,7 +11116,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.0283495231</AMOUNT>
         <TIME>10</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Centennial</NAME>
         <VERSION>1</VERSION>
         <ALPHA>10.5</ALPHA>
@@ -11141,7 +11141,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.0283495231</AMOUNT>
         <TIME>5</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Simcoe</NAME>
         <VERSION>1</VERSION>
         <ALPHA>13</ALPHA>
@@ -11166,7 +11166,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.0283495231</AMOUNT>
         <TIME>0</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Amarillo</NAME>
         <VERSION>1</VERSION>
         <ALPHA>9.5</ALPHA>
@@ -11607,7 +11607,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
         <MAX_IN_BATCH>100</MAX_IN_BATCH>
         <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -11630,7 +11630,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
         <MAX_IN_BATCH>50</MAX_IN_BATCH>
         <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -11820,7 +11820,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.01417476155</AMOUNT>
         <TIME>0</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Centennial</NAME>
         <VERSION>1</VERSION>
         <ALPHA>10.5</ALPHA>
@@ -11845,7 +11845,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.01417476155</AMOUNT>
         <TIME>0</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Cascade</NAME>
         <VERSION>1</VERSION>
         <ALPHA>6</ALPHA>
@@ -11870,7 +11870,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.01700971386</AMOUNT>
         <TIME>60</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Chinook</NAME>
         <VERSION>1</VERSION>
         <ALPHA>13</ALPHA>
@@ -11895,7 +11895,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.01417476155</AMOUNT>
         <TIME>10</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Centennial</NAME>
         <VERSION>1</VERSION>
         <ALPHA>10.5</ALPHA>
@@ -11920,7 +11920,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.01417476155</AMOUNT>
         <TIME>10</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Cascade</NAME>
         <VERSION>1</VERSION>
         <ALPHA>6</ALPHA>
@@ -12027,7 +12027,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
         <MAX_IN_BATCH>25</MAX_IN_BATCH>
         <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -12494,7 +12494,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.0566990462</AMOUNT>
         <TIME>60</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Hallertau</NAME>
         <VERSION>1</VERSION>
         <ALPHA>4.5</ALPHA>
@@ -13024,7 +13024,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.021262142325</AMOUNT>
         <TIME>15</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Hallertau</NAME>
         <VERSION>1</VERSION>
         <ALPHA>4.5</ALPHA>
@@ -13321,7 +13321,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
         <MAX_IN_BATCH>100</MAX_IN_BATCH>
         <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -13511,7 +13511,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.03401942772</AMOUNT>
         <TIME>60</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Willamette</NAME>
         <VERSION>1</VERSION>
         <ALPHA>5</ALPHA>
@@ -13831,7 +13831,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
         <MAX_IN_BATCH>25</MAX_IN_BATCH>
         <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -13903,7 +13903,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
         <MAX_IN_BATCH>100</MAX_IN_BATCH>
         <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -13925,7 +13925,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
         <MAX_IN_BATCH>10</MAX_IN_BATCH>
         <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -14115,7 +14115,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.04252428465</AMOUNT>
         <TIME>15</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Northern Brewer</NAME>
         <VERSION>1</VERSION>
         <ALPHA>9</ALPHA>
@@ -14140,7 +14140,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.01700971386</AMOUNT>
         <TIME>60</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Northern Brewer</NAME>
         <VERSION>1</VERSION>
         <ALPHA>9</ALPHA>
@@ -14165,7 +14165,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.04252428465</AMOUNT>
         <TIME>1</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Northern Brewer</NAME>
         <VERSION>1</VERSION>
         <ALPHA>9</ALPHA>
@@ -14272,7 +14272,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
         <MAX_IN_BATCH>25</MAX_IN_BATCH>
         <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -14294,7 +14294,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
         <MAX_IN_BATCH>10</MAX_IN_BATCH>
         <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -14761,7 +14761,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.0283495231</AMOUNT>
         <TIME>0</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Kent Goldings</NAME>
         <VERSION>1</VERSION>
         <ALPHA>5.5</ALPHA>
@@ -14786,7 +14786,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.06803885544</AMOUNT>
         <TIME>60</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Kent Goldings</NAME>
         <VERSION>1</VERSION>
         <ALPHA>5.5</ALPHA>
@@ -15103,7 +15103,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
         <MAX_IN_BATCH>10</MAX_IN_BATCH>
         <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -15170,7 +15170,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
         <MAX_IN_BATCH>25</MAX_IN_BATCH>
         <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -15382,7 +15382,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.03401942772</AMOUNT>
         <TIME>60</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Kent Goldings</NAME>
         <VERSION>1</VERSION>
         <ALPHA>5.5</ALPHA>
@@ -15407,7 +15407,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.01417476155</AMOUNT>
         <TIME>5</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Kent Goldings</NAME>
         <VERSION>1</VERSION>
         <ALPHA>5.5</ALPHA>
@@ -15470,7 +15470,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
         <MAX_IN_BATCH>25</MAX_IN_BATCH>
         <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -15492,7 +15492,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
         <MAX_IN_BATCH>10</MAX_IN_BATCH>
         <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -15743,7 +15743,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
         <MAX_IN_BATCH>25</MAX_IN_BATCH>
         <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -16044,7 +16044,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.0566990462</AMOUNT>
         <TIME>60</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Kent Goldings</NAME>
         <VERSION>1</VERSION>
         <ALPHA>5.5</ALPHA>
@@ -16107,7 +16107,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
         <MAX_IN_BATCH>25</MAX_IN_BATCH>
         <RECOMMEND_MASH>FALSE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -16450,7 +16450,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
         <MAX_IN_BATCH>50</MAX_IN_BATCH>
         <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -16872,7 +16872,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
         <MAX_IN_BATCH>100</MAX_IN_BATCH>
         <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -16895,7 +16895,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
         <MAX_IN_BATCH>50</MAX_IN_BATCH>
         <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -17107,7 +17107,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.0566990462</AMOUNT>
         <TIME>60</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Kent Goldings</NAME>
         <VERSION>1</VERSION>
         <ALPHA>5.5</ALPHA>
@@ -17132,7 +17132,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.021262142325</AMOUNT>
         <TIME>0</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Kent Goldings</NAME>
         <VERSION>1</VERSION>
         <ALPHA>5.5</ALPHA>
@@ -17157,7 +17157,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.021262142325</AMOUNT>
         <TIME>15</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Fuggles</NAME>
         <VERSION>1</VERSION>
         <ALPHA>4.5</ALPHA>
@@ -17587,7 +17587,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
         <MAX_IN_BATCH>50</MAX_IN_BATCH>
         <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -17777,7 +17777,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.021262142325</AMOUNT>
         <TIME>0</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Hallertau</NAME>
         <VERSION>1</VERSION>
         <ALPHA>4.5</ALPHA>
@@ -17802,7 +17802,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <HOP>
         <AMOUNT>0.0566990462</AMOUNT>
         <TIME>60</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Hallertau</NAME>
         <VERSION>1</VERSION>
         <ALPHA>4.5</ALPHA>
@@ -18251,7 +18251,7 @@ Intensely sweet - adds a sweet malty flavor sometimes associated with honey. </N
         <MAX_IN_BATCH>50</MAX_IN_BATCH>
         <RECOMMEND_MASH>TRUE</RECOMMEND_MASH>
         <IBU_GAL_PER_LB>0</IBU_GAL_PER_LB>
-        <PRODUCER></PRODUCER>
+        <PRODUCER>Briess</PRODUCER>
         <PRODUCT_ID></PRODUCT_ID>
         <UNIT>kilograms</UNIT>
         <STAGE>add_to_mash</STAGE>
@@ -18441,7 +18441,7 @@ Intensely sweet - adds a sweet malty flavor sometimes associated with honey. </N
       <HOP>
         <AMOUNT>0.021262142325</AMOUNT>
         <TIME>60</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Kent Goldings</NAME>
         <VERSION>1</VERSION>
         <ALPHA>5.5</ALPHA>
@@ -19014,7 +19014,7 @@ Intensely sweet - adds a sweet malty flavor sometimes associated with honey. </N
       <HOP>
         <AMOUNT>0.0283495231</AMOUNT>
         <TIME>60</TIME>
-        <USE>Aroma</USE>
+        <USE>Boil</USE>
         <NAME>Hallertau</NAME>
         <VERSION>1</VERSION>
         <ALPHA>4.5</ALPHA>

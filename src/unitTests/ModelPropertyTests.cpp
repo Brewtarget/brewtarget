@@ -16,6 +16,7 @@
 #include "unitTests/ModelPropertyTests.h"
 
 #include <cmath>
+#include <concepts>
 #include <functional>
 #include <memory>
 #include <optional>
@@ -41,6 +42,7 @@
 #include "measurement/Unit.h"
 #include "model/Boil.h"
 #include "model/BoilStep.h"
+#include "model/BrewLog.h"
 #include "model/Equipment.h"
 #include "model/Fermentable.h"
 #include "model/Fermentation.h"
@@ -79,7 +81,8 @@ namespace {
       "objectName"           , // From QObject
       "key"                  ,
       "deleted"              ,
-      "name"                 , // Always compared, and we use it to find objects after re-reading
+      "name"                 , // Compared separately, if at all -- see NamedEntity::namesHaveToMatch.  Also, we use it to find
+                               // objects after re-reading
       "outline"              , // Only used during import
       "locked"               , // See LockablePropertyBase::doCompareWith
       "containedInFolderId"  ,
@@ -118,12 +121,15 @@ namespace {
       "Mash::keptInSync",
       "MashStep::amountFixed", "MashStep::infuseTempFixed",
       "Recipe::fgCalcUsesMash", "Recipe::waterKeptInSync",
+      // This is about the brewer's equipment rather than about the mash -- see comment in Mash.h
+      "Mash::initialTunTemp_c",
       // Who, when, and what they thought of it
       "Recipe::assistantBrewer", "Recipe::brewer", "Recipe::date", "Recipe::notes", "Recipe::tasteNotes",
       "Recipe::tasteRating",
       // Only an estimate that came with the recipe
       "Recipe::apparentAttenuation_pct",
-      // The following may well be things that we should compare
+      // For now at least, we don't think a difference in one of these is enough to make something not a duplicate.  We
+      // might want to review this in future, eg for yeast attenuation, carbonation, and the percentages of RO water.
       "Mash::notes",
       "MashStep::liquorToGristRatio_lKg",
       "Recipe::beerAcidity_pH", "Recipe::carbonationTemp_c", "Recipe::carbonation_vols", "Recipe::forcedCarbonation",
@@ -142,31 +148,36 @@ namespace {
    QSet<QString> const notInDotBeer {
       // Deliberately not stored in dotBeer -- see comments in DotBeer.cpp
       "Mash::keptInSync",
+      // This is about the brewer's equipment, and how they use it, rather than about the mash -- see comment in Mash.h
+      "Mash::initialTunTemp_c",
       "Recipe::fgCalcUsesMash", "Recipe::waterKeptInSync",
-      // In dotBeer, this belongs to the stock purchase
-      "Fermentable::supplier",
+      // We only have these for BeerXML -- see comments in Recipe.h
+      "Recipe::carbonationTemp_c", "Recipe::forcedCarbonation", "Recipe::kegPrimingFactor", "Recipe::primingSugarEquiv",
+      "Recipe::primingSugarName",
       // kettleBoilSize_l is calculated on import (see comments in DotBeer.cpp), and evapRate_pctHr depends on it
       "Equipment::evapRate_pctHr", "Equipment::kettleBoilSize_l",
-      // There is nowhere in dotBeer to store the following, so they are lost if you export and re-import
-      "Equipment::boilingPoint_c", "Equipment::hopUtilization_pct", "Equipment::topUpKettle_l", "Equipment::topUpWater_l",
-      "Mash::initialTunTemp_c", "Mash::ph", "Mash::spargeTemp_c",
-      "Recipe::ageTemp_c", "Recipe::age_days", "Recipe::carbonationTemp_c", "Recipe::forcedCarbonation",
-      "Recipe::kegPrimingFactor", "Recipe::primingSugarEquiv", "Recipe::primingSugarName",
-      "Water::alkalinityAsHCO3", "Water::alkalinity_ppm",
+   };
+
+   // As notInDotBeer, but for things such as steps and additions that are part of something else
+   QSet<QString> const notInDotBeerForOwned {
+      // Deliberately not stored in dotBeer, as for Mash::keptInSync
+      "MashStep::amountFixed", "MashStep::infuseTempFixed",
    };
 
    QSet<QString> const notInBeerJson = notInDotBeer + QSet<QString>{
       // BeerJSON has an integer for this, whereas we allow any text
       "Style::categoryNumber",
-      // We don't store the following in BeerJSON (in addition to what's in notInDotBeer)
-      "Equipment::foundationVolume_l", "Equipment::fvBatchSize_l", "Equipment::hopAbsorptionLeaf_LKg",
-      "Equipment::hopAbsorptionPellet_LKg",
+      // We don't store the following in BeerJSON, as it generally has nowhere for them
+      "Equipment::foundationVolume_l", "Equipment::fvBatchSize_l",
+      "Equipment::hopAbsorptionLeaf_LKg", "Equipment::hopAbsorptionPellet_LKg", "Equipment::hopUtilization_pct",
       "Fermentable::fermentableFraction_pct", "Fermentable::lacticAcidByWeight_pct",
       "Fermentation::krausenHandling",
       "Hop::alphaMax_pct", "Hop::alphaMin_pct", "Hop::betaMax_pct", "Hop::betaMin_pct",
       "Misc::waterAgentPercentAcid", "Misc::waterAgentType",
-      "Recipe::roWaterMash_pct", "Recipe::roWaterSparge_pct", "Recipe::targetMashAcidity_pH",
-      "Recipe::waterTreatedSeparately", "Recipe::wortClarity",
+      "Recipe::ageTemp_c", "Recipe::age_days", "Recipe::roWaterMash_pct", "Recipe::roWaterSparge_pct",
+      "Recipe::targetMashAcidity_pH", "Recipe::topUpFv_l", "Recipe::topUpKettle_l", "Recipe::waterTreatedSeparately",
+      "Recipe::wortClarity",
+      "Water::alkalinityAsHCO3", "Water::alkalinity_ppm",
       "Yeast::packetSizeQuantity",
    };
 
@@ -306,6 +317,12 @@ namespace {
       style->setAbvMin_pct  ( 4.0 );
       style->setAbvMax_pct  ( 6.0 );
       return style;
+   }
+   template<> std::shared_ptr<Water> makeObject(QString const & name) {
+      auto water = std::make_shared<Water>(name);
+      // Otherwise there is no point saying how it is expressed
+      water->setAlkalinity_ppm(100.0);
+      return water;
    }
    template<> std::shared_ptr<Yeast> makeObject(QString const & name) {
       auto yeast = std::make_shared<Yeast>(name);
@@ -486,11 +503,27 @@ namespace {
       static constexpr char const * name = "dotBeer";
       template<class NE> static bool write(NE const & object, QFile & file, QTextStream & message) {
          DotBeer::Exporter exporter{file, message};
+         if constexpr (std::same_as<NE, Recipe>) {
+            // In dotBeer, a recipe has references to its ingredients etc, so they need to be in the file too
+            addIngredients(exporter, object.fermentableAdditions());
+            addIngredients(exporter, object.        hopAdditions());
+            addIngredients(exporter, object.       miscAdditions());
+            addIngredients(exporter, object.      yeastAdditions());
+            if (object.boil        ()) { exporter.add("", QList<Boil         const *>{object.boil        ().get()}); }
+            if (object.fermentation()) { exporter.add("", QList<Fermentation const *>{object.fermentation().get()}); }
+         }
          exporter.add("", QList<NE const *>{&object});
          return exporter.close();
       }
       static bool read(QString const & filePath, QTextStream & message) {
          return DotBeer::import("", filePath, message);
+      }
+   private:
+      template<class RA> static void addIngredients(DotBeer::Exporter & exporter, QList<std::shared_ptr<RA>> const & additions) {
+         for (auto const & addition : additions) {
+            exporter.add("", QList<typename RA::IngredientClassType const *>{addition->ingredientRaw()});
+         }
+         return;
       }
    };
    struct BeerJsonFormat {
@@ -506,13 +539,54 @@ namespace {
    };
    //! @}
 
-   template<class Format, class NE> void checkRoundTrip(Problems & problems) {
+   /**
+    * \brief Export \c original to a file, change its name in the file so that it does not get treated as a duplicate,
+    *        and read it back in.
+    *
+    * \param original
+    * \param rereadName What to call the version we read back in
+    * \param message OUT Description of what went wrong, if anything
+    *
+    * \return What we read back in, or \c nullptr if there was a problem
+    */
+   template<class Format, class NE> std::shared_ptr<NE> exportAndReread(NE const & original,
+                                                                       QString const & rereadName,
+                                                                       QString & message) {
       QString const filePath = UnitTests::TestEnvironment::tempDir().filePath("modelPropertyRoundTrip.json");
+      QTextStream messageAsStream{&message};
+      {
+         QFile file{filePath};
+         if (!file.open(QIODevice::WriteOnly | QIODevice::Truncate) || !Format::write(original, file, messageAsStream)) {
+            messageAsStream << "(export failed)";
+            return nullptr;
+         }
+      }
+
+      {
+         QFile file{filePath};
+         if (!file.open(QIODevice::ReadWrite)) {
+            messageAsStream << "(could not re-open exported file)";
+            return nullptr;
+         }
+         QString const contents = QString::fromUtf8(file.readAll()).replace(original.name(), rereadName);
+         file.resize(0);
+         file.write(contents.toUtf8());
+      }
+
+      if (!Format::read(filePath, messageAsStream)) {
+         messageAsStream << "(import failed)";
+         return nullptr;
+      }
+      return UnitTests::findByName<NE>(rereadName);
+   }
+
+   template<class Format, class NE> QString roundTripName(QMetaProperty const & property) {
+      return QString{"%1 %2 %3"}.arg(Format::name, NE::staticMetaObject.className(), property.name());
+   }
+
+   template<class Format, class NE> void checkRoundTrip(Problems & problems) {
       forEachProperty<NE>([&](QMetaProperty const & property) {
-         QString const baseName = QString{"%1 %2 %3"}.arg(Format::name, NE::staticMetaObject.className(), property.name());
-         QString const originalName = "Written " + baseName;
-         QString const rereadName   = "Reread "  + baseName;
-         auto original = makeObject<NE>(originalName);
+         auto original = makeObject<NE>("Written " + roundTripName<Format, NE>(property));
          if (!change(*original, property)) {
             return;
          }
@@ -520,39 +594,81 @@ namespace {
          problems.addTested();
 
          QString message;
-         QTextStream messageAsStream{&message};
-         {
-            QFile file{filePath};
-            if (!file.open(QIODevice::WriteOnly | QIODevice::Truncate) ||
-                !Format::write(*original, file, messageAsStream)) {
-               messageAsStream.flush();
-               problems.add(fullName<NE>(property), QString{"export failed: %1"}.arg(message));
-               return;
-            }
-         }
-
-         // Change the name in the file so the object is not treated as a duplicate when we read it back in
-         {
-            QFile file{filePath};
-            if (!file.open(QIODevice::ReadWrite)) {
-               problems.add(fullName<NE>(property), "could not re-open exported file");
-               return;
-            }
-            QString const contents = QString::fromUtf8(file.readAll()).replace(originalName, rereadName);
-            file.resize(0);
-            file.write(contents.toUtf8());
-         }
-
-         bool const succeeded = Format::read(filePath, messageAsStream);
-         messageAsStream.flush();
-         auto const reread = UnitTests::findByName<NE>(rereadName);
-         if (!succeeded || !reread) {
-            problems.add(fullName<NE>(property), QString{"import failed: %1"}.arg(message));
+         auto const reread = exportAndReread<Format>(*original,
+                                                     "Reread " + roundTripName<Format, NE>(property),
+                                                     message);
+         if (!reread) {
+            problems.add(fullName<NE>(property), QString{"was not read back in: %1"}.arg(message));
             return;
          }
          checkSameProperties(*original, *reread, property, problems);
          return;
       });
+      return;
+   }
+
+   /**
+    * \brief As \c checkRoundTrip, but for things that only exist as part of something else, eg \c MashStep
+    *
+    * \param addNewItem Function to create an item and add it to the supplied owner
+    * \param getItems   Function to get all the items from the owner
+    */
+   template<class Format, class Owner, class Item> void checkOwnedRoundTrip(
+      Problems & problems,
+      std::function<std::shared_ptr<Item>       (Owner       & owner)> const & addNewItem,
+      std::function<QList<std::shared_ptr<Item>>(Owner const & owner)> const & getItems
+   ) {
+      forEachProperty<Item>([&](QMetaProperty const & property) {
+         auto owner = makeObject<Owner>("Written " + roundTripName<Format, Item>(property));
+         ObjectStoreWrapper::insert(owner);
+         auto original = addNewItem(*owner);
+         if (!change(*original, property)) {
+            return;
+         }
+         problems.addTested();
+
+         QString message;
+         auto const rereadOwner = exportAndReread<Format>(*owner,
+                                                          "Reread " + roundTripName<Format, Item>(property),
+                                                          message);
+         if (!rereadOwner || getItems(*rereadOwner).size() != 1) {
+            problems.add(fullName<Item>(property), QString{"was not read back in: %1"}.arg(message));
+            return;
+         }
+         checkSameProperties(*original, *getItems(*rereadOwner).first(), property, problems);
+         return;
+      });
+      return;
+   }
+
+   template<class Format, class Owner, class Step> void checkStepRoundTrip(Problems & problems) {
+      checkOwnedRoundTrip<Format, Owner, Step>(
+         problems,
+         [](Owner & owner) {
+            auto step = std::make_shared<Step>("Round Trip Test Step");
+            step->setStepTime_mins(30.0);
+            step->setStartTemp_c(20.0);
+            return owner.add(step);
+         },
+         [](Owner const & owner) { return owner.steps(); }
+      );
+      return;
+   }
+
+   template<class Format, class RA> void checkAdditionRoundTrip(
+      Problems & problems,
+      QList<std::shared_ptr<RA>> (Recipe::*getAdditions)() const
+   ) {
+      checkOwnedRoundTrip<Format, Recipe, RA>(
+         problems,
+         [](Recipe & recipe) {
+            auto ingredient = makeObject<typename RA::IngredientClassType>("Round Trip Test Ingredient");
+            ObjectStoreWrapper::insert(ingredient);
+            auto addition = std::make_shared<RA>(recipe, *ingredient);
+            return recipe.addAddition(addition);
+         },
+         [getAdditions](Recipe const & recipe) { return (recipe.*getAdditions)(); }
+      );
       return;
    }
 
@@ -616,6 +732,9 @@ void ModelPropertyTests::testComparison() {
       auto addMisc = [&recipe](Misc & misc, Measurement::PhysicalQuantity const measure) {
          auto addition = std::make_shared<RecipeAdditionMisc>("Comparison Test Addition");
          addition->setMisc(&misc);
+         // The name of an addition should not matter, so we make it different each time
+         static int counter = 0;
+         addition->setName(QString{"Comparison Test Addition %1"}.arg(++counter));
          addition->setStage(RecipeAddition::Stage::Mash);
          addition->setMeasure(measure);
          addition->setQuantity(0.002);
@@ -695,6 +814,30 @@ void ModelPropertyTests::testDatabase() {
 
 void ModelPropertyTests::testDotBeerRoundTrip() {
    QVERIFY(UnitTests::noProblems(checkRoundTripForAll<DotBeerFormat>(notInDotBeer)));
+
+   //
+   // We are also interested in the things that are inside mashes, recipes, etc.  (We don't do this for BeerJSON, as the
+   // differences from our model are bigger there.)
+   //
+   Problems problems{notInDotBeerForOwned};
+   checkStepRoundTrip<DotBeerFormat, Mash        , MashStep        >(problems);
+   checkStepRoundTrip<DotBeerFormat, Boil        , BoilStep        >(problems);
+   checkStepRoundTrip<DotBeerFormat, Fermentation, FermentationStep>(problems);
+   checkAdditionRoundTrip<DotBeerFormat>(problems, &Recipe::fermentableAdditions);
+   checkAdditionRoundTrip<DotBeerFormat>(problems, &Recipe::        hopAdditions);
+   checkAdditionRoundTrip<DotBeerFormat>(problems, &Recipe::       miscAdditions);
+   checkAdditionRoundTrip<DotBeerFormat>(problems, &Recipe::      yeastAdditions);
+   checkOwnedRoundTrip<DotBeerFormat, Recipe, BrewLog>(
+      problems,
+      [](Recipe & recipe) {
+         auto brewLog = std::make_shared<BrewLog>(recipe);
+         brewLog->populateNote(&recipe);
+         recipe.setBrewLogs({brewLog});
+         return brewLog;
+      },
+      [](Recipe const & recipe) { return recipe.brewLogs(); }
+   );
+   QVERIFY(UnitTests::noProblems(problems.descriptions()));
    return;
 }
 

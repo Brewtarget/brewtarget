@@ -20,40 +20,14 @@
 #include "serialization/xml/XmlDocument.h"
 #include "serialization/xml/XmlLibHelpers.h"
 
-namespace {
-   /**
-    * \brief Read an optional positive decimal field from the supplied record.  Zero, negative, missing, empty or
-    *        unparseable all give \c std::nullopt.
-    */
-   std::optional<double> readPositiveDouble(XmlDocument & document,
-                                            xmlNode     & rootNodeOfRecord,
-                                            char const * const fieldName) {
-      XmlLibHelpers::XPathResult const xPathResult{document.xPathResult(rootNodeOfRecord, fieldName)};
-      if (xPathResult.numNodes() == 0) {
-         return std::nullopt;
-      }
-      // As in XmlRecord::load, the value is in the (text) child node of the field's node
-      std::vector<xmlNode *> const fieldContents = XmlLibHelpers::childNodes(xPathResult.node(0));
-      if (fieldContents.empty()) {
-         return std::nullopt;
-      }
-      bool parsedOk = false;
-      double const value = XmlLibHelpers::toQString(fieldContents.at(0)->content).trimmed().toDouble(&parsedOk);
-      if (!parsedOk || value <= 0.0) {
-         return std::nullopt;
-      }
-      return value;
-   }
-}
-
 bool XmlMashRecord::load(XmlDocument & document,
                          xmlNode     & rootNodeOfRecord,
                          QTextStream & userMessage) {
    if (!this->XmlNamedEntityRecord<Mash>::load(document, rootNodeOfRecord, userMessage)) {
       return false;
    }
-   this->m_tunWeight_kg          = readPositiveDouble(document, rootNodeOfRecord, "TUN_WEIGHT"       );
-   this->m_tunSpecificHeat_calGC = readPositiveDouble(document, rootNodeOfRecord, "TUN_SPECIFIC_HEAT");
+   this->m_tunWeight_kg          = this->readPositiveDouble(document, rootNodeOfRecord, "TUN_WEIGHT"       );
+   this->m_tunSpecificHeat_calGC = this->readPositiveDouble(document, rootNodeOfRecord, "TUN_SPECIFIC_HEAT");
    return true;
 }
 
@@ -68,6 +42,19 @@ XmlRecord::ProcessingResult XmlMashRecord::normaliseAndStoreInDb(QString const &
                                                                  std::shared_ptr<NamedEntity> const containingEntity,
                                                                  QTextStream & userMessage,
                                                                  ImportRecordCount & stats) {
+   auto const spargeTemp_c = this->m_namedParameterBundle.val<std::optional<double>>(
+      PropertyNames::Mash::firstSpargeTemp_c, std::nullopt
+   );
+   auto const spargePh = this->m_namedParameterBundle.val<std::optional<double>>(
+      PropertyNames::Mash::firstSpargePh, std::nullopt
+   );
+   if (spargeTemp_c || spargePh) {
+      qInfo() <<
+         Q_FUNC_INFO << "Ignoring SPARGE_TEMP (" << spargeTemp_c << ") and PH (" << spargePh << ") on MASH" <<
+         this->m_namedParameterBundle.val<QString>(PropertyNames::NamedEntity::name, QString{}) << "as we hold these "
+         "only on sparge steps";
+   }
+
    //
    // If the MASH is part of a RECIPE, then XmlRecipeRecord::normaliseAndStoreInDb deals with the tun figures (or logs
    // why it can't).

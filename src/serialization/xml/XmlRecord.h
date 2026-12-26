@@ -17,6 +17,7 @@
 #define SERIALIZATION_XML_XMLRECORD_H
 #pragma once
 
+#include <functional>
 #include <optional>
 #include <vector>
 
@@ -92,15 +93,32 @@ public:
     *                              fields to be enclosed in another tag pair
     * \param indentLevel Current number of indents to put before each opening tag (default 1)
     * \param indentString String to use for each indent (default two spaces)
+    * \param writeExtraFields If supplied, will be called, with the indent level to use, after we've written all our
+    *                         fields but before the closing tag.  This is for when the record containing us has fields
+    *                         that need to be written inside us -- see comment on
+    *                         \c XmlRecordDefinition::FieldDefinition::xPath.
     */
    void toXml(QString const & baseFolderPath,
               NamedEntity const & namedEntityToExport,
               QTextStream & out,
               bool const includeRecordNameTags,
               int indentLevel = 1,
-              char const * const indentString = "  ") const;
+              char const * const indentString = "  ",
+              std::function<void(int const)> const & writeExtraFields = {}) const;
 
 private:
+   /**
+    * \brief Called from \c toXml to write a field that is not a record or a list of records.  Writes nothing if the
+    *        property is not set (unless the field is required).
+    */
+   void writeSimpleField(XmlRecordDefinition::FieldDefinition const & fieldDefinition,
+                         QString const & tagName,
+                         QString const & baseFolderPath,
+                         NamedEntity const & namedEntityToExport,
+                         QTextStream & out,
+                         int const indentLevel,
+                         char const * const indentString) const;
+
    /**
     * \brief Load in child records.  It is for derived classes to determine whether and when they have child records to
     *        process (eg Hop records inside a Recipe).  But the algorithm for processing is generic, so we implement it
@@ -128,6 +146,14 @@ protected:
     * \brief Convert a number to text in the format we need for XML.  In particular, we don't want scientific notation.
     */
    static QString numberToText(double const value);
+
+   /**
+    * \brief Read an optional positive decimal field from the supplied record.  Zero, negative, missing, empty or
+    *        unparseable all give \c std::nullopt.
+    */
+   static std::optional<double> readPositiveDouble(XmlDocument & document,
+                                                   xmlNode     & rootNodeOfRecord,
+                                                   char const * const fieldName);
 
    /**
     * \brief Writes a comment to the XML output when there is no contained record to output (to make it explicit that

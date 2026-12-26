@@ -106,9 +106,16 @@ namespace {
       {"grain"  , "FERMENTABLE" },
    };
 
-   //! \brief These fields are not used when we read a file (because we calculate them), so no need to tell the user
+   /**
+    * \brief These fields are not used when we read a file, so no need to tell the user if there's something wrong with
+    *        them.  For RECIPE, this is because we calculate them.  For MASH, see comments in model/Mash.h.  For
+    *        EQUIPMENT, it's because the boiling point of water is now a setting (see
+    *        PhysicalConstants::boilingPointOfWater_c).
+    */
    bool isIgnoredOnImport(QString const & recordTag, QString const & tag) {
-      return recordTag == "RECIPE" && (tag == "OG" || tag == "FG");
+      return (recordTag == "RECIPE"    && (tag == "OG" || tag == "FG"         )) ||
+             (recordTag == "MASH"      && (tag == "PH" || tag == "SPARGE_TEMP")) ||
+             (recordTag == "EQUIPMENT" && tag == "BOILING_POINT"               );
    }
 
    /**

@@ -40,6 +40,7 @@
 
 #include "config.h"
 #include "database/BtSqlQuery.h"
+#include "PersistentSettings.h"
 #include "database/Database.h"
 #include "database/DatabaseSchemaHelper.h"
 #include "database/DbTransaction.h"
@@ -547,6 +548,60 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    QVERIFY(setUpFermentable(3, notSet, notSet, 1.037 ));
 
    //
+   // Supplier gets merged into producer
+   //
+   auto setSupplierAndProducer = [&](int const index, QVariant const supplier, QVariant const producer) {
+      return runQuery(connection,
+                      "UPDATE fermentable SET supplier = ?, producer = ? WHERE id = ?",
+                      {supplier, producer, fermentableIds.at(index)});
+   };
+   QVERIFY(setSupplierAndProducer(0, "Maltster A", notSet      ));
+   QVERIFY(setSupplierAndProducer(1, "Maltster B", ""          ));
+   QVERIFY(setSupplierAndProducer(2, "Shop"      , "Maltster C"));
+   QVERIFY(setSupplierAndProducer(3, notSet      , "Maltster D"));
+
+   //
+   // Top-up water gets moved from equipment to recipes.  Note that, per above, recipes 1 and 2 both use equipment 1.
+   // Boiling point becomes a setting.  Two of these values are non-default, but one is used by more recipes.
+   //
+   auto setUpTopUpWater = [&](int const index, QVariant const kettle_l, QVariant const water_l, double const boilingPoint_c) {
+      return runQuery(connection,
+                      "UPDATE equipment SET top_up_kettle = ?, top_up_water = ?, boiling_point = ? WHERE id = ?",
+                      {kettle_l, water_l, boilingPoint_c, equipmentIds.at(index)});
+   };
+   QVERIFY(runQuery(connection, "UPDATE equipment SET top_up_kettle = 0, top_up_water = 0, boiling_point = 100"));
+   QVERIFY(setUpTopUpWater(0, 12.5  , 7.5   , 98.0));
+   QVERIFY(setUpTopUpWater(1, 3.0   , 0.0   , 95.5));
+   QVERIFY(setUpTopUpWater(2, notSet, notSet,  0.0));
+   PersistentSettings::remove_ck(PersistentSettings::Names::boilingPoint_c);
+   // Other tests assume the default value for this setting
+   auto const resetBoilingPoint = qScopeGuard([]() {
+      PersistentSettings::remove_ck(PersistentSettings::Names::boilingPoint_c);
+      return;
+   });
+
+   //
+   // Sparge temperature and pH on mash get removed.  Where they have information that's missing from sparge steps, it
+   // gets copied there.
+   //
+   auto addMashStep = [&](int const mashIndex,
+                          QString const & type,
+                          double const stepTemp_c,
+                          QVariant const startAcidity_pH) {
+      return runQuery(connection,
+                      "INSERT INTO mash_step (name, mash_id, step_number, mstype, step_temp_c, start_acidity_ph) "
+                      "VALUES ('Sparge migration test', ?, 1, ?, ?, ?)",
+                      {mashIds.at(mashIndex), type, stepTemp_c, startAcidity_pH});
+   };
+   QVERIFY(runQuery(connection, "DELETE FROM mash_step"));
+   QVERIFY(runQuery(connection, "UPDATE mash SET sparge_temp = 74, ph = 7"));
+   QVERIFY(runQuery(connection, "UPDATE mash SET sparge_temp = 77, ph = 5.8 WHERE id = ?", {mashIds.at(0)}));
+   QVERIFY(addMashStep(0, "infusion"      ,  0.0, notSet)); // Not a sparge step, so neither value copied
+   QVERIFY(addMashStep(0, "sparge"        , 75.0, notSet)); // Has a temperature, so just pH copied
+   QVERIFY(addMashStep(0, "drain mash tun",  0.0, 5.6   )); // Has a pH, so just temperature copied
+   QVERIFY(addMashStep(1, "sparge"        , 76.0, notSet)); // The mash pH is just the placeholder value, so not copied
+
+   //
    // Styles, a yeast and a fermentable with accented characters damaged in the same way as in some releases' default
    // content (see repairDefaultContentAccents in DatabaseSchemaHelper.cpp)
    //
@@ -623,6 +678,47 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    }
 
    //
+   // Check top-up water moved to recipes, and boiling point to settings
+   //
+   auto recipeTopUp = [&](QString const & columnName, int const index) {
+      QSqlQuery query{connection};
+      query.prepare(QString{"SELECT %1 FROM recipe WHERE id = ?"}.arg(columnName));
+      query.addBindValue(recipeIds.at(index));
+      return (query.exec() && query.next()) ? query.value(0) : QVariant{"Error reading top-up"};
+   };
+   QVERIFY(isValue(recipeTopUp("top_up_kettle_l", 0), 12.5));
+   QVERIFY(isValue(recipeTopUp("top_up_fv_l"    , 0),  7.5));
+   for (int const ii : {1, 2}) {
+      QVERIFY(isValue(recipeTopUp("top_up_kettle_l", ii), 3.0));
+      QVERIFY(isUnset(recipeTopUp("top_up_fv_l"    , ii)));
+   }
+   QVERIFY(isUnset(recipeTopUp("top_up_kettle_l", 3)));
+   QVERIFY(isUnset(recipeTopUp("top_up_fv_l"    , 3)));
+   QCOMPARE(PersistentSettings::value_ck(PersistentSettings::Names::boilingPoint_c).toDouble(), 95.5);
+
+   //
+   // Check sparge temperature and pH
+   //
+   {
+      QSqlQuery query{connection};
+      QVERIFY(query.exec("SELECT step_temp_c, start_acidity_ph FROM mash_step WHERE name = 'Sparge migration test' "
+                         "ORDER BY id"));
+      QVERIFY(query.next());
+      QVERIFY(isValue(query.value(0),  0.0));
+      QVERIFY(isUnset(query.value(1)));
+      QVERIFY(query.next());
+      QVERIFY(isValue(query.value(0), 75.0));
+      QVERIFY(isValue(query.value(1),  5.8));
+      QVERIFY(query.next());
+      QVERIFY(isValue(query.value(0), 77.0));
+      QVERIFY(isValue(query.value(1),  5.6));
+      QVERIFY(query.next());
+      QVERIFY(isValue(query.value(0), 76.0));
+      QVERIFY(isUnset(query.value(1)));
+      QVERIFY(!query.next());
+   }
+
+   //
    // Check damaged accents were repaired
    //
    auto getText = [&](QString const & tableName, QString const & columnName, int const id) {
@@ -642,6 +738,14 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    QCOMPARE(getText("yeast", "best_for", yeastIds.at(0)), QString{"Düsseldorf Altbier"});
    QCOMPARE(getText("yeast", "notes"   , yeastIds.at(0)), QString{"fermentações. É excelente até 15°C"});
    QCOMPARE(getText("fermentable", "notes", fermentableIds.at(0)), QString{"Blackprinz® malt"});
+
+   //
+   // Check supplier merged into producer
+   //
+   QCOMPARE(getText("fermentable", "producer", fermentableIds.at(0)), QString{"Maltster A"});
+   QCOMPARE(getText("fermentable", "producer", fermentableIds.at(1)), QString{"Maltster B"});
+   QCOMPARE(getText("fermentable", "producer", fermentableIds.at(2)), QString{"Maltster C"});
+   QCOMPARE(getText("fermentable", "producer", fermentableIds.at(3)), QString{"Maltster D"});
 
    //
    // Every table and column in a freshly-created database should be present in the upgraded one.  (We report all the
@@ -682,9 +786,13 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    //
    // Specifically, we should have dropped the old mash tun columns
    //
-   for (char const * const columnName : {"tun_weight_kg", "tun_specific_heat_calgc", "equip_adjust"}) {
+   for (char const * const columnName : {"tun_weight_kg", "tun_specific_heat_calgc", "equip_adjust", "sparge_temp", "ph"}) {
       QVERIFY2(!upgradedSchema.value("mash").contains(columnName),
                qPrintable(QString{"Upgraded DB still has mash.%1"}.arg(columnName)));
+   }
+   for (char const * const columnName : {"top_up_kettle", "top_up_water", "boiling_point"}) {
+      QVERIFY2(!upgradedSchema.value("equipment").contains(columnName),
+               qPrintable(QString{"Upgraded DB still has equipment.%1"}.arg(columnName)));
    }
 
    //

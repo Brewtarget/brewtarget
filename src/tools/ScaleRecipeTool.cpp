@@ -90,6 +90,14 @@ void ScaleRecipeTool::scale(Equipment* equip, double const newEff) {
 
    this->m_recObs->setEquipment(equipment);
    this->m_recObs->setBatchSize_l(newBatchSize_l);
+   // Any top-up water is part of the volume, so needs scaling too.  (NB: This has to be before we work out the pre-boil
+   // size.)
+   if (auto const topUpKettle_l = this->m_recObs->topUpKettle_l()) {
+      this->m_recObs->setTopUpKettle_l(*topUpKettle_l * volRatio);
+   }
+   if (auto const topUpFv_l = this->m_recObs->topUpFv_l()) {
+      this->m_recObs->setTopUpFv_l(*topUpFv_l * volRatio);
+   }
    // We assume boil time remains unchanged (see below), so the pre-boil volume needs to be for the recipe's boil time
    auto const boil = this->m_recObs->nonOptBoil();
    // This allows for the kettle hops.  (They have not been scaled yet, but, when they are, the pre-boil size will follow

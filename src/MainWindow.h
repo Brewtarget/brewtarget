@@ -154,6 +154,11 @@ public slots:
    void updateRecipeBatchSize();
    //! \brief Update Recipe efficiency to that given by the relevant widget.
    void updateRecipeEfficiency();
+   //! \brief Update Recipe's top-up water (into the fermentation vessel and kettle respectively)
+   //! @{
+   void updateRecipeTopUpFv();
+   void updateRecipeTopUpKettle();
+   //! @}
    //! \brief Turn on or off "Use mash profile in FG calculation" (see \c Recipe::fgCalcUsesMash)
    void updateRecipeFgCalcUsesMash(bool const checked);
    //! \brief Update Recipe's mash

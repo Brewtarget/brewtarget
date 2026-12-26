@@ -266,6 +266,12 @@ private slots:
     *        negative yield.
     */
    void testPotentialYield();
+
+   /**
+    * \brief Check the effect of \c Recipe::topUpKettle_l and \c Recipe::topUpFv_l on volumes, including what we assume
+    *        when they are not set
+    */
+   void testTopUpWater();
 };
 
 #endif

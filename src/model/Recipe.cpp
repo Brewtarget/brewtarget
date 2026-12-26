@@ -766,7 +766,7 @@ public:
       }
 
       double wortInBoil_l = this->m_self.wortFromMash_l() - equipment->getLauteringDeadspaceLoss_l();
-      wortInBoil_l += equipment->topUpKettle_l().value_or(Equipment::default_topUpKettle_l);
+      wortInBoil_l += this->m_self.kettleTopUp_l();
 
       double wort_l = equipment->wortEndOfBoil_l(wortInBoil_l, boil->boilTime_mins());
       QString str = tr("You should have %1 wort post-boil.")
@@ -781,15 +781,15 @@ public:
          );
       }
       wort_l -= this->m_self.kettleLoss_l();
-      if (equipment->topUpWater_l() > 0.0) {
+      double const topUpFv_l = this->m_self.topUpFv_l().value_or(0.0);
+      if (topUpFv_l > 0.0) {
          str += tr("\nAdd %1 top up water into primary.").arg(
             Measurement::displayAmount(
-               Measurement::Amount{equipment->topUpWater_l().value_or(Equipment::default_topUpWater_l),
-                                   Measurement::Units::liters}, 1
+               Measurement::Amount{topUpFv_l, Measurement::Units::liters}, 1
             )
          );
       }
-      wort_l += equipment->topUpWater_l().value_or(Equipment::default_topUpWater_l);
+      wort_l += topUpFv_l;
       str += tr("\nThe final volume in the primary is %1.").arg(
          Measurement::displayAmount(Measurement::Amount{wort_l, Measurement::Units::liters}, 1)
       );
@@ -869,21 +869,21 @@ public:
    }
 
    void instructionsForTopOff(QVector<PreInstruction> & preInstructions) const {
-      auto const equipment = this->m_self.equipment();
-      if (!equipment) {
+      double const kettleTopUp_l = this->m_self.kettleTopUp_l();
+      if (kettleTopUp_l <= 0.0) {
          return;
       }
 
-      double wortInBoil_l = this->m_self.wortFromMash_l() - equipment->getLauteringDeadspaceLoss_l();
+      double wortInBoil_l = this->m_self.wortFromMash_l();
+      if (auto const equipment = this->m_self.equipment(); equipment) {
+         wortInBoil_l -= equipment->getLauteringDeadspaceLoss_l();
+      }
       QString str = tr("You should now have %1 wort.")
                   .arg(Measurement::displayAmount(Measurement::Amount{wortInBoil_l, Measurement::Units::liters}, 1));
-      if (!equipment->topUpKettle_l() || *equipment->topUpKettle_l() == 0.0) {
-         return;
-      }
 
-      wortInBoil_l += *equipment->topUpKettle_l();
+      wortInBoil_l += kettleTopUp_l;
       str += tr(" Add %1 water to the kettle, bringing pre-boil volume to %2.")
-                  .arg(Measurement::displayAmount(Measurement::Amount{*equipment->topUpKettle_l(), Measurement::Units::liters}, 1))
+                  .arg(Measurement::displayAmount(Measurement::Amount{kettleTopUp_l, Measurement::Units::liters}, 1))
                   .arg(Measurement::displayAmount(Measurement::Amount{wortInBoil_l, Measurement::Units::liters}, 1));
 
       preInstructions.push_back(
@@ -982,10 +982,12 @@ public:
 
       double tmp = 0.0;
       if (equipment) {
-         tmp = calculatedWortFromMash_l - equipment->getLauteringDeadspaceLoss_l() + equipment->topUpKettle_l().value_or(Equipment::default_topUpKettle_l);
+         tmp = calculatedWortFromMash_l - equipment->getLauteringDeadspaceLoss_l();
       } else {
          tmp = calculatedWortFromMash_l;
       }
+
+      tmp += this->m_self.kettleTopUp_l();
 
       // Need to account for extract/sugar volume also.
       tmp += this->m_self.postMashAdditionVolume_l();
@@ -1013,10 +1015,9 @@ public:
       this->m_kettleHopAbsorption_l = this->m_self.kettleHopAbsorption_l();
       double calculatedFinalVolume_l = 0.0;
       if (equipment) {
-         //_finalVolumeNoLosses_l = equipment->wortEndOfBoil_l(calculatedBoilVolume_l) + equipment->topUpWater_l();
          calculatedFinalVolume_l =
             calculatedPostBoilVolume_l +
-            equipment->topUpWater_l().value_or(Equipment::default_topUpWater_l) -
+            this->m_self.topUpFv_l().value_or(0.0) -
             this->m_self.kettleLoss_l();
       } else {
          //
@@ -1320,7 +1321,7 @@ public:
       auto const boil      = this->m_self.boil();
       if (equipment && boil) {
          double const kettleWort_l = (this->m_wortFromMash_l - equipment->getLauteringDeadspaceLoss_l()) +
-                                     equipment->topUpKettle_l().value_or(Equipment::default_topUpKettle_l);
+                                     this->m_self.kettleTopUp_l();
          double const postBoilWort_l = equipment->wortEndOfBoil_l(kettleWort_l, boil->boilTime_mins());
          double ratio = (postBoilWort_l - this->m_self.kettleLoss_l()) / postBoilWort_l;
          if (ratio > 1.0) { // Usually happens when we don't have a mash yet.
@@ -1745,11 +1746,13 @@ public:
       if (this->m_postBoilVolume_l > 0.0) {
          parms.kettleVolumeAtFlameout_liters = this->m_postBoilVolume_l;
       }
+      // Only SMPH uses this -- see comments in IbuMethods.h
+      parms.boilingPoint_c =
+         PersistentSettings::value_ck(PersistentSettings::Names::boilingPoint_c,
+                                      PhysicalConstants::boilingPointOfWater_c).toDouble();
       if (equipment) {
          parms.kettleInternalDiameter_cm = equipment->kettleInternalDiameter_cm();
          parms.kettleOpeningDiameter_cm  = equipment->kettleOpeningDiameter_cm ();
-         // Only SMPH uses this -- see comments in IbuMethods.h
-         parms.boilingPoint_c            = equipment->boilingPoint_c();
       }
       if (boil) {
          parms.preBoilVolume_liters = boil->preBoilSize_l();
@@ -2334,6 +2337,7 @@ template<> auto & Recipe::ownedSetFor<Instruction              >() { return this
 QString Recipe::localisedName() { return tr("Recipe"); }
 QString Recipe::localisedName_ABV_pct                () { return tr("ABV"                    ); }
 QString Recipe::localisedName_age_days               () { return tr("Age"                    ); }
+QString Recipe::localisedName_age_mins               () { return tr("Age"                    ); }
 QString Recipe::localisedName_ageTemp_c              () { return tr("Age Temp"               ); }
 QString Recipe::localisedName_ancestorId             () { return tr("Ancestor ID"            ); }
 QString Recipe::localisedName_apparentAttenuation_pct() { return tr("Apparent Attenuation"   ); }
@@ -2386,6 +2390,8 @@ QString Recipe::localisedName_primingSugarName       () { return tr("Priming Sug
 QString Recipe::localisedName_roWaterMash_pct        () { return tr("Percentage reverse-osmosis water in mash"  ); }
 QString Recipe::localisedName_roWaterSparge_pct      () { return tr("Percentage reverse-osmosis water in sparge"); }
 QString Recipe::localisedName_targetMashAcidity_pH   () { return tr("Target Mash pH"         ); }
+QString Recipe::localisedName_topUpFv_l              () { return tr("Fermenter Top-Up Water" ); }
+QString Recipe::localisedName_topUpKettle_l          () { return tr("Kettle Top-Up Water"    ); }
 QString Recipe::localisedName_waterKeptInSync        () { return tr("Keep Water in Sync"     ); }
 QString Recipe::localisedName_waterTreatedSeparately () { return tr("Treat Mash and Sparge Water Separately"); }
 QString Recipe::localisedName_fgCalcUsesMash         () { return tr("Use Mash Profile in FG Calculation"); }
@@ -2439,6 +2445,23 @@ bool Recipe::compareWith(NamedEntity const & other, QList<BtStringConst const *>
       AUTO_PROPERTY_COMPARE   (this, rhs, m_type          , PropertyNames::Recipe::type          , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE   (this, rhs, m_batchSize_l   , PropertyNames::Recipe::batchSize_l   , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE   (this, rhs, m_efficiency_pct, PropertyNames::Recipe::efficiency_pct, propertiesThatDiffer) &&
+      // Not set means the same as 0 for both of the next two
+      Utils::LogIfFalse(
+         *this, rhs, "m_topUpKettle_l",
+         Utils::AutoPropertyCompare(
+            Utils::AutoCompare(this->m_topUpKettle_l.value_or(0.0), rhs.m_topUpKettle_l.value_or(0.0)),
+            PropertyNames::Recipe::topUpKettle_l,
+            propertiesThatDiffer
+         )
+      ) &&
+      Utils::LogIfFalse(
+         *this, rhs, "m_topUpFv_l",
+         Utils::AutoPropertyCompare(
+            Utils::AutoCompare(this->m_topUpFv_l.value_or(0.0), rhs.m_topUpFv_l.value_or(0.0)),
+            PropertyNames::Recipe::topUpFv_l,
+            propertiesThatDiffer
+         )
+      ) &&
       AUTO_PROPERTY_COMPARE   (this, rhs, m_age_days      , PropertyNames::Recipe::age_days      , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE   (this, rhs, m_ageTemp_c     , PropertyNames::Recipe::ageTemp_c     , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE_ID(this, rhs, Style, m_styleId, PropertyNames::Recipe::styleId       , propertiesThatDiffer) &&
@@ -2488,6 +2511,7 @@ TypeLookup const Recipe::typeLookup {
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, batchSize_l        , m_batchSize_l       , Measurement::PhysicalQuantity::Volume        ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, efficiency_pct     , m_efficiency_pct    ,           NonPhysicalQuantity::Percentage, std::nullopt, nullptr, InputSanitiser::fractionToPercentage),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, age_days           , m_age_days          ,           NonPhysicalQuantity::Dimensionless ), // See comment above for why Dimensionless, not Time
+      PROPERTY_TYPE_LOOKUP_RD_MF(Recipe, age_mins           , age_mins            , Measurement::PhysicalQuantity::Time          ), // This is what we use to read and write dotBeer
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, ageTemp_c          , m_ageTemp_c         , Measurement::PhysicalQuantity::Temperature   ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, date               , m_date              ,           NonPhysicalQuantity::Date          ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, carbonation_vols   , m_carbonation_vols  , Measurement::PhysicalQuantity::Carbonation   ),
@@ -2546,6 +2570,8 @@ TypeLookup const Recipe::typeLookup {
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, roWaterMash_pct        , m_roWaterMash_pct  ,           NonPhysicalQuantity::Percentage        ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, roWaterSparge_pct      , m_roWaterSparge_pct,           NonPhysicalQuantity::Percentage        ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, targetMashAcidity_pH   , m_targetMashAcidity_pH, Measurement::PhysicalQuantity::Acidity      ),
+      PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, topUpKettle_l          , m_topUpKettle_l         , Measurement::PhysicalQuantity::Volume    ),
+      PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, topUpFv_l              , m_topUpFv_l             , Measurement::PhysicalQuantity::Volume    ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, waterKeptInSync        , m_waterKeptInSync  , BOOL_INFO_NO_YES                              ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, waterTreatedSeparately , m_waterTreatedSeparately, BOOL_INFO_NO_YES                         ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, fgCalcUsesMash         , m_fgCalcUsesMash   , BOOL_INFO_NO_YES                              ),
@@ -2610,6 +2636,8 @@ Recipe::Recipe(NamedParameterBundle const & namedParameterBundle) :
    SET_REGULAR_FROM_NPB (m_roWaterMash_pct        , namedParameterBundle, PropertyNames::Recipe::roWaterMash_pct        , 0.0),
    SET_REGULAR_FROM_NPB (m_roWaterSparge_pct      , namedParameterBundle, PropertyNames::Recipe::roWaterSparge_pct      , 0.0),
    SET_REGULAR_FROM_NPB (m_targetMashAcidity_pH   , namedParameterBundle, PropertyNames::Recipe::targetMashAcidity_pH   , std::nullopt),
+   SET_REGULAR_FROM_NPB (m_topUpKettle_l          , namedParameterBundle, PropertyNames::Recipe::topUpKettle_l          , std::nullopt),
+   SET_REGULAR_FROM_NPB (m_topUpFv_l              , namedParameterBundle, PropertyNames::Recipe::topUpFv_l              , std::nullopt),
    SET_REGULAR_FROM_NPB (m_waterKeptInSync        , namedParameterBundle, PropertyNames::Recipe::waterKeptInSync        , false),
    SET_REGULAR_FROM_NPB (m_waterTreatedSeparately , namedParameterBundle, PropertyNames::Recipe::waterTreatedSeparately , false),
    // This will be in the bundle when we read from the database, but not when importing from a file (see comment on
@@ -2639,6 +2667,13 @@ Recipe::Recipe(NamedParameterBundle const & namedParameterBundle) :
    // At this stage, we haven't set any Hops, Fermentables, etc.  This is deliberate because the caller typically needs
    // to access subsidiary records to obtain this info.   Callers will usually use setters (setHopIds, etc but via
    // setProperty) to finish constructing the object.
+
+   // The bundle will have age_days (DB, BeerXML) or age_mins (dotBeer) or neither, but not both
+   if (namedParameterBundle.contains(PropertyNames::Recipe::age_mins)) {
+      if (auto const age_mins = namedParameterBundle.val<std::optional<double>>(PropertyNames::Recipe::age_mins)) {
+         this->m_age_days = *age_mins / minutesInADay;
+      }
+   }
 
    CONSTRUCTOR_END
    return;
@@ -2681,6 +2716,8 @@ Recipe::Recipe(Recipe const & other) :
    m_roWaterMash_pct        {other.m_roWaterMash_pct        },
    m_roWaterSparge_pct      {other.m_roWaterSparge_pct      },
    m_targetMashAcidity_pH   {other.m_targetMashAcidity_pH   },
+   m_topUpKettle_l          {other.m_topUpKettle_l          },
+   m_topUpFv_l              {other.m_topUpFv_l              },
    m_waterKeptInSync        {other.m_waterKeptInSync        },
    m_waterTreatedSeparately {other.m_waterTreatedSeparately },
    m_fgCalcUsesMash         {other.m_fgCalcUsesMash         },
@@ -3356,6 +3393,18 @@ void Recipe::setApparentAttenuation_pct(std::optional<double> const val) { SET_A
 void Recipe::setRoWaterMash_pct  (double const val) { SET_AND_NOTIFY(PropertyNames::Recipe::roWaterMash_pct  , this->m_roWaterMash_pct  , val); this->scheduleWaterAutoAdjust(); return; }
 void Recipe::setRoWaterSparge_pct(double const val) { SET_AND_NOTIFY(PropertyNames::Recipe::roWaterSparge_pct, this->m_roWaterSparge_pct, val); this->scheduleWaterAutoAdjust(); return; }
 void Recipe::setTargetMashAcidity_pH(std::optional<double> const val) { SET_AND_NOTIFY(PropertyNames::Recipe::targetMashAcidity_pH, this->m_targetMashAcidity_pH, val); this->scheduleWaterAutoAdjust(); return; }
+void Recipe::setTopUpKettle_l(std::optional<double> const val) {
+   SET_AND_NOTIFY(PropertyNames::Recipe::topUpKettle_l, this->m_topUpKettle_l, this->enforceMin(val, "kettle top-up water"));
+   // This affects all the volumes, and how much water needs to come from the mash
+   this->recalcAll();
+   this->scheduleMashAutoAdjust();
+   return;
+}
+void Recipe::setTopUpFv_l(std::optional<double> const val) {
+   SET_AND_NOTIFY(PropertyNames::Recipe::topUpFv_l, this->m_topUpFv_l, this->enforceMin(val, "fermenter top-up water"));
+   this->recalcAll();
+   return;
+}
 void Recipe::setWaterKeptInSync(bool const val) { SET_AND_NOTIFY(PropertyNames::Recipe::waterKeptInSync, this->m_waterKeptInSync, val); this->scheduleWaterAutoAdjust(); return; }
 void Recipe::setWaterTreatedSeparately(bool const val) { SET_AND_NOTIFY(PropertyNames::Recipe::waterTreatedSeparately, this->m_waterTreatedSeparately, val); this->scheduleWaterAutoAdjust(); return; }
 void Recipe::setFgCalcUsesMash(bool const val) {
@@ -3672,6 +3721,9 @@ double                 Recipe::batchSize_l      () const { return m_batchSize_l 
 double                 Recipe::efficiency_pct   () const { return m_efficiency_pct   ; }
 std::optional<double>  Recipe::tasteRating      () const { return m_tasteRating      ; }
 std::optional<double>  Recipe::age_days         () const { return m_age_days         ; }
+std::optional<double>  Recipe::age_mins         () const {
+   return daysToMinutes(this->m_age_days);
+}
 std::optional<double>  Recipe::ageTemp_c        () const { return m_ageTemp_c        ; }
 std::optional<double>  Recipe::carbonationTemp_c() const { return m_carbonationTemp_c; }
 std::optional<double>  Recipe::primingSugarEquiv() const { return m_primingSugarEquiv; }
@@ -3688,6 +3740,8 @@ std::optional<double> Recipe::apparentAttenuation_pct() const { return m_apparen
 double Recipe::roWaterMash_pct  () const { return m_roWaterMash_pct  ; }
 double Recipe::roWaterSparge_pct() const { return m_roWaterSparge_pct; }
 std::optional<double> Recipe::targetMashAcidity_pH() const { return m_targetMashAcidity_pH; }
+std::optional<double> Recipe::topUpKettle_l       () const { return m_topUpKettle_l       ; }
+std::optional<double> Recipe::topUpFv_l           () const { return m_topUpFv_l           ; }
 bool Recipe::waterKeptInSync() const { return m_waterKeptInSync; }
 bool Recipe::waterTreatedSeparately() const { return m_waterTreatedSeparately; }
 bool Recipe::fgCalcUsesMash () const { return m_fgCalcUsesMash ; }
@@ -4211,8 +4265,7 @@ void Recipe::acceptChangeToContainedObject(QMetaProperty prop, QVariant val) {
    } else if (qobject_cast<Mash *>(signalSender)) {
       if (propName == *PropertyNames::Mash::keptInSync            ||
           propName == *PropertyNames::Mash::grainTemp_c           ||
-          propName == *PropertyNames::Mash::initialTunTemp_c      ||
-          propName == *PropertyNames::Mash::spargeTemp_c) {
+          propName == *PropertyNames::Mash::initialTunTemp_c) {
          this->scheduleMashAutoAdjust();
       } else if (propName == *PropertyNames::StepOwnerBase::steps && val.isValid() &&
                  !MashAutoAdjuster::isApplying()) {
@@ -4299,6 +4352,23 @@ double Recipe::postMashAdditionVolume_l() const {
    return postMashAdditionVolume_l;
 }
 
+double Recipe::kettleTopUp_l() const {
+   if (this->m_topUpKettle_l && *this->m_topUpKettle_l > 0.0) {
+      return *this->m_topUpKettle_l;
+   }
+
+   //
+   // NB: If there is grain but no mash water, it's probably because the user hasn't yet set up the mash, so we
+   // shouldn't assume anything about topping up.
+   //
+   auto const mash = this->mash();
+   bool const hasMashWater = mash && mash->totalMashWater_l() > 0.0;
+   if (hasMashWater || this->grainsInMash_kg() > 0.0) {
+      return 0.0;
+   }
+   return std::max(0.0, this->pimpl->boilSizeInLitersOr(0.0) - this->postMashAdditionVolume_l());
+}
+
 double Recipe::targetCollectedWortVol_l() const {
 
    double const boilSize_liters = this->pimpl->boilSizeInLitersOr(0.0);
@@ -4306,9 +4376,11 @@ double Recipe::targetCollectedWortVol_l() const {
    // Need to account for extract/sugar volume also.
    double const postMashAdditionVolume_l = this->postMashAdditionVolume_l();
 
-   bool const hasEquipment = this->equipment() ? true : false;
-   double const topUpKettle_l =
-      hasEquipment ? this->equipment()->topUpKettle_l().value_or(Equipment::default_topUpKettle_l) : 0.0;
+   //
+   // NB: We don't use kettleTopUp_l() here because, if there's no water in the mash yet, that can assume all the water
+   // gets added to the kettle, whereas we are trying to work out how much needs to go in the mash.
+   //
+   double const topUpKettle_l = this->topUpKettle_l().value_or(0.0);
 
    //
    // NOTE: We used to subtract Equipment::getLauteringDeadspaceLoss_l() here.  But this is the wrong way round: wort
@@ -4384,7 +4456,9 @@ double Recipe::defaultPreBoilSize_l(Equipment const & equipment, std::optional<d
    // See comment in Equipment::defaultPreBoilSize_l for why we pass in the boil time
    auto const boil = this->boil();
    double const boilTime_mins = boil ? boil->boilTime_mins() : Boil::default_boilTime_mins;
-   double preBoilSize_l = equipment.defaultPreBoilSize_l(boilTime_mins) + this->kettleHopAbsorption_l(&equipment);
+   double preBoilSize_l =
+      equipment.defaultPreBoilSize_l(boilTime_mins, this->topUpFv_l().value_or(0.0)) +
+      this->kettleHopAbsorption_l(&equipment);
    if (batchSize_l) {
       preBoilSize_l += *batchSize_l - equipment.fvBatchSize_l();
    }
@@ -4453,7 +4527,8 @@ void Recipe::updatePreBoilSizeForKettleHops() {
    // adjusted for our batch size.  (We check the unadjusted default too, for recipes whose batch size was changed
    // before we moved the pre-boil size with it.)
    //
-   double const equipmentDefault_l = equipment->defaultPreBoilSize_l(boil->boilTime_mins());
+   double const equipmentDefault_l =
+      equipment->defaultPreBoilSize_l(boil->boilTime_mins(), this->topUpFv_l().value_or(0.0));
    double const batchSizeAdjustment_l = this->batchSize_l() - equipment->fvBatchSize_l();
    double const currentPreBoil_l   = *boil->preBoilSize_l();
    std::optional<double> calculatedBase_l;

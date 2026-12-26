@@ -36,6 +36,7 @@
 #include <QVariant>
 
 #include "Application.h"
+#include "PersistentSettings.h"
 #include "database/BtSqlQuery.h"
 #include "database/Database.h"
 #include "database/DbTransaction.h"
@@ -3996,6 +3997,66 @@ namespace {
    }
 
    /**
+    * \brief The boiling point of water used to be a field on equipment.  It's now a setting.  So, before we drop the
+    *        column, if the user had changed the value from the default of 100°C, we use it for the setting.  (We ignore
+    *        values, such as 0, that are outside the range allowed in \c OptionDialog.)
+    */
+   bool copyBoilingPointToSettings(BtSqlQuery & q) {
+      //
+      // In practice, we don't expect the user to have more than one non-default value, unless they brew in more than
+      // one place.  But, if they do, the best guess is the one that's used by the most recipes.  (After that, we use
+      // the equipment ID just so that the result is predictable.)
+      //
+      if (!executeQuery(q,
+                        "SELECT boiling_point FROM equipment "
+                        "WHERE boiling_point BETWEEN 70.0 AND 102.0 AND ABS(boiling_point - 100.0) > 0.01 "
+                        "ORDER BY (SELECT COUNT(*) FROM recipe WHERE recipe.equipment_id = equipment.id) DESC, id",
+                        {})) {
+         return false;
+      }
+      QList<double> values;
+      while (q.next()) {
+         double const boilingPoint_c = q.value(0).toDouble();
+         if (!values.contains(boilingPoint_c)) {
+            values.append(boilingPoint_c);
+         }
+      }
+      if (values.isEmpty()) {
+         return true;
+      }
+      if (PersistentSettings::contains_ck(PersistentSettings::Names::boilingPoint_c)) {
+         // Eg the user is upgrading an old database but has already used this version with another one
+         qInfo() <<
+            Q_FUNC_INFO << "Ignoring boiling point(s)" << values << "on equipment as the setting is already" <<
+            PersistentSettings::value_ck(PersistentSettings::Names::boilingPoint_c).toDouble();
+         return true;
+      }
+      qInfo() << Q_FUNC_INFO << "Setting boiling point of water to" << values.first() << "from values on equipment:" << values;
+      PersistentSettings::insert_ck(PersistentSettings::Names::boilingPoint_c, values.first());
+      return true;
+   }
+
+   /**
+    * \brief On fermentable, we're about to merge supplier into producer.  If a fermentable has different values for the
+    *        two, we'll lose the supplier, so we log it.
+    */
+   bool logSuppliersToDrop(BtSqlQuery & q) {
+      if (!executeQuery(q,
+                        "SELECT id, name, supplier, producer FROM fermentable "
+                        "WHERE COALESCE(supplier, '') <> '' AND COALESCE(producer, '') <> '' AND supplier <> producer "
+                        "ORDER BY id",
+                        {})) {
+         return false;
+      }
+      while (q.next()) {
+         qWarning() <<
+            Q_FUNC_INFO << "Dropping supplier" << q.value(2).toString() << "from fermentable #" << q.value(0).toInt() <<
+            "(" << q.value(1).toString() << ") as producer is" << q.value(3).toString();
+      }
+      return true;
+   }
+
+   /**
     * \brief Some numeric fields that used to default to 0 are now optional (ie can be "not set"):
     *          - Recipe::tasteRating, Recipe::carbonationTemp_c, Recipe::primingSugarEquiv, Recipe::kegPrimingFactor
     *          - Style::ogMin, Style::ogMax, Style::fgMin, Style::fgMax, Style::ibuMin, Style::ibuMax,
@@ -4012,10 +4073,24 @@ namespace {
     *        Similarly, every fermentable now needs a yield (as enforced by the fermentable editor and required by
     *        dotBeer).
     *
-    *        Also fix some errors in how we store money amounts for certain currencies, and repair damaged accented
-    *        characters in records read in from some versions of the default content.
+    *        Move top-up water from equipment to recipe -- see comments in model/Recipe.h.  Move the boiling point of
+    *        water from equipment to a setting -- see PhysicalConstants::boilingPointOfWater_c.
+    *
+    *        Remove sparge temperature and pH from mash, as they are already on the sparge steps -- see comments in
+    *        model/Mash.h.
+    *
+    *        Merge supplier into producer on fermentable.  Supplier is a BeerXML field that, in our default content at
+    *        least, we used for the maltster.  BeerJSON made the same change (in
+    *        https://github.com/beerjson/beerjson/pull/135).  Who you bought something from is on the stock purchase.
+    *
+    *        Also fix some errors in how we store money amounts for certain currencies, and in the default content
+    *        (including repairing damaged accented characters in records read in from some versions of it).
     */
    bool migrate_to_25([[maybe_unused]] Database & db, BtSqlQuery & q) {
+      if (!copyBoilingPointToSettings(q) || !logSuppliersToDrop(q)) {
+         return false;
+      }
+
       QVector<QueryAndParameters> const migrationQueries{
          //
          // These are the fields that now become optional
@@ -4043,12 +4118,53 @@ namespace {
          {QString("UPDATE instruction SET interval_mins = NULL WHERE interval_mins = 0")},
 
          //
+         // The temperature and pH of the sparge are now only on the sparge steps, and not on the mash as well.
+         //
+         // Every step already has a temperature so, usually, we have nothing to do for that.  The exception is that
+         // older versions of the software could give a sparge step a temperature of 0°C, which really means "not set".
+         //
+         // We only copy the pH if the sparge step doesn't already have one.  We ignore 0 and 7, as both are
+         // placeholders: we used to set the pH to 0 on a new mash, and it is 7 on every mash that was in our original
+         // default content.
+         //
+         {QString("UPDATE mash_step "
+                  "SET step_temp_c = (SELECT sparge_temp FROM mash WHERE mash.id = mash_step.mash_id) "
+                  "WHERE mstype IN ('sparge', 'drain mash tun') AND step_temp_c = 0 "
+                  "AND mash_id IN (SELECT id FROM mash WHERE sparge_temp > 0)")},
+         {QString("UPDATE mash_step "
+                  "SET start_acidity_ph = (SELECT ph FROM mash WHERE mash.id = mash_step.mash_id) "
+                  "WHERE mstype IN ('sparge', 'drain mash tun') AND start_acidity_ph IS NULL "
+                  "AND mash_id IN (SELECT id FROM mash WHERE ph > 0 AND ph <> 7)")},
+         {QString("ALTER TABLE mash DROP COLUMN sparge_temp")},
+         {QString("ALTER TABLE mash DROP COLUMN ph")},
+
+         //
+         // Move top-up water from equipment to recipe.  As above, a value of 0 becomes NULL.
+         //
+         {QString("ALTER TABLE recipe ADD COLUMN top_up_kettle_l %1").arg(db.getDbNativeTypeName<double>())},
+         {QString("ALTER TABLE recipe ADD COLUMN top_up_fv_l     %1").arg(db.getDbNativeTypeName<double>())},
+         {QString("UPDATE recipe SET "
+                  "top_up_kettle_l = (SELECT NULLIF(top_up_kettle, 0) FROM equipment WHERE equipment.id = recipe.equipment_id), "
+                  "top_up_fv_l     = (SELECT NULLIF(top_up_water , 0) FROM equipment WHERE equipment.id = recipe.equipment_id)")},
+         {QString("ALTER TABLE equipment DROP COLUMN top_up_kettle")},
+         {QString("ALTER TABLE equipment DROP COLUMN top_up_water")},
+         // We've already dealt with this one -- see copyBoilingPointToSettings
+         {QString("ALTER TABLE equipment DROP COLUMN boiling_point")},
+
+         //
          // Drop columns we don't use (from instruction) or no longer support (from fermentable)
          //
          {QString("ALTER TABLE instruction DROP COLUMN has_timer")},
          {QString("ALTER TABLE instruction DROP COLUMN timer_value")},
          {QString("ALTER TABLE instruction DROP COLUMN completed")},
          {QString("ALTER TABLE fermentable DROP COLUMN ibu_gal_per_lb")},
+
+         //
+         // Merge supplier into producer on fermentable
+         //
+         {QString("UPDATE fermentable SET producer = supplier "
+                  "WHERE COALESCE(producer, '') = '' AND COALESCE(supplier, '') <> ''")},
+         {QString("ALTER TABLE fermentable DROP COLUMN supplier")},
 
          //
          // Add packet size to yeast.  Existing yeasts don't have a packet size, so packet_size_quantity is NULL.  The
@@ -4069,6 +4185,23 @@ namespace {
                   "WHERE fine_grind_yield_pct IS NULL "
                   "AND coarse_grind_yield_pct IS NULL "
                   "AND potential_yield_sg IS NULL")},
+
+         //
+         // Correct some errors in our default content.  The first two of these are not valid values, so, if you
+         // exported the hop or the style to a dotBeer file, you could not read the file back in.
+         //
+         //    - The Marynka hop had 103% farnesene.  This is presumably a typo for "1-3", which is what John I. Haas
+         //      has -- see https://www.johnihaas.com/wp-content/uploads/2015/01/Marynka.pdf.
+         //    - The gravities for the IPA Argenta style had no decimal point (eg 1055 instead of 1.055).
+         //    - The Spooky Saison yeast had a maximum temperature of 0°F.  It should be 86°F (30°C) -- see
+         //      https://escarpmentlabs.com/products/spooky-saison.
+         //
+         {QString("UPDATE hop SET farnesene_pct = 2 WHERE farnesene_pct = 103")},
+         {QString("UPDATE style SET og_min = og_min / 1000.0 WHERE og_min > 900")},
+         {QString("UPDATE style SET og_max = og_max / 1000.0 WHERE og_max > 900")},
+         {QString("UPDATE style SET fg_min = fg_min / 1000.0 WHERE fg_min > 900")},
+         {QString("UPDATE style SET fg_max = fg_max / 1000.0 WHERE fg_max > 900")},
+         {QString("UPDATE yeast SET max_temperature = 30 WHERE name = 'Spooky Saison' AND max_temperature < 0")},
       };
       //
       // In earlier versions of the code, it was possible to create a purchase with neither date ordered nor date
@@ -4254,8 +4387,8 @@ bool DatabaseSchemaHelper::create(Database & database, QSqlDatabase connection) 
    // Create the settings table manually, since it's only used in a couple of places (this file and
    // DefaultContentLoader.cpp).
    //
-   // Note that we changed the settings table in version 11 of the schema (DatabaseSchemaHelper::latestVersion == 11).  What
-   // we create here is the new version of that table.
+   // Note that we changed the settings table in version 11 of the schema (DatabaseSchemaHelper::latestVersion == 11).
+   // What we create here is the new version of that table.
    //
    QVector<QueryAndParameters> const setUpQueries{
       {QString("CREATE TABLE settings (id %1, "
@@ -4355,20 +4488,20 @@ bool DatabaseSchemaHelper::copyToNewDatabase(QSqlDatabase const & connectionOld,
                                              QSqlDatabase & connectionNew,
                                              QTextStream & userMessage) {
 
-   // this is to prevent us from over-writing or doing heavens knows what to an existing db
+   // This is to prevent us from over-writing or doing heavens knows what to an existing db
    if (connectionNew.tables().contains(QLatin1String("settings"))) {
       qWarning() << Q_FUNC_INFO << "It appears the database is already configured.";
       if (newDatabase.dbType() == Database::DbType::SQLite) {
          userMessage << QObject::tr(
             "There is already a database in %1.\n\n"
-            "If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, "
-            "please move or rename that file first."
+            "If you want to use the data that is already there, try again and say No to transferring your data.  "
+            "Otherwise, please move or rename that file first."
          ).arg(connectionNew.databaseName());
       } else {
          userMessage << QObject::tr(
             "Database \"%1\" already contains %2 tables (perhaps from an earlier attempt to transfer your data).\n\n"
-            "If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, "
-            "please use an empty database."
+            "If you want to use the data that is already there, try again and say No to transferring your data.  "
+            "Otherwise, please use an empty database."
          ).arg(connectionNew.databaseName(), CONFIG_APPLICATION_NAME_UC);
       }
       return false;

@@ -219,6 +219,20 @@ namespace PhysicalConstants {
     */
    double constexpr grainSpecificHeat_calGC = 0.4;
 
+   /**
+    * \brief The temperature, in °C, at which water boils at sea level.
+    *
+    *        This is lower at higher altitudes, by about 1°C for every 300 m, so it is only the default for the user's
+    *        setting, \c PersistentSettings::Names::boilingPoint_c (on the "Formulas" tab of the options).  The setting
+    *        limits how hot infusions can be (see \c MashAutoAdjuster) and, in the SMPH formula, affects how much
+    *        bitterness we get from hops in the boil.
+    *
+    *        We used to follow BeerXML and store the boiling point on \c Equipment.  However, in reality, it's a
+    *        function of where the user is rather than of what equipment they have, so it's best as a local setting.
+    *        This also means we don't put it in dotBeer or BeerXML files, as it would be of no use to a brewer in a
+    *        different place.
+    */
+   double constexpr boilingPointOfWater_c = 100.0;
 }
 
 #endif

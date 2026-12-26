@@ -81,7 +81,7 @@ dans un profil d'équipement : créez-en donc d'abord un avec le nouveau volume
 
 L'outil modifie la recette elle-même : copiez donc d'abord la recette
 (menu:Édition[Copier le ou les éléments sélectionnés]) si vous voulez garder l'originale.  Les fermentescibles, les
-houblons et les ingrédients divers sont mis à l'échelle.  La levure et la durée d'ébullition ne le sont pas.  Si
+houblons, les ingrédients divers et l'eau d'appoint sont mis à l'échelle.  La levure et la durée d'ébullition ne le sont pas.  Si
 l'empâtage est synchronisé avec la recette, ses quantités d'eau et ses températures sont recalculées ; sinon, ouvrez
 l'éditeur d'empâtage et cliquez sur btn:[Ajuster auto.].
 

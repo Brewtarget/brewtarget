@@ -125,6 +125,18 @@ private slots:
    void testBeerXmlMashTunFigures();
 
    /**
+    * \brief In BeerXML, TOP_UP_KETTLE and TOP_UP_WATER are on EQUIPMENT, but we hold them on \c Recipe.  Check that we
+    *        can read and write them inside a RECIPE, and that we ignore them on a free-standing EQUIPMENT.
+    */
+   void testBeerXmlTopUpWater();
+
+   /**
+    * \brief In BeerXML, SPARGE_TEMP and PH are on MASH, but we hold them only on sparge steps.  Check that we write
+    *        them from the first sparge step, and ignore them on reading.
+    */
+   void testBeerXmlSpargeFields();
+
+   /**
     * \brief Check folder paths: dotBeer import into a folder other than the root; BeerXML export (relative to the
     *        folder being exported) and import (relative to the folder being imported into); and path prefixes.
     */

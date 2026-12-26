@@ -24,14 +24,15 @@ de l'équipement multipliée par le poids de grain empâté).
 
 |Volume pré-ébullition
 |Le moût issu de l'empâtage, moins les *Pertes de la cuve matière (non récupérées)* et les *Pertes de la cuve de
-filtration (non récupérées)*, plus l'éventuelle *Eau d'appoint en chaudière par défaut*, plus le volume des sucres ou
-extraits ajoutés à l'empâtage.
+filtration (non récupérées)*, plus l'éventuelle *Eau d'appoint en chaudière* de la recette, plus le volume des
+sucres ou extraits ajoutés à l'empâtage.  Pour une recette sans empâtage, si vous laissez l'eau d'appoint vide, elle est
+supposée suffisante pour atteindre le volume pré-ébullition de la recette.
 
 |Volume post-ébullition
 |Le volume pré-ébullition, moins le *Taux d'évaporation par heure* multiplié par la durée d'ébullition.
 
 |Dans le fermenteur
-|Le volume post-ébullition, plus l'éventuelle *Eau d'appoint finale par défaut*, moins les *Pertes chaudière vers
+|Le volume post-ébullition, plus l'éventuelle *Eau d'appoint en fermenteur* de la recette, moins les *Pertes chaudière vers
 fermenteur* et le moût absorbé par les houblons dans la chaudière.
 
 |Conditionné

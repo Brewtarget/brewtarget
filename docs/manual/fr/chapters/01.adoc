@@ -109,6 +109,12 @@ L'*Efficacité* est l'efficacité de l'installation : la part de l'extrait pote
 fermenteur.  Si vous ne connaissez pas la vôtre, 70 % est une estimation raisonnable pour la plupart des systèmes ; le
 journal de brassage vous donnera le vrai chiffre après votre première journée de brassage.
 
+Vous pouvez en général laisser vides les deux champs d'eau d'appoint.  L'*Eau d'appoint en chaudière* est l'eau que vous
+ajoutez après l'empâtage, avant l'ébullition.  (Pour une recette sans empâtage, par exemple uniquement à base d'extrait,
+{app-name} suppose que vous ajoutez assez d'eau pour atteindre le volume pré-ébullition.)  L'*Eau d'appoint en fermenteur*
+est l'eau que vous ajoutez après l'ébullition pour compléter le volume du brassin, par exemple parce que votre chaudière
+est trop petite pour faire bouillir tout le brassin.
+
 === Fermentescibles
 
 Cliquez sur le bouton plus de l'onglet *Fermentescibles* pour ouvrir le catalogue des fermentescibles.  Tapez dans la

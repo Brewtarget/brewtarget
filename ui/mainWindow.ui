@@ -632,20 +632,24 @@
                      </widget>
                     </item>
                     <item row="5" column="3">
-                     <spacer name="spacer_efficiency">
-                      <property name="orientation">
-                       <enum>Qt::Horizontal</enum>
+                     <widget class="SmartLabel" name="label_topUpFv">
+                      <property name="contextMenuPolicy">
+                       <enum>Qt::CustomContextMenu</enum>
                       </property>
-                      <property name="sizeType">
-                       <enum>QSizePolicy::Expanding</enum>
+                      <property name="text">
+                       <string>Fermenter top-up water</string>
                       </property>
-                      <property name="sizeHint" stdset="0">
-                       <size>
-                        <width>60</width>
-                        <height>20</height>
-                       </size>
+                      <property name="buddy">
+                       <cstring>lineEdit_topUpFv</cstring>
                       </property>
-                     </spacer>
+                     </widget>
+                    </item>
+                    <item row="5" column="4">
+                     <widget class="SmartLineEdit" name="lineEdit_topUpFv">
+                      <property name="toolTip">
+                       <string>Water added to the fermenter after the boil to make up the batch size.  Leave blank if there is none</string>
+                      </property>
+                     </widget>
                     </item>
 
                     <item row="6" column="0" colspan="2">
@@ -665,6 +669,26 @@
                      <widget class="SmartValueDisplay" name="value_preBoilSize">
                       <property name="toolTip">
                        <string>Target pre-boil volume (which follows the target batch size) - See Boil tab below</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="6" column="3">
+                     <widget class="SmartLabel" name="label_topUpKettle">
+                      <property name="contextMenuPolicy">
+                       <enum>Qt::CustomContextMenu</enum>
+                      </property>
+                      <property name="text">
+                       <string>Kettle top-up water</string>
+                      </property>
+                      <property name="buddy">
+                       <cstring>lineEdit_topUpKettle</cstring>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="6" column="4">
+                     <widget class="SmartLineEdit" name="lineEdit_topUpKettle">
+                      <property name="toolTip">
+                       <string>Water added to the kettle before the boil.  Leave blank if there is none (or, for a recipe without a mash, to add enough to give the pre-boil volume)</string>
                       </property>
                      </widget>
                     </item>
@@ -2402,6 +2426,8 @@
   <tabstop>lineEdit_batchSize</tabstop>
   <tabstop>value_preBoilSize</tabstop>
   <tabstop>lineEdit_efficiency</tabstop>
+  <tabstop>lineEdit_topUpFv</tabstop>
+  <tabstop>lineEdit_topUpKettle</tabstop>
   <tabstop>value_boilTime</tabstop>
   <tabstop>scrollArea_tables</tabstop>
   <tabstop>tabWidget_ingredients</tabstop>

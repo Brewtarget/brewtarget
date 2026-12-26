@@ -86,7 +86,6 @@ AddPropertyName(producer              )
 AddPropertyName(productId             )
 AddPropertyName(protein_pct           )
 AddPropertyName(recommendMash         )
-AddPropertyName(supplier              )
 AddPropertyName(type                  )
 AddPropertyName(viscosity_cP          )
 #undef AddPropertyName
@@ -145,7 +144,6 @@ public:
    static QString localisedName_productId             ();
    static QString localisedName_protein_pct           ();
    static QString localisedName_recommendMash         ();
-   static QString localisedName_supplier              ();
    static QString localisedName_type                  ();
    static QString localisedName_viscosity_cP          ();
 
@@ -258,8 +256,6 @@ public:
    Q_PROPERTY(double         color_srm              READ color_srm              WRITE setColor_srm                          )
    //! \brief Country or place of origin
    Q_PROPERTY(QString        origin                 READ origin                 WRITE setOrigin                             )
-   //! \brief The supplier.  NB: Not supported by BeerJSON (which does have Producer and Product ID)
-   Q_PROPERTY(QString        supplier               READ supplier               WRITE setSupplier                           )
    //! \brief The notes.
    Q_PROPERTY(QString        notes                  READ notes                  WRITE setNotes                              )
    /**
@@ -542,7 +538,6 @@ public:
    double  color_lovibond                             () const;
    double  color_srm                                  () const;
    QString origin                                     () const;
-   QString supplier                                   () const;
    QString notes                                      () const;
    std::optional<double>     coarseFineDiff_pct       () const;
    std::optional<double>     moisture_pct             () const;
@@ -661,7 +656,6 @@ public:
    void setColor_lovibond           (double                    const   val);
    void setColor_srm                (double                    const   val);
    void setOrigin                   (QString                   const & val);
-   void setSupplier                 (QString                   const & val);
    void setNotes                    (QString                   const & val);
    void setCoarseFineDiff_pct       (std::optional<double>     const   val);
    void setMoisture_pct             (std::optional<double>     const   val);
@@ -703,7 +697,6 @@ private:
    Type                      m_type                   = Type::Grain;
    double                    m_color_lovibond         = 0.0;
    QString                   m_origin                 = "";
-   QString                   m_supplier               = "";
    QString                   m_notes                  = "";
    std::optional<double>     m_coarseFineDiff_pct     = std::nullopt;
    std::optional<double>     m_moisture_pct           = std::nullopt;

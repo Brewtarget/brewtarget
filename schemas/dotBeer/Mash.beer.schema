@@ -36,6 +36,13 @@
       "description": "Initial grain temperature prior to the start of the mash.",
       "$ref": "Measurement.beer.schema#/$defs/Temperature"
     },
+    //
+    // As in BeerJSON, there are some things that BeerXML has on MASH that we deliberately don't have here:
+    //    - SPARGE_TEMP (temperature of the sparge water) and PH (pH of the sparge) would be a second way of saying the same
+    //      thing as `infuse_temperature` and `start_pH` on a `sparge` step.
+    //    - TUN_TEMP, TUN_WEIGHT, TUN_SPECIFIC_HEAT and EQUIP_ADJUST are about the brewer's equipment, and how they use it,
+    //      rather than about the mash.  The weight and specific heat of the mash tun are on Equipment.
+    //
     "notes": {
       "type": "string"
     },
@@ -88,7 +95,7 @@
               "$ref": "Measurement.beer.schema#/$defs/VolumePerMass"
             },
             "infuse_temperature": {
-              "description": "Temperature of the water for an infusion step -- typically calculated based on the current step, grain, and other settings.\n\nThis field is normally only meaningful when `step_type` is `infusion`.",
+              "description": "Temperature of the water added in an `infusion` or `sparge` step -- typically calculated based on the current step, grain, and other settings.  This is usually different from `start_temperature`, which is the target temperature of the mash (or, for a `sparge` step, of the grain bed) after the water has been added.\n\nThis field is normally only meaningful when `step_type` is `infusion` or `sparge`.",
               "$ref": "Measurement.beer.schema#/$defs/Temperature"
             }
           }

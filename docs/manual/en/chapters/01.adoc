@@ -100,6 +100,11 @@ include the 2021 BJCP guidelines, and you can add your own with menu:View[Styles
 you don't know yours, 70% is a reasonable guess for most systems; the brew log will tell you the real figure after your
 first brew day.
 
+You can usually leave the two top-up water fields blank.  *Kettle top-up water* is for water you add after the mash,
+before the boil.  (For a recipe with no mash, eg one that only uses extract, {app-name} assumes you add enough water to
+reach the pre-boil volume.)  *Fermenter top-up water* is for water you add after the boil to make up the batch size, eg
+because your kettle is too small to boil the whole batch.
+
 === Fermentables
 
 Click the plus button on the *Fermentables* tab to open the fermentable catalogue.  Type in the filter box to narrow the

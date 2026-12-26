@@ -21,15 +21,16 @@ no equipment, {app-name} assumes no losses.
 absorption* times the weight of grain in the mash).
 
 |Pre-boil volume
-|The wort from the mash, less the *Mash Tun Loss* and *Lauter Tun Loss*, plus any *Kettle top-up water*, plus the
-volume of any sugars or extracts added in the mash.
+|The wort from the mash, less the *Mash Tun Loss* and *Lauter Tun Loss*, plus the recipe's *Kettle top-up water* (if
+any), plus the volume of any sugars or extracts added in the mash.  For a recipe with no mash, if you leave the top-up
+water blank, it is assumed to be enough to reach the recipe's pre-boil volume.
 
 |Post-boil volume
 |The pre-boil volume, less the *Evaporation rate per hour* times the boil time.
 
 |Into the fermenter
-|The post-boil volume, plus any *final top-up water*, less the *Kettle to Fermentor Loss* and the wort absorbed by the
-hops in the kettle.
+|The post-boil volume, plus the recipe's *Fermenter top-up water* (if any), less the *Kettle to Fermentor Loss* and
+the wort absorbed by the hops in the kettle.
 
 |Packaged
 |The batch size, less the fermenter's *Deadspace Losses*, the beer absorbed by any dry hops, and the losses in the aging

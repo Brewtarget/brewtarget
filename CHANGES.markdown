@@ -66,6 +66,20 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 * If a BeerXML file can't be imported, the message now says what's wrong and on which line
 * When a recipe with yeast measured in packets is exported to BeerXML, the amount is converted to mass or volume if the
   yeast has a packet size.  (BeerXML has no way to say "2 packets", so other programs would read it as 2 liters.)
+* Top-up water (added to the kettle before the boil, or to the fermenter after it) is now part of the recipe rather than
+  the equipment, as the right amount depends on the recipe.  For recipes you already have, the amounts are copied from
+  their equipment when you upgrade.  In a recipe with no mash, if you leave the kettle top-up blank, we assume you add
+  enough water to reach the pre-boil volume.  BeerXML files are still read and written with top-up water as part of the
+  equipment, but it is ignored on equipment that is not part of a recipe
+* The boiling point of water is now a setting (on the Formulas tab of the options), instead of having to be set on each
+  equipment profile, as it depends on where you are rather than what equipment you have.  If you had changed it on your
+  equipment, the value is copied when you upgrade
+* Sparge temperature and sparge pH are no longer on the Legacy tab of the Mash Editor, as you can set them on the sparge
+  step itself.  When you upgrade, they are copied to any sparge steps that are missing them.  When Auto-Adjust replaces
+  sparge steps (eg because you changed from batch sparge to fly sparge), it now keeps their temperature
+* Fermentables no longer have a supplier as well as a producer.  When you upgrade, the supplier becomes the producer,
+  unless there already is one.  (If you want to record where you bought something, put it on the stock purchase.)  In
+  BeerXML files, the producer is written as the supplier as well, as that's where other programs expect to find it
 
 ### Bug Fixes
 * Prices in currencies that don't have 2 decimal places (eg Japanese yen, which has none, or Kuwaiti dinar, which has 3)
@@ -144,14 +158,25 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 * Numbers in dotBeer and BeerJSON files were rounded to 6 significant figures, so re-importing something you had
   exported could give you duplicates of, eg, equipment
 * Importing a recipe you already had sometimes gave you a duplicate, if it had additions at the same time that were
-  measured in different ways (eg calcium chloride by weight and lactic acid by volume).  Mashes and equipment created in
-  the program could also be duplicated if exported to a dotBeer file and then re-imported
+  measured in different ways (eg calcium chloride by weight and lactic acid by volume), or if you originally got it from a
+  different type of file (eg BeerXML instead of dotBeer).  Mashes and equipment created in the program could also be
+  duplicated if exported to a dotBeer file and then re-imported
+* Some things were lost when exporting to dotBeer: hop utilization (equipment); top-up water and aging details
+  (recipe); alkalinity (water); and projected OG (brew log).  This also meant that you could get duplicates if you
+  re-imported the file
+* Corrected some of the recipes that come with the software.  The recipes from the Canadian Homebrewers Association had no
+  sparge steps, so did not have enough water.  The "Bt: ... - Extract" recipes had all their hops, even bittering ones,
+  added after the boil.  (Recipes that you already have are not changed.)
+* A dotBeer file from exporting everything could not be read back in, because of mistakes in the default content: 103%
+  farnesene for Marynka hops, and missing decimal points in the gravities for the IPA Argenta style.  Also corrected the
+  maximum temperature for Spooky Saison yeast, which was 0°F.  All of these are corrected when you upgrade
 * A BeerJSON file could not be read back in if it was exported with a mash or fermentation that had no steps
 * When importing a recipe from BeerXML, the starting temperature and step names of its boil could come from a different
   recipe, if you had any recipes without a boil
 * Accented characters were shown wrongly in some of the default styles, yeasts and fermentables, eg "Kï¿½lsch" instead of
   "Kölsch".  Existing records are corrected when you upgrade
-* Exporting to BeerXML lost any characters not in the ISO-8859-1 character set, eg the first letter of "Žatec"
+* Exporting to BeerXML lost any characters not in the ISO-8859-1 character set, eg the first letter of "Žatec" or the
+  star in the "New ⭐" folder
 * Many Danish translations that had been lost in an earlier release have been restored
 
 ### Release Timestamp

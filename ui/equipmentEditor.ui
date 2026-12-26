@@ -212,40 +212,6 @@ Tabs</string>
          </property>
         </widget>
        </item>
-       <item row="8" column="5">
-        <widget class="SmartLabel" name="label_topUpWater">
-         <property name="contextMenuPolicy">
-          <enum>Qt::CustomContextMenu</enum>
-         </property>
-         <property name="text">
-          <string>Default final top-up water</string>
-         </property>
-         <property name="buddy">
-          <cstring>lineEdit_topUpWater</cstring>
-         </property>
-        </widget>
-       </item>
-       <item row="8" column="6">
-        <widget class="SmartLineEdit" name="lineEdit_topUpWater">
-        </widget>
-       </item>
-       <item row="9" column="5">
-        <widget class="SmartLabel" name="label_topUpKettle">
-         <property name="contextMenuPolicy">
-          <enum>Qt::CustomContextMenu</enum>
-         </property>
-         <property name="text">
-          <string>Default Kettle top-up water</string>
-         </property>
-         <property name="buddy">
-          <cstring>lineEdit_topUpKettle</cstring>
-         </property>
-        </widget>
-       </item>
-       <item row="9" column="6">
-        <widget class="SmartLineEdit" name="lineEdit_topUpKettle">
-        </widget>
-       </item>
 
        <item row="11" column="0">
         <widget class="InfoButton" name="infoButton_hopUtilization"></widget>
@@ -267,43 +233,13 @@ Tabs</string>
         <widget class="SmartLineEdit" name="lineEdit_hopUtilization">
         </widget>
        </item>
-       <item row="11" column="4">
-        <widget class="InfoButton" name="infoButton_boilingPoint"></widget>
-       </item>
-       <item row="11" column="5">
-        <widget class="SmartLabel" name="label_boilingPoint">
-         <property name="contextMenuPolicy">
-          <enum>Qt::CustomContextMenu</enum>
-         </property>
-         <property name="text">
-          <string>Boiling Point of Water</string>
-         </property>
-         <property name="buddy">
-          <cstring>lineEdit_boilingPoint</cstring>
-         </property>
-        </widget>
-       </item>
-       <item row="11" column="6">
-        <widget class="SmartLineEdit" name="lineEdit_boilingPoint">
-        </widget>
-       </item>
        <item row="12" column="1" colspan="2">
         <widget class="InfoText" name="infoText_hopUtilization">
          <property name="buddy">
           <cstring>infoButton_hopUtilization</cstring>
          </property>
          <property name="text">
-          <string>Adjustment factor for large batch hop utilization.  This value should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.</string>
-         </property>
-        </widget>
-       </item>
-       <item row="12" column="5" colspan="2">
-        <widget class="InfoText" name="infoText_boilingPoint">
-         <property name="buddy">
-          <cstring>infoButton_boilingPoint</cstring>
-         </property>
-         <property name="text">
-          <string>The default value is 100°C (212°F), but the actual value will vary with altitude.</string>
+          <string>How much bitterness you get from hops with this equipment, as a percentage of what the IBU formula predicts.  This should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.  You can also use it to fine-tune the calculated IBUs if you know (eg from lab measurements) that they are too high or too low for your brewery.</string>
          </property>
         </widget>
        </item>
@@ -1443,13 +1379,10 @@ Tabs</string>
   <tabstop>lineEdit_fvBatchSize</tabstop>
   <tabstop>lineEdit_kettleBoilSize</tabstop>
   <tabstop>lineEdit_kettleTrubChillerLoss</tabstop>
-  <tabstop>lineEdit_topUpKettle</tabstop>
-  <tabstop>lineEdit_topUpWater</tabstop>
   <tabstop>lineEdit_kettleEvaporationPerHour</tabstop>
   <tabstop>lineEdit_lauterTunDeadspaceLoss</tabstop>
   <tabstop>lineEdit_mashTunVolume</tabstop>
   <tabstop>lineEdit_hopUtilization</tabstop>
-  <tabstop>lineEdit_boilingPoint</tabstop>
   <tabstop>lineEdit_hopAbsorptionPellet</tabstop>
   <tabstop>lineEdit_hopAbsorptionLeaf</tabstop>
   <tabstop>lineEdit_grainAbsorption</tabstop>

@@ -55,6 +55,9 @@ private slots:
    //! \brief Things that aren't part of BeerXML, but that we want back when we read our own files
    void testRoundTripDetails();
 
+   //! \brief SUPPLIER on a fermentable is read as the producer if there isn't a PRODUCER, and we write producer as both
+   void testSupplier();
+
    //! \brief Files with the wrong encoding, or that aren't valid XML, but that we can nonetheless read
    void testPreprocessor_data();
    void testPreprocessor();

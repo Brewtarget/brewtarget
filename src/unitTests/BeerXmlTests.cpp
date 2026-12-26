@@ -424,8 +424,8 @@ void BeerXmlTests::testRepairs_data() {
    QTest::newRow("mash in Fahrenheit"  ) << steps({"104", "152", "168"}) << stepPath + "STEP_TEMP" << "40|66.667|75.556" << true;
    QTest::newRow("mash, display in F"  ) << inMash("<MASH_STEPS><MASH_STEP><STEP_TEMP>95</STEP_TEMP><DISPLAY_STEP_TEMP>95.0 F</DISPLAY_STEP_TEMP></MASH_STEP></MASH_STEPS>") << stepPath + "STEP_TEMP" << "35" << true;
    QTest::newRow("odd end temperature" ) << inMash("<MASH_STEPS><MASH_STEP><STEP_TEMP>74</STEP_TEMP><END_TEMP>111</END_TEMP></MASH_STEP></MASH_STEPS>") << stepPath + "*" << "74" << true;
-   QTest::newRow("grain stays Celsius" ) << inMash("<GRAIN_TEMP>22</GRAIN_TEMP><SPARGE_TEMP>168</SPARGE_TEMP>") << mashPath + "GRAIN_TEMP" << "22" << true;
-   QTest::newRow("sparge Fahrenheit"   ) << inMash("<GRAIN_TEMP>22</GRAIN_TEMP><SPARGE_TEMP>167</SPARGE_TEMP>") << mashPath + "SPARGE_TEMP" << "75" << true;
+   QTest::newRow("grain stays Celsius" ) << inMash("<GRAIN_TEMP>22</GRAIN_TEMP><SPARGE_TEMP>168</SPARGE_TEMP>") << mashPath + "GRAIN_TEMP" << "22" << false;
+   QTest::newRow("sparge Fahrenheit"   ) << inMash("<GRAIN_TEMP>22</GRAIN_TEMP><SPARGE_TEMP>167</SPARGE_TEMP>") << mashPath + "SPARGE_TEMP" << "75" << false;
    QTest::newRow("yeast in Fahrenheit" ) << inYeast("<MIN_TEMPERATURE>50</MIN_TEMPERATURE><MAX_TEMPERATURE>59</MAX_TEMPERATURE>") << yeastPath + "*[contains(name(), 'TEMPERATURE')]" << "10|15" << true;
    QTest::newRow("temperature unit"    ) << inYeast(QString::fromUtf8("<MAX_TEMPERATURE>68 °F</MAX_TEMPERATURE>")) << yeastPath + "MAX_TEMPERATURE" << "20" << true;
    QTest::newRow("ridiculous temp"     ) << inYeast("<MAX_TEMPERATURE>999</MAX_TEMPERATURE>") << yeastPath + "MAX_TEMPERATURE" << "" << true;
@@ -438,7 +438,7 @@ void BeerXmlTests::testRepairs_data() {
    QTest::newRow("volume display gal"  ) << inRecipe("<BATCH_SIZE>5</BATCH_SIZE><DISPLAY_BATCH_SIZE>5.0 gal</DISPLAY_BATCH_SIZE>") << recipePath + "BATCH_SIZE" << "18.92705892" << true;
    QTest::newRow("unknown unit"        ) << inRecipe("<BATCH_SIZE>20 firkins</BATCH_SIZE>") << recipePath + "BATCH_SIZE" << "" << true;
    QTest::newRow("time in days"        ) << inHop("<TIME>7 days</TIME>") << hopPath + "TIME" << "10080" << true;
-   QTest::newRow("pH missing dot"      ) << inMash("<PH>54</PH>") << mashPath + "PH" << "5.4" << true;
+   QTest::newRow("pH missing dot"      ) << inMash("<PH>54</PH>") << mashPath + "PH" << "5.4" << false;
    QTest::newRow("pH of zero"          ) << inMash("<PH>0</PH>") << mashPath + "PH" << "" << false;
    QTest::newRow("specific heat in SI" ) << inMash("<TUN_SPECIFIC_HEAT>1255.2</TUN_SPECIFIC_HEAT>") << mashPath + "TUN_SPECIFIC_HEAT" << "0.3" << true;
    QTest::newRow("fraction not percent") << inRecipe("<EFFICIENCY>0.72</EFFICIENCY>") << recipePath + "EFFICIENCY" << "72" << true;
@@ -674,6 +674,40 @@ void BeerXmlTests::testRoundTripDetails() {
    QVERIFY2(notesResult.succeeded, qPrintable(notesResult.message));
    QVERIFY(findByName<Hop>("Hop with CDATA"));
    QCOMPARE(findByName<Hop>("Hop with CDATA")->notes(), QString{"\nCitrus & <pine> flavor"});
+   return;
+}
+
+void BeerXmlTests::testSupplier() {
+   auto const fermentable = [](QString const & name, QString const & fields) {
+      return QString{
+         "<FERMENTABLE><NAME>%1</NAME><VERSION>1</VERSION><TYPE>Grain</TYPE><AMOUNT>0</AMOUNT><YIELD>80</YIELD>"
+         "<COLOR>3</COLOR>%2</FERMENTABLE>"
+      }.arg(name, fields);
+   };
+   ImportResult const result = importXml(
+      xmlHeader + QString{"<FERMENTABLES>%1%2%3%4</FERMENTABLES>"}.arg(
+         fermentable("Supplier only"     , "<SUPPLIER>Maltster A</SUPPLIER>"),
+         fermentable("Empty producer"    , "<SUPPLIER>Maltster B</SUPPLIER><PRODUCER></PRODUCER>"),
+         fermentable("Producer second"   , "<SUPPLIER>Shop</SUPPLIER><PRODUCER>Maltster C</PRODUCER>"),
+         fermentable("Producer first"    , "<PRODUCER>Maltster D</PRODUCER><SUPPLIER>Shop</SUPPLIER>")
+      ).toUtf8()
+   );
+   QVERIFY2(result.succeeded, qPrintable(result.message));
+   for (auto const & [name, expected] : std::initializer_list<std::pair<QString, QString>>{
+           {"Supplier only"  , "Maltster A"},
+           {"Empty producer" , "Maltster B"},
+           {"Producer second", "Maltster C"},
+           {"Producer first" , "Maltster D"}}) {
+      auto const imported = findByName<Fermentable>(name);
+      QVERIFY2(imported, qPrintable(name));
+      QCOMPARE(imported->producer(), expected);
+   }
+
+   // Other programs only know about SUPPLIER, so we should write that as well as our own PRODUCER
+   QByteArray const exported =
+      Exporter{}.add(QList<Fermentable const *>{findByName<Fermentable>("Producer first").get()}).contents();
+   QVERIFY2(exported.contains("<SUPPLIER>Maltster D</SUPPLIER>"), exported.constData());
+   QVERIFY2(exported.contains("<PRODUCER>Maltster D</PRODUCER>"), exported.constData());
    return;
 }
 

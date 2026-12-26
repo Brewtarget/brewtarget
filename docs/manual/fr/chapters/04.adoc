@@ -59,6 +59,10 @@ façon habituelle, en pourcentage de celle qu'ils donneraient s'ils étaient ajo
 
 Ces ajustements s'appliquent quelle que soit la formule d'IBU choisie.
 
+Le *Point d'ébullition de l'eau* est de 100 °C au niveau de la mer, mais baisse d'environ 1 °C tous les 300 m d'altitude ;
+modifiez-le donc si vous habitez en altitude.  Il limite la température de votre eau d'empâtage et, dans la formule SMPH,
+influe sur l'amertume que donnent les houblons pendant l'ébullition.
+
 === Langue
 
 Choisissez la langue des menus, boutons et messages de {app-name}.  La plus grande partie de la fenêtre change dès que

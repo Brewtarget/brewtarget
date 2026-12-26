@@ -44,6 +44,7 @@
 //===== (Note that we only need to add here names that have no section or are used in multiple places in the code) =====
 //===== (Note too that property names are often used as setting names and, in such cases, are not redefined here) ======
 #define AddSettingName(name) namespace PersistentSettings::Names { BtStringConst const name{#name}; }
+AddSettingName(boilingPoint_c)                    // See PhysicalConstants::boilingPointOfWater_c
 AddSettingName(check_version)
 AddSettingName(color_formula)
 AddSettingName(colorBarPathLength_cm)             // See BeerColorWidget

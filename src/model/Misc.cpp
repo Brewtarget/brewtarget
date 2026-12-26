@@ -120,7 +120,9 @@ bool Misc::compareWith(NamedEntity const & other, QList<BtStringConst const *> *
       AUTO_PROPERTY_COMPARE(this, rhs, m_productId, PropertyNames::Misc::productId, propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE(this, rhs, m_type     , PropertyNames::Misc::type     , propertiesThatDiffer) &&
       // These are not part of BeerJSON, but logically belong here too
-      AUTO_PROPERTY_COMPARE(this, rhs, m_waterAgentType       , PropertyNames::Misc::waterAgentType       , propertiesThatDiffer) &&
+      // We use the getter function here because it treats "not set" as "other" (see comments there)
+      (this->m_type != Misc::Type::WaterAgent ||
+       AUTO_PROPERTY_COMPARE_FN(this, rhs, waterAgentType, PropertyNames::Misc::waterAgentType, propertiesThatDiffer)) &&
       AUTO_PROPERTY_COMPARE(this, rhs, m_waterAgentPercentAcid, PropertyNames::Misc::waterAgentPercentAcid, propertiesThatDiffer)
    };
 

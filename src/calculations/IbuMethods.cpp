@@ -552,8 +552,8 @@ namespace {
     *         - Age of beer: 1 week, which is the default in [Calculator] and what Hosom uses in his worked examples
     *         - Hops: well-preserved, ie the alpha-acid rating is correct on brew day ([Calculator]'s "freshness
     *           factor", aka AA_decayfactor, is 1.0)
-    *         - Boiling point: 100°C, unless the caller supplies \c IbuCalculationParms::boilingPoint_c (from the
-    *           equipment)
+    *         - Boiling point: 100°C, unless the caller supplies \c IbuCalculationParms::boilingPoint_c (from
+    *           \c PersistentSettings::Names::boilingPoint_c)
     *
     *        We do not (yet) model dry hopping, which [Calculator] does (albeit, per Hosom, only as a rough
     *        approximation).
@@ -590,10 +590,8 @@ namespace {
       double constexpr beerAge_weeks            = 1.0;           // See comment above
       double constexpr hopFreshnessFactor       = 1.0;           // See comment above
 
-      double constexpr defaultBoilingPoint_c    = 100.0;
-
       double boilingPoint_c(IbuMethods::IbuCalculationParms const & parms) {
-         return parms.boilingPoint_c.value_or(defaultBoilingPoint_c);
+         return parms.boilingPoint_c.value_or(PhysicalConstants::boilingPointOfWater_c);
       }
 
       //! Malowicki's rate constant (per minute) for isomerization of alpha acids [13]

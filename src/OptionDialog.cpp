@@ -56,6 +56,7 @@
 #include "config.h"
 #include "database/Database.h"
 #include "measurement/Measurement.h"
+#include "measurement/PhysicalConstants.h"
 #include "measurement/Unit.h"
 #include "measurement/SystemOfMeasurement.h"
 #include "measurement/UnitSystem.h"
@@ -868,6 +869,11 @@ public:
       );
       this->m_self.ibuAdjustmentFirstWortDoubleSpinBox->setValue(amt * 100);
 
+      this->m_self.lineEdit_boilingPoint->setQuantity(
+         PersistentSettings::value_ck(PersistentSettings::Names::boilingPoint_c,
+                                      PhysicalConstants::boilingPointOfWater_c).toDouble()
+      );
+
       // Database stuff -- this looks weird, but trust me. We want SQLITE to be
       // the default for this field
       int const tmp = PersistentSettings::value_ck(PersistentSettings::Names::dbType,
@@ -1037,6 +1043,7 @@ OptionDialog::OptionDialog(QWidget * parent) :
    SMART_FIELD_INIT_FS(OptionDialog, label_defaultBatchSize_l  , lineEdit_defaultBatchSize_l  , double, Measurement::PhysicalQuantity::Volume, 2);
    SMART_FIELD_INIT_FS(OptionDialog, label_defaultPreBoilSize_l, lineEdit_defaultPreBoilSize_l, double, Measurement::PhysicalQuantity::Volume, 2);
    SMART_FIELD_INIT_FS(OptionDialog, label_defaultBoilTime     , lineEdit_defaultBoilTime     , double, Measurement::PhysicalQuantity::Time  , 0);
+   SMART_FIELD_INIT_FS(OptionDialog, label_boilingPoint        , lineEdit_boilingPoint        , double, Measurement::PhysicalQuantity::Temperature, 1);
    SMART_FIELD_INIT   (OptionDialog, label_defaultEfficiency   , lineEdit_defaultEfficiency   , Recipe, PropertyNames::Recipe::efficiency_pct, 1);
 
    // populate the combo boxes on the logging tab
@@ -1298,6 +1305,26 @@ void OptionDialog::saveFormulae() {
 
    PersistentSettings::insert_ck(PersistentSettings::Names::mashHopAdjustment     , ibuAdjustmentMashHopDoubleSpinBox->value() / 100);
    PersistentSettings::insert_ck(PersistentSettings::Names::firstWortHopAdjustment, ibuAdjustmentFirstWortDoubleSpinBox->value() / 100);
+
+   double const boilingPoint_c = this->lineEdit_boilingPoint->getNonOptCanonicalQty();
+   //
+   // Water boils at about 71°C at the top of Mount Everest, and just over 101°C by the Dead Sea.  I'm pretty sure
+   // no-ones ever going to be brewing at the former location, but it's a reference for our bounds here.
+   //
+   double constexpr minBoilingPoint_c =  70.0;
+   double constexpr maxBoilingPoint_c = 102.0;
+   if (minBoilingPoint_c <= boilingPoint_c && boilingPoint_c <= maxBoilingPoint_c) {
+      PersistentSettings::insert_ck(PersistentSettings::Names::boilingPoint_c, boilingPoint_c);
+   } else {
+      auto const display = [](double const temp_c) {
+         return Measurement::displayAmount(Measurement::Amount{temp_c, Measurement::Units::celsius}, 0);
+      };
+      QMessageBox::warning(this,
+                           tr("Boiling Point of Water"),
+                           tr("The boiling point of water should be between %1 and %2, so has not been changed.").arg(
+                              display(minBoilingPoint_c), display(maxBoilingPoint_c)
+                           ));
+   }
    return;
 }
 

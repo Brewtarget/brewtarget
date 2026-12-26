@@ -46,7 +46,6 @@ AddPropertyName(agingVesselLoss_l          )
 AddPropertyName(agingVesselNotes           )
 AddPropertyName(agingVesselType            )
 AddPropertyName(agingVesselVolume_l        )
-AddPropertyName(boilingPoint_c             )
 AddPropertyName(evapRate_pctHr             )
 AddPropertyName(fvBatchSize_l              )
 AddPropertyName(fvLoss_l                   )
@@ -91,8 +90,6 @@ AddPropertyName(packagingVesselLoss_l      )
 AddPropertyName(packagingVesselNotes       )
 AddPropertyName(packagingVesselType        )
 AddPropertyName(packagingVesselVolume_l    )
-AddPropertyName(topUpKettle_l              )
-AddPropertyName(topUpWater_l               )
 #undef AddPropertyName
 //=========================================== End of property name constants ===========================================
 //======================================================================================================================
@@ -185,7 +182,6 @@ public:
    static QString localisedName_agingVesselNotes           ();
    static QString localisedName_agingVesselType            ();
    static QString localisedName_agingVesselVolume_l        ();
-   static QString localisedName_boilingPoint_c             ();
    static QString localisedName_evapRate_pctHr             ();
    static QString localisedName_fvBatchSize_l       ();
    static QString localisedName_fvLoss_l            ();
@@ -230,8 +226,6 @@ public:
    static QString localisedName_packagingVesselNotes       ();
    static QString localisedName_packagingVesselType        ();
    static QString localisedName_packagingVesselVolume_l    ();
-   static QString localisedName_topUpKettle_l              ();
-   static QString localisedName_topUpWater_l               ();
    //
    // Aliases to make it easier to template various functions that are essentially the same across different NamedEntity
    // subclasses.
@@ -297,8 +291,6 @@ public:
    static constexpr double default_hopAbsorptionLeaf_LKg      = 5.0;
    static constexpr double default_mashTunSpecificHeat_calGC  = 0.0;
    static constexpr double default_mashTunWeight_kg           = 0.0;
-   static constexpr double default_topUpKettle_l              = 0.0;
-   static constexpr double default_topUpWater_l               = 0.0;
    //! @}
 
    //=================================================== PROPERTIES ====================================================
@@ -351,17 +343,6 @@ public:
     */
    Q_PROPERTY(std::optional<double> mashTunSpecificHeat_calGC READ mashTunSpecificHeat_calGC WRITE setMashTunSpecificHeat_calGC )
    /**
-    * \brief The top-up water in liters.               ⮜⮜⮜ Optional in BeerXML, not part of BeerJSON ⮞⮞⮞
-    *        The amount of top up water normally added just prior to starting fermentation.  Usually used for extract
-    *        brewing.
-    *
-    *        Note this is not stored in BeerJSON.  Instead, all water top-ups are part of the Recipe to which they
-    *        relate.
-    *
-    *        TODO: This should get moved to Recipe
-    */
-   Q_PROPERTY(std::optional<double> topUpWater_l          READ topUpWater_l          WRITE setTopUpWater_l          )
-   /**
     * \brief The loss to trub and chiller in liters.  ⮜⮜⮜ Optional in BeerXML but required in BeerJSON ⮞⮞⮞
     *
     *        The amount of wort normally lost during transition from the boiler to the fermentation vessel.  Includes
@@ -402,20 +383,19 @@ public:
     */
    Q_PROPERTY(double lauterTunDeadspaceLoss_l     READ lauterTunDeadspaceLoss_l     WRITE setLauterTunDeadspaceLoss_l     )
    /**
-    * \brief The kettle top up in liters.                                       ⮜⮜⮜ Optional in BeerXML.  Not supported in BeerJSON. ⮞⮞⮞
-    *        Amount normally added to the boil kettle before the boil.
-    *
-    *        Note this is not stored in BeerJSON.  Instead, all water top-ups are part of the Recipe to which they
-    *        relate.
-    *
-    *        TODO: Move to Recipe
-    */
-   Q_PROPERTY(std::optional<double>  topUpKettle_l         READ topUpKettle_l         WRITE setTopUpKettle_l         )
-   /**
-    * \brief The hop utilization factor. I do not believe this is used.         ⮜⮜⮜ Optional in BeerXML.  Not supported in BeerJSON. ⮞⮞⮞
+    * \brief The hop utilization factor.                                         ⮜⮜⮜ Optional in BeerXML.  Not supported in BeerJSON. ⮞⮞⮞
     *
     *        Large batch hop utilization.  This value should be 100% for batches less than 20 gallons, but may be higher
     *        (200% or more) for very large batch equipment.
+    *
+    *        This is a multiplier applied to the result of whichever IBU formula is in use (see
+    *        \c Recipe::ibuBreakdown).  It is here, rather than on \c Recipe, because it is about how the results of a
+    *        particular set of equipment differ from what the formula predicts.  Eg, a commercial brewer might have one
+    *        equipment profile for a pilot system and another for the main brewhouse, with different values of this
+    *        field, and scale recipes from one to the other.  Similarly, someone importing a recipe from another brewer
+    *        wants to use their own figure, not the one for the other brewer's kit.
+    *
+    *        In dotBeer, this is \c hop_utilization (added in dotBeer 1.3.0).
     */
    Q_PROPERTY(std::optional<double> hopUtilization_pct    READ hopUtilization_pct    WRITE setHopUtilization_pct    )
    /**
@@ -475,13 +455,6 @@ public:
     *        NB: Not part of BeerXML or BeerJSON
     */
    Q_PROPERTY(double                foundationVolume_l           READ foundationVolume_l           WRITE setFoundationVolume_l           )
-   /**
-    * \brief The boiling point of water in Celsius.  NB: Not part of BeerXML or BeerJSON
-    *
-    *        TODO: Again, this doesn't really belong on Equipment.  It's a function of the brewer's location rather than
-    *              the equipment itself.  We should move it to Options.
-    */
-   Q_PROPERTY(double boilingPoint_c        READ boilingPoint_c        WRITE setBoilingPoint_c        )
 
    /**
     * \brief The interior diameter of the kettle at the surface of the wort.  Used to calculate the surface area of wort
@@ -594,19 +567,16 @@ public:
    double                mashTunVolume_l            () const;
    std::optional<double> mashTunWeight_kg           () const;
    std::optional<double> mashTunSpecificHeat_calGC  () const;
-   std::optional<double> topUpWater_l               () const;
    double                kettleTrubChillerLoss_l    () const;
    std::optional<double> evapRate_pctHr             () const;
    std::optional<double> kettleEvaporationPerHour_l () const;
    double                lauterTunDeadspaceLoss_l   () const;
-   std::optional<double> topUpKettle_l              () const;
    std::optional<double> hopUtilization_pct         () const;
    QString               kettleNotes                () const;
    std::optional<double> grainAbsorption_LKg        () const;
    std::optional<double> hopAbsorptionPellet_LKg    () const;
    std::optional<double> hopAbsorptionLeaf_LKg      () const;
    double                foundationVolume_l         () const;
-   double                boilingPoint_c             () const;
    std::optional<double> kettleInternalDiameter_cm  () const;
    std::optional<double> kettleOpeningDiameter_cm   () const;
    // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞
@@ -648,19 +618,16 @@ public:
    void setMashTunVolume_l            (double                const   val);
    void setMashTunWeight_kg           (std::optional<double> const   val);
    void setMashTunSpecificHeat_calGC  (std::optional<double> const   val);
-   void setTopUpWater_l               (std::optional<double> const   val);
    void setKettleTrubChillerLoss_l    (double                const   val);
    void setEvapRate_pctHr             (std::optional<double> const   val);
    void setKettleEvaporationPerHour_l (std::optional<double> const   val);
    void setLauterTunDeadspaceLoss_l   (double                const   val);
-   void setTopUpKettle_l              (std::optional<double> const   val);
    void setHopUtilization_pct         (std::optional<double> const   val);
    void setKettleNotes                (QString               const & val);
    void setGrainAbsorption_LKg        (std::optional<double> const   val);
    void setHopAbsorptionPellet_LKg    (std::optional<double> const   val);
    void setHopAbsorptionLeaf_LKg      (std::optional<double> const   val);
    void setFoundationVolume_l         (double                const   val);
-   void setBoilingPoint_c             (double                const   val);
    void setKettleInternalDiameter_cm  (std::optional<double> const   val);
    void setKettleOpeningDiameter_cm   (std::optional<double> const   val);
    // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞
@@ -774,19 +741,21 @@ public:
     *        the boil.  (Kettle top-up water is part of the pre-boil volume, so does not change it.)
     *
     * \param boilTime_mins Defaults to an hour, which is what we use when we don't have a recipe to go on.
+    * \param topUpFv_l     See \c Recipe::topUpFv_l
     */
-   double calculatedPreBoilSize_l(double const boilTime_mins = 60.0) const;
+   double calculatedPreBoilSize_l(double const boilTime_mins = 60.0, double const topUpFv_l = 0.0) const;
 
    /**
     * \brief The pre-boil volume to use for a recipe with this equipment and the given boil time (eg when the user
     *        sets a recipe's equipment, or creates a new recipe).
     *
     *        If \c kettleBoilSize_l is what \c calculatedPreBoilSize_l gives for a 60 minute boil (which it will be if
-    *        we calculated it, eg on reading dotBeer or BeerJSON), then we recalculate it for \c boilTime_mins.
+    *        we calculated it, eg on reading dotBeer or BeerJSON), then we recalculate it for \c boilTime_mins and
+    *        \c topUpFv_l.
     *        Otherwise, \c kettleBoilSize_l was set by the user (or read from BeerXML), and we don't know what boil time
     *        it was meant for, so we return it unchanged.
     */
-   double defaultPreBoilSize_l(double const boilTime_mins) const;
+   double defaultPreBoilSize_l(double const boilTime_mins, double const topUpFv_l = 0.0) const;
 
    /**
     * \brief The hop absorption rate (in liters per kilogram, ie ml/g) to use for hops of the given form, as in dotBeer:
@@ -819,19 +788,16 @@ private:
    double                m_mashTunVolume_l           ;
    std::optional<double> m_mashTunWeight_kg          ;
    std::optional<double> m_mashTunSpecificHeat_calGC ;
-   std::optional<double> m_topUpWater_l              ;
    double                m_kettleTrubChillerLoss_l   ;
    std::optional<double> m_evapRate_pctHr            ;
    std::optional<double> m_kettleEvaporationPerHour_l;
    double                m_lauterTunDeadspaceLoss_l  ;
-   std::optional<double> m_topUpKettle_l             ;
    std::optional<double> m_hopUtilization_pct        ;
    QString               m_kettleNotes               ;
    std::optional<double> m_grainAbsorption_LKg       ;
    std::optional<double> m_hopAbsorptionPellet_LKg   ;
    std::optional<double> m_hopAbsorptionLeaf_LKg     ;
    double                m_foundationVolume_l        ;
-   double                m_boilingPoint_c            ;
    std::optional<double> m_kettleInternalDiameter_cm ;
    std::optional<double> m_kettleOpeningDiameter_cm  ;
    // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞

@@ -1579,9 +1579,24 @@ void SerializationTests::testReimport() {
    }
 
    //
-   // The dotBeer examples, which we imported in initTestClass, give us a good mixture of things to export
+   // The dotBeer examples, which we imported in initTestClass, plus the default content give us a good mixture of
+   // things to export
    //
-   QVERIFY(ObjectStoreWrapper::getAllRaw<Recipe>().size() > 0);
+   {
+      QString message;
+      QTextStream messageAsStream{&message};
+      QDir const dataDir{QDir{CONFIG_TEST_DATA_DIR}.filePath("../data")};
+      QStringList const contentFiles = dataDir.entryList({"DefaultContent*"}, QDir::Files, QDir::Name);
+      QVERIFY(contentFiles.size() >= 6);
+      for (QString const & contentFile : contentFiles) {
+         QString const filePath = dataDir.filePath(contentFile);
+         bool const succeeded =
+            contentFile.endsWith(".xml" ) ? BeerXML::getInstance().importFromXML("", filePath, messageAsStream) :
+            contentFile.endsWith(".json") ? BeerJson::import("", filePath, messageAsStream) :
+                                            DotBeer ::import("", filePath, messageAsStream);
+         QVERIFY2(succeeded, qPrintable(message));
+      }
+   }
 
    // We also want things that were created in the program, as these can have different default values
    auto fermentable = std::make_shared<Fermentable>("Reimport Test Fermentable");
@@ -1899,11 +1914,9 @@ void SerializationTests::testOmitEmptyOptionalFields() {
    ObjectStoreWrapper::insert(rated);
    ObjectStoreWrapper::insert(noted);
 
-   // A non-empty optional list must still be written.  This recipe's hop list stays empty, so the required HOPS
-   // wrapper and the optional MISCS list are checked on the same record.
+   // This recipe's hop list stays empty, but BeerXML requires HOPS anyway
    auto coriander = std::make_shared<Misc>("Coriander");
    ObjectStoreWrapper::insert(coriander);
-   // TIME is required on a BeerXML MISC.  An unset time is omitted, and the schema then rejects the record.
    auto const corianderAddition = std::make_shared<RecipeAdditionMisc>(*unrated, *coriander);
    corianderAddition->setAddAtTime_mins(5.0);
    unrated->addAddition(corianderAddition);
@@ -2034,8 +2047,8 @@ void SerializationTests::testOmitEmptyOptionalFields() {
       if (!recipeXml.contains("<BREWER></BREWER>")) {
          return QString{"Blank brewer was not written: %1"}.arg(recipeXml);
       }
-      if (recipeXml.contains("<MISCS>") != expectMiscs) {
-         return QString{"Miscs list was %1: %2"}.arg(expectMiscs ? "omitted" : "written for an empty list", recipeXml);
+      if (!recipeXml.contains("<MISCS>") || !recipeXml.contains("<WATERS>")) {
+         return QString{"A list that BeerXML requires, even when it's empty, was omitted: %1"}.arg(recipeXml);
       }
       if (expectMiscs && !recipeXml.contains("<NAME>Coriander</NAME>")) {
          return QString{"Misc addition was not written: %1"}.arg(recipeXml);
@@ -2455,7 +2468,8 @@ void SerializationTests::testYeastPacketSize() {
    }
 
    //
-   // We deliberately don't write packet size to BeerXML, as BeerXML has no concept of packets.
+   // We deliberately don't write packet size to BeerXML, as BeerXML has no concept of packets.  (But see
+   // BeerXmlTests::testAmounts for how we write amounts that are measured in packets.)
    //
    {
       QString const beerXmlFilePath = UnitTests::TestEnvironment::tempDir().filePath("yeastPacketSize.xml");
@@ -3232,6 +3246,8 @@ void SerializationTests::testBeerXmlExportNonAscii() {
    fermentable->setFineGrindYield_pct(80.0);
    fermentable->setNotes(notes);
    ObjectStoreWrapper::insert(fermentable);
+   // This is the same folder that we use for default content
+   fermentable->setContainedInFolderPath("/New ⭐");
 
    QString const filePath = UnitTests::TestEnvironment::tempDir().filePath("nonAscii.xml");
    {
@@ -3249,6 +3265,7 @@ void SerializationTests::testBeerXmlExportNonAscii() {
    QVERIFY2(std::all_of(contents.cbegin(), contents.cend(), [](char const c) { return static_cast<unsigned char>(c) < 0x80; }),
             contents.constData());
    QVERIFY2(contents.contains("<NAME>K&#246;lsch &#381;atec &#127866; &amp; &lt;Co&gt;</NAME>"), contents.constData());
+   QVERIFY2(contents.contains("<FOLDER_PATH>New &#11088;</FOLDER_PATH>"), contents.constData());
 
    //
    // Check we can read back what we wrote.  We change the ASCII part of the name so that it's not treated as a duplicate.
@@ -3267,5 +3284,213 @@ void SerializationTests::testBeerXmlExportNonAscii() {
    );
    QVERIFY2(reread, contents.constData());
    QCOMPARE(reread->notes(), notes);
+   QCOMPARE(reread->containedInFolderPath(), fermentable->containedInFolderPath());
+   return;
+}
+
+void SerializationTests::testBeerXmlTopUpWater() {
+   auto makeEquipment = [](QString const & name, QString const & topUpFields) {
+      return QString{
+         "<EQUIPMENT>\n"
+         " <NAME>%1</NAME><VERSION>1</VERSION><BOIL_SIZE>25</BOIL_SIZE><BATCH_SIZE>20</BATCH_SIZE>%2\n"
+         " <BOILING_POINT>95</BOILING_POINT>\n" // Written by older versions of our software, but now ignored
+         "</EQUIPMENT>\n"
+      }.arg(name, topUpFields);
+   };
+   auto makeRecipe = [&](QString const & name, QString const & topUpFields) {
+      return QString{
+         "<RECIPE>\n"
+         " <NAME>%1</NAME><VERSION>1</VERSION><TYPE>Extract</TYPE><BREWER>Test</BREWER>\n"
+         " <BATCH_SIZE>20</BATCH_SIZE><BOIL_SIZE>25</BOIL_SIZE><BOIL_TIME>60</BOIL_TIME><EFFICIENCY>70</EFFICIENCY>\n"
+         " <STYLE>\n"
+         "  <NAME>BeerXML Top-Up Test Style</NAME><VERSION>1</VERSION><CATEGORY>Test</CATEGORY>\n"
+         "  <CATEGORY_NUMBER>1</CATEGORY_NUMBER><STYLE_LETTER>A</STYLE_LETTER><STYLE_GUIDE>Test</STYLE_GUIDE>\n"
+         "  <TYPE>Ale</TYPE><OG_MIN>1.040</OG_MIN><OG_MAX>1.060</OG_MAX><FG_MIN>1.008</FG_MIN><FG_MAX>1.014</FG_MAX>\n"
+         "  <IBU_MIN>20</IBU_MIN><IBU_MAX>40</IBU_MAX><COLOR_MIN>4</COLOR_MIN><COLOR_MAX>10</COLOR_MAX>\n"
+         " </STYLE>\n"
+         " %2"
+         " <HOPS></HOPS><FERMENTABLES></FERMENTABLES><MISCS></MISCS><YEASTS></YEASTS><WATERS></WATERS>\n"
+         " <MASH>\n"
+         "  <NAME>BeerXML Top-Up Test Mash</NAME><VERSION>1</VERSION><GRAIN_TEMP>20</GRAIN_TEMP><MASH_STEPS></MASH_STEPS>\n"
+         " </MASH>\n"
+         "</RECIPE>\n"
+      }.arg(name, makeEquipment("BeerXML Top-Up Test Equipment", topUpFields));
+   };
+   auto importBeerXml = [](QString const & contents) {
+      QString const filePath = writeTempFile("topUpWater.xml",
+                                             "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" + contents);
+      QString message;
+      QTextStream messageStream{&message};
+      bool const succeeded = BeerXML::getInstance().importFromXML("", filePath, messageStream);
+      if (!succeeded) {
+         qCritical() << Q_FUNC_INFO << "Import failed:" << message;
+      }
+      return succeeded;
+   };
+   auto recipeNamed = [](QString const & name) {
+      return ObjectStoreWrapper::findFirstMatching<Recipe>(
+         [&name](std::shared_ptr<Recipe> rec) { return rec->name() == name; }
+      );
+   };
+
+   //
+   // Read in three recipes whose equipment differs only in its top-up water
+   //
+   QVERIFY(importBeerXml(
+      "<RECIPES>\n" +
+      makeRecipe("BeerXML Top-Up Test A", "<TOP_UP_KETTLE>12.5</TOP_UP_KETTLE><TOP_UP_WATER>7.25</TOP_UP_WATER>") +
+      makeRecipe("BeerXML Top-Up Test B", "<TOP_UP_KETTLE>15</TOP_UP_KETTLE>") +
+      makeRecipe("BeerXML Top-Up Test C", "") +
+      "</RECIPES>\n"
+   ));
+   auto const recipeA = recipeNamed("BeerXML Top-Up Test A");
+   auto const recipeB = recipeNamed("BeerXML Top-Up Test B");
+   auto const recipeC = recipeNamed("BeerXML Top-Up Test C");
+   QVERIFY(recipeA && recipeB && recipeC);
+   QCOMPARE(recipeA->topUpKettle_l().value_or(-1.0), 12.5 );
+   QCOMPARE(recipeA->topUpFv_l    ().value_or(-1.0),  7.25);
+   QCOMPARE(recipeB->topUpKettle_l().value_or(-1.0), 15.0 );
+   QVERIFY(!recipeB->topUpFv_l    ());
+   QVERIFY(!recipeC->topUpKettle_l());
+   QVERIFY(!recipeC->topUpFv_l    ());
+
+   // Since they no longer differ, there should only be one copy of the equipment
+   QCOMPARE(ObjectStoreWrapper::findAllMatching<Equipment>(
+      [](std::shared_ptr<Equipment> eq) { return eq->name().startsWith("BeerXML Top-Up Test Equipment"); }
+   ).size(), 1);
+   QCOMPARE(recipeA->getEquipmentId(), recipeB->getEquipmentId());
+   QCOMPARE(recipeA->getEquipmentId(), recipeC->getEquipmentId());
+
+   //
+   // When we write the recipes out, the top-up water should be inside the equipment
+   //
+   QString const exportFilePath = UnitTests::TestEnvironment::tempDir().filePath("topUpWaterExport.xml");
+   {
+      QFile outFile{exportFilePath};
+      QVERIFY(outFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+      BeerXML::getInstance().createXmlFile(outFile);
+      BeerXML::getInstance().toXml("", QList<Recipe const *>{recipeA.get(), recipeB.get(), recipeC.get()}, outFile);
+      BeerXML::getInstance().toXml("", QList<Equipment const *>{recipeA->equipment().get()}, outFile);
+   }
+   QString const exported = readFile(exportFilePath);
+   // Order of recipes is as above, then there is the free-standing equipment
+   QStringList const equipmentXml = [&exported]() {
+      QStringList results;
+      static QRegularExpression const regExp{"<EQUIPMENT>.*?</EQUIPMENT>", QRegularExpression::DotMatchesEverythingOption};
+      for (auto const & match : regExp.globalMatch(exported)) {
+         results.append(match.captured());
+      }
+      return results;
+   }();
+   QCOMPARE(equipmentXml.size(), 4);
+   QVERIFY2(equipmentXml.at(0).contains("<TOP_UP_KETTLE>12.5</TOP_UP_KETTLE>"), qPrintable(equipmentXml.at(0)));
+   QVERIFY2(equipmentXml.at(0).contains("<TOP_UP_WATER>7.25</TOP_UP_WATER>"  ), qPrintable(equipmentXml.at(0)));
+   QVERIFY2(equipmentXml.at(1).contains("<TOP_UP_KETTLE>15</TOP_UP_KETTLE>"  ), qPrintable(equipmentXml.at(1)));
+   QVERIFY2(!equipmentXml.at(1).contains("<TOP_UP_WATER"), qPrintable(equipmentXml.at(1)));
+   for (int const ii : {2, 3}) {
+      QVERIFY2(!equipmentXml.at(ii).contains("<TOP_UP_"), qPrintable(equipmentXml.at(ii)));
+   }
+   QCOMPARE(exported.count("<TOP_UP_"), 3);
+   QVERIFY(!exported.contains("BOILING_POINT"));
+
+   //
+   // Reading them back in should not give us anything new
+   //
+   auto const numRecipes    = ObjectStoreWrapper::getAll<Recipe   >().size();
+   auto const numEquipments = ObjectStoreWrapper::getAll<Equipment>().size();
+   {
+      QString message;
+      QTextStream messageStream{&message};
+      QVERIFY2(BeerXML::getInstance().importFromXML("", exportFilePath, messageStream), qPrintable(message));
+   }
+   QCOMPARE(ObjectStoreWrapper::getAll<Recipe   >().size(), numRecipes   );
+   QCOMPARE(ObjectStoreWrapper::getAll<Equipment>().size(), numEquipments);
+
+   //
+   // Free-standing equipment should still be read in OK
+   //
+   QVERIFY(importBeerXml(
+      "<EQUIPMENTS>\n" +
+      makeEquipment("BeerXML Top-Up Test Free-Standing", "<TOP_UP_KETTLE>12.5</TOP_UP_KETTLE>") +
+      "</EQUIPMENTS>\n"
+   ));
+   QVERIFY(equipmentNamed("BeerXML Top-Up Test Free-Standing"));
+   return;
+}
+
+void SerializationTests::testBeerXmlSpargeFields() {
+   //
+   // Mash with no sparge step, followed by one with two, of which the first is the one whose figures should get written
+   //
+   auto addStep = [](Mash & mash, MashStep::Type const type, double const temp_c, std::optional<double> const pH) {
+      auto step = std::make_shared<MashStep>(QString{"Step at %1"}.arg(temp_c));
+      step->setType(type);
+      step->setStartTemp_c(temp_c);
+      step->setStepTime_mins(15.0);
+      step->setStartAcidity_pH(pH);
+      mash.add(step);
+      return;
+   };
+   auto noSparge = std::make_shared<Mash>("BeerXML Sparge Test - no sparge");
+   ObjectStoreWrapper::insert(noSparge);
+   addStep(*noSparge, MashStep::Type::Infusion, 66.0, 5.4);
+   auto twoSparges = std::make_shared<Mash>("BeerXML Sparge Test - two sparges");
+   ObjectStoreWrapper::insert(twoSparges);
+   addStep(*twoSparges, MashStep::Type::Infusion   , 67.0, 5.4);
+   addStep(*twoSparges, MashStep::Type::BatchSparge, 77.0, 5.8);
+   addStep(*twoSparges, MashStep::Type::BatchSparge, 78.0, 6.0);
+   // If we know the temperature of the sparge water, that's what should be written, rather than the target for the
+   // grain bed
+   auto waterTemp = std::make_shared<Mash>("BeerXML Sparge Test - water temperature");
+   ObjectStoreWrapper::insert(waterTemp);
+   addStep(*waterTemp, MashStep::Type::FlySparge, 76.0, std::nullopt);
+   waterTemp->mashSteps().at(0)->setInfuseTemp_c(81.0);
+
+   QString const filePath = UnitTests::TestEnvironment::tempDir().filePath("spargeFields.xml");
+   {
+      QFile outFile{filePath};
+      QVERIFY(outFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+      BeerXML::getInstance().createXmlFile(outFile);
+      BeerXML::getInstance().toXml("", QList<Mash const *>{noSparge.get(), twoSparges.get(), waterTemp.get()}, outFile);
+   }
+   QString const exported = readFile(filePath);
+   QCOMPARE(exported.count("<SPARGE_TEMP>"), 2);
+   QCOMPARE(exported.count("<PH>"         ), 1);
+   QVERIFY2(exported.contains("<SPARGE_TEMP>77</SPARGE_TEMP>"), qPrintable(exported));
+   QVERIFY2(exported.contains("<SPARGE_TEMP>81</SPARGE_TEMP>"), qPrintable(exported));
+   QVERIFY2(exported.contains("<PH>5.8</PH>"                 ), qPrintable(exported));
+
+   //
+   // Files from other programs can have these fields in a mash that, as far as we can tell, has no sparge step.  Check
+   // we can read this OK, and that we don't make up a sparge step.
+   //
+   QString const importFilePath = writeTempFile(
+      "spargeFieldsImport.xml",
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+      "<MASHS>\n"
+      " <MASH>\n"
+      "  <NAME>BeerXML Sparge Test - import</NAME><VERSION>1</VERSION><GRAIN_TEMP>20</GRAIN_TEMP>\n"
+      "  <MASH_STEPS>\n"
+      "   <MASH_STEP>\n"
+      "    <NAME>Conversion</NAME><VERSION>1</VERSION><TYPE>Infusion</TYPE><INFUSE_AMOUNT>15</INFUSE_AMOUNT>\n"
+      "    <STEP_TEMP>66</STEP_TEMP><STEP_TIME>60</STEP_TIME>\n"
+      "   </MASH_STEP>\n"
+      "  </MASH_STEPS>\n"
+      "  <SPARGE_TEMP>74</SPARGE_TEMP><PH>5.8</PH>\n"
+      " </MASH>\n"
+      "</MASHS>\n"
+   );
+   QString message;
+   QTextStream messageStream{&message};
+   QVERIFY2(BeerXML::getInstance().importFromXML("", importFilePath, messageStream), qPrintable(message));
+   auto const imported = ObjectStoreWrapper::findFirstMatching<Mash>(
+      [](std::shared_ptr<Mash> mash) { return mash->name() == "BeerXML Sparge Test - import"; }
+   );
+   QVERIFY(imported);
+   QCOMPARE(imported->mashSteps().size(), 1);
+   QCOMPARE(imported->mashSteps().at(0)->startTemp_c(), 66.0);
+   QVERIFY(!imported->mashSteps().at(0)->startAcidity_pH());
+   QVERIFY(!imported->firstSpargeTemp_c());
+   QVERIFY(!imported->firstSpargePh());
    return;
 }

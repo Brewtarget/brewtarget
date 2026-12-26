@@ -483,6 +483,7 @@
               meant we could not read back our own export of a kettle that boils off more than 100 liters an hour.) -->
          <xs:element name="REAL_EVAP_RATE" type="VolumeInLiters" minOccurs="0" maxOccurs="1"/>
          <xs:element name="ABSORPTION" type="xs:decimal" minOccurs="0" maxOccurs="1"/>
+         <!-- We no longer write BOILING_POINT, as it's now a setting, but we need to be able to read files that have it -->
          <xs:element name="BOILING_POINT" type="TemperatureInCelsius" minOccurs="0" maxOccurs="1"/>
          <xs:element name="KETTLEINTERNALDIAMETER_CM" type="xs:decimal" minOccurs="0" maxOccurs="1"/>
          <xs:element name="KETTLEOPENINGDIAMETER_CM"  type="xs:decimal" minOccurs="0" maxOccurs="1"/>

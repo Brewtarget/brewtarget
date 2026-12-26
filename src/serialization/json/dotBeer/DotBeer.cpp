@@ -484,6 +484,8 @@ namespace {
       // Type                                                 XPath          Q_PROPERTY                             Value Decoder
       {JsonRecordDefinition::FieldType::MeasurementWithUnits, "calcium"    , PropertyNames::Water::calcium_ppm    , &DOT_BEER_MASS_FRACT_OR_CONC_UNIT_MAPPER},
       {JsonRecordDefinition::FieldType::MeasurementWithUnits, "bicarbonate", PropertyNames::Water::bicarbonate_ppm, &DOT_BEER_MASS_FRACT_OR_CONC_UNIT_MAPPER},
+      {JsonRecordDefinition::FieldType::MeasurementWithUnits, "alkalinity" , PropertyNames::Water::alkalinity_ppm , &DOT_BEER_MASS_FRACT_OR_CONC_UNIT_MAPPER}, // Added in dotBeer 1.3.0
+      {JsonRecordDefinition::FieldType::Bool                , "alkalinity_as_bicarbonate", PropertyNames::Water::alkalinityAsHCO3}, // Added in dotBeer 1.3.0; see also tidyJson<Water>
       {JsonRecordDefinition::FieldType::MeasurementWithUnits, "carbonate"  , PropertyNames::Water::carbonate_ppm  , &DOT_BEER_MASS_FRACT_OR_CONC_UNIT_MAPPER},
       {JsonRecordDefinition::FieldType::MeasurementWithUnits, "potassium"  , PropertyNames::Water::potassium_ppm  , &DOT_BEER_MASS_FRACT_OR_CONC_UNIT_MAPPER},
       {JsonRecordDefinition::FieldType::MeasurementWithUnits, "iron"       , PropertyNames::Water::iron_ppm       , &DOT_BEER_MASS_FRACT_OR_CONC_UNIT_MAPPER},
@@ -571,6 +573,7 @@ namespace {
       // Type                                                 XPath                Q_PROPERTY                        Value Decoder
       {JsonRecordDefinition::FieldType::Bool                , "locked"           , PropertyNames::LockablePropertyBase::locked},  // Added in dotBeer 1.1.0
       {JsonRecordDefinition::FieldType::MeasurementWithUnits, "grain_temperature", PropertyNames::Mash::grainTemp_c, &DOT_BEER_TEMPERATURE_UNIT_MAPPER},
+      // Next three added in dotBeer 1.3.0
       {JsonRecordDefinition::FieldType::String              , "notes"            , PropertyNames::Mash::notes      },
       // mash_steps has minItems: 1, so an empty list would still not validate.  No sentinel; omitted when empty.
       {JsonRecordDefinition::FieldType::ListOfRecords       , "mash_steps"       , PropertyNames::StepOwnerBase::steps, &DOT_BEER_RECORD_DEFN<MashStep>},
@@ -645,6 +648,7 @@ namespace {
       {JsonRecordDefinition::FieldType::MeasurementWithUnits, "hop_absorption_rate/pellet"       , PropertyNames::Equipment::hopAbsorptionPellet_LKg    , &DOT_BEER_VOLUME_PER_MASS_UNIT_MAPPER},  // Added in dotBeer 1.2.0
       {JsonRecordDefinition::FieldType::MeasurementWithUnits, "hop_absorption_rate/leaf"         , PropertyNames::Equipment::hopAbsorptionLeaf_LKg      , &DOT_BEER_VOLUME_PER_MASS_UNIT_MAPPER},  // Added in dotBeer 1.2.0
       {JsonRecordDefinition::FieldType::MeasurementWithUnits, "foundation_volume"                , PropertyNames::Equipment::foundationVolume_l         , &DOT_BEER_VOLUME_UNIT_MAPPER         },
+      {JsonRecordDefinition::FieldType::SingleUnitValue     , "hop_utilization"                  , PropertyNames::Equipment::hopUtilization_pct       , &DOT_BEER_PERCENT_UNIT               },  // Added in dotBeer 1.3.0
       {JsonRecordDefinition::FieldType::String              , "hlt/vessel_type"                  , PropertyNames::Equipment::hltType                    },
       {JsonRecordDefinition::FieldType::MeasurementWithUnits, "hlt/max_volume"                   , PropertyNames::Equipment::hltVolume_l                , &DOT_BEER_VOLUME_UNIT_MAPPER       },
       {JsonRecordDefinition::FieldType::MeasurementWithUnits, "hlt/loss"                         , PropertyNames::Equipment::hltLoss_l                  , &DOT_BEER_VOLUME_UNIT_MAPPER       },
@@ -840,6 +844,7 @@ namespace {
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "expected_mash_final_temperature", PropertyNames::BrewLog::expectedMashFinalTemp_c      , &DOT_BEER_TEMPERATURE_UNIT_MAPPER},
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "measured_mash_final_temperature", PropertyNames::BrewLog::measuredMashFinalTemp_c      , &DOT_BEER_TEMPERATURE_UNIT_MAPPER},
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "expected_original_gravity"      , PropertyNames::BrewLog::expectedOriginalGravity_sg   , &DOT_BEER_DENSITY_UNIT_MAPPER    },
+         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "projected_original_gravity"     , PropertyNames::BrewLog::forecastOriginalGravity_sg   , &DOT_BEER_DENSITY_UNIT_MAPPER    }, // Added in dotBeer 1.3.0
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "measured_original_gravity"      , PropertyNames::BrewLog::measuredOriginalGravity_sg   , &DOT_BEER_DENSITY_UNIT_MAPPER    },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "measured_post_boil_volume"      , PropertyNames::BrewLog::measuredPostBoilVolume_l     , &DOT_BEER_VOLUME_UNIT_MAPPER     },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "expected_volume_into_fv"        , PropertyNames::BrewLog::expectedVolumeIntoFv_l       , &DOT_BEER_VOLUME_UNIT_MAPPER     },
@@ -899,6 +904,8 @@ namespace {
          // NB: Recipe::fgCalcUsesMash is also deliberately not stored in dotBeer, as it is a preference about how we
          //     calculate FG, not part of the recipe
          {JsonRecordDefinition::FieldType::SingleUnitValue     , "target_mash_pH"         , PropertyNames::Recipe::targetMashAcidity_pH, &DOT_BEER_ACIDITY_UNIT   },
+         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "top_up_water/kettle"             , PropertyNames::Recipe::topUpKettle_l, &DOT_BEER_VOLUME_UNIT_MAPPER}, // Added in dotBeer 1.3.0
+         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "top_up_water/fermentation_vessel", PropertyNames::Recipe::topUpFv_l    , &DOT_BEER_VOLUME_UNIT_MAPPER}, // Added in dotBeer 1.3.0
          {JsonRecordDefinition::FieldType::Bool                , "water_treated_separately", PropertyNames::Recipe::waterTreatedSeparately}, // Added in dotBeer 1.2.0
          {JsonRecordDefinition::FieldType::LocalId             , "mash_id"                , PropertyNames::Recipe::mashId        , &Mash::staticMetaObject},
          {JsonRecordDefinition::FieldType::String              , "notes"                  , PropertyNames::Recipe::notes         },
@@ -916,6 +923,9 @@ namespace {
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "color_estimate"         , PropertyNames::Recipe::color_srm     , &DOT_BEER_COLOR_UNIT_MAPPER  },
          {JsonRecordDefinition::FieldType::SingleUnitValue     , "beer_pH"                , PropertyNames::Recipe::beerAcidity_pH, &DOT_BEER_ACIDITY_UNIT       },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "carbonation"            , PropertyNames::Recipe::carbonation_vols, &DOT_BEER_CARBONATION_UNIT_MAPPER},
+         // Next two added in dotBeer 1.3.0
+         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "aging/time"             , PropertyNames::Recipe::age_mins         , &DOT_BEER_TIME_UNIT_MAPPER},
+         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "aging/temperature"      , PropertyNames::Recipe::ageTemp_c        , &DOT_BEER_TEMPERATURE_UNIT_MAPPER},
          {JsonRecordDefinition::FieldType::SingleUnitValue     , "apparent_attenuation"   , PropertyNames::Recipe::apparentAttenuation_pct,
                                                                                             &DOT_BEER_PERCENT_UNIT                       },
          {JsonRecordDefinition::FieldType::LocalId             , "fermentation_id"        , PropertyNames::Recipe::fermentationId, &Fermentation::staticMetaObject},
@@ -1418,6 +1428,19 @@ namespace {
    template<> void tidyJson<Style>(boost::json::array & outputArray) {
       JsonUtils::removeIncompleteRanges(outputArray, {"original_gravity", "final_gravity", "ibu", "color",
                                                       "carbonation", "alcohol_by_volume"});
+      return;
+   }
+
+   //
+   // There's no point saying how alkalinity is expressed if there isn't any
+   //
+   template<> void tidyJson<Water>(boost::json::array & outputArray) {
+      for (auto & waterValue : outputArray) {
+         auto & water = waterValue.as_object();
+         if (!water.contains("alkalinity")) {
+            water.erase("alkalinity_as_bicarbonate");
+         }
+      }
       return;
    }
 

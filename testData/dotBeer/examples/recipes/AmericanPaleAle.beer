@@ -212,6 +212,9 @@
         "sulfate": { "unit": "ppm", "value": 40 },
         "chloride": { "unit": "ppm", "value": 25 },
         "bicarbonate": { "unit": "ppm", "value": 180 },
+        // This is how alkalinity is shown on the water company's report.  It is the same thing as the 180 ppm of bicarbonate.
+        "alkalinity": { "unit": "ppm", "value": 147.5 },
+        "alkalinity_as_bicarbonate": false,
         "carbonate": { "unit": "ppm", "value": 0 },
         "potassium": { "unit": "ppm", "value": 2 },
         "nitrate": { "unit": "mg/l", "value": 10 },
@@ -269,7 +272,9 @@
             "name": "Batch Sparge",
             "step_type": "sparge",
             "amount": { "unit": "l", "value": 12.0 },
+            "infuse_temperature": { "unit": "C", "value": 80.0 },
             "start_temperature": { "unit": "C", "value": 76.0 },
+            "start_pH": { "unit": "pH", "value": 5.8 },
             "step_time": { "unit": "min", "value": 15 }
           }
         ]
@@ -409,6 +414,7 @@
           "pellet": { "unit": "l/kg", "value": 7.0 },
           "leaf": { "unit": "floz/oz", "value": 4.8 }
         },
+        "hop_utilization": { "unit": "%", "value": 100 },
         "hlt": {
           "vessel_type": "Electric urn",
           "max_volume": { "unit": "l", "value": 30 },
@@ -470,6 +476,10 @@
         "ro_water_mash": { "unit": "%", "value": 50.0 },
         "ro_water_sparge": { "unit": "%", "value": 50.0 },
         "target_mash_pH": { "unit": "pH", "value": 5.35 },
+        "top_up_water": {
+          "kettle": { "unit": "l", "value": 0 },
+          "fermentation_vessel": { "unit": "l", "value": 0 }
+        },
         "mash_id": "mash_single_infusion",
         "boil_id": "boil_60_whirlpool",
         "fermentation_id": "ferm_ale_two_stage",
@@ -578,6 +588,10 @@
         "color_estimate": { "unit": "SRM", "value": 8.5 },
         "beer_pH": { "unit": "pH", "value": 4.3 },
         "carbonation": { "unit": "vols", "value": 2.5 },
+        "aging": {
+          "time": { "unit": "week", "value": 2 },
+          "temperature": { "unit": "C", "value": 12.0 }
+        },
         "apparent_attenuation": { "unit": "%", "value": 78.8 },
         "taste": {
           "notes": "Bright citrus aroma, firm but clean bitterness.  Could use slightly more body.",
@@ -616,6 +630,7 @@
             "expected_mash_final_temperature": { "unit": "C", "value": 65.0 },
             "measured_mash_final_temperature": { "unit": "C", "value": 64.5 },
             "expected_original_gravity": { "unit": "sg", "value": 1.052 },
+            "projected_original_gravity": { "unit": "sg", "value": 1.0515 },
             "measured_original_gravity": { "unit": "sg", "value": 1.051 },
             "measured_post_boil_volume": { "unit": "l", "value": 24.0 },
             "expected_volume_into_fv": { "unit": "l", "value": 21.0 },

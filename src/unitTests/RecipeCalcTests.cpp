@@ -143,7 +143,6 @@ void RecipeCalcTests::recipeCalcTest_allGrain() {
    ObjectStoreWrapper::insert(singleConversion);
    singleConversion->setName("Single Conversion");
    singleConversion->setGrainTemp_c(20.0);
-   singleConversion->setSpargeTemp_c(80.0);
    auto singleConversion_convert = std::make_shared<MashStep>();
    singleConversion_convert->setName("Conversion");
    singleConversion_convert->setType(MashStep::Type::Infusion);
@@ -338,7 +337,6 @@ void RecipeCalcTests::postBoilLossOgTest() {
    ObjectStoreWrapper::insert(singleConversion);
    singleConversion->setName("Single Conversion");
    singleConversion->setGrainTemp_c(20.0);
-   singleConversion->setSpargeTemp_c(80.0);
 
    auto singleConversion_convert = std::make_shared<MashStep>();
    singleConversion_convert->setName("Conversion");
@@ -471,6 +469,16 @@ void RecipeCalcTests::testDefaultRecipes() {
          }
       }
       actualResults.append(columns.join(';'));
+
+      //
+      // This is a check on the default content rather than on the calculations.  We used to have some recipes with a
+      // mash step missing, which meant there was not enough water in them.
+      //
+      if (!(std::abs(recipe->finalVolume_l() - recipe->batchSize_l()) <= 0.15 * recipe->batchSize_l())) {
+         differences.append(QString{"%1: final volume is %2 L but batch size is %3 L"}.arg(recipeName)
+                                                                                      .arg(recipe->finalVolume_l())
+                                                                                      .arg(recipe->batchSize_l()));
+      }
    }
 
    //
@@ -2364,8 +2372,6 @@ void RecipeCalcTests::testMashWaterVolumes() {
       equipment->setMashTunLoss_l(mashTunLoss_l);
       equipment->setLauterTunVolume_l(lauterTunVolume_l);
       equipment->setLauterTunDeadspaceLoss_l(lauterTunLoss_l);
-      equipment->setTopUpKettle_l(0.0);
-      equipment->setTopUpWater_l(0.0);
       equipment->setKettleTrubChillerLoss_l(0.0);
       equipment->setKettleEvaporationPerHour_l(3.0);
       ObjectStoreWrapper::insert(equipment);
@@ -2527,8 +2533,6 @@ void RecipeCalcTests::testBrewLogVolumes() {
    equipment->setFoundationVolume_l(0.0);
    equipment->setMashTunLoss_l(mashTunLoss_l);
    equipment->setLauterTunVolume_l(0.0);
-   equipment->setTopUpKettle_l(0.0);
-   equipment->setTopUpWater_l(0.0);
    equipment->setKettleTrubChillerLoss_l(kettleLoss_l);
    equipment->setKettleEvaporationPerHour_l(evaporation_l);
    ObjectStoreWrapper::insert(equipment);
@@ -2632,8 +2636,6 @@ void RecipeCalcTests::testKettleHopAbsorption() {
 
    auto equipment = std::make_shared<Equipment>("Kettle hop absorption");
    equipment->setFvBatchSize_l(batchSize_l);
-   equipment->setTopUpWater_l(0.0);
-   equipment->setTopUpKettle_l(0.0);
    equipment->setKettleTrubChillerLoss_l(kettleLoss_l);
    equipment->setKettleEvaporationPerHour_l(evaporation_l);
    equipment->setHopAbsorptionPellet_LKg(pelletRate_LKg);
@@ -2728,8 +2730,6 @@ void RecipeCalcTests::testPreBoilFollowsBatchSize() {
 
    auto equipment = std::make_shared<Equipment>("Pre-boil follows batch size");
    equipment->setFvBatchSize_l(batchSize_l);
-   equipment->setTopUpWater_l(0.0);
-   equipment->setTopUpKettle_l(0.0);
    equipment->setKettleTrubChillerLoss_l(kettleLoss_l);
    equipment->setKettleEvaporationPerHour_l(evaporation_l);
    equipment->setHopAbsorptionPellet_LKg(pelletRate_LKg);
@@ -3030,19 +3030,36 @@ void RecipeCalcTests::testEquipmentDefaultVolumes() {
       npb.insert(PropertyNames::Equipment::fvVolume_l                , 30.0);
       npb.insert(PropertyNames::Equipment::fvBatchSize_l             , 21.0);
       npb.insert(PropertyNames::Equipment::kettleTrubChillerLoss_l   , 1.0);
-      npb.insert(PropertyNames::Equipment::topUpWater_l              , QVariant::fromValue(std::optional<double>{2.0}));
       npb.insert(PropertyNames::Equipment::kettleEvaporationPerHour_l, QVariant::fromValue(std::optional<double>{4.0}));
       Equipment const equipment{npb};
       QVERIFY(fuzzyComp(equipment.kettleVolume_l()  , 40.0, 0.0001));
       QVERIFY(fuzzyComp(equipment.fvVolume_l()      , 30.0, 0.0001));
       QVERIFY(fuzzyComp(equipment.fvBatchSize_l()   , 21.0, 0.0001));
-      // Top-up water in the fermentor means less needs to come out of the kettle
-      QVERIFY(fuzzyComp(equipment.kettleBoilSize_l(), 21.0 + 1.0 - 2.0 + 4.0, 0.0001));
+      QVERIFY(fuzzyComp(equipment.kettleBoilSize_l(), 21.0 + 1.0 + 4.0, 0.0001));
       // Longer boil, more boil-off
-      QVERIFY(fuzzyComp(equipment.calculatedPreBoilSize_l(90.0), 21.0 + 1.0 - 2.0 + 6.0, 0.0001));
-      // We calculated the default pre-boil volume, so we know how to adjust it for a recipe's boil time
-      QVERIFY(fuzzyComp(equipment.defaultPreBoilSize_l(90.0), 21.0 + 1.0 - 2.0 + 6.0, 0.0001));
-      QVERIFY(fuzzyComp(equipment.defaultPreBoilSize_l(60.0), 21.0 + 1.0 - 2.0 + 4.0, 0.0001));
+      QVERIFY(fuzzyComp(equipment.calculatedPreBoilSize_l(90.0), 21.0 + 1.0 + 6.0, 0.0001));
+      // Top-up water in the fermentor means less needs to come out of the kettle
+      QVERIFY(fuzzyComp(equipment.calculatedPreBoilSize_l(90.0, 2.0), 21.0 + 1.0 - 2.0 + 6.0, 0.0001));
+      // We calculated the default pre-boil volume, so we know how to adjust it for a recipe's boil time and top-up
+      // water
+      QVERIFY(fuzzyComp(equipment.defaultPreBoilSize_l(90.0), 21.0 + 1.0 + 6.0, 0.0001));
+      QVERIFY(fuzzyComp(equipment.defaultPreBoilSize_l(60.0), 21.0 + 1.0 + 4.0, 0.0001));
+      QVERIFY(fuzzyComp(equipment.defaultPreBoilSize_l(90.0, 2.0), 21.0 + 1.0 - 2.0 + 6.0, 0.0001));
+   }
+   //
+   // dotBeer: kettle too small to boil the whole batch, so the default pre-boil volume should be what fits in the
+   // kettle
+   //
+   {
+      NamedParameterBundle npb{NamedParameterBundle::OperationMode::NotStrict};
+      npb.insert(PropertyNames::NamedEntity::name                    , QString{"Default Volumes - partial boil"});
+      npb.insert(PropertyNames::Equipment::kettleVolume_l            , 13.0);
+      npb.insert(PropertyNames::Equipment::fvVolume_l                , 25.0);
+      npb.insert(PropertyNames::Equipment::fvBatchSize_l             , 21.0);
+      npb.insert(PropertyNames::Equipment::kettleEvaporationPerHour_l, QVariant::fromValue(std::optional<double>{3.0}));
+      Equipment const equipment{npb};
+      QVERIFY(fuzzyComp(equipment.kettleBoilSize_l()        , 13.0, 0.0001));
+      QVERIFY(fuzzyComp(equipment.defaultPreBoilSize_l(90.0), 13.0, 0.0001));
    }
    //
    // Loading from the database: all fields are present, so an explicit 0 (eg a capacity the user doesn't know) is
@@ -4234,5 +4251,101 @@ void RecipeCalcTests::testPotentialYield() {
    QCOMPARE(fermentable.effectiveFineGrindYield_pct().value_or(-1.0), 0.0);
    fermentable.setPotentialYield_sg(0.0);
    QCOMPARE(fermentable.effectiveFineGrindYield_pct().value_or(-1.0), 0.0);
+   return;
+}
+
+void RecipeCalcTests::testTopUpWater() {
+   double constexpr tolerance = 0.0001;
+   double constexpr batchSize_l   = 20.0;
+   double constexpr preBoilSize_l = 13.0;
+   double constexpr boilOff_l     =  3.0; // Per hour, and we have a one-hour boil
+   double constexpr topUpFv_l     = batchSize_l - (preBoilSize_l - boilOff_l);
+
+   //
+   // Partial boil of an extract recipe, with equipment that doesn't have any losses
+   //
+   auto equipment = std::make_shared<Equipment>("Top-up water test equipment");
+   equipment->setFvBatchSize_l(batchSize_l);
+   equipment->setKettleBoilSize_l(preBoilSize_l);
+   equipment->setKettleEvaporationPerHour_l(boilOff_l);
+   equipment->setKettleTrubChillerLoss_l(0.0);
+   ObjectStoreWrapper::insert(equipment);
+
+   auto extract = std::make_shared<Fermentable>("Top-up water test extract");
+   extract->setType(Fermentable::Type::Extract);
+   extract->setFineGrindYield_pct(80.0);
+   ObjectStoreWrapper::insert(extract);
+
+   auto recipe = std::make_shared<Recipe>("Top-up water test recipe");
+   ObjectStoreWrapper::insert(recipe);
+   recipe->setBatchSize_l(batchSize_l);
+   recipe->setEquipment(equipment);
+   auto boil = recipe->nonOptBoil();
+   boil->setPreBoilSize_l(preBoilSize_l);
+   boil->setBoilTime_mins(60.0);
+
+   auto addFermentable = [&](Fermentable & fermentable) {
+      auto addition = std::make_shared<RecipeAdditionFermentable>(fermentable.name());
+      addition->setFermentable(&fermentable);
+      addition->setStage(RecipeAddition::Stage::Mash);
+      addition->setQuantity(3.0);
+      addition->setMeasure(Measurement::PhysicalQuantity::Mass);
+      return recipe->addAddition(addition);
+   };
+   addFermentable(*extract);
+   double const extractVolume_l = recipe->postMashAdditionVolume_l();
+   QVERIFY(extractVolume_l > 1.0);
+
+   //
+   // With no top-up water set and no mash, we assume enough water gets added to the kettle to give the pre-boil volume.
+   // We don't make any assumption about adding water to the fermenter.
+   //
+   QVERIFY(!recipe->topUpKettle_l());
+   QVERIFY(!recipe->topUpFv_l());
+   QVERIFY(fuzzyComp(recipe->kettleTopUp_l()            , preBoilSize_l - extractVolume_l, tolerance));
+   QVERIFY(fuzzyComp(recipe->calculatedPreBoilVolume_l(), preBoilSize_l                  , tolerance));
+   QVERIFY(fuzzyComp(recipe->finalVolume_l()            , preBoilSize_l - boilOff_l      , tolerance));
+
+   //
+   // Water added to the fermenter changes the volume there, but not the pre-boil volume
+   //
+   recipe->setTopUpFv_l(topUpFv_l);
+   QVERIFY(fuzzyComp(recipe->calculatedPreBoilVolume_l(), preBoilSize_l, tolerance));
+   QVERIFY(fuzzyComp(recipe->finalVolume_l()            , batchSize_l  , tolerance));
+
+   //
+   // If the kettle top-up is set, we use it
+   //
+   recipe->setTopUpKettle_l(9.0);
+   QVERIFY(fuzzyComp(recipe->kettleTopUp_l()            , 9.0                                          , tolerance));
+   QVERIFY(fuzzyComp(recipe->calculatedPreBoilVolume_l(), 9.0 + extractVolume_l                        , tolerance));
+   QVERIFY(fuzzyComp(recipe->finalVolume_l()            , 9.0 + extractVolume_l - boilOff_l + topUpFv_l, tolerance));
+
+   //
+   // Top-up water belongs to the recipe, so it's copied with it, matters when comparing recipes, and doesn't change
+   // with the equipment.  But not set is the same as 0.
+   //
+   Recipe copy{*recipe};
+   QVERIFY(copy == *recipe);
+   QVERIFY(copy.topUpKettle_l() == recipe->topUpKettle_l());
+   QVERIFY(copy.topUpFv_l    () == recipe->topUpFv_l    ());
+   copy.setTopUpFv_l(topUpFv_l + 1.0);
+   QVERIFY(copy != *recipe);
+   recipe->setTopUpFv_l(std::nullopt);
+   copy.setTopUpFv_l(0.0);
+   QVERIFY(copy == *recipe);
+
+   //
+   // Once there's grain, we expect the water to come from the mash, so we don't make assumptions about topping up the
+   // kettle.  But, if it is set, it means we need less water in the mash.
+   //
+   recipe->setTopUpKettle_l(std::nullopt);
+   this->pimpl->ensureFixturesStored();
+   addFermentable(*this->pimpl->m_twoRow);
+   QVERIFY(fuzzyComp(recipe->kettleTopUp_l(), 0.0, tolerance));
+   double const mashWaterNeeded_l = recipe->targetTotalMashVol_l();
+   recipe->setTopUpKettle_l(4.0);
+   QVERIFY(fuzzyComp(recipe->kettleTopUp_l()       , 4.0                    , tolerance));
+   QVERIFY(fuzzyComp(recipe->targetTotalMashVol_l(), mashWaterNeeded_l - 4.0, tolerance));
    return;
 }

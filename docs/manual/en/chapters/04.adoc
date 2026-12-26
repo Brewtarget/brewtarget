@@ -54,6 +54,10 @@ percentage of what they would give if added at the start of the boil:
 
 These adjustments apply whichever IBU formula you choose.
 
+*Boiling Point of Water* is 100°C (212°F) at sea level, but about 1°C (1.8°F) lower for every 300 m (1,000 ft) above
+that, so change it if you live somewhere high up.  It limits how hot your mash water can be and, in the SMPH formula,
+affects how much bitterness hops give in the boil.
+
 === Language
 
 Choose the language for {app-name}'s menus, buttons and messages.  Most of the window changes as soon as you click

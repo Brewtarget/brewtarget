@@ -51,9 +51,13 @@ public:
    //! @}
 
    /**
-    * \brief We override \c SerializationRecord::normaliseAndStoreInDb only to log when we are ignoring the
-    *        TUN_WEIGHT and TUN_SPECIFIC_HEAT fields of a free-standing (ie not part of a recipe) MASH record.  (Note
-    *        that the connection between a \c MashStep and its \c Mash is handled in
+    * \brief We override \c SerializationRecord::normaliseAndStoreInDb only to log when we are ignoring certain fields:
+    *           - SPARGE_TEMP and PH.  We hold these only on sparge steps, but standard BeerXML doesn't have a step type
+    *             for sparging, so we usually don't know which step (if any) they should go on.  See also comments in
+    *             model/Mash.h.
+    *           - TUN_WEIGHT and TUN_SPECIFIC_HEAT of a free-standing (ie not part of a recipe) MASH record.
+    *
+    *        (Note that the connection between a \c MashStep and its \c Mash is handled in
     *        \c Serialization::NamedEntityRecordBase::doSetContainingEntity.)
     */
    [[nodiscard]] XmlRecord::ProcessingResult normaliseAndStoreInDb(QString const & targetFolderPath,
