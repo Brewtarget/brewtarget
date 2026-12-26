@@ -472,9 +472,10 @@ void RecipeCalcTests::testDefaultRecipes() {
 
       //
       // This is a check on the default content rather than on the calculations.  We used to have some recipes with a
-      // mash step missing, which meant there was not enough water in them.
+      // mash step missing, or without enough top-up water.  We don't want any of the recipes we supply to show the
+      // warning sign for this on the recipe tab.
       //
-      if (!(std::abs(recipe->finalVolume_l() - recipe->batchSize_l()) <= 0.15 * recipe->batchSize_l())) {
+      if (recipe->batchSizeShortfall_l()) {
          differences.append(QString{"%1: final volume is %2 L but batch size is %3 L"}.arg(recipeName)
                                                                                       .arg(recipe->finalVolume_l())
                                                                                       .arg(recipe->batchSize_l()));

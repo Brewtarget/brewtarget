@@ -186,8 +186,10 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   (recipe); alkalinity (water); and projected OG (brew log).  This also meant that you could get duplicates if you
   re-imported the file
 * Corrected some of the recipes that come with the software.  The recipes from the Canadian Homebrewers Association had no
-  sparge steps, so did not have enough water.  The "Bt: ... - Extract" recipes had all their hops, even bittering ones,
-  added after the boil.  (Recipes that you already have are not changed.)
+  sparge steps, so did not have enough water.  If you already have these recipes, the sparge step is added when you
+  upgrade, provided you haven't changed the mash or the batch size.  The "Bt: ... - Extract" recipes had all their hops,
+  even bittering ones, added after the boil, and not enough top-up water.  Two all-grain recipes with a lot of hops did
+  not allow for the wort lost with them.  (These other corrections are not made to recipes that you already have.)
 * A dotBeer file from exporting everything could not be read back in, because of mistakes in the default content: 103%
   farnesene for Marynka hops, and missing decimal points in the gravities for the IPA Argenta style.  Also corrected the
   maximum temperature for Spooky Saison yeast, which was 0°F.  All of these are corrected when you upgrade

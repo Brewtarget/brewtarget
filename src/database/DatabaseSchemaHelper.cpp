@@ -19,7 +19,7 @@
  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
 #include "database/DatabaseSchemaHelper.h"
 
-#include <algorithm> // For std::sort, std::stable_sort, std::set_difference, std::max and std::none_of
+#include <algorithm> // For std::sort, std::stable_sort, std::set_difference, std::max, std::none_of, std::find_if etc
 #include <cmath>     // For std::abs
 #include <initializer_list>
 #include <optional>
@@ -3938,11 +3938,11 @@ namespace {
    }
 
    /**
-    * \brief In various releases (Brewtarget 4.0.0 to 4.0.15 and 5.2.0 to 5.4.1), every accented character in
+    * \brief In various releases (eg Brewtarget 4.0.0 to 4.0.15 and 5.2.0 to 5.4.1), every accented character in
     *        DefaultContent001-OriginalDefaultData.xml had been replaced by the three bytes EF BF BD (which is how UTF-8
-    *        encodes U+FFFD REPLACEMENT CHARACTER).  As the file was marked as ISO-8859-1, these got read in as "ï¿½", so
-    *        we ended up with, eg, a style called "Kï¿½lsch".  Here, we repair the records that were read in from those
-    *        files.
+    *        encodes U+FFFD REPLACEMENT CHARACTER).  As the file was marked as ISO-8859-1, these got read in as "ï¿½",
+    *        so we ended up with, eg, a style called "Kï¿½lsch".  Here, we repair the records that were read in from
+    *        those files.
     *
     *        We can't tell from "ï¿½" what the original character was.  But there are not that many affected words, and
     *        each damaged word corresponds to only one correct one, so we just need a list of the correct words.  It
@@ -4040,6 +4040,226 @@ namespace {
    }
 
    /**
+    * \brief The Canadian Homebrewers Association recipes in the default content (from Brewken/Brewtarget 5.2.0 to
+    *        5.4.1, all of which had the same version of DefaultContent005-Fermentables-Recipes.beer) had no sparge
+    *        steps, so did not have enough water, and the one equipment profile they used had no evaporation rate.
+    *        Here, we make the same corrections to the user's copies as we made in that file.
+    *
+    *        We are changing things the user might have edited, so we only touch a mash if:
+    *          - its steps are exactly what we shipped;
+    *          - it is not locked; and
+    *          - every recipe using it is unlocked and has the batch size we shipped.  (There has to be at least one
+    *            such recipe.)
+    *
+    *        Similarly, we only set the evaporation rate if it's not set, the losses on the equipment are what we
+    *        shipped, and the equipment is only used by recipes whose mashes we corrected.  (Otherwise we'd be changing
+    *        the calculations for the user's own recipes.)
+    *
+    *        NB: The values here are deliberately hard-coded, rather than read from the default content file, so that
+    *            this migration does not change if that file changes in future.
+    */
+   bool addMissingSpargeSteps(BtSqlQuery & q) {
+      struct Step {
+         QString type;
+         double  amount_l;
+         double  temp_c;
+         double  time_mins;
+      };
+      struct Correction {
+         QString     recipeName; // Just for logging.  It doesn't matter if the user renamed the recipe.
+         double      batchSize_l;
+         QList<Step> shippedSteps;
+         QString     spargeName;
+         double      spargeAmount_l;
+         double      extraForHops_l = 0.0; // See below
+         QString     spargeDescription = "Add %1 L of water at 76 C";
+      };
+      //
+      // For Love Lies Bleeding (Blue), we now supply it with 16.7 L of sparge water, to allow for wort lost with the
+      // hops.  But, for any equipment that existed before we introduced hop absorption, migrate_to_24 set it to 0.  In
+      // that case, 15.5 L is the right amount.  (The other recipes have few enough hops that it doesn't matter.)
+      //
+      static QList<Correction> const corrections{
+         {.recipeName = "Betty Blonde", .batchSize_l = 19.0,
+          .shippedSteps = {{.type = "infusion", .amount_l = 11.4752, .temp_c = 68.0, .time_mins = 60.0}},
+          .spargeName = "Batch Sparge", .spargeAmount_l = 18.9},
+         {.recipeName = "Darkness English Porter", .batchSize_l = 19.0,
+          .shippedSteps = {{.type = "infusion", .amount_l = 11.8142, .temp_c = 66.0, .time_mins = 60.0}},
+          .spargeName = "Batch Sparge", .spargeAmount_l = 18.7},
+         {.recipeName = "Catalina Wine Mixer", .batchSize_l = 19.0,
+          .shippedSteps = {{.type = "infusion", .amount_l = 10.8754, .temp_c = 64.0, .time_mins = 90.0}},
+          .spargeName = "Fly Sparge", .spargeAmount_l = 18.3},
+         {.recipeName = "Love Lies Bleeding (Blue)", .batchSize_l = 19.0,
+          .shippedSteps = {{.type = "infusion", .amount_l = 17.1249, .temp_c = 67.0, .time_mins = 60.0}},
+          .spargeName = "Fly Sparge", .spargeAmount_l = 15.5, .extraForHops_l = 1.2},
+         {.recipeName = "Oneborg Pilsner", .batchSize_l = 20.0,
+          .shippedSteps = {{.type = "infusion"   , .amount_l = 17.2644  , .temp_c = 66.0, .time_mins = 60.0},
+                           {.type = "temperature", .amount_l =  4.79e-05, .temp_c = 76.0, .time_mins =  1.0}},
+          .spargeName = "Fly Sparge", .spargeAmount_l = 9.7,
+          .spargeDescription = "Add %1 L of water at 76 C, or add it to the mash after doughing in (see the "
+                               "notes for this mash)"},
+         {.recipeName = "Temperanceville Tropical Stout", .batchSize_l = 19.0,
+          .shippedSteps = {{.type = "infusion", .amount_l = 12.8571, .temp_c = 68.8889, .time_mins = 45.0}},
+          .spargeName = "Fly Sparge", .spargeAmount_l = 17.7},
+         {.recipeName = "Lemondrop Saison", .batchSize_l = 13.2489, // 3.5 US gallons
+          .shippedSteps = {{.type = "infusion", .amount_l = 8.05302, .temp_c = 66.0, .time_mins = 60.0}},
+          .spargeName = "Fly Sparge", .spargeAmount_l = 15.7},
+         {.recipeName = "Ginger Beer-Beer", .batchSize_l = 19.0,
+          .shippedSteps = {{.type = "infusion", .amount_l = 11.694, .temp_c = 65.0, .time_mins = 75.0}},
+          .spargeName = "Fly Sparge", .spargeAmount_l = 17.8},
+         {.recipeName = "Diamond Park Mild", .batchSize_l = 19.0,
+          .shippedSteps = {{.type = "infusion", .amount_l = 8.0463, .temp_c = 69.0, .time_mins = 45.0}},
+          .spargeName = "Fly Sparge", .spargeAmount_l = 20.0},
+      };
+      auto isSame = [](double const lhs, double const rhs) { return std::abs(lhs - rhs) < 0.001; };
+
+      //
+      // Get all the steps of every mash.  NB: Doing the comparisons here rather than in SQL is simpler, and means we
+      // don't have to worry about differences between databases (eg in how they store booleans).
+      //
+      QMap<int, QList<Step>> mashSteps;
+      if (!executeQuery(q,
+                        "SELECT mash_id, mstype, amount_l, step_temp_c, step_time_mins, deleted FROM mash_step "
+                        "WHERE mash_id IS NOT NULL ORDER BY mash_id, step_number",
+                        {})) {
+         return false;
+      }
+      while (q.next()) {
+         if (!q.value(5).toBool()) {
+            mashSteps[q.value(0).toInt()].append({.type      = q.value(1).toString(),
+                                                  .amount_l  = q.value(2).toDouble(),
+                                                  .temp_c    = q.value(3).toDouble(),
+                                                  .time_mins = q.value(4).toDouble()});
+         }
+      }
+
+      struct RecipeDetails {
+         double batchSize_l;
+         int    mashId;
+         int    equipmentId;   // 0 if none
+         bool   losesHopWort;  // Has equipment on which hop absorption is not 0.  ("Not set" means we use the default.)
+         bool   locked;        // Either the recipe or its mash is locked
+      };
+      QList<RecipeDetails> recipes;
+      if (!executeQuery(q,
+                        "SELECT recipe.batch_size, recipe.mash_id, recipe.equipment_id, recipe.locked, mash.locked, "
+                               "recipe.deleted, equipment.hop_absorption_pellet_lkg "
+                        "FROM recipe "
+                        "LEFT JOIN mash ON mash.id = recipe.mash_id "
+                        "LEFT JOIN equipment ON equipment.id = recipe.equipment_id "
+                        "ORDER BY recipe.id",
+                        {})) {
+         return false;
+      }
+      while (q.next()) {
+         if (!q.value(5).toBool()) {
+            int const equipmentId = q.value(2).toInt();
+            recipes.append({.batchSize_l  = q.value(0).toDouble(),
+                            .mashId       = q.value(1).toInt(),
+                            .equipmentId  = equipmentId,
+                            .losesHopWort = equipmentId > 0 && (q.value(6).isNull() || q.value(6).toDouble() > 0.0),
+                            .locked       = q.value(3).toBool() || q.value(4).toBool()});
+         }
+      }
+
+      QVector<QueryAndParameters> updateQueries;
+      QSet<int> correctedMashIds;
+      for (auto ii = mashSteps.cbegin(); ii != mashSteps.cend(); ++ii) {
+         int         const   mashId = ii.key();
+         QList<Step> const & steps  = ii.value();
+         auto const correction = std::find_if(
+            corrections.cbegin(),
+            corrections.cend(),
+            [&](Correction const & candidate) {
+               return std::equal(steps.cbegin(), steps.cend(),
+                                 candidate.shippedSteps.cbegin(), candidate.shippedSteps.cend(),
+                                 [&](Step const & lhs, Step const & rhs) {
+                                    return lhs.type == rhs.type &&
+                                           isSame(lhs.amount_l , rhs.amount_l) &&
+                                           isSame(lhs.temp_c   , rhs.temp_c) &&
+                                           isSame(lhs.time_mins, rhs.time_mins);
+                                 });
+            }
+         );
+         if (correction == corrections.cend()) {
+            continue;
+         }
+
+         bool usedByRecipe = false;
+         bool usedByChangedRecipe = false;
+         double spargeAmount_l = correction->spargeAmount_l;
+         for (auto const & recipe : recipes) {
+            if (recipe.mashId == mashId) {
+               usedByRecipe = true;
+               if (recipe.locked || !isSame(recipe.batchSize_l, correction->batchSize_l)) {
+                  usedByChangedRecipe = true;
+               }
+               if (recipe.losesHopWort) {
+                  spargeAmount_l = correction->spargeAmount_l + correction->extraForHops_l;
+               }
+            }
+         }
+         if (!usedByRecipe || usedByChangedRecipe) {
+            qInfo() <<
+               Q_FUNC_INFO << "Not adding missing sparge step to mash #" << mashId << "(from" <<
+               correction->recipeName << ") as it is" <<
+               (usedByRecipe ? "used in a changed or locked recipe" : "not used");
+            continue;
+         }
+
+         qInfo() << Q_FUNC_INFO << "Adding missing sparge step to mash #" << mashId << "from" << correction->recipeName;
+         correctedMashIds.insert(mashId);
+         updateQueries.append({
+            QString("INSERT INTO mash_step ("
+                       "name, deleted, mash_id, step_number, mstype, amount_l, step_temp_c, step_time_mins, "
+                       "description, amount_fixed, infuse_temp_fixed"
+                    ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"),
+            {QVariant{correction->spargeName},
+             QVariant{false},
+             QVariant{mashId},
+             QVariant{static_cast<int>(steps.size()) + 1},
+             QVariant{QString{"sparge"}},
+             QVariant{spargeAmount_l},
+             QVariant{76.0},
+             QVariant{15.0},
+             QVariant{correction->spargeDescription.arg(spargeAmount_l)},
+             QVariant{false},
+             QVariant{false}}
+         });
+      }
+
+      //
+      // Of the equipment used with the mashes we corrected, find what isn't used for anything else
+      //
+      QSet<int> equipmentIds;
+      for (auto const & recipe : recipes) {
+         if (recipe.equipmentId > 0 && correctedMashIds.contains(recipe.mashId)) {
+            equipmentIds.insert(recipe.equipmentId);
+         }
+      }
+      for (auto const & recipe : recipes) {
+         if (!correctedMashIds.contains(recipe.mashId)) {
+            equipmentIds.remove(recipe.equipmentId);
+         }
+      }
+      for (int const equipmentId : equipmentIds) {
+         // Per comments in Equipment::setKettleEvaporationPerHour_l, evap_rate is the same thing as a percentage of the
+         // boil size.
+         updateQueries.append({
+            QString("UPDATE equipment SET "
+                    "kettle_evaporation_per_hour_l = 3.0, "
+                    "evap_rate = 300.0 / NULLIF(kettle_boil_size_l, 0) "
+                    "WHERE id = ? "
+                    "AND kettle_evaporation_per_hour_l IS NULL "
+                    "AND ABS(kettle_trub_chiller_loss_l - 2.83906) < 0.001 "
+                    "AND ABS(mash_tun_loss_l - 0.946353) < 0.001"),
+            {QVariant{equipmentId}}
+         });
+      }
+      return executeSqlQueries(q, updateQueries);
+   }
+
+   /**
     * \brief The boiling point of water used to be a field on equipment.  It's now a setting.  So, before we drop the
     *        column, if the user had changed the value from the default of 100°C, we use it for the setting.  (We ignore
     *        values, such as 0, that are outside the range allowed in \c OptionDialog.)
@@ -4127,7 +4347,8 @@ namespace {
     *        https://github.com/beerjson/beerjson/pull/135).  Who you bought something from is on the stock purchase.
     *
     *        Also fix some errors in how we store money amounts for certain currencies, and in the default content
-    *        (including repairing damaged accented characters in records read in from some versions of it).
+    *        (including repairing damaged accented characters in records read in from some versions of it, and adding
+    *        missing sparge steps to some recipes).
     */
    bool migrate_to_25([[maybe_unused]] Database & db, BtSqlQuery & q) {
       if (!copyBoilingPointToSettings(q) || !logSuppliersToDrop(q)) {
@@ -4330,7 +4551,8 @@ namespace {
       }
       return executeSqlQueries(q, migrationQueries) &&
              executeSqlQueries(q, stockPurchaseQueries) &&
-             repairDefaultContentAccents(q);
+             repairDefaultContentAccents(q) &&
+             addMissingSpargeSteps(q);
    }
 
    //

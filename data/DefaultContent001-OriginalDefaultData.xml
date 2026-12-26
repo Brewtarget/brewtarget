@@ -9893,7 +9893,7 @@ Tolerância ao etanol: Alta (12% ABV)</NOTES>
     <BREWER></BREWER>
     <ASST_BREWER>Brewtarget: free beer software</ASST_BREWER>
     <BATCH_SIZE>20.81976479</BATCH_SIZE>
-    <BOIL_SIZE>25.55152952</BOIL_SIZE>
+    <BOIL_SIZE>27.14</BOIL_SIZE>
     <BOIL_TIME>60</BOIL_TIME>
     <EFFICIENCY>70</EFFICIENCY>
     <HOPS>
@@ -10191,7 +10191,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
           <NAME>Final Batch Sparge</NAME>
           <VERSION>1</VERSION>
           <TYPE>Infusion</TYPE>
-          <INFUSE_AMOUNT>8.42632662228</INFUSE_AMOUNT>
+          <INFUSE_AMOUNT>10.02</INFUSE_AMOUNT>
           <STEP_TEMP>74</STEP_TEMP>
           <STEP_TIME>15</STEP_TIME>
           <RAMP_TIME>0</RAMP_TIME>
@@ -10282,7 +10282,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <BOIL_TIME>60</BOIL_TIME>
       <CALC_BOIL_VOLUME>TRUE</CALC_BOIL_VOLUME>
       <LAUTER_DEADSPACE>0</LAUTER_DEADSPACE>
-      <TOP_UP_KETTLE>18.67722172252</TOP_UP_KETTLE>
+      <TOP_UP_KETTLE>21.37</TOP_UP_KETTLE>
       <HOP_UTILIZATION>100</HOP_UTILIZATION>
       <NOTES></NOTES>
       <REAL_EVAP_RATE>2.839058838</REAL_EVAP_RATE>
@@ -10314,7 +10314,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
     <BREWER></BREWER>
     <ASST_BREWER>Brewtarget: free beer software</ASST_BREWER>
     <BATCH_SIZE>20.81976479</BATCH_SIZE>
-    <BOIL_SIZE>23.658823628</BOIL_SIZE>
+    <BOIL_SIZE>25.25</BOIL_SIZE>
     <BOIL_TIME>60</BOIL_TIME>
     <EFFICIENCY>70</EFFICIENCY>
     <HOPS>
@@ -11052,7 +11052,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <BOIL_TIME>60</BOIL_TIME>
       <CALC_BOIL_VOLUME>TRUE</CALC_BOIL_VOLUME>
       <LAUTER_DEADSPACE>0</LAUTER_DEADSPACE>
-      <TOP_UP_KETTLE>21.4254306748</TOP_UP_KETTLE>
+      <TOP_UP_KETTLE>22.87</TOP_UP_KETTLE>
       <HOP_UTILIZATION>100</HOP_UTILIZATION>
       <NOTES></NOTES>
       <REAL_EVAP_RATE>2.839058838</REAL_EVAP_RATE>
@@ -11084,7 +11084,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
     <BREWER></BREWER>
     <ASST_BREWER>Brewtarget: free beer software</ASST_BREWER>
     <BATCH_SIZE>20.81976479</BATCH_SIZE>
-    <BOIL_SIZE>23.658823628</BOIL_SIZE>
+    <BOIL_SIZE>24.49</BOIL_SIZE>
     <BOIL_TIME>60</BOIL_TIME>
     <EFFICIENCY>70</EFFICIENCY>
     <HOPS>
@@ -11781,7 +11781,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <BOIL_TIME>60</BOIL_TIME>
       <CALC_BOIL_VOLUME>TRUE</CALC_BOIL_VOLUME>
       <LAUTER_DEADSPACE>0</LAUTER_DEADSPACE>
-      <TOP_UP_KETTLE>22.00081326536</TOP_UP_KETTLE>
+      <TOP_UP_KETTLE>22.89</TOP_UP_KETTLE>
       <HOP_UTILIZATION>100</HOP_UTILIZATION>
       <NOTES></NOTES>
       <REAL_EVAP_RATE>2.839058838</REAL_EVAP_RATE>
@@ -11813,7 +11813,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
     <BREWER></BREWER>
     <ASST_BREWER>Brewtarget: free beer software</ASST_BREWER>
     <BATCH_SIZE>20.81976479</BATCH_SIZE>
-    <BOIL_SIZE>23.658823628</BOIL_SIZE>
+    <BOIL_SIZE>24.17</BOIL_SIZE>
     <BOIL_TIME>60</BOIL_TIME>
     <EFFICIENCY>70</EFFICIENCY>
     <HOPS>
@@ -12455,7 +12455,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <BOIL_TIME>60</BOIL_TIME>
       <CALC_BOIL_VOLUME>TRUE</CALC_BOIL_VOLUME>
       <LAUTER_DEADSPACE>0</LAUTER_DEADSPACE>
-      <TOP_UP_KETTLE>21.30051208606</TOP_UP_KETTLE>
+      <TOP_UP_KETTLE>21.94</TOP_UP_KETTLE>
       <HOP_UTILIZATION>100</HOP_UTILIZATION>
       <NOTES></NOTES>
       <REAL_EVAP_RATE>2.839058838</REAL_EVAP_RATE>
@@ -12487,7 +12487,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
     <BREWER></BREWER>
     <ASST_BREWER>Brewtarget: free beer software</ASST_BREWER>
     <BATCH_SIZE>20.81976479</BATCH_SIZE>
-    <BOIL_SIZE>23.658823628</BOIL_SIZE>
+    <BOIL_SIZE>24.06</BOIL_SIZE>
     <BOIL_TIME>60</BOIL_TIME>
     <EFFICIENCY>70</EFFICIENCY>
     <HOPS>
@@ -12985,7 +12985,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <BOIL_TIME>60</BOIL_TIME>
       <CALC_BOIL_VOLUME>TRUE</CALC_BOIL_VOLUME>
       <LAUTER_DEADSPACE>0</LAUTER_DEADSPACE>
-      <TOP_UP_KETTLE>22.51562926744</TOP_UP_KETTLE>
+      <TOP_UP_KETTLE>22.66</TOP_UP_KETTLE>
       <HOP_UTILIZATION>100</HOP_UTILIZATION>
       <NOTES></NOTES>
       <REAL_EVAP_RATE>2.839058838</REAL_EVAP_RATE>
@@ -13017,7 +13017,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
     <BREWER></BREWER>
     <ASST_BREWER>Brewtarget: free beer software</ASST_BREWER>
     <BATCH_SIZE>20.81976479</BATCH_SIZE>
-    <BOIL_SIZE>23.658823628</BOIL_SIZE>
+    <BOIL_SIZE>23.81</BOIL_SIZE>
     <BOIL_TIME>60</BOIL_TIME>
     <EFFICIENCY>70</EFFICIENCY>
     <HOPS>
@@ -13472,7 +13472,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <BOIL_TIME>60</BOIL_TIME>
       <CALC_BOIL_VOLUME>TRUE</CALC_BOIL_VOLUME>
       <LAUTER_DEADSPACE>0</LAUTER_DEADSPACE>
-      <TOP_UP_KETTLE>22.05759444206</TOP_UP_KETTLE>
+      <TOP_UP_KETTLE>22.54</TOP_UP_KETTLE>
       <HOP_UTILIZATION>100</HOP_UTILIZATION>
       <NOTES></NOTES>
       <REAL_EVAP_RATE>2.839058838</REAL_EVAP_RATE>
@@ -13504,7 +13504,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
     <BREWER></BREWER>
     <ASST_BREWER>Brewtarget: free beer software</ASST_BREWER>
     <BATCH_SIZE>20.81976479</BATCH_SIZE>
-    <BOIL_SIZE>23.658823628</BOIL_SIZE>
+    <BOIL_SIZE>23.90</BOIL_SIZE>
     <BOIL_TIME>60</BOIL_TIME>
     <EFFICIENCY>70</EFFICIENCY>
     <HOPS>
@@ -14076,7 +14076,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <BOIL_TIME>60</BOIL_TIME>
       <CALC_BOIL_VOLUME>TRUE</CALC_BOIL_VOLUME>
       <LAUTER_DEADSPACE>0</LAUTER_DEADSPACE>
-      <TOP_UP_KETTLE>21.97810079468</TOP_UP_KETTLE>
+      <TOP_UP_KETTLE>23.49</TOP_UP_KETTLE>
       <HOP_UTILIZATION>100</HOP_UTILIZATION>
       <NOTES></NOTES>
       <REAL_EVAP_RATE>2.839058838</REAL_EVAP_RATE>
@@ -14108,7 +14108,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
     <BREWER></BREWER>
     <ASST_BREWER>Brewtarget: free beer software</ASST_BREWER>
     <BATCH_SIZE>20.81976479</BATCH_SIZE>
-    <BOIL_SIZE>23.658823628</BOIL_SIZE>
+    <BOIL_SIZE>24.37</BOIL_SIZE>
     <BOIL_TIME>60</BOIL_TIME>
     <EFFICIENCY>70</EFFICIENCY>
     <HOPS>
@@ -14722,7 +14722,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <BOIL_TIME>60</BOIL_TIME>
       <CALC_BOIL_VOLUME>TRUE</CALC_BOIL_VOLUME>
       <LAUTER_DEADSPACE>0</LAUTER_DEADSPACE>
-      <TOP_UP_KETTLE>21.87210926484</TOP_UP_KETTLE>
+      <TOP_UP_KETTLE>22.92</TOP_UP_KETTLE>
       <HOP_UTILIZATION>100</HOP_UTILIZATION>
       <NOTES></NOTES>
       <REAL_EVAP_RATE>2.839058838</REAL_EVAP_RATE>
@@ -14754,7 +14754,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
     <BREWER></BREWER>
     <ASST_BREWER>Brewtarget: free beer software</ASST_BREWER>
     <BATCH_SIZE>20.81976479</BATCH_SIZE>
-    <BOIL_SIZE>23.658823628</BOIL_SIZE>
+    <BOIL_SIZE>24.33</BOIL_SIZE>
     <BOIL_TIME>60</BOIL_TIME>
     <EFFICIENCY>70</EFFICIENCY>
     <HOPS>
@@ -15343,7 +15343,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <BOIL_TIME>60</BOIL_TIME>
       <CALC_BOIL_VOLUME>TRUE</CALC_BOIL_VOLUME>
       <LAUTER_DEADSPACE>0</LAUTER_DEADSPACE>
-      <TOP_UP_KETTLE>22.22793797216</TOP_UP_KETTLE>
+      <TOP_UP_KETTLE>23.55</TOP_UP_KETTLE>
       <HOP_UTILIZATION>100</HOP_UTILIZATION>
       <NOTES></NOTES>
       <REAL_EVAP_RATE>2.839058838</REAL_EVAP_RATE>
@@ -15375,7 +15375,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
     <BREWER></BREWER>
     <ASST_BREWER>Brewtarget: free beer software</ASST_BREWER>
     <BATCH_SIZE>20.81976479</BATCH_SIZE>
-    <BOIL_SIZE>23.658823628</BOIL_SIZE>
+    <BOIL_SIZE>24.00</BOIL_SIZE>
     <BOIL_TIME>60</BOIL_TIME>
     <EFFICIENCY>70</EFFICIENCY>
     <HOPS>
@@ -16005,7 +16005,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <BOIL_TIME>60</BOIL_TIME>
       <CALC_BOIL_VOLUME>TRUE</CALC_BOIL_VOLUME>
       <LAUTER_DEADSPACE>0</LAUTER_DEADSPACE>
-      <TOP_UP_KETTLE>22.01595491248</TOP_UP_KETTLE>
+      <TOP_UP_KETTLE>24.13</TOP_UP_KETTLE>
       <HOP_UTILIZATION>100</HOP_UTILIZATION>
       <NOTES></NOTES>
       <REAL_EVAP_RATE>2.839058838</REAL_EVAP_RATE>
@@ -16037,7 +16037,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
     <BREWER></BREWER>
     <ASST_BREWER>Brewtarget: free beer software</ASST_BREWER>
     <BATCH_SIZE>20.81976479</BATCH_SIZE>
-    <BOIL_SIZE>23.658823628</BOIL_SIZE>
+    <BOIL_SIZE>24.06</BOIL_SIZE>
     <BOIL_TIME>60</BOIL_TIME>
     <EFFICIENCY>70</EFFICIENCY>
     <HOPS>
@@ -17068,7 +17068,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <BOIL_TIME>60</BOIL_TIME>
       <CALC_BOIL_VOLUME>TRUE</CALC_BOIL_VOLUME>
       <LAUTER_DEADSPACE>0</LAUTER_DEADSPACE>
-      <TOP_UP_KETTLE>21.69419491118</TOP_UP_KETTLE>
+      <TOP_UP_KETTLE>23.50</TOP_UP_KETTLE>
       <HOP_UTILIZATION>100</HOP_UTILIZATION>
       <NOTES></NOTES>
       <REAL_EVAP_RATE>2.839058838</REAL_EVAP_RATE>
@@ -17100,7 +17100,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
     <BREWER></BREWER>
     <ASST_BREWER>Brewtarget: free beer software</ASST_BREWER>
     <BATCH_SIZE>20.81976479</BATCH_SIZE>
-    <BOIL_SIZE>23.658823628</BOIL_SIZE>
+    <BOIL_SIZE>24.35</BOIL_SIZE>
     <BOIL_TIME>60</BOIL_TIME>
     <EFFICIENCY>70</EFFICIENCY>
     <HOPS>
@@ -17738,7 +17738,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
       <BOIL_TIME>60</BOIL_TIME>
       <CALC_BOIL_VOLUME>TRUE</CALC_BOIL_VOLUME>
       <LAUTER_DEADSPACE>0</LAUTER_DEADSPACE>
-      <TOP_UP_KETTLE>21.49735349862</TOP_UP_KETTLE>
+      <TOP_UP_KETTLE>22.11</TOP_UP_KETTLE>
       <HOP_UTILIZATION>100</HOP_UTILIZATION>
       <NOTES></NOTES>
       <REAL_EVAP_RATE>2.839058838</REAL_EVAP_RATE>
@@ -17770,7 +17770,7 @@ Malted in small batches, making it an excellent fit for small batch craft brewin
     <BREWER></BREWER>
     <ASST_BREWER>Brewtarget: free beer software</ASST_BREWER>
     <BATCH_SIZE>20.81976479</BATCH_SIZE>
-    <BOIL_SIZE>23.658823628</BOIL_SIZE>
+    <BOIL_SIZE>24.20</BOIL_SIZE>
     <BOIL_TIME>60</BOIL_TIME>
     <EFFICIENCY>70</EFFICIENCY>
     <HOPS>
@@ -18402,7 +18402,7 @@ Intensely sweet - adds a sweet malty flavor sometimes associated with honey. </N
       <BOIL_TIME>60</BOIL_TIME>
       <CALC_BOIL_VOLUME>TRUE</CALC_BOIL_VOLUME>
       <LAUTER_DEADSPACE>0</LAUTER_DEADSPACE>
-      <TOP_UP_KETTLE>22.45506267896</TOP_UP_KETTLE>
+      <TOP_UP_KETTLE>23.56</TOP_UP_KETTLE>
       <HOP_UTILIZATION>100</HOP_UTILIZATION>
       <NOTES></NOTES>
       <REAL_EVAP_RATE>2.839058838</REAL_EVAP_RATE>
@@ -18434,7 +18434,7 @@ Intensely sweet - adds a sweet malty flavor sometimes associated with honey. </N
     <BREWER></BREWER>
     <ASST_BREWER>Brewtarget: free beer software</ASST_BREWER>
     <BATCH_SIZE>20.81976479</BATCH_SIZE>
-    <BOIL_SIZE>23.658823628</BOIL_SIZE>
+    <BOIL_SIZE>23.81</BOIL_SIZE>
     <BOIL_TIME>60</BOIL_TIME>
     <EFFICIENCY>70</EFFICIENCY>
     <HOPS>
@@ -18975,7 +18975,7 @@ Intensely sweet - adds a sweet malty flavor sometimes associated with honey. </N
       <BOIL_TIME>60</BOIL_TIME>
       <CALC_BOIL_VOLUME>TRUE</CALC_BOIL_VOLUME>
       <LAUTER_DEADSPACE>0</LAUTER_DEADSPACE>
-      <TOP_UP_KETTLE>21.94403208866</TOP_UP_KETTLE>
+      <TOP_UP_KETTLE>22.14</TOP_UP_KETTLE>
       <HOP_UTILIZATION>100</HOP_UTILIZATION>
       <NOTES></NOTES>
       <REAL_EVAP_RATE>2.839058838</REAL_EVAP_RATE>
@@ -19007,7 +19007,7 @@ Intensely sweet - adds a sweet malty flavor sometimes associated with honey. </N
     <BREWER></BREWER>
     <ASST_BREWER>Brewtarget: free beer software</ASST_BREWER>
     <BATCH_SIZE>20.81976479</BATCH_SIZE>
-    <BOIL_SIZE>23.658823628</BOIL_SIZE>
+    <BOIL_SIZE>23.86</BOIL_SIZE>
     <BOIL_TIME>60</BOIL_TIME>
     <EFFICIENCY>70</EFFICIENCY>
     <HOPS>

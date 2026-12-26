@@ -767,11 +767,110 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
                     "UPDATE fermentable SET notes = ? WHERE id = ?",
                     {"Blackprinzï¿½ malt", fermentableIds.at(0)}));
 
+   //
+   // Copies of some recipes that we used to ship without a sparge step (see addMissingSpargeSteps in
+   // DatabaseSchemaHelper.cpp).  We use new records so as not to interfere with the other things we are testing.
+   //
+   auto addSpargeRecipe = [&](QString const & name,
+                              QString const & equipmentName,
+                              double const batchSize_l,
+                              double const mashIn_l,
+                              double const mashIn_c,
+                              bool const recipeLocked = false) {
+      return runQuery(connection, "INSERT INTO mash (name, deleted) VALUES (?, ?)", {name, false}) &&
+             runQuery(connection,
+                      "INSERT INTO mash_step (name, deleted, mash_id, step_number, mstype, amount_l, step_temp_c, "
+                                             "step_time_mins) "
+                      "VALUES ('Mash In', ?, (SELECT id FROM mash WHERE name = ?), 1, 'infusion', ?, ?, 60)",
+                      {false, name, mashIn_l, mashIn_c}) &&
+             runQuery(connection,
+                      "INSERT INTO recipe (name, deleted, locked, batch_size, mash_id, equipment_id) "
+                      "VALUES (?, ?, ?, ?, (SELECT id FROM mash WHERE name = ?), "
+                              "(SELECT id FROM equipment WHERE name = ?))",
+                      {name, false, recipeLocked, batchSize_l, name, equipmentName});
+   };
+   for (char const * const name : {"Sparge test equipment", "Sparge test shared equipment"}) {
+      // The program always writes NULL for "not set".  We need to do the same here because, in databases created by old
+      // versions of the software, the evaporation rate column has a default value of 0.
+      QVERIFY(runQuery(connection,
+                       "INSERT INTO equipment (name, deleted, kettle_boil_size_l, kettle_trub_chiller_loss_l, "
+                                              "mash_tun_loss_l, kettle_evaporation_per_hour_l, evap_rate) "
+                       "VALUES (?, ?, 24.0, 2.83906, 0.946353, NULL, NULL)",
+                       {name, false}));
+   }
+   // As shipped, so should be corrected.  (The first two are Betty Blonde and Darkness English Porter.)
+   QVERIFY(addSpargeRecipe("Sparge test: shipped 1"         , "Sparge test equipment"       , 19.0, 11.4752, 68.0));
+   QVERIFY(addSpargeRecipe("Sparge test: shipped 2"         , "Sparge test equipment"       , 19.0, 11.8142, 66.0));
+   QVERIFY(addSpargeRecipe("Sparge test: shared equipment"  , "Sparge test shared equipment", 19.0, 11.4752, 68.0));
+   // This one (Love Lies Bleeding) needs more water if the equipment has hop absorption, but upgrading sets that to 0
+   QVERIFY(addSpargeRecipe("Sparge test: hoppy"             , "Sparge test equipment"       , 19.0, 17.1249, 67.0));
+   // Changed by the user, so should be left alone
+   QVERIFY(addSpargeRecipe("Sparge test: changed amount"    , "Sparge test shared equipment", 19.0, 20.0   , 68.0));
+   QVERIFY(addSpargeRecipe("Sparge test: changed temp"      , ""                            , 19.0, 11.4752, 67.0));
+   QVERIFY(addSpargeRecipe("Sparge test: changed batch size", ""                            , 10.0, 11.4752, 68.0));
+   QVERIFY(addSpargeRecipe("Sparge test: locked", "", 19.0, 11.4752, 68.0, true));
+   QVERIFY(addSpargeRecipe("Sparge test: already fixed"     , ""                            , 19.0, 11.4752, 68.0));
+   QVERIFY(runQuery(connection,
+                    "INSERT INTO mash_step (name, deleted, mash_id, step_number, mstype, amount_l, step_temp_c, "
+                                           "step_time_mins) "
+                    "VALUES ('My sparge', ?, (SELECT id FROM mash WHERE name = ?), 2, 'sparge', 19.5, 75, 10)",
+                    {false, "Sparge test: already fixed"}));
+   // Mash not used by any recipe
+   QVERIFY(addSpargeRecipe("Sparge test: unused"            , ""                            , 19.0, 11.4752, 68.0));
+   QVERIFY(runQuery(connection, "UPDATE recipe SET mash_id = NULL WHERE name = 'Sparge test: unused'"));
+
    QVERIFY(DatabaseSchemaHelper::migrate(Database::instance(Database::DbType::SQLite),
                                          lastSchemaVersionWithMashTunFigures,
                                          DatabaseSchemaHelper::latestVersion,
                                          connection));
    QCOMPARE(DatabaseSchemaHelper::schemaVersion(connection), DatabaseSchemaHelper::latestVersion);
+
+   //
+   // Check missing sparge steps were added where they should be, and not anywhere else
+   //
+   auto mashStepsFor = [&](QString const & mashName) {
+      QSqlQuery query{connection};
+      query.prepare("SELECT step_number, mash_step.name, mstype, amount_l, step_temp_c, step_time_mins FROM mash_step "
+                    "INNER JOIN mash ON mash.id = mash_step.mash_id WHERE mash.name = ? ORDER BY step_number");
+      query.addBindValue(mashName);
+      QStringList steps;
+      if (!query.exec()) {
+         steps.append(query.lastError().text());
+      }
+      while (query.next()) {
+         QStringList fields;
+         for (int ii = 0; ii < 6; ++ii) {
+            fields.append(query.value(ii).toString());
+         }
+         steps.append(fields.join(' '));
+      }
+      return steps.join("; ");
+   };
+   QCOMPARE(mashStepsFor("Sparge test: shipped 1"),
+            QString{"1 Mash In infusion 11.4752 68 60; 2 Batch Sparge sparge 18.9 76 15"});
+   QCOMPARE(mashStepsFor("Sparge test: shipped 2"),
+            QString{"1 Mash In infusion 11.8142 66 60; 2 Batch Sparge sparge 18.7 76 15"});
+   QCOMPARE(mashStepsFor("Sparge test: shared equipment"),
+            QString{"1 Mash In infusion 11.4752 68 60; 2 Batch Sparge sparge 18.9 76 15"});
+   QCOMPARE(mashStepsFor("Sparge test: hoppy"),
+            QString{"1 Mash In infusion 17.1249 67 60; 2 Fly Sparge sparge 15.5 76 15"});
+   QCOMPARE(mashStepsFor("Sparge test: changed amount"    ), QString{"1 Mash In infusion 20 68 60"});
+   QCOMPARE(mashStepsFor("Sparge test: changed temp"      ), QString{"1 Mash In infusion 11.4752 67 60"});
+   QCOMPARE(mashStepsFor("Sparge test: changed batch size"), QString{"1 Mash In infusion 11.4752 68 60"});
+   QCOMPARE(mashStepsFor("Sparge test: locked"            ), QString{"1 Mash In infusion 11.4752 68 60"});
+   QCOMPARE(mashStepsFor("Sparge test: unused"            ), QString{"1 Mash In infusion 11.4752 68 60"});
+   QCOMPARE(mashStepsFor("Sparge test: already fixed"     ),
+            QString{"1 Mash In infusion 11.4752 68 60; 2 My sparge sparge 19.5 75 10"});
+   auto evaporationFor = [&](QString const & columnName, QString const & equipmentName) {
+      QSqlQuery query{connection};
+      query.prepare(QString{"SELECT %1 FROM equipment WHERE name = ?"}.arg(columnName));
+      query.addBindValue(equipmentName);
+      return (query.exec() && query.next()) ? query.value(0) : QVariant{"Error reading evaporation"};
+   };
+   QVERIFY(isValue(evaporationFor("kettle_evaporation_per_hour_l", "Sparge test equipment"),  3.0));
+   QVERIFY(isValue(evaporationFor("evap_rate"                    , "Sparge test equipment"), 12.5));
+   QVERIFY2(isUnset(evaporationFor("kettle_evaporation_per_hour_l", "Sparge test shared equipment")),
+            "Evaporation rate wrongly set on equipment also used by another recipe");
 
    {
       EquipmentTunFigures const figures = equipmentTunFigures(connection, equipmentIds.at(0));
