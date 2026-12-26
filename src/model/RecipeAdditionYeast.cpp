@@ -81,6 +81,13 @@ RecipeAdditionYeast::RecipeAdditionYeast(QString name, int const recipeId, int c
    m_timesCultured    {std::nullopt},
    m_cellCountBillions{std::nullopt} {
 
+   //
+   // RecipeAddition constructor will have set default stage to RecipeAddition::Stage::Mash, but, per comment below, for
+   // yeast additions, it makes more sense to default it to RecipeAddition::Stage::Fermentation.  This matters because
+   // yeast added in the mash is taken to be a souring culture -- see Recipe::fermentingYeastAdditions.
+   //
+   this->m_stage = RecipeAddition::Stage::Fermentation;
+
    CONSTRUCTOR_END
    return;
 }

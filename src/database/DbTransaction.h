@@ -60,8 +60,8 @@ public:
        * Disable foreign keys for the duration of this transaction.  This can only be done on an outermost transaction
        * because SQLite does not allow foreign keys to be turned on or off inside a transaction.
        *
-       * On PostgreSQL, this needs permissions that a DB user does not normally have -- see comment in
-       * \c Database::setForeignKeysEnabled.
+       * This must not be used on PostgreSQL, as it needs permissions that a DB user does not normally have -- see
+       * comment in \c Database::setForeignKeysEnabled.
        */
       DISABLE_FOREIGN_KEYS = (1 << 0),
       /**

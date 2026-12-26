@@ -1009,6 +1009,12 @@ public:
     *        The latter are souring cultures (eg Lactobacillus pitched for a kettle sour -- see
     *        \c MashStep::isSouring), which are killed in the boil, so they don't affect the attenuation (and hence FG)
     *        or the flocculation used in IBU calculations.
+    *
+    *        However, something has to ferment the beer so, if \b all the yeast additions are at the \c Mash or \c Boil
+    *        stage, we return all of them.  This is because, up to and including version 5.4.0, yeasts were, by default,
+    *        added at the \c Mash stage (which made no difference to anything).  We correct this for recipes in the
+    *        database (see \c migrate_to_25 in \c DatabaseSchemaHelper.cpp), but we can also come across it in dotBeer
+    *        and BeerJSON files.
     */
    QList<std::shared_ptr<RecipeAdditionYeast>>       fermentingYeastAdditions() const;
    QList<std::shared_ptr<Recipe>>                    ancestors              () const;
@@ -1230,6 +1236,10 @@ public:
    /**
     * This structure holds some intermediate values that are used for calculating brewhouse efficiency etc.
     *
+    * It covers everything that goes into the fermenter, including anything added during fermentation, as we count that
+    * towards OG.  However, it does \b not include anything added at packaging, ie priming sugar.  That is too late to
+    * be part of either OG or FG, both of which are for the beer before it is packaged.  (Typically, it would otherwise
+    * add 2 or 3 points to the calculated OG.)
     */
    struct Sugars {
       /**

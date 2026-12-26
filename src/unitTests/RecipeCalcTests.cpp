@@ -4349,3 +4349,129 @@ void RecipeCalcTests::testTopUpWater() {
    QVERIFY(fuzzyComp(recipe->targetTotalMashVol_l(), mashWaterNeeded_l - 4.0, tolerance));
    return;
 }
+
+void RecipeCalcTests::testYeastAdditionStage() {
+   auto extract = std::make_shared<Fermentable>("Yeast stage test extract");
+   extract->setType(Fermentable::Type::Extract);
+   extract->setFineGrindYield_pct(80.0);
+   ObjectStoreWrapper::insert(extract);
+
+   auto recipe = std::make_shared<Recipe>("Yeast stage test recipe");
+   ObjectStoreWrapper::insert(recipe);
+   recipe->setBatchSize_l(20.0);
+   recipe->nonOptBoil();
+   recipe->nonOptFermentation();
+   auto extractAddition = std::make_shared<RecipeAdditionFermentable>(*recipe, *extract);
+   extractAddition->setStage(RecipeAddition::Stage::Boil);
+   extractAddition->setQuantity(3.0);
+   recipe->addAddition(extractAddition);
+
+   auto addYeast = [&](QString const & name, double const attenuation_pct) {
+      auto yeast = std::make_shared<Yeast>(name);
+      yeast->setAttenuationMin_pct(attenuation_pct);
+      yeast->setAttenuationMax_pct(attenuation_pct);
+      ObjectStoreWrapper::insert(yeast);
+      // This is how additions are created when you add something to a recipe in the main window, so it's important that
+      // we don't set the stage here
+      return recipe->addAddition(std::make_shared<RecipeAdditionYeast>(*recipe, *yeast));
+   };
+   auto expectedFg = [&](double const attenuation_pct) {
+      return 1.0 + (recipe->og() - 1.0) * (1.0 - attenuation_pct / 100.0);
+   };
+   double constexpr tolerance = 0.0005;
+
+   auto ale = addYeast("Yeast stage test ale", 75.0);
+   QCOMPARE(ale->stage(), RecipeAddition::Stage::Fermentation);
+   QVERIFY(recipe->og() > 1.030);
+   QVERIFY2(fuzzyComp(recipe->fg(), expectedFg(75.0), tolerance), "Attenuation of newly-added yeast not used");
+   QVERIFY(recipe->ABV_pct() > 3.0);
+
+   recipe->generateInstructions();
+   auto const instructions = recipe->instructions();
+   QVERIFY2(std::ranges::any_of(instructions,
+                                [&](auto const & instruction) {
+                                   return instruction->directions().contains(ale->yeast()->name());
+                                }),
+            "Newly-added yeast not mentioned in instructions");
+
+   //
+   // In files from older versions of the software, yeast additions can be at the mash stage without this meaning
+   // anything.  So, if there is nothing else to ferment the beer, we should use them.
+   //
+   ale->setStage(RecipeAddition::Stage::Mash);
+   QCOMPARE(recipe->fermentingYeastAdditions().size(), 1);
+   QVERIFY2(fuzzyComp(recipe->fg(), expectedFg(75.0), tolerance), "Attenuation of only yeast not used");
+
+   // But, once there is something else to ferment the beer, we assume that the one in the mash is a souring culture
+   auto lager = addYeast("Yeast stage test lager", 65.0);
+   QCOMPARE(recipe->fermentingYeastAdditions().size(), 1);
+   QVERIFY(recipe->fermentingYeastAdditions().first()->yeast() == lager->yeast());
+   QVERIFY2(fuzzyComp(recipe->fg(), expectedFg(65.0), tolerance), "Attenuation of souring culture used");
+   return;
+}
+
+void RecipeCalcTests::testPrimingSugar() {
+   double constexpr batchSize_l = 20.0;
+
+   auto extract = std::make_shared<Fermentable>("Priming sugar test extract");
+   extract->setType(Fermentable::Type::Extract);
+   extract->setFineGrindYield_pct(80.0);
+   ObjectStoreWrapper::insert(extract);
+   auto sugar = std::make_shared<Fermentable>("Priming sugar test sugar");
+   sugar->setType(Fermentable::Type::Sugar);
+   sugar->setFineGrindYield_pct(100.0);
+   ObjectStoreWrapper::insert(sugar);
+
+   auto recipe = std::make_shared<Recipe>("Priming sugar test recipe");
+   ObjectStoreWrapper::insert(recipe);
+   recipe->setBatchSize_l(batchSize_l);
+
+   auto addFermentable = [&](Fermentable & fermentable, RecipeAddition::Stage const stage, double const mass_kg) {
+      auto addition = std::make_shared<RecipeAdditionFermentable>(fermentable.name());
+      addition->setFermentable(&fermentable);
+      addition->setStage(stage);
+      addition->setMeasure(Measurement::PhysicalQuantity::Mass);
+      addition->setQuantity(mass_kg);
+      return recipe->addAddition(addition);
+   };
+   addFermentable(*extract, RecipeAddition::Stage::Boil, 3.0);
+
+   auto yeast = std::make_shared<Yeast>("Priming sugar test yeast");
+   yeast->setAttenuationMin_pct(75.0);
+   yeast->setAttenuationMax_pct(75.0);
+   ObjectStoreWrapper::insert(yeast);
+   recipe->addAddition(std::make_shared<RecipeAdditionYeast>(*recipe, *yeast));
+
+   auto brewLog = std::make_shared<BrewLog>(*recipe);
+   brewLog->populateNote(recipe.get());
+   ObjectStoreWrapper::insert(brewLog);
+   brewLog->setMeasuredOriginalGravity_sg(1.040);
+
+   double const og             = recipe->og();
+   double const fg             = recipe->fg();
+   double const abv_pct        = recipe->ABV_pct();
+   double const efficiency_pct = brewLog->calculateBrewHouseEff_pct();
+   QVERIFY(og > 1.030);
+   QVERIFY(abv_pct > 0.0);
+   QVERIFY(efficiency_pct > 0.0);
+
+   auto primingSugar = addFermentable(*sugar, RecipeAddition::Stage::Packaging, 0.13);
+   QCOMPARE(recipe->og(), og);
+   QCOMPARE(recipe->fg(), fg);
+   QCOMPARE(recipe->ABV_pct(), abv_pct);
+   QCOMPARE(brewLog->calculateBrewHouseEff_pct(), efficiency_pct);
+
+   //
+   // As a check that this is testing something, the same sugar does count if we add it earlier.  130 g of sucrose in 20
+   // L is about 2.5 points.
+   //
+   for (auto const stage : {RecipeAddition::Stage::Boil, RecipeAddition::Stage::Fermentation}) {
+      primingSugar->setStage(stage);
+      QVERIFY(fuzzyComp(recipe->og(), og + 0.0025, 0.0002));
+      QVERIFY(recipe->ABV_pct() > abv_pct);
+      QVERIFY(brewLog->calculateBrewHouseEff_pct() < efficiency_pct);
+   }
+   primingSugar->setStage(RecipeAddition::Stage::Packaging);
+   QCOMPARE(recipe->og(), og);
+   return;
+}

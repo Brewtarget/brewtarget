@@ -26,6 +26,7 @@
 #include <QMap>
 #include <QMetaType>
 #include <QRandomGenerator>
+#include <QRegularExpression>
 #include <QScopeGuard>
 #include <QSet>
 #include <QSqlDatabase>
@@ -59,6 +60,7 @@
 #include "model/RecipeUtils.h"
 #include "model/StockPurchaseHop.h"
 #include "serialization/json/dotBeer/DotBeer.h"
+#include "unitTests/TestData.h"
 #include "unitTests/TestEnvironment.h"
 #include "unitTests/TestRegistry.h"
 
@@ -379,6 +381,107 @@ namespace {
       NO_COPY_DECLARATIONS(ScratchDatabase)
    };
 
+   /**
+    * \brief Copy all the tables of a SQLite database, including primary and foreign keys, to an empty PostgreSQL one.
+    *
+    *        This is so that we can test upgrading an old PostgreSQL database, without needing an actual example of one
+    *        for each version of the schema.  The result should be very similar to, but not necessarily exactly the same
+    *        as, what the relevant version of the software would have created.  (Eg we ignore triggers, defaults and
+    *        "NOT NULL".)
+    */
+   bool copyToPostgreSql(QSqlDatabase const & sqliteDb, Database const & postgres, QSqlDatabase const & postgresDb) {
+      struct Column {
+         QString name;
+         QString type;
+      };
+      QStringList foreignKeys;
+      QStringList const tableNames = getSchema(sqliteDb).keys();
+      for (QString const & tableName : tableNames) {
+         QList<Column> columns;
+         QSqlQuery tableInfo{sqliteDb};
+         if (!tableInfo.exec(QString{"PRAGMA table_info(%1)"}.arg(tableName))) {
+            return false;
+         }
+         while (tableInfo.next()) {
+            QString const sqliteType = tableInfo.value("type").toString().toLower();
+            columns.append(Column{
+               .name = tableInfo.value("name").toString().toLower(),
+               .type = tableInfo.value("pk").toInt() > 0                              ? postgres.getDbNativePrimaryKeyDeclaration() :
+                       sqliteType.contains("bool")                                    ? postgres.getDbNativeTypeName<bool   >() :
+                       sqliteType.contains("int")                                     ? postgres.getDbNativeTypeName<int    >() :
+                       sqliteType.contains("date")                                    ? postgres.getDbNativeTypeName<QDate  >() :
+                       sqliteType.contains(QRegularExpression{"real|double|numeric"}) ? postgres.getDbNativeTypeName<double >() :
+                                                                                        postgres.getDbNativeTypeName<QString>()
+            });
+         }
+
+         QStringList columnNames;
+         QStringList columnDefinitions;
+         QStringList placeholders;
+         for (Column const & column : columns) {
+            columnNames.append(column.name);
+            columnDefinitions.append(QString{"%1 %2"}.arg(column.name, column.type));
+            placeholders.append("?");
+         }
+         if (!runQuery(postgresDb, QString{"CREATE TABLE %1 (%2)"}.arg(tableName, columnDefinitions.join(", ")))) {
+            return false;
+         }
+
+         QSqlQuery rows{sqliteDb};
+         if (!rows.exec(QString{"SELECT %1 FROM %2"}.arg(columnNames.join(", "), tableName))) {
+            return false;
+         }
+         while (rows.next()) {
+            QVariantList values;
+            for (int ii = 0; ii < columns.size(); ++ii) {
+               QVariant value = rows.value(ii);
+               // SQLite doesn't care whether what's stored in a column is the right type, but PostgreSQL does
+               if (columns[ii].type == postgres.getDbNativeTypeName<bool>()) {
+                  value.convert(QMetaType::fromType<bool>());
+               } else if (columns[ii].type == postgres.getDbNativeTypeName<QDate>()) {
+                  value = value.toDate();
+               } else if (columns[ii].type != postgres.getDbNativeTypeName<QString>() && value.toString().isEmpty()) {
+                  value = QVariant{};
+               }
+               values.append(value);
+            }
+            if (!runQuery(postgresDb,
+                          QString{"INSERT INTO %1 (%2) VALUES (%3)"}.arg(tableName,
+                                                                         columnNames.join(", "),
+                                                                         placeholders.join(", ")),
+                          values)) {
+               return false;
+            }
+         }
+
+         // Make sure new rows get IDs that aren't already in use
+         if (columnNames.contains("id") &&
+             !runQuery(postgresDb,
+                       QString{"SELECT setval(pg_get_serial_sequence('%1', 'id'), "
+                               "(SELECT COALESCE(MAX(id), 0) + 1 FROM %1), false)"}.arg(tableName))) {
+            return false;
+         }
+
+         QSqlQuery foreignKeyList{sqliteDb};
+         if (!foreignKeyList.exec(QString{"PRAGMA foreign_key_list(%1)"}.arg(tableName))) {
+            return false;
+         }
+         while (foreignKeyList.next()) {
+            foreignKeys.append(
+               QString{"ALTER TABLE %1 ADD FOREIGN KEY (%2) REFERENCES %3 (id)"}.arg(
+                  tableName, foreignKeyList.value("from").toString(), foreignKeyList.value("table").toString()
+               )
+            );
+         }
+      }
+
+      // We need to do these at the end, once all the tables exist and have their data
+      return !foreignKeys.isEmpty() &&
+             std::all_of(foreignKeys.cbegin(),
+                         foreignKeys.cend(),
+                         [&](QString const & foreignKey) { return runQuery(postgresDb, foreignKey); });
+   }
+
    void addScratchDatabaseTypes() {
       // We have to cast the enum values to int because the generic logging operator<< in database/Database.h makes it
       // ambiguous what to do with "QTest::newRow(...) << Database::DbType::SQLite"
@@ -460,6 +563,17 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
                                          lastSchemaVersionWithMashTunFigures,
                                          connection));
    QCOMPARE(DatabaseSchemaHelper::schemaVersion(connection), lastSchemaVersionWithMashTunFigures);
+
+   //
+   // In the old database, a lot of booleans are stored as the text 'true' or 'false'.  Check this didn't confuse us, ie
+   // that extracts and sugars in recipes are not added to the mash, and that things measured by weight still are.
+   //
+   auto const countWhere = [&connection](QString const & condition) {
+      QSqlQuery query{connection};
+      return (query.exec("SELECT COUNT(*) FROM " + condition) && query.next()) ? query.value(0).toInt() : -1;
+   };
+   QCOMPARE(countWhere("fermentable_in_recipe WHERE stage = 'add_to_boil'"), 59);
+   QCOMPARE(countWhere("misc_stock_purchase WHERE unit = 'kilograms'"), 50);
 
    //
    // Start with a clean slate: no recipe has equipment, and no mash has tun figures
@@ -600,6 +714,29 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    QVERIFY(addMashStep(0, "sparge"        , 75.0, notSet)); // Has a temperature, so just pH copied
    QVERIFY(addMashStep(0, "drain mash tun",  0.0, 5.6   )); // Has a pH, so just temperature copied
    QVERIFY(addMashStep(1, "sparge"        , 76.0, notSet)); // The mash pH is just the placeholder value, so not copied
+
+   //
+   // Yeasts used to be added to recipes in the mash by default.  These get moved to fermentation, unless they're
+   // something that could be a souring culture.  Also, a negative attenuation in a brew log becomes "not known".
+   //
+   QList<int> const yeastAdditionIds = firstIds(connection, "yeast_in_recipe", 3);
+   QCOMPARE(yeastAdditionIds.size(), 3);
+   auto setUpYeastAddition = [&](int const index, QString const & yeastType, QString const & stage, QVariant const step) {
+      // Use a new yeast for each one, so that changing the type of one doesn't affect the others
+      return runQuery(connection,
+                      "INSERT INTO yeast (name, ytype, deleted) VALUES (?, ?, ?)",
+                      {QString{"Stage migration test %1"}.arg(index), yeastType, false}) &&
+             runQuery(connection,
+                      "UPDATE yeast_in_recipe SET stage = ?, step = ?, "
+                      "yeast_id = (SELECT id FROM yeast WHERE name = ?) WHERE id = ?",
+                      {stage, step, QString{"Stage migration test %1"}.arg(index), yeastAdditionIds.at(index)});
+   };
+   QVERIFY(setUpYeastAddition(0, "ale"  , "add_to_mash"        , 2));
+   QVERIFY(setUpYeastAddition(1, "lacto", "add_to_mash"        , 2));
+   QVERIFY(setUpYeastAddition(2, "ale"  , "add_to_fermentation", 2));
+   QVERIFY(runQuery(connection,
+                    "INSERT INTO brew_log (recipe_id, computed_attenuation_pct) VALUES (?, -15.5), (?, 75.5)",
+                    {recipeIds.at(0), recipeIds.at(0)}));
 
    //
    // Styles, a yeast and a fermentable with accented characters damaged in the same way as in some releases' default
@@ -746,6 +883,22 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    QCOMPARE(getText("fermentable", "producer", fermentableIds.at(1)), QString{"Maltster B"});
    QCOMPARE(getText("fermentable", "producer", fermentableIds.at(2)), QString{"Maltster C"});
    QCOMPARE(getText("fermentable", "producer", fermentableIds.at(3)), QString{"Maltster D"});
+
+   auto isYeastAddition = [&](int const index, QString const & stage, std::optional<int> const step) {
+      QSqlQuery query{connection};
+      query.prepare("SELECT stage, step FROM yeast_in_recipe WHERE id = ?");
+      query.addBindValue(yeastAdditionIds.at(index));
+      return query.exec() && query.next() && query.value(0).toString() == stage &&
+             (step ? query.value(1).toInt() == *step : query.value(1).isNull());
+   };
+   QVERIFY2(isYeastAddition(0, "add_to_fermentation", std::nullopt), "Yeast in mash not moved to fermentation");
+   QVERIFY2(isYeastAddition(1, "add_to_mash"        , 2           ), "Souring culture in mash changed");
+   QVERIFY2(isYeastAddition(2, "add_to_fermentation", 2           ), "Yeast in fermentation changed");
+   QSqlQuery attenuationQuery{connection};
+   QVERIFY(attenuationQuery.exec("SELECT MIN(computed_attenuation_pct), MAX(computed_attenuation_pct) FROM brew_log"));
+   QVERIFY(attenuationQuery.next());
+   QVERIFY2(isValue(attenuationQuery.value(0),  0.0), "Negative attenuation not removed");
+   QVERIFY2(isValue(attenuationQuery.value(1), 75.5), "Attenuation changed");
 
    //
    // Every table and column in a freshly-created database should be present in the upgraded one.  (We report all the
@@ -1037,6 +1190,20 @@ void DatabaseTests::testAutomaticVersioning() {
    QCOMPARE(secondVersion->brewLogs().first()->key(), brewLog2->key());
    QCOMPARE(firstVersion->brewLogs().size(), 1);
    QCOMPARE(RecipeUtils::brewLogsForRecipeAndAncestors(*recipe).size(), 2);
+
+   //
+   // The links between the versions should also be in the database, otherwise we'd lose some of them on restart.  Note
+   // that a recipe with no previous version has its own ID as its ancestor ID.
+   //
+   auto const ancestorIdInDb = [](Recipe const & version) {
+      BtSqlQuery query{Database::instance().sqlDatabase()};
+      query.prepare("SELECT ancestor_id FROM recipe WHERE id = ?");
+      query.addBindValue(version.key());
+      return (query.exec() && query.next()) ? query.value(0).toInt() : -1;
+   };
+   QCOMPARE(ancestorIdInDb(*recipe       ), secondVersion->key());
+   QCOMPARE(ancestorIdInDb(*secondVersion), firstVersion->key());
+   QCOMPARE(ancestorIdInDb(*firstVersion ), firstVersion->key());
 
    //
    // Whichever version we start from, we should be able to find the latest one
@@ -1551,6 +1718,76 @@ void DatabaseTests::testFailedCopyToNewDatabase() {
    QVERIFY2(scratchDatabase.copyDataHere(userMessage), qPrintable(userMessage));
    QCOMPARE(userMessage, QString{});
    QVERIFY(newDb.tables(QSql::Tables).contains("settings"));
+   return;
+}
+
+void DatabaseTests::testUpgradePostgreSql_data() {
+   QTest::addColumn<int>("oldVersion");
+   // We don't go back further than this because some of the earlier migrations only work on SQLite
+   int constexpr oldestVersion = 8;
+   for (int version = oldestVersion; version < DatabaseSchemaHelper::latestVersion; ++version) {
+      QTest::addRow("From version %d", version) << version;
+   }
+   return;
+}
+
+void DatabaseTests::testUpgradePostgreSql() {
+   QFETCH(int, oldVersion);
+   ScratchDatabase scratchDatabase{Database::DbType::PostgreSQL};
+   SKIP_IF_NOT_CREATED(scratchDatabase);
+   QSqlDatabase postgresDb = scratchDatabase.connection();
+
+   //
+   // Get a SQLite database at the old version, copy it to PostgreSQL, and then upgrade both to the latest version
+   //
+   QString const sqliteFileName =
+      UnitTests::TestEnvironment::tempDir().filePath(QString{"upgradeFrom%1.sqlite"}.arg(oldVersion));
+   QVERIFY(QFile::copy(QDir{CONFIG_TEST_DATA_DIR}.filePath(brewtarget231DbFileName), sqliteFileName));
+   QVERIFY(QFile::setPermissions(sqliteFileName, QFile::ReadOwner | QFile::WriteOwner));
+   TestDbConnection const sqliteConnection{"dbTestUpgradePostgreSql", sqliteFileName};
+   QVERIFY(sqliteConnection.isOpen());
+   QSqlDatabase sqliteDb = sqliteConnection.connection();
+   Database & sqlite = Database::instance(Database::DbType::SQLite);
+   QVERIFY(DatabaseSchemaHelper::migrate(sqlite, brewtarget231SchemaVersion, oldVersion, sqliteDb));
+
+   // We don't use Database::instance() here because it would try to connect to whatever is in PersistentSettings
+   Database postgres{Database::DbType::PostgreSQL};
+   QVERIFY(copyToPostgreSql(sqliteDb, postgres, postgresDb));
+   QCOMPARE(DatabaseSchemaHelper::schemaVersion(postgresDb), oldVersion);
+
+   QVERIFY(DatabaseSchemaHelper::migrate(sqlite, oldVersion, DatabaseSchemaHelper::latestVersion, sqliteDb));
+   QVERIFY(DatabaseSchemaHelper::migrate(postgres, oldVersion, DatabaseSchemaHelper::latestVersion, postgresDb));
+   QCOMPARE(DatabaseSchemaHelper::schemaVersion(postgresDb), DatabaseSchemaHelper::latestVersion);
+
+   //
+   // We should have ended up with the same thing in both databases
+   //
+   auto const schema = getSchema(sqliteDb);
+   QCOMPARE(getSchema(postgresDb), schema);
+   QStringList differences;
+   for (auto table = schema.cbegin(); table != schema.cend(); ++table) {
+      QStringList const sqliteRows   = getRows(sqliteDb  , table.key(), table.value());
+      QStringList const postgresRows = getRows(postgresDb, table.key(), table.value());
+      QCOMPARE(postgresRows.size(), sqliteRows.size());
+      for (int ii = 0; ii < sqliteRows.size(); ++ii) {
+         if (postgresRows[ii] != sqliteRows[ii]) {
+            // Some tables have a lot of columns, so just show what's different
+            QStringList const postgresFields = postgresRows[ii].split("; ");
+            QStringList const sqliteFields   = sqliteRows  [ii].split("; ");
+            for (int jj = 0; jj < std::min(postgresFields.size(), sqliteFields.size()); ++jj) {
+               // It doesn't matter to us whether an empty text field is stored as NULL or an empty string
+               if (QString{postgresFields[jj]}.replace("=NULL", "=") != QString{sqliteFields[jj]}.replace("=NULL", "=")) {
+                  differences.append(
+                     QString{"%1 row %2: %3 on PostgreSQL but %4 on SQLite"}.arg(table.key()).arg(ii).arg(
+                        postgresFields[jj], sqliteFields[jj]
+                     )
+                  );
+               }
+            }
+         }
+      }
+   }
+   QVERIFY(UnitTests::noProblems(differences));
    return;
 }
 

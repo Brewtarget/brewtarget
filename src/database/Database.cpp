@@ -1298,31 +1298,14 @@ Database::DbType Database::dbType() const {
          break;
       case Database::DbType::PostgreSQL:
          //
-         // This is a bit of a hack, but seems more robust than
-         // "SET CONSTRAINTS ALL DEFERRED" which requires foreign keys to have been set up in a particular way in the
-         // first place (see https://www.postgresql.org/docs/13/sql-set-constraints.html).
+         // It's a coding error to call this function for PostgreSQL, because an ordinary database user does not have
+         // permission to turn off foreign keys.  (The only way to do it is to set session_replication_role to
+         // 'replica', which needs either a "superuser" or, from PostgreSQL 15, someone to whom a superuser has
+         // explicitly granted permission.)
          //
-         // NOTE that, in order for this to work, either your PostgreSQL user needs additional permissions.  Either you
-         // set it to be a "superuser", or, in PostgreSQL 15 and higher, you can grant just the
-         // session_replication_role as follows:
-         //
-         //    # Assumes your DB user is "my_user"
-         //    GRANT SET ON PARAMETER session_replication_role TO my_user;
-         //
-         // You can check whether a user has this permission with the following query
-         //
-         //    # Assumes your DB user is "my_user"
-         //    SELECT has_parameter_privilege('my_user', 'session_replication_role', 'SET');
-         //
-         // This should return:
-         //
-         //    has_parameter_privilege
-         //    -------------------------
-         //    t
-         //    (1 row)
-         //
-         queryString = QString{"SET session_replication_role TO '%1'"}.arg(enabled ? "origin": "replica");
-         break;
+         qCritical() << Q_FUNC_INFO << "Turning foreign keys on and off is not supported on PostgreSQL";
+         Q_ASSERT(false);
+         return false;
       default:
          // It's a coding error (somewhere) if we get here!
          Q_ASSERT(false);

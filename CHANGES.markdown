@@ -96,6 +96,19 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   so you can fix the problem and try again
 * Transferring data to PostgreSQL no longer needs any special permissions beyond being able to create tables, and "Test
   Connection" now checks for this
+* Upgrading an existing PostgreSQL database no longer needs special permissions either.  Also fixed some errors that
+  meant a PostgreSQL database from before version 4 of the software could not be upgraded at all
+* When upgrading an old database (from version 2.x of the software), extracts and sugars in recipes were added to the
+  mash instead of the boil, and misc ingredients measured by weight were changed to being measured by volume
+* The link from one recipe snapshot to the one before it was sometimes not saved, so, if a recipe had more than one
+  snapshot, the older ones were no longer connected to it the next time you ran the program
+* Priming sugar (ie a fermentable added at packaging) was counted towards the OG and FG of the recipe, and towards the
+  brewhouse efficiency of a brew log
+* Yeasts you added to a recipe were missing from the brewing instructions and were, by default, shown as being added in
+  the mash.  They are now added in fermentation by default, and yeasts in your existing recipes are moved from mash to
+  fermentation, except for bacteria and mixed cultures (which could be for souring)
+* A brew log no longer has a negative attenuation if the measured FG is higher than the measured OG.  If you exported
+  such a brew log to a dotBeer file, the file could not be read back in
 * Transferring data to a new database no longer results in being asked to add all the default ingredients etc again
 * Noonan IBU formula gave wrong results for boil times over 60 minutes (eg nearly three times too many IBUs at 80
   minutes, and negative IBUs above about 92 minutes), and was missing one of Noonan's gravity bands.  It now uses

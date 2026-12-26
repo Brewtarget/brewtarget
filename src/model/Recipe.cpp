@@ -2994,7 +2994,8 @@ void Recipe::generateInstructions() {
       /*** Primary yeast ***/
       QString str = tr("Cool wort and pitch ");
       for (auto const & yeastAddition : this->fermentingYeastAdditions()) {
-         if (1 == yeastAddition->step()) {
+         // If no step is specified, we assume primary fermentation
+         if (1 == yeastAddition->step().value_or(1)) {
             auto const yeast = yeastAddition->yeast();
             str += tr("%1 of %2 %3 yeast, ").arg(yeast->displayAmount(yeastAddition->amount()),
                                                  yeast->name(),
@@ -3554,8 +3555,10 @@ void Recipe::setAncestor(Recipe & ancestor) {
          // Give our existing ancestors them to the new direct ancestor (aka immediate prior version).  Note that it's
          // a coding error if this new direct ancestor already has its own ancestors.
          Q_ASSERT(ancestor.m_ancestor_id == ancestor.key() || ancestor.m_ancestor_id <= 0);
-         ancestor.m_ancestor_id = this->m_ancestor_id;
-         ancestor.m_ancestors = this->ancestors();
+         // We need to call the setter here, rather than just set the member variable, so that the new value gets stored
+         // in the DB.  Note that this has the side effect of clearing the new ancestor's m_ancestors, which is OK, as
+         // they get loaded again when they are needed.
+         ancestor.setAncestorId(this->m_ancestor_id, false);
       }
    }
 
@@ -3697,11 +3700,13 @@ QList<std::shared_ptr<RecipeAdditionMisc       >> Recipe::       miscAdditions()
 QList<std::shared_ptr<RecipeAdditionYeast      >> Recipe::      yeastAdditions() const { return this->allOwned<RecipeAdditionYeast      >(); }
 
 QList<std::shared_ptr<RecipeAdditionYeast>> Recipe::fermentingYeastAdditions() const {
-   QList<std::shared_ptr<RecipeAdditionYeast>> result = this->yeastAdditions();
+   QList<std::shared_ptr<RecipeAdditionYeast>> const allYeastAdditions = this->yeastAdditions();
+   QList<std::shared_ptr<RecipeAdditionYeast>> result = allYeastAdditions;
    result.removeIf([](std::shared_ptr<RecipeAdditionYeast> const & addition) {
       return addition->stage() == RecipeAddition::Stage::Mash || addition->stage() == RecipeAddition::Stage::Boil;
    });
-   return result;
+   // See comment in header file for why we do this
+   return result.isEmpty() ? allYeastAdditions : result;
 }
 QList<std::shared_ptr<BrewLog                 >> Recipe::           brewLogs() const { return this->allOwned<BrewLog                 >(); }
 QList<std::shared_ptr<Instruction              >> Recipe::        instructions() const { return this->allOwned<Instruction              >(); }
@@ -3905,6 +3910,11 @@ Recipe::Sugars Recipe::sugarTotals() const {
    Recipe::Sugars ret;
 
    for (auto const & fermentableAddition : this->fermentableAdditions()) {
+      // Priming sugar etc doesn't go into the fermenter
+      if (fermentableAddition->stage() == RecipeAddition::Stage::Packaging) {
+         continue;
+      }
+
       auto const & fermentable = fermentableAddition->fermentable();
       qDebug() <<
          Q_FUNC_INFO << "Rec" << this->key() << "(" << this->name() << ") "

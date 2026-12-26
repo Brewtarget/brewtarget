@@ -217,8 +217,9 @@ public:
    Database::DbType dbType() const;
 
    /**
-    * \brief Turn foreign key constraints on or off.  Typically, turning them off is only required during schema
-    *        upgrades.  (For copying the contents of one DB to another, see \c deferForeignKeyChecks.)
+    * \brief Turn foreign key constraints on or off.  This is only for SQLite, where turning them off is required during
+    *        schema upgrades -- see comment in \c DatabaseSchemaHelper::migrate.  (For copying the contents of one DB to
+    *        another, see \c deferForeignKeyChecks.)
     *
     * \return \c true if succeeded, \c false if an error was encountered
     */
@@ -323,6 +324,10 @@ public:
                                             BtStringConst const & columnName) const;
 
 private:
+   // Unit tests need to be able to do the same as convertDatabase(), ie create an object for a type of database that
+   // isn't the one we're using, without it trying to connect to whatever is in PersistentSettings
+   friend class DatabaseTests;
+
    // Private implementation details - see https://herbsutter.com/gotw/_100/
    class impl;
    std::unique_ptr<impl> pimpl;

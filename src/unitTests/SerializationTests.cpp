@@ -386,6 +386,13 @@ void SerializationTests::testBrewLogCalcs() {
       brewLog->computedAttenuation_pct();
    QVERIFY2(fuzzyComp(brewLog->computedAlcoholByVolume_pct(),  5.25, 0.2), "Wrong ABV");
    QVERIFY2(fuzzyComp(brewLog->computedAttenuation_pct()    , 80.0 , 0.1), "Wrong attenuation");
+
+   // FG more than OG must be a mistake, so we shouldn't get negative results.  (If we did, then we wouldn't be able to
+   // read back in a dotBeer file containing the brew log.)
+   brewLog->setMeasuredFinalGravity_sg(1.055);
+   QVERIFY2(brewLog->computedAlcoholByVolume_pct() == 0.0, "ABV should be 0 if FG more than OG");
+   QVERIFY2(brewLog->computedAttenuation_pct()     == 0.0, "Attenuation should be 0 if FG more than OG");
+   brewLog->setMeasuredFinalGravity_sg(1.010);
    return;
 }
 

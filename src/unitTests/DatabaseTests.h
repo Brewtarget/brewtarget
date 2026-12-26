@@ -103,6 +103,14 @@ private slots:
    void testFailedCopyToNewDatabase();
 
    /**
+    * \brief Check that we can upgrade PostgreSQL databases with older versions of the schema, that this doesn't need
+    *        any special permissions, and that the result is the same as for SQLite.  (Skipped if we can't create a
+    *        PostgreSQL database.)
+    */
+   void testUpgradePostgreSql_data();
+   void testUpgradePostgreSql();
+
+   /**
     * \brief Check that we can tell whether a PostgreSQL user is allowed to create tables.  (Skipped if we can't create
     *        a PostgreSQL database.)
     */

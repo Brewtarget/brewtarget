@@ -51,6 +51,8 @@ from the recipe's pre-boil volume and works out how much water the mash needs to
   grain that is steeped rather than mashed is counted as giving 60% of what it would if mashed.
 * For sugars, extracts, fruit, juice and honey, the efficiency doesn't apply.  Instead, the amount is reduced in
   proportion to the wort lost between the kettle and the fermenter.
+* Anything added at packaging (ie priming sugar) isn't counted, as the OG and FG are both for the beer before it's
+  packaged.  This means that the ABV doesn't include the small amount of extra alcohol you get from bottle conditioning.
 
 The efficiency is "brewhouse" efficiency: the share of the grain's potential extract that ends up in the fermenter.  It
 therefore already allows for the wort lost in the mash tun and the kettle.

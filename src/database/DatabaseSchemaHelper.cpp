@@ -21,6 +21,7 @@
 
 #include <algorithm> // For std::sort, std::stable_sort, std::set_difference, std::max and std::none_of
 #include <cmath>     // For std::abs
+#include <initializer_list>
 #include <optional>
 #include <utility>   // For std::pair
 
@@ -572,6 +573,43 @@ namespace {
    }
 
    /**
+    * \brief Older versions of the software sometimes stored booleans as the text 'true' or 'false'.  (There are a lot
+    *        of examples of this in the default database that was supplied with Brewtarget 2.3.1.)  PostgreSQL doesn't
+    *        allow this, but SQLite does.  It causes problems in SQL queries because SQLite doesn't have a boolean type,
+    *        so uses 1 and 0 instead.  Specifically, neither 'true' nor 'false' is equal to either 1 or 0, and both
+    *        count as false in a CASE expression.
+    *
+    *        So, before we do any other queries using these columns, we need to correct the values.
+    */
+   bool convertTextToBooleans(Database & db, BtSqlQuery & q) {
+      if (db.dbType() != Database::DbType::SQLite) {
+         return true;
+      }
+
+      struct TableAndColumn {
+         char const * table;
+         char const * column;
+      };
+      for (auto const & [table, column] : std::initializer_list<TableAndColumn>{
+              {.table = "equipment"  , .column = "calc_boil_volume"},
+              {.table = "fermentable", .column = "add_after_boil"  },
+              {.table = "fermentable", .column = "is_mashed"       },
+              {.table = "fermentable", .column = "recommend_mash"  },
+              {.table = "mash"       , .column = "equip_adjust"    },
+              {.table = "misc"       , .column = "amount_is_weight"},
+              {.table = "yeast"      , .column = "add_to_secondary"},
+              {.table = "yeast"      , .column = "amount_is_weight"}}) {
+         if (!executeQuery(q,
+                           QString{"UPDATE %1 SET %2 = (lower(%2) = 'true') "
+                                   "WHERE lower(%2) IN ('true', 'false')"}.arg(table, column),
+                           {})) {
+            return false;
+         }
+      }
+      return true;
+   }
+
+   /**
     * \brief This is a lot of schema and data changes to support BeerJSON - or rather the new data structures that
     *        BeerJSON introduces over BeerXML and what else we already had.  We also try to standardise some
     *        serialisations across BeerJSON, DB and UI.
@@ -582,6 +620,10 @@ namespace {
     *        relevant existing columns, but I think we've got enough other change in this update!
     */
    bool migrate_to_11(Database & db, BtSqlQuery & q) {
+      if (!convertTextToBooleans(db, q)) {
+         return false;
+      }
+
       //
       // Some of the bits of SQL would be too cumbersome to build up in-place inside the migrationQueries vector, so
       // we use string streams to do the string construction here.
@@ -971,8 +1013,6 @@ namespace {
          {QString("     UPDATE recipe SET type = 'extract'      WHERE type = 'Extract'     ")},
          {QString("     UPDATE recipe SET type = 'partial mash' WHERE type = 'Partial Mash'")},
          {QString("     UPDATE recipe SET type = 'all grain'    WHERE type = 'All Grain'   ")},
-         {QString("ALTER TABLE recipe ADD COLUMN boil_id         %1 REFERENCES boil         (id)").arg(db.getDbNativeTypeName<int>())},
-         {QString("ALTER TABLE recipe ADD COLUMN fermentation_id %1 REFERENCES fermentation (id)").arg(db.getDbNativeTypeName<int>())},
          {QString("ALTER TABLE recipe ADD COLUMN beer_acidity_ph          %1").arg(db.getDbNativeTypeName<double >())},
          {QString("ALTER TABLE recipe ADD COLUMN apparent_attenuation_pct %1").arg(db.getDbNativeTypeName<double >())},
          //
@@ -988,6 +1028,9 @@ namespace {
          {createBoilStepSql        },
          {createFermentationSql    },
          {createFermentationStepSql},
+         // NB: On PostgreSQL, we can't add a foreign key until the table it refers to exists.  (SQLite doesn't mind.)
+         {QString("ALTER TABLE recipe ADD COLUMN boil_id         %1 REFERENCES boil         (id)").arg(db.getDbNativeTypeName<int>())},
+         {QString("ALTER TABLE recipe ADD COLUMN fermentation_id %1 REFERENCES fermentation (id)").arg(db.getDbNativeTypeName<int>())},
          {QString("INSERT INTO boil ("
                       "name           , "
                       "deleted        , "
@@ -1110,7 +1153,7 @@ namespace {
                                  "step_temp_c, "
                                  "end_temp_c, "
                                  "step_number, "
-                                 "IIF(step_temp_c < end_temp_c, step_temp_c, end_temp_c) AS temperature, "
+                                 "CASE WHEN step_temp_c < end_temp_c THEN step_temp_c ELSE end_temp_c END AS temperature, "
                                  "ROW_NUMBER() OVER ("
                                     "PARTITION BY mash_id "
                                     "ORDER BY step_number DESC"
@@ -1231,7 +1274,7 @@ namespace {
                      "?, "                                                            // deleted
                      "?, "                                                            // display
                      "NULL, "                                                         // step_time_mins
-                     "IIF(recipe.primary_temp > 0.0, recipe.primary_temp, 30.0), "    // end_temp_c
+                     "CASE WHEN recipe.primary_temp > 0.0 THEN recipe.primary_temp ELSE 30.0 END, "    // end_temp_c
                      "NULL, "                                                         // ramp_time_mins
                      "3, "                                                            // step_number
                      "recipe.boil_id, "                                               // boil_id
@@ -1592,7 +1635,7 @@ namespace {
                      "FROM salt"
                   ") AS s "
                   "WHERE salt_in_recipe.salt_id = s.id "
-                  "AND s.addTo == 0"), {QVariant{false}, QVariant{true}}},
+                  "AND s.addTo = 0"), {QVariant{false}, QVariant{true}}},
          //
          // For water both the source and target are volume in liters
          //
@@ -1980,10 +2023,10 @@ namespace {
          {QString("ALTER TABLE fermentable_in_inventory RENAME COLUMN amount TO quantity")},
          {QString("ALTER TABLE        misc_in_inventory RENAME COLUMN amount TO quantity")},
          {QString("ALTER TABLE       yeast_in_inventory RENAME COLUMN quanta TO quantity")},
-         {QString("ALTER TABLE         hop_in_inventory ADD COLUMN         hop_id %1").arg(db.getDbNativeTypeName<QString>())},
-         {QString("ALTER TABLE fermentable_in_inventory ADD COLUMN fermentable_id %1").arg(db.getDbNativeTypeName<QString>())},
-         {QString("ALTER TABLE        misc_in_inventory ADD COLUMN        misc_id %1").arg(db.getDbNativeTypeName<QString>())},
-         {QString("ALTER TABLE       yeast_in_inventory ADD COLUMN       yeast_id %1").arg(db.getDbNativeTypeName<QString>())},
+         {QString("ALTER TABLE         hop_in_inventory ADD COLUMN         hop_id %1").arg(db.getDbNativeTypeName<int>())},
+         {QString("ALTER TABLE fermentable_in_inventory ADD COLUMN fermentable_id %1").arg(db.getDbNativeTypeName<int>())},
+         {QString("ALTER TABLE        misc_in_inventory ADD COLUMN        misc_id %1").arg(db.getDbNativeTypeName<int>())},
+         {QString("ALTER TABLE       yeast_in_inventory ADD COLUMN       yeast_id %1").arg(db.getDbNativeTypeName<int>())},
          {QString("ALTER TABLE         hop_in_inventory ADD COLUMN unit   %1").arg(db.getDbNativeTypeName<QString>())},
          {QString("ALTER TABLE fermentable_in_inventory ADD COLUMN unit   %1").arg(db.getDbNativeTypeName<QString>())},
          {QString("ALTER TABLE        misc_in_inventory ADD COLUMN unit   %1").arg(db.getDbNativeTypeName<QString>())},
@@ -4176,6 +4219,23 @@ namespace {
          {QString("UPDATE yeast SET packet_size_unit = ?"), {QVariant{QString{"kilograms"}}}},
 
          //
+         // Previously, when you added a yeast to a recipe, it was, by default, added in the mash.  This didn't matter,
+         // as we didn't use the stage of yeast additions in any calculations.  But now we take a yeast added in the
+         // mash to be a souring culture, so it doesn't affect the final gravity (see Recipe::fermentingYeastAdditions).
+         // So we move such yeasts to fermentation, except where it's plausible that the user really did mean to add
+         // them in the mash.  (The step, if there is one, is a mash step, so wouldn't make sense for fermentation.)
+         //
+         {QString("UPDATE yeast_in_recipe SET stage = 'add_to_fermentation', step = NULL "
+                  "WHERE stage = 'add_to_mash' "
+                  "AND yeast_id NOT IN (SELECT id FROM yeast WHERE ytype IN ('bacteria', 'lacto', 'pedio', "
+                                                                           "'mixed-culture', 'spontaneous'))")},
+         //
+         // Similarly, a negative attenuation in a brew log (from measured FG being more than measured OG) is now "not
+         // known" -- see BrewLog::calculateAttenuation_pct
+         //
+         {QString("UPDATE brew_log SET computed_attenuation_pct = 0 WHERE computed_attenuation_pct < 0")},
+
+         //
          // Every fermentable now needs at least one of fine grind yield, coarse grind yield and potential yield (see
          // Fermentable::hasYield).  Where a fermentable has none of these (eg rice hulls, because, for a while, we read
          // in YIELD of 0 in BeerXML, including in our own default content, as "not set"), we set the fine grind yield
@@ -4425,10 +4485,21 @@ bool DatabaseSchemaHelper::migrate(Database & database, int oldVersion, int cons
    // By the magic of RAII, this will abort if we exit this function (including by throwing an exception) without
    // having called dbTransaction.commit().  (It will also turn foreign keys back on either way -- whether the
    // transaction is committed or rolled back.)
-   DbTransaction dbTransaction{database,
-                               connection,
-                               "Migrate",
-                               DbTransaction::SpecialBehaviour::DISABLE_FOREIGN_KEYS};
+   //
+   // On SQLite, foreign keys need to be off, because some changes can only be made by creating a new version of a
+   // table, copying everything across, and dropping the old one.  If foreign keys were on, then dropping the old table
+   // would count as deleting all its rows, which isn't allowed if anything refers to them.  See
+   // https://www.sqlite.org/lang_altertable.html#otheralter.
+   //
+   // On PostgreSQL, an ordinary database user isn't allowed to turn foreign keys off, so we have to leave them on.
+   // This means that no query in a migration can break a foreign key, even temporarily.  (Deferring the checks until
+   // the end of the transaction would not help, as PostgreSQL does not let you alter a table that has checks pending.)
+   // We test this in DatabaseTests::testUpgradePostgreSql.
+   //
+   DbTransaction::SpecialBehaviours const specialBehaviours =
+      (database.dbType() == Database::DbType::SQLite) ? DbTransaction::SpecialBehaviour::DISABLE_FOREIGN_KEYS :
+                                                        DbTransaction::SpecialBehaviours{};
+   DbTransaction dbTransaction{database, connection, "Migrate", specialBehaviours};
 
    for ( ; oldVersion < newVersion && ret; ++oldVersion) {
       ret &= migrateNext(database, oldVersion, connection);

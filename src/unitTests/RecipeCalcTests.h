@@ -272,6 +272,18 @@ private slots:
     *        when they are not set
     */
    void testTopUpWater();
+
+   /**
+    * \brief Check that a newly-added yeast is used in the FG calculation and the instructions, and that we only treat
+    *        yeast added in the mash as a souring culture if there is something else to ferment the beer
+    */
+   void testYeastAdditionStage();
+
+   /**
+    * \brief Check that priming sugar, ie a fermentable added at packaging, does not affect the calculated OG, FG and
+    *        ABV, nor the efficiency calculated from the OG measured on brew day
+    */
+   void testPrimingSugar();
 };
 
 #endif
