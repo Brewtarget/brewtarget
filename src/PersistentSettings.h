@@ -171,7 +171,7 @@ AddSettingSection(StockWindow)
  */
 namespace PersistentSettings {
 
-   int constexpr latestConfigVersion = 1;
+   int constexpr latestConfigVersion = 2;
 
    /**
     * \brief Sets up where persistent settings are stored.  This needs to be called \b after calls to

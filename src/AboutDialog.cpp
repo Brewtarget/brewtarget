@@ -150,6 +150,7 @@ AboutDialog::AboutDialog(QWidget * parent) :
          "  <li>2016      Mike Evans &lt;mikee@saxicola.co.uk&gt;</li>"
          "  <li>2010-2023 Mik Firestone &lt;mikfire@gmail.com&gt;</li>"
          "  <li>2016      Mikhail Gorbunov &lt;mikhail@sirena2000.ru&gt;</li>"
+         "  <li>2026      Mikhail Nezhinsky &lt;mikhail.nezhinsky@gmail.com&gt;</li>"
          //     2016      mik <mik@suse.ztech.us>                            // Incomplete name
          "  <li>2016      Mitch Lillie &lt;mitch@mitchlillie.com&gt;</li>"
          "  <li>2017      Padraic Stack &lt;padraic.stack@gmail.com>&gt;</li>"

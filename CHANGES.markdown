@@ -195,6 +195,11 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 * Exporting to BeerXML lost any characters not in the ISO-8859-1 character set, eg the first letter of "Žatec" or the
   star in the "New ⭐" folder
 * Many Danish translations that had been lost in an earlier release have been restored
+* Amounts in fluid ounces per ounce or gallons per ounce (eg for mash thickness, or grain or hop absorption) were
+  converted wrongly: floz/oz by a factor of 64 and gal/oz by a factor of 256.  Also, in US units, these amounts were
+  nearly always shown in floz/oz, instead of, eg, qt/lb for mash thickness
+  [1248](https://github.com/Brewtarget/brewtarget/pull/1248).  **NB:** We can't tell which existing values are wrong, so
+  please check any that you entered in floz/oz or gal/oz, or that came from a BeerJSON or dotBeer file using these units
 
 ### Release Timestamp
 Wed, 23 Dec 2026 05:05:00 +0100

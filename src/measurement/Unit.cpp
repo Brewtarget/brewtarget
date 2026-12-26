@@ -3,6 +3,7 @@
  *   • Mark de Wever <koraq@xs4all.nl>
  *   • Matt Young <mfsy@yahoo.com>
  *   • Mik Firestone <mikfire@gmail.com>
+ *   • Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
  *   • Philip Greggory Lee <rocketman768@gmail.com>
  *   • Rob Taylor <robtaylor@floopily.org>
  *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
@@ -1019,12 +1020,14 @@ namespace Measurement::Units {
    Unit const btuPerFahrenheit      {Measurement::UnitSystems::heatCapacity_Btus        , {QT_TRANSLATE_NOOP("QObject", "BTU/F")}, defaultSanitiser, 0.45359237, &kilocaloriesPerCelsius};
 
    // == Volume Per Mass ==
+   // The boundary value for quarts per pound is so that grain absorption, which is usually around half a quart per pound,
+   // is shown in the same units as mash thickness, rather than in fluid ounces per ounce.
    Unit const litresPerKilogram     {Measurement::UnitSystems::volumePerMass_Metric     , {QT_TRANSLATE_NOOP("QObject", "L/kg"   ), "liters/kg|litres/kg"}, defaultSanitiser};
    Unit const litresPerGram         {Measurement::UnitSystems::volumePerMass_Metric     , {QT_TRANSLATE_NOOP("QObject", "L/g"    )}, defaultSanitiser, 1000.0             , &litresPerKilogram};
    Unit const cubicMetersPerKilogram{Measurement::UnitSystems::volumePerMass_Metric     , {QT_TRANSLATE_NOOP("QObject", "m^3/kg" )}, defaultSanitiser, 1000.0             , &litresPerKilogram};
    Unit const us_fluidOuncesPerOunce{Measurement::UnitSystems::volumePerMass_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "floz/oz")}, defaultSanitiser,    1.0431755565024 , &litresPerKilogram};
    Unit const us_gallonsPerPound    {Measurement::UnitSystems::volumePerMass_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "gal/lb" ), "gals/lb|gallons/lb"}, defaultSanitiser,    8.34540445177617, &litresPerKilogram};
-   Unit const us_quartsPerPound     {Measurement::UnitSystems::volumePerMass_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "qt/lb"  ), "qts/lb|quarts/lb"}, defaultSanitiser,    2.08635111294   , &litresPerKilogram};
+   Unit const us_quartsPerPound     {Measurement::UnitSystems::volumePerMass_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "qt/lb"  ), "qts/lb|quarts/lb"}, defaultSanitiser,    2.08635111294   , &litresPerKilogram, 0.25};
    Unit const us_gallonsPerOunce    {Measurement::UnitSystems::volumePerMass_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "gal/oz" )}, defaultSanitiser,  133.526471232309  , &litresPerKilogram};
    Unit const cubicFeetPerPound     {Measurement::UnitSystems::volumePerMass_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "ft^3/lb")}, defaultSanitiser,   62.4279605755126 , &litresPerKilogram};
 

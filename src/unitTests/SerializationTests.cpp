@@ -861,6 +861,17 @@ namespace {
    }
 }
 
+void SerializationTests::testAbsorptionRatesImport() {
+   // AmericanPaleAle.beer was imported in initTestClass
+   auto const cooler = equipmentNamed("25 L All-Grain Cooler System");
+   QVERIFY2(cooler, "Equipment not imported from AmericanPaleAle.beer");
+   QVERIFY(cooler->grainAbsorption_LKg    () && fuzzyComp(*cooler->grainAbsorption_LKg    (), 1.0   , 0.0001));
+   QVERIFY(cooler->hopAbsorptionPellet_LKg() && fuzzyComp(*cooler->hopAbsorptionPellet_LKg(), 7.0   , 0.0001));
+   // 4.8 floz/oz in the file
+   QVERIFY(cooler->hopAbsorptionLeaf_LKg  () && fuzzyComp(*cooler->hopAbsorptionLeaf_LKg  (), 5.0072, 0.0001));
+   return;
+}
+
 void SerializationTests::testAllInOneEquipmentImport() {
    // AllInOneBrewingSystems.beer was imported (into the root folder) in initTestClass
    auto const g30 = equipmentNamed("Grainfather G30 (v3)");

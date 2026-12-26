@@ -726,9 +726,9 @@ namespace Measurement::UnitSystems {
                                                "specificVolume_UsCustomary",
                                                Measurement::SystemOfMeasurement::UsCustomary,
                                                {&Measurement::Units::us_fluidOuncesPerOunce,
-                                                &Measurement::Units::cubicFeetPerPound     ,
-                                                &Measurement::Units::us_gallonsPerPound    ,
                                                 &Measurement::Units::us_quartsPerPound     ,
+                                                &Measurement::Units::us_gallonsPerPound    ,
+                                                &Measurement::Units::cubicFeetPerPound     ,
                                                 &Measurement::Units::us_gallonsPerOunce    }};
 
 UnitSystem const energyPerVolume_Metric{PhysicalQuantity::EnergyPerVolume,

@@ -113,6 +113,12 @@ private slots:
    void testAllInOneEquipmentImport();
 
    /**
+    * \brief Check that absorption rates in the dotBeer AmericanPaleAle.beer example are read correctly, including one in
+    *        fluid ounces per ounce (for which we used to have the wrong conversion factor).
+    */
+   void testAbsorptionRatesImport();
+
+   /**
     * \brief Check mash tun foundation volume survives a BeerXML round trip (via our extension tag)
     */
    void testBeerXmlFoundationVolume();
