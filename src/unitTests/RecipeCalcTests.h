@@ -170,6 +170,12 @@ private slots:
    void testPackagedVolume();
 
    /**
+    * \brief Check when we warn that the calculated volume into the fermenter is not close to the target batch size,
+    *        including when there is so little water in the mash that the calculated volume is negative
+    */
+   void testBatchSizeShortfall();
+
+   /**
     * \brief Check that the water to heat for the "Heat water" brew day instruction allows for the hot liquor tank loss,
     *        but only when the HLT is used (ie has a volume) and there are infusions to heat water for.
     */

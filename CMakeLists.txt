@@ -1252,6 +1252,7 @@ add_test(NAME RecipeCalcTests.testBrewLogVolumes                    COMMAND ./${
 add_test(NAME RecipeCalcTests.testKettleHopAbsorption               COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testKettleHopAbsorption              )
 add_test(NAME RecipeCalcTests.testPreBoilFollowsBatchSize           COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testPreBoilFollowsBatchSize          )
 add_test(NAME RecipeCalcTests.testPackagedVolume                    COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testPackagedVolume                   )
+add_test(NAME RecipeCalcTests.testBatchSizeShortfall                COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testBatchSizeShortfall               )
 add_test(NAME RecipeCalcTests.testHltLossInWaterToHeat              COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testHltLossInWaterToHeat             )
 add_test(NAME RecipeCalcTests.testEvaporationRate                   COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testEvaporationRate                  )
 add_test(NAME RecipeCalcTests.testEquipmentDefaultVolumes           COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testEquipmentDefaultVolumes          )

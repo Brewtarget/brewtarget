@@ -24,14 +24,24 @@
 #include <QString>
 
 #include "utils/CWrappers.h"
+#include "serialization/xml/XmlErrorHandler.h"
 #include "serialization/xml/XmlLibHelpers.h"
 
 //! RAII wrapper around libxml2's xmlDoc
 class XmlDocument {
 public:
 
+   /**
+    * \param documentData
+    * \param fileName     Used only for logging
+    * \param errorHandler If supplied, details of any errors found in parsing the document will be passed to this.  Otherwise
+    *                     libxml2 will write them to stderr (which is OK if it's a document that "can't" have errors in
+    *                     it, such as one of our own resources).
+    * \throws std::runtime_error if the document can't be parsed
+    */
    explicit XmlDocument(QByteArray const & documentData,
-                        QString const & fileName);
+                        QString const & fileName,
+                        XmlErrorHandler * errorHandler = nullptr);
    ~XmlDocument();
 
    xmlDoc * get() const;

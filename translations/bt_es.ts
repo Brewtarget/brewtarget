@@ -98,6 +98,36 @@ Haz clic derecho para elegir las unidades.</translation>
     </message>
 </context>
 <context>
+    <name>BeerXmlRepairer</name>
+    <message>
+        <source>line %1, %2: %3</source>
+        <extracomment>%1 is a line number. %2 and %3 are the names of XML tags.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>line %1, %2 “%3”: %4</source>
+        <extracomment>%1 is a line number. %2 and %4 are the names of XML tags. %3 is, eg, the name of a hop.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Some values in the file do not look right, so have been changed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Some values in the file are not valid, so have been ignored</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unnamed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 packet(s)</source>
+        <extracomment>Eg &quot;1 → 1 packet(s)&quot;</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Boil</name>
     <message>
         <source>Boil</source>
@@ -2757,6 +2787,12 @@ Please:
         <source>Log file may contain more details.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Connected to database &quot;%1&quot; OK, but user &quot;%2&quot; does not have permission to create tables in it.
+
+The simplest way to fix this is usually to make &quot;%2&quot; the owner of the database.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>DefaultContentLoader</name>
@@ -2940,7 +2976,7 @@ Please:
     </message>
     <message>
         <source>Boiling Point</source>
-        <translation type="unfinished">Punto de ebullición</translation>
+        <translation type="obsolete">Punto de ebullición</translation>
     </message>
     <message>
         <source>Evaporation Rate</source>
@@ -3076,11 +3112,11 @@ Please:
     </message>
     <message>
         <source>Top Up Kettle</source>
-        <translation type="unfinished">Agua de reposición en la olla</translation>
+        <translation type="obsolete">Agua de reposición en la olla</translation>
     </message>
     <message>
         <source>Top Up Water</source>
-        <translation type="unfinished">Agua de reposición</translation>
+        <translation type="obsolete">Agua de reposición</translation>
     </message>
     <message>
         <source>Boil Size</source>
@@ -3629,7 +3665,7 @@ Please:
     </message>
     <message>
         <source>Supplier</source>
-        <translation type="unfinished">Proveedor</translation>
+        <translation type="obsolete">Proveedor</translation>
     </message>
     <message>
         <source>Viscosity</source>
@@ -4013,7 +4049,7 @@ Si tienes un valor en puntos por libra por galón (PPG), divídelo entre 1000 y 
     </message>
     <message>
         <source>&lt;em&gt;If it&apos;s Brewtarget, we can fix it...&lt;/em&gt;</source>
-        <translation type="unfinished">&lt;em&gt;Si es Brewtarget, podemos arreglarlo...&lt;/em&gt;</translation>
+        <translation type="obsolete">&lt;em&gt;Si es Brewtarget, podemos arreglarlo...&lt;/em&gt;</translation>
     </message>
     <message>
         <source>Your Data</source>
@@ -5164,6 +5200,38 @@ Si necesitas ayuda, abre una incidencia en %1</translation>
         <source>IBU</source>
         <translation type="unfinished">IBU</translation>
     </message>
+    <message>
+        <source>The volume the recipe would actually put in the fermenter, given its mash water, top-up water, boil-off and kettle losses.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The calculated volume is less than the target, so you would get less wort than the recipe expects.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The calculated volume is more than the target, so you would get more wort than the recipe expects.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>To fix this, check the pre-boil volume, the top-up water and the mash water.  (Auto-Adjust in the mash editor sets the mash water to give the pre-boil volume.)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>To fix this, check the pre-boil volume and the top-up water.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Calculated</source>
+        <translation type="unfinished">Calculado</translation>
+    </message>
+    <message>
+        <source>Change Fermenter Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Kettle Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Mash</name>
@@ -5209,7 +5277,7 @@ Si necesitas ayuda, abre una incidencia en %1</translation>
     </message>
     <message>
         <source>pH</source>
-        <translation type="unfinished">pH</translation>
+        <translation type="obsolete">pH</translation>
     </message>
     <message>
         <source>Sparge Temperature</source>
@@ -5246,6 +5314,10 @@ Si necesitas ayuda, abre una incidencia en %1</translation>
     <message>
         <source>, so step validation highlighting is enabled</source>
         <translation type="unfinished">, por lo que el resaltado de validación de los pasos está activado</translation>
+    </message>
+    <message>
+        <source>Sparge pH</source>
+        <translation type="unfinished">pH del lavado</translation>
     </message>
 </context>
 <context>
@@ -6438,7 +6510,7 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     </message>
     <message>
         <source>Saving the options without testing the connection can cause %1 to not restart.  Your changes have been discarded, which is likely really, really crappy UX.  Please open a bug explaining exactly how you got to this message.</source>
-        <translation type="unfinished">Guardar las opciones sin probar la conexión puede impedir que %1 se reinicie.  Tus cambios se han descartado, lo cual seguramente es una experiencia de usuario pésima.  Abre un informe de error explicando exactamente cómo llegaste a este mensaje.</translation>
+        <translation type="obsolete">Guardar las opciones sin probar la conexión puede impedir que %1 se reinicie.  Tus cambios se han descartado, lo cual seguramente es una experiencia de usuario pésima.  Abre un informe de error explicando exactamente cómo llegaste a este mensaje.</translation>
     </message>
     <message>
         <source>Would you like %1 to transfer your data to the new database? NOTE: If you&apos;ve already loaded the data, say No</source>
@@ -6458,7 +6530,7 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     </message>
     <message>
         <source>Data transfer failed.  See log file for more details.</source>
-        <translation type="unfinished">La transferencia de datos falló.  Consulta el archivo de registro para más detalles.</translation>
+        <translation type="obsolete">La transferencia de datos falló.  Consulta el archivo de registro para más detalles.</translation>
     </message>
     <message>
         <source>Default</source>
@@ -6491,6 +6563,28 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     <message>
         <source>Sets the number of decimal places for all measurements</source>
         <translation type="unfinished">Establece el número de decimales para todas las medidas</translation>
+    </message>
+    <message>
+        <source>Boiling Point of Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The boiling point of water should be between %1 and %2, so has not been changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Please test the database connection before saving, or click Cancel to discard your changes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Data transfer failed.
+
+%1
+
+%2 will carry on using your current database, and your settings have not been changed.  You can either fix the problem and try again, or click Cancel.
+
+There may be more details in the log file, in %3</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -8203,6 +8297,26 @@ El programa se cerrará ahora.</translation>
         <source>vols|volume|volumes</source>
         <translation type="unfinished">volumen|volúmenes</translation>
     </message>
+    <message>
+        <source>There is already a database in %1.
+
+If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please move or rename that file first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Database &quot;%1&quot; already contains %2 tables (perhaps from an earlier attempt to transfer your data).
+
+If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please use an empty database.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not open file %1 for reading: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This is not a BeerXML file.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Recipe</name>
@@ -8922,6 +9036,14 @@ Cuenta con perder alrededor de %1 entre el fermentador y el envasado (lo que que
     <message>
         <source>IBU Range Warning</source>
         <translation type="unfinished">Advertencia de rango de IBU</translation>
+    </message>
+    <message>
+        <source>Fermenter Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Kettle Top-Up Water</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -12602,7 +12724,7 @@ Cuenta con perder alrededor de %1 entre el fermentador y el envasado (lo que que
     </message>
     <message>
         <source>Boiling Point of Water</source>
-        <translation type="unfinished">Punto de ebullición del agua</translation>
+        <translation type="obsolete">Punto de ebullición del agua</translation>
     </message>
     <message>
         <source>Volume of mash tun</source>
@@ -12734,15 +12856,15 @@ Cuenta con perder alrededor de %1 entre el fermentador y el envasado (lo que que
     </message>
     <message>
         <source>Default final top-up water</source>
-        <translation type="unfinished">Agua de reposición final predeterminada</translation>
+        <translation type="obsolete">Agua de reposición final predeterminada</translation>
     </message>
     <message>
         <source>Default Kettle top-up water</source>
-        <translation type="unfinished">Agua de reposición en la olla predeterminada</translation>
+        <translation type="obsolete">Agua de reposición en la olla predeterminada</translation>
     </message>
     <message>
         <source>The default value is 100°C (212°F), but the actual value will vary with altitude.</source>
-        <translation type="unfinished">El valor predeterminado es 100°C (212°F), pero el valor real varía con la altitud.</translation>
+        <translation type="obsolete">El valor predeterminado es 100°C (212°F), pero el valor real varía con la altitud.</translation>
     </message>
     <message>
         <source>This is equal to the vessel&apos;s Heat Capacity divided by its weight.  Typical values are • Aluminum - 0.215 c/g·C  • Copper - 0.092 c/g·C  • Iron/Steel - 0.108 c/g·C  • Plastic - 0.359 c/g·C.</source>
@@ -12782,7 +12904,7 @@ Cuenta con perder alrededor de %1 entre el fermentador y el envasado (lo que que
     </message>
     <message>
         <source>Adjustment factor for large batch hop utilization.  This value should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.</source>
-        <translation type="unfinished">Factor de ajuste de la utilización del lúpulo en lotes grandes.  Debería ser 100% para lotes de menos de 20 galones, pero puede ser mayor (200% o más) en equipos para lotes muy grandes.</translation>
+        <translation type="obsolete">Factor de ajuste de la utilización del lúpulo en lotes grandes.  Debería ser 100% para lotes de menos de 20 galones, pero puede ser mayor (200% o más) en equipos para lotes muy grandes.</translation>
     </message>
     <message>
         <source>Kettle to Fermentor Loss</source>
@@ -12950,6 +13072,10 @@ recipientes opcionales</translation>
         <source>Aging Vessel Notes</source>
         <translation type="unfinished">Notas del recipiente de maduración</translation>
     </message>
+    <message>
+        <source>How much bitterness you get from hops with this equipment, as a percentage of what the IBU formula predicts.  This should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.  You can also use it to fine-tune the calculated IBUs if you know (eg from lab measurements) that they are too high or too low for your brewery.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>fermentableEditor</name>
@@ -13019,7 +13145,7 @@ recipientes opcionales</translation>
     </message>
     <message>
         <source>Supplier</source>
-        <translation>Proveedor</translation>
+        <translation type="vanished">Proveedor</translation>
     </message>
     <message>
         <source>Coarse/Fine Diff (%)</source>
@@ -14287,7 +14413,7 @@ recipientes opcionales</translation>
     </message>
     <message>
         <source>Target batch size</source>
-        <translation>Tamaño de lote que deseas</translation>
+        <translation type="vanished">Tamaño de lote que deseas</translation>
     </message>
     <message>
         <source>Target Batch Size</source>
@@ -14899,7 +15025,7 @@ recipientes opcionales</translation>
     </message>
     <message>
         <source>Calculated final volume into the primary</source>
-        <translation type="unfinished">Volumen final calculado al primario</translation>
+        <translation type="obsolete">Volumen final calculado al primario</translation>
     </message>
     <message>
         <source>Pre-Boil Volume</source>
@@ -14939,11 +15065,11 @@ recipientes opcionales</translation>
     </message>
     <message>
         <source>Packaged</source>
-        <translation type="unfinished">Envasado</translation>
+        <translation type="obsolete">Envasado</translation>
     </message>
     <message>
         <source>Beer you can expect to package (bottle or keg): the target batch size, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
-        <translation type="unfinished">Cerveza que puedes esperar envasar (en botella o barril): el tamaño de lote objetivo menos lo que queda en el fermentador (incluido lo que retiene el dry hop) y en los recipientes de maduración o envasado</translation>
+        <translation type="obsolete">Cerveza que puedes esperar envasar (en botella o barril): el tamaño de lote objetivo menos lo que queda en el fermentador (incluido lo que retiene el dry hop) y en los recipientes de maduración o envasado</translation>
     </message>
     <message>
         <source>Target pre-boil volume (which follows the target batch size) - See Boil tab below</source>
@@ -14996,6 +15122,38 @@ recipientes opcionales</translation>
     <message>
         <source>IBU</source>
         <translation type="unfinished">IBU</translation>
+    </message>
+    <message>
+        <source>Into fermenter:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The beer you can expect to package: the target volume, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Into bottles/kegs:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fermenter top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added to the fermenter after the boil to make up the batch size.  Leave blank if there is none</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Kettle top-up water</source>
+        <translation type="unfinished">Agua agregada a la olla</translation>
+    </message>
+    <message>
+        <source>Water added to the kettle before the boil.  Leave blank if there is none (or, for a recipe without a mash, to add enough to give the pre-boil volume)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -15089,15 +15247,15 @@ recipientes opcionales</translation>
     </message>
     <message>
         <source>Sparge temp</source>
-        <translation>Temp. del lavado</translation>
+        <translation type="vanished">Temp. del lavado</translation>
     </message>
     <message>
         <source>Sparge temp target</source>
-        <translation>Temp. deseado del lavado</translation>
+        <translation type="vanished">Temp. deseado del lavado</translation>
     </message>
     <message>
         <source>Sparge pH</source>
-        <translation>pH del lavado</translation>
+        <translation type="vanished">pH del lavado</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -15181,11 +15339,11 @@ recipientes opcionales</translation>
     </message>
     <message>
         <source>These are old settings that still work but might be retired in a future version of the software as there are now other ways to achieve the same same result.</source>
-        <translation type="unfinished">Son ajustes antiguos que todavía funcionan, pero que podrían retirarse en una versión futura del software, ya que ahora hay otras formas de lograr el mismo resultado.</translation>
+        <translation type="obsolete">Son ajustes antiguos que todavía funcionan, pero que podrían retirarse en una versión futura del software, ya que ahora hay otras formas de lograr el mismo resultado.</translation>
     </message>
     <message>
         <source>It is better to set this on the sparge step itself.</source>
-        <translation type="unfinished">Es mejor definir esto en el propio paso de lavado.</translation>
+        <translation type="obsolete">Es mejor definir esto en el propio paso de lavado.</translation>
     </message>
     <message>
         <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
@@ -15221,7 +15379,7 @@ recipientes opcionales</translation>
     </message>
     <message>
         <source>Used as the target grain bed temperature for new sparge steps when adjusting the mash.  It is better to set this on the sparge step itself.</source>
-        <translation type="unfinished">Se usa como temperatura objetivo del lecho de grano para los nuevos pasos de lavado al ajustar la maceración.  Es mejor definir esto en el propio paso de lavado.</translation>
+        <translation type="obsolete">Se usa como temperatura objetivo del lecho de grano para los nuevos pasos de lavado al ajustar la maceración.  Es mejor definir esto en el propio paso de lavado.</translation>
     </message>
     <message>
         <source>How the grain will be rinsed after the mash.  Changing this and clicking Auto-Adjust replaces any existing sparge steps.</source>
@@ -15254,6 +15412,10 @@ recipientes opcionales</translation>
     <message>
         <source>General</source>
         <translation type="unfinished">General</translation>
+    </message>
+    <message>
+        <source>This is an old setting that still works, but might be retired in a future version of the software.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -16224,7 +16386,7 @@ recipientes opcionales</translation>
   &lt;a href=&quot;https://github.com/Brewtarget/brewtarget/wiki/Translations&quot;&gt;
   provide a translation&lt;/a&gt; so that your friends can use Brewtarget!
 &lt;/qt&gt;</source>
-        <translation type="unfinished">&lt;qt&gt;
+        <translation type="obsolete">&lt;qt&gt;
    &lt;b&gt;¿Sabes otro idioma?&lt;/b&gt;
    &lt;br&gt;&lt;br&gt;
    ¿O quieres mejorar una traducción? Ayúdanos y
@@ -16319,6 +16481,28 @@ Solo mIBU y SMPH dan IBU para los lúpulos agregados después del fin de hervido
     <message>
         <source>IBUs from first wort hops (hops put in the kettle as the wort is run off, before the boil starts), as a percentage of what the same hops would give if they were added at the start of the boil.  The default of 110% reflects the commonly reported finding that first wort hopping gives about 10% more bitterness than a full-length boil addition.  This applies whichever IBU formula is selected.</source>
         <translation type="unfinished">IBU de los lúpulos de primer mosto (lúpulos puestos en la olla mientras se recoge el mosto, antes de empezar el hervido), como porcentaje de lo que darían los mismos lúpulos si se agregaran al inicio del hervido.  El valor predeterminado de 110% refleja la observación, citada con frecuencia, de que el lupulado de primer mosto da aproximadamente un 10% más de amargor que una adición con el hervido completo.  Se aplica sea cual sea la fórmula de IBU seleccionada.</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Boiling Point of Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The temperature at which water boils where you brew.  This is 100°C (212°F) at sea level, but is about 1°C (1.8°F) lower for every 300 m (1,000 ft) above that.  It limits how hot your mash water can be, and, in the SMPH formula, affects how much bitterness you get from hops in the boil.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;qt&gt;
+   &lt;b&gt;Know another language?&lt;/b&gt;
+   &lt;br&gt;&lt;br&gt;
+   Or, would you like to improve a translation? Help us out and
+  &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
+  provide a translation&lt;/a&gt; so that your friends can use Brewken!
+&lt;/qt&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

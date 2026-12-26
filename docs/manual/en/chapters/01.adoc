@@ -228,9 +228,10 @@ for the recipe's own value; if a value is outside the range, adjust the ingredie
 image::screenshots/recipeTabDone.png["The Recipe tab of the finished recipe",pdfwidth=100%]
 
 Under *Batch Size*, there are two figures for the volume *Into fermenter*: *Target* is what you are aiming for, and
-*Calculated* is what the equipment and recipe would actually give you.  If they are not close, adjust the mash or top-up
-water.  *Into bottles/kegs* is what you can expect to package: the target volume, less what is left in the fermenter
-(including with any dry hops) and in any aging or packaging vessel.
+*Calculated* is what the equipment and recipe would actually give you.  If they are more than 5% apart, there is a
+warning sign next to *Calculated*: adjust the pre-boil volume, the mash water or the top-up water.  *Into bottles/kegs*
+is what you can expect to package: the target volume, less what is left in the fermenter (including with any dry hops)
+and in any aging or packaging vessel.
 
 === Brew Day
 

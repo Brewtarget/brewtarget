@@ -102,6 +102,36 @@ Kliknutím pravým tlačítkem zvolíte jednotky.</translation>
     </message>
 </context>
 <context>
+    <name>BeerXmlRepairer</name>
+    <message>
+        <source>line %1, %2: %3</source>
+        <extracomment>%1 is a line number. %2 and %3 are the names of XML tags.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>line %1, %2 “%3”: %4</source>
+        <extracomment>%1 is a line number. %2 and %4 are the names of XML tags. %3 is, eg, the name of a hop.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Some values in the file do not look right, so have been changed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Some values in the file are not valid, so have been ignored</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unnamed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 packet(s)</source>
+        <extracomment>Eg &quot;1 → 1 packet(s)&quot;</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Boil</name>
     <message>
         <source>Boil</source>
@@ -2689,6 +2719,12 @@ Please:
         <source>Log file may contain more details.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Connected to database &quot;%1&quot; OK, but user &quot;%2&quot; does not have permission to create tables in it.
+
+The simplest way to fix this is usually to make &quot;%2&quot; the owner of the database.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>DefaultContentLoader</name>
@@ -2872,7 +2908,7 @@ Please:
     </message>
     <message>
         <source>Boiling Point</source>
-        <translation type="unfinished">Bod varu</translation>
+        <translation type="obsolete">Bod varu</translation>
     </message>
     <message>
         <source>Evaporation Rate</source>
@@ -3008,11 +3044,11 @@ Please:
     </message>
     <message>
         <source>Top Up Kettle</source>
-        <translation type="unfinished">Doplnění pánve</translation>
+        <translation type="obsolete">Doplnění pánve</translation>
     </message>
     <message>
         <source>Top Up Water</source>
-        <translation type="unfinished">Voda na doplnění</translation>
+        <translation type="obsolete">Voda na doplnění</translation>
     </message>
     <message>
         <source>Boil Size</source>
@@ -3553,7 +3589,7 @@ Please:
     </message>
     <message>
         <source>Supplier</source>
-        <translation type="unfinished">Dodavatel</translation>
+        <translation type="obsolete">Dodavatel</translation>
     </message>
     <message>
         <source>Viscosity</source>
@@ -3921,7 +3957,7 @@ Pokud máte údaj v bodech na libru na galon (PPG), vydělte ho 1000 a přičtě
     </message>
     <message>
         <source>&lt;em&gt;If it&apos;s Brewtarget, we can fix it...&lt;/em&gt;</source>
-        <translation type="unfinished">&lt;em&gt;Pokud je to Brewtarget, umíme to opravit...&lt;/em&gt;</translation>
+        <translation type="obsolete">&lt;em&gt;Pokud je to Brewtarget, umíme to opravit...&lt;/em&gt;</translation>
     </message>
     <message>
         <source>Your Data</source>
@@ -5094,6 +5130,38 @@ Pokud potřebujete pomoc, založte prosím issue na %1</translation>
         <source>IBU</source>
         <translation type="unfinished">IBU</translation>
     </message>
+    <message>
+        <source>The volume the recipe would actually put in the fermenter, given its mash water, top-up water, boil-off and kettle losses.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The calculated volume is less than the target, so you would get less wort than the recipe expects.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The calculated volume is more than the target, so you would get more wort than the recipe expects.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>To fix this, check the pre-boil volume, the top-up water and the mash water.  (Auto-Adjust in the mash editor sets the mash water to give the pre-boil volume.)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>To fix this, check the pre-boil volume and the top-up water.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Calculated</source>
+        <translation type="unfinished">Vypočteno</translation>
+    </message>
+    <message>
+        <source>Change Fermenter Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Kettle Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Mash</name>
@@ -5139,7 +5207,7 @@ Pokud potřebujete pomoc, založte prosím issue na %1</translation>
     </message>
     <message>
         <source>pH</source>
-        <translation type="unfinished">pH</translation>
+        <translation type="obsolete">pH</translation>
     </message>
     <message>
         <source>Sparge Temperature</source>
@@ -5176,6 +5244,10 @@ Pokud potřebujete pomoc, založte prosím issue na %1</translation>
     <message>
         <source>, so step validation highlighting is enabled</source>
         <translation type="unfinished">, proto je zapnuto zvýrazňování kontroly kroků</translation>
+    </message>
+    <message>
+        <source>Sparge pH</source>
+        <translation type="unfinished">pH sladiny</translation>
     </message>
 </context>
 <context>
@@ -6376,7 +6448,7 @@ Chcete vytvořit kopii tohoto rmutu pro tento recept, abyste to mohli udělat, a
     </message>
     <message>
         <source>Saving the options without testing the connection can cause %1 to not restart.  Your changes have been discarded, which is likely really, really crappy UX.  Please open a bug explaining exactly how you got to this message.</source>
-        <translation type="unfinished">Uložení možností bez otestování připojení může způsobit, že se %1 znovu nespustí.  Vaše změny byly zahozeny, což je pravděpodobně opravdu, opravdu mizerné UX.  Založte prosím chybové hlášení, ve kterém přesně vysvětlíte, jak jste se k této zprávě dostali.</translation>
+        <translation type="obsolete">Uložení možností bez otestování připojení může způsobit, že se %1 znovu nespustí.  Vaše změny byly zahozeny, což je pravděpodobně opravdu, opravdu mizerné UX.  Založte prosím chybové hlášení, ve kterém přesně vysvětlíte, jak jste se k této zprávě dostali.</translation>
     </message>
     <message>
         <source>Would you like %1 to transfer your data to the new database? NOTE: If you&apos;ve already loaded the data, say No</source>
@@ -6396,7 +6468,7 @@ Chcete vytvořit kopii tohoto rmutu pro tento recept, abyste to mohli udělat, a
     </message>
     <message>
         <source>Data transfer failed.  See log file for more details.</source>
-        <translation type="unfinished">Přenos dat selhal.  Podrobnosti najdete v souboru protokolu.</translation>
+        <translation type="obsolete">Přenos dat selhal.  Podrobnosti najdete v souboru protokolu.</translation>
     </message>
     <message>
         <source>Default</source>
@@ -6429,6 +6501,28 @@ Chcete vytvořit kopii tohoto rmutu pro tento recept, abyste to mohli udělat, a
     <message>
         <source>Sets the number of decimal places for all measurements</source>
         <translation type="unfinished">Nastaví počet desetinných míst pro všechny veličiny</translation>
+    </message>
+    <message>
+        <source>Boiling Point of Water</source>
+        <translation type="unfinished">Bod varu vody</translation>
+    </message>
+    <message>
+        <source>The boiling point of water should be between %1 and %2, so has not been changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Please test the database connection before saving, or click Cancel to discard your changes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Data transfer failed.
+
+%1
+
+%2 will carry on using your current database, and your settings have not been changed.  You can either fix the problem and try again, or click Cancel.
+
+There may be more details in the log file, in %3</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -8149,6 +8243,26 @@ Program se nyní ukončí.</translation>
         <source>vols|volume|volumes</source>
         <translation type="unfinished">objem|objemy|objemů</translation>
     </message>
+    <message>
+        <source>There is already a database in %1.
+
+If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please move or rename that file first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Database &quot;%1&quot; already contains %2 tables (perhaps from an earlier attempt to transfer your data).
+
+If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please use an empty database.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not open file %1 for reading: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This is not a BeerXML file.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Recipe</name>
@@ -8869,6 +8983,14 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     <message>
         <source>IBU Range Warning</source>
         <translation type="unfinished">Varování o rozsahu IBU</translation>
+    </message>
+    <message>
+        <source>Fermenter Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Kettle Top-Up Water</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -12538,7 +12660,7 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>Boiling Point of Water</source>
-        <translation type="unfinished">Bod varu vody</translation>
+        <translation type="obsolete">Bod varu vody</translation>
     </message>
     <message>
         <source>Volume of mash tun</source>
@@ -12670,15 +12792,15 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>Default final top-up water</source>
-        <translation type="unfinished">Výchozí voda na konečné doplnění</translation>
+        <translation type="obsolete">Výchozí voda na konečné doplnění</translation>
     </message>
     <message>
         <source>Default Kettle top-up water</source>
-        <translation type="unfinished">Výchozí voda na doplnění pánve</translation>
+        <translation type="obsolete">Výchozí voda na doplnění pánve</translation>
     </message>
     <message>
         <source>The default value is 100°C (212°F), but the actual value will vary with altitude.</source>
-        <translation type="unfinished">Výchozí hodnota je 100°C (212°F), ale skutečná hodnota se liší podle nadmořské výšky.</translation>
+        <translation type="obsolete">Výchozí hodnota je 100°C (212°F), ale skutečná hodnota se liší podle nadmořské výšky.</translation>
     </message>
     <message>
         <source>This is equal to the vessel&apos;s Heat Capacity divided by its weight.  Typical values are • Aluminum - 0.215 c/g·C  • Copper - 0.092 c/g·C  • Iron/Steel - 0.108 c/g·C  • Plastic - 0.359 c/g·C.</source>
@@ -12718,7 +12840,7 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>Adjustment factor for large batch hop utilization.  This value should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.</source>
-        <translation type="unfinished">Korekční faktor využití chmele u velkých várek.  Tato hodnota by měla být 100% pro várky menší než 20 galonů, ale u vybavení pro velmi velké várky může být vyšší (200% nebo více).</translation>
+        <translation type="obsolete">Korekční faktor využití chmele u velkých várek.  Tato hodnota by měla být 100% pro várky menší než 20 galonů, ale u vybavení pro velmi velké várky může být vyšší (200% nebo více).</translation>
     </message>
     <message>
         <source>Kettle to Fermentor Loss</source>
@@ -12886,6 +13008,10 @@ nádob</translation>
         <source>Aging Vessel Notes</source>
         <translation type="unfinished">Poznámky k nádobě na zrání</translation>
     </message>
+    <message>
+        <source>How much bitterness you get from hops with this equipment, as a percentage of what the IBU formula predicts.  This should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.  You can also use it to fine-tune the calculated IBUs if you know (eg from lab measurements) that they are too high or too low for your brewery.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>fermentableEditor</name>
@@ -12955,7 +13081,7 @@ nádob</translation>
     </message>
     <message>
         <source>Supplier</source>
-        <translation>Dodavatel</translation>
+        <translation type="vanished">Dodavatel</translation>
     </message>
     <message>
         <source>Coarse/Fine Diff (%)</source>
@@ -14221,7 +14347,7 @@ nádob</translation>
     </message>
     <message>
         <source>Target batch size</source>
-        <translation>Požadovaná cílová velikost várky</translation>
+        <translation type="vanished">Požadovaná cílová velikost várky</translation>
     </message>
     <message>
         <source>Target Batch Size</source>
@@ -14837,7 +14963,7 @@ nádob</translation>
     </message>
     <message>
         <source>Calculated final volume into the primary</source>
-        <translation type="unfinished">Vypočtený konečný objem do hlavního kvašení</translation>
+        <translation type="obsolete">Vypočtený konečný objem do hlavního kvašení</translation>
     </message>
     <message>
         <source>Pre-Boil Volume</source>
@@ -14877,11 +15003,11 @@ nádob</translation>
     </message>
     <message>
         <source>Packaged</source>
-        <translation type="unfinished">Stočeno</translation>
+        <translation type="obsolete">Stočeno</translation>
     </message>
     <message>
         <source>Beer you can expect to package (bottle or keg): the target batch size, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
-        <translation type="unfinished">Pivo, které můžete očekávat ke stočení (do lahví nebo sudu): cílový objem várky po odečtení toho, co zůstane v kvasné nádobě (včetně piva v chmelu ze studeného chmelení) a v případné nádobě na zrání nebo na stáčení</translation>
+        <translation type="obsolete">Pivo, které můžete očekávat ke stočení (do lahví nebo sudu): cílový objem várky po odečtení toho, co zůstane v kvasné nádobě (včetně piva v chmelu ze studeného chmelení) a v případné nádobě na zrání nebo na stáčení</translation>
     </message>
     <message>
         <source>Target pre-boil volume (which follows the target batch size) - See Boil tab below</source>
@@ -14934,6 +15060,38 @@ nádob</translation>
     <message>
         <source>IBU</source>
         <translation type="unfinished">IBU</translation>
+    </message>
+    <message>
+        <source>Into fermenter:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The beer you can expect to package: the target volume, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Into bottles/kegs:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fermenter top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added to the fermenter after the boil to make up the batch size.  Leave blank if there is none</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Kettle top-up water</source>
+        <translation type="unfinished">Přilití vody před chmelovarem</translation>
+    </message>
+    <message>
+        <source>Water added to the kettle before the boil.  Leave blank if there is none (or, for a recipe without a mash, to add enough to give the pre-boil volume)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -15027,15 +15185,15 @@ nádob</translation>
     </message>
     <message>
         <source>Sparge temp</source>
-        <translation>Teplota vyslazovací vody</translation>
+        <translation type="vanished">Teplota vyslazovací vody</translation>
     </message>
     <message>
         <source>Sparge temp target</source>
-        <translation>Cílová teplota vyslazovací vody</translation>
+        <translation type="vanished">Cílová teplota vyslazovací vody</translation>
     </message>
     <message>
         <source>Sparge pH</source>
-        <translation>pH sladiny</translation>
+        <translation type="vanished">pH sladiny</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -15119,11 +15277,11 @@ nádob</translation>
     </message>
     <message>
         <source>These are old settings that still work but might be retired in a future version of the software as there are now other ways to achieve the same same result.</source>
-        <translation type="unfinished">Jde o stará nastavení, která stále fungují, ale v budoucí verzi softwaru mohou být odstraněna, protože nyní existují jiné způsoby, jak dosáhnout stejného výsledku.</translation>
+        <translation type="obsolete">Jde o stará nastavení, která stále fungují, ale v budoucí verzi softwaru mohou být odstraněna, protože nyní existují jiné způsoby, jak dosáhnout stejného výsledku.</translation>
     </message>
     <message>
         <source>It is better to set this on the sparge step itself.</source>
-        <translation type="unfinished">Je lepší toto nastavit přímo v kroku vyslazování.</translation>
+        <translation type="obsolete">Je lepší toto nastavit přímo v kroku vyslazování.</translation>
     </message>
     <message>
         <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
@@ -15155,7 +15313,7 @@ nádob</translation>
     </message>
     <message>
         <source>Used as the target grain bed temperature for new sparge steps when adjusting the mash.  It is better to set this on the sparge step itself.</source>
-        <translation type="unfinished">Používá se jako cílová teplota mláta pro nové kroky vyslazování při úpravě rmutu.  Je lepší toto nastavit přímo v kroku vyslazování.</translation>
+        <translation type="obsolete">Používá se jako cílová teplota mláta pro nové kroky vyslazování při úpravě rmutu.  Je lepší toto nastavit přímo v kroku vyslazování.</translation>
     </message>
     <message>
         <source>How the grain will be rinsed after the mash.  Changing this and clicking Auto-Adjust replaces any existing sparge steps.</source>
@@ -15188,6 +15346,10 @@ nádob</translation>
     <message>
         <source>General</source>
         <translation type="unfinished">Obecné</translation>
+    </message>
+    <message>
+        <source>This is an old setting that still works, but might be retired in a future version of the software.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -16162,7 +16324,7 @@ nádob</translation>
   &lt;a href=&quot;https://github.com/Brewtarget/brewtarget/wiki/Translations&quot;&gt;
   provide a translation&lt;/a&gt; so that your friends can use Brewtarget!
 &lt;/qt&gt;</source>
-        <translation type="unfinished">&lt;qt&gt;
+        <translation type="obsolete">&lt;qt&gt;
    &lt;b&gt;Umíte jiný jazyk?&lt;/b&gt;
    &lt;br&gt;&lt;br&gt;
    Nebo byste chtěli vylepšit překlad? Pomozte nám a
@@ -16257,6 +16419,28 @@ Pouze mIBU a SMPH dávají IBU pro chmel přidaný po vypnutí plamene (např. w
     <message>
         <source>IBUs from first wort hops (hops put in the kettle as the wort is run off, before the boil starts), as a percentage of what the same hops would give if they were added at the start of the boil.  The default of 110% reflects the commonly reported finding that first wort hopping gives about 10% more bitterness than a full-length boil addition.  This applies whichever IBU formula is selected.</source>
         <translation type="unfinished">IBU z chmele přidaného při vyslazování (chmel vložený do pánve během stékání mladiny, před začátkem chmelovaru), v procentech toho, co by stejný chmel dal, kdyby byl přidán na začátku chmelovaru.  Výchozí hodnota 110% odráží běžně uváděné zjištění, že chmelení při vyslazování dává asi o 10% více hořkosti než přídavek vařený po celou dobu chmelovaru.  Platí pro jakýkoli zvolený vzorec IBU.</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Boiling Point of Water</source>
+        <translation type="unfinished">Bod varu vody</translation>
+    </message>
+    <message>
+        <source>The temperature at which water boils where you brew.  This is 100°C (212°F) at sea level, but is about 1°C (1.8°F) lower for every 300 m (1,000 ft) above that.  It limits how hot your mash water can be, and, in the SMPH formula, affects how much bitterness you get from hops in the boil.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;qt&gt;
+   &lt;b&gt;Know another language?&lt;/b&gt;
+   &lt;br&gt;&lt;br&gt;
+   Or, would you like to improve a translation? Help us out and
+  &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
+  provide a translation&lt;/a&gt; so that your friends can use Brewken!
+&lt;/qt&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

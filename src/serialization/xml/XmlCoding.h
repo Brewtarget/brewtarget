@@ -28,6 +28,8 @@
 #include "serialization/xml/XmlMashRecord.h"
 #include "serialization/xml/XmlRecipeRecord.h"
 
+class XmlSchemaOutline;
+
 /**
  * \brief An instance of this class holds information about a particular XML encoding (eg BeerXML 1.0) including the
  *        parameters needed to construct the various \b XmlRecord objects used to parse a document of this encoding.
@@ -118,14 +120,24 @@ class XmlCoding {
 public:
 
    /**
+    * \brief Function that makes corrections to a document after it is parsed but before it is validated.  See, eg,
+    *        \c BeerXmlRepairer::repair.
+    */
+   using RepairFunction = void (*)(XmlDocument & document,
+                                   XmlSchemaOutline const & schemaOutline,
+                                   ImportRecordCount & stats);
+
+   /**
     * \brief Constructor
     * \param name The name of this encoding (eg "BeerXML 1.0").  Used primarily for logging.
     * \param schemaResource The name of the Qt Resource holding the XML Schema Document (XSD) for this coding
     * \param rootRecordDefinition
+    * \param repairFunction Can be \c nullptr if this coding doesn't need one
     */
    XmlCoding(QString const name,
              QString const schemaResource,
-             XmlRecordDefinition const & rootRecordDefinition);
+             XmlRecordDefinition const & rootRecordDefinition,
+             RepairFunction const repairFunction = nullptr);
 
    /**
     * \brief Destructor
