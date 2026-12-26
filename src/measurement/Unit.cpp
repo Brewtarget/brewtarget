@@ -1022,10 +1022,10 @@ namespace Measurement::Units {
    Unit const litresPerKilogram     {Measurement::UnitSystems::volumePerMass_Metric     , {QT_TRANSLATE_NOOP("QObject", "L/kg"   ), "liters/kg|litres/kg"}, defaultSanitiser};
    Unit const litresPerGram         {Measurement::UnitSystems::volumePerMass_Metric     , {QT_TRANSLATE_NOOP("QObject", "L/g"    )}, defaultSanitiser, 1000.0             , &litresPerKilogram};
    Unit const cubicMetersPerKilogram{Measurement::UnitSystems::volumePerMass_Metric     , {QT_TRANSLATE_NOOP("QObject", "m^3/kg" )}, defaultSanitiser, 1000.0             , &litresPerKilogram};
-   Unit const us_fluidOuncesPerOunce{Measurement::UnitSystems::volumePerMass_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "floz/oz")}, defaultSanitiser,   66.7632356142    , &litresPerKilogram};
+   Unit const us_fluidOuncesPerOunce{Measurement::UnitSystems::volumePerMass_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "floz/oz")}, defaultSanitiser,    1.0431755565024 , &litresPerKilogram};
    Unit const us_gallonsPerPound    {Measurement::UnitSystems::volumePerMass_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "gal/lb" ), "gals/lb|gallons/lb"}, defaultSanitiser,    8.34540445177617, &litresPerKilogram};
    Unit const us_quartsPerPound     {Measurement::UnitSystems::volumePerMass_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "qt/lb"  ), "qts/lb|quarts/lb"}, defaultSanitiser,    2.08635111294   , &litresPerKilogram};
-   Unit const us_gallonsPerOunce    {Measurement::UnitSystems::volumePerMass_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "gal/oz" )}, defaultSanitiser,    0.521587778236  , &litresPerKilogram};
+   Unit const us_gallonsPerOunce    {Measurement::UnitSystems::volumePerMass_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "gal/oz" )}, defaultSanitiser,  133.526471232309  , &litresPerKilogram};
    Unit const cubicFeetPerPound     {Measurement::UnitSystems::volumePerMass_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "ft^3/lb")}, defaultSanitiser,   62.4279605755126 , &litresPerKilogram};
 
    // == Energy Per Volume ==
