@@ -174,8 +174,7 @@ d'ébullition en minutes et _G_ la densité moyenne du moût pendant que les hou
 moût supérieures à 1,050.
 
 |Noonan
-|Taux d'utilisation tiré des tables de Noonan selon la durée d'ébullition (telles que données par Michael Hall), réduit
-pour les densités de moût supérieures à 1,050.
+|Le taux d'utilisation est un polynôme de la durée d'ébullition, réduit pour les densités de moût supérieures à 1,050.
 
 |Garetz
 |Taux d'utilisation tiré d'une table de durées d'ébullition, sans amertume pour les houblons bouillis moins de
@@ -187,66 +186,31 @@ donnent moins d'amertume par gramme de houblon).
 correction de densité que Rager et la même correction pour les houblonnages importants que Garetz.
 
 |mIBU
-|De John-Paul Hosom.  Comme Tinseth, mais compte aussi l'amertume des houblons présents dans le moût chaud après
+|De Mark Hosom.  Comme Tinseth, mais compte aussi l'amertume des houblons présents dans le moût chaud après
 l'ébullition, par exemple pendant qu'il refroidit, ou pendant un whirlpool ou un hop stand.
 
 |SMPH
-|De John-Paul Hosom.  Un modèle beaucoup plus détaillé, qui compte aussi l'amertume des composés autres que les acides
+|De Mark Hosom.  Un modèle beaucoup plus détaillé, qui compte aussi l'amertume des composés autres que les acides
 iso-alpha, et qui tient compte de la quantité d'acides alpha qui peut se dissoudre dans le moût, de l'âge des houblons,
 du pH du moût, et de l'amertume perdue pendant la fermentation, qui dépend de la floculation de la levure, de la
 limpidité du moût et de ce que devient le krausen.
-
-|Mosher
-|D'après _The Brewer's Companion_ (1994) de Randy Mosher, selon les tables de Thesseling et al. (2019), table 3.
-Tables distinctes pour les cônes et les pellets, en fonction de la durée d'ébullition et de la densité moyenne du moût
-pendant que les houblons y sont.  La poudre de lupuline utilise la table des pellets ; les plugs et les extraits
-utilisent la table des cônes, sans autre correction liée au format du houblon.  Entre les valeurs indiquées, le taux
-d'utilisation est interpolé linéairement.  De 0 à 5 minutes, il passe de 0 % à la valeur à 5 minutes.  Les ébullitions
-de plus de 90 minutes utilisent les valeurs à 90 minutes, et les densités en dehors de 1,030–1,090 utilisent la valeur
-la plus proche de la table.
-
-|Burch
-|D'après _Brewing Quality Beers_ (2e éd., 1992) de Byron Burch.  Le taux d'utilisation est de 5 % pour moins de
-15 minutes, de 10 % de 15 minutes à moins de 45 minutes, et de 29 % à partir de 45 minutes.  Les deux dernières valeurs
-sont les milieux des plages données par Burch (8–12 % et 28–30 %) : déplacer un ajout de houblon à 45 minutes triple donc
-presque son amertume.  La densité du moût n'a aucun effet.  Pour le houblonnage à cru pendant la fermentation ou le
-conditionnement, le taux d'utilisation est de 5 %.  Les corrections habituelles liées au format du houblon s'appliquent
-aux houblons bouillis comme au houblonnage à cru.
 |===
 
 Pour toutes les formules :
 
 * La concentration est le poids d'acides alpha contenus dans les houblons, divisé par le volume du brassin de la recette.
 * La durée est la durée de l'ébullition proprement dite, sans compter les étapes post-ébullition (voir *Profils
-  d'ébullition* au chapitre 5).  Seules les formules mIBU et SMPH comptent l'amertume des houblons ajoutés dans le
-  moût chaud après l'ébullition, en fonction de la température du moût et de la durée.
+  d'ébullition* au chapitre 5).  Pour mIBU et SMPH, les houblons ajoutés après l'ébullition sont comptés à part, en
+  fonction de la température du moût et de la durée.
 * Pour les formules qui ne tiennent pas compte elles-mêmes du format du houblon, les pellets reçoivent 10 %
   d'amertume en plus et les plugs 2 %.
 * Les houblons de premier moût et les houblons à l'empâtage sont comptés comme s'ils bouillaient pendant toute
-  l'ébullition, puis multipliés par les pourcentages de l'onglet *Formules* des options.
-* Seule la formule de Burch tient compte de l'amertume du houblonnage à cru pendant la fermentation ou le conditionnement.
+  l'ébullition, puis multipliés par les pourcentages de l'onglet *Formules* des options.  Le houblonnage à cru n'apporte
+  aucune amertume.
 * Le total est multiplié par le *% d'utilisation du houblon* de l'équipement, qui vous permet d'affiner les résultats
   pour votre propre installation.
 * Les extraits houblonnés ne sont pas pris en compte.  Pour inclure l'amertume d'un kit houblonné, ajoutez un houblon
   à la recette et ajustez sa quantité jusqu'à obtenir les IBU indiqués sur le kit.
-
-Si le libellé *IBU* de l'onglet Recette est suivi d'un symbole d'avertissement (⚠), la recette sort des conditions pour
-lesquelles la formule d'IBU choisie a été conçue : considérez donc les IBU comme une estimation approximative.  Survolez
-le libellé pour obtenir des détails.  Il existe deux types d'avertissement :
-
-* Une donnée d'entrée est en dehors de la plage des données expérimentales sur lesquelles repose la formule, qui fait
-  donc une extrapolation.  Actuellement, cela n'est vérifié que pour SMPH, dont l'auteur a publié les données : le pH
-  du moût, et la densité initiale (pour les houblons bouillis pendant 30 minutes ou plus).
-* La formule ne tient pas du tout compte d'une donnée d'entrée, mais la valeur de la recette est très éloignée de la
-  normale.  Actuellement, il s'agit du pH du moût (par exemple pour une acidification en cuve), pour toutes les formules
-  sauf SMPH, y compris Mosher et Burch.  Ces formules affichent un avertissement lorsque le pH après ébullition est
-  inférieur à 5,0 ou supérieur à 6,0.
-
-L'utilisation de la valeur la plus proche d'une table, comme le fait Mosher pour les ébullitions de plus de 90 minutes
-ou les densités en dehors de 1,030–1,090, ne déclenche pas à elle seule d'avertissement.
-
-La plupart des autres formules ont été publiées sans préciser sur quelles données elles reposaient.  L'absence
-d'avertissement signifie donc seulement qu'aucun problème n'est _connu_, et non que les IBU sont exacts.
 
 Le rapport IBU/GU de l'onglet Recette est le nombre d'IBU divisé par les points de DI : par exemple, 35 IBU dans une
 bière à 1,048 donnent 0,73.

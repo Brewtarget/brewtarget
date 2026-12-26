@@ -36,12 +36,9 @@ formules pour chacune.  Aucune n'est « la bonne » ; l'essentiel est d'en ch
 comparer une recette à une autre, et à ce qui sort du fermenteur.
 
 *IBU* est la formule d'amertume.  Cliquez sur le petit bouton rond *i* à côté pour obtenir un résumé de chaque formule.
-Si vous hésitez, Tinseth est la plus utilisée.  Pour les houblons ajoutés dans le moût chaud après l'arrêt du feu (par
-exemple au whirlpool), seules mIBU et SMPH estiment l'amertume, à partir des étapes post-ébullition du profil
-d'ébullition de la recette.  Seule la formule de Burch tient compte de l'amertume du houblonnage à cru pendant la fermentation ou le conditionnement.
-Si une recette sort des conditions pour lesquelles la formule choisie a été conçue (par exemple une bière acidifiée en
-cuve, dont le pH est bien inférieur à celui d'un moût ordinaire), le libellé *IBU* de l'onglet Recette est suivi d'un
-symbole d'avertissement (⚠) -- voir *Amertume* dans l'annexe sur les calculs.
+Si vous hésitez, Tinseth est la plus utilisée.  Si vous ajoutez des houblons après l'arrêt du feu (par exemple au
+whirlpool), seules mIBU et SMPH leur attribuent une amertume, et elles ont besoin pour cela des étapes post-ébullition
+du profil d'ébullition de la recette.
 
 *Couleur* est la formule qui convertit la couleur des grains et autres fermentescibles en couleur de la bière.  Les trois
 partent du même chiffre (les unités de couleur du malt, ou MCU, c'est-à-dire la couleur de chaque fermentescible

@@ -234,9 +234,9 @@ de la recette.
 
 Une nouvelle recette part d'un profil d'ébullition standard : la montée jusqu'à l'ébullition, l'ébullition elle-même et
 le refroidissement.  Réglez la durée de l'ébullition dans l'étape d'ébullition de l'onglet *Ébullition*.  Si vous faites
-un hop stand ou un whirlpool, ajoutez une étape pour celui-ci après l'ébullition.  Seules les formules mIBU et SMPH
-estiment l'amertume de ces ajouts.  Pour le houblonnage à cru pendant la fermentation ou le conditionnement, seule la
-formule de Burch estime l'amertume.
+un hop stand ou un whirlpool, ajoutez une étape pour celui-ci après l'ébullition.  Seules certaines formules d'IBU
+(actuellement mIBU et SMPH) estiment l'amertume apportée par les houblons ajoutés après l'ébullition ; les autres
+considèrent qu'ils n'en apportent aucune.
 
 De même, une nouvelle recette part d'une seule étape de fermentation primaire.  Dans l'onglet *Fermentation*, réglez sa
 température et sa durée -- par exemple 19 °C pendant dix jours -- et ajoutez d'autres étapes si vous faites, par

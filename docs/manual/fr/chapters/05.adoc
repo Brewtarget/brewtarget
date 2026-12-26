@@ -175,14 +175,7 @@ dans l'éditeur d'empâtage.  Un empâtage sans étape de rinçage est un empât
 l'eau est ajoutée par infusions.
 
 *Empâtage acide* et *Acidification du moût*::
-Pour les bières acides.
-+
-Si aucune étape d'ébullition n'a de pH final, le calcul des IBU par SMPH détermine le pH après ébullition à partir de
-l'acidité finale d'une étape *Acidification du moût* (en supposant, comme SMPH, que l'ébullition fait baisser le pH de
-0,1 par heure).  Le faible pH du moût acidifié réduit sensiblement l'utilisation du houblon, mais il est en dehors de la
-plage de pH sur laquelle les corrections de pH de SMPH ont été mesurées : considérez donc le résultat comme une
-estimation approximative.  (Un symbole d'avertissement après le libellé *IBU* de l'onglet Recette l'indique.)  L'acide
-ajouté à une étape *Acidification du moût* ne compte pas pour le pH de l'empâtage.
+Pour les bières acides.  {app-name} les enregistre, mais ne s'en sert pas dans ses calculs.
 
 Les principaux champs d'une étape sont :
 
