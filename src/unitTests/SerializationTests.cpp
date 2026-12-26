@@ -472,6 +472,10 @@ void SerializationTests::testDotBeerExport() {
       auto const nanBrewLog = makeBrewLog(*nanRecipe, "Test Brew Log With NaN ABV");
       nanBrewLog->setComputedAlcoholByVolume_pct(std::numeric_limits<double>::quiet_NaN());
 
+      // Calculated efficiencies can be more than 100%, eg if there was an error in measuring gravity or volume
+      nanBrewLog->setComputedEfficiency_pct(104.5);
+      nanBrewLog->setComputedPreBoilEfficiency_pct(103.5);
+
       // Wort clarity (expected on the recipe, measured on the brew log) and krausen handling (on the fermentation) were
       // added in dotBeer 1.1.0
       nanRecipe->setWortClarity(Measurement::Qualitative::WortClarity::Cloudy);

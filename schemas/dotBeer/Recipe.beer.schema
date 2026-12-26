@@ -759,12 +759,12 @@
           "$ref": "Measurement.beer.schema#/$defs/PercentageSimple"
         },
         "computed_efficiency": {
-          "description" : "Actual brewhouse (ie overall) efficiency based on gravity readings",
-          "$ref": "Measurement.beer.schema#/$defs/PercentageSimple"
+          "description" : "Actual brewhouse (ie overall) efficiency based on gravity readings.  (This can be more than 100% if, eg, there is an error in measuring gravity or volume.)",
+          "$ref": "Measurement.beer.schema#/$defs/PercentageNoMax"
         },
         "computed_pre_boil_efficiency": {
-          "description" : "Actual pre-boil (aka \"into boil kettle\") efficiency, measuring the percentage of total available sugars that made it into the kettle",
-          "$ref": "Measurement.beer.schema#/$defs/PercentageSimple"
+          "description" : "Actual pre-boil (aka \"into boil kettle\") efficiency, measuring the percentage of total available sugars that made it into the kettle.  (As with `computed_efficiency`, this can be more than 100%.)",
+          "$ref": "Measurement.beer.schema#/$defs/PercentageNoMax"
         },
         "expected_boil_off": {
           "description" : "Expected boil-off based on the equipment profile and the length of the boil",

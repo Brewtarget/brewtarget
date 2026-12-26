@@ -109,6 +109,8 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   fermentation, except for bacteria and mixed cultures (which could be for souring)
 * A brew log no longer has a negative attenuation if the measured FG is higher than the measured OG.  If you exported
   such a brew log to a dotBeer file, the file could not be read back in
+* A dotBeer file containing a brew log with an efficiency over 100% (eg because of an error in measuring the gravity or
+  volume) can now be read back in
 * Transferring data to a new database no longer results in being asked to add all the default ingredients etc again
 * Noonan IBU formula gave wrong results for boil times over 60 minutes (eg nearly three times too many IBUs at 80
   minutes, and negative IBUs above about 92 minutes), and was missing one of Noonan's gravity bands.  It now uses
