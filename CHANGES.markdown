@@ -80,6 +80,8 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 * Fermentables no longer have a supplier as well as a producer.  When you upgrade, the supplier becomes the producer,
   unless there already is one.  (If you want to record where you bought something, put it on the stock purchase.)  In
   BeerXML files, the producer is written as the supplier as well, as that's where other programs expect to find it
+* Recipe tab: clearer labels under Batch Size.  "Target" and "Calculated" are now marked as volumes into the fermenter,
+  and "Packaged" is now "Into bottles/kegs".  The tooltips say more about how the three relate to each other
 
 ### Bug Fixes
 * Prices in currencies that don't have 2 decimal places (eg Japanese yen, which has none, or Kuwaiti dinar, which has 3)

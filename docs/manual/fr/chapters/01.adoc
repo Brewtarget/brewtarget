@@ -249,9 +249,11 @@ pour la valeur de la recette ; si une valeur sort de la plage, ajustez les ingr
 
 image::screenshots/recipeTabDone.png["L'onglet Recette de la recette terminée",pdfwidth=100%]
 
-Sous *Volume du brassin*, *Cible* est le volume qui va dans le fermenteur, *Calculé* est ce que l'équipement et la
-recette vous donnent réellement, et *Conditionné* est ce que vous pouvez compter mettre en bouteille ou en fût une fois
-déduites les pertes du fermenteur et la part du houblonnage à cru.
+Sous *Volume du brassin*, il y a deux chiffres pour le volume *Dans le fermenteur* : *Cible* est ce que vous visez, et
+*Calculé* est ce que l'équipement et la recette vous donneraient réellement.  Si l'écart est important, ajustez l'eau
+d'empâtage ou l'eau d'appoint.  *En bouteilles/fûts* est ce que vous pouvez compter conditionner : le volume cible, moins
+ce qui reste dans le fermenteur (y compris dans l'éventuel houblonnage à cru) et dans les éventuelles cuves de garde et
+de conditionnement.
 
 === Le jour du brassage
 
