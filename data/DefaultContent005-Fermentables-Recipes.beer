@@ -41799,6 +41799,7 @@
         "kettle": {
           "max_volume": { "unit": "gal", "value": 7 },
           "loss": { "unit": "l", "value": 2.83906 },
+          "boil_rate_per_hour": { "unit": "l", "value": 3 },
           "notes": "Popular all grain setup.  5 Gal/19 l Plastic cooler as mash tun with false bottom, and 7-9 gallon brewpot capable of boiling at least 7 gal of wort without spilling over.  Primarily used for single infusion mashes."
         }
       }
@@ -41927,6 +41928,23 @@
               "value": 68
             },
             "step_description": "Add 11.48 L of water at 74.7 C"
+          },
+          {
+            "name": "Batch Sparge",
+            "step_type": "sparge",
+            "amount": {
+              "unit": "l",
+              "value": 18.9
+            },
+            "start_temperature": {
+              "unit": "C",
+              "value": 76
+            },
+            "step_time": {
+              "unit": "min",
+              "value": 15
+            },
+            "step_description": "Add 18.9 L of water at 76 C"
           }
         ]
       },
@@ -41964,6 +41982,23 @@
               "value": 66
             },
             "step_description": "Add 11.81 L of water at 72.4 C"
+          },
+          {
+            "name": "Batch Sparge",
+            "step_type": "sparge",
+            "amount": {
+              "unit": "l",
+              "value": 18.7
+            },
+            "start_temperature": {
+              "unit": "C",
+              "value": 76
+            },
+            "step_time": {
+              "unit": "min",
+              "value": 15
+            },
+            "step_description": "Add 18.7 L of water at 76 C"
           }
         ]
       },
@@ -42001,6 +42036,23 @@
               "value": 64
             },
             "step_description": "Add 10.9 L of water at 70.1 C"
+          },
+          {
+            "name": "Fly Sparge",
+            "step_type": "sparge",
+            "amount": {
+              "unit": "l",
+              "value": 18.3
+            },
+            "start_temperature": {
+              "unit": "C",
+              "value": 76
+            },
+            "step_time": {
+              "unit": "min",
+              "value": 15
+            },
+            "step_description": "Add 18.3 L of water at 76 C"
           }
         ]
       },
@@ -42038,6 +42090,23 @@
               "value": 67
             },
             "step_description": "Add 17.1 L of water at 73.5 C"
+          },
+          {
+            "name": "Fly Sparge",
+            "step_type": "sparge",
+            "amount": {
+              "unit": "l",
+              "value": 15.5
+            },
+            "start_temperature": {
+              "unit": "C",
+              "value": 76
+            },
+            "step_time": {
+              "unit": "min",
+              "value": 15
+            },
+            "step_description": "Add 15.5 L of water at 76 C"
           }
         ]
       },
@@ -42100,6 +42169,23 @@
               "value": 75.5556
             },
             "step_description": "Add 0.0 L of water and heat to 75.6 C over 7 min"
+          },
+          {
+            "name": "Fly Sparge",
+            "step_type": "sparge",
+            "amount": {
+              "unit": "l",
+              "value": 9.7
+            },
+            "start_temperature": {
+              "unit": "C",
+              "value": 76
+            },
+            "step_time": {
+              "unit": "min",
+              "value": 15
+            },
+            "step_description": "Add 9.7 L of water at 76 C, or add it to the mash after doughing in (see the notes for this mash)"
           }
         ]
       },
@@ -42137,6 +42223,23 @@
               "value": 68.8889
             },
             "step_description": "Add 12.9 L of water at 75.7 C"
+          },
+          {
+            "name": "Fly Sparge",
+            "step_type": "sparge",
+            "amount": {
+              "unit": "l",
+              "value": 17.7
+            },
+            "start_temperature": {
+              "unit": "C",
+              "value": 76
+            },
+            "step_time": {
+              "unit": "min",
+              "value": 15
+            },
+            "step_description": "Add 17.7 L of water at 76 C"
           }
         ]
       },
@@ -42174,6 +42277,23 @@
               "value": 65.5556
             },
             "step_description": "Add 8.1 L of water at 73.1 C"
+          },
+          {
+            "name": "Fly Sparge",
+            "step_type": "sparge",
+            "amount": {
+              "unit": "l",
+              "value": 15.7
+            },
+            "start_temperature": {
+              "unit": "C",
+              "value": 76
+            },
+            "step_time": {
+              "unit": "min",
+              "value": 15
+            },
+            "step_description": "Add 15.7 L of water at 76 C"
           }
         ]
       },
@@ -42211,6 +42331,23 @@
               "value": 65
             },
             "step_description": "Add 11.7 L of water at 70.6 C"
+          },
+          {
+            "name": "Fly Sparge",
+            "step_type": "sparge",
+            "amount": {
+              "unit": "l",
+              "value": 17.8
+            },
+            "start_temperature": {
+              "unit": "C",
+              "value": 76
+            },
+            "step_time": {
+              "unit": "min",
+              "value": 15
+            },
+            "step_description": "Add 17.8 L of water at 76 C"
           }
         ]
       },
@@ -42248,6 +42385,23 @@
               "value": 69
             },
             "step_description": "Add 8.0 L of water at 75.8 C"
+          },
+          {
+            "name": "Fly Sparge",
+            "step_type": "sparge",
+            "amount": {
+              "unit": "l",
+              "value": 20
+            },
+            "start_temperature": {
+              "unit": "C",
+              "value": 76
+            },
+            "step_time": {
+              "unit": "min",
+              "value": 15
+            },
+            "step_description": "Add 20 L of water at 76 C"
           }
         ]
       }

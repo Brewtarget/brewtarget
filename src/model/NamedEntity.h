@@ -488,6 +488,12 @@ protected:
                             QList<BtStringConst const *> * propertiesThatDiffer) const = 0;
 
    /**
+    * \brief Subclasses should override this to return \c false if two objects can be equal (per \c operator==) even
+    *        though they have different names, eg because the name is one that we generate and the user never sees.
+    */
+   virtual bool namesHaveToMatch() const { return true; }
+
+   /**
     * \brief Concrete subclasses need to override this functionto return the appropriate instance of
     *        \c ObjectStoreTyped.  This allows us in this base class to access \c ObjectStoreTyped<Hop> for \c Hop,
     *        \c ObjectStoreTyped<Fermentable> for \c Fermentable, etc.

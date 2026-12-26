@@ -113,6 +113,12 @@ private slots:
    void testAllInOneEquipmentImport();
 
    /**
+    * \brief Check that absorption rates in the dotBeer AmericanPaleAle.beer example are read correctly, including one in
+    *        fluid ounces per ounce (for which we used to have the wrong conversion factor).
+    */
+   void testAbsorptionRatesImport();
+
+   /**
     * \brief Check mash tun foundation volume survives a BeerXML round trip (via our extension tag)
     */
    void testBeerXmlFoundationVolume();
@@ -125,6 +131,18 @@ private slots:
    void testBeerXmlMashTunFigures();
 
    /**
+    * \brief In BeerXML, TOP_UP_KETTLE and TOP_UP_WATER are on EQUIPMENT, but we hold them on \c Recipe.  Check that we
+    *        can read and write them inside a RECIPE, and that we ignore them on a free-standing EQUIPMENT.
+    */
+   void testBeerXmlTopUpWater();
+
+   /**
+    * \brief In BeerXML, SPARGE_TEMP and PH are on MASH, but we hold them only on sparge steps.  Check that we write
+    *        them from the first sparge step, and ignore them on reading.
+    */
+   void testBeerXmlSpargeFields();
+
+   /**
     * \brief Check folder paths: dotBeer import into a folder other than the root; BeerXML export (relative to the
     *        folder being exported) and import (relative to the folder being imported into); and path prefixes.
     */
@@ -135,6 +153,27 @@ private slots:
     *        treated as duplicates (eg on import).
     */
    void testEquipmentComparison();
+
+   /**
+    * \brief Check that a boil or fermentation in a file is not mistaken for an existing one with the same name if its steps
+    *        have, eg, different times or temperatures.  Otherwise, a recipe in the file ends up using the wrong one.
+    */
+   void testStepDuplicates();
+
+   //! \brief Check that numbers are written to dotBeer and BeerJSON files with enough significant figures
+   void testJsonNumberPrecision();
+
+   /**
+    * \brief Check that, if we export a mash, boil or fermentation without any steps, whether on its own or as part of a
+    *        recipe, the file can be read back in.  (Both dotBeer and BeerJSON need some or all of these to have steps.)
+    */
+   void testExportWithoutSteps();
+
+   /**
+    * \brief Check that, if we export everything and then import the resulting file, everything in it is recognised as
+    *        already being in the database, ie we don't end up with duplicates.
+    */
+   void testReimport();
 
    /**
     * \brief Check vessel capacities are kept separate from default batch size and pre-boil volume in dotBeer and
@@ -179,6 +218,33 @@ private slots:
     *        in again (including from dotBeer).
     */
    void testFermentableYieldRequiredOnImport();
+
+   /**
+    * \brief Check that, if there is a problem part-way through importing a file, whether with the file or with the
+    *        database, nothing from the file is kept, either in the database or in memory; and that we can import it once
+    *        the problem is fixed.
+    */
+   void testFailedImport();
+
+   /**
+    * \brief Check that all the default content files are valid UTF-8 and that none of their accented characters have been
+    *        replaced by U+FFFD REPLACEMENT CHARACTER.  (This happened to DefaultContent001-OriginalDefaultData.xml in
+    *        several Brewtarget releases, when a tool that assumed UTF-8 was used on the file, which was then
+    *        ISO-8859-1.)
+    */
+   void testDefaultContentEncoding();
+
+   /**
+    * \brief Check that accented characters are read in correctly from BeerXML files in ISO-8859-1 (which is what the
+    *        example XML header line in the BeerXML 1.0 standard has) and in UTF-8.
+    */
+   void testBeerXmlEncodings();
+
+   /**
+    * \brief Check that non-ASCII characters are written to BeerXML files as numeric character references, and that they are
+    *        read back in correctly.
+    */
+   void testBeerXmlExportNonAscii();
 };
 
 #endif

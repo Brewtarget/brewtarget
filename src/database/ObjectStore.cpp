@@ -34,6 +34,7 @@
 #include "database/Database.h"
 #include "database/DbTransaction.h"
 #include "Logging.h"
+#include "model/NamedEntity.h"
 #include "model/NamedParameterBundle.h"
 #include "utils/MetaTypes.h"
 #include "utils/OptionalHelpers.h"
@@ -1248,6 +1249,19 @@ public:
                Q_FUNC_INFO << "Error executing database query " << queryString << ": " << sqlQuery.lastError().text();
             return false;
          }
+
+         //
+         // It's not enough that the query ran without error.  If it didn't change exactly one row, then the object in
+         // memory does not match what's in the DB.  (Both SQLite and PostgreSQL count the rows matched by the WHERE
+         // clause, regardless of whether the new values are different from the old ones.)
+         //
+         if (auto const rowsAffected = sqlQuery.numRowsAffected();
+             rowsAffected != 1) {
+            qCritical() <<
+               Q_FUNC_INFO << "Updating" << object.metaObject()->className() << "#" << primaryKey.toInt() <<
+               "property" << propertyName << "affected" << rowsAffected << "rows (expected 1)";
+            return false;
+         }
       } else {
          //
          // The property we've been given isn't a simple property, so look for it in the ones we store in junction
@@ -1453,6 +1467,13 @@ public:
    TableDefinition const & primaryTable;
    JunctionTableDefinitions const & junctionTables;
    QHash<int, std::shared_ptr<QObject> > m_allObjects;
+
+   /**
+    * Objects that we were asked to insert but could not write to the DB.  We never do anything with these other than keep
+    * them alive.  This is because callers assume that, once they have called \c insert(), we own the object, and they
+    * can safely use a raw pointer to it.  (Eg \c Folder::ensure() returns such a pointer.)
+    */
+   QList<std::shared_ptr<QObject> > m_failedInserts;
    Database * database;
 };
 
@@ -1557,6 +1578,12 @@ bool ObjectStore::addTableConstraints(Database & database, QSqlDatabase & connec
    }
 
    return true;
+}
+
+void ObjectStore::reloadAll() {
+   this->pimpl->m_allObjects.clear();
+   this->loadAll(this->pimpl->database);
+   return;
 }
 
 void ObjectStore::loadAll(Database * database) {
@@ -1882,7 +1909,8 @@ void ObjectStore::loadAll(Database * database) {
       }
    }
 
-   dbTransaction.commit();
+   // We were only reading data, so it doesn't matter if this fails (and any error will have been logged)
+   [[maybe_unused]] bool const committed = dbTransaction.commit();
 
    qInfo() << Q_FUNC_INFO << "Read" << this->size() << "objects from DB table" << this->pimpl->primaryTable.tableName;
 
@@ -1931,19 +1959,24 @@ int ObjectStore::insert(std::shared_ptr<QObject> object) {
    QSqlDatabase connection = this->pimpl->database->sqlDatabase();
    DbTransaction dbTransaction{*this->pimpl->database,
                                connection,
-                               QString("Insert %1").arg(*this->pimpl->primaryTable.tableName)};
+                               QString("Insert %1").arg(*this->pimpl->primaryTable.tableName),
+                               DbTransaction::SpecialBehaviour::TELL_USER_ON_FAILURE};
 
-   int primaryKey = this->pimpl->insertObjectInDb(connection, *object, false);
+   int const primaryKey = dbTransaction.isOk() ? this->pimpl->insertObjectInDb(connection, *object, false) : -1;
+
+   if (primaryKey <= 0 || !dbTransaction.commit()) {
+      // Errors will already have been logged.  Bailing out here will abort the transaction.
+      qCritical() << Q_FUNC_INFO << "Unable to store new" << object->metaObject()->className() << "in the database";
+      this->pimpl->m_failedInserts.append(object);
+      return -1;
+   }
 
    //
-   // Add the object to our list of all objects of this type (asserting that it should be impossible for an object with
-   // this ID to already exist in that list).
+   // Everything succeeded if we got this far, so we can add the object to our list of all objects of this type (asserting
+   // that it should be impossible for an object with this ID to already exist in that list).
    //
    Q_ASSERT(!this->pimpl->m_allObjects.contains(primaryKey));
    this->pimpl->m_allObjects.insert(primaryKey, object);
-
-   // Everything succeeded if we got this far so we can wrap up the transaction
-   dbTransaction.commit();
 
    //
    // Now we tell the object what its primary key is.  Note that we must do this _after_ the database transaction is
@@ -1960,6 +1993,38 @@ int ObjectStore::insert(std::shared_ptr<QObject> object) {
    }
 
    //
+   // If we are inside a bigger transaction (eg importing a file), and that gets rolled back, then this object will no
+   // longer be in the DB, so we need to put things back to how they were before we stored it.  The steps are the same as
+   // for a hard delete (see defaultHardDelete() below and ObjectStoreTyped::deleteItem()), except that there is nothing
+   // to do in the DB.  We don't need to look for things that this object owns, or that own it, as they will also have
+   // been stored via this function.
+   //
+   // This needs to be before we emit the signal below, in case something receiving the signal stores another object.
+   //
+   DbTransaction::onRollback(
+      connection,
+      [this, primaryKey, object]() {
+         // The object might already have been deleted, in which case its ID could even have been reused
+         if (this->pimpl->m_allObjects.value(primaryKey) != object) {
+            return;
+         }
+         qDebug() << Q_FUNC_INFO << "Removing" << this->pimpl->m_className << "#" << primaryKey << "from cache";
+         this->pimpl->m_allObjects.remove(primaryKey);
+         emit this->signalObjectDeleted(primaryKey, object);
+         //
+         // We don't want to go via the property system here because setKey() is virtual, and classes that own other
+         // objects (eg Boil, Recipe) override it to tell those objects about their owner's new key.  Depending on the
+         // order in which things were stored, some of those objects might not have been removed from memory yet, in which
+         // case they would try to update themselves in the DB, where they no longer exist.
+         //
+         if (auto * namedEntity = qobject_cast<NamedEntity *>(object.get())) {
+            namedEntity->NamedEntity::setKey(-1);
+         }
+         return;
+      }
+   );
+
+   //
    // Tell any bits of the UI that need to know that there's a new object
    //
    emit this->signalObjectInserted(primaryKey);
@@ -1972,7 +2037,11 @@ void ObjectStore::update(std::shared_ptr<QObject> object) {
    QSqlDatabase connection = this->pimpl->database->sqlDatabase();
    DbTransaction dbTransaction{*this->pimpl->database,
                                connection,
-                               QString("Update %1").arg(*this->pimpl->primaryTable.tableName)};
+                               QString("Update %1").arg(*this->pimpl->primaryTable.tableName),
+                               DbTransaction::SpecialBehaviour::TELL_USER_ON_FAILURE};
+   if (!dbTransaction.isOk()) {
+      return;
+   }
 
    //
    // Construct the SQL, which will be of the form
@@ -2064,6 +2133,15 @@ void ObjectStore::update(std::shared_ptr<QObject> object) {
       return;
    }
 
+   // See comment in updatePropertyInDb() for why we check this
+   if (auto const rowsAffected = sqlQuery.numRowsAffected();
+       rowsAffected != 1) {
+      qCritical() <<
+         Q_FUNC_INFO << "Updating" << object->metaObject()->className() << "#" << primaryKey.toInt() << "affected" <<
+         rowsAffected << "rows (expected 1)";
+      return;
+   }
+
    //
    // Now update data in the junction tables
    //
@@ -2087,7 +2165,9 @@ void ObjectStore::update(std::shared_ptr<QObject> object) {
       }
    }
 
-   dbTransaction.commit();
+   if (!dbTransaction.commit()) {
+      qCritical() << Q_FUNC_INFO << "Unable to update" << object->metaObject()->className() << "#" << primaryKey.toInt();
+   }
    return;
 }
 
@@ -2134,16 +2214,17 @@ void ObjectStore::updateProperty(QObject const & object, BtStringConst const & p
    DbTransaction dbTransaction{
       *this->pimpl->database,
       connection,
-      QString("Update property %1 on %2").arg(*propertyName).arg(*this->pimpl->primaryTable.tableName)
+      QString("Update property %1 on %2").arg(*propertyName).arg(*this->pimpl->primaryTable.tableName),
+      DbTransaction::SpecialBehaviour::TELL_USER_ON_FAILURE
    };
 
-   if (!this->pimpl->updatePropertyInDb(connection, object, propertyName)) {
-      // Something went wrong.  Bailing out here will abort the transaction and avoid sending the signal.
+   if (!dbTransaction.isOk() ||
+       !this->pimpl->updatePropertyInDb(connection, object, propertyName) ||
+       !dbTransaction.commit()) {
+      // Something went wrong.  Bailing out here will abort the transaction (if it was not already aborted) and avoid
+      // sending the signal.
       return;
    }
-
-   // Everything went fine so we can commit the transaction
-   dbTransaction.commit();
 
    // Tell any bits of the UI that need to know that the property was updated
    emit this->signalPropertyChanged(this->pimpl->getPrimaryKey(object).toInt(), propertyName);
@@ -2180,7 +2261,11 @@ std::shared_ptr<QObject> ObjectStore::defaultHardDelete(int id) {
    QSqlDatabase connection = this->pimpl->database->sqlDatabase();
    DbTransaction dbTransaction{*this->pimpl->database,
                                connection,
-                               QString("Hard delete %1").arg(*this->pimpl->primaryTable.tableName)};
+                               QString("Hard delete %1").arg(*this->pimpl->primaryTable.tableName),
+                               DbTransaction::SpecialBehaviour::TELL_USER_ON_FAILURE};
+   if (!dbTransaction.isOk()) {
+      return object;
+   }
 
    // We'll use this in a couple of places below
    QVariant primaryKey{id};
@@ -2249,7 +2334,10 @@ std::shared_ptr<QObject> ObjectStore::defaultHardDelete(int id) {
       return object;
    }
 
-   dbTransaction.commit();
+   if (!dbTransaction.commit()) {
+      // As above, if the object is still in the database, we want to leave it in the cache
+      return object;
+   }
 
    //
    // Remove the object from the cache
@@ -2360,11 +2448,11 @@ bool ObjectStore::writeAllToNewDb(Database & databaseNew, QSqlDatabase & connect
    // This is primarily used when someone is migrating data from, say, SQLite to PostgreSQL.
    //
    // We've got all the data cached in memory, so we just need to write it to the new database ... with a couple of
-   // twists.  The assumption here is that we're already inside a transaction and that foreign key constraints are
-   // turned off.  So we just need to tell our insert member function to write to a different DB than normal and not to
-   // try to do anything with transactions ... AND we want to keep all the existing primary key values the same, rather
-   // than let the DB generate new ones when we do the inserts, so the third parameter to this->pimpl->insertObjectInDb
-   // is true.
+   // twists.  The assumption here is that we're already inside a transaction and that foreign key constraints won't be
+   // checked until the end of it.  So we just need to tell our insert member function to write to a different DB than
+   // normal and not to try to do anything with transactions ... AND we want to keep all the existing primary key values
+   // the same, rather than let the DB generate new ones when we do the inserts, so the third parameter to
+   // this->pimpl->insertObjectInDb is true.
    //
    for (auto object : this->pimpl->m_allObjects) {
       if (this->pimpl->insertObjectInDb(connectionNew, *object, true) <= 0) {
@@ -2383,9 +2471,7 @@ bool ObjectStore::writeAllToNewDb(Database & databaseNew, QSqlDatabase & connect
    // explicitly insert an ID in primaryTable, but it's currently not necessary as this is the only place we ask
    // this->pimpl->insertObjectInDb() to do that.
    //
-   databaseNew.updatePrimaryKeySequenceIfNecessary(connectionNew,
-                                                   this->pimpl->primaryTable.tableName,
-                                                   this->pimpl->getPrimaryKeyColumn());
-
-   return true;
+   return databaseNew.updatePrimaryKeySequenceIfNecessary(connectionNew,
+                                                          this->pimpl->primaryTable.tableName,
+                                                          this->pimpl->getPrimaryKeyColumn());
 }

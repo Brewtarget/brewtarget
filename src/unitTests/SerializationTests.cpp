@@ -18,7 +18,9 @@
 
 #include <cmath>
 #include <limits>
+#include <map>
 #include <optional>
+#include <sstream>
 
 #include <QDebug>
 #include <QDir>
@@ -26,16 +28,21 @@
 #include <QSaveFile>
 #include <QString>
 #include <QRegularExpression>
+#include <QScopeGuard>
+#include <QSignalSpy>
 #include <QTextStream>
 #include <QtTest/QtTest>
 
 #include <boost/json.hpp>
 
 #include "config.h"
+#include "database/BtSqlQuery.h"
+#include "database/Database.h"
 #include "database/DefaultContentLoader.h"
 #include "database/ObjectStoreWrapper.h"
 #include "measurement/Unit.h"
 #include "model/Boil.h"
+#include "model/BoilStep.h"
 #include "model/BrewLog.h"
 #include "model/Equipment.h"
 #include "model/Fermentable.h"
@@ -64,10 +71,12 @@
 #include "serialization/NullSentinel.h"
 #include "serialization/json/beerJson/BeerJson.h"
 #include "serialization/json/dotBeer/DotBeer.h"
+#include "serialization/json/JsonUtils.h"
 #include "serialization/xml/BeerXml.h"
 #include "unitTests/TestData.h"
 #include "unitTests/TestEnvironment.h"
 #include "unitTests/TestRegistry.h"
+#include "utils/FuzzyCompare.h"
 #include "utils/OptionalHelpers.h"
 
 REGISTER_TEST_CLASS(SerializationTests)
@@ -272,6 +281,9 @@ class SerializationTests::impl {
 public:
    impl() = default;
    ~impl() = default;
+
+   //! Set to \c false if other test classes have already put things in the database
+   bool m_databaseInitiallyEmpty = true;
 };
 
 SerializationTests::SerializationTests() : UnitTests::TestClassBase(), pimpl{std::make_unique<impl>()} {
@@ -281,6 +293,7 @@ SerializationTests::SerializationTests() : UnitTests::TestClassBase(), pimpl{std
 SerializationTests::~SerializationTests() = default;
 
 void SerializationTests::initTestClass() {
+   this->pimpl->m_databaseInitiallyEmpty = ObjectStoreWrapper::getAllRaw<Recipe>().isEmpty();
    QString errorMessage;
    QVERIFY2(UnitTests::importDotBeerExamples(errorMessage), qPrintable(errorMessage));
    return;
@@ -373,6 +386,13 @@ void SerializationTests::testBrewLogCalcs() {
       brewLog->computedAttenuation_pct();
    QVERIFY2(fuzzyComp(brewLog->computedAlcoholByVolume_pct(),  5.25, 0.2), "Wrong ABV");
    QVERIFY2(fuzzyComp(brewLog->computedAttenuation_pct()    , 80.0 , 0.1), "Wrong attenuation");
+
+   // FG more than OG must be a mistake, so we shouldn't get negative results.  (If we did, then we wouldn't be able to
+   // read back in a dotBeer file containing the brew log.)
+   brewLog->setMeasuredFinalGravity_sg(1.055);
+   QVERIFY2(brewLog->computedAlcoholByVolume_pct() == 0.0, "ABV should be 0 if FG more than OG");
+   QVERIFY2(brewLog->computedAttenuation_pct()     == 0.0, "Attenuation should be 0 if FG more than OG");
+   brewLog->setMeasuredFinalGravity_sg(1.010);
    return;
 }
 
@@ -451,6 +471,10 @@ void SerializationTests::testDotBeerExport() {
       QVERIFY(nanRecipe);
       auto const nanBrewLog = makeBrewLog(*nanRecipe, "Test Brew Log With NaN ABV");
       nanBrewLog->setComputedAlcoholByVolume_pct(std::numeric_limits<double>::quiet_NaN());
+
+      // Calculated efficiencies can be more than 100%, eg if there was an error in measuring gravity or volume
+      nanBrewLog->setComputedEfficiency_pct(104.5);
+      nanBrewLog->setComputedPreBoilEfficiency_pct(103.5);
 
       // Wort clarity (expected on the recipe, measured on the brew log) and krausen handling (on the fermentation) were
       // added in dotBeer 1.1.0
@@ -702,15 +726,20 @@ void SerializationTests::testBeerXmlNullYield() {
    //
    QVERIFY(noYield && !noYield->fineGrindYield_pct());
    QString const beerXmlFilePath = UnitTests::TestEnvironment::tempDir().filePath("nullYield.xml");
+   QString munichName;
    {
       QFile beerXmlFile{beerXmlFilePath};
       QVERIFY(beerXmlFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
       BeerXML::getInstance().createXmlFile(beerXmlFile);
       // Munich Malt (from AmericanPaleAle.beer) has only a potential yield, which we write as an extension tag
       auto const munich = ObjectStoreWrapper::findFirstMatching<Fermentable>(
-         [](std::shared_ptr<Fermentable> f) { return f->name() == "Munich Malt"; }
+         [](std::shared_ptr<Fermentable> f) {
+            // Other tests might have read in other fermentables with the same name, in which case this one gets a suffix
+            return f->name().startsWith("Munich Malt") && !f->fineGrindYield_pct() && f->potentialYield_sg();
+         }
       );
-      QVERIFY(munich && !munich->fineGrindYield_pct() && munich->potentialYield_sg());
+      QVERIFY(munich);
+      munichName = munich->name();
       BeerXML::getInstance().toXml("", QList<Fermentable const *>{noYield.get(), munich.get()}, beerXmlFile);
    }
    QString beerXml;
@@ -723,7 +752,7 @@ void SerializationTests::testBeerXmlNullYield() {
    QVERIFY2(beerXml.contains("<POTENTIAL_YIELD>1.035</POTENTIAL_YIELD>"), qPrintable(beerXml));
    // Rename so the re-read fermentables aren't treated as duplicates
    beerXml.replace("BeerXML Test Fermentable Without Yield", "BeerXML Test Fermentable Without Yield Reread");
-   beerXml.replace("<NAME>Munich Malt</NAME>", "<NAME>Munich Malt From BeerXML</NAME>");
+   beerXml.replace(QString{"<NAME>%1</NAME>"}.arg(munichName), "<NAME>Munich Malt From BeerXML</NAME>");
    {
       QFile beerXmlFile{beerXmlFilePath};
       QVERIFY(beerXmlFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
@@ -830,6 +859,17 @@ namespace {
          [&name](std::shared_ptr<Equipment> e) { return e->name() == name; }
       );
    }
+}
+
+void SerializationTests::testAbsorptionRatesImport() {
+   // AmericanPaleAle.beer was imported in initTestClass
+   auto const cooler = equipmentNamed("25 L All-Grain Cooler System");
+   QVERIFY2(cooler, "Equipment not imported from AmericanPaleAle.beer");
+   QVERIFY(cooler->grainAbsorption_LKg    () && fuzzyComp(*cooler->grainAbsorption_LKg    (), 1.0   , 0.0001));
+   QVERIFY(cooler->hopAbsorptionPellet_LKg() && fuzzyComp(*cooler->hopAbsorptionPellet_LKg(), 7.0   , 0.0001));
+   // 4.8 floz/oz in the file
+   QVERIFY(cooler->hopAbsorptionLeaf_LKg  () && fuzzyComp(*cooler->hopAbsorptionLeaf_LKg  (), 5.0072, 0.0001));
+   return;
 }
 
 void SerializationTests::testAllInOneEquipmentImport() {
@@ -1250,6 +1290,373 @@ void SerializationTests::testEquipmentComparison() {
    return;
 }
 
+namespace {
+   /**
+    * \brief Add everything we can export to \c exporter, in the order needed for things to be able to refer to each other.
+    *
+    * \param exporter
+    * \param firstArg For dotBeer, this is the base folder path.  For BeerJSON there is no such parameter.
+    */
+   template<class Exporter, class... FirstArg> void addEverything(Exporter & exporter, FirstArg... firstArg) {
+      exporter.add(firstArg..., UnitTests::allConst<Fermentable >());
+      exporter.add(firstArg..., UnitTests::allConst<Hop         >());
+      exporter.add(firstArg..., UnitTests::allConst<Misc        >());
+      exporter.add(firstArg..., UnitTests::allConst<Yeast       >());
+      exporter.add(firstArg..., UnitTests::allConst<Style       >());
+      exporter.add(firstArg..., UnitTests::allConst<Equipment   >());
+      exporter.add(firstArg..., UnitTests::allConst<Water       >());
+      exporter.add(firstArg..., UnitTests::allConst<Mash        >());
+      exporter.add(firstArg..., UnitTests::allConst<Boil        >());
+      exporter.add(firstArg..., UnitTests::allConst<Fermentation>());
+      exporter.add(firstArg..., UnitTests::allConst<Recipe      >());
+      return;
+   }
+
+   //! \return \c false if there was an error, in which case \c message says what it was
+   bool exportEverythingToDotBeer(QString const & filePath, QString & message) {
+      QFile outFile{filePath};
+      if (!outFile.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+         message = QString{"Unable to open %1"}.arg(filePath);
+         return false;
+      }
+      QTextStream messageAsStream{&message};
+      DotBeer::Exporter exporter{outFile, messageAsStream};
+      addEverything(exporter, QString{""});
+      return exporter.close();
+   }
+
+   template<class NE> QString countOf() {
+      return QString{"%1 %2"}.arg(ObjectStoreWrapper::getAllRaw<NE>().size()).arg(NE::staticMetaObject.className());
+   }
+
+   //! \return Text saying how many there are of each thing that \c addEverything exports
+   QString countEverything() {
+      return QStringList{countOf<Fermentable >(),
+                         countOf<Hop         >(),
+                         countOf<Misc        >(),
+                         countOf<Yeast       >(),
+                         countOf<Style       >(),
+                         countOf<Equipment   >(),
+                         countOf<Water       >(),
+                         countOf<Mash        >(),
+                         countOf<Boil        >(),
+                         countOf<Fermentation>(),
+                         countOf<Recipe      >()}.join(", ");
+   }
+}
+
+void SerializationTests::testStepDuplicates() {
+   // Each version of this file has a boil and a fermentation with the same names, and a recipe that uses them
+   auto importVersion = [](QString const & recipeName, double const boilTime_mins, double const fermentationTemp_c) {
+      QString const filePath = writeTempFile(
+         "stepDuplicates.beer",
+         QString{R"({
+            "DotBeer": {
+               "version": "1.0.0",
+               "output_by": "Brewken unit tests",
+               "timestamp": "2026-12-24T12:00:00Z",
+               "boils": [
+                  {
+                     "name": "Step Duplicates Test Boil",
+                     "local_id": "boil_1",
+                     "boil_steps": [
+                        {
+                           "name": "Boil",
+                           "step_time": { "unit": "min", "value": %2 }
+                        }
+                     ]
+                  }
+               ],
+               "fermentations": [
+                  {
+                     "name": "Step Duplicates Test Fermentation",
+                     "local_id": "fermentation_1",
+                     "fermentation_steps": [
+                        {
+                           "name": "Primary",
+                           "start_temperature": { "unit": "C", "value": %3 },
+                           "step_time": { "unit": "day", "value": 7 }
+                        }
+                     ]
+                  }
+               ],
+               "recipes": [
+                  {
+                     "name": "%1",
+                     "recipe_type": "all grain",
+                     "author": "Test",
+                     "batch_size": { "unit": "l", "value": 20 },
+                     "efficiency": { "brewhouse": { "unit": "%", "value": 70 } },
+                     "boil_id": "boil_1",
+                     "fermentation_id": "fermentation_1",
+                     "ingredients": { "fermentable_additions": [] }
+                  }
+               ]
+            }
+         })"}.arg(recipeName).arg(boilTime_mins).arg(fermentationTemp_c)
+      );
+      QString message;
+      bool const succeeded = importDotBeerFile(filePath, message);
+      if (!succeeded) {
+         qCritical() << Q_FUNC_INFO << message;
+      }
+      return succeeded ? UnitTests::findByName<Recipe>(recipeName) : nullptr;
+   };
+
+   auto const original = importVersion("Step Duplicates Test Recipe 1", 60.0, 18.0);
+   QVERIFY(original && original->boil() && original->fermentation());
+   QCOMPARE(original->boil()->boilTime_mins(), 60.0);
+
+   // Different boil time and fermentation temperature: must not be treated as duplicates
+   auto const different = importVersion("Step Duplicates Test Recipe 2", 90.0, 12.0);
+   QVERIFY(different && different->boil() && different->fermentation());
+   QCOMPARE(different->boil()->boilTime_mins(), 90.0);
+   QCOMPARE(different->fermentation()->steps().first()->startTemp_c().value_or(0.0), 12.0);
+   // Of course, importing the second file must not have changed what we got from the first
+   QCOMPARE(original->boil()->boilTime_mins(), 60.0);
+   QCOMPARE(original->fermentation()->steps().first()->startTemp_c().value_or(0.0), 18.0);
+
+   // Same boil time and fermentation temperature: should be treated as duplicates
+   auto const same = importVersion("Step Duplicates Test Recipe 3", 60.0, 18.0);
+   QVERIFY(same && same->boil() && same->fermentation());
+   QCOMPARE(same->boil()        ->key(), original->boil()        ->key());
+   QCOMPARE(same->fermentation()->key(), original->fermentation()->key());
+
+   //
+   // In BeerXML, there is no separate boil record, so we create a boil for each recipe we read in.  This used to get its
+   // starting temperature from the mash of a randomly-chosen recipe with no boil (of which there are a few in the files read
+   // in by initTestClass).
+   //
+   QString const beerXmlFilePath = UnitTests::TestEnvironment::tempDir().filePath("stepDuplicates.xml");
+   for (int ii = 0; ii < 10; ++ii) {
+      QString const recipeName = QString{"Step Duplicates Test BeerXML Recipe %1"}.arg(QChar{'A' + ii});
+      {
+         QFile beerXmlFile{beerXmlFilePath};
+         QVERIFY(beerXmlFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+         beerXmlFile.write(
+            QString{R"(<?xml version="1.0" encoding="UTF-8"?>
+               <RECIPES>
+                  <RECIPE>
+                     <NAME>%1</NAME>
+                     <VERSION>1</VERSION>
+                     <TYPE>All Grain</TYPE>
+                     <STYLE>
+                        <NAME>Step Duplicates Test Style</NAME>
+                        <VERSION>1</VERSION>
+                        <CATEGORY>Test</CATEGORY>
+                        <CATEGORY_NUMBER>1</CATEGORY_NUMBER>
+                        <STYLE_LETTER>A</STYLE_LETTER>
+                        <STYLE_GUIDE>Test</STYLE_GUIDE>
+                        <TYPE>Ale</TYPE>
+                        <OG_MIN>1.040</OG_MIN>
+                        <OG_MAX>1.050</OG_MAX>
+                        <FG_MIN>1.008</FG_MIN>
+                        <FG_MAX>1.012</FG_MAX>
+                        <IBU_MIN>20</IBU_MIN>
+                        <IBU_MAX>30</IBU_MAX>
+                        <COLOR_MIN>5</COLOR_MIN>
+                        <COLOR_MAX>10</COLOR_MAX>
+                     </STYLE>
+                     <BREWER>Test</BREWER>
+                     <EFFICIENCY>70.0</EFFICIENCY>
+                     <BATCH_SIZE>20.0</BATCH_SIZE>
+                     <BOIL_SIZE>24.0</BOIL_SIZE>
+                     <BOIL_TIME>75.0</BOIL_TIME>
+                     <HOPS></HOPS>
+                     <FERMENTABLES></FERMENTABLES>
+                     <MISCS></MISCS>
+                     <YEASTS></YEASTS>
+                     <WATERS></WATERS>
+                     <MASH>
+                        <NAME>Step Duplicates Test Mash</NAME>
+                        <VERSION>1</VERSION>
+                        <GRAIN_TEMP>20.0</GRAIN_TEMP>
+                        <MASH_STEPS>
+                           <MASH_STEP>
+                              <NAME>Mash In</NAME>
+                              <VERSION>1</VERSION>
+                              <TYPE>Infusion</TYPE>
+                              <INFUSE_AMOUNT>15.0</INFUSE_AMOUNT>
+                              <STEP_TEMP>71.5</STEP_TEMP>
+                              <STEP_TIME>60.0</STEP_TIME>
+                           </MASH_STEP>
+                        </MASH_STEPS>
+                     </MASH>
+                  </RECIPE>
+               </RECIPES>)"}.arg(recipeName).toUtf8()
+         );
+      }
+      QString message;
+      QTextStream messageAsStream{&message};
+      QVERIFY2(BeerXML::getInstance().importFromXML("", beerXmlFilePath, messageAsStream), qPrintable(message));
+      auto const recipe = UnitTests::findByName<Recipe>(recipeName);
+      QVERIFY(recipe && recipe->boil());
+      QCOMPARE(recipe->boil()->boilTime_mins(), 75.0);
+      QCOMPARE(recipe->boil()->steps().first()->name(), QString{"Pre-boil for %1"}.arg(recipeName));
+      QCOMPARE(recipe->boil()->steps().first()->startTemp_c().value_or(0.0), 71.5);
+      // Read the same file in again
+      auto const numRecipes = ObjectStoreWrapper::getAllRaw<Recipe>().size();
+      QVERIFY2(BeerXML::getInstance().importFromXML("", beerXmlFilePath, messageAsStream), qPrintable(message));
+      QCOMPARE(ObjectStoreWrapper::getAllRaw<Recipe>().size(), numRecipes);
+   }
+   return;
+}
+
+void SerializationTests::testJsonNumberPrecision() {
+   auto serialized = [](double const value) {
+      std::ostringstream output;
+      // Two things to note here: braces instead of parentheses on boost::json::value would give us an array; and we need
+      // to specify a tab string (as our exporters do), as otherwise JsonUtils::serialize uses Boost.JSON's own format
+      JsonUtils::serialize(output, boost::json::value(value), "  ");
+      return QString::fromStdString(output.str()).trimmed();
+   };
+   // 4 US gallons in litres.  This used to be written as 15.1416
+   QCOMPARE(serialized(4.0 * 3.785411784), QString{"15.141647136"});
+   // Rounding errors should not be shown
+   QCOMPARE(serialized(0.1 + 0.2), QString{"0.3"  });
+   QCOMPARE(serialized(1.052    ), QString{"1.052"});
+   QCOMPARE(serialized(20.0     ), QString{"20"   });
+   QCOMPARE(serialized(-0.5     ), QString{"-0.5" });
+   for (double const value : {1.0 / 3.0, 1234567.891, 0.000012345678901, 1.0592203947105721}) {
+      double const reread = boost::json::parse(serialized(value).toStdString()).to_number<double>();
+      QVERIFY2(Utils::FuzzyCompare(value, reread), qPrintable(serialized(value)));
+   }
+   return;
+}
+
+void SerializationTests::testExportWithoutSteps() {
+   auto mash         = std::make_shared<Mash        >("Without Steps Test Mash"        );
+   auto boil         = std::make_shared<Boil        >("Without Steps Test Boil"        );
+   auto fermentation = std::make_shared<Fermentation>("Without Steps Test Fermentation");
+   ObjectStoreWrapper::insert(mash        );
+   ObjectStoreWrapper::insert(boil        );
+   ObjectStoreWrapper::insert(fermentation);
+
+   //
+   // In BeerJSON, a recipe contains its mash, boil and fermentation.  So, here, we export the recipe on its own, as it
+   // would not be a valid test if we had already exported (and thus corrected) them.
+   //
+   auto recipe = std::make_shared<Recipe>("Without Steps Test Recipe");
+   ObjectStoreWrapper::insert(recipe);
+   recipe->setMash        (mash        );
+   recipe->setBoil        (boil        );
+   recipe->setFermentation(fermentation);
+
+   auto exportToBeerJson = [](QString const & filePath, auto const &... lists) {
+      QFile outFile{filePath};
+      if (!outFile.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+         return false;
+      }
+      QString message;
+      QTextStream messageAsStream{&message};
+      BeerJson::Exporter exporter{outFile, messageAsStream};
+      (exporter.add(lists), ...);
+      return exporter.close();
+   };
+   auto checkCanImportBeerJson = [](QString const & filePath) {
+      QString message;
+      QTextStream messageAsStream{&message};
+      bool const succeeded = BeerJson::import("", filePath, messageAsStream);
+      messageAsStream.flush();
+      QVERIFY2(succeeded, qPrintable(message));
+      return;
+   };
+   QString const recipeFilePath = UnitTests::TestEnvironment::tempDir().filePath("recipeWithoutSteps.json");
+   QVERIFY(exportToBeerJson(recipeFilePath, QList<Recipe const *>{recipe.get()}));
+   checkCanImportBeerJson(recipeFilePath);
+
+   // Now the same things on their own.  (The ones above have been corrected, so we need some new ones.)
+   auto mash2         = std::make_shared<Mash        >("Without Steps Test Mash 2"        );
+   auto boil2         = std::make_shared<Boil        >("Without Steps Test Boil 2"        );
+   auto fermentation2 = std::make_shared<Fermentation>("Without Steps Test Fermentation 2");
+   ObjectStoreWrapper::insert(mash2        );
+   ObjectStoreWrapper::insert(boil2        );
+   ObjectStoreWrapper::insert(fermentation2);
+   QString const othersFilePath = UnitTests::TestEnvironment::tempDir().filePath("othersWithoutSteps.json");
+   QVERIFY(exportToBeerJson(othersFilePath,
+                            QList<Mash         const *>{mash2        .get()},
+                            QList<Boil         const *>{boil2        .get()},
+                            QList<Fermentation const *>{fermentation2.get()}));
+   checkCanImportBeerJson(othersFilePath);
+
+   // And similarly for dotBeer
+   auto mash3         = std::make_shared<Mash        >("Without Steps Test Mash 3"        );
+   auto boil3         = std::make_shared<Boil        >("Without Steps Test Boil 3"        );
+   auto fermentation3 = std::make_shared<Fermentation>("Without Steps Test Fermentation 3");
+   ObjectStoreWrapper::insert(mash3        );
+   ObjectStoreWrapper::insert(boil3        );
+   ObjectStoreWrapper::insert(fermentation3);
+   QString const dotBeerFilePath = UnitTests::TestEnvironment::tempDir().filePath("withoutSteps.beer");
+   QString message;
+   QVERIFY2(exportEverythingToDotBeer(dotBeerFilePath, message), qPrintable(message));
+   QVERIFY2(importDotBeerFile(dotBeerFilePath, message), qPrintable(message));
+   return;
+}
+
+void SerializationTests::testReimport() {
+   if (!this->pimpl->m_databaseInitiallyEmpty) {
+      // ModelPropertyTests, eg, creates things with properties that dotBeer cannot store, so of course they would not be the
+      // same when read back in.  This does not affect Meson or CTest, as they run each test on its own.
+      QSKIP("This test can't be run in the same process as other test classes");
+   }
+
+   //
+   // The dotBeer examples, which we imported in initTestClass, plus the default content give us a good mixture of
+   // things to export
+   //
+   {
+      QString message;
+      QTextStream messageAsStream{&message};
+      QDir const dataDir{QDir{CONFIG_TEST_DATA_DIR}.filePath("../data")};
+      QStringList const contentFiles = dataDir.entryList({"DefaultContent*"}, QDir::Files, QDir::Name);
+      QVERIFY(contentFiles.size() >= 6);
+      for (QString const & contentFile : contentFiles) {
+         QString const filePath = dataDir.filePath(contentFile);
+         bool const succeeded =
+            contentFile.endsWith(".xml" ) ? BeerXML::getInstance().importFromXML("", filePath, messageAsStream) :
+            contentFile.endsWith(".json") ? BeerJson::import("", filePath, messageAsStream) :
+                                            DotBeer ::import("", filePath, messageAsStream);
+         QVERIFY2(succeeded, qPrintable(message));
+      }
+   }
+
+   // We also want things that were created in the program, as these can have different default values
+   auto fermentable = std::make_shared<Fermentable>("Reimport Test Fermentable");
+   fermentable->setFineGrindYield_pct(80.0);
+   ObjectStoreWrapper::insert(fermentable);
+   auto equipment = std::make_shared<Equipment>("Reimport Test Equipment");
+   equipment->setKettleEvaporationPerHour_l(3.0);
+   // When we read equipment from dotBeer, we use the batch size if there is no fermenter volume, and we always calculate
+   // the pre-boil size, as there is no field for it.
+   equipment->setFvVolume_l(25.0);
+   equipment->setKettleBoilSize_l(equipment->calculatedPreBoilSize_l());
+   ObjectStoreWrapper::insert(equipment);
+   auto insertNew = [](auto object) {
+      ObjectStoreWrapper::insert(object);
+      return;
+   };
+   insertNew(std::make_shared<Hop         >("Reimport Test Hop"         ));
+   insertNew(std::make_shared<Misc        >("Reimport Test Misc"        ));
+   insertNew(std::make_shared<Yeast       >("Reimport Test Yeast"       ));
+   insertNew(std::make_shared<Style       >("Reimport Test Style"       ));
+   insertNew(std::make_shared<Water       >("Reimport Test Water"       ));
+   insertNew(std::make_shared<Mash        >("Reimport Test Mash"        ));
+   insertNew(std::make_shared<Boil        >("Reimport Test Boil"        ));
+   insertNew(std::make_shared<Fermentation>("Reimport Test Fermentation"));
+   insertNew(std::make_shared<Recipe      >("Reimport Test Recipe"      ));
+
+   QString const filePath = UnitTests::TestEnvironment::tempDir().filePath("reimport.beer");
+   QString message;
+   QVERIFY2(exportEverythingToDotBeer(filePath, message), qPrintable(message));
+   // We count after the export because, eg, exporting a mash with no steps will add one
+   QString const countsBefore = countEverything();
+   QVERIFY2(importDotBeerFile(filePath, message), qPrintable(message));
+   QVERIFY2(countEverything() == countsBefore,
+            qPrintable(QString{"Before: %1\nAfter:  %2\n%3"}.arg(countsBefore, countEverything(), message)));
+
+   return;
+}
+
 void SerializationTests::testEquipmentVolumes() {
    //
    // dotBeer: max_volume is the capacity of a vessel; default_batch_size is the default batch size; there is no
@@ -1529,11 +1936,9 @@ void SerializationTests::testOmitEmptyOptionalFields() {
    ObjectStoreWrapper::insert(rated);
    ObjectStoreWrapper::insert(noted);
 
-   // A non-empty optional list must still be written.  This recipe's hop list stays empty, so the required HOPS
-   // wrapper and the optional MISCS list are checked on the same record.
+   // This recipe's hop list stays empty, but BeerXML requires HOPS anyway
    auto coriander = std::make_shared<Misc>("Coriander");
    ObjectStoreWrapper::insert(coriander);
-   // TIME is required on a BeerXML MISC.  An unset time is omitted, and the schema then rejects the record.
    auto const corianderAddition = std::make_shared<RecipeAdditionMisc>(*unrated, *coriander);
    corianderAddition->setAddAtTime_mins(5.0);
    unrated->addAddition(corianderAddition);
@@ -1664,8 +2069,8 @@ void SerializationTests::testOmitEmptyOptionalFields() {
       if (!recipeXml.contains("<BREWER></BREWER>")) {
          return QString{"Blank brewer was not written: %1"}.arg(recipeXml);
       }
-      if (recipeXml.contains("<MISCS>") != expectMiscs) {
-         return QString{"Miscs list was %1: %2"}.arg(expectMiscs ? "omitted" : "written for an empty list", recipeXml);
+      if (!recipeXml.contains("<MISCS>") || !recipeXml.contains("<WATERS>")) {
+         return QString{"A list that BeerXML requires, even when it's empty, was omitted: %1"}.arg(recipeXml);
       }
       if (expectMiscs && !recipeXml.contains("<NAME>Coriander</NAME>")) {
          return QString{"Misc addition was not written: %1"}.arg(recipeXml);
@@ -2085,7 +2490,8 @@ void SerializationTests::testYeastPacketSize() {
    }
 
    //
-   // We deliberately don't write packet size to BeerXML, as BeerXML has no concept of packets.
+   // We deliberately don't write packet size to BeerXML, as BeerXML has no concept of packets.  (But see
+   // BeerXmlTests::testAmounts for how we write amounts that are measured in packets.)
    //
    {
       QString const beerXmlFilePath = UnitTests::TestEnvironment::tempDir().filePath("yeastPacketSize.xml");
@@ -2561,5 +2967,552 @@ void SerializationTests::testFermentableYieldRequiredOnImport() {
    QVERIFY2( message.contains("Yield Test Many #10#"), qPrintable(message));
    QVERIFY2(!message.contains("Yield Test Many #11#"), qPrintable(message));
    QVERIFY2( message.contains("and 3 more"          ), qPrintable(message));
+   return;
+}
+
+namespace {
+   //! \brief How many of each type of object we have in memory (for those that are used in \c testFailedImport)
+   std::map<QString, int> objectCounts() {
+      std::map<QString, int> counts;
+      auto const addCount = [&counts]<class NE>() {
+         counts.emplace(NE::staticMetaObject.className(), ObjectStoreTyped<NE>::getInstance().size());
+         return;
+      };
+      addCount.operator()<Boil                     >();
+      addCount.operator()<BoilStep                 >();
+      addCount.operator()<BrewLog                  >();
+      addCount.operator()<Equipment                >();
+      addCount.operator()<Fermentable              >();
+      addCount.operator()<Fermentation             >();
+      addCount.operator()<FermentationStep         >();
+      addCount.operator()<Hop                      >();
+      addCount.operator()<Mash                     >();
+      addCount.operator()<MashStep                 >();
+      addCount.operator()<Misc                     >();
+      addCount.operator()<Recipe                   >();
+      addCount.operator()<RecipeAdditionFermentable>();
+      addCount.operator()<RecipeAdditionHop        >();
+      addCount.operator()<RecipeAdditionMisc       >();
+      addCount.operator()<RecipeAdditionYeast      >();
+      addCount.operator()<Style                    >();
+      addCount.operator()<Water                    >();
+      addCount.operator()<Yeast                    >();
+      counts.emplace("Folder<Hop>"   , ObjectStoreTyped<Folder<Hop   >>::getInstance().size());
+      counts.emplace("Folder<Recipe>", ObjectStoreTyped<Folder<Recipe>>::getInstance().size());
+      return counts;
+   }
+
+   //! \brief How many rows there are in each table in the database
+   std::map<QString, int> tableRowCounts() {
+      std::map<QString, int> counts;
+      QSqlDatabase db = Database::instance().sqlDatabase();
+      for (QString const & tableName : db.tables()) {
+         BtSqlQuery query{db};
+         query.prepare(QString{"SELECT COUNT(*) FROM %1"}.arg(tableName));
+         counts.emplace(tableName, query.exec() && query.next() ? query.value(0).toInt() : -1);
+      }
+      return counts;
+   }
+
+   bool runSql(QString const & sql) {
+      QSqlDatabase db = Database::instance().sqlDatabase();
+      BtSqlQuery query{db};
+      query.prepare(sql);
+      return query.exec();
+   }
+}
+
+void SerializationTests::testFailedImport() {
+   //
+   // Start with a file that uses most of the features of dotBeer, and change the names in it so that things don't get
+   // skipped as duplicates of ones we already read in.
+   //
+   QString const nameSuffix{" - Failed Import Test"};
+   boost::json::value document = boost::json::parse(
+      readFile(QDir{CONFIG_TEST_DATA_DIR}.filePath("dotBeer/examples/recipes/AmericanPaleAle.beer")).toStdString(),
+      {},
+      boost::json::parse_options{.allow_comments = true}
+   );
+   for (auto & [sectionName, section] : document.at("DotBeer").as_object()) {
+      if (section.is_array()) {
+         for (auto & record : section.as_array()) {
+            record.at("name") = std::string{record.at("name").as_string()} + nameSuffix.toStdString();
+         }
+      }
+   }
+
+   //
+   // Now add a second recipe, and then make a copy of the file where that recipe refers to a hop that isn't in the file.
+   // This is something that the JSON schema can't catch, so we won't find the problem until after everything else in the
+   // file has been read in and stored.
+   //
+   boost::json::array & recipes = document.at("DotBeer").at("recipes").as_array();
+   // NB: Brace initialisation here would give us an array containing a copy of the recipe
+   boost::json::value const recipeCopy = recipes.at(0);
+   recipes.push_back(recipeCopy);
+   recipes.at(1).at("name") = "Second Recipe" + nameSuffix.toStdString();
+   QString const goodFile = writeTempFile("failedImportGood.beer",
+                                          QString::fromStdString(boost::json::serialize(document)));
+   recipes.at(1).at("ingredients").at("hop_additions").at(0).at("hop_id") = "no_such_hop";
+   QString const badFile = writeTempFile("failedImportBad.beer",
+                                         QString::fromStdString(boost::json::serialize(document)));
+
+   auto const recipeNamed = [&nameSuffix](QString const & name) {
+      return UnitTests::findByName<Recipe>(name + nameSuffix);
+   };
+
+   auto cleanup = qScopeGuard([]() {
+      runSql("DROP TRIGGER IF EXISTS refuse_second_recipe");
+      return;
+   });
+
+   auto const objectCountsBefore   = objectCounts();
+   auto const tableRowCountsBefore = tableRowCounts();
+   QString const targetFolder{"/Failed Import Test"};
+   auto const importFile = [&targetFolder](QString const & filePath, QString & message) {
+      message.clear();
+      QTextStream messageStream{&message};
+      return DotBeer::import(targetFolder, filePath, messageStream);
+   };
+   QString message;
+
+   //
+   // Undoing things in memory should not result in any attempt to update things that are no longer in the database.  We
+   // can't easily check for this directly, but, if there were one, ObjectStore would log an error, so we look out for
+   // that.  (We can't use QTest::failOnWarning because we are not using Qt Test's message handler -- see
+   // TestEnvironment::useApplicationLogging.)
+   //
+   static int numFailedUpdates = 0;
+   static QtMessageHandler previousMessageHandler = nullptr;
+   numFailedUpdates = 0;
+   previousMessageHandler = qInstallMessageHandler(
+      [](QtMsgType type, QMessageLogContext const & context, QString const & logMessage) {
+         if (logMessage.contains("affected 0 rows")) {
+            ++numFailedUpdates;
+         }
+         previousMessageHandler(type, context, logMessage);
+         return;
+      }
+   );
+   auto restoreMessageHandler = qScopeGuard([]() { qInstallMessageHandler(previousMessageHandler); return; });
+
+   //
+   // Problem with the file.  The first recipe will have been stored, so we also check that the UI gets told to remove it.
+   //
+   QSignalSpy insertedSpy{&ObjectStoreTyped<Recipe>::getInstance(), &ObjectStoreTyped<Recipe>::signalObjectInserted};
+   QSignalSpy deletedSpy {&ObjectStoreTyped<Recipe>::getInstance(), &ObjectStoreTyped<Recipe>::signalObjectDeleted };
+   QVERIFY(!importFile(badFile, message));
+   QVERIFY2( message.contains("no_such_hop"), qPrintable(message));
+   QVERIFY2(!message.contains(Database::writeFailureMessage()), qPrintable(message));
+   QCOMPARE(insertedSpy.count(), 1);
+   QCOMPARE(deletedSpy .count(), 1);
+   QVERIFY(objectCounts()   == objectCountsBefore  );
+   QVERIFY(tableRowCounts() == tableRowCountsBefore);
+   QVERIFY(!recipeNamed("Cascade Pale Ale"));
+   QVERIFY(!Folder<Recipe>::get(targetFolder));
+
+   //
+   // Problem with the database, but nothing wrong with the file.  Here we also need to ask the user to restart.
+   //
+   QVERIFY(runSql(
+      "CREATE TEMP TRIGGER refuse_second_recipe BEFORE INSERT ON recipe WHEN NEW.name LIKE 'Second Recipe%' "
+      "BEGIN SELECT RAISE(ABORT, 'Insert refused for unit test'); END"
+   ));
+   QVERIFY(!importFile(goodFile, message));
+   QVERIFY2(message.contains(Database::writeFailureMessage()), qPrintable(message));
+   QVERIFY(objectCounts()   == objectCountsBefore  );
+   QVERIFY(tableRowCounts() == tableRowCountsBefore);
+
+   // Same thing with BeerXML
+   QString const beerXmlRecipe{
+      "<RECIPE>\n"
+      " <NAME>%1</NAME><VERSION>1</VERSION><TYPE>All Grain</TYPE><BREWER>Test</BREWER>\n"
+      " <BATCH_SIZE>20</BATCH_SIZE><BOIL_SIZE>25</BOIL_SIZE><BOIL_TIME>60</BOIL_TIME><EFFICIENCY>70</EFFICIENCY>\n"
+      " <STYLE>\n"
+      "  <NAME>%1 Style</NAME><VERSION>1</VERSION><CATEGORY>Test</CATEGORY>\n"
+      "  <CATEGORY_NUMBER>1</CATEGORY_NUMBER><STYLE_LETTER>A</STYLE_LETTER><STYLE_GUIDE>Test</STYLE_GUIDE>\n"
+      "  <TYPE>Ale</TYPE><OG_MIN>1.040</OG_MIN><OG_MAX>1.060</OG_MAX><FG_MIN>1.008</FG_MIN><FG_MAX>1.014</FG_MAX>\n"
+      "  <IBU_MIN>20</IBU_MIN><IBU_MAX>40</IBU_MAX><COLOR_MIN>4</COLOR_MIN><COLOR_MAX>10</COLOR_MAX>\n"
+      " </STYLE>\n"
+      " <HOPS></HOPS><FERMENTABLES></FERMENTABLES><MISCS></MISCS><YEASTS></YEASTS><WATERS></WATERS>\n"
+      " <MASH>\n"
+      "  <NAME>%1 Mash</NAME><VERSION>1</VERSION><GRAIN_TEMP>20</GRAIN_TEMP><MASH_STEPS></MASH_STEPS>\n"
+      " </MASH>\n"
+      "</RECIPE>\n"
+   };
+   QString const beerXmlFile = writeTempFile(
+      "failedImport.xml",
+      QString{"<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?>\n<RECIPES>\n%1%2</RECIPES>\n"}.arg(
+         beerXmlRecipe.arg("First BeerXML Recipe"  + nameSuffix),
+         beerXmlRecipe.arg("Second Recipe BeerXML" + nameSuffix)
+      )
+   );
+   auto const importBeerXml = [&]() {
+      message.clear();
+      QTextStream messageStream{&message};
+      return BeerXML::getInstance().importFromXML(targetFolder, beerXmlFile, messageStream);
+   };
+   QVERIFY(!importBeerXml());
+   QVERIFY2(message.contains(Database::writeFailureMessage()), qPrintable(message));
+   QVERIFY(objectCounts()   == objectCountsBefore  );
+   QVERIFY(tableRowCounts() == tableRowCountsBefore);
+
+   //
+   // Once the problem is fixed, we should be able to import both files, without restarting
+   //
+   QVERIFY(runSql("DROP TRIGGER refuse_second_recipe"));
+   QVERIFY2(importFile(goodFile, message), qPrintable(message));
+   QVERIFY2(importBeerXml(), qPrintable(message));
+   for (QString const & name : {QString{"Cascade Pale Ale"}, QString{"Second Recipe"},
+                                QString{"First BeerXML Recipe"}, QString{"Second Recipe BeerXML"}}) {
+      auto const recipe = recipeNamed(name);
+      QVERIFY2(recipe, qPrintable(name));
+      QVERIFY(recipe->key() > 0);
+      QVERIFY(recipe->style());
+   }
+   auto const secondRecipe = recipeNamed("Second Recipe");
+   QCOMPARE(secondRecipe->hopAdditions().size(), recipeNamed("Cascade Pale Ale")->hopAdditions().size());
+   QVERIFY(secondRecipe->hopAdditions().size() > 0);
+   for (auto const & addition : secondRecipe->hopAdditions()) {
+      QVERIFY(addition->hop());
+   }
+   QVERIFY(Folder<Recipe>::get(targetFolder));
+   QVERIFY(objectCounts() != objectCountsBefore);
+   // Every recipe in memory should be in the database, and vice versa
+   QCOMPARE(tableRowCounts().at("recipe"), objectCounts().at("Recipe"));
+
+   QCOMPARE(numFailedUpdates, 0);
+   return;
+}
+
+void SerializationTests::testDefaultContentEncoding() {
+   //
+   // Same way of finding the data directory as in RecipeCalcTests::testDefaultRecipes
+   //
+   QDir const dataDir{QDir{CONFIG_TEST_DATA_DIR}.filePath("../data")};
+   QFileInfoList const files = dataDir.entryInfoList({"DefaultContent*"}, QDir::Files, QDir::Name);
+   QVERIFY(!files.isEmpty());
+   for (QFileInfo const & fileInfo : files) {
+      QFile file{fileInfo.absoluteFilePath()};
+      QVERIFY2(file.open(QIODevice::ReadOnly), qPrintable(fileInfo.fileName()));
+      QByteArray const contents = file.readAll();
+      QStringDecoder decoder{QStringDecoder::Utf8};
+      QString const text = decoder(contents);
+      QVERIFY2(!decoder.hasError(), qPrintable(fileInfo.fileName() + " is not valid UTF-8"));
+      for (QString const & damage : {QString{QChar{QChar::ReplacementCharacter}}, QString{"ï¿½"}}) {
+         qsizetype const position = text.indexOf(damage);
+         QVERIFY2(position < 0,
+                  qPrintable(QString{"Damaged character in %1, near: %2"}.arg(fileInfo.fileName(),
+                                                                              text.mid(qMax(0, position - 40), 80))));
+      }
+      if (fileInfo.suffix() == "xml") {
+         QVERIFY2(text.startsWith("<?xml version=\"1.0\" encoding=\"UTF-8\"?>"), qPrintable(fileInfo.fileName()));
+      }
+   }
+   return;
+}
+
+void SerializationTests::testBeerXmlEncodings() {
+   //
+   // The BeerXML 1.0 standard does not explicitly say which encoding to use, but the XML header line it shows has
+   // ISO-8859-1.  However, UTF-8 is more usual these days, and is what we use in our own default content.  We should honour
+   // whatever the XML declaration says.  (In XML, no encoding in the declaration means UTF-8.)
+   //
+   QString const accentedNotes{"Kölsch, Bière de Garde, Nøgne Ø, 15°C, ½"};
+   struct Encoding {
+      QString                     fermentableName;
+      QString                     declaration;
+      QStringConverter::Encoding  encoding;
+   };
+   for (auto const & [fermentableName, declaration, encoding] : {
+      Encoding{"Mälz ISO-8859-1" , "<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?>", QStringConverter::Latin1},
+      Encoding{"Mälz UTF-8"      , "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"     , QStringConverter::Utf8  },
+      Encoding{"Mälz no encoding", "<?xml version=\"1.0\"?>"                        , QStringConverter::Utf8  },
+   }) {
+      QString const xml = declaration + QString{
+         "\n<FERMENTABLES>\n"
+         " <FERMENTABLE>\n"
+         "  <NAME>%1</NAME><VERSION>1</VERSION><TYPE>Grain</TYPE><AMOUNT>1</AMOUNT><YIELD>80</YIELD><COLOR>2</COLOR>\n"
+         "  <NOTES>%2</NOTES>\n"
+         " </FERMENTABLE>\n"
+         "</FERMENTABLES>\n"
+      }.arg(fermentableName, accentedNotes);
+      QString const filePath = UnitTests::TestEnvironment::tempDir().filePath("beerXmlEncoding.xml");
+      {
+         QFile file{filePath};
+         QVERIFY(file.open(QIODevice::WriteOnly | QIODevice::Truncate));
+         QStringEncoder encoder{encoding};
+         QByteArray const encodedXml = encoder(xml);
+         QVERIFY(!encoder.hasError());
+         QCOMPARE(file.write(encodedXml), encodedXml.size());
+      }
+      QString message;
+      QTextStream messageStream{&message};
+      QVERIFY2(BeerXML::getInstance().importFromXML("", filePath, messageStream), qPrintable(message));
+      auto const matches = ObjectStoreWrapper::findAllMatching<Fermentable>(
+         [&name = fermentableName](Fermentable const * fermentable) { return fermentable->name() == name; }
+      );
+      QVERIFY2(matches.size() == 1, qPrintable(QString{"Name wrong for %1"}.arg(declaration)));
+      QCOMPARE(matches.first()->notes(), accentedNotes);
+   }
+   return;
+}
+
+void SerializationTests::testBeerXmlExportNonAscii() {
+   // One character in ISO-8859-1, one in the rest of the Basic Multilingual Plane, one outside it
+   QString const name {"Kölsch Žatec 🍺 & <Co>"};
+   QString const notes{"15°C, ⭐, ï¿½"};
+   auto fermentable = std::make_shared<Fermentable>(name);
+   fermentable->setType(Fermentable::Type::Grain);
+   fermentable->setColor_srm(3.0);
+   fermentable->setFineGrindYield_pct(80.0);
+   fermentable->setNotes(notes);
+   ObjectStoreWrapper::insert(fermentable);
+   // This is the same folder that we use for default content
+   fermentable->setContainedInFolderPath("/New ⭐");
+
+   QString const filePath = UnitTests::TestEnvironment::tempDir().filePath("nonAscii.xml");
+   {
+      QFile beerXmlFile{filePath};
+      QVERIFY(beerXmlFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+      BeerXML::getInstance().createXmlFile(beerXmlFile);
+      BeerXML::getInstance().toXml("", QList<Fermentable const *>{fermentable.get()}, beerXmlFile);
+   }
+   QByteArray contents;
+   {
+      QFile beerXmlFile{filePath};
+      QVERIFY(beerXmlFile.open(QIODevice::ReadOnly));
+      contents = beerXmlFile.readAll();
+   }
+   QVERIFY2(std::all_of(contents.cbegin(), contents.cend(), [](char const c) { return static_cast<unsigned char>(c) < 0x80; }),
+            contents.constData());
+   QVERIFY2(contents.contains("<NAME>K&#246;lsch &#381;atec &#127866; &amp; &lt;Co&gt;</NAME>"), contents.constData());
+   QVERIFY2(contents.contains("<FOLDER_PATH>New &#11088;</FOLDER_PATH>"), contents.constData());
+
+   //
+   // Check we can read back what we wrote.  We change the ASCII part of the name so that it's not treated as a duplicate.
+   //
+   contents.replace("&lt;Co&gt;", "Reread");
+   {
+      QFile beerXmlFile{filePath};
+      QVERIFY(beerXmlFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+      QCOMPARE(beerXmlFile.write(contents), contents.size());
+   }
+   QString message;
+   QTextStream messageStream{&message};
+   QVERIFY2(BeerXML::getInstance().importFromXML("", filePath, messageStream), qPrintable(message));
+   auto const reread = ObjectStoreWrapper::findFirstMatching<Fermentable>(
+      [](std::shared_ptr<Fermentable> f) { return f->name() == "Kölsch Žatec 🍺 & Reread"; }
+   );
+   QVERIFY2(reread, contents.constData());
+   QCOMPARE(reread->notes(), notes);
+   QCOMPARE(reread->containedInFolderPath(), fermentable->containedInFolderPath());
+   return;
+}
+
+void SerializationTests::testBeerXmlTopUpWater() {
+   auto makeEquipment = [](QString const & name, QString const & topUpFields) {
+      return QString{
+         "<EQUIPMENT>\n"
+         " <NAME>%1</NAME><VERSION>1</VERSION><BOIL_SIZE>25</BOIL_SIZE><BATCH_SIZE>20</BATCH_SIZE>%2\n"
+         " <BOILING_POINT>95</BOILING_POINT>\n" // Written by older versions of our software, but now ignored
+         "</EQUIPMENT>\n"
+      }.arg(name, topUpFields);
+   };
+   auto makeRecipe = [&](QString const & name, QString const & topUpFields) {
+      return QString{
+         "<RECIPE>\n"
+         " <NAME>%1</NAME><VERSION>1</VERSION><TYPE>Extract</TYPE><BREWER>Test</BREWER>\n"
+         " <BATCH_SIZE>20</BATCH_SIZE><BOIL_SIZE>25</BOIL_SIZE><BOIL_TIME>60</BOIL_TIME><EFFICIENCY>70</EFFICIENCY>\n"
+         " <STYLE>\n"
+         "  <NAME>BeerXML Top-Up Test Style</NAME><VERSION>1</VERSION><CATEGORY>Test</CATEGORY>\n"
+         "  <CATEGORY_NUMBER>1</CATEGORY_NUMBER><STYLE_LETTER>A</STYLE_LETTER><STYLE_GUIDE>Test</STYLE_GUIDE>\n"
+         "  <TYPE>Ale</TYPE><OG_MIN>1.040</OG_MIN><OG_MAX>1.060</OG_MAX><FG_MIN>1.008</FG_MIN><FG_MAX>1.014</FG_MAX>\n"
+         "  <IBU_MIN>20</IBU_MIN><IBU_MAX>40</IBU_MAX><COLOR_MIN>4</COLOR_MIN><COLOR_MAX>10</COLOR_MAX>\n"
+         " </STYLE>\n"
+         " %2"
+         " <HOPS></HOPS><FERMENTABLES></FERMENTABLES><MISCS></MISCS><YEASTS></YEASTS><WATERS></WATERS>\n"
+         " <MASH>\n"
+         "  <NAME>BeerXML Top-Up Test Mash</NAME><VERSION>1</VERSION><GRAIN_TEMP>20</GRAIN_TEMP><MASH_STEPS></MASH_STEPS>\n"
+         " </MASH>\n"
+         "</RECIPE>\n"
+      }.arg(name, makeEquipment("BeerXML Top-Up Test Equipment", topUpFields));
+   };
+   auto importBeerXml = [](QString const & contents) {
+      QString const filePath = writeTempFile("topUpWater.xml",
+                                             "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" + contents);
+      QString message;
+      QTextStream messageStream{&message};
+      bool const succeeded = BeerXML::getInstance().importFromXML("", filePath, messageStream);
+      if (!succeeded) {
+         qCritical() << Q_FUNC_INFO << "Import failed:" << message;
+      }
+      return succeeded;
+   };
+   auto recipeNamed = [](QString const & name) {
+      return ObjectStoreWrapper::findFirstMatching<Recipe>(
+         [&name](std::shared_ptr<Recipe> rec) { return rec->name() == name; }
+      );
+   };
+
+   //
+   // Read in three recipes whose equipment differs only in its top-up water
+   //
+   QVERIFY(importBeerXml(
+      "<RECIPES>\n" +
+      makeRecipe("BeerXML Top-Up Test A", "<TOP_UP_KETTLE>12.5</TOP_UP_KETTLE><TOP_UP_WATER>7.25</TOP_UP_WATER>") +
+      makeRecipe("BeerXML Top-Up Test B", "<TOP_UP_KETTLE>15</TOP_UP_KETTLE>") +
+      makeRecipe("BeerXML Top-Up Test C", "") +
+      "</RECIPES>\n"
+   ));
+   auto const recipeA = recipeNamed("BeerXML Top-Up Test A");
+   auto const recipeB = recipeNamed("BeerXML Top-Up Test B");
+   auto const recipeC = recipeNamed("BeerXML Top-Up Test C");
+   QVERIFY(recipeA && recipeB && recipeC);
+   QCOMPARE(recipeA->topUpKettle_l().value_or(-1.0), 12.5 );
+   QCOMPARE(recipeA->topUpFv_l    ().value_or(-1.0),  7.25);
+   QCOMPARE(recipeB->topUpKettle_l().value_or(-1.0), 15.0 );
+   QVERIFY(!recipeB->topUpFv_l    ());
+   QVERIFY(!recipeC->topUpKettle_l());
+   QVERIFY(!recipeC->topUpFv_l    ());
+
+   // Since they no longer differ, there should only be one copy of the equipment
+   QCOMPARE(ObjectStoreWrapper::findAllMatching<Equipment>(
+      [](std::shared_ptr<Equipment> eq) { return eq->name().startsWith("BeerXML Top-Up Test Equipment"); }
+   ).size(), 1);
+   QCOMPARE(recipeA->getEquipmentId(), recipeB->getEquipmentId());
+   QCOMPARE(recipeA->getEquipmentId(), recipeC->getEquipmentId());
+
+   //
+   // When we write the recipes out, the top-up water should be inside the equipment
+   //
+   QString const exportFilePath = UnitTests::TestEnvironment::tempDir().filePath("topUpWaterExport.xml");
+   {
+      QFile outFile{exportFilePath};
+      QVERIFY(outFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+      BeerXML::getInstance().createXmlFile(outFile);
+      BeerXML::getInstance().toXml("", QList<Recipe const *>{recipeA.get(), recipeB.get(), recipeC.get()}, outFile);
+      BeerXML::getInstance().toXml("", QList<Equipment const *>{recipeA->equipment().get()}, outFile);
+   }
+   QString const exported = readFile(exportFilePath);
+   // Order of recipes is as above, then there is the free-standing equipment
+   QStringList const equipmentXml = [&exported]() {
+      QStringList results;
+      static QRegularExpression const regExp{"<EQUIPMENT>.*?</EQUIPMENT>", QRegularExpression::DotMatchesEverythingOption};
+      for (auto const & match : regExp.globalMatch(exported)) {
+         results.append(match.captured());
+      }
+      return results;
+   }();
+   QCOMPARE(equipmentXml.size(), 4);
+   QVERIFY2(equipmentXml.at(0).contains("<TOP_UP_KETTLE>12.5</TOP_UP_KETTLE>"), qPrintable(equipmentXml.at(0)));
+   QVERIFY2(equipmentXml.at(0).contains("<TOP_UP_WATER>7.25</TOP_UP_WATER>"  ), qPrintable(equipmentXml.at(0)));
+   QVERIFY2(equipmentXml.at(1).contains("<TOP_UP_KETTLE>15</TOP_UP_KETTLE>"  ), qPrintable(equipmentXml.at(1)));
+   QVERIFY2(!equipmentXml.at(1).contains("<TOP_UP_WATER"), qPrintable(equipmentXml.at(1)));
+   for (int const ii : {2, 3}) {
+      QVERIFY2(!equipmentXml.at(ii).contains("<TOP_UP_"), qPrintable(equipmentXml.at(ii)));
+   }
+   QCOMPARE(exported.count("<TOP_UP_"), 3);
+   QVERIFY(!exported.contains("BOILING_POINT"));
+
+   //
+   // Reading them back in should not give us anything new
+   //
+   auto const numRecipes    = ObjectStoreWrapper::getAll<Recipe   >().size();
+   auto const numEquipments = ObjectStoreWrapper::getAll<Equipment>().size();
+   {
+      QString message;
+      QTextStream messageStream{&message};
+      QVERIFY2(BeerXML::getInstance().importFromXML("", exportFilePath, messageStream), qPrintable(message));
+   }
+   QCOMPARE(ObjectStoreWrapper::getAll<Recipe   >().size(), numRecipes   );
+   QCOMPARE(ObjectStoreWrapper::getAll<Equipment>().size(), numEquipments);
+
+   //
+   // Free-standing equipment should still be read in OK
+   //
+   QVERIFY(importBeerXml(
+      "<EQUIPMENTS>\n" +
+      makeEquipment("BeerXML Top-Up Test Free-Standing", "<TOP_UP_KETTLE>12.5</TOP_UP_KETTLE>") +
+      "</EQUIPMENTS>\n"
+   ));
+   QVERIFY(equipmentNamed("BeerXML Top-Up Test Free-Standing"));
+   return;
+}
+
+void SerializationTests::testBeerXmlSpargeFields() {
+   //
+   // Mash with no sparge step, followed by one with two, of which the first is the one whose figures should get written
+   //
+   auto addStep = [](Mash & mash, MashStep::Type const type, double const temp_c, std::optional<double> const pH) {
+      auto step = std::make_shared<MashStep>(QString{"Step at %1"}.arg(temp_c));
+      step->setType(type);
+      step->setStartTemp_c(temp_c);
+      step->setStepTime_mins(15.0);
+      step->setStartAcidity_pH(pH);
+      mash.add(step);
+      return;
+   };
+   auto noSparge = std::make_shared<Mash>("BeerXML Sparge Test - no sparge");
+   ObjectStoreWrapper::insert(noSparge);
+   addStep(*noSparge, MashStep::Type::Infusion, 66.0, 5.4);
+   auto twoSparges = std::make_shared<Mash>("BeerXML Sparge Test - two sparges");
+   ObjectStoreWrapper::insert(twoSparges);
+   addStep(*twoSparges, MashStep::Type::Infusion   , 67.0, 5.4);
+   addStep(*twoSparges, MashStep::Type::BatchSparge, 77.0, 5.8);
+   addStep(*twoSparges, MashStep::Type::BatchSparge, 78.0, 6.0);
+   // If we know the temperature of the sparge water, that's what should be written, rather than the target for the
+   // grain bed
+   auto waterTemp = std::make_shared<Mash>("BeerXML Sparge Test - water temperature");
+   ObjectStoreWrapper::insert(waterTemp);
+   addStep(*waterTemp, MashStep::Type::FlySparge, 76.0, std::nullopt);
+   waterTemp->mashSteps().at(0)->setInfuseTemp_c(81.0);
+
+   QString const filePath = UnitTests::TestEnvironment::tempDir().filePath("spargeFields.xml");
+   {
+      QFile outFile{filePath};
+      QVERIFY(outFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+      BeerXML::getInstance().createXmlFile(outFile);
+      BeerXML::getInstance().toXml("", QList<Mash const *>{noSparge.get(), twoSparges.get(), waterTemp.get()}, outFile);
+   }
+   QString const exported = readFile(filePath);
+   QCOMPARE(exported.count("<SPARGE_TEMP>"), 2);
+   QCOMPARE(exported.count("<PH>"         ), 1);
+   QVERIFY2(exported.contains("<SPARGE_TEMP>77</SPARGE_TEMP>"), qPrintable(exported));
+   QVERIFY2(exported.contains("<SPARGE_TEMP>81</SPARGE_TEMP>"), qPrintable(exported));
+   QVERIFY2(exported.contains("<PH>5.8</PH>"                 ), qPrintable(exported));
+
+   //
+   // Files from other programs can have these fields in a mash that, as far as we can tell, has no sparge step.  Check
+   // we can read this OK, and that we don't make up a sparge step.
+   //
+   QString const importFilePath = writeTempFile(
+      "spargeFieldsImport.xml",
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+      "<MASHS>\n"
+      " <MASH>\n"
+      "  <NAME>BeerXML Sparge Test - import</NAME><VERSION>1</VERSION><GRAIN_TEMP>20</GRAIN_TEMP>\n"
+      "  <MASH_STEPS>\n"
+      "   <MASH_STEP>\n"
+      "    <NAME>Conversion</NAME><VERSION>1</VERSION><TYPE>Infusion</TYPE><INFUSE_AMOUNT>15</INFUSE_AMOUNT>\n"
+      "    <STEP_TEMP>66</STEP_TEMP><STEP_TIME>60</STEP_TIME>\n"
+      "   </MASH_STEP>\n"
+      "  </MASH_STEPS>\n"
+      "  <SPARGE_TEMP>74</SPARGE_TEMP><PH>5.8</PH>\n"
+      " </MASH>\n"
+      "</MASHS>\n"
+   );
+   QString message;
+   QTextStream messageStream{&message};
+   QVERIFY2(BeerXML::getInstance().importFromXML("", importFilePath, messageStream), qPrintable(message));
+   auto const imported = ObjectStoreWrapper::findFirstMatching<Mash>(
+      [](std::shared_ptr<Mash> mash) { return mash->name() == "BeerXML Sparge Test - import"; }
+   );
+   QVERIFY(imported);
+   QCOMPARE(imported->mashSteps().size(), 1);
+   QCOMPARE(imported->mashSteps().at(0)->startTemp_c(), 66.0);
+   QVERIFY(!imported->mashSteps().at(0)->startAcidity_pH());
+   QVERIFY(!imported->firstSpargeTemp_c());
+   QVERIFY(!imported->firstSpargePh());
    return;
 }

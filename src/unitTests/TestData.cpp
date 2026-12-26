@@ -17,6 +17,7 @@
 #include "unitTests/TestData.h"
 
 #include <cmath>
+#include <iostream>
 
 #include <QDebug>
 #include <QDir>
@@ -39,6 +40,17 @@ bool UnitTests::fuzzyComp(double const a, double const b, double const tolerance
    return ret;
 }
 
+bool UnitTests::noProblems(QStringList const & problems) {
+   if (problems.isEmpty()) {
+      return true;
+   }
+   std::cerr << problems.size() << " problem(s):" << std::endl;
+   for (QString const & problem : problems) {
+      std::cerr << "   " << problem.toStdString() << std::endl;
+   }
+   return false;
+}
+
 std::shared_ptr<Hop> UnitTests::makeHop_Cascade() {
    // Cascade pellets at 4% AA
    auto hop = std::make_shared<Hop>();
@@ -56,17 +68,14 @@ std::shared_ptr<Equipment> UnitTests::makeEquipment_FiveGalNoLoss() {
    equipment->setKettleBoilSize_l(24.0);
    equipment->setFvBatchSize_l(20.0);
    equipment->setMashTunVolume_l(40.0);
-   equipment->setTopUpWater_l(0);
    equipment->setKettleTrubChillerLoss_l(0);
    equipment->setKettleEvaporationPerHour_l(4.0);
    equipment->setMashTunLoss_l(0); // This is lautering deadspace loss as no separate lautering tun
-   equipment->setTopUpKettle_l(0);
    equipment->setHopUtilization_pct(100);
    equipment->setGrainAbsorption_LKg(1.0);
    // As the name says, no losses, so no hop absorption either (otherwise we'd get the typical values)
    equipment->setHopAbsorptionPellet_LKg(0.0);
    equipment->setHopAbsorptionLeaf_LKg(0.0);
-   equipment->setBoilingPoint_c(100);
    return equipment;
 }
 

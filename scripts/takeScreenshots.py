@@ -19,7 +19,11 @@
 #
 # Usage, from the top of the repository, after building with Meson:
 #
-#    scripts/takeScreenshots.py [--language <code>] [build directory]
+#    scripts/takeScreenshots.py [--language <code>] [--output-dir <directory>] [build directory]
+#
+# This is also run as part of our automated builds (see .github/workflows/linux-ubuntu.yml), because it's a good test that
+# the main window, the editors, etc all work.  In that case, we use --output-dir so that we don't change anything in the
+# source tree.
 #
 # The language is a two-letter code, eg fr for French, and defaults to en (English).  For a language other than
 # English, the program runs with that language and locale (so, eg, French screenshots have French number and date
@@ -50,6 +54,8 @@ def main() -> int:
    parser.add_argument("--language",
                        default = "en",
                        help = "two-letter code of the language to take the screenshots in (default: en)")
+   parser.add_argument("--output-dir",
+                       help = "where to put the screenshots (default: docs/manual/<language>/assets/screenshots)")
    parser.add_argument("build_dir",
                        nargs = "?",
                        default = str(repo_dir / "mbuild"),
@@ -58,7 +64,10 @@ def main() -> int:
 
    language = args.language
    build_dir = Path(args.build_dir)
-   output_dir = repo_dir / "docs/manual" / language / "assets/screenshots"
+   output_dir = (
+      Path(args.output_dir).resolve() if args.output_dir else
+      repo_dir / "docs/manual" / language / "assets/screenshots"
+   )
 
    if not (build_dir / "build.ninja").is_file():
       print(
@@ -121,7 +130,18 @@ def main() -> int:
       if language != "en":
          command += ["--screenshots-language", language]
 
-      subprocess.run(command, env=env, check=True)
+      try:
+         # The whole thing normally takes well under a minute, so, if we hit the timeout, the program is probably stuck (eg
+         # waiting for someone to click OK on an unexpected dialog)
+         subprocess.run(command, env=env, check=True, timeout=300)
+      except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
+         # We're about to delete user_dir, so show what's in the log
+         for log_file in sorted(user_dir.rglob("*.log")):
+            print(f"Last part of {log_file}:", file=sys.stderr)
+            lines = log_file.read_text(encoding="utf-8", errors="replace").splitlines()
+            print("\n".join(lines[-200:]), file=sys.stderr)
+         print(f"Failed to take screenshots: {error}", file=sys.stderr)
+         return 1
 
    print(f"Screenshots are in {output_dir}")
    return 0

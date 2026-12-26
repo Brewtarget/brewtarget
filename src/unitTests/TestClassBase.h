@@ -17,6 +17,8 @@
 #define UNITTESTS_TESTCLASSBASE_H
 #pragma once
 
+#include <memory>
+
 #include <QObject>
 
 namespace UnitTests {
@@ -34,6 +36,11 @@ namespace UnitTests {
     *        in the same way when debugging a test failure, and because some tests (eg \c CoreTests::testLogRotation)
     *        depend on it.  So, in \c initTestCase, which runs inside \c QTest::qExec, we reinstate our logging message
     *        handler.
+    *
+    *        We also use these slots to delete anything that a test class leaves behind in the database.  Usually, each
+    *        test is run on its own (by Meson or CTest), so gets a new database.  But, when everything is run in a
+    *        single process, it all uses the same database, and we don't want, eg, a deliberately strange fermentable
+    *        created by one test to cause another one to fail.
     */
    class TestClassBase : public QObject {
       Q_OBJECT
@@ -48,6 +55,11 @@ namespace UnitTests {
 
       //! \brief Override for any tear-down needed after the test functions in a class are run.  Default does nothing
       virtual void cleanupTestClass();
+
+   private:
+      // Private implementation details - see https://herbsutter.com/gotw/_100/
+      class impl;
+      std::unique_ptr<impl> pimpl;
 
    private slots:
       // Run once before all the test functions in the class

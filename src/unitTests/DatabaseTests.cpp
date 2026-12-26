@@ -16,12 +16,17 @@
  =====================================================================================================================*/
 #include "unitTests/DatabaseTests.h"
 
+#include <algorithm>
 #include <cmath>
 
+#include <QDate>
 #include <QDebug>
 #include <QDir>
 #include <QFile>
 #include <QMap>
+#include <QMetaType>
+#include <QRandomGenerator>
+#include <QRegularExpression>
 #include <QScopeGuard>
 #include <QSet>
 #include <QSqlDatabase>
@@ -30,15 +35,22 @@
 #include <QSqlRecord>
 #include <QString>
 #include <QStringList>
+#include <QTextStream>
 
 #include <QtTest/QtTest>
 
 #include "config.h"
 #include "database/BtSqlQuery.h"
+#include "PersistentSettings.h"
 #include "database/Database.h"
 #include "database/DatabaseSchemaHelper.h"
+#include "database/DbTransaction.h"
+#include "database/DefaultContentLoader.h"
 #include "database/ObjectStoreWrapper.h"
+#include "measurement/Amount.h"
+#include "measurement/Unit.h"
 #include "model/BrewLog.h"
+#include "model/Folder.h"
 #include "model/Hop.h"
 #include "model/Mash.h"
 #include "model/MashStep.h"
@@ -46,6 +58,9 @@
 #include "model/Recipe.h"
 #include "model/RecipeAdditionMisc.h"
 #include "model/RecipeUtils.h"
+#include "model/StockPurchaseHop.h"
+#include "serialization/json/dotBeer/DotBeer.h"
+#include "unitTests/TestData.h"
 #include "unitTests/TestEnvironment.h"
 #include "unitTests/TestRegistry.h"
 
@@ -73,7 +88,8 @@ namespace {
     * \brief Run a query that we don't expect to fail, logging if it does
     */
    bool runQuery(QSqlDatabase const & connection, QString const & sql, QVariantList const & bindValues = {}) {
-      QSqlQuery query{connection};
+      // We need BtSqlQuery, rather than QSqlQuery, for things without bind values to work on PostgreSQL
+      BtSqlQuery query{connection};
       query.prepare(sql);
       for (QVariant const & bindValue : bindValues) {
          query.addBindValue(bindValue);
@@ -197,7 +213,293 @@ namespace {
       }
       return query.value(0).toInt();
    }
+
+   /**
+    * \return The contents of \c tableName, with one string for each row, sorted by ID.  Things are converted to strings
+    *         in such a way that the same data gives the same result on SQLite and PostgreSQL.  (Eg SQLite doesn't have
+    *         separate types for booleans and dates.)
+    */
+   QStringList getRows(QSqlDatabase const & connection, QString const & tableName, QSet<QString> const & columnNames) {
+      QStringList sortedColumnNames{columnNames.cbegin(), columnNames.cend()};
+      sortedColumnNames.sort();
+      QStringList rows;
+      QSqlQuery query{connection};
+      if (!query.exec(QString{"SELECT %1 FROM %2 ORDER BY id"}.arg(sortedColumnNames.join(", "), tableName))) {
+         qCritical() << Q_FUNC_INFO << "Error reading" << tableName << ":" << query.lastError().text();
+         return rows;
+      }
+      while (query.next()) {
+         QStringList fields;
+         for (int ii = 0; ii < sortedColumnNames.size(); ++ii) {
+            QVariant const value = query.value(ii);
+            QString valueAsString;
+            if (value.isNull()) {
+               valueAsString = "NULL";
+            } else if (value.userType() == QMetaType::Bool) {
+               valueAsString = value.toBool() ? "1" : "0";
+            } else if (value.userType() == QMetaType::Double) {
+               valueAsString = QString::number(value.toDouble(), 'g', 14);
+            } else if (value.userType() == QMetaType::QDate) {
+               valueAsString = value.toDate().toString(Qt::ISODate);
+            } else {
+               valueAsString = value.toString();
+            }
+            fields.append(QString{"%1=%2"}.arg(sortedColumnNames[ii], valueAsString));
+         }
+         rows.append(fields.join("; "));
+      }
+      return rows;
+   }
+
+   /**
+    * \brief RAII class for a new empty database to which we can copy our data.
+    *
+    *        For PostgreSQL, we connect to the "postgres" database, and, from there, create a new database, which we
+    *        delete in our destructor.  We deliberately do not specify any other connection details, so that the
+    *        PostgreSQL client library uses its defaults: ie the server on the local machine, and a database user with
+    *        the same name as the operating system user, unless otherwise specified by the standard PostgreSQL
+    *        environment variables (PGHOST, PGPORT, PGUSER, PGPASSWORD, etc -- see
+    *        https://www.postgresql.org/docs/current/libpq-envars.html).
+    *
+    *        So, if PostgreSQL is installed, all that is usually needed for these tests to be able to use it is to
+    *        create a database user for yourself with permission to create databases.  Eg, on Linux:
+    *
+    *           sudo -u postgres createuser --createdb $USER
+    *
+    *        It's better \b not to make this user a "superuser", as then the tests would not pick up when we do
+    *        something that an ordinary user does not have permission to do.
+    */
+   class ScratchDatabase {
+   public:
+      explicit ScratchDatabase(Database::DbType const dbType) :
+         m_dbType{dbType},
+         m_name{
+            QString{"%1_unit_test_%2"}.arg(CONFIG_APPLICATION_NAME_LC).arg(QRandomGenerator::securelySeeded().generate())
+         } {
+         if (m_dbType == Database::DbType::SQLite) {
+            m_created = true;
+            return;
+         }
+
+         if (!QSqlDatabase::isDriverAvailable("QPSQL")) {
+            m_whyNotCreated = "Qt PostgreSQL driver not available";
+            return;
+         }
+         m_created = this->runOnPostgresDatabase(QString{"CREATE DATABASE %1"}.arg(m_name));
+         return;
+      }
+
+      ~ScratchDatabase() {
+         this->disconnect();
+         if (m_dbType == Database::DbType::SQLite) {
+            QFile::remove(this->filePath());
+         } else if (m_created && !this->runOnPostgresDatabase(QString{"DROP DATABASE %1"}.arg(m_name))) {
+            qCritical() << Q_FUNC_INFO << "Unable to delete" << m_name << ":" << m_whyNotCreated;
+         }
+         return;
+      }
+
+      bool    isCreated()     const { return m_created;       }
+      QString whyNotCreated() const { return m_whyNotCreated; }
+
+      /**
+       * \brief Do the same as when the user asks to copy all their data to this database
+       */
+      bool copyDataHere(QString & userMessage) const {
+         userMessage.clear();
+         QTextStream userMessageAsStream{&userMessage};
+         return Database::instance().convertDatabase(
+            m_dbType == Database::DbType::SQLite ? this->filePath() : QString{},
+            m_name,
+            QString{},
+            QString{},
+            -1, // This is what QSqlDatabase uses for "default port number"
+            m_dbType,
+            userMessageAsStream
+         );
+      }
+
+      /**
+       * \brief Our own connection for looking at what's in the database (separate from what is used in \c
+       *        copyDataHere).  Callers must not hold on to this (or anything using it) after the \c ScratchDatabase is
+       *        destroyed.
+       */
+      QSqlDatabase connection() const {
+         if (!QSqlDatabase::contains(m_name)) {
+            bool const isSqlite = m_dbType == Database::DbType::SQLite;
+            QSqlDatabase newConnection = QSqlDatabase::addDatabase(isSqlite ? "QSQLITE" : "QPSQL", m_name);
+            newConnection.setDatabaseName(isSqlite ? this->filePath() : m_name);
+            if (!newConnection.open()) {
+               qCritical() << Q_FUNC_INFO << "Error opening" << m_name << ":" << newConnection.lastError().text();
+            } else if (isSqlite) {
+               runQuery(newConnection, "PRAGMA foreign_keys = on");
+            }
+         }
+         return QSqlDatabase::database(m_name);
+      }
+
+   private:
+      QString filePath() const {
+         return UnitTests::TestEnvironment::tempDir().filePath(QString{"%1.sqlite"}.arg(m_name));
+      }
+
+      void disconnect() const {
+         if (QSqlDatabase::contains(m_name)) {
+            QSqlDatabase::database(m_name, false).close();
+            QSqlDatabase::removeDatabase(m_name);
+         }
+         return;
+      }
+
+      bool runOnPostgresDatabase(QString const & sql) {
+         QString const connectionName{"ScratchDatabase admin"};
+         bool succeeded = false;
+         {
+            QSqlDatabase adminConnection = QSqlDatabase::addDatabase("QPSQL", connectionName);
+            adminConnection.setDatabaseName("postgres");
+            adminConnection.setConnectOptions("connect_timeout=5");
+            if (!adminConnection.open()) {
+               m_whyNotCreated = adminConnection.lastError().text();
+            } else {
+               QSqlQuery query{adminConnection};
+               succeeded = query.exec(sql);
+               if (!succeeded) {
+                  m_whyNotCreated = query.lastError().text();
+               }
+            }
+         }
+         QSqlDatabase::removeDatabase(connectionName);
+         return succeeded;
+      }
+
+      Database::DbType const m_dbType;
+      QString          const m_name;
+      bool                   m_created = false;
+      QString                m_whyNotCreated;
+
+      // RAII class shouldn't be getting copied or moved
+      NO_COPY_DECLARATIONS(ScratchDatabase)
+   };
+
+   /**
+    * \brief Copy all the tables of a SQLite database, including primary and foreign keys, to an empty PostgreSQL one.
+    *
+    *        This is so that we can test upgrading an old PostgreSQL database, without needing an actual example of one
+    *        for each version of the schema.  The result should be very similar to, but not necessarily exactly the same
+    *        as, what the relevant version of the software would have created.  (Eg we ignore triggers, defaults and
+    *        "NOT NULL".)
+    */
+   bool copyToPostgreSql(QSqlDatabase const & sqliteDb, Database const & postgres, QSqlDatabase const & postgresDb) {
+      struct Column {
+         QString name;
+         QString type;
+      };
+      QStringList foreignKeys;
+      QStringList const tableNames = getSchema(sqliteDb).keys();
+      for (QString const & tableName : tableNames) {
+         QList<Column> columns;
+         QSqlQuery tableInfo{sqliteDb};
+         if (!tableInfo.exec(QString{"PRAGMA table_info(%1)"}.arg(tableName))) {
+            return false;
+         }
+         while (tableInfo.next()) {
+            QString const sqliteType = tableInfo.value("type").toString().toLower();
+            columns.append(Column{
+               .name = tableInfo.value("name").toString().toLower(),
+               .type = tableInfo.value("pk").toInt() > 0                              ? postgres.getDbNativePrimaryKeyDeclaration() :
+                       sqliteType.contains("bool")                                    ? postgres.getDbNativeTypeName<bool   >() :
+                       sqliteType.contains("int")                                     ? postgres.getDbNativeTypeName<int    >() :
+                       sqliteType.contains("date")                                    ? postgres.getDbNativeTypeName<QDate  >() :
+                       sqliteType.contains(QRegularExpression{"real|double|numeric"}) ? postgres.getDbNativeTypeName<double >() :
+                                                                                        postgres.getDbNativeTypeName<QString>()
+            });
+         }
+
+         QStringList columnNames;
+         QStringList columnDefinitions;
+         QStringList placeholders;
+         for (Column const & column : columns) {
+            columnNames.append(column.name);
+            columnDefinitions.append(QString{"%1 %2"}.arg(column.name, column.type));
+            placeholders.append("?");
+         }
+         if (!runQuery(postgresDb, QString{"CREATE TABLE %1 (%2)"}.arg(tableName, columnDefinitions.join(", ")))) {
+            return false;
+         }
+
+         QSqlQuery rows{sqliteDb};
+         if (!rows.exec(QString{"SELECT %1 FROM %2"}.arg(columnNames.join(", "), tableName))) {
+            return false;
+         }
+         while (rows.next()) {
+            QVariantList values;
+            for (int ii = 0; ii < columns.size(); ++ii) {
+               QVariant value = rows.value(ii);
+               // SQLite doesn't care whether what's stored in a column is the right type, but PostgreSQL does
+               if (columns[ii].type == postgres.getDbNativeTypeName<bool>()) {
+                  value.convert(QMetaType::fromType<bool>());
+               } else if (columns[ii].type == postgres.getDbNativeTypeName<QDate>()) {
+                  value = value.toDate();
+               } else if (columns[ii].type != postgres.getDbNativeTypeName<QString>() && value.toString().isEmpty()) {
+                  value = QVariant{};
+               }
+               values.append(value);
+            }
+            if (!runQuery(postgresDb,
+                          QString{"INSERT INTO %1 (%2) VALUES (%3)"}.arg(tableName,
+                                                                         columnNames.join(", "),
+                                                                         placeholders.join(", ")),
+                          values)) {
+               return false;
+            }
+         }
+
+         // Make sure new rows get IDs that aren't already in use
+         if (columnNames.contains("id") &&
+             !runQuery(postgresDb,
+                       QString{"SELECT setval(pg_get_serial_sequence('%1', 'id'), "
+                               "(SELECT COALESCE(MAX(id), 0) + 1 FROM %1), false)"}.arg(tableName))) {
+            return false;
+         }
+
+         QSqlQuery foreignKeyList{sqliteDb};
+         if (!foreignKeyList.exec(QString{"PRAGMA foreign_key_list(%1)"}.arg(tableName))) {
+            return false;
+         }
+         while (foreignKeyList.next()) {
+            foreignKeys.append(
+               QString{"ALTER TABLE %1 ADD FOREIGN KEY (%2) REFERENCES %3 (id)"}.arg(
+                  tableName, foreignKeyList.value("from").toString(), foreignKeyList.value("table").toString()
+               )
+            );
+         }
+      }
+
+      // We need to do these at the end, once all the tables exist and have their data
+      return !foreignKeys.isEmpty() &&
+             std::all_of(foreignKeys.cbegin(),
+                         foreignKeys.cend(),
+                         [&](QString const & foreignKey) { return runQuery(postgresDb, foreignKey); });
+   }
+
+   void addScratchDatabaseTypes() {
+      // We have to cast the enum values to int because the generic logging operator<< in database/Database.h makes it
+      // ambiguous what to do with "QTest::newRow(...) << Database::DbType::SQLite"
+      QTest::addColumn<int>("dbType");
+      QTest::newRow("PostgreSQL") << static_cast<int>(Database::DbType::PostgreSQL);
+      QTest::newRow("SQLite"    ) << static_cast<int>(Database::DbType::SQLite    );
+      return;
+   }
 }
+
+/**
+ * \brief Put this at the start of a test that needs a \c ScratchDatabase.  (It has to be a macro because \c QSKIP
+ *        returns from the function it is in.)
+ */
+#define SKIP_IF_NOT_CREATED(scratchDatabase) \
+   if (!scratchDatabase.isCreated()) { \
+      QSKIP(qPrintable(QString{"Unable to create a PostgreSQL database: %1"}.arg(scratchDatabase.whyNotCreated()))); \
+   }
 
 DatabaseTests::DatabaseTests() = default;
 
@@ -261,6 +563,17 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
                                          lastSchemaVersionWithMashTunFigures,
                                          connection));
    QCOMPARE(DatabaseSchemaHelper::schemaVersion(connection), lastSchemaVersionWithMashTunFigures);
+
+   //
+   // In the old database, a lot of booleans are stored as the text 'true' or 'false'.  Check this didn't confuse us, ie
+   // that extracts and sugars in recipes are not added to the mash, and that things measured by weight still are.
+   //
+   auto const countWhere = [&connection](QString const & condition) {
+      QSqlQuery query{connection};
+      return (query.exec("SELECT COUNT(*) FROM " + condition) && query.next()) ? query.value(0).toInt() : -1;
+   };
+   QCOMPARE(countWhere("fermentable_in_recipe WHERE stage = 'add_to_boil'"), 59);
+   QCOMPARE(countWhere("misc_stock_purchase WHERE unit = 'kilograms'"), 50);
 
    //
    // Start with a clean slate: no recipe has equipment, and no mash has tun figures
@@ -348,6 +661,112 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    QVERIFY(setUpFermentable(2, notSet, 78.0  , notSet));
    QVERIFY(setUpFermentable(3, notSet, notSet, 1.037 ));
 
+   //
+   // Supplier gets merged into producer
+   //
+   auto setSupplierAndProducer = [&](int const index, QVariant const supplier, QVariant const producer) {
+      return runQuery(connection,
+                      "UPDATE fermentable SET supplier = ?, producer = ? WHERE id = ?",
+                      {supplier, producer, fermentableIds.at(index)});
+   };
+   QVERIFY(setSupplierAndProducer(0, "Maltster A", notSet      ));
+   QVERIFY(setSupplierAndProducer(1, "Maltster B", ""          ));
+   QVERIFY(setSupplierAndProducer(2, "Shop"      , "Maltster C"));
+   QVERIFY(setSupplierAndProducer(3, notSet      , "Maltster D"));
+
+   //
+   // Top-up water gets moved from equipment to recipes.  Note that, per above, recipes 1 and 2 both use equipment 1.
+   // Boiling point becomes a setting.  Two of these values are non-default, but one is used by more recipes.
+   //
+   auto setUpTopUpWater = [&](int const index, QVariant const kettle_l, QVariant const water_l, double const boilingPoint_c) {
+      return runQuery(connection,
+                      "UPDATE equipment SET top_up_kettle = ?, top_up_water = ?, boiling_point = ? WHERE id = ?",
+                      {kettle_l, water_l, boilingPoint_c, equipmentIds.at(index)});
+   };
+   QVERIFY(runQuery(connection, "UPDATE equipment SET top_up_kettle = 0, top_up_water = 0, boiling_point = 100"));
+   QVERIFY(setUpTopUpWater(0, 12.5  , 7.5   , 98.0));
+   QVERIFY(setUpTopUpWater(1, 3.0   , 0.0   , 95.5));
+   QVERIFY(setUpTopUpWater(2, notSet, notSet,  0.0));
+   PersistentSettings::remove_ck(PersistentSettings::Names::boilingPoint_c);
+   // Other tests assume the default value for this setting
+   auto const resetBoilingPoint = qScopeGuard([]() {
+      PersistentSettings::remove_ck(PersistentSettings::Names::boilingPoint_c);
+      return;
+   });
+
+   //
+   // Sparge temperature and pH on mash get removed.  Where they have information that's missing from sparge steps, it
+   // gets copied there.
+   //
+   auto addMashStep = [&](int const mashIndex,
+                          QString const & type,
+                          double const stepTemp_c,
+                          QVariant const startAcidity_pH) {
+      return runQuery(connection,
+                      "INSERT INTO mash_step (name, mash_id, step_number, mstype, step_temp_c, start_acidity_ph) "
+                      "VALUES ('Sparge migration test', ?, 1, ?, ?, ?)",
+                      {mashIds.at(mashIndex), type, stepTemp_c, startAcidity_pH});
+   };
+   QVERIFY(runQuery(connection, "DELETE FROM mash_step"));
+   QVERIFY(runQuery(connection, "UPDATE mash SET sparge_temp = 74, ph = 7"));
+   QVERIFY(runQuery(connection, "UPDATE mash SET sparge_temp = 77, ph = 5.8 WHERE id = ?", {mashIds.at(0)}));
+   QVERIFY(addMashStep(0, "infusion"      ,  0.0, notSet)); // Not a sparge step, so neither value copied
+   QVERIFY(addMashStep(0, "sparge"        , 75.0, notSet)); // Has a temperature, so just pH copied
+   QVERIFY(addMashStep(0, "drain mash tun",  0.0, 5.6   )); // Has a pH, so just temperature copied
+   QVERIFY(addMashStep(1, "sparge"        , 76.0, notSet)); // The mash pH is just the placeholder value, so not copied
+
+   //
+   // Yeasts used to be added to recipes in the mash by default.  These get moved to fermentation, unless they're
+   // something that could be a souring culture.  Also, a negative attenuation in a brew log becomes "not known".
+   //
+   QList<int> const yeastAdditionIds = firstIds(connection, "yeast_in_recipe", 3);
+   QCOMPARE(yeastAdditionIds.size(), 3);
+   auto setUpYeastAddition = [&](int const index, QString const & yeastType, QString const & stage, QVariant const step) {
+      // Use a new yeast for each one, so that changing the type of one doesn't affect the others
+      return runQuery(connection,
+                      "INSERT INTO yeast (name, ytype, deleted) VALUES (?, ?, ?)",
+                      {QString{"Stage migration test %1"}.arg(index), yeastType, false}) &&
+             runQuery(connection,
+                      "UPDATE yeast_in_recipe SET stage = ?, step = ?, "
+                      "yeast_id = (SELECT id FROM yeast WHERE name = ?) WHERE id = ?",
+                      {stage, step, QString{"Stage migration test %1"}.arg(index), yeastAdditionIds.at(index)});
+   };
+   QVERIFY(setUpYeastAddition(0, "ale"  , "add_to_mash"        , 2));
+   QVERIFY(setUpYeastAddition(1, "lacto", "add_to_mash"        , 2));
+   QVERIFY(setUpYeastAddition(2, "ale"  , "add_to_fermentation", 2));
+   QVERIFY(runQuery(connection,
+                    "INSERT INTO brew_log (recipe_id, computed_attenuation_pct) VALUES (?, -15.5), (?, 75.5)",
+                    {recipeIds.at(0), recipeIds.at(0)}));
+
+   //
+   // Styles, a yeast and a fermentable with accented characters damaged in the same way as in some releases' default
+   // content (see repairDefaultContentAccents in DatabaseSchemaHelper.cpp)
+   //
+   // First make sure there aren't already styles with the names we want to use
+   QVERIFY(runQuery(connection, "UPDATE style SET name = 'Style ' || id"));
+   QList<int> const styleIds = firstIds(connection, "style", 5);
+   QCOMPARE(styleIds.size(), 5);
+   auto setUpStyle = [&](int const index, QString const & name, QString const & notes) {
+      return runQuery(connection,
+                      "UPDATE style SET name = ?, notes = ? WHERE id = ?",
+                      {name, notes, styleIds.at(index)});
+   };
+   QVERIFY(setUpStyle(0, "Kï¿½lsch"            , "Kï¿½lsch-style beers; Nï¿½gne ï¿½ porter; Nï¿½el"));
+   QVERIFY(setUpStyle(1, "Oktoberfest/Mï¿½rzen", "Vï¿½nern is not one of our words"));
+   // Name clash, so the repaired version should get a number after its name
+   QVERIFY(setUpStyle(2, "Bière de Garde"         , "Kölsch was always right here"));
+   QVERIFY(setUpStyle(3, "Biï¿½re de Garde"      , ""));
+   // One we don't know how to repair
+   QVERIFY(setUpStyle(4, "Unknown ï¿½"           , ""));
+   QList<int> const yeastIds = firstIds(connection, "yeast", 1);
+   QCOMPARE(yeastIds.size(), 1);
+   QVERIFY(runQuery(connection,
+                    "UPDATE yeast SET best_for = ?, notes = ? WHERE id = ?",
+                    {"Dï¿½sseldorf Altbier", "fermentaï¿½ï¿½es. ï¿½ excelente atï¿½ 15ï¿½C", yeastIds.at(0)}));
+   QVERIFY(runQuery(connection,
+                    "UPDATE fermentable SET notes = ? WHERE id = ?",
+                    {"Blackprinzï¿½ malt", fermentableIds.at(0)}));
+
    QVERIFY(DatabaseSchemaHelper::migrate(Database::instance(Database::DbType::SQLite),
                                          lastSchemaVersionWithMashTunFigures,
                                          DatabaseSchemaHelper::latestVersion,
@@ -396,6 +815,92 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    }
 
    //
+   // Check top-up water moved to recipes, and boiling point to settings
+   //
+   auto recipeTopUp = [&](QString const & columnName, int const index) {
+      QSqlQuery query{connection};
+      query.prepare(QString{"SELECT %1 FROM recipe WHERE id = ?"}.arg(columnName));
+      query.addBindValue(recipeIds.at(index));
+      return (query.exec() && query.next()) ? query.value(0) : QVariant{"Error reading top-up"};
+   };
+   QVERIFY(isValue(recipeTopUp("top_up_kettle_l", 0), 12.5));
+   QVERIFY(isValue(recipeTopUp("top_up_fv_l"    , 0),  7.5));
+   for (int const ii : {1, 2}) {
+      QVERIFY(isValue(recipeTopUp("top_up_kettle_l", ii), 3.0));
+      QVERIFY(isUnset(recipeTopUp("top_up_fv_l"    , ii)));
+   }
+   QVERIFY(isUnset(recipeTopUp("top_up_kettle_l", 3)));
+   QVERIFY(isUnset(recipeTopUp("top_up_fv_l"    , 3)));
+   QCOMPARE(PersistentSettings::value_ck(PersistentSettings::Names::boilingPoint_c).toDouble(), 95.5);
+
+   //
+   // Check sparge temperature and pH
+   //
+   {
+      QSqlQuery query{connection};
+      QVERIFY(query.exec("SELECT step_temp_c, start_acidity_ph FROM mash_step WHERE name = 'Sparge migration test' "
+                         "ORDER BY id"));
+      QVERIFY(query.next());
+      QVERIFY(isValue(query.value(0),  0.0));
+      QVERIFY(isUnset(query.value(1)));
+      QVERIFY(query.next());
+      QVERIFY(isValue(query.value(0), 75.0));
+      QVERIFY(isValue(query.value(1),  5.8));
+      QVERIFY(query.next());
+      QVERIFY(isValue(query.value(0), 77.0));
+      QVERIFY(isValue(query.value(1),  5.6));
+      QVERIFY(query.next());
+      QVERIFY(isValue(query.value(0), 76.0));
+      QVERIFY(isUnset(query.value(1)));
+      QVERIFY(!query.next());
+   }
+
+   //
+   // Check damaged accents were repaired
+   //
+   auto getText = [&](QString const & tableName, QString const & columnName, int const id) {
+      QSqlQuery query{connection};
+      query.prepare(QString{"SELECT %1 FROM %2 WHERE id = ?"}.arg(columnName, tableName));
+      query.addBindValue(id);
+      return query.exec() && query.next() ? query.value(0).toString() : QString{"[ERROR]"};
+   };
+   QCOMPARE(getText("style", "name" , styleIds.at(0)), QString{"Kölsch"});
+   QCOMPARE(getText("style", "notes", styleIds.at(0)), QString{"Kölsch-style beers; Nøgne ø porter; Nöel"});
+   QCOMPARE(getText("style", "name" , styleIds.at(1)), QString{"Oktoberfest/Märzen"});
+   QCOMPARE(getText("style", "notes", styleIds.at(1)), QString{"Vï¿½nern is not one of our words"});
+   QCOMPARE(getText("style", "name" , styleIds.at(2)), QString{"Bière de Garde"});
+   QCOMPARE(getText("style", "notes", styleIds.at(2)), QString{"Kölsch was always right here"});
+   QCOMPARE(getText("style", "name" , styleIds.at(3)), QString{"Bière de Garde (1)"});
+   QCOMPARE(getText("style", "name" , styleIds.at(4)), QString{"Unknown ï¿½"});
+   QCOMPARE(getText("yeast", "best_for", yeastIds.at(0)), QString{"Düsseldorf Altbier"});
+   QCOMPARE(getText("yeast", "notes"   , yeastIds.at(0)), QString{"fermentações. É excelente até 15°C"});
+   QCOMPARE(getText("fermentable", "notes", fermentableIds.at(0)), QString{"Blackprinz® malt"});
+
+   //
+   // Check supplier merged into producer
+   //
+   QCOMPARE(getText("fermentable", "producer", fermentableIds.at(0)), QString{"Maltster A"});
+   QCOMPARE(getText("fermentable", "producer", fermentableIds.at(1)), QString{"Maltster B"});
+   QCOMPARE(getText("fermentable", "producer", fermentableIds.at(2)), QString{"Maltster C"});
+   QCOMPARE(getText("fermentable", "producer", fermentableIds.at(3)), QString{"Maltster D"});
+
+   auto isYeastAddition = [&](int const index, QString const & stage, std::optional<int> const step) {
+      QSqlQuery query{connection};
+      query.prepare("SELECT stage, step FROM yeast_in_recipe WHERE id = ?");
+      query.addBindValue(yeastAdditionIds.at(index));
+      return query.exec() && query.next() && query.value(0).toString() == stage &&
+             (step ? query.value(1).toInt() == *step : query.value(1).isNull());
+   };
+   QVERIFY2(isYeastAddition(0, "add_to_fermentation", std::nullopt), "Yeast in mash not moved to fermentation");
+   QVERIFY2(isYeastAddition(1, "add_to_mash"        , 2           ), "Souring culture in mash changed");
+   QVERIFY2(isYeastAddition(2, "add_to_fermentation", 2           ), "Yeast in fermentation changed");
+   QSqlQuery attenuationQuery{connection};
+   QVERIFY(attenuationQuery.exec("SELECT MIN(computed_attenuation_pct), MAX(computed_attenuation_pct) FROM brew_log"));
+   QVERIFY(attenuationQuery.next());
+   QVERIFY2(isValue(attenuationQuery.value(0),  0.0), "Negative attenuation not removed");
+   QVERIFY2(isValue(attenuationQuery.value(1), 75.5), "Attenuation changed");
+
+   //
    // Every table and column in a freshly-created database should be present in the upgraded one.  (We report all the
    // missing ones before failing, as that's more helpful than stopping at the first.)
    //
@@ -434,9 +939,13 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    //
    // Specifically, we should have dropped the old mash tun columns
    //
-   for (char const * const columnName : {"tun_weight_kg", "tun_specific_heat_calgc", "equip_adjust"}) {
+   for (char const * const columnName : {"tun_weight_kg", "tun_specific_heat_calgc", "equip_adjust", "sparge_temp", "ph"}) {
       QVERIFY2(!upgradedSchema.value("mash").contains(columnName),
                qPrintable(QString{"Upgraded DB still has mash.%1"}.arg(columnName)));
+   }
+   for (char const * const columnName : {"top_up_kettle", "top_up_water", "boiling_point"}) {
+      QVERIFY2(!upgradedSchema.value("equipment").contains(columnName),
+               qPrintable(QString{"Upgraded DB still has equipment.%1"}.arg(columnName)));
    }
 
    //
@@ -683,6 +1192,20 @@ void DatabaseTests::testAutomaticVersioning() {
    QCOMPARE(RecipeUtils::brewLogsForRecipeAndAncestors(*recipe).size(), 2);
 
    //
+   // The links between the versions should also be in the database, otherwise we'd lose some of them on restart.  Note
+   // that a recipe with no previous version has its own ID as its ancestor ID.
+   //
+   auto const ancestorIdInDb = [](Recipe const & version) {
+      BtSqlQuery query{Database::instance().sqlDatabase()};
+      query.prepare("SELECT ancestor_id FROM recipe WHERE id = ?");
+      query.addBindValue(version.key());
+      return (query.exec() && query.next()) ? query.value(0).toInt() : -1;
+   };
+   QCOMPARE(ancestorIdInDb(*recipe       ), secondVersion->key());
+   QCOMPARE(ancestorIdInDb(*secondVersion), firstVersion->key());
+   QCOMPARE(ancestorIdInDb(*firstVersion ), firstVersion->key());
+
+   //
    // Whichever version we start from, we should be able to find the latest one
    //
    QCOMPARE(RecipeUtils::latestVersion(*recipe       )->key(), recipe->key());
@@ -750,5 +1273,540 @@ void DatabaseTests::testHardDeleteKeepsCacheWhenRowRemains() {
    QCOMPARE(hop->key(), id);
    QCOMPARE(ObjectStoreWrapper::getById<Hop>(id).get(), hop.get());
 
+   return;
+}
+
+void DatabaseTests::testNestedTransactions() {
+   Database & database = Database::instance();
+   QSqlDatabase db = database.sqlDatabase();
+   QVERIFY(runQuery(db, "CREATE TEMP TABLE test_nesting (id INTEGER)"));
+   auto cleanup = qScopeGuard([&db]() { runQuery(db, "DROP TABLE IF EXISTS test_nesting"); return; });
+
+   auto const insertRow = [&db](int const id) {
+      return runQuery(db, "INSERT INTO test_nesting (id) VALUES (?)", {id});
+   };
+   auto const rowCount = [&db]() {
+      BtSqlQuery query{db};
+      query.prepare("SELECT COUNT(*) FROM test_nesting");
+      return query.exec() && query.next() ? query.value(0).toInt() : -1;
+   };
+
+   // Everything succeeds
+   {
+      DbTransaction outer{database, db, "Outer 1"};
+      QVERIFY(outer.isOk());
+      QVERIFY(insertRow(1));
+      {
+         DbTransaction inner{database, db, "Inner 1"};
+         QVERIFY(inner.isOk());
+         QVERIFY(insertRow(2));
+         QVERIFY(inner.commit());
+      }
+      QVERIFY(outer.isOk());
+      QVERIFY(insertRow(3));
+      QVERIFY(outer.commit());
+   }
+   QCOMPARE(rowCount(), 3);
+
+   // Outer is not committed, so what was "committed" on inner should also be rolled back
+   {
+      DbTransaction outer{database, db, "Outer 2"};
+      {
+         DbTransaction inner{database, db, "Inner 2"};
+         QVERIFY(insertRow(4));
+         QVERIFY(inner.commit());
+      }
+   }
+   QCOMPARE(rowCount(), 3);
+
+   // One of the inner transactions is not committed, so nothing in the outer one can be, including what comes after
+   {
+      DbTransaction outer{database, db, "Outer 3"};
+      QVERIFY(insertRow(5));
+      {
+         DbTransaction inner{database, db, "Inner 3a"};
+         {
+            DbTransaction innermost{database, db, "Innermost 3a"};
+            QVERIFY(insertRow(6));
+         }
+         QVERIFY(!inner.isOk());
+         QVERIFY(!inner.commit());
+      }
+      {
+         DbTransaction inner{database, db, "Inner 3b"};
+         QVERIFY(!inner.isOk());
+         QVERIFY(!inner.commit());
+      }
+      QVERIFY(!outer.isOk());
+      QVERIFY(!outer.commit());
+   }
+   QCOMPARE(rowCount(), 3);
+
+   // The failure above should not affect subsequent transactions
+   {
+      DbTransaction outer{database, db, "Outer 4"};
+      QVERIFY(outer.isOk());
+      QVERIFY(insertRow(7));
+      QVERIFY(outer.commit());
+   }
+   QCOMPARE(rowCount(), 4);
+
+   // Once a transaction is committed, it's finished, even though the DbTransaction object is still in scope.  So, here,
+   // the second one is not inside the first one.
+   {
+      DbTransaction first{database, db, "First"};
+      QVERIFY(insertRow(8));
+      QVERIFY(first.commit());
+      {
+         DbTransaction second{database, db, "Second"};
+         QVERIFY(second.isOk());
+         QVERIFY(insertRow(9));
+         QVERIFY(insertRow(10));
+      }
+      QCOMPARE(rowCount(), 5);
+      {
+         DbTransaction third{database, db, "Third"};
+         QVERIFY(third.isOk());
+         QVERIFY(insertRow(11));
+         QVERIFY(third.commit());
+      }
+   }
+   QCOMPARE(rowCount(), 6);
+
+   return;
+}
+
+void DatabaseTests::testOnRollback() {
+   Database & database = Database::instance();
+   QSqlDatabase db = database.sqlDatabase();
+
+   QStringList calls;
+   auto const registerCall = [&db, &calls](QString const & name) {
+      DbTransaction::onRollback(db, [&calls, name]() { calls.append(name); return; });
+      return;
+   };
+
+   // Not in a transaction
+   registerCall("A");
+   QCOMPARE(calls, QStringList{});
+
+   // Transaction that is committed
+   {
+      DbTransaction outer{database, db, "Outer 1"};
+      registerCall("B");
+      QVERIFY(outer.commit());
+      // At this point, the transaction is finished
+      registerCall("C");
+   }
+   QCOMPARE(calls, QStringList{});
+
+   // Transaction that is rolled back, including things from an inner transaction that was "committed"
+   {
+      DbTransaction outer{database, db, "Outer 2"};
+      registerCall("D");
+      {
+         DbTransaction inner{database, db, "Inner 2"};
+         registerCall("E");
+         QVERIFY(inner.commit());
+      }
+      registerCall("F");
+      // Nothing should happen until the outermost transaction finishes
+      QCOMPARE(calls, QStringList{});
+   }
+   QCOMPARE(calls, (QStringList{"F", "E", "D"}));
+
+   //
+   // Now some real objects.  We delete one of them before the rollback, and SQLite will then normally give the same ID to
+   // the next one.
+   //
+   ObjectStoreTyped<Hop> & hopStore = ObjectStoreTyped<Hop>::getInstance();
+   auto const numHops = hopStore.size();
+   auto hopA = std::make_shared<Hop>("Rollback Hop A");
+   auto hopB = std::make_shared<Hop>("Rollback Hop B");
+   auto hopC = std::make_shared<Hop>("Rollback Hop C");
+   QSignalSpy deletedSpy{&hopStore, &ObjectStoreTyped<Hop>::signalObjectDeleted};
+   QVERIFY(deletedSpy.isValid());
+   {
+      DbTransaction outer{database, db, "Outer 3"};
+      QVERIFY(ObjectStoreWrapper::insert(hopA) > 0);
+      QVERIFY(ObjectStoreWrapper::insert(hopB) > 0);
+      ObjectStoreWrapper::hardDelete(*hopB);
+      QCOMPARE(deletedSpy.count(), 1);
+      QVERIFY(ObjectStoreWrapper::insert(hopC) > 0);
+      QCOMPARE(hopStore.size(), numHops + 2);
+   }
+   QCOMPARE(hopStore.size(), numHops);
+   // One signal for each hop, ie nothing extra for the one that we had already deleted
+   QCOMPARE(deletedSpy.count(), 3);
+   for (auto const & hop : {hopA, hopB, hopC}) {
+      QCOMPARE(hop->key(), -1);
+   }
+
+   // The objects should still be usable
+   int const id = ObjectStoreWrapper::insert(hopA);
+   QVERIFY(id > 0);
+   QCOMPARE(hopStore.getById(id), hopA);
+   ObjectStoreWrapper::hardDelete(*hopA);
+   return;
+}
+
+void DatabaseTests::testFailedWrites() {
+   QSqlDatabase db = Database::instance().sqlDatabase();
+   auto cleanup = qScopeGuard([&db]() {
+      runQuery(db, "DROP TRIGGER IF EXISTS refuse_hop_insert");
+      runQuery(db, "DROP TRIGGER IF EXISTS ignore_hop_update");
+      return;
+   });
+
+   ObjectStoreTyped<Hop> & hopStore = ObjectStoreTyped<Hop>::getInstance();
+   QSignalSpy insertedSpy{&hopStore, &ObjectStoreTyped<Hop>::signalObjectInserted};
+   QSignalSpy changedSpy {&hopStore, &ObjectStoreTyped<Hop>::signalPropertyChanged};
+   QVERIFY(insertedSpy.isValid());
+   QVERIFY(changedSpy.isValid());
+
+   //
+   // Insert that gives an error
+   //
+   QVERIFY(runQuery(db, "CREATE TEMP TRIGGER refuse_hop_insert BEFORE INSERT ON hop "
+                        "BEGIN SELECT RAISE(ABORT, 'Insert refused for unit test'); END"));
+   auto const numHops = hopStore.size();
+   auto hop = std::make_shared<Hop>("Failed Writes Hop");
+   QCOMPARE(ObjectStoreWrapper::insert(hop), -1);
+   QCOMPARE(hop->key(), -1);
+   QCOMPARE(hopStore.size(), numHops);
+   QVERIFY(!hopStore.contains(-1));
+   QCOMPARE(insertedSpy.count(), 0);
+
+   // Once the problem is fixed, the same object can be inserted
+   QVERIFY(runQuery(db, "DROP TRIGGER refuse_hop_insert"));
+   int const id = ObjectStoreWrapper::insert(hop);
+   QVERIFY(id > 0);
+   QCOMPARE(hop->key(), id);
+   QCOMPARE(hopStore.size(), numHops + 1);
+   QCOMPARE(insertedSpy.count(), 1);
+
+   //
+   // Update that does not give an error but does not change anything in the database
+   //
+   auto const nameInDb = [&db, id]() {
+      BtSqlQuery query{db};
+      query.prepare("SELECT name FROM hop WHERE id = ?");
+      query.addBindValue(id);
+      return query.exec() && query.next() ? query.value(0).toString() : QString{};
+   };
+   QVERIFY(runQuery(db, "CREATE TEMP TRIGGER ignore_hop_update BEFORE UPDATE ON hop "
+                        "BEGIN SELECT RAISE(IGNORE); END"));
+   changedSpy.clear();
+   hop->setName("Failed Writes Hop - Change 1");
+   QCOMPARE(changedSpy.count(), 0);
+   QCOMPARE(nameInDb(), QString{"Failed Writes Hop"});
+
+   QVERIFY(runQuery(db, "DROP TRIGGER ignore_hop_update"));
+   hop->setName("Failed Writes Hop - Change 2");
+   QCOMPARE(changedSpy.count(), 1);
+   QCOMPARE(nameInDb(), QString{"Failed Writes Hop - Change 2"});
+
+   ObjectStoreWrapper::hardDelete(*hop);
+   return;
+}
+
+void DatabaseTests::testFailedDefaultContentTidyUp() {
+   QSqlDatabase db = Database::instance().sqlDatabase();
+   int const savedContentVersion = DatabaseSchemaHelper::getDefaultContentVersionFromDb(db);
+   auto cleanup = qScopeGuard([&db, savedContentVersion]() {
+      runQuery(db, "DROP TRIGGER IF EXISTS ignore_recipe_move");
+      DatabaseSchemaHelper::setDefaultContentVersionFromDb(db, savedContentVersion);
+      return;
+   });
+
+   auto const folderIdInDb = [&db](Recipe const & recipe) {
+      BtSqlQuery query{db};
+      query.prepare("SELECT contained_in_folder_id FROM recipe WHERE id = ?");
+      query.addBindValue(recipe.key());
+      return query.exec() && query.next() ? query.value(0).toInt() : -1;
+   };
+
+   //
+   // These are the same folders as used by DefaultContentLoader
+   //
+   QString const importedPath{"New ⭐/default"};
+   int const suppliedFolderId = Folder<Recipe>::ensure(CONFIG_APPLICATION_NAME_LC)->key();
+   int const importedFolderId = Folder<Recipe>::ensure(importedPath)->key();
+   QVERIFY(suppliedFolderId > 0);
+   QVERIFY(importedFolderId > 0);
+
+   std::vector<std::shared_ptr<Recipe>> recipes;
+   for (QString const & name : {QString{"Tidy Up Recipe 1"}, QString{"Tidy Up Recipe 2"}, QString{"Tidy Up Recipe 3"}}) {
+      auto recipe = std::make_shared<Recipe>(name);
+      recipe->setContainedInFolderId(importedFolderId);
+      QVERIFY(ObjectStoreWrapper::insert(recipe) > 0);
+      recipes.push_back(recipe);
+   }
+
+   int const oldContentVersion = DefaultContentLoader::availableContentVersion - 1;
+   QVERIFY(DatabaseSchemaHelper::setDefaultContentVersionFromDb(db, oldContentVersion));
+
+   //
+   // Make moving just one of the recipes fail.  The database should end up as it was before, for all of them.
+   //
+   QVERIFY(runQuery(db, QString{"CREATE TEMP TRIGGER ignore_recipe_move BEFORE UPDATE ON recipe WHEN OLD.id = %1 "
+                                "BEGIN SELECT RAISE(IGNORE); END"}.arg(recipes[1]->key())));
+   {
+      QString userMessage;
+      QTextStream userMessageAsStream{&userMessage};
+      QVERIFY(!DefaultContentLoader::tidyUpAfterImport(db, userMessageAsStream));
+      userMessageAsStream.flush();
+      QVERIFY(userMessage.contains(Database::writeFailureMessage()));
+   }
+   for (auto const & recipe : recipes) {
+      QCOMPARE(folderIdInDb(*recipe), importedFolderId);
+   }
+   QVERIFY(ObjectStoreWrapper::contains<Folder<Recipe>>(importedFolderId));
+   QCOMPARE(DatabaseSchemaHelper::getDefaultContentVersionFromDb(db), oldContentVersion);
+
+   //
+   // We can't restart the program here, but we can mimic the effect by putting the recipes' in-memory data back to what
+   // is in the database.  After that, once the problem is fixed, everything should work.
+   //
+   QVERIFY(runQuery(db, "DROP TRIGGER ignore_recipe_move"));
+   for (auto const & recipe : recipes) {
+      recipe->setContainedInFolderId(importedFolderId);
+   }
+   {
+      QString userMessage;
+      QTextStream userMessageAsStream{&userMessage};
+      QVERIFY(DefaultContentLoader::tidyUpAfterImport(db, userMessageAsStream));
+      userMessageAsStream.flush();
+      QCOMPARE(userMessage, QString{});
+   }
+   for (auto const & recipe : recipes) {
+      QCOMPARE(folderIdInDb(*recipe), suppliedFolderId);
+      QCOMPARE(recipe->containedInFolderId(), suppliedFolderId);
+   }
+   QVERIFY(!Folder<Recipe>::get(importedPath));
+   QCOMPARE(DatabaseSchemaHelper::getDefaultContentVersionFromDb(db), DefaultContentLoader::availableContentVersion);
+
+   for (auto const & recipe : recipes) {
+      ObjectStoreWrapper::hardDelete(*recipe);
+   }
+   return;
+}
+
+void DatabaseTests::testCopyToNewDatabase_data() {
+   addScratchDatabaseTypes();
+   return;
+}
+
+void DatabaseTests::testCopyToNewDatabase() {
+   QFETCH(int, dbType);
+   ScratchDatabase scratchDatabase{static_cast<Database::DbType>(dbType)};
+   SKIP_IF_NOT_CREATED(scratchDatabase);
+
+   QSqlDatabase oldDb = Database::instance().sqlDatabase();
+
+   //
+   // Get a decent amount of data to copy.  It doesn't matter that this gets run more than once, as we just end up with
+   // extra copies of a few things.
+   //
+   {
+      QString message;
+      QTextStream messageAsStream{&message};
+      QString const filePath{QDir{CONFIG_TEST_DATA_DIR}.filePath("../data/DefaultContent005-Fermentables-Recipes.beer")};
+      QVERIFY2(DotBeer::import("Copied/Example", filePath, messageAsStream), qPrintable(message));
+   }
+   auto hop = std::make_shared<Hop>("Copied Hop - Žatecký poloraný červeňák");
+   QVERIFY(ObjectStoreWrapper::insert(hop) > 0);
+   auto hopPurchase = std::make_shared<StockPurchaseHop>("Copied Hop Purchase");
+   hopPurchase->setHop(hop.get());
+   hopPurchase->setAmount(Measurement::Amount{0.25, Measurement::Units::kilograms});
+   hopPurchase->setDateReceived(QDate{2026, 12, 25});
+   QVERIFY(ObjectStoreWrapper::insert(hopPurchase) > 0);
+
+   // Pick a value that isn't the default for a new database (which is 0)
+   int const defaultContentVersion = 3;
+   QVERIFY(DatabaseSchemaHelper::setDefaultContentVersionFromDb(oldDb, defaultContentVersion));
+
+   QString userMessage;
+   QVERIFY2(scratchDatabase.copyDataHere(userMessage), qPrintable(userMessage));
+   QCOMPARE(userMessage, QString{});
+
+   //
+   // Everything in every table should be the same in both databases
+   //
+   QSqlDatabase newDb = scratchDatabase.connection();
+   auto schema = getSchema(oldDb);
+   QCOMPARE(getSchema(newDb), schema);
+   // The exception is that OG and FG are calculated whenever they are needed (which includes when they are written to a new
+   // database) and, if they have changed, this does not update what is stored in the current database
+   schema["recipe"].subtract({"og", "fg"});
+   for (auto table = schema.cbegin(); table != schema.cend(); ++table) {
+      QStringList const oldRows = getRows(oldDb, table.key(), table.value());
+      QStringList const newRows = getRows(newDb, table.key(), table.value());
+      QCOMPARE(newRows.size(), oldRows.size());
+      // Rather than compare the whole lists, we do one row at a time, as Qt otherwise truncates what it shows
+      for (int ii = 0; ii < oldRows.size(); ++ii) {
+         QVERIFY2(newRows[ii] == oldRows[ii],
+                  qPrintable(QString{"%1\nNew: %2\nOld: %3"}.arg(table.key(), newRows[ii], oldRows[ii])));
+      }
+   }
+   for (char const * const tableName : {"recipe", "fermentable_in_recipe", "folder_for_recipe", "hop_stock_purchase"}) {
+      QVERIFY2(countRows(newDb, tableName) > 0, tableName);
+   }
+   QCOMPARE(DatabaseSchemaHelper::schemaVersion(newDb), DatabaseSchemaHelper::latestVersion);
+   QCOMPARE(DatabaseSchemaHelper::getDefaultContentVersionFromDb(newDb), defaultContentVersion);
+
+   //
+   // It should be possible to use the new database normally.  Specifically, new things need to get IDs that aren't
+   // already in use, and, although we don't check foreign keys until the end when copying, they should otherwise get
+   // checked immediately.
+   //
+   int const numHops = countRows(newDb, "hop");
+   QVERIFY(runQuery(newDb, "INSERT INTO hop (name) VALUES ('New Hop')"));
+   QCOMPARE(countRows(newDb, "hop"), numHops + 1);
+   {
+      DbTransaction dbTransaction{Database::instance(), newDb, "Invalid foreign key"};
+      QVERIFY(!runQuery(newDb, "UPDATE recipe SET contained_in_folder_id = 999999"));
+   }
+
+   //
+   // We should refuse to copy to a database that already has our tables in it, and leave its contents alone
+   //
+   QVERIFY(!scratchDatabase.copyDataHere(userMessage));
+   QVERIFY2(userMessage.contains("already"), qPrintable(userMessage));
+   QCOMPARE(countRows(newDb, "hop"), numHops + 1);
+   return;
+}
+
+void DatabaseTests::testFailedCopyToNewDatabase_data() {
+   addScratchDatabaseTypes();
+   return;
+}
+
+void DatabaseTests::testFailedCopyToNewDatabase() {
+   QFETCH(int, dbType);
+   ScratchDatabase scratchDatabase{static_cast<Database::DbType>(dbType)};
+   SKIP_IF_NOT_CREATED(scratchDatabase);
+
+   QSqlDatabase newDb = scratchDatabase.connection();
+   QString userMessage;
+
+   //
+   // Error creating tables, because there is already an unrelated table with the same name as one of ours
+   //
+   QVERIFY(runQuery(newDb, "CREATE TABLE hop (skip INTEGER, jump INTEGER)"));
+   QVERIFY(!scratchDatabase.copyDataHere(userMessage));
+   QVERIFY2(userMessage.contains("hop") && userMessage.contains("already exists"), qPrintable(userMessage));
+   QCOMPARE(newDb.tables(QSql::Tables), QStringList{"hop"});
+   QVERIFY(runQuery(newDb, "DROP TABLE hop"));
+
+   //
+   // Error in the data, which we don't find out about until everything has been written.  Note that the database won't
+   // let us store an invalid folder ID, but it still gets set in memory, which is where we copy from.
+   //
+   auto recipe = std::make_shared<Recipe>("Failed Copy Recipe");
+   QVERIFY(ObjectStoreWrapper::insert(recipe) > 0);
+   recipe->setContainedInFolderId(999999);
+   QCOMPARE(recipe->containedInFolderId(), 999999);
+   QVERIFY(!scratchDatabase.copyDataHere(userMessage));
+   QVERIFY2(userMessage.contains("foreign key", Qt::CaseInsensitive), qPrintable(userMessage));
+   QCOMPARE(newDb.tables(QSql::Tables), QStringList{});
+
+   //
+   // Once the problem is fixed, we should be able to copy to the same database
+   //
+   ObjectStoreWrapper::hardDelete(*recipe);
+   QVERIFY2(scratchDatabase.copyDataHere(userMessage), qPrintable(userMessage));
+   QCOMPARE(userMessage, QString{});
+   QVERIFY(newDb.tables(QSql::Tables).contains("settings"));
+   return;
+}
+
+void DatabaseTests::testUpgradePostgreSql_data() {
+   QTest::addColumn<int>("oldVersion");
+   // We don't go back further than this because some of the earlier migrations only work on SQLite
+   int constexpr oldestVersion = 8;
+   for (int version = oldestVersion; version < DatabaseSchemaHelper::latestVersion; ++version) {
+      QTest::addRow("From version %d", version) << version;
+   }
+   return;
+}
+
+void DatabaseTests::testUpgradePostgreSql() {
+   QFETCH(int, oldVersion);
+   ScratchDatabase scratchDatabase{Database::DbType::PostgreSQL};
+   SKIP_IF_NOT_CREATED(scratchDatabase);
+   QSqlDatabase postgresDb = scratchDatabase.connection();
+
+   //
+   // Get a SQLite database at the old version, copy it to PostgreSQL, and then upgrade both to the latest version
+   //
+   QString const sqliteFileName =
+      UnitTests::TestEnvironment::tempDir().filePath(QString{"upgradeFrom%1.sqlite"}.arg(oldVersion));
+   QVERIFY(QFile::copy(QDir{CONFIG_TEST_DATA_DIR}.filePath(brewtarget231DbFileName), sqliteFileName));
+   QVERIFY(QFile::setPermissions(sqliteFileName, QFile::ReadOwner | QFile::WriteOwner));
+   TestDbConnection const sqliteConnection{"dbTestUpgradePostgreSql", sqliteFileName};
+   QVERIFY(sqliteConnection.isOpen());
+   QSqlDatabase sqliteDb = sqliteConnection.connection();
+   Database & sqlite = Database::instance(Database::DbType::SQLite);
+   QVERIFY(DatabaseSchemaHelper::migrate(sqlite, brewtarget231SchemaVersion, oldVersion, sqliteDb));
+
+   // We don't use Database::instance() here because it would try to connect to whatever is in PersistentSettings
+   Database postgres{Database::DbType::PostgreSQL};
+   QVERIFY(copyToPostgreSql(sqliteDb, postgres, postgresDb));
+   QCOMPARE(DatabaseSchemaHelper::schemaVersion(postgresDb), oldVersion);
+
+   QVERIFY(DatabaseSchemaHelper::migrate(sqlite, oldVersion, DatabaseSchemaHelper::latestVersion, sqliteDb));
+   QVERIFY(DatabaseSchemaHelper::migrate(postgres, oldVersion, DatabaseSchemaHelper::latestVersion, postgresDb));
+   QCOMPARE(DatabaseSchemaHelper::schemaVersion(postgresDb), DatabaseSchemaHelper::latestVersion);
+
+   //
+   // We should have ended up with the same thing in both databases
+   //
+   auto const schema = getSchema(sqliteDb);
+   QCOMPARE(getSchema(postgresDb), schema);
+   QStringList differences;
+   for (auto table = schema.cbegin(); table != schema.cend(); ++table) {
+      QStringList const sqliteRows   = getRows(sqliteDb  , table.key(), table.value());
+      QStringList const postgresRows = getRows(postgresDb, table.key(), table.value());
+      QCOMPARE(postgresRows.size(), sqliteRows.size());
+      for (int ii = 0; ii < sqliteRows.size(); ++ii) {
+         if (postgresRows[ii] != sqliteRows[ii]) {
+            // Some tables have a lot of columns, so just show what's different
+            QStringList const postgresFields = postgresRows[ii].split("; ");
+            QStringList const sqliteFields   = sqliteRows  [ii].split("; ");
+            for (int jj = 0; jj < std::min(postgresFields.size(), sqliteFields.size()); ++jj) {
+               // It doesn't matter to us whether an empty text field is stored as NULL or an empty string
+               if (QString{postgresFields[jj]}.replace("=NULL", "=") != QString{sqliteFields[jj]}.replace("=NULL", "=")) {
+                  differences.append(
+                     QString{"%1 row %2: %3 on PostgreSQL but %4 on SQLite"}.arg(table.key()).arg(ii).arg(
+                        postgresFields[jj], sqliteFields[jj]
+                     )
+                  );
+               }
+            }
+         }
+      }
+   }
+   QVERIFY(UnitTests::noProblems(differences));
+   return;
+}
+
+void DatabaseTests::testCanCreateTables() {
+   ScratchDatabase scratchDatabase{Database::DbType::PostgreSQL};
+   SKIP_IF_NOT_CREATED(scratchDatabase);
+
+   // We own the database, so we should be able to create tables in it
+   QSqlDatabase newDb = scratchDatabase.connection();
+   QVERIFY(Database::canCreateTables(newDb));
+
+   // New tables are created in the first schema that exists in the search path
+   QVERIFY(runQuery(newDb, "SET search_path TO no_such_schema"));
+   QVERIFY(!Database::canCreateTables(newDb));
+
+   QVERIFY(runQuery(newDb, "CREATE SCHEMA read_only"));
+   QVERIFY(runQuery(newDb, "REVOKE CREATE ON SCHEMA read_only FROM CURRENT_USER"));
+   QVERIFY(runQuery(newDb, "SET search_path TO read_only"));
+   QVERIFY(!Database::canCreateTables(newDb));
+   QVERIFY(!runQuery(newDb, "CREATE TABLE not_allowed (id INTEGER)"));
    return;
 }

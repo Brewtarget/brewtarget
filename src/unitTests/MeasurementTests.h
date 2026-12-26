@@ -50,6 +50,24 @@ private slots:
     */
    void testUnitInverses();
 
+   /**
+    * \brief Verify the conversion factors for volume per mass units (eg qt/lb) by working them out from the volume and
+    *        mass units.  Also check that we choose sensible units in which to display such amounts.
+    */
+   void testVolumePerMass();
+
+   /**
+    * \brief Verify that, in every \c Measurement::UnitSystem, the units are listed from smallest to largest.  (If not,
+    *        we'll choose the wrong units in which to display things.)
+    */
+   void testUnitsAreSmallestToLargest();
+
+   /**
+    * \brief Verify that, if the user chose which volume per mass units to use for a field before we corrected the order
+    *        of these units, then we still use the units they chose.
+    */
+   void testVolumePerMassScalesUpdate();
+
    //! \brief Verify various number extractions and conversions, including with localisation.
    void testNumberDisplayAndParsing();
 

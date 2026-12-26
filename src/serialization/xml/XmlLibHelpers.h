@@ -35,13 +35,17 @@ namespace XmlLibHelpers {
    QString elementTypeToString(xmlElementType const elementType);
 
    /**
-    * Wrapper around xmlXPathObject
+    * Owning wrapper around xmlXPathObject
     *
-    * NOTE that, unlike some of our other XML classes, this is NOT an owning wrapper.  The xmlXPathObject that we point
-    * to is part of data owned by an xmlDoc struct, so there's nothing for us to free when we go out of scope.
+    * NOTE that what we own, and free when we go out of scope, is the \b list of nodes.  The nodes themselves belong to
+    * the document, so it's fine to carry on using an xmlNode pointer after the \c XPathResult it came from has gone.
     */
    class XPathResult {
    public:
+      /**
+       * \param xPathObject The result of calling \c xmlXPathEvalExpression.  We take ownership of this.  It's OK for it
+       *                    to be \c nullptr (which means there was an error), in which case \c numNodes will return 0.
+       */
       explicit XPathResult(xmlXPathObject * xPathObject);
       ~XPathResult();
 
@@ -55,7 +59,7 @@ namespace XmlLibHelpers {
       xmlNode * node(int index) const;
 
    private:
-      xmlXPathObject const * m_xPathObject;
+      CWrappers::unique_ptr<xmlXPathObject, xmlXPathFreeObject> m_xPathObject;
    };
 
    /**
@@ -80,6 +84,25 @@ namespace XmlLibHelpers {
     * @return
     */
    std::vector<xmlNode *> childNodes(xmlNode const * node);
+
+   /**
+    * @return The value of the named attribute, or empty string if there isn't one
+    */
+   QString attribute(xmlNode const & node, char const * const attributeName);
+
+   /**
+    * The text inside an element can be split between several child nodes, eg if part of it is in a CDATA section or if
+    * there's a comment in the middle of it.  This puts it all back together (and leaves out any comments).
+    *
+    * @return All the text inside a node
+    */
+   QString textContent(xmlNode const & node);
+
+   /**
+    * As textContent, but includes comments, eg for "<TYPE>Aroma<!--Flavor--></TYPE>" this returns
+    * "Aroma<!--Flavor-->".
+    */
+   QString textContentWithComments(xmlNode const & node);
 
 }
 

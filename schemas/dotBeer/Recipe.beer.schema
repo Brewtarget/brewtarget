@@ -154,6 +154,27 @@
       "x-since": "1.1.0",
       "$ref": "Measurement.beer.schema#/$defs/Acidity"
     },
+    //
+    // Not in BeerJSON.  In BeerXML, these are TOP_UP_KETTLE and TOP_UP_WATER on EQUIPMENT.  They are here, rather than on
+    // Equipment, because the amounts needed depend on the recipe.  Eg, in an extract recipe, they are most or all of the
+    // water, and depend on the volume of the extract.
+    //
+    "top_up_water": {
+      "x-since": "1.3.0",
+      "type": "object",
+      "description": "Water added after the mash (if there is one).",
+      "properties": {
+        "kettle": {
+          "description": "Volume of water added to the kettle, after the mash (if any) and before the boil, to bring the wort up to the pre-boil volume (`pre_boil_size` in the boil procedure).  If absent, treat it as 0, unless the recipe does not have a mash.  In that case, all the water has to be added to the kettle, so assume enough is added to give the pre-boil volume.",
+          "$ref": "Measurement.beer.schema#/$defs/Volume"
+        },
+        "fermentation_vessel": {
+          "description": "Volume of water added to the wort after the boil, as (or after) it goes into the fermentation vessel, to make up the batch size.  Eg this is how a \"partial boil\" works, where the kettle is too small to boil the whole batch.  It is included in `batch_size`.  If absent, treat it as 0.",
+          "$ref": "Measurement.beer.schema#/$defs/Volume"
+        }
+      },
+      "unevaluatedProperties": false
+    },
     // Not in BeerJSON
     "water_treated_separately": {
       "description": "How water agents (ie misc additions of miscs whose `misc_type` is `water agent` -- brewing salts and acids) are added to the brewing water, which determines which water each such addition goes into.\n\nIf `false` (or absent), all the brewing water (mash and sparge) is treated together, eg in the hot liquor tank at the start of the brew day.  Each water agent addition then goes into all of the water, and its `schedule` should be `add_to_mash` with no `step`.  (Readers should treat any water agent addition with `stage` `add_to_mash` as going into all the water, whatever its `step`.)\n\nIf `true`, each lot of water is treated separately, and the `schedule` of each water agent addition says which water it goes into:<ul><li>`add_to_mash` with no `step`: the mash water (ie the strike water and any other infusions)</li><li>`add_to_mash` with a `step` that is not a sparge step (ie whose `type` is not `sparge`): also the mash water.  (Software need not distinguish between different infusions.)</li><li>`add_to_mash` with a `step` that is a sparge step: the sparge water.  (Software need not distinguish between different sparge steps, eg where a batch sparge is done in two halves.)</li><li>`add_to_boil`: the kettle, eg for salts that only affect flavor, or for treating top-up water.</li></ul>A brewer who adds the same salt to both mash and sparge water therefore has two additions of it.\n\nEither way, all the water ends up mixed together in the kettle, so the final water profile (which is what should be compared with `water_target_id`) does not depend on this field.  What does depend on it is the mash pH, as only water agents in the mash water affect it.  In particular, acid added to the sparge water (eg to stop tannin extraction) does not affect the mash pH.\n\nNB: An addition's `step` refers to its mash step by position (see `step` in AdditionSchedule), so software that lets the user reorder, insert or delete mash steps should update the `step` of any water agent additions accordingly.",
@@ -258,6 +279,34 @@
     "carbonation": {
       "description": "The final carbonation of the beer when packaged or served.",
       "$ref": "Measurement.beer.schema#/$defs/Carbonation"
+    },
+    //
+    // BeerXML also has FORCED_CARBONATION, CARBONATION_TEMP, PRIMING_SUGAR_NAME, PRIMING_SUGAR_EQUIV and KEG_PRIMING_FACTOR
+    // on RECIPE.  As in BeerJSON, we deliberately don't have these:
+    //    - The priming fields would be a second way of saying the same thing as an addition whose `stage` is
+    //      `add_to_package`.  They are also less useful, as they are only the inputs to a calculation of how much priming
+    //      sugar to use, and don't say what the answer was.
+    //    - How the beer is carbonated, and at what temperature, is part of how it is packaged.  So, if we want this
+    //      information in future, it should go in a packaging procedure, which we don't (yet) have.
+    //
+    // By contrast, we do have `aging` (AGE and AGE_TEMP in BeerXML), as there is nowhere else for it to go.  In BeerJSON, it
+    // would be part of the packaging procedure (`step_time` and `start_temperature` on the packaging vessel).
+    //
+    "aging": {
+      "x-since": "1.3.0",
+      "type": "object",
+      "description": "How the beer should be aged after it is packaged.  (Aging before packaging, eg lagering, is part of the fermentation procedure.)",
+      "properties": {
+        "time": {
+          "description": "How long to age the beer.",
+          "$ref": "Measurement.beer.schema#/$defs/Time"
+        },
+        "temperature": {
+          "description": "The temperature to age the beer at.",
+          "$ref": "Measurement.beer.schema#/$defs/Temperature"
+        }
+      },
+      "unevaluatedProperties": false
     },
     "apparent_attenuation": {
       "description": "The total apparent attenuation of the finished beer after fermentation.  (This can be more than 100% if the final gravity is below 1.000 SG.)",
@@ -646,6 +695,12 @@
           "description": "Expected (planned) original (post-boil, pre-fermentation) specific gravity",
           "$ref": "Measurement.beer.schema#/$defs/Gravity"
         },
+        // Not in BeerJSON
+        "projected_original_gravity" : {
+          "x-since": "1.3.0",
+          "description": "The original (post-boil, pre-fermentation) specific gravity to expect given the measured volume and gravity of the wort before the boil.  (Compare `expected_original_gravity`, which is from the recipe, and so does not depend on how the mash went.)",
+          "$ref": "Measurement.beer.schema#/$defs/Gravity"
+        },
         "measured_original_gravity" : {
           "description": "Actual (measured) original (post-boil, pre-fermentation) specific gravity",
           "$ref": "Measurement.beer.schema#/$defs/Gravity"
@@ -704,12 +759,12 @@
           "$ref": "Measurement.beer.schema#/$defs/PercentageSimple"
         },
         "computed_efficiency": {
-          "description" : "Actual brewhouse (ie overall) efficiency based on gravity readings",
-          "$ref": "Measurement.beer.schema#/$defs/PercentageSimple"
+          "description" : "Actual brewhouse (ie overall) efficiency based on gravity readings.  (This can be more than 100% if, eg, there is an error in measuring gravity or volume.)",
+          "$ref": "Measurement.beer.schema#/$defs/PercentageNoMax"
         },
         "computed_pre_boil_efficiency": {
-          "description" : "Actual pre-boil (aka \"into boil kettle\") efficiency, measuring the percentage of total available sugars that made it into the kettle",
-          "$ref": "Measurement.beer.schema#/$defs/PercentageSimple"
+          "description" : "Actual pre-boil (aka \"into boil kettle\") efficiency, measuring the percentage of total available sugars that made it into the kettle.  (As with `computed_efficiency`, this can be more than 100%.)",
+          "$ref": "Measurement.beer.schema#/$defs/PercentageNoMax"
         },
         "expected_boil_off": {
           "description" : "Expected boil-off based on the equipment profile and the length of the boil",

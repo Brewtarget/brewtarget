@@ -43,6 +43,7 @@
 #include <QMessageBox>
 #include <QSizePolicy>
 #include <QString>
+#include <QTextStream>
 #include <QVector>
 #include <QWidget>
 
@@ -55,6 +56,7 @@
 #include "config.h"
 #include "database/Database.h"
 #include "measurement/Measurement.h"
+#include "measurement/PhysicalConstants.h"
 #include "measurement/Unit.h"
 #include "measurement/SystemOfMeasurement.h"
 #include "measurement/UnitSystem.h"
@@ -867,6 +869,11 @@ public:
       );
       this->m_self.ibuAdjustmentFirstWortDoubleSpinBox->setValue(amt * 100);
 
+      this->m_self.lineEdit_boilingPoint->setQuantity(
+         PersistentSettings::value_ck(PersistentSettings::Names::boilingPoint_c,
+                                      PhysicalConstants::boilingPointOfWater_c).toDouble()
+      );
+
       // Database stuff -- this looks weird, but trust me. We want SQLITE to be
       // the default for this field
       int const tmp = PersistentSettings::value_ck(PersistentSettings::Names::dbType,
@@ -928,6 +935,11 @@ public:
       this->m_self.checkBox_defaultFgCalcUsesMash->setChecked(Recipe::defaultFgCalcUsesMash());
 
       return;
+   }
+
+   //! \brief The full path of the SQLite database file, based on the user data directory currently shown in the dialog
+   QString sqliteFilePath() const {
+      return QDir{this->input_userDataDir.text()}.filePath(Database::sqliteDbFileName);
    }
 
    void saveDefaults() {
@@ -1031,6 +1043,7 @@ OptionDialog::OptionDialog(QWidget * parent) :
    SMART_FIELD_INIT_FS(OptionDialog, label_defaultBatchSize_l  , lineEdit_defaultBatchSize_l  , double, Measurement::PhysicalQuantity::Volume, 2);
    SMART_FIELD_INIT_FS(OptionDialog, label_defaultPreBoilSize_l, lineEdit_defaultPreBoilSize_l, double, Measurement::PhysicalQuantity::Volume, 2);
    SMART_FIELD_INIT_FS(OptionDialog, label_defaultBoilTime     , lineEdit_defaultBoilTime     , double, Measurement::PhysicalQuantity::Time  , 0);
+   SMART_FIELD_INIT_FS(OptionDialog, label_boilingPoint        , lineEdit_boilingPoint        , double, Measurement::PhysicalQuantity::Temperature, 1);
    SMART_FIELD_INIT   (OptionDialog, label_defaultEfficiency   , lineEdit_defaultEfficiency   , Recipe, PropertyNames::Recipe::efficiency_pct, 1);
 
    // populate the combo boxes on the logging tab
@@ -1059,6 +1072,8 @@ OptionDialog::OptionDialog(QWidget * parent) :
 OptionDialog::~OptionDialog() = default;
 
 void OptionDialog::connect_signals() {
+   // NB: We don't want accepted() to also be connected to QDialog::accept() (eg in optionsDialog.ui), as that would
+   //     always close the dialog, even when saveAndClose() wants to leave it open.
    connect(buttonBox, &QDialogButtonBox::accepted, this, &OptionDialog::saveAndClose);
    connect(buttonBox, &QDialogButtonBox::rejected, this, &OptionDialog::cancel);
 
@@ -1201,13 +1216,12 @@ void OptionDialog::testConnection() {
             QString const password = this->pimpl->input_pgPassword.text();
             int     const port     = this->pimpl->input_pgPortNum.text().toInt();
 
-            success = Database::verifyDbConnection(newType, hostname, port, schema, database, username, password);
+            success = Database::verifyDbConnection(newType, hostname, port, schema, database, username, password, true);
          }
          break;
       default:
          {
-            QString const hostname = QString("%1/%2").arg(this->pimpl->input_userDataDir.text()).arg("database.sqlite");
-            success = Database::verifyDbConnection(newType, hostname);
+            success = Database::verifyDbConnection(newType, this->pimpl->sqliteFilePath());
          }
    }
 
@@ -1254,7 +1268,11 @@ void OptionDialog::versioningChanged(bool state) {
 }
 
 void OptionDialog::saveAndClose() {
-   saveDatabaseConfig();
+   // If there was a problem with the database settings then we neither save anything nor close the dialog.  This gives
+   // the user a chance to fix the problem and try again (or cancel).
+   if (!saveDatabaseConfig()) {
+      return;
+   }
    saveDefaultUnits();
    saveFormulae();
    saveLoggingSettings();
@@ -1287,6 +1305,26 @@ void OptionDialog::saveFormulae() {
 
    PersistentSettings::insert_ck(PersistentSettings::Names::mashHopAdjustment     , ibuAdjustmentMashHopDoubleSpinBox->value() / 100);
    PersistentSettings::insert_ck(PersistentSettings::Names::firstWortHopAdjustment, ibuAdjustmentFirstWortDoubleSpinBox->value() / 100);
+
+   double const boilingPoint_c = this->lineEdit_boilingPoint->getNonOptCanonicalQty();
+   //
+   // Water boils at about 71°C at the top of Mount Everest, and just over 101°C by the Dead Sea.  I'm pretty sure
+   // no-ones ever going to be brewing at the former location, but it's a reference for our bounds here.
+   //
+   double constexpr minBoilingPoint_c =  70.0;
+   double constexpr maxBoilingPoint_c = 102.0;
+   if (minBoilingPoint_c <= boilingPoint_c && boilingPoint_c <= maxBoilingPoint_c) {
+      PersistentSettings::insert_ck(PersistentSettings::Names::boilingPoint_c, boilingPoint_c);
+   } else {
+      auto const display = [](double const temp_c) {
+         return Measurement::displayAmount(Measurement::Amount{temp_c, Measurement::Units::celsius}, 0);
+      };
+      QMessageBox::warning(this,
+                           tr("Boiling Point of Water"),
+                           tr("The boiling point of water should be between %1 and %2, so has not been changed.").arg(
+                              display(minBoilingPoint_c), display(maxBoilingPoint_c)
+                           ));
+   }
    return;
 }
 
@@ -1323,26 +1361,22 @@ void OptionDialog::saveVersioningSettings() {
 
 bool OptionDialog::saveDatabaseConfig() {
 
-   bool saveDbConfig = true;
-
-   // TODO:: FIX THIS UI. I am really not sure what the best approach is here.
+   // We disable the OK button in these states, so we shouldn't normally get here
    if (this->pimpl->dbConnectionTestState == NEEDS_TEST || this->pimpl->dbConnectionTestState == TEST_FAILED) {
       QMessageBox::critical(
-         nullptr,
+         this,
          tr("Test connection or cancel"),
-         tr("Saving the options without testing the connection can cause %1 to not restart.  Your changes have "
-            "been discarded, which is likely really, really crappy UX.  Please open a bug explaining exactly how you "
-            "got to this message.").arg(CONFIG_APPLICATION_NAME_UC)
-                           );
+         tr("Please test the database connection before saving, or click Cancel to discard your changes.")
+      );
       return false;
    }
 
    // ask the user if they want to transfer data
-   if (this->pimpl->dbConnectionTestState == TEST_PASSED) {
-      saveDbConfig = transferDatabase();
+   if (this->pimpl->dbConnectionTestState == TEST_PASSED && !this->transferDatabase()) {
+      return false;
    }
 
-   if (saveDbConfig && this->pimpl->checkBox_savePgPassword.checkState() == Qt::Checked) {
+   if (this->pimpl->checkBox_savePgPassword.checkState() == Qt::Checked) {
       PersistentSettings::insert_ck(PersistentSettings::Names::dbPassword, this->pimpl->input_pgPassword.text());
    } else {
       PersistentSettings::remove_ck(PersistentSettings::Names::dbPassword);
@@ -1353,57 +1387,63 @@ bool OptionDialog::saveDatabaseConfig() {
       saveSqliteConfig();
    }
 
-   return saveDbConfig;
+   return true;
 }
 
 bool OptionDialog::transferDatabase() {
-   bool success = true;
    // This got unpleasant. There are multiple possible transfer paths.
    // SQLite->Pgsql, Pgsql->Pgsql and Pgsql->SQLite. This will ensure we
    // preserve the information required.
-   try {
-      QString const theQuestion =
-         tr("Would you like %1 to transfer your data to the new database? "
-            "NOTE: If you've already loaded the data, say No").arg(CONFIG_APPLICATION_NAME_UC);
-      if (QMessageBox::Yes == QMessageBox::question(this, tr("Transfer database"), theQuestion)) {
-         bool const conversionSucceeded =
-            Database::instance().convertDatabase(
-               this->pimpl->input_pgHostname.text(),
-               this->pimpl->input_pgDbName.text(),
-               this->pimpl->input_pgUsername.text(),
-               this->pimpl->input_pgPassword.text(),
-               this->pimpl->input_pgPortNum.text().toInt(),
-               static_cast<Database::DbType>(this->comboBox_engine->currentData().toInt())
-            );
-         if (!conversionSucceeded) {
-            QMessageBox::critical(
-               this,
-               tr("Conversion Error"),
-               tr("Data transfer failed.  See log file for more details.")
-            );
-         }
+   auto const newDbType = static_cast<Database::DbType>(this->comboBox_engine->currentData().toInt());
+   QString const theQuestion =
+      tr("Would you like %1 to transfer your data to the new database? "
+         "NOTE: If you've already loaded the data, say No").arg(CONFIG_APPLICATION_NAME_UC);
+   if (QMessageBox::Yes == QMessageBox::question(this, tr("Transfer database"), theQuestion)) {
+      QString errorMessage;
+      QTextStream errorMessageAsStream{&errorMessage};
+      bool const conversionSucceeded =
+         Database::instance().convertDatabase(
+            newDbType == Database::DbType::SQLite ? this->pimpl->sqliteFilePath() : this->pimpl->input_pgHostname.text(),
+            this->pimpl->input_pgDbName.text(),
+            this->pimpl->input_pgUsername.text(),
+            this->pimpl->input_pgPassword.text(),
+            this->pimpl->input_pgPortNum.text().toInt(),
+            newDbType,
+            errorMessageAsStream
+         );
+      if (!conversionSucceeded) {
+         errorMessageAsStream.flush();
+         QMessageBox::critical(
+            this,
+            tr("Conversion Error"),
+            tr("Data transfer failed.\n\n"
+               "%1\n\n"
+               "%2 will carry on using your current database, and your settings have not been changed.  You can either fix "
+               "the problem and try again, or click Cancel.\n\n"
+               "There may be more details in the log file, in %3").arg(errorMessage,
+                                                                       CONFIG_APPLICATION_NAME_UC,
+                                                                       Logging::getDirectory().absolutePath())
+         );
+         return false;
       }
-      // Database engine stuff
-      int const engine = comboBox_engine->currentData().toInt();
-      PersistentSettings::insert_ck(PersistentSettings::Names::dbType, engine);
-      // only write these changes when switching TO pgsql
-      if (engine == static_cast<int>(Database::DbType::PostgreSQL)) {
-         PersistentSettings::insert_ck(PersistentSettings::Names::dbHostname, this->pimpl->input_pgHostname.text());
-         PersistentSettings::insert_ck(PersistentSettings::Names::dbPortnum , this->pimpl->input_pgPortNum.text());
-         PersistentSettings::insert_ck(PersistentSettings::Names::dbSchema  , this->pimpl->input_pgSchema.text());
-         PersistentSettings::insert_ck(PersistentSettings::Names::dbName    , this->pimpl->input_pgDbName.text());
-         PersistentSettings::insert_ck(PersistentSettings::Names::dbUsername, this->pimpl->input_pgUsername.text());
-      }
-      QMessageBox::information(
-         this,
-         tr("Restart"),
-         tr("Please restart %1 to connect to the new database").arg(CONFIG_APPLICATION_NAME_UC)
-      );
-   } catch (QString e) {
-      qCritical() << Q_FUNC_INFO << e;
-      success = false;
    }
-   return success;
+
+   // Database engine stuff
+   PersistentSettings::insert_ck(PersistentSettings::Names::dbType, static_cast<int>(newDbType));
+   // only write these changes when switching TO pgsql
+   if (newDbType == Database::DbType::PostgreSQL) {
+      PersistentSettings::insert_ck(PersistentSettings::Names::dbHostname, this->pimpl->input_pgHostname.text());
+      PersistentSettings::insert_ck(PersistentSettings::Names::dbPortnum , this->pimpl->input_pgPortNum.text());
+      PersistentSettings::insert_ck(PersistentSettings::Names::dbSchema  , this->pimpl->input_pgSchema.text());
+      PersistentSettings::insert_ck(PersistentSettings::Names::dbName    , this->pimpl->input_pgDbName.text());
+      PersistentSettings::insert_ck(PersistentSettings::Names::dbUsername, this->pimpl->input_pgUsername.text());
+   }
+   QMessageBox::information(
+      this,
+      tr("Restart"),
+      tr("Please restart %1 to connect to the new database").arg(CONFIG_APPLICATION_NAME_UC)
+   );
+   return true;
 }
 
 void OptionDialog::saveSqliteConfig() {

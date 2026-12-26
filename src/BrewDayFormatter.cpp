@@ -59,7 +59,9 @@ QString BrewDayFormatter::buildTitleHtml(bool includeImage) {
 
    QString body = QString("<h1>%1</h1>").arg(recObs->name());
    if (includeImage) {
-      body += QString("<img src=\"%1\" />").arg("qrc:/images/title.svg");
+      // Different logos can have different "natural" sizes, so we need to say what size we want.  Setting only the height
+      // means the width follows from the logo's aspect ratio.
+      body += QString("<img src=\"%1\" height=\"54\" />").arg("qrc:/images/title.svg");
    }
 
    // Build the top table

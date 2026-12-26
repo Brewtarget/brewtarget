@@ -52,8 +52,6 @@ MashEditor::MashEditor(QWidget* parent, QString const editorName) :
    this->postSetupUiInit({
       EDITOR_FIELD_NORM(Mash, label_name          , lineEdit_name       , NamedEntity::name             ),
       EDITOR_FIELD_NORM(Mash, label_grainTemp     , lineEdit_grainTemp  , Mash::grainTemp_c          , 1),
-      EDITOR_FIELD_NORM(Mash, label_spargeTemp    , lineEdit_spargeTemp , Mash::spargeTemp_c         , 1),
-      EDITOR_FIELD_NORM(Mash, label_spargePh      , lineEdit_spargePh   , Mash::ph                   , 0),
       EDITOR_FIELD_NORM(Mash, label_tunTemp       , lineEdit_tunTemp    , Mash::initialTunTemp_c     , 1),
       EDITOR_FIELD_NORM(Mash, label_totalMashWater, value_totalMashWater, Mash::totalMashWater_l     , 1),
       EDITOR_FIELD_NORM(Mash, label_totalTime     , value_totalTime     , Mash::totalTime_mins       , 0),
@@ -451,14 +449,9 @@ void MashEditor::doAutoAdjust(bool const turnOnKeepInSync) {
    auto const spargeMethod =
       static_cast<MashAutoAdjuster::SpargeMethod>(this->comboBox_spargeMethod->currentData().toInt());
    QList<MashAutoAdjuster::Step> steps = MashAutoAdjuster::stepsFrom(mash);
-   // Older mashes might have a sparge temperature of 0 °C, which really means "not set"
-   std::optional<double> const spargeTemp_c = this->lineEdit_spargeTemp->getOptCanonicalQty();
-   double const targetSpargeTemp_c =
-      (spargeTemp_c && *spargeTemp_c > 0.0) ? *spargeTemp_c : MashAutoAdjuster::defaultSpargeTemp_c;
-   MashAutoAdjuster::setSparge(steps, spargeMethod, this->spinBox_numBatches->value(), targetSpargeTemp_c);
+   MashAutoAdjuster::setSparge(steps, spargeMethod, this->spinBox_numBatches->value());
 
    MashAutoAdjuster::Options options;
-   options.spargeTemp_c = targetSpargeTemp_c;
    if (spargeMethod != MashAutoAdjuster::SpargeMethod::NoSparge) {
       options.thickness_LKg = this->lineEdit_thickness->getOptCanonicalQty();
    }

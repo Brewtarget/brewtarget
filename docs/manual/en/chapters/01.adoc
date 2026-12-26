@@ -100,6 +100,11 @@ include the 2021 BJCP guidelines, and you can add your own with menu:View[Styles
 you don't know yours, 70% is a reasonable guess for most systems; the brew log will tell you the real figure after your
 first brew day.
 
+You can usually leave the two top-up water fields blank.  *Kettle top-up water* is for water you add after the mash,
+before the boil.  (For a recipe with no mash, eg one that only uses extract, {app-name} assumes you add enough water to
+reach the pre-boil volume.)  *Fermenter top-up water* is for water you add after the boil to make up the batch size, eg
+because your kettle is too small to boil the whole batch.
+
 === Fermentables
 
 Click the plus button on the *Fermentables* tab to open the fermentable catalogue.  Type in the filter box to narrow the
@@ -222,9 +227,10 @@ for the recipe's own value; if a value is outside the range, adjust the ingredie
 
 image::screenshots/recipeTabDone.png["The Recipe tab of the finished recipe",pdfwidth=100%]
 
-Under *Batch Size*, *Target* is the volume into the fermenter, *Calculated* is what the equipment and recipe actually
-give you, and *Packaged* is what you can expect to bottle or keg once the fermenter losses and any dry hops have taken
-their share.
+Under *Batch Size*, there are two figures for the volume *Into fermenter*: *Target* is what you are aiming for, and
+*Calculated* is what the equipment and recipe would actually give you.  If they are not close, adjust the mash or top-up
+water.  *Into bottles/kegs* is what you can expect to package: the target volume, less what is left in the fermenter
+(including with any dry hops) and in any aging or packaging vessel.
 
 === Brew Day
 

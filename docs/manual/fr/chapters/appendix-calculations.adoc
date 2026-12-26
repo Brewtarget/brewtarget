@@ -24,14 +24,15 @@ de l'équipement multipliée par le poids de grain empâté).
 
 |Volume pré-ébullition
 |Le moût issu de l'empâtage, moins les *Pertes de la cuve matière (non récupérées)* et les *Pertes de la cuve de
-filtration (non récupérées)*, plus l'éventuelle *Eau d'appoint en chaudière par défaut*, plus le volume des sucres ou
-extraits ajoutés à l'empâtage.
+filtration (non récupérées)*, plus l'éventuelle *Eau d'appoint en chaudière* de la recette, plus le volume des
+sucres ou extraits ajoutés à l'empâtage.  Pour une recette sans empâtage, si vous laissez l'eau d'appoint vide, elle est
+supposée suffisante pour atteindre le volume pré-ébullition de la recette.
 
 |Volume post-ébullition
 |Le volume pré-ébullition, moins le *Taux d'évaporation par heure* multiplié par la durée d'ébullition.
 
 |Dans le fermenteur
-|Le volume post-ébullition, plus l'éventuelle *Eau d'appoint finale par défaut*, moins les *Pertes chaudière vers
+|Le volume post-ébullition, plus l'éventuelle *Eau d'appoint en fermenteur* de la recette, moins les *Pertes chaudière vers
 fermenteur* et le moût absorbé par les houblons dans la chaudière.
 
 |Conditionné
@@ -56,6 +57,9 @@ l'obtenir.
   la recette.  Un grain infusé plutôt qu'empâté est compté comme donnant 60 % de ce qu'il donnerait s'il était empâté.
 * Pour les sucres, extraits, fruits, jus et miel, l'efficacité ne s'applique pas.  La quantité est plutôt réduite en
   proportion du moût perdu entre la chaudière et le fermenteur.
+* Ce qui est ajouté au conditionnement (c'est-à-dire le sucre de refermentation) n'est pas compté, car la DI et la DF
+  concernent toutes deux la bière avant son conditionnement.  L'ABV ne comprend donc pas le peu d'alcool supplémentaire
+  apporté par la refermentation en bouteille.
 
 L'efficacité est l'efficacité « de l'installation » : la part de l'extrait potentiel du grain qui finit dans le
 fermenteur.  Elle tient donc déjà compte du moût perdu dans la cuve matière et dans la chaudière.

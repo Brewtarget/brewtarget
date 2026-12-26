@@ -114,6 +114,22 @@
       "$ref": "#/$defs/HopAbsorptionRate",
       "unevaluatedProperties": false
     },
+    //
+    // As in BeerXML (where it is HOP_UTILIZATION), this can be more than 100%.  It is not in BeerJSON.
+    //
+    // It is here, rather than on Recipe, because it is about how the results of a particular set of equipment differ from
+    // what the IBU formula predicts.  So, someone brewing another person's recipe needs to use their own value for this.
+    //
+    // Note that some other things that BeerXML has on EQUIPMENT are not here.  TOP_UP_KETTLE and TOP_UP_WATER are in
+    // `top_up_water` on Recipe.  BOILING_POINT (an extension tag from older versions of Brewken and Brewtarget) is not in
+    // dotBeer, because the temperature at which water boils depends on where the brewer is, rather than on their equipment
+    // or the recipe, so there is no point putting it in a file.
+    //
+    "hop_utilization": {
+      "x-since": "1.3.0",
+      "description": "An adjustment for how efficiently this equipment extracts bitterness from hops, as a percentage of what an IBU formula predicts.  Eg large commercial breweries typically get better utilization than homebrewers, so would have a value of more than 100%.  It can also be used to correct for calculated IBUs being consistently too high or too low.  If absent, 100% (ie no adjustment) is assumed.",
+      "$ref": "Measurement.beer.schema#/$defs/PercentageNoMax"
+    },
     "hlt": {
       "description": "Hot Liquor Tank.  If absent, water is heated in one of the other vessels (eg the kettle), and no loss is assumed.",
       "$ref": "#/$defs/HotSideVessel",

@@ -19,13 +19,15 @@
  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
 #include "database/DatabaseSchemaHelper.h"
 
-#include <algorithm> // For std::sort, std::set_difference, std::max and std::none_of
+#include <algorithm> // For std::sort, std::stable_sort, std::set_difference, std::max and std::none_of
 #include <cmath>     // For std::abs
+#include <initializer_list>
 #include <optional>
 #include <utility>   // For std::pair
 
 #include <QDebug>
 #include <QMessageBox>
+#include <QRegularExpression>
 #include <QSqlDriver>
 #include <QSqlError>
 #include <QSqlField>
@@ -35,10 +37,12 @@
 #include <QVariant>
 
 #include "Application.h"
+#include "PersistentSettings.h"
 #include "database/BtSqlQuery.h"
 #include "database/Database.h"
 #include "database/DbTransaction.h"
 #include "database/ObjectStoreTyped.h"
+#include "model/NamedEntity.h"
 #include "utils/AutoCompare.h"
 
 int constexpr DatabaseSchemaHelper::latestVersion = 25;
@@ -569,6 +573,43 @@ namespace {
    }
 
    /**
+    * \brief Older versions of the software sometimes stored booleans as the text 'true' or 'false'.  (There are a lot
+    *        of examples of this in the default database that was supplied with Brewtarget 2.3.1.)  PostgreSQL doesn't
+    *        allow this, but SQLite does.  It causes problems in SQL queries because SQLite doesn't have a boolean type,
+    *        so uses 1 and 0 instead.  Specifically, neither 'true' nor 'false' is equal to either 1 or 0, and both
+    *        count as false in a CASE expression.
+    *
+    *        So, before we do any other queries using these columns, we need to correct the values.
+    */
+   bool convertTextToBooleans(Database & db, BtSqlQuery & q) {
+      if (db.dbType() != Database::DbType::SQLite) {
+         return true;
+      }
+
+      struct TableAndColumn {
+         char const * table;
+         char const * column;
+      };
+      for (auto const & [table, column] : std::initializer_list<TableAndColumn>{
+              {.table = "equipment"  , .column = "calc_boil_volume"},
+              {.table = "fermentable", .column = "add_after_boil"  },
+              {.table = "fermentable", .column = "is_mashed"       },
+              {.table = "fermentable", .column = "recommend_mash"  },
+              {.table = "mash"       , .column = "equip_adjust"    },
+              {.table = "misc"       , .column = "amount_is_weight"},
+              {.table = "yeast"      , .column = "add_to_secondary"},
+              {.table = "yeast"      , .column = "amount_is_weight"}}) {
+         if (!executeQuery(q,
+                           QString{"UPDATE %1 SET %2 = (lower(%2) = 'true') "
+                                   "WHERE lower(%2) IN ('true', 'false')"}.arg(table, column),
+                           {})) {
+            return false;
+         }
+      }
+      return true;
+   }
+
+   /**
     * \brief This is a lot of schema and data changes to support BeerJSON - or rather the new data structures that
     *        BeerJSON introduces over BeerXML and what else we already had.  We also try to standardise some
     *        serialisations across BeerJSON, DB and UI.
@@ -579,6 +620,10 @@ namespace {
     *        relevant existing columns, but I think we've got enough other change in this update!
     */
    bool migrate_to_11(Database & db, BtSqlQuery & q) {
+      if (!convertTextToBooleans(db, q)) {
+         return false;
+      }
+
       //
       // Some of the bits of SQL would be too cumbersome to build up in-place inside the migrationQueries vector, so
       // we use string streams to do the string construction here.
@@ -968,8 +1013,6 @@ namespace {
          {QString("     UPDATE recipe SET type = 'extract'      WHERE type = 'Extract'     ")},
          {QString("     UPDATE recipe SET type = 'partial mash' WHERE type = 'Partial Mash'")},
          {QString("     UPDATE recipe SET type = 'all grain'    WHERE type = 'All Grain'   ")},
-         {QString("ALTER TABLE recipe ADD COLUMN boil_id         %1 REFERENCES boil         (id)").arg(db.getDbNativeTypeName<int>())},
-         {QString("ALTER TABLE recipe ADD COLUMN fermentation_id %1 REFERENCES fermentation (id)").arg(db.getDbNativeTypeName<int>())},
          {QString("ALTER TABLE recipe ADD COLUMN beer_acidity_ph          %1").arg(db.getDbNativeTypeName<double >())},
          {QString("ALTER TABLE recipe ADD COLUMN apparent_attenuation_pct %1").arg(db.getDbNativeTypeName<double >())},
          //
@@ -985,6 +1028,9 @@ namespace {
          {createBoilStepSql        },
          {createFermentationSql    },
          {createFermentationStepSql},
+         // NB: On PostgreSQL, we can't add a foreign key until the table it refers to exists.  (SQLite doesn't mind.)
+         {QString("ALTER TABLE recipe ADD COLUMN boil_id         %1 REFERENCES boil         (id)").arg(db.getDbNativeTypeName<int>())},
+         {QString("ALTER TABLE recipe ADD COLUMN fermentation_id %1 REFERENCES fermentation (id)").arg(db.getDbNativeTypeName<int>())},
          {QString("INSERT INTO boil ("
                       "name           , "
                       "deleted        , "
@@ -1107,7 +1153,7 @@ namespace {
                                  "step_temp_c, "
                                  "end_temp_c, "
                                  "step_number, "
-                                 "IIF(step_temp_c < end_temp_c, step_temp_c, end_temp_c) AS temperature, "
+                                 "CASE WHEN step_temp_c < end_temp_c THEN step_temp_c ELSE end_temp_c END AS temperature, "
                                  "ROW_NUMBER() OVER ("
                                     "PARTITION BY mash_id "
                                     "ORDER BY step_number DESC"
@@ -1228,7 +1274,7 @@ namespace {
                      "?, "                                                            // deleted
                      "?, "                                                            // display
                      "NULL, "                                                         // step_time_mins
-                     "IIF(recipe.primary_temp > 0.0, recipe.primary_temp, 30.0), "    // end_temp_c
+                     "CASE WHEN recipe.primary_temp > 0.0 THEN recipe.primary_temp ELSE 30.0 END, "    // end_temp_c
                      "NULL, "                                                         // ramp_time_mins
                      "3, "                                                            // step_number
                      "recipe.boil_id, "                                               // boil_id
@@ -1589,7 +1635,7 @@ namespace {
                      "FROM salt"
                   ") AS s "
                   "WHERE salt_in_recipe.salt_id = s.id "
-                  "AND s.addTo == 0"), {QVariant{false}, QVariant{true}}},
+                  "AND s.addTo = 0"), {QVariant{false}, QVariant{true}}},
          //
          // For water both the source and target are volume in liters
          //
@@ -1977,10 +2023,10 @@ namespace {
          {QString("ALTER TABLE fermentable_in_inventory RENAME COLUMN amount TO quantity")},
          {QString("ALTER TABLE        misc_in_inventory RENAME COLUMN amount TO quantity")},
          {QString("ALTER TABLE       yeast_in_inventory RENAME COLUMN quanta TO quantity")},
-         {QString("ALTER TABLE         hop_in_inventory ADD COLUMN         hop_id %1").arg(db.getDbNativeTypeName<QString>())},
-         {QString("ALTER TABLE fermentable_in_inventory ADD COLUMN fermentable_id %1").arg(db.getDbNativeTypeName<QString>())},
-         {QString("ALTER TABLE        misc_in_inventory ADD COLUMN        misc_id %1").arg(db.getDbNativeTypeName<QString>())},
-         {QString("ALTER TABLE       yeast_in_inventory ADD COLUMN       yeast_id %1").arg(db.getDbNativeTypeName<QString>())},
+         {QString("ALTER TABLE         hop_in_inventory ADD COLUMN         hop_id %1").arg(db.getDbNativeTypeName<int>())},
+         {QString("ALTER TABLE fermentable_in_inventory ADD COLUMN fermentable_id %1").arg(db.getDbNativeTypeName<int>())},
+         {QString("ALTER TABLE        misc_in_inventory ADD COLUMN        misc_id %1").arg(db.getDbNativeTypeName<int>())},
+         {QString("ALTER TABLE       yeast_in_inventory ADD COLUMN       yeast_id %1").arg(db.getDbNativeTypeName<int>())},
          {QString("ALTER TABLE         hop_in_inventory ADD COLUMN unit   %1").arg(db.getDbNativeTypeName<QString>())},
          {QString("ALTER TABLE fermentable_in_inventory ADD COLUMN unit   %1").arg(db.getDbNativeTypeName<QString>())},
          {QString("ALTER TABLE        misc_in_inventory ADD COLUMN unit   %1").arg(db.getDbNativeTypeName<QString>())},
@@ -3892,6 +3938,168 @@ namespace {
    }
 
    /**
+    * \brief In various releases (Brewtarget 4.0.0 to 4.0.15 and 5.2.0 to 5.4.1), every accented character in
+    *        DefaultContent001-OriginalDefaultData.xml had been replaced by the three bytes EF BF BD (which is how UTF-8
+    *        encodes U+FFFD REPLACEMENT CHARACTER).  As the file was marked as ISO-8859-1, these got read in as "ï¿½", so
+    *        we ended up with, eg, a style called "Kï¿½lsch".  Here, we repair the records that were read in from those
+    *        files.
+    *
+    *        We can't tell from "ï¿½" what the original character was.  But there are not that many affected words, and
+    *        each damaged word corresponds to only one correct one, so we just need a list of the correct words.  It
+    *        covers all the versions of the file that were released.  Anything else containing "ï¿½" is left alone.
+    */
+   bool repairDefaultContentAccents(BtSqlQuery & q) {
+      static QString const damagedCharacter{"ï¿½"};
+
+      //
+      // We try the longest words first because some short ones could match part of a longer one.  "Nøgne ø" etc are here
+      // because, on its own, a one-letter word would be ambiguous.
+      //
+      static QStringList const correctWords{
+         "Característica", "contribuição", "fermentações", "Blackprinz®", "Reichelbräu", "fermentação", "É excelente",
+         "Austríacos", "Bürgerbräu", "Düsseldorf", "Köstritzer", "Tolerância", "alcoólicas", "aromáticos",
+         "défécation", "floculação", "sulfúricos", "Autêntica", "Barriquée", "Füchschen", "Löwenbräu", "Malzmühle",
+         "Mönchshof", "Naturtrüb", "Schlösser", "Schlüssel", "aplicação", "atenuação", "fenólicos", "kräusened",
+         "maturação", "Clássica", "Hefetrüb", "Münchner", "cítricas", "incrível", "primária", "produção", "sensação",
+         "versátil", "Benoîte", "Curaçao", "Fantôme", "Grains®", "Hofbräu", "Mélilot", "Méthode", "Münster",
+         "Nøgne ø", "balanço", "É capaz", "ésteres", "Erezée", "Kölsch", "Märzen", "Rübæus", "Tröegs", "alemãs",
+         "ambrée", "espaço", "lúpulo", "mantém", "Bière", "Cuvée", "Julöl", "König", "Média", "Rosée", "média",
+         "porém", "Âmbar", "Ótimo", "Bräu", "Früh", "Köln", "Noël", "Nöel", "René", "após", "12°", "até", "são", "°C",
+      };
+
+      static QList<std::pair<QString, QString>> const damagedToCorrect = [] {
+         static QRegularExpression const nonAscii{"[^\\x00-\\x7F]"};
+         QList<std::pair<QString, QString>> replacements;
+         for (QString const & correct : correctWords) {
+            replacements.append({QString{correct}.replace(nonAscii, damagedCharacter), correct});
+         }
+         std::stable_sort(replacements.begin(),
+                          replacements.end(),
+                          [](auto const & lhs, auto const & rhs) { return lhs.first.size() > rhs.first.size(); });
+         return replacements;
+      }();
+
+      //
+      // These are the only columns that are affected.  (PROFILE in BeerXML is stored in the flavor column.)
+      //
+      struct TableAndColumn {
+         QString tableName;
+         QString columnName;
+      };
+      for (auto const & [tableName, columnName] : {TableAndColumn{"style"      , "name"       },
+                                                   TableAndColumn{"style"      , "examples"   },
+                                                   TableAndColumn{"style"      , "flavor"     },
+                                                   TableAndColumn{"style"      , "ingredients"},
+                                                   TableAndColumn{"style"      , "notes"      },
+                                                   TableAndColumn{"fermentable", "notes"      },
+                                                   TableAndColumn{"yeast"      , "best_for"   },
+                                                   TableAndColumn{"yeast"      , "notes"      }}) {
+         bool const isName = (columnName == "name");
+         if (!executeQuery(q, QString{"SELECT id, %1 FROM %2 ORDER BY id"}.arg(columnName, tableName), {})) {
+            return false;
+         }
+         QMap<int, QString> damagedValues;
+         QSet<QString> undamagedValues;
+         while (q.next()) {
+            QString const value = q.value(1).toString();
+            if (value.contains(damagedCharacter)) {
+               damagedValues.insert(q.value(0).toInt(), value);
+            } else if (isName) {
+               undamagedValues.insert(value);
+            }
+         }
+
+         QVector<QueryAndParameters> updateQueries;
+         for (auto const & [id, damagedValue] : damagedValues.asKeyValueRange()) {
+            QString value = damagedValue;
+            for (auto const & [damaged, correct] : damagedToCorrect) {
+               value.replace(damaged, correct);
+            }
+            if (value == damagedValue) {
+               continue;
+            }
+            if (isName) {
+               //
+               // The user might well already have, eg, "Kölsch" from another version of the default content.  In that case we
+               // do the same as we would when importing, ie call the repaired one "Kölsch (1)".
+               //
+               while (undamagedValues.contains(value)) {
+                  NamedEntity::modifyClashingName(value);
+               }
+               undamagedValues.insert(value);
+               qInfo() << Q_FUNC_INFO << "Renaming" << tableName << "#" << id << "from" << damagedValue << "to" << value;
+            }
+            updateQueries.append({QString{"UPDATE %1 SET %2 = ? WHERE id = ?"}.arg(tableName, columnName),
+                                  {QVariant{value}, QVariant{id}}});
+         }
+         if (!executeSqlQueries(q, updateQueries)) {
+            return false;
+         }
+      }
+      return true;
+   }
+
+   /**
+    * \brief The boiling point of water used to be a field on equipment.  It's now a setting.  So, before we drop the
+    *        column, if the user had changed the value from the default of 100°C, we use it for the setting.  (We ignore
+    *        values, such as 0, that are outside the range allowed in \c OptionDialog.)
+    */
+   bool copyBoilingPointToSettings(BtSqlQuery & q) {
+      //
+      // In practice, we don't expect the user to have more than one non-default value, unless they brew in more than
+      // one place.  But, if they do, the best guess is the one that's used by the most recipes.  (After that, we use
+      // the equipment ID just so that the result is predictable.)
+      //
+      if (!executeQuery(q,
+                        "SELECT boiling_point FROM equipment "
+                        "WHERE boiling_point BETWEEN 70.0 AND 102.0 AND ABS(boiling_point - 100.0) > 0.01 "
+                        "ORDER BY (SELECT COUNT(*) FROM recipe WHERE recipe.equipment_id = equipment.id) DESC, id",
+                        {})) {
+         return false;
+      }
+      QList<double> values;
+      while (q.next()) {
+         double const boilingPoint_c = q.value(0).toDouble();
+         if (!values.contains(boilingPoint_c)) {
+            values.append(boilingPoint_c);
+         }
+      }
+      if (values.isEmpty()) {
+         return true;
+      }
+      if (PersistentSettings::contains_ck(PersistentSettings::Names::boilingPoint_c)) {
+         // Eg the user is upgrading an old database but has already used this version with another one
+         qInfo() <<
+            Q_FUNC_INFO << "Ignoring boiling point(s)" << values << "on equipment as the setting is already" <<
+            PersistentSettings::value_ck(PersistentSettings::Names::boilingPoint_c).toDouble();
+         return true;
+      }
+      qInfo() << Q_FUNC_INFO << "Setting boiling point of water to" << values.first() << "from values on equipment:" << values;
+      PersistentSettings::insert_ck(PersistentSettings::Names::boilingPoint_c, values.first());
+      return true;
+   }
+
+   /**
+    * \brief On fermentable, we're about to merge supplier into producer.  If a fermentable has different values for the
+    *        two, we'll lose the supplier, so we log it.
+    */
+   bool logSuppliersToDrop(BtSqlQuery & q) {
+      if (!executeQuery(q,
+                        "SELECT id, name, supplier, producer FROM fermentable "
+                        "WHERE COALESCE(supplier, '') <> '' AND COALESCE(producer, '') <> '' AND supplier <> producer "
+                        "ORDER BY id",
+                        {})) {
+         return false;
+      }
+      while (q.next()) {
+         qWarning() <<
+            Q_FUNC_INFO << "Dropping supplier" << q.value(2).toString() << "from fermentable #" << q.value(0).toInt() <<
+            "(" << q.value(1).toString() << ") as producer is" << q.value(3).toString();
+      }
+      return true;
+   }
+
+   /**
     * \brief Some numeric fields that used to default to 0 are now optional (ie can be "not set"):
     *          - Recipe::tasteRating, Recipe::carbonationTemp_c, Recipe::primingSugarEquiv, Recipe::kegPrimingFactor
     *          - Style::ogMin, Style::ogMax, Style::fgMin, Style::fgMax, Style::ibuMin, Style::ibuMax,
@@ -3908,9 +4116,24 @@ namespace {
     *        Similarly, every fermentable now needs a yield (as enforced by the fermentable editor and required by
     *        dotBeer).
     *
-    *        Also fix some errors in how we store money amounts for certain currencies.
+    *        Move top-up water from equipment to recipe -- see comments in model/Recipe.h.  Move the boiling point of
+    *        water from equipment to a setting -- see PhysicalConstants::boilingPointOfWater_c.
+    *
+    *        Remove sparge temperature and pH from mash, as they are already on the sparge steps -- see comments in
+    *        model/Mash.h.
+    *
+    *        Merge supplier into producer on fermentable.  Supplier is a BeerXML field that, in our default content at
+    *        least, we used for the maltster.  BeerJSON made the same change (in
+    *        https://github.com/beerjson/beerjson/pull/135).  Who you bought something from is on the stock purchase.
+    *
+    *        Also fix some errors in how we store money amounts for certain currencies, and in the default content
+    *        (including repairing damaged accented characters in records read in from some versions of it).
     */
    bool migrate_to_25([[maybe_unused]] Database & db, BtSqlQuery & q) {
+      if (!copyBoilingPointToSettings(q) || !logSuppliersToDrop(q)) {
+         return false;
+      }
+
       QVector<QueryAndParameters> const migrationQueries{
          //
          // These are the fields that now become optional
@@ -3938,12 +4161,53 @@ namespace {
          {QString("UPDATE instruction SET interval_mins = NULL WHERE interval_mins = 0")},
 
          //
+         // The temperature and pH of the sparge are now only on the sparge steps, and not on the mash as well.
+         //
+         // Every step already has a temperature so, usually, we have nothing to do for that.  The exception is that
+         // older versions of the software could give a sparge step a temperature of 0°C, which really means "not set".
+         //
+         // We only copy the pH if the sparge step doesn't already have one.  We ignore 0 and 7, as both are
+         // placeholders: we used to set the pH to 0 on a new mash, and it is 7 on every mash that was in our original
+         // default content.
+         //
+         {QString("UPDATE mash_step "
+                  "SET step_temp_c = (SELECT sparge_temp FROM mash WHERE mash.id = mash_step.mash_id) "
+                  "WHERE mstype IN ('sparge', 'drain mash tun') AND step_temp_c = 0 "
+                  "AND mash_id IN (SELECT id FROM mash WHERE sparge_temp > 0)")},
+         {QString("UPDATE mash_step "
+                  "SET start_acidity_ph = (SELECT ph FROM mash WHERE mash.id = mash_step.mash_id) "
+                  "WHERE mstype IN ('sparge', 'drain mash tun') AND start_acidity_ph IS NULL "
+                  "AND mash_id IN (SELECT id FROM mash WHERE ph > 0 AND ph <> 7)")},
+         {QString("ALTER TABLE mash DROP COLUMN sparge_temp")},
+         {QString("ALTER TABLE mash DROP COLUMN ph")},
+
+         //
+         // Move top-up water from equipment to recipe.  As above, a value of 0 becomes NULL.
+         //
+         {QString("ALTER TABLE recipe ADD COLUMN top_up_kettle_l %1").arg(db.getDbNativeTypeName<double>())},
+         {QString("ALTER TABLE recipe ADD COLUMN top_up_fv_l     %1").arg(db.getDbNativeTypeName<double>())},
+         {QString("UPDATE recipe SET "
+                  "top_up_kettle_l = (SELECT NULLIF(top_up_kettle, 0) FROM equipment WHERE equipment.id = recipe.equipment_id), "
+                  "top_up_fv_l     = (SELECT NULLIF(top_up_water , 0) FROM equipment WHERE equipment.id = recipe.equipment_id)")},
+         {QString("ALTER TABLE equipment DROP COLUMN top_up_kettle")},
+         {QString("ALTER TABLE equipment DROP COLUMN top_up_water")},
+         // We've already dealt with this one -- see copyBoilingPointToSettings
+         {QString("ALTER TABLE equipment DROP COLUMN boiling_point")},
+
+         //
          // Drop columns we don't use (from instruction) or no longer support (from fermentable)
          //
          {QString("ALTER TABLE instruction DROP COLUMN has_timer")},
          {QString("ALTER TABLE instruction DROP COLUMN timer_value")},
          {QString("ALTER TABLE instruction DROP COLUMN completed")},
          {QString("ALTER TABLE fermentable DROP COLUMN ibu_gal_per_lb")},
+
+         //
+         // Merge supplier into producer on fermentable
+         //
+         {QString("UPDATE fermentable SET producer = supplier "
+                  "WHERE COALESCE(producer, '') = '' AND COALESCE(supplier, '') <> ''")},
+         {QString("ALTER TABLE fermentable DROP COLUMN supplier")},
 
          //
          // Add packet size to yeast.  Existing yeasts don't have a packet size, so packet_size_quantity is NULL.  The
@@ -3955,6 +4219,23 @@ namespace {
          {QString("UPDATE yeast SET packet_size_unit = ?"), {QVariant{QString{"kilograms"}}}},
 
          //
+         // Previously, when you added a yeast to a recipe, it was, by default, added in the mash.  This didn't matter,
+         // as we didn't use the stage of yeast additions in any calculations.  But now we take a yeast added in the
+         // mash to be a souring culture, so it doesn't affect the final gravity (see Recipe::fermentingYeastAdditions).
+         // So we move such yeasts to fermentation, except where it's plausible that the user really did mean to add
+         // them in the mash.  (The step, if there is one, is a mash step, so wouldn't make sense for fermentation.)
+         //
+         {QString("UPDATE yeast_in_recipe SET stage = 'add_to_fermentation', step = NULL "
+                  "WHERE stage = 'add_to_mash' "
+                  "AND yeast_id NOT IN (SELECT id FROM yeast WHERE ytype IN ('bacteria', 'lacto', 'pedio', "
+                                                                           "'mixed-culture', 'spontaneous'))")},
+         //
+         // Similarly, a negative attenuation in a brew log (from measured FG being more than measured OG) is now "not
+         // known" -- see BrewLog::calculateAttenuation_pct
+         //
+         {QString("UPDATE brew_log SET computed_attenuation_pct = 0 WHERE computed_attenuation_pct < 0")},
+
+         //
          // Every fermentable now needs at least one of fine grind yield, coarse grind yield and potential yield (see
          // Fermentable::hasYield).  Where a fermentable has none of these (eg rice hulls, because, for a while, we read
          // in YIELD of 0 in BeerXML, including in our own default content, as "not set"), we set the fine grind yield
@@ -3964,6 +4245,23 @@ namespace {
                   "WHERE fine_grind_yield_pct IS NULL "
                   "AND coarse_grind_yield_pct IS NULL "
                   "AND potential_yield_sg IS NULL")},
+
+         //
+         // Correct some errors in our default content.  The first two of these are not valid values, so, if you
+         // exported the hop or the style to a dotBeer file, you could not read the file back in.
+         //
+         //    - The Marynka hop had 103% farnesene.  This is presumably a typo for "1-3", which is what John I. Haas
+         //      has -- see https://www.johnihaas.com/wp-content/uploads/2015/01/Marynka.pdf.
+         //    - The gravities for the IPA Argenta style had no decimal point (eg 1055 instead of 1.055).
+         //    - The Spooky Saison yeast had a maximum temperature of 0°F.  It should be 86°F (30°C) -- see
+         //      https://escarpmentlabs.com/products/spooky-saison.
+         //
+         {QString("UPDATE hop SET farnesene_pct = 2 WHERE farnesene_pct = 103")},
+         {QString("UPDATE style SET og_min = og_min / 1000.0 WHERE og_min > 900")},
+         {QString("UPDATE style SET og_max = og_max / 1000.0 WHERE og_max > 900")},
+         {QString("UPDATE style SET fg_min = fg_min / 1000.0 WHERE fg_min > 900")},
+         {QString("UPDATE style SET fg_max = fg_max / 1000.0 WHERE fg_max > 900")},
+         {QString("UPDATE yeast SET max_temperature = 30 WHERE name = 'Spooky Saison' AND max_temperature < 0")},
       };
       //
       // In earlier versions of the code, it was possible to create a purchase with neither date ordered nor date
@@ -4030,7 +4328,9 @@ namespace {
             );
          }
       }
-      return executeSqlQueries(q, migrationQueries) && executeSqlQueries(q, stockPurchaseQueries);
+      return executeSqlQueries(q, migrationQueries) &&
+             executeSqlQueries(q, stockPurchaseQueries) &&
+             repairDefaultContentAccents(q);
    }
 
    //
@@ -4147,8 +4447,8 @@ bool DatabaseSchemaHelper::create(Database & database, QSqlDatabase connection) 
    // Create the settings table manually, since it's only used in a couple of places (this file and
    // DefaultContentLoader.cpp).
    //
-   // Note that we changed the settings table in version 11 of the schema (DatabaseSchemaHelper::latestVersion == 11).  What
-   // we create here is the new version of that table.
+   // Note that we changed the settings table in version 11 of the schema (DatabaseSchemaHelper::latestVersion == 11).
+   // What we create here is the new version of that table.
    //
    QVector<QueryAndParameters> const setUpQueries{
       {QString("CREATE TABLE settings (id %1, "
@@ -4167,9 +4467,7 @@ bool DatabaseSchemaHelper::create(Database & database, QSqlDatabase connection) 
 
    // If we got here, everything went well, so we can commit the DB transaction now, otherwise it will have aborted when
    // we returned from an error branch above.
-   dbTransaction.commit();
-
-   return true;
+   return dbTransaction.commit();
 }
 
 bool DatabaseSchemaHelper::migrate(Database & database, int oldVersion, int const newVersion, QSqlDatabase connection) {
@@ -4187,7 +4485,21 @@ bool DatabaseSchemaHelper::migrate(Database & database, int oldVersion, int cons
    // By the magic of RAII, this will abort if we exit this function (including by throwing an exception) without
    // having called dbTransaction.commit().  (It will also turn foreign keys back on either way -- whether the
    // transaction is committed or rolled back.)
-   DbTransaction dbTransaction{database, connection, "Migrate", DbTransaction::DISABLE_FOREIGN_KEYS};
+   //
+   // On SQLite, foreign keys need to be off, because some changes can only be made by creating a new version of a
+   // table, copying everything across, and dropping the old one.  If foreign keys were on, then dropping the old table
+   // would count as deleting all its rows, which isn't allowed if anything refers to them.  See
+   // https://www.sqlite.org/lang_altertable.html#otheralter.
+   //
+   // On PostgreSQL, an ordinary database user isn't allowed to turn foreign keys off, so we have to leave them on.
+   // This means that no query in a migration can break a foreign key, even temporarily.  (Deferring the checks until
+   // the end of the transaction would not help, as PostgreSQL does not let you alter a table that has checks pending.)
+   // We test this in DatabaseTests::testUpgradePostgreSql.
+   //
+   DbTransaction::SpecialBehaviours const specialBehaviours =
+      (database.dbType() == Database::DbType::SQLite) ? DbTransaction::SpecialBehaviour::DISABLE_FOREIGN_KEYS :
+                                                        DbTransaction::SpecialBehaviours{};
+   DbTransaction dbTransaction{database, connection, "Migrate", specialBehaviours};
 
    for ( ; oldVersion < newVersion && ret; ++oldVersion) {
       ret &= migrateNext(database, oldVersion, connection);
@@ -4242,23 +4554,88 @@ int DatabaseSchemaHelper::schemaVersion(QSqlDatabase & db) {
    return -1;
 }
 
-[[nodiscard]] bool DatabaseSchemaHelper::copyToNewDatabase(Database & newDatabase, QSqlDatabase & connectionNew) {
+bool DatabaseSchemaHelper::copyToNewDatabase(QSqlDatabase const & connectionOld,
+                                             Database & newDatabase,
+                                             QSqlDatabase & connectionNew,
+                                             QTextStream & userMessage) {
 
-   // this is to prevent us from over-writing or doing heavens knows what to an existing db
+   // This is to prevent us from over-writing or doing heavens knows what to an existing db
    if (connectionNew.tables().contains(QLatin1String("settings"))) {
       qWarning() << Q_FUNC_INFO << "It appears the database is already configured.";
+      if (newDatabase.dbType() == Database::DbType::SQLite) {
+         userMessage << QObject::tr(
+            "There is already a database in %1.\n\n"
+            "If you want to use the data that is already there, try again and say No to transferring your data.  "
+            "Otherwise, please move or rename that file first."
+         ).arg(connectionNew.databaseName());
+      } else {
+         userMessage << QObject::tr(
+            "Database \"%1\" already contains %2 tables (perhaps from an earlier attempt to transfer your data).\n\n"
+            "If you want to use the data that is already there, try again and say No to transferring your data.  "
+            "Otherwise, please use an empty database."
+         ).arg(connectionNew.databaseName(), CONFIG_APPLICATION_NAME_UC);
+      }
       return false;
    }
 
-   // The crucial bit is creating the new tables in the new DB.  Once that is done then, assuming disabling of foreign
-   // keys works OK, it should be turn-the-handle to write out all the data.
-   if (!DatabaseSchemaHelper::create(newDatabase, connectionNew)) {
-      qCritical() << Q_FUNC_INFO << "Error creating tables in new DB";
-      return false;
-   }
+   BtSqlQuery::clearMostRecentError();
 
-   if (!WriteAllObjectStoresToNewDb(newDatabase, connectionNew)) {
-      qCritical() << Q_FUNC_INFO << "Error writing data to new DB";
+   //
+   // We want creating the tables and writing the data to succeed or fail as a whole.  Otherwise, if there were a
+   // problem writing the data, we would leave behind a set of empty tables, and it would not be possible to try again.
+   // (Both SQLite and PostgreSQL allow tables to be created inside a transaction.)
+   //
+   // We write things out in an arbitrary order, so foreign keys will not all be valid until we have finished.
+   //
+   // By the magic of RAII, this will abort if we exit this function (including by throwing an exception) without
+   // having called dbTransaction.commit().
+   //
+   DbTransaction dbTransaction{newDatabase,
+                               connectionNew,
+                               "DatabaseSchemaHelper::copyToNewDatabase",
+                               DbTransaction::SpecialBehaviour::DEFER_FOREIGN_KEYS};
+
+   auto const copyEverything = [&]() {
+      if (!dbTransaction.isOk()) {
+         qCritical() << Q_FUNC_INFO << "Error starting transaction on new DB";
+         return false;
+      }
+
+      if (!DatabaseSchemaHelper::create(newDatabase, connectionNew)) {
+         qCritical() << Q_FUNC_INFO << "Error creating tables in new DB";
+         return false;
+      }
+
+      if (!WriteAllObjectStoresToNewDb(newDatabase, connectionNew)) {
+         qCritical() << Q_FUNC_INFO << "Error writing data to new DB";
+         return false;
+      }
+
+      //
+      // The settings table is not in an object store, and create() will have set the default content version to 0.  If
+      // we left it like that then, the next time the program is run, the user would be asked about adding all the
+      // default content again.
+      //
+      int const defaultContentVersion = DatabaseSchemaHelper::getDefaultContentVersionFromDb(connectionOld);
+      if (defaultContentVersion > 0 &&
+          !DatabaseSchemaHelper::setDefaultContentVersionFromDb(connectionNew, defaultContentVersion)) {
+         qCritical() << Q_FUNC_INFO << "Error setting default content version in new DB";
+         return false;
+      }
+
+      // If there are any invalid foreign keys, this is where we'll find out
+      if (!dbTransaction.commit()) {
+         qCritical() << Q_FUNC_INFO << "Error committing data to new DB";
+         return false;
+      }
+
+      return true;
+   };
+
+   if (!copyEverything()) {
+      // Errors starting or committing a transaction are on the connection.  All others are on a query.
+      QString const queryError = BtSqlQuery::mostRecentError();
+      userMessage << (queryError.isEmpty() ? connectionNew.lastError().text() : queryError);
       return false;
    }
 

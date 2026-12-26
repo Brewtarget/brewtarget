@@ -150,6 +150,7 @@ AboutDialog::AboutDialog(QWidget * parent) :
          "  <li>2016      Mike Evans &lt;mikee@saxicola.co.uk&gt;</li>"
          "  <li>2010-2023 Mik Firestone &lt;mikfire@gmail.com&gt;</li>"
          "  <li>2016      Mikhail Gorbunov &lt;mikhail@sirena2000.ru&gt;</li>"
+         "  <li>2026      Mikhail Nezhinsky &lt;mikhail.nezhinsky@gmail.com&gt;</li>"
          //     2016      mik <mik@suse.ztech.us>                            // Incomplete name
          "  <li>2016      Mitch Lillie &lt;mitch@mitchlillie.com&gt;</li>"
          "  <li>2017      Padraic Stack &lt;padraic.stack@gmail.com>&gt;</li>"
@@ -158,6 +159,7 @@ AboutDialog::AboutDialog(QWidget * parent) :
          "  <li>2009-2018 Philip Greggory Lee &lt;rocketman768@gmail.com&gt;</li>"
          //     2011      przybysh                                           // Commit is "przybysh <unsure>"
          //     2018      Priceless Brewing <shadowchao99@gmail.com>         // Probably https://pricelessbrewing.github.io/ = Mark, but don't have second name
+         "  <li>2026      Rodrigo F Andreoli &lt;rodrigoandriollo@gmail.com&gt;</li>"
          "  <li>2009-2010 Rob Taylor &lt;robtaylor@floopily.org&gt;</li>"
          "  <li>2016-2018 Ryan Hoobler &lt;rhoob@yahoo.com&gt;</li>"         // Probably https://github.com/rhoob
          "  <li>2014-2015 Samuel Östling &lt;MrOstling@gmail.com&gt;</li>"

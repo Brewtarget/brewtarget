@@ -103,13 +103,10 @@ EquipmentEditor::EquipmentEditor(QWidget* parent, QString const editorName) :
       EDITOR_FIELD_NORM(Equipment, label_hopAbsorptionPellet     , lineEdit_hopAbsorptionPellet     , Equipment::hopAbsorptionPellet_LKg     ),
       EDITOR_FIELD_NORM(Equipment, label_hopAbsorptionLeaf       , lineEdit_hopAbsorptionLeaf       , Equipment::hopAbsorptionLeaf_LKg       ),
       EDITOR_FIELD_NORM(Equipment, label_mashTunWeight           , lineEdit_mashTunWeight           , Equipment::mashTunWeight_kg            ),
-      EDITOR_FIELD_NORM(Equipment, label_boilingPoint            , lineEdit_boilingPoint            , Equipment::boilingPoint_c           , 1),
-      EDITOR_FIELD_NORM(Equipment, label_fvBatchSize      , lineEdit_fvBatchSize      , Equipment::fvBatchSize_l        ),
+      EDITOR_FIELD_NORM(Equipment, label_fvBatchSize             , lineEdit_fvBatchSize             , Equipment::fvBatchSize_l               ),
       EDITOR_FIELD_NORM(Equipment, label_kettleBoilSize          , lineEdit_kettleBoilSize          , Equipment::kettleBoilSize_l            ),
       EDITOR_FIELD_NORM(Equipment, label_kettleEvaporationPerHour, lineEdit_kettleEvaporationPerHour, Equipment::kettleEvaporationPerHour_l  ),
       EDITOR_FIELD_NORM(Equipment, label_lauterTunDeadspaceLoss  , lineEdit_lauterTunDeadspaceLoss  , Equipment::lauterTunDeadspaceLoss_l    ),
-      EDITOR_FIELD_NORM(Equipment, label_topUpKettle             , lineEdit_topUpKettle             , Equipment::topUpKettle_l               ),
-      EDITOR_FIELD_NORM(Equipment, label_topUpWater              , lineEdit_topUpWater              , Equipment::topUpWater_l                ),
       EDITOR_FIELD_NORM(Equipment, label_kettleTrubChillerLoss   , lineEdit_kettleTrubChillerLoss   , Equipment::kettleTrubChillerLoss_l     ),
       EDITOR_FIELD_NORM(Equipment, label_mashTunVolume           , lineEdit_mashTunVolume           , Equipment::mashTunVolume_l             ),
       // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞
@@ -117,7 +114,7 @@ EquipmentEditor::EquipmentEditor(QWidget* parent, QString const editorName) :
       EDITOR_FIELD_NORM(Equipment, label_mashTunType             , lineEdit_mashTunType             , Equipment::mashTunType                 ),
       EDITOR_FIELD_NORM(Equipment, label_lauterTunType           , lineEdit_lauterTunType           , Equipment::lauterTunType               ),
       EDITOR_FIELD_NORM(Equipment, label_kettleType              , lineEdit_kettleType              , Equipment::kettleType                  ),
-      EDITOR_FIELD_NORM(Equipment, label_fvType           , lineEdit_fvType           , Equipment::fvType               ),
+      EDITOR_FIELD_NORM(Equipment, label_fvType                  , lineEdit_fvType                  , Equipment::fvType                      ),
       EDITOR_FIELD_NORM(Equipment, label_agingVesselType         , lineEdit_agingVesselType         , Equipment::agingVesselType             ),
       EDITOR_FIELD_NORM(Equipment, label_packagingVesselType     , lineEdit_packagingVesselType     , Equipment::packagingVesselType         ),
       EDITOR_FIELD_NORM(Equipment, label_hltVolume               , lineEdit_hltVolume               , Equipment::hltVolume_l                 ),
@@ -128,7 +125,7 @@ EquipmentEditor::EquipmentEditor(QWidget* parent, QString const editorName) :
       EDITOR_FIELD_NORM(Equipment, label_packagingVesselVolume   , lineEdit_packagingVesselVolume   , Equipment::packagingVesselVolume_l     ),
       EDITOR_FIELD_NORM(Equipment, label_hltLoss                 , lineEdit_hltLoss                 , Equipment::hltLoss_l                   ),
       EDITOR_FIELD_NORM(Equipment, label_mashTunLoss             , lineEdit_mashTunLoss             , Equipment::mashTunLoss_l               ),
-      EDITOR_FIELD_NORM(Equipment, label_fvLoss           , lineEdit_fvLoss           , Equipment::fvLoss_l             ),
+      EDITOR_FIELD_NORM(Equipment, label_fvLoss                  , lineEdit_fvLoss                  , Equipment::fvLoss_l                    ),
       EDITOR_FIELD_NORM(Equipment, label_agingVesselLoss         , lineEdit_agingVesselLoss         , Equipment::agingVesselLoss_l           ),
       EDITOR_FIELD_NORM(Equipment, label_packagingVesselLoss     , lineEdit_packagingVesselLoss     , Equipment::packagingVesselLoss_l       ),
       EDITOR_FIELD_NORM(Equipment, label_kettleOutflowPerMinute  , lineEdit_kettleOutflowPerMinute  , Equipment::kettleOutflowPerMinute_l    ),
@@ -144,21 +141,21 @@ EquipmentEditor::EquipmentEditor(QWidget* parent, QString const editorName) :
 
    // Connect all the boxen
 #if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
-   connect(this->checkBox_showHlt                  , &QCheckBox::checkStateChanged, this, &EquipmentEditor::hideOrShowOptionalVessels);
-   connect(this->checkBox_showMashTun              , &QCheckBox::checkStateChanged, this, &EquipmentEditor::hideOrShowOptionalVessels);
-   connect(this->checkBox_showLauterTun            , &QCheckBox::checkStateChanged, this, &EquipmentEditor::hideOrShowOptionalVessels);
-   connect(this->checkBox_showAgingVessel          , &QCheckBox::checkStateChanged, this, &EquipmentEditor::hideOrShowOptionalVessels);
-   connect(this->checkBox_showPackagingVessel      , &QCheckBox::checkStateChanged, this, &EquipmentEditor::hideOrShowOptionalVessels);
-   connect(this->checkBox_defaultEquipment         , &QCheckBox::checkStateChanged, this, &EquipmentEditor::updateDefaultEquipment   );
+   connect(this->checkBox_showHlt            , &QCheckBox::checkStateChanged, this, &EquipmentEditor::hideOrShowOptionalVessels);
+   connect(this->checkBox_showMashTun        , &QCheckBox::checkStateChanged, this, &EquipmentEditor::hideOrShowOptionalVessels);
+   connect(this->checkBox_showLauterTun      , &QCheckBox::checkStateChanged, this, &EquipmentEditor::hideOrShowOptionalVessels);
+   connect(this->checkBox_showAgingVessel    , &QCheckBox::checkStateChanged, this, &EquipmentEditor::hideOrShowOptionalVessels);
+   connect(this->checkBox_showPackagingVessel, &QCheckBox::checkStateChanged, this, &EquipmentEditor::hideOrShowOptionalVessels);
+   connect(this->checkBox_defaultEquipment   , &QCheckBox::checkStateChanged, this, &EquipmentEditor::updateDefaultEquipment   );
 #else
-   connect(this->checkBox_showHlt                  , &QCheckBox::stateChanged     , this, &EquipmentEditor::hideOrShowOptionalVessels);
-   connect(this->checkBox_showMashTun              , &QCheckBox::stateChanged     , this, &EquipmentEditor::hideOrShowOptionalVessels);
-   connect(this->checkBox_showLauterTun            , &QCheckBox::stateChanged     , this, &EquipmentEditor::hideOrShowOptionalVessels);
-   connect(this->checkBox_showAgingVessel          , &QCheckBox::stateChanged     , this, &EquipmentEditor::hideOrShowOptionalVessels);
-   connect(this->checkBox_showPackagingVessel      , &QCheckBox::stateChanged     , this, &EquipmentEditor::hideOrShowOptionalVessels);
-   connect(this->checkBox_defaultEquipment         , &QCheckBox::stateChanged     , this, &EquipmentEditor::updateDefaultEquipment   );
+   connect(this->checkBox_showHlt            , &QCheckBox::stateChanged     , this, &EquipmentEditor::hideOrShowOptionalVessels);
+   connect(this->checkBox_showMashTun        , &QCheckBox::stateChanged     , this, &EquipmentEditor::hideOrShowOptionalVessels);
+   connect(this->checkBox_showLauterTun      , &QCheckBox::stateChanged     , this, &EquipmentEditor::hideOrShowOptionalVessels);
+   connect(this->checkBox_showAgingVessel    , &QCheckBox::stateChanged     , this, &EquipmentEditor::hideOrShowOptionalVessels);
+   connect(this->checkBox_showPackagingVessel, &QCheckBox::stateChanged     , this, &EquipmentEditor::hideOrShowOptionalVessels);
+   connect(this->checkBox_defaultEquipment   , &QCheckBox::stateChanged     , this, &EquipmentEditor::updateDefaultEquipment   );
 #endif
-   connect(this->pushButton_absorption             , &QAbstractButton::clicked    , this, &EquipmentEditor::resetAbsorption          );
+   connect(this->pushButton_absorption       , &QAbstractButton::clicked    , this, &EquipmentEditor::resetAbsorption          );
 
    return;
 }

@@ -23,7 +23,7 @@
 #
 id:  @CONFIG_APPLICATION_ID@
 runtime: org.kde.Platform   # Using KDE here gives us Qt libraries
-runtime-version: "6.11"     # Should match runtimeVersion in scripts/btContainerApps.py
+runtime-version: "@CONFIG_FLATPAK_KDE_VERSION@"     # Set in meson.build
 sdk: org.kde.Sdk            # SDK needs to correspond with runtime
 command: @CONFIG_APPLICATION_NAME_LC@     # This is just the executable called to run the application -- in our case the
                                           # application itself
@@ -122,10 +122,13 @@ modules:
      # scripts won't be able to deduce it.  TBD: We could probably skip the subdirectory install and rely only on the
      # system-wide one.
      #
+     # The BLAZE_ flags should match those in `btDependencies.py`.  In particular, we don't want to build Blaze's own
+     # tests or its "contrib" programs, as we don't use them, and any compile error in them would break our build.
+     #
      buildsystem: simple
      build-commands:
        - rm -rf ./third-party/blaze/build
-       - cmake -S ./third-party/blaze -B ./third-party/blaze/build -DCMAKE_BUILD_TYPE:STRING=Release -DBLAZE_TESTS:BOOL=ON -DBLAZE_BENCHMARK:BOOL=OFF -DBLAZE_CONTRIB:BOOL=ON -DBLAZE_DOCS:BOOL=OFF -DBUILD_SHARED_LIBS:BOOL=OFF -DCMAKE_COMPILE_WARNING_AS_ERROR:BOOL=OFF -DBLAZE_TEST:BOOL=OFF
+       - cmake -S ./third-party/blaze -B ./third-party/blaze/build -DCMAKE_BUILD_TYPE:STRING=Release -DBLAZE_BENCHMARK:BOOL=OFF -DBLAZE_CONTRIB:BOOL=OFF -DBLAZE_DOCS:BOOL=OFF -DBUILD_SHARED_LIBS:BOOL=OFF -DCMAKE_COMPILE_WARNING_AS_ERROR:BOOL=OFF -DBLAZE_TEST:BOOL=OFF
        - cmake --build ./third-party/blaze/build --config Release --parallel 4
        - cmake --install ./third-party/blaze/build --prefix ./third-party/blaze/build/dist --config Release --verbose --component sourcemeta_core
        - cmake --install ./third-party/blaze/build --prefix ./third-party/blaze/build/dist --config Release --verbose --component sourcemeta_core_dev

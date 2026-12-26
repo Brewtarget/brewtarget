@@ -46,11 +46,19 @@ private:
    std::unique_ptr<impl> pimpl;
 
 private slots:
-   //! \brief Verify standard all-grain recipe calculates properly
+   //! \brief Verify a simple all-grain recipe against independently-calculated OG, FG, ABV, energy, color and IBU
    void recipeCalcTest_allGrain();
 
    //! \brief Verify post-boil losses do not affect OG
    void postBoilLossOgTest();
+
+   /**
+    * \brief Verify that the calculated results (OG, FG, IBU, etc) for all the recipes in the default content are the same
+    *        as those in \c testData/defaultRecipeResults.csv.  This is to catch unintended changes.  If a change is
+    *        intended, then running this test with environment variable DEFAULT_RECIPE_RESULTS_FILE set will write a new
+    *        version of the file.  The diff will then show the effect of the change on a wide range of recipes.
+    */
+   void testDefaultRecipes();
 
    /**
     * \brief Verify that the timing of boil additions (including post-boil/whirlpool additions and additions with a
@@ -258,6 +266,24 @@ private slots:
     *        negative yield.
     */
    void testPotentialYield();
+
+   /**
+    * \brief Check the effect of \c Recipe::topUpKettle_l and \c Recipe::topUpFv_l on volumes, including what we assume
+    *        when they are not set
+    */
+   void testTopUpWater();
+
+   /**
+    * \brief Check that a newly-added yeast is used in the FG calculation and the instructions, and that we only treat
+    *        yeast added in the mash as a souring culture if there is something else to ferment the beer
+    */
+   void testYeastAdditionStage();
+
+   /**
+    * \brief Check that priming sugar, ie a fermentable added at packaging, does not affect the calculated OG, FG and
+    *        ABV, nor the efficiency calculated from the OG measured on brew day
+    */
+   void testPrimingSugar();
 };
 
 #endif

@@ -47,9 +47,14 @@
 #include "model/Water.h"
 #include "model/Yeast.h"
 #include "serialization/ImportExport.h"
+#include "serialization/xml/BeerXmlPreprocessor.h"
+#include "serialization/xml/BeerXmlRepairer.h"
+#include "serialization/xml/XmlAmountRecord.h"
 #include "serialization/xml/XmlErrorHandler.h"
 #include "serialization/xml/XmlCoding.h"
 #include "serialization/xml/XmlRecord.h"
+#include "serialization/xml/XmlEquipmentRecord.h"
+#include "serialization/xml/XmlStyleRecord.h"
 
 //
 // Variables and constant definitions that we need only in this file
@@ -62,6 +67,11 @@ namespace {
    // record as "1".
    //
    BtStringConst const VERSION1{"1"};
+
+   //
+   // Similarly, this is for when we have to write an opening and closing tag with nothing inside them
+   //
+   BtStringConst const EMPTY_RECORD_SET{""};
 
    //
    // In places, we create our own records that are completely outside the scope of BeerXML (eg for boils and
@@ -239,7 +249,6 @@ namespace {
       {XmlRecordDefinition::FieldType::Double          , "COLOR"                         , PropertyNames::Fermentable::color_lovibond           },
       {XmlRecordDefinition::FieldType::Bool            , "ADD_AFTER_BOIL"                , BtString::NULL_STR                                   }, // No longer supported
       {XmlRecordDefinition::FieldType::String          , "ORIGIN"                        , PropertyNames::Fermentable::origin                   },
-      {XmlRecordDefinition::FieldType::String          , "SUPPLIER"                      , PropertyNames::Fermentable::supplier                 },
       {XmlRecordDefinition::FieldType::String          , "NOTES"                         , PropertyNames::Fermentable::notes                    },
       {XmlRecordDefinition::FieldType::Double          , "COARSE_FINE_DIFF"              , PropertyNames::Fermentable::coarseFineDiff_pct       },
       {XmlRecordDefinition::FieldType::Double          , "MOISTURE"                      , PropertyNames::Fermentable::moisture_pct             },
@@ -255,6 +264,15 @@ namespace {
       // ⮜⮜⮜ Following are new fields that BeerJSON adds to BeerXML, so all extension tags in BeerXML ⮞⮞⮞
       {XmlRecordDefinition::FieldType::Enum            , "GRAIN_GROUP"                   , PropertyNames::Fermentable::grainGroup               , &Fermentable::grainGroupStringMapping},
       {XmlRecordDefinition::FieldType::String          , "PRODUCER"                      , PropertyNames::Fermentable::producer                 },
+      //
+      // In standard BeerXML, the only place for who made a fermentable is SUPPLIER, which is
+      // what we used it for in our own default content.  So we write producer in both places, but only read SUPPLIER if
+      // there's no PRODUCER.  This relies on SUPPLIER being after PRODUCER in this list, because
+      // NamedParameterBundle::insert keeps the first value it's given.
+      //
+      // Note that who you bought something from is a different thing, which we store as StockPurchase::supplier.
+      //
+      {XmlRecordDefinition::FieldType::String          , "SUPPLIER"                      , PropertyNames::Fermentable::producer                 },
       {XmlRecordDefinition::FieldType::String          , "PRODUCT_ID"                    , PropertyNames::Fermentable::productId                },
       {XmlRecordDefinition::FieldType::Double          , "COARSE_GRIND_YIELD"            , PropertyNames::Fermentable::coarseGrindYield_pct     },
       {XmlRecordDefinition::FieldType::Double          , "POTENTIAL_YIELD"               , PropertyNames::Fermentable::potentialYield_sg        },
@@ -379,7 +397,6 @@ namespace {
       // Note that the following fields are all optional in BeerXML, so we don't need to write out meaningless values
       // for them.
       {XmlRecordDefinition::FieldType::Bool            , "AMOUNT_IS_WEIGHT", BtString::NULL_STR       },
-      {XmlRecordDefinition::FieldType::Double          , "ATTENUATION"     , BtString::NULL_STR       }, // Moved to RecipeAdditionYeast
       {XmlRecordDefinition::FieldType::Int             , "TIMES_CULTURED"  , BtString::NULL_STR       }, // Moved to RecipeAdditionYeast
       {XmlRecordDefinition::FieldType::Bool            , "ADD_TO_SECONDARY", BtString::NULL_STR       }, // Superseded by other RecipeAddition fields
    };
@@ -503,7 +520,7 @@ namespace {
    template<> XmlRecordDefinition const BEER_XML_RECORD_DEFN<Style> {
       std::in_place_type_t<Style>{},
       "STYLE",            // XML record name
-      XmlRecordDefinition::create<XmlNamedEntityRecord<Style>>,
+      XmlRecordDefinition::create<XmlStyleRecord>,
       {
          // Type                                            XPath                 Q_PROPERTY                               Value Decoder
          {XmlRecordDefinition::FieldType::String          , "NAME"              , PropertyNames::NamedEntity::name       },
@@ -522,7 +539,8 @@ namespace {
          //    write-only.
          //  - For IBU and color, we write 0.  This is not a meaningful color, and, for IBU, an unset minimum is shown
          //    the same way as 0 (see MainWindow).  Also, older versions of Brewtarget wrote 0 for both ends of these
-         //    ranges when they were not set.  So, on reading, we treat 0 as "not set".
+         //    ranges when they were not set.  So, on reading, we treat 0 as "not set" -- except for a minimum of 0 when
+         //    the maximum is set, which is dealt with in XmlStyleRecord.
          //
          {XmlRecordDefinition::FieldType::Double          , "OG_MIN"            , PropertyNames::Style::ogMin            , {}, Serialization::NullSentinel{1.0, Serialization::NullSentinel::Mode::WriteOnly}},
          {XmlRecordDefinition::FieldType::Double          , "OG_MAX"            , PropertyNames::Style::ogMax            , {}, Serialization::NullSentinel{1.0, Serialization::NullSentinel::Mode::WriteOnly}},
@@ -593,8 +611,9 @@ namespace {
          {XmlRecordDefinition::FieldType::RequiredConstant, "VERSION"                  , VERSION1                                       },
          {XmlRecordDefinition::FieldType::Enum            , "TYPE"                     , PropertyNames::MashStep::type                  , &BEER_XML_MASH_STEP_TYPE_MAPPER},
          {XmlRecordDefinition::FieldType::Double          , "INFUSE_AMOUNT"            , PropertyNames::MashStep::infuseAmount_l        }, // Should not be supplied if TYPE is "Decoction"
-         {XmlRecordDefinition::FieldType::Double          , "STEP_TEMP"                , PropertyNames::StepBase::startTemp_c           },
-         {XmlRecordDefinition::FieldType::Double          , "STEP_TIME"                , PropertyNames::StepBase::stepTime_mins         },
+         {XmlRecordDefinition::FieldType::Double          , "STEP_TEMP"                , PropertyNames::StepBase::startTemp_c           , {}, Serialization::NullSentinel{0.0}}, // Required in BeerXML, but optional for us.  (No mash is at 0°C.)
+         {XmlRecordDefinition::FieldType::Double          , "STEP_TIME"                , PropertyNames::StepBase::stepTime_mins         , {},
+          Serialization::NullSentinel{0.0, Serialization::NullSentinel::Mode::WriteOnly}}, // Ditto, except that 0 is a perfectly valid value
          {XmlRecordDefinition::FieldType::Double          , "RAMP_TIME"                , PropertyNames::StepBase::rampTime_mins         },
          {XmlRecordDefinition::FieldType::Double          , "END_TEMP"                 , PropertyNames::    Step::endTemp_c             },
          {XmlRecordDefinition::FieldType::String          , "DESCRIPTION"              , PropertyNames::    Step::description           }, // Extension tag ⮜⮜⮜ Support added as part of BeerJSON work ⮞⮞⮞
@@ -628,8 +647,10 @@ namespace {
          {XmlRecordDefinition::FieldType::ListOfRecords   , "MASH_STEPS/MASH_STEP", PropertyNames::StepOwnerBase::steps           , &BEER_XML_RECORD_DEFN<MashStep>, Serialization::emptyList()},
          {XmlRecordDefinition::FieldType::String          , "NOTES"               , PropertyNames::Mash::notes                    },
          {XmlRecordDefinition::FieldType::Double          , "TUN_TEMP"            , PropertyNames::Mash::initialTunTemp_c         },
-         {XmlRecordDefinition::FieldType::Double          , "SPARGE_TEMP"         , PropertyNames::Mash::spargeTemp_c             },
-         {XmlRecordDefinition::FieldType::Double          , "PH"                  , PropertyNames::Mash::ph                       },
+         // We write these next two from the first sparge step, but we ignore them on reading -- see comments in
+         // model/Mash.h and XmlMashRecord.h
+         {XmlRecordDefinition::FieldType::Double          , "SPARGE_TEMP"         , PropertyNames::Mash::firstSpargeTemp_c        },
+         {XmlRecordDefinition::FieldType::Double          , "PH"                  , PropertyNames::Mash::firstSpargePh            },
          // TUN_WEIGHT and TUN_SPECIFIC_HEAT are handled in XmlMashRecord and XmlRecipeRecord, as we hold these
          // figures on Equipment rather than Mash.  EQUIP_ADJUST is ignored (as in BeerJSON) -- see comment on
          // Recipe::mashTunHeatCapacity_kcalC.
@@ -761,7 +782,7 @@ namespace {
    template<> XmlRecordDefinition const BEER_XML_RECORD_DEFN<Equipment> {
       std::in_place_type_t<Equipment>{},
       "EQUIPMENT",            // XML record name
-      XmlRecordDefinition::create<XmlNamedEntityRecord<Equipment>>,
+      XmlRecordDefinition::create<XmlEquipmentRecord>,
       {
          // Type                                            XPath                             Q_PROPERTY                                             Value Decoder
          {XmlRecordDefinition::FieldType::String          , "NAME"                          , PropertyNames::NamedEntity::name                     },
@@ -772,11 +793,11 @@ namespace {
          {XmlRecordDefinition::FieldType::Double          , "TUN_VOLUME"                    , PropertyNames::Equipment::mashTunVolume_l            },
          {XmlRecordDefinition::FieldType::Double          , "TUN_WEIGHT"                    , PropertyNames::Equipment::mashTunWeight_kg           },
          {XmlRecordDefinition::FieldType::Double          , "TUN_SPECIFIC_HEAT"             , PropertyNames::Equipment::mashTunSpecificHeat_calGC  },
-         {XmlRecordDefinition::FieldType::Double          , "TOP_UP_WATER"                  , PropertyNames::Equipment::topUpWater_l               },
+         {XmlRecordDefinition::FieldType::Double          , "TOP_UP_WATER"                  , BtString::NULL_STR                                   }, // See Recipe below
          {XmlRecordDefinition::FieldType::Double          , "TRUB_CHILLER_LOSS"             , PropertyNames::Equipment::kettleTrubChillerLoss_l    },
          {XmlRecordDefinition::FieldType::Double          , "EVAP_RATE"                     , PropertyNames::Equipment::evapRate_pctHr             },
          {XmlRecordDefinition::FieldType::Double          , "LAUTER_DEADSPACE"              , PropertyNames::Equipment::lauterTunDeadspaceLoss_l   },
-         {XmlRecordDefinition::FieldType::Double          , "TOP_UP_KETTLE"                 , PropertyNames::Equipment::topUpKettle_l              },
+         {XmlRecordDefinition::FieldType::Double          , "TOP_UP_KETTLE"                 , BtString::NULL_STR                                   }, // See Recipe below
          {XmlRecordDefinition::FieldType::Double          , "HOP_UTILIZATION"               , PropertyNames::Equipment::hopUtilization_pct         },
          // See comment in model/Equipment.h for why NOTES maps to brewKettleNotes
          {XmlRecordDefinition::FieldType::String          , "NOTES"                         , PropertyNames::Equipment::kettleNotes                },
@@ -790,7 +811,9 @@ namespace {
          {XmlRecordDefinition::FieldType::String          , "DISPLAY_TOP_UP_KETTLE"         , BtString::NULL_STR                                   }, // Extension tag
          {XmlRecordDefinition::FieldType::Double          , "REAL_EVAP_RATE"                , PropertyNames::Equipment::kettleEvaporationPerHour_l }, // ‡
          {XmlRecordDefinition::FieldType::Double          , "ABSORPTION"                    , PropertyNames::Equipment::grainAbsorption_LKg        }, // ‡
-         {XmlRecordDefinition::FieldType::Double          , "BOILING_POINT"                 , PropertyNames::Equipment::boilingPoint_c             }, // ‡
+         // Older versions of Brewken/Brewtarget wrote BOILING_POINT.  Now that this is a setting (see
+         // PhysicalConstants::boilingPointOfWater_c), we no longer write it, and we ignore it on reading.
+         {XmlRecordDefinition::FieldType::Double          , "BOILING_POINT"                 , BtString::NULL_STR                                   }, // ‡
          {XmlRecordDefinition::FieldType::Double          , "KETTLEINTERNALDIAMETER_CM"     , PropertyNames::Equipment::kettleInternalDiameter_cm  }, // ‡
          {XmlRecordDefinition::FieldType::Double          , "KETTLEOPENINGDIAMETER_CM"      , PropertyNames::Equipment::kettleOpeningDiameter_cm   }, // ‡
          // ⮜⮜⮜ Following are new fields that BeerJSON adds to BeerXML, so all extension tags in BeerXML ⮞⮞⮞
@@ -926,7 +949,7 @@ namespace {
    template<> XmlRecordDefinition const BEER_XML_RECORD_DEFN<RecipeAdditionFermentable> {
       std::in_place_type_t<RecipeAdditionFermentable>{},
       "FERMENTABLE",                          // XML record name
-      XmlRecordDefinition::create<XmlNamedEntityRecord<RecipeAdditionFermentable>>,
+      XmlRecordDefinition::create<XmlAmountRecord<RecipeAdditionFermentable>>,
       {
          // Type                                  XPath                Q_PROPERTY                                      Value Decoder
          {XmlRecordDefinition::FieldType::Double, "AMOUNT"           , PropertyNames::IngredientAmount::quantity     },
@@ -970,7 +993,7 @@ namespace {
    template<> XmlRecordDefinition const BEER_XML_RECORD_DEFN<RecipeAdditionHop> {
       std::in_place_type_t<RecipeAdditionHop>{},
       "HOP",                          // XML record name
-      XmlRecordDefinition::create<XmlNamedEntityRecord<RecipeAdditionHop>>,
+      XmlRecordDefinition::create<XmlAmountRecord<RecipeAdditionHop>>,
       {
          // Type                                  XPath                Q_PROPERTY                                      Value Decoder
          {XmlRecordDefinition::FieldType::Double, "AMOUNT"           , PropertyNames::IngredientAmount::quantity     },
@@ -1012,12 +1035,15 @@ namespace {
    template<> XmlRecordDefinition const BEER_XML_RECORD_DEFN<RecipeAdditionMisc> {
       std::in_place_type_t<RecipeAdditionMisc>{},
       "MISC",                          // XML record name
-      XmlRecordDefinition::create<XmlNamedEntityRecord<RecipeAdditionMisc>>,
+      XmlRecordDefinition::create<XmlAmountRecord<RecipeAdditionMisc>>,
       {
          // Type                                  XPath                Q_PROPERTY                                      Value Decoder
          {XmlRecordDefinition::FieldType::Double, "AMOUNT"           , PropertyNames::IngredientAmount::quantity     },
          {XmlRecordDefinition::FieldType::Bool  , "AMOUNT_IS_WEIGHT" , PropertyNames::IngredientAmount::isWeight     },
-         {XmlRecordDefinition::FieldType::Double, "TIME"             , PropertyNames::RecipeAddition::addAtTime_mins },
+         {XmlRecordDefinition::FieldType::String, "DISPLAY_AMOUNT"   , BtString::NULL_STR                            }, // Extension tag.  See XmlAmountRecord for when we write it.
+         // As for HOP, TIME is required in BeerXML, but optional for us, and 0 is a perfectly valid value
+         {XmlRecordDefinition::FieldType::Double, "TIME"             , PropertyNames::RecipeAddition::addAtTime_mins , {},
+          Serialization::NullSentinel{0.0, Serialization::NullSentinel::Mode::WriteOnly}},
          {XmlRecordDefinition::FieldType::Record, ""                 , PropertyNames::RecipeAdditionMisc::misc       , &BEER_XML_RECORD_DEFN_MISC_IN_RECIPE_ADDITION_MISC},
          {XmlRecordDefinition::FieldType::Enum  , "USE"              , PropertyNames::RecipeAdditionMisc::use        , &RecipeAdditionMisc::useStringMapping},
          // ⮜⮜⮜ Following are new fields that BeerJSON adds to BeerXML, so all extension tags in BeerXML ⮞⮞⮞
@@ -1038,7 +1064,7 @@ namespace {
    XmlRecordDefinition const BEER_XML_RECORD_DEFN_YEAST_IN_RECIPE_ADDITION_YEAST {
       std::in_place_type_t<Yeast>{},
       "YEAST",            // XML record name
-      XmlRecordDefinition::create< XmlNamedEntityRecord<Yeast> >,
+      XmlRecordDefinition::create< XmlYeastInRecipeRecord >,
       {BeerXml_YeastBase}
    };
 
@@ -1050,11 +1076,12 @@ namespace {
    template<> XmlRecordDefinition const BEER_XML_RECORD_DEFN<RecipeAdditionYeast> {
       std::in_place_type_t<RecipeAdditionYeast>{},
       "YEAST",                          // XML record name
-      XmlRecordDefinition::create<XmlNamedEntityRecord<RecipeAdditionYeast>>,
+      XmlRecordDefinition::create<XmlAmountRecord<RecipeAdditionYeast>>,
       {
          // Type                                  XPath                  Q_PROPERTY                                           Value Decoder
          {XmlRecordDefinition::FieldType::Double, "AMOUNT"             , PropertyNames::IngredientAmount::quantity            },
          {XmlRecordDefinition::FieldType::Bool  , "AMOUNT_IS_WEIGHT"   , PropertyNames::IngredientAmount::isWeight            },
+         {XmlRecordDefinition::FieldType::String, "DISPLAY_AMOUNT"     , BtString::NULL_STR                                   }, // Extension tag.  See XmlAmountRecord for when we write it.
          {XmlRecordDefinition::FieldType::Record, ""                   , PropertyNames::RecipeAdditionYeast::yeast            , &BEER_XML_RECORD_DEFN_YEAST_IN_RECIPE_ADDITION_YEAST},
          {XmlRecordDefinition::FieldType::Double, "ATTENUATION"        , PropertyNames::RecipeAdditionYeast::attenuation_pct  }, // ⮜⮜⮜ Optional in BeerXML ⮞⮞⮞
          {XmlRecordDefinition::FieldType::Int   , "TIMES_CULTURED"     , PropertyNames::RecipeAdditionYeast::timesCultured    }, // ⮜⮜⮜ Optional in BeerXML ⮞⮞⮞
@@ -1114,20 +1141,28 @@ namespace {
          {XmlRecordDefinition::FieldType::Enum            , "TYPE"                    , PropertyNames::Recipe::type              , &BEER_XML_RECIPE_STEP_TYPE_MAPPER},
          {XmlRecordDefinition::FieldType::Record          , "STYLE"                   , PropertyNames::Recipe::style             , &BEER_XML_RECORD_DEFN<Style>},
          {XmlRecordDefinition::FieldType::Record          , "EQUIPMENT"               , PropertyNames::Recipe::equipment         , &BEER_XML_RECORD_DEFN<Equipment>},
+         // We store the next two on Recipe rather than Equipment -- see comments in model/Recipe.h
+         {XmlRecordDefinition::FieldType::Double          , "EQUIPMENT/TOP_UP_KETTLE" , PropertyNames::Recipe::topUpKettle_l     },
+         {XmlRecordDefinition::FieldType::Double          , "EQUIPMENT/TOP_UP_WATER"  , PropertyNames::Recipe::topUpFv_l         },
          {XmlRecordDefinition::FieldType::String          , "BREWER"                  , PropertyNames::Recipe::brewer            , {}, Serialization::emptyString()},
          {XmlRecordDefinition::FieldType::String          , "ASST_BREWER"             , PropertyNames::Recipe::assistantBrewer        },
          {XmlRecordDefinition::FieldType::Double          , "BATCH_SIZE"              , PropertyNames::Recipe::batchSize_l       },
+         // These are required in BeerXML, but we allow a recipe without a boil.  (See also comment in
+         // XmlRecipeRecord::normaliseAndStoreChildRecordsInDb.)
          {XmlRecordDefinition::FieldType::Double          , "BOIL_SIZE"               , {PropertyNames::Recipe::boil,
-                                                                                         PropertyNames::Boil::preBoilSize_l}     },
+                                                                                         PropertyNames::Boil::preBoilSize_l}     , {}, Serialization::NullSentinel{0.0}},
          {XmlRecordDefinition::FieldType::Double          , "BOIL_TIME"               , {PropertyNames::Recipe::boil,
-                                                                                         PropertyNames::Boil::boilTime_mins}     },
+                                                                                         PropertyNames::Boil::boilTime_mins}     , {},
+          Serialization::NullSentinel{0.0, Serialization::NullSentinel::Mode::WriteOnly}},
          {XmlRecordDefinition::FieldType::Double          , "EFFICIENCY"              , PropertyNames::Recipe::efficiency_pct    },
          {XmlRecordDefinition::FieldType::ListOfRecords   , "HOPS/HOP"                , PropertyNames::Recipe::hopAdditions      , &BEER_XML_RECORD_DEFN<RecipeAdditionHop>  , Serialization::emptyList()},
          {XmlRecordDefinition::FieldType::ListOfRecords   , "FERMENTABLES/FERMENTABLE", PropertyNames::Recipe::fermentableAdditions, &BEER_XML_RECORD_DEFN<RecipeAdditionFermentable>, Serialization::emptyList()},
-         {XmlRecordDefinition::FieldType::ListOfRecords   , "MISCS/MISC"              , PropertyNames::Recipe::miscAdditions     , &BEER_XML_RECORD_DEFN<RecipeAdditionMisc> },
+         {XmlRecordDefinition::FieldType::ListOfRecords   , "MISCS/MISC"              , PropertyNames::Recipe::miscAdditions     , &BEER_XML_RECORD_DEFN<RecipeAdditionMisc> , Serialization::emptyList()},
          {XmlRecordDefinition::FieldType::ListOfRecords   , "YEASTS/YEAST"            , PropertyNames::Recipe::yeastAdditions    , &BEER_XML_RECORD_DEFN<RecipeAdditionYeast>, Serialization::emptyList()},
          // NOTE that, per comments elsewhere, we no longer support the ingredients/water_additions array.  It feels
-         // like it's a slightly incomplete part of both BeerXML and BeerJSON.
+         // like it's a slightly incomplete part of both BeerXML and BeerJSON.  However, WATERS is a required part of a
+         // RECIPE in BeerXML, albeit that it is allowed to be empty.
+         {XmlRecordDefinition::FieldType::RequiredConstant, "WATERS"                  , EMPTY_RECORD_SET                         },
          {XmlRecordDefinition::FieldType::Record          , "MASH"                    , PropertyNames::Recipe::mash              , &BEER_XML_RECORD_DEFN<Mash>             },
          // Note that neither Instructions nor BrewNotes (which we now call BrewLogs) are part of the BeerXML standard
          {XmlRecordDefinition::FieldType::ListOfRecords   , "INSTRUCTIONS/INSTRUCTION", PropertyNames::Recipe::instructions      , &BEER_XML_RECORD_DEFN<Instruction>      },
@@ -1227,7 +1262,8 @@ namespace {
    XmlCoding const BEER_XML_1_CODING{
       "BeerXML 1.0",
       ":/schemas/beerxml/v1/BeerXml.xsd",
-      BEER_XML_RECORD_DEFN_ROOT
+      BEER_XML_RECORD_DEFN_ROOT,
+      &BeerXmlRepairer::repair
    };
 
    /**
@@ -1247,15 +1283,16 @@ namespace {
       inputFile.setFileName(fileName);
 
       if(!inputFile.open(QIODevice::ReadOnly)) {
-         qWarning() << Q_FUNC_INFO << ": Could not open " << fileName << " for reading";
+         qWarning() << Q_FUNC_INFO << ": Could not open " << fileName << " for reading:" << inputFile.errorString();
+         userMessage << QObject::tr("Could not open file %1 for reading: %2").arg(fileName, inputFile.errorString());
          return false;
       }
 
       //
-      // Rather than just read the XML file into memory, we actually make a small on-the-fly modification to it to
-      // place all the top-level content inside a <BEER_XML>...</BEER_XML> field.  This massively simplifies the XSD
-      // (as explained in a comment therein) at the cost of some minor complexity here.  Essentially, the added tag
-      // pair is (much as we might have wished it were part of the original BeerXML 1.0 Specification to make BeerXML
+      // Rather than just read the XML file into memory, we actually make some on-the-fly modifications to it.  In
+      // particular, we place all the top-level content inside a <BEER_XML>...</BEER_XML> field.  This massively simplifies
+      // the XSD (as explained in a comment therein) at the cost of some minor complexity here.  Essentially, the added
+      // tag pair is (much as we might have wished it were part of the original BeerXML 1.0 Specification to make BeerXML
       // actually valid XML †) something we need to hide from the user to avoid confusion (as the tag does not and is
       // not supposed to exist in the document they are asking us to process).
       //
@@ -1268,65 +1305,23 @@ namespace {
       //    • It uses "TRUE" and "FALSE" (ie caps) for boolean values instead of the XML standard "true" and "false"
       //      (ie lower case).
       //
-      // Fortunately the edit is simple:
-      //  - We retain unchanged the first line of the file, which should, for valid BeerXML, be something along the
-      //    lines of "<?xml version="1.0" blah blah ?>"
-      //    (Of course, we also check that the first line is what we expect!)
-      //  - We insert a new line 2 that says "<BEER_XML>"
-      //  - We read in the rest of the file unchanged (so what was line 2 on disk will be line 3 in memory and so on)
-      //  - We append a new final line that says "</BEER_XML>"
+      // At the same time, we also deal with character encodings, and correct various errors that would otherwise mean
+      // the file could not be parsed as XML.
       //
-      // We then give enough information to our instance of XmlErrorHandler to allow it to correct the line numbers
-      // for any errors it needs to log.  (And we get a bit of help from this class when we need to make similar
-      // adjustments during exception processing.)
-      //
-      // Note here that we are assuming the on-disk format of the file is single-byte (UTF-8 or ASCII or ISO-8859-1).
-      // This is a reasonably safe assumption but, in theory, we could examine the first line to verify it.
-      //
-      // We further assume the first line of the file can be treated as ISO-8859-1 aka "Latin 1", but, again, this
-      // should be safe as it's just one or two tags, not user content.
-      //
-      // We _could_ make "BEER_XML" some sort of constant eg:
-      //    constexpr static char const * const INSERTED_ROOT_NODE_NAME = "BEER_XML";
-      // but we wouldn't be able to use that constant in beerxml/v1/BeerXml.xsd, and using it in the few C++ places we
-      // need it (this file and BeerXmlRootRecord.cpp) would be cumbersome, making the code more difficult to follow.
-      // Since we're unlikely ever to need to change (or make much more widespread use of) this tag, we've gone with
-      // readability over purity, and left it hard-coded, for now at least.
-      //
-      QByteArray documentData = inputFile.readLine();
-      QString firstLine{QString::fromLatin1(documentData)};
-      qDebug() << Q_FUNC_INFO << "First line of " << inputFile.fileName() << " was " << firstLine;
-      if (!firstLine.startsWith(QString("<?xml version="))) {
-         //
-         // For the moment, we're being strict and bailing out here.  An alternative approach would be to accept files
-         // missing the XML declaration (which is, after all, optional in most types of XML file)
-         //
-         qCritical() <<
-            Q_FUNC_INFO << "Unexpected first line of file (should begin with '<?xml version=' but doesn't): " <<
-            firstLine;
-         userMessage << "Unexpected first line (not the XML declaration mandated by BeerXML).";
+      QByteArray const fileContents = inputFile.readAll();
+      qDebug() << Q_FUNC_INFO << "Input file " << inputFile.fileName() << ": " << fileContents.length() << " bytes";
+      std::optional<QByteArray> const documentData = BeerXmlPreprocessor::preprocess(fileContents);
+      if (!documentData) {
+         userMessage << QObject::tr("This is not a BeerXML file.");
          return false;
       }
-      //
-      // Some software, such as the Grainfather online recipe editor at https://community.grainfather.com/, omits to put
-      // a linebreak after the initial tag, so it will export a first line such as:
-      //    <?xml version="1.0" encoding="UTF-8" ?><RECIPES>
-      // So, rather than just append our root tag after line 1, we find the end of the first tag and insert it there.
-      // It's easier to do the insertions in QString and then overwrite the raw data we read in for the first line.
-      //
-      auto const tagEnd = firstLine.indexOf(QChar{'>'});
-      firstLine.insert(tagEnd + 1, "\n<BEER_XML>");
-      documentData = firstLine.toLatin1();
-      documentData += inputFile.readAll();
-      documentData += "\n</BEER_XML>";
-      qDebug() << Q_FUNC_INFO << "Input file " << inputFile.fileName() << ": " << documentData.length() << " bytes";
 
       // It is sometimes helpful to uncomment the next line for debugging, but usually leave it commented out as can
       // put a _lot_ of data in the logs in DEBUG mode.
-      // qDebug().noquote() << Q_FUNC_INFO << "Full content of " << inputFile.fileName() << " is:\n" << QString(documentData);
+      // qDebug().noquote() << Q_FUNC_INFO << "Full content of " << inputFile.fileName() << " is:\n" << QString(*documentData);
 
       //
-      // Some errors we explicitly want to ignore.  In particular, the BeerXML 1.0 standard says:
+      // The BeerXML 1.0 standard says:
       //
       //    "Non-Standard Tags
       //    "Per the XML standard, all non-standard tags will be ignored by the importing program.  This allows programs
@@ -1345,20 +1340,15 @@ namespace {
       // https://stackoverflow.com/questions/3347822/validating-xml-with-xsds-but-still-allow-extensibility for a good
       // explanation.)
       //
-      // So, our workaround for this is to ignore errors that say:
-      //   • "Element 'ABC': This element is not expected."
-      //   • "element 'ABC' is not allowed for content model 'XYZ'.
+      // We used to deal with this by having XmlErrorHandler ignore errors of the form "Element 'ABC': This element is not
+      // expected."  However, after such an error, libxml2 doesn't validate anything else in the same record (or in any
+      // records inside it).  So, now, BeerXmlRepairer removes the unknown tags before validation, and there are no errors
+      // for us to ignore.
       //
-      static QVector<XmlErrorHandler::PatternAndReason> const errorPatternsToIgnore {
-         //       Reg-ex to match                                               Reason to ignore errors matching this pattern
-         {QString("^Element '[^']*': This element is not expected."),           QString("we are assuming unrecognised tags are just non-standard tags in the BeerXML")},
-         // TBD: For Xerces we also had this error to ignore.  Not sure yet whether there is an equivlaent in libxml2.
-//         {QString("^element '[^']*' is not allowed for content model"), QString("we are assuming unrecognised tags are just non-standard tags in the BeerXML")}
-      };
-      XmlErrorHandler errorHandler(&errorPatternsToIgnore, 1, 1);
+      XmlErrorHandler errorHandler;
 
       return BEER_XML_1_CODING.validateLoadAndStoreInDb(targetFolderPath,
-                                                        documentData,
+                                                        *documentData,
                                                         fileName,
                                                         errorHandler,
                                                         userMessage);
@@ -1394,7 +1384,8 @@ BeerXML::~BeerXML() = default;
 
 void BeerXML::createXmlFile(QIODevice & outFile) const {
    QTextStream out(&outFile);
-   // BeerXML specifies the ISO-8859-1 (Latin 1) encoding
+   // The XML header line shown in the BeerXML standard has ISO-8859-1 (Latin 1), so we do the same.  However, we don't
+   // actually write any non-ASCII characters (see toXmlText in XmlRecord.cpp).
    out.setEncoding(QStringConverter::Latin1);
 
    out <<
@@ -1418,7 +1409,7 @@ template<class NE> void BeerXML::toXml(QString const & baseFolderPath,
    // is contained inside <HOPS>...</HOPS> tags, a list of <MISC>...</MISC> records is contained inside
    // <MISCS>...</MISCS> tags and so on.
    QTextStream out(&outFile);
-   // BeerXML specifies the ISO-8859-1 encoding
+   // See comment in createXmlFile
    out.setEncoding(QStringConverter::Latin1);
    out << "<" << BEER_XML_RECORD_DEFN<NE>.m_recordName << "S>\n";
    for (NE const * ne : nes) {
@@ -1451,5 +1442,8 @@ template void BeerXML::toXml(QString const & baseFolderPath, QList<Recipe      c
 
 // fromXml ====================================================================
 bool BeerXML::importFromXML(QString const & targetFolderPath, QString const & filename, QTextStream & userMessage) {
-   return ImportExport::runImport([&]() { return validateAndLoad(targetFolderPath, filename, userMessage); });
+   return ImportExport::runImport(
+      [&](QTextStream & loadMessage) { return validateAndLoad(targetFolderPath, filename, loadMessage); },
+      userMessage
+   );
 }

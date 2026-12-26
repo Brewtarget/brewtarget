@@ -116,7 +116,7 @@ public:
       double tunHeatCapacity_kcalC  = 0.0;
       //! See \c Recipe::mashTunTemp_c
       double tunTemp_c              = 20.0;
-      //! See \c Equipment::boilingPoint_c
+      //! See \c PhysicalConstants::boilingPointOfWater_c
       double boilingPoint_c         = 100.0;
       //! See \c Equipment::grainAbsorption_LKg
       double grainAbsorption_LKg    = 0.0;
@@ -216,11 +216,6 @@ public:
        *        water above boiling.  A couple of degrees is more realistic.
        */
       double                spargeHeatLoss_c = 2.0;
-      /**
-       * \brief Target grain bed temperature to use for any sparge step whose own step temperature doesn't make sense
-       *        (eg 0 °C, which older versions of the software could give a sparge step).  See \c Mash::spargeTemp_c.
-       */
-      double                spargeTemp_c     = defaultSpargeTemp_c;
       /**
        * \brief Set by \c check.  We're checking the steps as they are, rather than adjusting them, so, eg, we report a
        *        sparge step temperature that doesn't make sense rather than changing it.
@@ -325,15 +320,16 @@ public:
     *        wort steps, just before the first of them), except that, if the existing sparge steps already match the
     *        method (and number of batches), they are left alone, so that any fixed values on them are kept.
     *
+    *        If we are replacing existing sparge steps, the new ones get the same step temperature (ie target
+    *        temperature of the grain bed) as the first of the old ones.  Otherwise they get \c defaultSpargeTemp_c.
+    *
     * \param steps
     * \param method
     * \param numBatches Ignored unless \c method is \c SpargeMethod::BatchSparge.  Must be at least 1.
-    * \param spargeTemp_c The target temperature of the grain bed for the new sparge steps -- see \c Mash::spargeTemp_c
     */
    static void setSparge(QList<Step> & steps,
                          SpargeMethod const method,
-                         int const numBatches,
-                         double const spargeTemp_c = defaultSpargeTemp_c);
+                         int const numBatches);
 
    /**
     * \brief Do the calculations.  See class comment for details.

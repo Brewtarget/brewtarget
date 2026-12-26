@@ -55,6 +55,7 @@ AddPropertyName(IBUs                   )
 AddPropertyName(ibuRangeWarning        )
 AddPropertyName(ageTemp_c              )
 AddPropertyName(age_days               )
+AddPropertyName(age_mins               )
 AddPropertyName(ancestorId             )
 AddPropertyName(apparentAttenuation_pct)
 AddPropertyName(assistantBrewer        )
@@ -104,6 +105,8 @@ AddPropertyName(primingSugarName       )
 AddPropertyName(roWaterMash_pct        )
 AddPropertyName(roWaterSparge_pct      )
 AddPropertyName(targetMashAcidity_pH   )
+AddPropertyName(topUpFv_l              )
+AddPropertyName(topUpKettle_l          )
 AddPropertyName(waterKeptInSync        )
 AddPropertyName(waterTreatedSeparately )
 AddPropertyName(style                  )
@@ -184,6 +187,7 @@ public:
    static QString localisedName_ibuRangeWarning        ();
    static QString localisedName_ageTemp_c              ();
    static QString localisedName_age_days               ();
+   static QString localisedName_age_mins               ();
    static QString localisedName_ancestorId             ();
    static QString localisedName_apparentAttenuation_pct();
    static QString localisedName_assistantBrewer             ();
@@ -233,6 +237,8 @@ public:
    static QString localisedName_roWaterMash_pct        ();
    static QString localisedName_roWaterSparge_pct      ();
    static QString localisedName_targetMashAcidity_pH   ();
+   static QString localisedName_topUpFv_l              ();
+   static QString localisedName_topUpKettle_l          ();
    static QString localisedName_waterKeptInSync        ();
    static QString localisedName_waterTreatedSeparately ();
    static QString localisedName_style                  ();
@@ -374,6 +380,11 @@ public:
     *        just as soon as we work out what that is!
     */
    Q_PROPERTY(std::optional<double> age_days           READ age_days           WRITE setAge_days         )
+   /**
+    * \brief This is just \c age_days in minutes, which is our canonical unit for time.  It is needed for dotBeer, where
+    *        the time can be in any units.
+    */
+   Q_PROPERTY(std::optional<double> age_mins           READ age_mins           STORED false              )
    //! \brief The temp in C as beer is ageing after bottling.
    Q_PROPERTY(std::optional<double> ageTemp_c          READ ageTemp_c          WRITE setAgeTemp_c        )
    /**
@@ -388,15 +399,21 @@ public:
     *        NB: In both BeerXML and BeerJSON, this is an optional field
     */
    Q_PROPERTY(std::optional<double>  carbonation_vols   READ carbonation_vols   WRITE setCarbonation_vols )
-   //! \brief Whether the beer is force carbonated.
+   /**
+    * \brief Whether the beer is force carbonated.
+    *
+    *        This, and the other four carbonation and priming fields below, are only here so that we don't lose what's
+    *        in a BeerXML file.  They are not used in any calculations or shown in the UI.  They are deliberately not
+    *        part of dotBeer (or BeerJSON), for the reasons explained in a comment in Recipe.beer.schema.
+    */
    Q_PROPERTY(bool    forcedCarbonation  READ forcedCarbonation  WRITE setForcedCarbonation)
    /**
     * \brief The name of the priming sugar.
     *
     *        TBD: This is not currently exposed in the UI.
     *
-    *        The field is optional in BeerXML and not supported in BeerJSON (where instead you would have an extra entry
-    *        in fermentable_additions with timing.use == add_to_package).
+    *        The field is optional in BeerXML and not supported in BeerJSON or dotBeer (where instead you would have an
+    *        extra entry in fermentable_additions with, respectively, timing.use or timing.stage set to add_to_package).
     */
    Q_PROPERTY(QString primingSugarName   READ primingSugarName   WRITE setPrimingSugarName )
    /**
@@ -551,6 +568,37 @@ public:
    Q_PROPERTY(std::shared_ptr<Water> waterTarget    READ waterTarget       WRITE setWaterTarget    STORED false)
    Q_PROPERTY(int                    waterTargetId  READ getWaterTargetId  WRITE setWaterTargetId  STORED false)
    //! \brief percent of the mash water that is RO (reverse osmosis)
+   //
+   // Top-up water
+   //
+   // In BeerXML, these are TOP_UP_KETTLE and TOP_UP_WATER on EQUIPMENT, and we used to have them on Equipment too.
+   // However, they are really about the recipe.  In particular, for an extract recipe, they are most or all of the
+   // water, and the right amount depends on the volume of the extract.  (Our default content used to have a separate
+   // copy of the same equipment for each of a number of extract recipes, just because each one had a different value
+   // for TOP_UP_KETTLE.)  Also, when you brew someone else's recipe on your own equipment, you still need to know how
+   // much water to add.
+   //
+   // So, when we read a BeerXML file, we take the values from the EQUIPMENT inside the RECIPE.  Similarly, that's where
+   // we put them when we write BeerXML.  (There is nowhere to put values from an EQUIPMENT that is not part of a
+   // RECIPE, so we ignore those.)
+   //
+   // Neither field is in BeerJSON.  In dotBeer, they are top_up_water/kettle and
+   // top_up_water/fermentation_vessel (added in 1.3.0).
+   //
+   /**
+    * \brief Volume of water added to the kettle, after the mash (if any) and before the boil.    ⮜⮜⮜ Optional ⮞⮞⮞
+    *
+    *        See \c kettleTopUp_l for what we use in calculations when this is not set.
+    */
+   Q_PROPERTY(std::optional<double> topUpKettle_l        READ topUpKettle_l        WRITE setTopUpKettle_l)
+   /**
+    * \brief Volume of water added to the wort after the boil, as (or after) it goes into the fermentation vessel, to
+    *        make up the batch size.  Eg this is how "partial boils" work, where the kettle is too small to boil the
+    *        whole batch.  Note that \c batchSize_l includes this water.                                ⮜⮜⮜ Optional ⮞⮞⮞
+    *
+    *        If not set, there isn't any.
+    */
+   Q_PROPERTY(std::optional<double> topUpFv_l            READ topUpFv_l            WRITE setTopUpFv_l)
    Q_PROPERTY(double roWaterMash_pct       READ roWaterMash_pct       WRITE setRoWaterMash_pct)
    //! \brief percent of the sparge water that is RO (reverse osmosis)
    Q_PROPERTY(double roWaterSparge_pct     READ roWaterSparge_pct     WRITE setRoWaterSparge_pct)
@@ -750,6 +798,7 @@ public:
    double  og                () const;
    double  fg                () const;
    std::optional<double>  age_days          () const;
+   std::optional<double>  age_mins          () const;
    std::optional<double>  ageTemp_c         () const;
    std::optional<QDate>   date              () const;
    std::optional<double>  carbonation_vols  () const;
@@ -767,6 +816,8 @@ public:
    double roWaterMash_pct  () const;
    double roWaterSparge_pct() const;
    std::optional<double> targetMashAcidity_pH() const;
+   std::optional<double> topUpKettle_l        () const;
+   std::optional<double> topUpFv_l            () const;
    bool waterKeptInSync() const;
    bool waterTreatedSeparately() const;
    bool fgCalcUsesMash() const;
@@ -790,6 +841,16 @@ public:
     *        This is used by \c targetCollectedWortVol_l and \c targetTotalMashVol_l
     */
    double        postMashAdditionVolume_l() const;
+
+   /**
+    * \brief How much water gets added to the kettle before the boil.  This is \c topUpKettle_l if it is set.  Otherwise
+    *        it is 0, unless the recipe has neither grain nor any mash water (eg an all-extract recipe).  In that case,
+    *        all the water has to be added to the kettle, so we assume that enough is added to give the recipe's
+    *        pre-boil volume.
+    *
+    *        (We treat 0 as not set because, without a mash, 0 would mean the recipe has no water, which is not useful!)
+    */
+   double        kettleTopUp_l() const;
    /**
     * \brief The volume of wort that needs to reach the boil kettle from the mash (ie after any lautering losses) to give
     *        the target pre-boil volume, allowing for any kettle top-up and post-mash additions (see
@@ -837,7 +898,8 @@ public:
    /**
     * \brief The pre-boil volume to use for this recipe with \c equipment (which need not yet be ours) -- eg when the
     *        user sets the recipe's equipment, or scales the recipe.  This is \c Equipment::defaultPreBoilSize_l for
-    *        our boil time, plus what the kettle hops absorb (\c kettleHopAbsorption_l).
+    *        our boil time and fermentation vessel top-up (\c topUpFv_l), plus what the kettle hops absorb
+    *        (\c kettleHopAbsorption_l).
     *
     * \param batchSize_l If supplied, the pre-boil size is for this batch size rather than the equipment's default batch
     *                    size (\c Equipment::fvBatchSize_l).  Since none of the losses or the boil-off depend on the
@@ -947,6 +1009,12 @@ public:
     *        The latter are souring cultures (eg Lactobacillus pitched for a kettle sour -- see
     *        \c MashStep::isSouring), which are killed in the boil, so they don't affect the attenuation (and hence FG)
     *        or the flocculation used in IBU calculations.
+    *
+    *        However, something has to ferment the beer so, if \b all the yeast additions are at the \c Mash or \c Boil
+    *        stage, we return all of them.  This is because, up to and including version 5.4.0, yeasts were, by default,
+    *        added at the \c Mash stage (which made no difference to anything).  We correct this for recipes in the
+    *        database (see \c migrate_to_25 in \c DatabaseSchemaHelper.cpp), but we can also come across it in dotBeer
+    *        and BeerJSON files.
     */
    QList<std::shared_ptr<RecipeAdditionYeast>>       fermentingYeastAdditions() const;
    QList<std::shared_ptr<Recipe>>                    ancestors              () const;
@@ -1038,6 +1106,8 @@ public:
    void setRoWaterMash_pct  (double const val);
    void setRoWaterSparge_pct(double const val);
    void setTargetMashAcidity_pH(std::optional<double> const val);
+   void setTopUpKettle_l       (std::optional<double> const val);
+   void setTopUpFv_l           (std::optional<double> const val);
    void setWaterKeptInSync(bool const val);
    void setWaterTreatedSeparately(bool const val);
    void setFgCalcUsesMash(bool const val);
@@ -1166,6 +1236,10 @@ public:
    /**
     * This structure holds some intermediate values that are used for calculating brewhouse efficiency etc.
     *
+    * It covers everything that goes into the fermenter, including anything added during fermentation, as we count that
+    * towards OG.  However, it does \b not include anything added at packaging, ie priming sugar.  That is too late to
+    * be part of either OG or FG, both of which are for the beer before it is packaged.  (Typically, it would otherwise
+    * add 2 or 3 points to the calculated OG.)
     */
    struct Sugars {
       /**
@@ -1245,8 +1319,8 @@ public:
    template<class Owned> void acceptChange(QMetaProperty prop, QVariant val);
 
    /**
-    * \brief If our mash is set to adjust automatically (see \c Mash::autoAdjust), arrange for \c
-    *        MashAutoAdjuster::autoAdjust to be called the next time we get back to the event loop.  (Multiple calls before
+    * \brief If our mash is set to adjust automatically (see \c Mash::autoAdjust), arrange for
+    *        \c MashAutoAdjuster::autoAdjust to be called the next time we get back to the event loop.  (Multiple calls before
     *        then result in only one adjustment.)  Called when something the mash calculation depends on changes, eg the
     *        grain bill, the equipment or the boil.
     */
@@ -1333,6 +1407,8 @@ private:
    double m_roWaterMash_pct     = 0.0;
    double m_roWaterSparge_pct   = 0.0;
    std::optional<double> m_targetMashAcidity_pH = std::nullopt;
+   std::optional<double> m_topUpKettle_l        = std::nullopt;
+   std::optional<double> m_topUpFv_l            = std::nullopt;
    bool m_waterKeptInSync       = false;
    bool m_waterTreatedSeparately = false;
    bool m_fgCalcUsesMash        = false;

@@ -198,6 +198,11 @@ folder.  If something in the file is the same as something already in your datab
 have rather than importing it again.  If something has the same name as something you already have but is different,
 it is imported with a number added to its name -- eg "Oatmeal Stout (1)".
 
+Some brewing programs write BeerXML files that don't quite follow the standard.  {app-name} corrects what it can -- eg if
+an original gravity is given in degrees Plato rather than as a specific gravity -- and ignores what it can't understand.
+If it had to make a guess, or left something out, you'll see a list at the end of the import, so it's worth checking those
+things in the imported recipe.
+
 To export, select what you want in a tree (recipes, ingredients, profiles or folders), and either use
 menu:File[Export Selected to File] or right-click and choose *Export*.  Exporting a recipe also exports everything it
 uses.  To export the recipe you're looking at, without having to find it in the tree, use

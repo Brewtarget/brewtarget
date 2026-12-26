@@ -204,9 +204,10 @@ namespace IbuMethods {
     * \param krausenHandling - (Only used in SMPH)  What happens to the krausen during fermentation.  If not set, we
     *                          assume medium deposits on the fermenter walls.
     * \param boilingPoint_c - (Only used in SMPH)  The temperature at which the wort boils, which is lower at altitude
-    *                         (see \c Equipment::boilingPoint_c).  This matters because SMPH models isomerization of
-    *                         alpha acids (via Malowicki's temperature-dependent rate constants), whereas the other
-    *                         formulae are based on measurements made at (or near) sea level.  If not set, we use 100°C.
+    *                         (see \c PhysicalConstants::boilingPointOfWater_c).  This matters because SMPH models
+    *                         isomerization of alpha acids (via Malowicki's temperature-dependent rate constants),
+    *                         whereas the other formulae are based on measurements made at (or near) sea level.  If
+    *                         not set, we use 100°C.
     */
    struct IbuCalculationParms {
       double AArating;

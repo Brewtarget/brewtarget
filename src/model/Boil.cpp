@@ -98,8 +98,9 @@ Boil::Boil(NamedParameterBundle const & namedParameterBundle) :
    SET_REGULAR_FROM_NPB (m_notes        , namedParameterBundle, PropertyNames::Boil::notes        ),
    SET_REGULAR_FROM_NPB (m_preBoilSize_l, namedParameterBundle, PropertyNames::Boil::preBoilSize_l) {
 
-   // If we're being constructed from a BeerXML file, we use the property boilTime_mins for RECIPE > BOIL_TIME
-   SET_IF_PRESENT_FROM_NPB_NO_MV(Boil::setBoilTime_mins, namedParameterBundle, PropertyNames::Boil::boilTime_mins);
+   // If we're being constructed from a BeerXML file, the bundle will contain boilTime_mins (for RECIPE > BOIL_TIME).  We
+   // can't do anything with it here, as setBoilTime_mins needs us to be stored in the database and linked to a Recipe.
+   // See XmlRecipeRecord::normaliseAndStoreChildRecordsInDb for where it is set.
 
    CONSTRUCTOR_END
    return;
@@ -264,7 +265,11 @@ void Boil::ensureStandardProfile() {
    // BeerXML file.  That said, I don't think anything would break too horribly if in the event the Boil were used by
    // more than one Recipe.
    //
-   auto recipe = ObjectStoreWrapper::findFirstMatching<Recipe>([this](Recipe * rec) {return rec->uses(*this);});
+   // If we are not yet stored in the database then our ID is not valid, so we must not look for a Recipe using it.
+   // Otherwise, we'd get back a randomly-chosen one of the Recipes that have no Boil!
+   //
+   auto recipe = this->key() > 0 ?
+      ObjectStoreWrapper::findFirstMatching<Recipe>([this](Recipe * rec) {return rec->uses(*this);}) : nullptr;
    QString const recipeStrippedName = recipe ? recipe->strippedName() : tr("a recipe");
 
    //

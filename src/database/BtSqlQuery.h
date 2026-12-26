@@ -76,6 +76,18 @@ public:
     */
    bool exec();
 
+   /**
+    * \brief The text of the most recent error, if any, that any \c BtSqlQuery had in the current thread since the last
+    *        call to \c clearMostRecentError().
+    *
+    *        Normally, it's best to call \c lastError() on the query that failed.  This is for code that wants to tell
+    *        the user what went wrong after a sequence of queries run by other functions that only return success or
+    *        failure.
+    */
+   [[nodiscard]] static QString mostRecentError();
+
+   static void clearMostRecentError();
+
 private:
    // We need to be careful about names to avoid clashes with anything in the base class
    QString bt_query;

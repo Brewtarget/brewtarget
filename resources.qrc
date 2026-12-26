@@ -46,7 +46,6 @@
       <file alias="images/convert.svg"               >images/convert.svg</file>
       <file alias="images/document-export.png"       >images/document-export.png</file>
       <file alias="images/document-print-preview.png">images/document-print-preview.png</file>
-      <file alias="images/donate.svg">images/donate.svg</file>
       <file alias="images/edit-copy.png"             >images/edit-copy.png</file>
       <file alias="images/editshred.svg"             >images/editshred.svg</file>
       <file alias="images/edit.svg"                  >images/edit.svg</file>

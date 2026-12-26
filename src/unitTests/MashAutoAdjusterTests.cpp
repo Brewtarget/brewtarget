@@ -15,6 +15,7 @@
  =====================================================================================================================*/
 #include "unitTests/MashAutoAdjusterTests.h"
 
+#include <QScopeGuard>
 #include <QDebug>
 #include <QDir>
 #include <QTextStream>
@@ -22,6 +23,7 @@
 #include <QUndoStack>
 
 #include "MashAutoAdjuster.h"
+#include "PersistentSettings.h"
 #include "config.h"
 #include "database/ObjectStoreWrapper.h"
 #include "measurement/PhysicalConstants.h"
@@ -388,7 +390,7 @@ void MashAutoAdjusterTests::testSparge() {
    // setSparge
    //
    QCOMPARE(MashAutoAdjuster::spargeMethod(steps), MashAutoAdjuster::SpargeMethod::NoSparge);
-   MashAutoAdjuster::setSparge(steps, MashAutoAdjuster::SpargeMethod::BatchSparge, 2, 76.0);
+   MashAutoAdjuster::setSparge(steps, MashAutoAdjuster::SpargeMethod::BatchSparge, 2);
    QCOMPARE(steps.size(), 3);
    QCOMPARE(MashAutoAdjuster::spargeMethod(steps), MashAutoAdjuster::SpargeMethod::BatchSparge);
    QCOMPARE(steps.at(1).type, MashStep::Type::BatchSparge);
@@ -399,7 +401,7 @@ void MashAutoAdjusterTests::testSparge() {
    // Asking for what's already there leaves the steps alone (so fixed values are kept)
    steps[2].amountFixed = true;
    steps[2].amount_l    = 8.0;
-   MashAutoAdjuster::setSparge(steps, MashAutoAdjuster::SpargeMethod::BatchSparge, 2, 70.0);
+   MashAutoAdjuster::setSparge(steps, MashAutoAdjuster::SpargeMethod::BatchSparge, 2);
    QCOMPARE(steps.size(), 3);
    QVERIFY(steps.at(2).amountFixed);
    QCOMPARE(steps.at(1).startTemp_c, 76.0);
@@ -453,17 +455,28 @@ void MashAutoAdjusterTests::testSparge() {
 
    //
    // Changing to fly sparge replaces the batch sparges with one fly sparge step, which gets all the sparge water, at
-   // the target grain bed temperature
+   // the target grain bed temperature, which is kept from the (first) step being replaced
    //
-   MashAutoAdjuster::setSparge(steps, MashAutoAdjuster::SpargeMethod::FlySparge, 1, 77.0);
+   steps[1].startTemp_c = 77.0;
+   MashAutoAdjuster::setSparge(steps, MashAutoAdjuster::SpargeMethod::FlySparge, 1);
    QCOMPARE(steps.size(), 2);
+   QCOMPARE(steps.at(1).startTemp_c, 77.0);
    QCOMPARE(MashAutoAdjuster::spargeMethod(steps), MashAutoAdjuster::SpargeMethod::FlySparge);
    auto const result3 = MashAutoAdjuster::calculate(makeInputs(), steps, thickness(3.0));
    QVERIFY(result3.ok());
    QVERIFY(fuzzyComp(result3.steps.at(1).amount_l, 14.0, tolerance));
    QCOMPARE(*result3.steps.at(1).infuseTemp_c, 77.0);
 
-   // And to no sparge removes it
+   // If the step being replaced has a temperature of 0 °C, which really means "not set", we don't want to keep it
+   {
+      auto noTempSteps = steps;
+      noTempSteps[1].startTemp_c = 0.0;
+      MashAutoAdjuster::setSparge(noTempSteps, MashAutoAdjuster::SpargeMethod::BatchSparge, 1);
+      QCOMPARE(noTempSteps.size(), 2);
+      QCOMPARE(noTempSteps.at(1).startTemp_c, MashAutoAdjuster::defaultSpargeTemp_c);
+   }
+
+   // Changing to no sparge removes the sparge step
    MashAutoAdjuster::setSparge(steps, MashAutoAdjuster::SpargeMethod::NoSparge, 1);
    QCOMPARE(steps.size(), 1);
 
@@ -546,7 +559,7 @@ void MashAutoAdjusterTests::testSouring() {
    // Adding a sparge puts the sparge step(s) before the kettle souring step.  The water is then as for an ordinary
    // mash: 16 L strike and 14 L sparge.
    //
-   MashAutoAdjuster::setSparge(steps, MashAutoAdjuster::SpargeMethod::FlySparge, 1, 76.0);
+   MashAutoAdjuster::setSparge(steps, MashAutoAdjuster::SpargeMethod::FlySparge, 1);
    QCOMPARE(steps.size(), 3);
    QCOMPARE(steps.at(1).type, MashStep::Type::FlySparge);
    QCOMPARE(steps.at(2).type, MashStep::Type::SouringWort);
@@ -557,7 +570,7 @@ void MashAutoAdjusterTests::testSouring() {
    QVERIFY(fuzzyComp(result2.steps.at(1).amount_l, 14.0, tolerance));
    QCOMPARE(result2.steps.at(2).amount_l, 0.0);
 
-   MashAutoAdjuster::setSparge(steps, MashAutoAdjuster::SpargeMethod::BatchSparge, 2, 76.0);
+   MashAutoAdjuster::setSparge(steps, MashAutoAdjuster::SpargeMethod::BatchSparge, 2);
    QCOMPARE(steps.size(), 4);
    QCOMPARE(steps.at(1).type, MashStep::Type::BatchSparge);
    QCOMPARE(steps.at(2).type, MashStep::Type::BatchSparge);
@@ -594,7 +607,7 @@ void MashAutoAdjusterTests::testSouring() {
       makeStep("Saccharification", MashStep::Type::Infusion   , 66.0),
       makeStep("Sour mash"       , MashStep::Type::SouringMash, 45.0),
    };
-   MashAutoAdjuster::setSparge(sourMashSteps, MashAutoAdjuster::SpargeMethod::FlySparge, 1, 76.0);
+   MashAutoAdjuster::setSparge(sourMashSteps, MashAutoAdjuster::SpargeMethod::FlySparge, 1);
    QCOMPARE(sourMashSteps.size(), 3);
    QCOMPARE(sourMashSteps.at(2).type, MashStep::Type::FlySparge);
    auto const result4 = MashAutoAdjuster::calculate(makeInputs(), sourMashSteps, thickness(3.0));
@@ -627,7 +640,7 @@ void MashAutoAdjusterTests::testSouring() {
    QVERIFY(fuzzyComp(mash->finalRestTemp_c().value_or(0.0), 66.0, tolerance));
 
    QList<MashAutoAdjuster::Step> mashSteps = MashAutoAdjuster::stepsFrom(*mash);
-   MashAutoAdjuster::setSparge(mashSteps, MashAutoAdjuster::SpargeMethod::FlySparge, 1, 76.0);
+   MashAutoAdjuster::setSparge(mashSteps, MashAutoAdjuster::SpargeMethod::FlySparge, 1);
    auto const result5 = MashAutoAdjuster::calculate(makeInputs(), mashSteps, thickness(3.0));
    QVERIFY(result5.ok());
    MashAutoAdjuster::apply(result5.steps, *mash);
@@ -754,21 +767,15 @@ void MashAutoAdjusterTests::testSensibleTemperatures() {
 
    //
    // But a sparge step's temperature is just the target for the grain bed, so if it doesn't make sense, adjusting the
-   // mash sets it to the sparge temperature (with a warning)...
+   // mash sets it to the default (with a warning)...
    //
    auto badSpargeTemp = steps;
    badSpargeTemp[1].startTemp_c = 0.0;
-   MashAutoAdjuster::Options options = thickness(3.0);
-   options.spargeTemp_c = 77.0;
-   auto const badSpargeTempResult = MashAutoAdjuster::calculate(makeInputs(), badSpargeTemp, options);
+   auto const badSpargeTempResult = MashAutoAdjuster::calculate(makeInputs(), badSpargeTemp, thickness(3.0));
    QVERIFY(badSpargeTempResult.ok());
-   QCOMPARE(badSpargeTempResult.steps.at(1).startTemp_c, 77.0);
-   QCOMPARE(*badSpargeTempResult.steps.at(1).infuseTemp_c, 77.0);
+   QCOMPARE(badSpargeTempResult.steps.at(1).startTemp_c  , MashAutoAdjuster::defaultSpargeTemp_c);
+   QCOMPARE(*badSpargeTempResult.steps.at(1).infuseTemp_c, MashAutoAdjuster::defaultSpargeTemp_c);
    QVERIFY(hasMessage(badSpargeTempResult, Severity::Warning, "Fly Sparge"));
-   // ...or, if that doesn't make sense either, the default
-   options.spargeTemp_c = 0.0;
-   QCOMPARE(MashAutoAdjuster::calculate(makeInputs(), badSpargeTemp, options).steps.at(1).startTemp_c,
-            MashAutoAdjuster::defaultSpargeTemp_c);
    // ...whereas checking the steps as they are reports it as an error
    auto const badSpargeTempCheck = MashAutoAdjuster::check(makeInputs(), badSpargeTempResult.steps.mid(0, 1) +
                                                                         badSpargeTemp.mid(1));
@@ -991,10 +998,13 @@ void MashAutoAdjusterTests::testWithRecipe() {
    equipment->setFoundationVolume_l(0.0);
    equipment->setMashTunLoss_l(1.0);
    equipment->setLauterTunDeadspaceLoss_l(0.0);
-   equipment->setTopUpKettle_l(0.0);
-   equipment->setTopUpWater_l(0.0);
-   equipment->setBoilingPoint_c(99.0);
    ObjectStoreWrapper::insert(equipment);
+   // Other tests assume the default value for this setting, so put it back when we're done
+   PersistentSettings::insert_ck(PersistentSettings::Names::boilingPoint_c, 99.0);
+   auto const restoreBoilingPoint = qScopeGuard([]() {
+      PersistentSettings::remove_ck(PersistentSettings::Names::boilingPoint_c);
+      return;
+   });
 
    auto recipe = std::make_shared<Recipe>("Mash calculator test recipe");
    ObjectStoreWrapper::insert(recipe);
@@ -1015,7 +1025,6 @@ void MashAutoAdjusterTests::testWithRecipe() {
    //
    auto mash = std::make_shared<Mash>("Mash calculator test mash");
    mash->setGrainTemp_c(18.0);
-   mash->setSpargeTemp_c(75.0);
    ObjectStoreWrapper::insert(mash);
    auto strike = std::make_shared<MashStep>("Strike");
    strike->setType(MashStep::Type::Infusion);
@@ -1055,7 +1064,7 @@ void MashAutoAdjusterTests::testWithRecipe() {
    //
    // Switch to fly sparge and calculate
    //
-   MashAutoAdjuster::setSparge(steps, MashAutoAdjuster::SpargeMethod::FlySparge, 1, *mash->spargeTemp_c());
+   MashAutoAdjuster::setSparge(steps, MashAutoAdjuster::SpargeMethod::FlySparge, 1);
    auto const result = MashAutoAdjuster::calculate(inputs, steps, MashAutoAdjuster::Options{.thickness_LKg = thickness_LKg});
    QVERIFY(result.ok());
 
@@ -1146,7 +1155,6 @@ void MashAutoAdjusterTests::testAutoAdjust() {
    equipment->setMashTunWeight_kg(5.0);
    equipment->setMashTunSpecificHeat_calGC(0.4);
    equipment->setGrainAbsorption_LKg(1.0);
-   equipment->setBoilingPoint_c(100.0);
    ObjectStoreWrapper::insert(equipment);
 
    auto recipe = std::make_shared<Recipe>("Auto adjust test recipe");
@@ -1377,7 +1385,6 @@ void MashAutoAdjusterTests::testStepChangesAutoAdjust() {
    equipment->setMashTunWeight_kg(5.0);
    equipment->setMashTunSpecificHeat_calGC(0.4);
    equipment->setGrainAbsorption_LKg(1.0);
-   equipment->setBoilingPoint_c(100.0);
    ObjectStoreWrapper::insert(equipment);
 
    auto recipe = std::make_shared<Recipe>("Step changes test recipe");
@@ -1549,7 +1556,6 @@ void MashAutoAdjusterTests::testUndo() {
    equipment->setMashTunWeight_kg(5.0);
    equipment->setMashTunSpecificHeat_calGC(0.4);
    equipment->setGrainAbsorption_LKg(1.0);
-   equipment->setBoilingPoint_c(100.0);
    ObjectStoreWrapper::insert(equipment);
 
    auto recipe = std::make_shared<Recipe>("Undo test recipe");
@@ -1591,7 +1597,7 @@ void MashAutoAdjusterTests::testUndo() {
    //
    auto makeCommand = [&]() {
       QList<MashAutoAdjuster::Step> steps = MashAutoAdjuster::stepsFrom(*mash);
-      MashAutoAdjuster::setSparge(steps, MashAutoAdjuster::SpargeMethod::BatchSparge, 2, 76.0);
+      MashAutoAdjuster::setSparge(steps, MashAutoAdjuster::SpargeMethod::BatchSparge, 2);
       MashAutoAdjuster::Result const result =
          MashAutoAdjuster::calculate(MashAutoAdjuster::Inputs::fromRecipe(*recipe, *mash), steps, {});
       if (!result.ok()) {

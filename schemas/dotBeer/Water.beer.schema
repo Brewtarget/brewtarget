@@ -36,6 +36,21 @@
     "notes": {
       "type": "string"
     },
+    //
+    // Not in BeerJSON.  In principle, `bicarbonate` (and `carbonate`) should tell us what we need to know, but `alkalinity` is
+    // often what a brewer has measured, or has on their water report, so we allow it to be recorded in its own right.
+    // Two fields, because whether alkalinity is quoted as CaCO₃ or as HCO₃⁻ is not a question of units.
+    //
+    "alkalinity": {
+      "x-since": "1.3.0",
+      "description": "Total alkalinity of the water, as measured or as given in a water report.  See `alkalinity_as_bicarbonate` for how it is expressed.  If this is present, software should use it, rather than `bicarbonate` and `carbonate`, in calculations that depend on alkalinity (eg mash pH).",
+      "$ref": "Measurement.beer.schema#/$defs/MassFractionOrConcentration"
+    },
+    "alkalinity_as_bicarbonate": {
+      "x-since": "1.3.0",
+      "description": "Only meaningful if `alkalinity` is present.  `true` if `alkalinity` is expressed \"as bicarbonate\" (HCO₃⁻), `false` (or absent) if it is expressed \"as calcium carbonate\" (CaCO₃), which is more usual.  (Alkalinity as HCO₃⁻ ≈ 1.22 × alkalinity as CaCO₃.)",
+      "type": "boolean"
+    },
     "bicarbonate": {
       "description": "Bicarbonate (HCO₃⁻) content of the water profile.  If you only have alkalinity as CaCO₃, HCO₃⁻ ≈ 1.22 × alkalinity.",
       "$ref": "Measurement.beer.schema#/$defs/MassFractionOrConcentration"

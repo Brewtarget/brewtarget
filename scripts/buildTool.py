@@ -616,8 +616,7 @@ def doPackage():
          #                │   ├── DefaultContent001-DefaultData.xml       ✅  <──┬── [filesToInstall_data]
          #                │   ├── DefaultContent002-BJCP_2021_Styles.json ✅  <──┤
          #                │   ├── DefaultContent003-...                   ✅  <──┤
-         #                │   ├── ...etc                                  ✅  <──┤
-         #                │   ├── default_db.sqlite                       ✅  <──┘
+         #                │   ├── ...etc                                  ✅  <──┘
          #                │   ├── sounds
          #                │   │   └── [All the filesToInstall_sounds .wav files] ✅
          #                │   └── translations_qm
@@ -795,8 +794,7 @@ def doPackage():
          #                ├── applications
          #                │   └── [projectName].desktop     ✅  <── [filesToInstall_desktop]
          #                ├── [projectName]
-         #                │   ├── DefaultData.xml           ✅  <──┬── [filesToInstall_data]
-         #                │   ├── default_db.sqlite         ✅  <──┘
+         #                │   ├── DefaultData.xml           ✅  <── [filesToInstall_data]
          #                │   ├── sounds
          #                │   │   └── [All the filesToInstall_sounds .wav files] ✅
          #                │   └── translations_qm
@@ -1345,7 +1343,6 @@ def doPackage():
          #        └── Resources
          #            ├── [capitalisedProjectName]Icon.icns ✅  <── Icon file
          #            ├── DefaultData.xml   ✅
-         #            ├── default_db.sqlite ✅
          #            ├── en.lproj        <── Localized resources
          #            │   ├── COPYRIGHT ✅
          #            │   └── README.md ✅

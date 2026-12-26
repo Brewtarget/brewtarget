@@ -286,6 +286,13 @@ public:
 protected:
    virtual bool compareWith(NamedEntity const & other, QList<BtStringConst const *> * propertiesThatDiffer) const override;
 
+   /**
+    * \brief The name of a recipe addition is not something the user chooses.  It is usually based on the name of the
+    *        ingredient (eg "Addition of Fuggle hop") but it can be something else (eg "Unnamed Hop Addition" when read
+    *        in from a dotBeer file), and it depends on what language we were running in when it was generated.
+    */
+   virtual bool namesHaveToMatch() const override { return false; }
+
 protected:
    Stage                 m_stage          ;
    std::optional<int>    m_step           ;

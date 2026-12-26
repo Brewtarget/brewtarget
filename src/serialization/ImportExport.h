@@ -22,6 +22,7 @@
 #include <optional>
 
 #include <QList>
+#include <QTextStream>
 
 class Equipment;
 class Fermentable;
@@ -114,12 +115,43 @@ namespace ImportExport {
     *        import as, for large imports, processing can take a few seconds or so.  Both are undone (even if an
     *        exception is thrown) before this function returns.
     *
-    * \param loadFunction Does the actual work of reading in the file.  Should return \c true if succeeded, \c false
-    *                     otherwise.
+    *        The whole import is done inside a single DB transaction, so either everything in the file is imported or
+    *        nothing is.  This matters most for dotBeer and BeerJSON files, where each top-level record is stored before
+    *        the next one is read.  So, without this, a problem with one record (that could not be detected by validating
+    *        the file against its schema) would leave us with everything that came before it.
     *
-    * \return Whatever \c loadFunction returned
+    *        If the import fails, new objects that were stored before we hit the problem are also removed from memory --
+    *        see \c ObjectStore::insert.  That is all we need for a problem with the file, because importing it does not
+    *        normally change existing objects.  (The exception is that a recipe in a BeerXML file can cause mash tun
+    *        figures to be set on existing equipment.  But BeerXML files are read completely before we start storing
+    *        things.  So, by then, the only thing that can go wrong is a problem with the database itself, in which case
+    *        we ask the user to restart the program.)
+    *
+    * \param loadFunction Does the actual work of reading in the file.  Its parameter is where it should write any
+    *                     message to show to the user (either about an error or, in the event of success, summarising what
+    *                     was read in).  Should return \c true if succeeded, \c false otherwise.
+    * \param userMessage Where we write the message to show to the user
+    *
+    * \return \c true if everything in the file was imported (or skipped as a duplicate), \c false if nothing was
     */
-   bool runImport(std::function<bool()> const & loadFunction);
+   bool runImport(std::function<bool(QTextStream &)> const & loadFunction, QTextStream & userMessage);
+
+   /**
+    * \brief In dotBeer and BeerJSON, a \c Mash or \c Fermentation must have at least one step (as must a \c Boil in
+    *        dotBeer), but our model does not insist on this.  So, if there are no steps, we add one (or, for \c Boil,
+    *        the standard profile), and log a warning, as otherwise the exported file would not be valid and could not be
+    *        read back in.
+    *
+    *        In practice, we try to make sure these always have steps (see \c Recipe::impl::nonOptionalItem and
+    *        \c MainWindow::newRecipe) but older data might not.
+    *
+    *        Callers should suspend recipe versioning, as this should not create a new version of a \c Recipe.
+    */
+   //! @{
+   void ensureHasSteps(Mash         & mash        );
+   void ensureHasSteps(Boil         & boil        );
+   void ensureHasSteps(Fermentation & fermentation);
+   //! @}
 
    /**
     * \brief Export recipes, hops, equipment, etc to a BeerXML or BeerJSON file specified by the user

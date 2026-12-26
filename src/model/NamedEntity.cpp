@@ -210,7 +210,7 @@ bool NamedEntity::operator==(NamedEntity const & other) const {
    // classification are not a helpful part of that comparison.  Similarly, we do not compare m_display and m_deleted as
    // they are more related to the UI than whether, in essence, two objects are the same.
    //
-   if (!namesMatch(this->m_name, other.m_name)) {
+   if (this->namesHaveToMatch() && !namesMatch(this->m_name, other.m_name)) {
       return false;
    }
 
@@ -236,7 +236,7 @@ std::strong_ordering NamedEntity::operator<=>(NamedEntity const & other) const {
 
 QList<BtStringConst const *> NamedEntity::getPropertiesThatDiffer(NamedEntity const & other) const {
    QList<BtStringConst const *> propertiesThatDiffer;
-   if (!namesMatch(this->m_name, other.m_name)) {
+   if (this->namesHaveToMatch() && !namesMatch(this->m_name, other.m_name)) {
       propertiesThatDiffer.append(&PropertyNames::NamedEntity::name);
    }
 

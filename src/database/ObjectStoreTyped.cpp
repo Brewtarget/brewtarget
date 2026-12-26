@@ -18,7 +18,6 @@
 #include <array>
 #include <mutex> // for std::once_flag
 
-#include "database/DbTransaction.h"
 #include "measurement/Unit.h"
 #include "model/Boil.h"
 #include "model/BoilStep.h"
@@ -141,7 +140,6 @@ namespace {
          {ObjectStore::FieldType::Int   , {"id"                            }, PropertyNames::NamedEntity::key                       },
          {ObjectStore::FieldType::Int   , {"contained_in_folder_id"        }, PropertyNames::FolderPropertyBase::containedInFolderId, &PRIMARY_TABLE<Folder<Equipment>>},
          {ObjectStore::FieldType::Double, {"fv_batch_size_l"               }, PropertyNames::Equipment::fvBatchSize_l               },
-         {ObjectStore::FieldType::Double, {"boiling_point"                 }, PropertyNames::Equipment::boilingPoint_c              },
          {ObjectStore::FieldType::Double, {"kettle_boil_size_l"            }, PropertyNames::Equipment::kettleBoilSize_l            },
          {ObjectStore::FieldType::Double, {"kettle_evaporation_per_hour_l" }, PropertyNames::Equipment::kettleEvaporationPerHour_l  },
          {ObjectStore::FieldType::Double, {"evap_rate"                     }, PropertyNames::Equipment::evapRate_pctHr              },
@@ -151,8 +149,6 @@ namespace {
          {ObjectStore::FieldType::Double, {"hop_utilization"               }, PropertyNames::Equipment::hopUtilization_pct          },
          {ObjectStore::FieldType::Double, {"lauter_tun_deadspace_loss_l"   }, PropertyNames::Equipment::lauterTunDeadspaceLoss_l    },
          {ObjectStore::FieldType::String, {"kettle_notes"                  }, PropertyNames::Equipment::kettleNotes                 },
-         {ObjectStore::FieldType::Double, {"top_up_kettle"                 }, PropertyNames::Equipment::topUpKettle_l               },
-         {ObjectStore::FieldType::Double, {"top_up_water"                  }, PropertyNames::Equipment::topUpWater_l                },
          {ObjectStore::FieldType::Double, {"kettle_trub_chiller_loss_l"    }, PropertyNames::Equipment::kettleTrubChillerLoss_l     },
          {ObjectStore::FieldType::Double, {"mash_tun_specific_heat_calgc"  }, PropertyNames::Equipment::mashTunSpecificHeat_calGC   },
          {ObjectStore::FieldType::Double, {"mash_tun_volume_l"             }, PropertyNames::Equipment::mashTunVolume_l             },
@@ -212,7 +208,6 @@ namespace {
          {ObjectStore::FieldType::Double, {"moisture"                 }, PropertyNames::Fermentable::moisture_pct              },
          {ObjectStore::FieldType::String, {"notes"                    }, PropertyNames::Fermentable::notes                     },
          {ObjectStore::FieldType::String, {"origin"                   }, PropertyNames::Fermentable::origin                    },
-         {ObjectStore::FieldType::String, {"supplier"                 }, PropertyNames::Fermentable::supplier                  },
          {ObjectStore::FieldType::Double, {"protein"                  }, PropertyNames::Fermentable::protein_pct               },
          {ObjectStore::FieldType::Bool  , {"recommend_mash"           }, PropertyNames::Fermentable::recommendMash             },
          // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞
@@ -298,8 +293,6 @@ namespace {
          {ObjectStore::FieldType::Bool  , {"auto_adjust"            }, PropertyNames::Mash::keptInSync                       },
          {ObjectStore::FieldType::Double, {"grain_temp"             }, PropertyNames::Mash::grainTemp_c                      },
          {ObjectStore::FieldType::String, {"notes"                  }, PropertyNames::Mash::notes                            },
-         {ObjectStore::FieldType::Double, {"ph"                     }, PropertyNames::Mash::ph                               },
-         {ObjectStore::FieldType::Double, {"sparge_temp"            }, PropertyNames::Mash::spargeTemp_c                     },
          {ObjectStore::FieldType::Double, {"initial_tun_temp_c"     }, PropertyNames::Mash::initialTunTemp_c                 },
       },
       {&NAMED_ENTITY_COMMON_FIELDS}
@@ -601,6 +594,8 @@ namespace {
          {ObjectStore::FieldType::Double, {"ro_water_mash_pct"       }, PropertyNames::Recipe::roWaterMash_pct                },
          {ObjectStore::FieldType::Double, {"ro_water_sparge_pct"     }, PropertyNames::Recipe::roWaterSparge_pct              },
          {ObjectStore::FieldType::Double, {"target_mash_ph"          }, PropertyNames::Recipe::targetMashAcidity_pH           },
+         {ObjectStore::FieldType::Double, {"top_up_kettle_l"         }, PropertyNames::Recipe::topUpKettle_l                  },
+         {ObjectStore::FieldType::Double, {"top_up_fv_l"             }, PropertyNames::Recipe::topUpFv_l                      },
          {ObjectStore::FieldType::Bool  , {"water_kept_in_sync"      }, PropertyNames::Recipe::waterKeptInSync                },
          {ObjectStore::FieldType::Bool  , {"water_treated_separately"}, PropertyNames::Recipe::waterTreatedSeparately         },
          {ObjectStore::FieldType::Bool  , {"fg_calc_uses_mash"       }, PropertyNames::Recipe::fgCalcUsesMash                 },
@@ -1189,20 +1184,11 @@ bool CreateAllDatabaseTables(Database & database, QSqlDatabase & connection) {
 }
 
 bool WriteAllObjectStoresToNewDb(Database & newDatabase, QSqlDatabase & connectionNew) {
-   //
-   // Start transaction
-   // By the magic of RAII, this will abort if we exit this function (including by throwing an exception) without
-   // having called dbTransaction.commit().  (It will also turn foreign keys back on either way -- whether the
-   // transaction is committed or rolled back.)
-   //
-   DbTransaction dbTransaction{newDatabase, connectionNew, "Write All", DbTransaction::DISABLE_FOREIGN_KEYS};
-
    for (ObjectStore const * objectStore : getAllObjectStores()) {
       if (!objectStore->writeAllToNewDb(newDatabase, connectionNew)) {
          return false;
       }
    }
 
-   dbTransaction.commit();
    return true;
 }

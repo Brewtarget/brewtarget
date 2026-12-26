@@ -22,12 +22,20 @@
 #include <QMessageBox>
 #include <QObject>
 #include <QSaveFile>
+#include <QSqlDatabase>
 
 #include "Application.h"
 #include "MainWindow.h"
+#include "database/Database.h"
+#include "database/DbTransaction.h"
+#include "model/Boil.h"
 #include "model/Equipment.h"
 #include "model/Fermentable.h"
+#include "model/Fermentation.h"
+#include "model/FermentationStep.h"
 #include "model/Hop.h"
+#include "model/Mash.h"
+#include "model/MashStep.h"
 #include "model/Misc.h"
 #include "model/Recipe.h"
 #include "model/RecipeAdditionFermentable.h"
@@ -336,10 +344,71 @@ namespace {
    };
 }
 
-bool ImportExport::runImport(std::function<bool()> const & loadFunction) {
+void ImportExport::ensureHasSteps(Mash & mash) {
+   if (mash.numSteps() > 0) {
+      return;
+   }
+   qWarning() << Q_FUNC_INFO << mash << "has no steps, so adding a default one";
+   auto mashStep = std::make_shared<MashStep>(QObject::tr("Mash step for %1").arg(mash.name()));
+   // A temperature step rather than an infusion, as we don't know how much water would be used for an infusion
+   mashStep->setType(MashStep::Type::Temperature);
+   mashStep->setStartTemp_c(65.0);
+   mashStep->setStepTime_mins(60.0);
+   mash.add(mashStep);
+   return;
+}
+
+void ImportExport::ensureHasSteps(Boil & boil) {
+   if (boil.numSteps() > 0) {
+      return;
+   }
+   qWarning() << Q_FUNC_INFO << boil << "has no steps, so adding standard profile";
+   boil.ensureStandardProfile();
+   return;
+}
+
+void ImportExport::ensureHasSteps(Fermentation & fermentation) {
+   if (fermentation.numSteps() > 0) {
+      return;
+   }
+   qWarning() << Q_FUNC_INFO << fermentation << "has no steps, so adding a primary fermentation step";
+   fermentation.add(
+      std::make_shared<FermentationStep>(QObject::tr("Primary fermentation for %1").arg(fermentation.name()))
+   );
+   return;
+}
+
+bool ImportExport::runImport(std::function<bool(QTextStream &)> const & loadFunction, QTextStream & userMessage) {
    RecipeUtils::SuspendRecipeVersioning suspendRecipeVersioning;
    BusyCursor busyCursor;
-   return loadFunction();
+
+   // By the magic of RAII, everything will be rolled back if we return without successfully calling commit() -- or if an
+   // exception is thrown.
+   Database & database = Database::instance();
+   QSqlDatabase connection = database.sqlDatabase();
+   DbTransaction dbTransaction{database, connection, "Import file"};
+
+   // If the import succeeds but the commit fails, we don't want to tell the user how many things we read in
+   QString loadMessage;
+   QTextStream loadMessageAsStream{&loadMessage};
+   bool const loadedOk = loadFunction(loadMessageAsStream);
+   loadMessageAsStream.flush();
+
+   if (loadedOk && dbTransaction.commit()) {
+      userMessage << loadMessage;
+      return true;
+   }
+
+   qWarning() << Q_FUNC_INFO << "Import failed, so undoing any changes";
+   if (!loadedOk) {
+      userMessage << loadMessage;
+   }
+
+   // As well as a commit failing, this covers the case where something could not be stored during loadFunction
+   if (loadedOk || !dbTransaction.isOk()) {
+      userMessage << (loadedOk || loadMessage.isEmpty() ? "" : "\n\n") << Database::writeFailureMessage();
+   }
+   return false;
 }
 
 bool ImportExport::importFromFiles(QString const & targetFolderPath, std::optional<QStringList> inputFiles) {

@@ -7016,7 +7016,7 @@
           },
           "maximum": {
             "unit": "F",
-            "value": 0
+            "value": 86
           }
         },
         "flocculation": "low",

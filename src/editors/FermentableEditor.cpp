@@ -59,7 +59,6 @@ FermentableEditor::FermentableEditor(QWidget* parent, QString const editorName) 
       EDITOR_FIELD_NORM(Fermentable, label_protein               , lineEdit_protein               , Fermentable::protein_pct           , 1),
       EDITOR_FIELD_NORM(Fermentable, label_totalInventory        , display_totalInventory         , Ingredient::totalInventory         , 1, WhenToWriteField::Never),
       EDITOR_FIELD_NORM(Fermentable, label_origin                , lineEdit_origin                , Fermentable::origin                   ),
-      EDITOR_FIELD_NORM(Fermentable, label_supplier              , lineEdit_supplier              , Fermentable::supplier                 ),
       EDITOR_FIELD_ENUM(Fermentable, label_fermentableType       , comboBox_type                  , Fermentable::type                     ),
       // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞
       EDITOR_FIELD_ENUM(Fermentable, label_grainGroup            , comboBox_grainGroup            , Fermentable::grainGroup               ),

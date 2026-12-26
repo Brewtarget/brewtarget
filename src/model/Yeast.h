@@ -337,7 +337,8 @@ public:
     *
     *        In dotBeer, this is \c packet_size (added in dotBeer 1.3.0).  There is no equivalent in BeerJSON.  We
     *        deliberately do not support it in BeerXML, as the BeerXML model has no concept of packets -- only of mass
-    *        or volume (via \c AMOUNT and \c AMOUNT_IS_WEIGHT).
+    *        or volume (via \c AMOUNT and \c AMOUNT_IS_WEIGHT).  However, if it is set, we use it when writing BeerXML to
+    *        convert a number of packets in a recipe to a mass or volume -- see \c XmlAmountRecord.
     *
     *        We store this in the DB as \c packetSizeQuantity and \c packetSizeUnit (similar to the way we store, eg,
     *        \c IngredientAmount::amount as \c IngredientAmount::quantity and \c IngredientAmount::unit).  Note that

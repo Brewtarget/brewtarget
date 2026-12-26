@@ -59,6 +59,10 @@ façon habituelle, en pourcentage de celle qu'ils donneraient s'ils étaient ajo
 
 Ces ajustements s'appliquent quelle que soit la formule d'IBU choisie.
 
+Le *Point d'ébullition de l'eau* est de 100 °C au niveau de la mer, mais baisse d'environ 1 °C tous les 300 m d'altitude ;
+modifiez-le donc si vous habitez en altitude.  Il limite la température de votre eau d'empâtage et, dans la formule SMPH,
+influe sur l'amertume que donnent les houblons pendant l'ébullition.
+
 === Langue
 
 Choisissez la langue des menus, boutons et messages de {app-name}.  La plus grande partie de la fenêtre change dès que
@@ -101,9 +105,18 @@ de votre serveur PostgreSQL, puis cliquez sur btn:[Tester la connexion].  Chaque
 modifiez ces paramètres, vous devez tester la connexion avant de cliquer sur btn:[OK].  Si vous cochez
 *Enregistrer le mot de passe*, sachez qu'il est enregistré en clair dans le fichier de paramètres de {app-name}.
 
+L'utilisateur doit avoir le droit de créer des tables dans la base de données.  Le plus simple est qu'il en soit le
+propriétaire.  Aucun autre droit particulier n'est nécessaire.
+
 Quand vous cliquez sur btn:[OK] après être passé d'un moteur à l'autre, {app-name} propose de copier toutes vos données
 dans la nouvelle base de données.  Répondez oui, sauf si la nouvelle base contient déjà vos données.  Redémarrez ensuite
 {app-name}.
+
+En cas de problème pendant la copie, {app-name} vous en indique la cause, laisse la nouvelle base telle qu'elle était, et
+continue d'utiliser votre base actuelle.  Vous pouvez alors corriger le problème et cliquer de nouveau sur btn:[OK], ou
+cliquer sur btn:[Annuler].  En particulier, {app-name} ne copie pas vos données dans une base qui contient déjà des
+données de {app-name}.  Si vous revenez à SQLite, vous devez donc d'abord déplacer ou renommer votre ancien fichier
+`database.sqlite` (ou répondre non, si vous voulez réutiliser les données qu'il contient).
 
 btn:[Rétablir les valeurs par défaut] remet les paramètres par défaut du moteur sélectionné.
 

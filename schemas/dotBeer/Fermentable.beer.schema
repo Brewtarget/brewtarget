@@ -48,6 +48,11 @@
       "description": "Country or place of origin",
       "type": "string"
     },
+    //
+    // BeerXML has SUPPLIER, rather than this field, on FERMENTABLE.  BeerJSON replaced it with `producer` (in
+    // https://github.com/beerjson/beerjson/pull/135) because it was ambiguous.  We follow BeerJSON.  (Who you bought
+    // something from is a property of the purchase, so is in `supplier` on StockPurchase.)
+    //
     "producer": {
       "description": "The maltster or company that produced the fermentable.",
       "type": "string"

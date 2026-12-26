@@ -1019,6 +1019,8 @@ commonSourceFiles = files([
    'src/serialization/json/beerJson/BeerJson.cpp',
    'src/serialization/json/dotBeer/DotBeer.cpp',
    'src/serialization/xml/BeerXml.cpp',
+   'src/serialization/xml/BeerXmlPreprocessor.cpp',
+   'src/serialization/xml/BeerXmlRepairer.cpp',
    'src/serialization/xml/XmlCoding.cpp',
    'src/serialization/xml/XmlDocument.cpp',
    'src/serialization/xml/XmlErrorHandler.cpp',
@@ -1028,6 +1030,7 @@ commonSourceFiles = files([
    'src/serialization/xml/XmlRecord.cpp',
    'src/serialization/xml/XmlRecordDefinition.cpp',
    'src/serialization/xml/XmlSchema.cpp',
+   'src/serialization/xml/XmlSchemaOutline.cpp',
    'src/tools/AlcoholTool.cpp',
    'src/tools/AncestorDialog.cpp',
    'src/tools/HydrometerTool.cpp',
@@ -1108,11 +1111,13 @@ applicationMainSourceFile = files([
 # Extra files we compile for unit testing
 #
 unitTestExtraSourceFiles = files([
+   'src/unitTests/BeerXmlTests.cpp',
    'src/unitTests/CoreTests.cpp',
    'src/unitTests/DatabaseTests.cpp',
    'src/unitTests/MashAutoAdjusterTests.cpp',
    'src/unitTests/MashFermentabilityTests.cpp',
    'src/unitTests/MeasurementTests.cpp',
+   'src/unitTests/ModelPropertyTests.cpp',
    'src/unitTests/RecipeCalcTests.cpp',
    'src/unitTests/RecipeExtrasWidgetTests.cpp',
    'src/unitTests/SerializationTests.cpp',
@@ -1318,11 +1323,13 @@ mocHeaders = files([
 ])
 
 unitTestMocHeaders = files([
+   'src/unitTests/BeerXmlTests.h',
    'src/unitTests/CoreTests.h',
    'src/unitTests/DatabaseTests.h',
    'src/unitTests/MashAutoAdjusterTests.h',
    'src/unitTests/MashFermentabilityTests.h',
    'src/unitTests/MeasurementTests.h',
+   'src/unitTests/ModelPropertyTests.h',
    'src/unitTests/RecipeCalcTests.h',
    'src/unitTests/RecipeExtrasWidgetTests.h',
    'src/unitTests/SerializationTests.h',
@@ -1416,7 +1423,6 @@ filesToInstall_docs = files([
 ])
 
 filesToInstall_data = files([
-   'data/default_db.sqlite',
    'data/DefaultContent001-OriginalDefaultData.xml',
    'data/DefaultContent002-BJCP_2021_Styles.json',
    'data/DefaultContent003-Ingredients-Hops-Yeasts.json',
@@ -1467,9 +1473,6 @@ if host_machine.system() == 'windows'
       'win/icon.rc'
    ])
 elif host_machine.system() == 'darwin'
-   filesToInstall_macPropertyList = files([
-      'mac/Info.plist'
-   ])
    filesToInstall_macIcons = files([
       'mac/' + capitalisedProjectName + 'Icon.icns'
    ])
@@ -1699,6 +1702,24 @@ exportedVariables = {
    # We need reverse domain name notation for building flatpaks
    'CONFIG_ORGANIZATION_REVERSE_DOMAIN' : reverseDomain,
    'CONFIG_APPLICATION_ID' : applicationId,
+
+   #
+   # Version of the KDE Platform and SDK (which give us Qt) to use for building the Flatpak.  This is needed both in the
+   # Flatpak manifest (see packaging/linux/flatpackManifest.in.yml) and in the script that installs the Platform and SDK
+   # before the build (see scripts/btContainerApps.py), so we set it here, and only here, to ensure they always match.
+   #
+   # Flatpak has no way of saying "use the latest version", so we have to update this by hand from time to time.  When
+   # there is a newer version, Flatpak Linter (which we run as part of the Flatpak build) gives a warning, but not an
+   # error: "runtime-update-available-to-org.kde.Platform-...".
+   #
+   # NB: For the moment, we need to ignore that warning and stay on 6.11.  As of 25 December 2026, the 6.12 versions of
+   # the KDE Platform and SDK on Flathub (published 24 December 2026) do not have any of the Qt libraries in them, so our
+   # build fails with 'Dependency "qt6" not found'.  See https://github.com/flatpark/flatpark/issues/2456.  This is
+   # presumably a mistake that will be corrected.  To check whether it has been, install the SDK and look for Qt in it:
+   #    flatpak --user install org.kde.Sdk//6.12
+   #    flatpak run --command=sh org.kde.Sdk//6.12 -c 'find /usr/lib -name "libQt6Core.so*"'
+   #
+   'CONFIG_FLATPAK_KDE_VERSION' : '6.11',
 
    #
    # On Windows and Mac, the external packaging step (managed by the `bt` build tool script) needs to know about all the
@@ -2086,6 +2107,14 @@ test('Test DB upgrade from Brewtarget 2.3.1' , testRunner, args : ['DatabaseTest
 test('Test locking and sharing'              , testRunner, args : ['DatabaseTests', 'testLockingAndSharing'                  ], suite : 'database')
 test('Test automatic recipe versioning'      , testRunner, args : ['DatabaseTests', 'testAutomaticVersioning'                ], suite : 'database')
 test('Test hard delete cache consistency'    , testRunner, args : ['DatabaseTests', 'testHardDeleteKeepsCacheWhenRowRemains' ], suite : 'database')
+test('Test nested DB transactions'           , testRunner, args : ['DatabaseTests', 'testNestedTransactions'                 ], suite : 'database')
+test('Test DB rollback of objects'           , testRunner, args : ['DatabaseTests', 'testOnRollback'                         ], suite : 'database')
+test('Test failed DB writes'                 , testRunner, args : ['DatabaseTests', 'testFailedWrites'                       ], suite : 'database')
+test('Test failed default content tidy-up'   , testRunner, args : ['DatabaseTests', 'testFailedDefaultContentTidyUp'         ], suite : 'database')
+test('Test copy to new DB'                   , testRunner, args : ['DatabaseTests', 'testCopyToNewDatabase'                  ], suite : 'database', timeout : 60)
+test('Test failed copy to new DB'            , testRunner, args : ['DatabaseTests', 'testFailedCopyToNewDatabase'            ], suite : 'database')
+test('Test PostgreSQL permission check'      , testRunner, args : ['DatabaseTests', 'testCanCreateTables'                    ], suite : 'database')
+test('Test PostgreSQL upgrade'               , testRunner, args : ['DatabaseTests', 'testUpgradePostgreSql'                  ], suite : 'database', timeout : 120)
 test('Test mash auto strike water'           , testRunner, args : ['MashAutoAdjusterTests', 'testStrikeWater'                ], suite : 'mash')
 test('Test mash auto fixed values'           , testRunner, args : ['MashAutoAdjusterTests', 'testFixedValues'                ], suite : 'mash')
 test('Test mash auto step infusions'         , testRunner, args : ['MashAutoAdjusterTests', 'testStepInfusions'              ], suite : 'mash')
@@ -2129,6 +2158,9 @@ test('Test water auto later stage agents'    , testRunner, args : ['WaterAutoAdj
 test('Test water auto example profiles'      , testRunner, args : ['WaterAutoAdjusterTests', 'testExampleProfiles'           ], suite : 'water')
 test('Test unit conversions'                 , testRunner, args : ['MeasurementTests', 'testUnitConversions'                 ], suite : 'measurement')
 test('Test unit inverses'                    , testRunner, args : ['MeasurementTests', 'testUnitInverses'                    ], suite : 'measurement')
+test('Test volume per mass units'            , testRunner, args : ['MeasurementTests', 'testVolumePerMass'                   ], suite : 'measurement')
+test('Test unit sizes in unit systems'       , testRunner, args : ['MeasurementTests', 'testUnitsAreSmallestToLargest'       ], suite : 'measurement')
+test('Test volume per mass scales update'    , testRunner, args : ['MeasurementTests', 'testVolumePerMassScalesUpdate'       ], suite : 'measurement')
 test('Test number display and parsing'       , testRunner, args : ['MeasurementTests', 'testNumberDisplayAndParsing'         ], suite : 'measurement')
 test('Test input that is not a number'       , testRunner, args : ['MeasurementTests', 'testInputThatIsNotANumber'           ], suite : 'measurement')
 test('Test finding numbers in user input'    , testRunner, args : ['MeasurementTests', 'testFindNumber'                      ], suite : 'measurement')
@@ -2147,8 +2179,14 @@ test('Test priming'                          , testRunner, args : ['MeasurementT
 test('Test percentage decimal places'        , testRunner, args : ['MeasurementTests', 'testPercentageDecimalPlaces'         ], suite : 'measurement')
 test('Test currency amount'                  , testRunner, args : ['MeasurementTests', 'testCurrencyAmount'                  ], suite : 'measurement')
 test('Test dimensionless decimal places'     , testRunner, args : ['MeasurementTests', 'testDimensionlessDecimalPlaces'      ], suite : 'measurement')
+test('Test model comparison'                 , testRunner, args : ['ModelPropertyTests', 'testComparison'                    ], suite : 'model')
+test('Test model copying'                    , testRunner, args : ['ModelPropertyTests', 'testCopying'                       ], suite : 'model')
+test('Test model database round trip'        , testRunner, args : ['ModelPropertyTests', 'testDatabase'                      ], suite : 'model')
+test('Test model dotBeer round trip'         , testRunner, args : ['ModelPropertyTests', 'testDotBeerRoundTrip'              ], suite : 'model')
+test('Test model BeerJSON round trip'        , testRunner, args : ['ModelPropertyTests', 'testBeerJsonRoundTrip'             ], suite : 'model')
 test('Test recipe calculations - all grain'  , testRunner, args : ['RecipeCalcTests', 'recipeCalcTest_allGrain'              ], suite : 'recipe')
 test('Test post boil loss OG'                , testRunner, args : ['RecipeCalcTests', 'postBoilLossOgTest'                   ], suite : 'recipe')
+test('Test default recipe calculations'      , testRunner, args : ['RecipeCalcTests', 'testDefaultRecipes'                   ], suite : 'recipe', timeout : 120)
 test('Test boil addition timing'             , testRunner, args : ['RecipeCalcTests', 'testBoilAdditionTiming'               ], suite : 'recipe')
 test('Test boil steps without temperatures'  , testRunner, args : ['RecipeCalcTests', 'testBoilStepsWithoutTemperatures'     ], suite : 'recipe')
 test('Test boil step phases'                 , testRunner, args : ['RecipeCalcTests', 'testBoilStepPhases'                   ], suite : 'recipe')
@@ -2180,6 +2218,9 @@ test('Test recipe snapshots'                 , testRunner, args : ['RecipeCalcTe
 test('Test kettle gravity averaging interval', testRunner, args : ['RecipeCalcTests', 'testKettleGravityAveragingInterval'   ], suite : 'recipe')
 test('Test cannot remove only yield'         , testRunner, args : ['RecipeCalcTests', 'testCannotRemoveOnlyYield'            ], suite : 'recipe')
 test('Test potential yield'                  , testRunner, args : ['RecipeCalcTests', 'testPotentialYield'                   ], suite : 'recipe')
+test('Test top-up water'                     , testRunner, args : ['RecipeCalcTests', 'testTopUpWater'                       ], suite : 'recipe')
+test('Test yeast addition stage'             , testRunner, args : ['RecipeCalcTests', 'testYeastAdditionStage'               ], suite : 'recipe')
+test('Test priming sugar'                    , testRunner, args : ['RecipeCalcTests', 'testPrimingSugar'                     ], suite : 'recipe')
 test('Test decimal taste rating'             , testRunner, args : ['RecipeExtrasWidgetTests', 'testDecimalTasteRating'       ], suite : 'recipe')
 test('Test dotBeer imported recipe calcs'    , testRunner, args : ['SerializationTests', 'testDotBeerImportedRecipeCalcs'    ], suite : 'serialization')
 test('Test dotBeer addition step correction' , testRunner, args : ['SerializationTests', 'testDotBeerAdditionStepCorrection' ], suite : 'serialization')
@@ -2198,11 +2239,34 @@ test('Test omit empty optional fields'       , testRunner, args : ['Serializatio
 test('Test yeast packet size'                , testRunner, args : ['SerializationTests', 'testYeastPacketSize'               ], suite : 'serialization')
 test('Test dotBeer stock purchases'          , testRunner, args : ['SerializationTests', 'testDotBeerStockPurchases'         ], suite : 'serialization')
 test('Test fermentable yield required on import', testRunner, args : ['SerializationTests', 'testFermentableYieldRequiredOnImport'], suite : 'serialization')
+test('Test failed import leaves nothing behind', testRunner, args : ['SerializationTests', 'testFailedImport'], suite : 'serialization')
+test('Test default content encoding'         , testRunner, args : ['SerializationTests', 'testDefaultContentEncoding'        ], suite : 'serialization')
+test('Test BeerXML encodings'                , testRunner, args : ['SerializationTests', 'testBeerXmlEncodings'              ], suite : 'serialization')
+test('Test BeerXML export non-ASCII'         , testRunner, args : ['SerializationTests', 'testBeerXmlExportNonAscii'         ], suite : 'serialization')
+# A couple of these process everything in the default content, so might take a while on a slow machine
+test('Test BeerXML export strictly valid'   , testRunner, args : ['BeerXmlTests', 'testExportIsStrictlyValid'         ], suite : 'serialization', timeout : 60)
+test('Test BeerXML schemas consistent'      , testRunner, args : ['BeerXmlTests', 'testSchemasConsistent'             ], suite : 'serialization')
+test('Test BeerXML repairs'                 , testRunner, args : ['BeerXmlTests', 'testRepairs'                       ], suite : 'serialization')
+test('Test BeerXML no repairs to own files' , testRunner, args : ['BeerXmlTests', 'testNoRepairsToOwnFiles'           ], suite : 'serialization', timeout : 60)
+test('Test BeerXML amounts'                 , testRunner, args : ['BeerXmlTests', 'testAmounts'                       ], suite : 'serialization')
+test('Test BeerXML round trip details'      , testRunner, args : ['BeerXmlTests', 'testRoundTripDetails'              ], suite : 'serialization')
+test('Test BeerXML supplier'                , testRunner, args : ['BeerXmlTests', 'testSupplier'                      ], suite : 'serialization')
+test('Test BeerXML preprocessor'            , testRunner, args : ['BeerXmlTests', 'testPreprocessor'                  ], suite : 'serialization')
+test('Test BeerXML unreadable files'        , testRunner, args : ['BeerXmlTests', 'testUnreadableFiles'               ], suite : 'serialization')
+test('Test BeerXML missing fields'          , testRunner, args : ['BeerXmlTests', 'testMissingFields'                 ], suite : 'serialization')
+test('Test BeerXML from other programs'     , testRunner, args : ['BeerXmlTests', 'testImportFromOtherPrograms'       ], suite : 'serialization')
 test('Test all-in-one equipment import'      , testRunner, args : ['SerializationTests', 'testAllInOneEquipmentImport'       ], suite : 'serialization')
+test('Test absorption rates import'          , testRunner, args : ['SerializationTests', 'testAbsorptionRatesImport'         ], suite : 'serialization')
 test('Test BeerXML foundation volume'        , testRunner, args : ['SerializationTests', 'testBeerXmlFoundationVolume'       ], suite : 'serialization')
 test('Test BeerXML mash tun figures'         , testRunner, args : ['SerializationTests', 'testBeerXmlMashTunFigures'         ], suite : 'serialization')
+test('Test BeerXML top-up water'             , testRunner, args : ['SerializationTests', 'testBeerXmlTopUpWater'                ], suite : 'serialization')
+test('Test BeerXML sparge fields'            , testRunner, args : ['SerializationTests', 'testBeerXmlSpargeFields'              ], suite : 'serialization')
 test('Test folder paths'                     , testRunner, args : ['SerializationTests', 'testFolderPaths'                   ], suite : 'serialization')
 test('Test equipment comparison'             , testRunner, args : ['SerializationTests', 'testEquipmentComparison'           ], suite : 'serialization')
+test('Test boil and fermentation duplicates' , testRunner, args : ['SerializationTests', 'testStepDuplicates'                ], suite : 'serialization')
+test('Test JSON number precision'            , testRunner, args : ['SerializationTests', 'testJsonNumberPrecision'           ], suite : 'serialization')
+test('Test export of things without steps'   , testRunner, args : ['SerializationTests', 'testExportWithoutSteps'            ], suite : 'serialization')
+test('Test re-import of everything'          , testRunner, args : ['SerializationTests', 'testReimport'                      ], suite : 'serialization', timeout : 120)
 test('Test equipment volumes'                , testRunner, args : ['SerializationTests', 'testEquipmentVolumes'              ], suite : 'serialization')
 test('Test clear unused mash tun'            , testRunner, args : ['SerializationTests', 'testClearUnusedMashTun'            ], suite : 'serialization')
 

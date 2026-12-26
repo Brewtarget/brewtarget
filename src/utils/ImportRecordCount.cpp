@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * utils/ImportRecordCount.cpp is part of Brewtarget, and is copyright the following authors 2020-2022:
+ * utils/ImportRecordCount.cpp is part of Brewtarget, and is copyright the following authors 2020-2026:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -37,9 +37,11 @@ void ImportRecordCount::processedOk(QString recordName) {
    return;
 }
 
-void ImportRecordCount::changedOnImport(QString const & warning, QString const & entityName) {
-   // QMap::operator[] inserts an empty list if there isn't already an entry for this warning
-   this->warnings[warning].append(entityName);
+void ImportRecordCount::changedOnImport(QString const & warning, QString const & item, ListStyle const listStyle) {
+   // QMap::operator[] inserts a default-constructed value if there isn't already an entry for this warning
+   WarningDetails & warningDetails = this->warnings[warning];
+   warningDetails.items.append(item);
+   warningDetails.listStyle = listStyle;
    return;
 }
 
@@ -93,16 +95,25 @@ bool ImportRecordCount::writeToUserMessage(QTextStream & userMessage) {
          (1 == totalRecordsSkipped ? tr(" record") : tr(" records")) << " already in database";
    }
 
+   if (this->oks.isEmpty()) {
+      return true;
+   }
+
    //
    // If there are a lot of things with the same warning, we don't want the message box to end up bigger than the
    // screen, so we only show the first few.  The log file will have the rest.
    //
-   static constexpr int maxNamesToShow = 10;
+   static constexpr int maxItemsToShow = 10;
    for (auto ii = this->warnings.constBegin(); ii != this->warnings.constEnd(); ++ii) {
-      QStringList const & names = ii.value();
-      userMessage << "\n\n⚠ " << ii.key() << ": " << names.mid(0, maxNamesToShow).join(", ");
-      if (names.size() > maxNamesToShow) {
-         userMessage << " " << tr("and %n more (see log file)", "", static_cast<int>(names.size()) - maxNamesToShow);
+      QStringList const & items = ii.value().items;
+      bool const useBullets = ii.value().listStyle == ListStyle::Bullets;
+      userMessage <<
+         "\n\n⚠ " << ii.key() << (useBullets ? ":\n• " : ": ") <<
+         items.mid(0, maxItemsToShow).join(useBullets ? "\n• " : ", ");
+      if (items.size() > maxItemsToShow) {
+         userMessage <<
+            (useBullets ? "\n• " : " ") <<
+            tr("and %n more (see log file)", "", static_cast<int>(items.size()) - maxItemsToShow);
       }
    }
 

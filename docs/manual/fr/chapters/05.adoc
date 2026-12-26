@@ -204,8 +204,9 @@ demande le moins d'eau.  Il répartit ensuite le reste de l'eau nécessaire entr
 
 La *Temp. initiale du grain*, dans le premier onglet de l'éditeur d'empâtage, est la température du grain avant
 l'empâtage, c'est-à-dire en général la température ambiante.  Elle a un effet sensible sur la température de l'eau
-d'empâtage.  L'onglet *Hérité* contient des champs des anciennes versions de {app-name}, qui sont maintenant le plus
-souvent calculés à partir de l'équipement.
+d'empâtage.  Si vous préchauffez votre cuve matière, vous pouvez indiquer sa température dans *Température
+initiale*, dans l'onglet *Hérité*.  Sinon, laissez ce champ vide : la cuve matière est alors considérée comme étant à la
+même température que le grain.
 
 === Profils d'ébullition
 

@@ -115,7 +115,7 @@ Scales the current recipe to a different batch size, efficiency, or both.  It ta
 create one with the new batch size and efficiency first if you need to.
 
 The tool changes the recipe itself, so copy the recipe first (menu:Edit[Copy Selected Item(s)]) if you want to keep
-the original.  Fermentables, hops and miscellaneous ingredients are scaled.  The yeast and the boil time are not.  If
+the original.  Fermentables, hops, miscellaneous ingredients and top-up water are scaled.  The yeast and the boil time are not.  If
 the mash is kept in sync with the recipe, its water amounts and temperatures are recalculated; otherwise, open the mash
 editor and click btn:[Auto-Adjust].
 

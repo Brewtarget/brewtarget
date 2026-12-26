@@ -142,7 +142,6 @@ QString Equipment::localisedName_agingVesselLoss_l          () { return tr("Agin
 QString Equipment::localisedName_agingVesselNotes           () { return tr("Aging Vessel Notes"         ); }
 QString Equipment::localisedName_agingVesselType            () { return tr("Aging Vessel Type"          ); }
 QString Equipment::localisedName_agingVesselVolume_l        () { return tr("Aging Vessel Volume"        ); }
-QString Equipment::localisedName_boilingPoint_c             () { return tr("Boiling Point"              ); }
 QString Equipment::localisedName_evapRate_pctHr             () { return tr("Evaporation Rate"           ); }
 QString Equipment::localisedName_fvBatchSize_l       () { return tr("Default Batch Size"         ); }
 QString Equipment::localisedName_fvLoss_l            () { return tr("Fermentor Loss"             ); }
@@ -187,8 +186,6 @@ QString Equipment::localisedName_packagingVesselLoss_l      () { return tr("Pack
 QString Equipment::localisedName_packagingVesselNotes       () { return tr("Packaging Vessel Notes"     ); }
 QString Equipment::localisedName_packagingVesselType        () { return tr("Packaging Vessel Type"      ); }
 QString Equipment::localisedName_packagingVesselVolume_l    () { return tr("Packaging Vessel Volume"    ); }
-QString Equipment::localisedName_topUpKettle_l              () { return tr("Top Up Kettle"              ); }
-QString Equipment::localisedName_topUpWater_l               () { return tr("Top Up Water"               ); }
 
 bool Equipment::compareWith(NamedEntity const & other, QList<BtStringConst const *> * propertiesThatDiffer) const {
    // Base class (NamedEntity) will have ensured this cast is valid
@@ -200,12 +197,12 @@ bool Equipment::compareWith(NamedEntity const & other, QList<BtStringConst const
       AUTO_PROPERTY_COMPARE(this, rhs, m_mashTunVolume_l           , PropertyNames::Equipment::mashTunVolume_l           , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE(this, rhs, m_mashTunWeight_kg          , PropertyNames::Equipment::mashTunWeight_kg          , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE(this, rhs, m_mashTunSpecificHeat_calGC , PropertyNames::Equipment::mashTunSpecificHeat_calGC , propertiesThatDiffer) &&
-      AUTO_PROPERTY_COMPARE(this, rhs, m_topUpWater_l              , PropertyNames::Equipment::topUpWater_l              , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE(this, rhs, m_kettleTrubChillerLoss_l   , PropertyNames::Equipment::kettleTrubChillerLoss_l   , propertiesThatDiffer) &&
-      AUTO_PROPERTY_COMPARE(this, rhs, m_evapRate_pctHr            , PropertyNames::Equipment::evapRate_pctHr            , propertiesThatDiffer) &&
+      // We don't compare m_evapRate_pctHr as we never use it: per comments in evapRate_pctHr() and setEvapRate_pctHr(), it
+      // follows from kettleEvaporationPerHour_l and kettleBoilSize_l.  If we did compare it, equipment read in from a
+      // dotBeer file (where we only have kettleEvaporationPerHour_l) would never match equipment created in the program.
       AUTO_PROPERTY_COMPARE(this, rhs, m_kettleEvaporationPerHour_l, PropertyNames::Equipment::kettleEvaporationPerHour_l, propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE(this, rhs, m_lauterTunDeadspaceLoss_l  , PropertyNames::Equipment::lauterTunDeadspaceLoss_l  , propertiesThatDiffer) &&
-      AUTO_PROPERTY_COMPARE(this, rhs, m_topUpKettle_l             , PropertyNames::Equipment::topUpKettle_l             , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE(this, rhs, m_hopUtilization_pct        , PropertyNames::Equipment::hopUtilization_pct        , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE(this, rhs, m_kettleNotes               , PropertyNames::Equipment::kettleNotes               , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE(this, rhs, m_grainAbsorption_LKg       , PropertyNames::Equipment::grainAbsorption_LKg       , propertiesThatDiffer) &&
@@ -228,7 +225,6 @@ bool Equipment::compareWith(NamedEntity const & other, QList<BtStringConst const
             propertiesThatDiffer
          )
       ) &&
-      AUTO_PROPERTY_COMPARE(this, rhs, m_boilingPoint_c            , PropertyNames::Equipment::boilingPoint_c            , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE(this, rhs, m_kettleInternalDiameter_cm , PropertyNames::Equipment::kettleInternalDiameter_cm , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE(this, rhs, m_kettleOpeningDiameter_cm  , PropertyNames::Equipment::kettleOpeningDiameter_cm  , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE(this, rhs, m_foundationVolume_l        , PropertyNames::Equipment::foundationVolume_l        , propertiesThatDiffer) &&
@@ -284,19 +280,16 @@ TypeLookup const Equipment::typeLookup {
       PROPERTY_TYPE_LOOKUP_ENTRY(Equipment, mashTunVolume_l            , m_mashTunVolume_l            , Measurement::PhysicalQuantity::Volume              ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Equipment, mashTunWeight_kg           , m_mashTunWeight_kg           , Measurement::PhysicalQuantity::Mass                ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Equipment, mashTunSpecificHeat_calGC  , m_mashTunSpecificHeat_calGC  , Measurement::PhysicalQuantity::SpecificHeatCapacity),
-      PROPERTY_TYPE_LOOKUP_ENTRY(Equipment, topUpWater_l               , m_topUpWater_l               , Measurement::PhysicalQuantity::Volume              ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Equipment, kettleTrubChillerLoss_l    , m_kettleTrubChillerLoss_l    , Measurement::PhysicalQuantity::Volume              ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Equipment, evapRate_pctHr             , m_evapRate_pctHr             ,           NonPhysicalQuantity::Percentage          ), // The "per hour" bit is fixed, so we simplify
       PROPERTY_TYPE_LOOKUP_ENTRY(Equipment, kettleEvaporationPerHour_l , m_kettleEvaporationPerHour_l , Measurement::PhysicalQuantity::Volume              ), // The "per hour" bit is fixed, so we simplify
       PROPERTY_TYPE_LOOKUP_ENTRY(Equipment, lauterTunDeadspaceLoss_l   , m_lauterTunDeadspaceLoss_l   , Measurement::PhysicalQuantity::Volume              ),
-      PROPERTY_TYPE_LOOKUP_ENTRY(Equipment, topUpKettle_l              , m_topUpKettle_l              , Measurement::PhysicalQuantity::Volume              ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Equipment, hopUtilization_pct         , m_hopUtilization_pct         ,           NonPhysicalQuantity::Percentage          ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Equipment, kettleNotes                , m_kettleNotes                ,           NonPhysicalQuantity::String              ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Equipment, grainAbsorption_LKg        , m_grainAbsorption_LKg        , Measurement::PhysicalQuantity::VolumePerMass      ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Equipment, hopAbsorptionPellet_LKg    , m_hopAbsorptionPellet_LKg    , Measurement::PhysicalQuantity::VolumePerMass      ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Equipment, hopAbsorptionLeaf_LKg      , m_hopAbsorptionLeaf_LKg      , Measurement::PhysicalQuantity::VolumePerMass      ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Equipment, foundationVolume_l         , m_foundationVolume_l         , Measurement::PhysicalQuantity::Volume              ),
-      PROPERTY_TYPE_LOOKUP_ENTRY(Equipment, boilingPoint_c             , m_boilingPoint_c             , Measurement::PhysicalQuantity::Temperature         ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Equipment, kettleInternalDiameter_cm  , m_kettleInternalDiameter_cm  , Measurement::PhysicalQuantity::Length              ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Equipment, kettleOpeningDiameter_cm   , m_kettleOpeningDiameter_cm   , Measurement::PhysicalQuantity::Length              ),
       // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞
@@ -347,19 +340,16 @@ Equipment::Equipment(QString name) :
    m_mashTunVolume_l            {0.0         },
    m_mashTunWeight_kg           {std::nullopt},
    m_mashTunSpecificHeat_calGC  {std::nullopt},
-   m_topUpWater_l               {std::nullopt},
    m_kettleTrubChillerLoss_l    {1.0         },
-   m_evapRate_pctHr             {0.0         },
+   m_evapRate_pctHr             {std::nullopt}, // Previously 0.0
    m_kettleEvaporationPerHour_l {std::nullopt}, // Previously 4.0
    m_lauterTunDeadspaceLoss_l   {0.0         },
-   m_topUpKettle_l              {std::nullopt},
    m_hopUtilization_pct         {std::nullopt}, // Previously 100.0
    m_kettleNotes                {""          },
    m_grainAbsorption_LKg        {std::nullopt}, // Previously 1.086
    m_hopAbsorptionPellet_LKg    {std::nullopt},
    m_hopAbsorptionLeaf_LKg      {std::nullopt},
    m_foundationVolume_l         {0.0         },
-   m_boilingPoint_c             {100.0       },
    m_kettleInternalDiameter_cm  {std::nullopt},
    m_kettleOpeningDiameter_cm   {std::nullopt},
    // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞
@@ -403,7 +393,6 @@ Equipment::Equipment(QString name) :
 // not be present in BeerXML files (unless we wrote them) but will be present in the database:
 //    - kettleEvaporationPerHour_l
 //    - grainAbsorption_LKg
-//    - boilingPoint_c
 //    - kettleInternalDiameter_cm
 //    - kettleOpeningDiameter_cm
 //
@@ -414,19 +403,16 @@ Equipment::Equipment(NamedParameterBundle const & namedParameterBundle) :
    SET_REGULAR_FROM_NPB (m_mashTunVolume_l            , namedParameterBundle, PropertyNames::Equipment::mashTunVolume_l            ),
    SET_REGULAR_FROM_NPB (m_mashTunWeight_kg           , namedParameterBundle, PropertyNames::Equipment::mashTunWeight_kg           , std::nullopt),
    SET_REGULAR_FROM_NPB (m_mashTunSpecificHeat_calGC  , namedParameterBundle, PropertyNames::Equipment::mashTunSpecificHeat_calGC  , std::nullopt),
-   SET_REGULAR_FROM_NPB (m_topUpWater_l               , namedParameterBundle, PropertyNames::Equipment::topUpWater_l               , std::nullopt),
    SET_REGULAR_FROM_NPB (m_kettleTrubChillerLoss_l    , namedParameterBundle, PropertyNames::Equipment::kettleTrubChillerLoss_l    ),
    SET_REGULAR_FROM_NPB (m_evapRate_pctHr             , namedParameterBundle, PropertyNames::Equipment::evapRate_pctHr             ),
    SET_REGULAR_FROM_NPB (m_kettleEvaporationPerHour_l , namedParameterBundle, PropertyNames::Equipment::kettleEvaporationPerHour_l , std::nullopt),
    SET_REGULAR_FROM_NPB (m_lauterTunDeadspaceLoss_l   , namedParameterBundle, PropertyNames::Equipment::lauterTunDeadspaceLoss_l   ),
-   SET_REGULAR_FROM_NPB (m_topUpKettle_l              , namedParameterBundle, PropertyNames::Equipment::topUpKettle_l              , std::nullopt),
    SET_REGULAR_FROM_NPB (m_hopUtilization_pct         , namedParameterBundle, PropertyNames::Equipment::hopUtilization_pct         , std::nullopt),
    SET_REGULAR_FROM_NPB (m_kettleNotes                , namedParameterBundle, PropertyNames::Equipment::kettleNotes                , ""),
    SET_REGULAR_FROM_NPB (m_grainAbsorption_LKg        , namedParameterBundle, PropertyNames::Equipment::grainAbsorption_LKg        , std::nullopt),
    SET_REGULAR_FROM_NPB (m_hopAbsorptionPellet_LKg    , namedParameterBundle, PropertyNames::Equipment::hopAbsorptionPellet_LKg    , std::nullopt),
    SET_REGULAR_FROM_NPB (m_hopAbsorptionLeaf_LKg      , namedParameterBundle, PropertyNames::Equipment::hopAbsorptionLeaf_LKg      , std::nullopt),
    SET_REGULAR_FROM_NPB (m_foundationVolume_l         , namedParameterBundle, PropertyNames::Equipment::foundationVolume_l         , 0.0         ),
-   SET_REGULAR_FROM_NPB (m_boilingPoint_c             , namedParameterBundle, PropertyNames::Equipment::boilingPoint_c             , 100.0),
    SET_REGULAR_FROM_NPB (m_kettleInternalDiameter_cm  , namedParameterBundle, PropertyNames::Equipment::kettleInternalDiameter_cm  , std::nullopt),
    SET_REGULAR_FROM_NPB (m_kettleOpeningDiameter_cm   , namedParameterBundle, PropertyNames::Equipment::kettleOpeningDiameter_cm   , std::nullopt),
    // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞
@@ -515,11 +501,13 @@ Equipment::Equipment(NamedParameterBundle const & namedParameterBundle) :
    }
 
    //
-   // If the default pre-boil volume won't fit in the kettle, something is wrong.  Most likely, when we calculated the
-   // pre-boil volume above, the default batch size is too big (eg because it is a manufacturer's nominal figure that
-   // assumes a shorter boil or a lower boil-off rate).  We don't try to fix things here, as we don't know which figure
-   // is wrong, but we can at least log it.  (The equipment editor will also warn the user about this if they edit the
-   // equipment.)
+   // If the default pre-boil volume we just calculated won't fit in the kettle, then either the brewer does "partial
+   // boils" (ie boils a more concentrated wort and then makes up the batch size with water in the fermentation vessel
+   // -- see Recipe::topUpFv_l), or the default batch size is wrong (eg because it is a manufacturer's nominal figure
+   // that assumes a shorter boil or a lower boil-off rate).  We can't tell which but, either way, the brewer can't
+   // start the boil with more than fits in the kettle, so that's the most we use.  We don't adjust other volumes that
+   // don't fit, as we don't know which figure is wrong, but we can at least log them.  (The equipment editor will also
+   // warn the user about this if they edit the equipment.)
    //
    if (this->m_kettleVolume_l > 0.0 && this->m_kettleBoilSize_l > this->m_kettleVolume_l) {
       if (!hasKettleBoilSize) {
@@ -527,7 +515,9 @@ Equipment::Equipment(NamedParameterBundle const & namedParameterBundle) :
             Q_FUNC_INFO << "Equipment" << this->name() << ": default batch size (" << this->m_fvBatchSize_l <<
             "L) plus kettle loss (" << this->m_kettleTrubChillerLoss_l << "L) plus an hour's boil-off needs a "
             "pre-boil volume of" << this->m_kettleBoilSize_l << "L, which is more than the kettle volume (" <<
-            this->m_kettleVolume_l << "L).  The default batch size is probably too big.";
+            this->m_kettleVolume_l << "L).  Either the default batch size is too big, or recipes will need top-up "
+            "water in the fermentation vessel.  Using the kettle volume as the default pre-boil volume.";
+         this->m_kettleBoilSize_l = this->m_kettleVolume_l;
       } else {
          qWarning() <<
             Q_FUNC_INFO << "Equipment" << this->name() << ": default pre-boil volume (" << this->m_kettleBoilSize_l <<
@@ -547,19 +537,16 @@ Equipment::Equipment(Equipment const & other) :
    m_mashTunVolume_l            {other.m_mashTunVolume_l            },
    m_mashTunWeight_kg           {other.m_mashTunWeight_kg           },
    m_mashTunSpecificHeat_calGC  {other.m_mashTunSpecificHeat_calGC  },
-   m_topUpWater_l               {other.m_topUpWater_l               },
    m_kettleTrubChillerLoss_l    {other.m_kettleTrubChillerLoss_l    },
    m_evapRate_pctHr             {other.m_evapRate_pctHr             },
    m_kettleEvaporationPerHour_l {other.m_kettleEvaporationPerHour_l },
    m_lauterTunDeadspaceLoss_l   {other.m_lauterTunDeadspaceLoss_l   },
-   m_topUpKettle_l              {other.m_topUpKettle_l              },
    m_hopUtilization_pct         {other.m_hopUtilization_pct         },
    m_kettleNotes                {other.m_kettleNotes                },
    m_grainAbsorption_LKg        {other.m_grainAbsorption_LKg        },
    m_hopAbsorptionPellet_LKg    {other.m_hopAbsorptionPellet_LKg    },
    m_hopAbsorptionLeaf_LKg      {other.m_hopAbsorptionLeaf_LKg      },
    m_foundationVolume_l         {other.m_foundationVolume_l         },
-   m_boilingPoint_c             {other.m_boilingPoint_c             },
    m_kettleInternalDiameter_cm  {other.m_kettleInternalDiameter_cm  },
    m_kettleOpeningDiameter_cm   {other.m_kettleOpeningDiameter_cm   },
    // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞
@@ -608,7 +595,6 @@ double                Equipment::fvBatchSize_l              () const { return m_
 double                Equipment::mashTunVolume_l            () const { return m_mashTunVolume_l            ; }
 std::optional<double> Equipment::mashTunWeight_kg           () const { return m_mashTunWeight_kg           ; }
 std::optional<double> Equipment::mashTunSpecificHeat_calGC  () const { return m_mashTunSpecificHeat_calGC  ; }
-std::optional<double> Equipment::topUpWater_l               () const { return m_topUpWater_l               ; }
 double                Equipment::kettleTrubChillerLoss_l    () const { return m_kettleTrubChillerLoss_l    ; }
 std::optional<double> Equipment::evapRate_pctHr             () const {
    //
@@ -623,14 +609,12 @@ std::optional<double> Equipment::evapRate_pctHr             () const {
 }
 std::optional<double> Equipment::kettleEvaporationPerHour_l () const { return m_kettleEvaporationPerHour_l ; }
 double                Equipment::lauterTunDeadspaceLoss_l   () const { return m_lauterTunDeadspaceLoss_l   ; }
-std::optional<double> Equipment::topUpKettle_l              () const { return m_topUpKettle_l              ; }
 std::optional<double> Equipment::hopUtilization_pct         () const { return m_hopUtilization_pct         ; }
 QString               Equipment::kettleNotes                () const { return m_kettleNotes                ; }
 std::optional<double> Equipment::grainAbsorption_LKg        () const { return m_grainAbsorption_LKg        ; }
 std::optional<double> Equipment::hopAbsorptionPellet_LKg    () const { return m_hopAbsorptionPellet_LKg    ; }
 std::optional<double> Equipment::hopAbsorptionLeaf_LKg      () const { return m_hopAbsorptionLeaf_LKg      ; }
 double                Equipment::foundationVolume_l         () const { return m_foundationVolume_l         ; }
-double                Equipment::boilingPoint_c             () const { return m_boilingPoint_c             ; }
 std::optional<double> Equipment::kettleInternalDiameter_cm  () const { return m_kettleInternalDiameter_cm  ; }
 std::optional<double> Equipment::kettleOpeningDiameter_cm   () const { return m_kettleOpeningDiameter_cm   ; }
 // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞
@@ -675,7 +659,6 @@ void Equipment::setFvBatchSize_l            (double                const val) { 
 void Equipment::setMashTunVolume_l          (double                const val) { SET_AND_NOTIFY(PropertyNames::Equipment::mashTunVolume_l          , this->m_mashTunVolume_l          , this->enforceMin(val, "tun volume"       )); }
 void Equipment::setMashTunWeight_kg         (std::optional<double> const val) { SET_AND_NOTIFY(PropertyNames::Equipment::mashTunWeight_kg         , this->m_mashTunWeight_kg         , this->enforceMin(val, "tun weight"       )); }
 void Equipment::setMashTunSpecificHeat_calGC(std::optional<double> const val) { SET_AND_NOTIFY(PropertyNames::Equipment::mashTunSpecificHeat_calGC, this->m_mashTunSpecificHeat_calGC, this->enforceMin(val, "tun specific heat")); }
-void Equipment::setTopUpWater_l             (std::optional<double> const val) { SET_AND_NOTIFY(PropertyNames::Equipment::topUpWater_l             , this->m_topUpWater_l             , this->enforceMin(val, "top-up water"     )); }
 void Equipment::setKettleTrubChillerLoss_l  (double                const val) { SET_AND_NOTIFY(PropertyNames::Equipment::kettleTrubChillerLoss_l  , this->m_kettleTrubChillerLoss_l  , this->enforceMin(val, "trub chiller loss")); }
 
 void Equipment::setEvapRate_pctHr(std::optional<double> const val) {
@@ -711,14 +694,12 @@ void Equipment::setKettleEvaporationPerHour_l(std::optional<double> const val) {
 }
 
 void Equipment::setLauterTunDeadspaceLoss_l   (double                const   val) { SET_AND_NOTIFY(PropertyNames::Equipment::lauterTunDeadspaceLoss_l     , this->m_lauterTunDeadspaceLoss_l         , this->enforceMin(val, "deadspace")); }
-void Equipment::setTopUpKettle_l              (std::optional<double> const   val) { SET_AND_NOTIFY(PropertyNames::Equipment::topUpKettle_l             , this->m_topUpKettle_l             , this->enforceMin(val, "top-up kettle")); }
 void Equipment::setHopUtilization_pct         (std::optional<double> const   val) { SET_AND_NOTIFY(PropertyNames::Equipment::hopUtilization_pct        , this->m_hopUtilization_pct        , this->enforceMin(val, "hop utilization")); }
 void Equipment::setKettleNotes                (QString               const & val) { SET_AND_NOTIFY(PropertyNames::Equipment::kettleNotes               , this->m_kettleNotes               , val); }
 void Equipment::setGrainAbsorption_LKg        (std::optional<double> const   val) { SET_AND_NOTIFY(PropertyNames::Equipment::grainAbsorption_LKg       , this->m_grainAbsorption_LKg       , this->enforceMin(val, "absorption")); }
 void Equipment::setHopAbsorptionPellet_LKg    (std::optional<double> const   val) { SET_AND_NOTIFY(PropertyNames::Equipment::hopAbsorptionPellet_LKg   , this->m_hopAbsorptionPellet_LKg   , this->enforceMin(val, "hop absorption (pellets)")); }
 void Equipment::setHopAbsorptionLeaf_LKg      (std::optional<double> const   val) { SET_AND_NOTIFY(PropertyNames::Equipment::hopAbsorptionLeaf_LKg     , this->m_hopAbsorptionLeaf_LKg     , this->enforceMin(val, "hop absorption (leaf)")); }
 void Equipment::setFoundationVolume_l         (double                const   val) { SET_AND_NOTIFY(PropertyNames::Equipment::foundationVolume_l        , this->m_foundationVolume_l        , this->enforceMin(val, "foundation volume")); }
-void Equipment::setBoilingPoint_c             (double                const   val) { SET_AND_NOTIFY(PropertyNames::Equipment::boilingPoint_c            , this->m_boilingPoint_c            , this->enforceMin(val, "boiling point of water")); }
 void Equipment::setKettleInternalDiameter_cm  (std::optional<double> const   val) { SET_AND_NOTIFY(PropertyNames::Equipment::kettleInternalDiameter_cm  , this->m_kettleInternalDiameter_cm  , val); }
 void Equipment::setKettleOpeningDiameter_cm   (std::optional<double> const   val) { SET_AND_NOTIFY(PropertyNames::Equipment::kettleOpeningDiameter_cm   , this->m_kettleOpeningDiameter_cm   , val); }
 // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞
@@ -841,10 +822,10 @@ std::optional<double> Equipment::mashVesselHeatCapacity_kcalC() const {
    return std::nullopt;
 }
 
-double Equipment::calculatedPreBoilSize_l(double const boilTime_mins) const {
+double Equipment::calculatedPreBoilSize_l(double const boilTime_mins, double const topUpFv_l) const {
    return this->m_fvBatchSize_l +
           this->m_kettleTrubChillerLoss_l -
-          this->m_topUpWater_l.value_or(Equipment::default_topUpWater_l) +
+          topUpFv_l +
           (boilTime_mins / 60.0) *
              this->m_kettleEvaporationPerHour_l.value_or(Equipment::default_kettleEvaporationPerHour_l);
 }
@@ -853,7 +834,7 @@ double Equipment::strikeWaterAllowance_l() const {
    return this->m_foundationVolume_l + this->effectiveMashTunLoss_l();
 }
 
-double Equipment::defaultPreBoilSize_l(double const boilTime_mins) const {
+double Equipment::defaultPreBoilSize_l(double const boilTime_mins, double const topUpFv_l) const {
    //
    // kettleBoilSize_l is a single figure, with no boil time attached.  If it is what we would calculate for a 60 minute
    // boil (eg because we calculated it when reading dotBeer or BeerJSON, neither of which has a default pre-boil
@@ -862,7 +843,7 @@ double Equipment::defaultPreBoilSize_l(double const boilTime_mins) const {
    //
    static constexpr double tolerance_l = 0.01;
    if (std::abs(this->m_kettleBoilSize_l - this->calculatedPreBoilSize_l(60.0)) < tolerance_l) {
-      return this->calculatedPreBoilSize_l(boilTime_mins);
+      return this->calculatedPreBoilSize_l(boilTime_mins, topUpFv_l);
    }
    return this->m_kettleBoilSize_l;
 }

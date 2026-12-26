@@ -437,7 +437,7 @@
                       </property>
                      </widget>
                     </item>
-                    <item row="2" column="1" colspan="5">
+                    <item row="2" column="1" colspan="6">
                      <widget class="QWidget" name="qWidget_styleBox" native="true">
                       <layout class="QHBoxLayout" name="styleSubLayout">
                        <item>
@@ -481,7 +481,7 @@
                       </property>
                      </widget>
                     </item>
-                    <item row="3" column="1" colspan="5">
+                    <item row="3" column="1" colspan="6">
                      <widget class="QWidget" name="qWidget_equipmentBox" native="true">
                       <layout class="QHBoxLayout" name="equipmentSubLayout">
                        <item>
@@ -518,7 +518,7 @@
                      </widget>
                     </item>
 
-                    <item row="4" column="0" colspan="5">
+                    <item row="4" column="0" colspan="7">
                      <widget class="QGroupBox" name="groupBox_batchSize">
                       <property name="title">
                        <string>Batch Size</string>
@@ -527,10 +527,21 @@
                        <set>Qt::AlignLeft</set>
                       </property>
                       <layout class="QHBoxLayout" name="horizontalLayout_batchSize">
+                       <!-- Target and Calculated are both the volume into the fermenter, so they share this lead-in -->
+                       <item>
+                        <widget class="QLabel" name="label_intoFermenter">
+                         <property name="text">
+                          <string>Into fermenter:</string>
+                         </property>
+                        </widget>
+                       </item>
                        <item>
                         <widget class="SmartLabel" name="label_targetBatchSize">
                          <property name="contextMenuPolicy">
                           <enum>Qt::CustomContextMenu</enum>
+                         </property>
+                         <property name="toolTip">
+                          <string>The volume you want in the fermenter.  OG, IBU and color are worked out from this</string>
                          </property>
                          <property name="text">
                           <string>Target</string>
@@ -543,7 +554,7 @@
                        <item>
                         <widget class="SmartLineEdit" name="lineEdit_batchSize">
                          <property name="toolTip">
-                          <string>Target batch size</string>
+                          <string>The volume you want in the fermenter.  OG, IBU and color are worked out from this</string>
                          </property>
                          <property name="alignment">
                           <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
@@ -556,6 +567,9 @@
                          <property name="contextMenuPolicy">
                           <enum>Qt::CustomContextMenu</enum>
                          </property>
+                         <property name="toolTip">
+                          <string>The volume the recipe would actually put in the fermenter, given its mash water, top-up water, boil-off and kettle losses.  If this is not close to the target, adjust the mash or top-up water</string>
+                         </property>
                          <property name="text">
                           <string>Calculated</string>
                          </property>
@@ -567,17 +581,37 @@
                        <item>
                         <widget class="SmartValueDisplay" name="value_finalVolume">
                          <property name="toolTip">
-                          <string>Calculated final volume into the primary</string>
+                          <string>The volume the recipe would actually put in the fermenter, given its mash water, top-up water, boil-off and kettle losses.  If this is not close to the target, adjust the mash or top-up water</string>
                          </property>
                         </widget>
                        </item>
+                       <item>
+                        <spacer name="spacer_intoFermenter">
+                         <property name="orientation">
+                          <enum>Qt::Horizontal</enum>
+                         </property>
+                         <property name="sizeType">
+                          <enum>QSizePolicy::Fixed</enum>
+                         </property>
+                         <property name="sizeHint" stdset="0">
+                          <size>
+                           <width>24</width>
+                           <height>20</height>
+                          </size>
+                         </property>
+                        </spacer>
+                       </item>
+                       <!-- NB: This follows on from Target rather than Calculated.  See Recipe::packagedVolume_l. -->
                        <item>
                         <widget class="SmartLabel" name="label_packagedVolume">
                          <property name="contextMenuPolicy">
                           <enum>Qt::CustomContextMenu</enum>
                          </property>
+                         <property name="toolTip">
+                          <string>The beer you can expect to package: the target volume, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</string>
+                         </property>
                          <property name="text">
-                          <string>Packaged</string>
+                          <string>Into bottles/kegs:</string>
                          </property>
                          <property name="buddy">
                           <cstring>value_packagedVolume</cstring>
@@ -587,7 +621,7 @@
                        <item>
                         <widget class="SmartValueDisplay" name="value_packagedVolume">
                          <property name="toolTip">
-                          <string>Beer you can expect to package (bottle or keg): the target batch size, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</string>
+                          <string>The beer you can expect to package: the target volume, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</string>
                          </property>
                         </widget>
                        </item>
@@ -632,20 +666,41 @@
                      </widget>
                     </item>
                     <item row="5" column="3">
-                     <spacer name="spacer_efficiency">
+                     <!-- Gap between the two columns of fields.  (Only needs to be in one row to apply to all of them.) -->
+                     <spacer name="spacer_fieldColumns">
                       <property name="orientation">
                        <enum>Qt::Horizontal</enum>
                       </property>
                       <property name="sizeType">
-                       <enum>QSizePolicy::Expanding</enum>
+                       <enum>QSizePolicy::Fixed</enum>
                       </property>
                       <property name="sizeHint" stdset="0">
                        <size>
-                        <width>60</width>
+                        <width>24</width>
                         <height>20</height>
                        </size>
                       </property>
                      </spacer>
+                    </item>
+                    <item row="5" column="4">
+                     <widget class="SmartLabel" name="label_topUpFv">
+                      <property name="contextMenuPolicy">
+                       <enum>Qt::CustomContextMenu</enum>
+                      </property>
+                      <property name="text">
+                       <string>Fermenter top-up water</string>
+                      </property>
+                      <property name="buddy">
+                       <cstring>lineEdit_topUpFv</cstring>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="5" column="5">
+                     <widget class="SmartLineEdit" name="lineEdit_topUpFv">
+                      <property name="toolTip">
+                       <string>Water added to the fermenter after the boil to make up the batch size.  Leave blank if there is none</string>
+                      </property>
+                     </widget>
                     </item>
 
                     <item row="6" column="0" colspan="2">
@@ -665,6 +720,26 @@
                      <widget class="SmartValueDisplay" name="value_preBoilSize">
                       <property name="toolTip">
                        <string>Target pre-boil volume (which follows the target batch size) - See Boil tab below</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="6" column="4">
+                     <widget class="SmartLabel" name="label_topUpKettle">
+                      <property name="contextMenuPolicy">
+                       <enum>Qt::CustomContextMenu</enum>
+                      </property>
+                      <property name="text">
+                       <string>Kettle top-up water</string>
+                      </property>
+                      <property name="buddy">
+                       <cstring>lineEdit_topUpKettle</cstring>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="6" column="5">
+                     <widget class="SmartLineEdit" name="lineEdit_topUpKettle">
+                      <property name="toolTip">
+                       <string>Water added to the kettle before the boil.  Leave blank if there is none (or, for a recipe without a mash, to add enough to give the pre-boil volume)</string>
                       </property>
                      </widget>
                     </item>
@@ -689,7 +764,7 @@
                       </property>
                      </widget>
                     </item>
-                    <item row="7" column="3">
+                    <item row="7" column="4">
                      <widget class="SmartLabel" name="label_boilSg">
                       <property name="contextMenuPolicy">
                        <enum>Qt::CustomContextMenu</enum>
@@ -702,11 +777,11 @@
                       </property>
                      </widget>
                     </item>
-                    <item row="7" column="4">
+                    <item row="7" column="5">
                      <widget class="SmartValueDisplay" name="value_boilSg">
                      </widget>
                     </item>
-                    <item row="7" column="5">
+                    <item row="7" column="6">
                      <spacer name="spacer_boil">
                       <property name="orientation">
                        <enum>Qt::Horizontal</enum>
@@ -2402,6 +2477,8 @@
   <tabstop>lineEdit_batchSize</tabstop>
   <tabstop>value_preBoilSize</tabstop>
   <tabstop>lineEdit_efficiency</tabstop>
+  <tabstop>lineEdit_topUpFv</tabstop>
+  <tabstop>lineEdit_topUpKettle</tabstop>
   <tabstop>value_boilTime</tabstop>
   <tabstop>scrollArea_tables</tabstop>
   <tabstop>tabWidget_ingredients</tabstop>

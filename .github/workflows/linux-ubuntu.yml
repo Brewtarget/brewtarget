@@ -175,6 +175,32 @@ jobs:
           meson test
 
       #
+      # The unit tests hardly touch the UI, so, as an additional test, we take the screenshots for the user manual.  This
+      # starts the program with a new database, loads all the default content, makes a recipe, brews it, and opens
+      # various editors and tools.  It fails if the program crashes, can't read in all the default content, shows an
+      # unexpected dialog (eg an error message), or can't do any of the steps.  (It does not check what the screenshots
+      # look like, but you can download them from the build summary page to see for yourself.)
+      #
+      # We put the screenshots in the build directory so as not to change anything in the source tree.
+      #
+      - name: Test UI (by taking screenshots for manual)
+        id: screenshots
+        working-directory: ${{github.workspace}}
+        shell: bash
+        timeout-minutes: 10
+        run: |
+          python3 scripts/takeScreenshots.py --output-dir mbuild/screenshots mbuild
+
+      - name: Upload screenshots
+        if: ${{ always() && steps.screenshots.conclusion != 'skipped' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots-${{matrix.os}}
+          path: mbuild/screenshots
+          if-no-files-found: ignore
+          retention-days: 7
+
+      #
       # As explained at https://hnsws.blogspot.com/2026/05/openspace-builds-on-github-actions.html, it's possible for a
       # highly parallel CMake build to run out of memory on a GitHub Action runner.  You'll see output along the
       # following lines:

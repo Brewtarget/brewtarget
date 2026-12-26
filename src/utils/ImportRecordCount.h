@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * utils/ImportRecordCount.h is part of Brewtarget, and is copyright the following authors 2020-2022:
+ * utils/ImportRecordCount.h is part of Brewtarget, and is copyright the following authors 2020-2026:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -38,6 +38,12 @@ class ImportRecordCount {
    Q_DECLARE_TR_FUNCTIONS(ImportRecordCount)
 
 public:
+   //! \brief How to show the things that have the same warning
+   enum class ListStyle {
+      Inline, //!< All on the same line, separated by commas.  Good for short things, such as names.
+      Bullets //!< Each one on its own line
+   };
+
    ImportRecordCount();
 
    /**
@@ -62,13 +68,15 @@ public:
     * \param warning    Description, already translated, of what we did, worded so that it makes sense when followed by
     *                   a colon and a list of names -- eg "These fermentables have no yield in the file, so it has been
     *                   set to 0".  Records with the same warning are grouped together.
-    * \param entityName The name of the individual thing we changed -- eg "Pale Malt"
+    * \param item       The name, or other description, of the individual thing we changed -- eg "Pale Malt"
+    * \param listStyle  Should be the same for all items with the same warning
     */
-   void changedOnImport(QString const & warning, QString const & entityName);
+   void changedOnImport(QString const & warning, QString const & item, ListStyle const listStyle = ListStyle::Inline);
 
    /**
     * \brief Construct a user-readable string summarising how many records of each type were skipped and/or successfully
-    *        processed, plus any warnings from \c changedOnImport.
+    *        processed, plus any warnings from \c changedOnImport.  (If everything was skipped, because it was already in
+    *        the database, then the warnings aren't of any interest, so we don't show them.)
     * \param userMessage Where to write the text suitable for showing on-screen to the user
     * \return \b false if no records at all were skipped or processed, \b true otherwise
     */
@@ -77,8 +85,12 @@ public:
 private:
    QMap<QString, int> skips;
    QMap<QString, int> oks;
-   //! Key is the warning, value is the names of the things to which it applies
-   QMap<QString, QStringList> warnings;
+   //! What we need to know about each warning
+   struct WarningDetails {
+      QStringList items     = {}; //!< Names or descriptions of the things to which the warning applies
+      ListStyle   listStyle = ListStyle::Inline;
+   };
+   QMap<QString, WarningDetails> warnings; //!< Key is the text of the warning
 };
 
 #endif

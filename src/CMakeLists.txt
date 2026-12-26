@@ -217,6 +217,8 @@ set(filesToCompile_cpp
     ${repoDir}/src/serialization/json/beerJson/BeerJson.cpp
     ${repoDir}/src/serialization/json/dotBeer/DotBeer.cpp
     ${repoDir}/src/serialization/xml/BeerXml.cpp
+    ${repoDir}/src/serialization/xml/BeerXmlPreprocessor.cpp
+    ${repoDir}/src/serialization/xml/BeerXmlRepairer.cpp
     ${repoDir}/src/serialization/xml/XmlCoding.cpp
     ${repoDir}/src/serialization/xml/XmlDocument.cpp
     ${repoDir}/src/serialization/xml/XmlErrorHandler.cpp
@@ -226,6 +228,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/serialization/xml/XmlRecord.cpp
     ${repoDir}/src/serialization/xml/XmlRecordDefinition.cpp
     ${repoDir}/src/serialization/xml/XmlSchema.cpp
+    ${repoDir}/src/serialization/xml/XmlSchemaOutline.cpp
     ${repoDir}/src/tools/AlcoholTool.cpp
     ${repoDir}/src/tools/AncestorDialog.cpp
     ${repoDir}/src/tools/HydrometerTool.cpp
@@ -301,11 +304,13 @@ set(filesToCompile_cpp
 # Extra files we compile for unit testing
 #
 set(unitTestFiles_cpp
+    ${repoDir}/src/unitTests/BeerXmlTests.cpp
     ${repoDir}/src/unitTests/CoreTests.cpp
     ${repoDir}/src/unitTests/DatabaseTests.cpp
     ${repoDir}/src/unitTests/MashAutoAdjusterTests.cpp
     ${repoDir}/src/unitTests/MashFermentabilityTests.cpp
     ${repoDir}/src/unitTests/MeasurementTests.cpp
+    ${repoDir}/src/unitTests/ModelPropertyTests.cpp
     ${repoDir}/src/unitTests/RecipeCalcTests.cpp
     ${repoDir}/src/unitTests/RecipeExtrasWidgetTests.cpp
     ${repoDir}/src/unitTests/SerializationTests.cpp

@@ -258,7 +258,7 @@
        <item row="0" column="1" colspan="5">
         <widget class="QLabel" name="label_legacyTabInfo">
          <property name="text">
-          <string>These are old settings that still work but might be retired in a future version of the software as there are now other ways to achieve the same same result.</string>
+          <string>This is an old setting that still works, but might be retired in a future version of the software.</string>
          </property>
         </widget>
        </item>
@@ -291,69 +291,18 @@
         </widget>
        </item>
 
-       <item row="4" column="0">
-        <widget class="InfoButton" name="infoButton_spargeTemp"></widget>
-       </item>
        <item row="4" column="1">
-        <widget class="SmartLabel" name="label_spargeTemp">
-         <property name="contextMenuPolicy">
-          <enum>Qt::CustomContextMenu</enum>
+        <spacer name="verticalSpacer_legacy">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
          </property>
-         <property name="text">
-          <string>Sparge temp</string>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
          </property>
-         <property name="buddy">
-          <cstring>lineEdit_spargeTemp</cstring>
-         </property>
-        </widget>
-       </item>
-       <item row="4" column="2">
-        <widget class="SmartLineEdit" name="lineEdit_spargeTemp">
-         <property name="toolTip">
-          <string>Sparge temp target</string>
-         </property>
-        </widget>
-       </item>
-       <item row="5" column="1" colspan="5">
-        <widget class="InfoText" name="infoText_spargeTemp">
-         <property name="buddy">
-          <cstring>infoButton_spargeTemp</cstring>
-         </property>
-         <property name="text">
-          <string>Used as the target grain bed temperature for new sparge steps when adjusting the mash.  It is better to set this on the sparge step itself.</string>
-         </property>
-        </widget>
-       </item>
-
-       <item row="6" column="0">
-        <widget class="InfoButton" name="infoButton_spargePh"></widget>
-       </item>
-       <item row="6" column="1">
-        <widget class="SmartLabel" name="label_spargePh">
-         <property name="text">
-          <string>Sparge pH</string>
-         </property>
-         <property name="buddy">
-          <cstring>lineEdit_spargePh</cstring>
-         </property>
-        </widget>
-       </item>
-       <item row="6" column="2">
-        <widget class="SmartLineEdit" name="lineEdit_spargePh">
-         <property name="toolTip">
-          <string>Sparge pH</string>
-         </property>
-        </widget>
-       </item>
-       <item row="7" column="1" colspan="5">
-        <widget class="InfoText" name="infoText_spargePh">
-         <property name="buddy">
-          <cstring>infoButton_spargePh</cstring>
-         </property>
-         <property name="text">
-          <string>It is better to set this on the sparge step itself.</string>
-         </property>
-        </widget>
+        </spacer>
        </item>
 
       </layout>

@@ -287,23 +287,6 @@
          </property>
         </widget>
        </item>
-       <item row="8" column="1">
-        <widget class="QLabel" name="label_supplier">
-         <property name="text">
-          <string>Supplier</string>
-         </property>
-         <property name="buddy">
-          <cstring>lineEdit_supplier</cstring>
-         </property>
-        </widget>
-       </item>
-       <item row="8" column="2">
-        <widget class="SmartLineEdit" name="lineEdit_supplier">
-         <property name="toolTip">
-          <string>Supplier</string>
-         </property>
-        </widget>
-       </item>
        <item row="9" column="4">
         <widget class="SmartLabel" name="label_maxInBatch">
          <property name="contextMenuPolicy">
@@ -364,7 +347,7 @@
          </property>
         </widget>
        </item>
-       <item row="11" column="1">
+       <item row="8" column="1">
         <widget class="QLabel" name="label_producer">
          <property name="text">
           <string>Producer</string>
@@ -374,14 +357,14 @@
          </property>
         </widget>
        </item>
-       <item row="11" column="2">
+       <item row="8" column="2">
         <widget class="SmartLineEdit" name="lineEdit_producer">
          <property name="toolTip">
           <string>Producer</string>
          </property>
         </widget>
        </item>
-       <item row="11" column="4">
+       <item row="11" column="1">
         <widget class="QLabel" name="label_productId">
          <property name="text">
           <string>Product ID</string>
@@ -391,7 +374,7 @@
          </property>
         </widget>
        </item>
-       <item row="11" column="5">
+       <item row="11" column="2">
         <widget class="SmartLineEdit" name="lineEdit_productId">
          <property name="toolTip">
           <string>Product ID</string>
@@ -905,9 +888,10 @@
   <tabstop>display_totalInventory</tabstop>
   <tabstop>boolCombo_recommendMash</tabstop>
   <tabstop>lineEdit_origin</tabstop>
-  <tabstop>lineEdit_supplier</tabstop>
+  <tabstop>lineEdit_producer</tabstop>
   <tabstop>lineEdit_moisture</tabstop>
   <tabstop>lineEdit_diastaticPower</tabstop>
+  <tabstop>lineEdit_productId</tabstop>
   <tabstop>lineEdit_protein</tabstop>
   <tabstop>lineEdit_maxInBatch</tabstop>
   <tabstop>lineEdit_coarseFineDiff</tabstop>

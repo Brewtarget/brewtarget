@@ -58,6 +58,30 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   pH is used to estimate the post-boil pH if no boil step has one
 * Warning symbol on the IBU label when the recipe is outside the conditions the chosen IBU formula was designed
   for (eg wort pH outside the range of the data SMPH is based on, or a kettle sour with a formula that ignores pH)
+* Many more BeerXML files from other programs can now be imported.  Missing or empty fields, unusual spellings (eg
+  "Whirlpool" for when to add a hop), wrong character encodings and various other errors no longer stop a file from being
+  read.  Where a value is clearly in the wrong units (eg a specific gravity of 13, a mash temperature of 152, or an
+  efficiency of 0.75), it is corrected in the same way as if you had typed it.  After the import, you are shown what was
+  changed or ignored, so that you can check it
+* If a BeerXML file can't be imported, the message now says what's wrong and on which line
+* When a recipe with yeast measured in packets is exported to BeerXML, the amount is converted to mass or volume if the
+  yeast has a packet size.  (BeerXML has no way to say "2 packets", so other programs would read it as 2 liters.)
+* Top-up water (added to the kettle before the boil, or to the fermenter after it) is now part of the recipe rather than
+  the equipment, as the right amount depends on the recipe.  For recipes you already have, the amounts are copied from
+  their equipment when you upgrade.  In a recipe with no mash, if you leave the kettle top-up blank, we assume you add
+  enough water to reach the pre-boil volume.  BeerXML files are still read and written with top-up water as part of the
+  equipment, but it is ignored on equipment that is not part of a recipe
+* The boiling point of water is now a setting (on the Formulas tab of the options), instead of having to be set on each
+  equipment profile, as it depends on where you are rather than what equipment you have.  If you had changed it on your
+  equipment, the value is copied when you upgrade
+* Sparge temperature and sparge pH are no longer on the Legacy tab of the Mash Editor, as you can set them on the sparge
+  step itself.  When you upgrade, they are copied to any sparge steps that are missing them.  When Auto-Adjust replaces
+  sparge steps (eg because you changed from batch sparge to fly sparge), it now keeps their temperature
+* Fermentables no longer have a supplier as well as a producer.  When you upgrade, the supplier becomes the producer,
+  unless there already is one.  (If you want to record where you bought something, put it on the stock purchase.)  In
+  BeerXML files, the producer is written as the supplier as well, as that's where other programs expect to find it
+* Recipe tab: clearer labels under Batch Size.  "Target" and "Calculated" are now marked as volumes into the fermenter,
+  and "Packaged" is now "Into bottles/kegs".  The tooltips say more about how the three relate to each other
 
 ### Bug Fixes
 * Prices in currencies that don't have 2 decimal places (eg Japanese yen, which has none, or Kuwaiti dinar, which has 3)
@@ -66,6 +90,28 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 * Recipe taste rating - UI does not allow decimals [1186](https://github.com/Brewtarget/brewtarget/issues/1186)
 * Creating new stock purchase - initial prompt for name is disconcerting [1207](https://github.com/Brewtarget/brewtarget/issues/1207)
 * Recipe::tasteRating should be an optional field [1222](https://github.com/Brewtarget/brewtarget/issues/1222)
+* Errors transferring data from SQLite to PostgreSQL are not reported in the UI
+  [1127](https://github.com/Brewtarget/brewtarget/issues/1127).  If there is a problem transferring your data to a new
+  database, you are now told what it is, nothing is left behind in the new database, and your settings are not changed,
+  so you can fix the problem and try again
+* Transferring data to PostgreSQL no longer needs any special permissions beyond being able to create tables, and "Test
+  Connection" now checks for this
+* Upgrading an existing PostgreSQL database no longer needs special permissions either.  Also fixed some errors that
+  meant a PostgreSQL database from before version 4 of the software could not be upgraded at all
+* When upgrading an old database (from version 2.x of the software), extracts and sugars in recipes were added to the
+  mash instead of the boil, and misc ingredients measured by weight were changed to being measured by volume
+* The link from one recipe snapshot to the one before it was sometimes not saved, so, if a recipe had more than one
+  snapshot, the older ones were no longer connected to it the next time you ran the program
+* Priming sugar (ie a fermentable added at packaging) was counted towards the OG and FG of the recipe, and towards the
+  brewhouse efficiency of a brew log
+* Yeasts you added to a recipe were missing from the brewing instructions and were, by default, shown as being added in
+  the mash.  They are now added in fermentation by default, and yeasts in your existing recipes are moved from mash to
+  fermentation, except for bacteria and mixed cultures (which could be for souring)
+* A brew log no longer has a negative attenuation if the measured FG is higher than the measured OG.  If you exported
+  such a brew log to a dotBeer file, the file could not be read back in
+* A dotBeer file containing a brew log with an efficiency over 100% (eg because of an error in measuring the gravity or
+  volume) can now be read back in
+* Transferring data to a new database no longer results in being asked to add all the default ingredients etc again
 * Noonan IBU formula gave wrong results for boil times over 60 minutes (eg nearly three times too many IBUs at 80
   minutes, and negative IBUs above about 92 minutes), and was missing one of Noonan's gravity bands.  It now uses
   Noonan's tables, as given by Michael Hall
@@ -105,13 +151,58 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 * The names of units, such as "days", are now shown in your language, and you can type them in either your language or
   English
 * Corrected many old translations, including ones that stopped keyboard shortcuts such as Ctrl+Q from working in Chinese
-  and Danish, and nouns losing their capital letters in some messages in German.  Also corrected currency names in Italian and Estonian, many of which were shown against the wrong currency.
+  and Danish, and nouns losing their capital letters in some messages in German.  Also corrected currency names in
+  Italian and Estonian, many of which were shown against the wrong currency.
 * Carbonation by mass is now correctly labelled as g/L instead of mg/L (the amounts themselves were already in g/L)
 * Souring mash steps are now exported to BeerXML as "Temperature" steps rather than "Decoction" (which means boiling
   part of the mash).  BeerXML has no way to record souring or pH, so use dotBeer or BeerJSON to keep these
+* If something can't be saved to the database (eg because the disk is full), you now get a message about it.  And, if
+  this happens after loading new default content, moving the new recipes to the right folder is tried again the next
+  time you run the program [1244](https://github.com/Brewtarget/brewtarget/issues/1244)
+* If there is a problem part-way through importing a file, nothing is now imported from it.  Previously, for dotBeer and
+  BeerJSON files, everything before the item with the problem would be imported
+* When importing a recipe, its boil or fermentation could be mistaken for an existing one with the same name, even if its
+  times or temperatures were different, so the recipe ended up with the wrong boil time or fermentation temperature.
+  Also, a recipe that differed from an existing one only in its fermentation was not imported
+* Liquid yeast, and other ingredients measured by volume, in a BeerXML file from another program were imported as though
+  they were measured by weight (eg 125 ml of yeast became 125 g)
+* If a BeerXML file had a field we didn't recognise, then any errors after it (in the same recipe, hop, etc) were not
+  noticed.  Eg, an alpha acid of "banana" was imported as 0
+* BeerXML files we write are now valid in some cases where they weren't before: recipes with no miscellaneous ingredients,
+  miscellaneous ingredients without a time, mash steps without a time or temperature
+* The names of folders with characters not used in western European languages were lost when exporting to BeerXML
+* Details that BeerXML only allows to be written as a comment (eg that a yeast is Kveik) are now read back in
+* Numbers in dotBeer and BeerJSON files were rounded to 6 significant figures, so re-importing something you had
+  exported could give you duplicates of, eg, equipment
+* Importing a recipe you already had sometimes gave you a duplicate, if it had additions at the same time that were
+  measured in different ways (eg calcium chloride by weight and lactic acid by volume), or if you originally got it from a
+  different type of file (eg BeerXML instead of dotBeer).  Mashes and equipment created in the program could also be
+  duplicated if exported to a dotBeer file and then re-imported
+* Some things were lost when exporting to dotBeer: hop utilization (equipment); top-up water and aging details
+  (recipe); alkalinity (water); and projected OG (brew log).  This also meant that you could get duplicates if you
+  re-imported the file
+* Corrected some of the recipes that come with the software.  The recipes from the Canadian Homebrewers Association had no
+  sparge steps, so did not have enough water.  The "Bt: ... - Extract" recipes had all their hops, even bittering ones,
+  added after the boil.  (Recipes that you already have are not changed.)
+* A dotBeer file from exporting everything could not be read back in, because of mistakes in the default content: 103%
+  farnesene for Marynka hops, and missing decimal points in the gravities for the IPA Argenta style.  Also corrected the
+  maximum temperature for Spooky Saison yeast, which was 0°F.  All of these are corrected when you upgrade
+* A BeerJSON file could not be read back in if it was exported with a mash or fermentation that had no steps
+* When importing a recipe from BeerXML, the starting temperature and step names of its boil could come from a different
+  recipe, if you had any recipes without a boil
+* Accented characters were shown wrongly in some of the default styles, yeasts and fermentables, eg "Kï¿½lsch" instead of
+  "Kölsch".  Existing records are corrected when you upgrade
+* Exporting to BeerXML lost any characters not in the ISO-8859-1 character set, eg the first letter of "Žatec" or the
+  star in the "New ⭐" folder
+* Many Danish translations that had been lost in an earlier release have been restored
+* Amounts in fluid ounces per ounce or gallons per ounce (eg for mash thickness, or grain or hop absorption) were
+  converted wrongly: floz/oz by a factor of 64 and gal/oz by a factor of 256.  Also, in US units, these amounts were
+  nearly always shown in floz/oz, instead of, eg, qt/lb for mash thickness
+  [1248](https://github.com/Brewtarget/brewtarget/pull/1248).  **NB:** We can't tell which existing values are wrong, so
+  please check any that you entered in floz/oz or gal/oz, or that came from a BeerJSON or dotBeer file using these units
 
 ### Release Timestamp
-Sun, 13 Dec 2026 05:05:00 +0100
+Wed, 23 Dec 2026 05:05:00 +0100
 
 ## v5.4.1
 Bug fix release

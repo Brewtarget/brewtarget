@@ -16,6 +16,7 @@
 #include "serialization/json/JsonUtils.h"
 
 #include <iostream>
+#include <limits>
 #include <sstream>
 
 // We could just include <boost/json.hpp> which pulls all the Boost.JSON headers in, but that seems overkill
@@ -290,7 +291,19 @@ void JsonUtils::serialize(std::ostream & stream,
          break;
 
       case boost::json::kind::double_:
-         stream << val.get_double();
+         //
+         // By default, std::ostream writes only 6 significant figures.  That loses enough precision for, eg, equipment
+         // whose volumes were entered in US gallons to look different from the original when it is read back in, meaning
+         // that we fail to recognise it as a duplicate.
+         //
+         // The digits10 constant (= 15 for double) is the most significant figures we can write without showing rounding
+         // errors (eg 15.141647136 instead of 15.141647135999998).  Any differences from the original value are then far
+         // smaller than what Utils::FuzzyCompare ignores.
+         //
+         // We go via QString because it always uses '.' for the decimal point, and doesn't need us to change (and then
+         // restore) the state of the stream.
+         //
+         stream << QString::number(val.get_double(), 'g', std::numeric_limits<double>::digits10).toStdString();
          break;
 
       case boost::json::kind::bool_:

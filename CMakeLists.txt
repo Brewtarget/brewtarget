@@ -137,7 +137,7 @@ string(TOUPPER "${CMAKE_PROJECT_NAME}" CONFIG_APPLICATION_NAME_AC)
 set(CONFIG_GITHUB_URL "https://github.com/${CONFIG_APPLICATION_NAME_UC}/${projectName}")
 set(CONFIG_WEBSITE_URL "https://www.brewtarget.beer/")
 # NB: The CMake build does not generate the PDF user manual, so About > Manual always opens this online version
-set(CONFIG_MANUAL_URL "https://${projectName}.github.io/${projectName}/${projectName}/")
+set(CONFIG_MANUAL_URL "https://${projectName}.github.io/${projectName}/")
 set(CONFIG_ORGANIZATION_DOMAIN "brewtarget.beer")
 
 #=======================================================================================================================
@@ -825,8 +825,7 @@ set(filesToCompile_qrc "${CMAKE_CURRENT_SOURCE_DIR}/resources.qrc")
 set(filesToInstall_docs ${repoDir}/README.md)
 
 # List of data files to be installed.
-set(filesToInstall_data ${repoDir}/data/default_db.sqlite
-                        ${repoDir}/data/DefaultContent001-OriginalDefaultData.xml
+set(filesToInstall_data ${repoDir}/data/DefaultContent001-OriginalDefaultData.xml
                         ${repoDir}/data/DefaultContent002-BJCP_2021_Styles.json
                         ${repoDir}/data/DefaultContent003-Ingredients-Hops-Yeasts.json
                         ${repoDir}/data/DefaultContent004-MoreYeasts.json
@@ -906,8 +905,6 @@ set(filesToInstall_sounds ${repoDir}/data/sounds/45minLeft.wav
 # haven't found a way to connect AUTOUIC with the translation stuff below, so grab a list of all the .ui files here for
 # that.
 file(GLOB_RECURSE filesToCompile_ui "${repoDir}/ui/*.ui")
-
-set(filesToInstall_macPropertyList "${repoDir}/mac/Info.plist")
 
 set(filesToInstall_macIcons "${repoDir}/mac/BrewtargetIcon.icns")
 
@@ -1057,7 +1054,7 @@ if(APPLE)
    set(MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION})
 
    # Sets the CFBundleIconFile bundle property key
-   set(MACOSX_BUNDLE_ICON_FILE "Brewtarget.icns")
+   set(MACOSX_BUNDLE_ICON_FILE "BrewtargetIcon.icns")
 
    # Sets the NSHumanReadableCopyright bundle property key, which is "a human-readable copyright notice for the bundle".
    set(MACOSX_BUNDLE_COPYRIGHT
@@ -1173,6 +1170,14 @@ add_test(NAME DatabaseTests.testUpgradeBrewtarget231Database        COMMAND ./${
 add_test(NAME DatabaseTests.testLockingAndSharing                   COMMAND ./${fileName_unitTestRunner} DatabaseTests testLockingAndSharing                  )
 add_test(NAME DatabaseTests.testAutomaticVersioning                 COMMAND ./${fileName_unitTestRunner} DatabaseTests testAutomaticVersioning                )
 add_test(NAME DatabaseTests.testHardDeleteKeepsCacheWhenRowRemains  COMMAND ./${fileName_unitTestRunner} DatabaseTests testHardDeleteKeepsCacheWhenRowRemains )
+add_test(NAME DatabaseTests.testNestedTransactions                  COMMAND ./${fileName_unitTestRunner} DatabaseTests testNestedTransactions                 )
+add_test(NAME DatabaseTests.testOnRollback                          COMMAND ./${fileName_unitTestRunner} DatabaseTests testOnRollback                         )
+add_test(NAME DatabaseTests.testFailedWrites                        COMMAND ./${fileName_unitTestRunner} DatabaseTests testFailedWrites                       )
+add_test(NAME DatabaseTests.testFailedDefaultContentTidyUp          COMMAND ./${fileName_unitTestRunner} DatabaseTests testFailedDefaultContentTidyUp         )
+add_test(NAME DatabaseTests.testCopyToNewDatabase                    COMMAND ./${fileName_unitTestRunner} DatabaseTests testCopyToNewDatabase                  )
+add_test(NAME DatabaseTests.testFailedCopyToNewDatabase              COMMAND ./${fileName_unitTestRunner} DatabaseTests testFailedCopyToNewDatabase            )
+add_test(NAME DatabaseTests.testCanCreateTables                      COMMAND ./${fileName_unitTestRunner} DatabaseTests testCanCreateTables                    )
+add_test(NAME DatabaseTests.testUpgradePostgreSql                    COMMAND ./${fileName_unitTestRunner} DatabaseTests testUpgradePostgreSql                  )
 add_test(NAME MashAutoAdjusterTests.testStrikeWater                 COMMAND ./${fileName_unitTestRunner} MashAutoAdjusterTests testStrikeWater                )
 add_test(NAME MashAutoAdjusterTests.testFixedValues                 COMMAND ./${fileName_unitTestRunner} MashAutoAdjusterTests testFixedValues                )
 add_test(NAME MashAutoAdjusterTests.testStepInfusions               COMMAND ./${fileName_unitTestRunner} MashAutoAdjusterTests testStepInfusions              )
@@ -1200,6 +1205,9 @@ add_test(NAME MashFermentabilityTests.testEnzymeLevels              COMMAND ./${
 add_test(NAME MashFermentabilityTests.testLimits                    COMMAND ./${fileName_unitTestRunner} MashFermentabilityTests testLimits                   )
 add_test(NAME MeasurementTests.testUnitConversions                  COMMAND ./${fileName_unitTestRunner} MeasurementTests testUnitConversions                 )
 add_test(NAME MeasurementTests.testUnitInverses                     COMMAND ./${fileName_unitTestRunner} MeasurementTests testUnitInverses                    )
+add_test(NAME MeasurementTests.testVolumePerMass                    COMMAND ./${fileName_unitTestRunner} MeasurementTests testVolumePerMass                   )
+add_test(NAME MeasurementTests.testUnitsAreSmallestToLargest        COMMAND ./${fileName_unitTestRunner} MeasurementTests testUnitsAreSmallestToLargest       )
+add_test(NAME MeasurementTests.testVolumePerMassScalesUpdate        COMMAND ./${fileName_unitTestRunner} MeasurementTests testVolumePerMassScalesUpdate       )
 add_test(NAME MeasurementTests.testNumberDisplayAndParsing          COMMAND ./${fileName_unitTestRunner} MeasurementTests testNumberDisplayAndParsing         )
 add_test(NAME MeasurementTests.testInputThatIsNotANumber            COMMAND ./${fileName_unitTestRunner} MeasurementTests testInputThatIsNotANumber           )
 add_test(NAME MeasurementTests.testFindNumber                       COMMAND ./${fileName_unitTestRunner} MeasurementTests testFindNumber                      )
@@ -1218,8 +1226,14 @@ add_test(NAME MeasurementTests.testPriming                          COMMAND ./${
 add_test(NAME MeasurementTests.testPercentageDecimalPlaces          COMMAND ./${fileName_unitTestRunner} MeasurementTests testPercentageDecimalPlaces         )
 add_test(NAME MeasurementTests.testCurrencyAmount                   COMMAND ./${fileName_unitTestRunner} MeasurementTests testCurrencyAmount                  )
 add_test(NAME MeasurementTests.testDimensionlessDecimalPlaces       COMMAND ./${fileName_unitTestRunner} MeasurementTests testDimensionlessDecimalPlaces      )
+add_test(NAME ModelPropertyTests.testComparison                     COMMAND ./${fileName_unitTestRunner} ModelPropertyTests testComparison                    )
+add_test(NAME ModelPropertyTests.testCopying                        COMMAND ./${fileName_unitTestRunner} ModelPropertyTests testCopying                       )
+add_test(NAME ModelPropertyTests.testDatabase                       COMMAND ./${fileName_unitTestRunner} ModelPropertyTests testDatabase                      )
+add_test(NAME ModelPropertyTests.testDotBeerRoundTrip               COMMAND ./${fileName_unitTestRunner} ModelPropertyTests testDotBeerRoundTrip              )
+add_test(NAME ModelPropertyTests.testBeerJsonRoundTrip              COMMAND ./${fileName_unitTestRunner} ModelPropertyTests testBeerJsonRoundTrip             )
 add_test(NAME RecipeCalcTests.recipeCalcTest_allGrain               COMMAND ./${fileName_unitTestRunner} RecipeCalcTests recipeCalcTest_allGrain              )
 add_test(NAME RecipeCalcTests.postBoilLossOgTest                    COMMAND ./${fileName_unitTestRunner} RecipeCalcTests postBoilLossOgTest                   )
+add_test(NAME RecipeCalcTests.testDefaultRecipes                    COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testDefaultRecipes                   )
 add_test(NAME RecipeCalcTests.testBoilAdditionTiming                COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testBoilAdditionTiming               )
 add_test(NAME RecipeCalcTests.testBoilStepsWithoutTemperatures      COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testBoilStepsWithoutTemperatures     )
 add_test(NAME RecipeCalcTests.testBoilStepPhases                    COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testBoilStepPhases                   )
@@ -1251,6 +1265,9 @@ add_test(NAME RecipeCalcTests.testRecipeSnapshot                    COMMAND ./${
 add_test(NAME RecipeCalcTests.testKettleGravityAveragingInterval    COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testKettleGravityAveragingInterval   )
 add_test(NAME RecipeCalcTests.testCannotRemoveOnlyYield             COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testCannotRemoveOnlyYield            )
 add_test(NAME RecipeCalcTests.testPotentialYield                    COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testPotentialYield                   )
+add_test(NAME RecipeCalcTests.testTopUpWater                        COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testTopUpWater                       )
+add_test(NAME RecipeCalcTests.testYeastAdditionStage                COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testYeastAdditionStage               )
+add_test(NAME RecipeCalcTests.testPrimingSugar                      COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testPrimingSugar                     )
 add_test(NAME SerializationTests.testDotBeerImportedRecipeCalcs     COMMAND ./${fileName_unitTestRunner} SerializationTests testDotBeerImportedRecipeCalcs    )
 add_test(NAME SerializationTests.testDotBeerAdditionStepCorrection  COMMAND ./${fileName_unitTestRunner} SerializationTests testDotBeerAdditionStepCorrection )
 add_test(NAME SerializationTests.testBrewLogCalcs                   COMMAND ./${fileName_unitTestRunner} SerializationTests testBrewLogCalcs                  )
@@ -1268,11 +1285,33 @@ add_test(NAME SerializationTests.testOmitEmptyOptionalFields        COMMAND ./${
 add_test(NAME SerializationTests.testYeastPacketSize                COMMAND ./${fileName_unitTestRunner} SerializationTests testYeastPacketSize               )
 add_test(NAME SerializationTests.testDotBeerStockPurchases          COMMAND ./${fileName_unitTestRunner} SerializationTests testDotBeerStockPurchases         )
 add_test(NAME SerializationTests.testFermentableYieldRequiredOnImport COMMAND ./${fileName_unitTestRunner} SerializationTests testFermentableYieldRequiredOnImport)
+add_test(NAME SerializationTests.testFailedImport                   COMMAND ./${fileName_unitTestRunner} SerializationTests testFailedImport                  )
+add_test(NAME SerializationTests.testDefaultContentEncoding         COMMAND ./${fileName_unitTestRunner} SerializationTests testDefaultContentEncoding        )
+add_test(NAME SerializationTests.testBeerXmlEncodings               COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerXmlEncodings              )
+add_test(NAME SerializationTests.testBeerXmlExportNonAscii          COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerXmlExportNonAscii         )
+add_test(NAME BeerXmlTests.testExportIsStrictlyValid              COMMAND ./${fileName_unitTestRunner} BeerXmlTests testExportIsStrictlyValid         )
+add_test(NAME BeerXmlTests.testSchemasConsistent                  COMMAND ./${fileName_unitTestRunner} BeerXmlTests testSchemasConsistent             )
+add_test(NAME BeerXmlTests.testRepairs                            COMMAND ./${fileName_unitTestRunner} BeerXmlTests testRepairs                       )
+add_test(NAME BeerXmlTests.testNoRepairsToOwnFiles                COMMAND ./${fileName_unitTestRunner} BeerXmlTests testNoRepairsToOwnFiles           )
+add_test(NAME BeerXmlTests.testAmounts                            COMMAND ./${fileName_unitTestRunner} BeerXmlTests testAmounts                       )
+add_test(NAME BeerXmlTests.testRoundTripDetails                   COMMAND ./${fileName_unitTestRunner} BeerXmlTests testRoundTripDetails              )
+add_test(NAME BeerXmlTests.testSupplier                           COMMAND ./${fileName_unitTestRunner} BeerXmlTests testSupplier                      )
+add_test(NAME BeerXmlTests.testPreprocessor                       COMMAND ./${fileName_unitTestRunner} BeerXmlTests testPreprocessor                  )
+add_test(NAME BeerXmlTests.testUnreadableFiles                    COMMAND ./${fileName_unitTestRunner} BeerXmlTests testUnreadableFiles               )
+add_test(NAME BeerXmlTests.testMissingFields                      COMMAND ./${fileName_unitTestRunner} BeerXmlTests testMissingFields                 )
+add_test(NAME BeerXmlTests.testImportFromOtherPrograms            COMMAND ./${fileName_unitTestRunner} BeerXmlTests testImportFromOtherPrograms       )
 add_test(NAME SerializationTests.testAllInOneEquipmentImport        COMMAND ./${fileName_unitTestRunner} SerializationTests testAllInOneEquipmentImport       )
+add_test(NAME SerializationTests.testAbsorptionRatesImport          COMMAND ./${fileName_unitTestRunner} SerializationTests testAbsorptionRatesImport         )
 add_test(NAME SerializationTests.testBeerXmlFoundationVolume        COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerXmlFoundationVolume       )
 add_test(NAME SerializationTests.testBeerXmlMashTunFigures          COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerXmlMashTunFigures         )
+add_test(NAME SerializationTests.testBeerXmlTopUpWater              COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerXmlTopUpWater             )
+add_test(NAME SerializationTests.testBeerXmlSpargeFields            COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerXmlSpargeFields           )
 add_test(NAME SerializationTests.testFolderPaths                    COMMAND ./${fileName_unitTestRunner} SerializationTests testFolderPaths                   )
 add_test(NAME SerializationTests.testEquipmentComparison            COMMAND ./${fileName_unitTestRunner} SerializationTests testEquipmentComparison           )
+add_test(NAME SerializationTests.testStepDuplicates                 COMMAND ./${fileName_unitTestRunner} SerializationTests testStepDuplicates                )
+add_test(NAME SerializationTests.testJsonNumberPrecision            COMMAND ./${fileName_unitTestRunner} SerializationTests testJsonNumberPrecision           )
+add_test(NAME SerializationTests.testExportWithoutSteps             COMMAND ./${fileName_unitTestRunner} SerializationTests testExportWithoutSteps            )
+add_test(NAME SerializationTests.testReimport                       COMMAND ./${fileName_unitTestRunner} SerializationTests testReimport                      )
 add_test(NAME SerializationTests.testEquipmentVolumes               COMMAND ./${fileName_unitTestRunner} SerializationTests testEquipmentVolumes              )
 add_test(NAME SerializationTests.testClearUnusedMashTun             COMMAND ./${fileName_unitTestRunner} SerializationTests testClearUnusedMashTun            )
 add_test(NAME RecipeExtrasWidgetTests.testDecimalTasteRating        COMMAND ./${fileName_unitTestRunner} RecipeExtrasWidgetTests testDecimalTasteRating       )

@@ -21,15 +21,16 @@ no equipment, {app-name} assumes no losses.
 absorption* times the weight of grain in the mash).
 
 |Pre-boil volume
-|The wort from the mash, less the *Mash Tun Loss* and *Lauter Tun Loss*, plus any *Kettle top-up water*, plus the
-volume of any sugars or extracts added in the mash.
+|The wort from the mash, less the *Mash Tun Loss* and *Lauter Tun Loss*, plus the recipe's *Kettle top-up water* (if
+any), plus the volume of any sugars or extracts added in the mash.  For a recipe with no mash, if you leave the top-up
+water blank, it is assumed to be enough to reach the recipe's pre-boil volume.
 
 |Post-boil volume
 |The pre-boil volume, less the *Evaporation rate per hour* times the boil time.
 
 |Into the fermenter
-|The post-boil volume, plus any *final top-up water*, less the *Kettle to Fermentor Loss* and the wort absorbed by the
-hops in the kettle.
+|The post-boil volume, plus the recipe's *Fermenter top-up water* (if any), less the *Kettle to Fermentor Loss* and
+the wort absorbed by the hops in the kettle.
 
 |Packaged
 |The batch size, less the fermenter's *Deadspace Losses*, the beer absorbed by any dry hops, and the losses in the aging
@@ -50,6 +51,8 @@ from the recipe's pre-boil volume and works out how much water the mash needs to
   grain that is steeped rather than mashed is counted as giving 60% of what it would if mashed.
 * For sugars, extracts, fruit, juice and honey, the efficiency doesn't apply.  Instead, the amount is reduced in
   proportion to the wort lost between the kettle and the fermenter.
+* Anything added at packaging (ie priming sugar) isn't counted, as the OG and FG are both for the beer before it's
+  packaged.  This means that the ABV doesn't include the small amount of extra alcohol you get from bottle conditioning.
 
 The efficiency is "brewhouse" efficiency: the share of the grain's potential extract that ends up in the fermenter.  It
 therefore already allows for the wort lost in the mash tun and the kettle.

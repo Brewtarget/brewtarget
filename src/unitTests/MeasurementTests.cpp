@@ -36,11 +36,13 @@
 #include <QVector>
 #include <QWidget>
 
+#include "Application.h"
 #include "calculations/Algorithms.h"
 #include "calculations/Priming.h"
 #include "measurement/PhysicalConstants.h"
 #include "calculations/RefractometerMethods.h"
 #include "Localization.h"
+#include "PersistentSettings.h"
 #include "measurement/CurrencyAmount.h"
 #include "measurement/Measurement.h"
 #include "measurement/NonPhysicalQuantity.h"
@@ -509,6 +511,134 @@ void MeasurementTests::testUnitInverses() {
    return;
 }
 
+void MeasurementTests::testVolumePerMass() {
+   using namespace Measurement;
+
+   double const pound_kg = Units::pounds.toCanonical(1.0).quantity;
+   double const ounce_kg = Units::ounces.toCanonical(1.0).quantity;
+   double const gram_kg  = Units::grams .toCanonical(1.0).quantity;
+   // There are 1,000 cubic centimeters in a liter
+   double const cubicFoot_l  = std::pow(Units::feet  .toCanonical(1.0).quantity, 3) / 1000.0;
+   double const cubicMeter_l = std::pow(Units::meters.toCanonical(1.0).quantity, 3) / 1000.0;
+   struct TestCase {
+      Unit const & unit;
+      double volume_l;
+      double mass_kg;
+   };
+   for (auto const & testCase : {
+           TestCase{Units::litresPerKilogram     , 1.0                                            , 1.0     },
+           TestCase{Units::litresPerGram         , 1.0                                            , gram_kg },
+           TestCase{Units::cubicMetersPerKilogram, cubicMeter_l                                   , 1.0     },
+           TestCase{Units::us_fluidOuncesPerOunce, Units::us_fluidOunces.toCanonical(1.0).quantity, ounce_kg},
+           TestCase{Units::us_quartsPerPound     , Units::us_quarts     .toCanonical(1.0).quantity, pound_kg},
+           TestCase{Units::us_gallonsPerPound    , Units::us_gallons    .toCanonical(1.0).quantity, pound_kg},
+           TestCase{Units::us_gallonsPerOunce    , Units::us_gallons    .toCanonical(1.0).quantity, ounce_kg},
+           TestCase{Units::cubicFeetPerPound     , cubicFoot_l                                    , pound_kg},
+        }) {
+      double const actual   = testCase.unit.toCanonical(1.0).quantity;
+      double const expected = testCase.volume_l / testCase.mass_kg;
+      QVERIFY2(fuzzyComp(actual, expected, expected * 1e-8),
+               qPrintable(QString{"1 %1 is %2 L/kg but should be %3"}.arg(testCase.unit.getDisplayAbbreviation())
+                                                                     .arg(actual  , 0, 'g', 12)
+                                                                     .arg(expected, 0, 'g', 12)));
+   }
+
+   struct DisplayTestCase {
+      double       amount_LKg;
+      double       expectedQuantity;
+      char const * expectedUnit;
+   };
+   for (auto const & testCase : {
+           DisplayTestCase{ 0.1, 0.096, "floz/oz"},
+           DisplayTestCase{ 1.0, 0.479, "qt/lb"  }, // Typical grain absorption
+           DisplayTestCase{ 2.6, 1.246, "qt/lb"  }, // Typical mash thickness
+           DisplayTestCase{ 7.0, 3.355, "qt/lb"  }, // Typical hop absorption
+           DisplayTestCase{10.0, 1.198, "gal/lb" },
+        }) {
+      QCOMPARE(UnitSystems::volumePerMass_UsCustomary.displayAmount({testCase.amount_LKg, Units::litresPerKilogram}, 3),
+               QString{"%1 %2"}.arg(displayQuantity(testCase.expectedQuantity, 3), testCase.expectedUnit));
+   }
+   return;
+}
+
+void MeasurementTests::testUnitsAreSmallestToLargest() {
+   using namespace Measurement;
+
+   for (auto const & mapping : physicalQuantityStringMapping) {
+      for (UnitSystem const * const unitSystem : UnitSystem::getUnitSystems(static_cast<PhysicalQuantity>(mapping.key))) {
+         Unit const * previous = nullptr;
+         for (auto const relativeScale : unitSystem->getRelativeScales()) {
+            Unit const * const unit = unitSystem->scaleUnit(relativeScale);
+            QVERIFY(unit);
+            // Two units can be the same size, eg ppm and mg/L, but we need to allow for rounding
+            if (previous) {
+               QVERIFY2(unit->toCanonical(1.0).quantity >= previous->toCanonical(1.0).quantity * (1.0 - 1e-9),
+                        qPrintable(QString{"%1: %2 is after %3"}.arg(unitSystem->uniqueName,
+                                                                     unit->getDisplayAbbreviation(),
+                                                                     previous->getDisplayAbbreviation())));
+            }
+            previous = unit;
+         }
+      }
+   }
+   return;
+}
+
+void MeasurementTests::testVolumePerMassScalesUpdate() {
+   using namespace Measurement;
+   using RelativeScale = UnitSystem::RelativeScale;
+
+   auto const & unitSystemSettingName = getSettingsNameUnitSystem(PhysicalQuantity::VolumePerMass);
+   QVariant const originalUnitSystem    = PersistentSettings::value_ck(unitSystemSettingName);
+   QVariant const originalConfigVersion = PersistentSettings::value_ck(PersistentSettings::Names::config_version);
+   auto const restoreSettings = qScopeGuard([&]() {
+      for (auto const fieldName : {"lineEdit_grainAbsorption", "lineEdit_hopAbsorptionLeaf", "lineEdit_hopAbsorptionPellet"}) {
+         SmartAmounts::setForcedRelativeScale      ("EquipmentEditor", fieldName, std::nullopt);
+         SmartAmounts::setForcedSystemOfMeasurement("EquipmentEditor", fieldName, std::nullopt);
+      }
+      SmartAmounts::setForcedRelativeScale("MashStepEditor"    , "lineEdit_thickness", std::nullopt);
+      SmartAmounts::setForcedRelativeScale("MashStepTableModel", "WaterToGrain"      , std::nullopt);
+      if (originalUnitSystem.isValid()) {
+         PersistentSettings::insert_ck(unitSystemSettingName, originalUnitSystem);
+      } else {
+         PersistentSettings::remove_ck(unitSystemSettingName);
+      }
+      PersistentSettings::insert_ck(PersistentSettings::Names::config_version, originalConfigVersion);
+      Application::readSystemOptions();
+      return;
+   });
+
+   // Settings as they would have been written before we corrected the order of the units
+   PersistentSettings::insert_ck(PersistentSettings::Names::config_version, 1);
+   PersistentSettings::insert_ck(unitSystemSettingName, UnitSystems::volumePerMass_UsCustomary.uniqueName);
+   SmartAmounts::setForcedRelativeScale("MashStepEditor"    , "lineEdit_thickness"          , RelativeScale::Large ); // qt/lb
+   SmartAmounts::setForcedRelativeScale("MashStepTableModel", "WaterToGrain"                , RelativeScale::Small ); // ft^3/lb
+   SmartAmounts::setForcedRelativeScale("EquipmentEditor"   , "lineEdit_grainAbsorption"    , RelativeScale::Medium); // gal/lb
+   // This field is metric, so its setting should not be changed
+   SmartAmounts::setForcedSystemOfMeasurement("EquipmentEditor", "lineEdit_hopAbsorptionLeaf", SystemOfMeasurement::Metric);
+   SmartAmounts::setForcedRelativeScale      ("EquipmentEditor", "lineEdit_hopAbsorptionLeaf", RelativeScale::Small ); // m^3/kg
+
+   auto const chosenUnit = [](char const * const owningWindowName, char const * const fieldName) -> Unit const * {
+      auto const relativeScale = SmartAmounts::getForcedRelativeScale(owningWindowName, fieldName);
+      return relativeScale ? SmartAmounts::getUnitSystem(owningWindowName,
+                                                         fieldName,
+                                                         PhysicalQuantity::VolumePerMass).scaleUnit(*relativeScale) :
+                             nullptr;
+   };
+   // Second time around should not change anything, as we should only do the update once
+   for (int ii = 0; ii < 2; ++ii) {
+      Application::readSystemOptions();
+      QCOMPARE(chosenUnit("MashStepEditor"    , "lineEdit_thickness"          ), &Units::us_quartsPerPound     );
+      QCOMPARE(chosenUnit("MashStepTableModel", "WaterToGrain"                ), &Units::cubicFeetPerPound     );
+      QCOMPARE(chosenUnit("EquipmentEditor"   , "lineEdit_grainAbsorption"    ), &Units::us_gallonsPerPound    );
+      QCOMPARE(chosenUnit("EquipmentEditor"   , "lineEdit_hopAbsorptionLeaf"  ), &Units::cubicMetersPerKilogram);
+      QVERIFY(!chosenUnit("EquipmentEditor"   , "lineEdit_hopAbsorptionPellet"));
+      QCOMPARE(PersistentSettings::value_ck(PersistentSettings::Names::config_version).toInt(),
+               PersistentSettings::latestConfigVersion);
+   }
+   return;
+}
+
 void MeasurementTests::testNumberDisplayAndParsing() {
    // Per comment above, we should be seeing number formats in French locale here
    // Eg: 1,234.56 in US locale = 1.234,56 in French locale
@@ -961,11 +1091,6 @@ void MeasurementTests::testInputCorrection() {
    check(Units::btuPerFahrenheitPerPound, {{"4184", 1.0}});
    check(Units::joulesPerKelvinPerKg    , {{"4184", 1.0}});
 
-   // Volume per mass: 1 floz/oz = 0.5 qt/lb, and 1 gal/oz = 64 qt/lb = 128 floz/oz
-   check(Units::us_quartsPerPound       , {{"1"   , 2.08635111294}});
-   check(Units::us_fluidOuncesPerOunce  , {{"1"   , 1.0431755565 }});
-   check(Units::us_gallonsPerOunce      , {{"1"   , 133.526471232309}});
-
    //
    // Percentages.  Same input for all of these, but only some should be corrected.
    //
@@ -973,10 +1098,13 @@ void MeasurementTests::testInputCorrection() {
    TypeInfo const & yield        = Fermentable::typeLookup.getType(PropertyNames::Fermentable::fineGrindYield_pct);
    TypeInfo const & alphaAcid    = Hop        ::typeLookup.getType(PropertyNames::Hop        ::alpha_pct         );
    QCOMPARE(extractRawFromString("0,75", efficiency).value<double>(), 75.0);
-   QCOMPARE(extractRawFromString("1"   , efficiency).value<double>(), 100.0);
+   QCOMPARE(extractRawFromString("0,99", efficiency).value<double>(), 99.0);
+   // 1 is ambiguous, so we leave it alone.  (In our default content, rhubarb has a yield of 1%.)
+   QCOMPARE(extractRawFromString("1"   , efficiency).value<double>(), 1.0);
    QCOMPARE(extractRawFromString("75"  , efficiency).value<double>(), 75.0);
    QCOMPARE(extractRawFromString("0"   , efficiency).value<double>(), 0.0);
    QCOMPARE(extractRawFromString("0,75", yield     ).value<std::optional<double>>(), std::optional<double>{75.0});
+   QCOMPARE(extractRawFromString("1"   , yield     ).value<std::optional<double>>(), std::optional<double>{1.0});
    QCOMPARE(extractRawFromString(""    , yield     ).value<std::optional<double>>(), std::optional<double>{});
    QCOMPARE(extractRawFromString("0,75", alphaAcid ).value<double>(), 0.75);
 
@@ -993,6 +1121,9 @@ void MeasurementTests::testInputCorrection() {
    yieldField.setText("0.8");
    yieldField.onLineChanged();
    QCOMPARE(yieldField.getOptValue<double>(), std::optional<double>{80.0});
+   yieldField.setText("1");
+   yieldField.onLineChanged();
+   QCOMPARE(yieldField.getOptValue<double>(), std::optional<double>{1.0});
    SmartLineEdit & gravityField = *widget.lineEdit_gravity;
    for (auto const input : {"1.018", "1018", "18"}) {
       gravityField.setText(input);

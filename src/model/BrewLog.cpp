@@ -617,11 +617,14 @@ double BrewLog::calculateAttenuation_pct() {
    //
    // Calculate measured attenuation based on user-reported values for post-boil OG and post-ferment FG.  As with
    // ABV, we need both to have been measured (and OG to be more than 1.0, otherwise we'd be dividing by zero or
-   // getting a nonsense answer).  Otherwise we return 0.0 to mean "not known".
+   // getting a nonsense answer).  Similarly, if FG is more than OG then one of the measurements must be wrong.  (And a
+   // negative attenuation would mean that, if we exported the recipe to a dotBeer file, we couldn't read it back in.)
+   // In all these cases, we return 0.0 to mean "not known".
    //
    double attenuation_pct = 0.0;
    if (this->m_measuredOriginalGravity_sg > 1.0 &&
-       this->m_measuredFinalGravity_sg > 0.0) {
+       this->m_measuredFinalGravity_sg > 0.0 &&
+       this->m_measuredOriginalGravity_sg >= this->m_measuredFinalGravity_sg) {
       attenuation_pct = ((m_measuredOriginalGravity_sg - m_measuredFinalGravity_sg) /
                          (m_measuredOriginalGravity_sg - 1.0)) * 100.0;
    }

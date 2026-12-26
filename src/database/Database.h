@@ -41,6 +41,7 @@
 #include "utils/NoCopy.h"
 
 class BtStringConst;
+class QTextStream;
 
 /*!
  * \class Database
@@ -145,13 +146,36 @@ public:
    //! \brief Reverts database to that of chosen file.
    bool restoreFromFile(QString newDbFileStr);
 
+   /**
+    * \brief Check we can connect to a database.  If not, tell the user why.
+    *
+    * \param testDb
+    * \param hostname  For SQLite, this is the full path of the database file
+    * \param portnum
+    * \param schema
+    * \param database
+    * \param username
+    * \param password
+    * \param checkCanCreateTables  If \c true then, if the database does not yet contain our tables, also check we would
+    *                              be able to create them.  This is for when the user is choosing a new database.
+    */
    static bool verifyDbConnection(Database::DbType testDb,
                                   QString const& hostname,
                                   int portnum = 5432,
                                   QString const & schema   = "public",
                                   QString const & database = QString{CONFIG_APPLICATION_NAME_LC},
                                   QString const & username = QString{CONFIG_APPLICATION_NAME_LC},
-                                  QString const & password = QString{CONFIG_APPLICATION_NAME_LC});
+                                  QString const & password = QString{CONFIG_APPLICATION_NAME_LC},
+                                  bool const checkCanCreateTables = false);
+
+   /**
+    * \brief Check whether the database user has permission to create tables.  (On SQLite there are no database users,
+    *        so this is always \c true.)
+    *
+    *        Being able to connect to a PostgreSQL database does not mean you can create tables in it.  In particular,
+    *        since PostgreSQL 15, the default is that only the owner of the database can.
+    */
+   [[nodiscard]] static bool canCreateTables(QSqlDatabase const & connection);
 
    /**
     * \brief This returns \c true if the \c Database object connected to the DB and was able to check the schema version
@@ -161,8 +185,18 @@ public:
    bool loadSuccessful();
 
    /**
-    * \brief Figures out what databases we are copying to and from, opens what needs opens and then calls the
-    *        appropriate workhorse to get it done.
+    * \brief Copy all our data to a different database, which must not already contain any of our tables.
+    *
+    *        Either everything is copied, or, if there is an error, the new database is left as it was.
+    *
+    * \param hostname     For SQLite, this is the full path of the database file (as in \c verifyDbConnection)
+    * \param dbName       Ignored for SQLite, as are \c username, \c password and \c portNumber
+    * \param username
+    * \param password
+    * \param portNumber
+    * \param newType
+    * \param userMessage  If there is an error, then an explanation, suitable for showing to the user, will be appended
+    *                     to this
     *
     * \return \c true if succeeded, \c false if an error was encountered
     */
@@ -171,7 +205,8 @@ public:
                                       QString const & username,
                                       QString const & password,
                                       int portNumber,
-                                      Database::DbType newType);
+                                      Database::DbType newType,
+                                      QTextStream & userMessage);
 
    /*!
     * \brief If we are supporting multiple databases, we need some way to
@@ -182,14 +217,50 @@ public:
    Database::DbType dbType() const;
 
    /**
-    * \brief Turn foreign key constraints on or off.  Typically, turning them off is only required during copying the
-    *        contents of one DB to another.
+    * \brief Turn foreign key constraints on or off.  This is only for SQLite, where turning them off is required during
+    *        schema upgrades -- see comment in \c DatabaseSchemaHelper::migrate.  (For copying the contents of one DB to
+    *        another, see \c deferForeignKeyChecks.)
     *
     * \return \c true if succeeded, \c false if an error was encountered
     */
    [[nodiscard]] bool setForeignKeysEnabled(bool enabled,
                                             QSqlDatabase connection,
                                             Database::DbType whichDb = Database::DbType::None);
+
+   /**
+    * \brief Tell the database not to check foreign keys until the current transaction is committed.  This must be
+    *        called inside a transaction.  It has no effect on subsequent transactions.
+    *
+    *        Normally this is called via \c DbTransaction::SpecialBehaviour::DEFER_FOREIGN_KEYS
+    *
+    *        NOTE that, on PostgreSQL, this only applies to foreign keys that were created as DEFERRABLE.  This is what
+    *        we do now (see \c getSqlToAddColumnAsForeignKey), but it is not true for databases created before version
+    *        5.5.0.  So, it can be relied on for a new database, but not for an existing one.
+    *
+    * \return \c true if succeeded, \c false if an error was encountered
+    */
+   [[nodiscard]] bool deferForeignKeyChecks(QSqlDatabase connection) const;
+
+   /**
+    * \brief What to tell the user when we were unable to write something to the database.
+    *
+    *        If a write to the database fails (eg because the disk is full, or the connection to a PostgreSQL server was
+    *        lost), then our in-memory objects no longer match what is in the database.  This should be very rare, so,
+    *        rather than have code everywhere to undo in-memory changes, we ask the user to fix the problem and restart
+    *        the program (which will read everything back in from the database).
+    */
+   [[nodiscard]] static QString writeFailureMessage();
+
+   /**
+    * \brief Show \c writeFailureMessage() to the user (if we are running interactively).
+    *
+    *        This is safe to call from anywhere, as the message is not shown until control returns to the event loop.  We
+    *        only show it once per run of the program because, when there is a problem with the database, a single user
+    *        action can result in a lot of failed writes.
+    *
+    *        Normally this is called via \c DbTransaction::SpecialBehaviour::TELL_USER_ON_FAILURE
+    */
+   static void tellUserAboutWriteFailure();
 
    /**
     * \brief For a given base type, return the typename to use for the corresponding columns when creating tables.
@@ -253,6 +324,10 @@ public:
                                             BtStringConst const & columnName) const;
 
 private:
+   // Unit tests need to be able to do the same as convertDatabase(), ie create an object for a type of database that
+   // isn't the one we're using, without it trying to connect to whatever is in PersistentSettings
+   friend class DatabaseTests;
+
    // Private implementation details - see https://herbsutter.com/gotw/_100/
    class impl;
    std::unique_ptr<impl> pimpl;

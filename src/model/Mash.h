@@ -52,8 +52,8 @@ AddPropertyName(grainTemp_c          )
 AddPropertyName(initialTunTemp_c     )
 AddPropertyName(keptInSync           )
 AddPropertyName(notes                )
-AddPropertyName(ph                   )
-AddPropertyName(spargeTemp_c         )
+AddPropertyName(firstSpargePh        ) // Should only be used for BeerXML
+AddPropertyName(firstSpargeTemp_c    ) // Should only be used for BeerXML
 AddPropertyName(totalMashWater_l     )
 AddPropertyName(totalTime_mins       )
 #undef AddPropertyName
@@ -99,8 +99,8 @@ public:
    static QString localisedName_initialTunTemp_c     ();
    static QString localisedName_keptInSync           ();
    static QString localisedName_notes                ();
-   static QString localisedName_ph                   ();
-   static QString localisedName_spargeTemp_c         ();
+   static QString localisedName_firstSpargePh        ();
+   static QString localisedName_firstSpargeTemp_c    ();
    static QString localisedName_totalMashWater_l     ();
    static QString localisedName_totalTime_mins       ();
 
@@ -147,12 +147,43 @@ public:
     *        other three: the tun's weight and specific heat are on \c Equipment (\c Equipment::mashTunWeight_kg and
     *        \c Equipment::mashTunSpecificHeat_calGC), and we always take account of the tun where we have figures for
     *        it.  (See \c XmlRecipeRecord for how we handle these fields when reading BeerXML.)
+    *
+    *        It is not part of dotBeer either, for the same reason, and we ignore it when comparing mashes (as otherwise
+    *        exporting a mash to dotBeer and reading it back in could give a duplicate).
+    *
+    *        TODO: Review, in early 2027, whether to keep this field, which is currently on the "Legacy" tab of the Mash
+    *              Editor.  The only reason to set it is if you preheat the mash tun (or, in theory, if it's kept
+    *              somewhere with a different temperature than the grain).  The things to weigh up are:
+    *
+    *                 - Preheating the mash tun is certainly something that some brewers do, eg "How to Brew" has it as
+    *                   a step when using a picnic cooler -- see https://howtobrew.com/section-3/chapter-19.  But we
+    *                   don't know how many of our users do it, nor how many of those have found this field.
+    *
+    *                 - Even so, we might not need a field for it.  Eg, Brewfather doesn't have one, and instead says to
+    *                   use a lower (or zero) mash tun heat capacity on the equipment if the tun is preheated -- see
+    *                   https://docs.brewfather.app/tools/mash-tun-calibration.  You can do the same thing here by
+    *                   setting the mash tun's specific heat on the equipment.
+    *
+    *              If it's useful, we should give it a clearer name (eg "Preheat mash tun to") and move it off the
+    *              "Legacy" tab.  If it's not, we should remove it.
     */
    Q_PROPERTY(std::optional<double> initialTunTemp_c          READ initialTunTemp_c          WRITE setInitialTunTemp_c)
-   //! \brief The sparge temp in C.             ⮜⮜⮜ Optional in BeerXML.  Not part of BeerJSON. ⮞⮞⮞
-   Q_PROPERTY(std::optional<double> spargeTemp_c              READ spargeTemp_c              WRITE setSpargeTemp_c  )
-   //! \brief The pH of the sparge.             ⮜⮜⮜ Optional in BeerXML.  Not part of BeerJSON. ⮞⮞⮞
-   Q_PROPERTY(std::optional<double> ph                        READ ph                        WRITE setPh  )
+   /**
+    * \brief The water temperature and start pH of the first sparge step, if there is one.  NB: Only for writing
+    *        BeerXML; DO NOT USE for anything else.
+    *
+    *        BeerXML has SPARGE_TEMP (temperature of the sparge water) and PH (pH of the sparge) on MASH, and we used to
+    *        have similar fields on this class.  However, as we have sparge steps, they were a second way of saying the
+    *        same thing (and one that could contradict the first).  So, as in BeerJSON and dotBeer, the only place for
+    *        these is now on the sparge step itself (\c MashStep::infuseTemp_c and \c Step::startAcidity_pH).  We don't
+    *        try to read the BeerXML fields in, because standard BeerXML doesn't have a mash step type for sparging, so,
+    *        unless we wrote the file ourselves, there is usually no way to know which step they belong to.  (See
+    *        \c XmlMashRecord.)
+    */
+   //! @{
+   Q_PROPERTY(std::optional<double> firstSpargeTemp_c         READ firstSpargeTemp_c         STORED false)
+   Q_PROPERTY(std::optional<double> firstSpargePh             READ firstSpargePh             STORED false)
+   //! @}
 
    /**
     * \brief Whether the mash should be automatically adjusted (eg infusion amounts and temperatures recalculated) when
@@ -187,16 +218,14 @@ public:
    double                grainTemp_c              () const;
    QString               notes                    () const;
    std::optional<double> initialTunTemp_c                () const;
-   std::optional<double> spargeTemp_c             () const;
-   std::optional<double> ph                       () const;
+   std::optional<double> firstSpargeTemp_c        () const;
+   std::optional<double> firstSpargePh            () const;
    bool                  keptInSync               () const;
 
    //============================================ "SETTER" MEMBER FUNCTIONS ============================================
    void setGrainTemp_c              (double                const   val);
    void setNotes                    (QString               const & val);
    void setInitialTunTemp_c                (std::optional<double> const   val);
-   void setSpargeTemp_c             (std::optional<double> const   val);
-   void setPh                       (std::optional<double> const   val);
    void setKeptInSync               (bool                  const   val);
 
    // Calculated getters
@@ -244,8 +273,6 @@ private:
    double                m_grainTemp_c          ;
    QString               m_notes                ;
    std::optional<double> m_initialTunTemp_c     ;
-   std::optional<double> m_spargeTemp_c         ;
-   std::optional<double> m_ph                   ;
    bool                  m_keptInSync           ;
 };
 

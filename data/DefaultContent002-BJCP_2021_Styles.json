@@ -6631,11 +6631,11 @@
         "original_gravity": {
           "minimum": {
             "unit": "sg",
-            "value": 1055
+            "value": 1.055
           },
           "maximum": {
             "unit": "sg",
-            "value": 1065
+            "value": 1.065
           }
         },
         "international_bitterness_units": {
@@ -6651,11 +6651,11 @@
         "final_gravity": {
           "minimum": {
             "unit": "sg",
-            "value": 1008
+            "value": 1.008
           },
           "maximum": {
             "unit": "sg",
-            "value": 1015
+            "value": 1.015
           }
         },
         "alcohol_by_volume": {

@@ -1,0 +1,53 @@
+# Calculated results for all the recipes in the default content, as used by RecipeCalcTests::testDefaultRecipes.
+#
+# These are what the program calculated when this file was last updated.  They have NOT been checked by hand, and they are
+# not meant to be the last word on what the right answers are.  The point is that we find out about any change to them.
+# So, if a change is deliberate (eg because we have corrected or improved a formula) then update this file by running, from
+# the build directory:
+#
+#    DEFAULT_RECIPE_RESULTS_FILE=../testData/defaultRecipeResults.csv ./brewken_tests RecipeCalcTests testDefaultRecipes
+#
+# (setting QT_QPA_PLATFORM=offscreen if there is no display).  The test will still fail that time, but should pass the next
+# time it is run.  Then check that the differences in this file are what you would expect before committing it.
+#
+# IBU and color use the formulas that TestEnvironment sets (Tinseth and Morey).
+#
+recipe;og;fg;abv_pct;ibu;color_srm;energy_kcalL;boilGrav;postBoil_l;final_l
+Betty Blonde;1.04205;1.00988;4.154;29.64;4.93;388.7;1.03773;21.839;18.608
+Bt: American Barleywine;1.09959;1.02490;9.935;113.09;16.50;938.3;1.09581;22.711;19.231
+Bt: American Barleywine - Extract;1.09755;1.02439;9.736;102.92;20.89;918.5;1.10247;19.712;18.125
+Bt: American IPA;1.05578;1.01394;5.434;72.46;6.16;519.3;1.05143;22.712;19.986
+Bt: American IPA - Extract;1.06119;1.01530;5.967;66.72;6.87;570.7;1.05851;20.204;19.371
+Bt: American Pale Ale;1.04641;1.01160;4.489;45.91;6.75;430.8;1.04227;22.712;20.274
+Bt: American Pale Ale - Extract;1.04615;1.01154;4.463;38.41;6.22;428.2;1.04273;20.449;19.933
+Bt: Belgian Blonde Ale;1.05914;1.01360;5.915;29.13;5.57;549.5;1.05454;23.141;20.852
+Bt: Belgian Blonde Ale - Extract;1.06587;1.01515;6.642;27.26;4.53;613.4;1.06037;20.573;20.176
+Bt: Berliner Weisse;1.02956;1.00739;2.842;4.65;3.01;272.0;1.02640;22.712;20.721
+Bt: Berliner Weisse - Extract;1.03148;1.00787;3.021;6.84;2.24;290.1;1.02814;20.820;20.671
+Bt: Blonde Ale;1.04517;1.01129;4.373;22.07;3.82;418.9;1.04059;22.712;20.582
+Bt: Blonde Ale - Extract;1.04577;1.01144;4.425;21.84;4.45;424.7;1.04126;20.573;20.335
+Bt: California Common;1.04749;1.01567;4.102;44.86;11.57;446.1;1.04356;22.712;20.105
+Bt: California Common - Extract;1.04795;1.01582;4.141;43.47;12.41;450.5;1.04518;20.018;19.304
+Bt: Extra Special Bitter;1.05014;1.01705;4.270;46.16;7.85;472.1;1.04591;22.712;20.145
+Bt: Extra Special Bitter - Extract;1.04967;1.01689;4.231;45.53;7.52;467.6;1.04672;20.450;19.776
+Bt: Nut Brown;1.04517;1.01310;4.141;27.22;15.85;421.4;1.04078;22.712;20.472
+Bt: Nut Brown - Extract;1.04692;1.01361;4.296;25.42;16.85;438.1;1.04263;19.834;19.496
+Bt: Oatmeal Stout;1.04907;1.01668;4.180;39.02;37.15;461.9;1.04440;22.712;20.423
+Bt: Oatmeal Stout - Extract;1.05885;1.02001;5.044;34.85;39.29;555.7;1.05372;19.098;18.701
+Bt: Rauchbier;1.04992;1.01198;4.927;30.52;13.53;463.2;1.04527;22.712;20.373
+Bt: Robust Porter;1.05654;1.01413;5.512;41.78;36.31;526.6;1.05182;22.712;20.125
+Bt: Robust Porter - Extract;1.05784;1.01446;5.642;40.01;38.35;538.9;1.05442;19.712;19.018
+Bt: Saison;1.05310;1.01593;4.836;30.75;5.75;497.6;1.04836;22.712;20.274
+Bt: Saison - Extract;1.05673;1.01702;5.161;29.38;4.08;532.3;1.05280;20.758;20.212
+Bt: Scottish 70 Shilling;1.03473;1.00972;3.200;16.61;13.85;322.0;1.03108;22.712;20.671
+Bt: Scottish 70 Shilling - Extract;1.04105;1.01149;3.818;15.60;15.94;381.8;1.03663;19.866;19.717
+Bt: Weizen;1.04421;1.01150;4.218;16.70;3.97;410.6;1.03967;22.712;20.621
+Bt: Weizen - Extract;1.04690;1.01219;4.476;16.28;3.34;435.9;1.04212;20.820;20.621
+Catalina Wine Mixer;1.04501;1.01125;4.360;22.03;3.19;417.4;1.03454;19.000;19.000
+Darkness English Porter;1.04436;1.01220;4.154;26.76;28.81;412.8;1.03957;21.842;18.737
+Diamond Park Mild;1.03391;1.00848;3.251;23.14;25.61;312.9;1.02601;19.000;19.000
+Ginger Beer-Beer;1.04998;1.01249;4.875;22.63;18.72;464.5;1.03835;19.000;19.000
+Lemondrop Saison;1.05187;1.01219;5.161;30.10;5.42;481.3;1.03360;13.249;13.249
+Love Lies Bleeding (Blue);1.05436;1.01386;5.265;24.19;3.78;506.3;1.05048;21.835;17.820
+Oneborg Pilsner;1.04643;1.01091;4.580;32.45;3.26;429.9;1.04034;20.000;20.000
+Temperanceville Tropical Stout;1.06523;1.01631;6.406;31.29;35.13;609.1;1.05007;19.000;19.000

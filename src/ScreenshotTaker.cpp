@@ -37,6 +37,9 @@
 #include "OptionDialog.h"
 #include "StockWindow.h"
 #include "PersistentSettings.h"
+#include "database/Database.h"
+#include "database/DatabaseSchemaHelper.h"
+#include "database/DefaultContentLoader.h"
 #include "database/ObjectStoreWrapper.h"
 #include "editors/EquipmentEditor.h"
 #include "editors/FermentableEditor.h"
@@ -526,6 +529,21 @@ bool ScreenshotTaker::takeAll(MainWindow & mainWindow, QString const & directory
       qCritical().noquote() <<
          Q_FUNC_INFO << "Requested language" << requestedLanguage << "but the program is running in" <<
          Localization::getCurrentLanguage() << "(is there a translation for" << requestedLanguage << "?)";
+      return false;
+   }
+
+   //
+   // Similarly, check that all the default content was read in.  If not, we would normally have shown an error message
+   // by now (see Database::checkForNewDefaultData), but, as there's no-one to show it to, it's only in the log.  Even
+   // if we could still take the screenshots, we want to know about the problem, not least because we also run this as a
+   // test.
+   //
+   int const loadedContentVersion =
+      DatabaseSchemaHelper::getDefaultContentVersionFromDb(Database::instance().sqlDatabase());
+   if (loadedContentVersion != DefaultContentLoader::availableContentVersion) {
+      qCritical().noquote() <<
+         Q_FUNC_INFO << "Default content was not (all) read in -- see errors above.  (DB has version" <<
+         loadedContentVersion << "but expected version" << DefaultContentLoader::availableContentVersion << ")";
       return false;
    }
 

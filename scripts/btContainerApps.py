@@ -22,7 +22,6 @@ import os
 import getpass
 import pathlib
 import platform
-import re
 import shlex
 import shutil
 import stat
@@ -159,8 +158,7 @@ def doAppImage():
    #            ├── applications   <── dir_applications
    #            │   └── [reverseDomain].[projectName].desktop ✅
    #            ├── [projectName]
-   #            │   ├── DefaultData.xml           ✅  <──┬── [filesToInstall_data]
-   #            │   ├── default_db.sqlite         ✅  <──┘
+   #            │   ├── DefaultData.xml           ✅  <── [filesToInstall_data]
    #            │   ├── sounds
    #            │   │   └── [All the filesToInstall_sounds .wav files] ✅
    #            │   └── translations_qm
@@ -636,40 +634,12 @@ def doFlatpak():
    #
    # NOTE that, for KDE SDKs and Runtimes, there isn't a version marked "latest", so you have to explicitly specify the
    # one you want.  (If you don't specify which version you want, you'll get an interactive prompt listing all available
-   # versions and inviting ou to select one.)
+   # versions and inviting you to select one.)
    #
-   # So, the first thing we do is, via flatpak, ask for all the runtimes (of which there are over 2000), and then filter
-   # and sort to find the latest.
+   # What we install here has to match what's in the Flatpak manifest, so the version for both is set in meson.build.
    #
-   btLogger.log.info('Getting list of runtimes')
-   runtimesList = btExecute.abortOnRunFail(
-      subprocess.run(
-         ['flatpak', '--user', 'remote-ls', 'flathub', '--runtime', '--columns=ref'],
-         capture_output=True
-      )
-   ).stdout.decode('UTF-8')
-
-   versions = []
-   for line in runtimesList.splitlines():
-      # Match lines like: runtime/org.kde.Sdk/x86_64/6.8
-      match = re.search(r'^runtime/org\.kde\.Sdk/[^/]+/(\d+\.\d+)$', line.strip())
-      if match:
-         versions.append(match.group(1))
-
-   if not versions:
-      btLogger.log.critical('No org.kde.Sdk versions found on Flathub')
-      sys.exit(1)
-
-   # Sort by version number (not lexicographically)
-   latest = sorted(versions, key=lambda v: tuple(int(x) for x in v.split('.')))[-1]
-   btLogger.log.info('Latest available KDE SDK version: ' + latest)
-
-   #runtimeVersion = '6.10'  # As of 2025-11-29, this is the "current" version
-   runtimeVersion = latest
-   #
-   # TODO: For the moment, the runtime version is hardcoded in the manifest (see runtime-version in
-   #       packaging/linux/flatpackManifest.in.yml), but we could fix that...
-   #
+   runtimeVersion = btUtils.buildConfig["CONFIG_FLATPAK_KDE_VERSION"]
+   btLogger.log.info('Using KDE Platform and SDK version ' + runtimeVersion)
 
    # TBD: in theory we don't need to install the platform -- it's needed to run the code but not to build it
    btLogger.log.info('Installing Flatpak Platform')

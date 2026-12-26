@@ -240,7 +240,19 @@ bool XmlRecipeRecord::normaliseAndStoreChildRecordsInDb(QString const & targetFo
    // read in from the RECIPE record (which NamedParameterBundle will have grouped into sub-bundles for us), so it's
    // straightforward finish things off.
    //
-   if (this->m_namedParameterBundle.containsBundle(PropertyNames::Recipe::boil)) {
+   // Since BOIL_SIZE and BOIL_TIME are required in BeerXML, we take it that they are both 0 (or missing) if and only if
+   // the recipe has no boil.
+   //
+   auto const hasBoil = [this]() {
+      if (!this->m_namedParameterBundle.containsBundle(PropertyNames::Recipe::boil)) {
+         return false;
+      }
+      auto const boilBundle = this->m_namedParameterBundle.getBundle(PropertyNames::Recipe::boil);
+      return
+         boilBundle.val<double>(PropertyNames::Boil::boilTime_mins, 0.0) > 0.0 ||
+         boilBundle.val<std::optional<double>>(PropertyNames::Boil::preBoilSize_l, std::nullopt).value_or(0.0) > 0.0;
+   };
+   if (hasBoil()) {
       // It's a coding error if the recipe already has a boil
       Q_ASSERT(!recipe->boil());
 
@@ -250,6 +262,11 @@ bool XmlRecipeRecord::normaliseAndStoreChildRecordsInDb(QString const & targetFo
       auto boil = std::make_shared<Boil>(boilBundle);
       // This call will also ensure the boil gets saved in the DB
       recipe->setBoil(boil);
+      // This has to be done after the boil is linked to the recipe, as it uses the recipe's mash to choose the starting
+      // temperature for the boil -- see Boil::ensureStandardProfile
+      if (boilBundle.contains(PropertyNames::Boil::boilTime_mins)) {
+         boil->setBoilTime_mins(boilBundle.val<double>(PropertyNames::Boil::boilTime_mins));
+      }
 
       qDebug() << Q_FUNC_INFO << "Created Boil #" << boil->key() << "on Recipe" << *recipe;
    }

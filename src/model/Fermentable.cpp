@@ -75,7 +75,6 @@ QString Fermentable::localisedName_producer              () { return tr("Produce
 QString Fermentable::localisedName_productId             () { return tr("Product ID"                    ); }
 QString Fermentable::localisedName_protein_pct           () { return tr("Protein"                       ); }
 QString Fermentable::localisedName_recommendMash         () { return tr("Recommend Mash"                ); }
-QString Fermentable::localisedName_supplier              () { return tr("Supplier"                      ); }
 QString Fermentable::localisedName_type                  () { return tr("Type"                          ); }
 QString Fermentable::localisedName_viscosity_cP          () { return tr("Viscosity"                     ); }
 
@@ -176,8 +175,7 @@ bool Fermentable::compareWith(NamedEntity const & other, QList<BtStringConst con
       AUTO_PROPERTY_COMPARE(this, rhs, m_betaGlucan_ppm        , PropertyNames::Fermentable::betaGlucan_ppm        , propertiesThatDiffer) &&
       // Non-BeerJSON fields
       AUTO_PROPERTY_COMPARE(this, rhs, m_lacticAcidByWeight_pct, PropertyNames::Fermentable::lacticAcidByWeight_pct, propertiesThatDiffer) &&
-      AUTO_PROPERTY_COMPARE(this, rhs, m_fermentableFraction_pct, PropertyNames::Fermentable::fermentableFraction_pct, propertiesThatDiffer) &&
-      AUTO_PROPERTY_COMPARE(this, rhs, m_supplier              , PropertyNames::Fermentable::supplier              , propertiesThatDiffer)
+      AUTO_PROPERTY_COMPARE(this, rhs, m_fermentableFraction_pct, PropertyNames::Fermentable::fermentableFraction_pct, propertiesThatDiffer)
    );
 }
 
@@ -198,7 +196,6 @@ TypeLookup const Fermentable::typeLookup {
       PROPERTY_TYPE_LOOKUP_NO_MV(Fermentable, color_srm             , color_srm               , Measurement::PhysicalQuantity::Color , DisplayInfo::Precision{1}),
 
       PROPERTY_TYPE_LOOKUP_ENTRY(Fermentable, origin                , m_origin                ,           NonPhysicalQuantity::String),
-      PROPERTY_TYPE_LOOKUP_ENTRY(Fermentable, supplier              , m_supplier              ,           NonPhysicalQuantity::String),
       PROPERTY_TYPE_LOOKUP_ENTRY(Fermentable, notes                 , m_notes                 ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Fermentable, coarseFineDiff_pct    , m_coarseFineDiff_pct    ,           NonPhysicalQuantity::Percentage    ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Fermentable, moisture_pct          , m_moisture_pct          ,           NonPhysicalQuantity::Percentage    ),
@@ -253,7 +250,6 @@ Fermentable::Fermentable(NamedParameterBundle const & namedParameterBundle) :
    SET_REGULAR_FROM_NPB (m_type                               , namedParameterBundle, PropertyNames::Fermentable::type                             ),
    // See constructor body for initialisation of m_color_lovibond
    SET_REGULAR_FROM_NPB (m_origin                             , namedParameterBundle, PropertyNames::Fermentable::origin                , QString()),
-   SET_REGULAR_FROM_NPB (m_supplier                           , namedParameterBundle, PropertyNames::Fermentable::supplier              , QString()),
    SET_REGULAR_FROM_NPB (m_notes                              , namedParameterBundle, PropertyNames::Fermentable::notes                 , QString()),
    SET_REGULAR_FROM_NPB (m_coarseFineDiff_pct                 , namedParameterBundle, PropertyNames::Fermentable::coarseFineDiff_pct               ),
    SET_REGULAR_FROM_NPB (m_moisture_pct                       , namedParameterBundle, PropertyNames::Fermentable::moisture_pct                     ),
@@ -319,7 +315,6 @@ Fermentable::Fermentable(Fermentable const & other) :
    m_type                  {other.m_type                  },
    m_color_lovibond        {other.m_color_lovibond        },
    m_origin                {other.m_origin                },
-   m_supplier              {other.m_supplier              },
    m_notes                 {other.m_notes                 },
    m_coarseFineDiff_pct    {other.m_coarseFineDiff_pct    },
    m_moisture_pct          {other.m_moisture_pct          },
@@ -366,7 +361,6 @@ double                                 Fermentable::color_srm                () 
    return Measurement::Units::lovibond.toCanonical(this->m_color_lovibond).quantity;
 }
 QString                                Fermentable::origin                   () const { return                    this->m_origin                   ; }
-QString                                Fermentable::supplier                 () const { return                    this->m_supplier                 ; }
 QString                                Fermentable::notes                    () const { return                    this->m_notes                    ; }
 std::optional<double>                  Fermentable::coarseFineDiff_pct       () const { return                    this->m_coarseFineDiff_pct       ; }
 std::optional<double>                  Fermentable::moisture_pct             () const { return                    this->m_moisture_pct             ; }
@@ -511,7 +505,6 @@ double Fermentable::typicalDensity_kgL() const {
 //============================================= "SETTER" MEMBER FUNCTIONS ==============================================
 void Fermentable::setType                     (Type                      const   val) { SET_AND_NOTIFY(PropertyNames::Fermentable::type                     , this->m_type                     , val); return; }
 void Fermentable::setOrigin                   (QString                   const & val) { SET_AND_NOTIFY(PropertyNames::Fermentable::origin                   , this->m_origin                   , val); return; }
-void Fermentable::setSupplier                 (QString                   const & val) { SET_AND_NOTIFY(PropertyNames::Fermentable::supplier                 , this->m_supplier                 , val); return; }
 void Fermentable::setNotes                    (QString                   const & val) { SET_AND_NOTIFY(PropertyNames::Fermentable::notes                    , this->m_notes                    , val); return; }
 void Fermentable::setRecommendMash            (std::optional<bool>       const   val) { SET_AND_NOTIFY(PropertyNames::Fermentable::recommendMash            , this->m_recommendMash            , val); return; }
 void Fermentable::setColor_lovibond           (double                    const   val) { SET_AND_NOTIFY(PropertyNames::Fermentable::color_lovibond           , this->m_color_lovibond           , this->enforceMin      (val, "color"));                      return; }

@@ -74,6 +74,17 @@ public:
     */
    struct FieldDefinition {
       FieldType    type;
+      /**
+       * \brief Where to find the field, relative to our record.
+       *
+       *        For fields that are records or lists of records, this can include containing tags (eg "HOPS/HOP").
+       *
+       *        For other fields, it is usually just the name of the tag.  However, it can also be the path of something
+       *        inside a child record that is in the same definition.  Eg in BeerXML, TOP_UP_KETTLE is part of
+       *        EQUIPMENT, but we store it on \c Recipe, so the \c Recipe record definition has a field with path
+       *        "EQUIPMENT/TOP_UP_KETTLE" as well as the record field with path "EQUIPMENT".  On output, such fields are
+       *        written inside the child record, or, if there is no child record to write, are left out.
+       */
       QString      xPath;
       PropertyPath propertyPath; // If fieldType == ListOfRecords, then this is used only on export
                                  // If fieldType == RequiredConstant, then this is actually the constant value

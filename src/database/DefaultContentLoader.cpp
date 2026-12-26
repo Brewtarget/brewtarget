@@ -23,7 +23,9 @@
 
 #include "Application.h"
 #include "config.h"
+#include "database/Database.h"
 #include "database/DatabaseSchemaHelper.h"
+#include "database/DbTransaction.h"
 #include "database/ObjectStoreWrapper.h"
 #include "model/Folder.h"
 #include "model/Recipe.h"
@@ -31,6 +33,9 @@
 
 namespace {
    char const * const FOLDER_PATH_FOR_SUPPLIED_RECIPES = CONFIG_APPLICATION_NAME_LC;
+
+   //! See comments in DefaultContentLoader::updateContentIfNecessary()
+   char const * const IMPORT_FOLDER_PATH = "New ⭐";
 }
 
 int constexpr DefaultContentLoader::availableContentVersion = 6;
@@ -153,59 +158,18 @@ DefaultContentLoader::UpdateResult DefaultContentLoader::updateContentIfNecessar
          //    - Importing everything into the top-level folder "New ⭐"
          //    - Looking for any recipes in the subfolder "default" (ie in folder "/New ⭐/default") and moving them to
          //      the top-level folder "brewken" or "brewtarget".
+         // The second of these is done by DefaultContentLoader::tidyUpAfterImport().
          //
-         static QString const importFolderPath = QString{"New ⭐"};
-         succeeded = ImportExport::importFromFiles(importFolderPath, inputFiles);
+         succeeded = ImportExport::importFromFiles(IMPORT_FOLDER_PATH, inputFiles);
          if (succeeded) {
-            QString const importedDefaultsFolderPath = FolderCommon::joinPaths(importFolderPath, "default");
-            if (Folder<Recipe> * const importedDefaultRecipesFolder = Folder<Recipe>::get(importedDefaultsFolderPath)) {
-               int const importedDefaultRecipesFolderKey = importedDefaultRecipesFolder->key();
-               QList<Recipe *> const allNewDefaultRecipes = ObjectStoreWrapper::findAllMatching<Recipe>(
-                  [importedDefaultRecipesFolderKey](Recipe const * recipe) {
-                     return recipe->containedInFolderId() == importedDefaultRecipesFolderKey;
-                  }
-               );
-               qDebug() <<
-                  Q_FUNC_INFO << "Moving" << allNewDefaultRecipes.size() << "Recipes from" <<
-                  importedDefaultsFolderPath << "to" << FOLDER_PATH_FOR_SUPPLIED_RECIPES;
-               if (!allNewDefaultRecipes.isEmpty()) {
-                  // TODO: It would be neat, at some point, to to have a mechanism for setting a property on multiple
-                  //       objects of the same type, so that we could do it in a single DB update.
-                  Folder<Recipe> const * folder = Folder<Recipe>::ensure(FOLDER_PATH_FOR_SUPPLIED_RECIPES);
-                  for (auto const recipe : allNewDefaultRecipes) {
-                     recipe->setContainedInFolderId(folder->key());
-                  }
-               }
-
-               //
-               // Now that we moved the newly-imported default Recipes, we remove the "default" Recipe subfolder and
-               // then its parent (the "New ⭐" folder).  Any "New ⭐" Hop folder, or Yeast folder etc can be assumed
-               // either non-empty or user-created.
-               //
-               for (Folder<Recipe> * folder : {importedDefaultRecipesFolder, Folder<Recipe>::get(importFolderPath)}) {
-                  if (folder) {
-                     if (folder->empty()) {
-                        qDebug() << Q_FUNC_INFO << "Deleting empty folder:" << folder;
-                        ObjectStoreWrapper::hardDelete(*folder);
-                     }
-                  }
-               }
-            }
-
-            //
-            // Record that we're up-to-date on default content, so we don't try to read the files in again next time.
-            //
-            succeeded &= DatabaseSchemaHelper::setDefaultContentVersionFromDb(
-               db,
-               DefaultContentLoader::availableContentVersion
-            );
+            succeeded = DefaultContentLoader::tidyUpAfterImport(db, userMessage);
          }
 
       }
 
       //
-      // ImportExport::importFromFiles will already have shown success/failure pop-ups, so we don't need to interact
-      // further with the user here.
+      // ImportExport::importFromFiles will already have shown success/failure pop-ups, and our caller will show the user
+      // whatever is in userMessage, so we don't need to interact further with the user here.
       //
       return succeeded ? DefaultContentLoader::UpdateResult::Succeeded : DefaultContentLoader::UpdateResult::Failed;
    }
@@ -249,4 +213,85 @@ DefaultContentLoader::UpdateResult DefaultContentLoader::updateContentIfNecessar
    }
 
    return DefaultContentLoader::UpdateResult::NothingToDo;
+}
+
+bool DefaultContentLoader::tidyUpAfterImport(QSqlDatabase & db, QTextStream & userMessage) {
+   Folder<Recipe> * const importedDefaultRecipesFolder =
+      Folder<Recipe>::get(FolderCommon::joinPaths(IMPORT_FOLDER_PATH, "default"));
+
+   QList<Recipe *> allNewDefaultRecipes;
+   if (importedDefaultRecipesFolder) {
+      int const importedDefaultRecipesFolderKey = importedDefaultRecipesFolder->key();
+      allNewDefaultRecipes = ObjectStoreWrapper::findAllMatching<Recipe>(
+         [importedDefaultRecipesFolderKey](Recipe const * recipe) {
+            return recipe->containedInFolderId() == importedDefaultRecipesFolderKey;
+         }
+      );
+   }
+
+   //
+   // If we need to create the folder that the recipes are going to, we do so before starting the transaction below.
+   // Otherwise, if that transaction got rolled back, the recipes would, in memory, be in a folder that no longer exists
+   // (and whose ID the DB could then give to another folder).  If things go wrong, it doesn't matter if we leave an empty
+   // folder.
+   //
+   Folder<Recipe> const * suppliedRecipesFolder = nullptr;
+   if (!allNewDefaultRecipes.isEmpty()) {
+      suppliedRecipesFolder = Folder<Recipe>::ensure(FOLDER_PATH_FOR_SUPPLIED_RECIPES);
+      if (suppliedRecipesFolder->key() <= 0) {
+         qCritical() << Q_FUNC_INFO << "Unable to create folder" << FOLDER_PATH_FOR_SUPPLIED_RECIPES;
+         userMessage << Database::writeFailureMessage();
+         return false;
+      }
+   }
+
+   //
+   // We want moving the recipes, deleting the folder(s) they were in, and recording that we're up-to-date on default
+   // content to succeed or fail as a whole.  Otherwise, if there were a problem moving the recipes, we wouldn't try again
+   // the next time the program is run.  (It's fine to import the same files again, as things we already have will be
+   // skipped over as duplicates.)
+   //
+   // Note that, if the transaction fails, the changes we made to existing objects in memory are not undone.  This is one
+   // of the reasons we ask the user to restart the program.
+   //
+   DbTransaction dbTransaction{Database::instance(), db, "Tidy up after importing default content"};
+
+   if (importedDefaultRecipesFolder) {
+      qDebug() <<
+         Q_FUNC_INFO << "Moving" << allNewDefaultRecipes.size() << "Recipes from" << importedDefaultRecipesFolder <<
+         "to" << FOLDER_PATH_FOR_SUPPLIED_RECIPES;
+      // TODO: It would be neat, at some point, to to have a mechanism for setting a property on multiple objects of the
+      //       same type, so that we could do it in a single DB update.
+      for (auto const recipe : allNewDefaultRecipes) {
+         recipe->setContainedInFolderId(suppliedRecipesFolder->key());
+      }
+
+      //
+      // Now that we moved the newly-imported default Recipes, we remove the "default" Recipe subfolder and then its
+      // parent (the "New ⭐" folder).  Any "New ⭐" Hop folder, or Yeast folder etc can be assumed either non-empty or
+      // user-created.
+      //
+      // (If there was an error moving any of the Recipes, then the transaction has already failed, and hardDelete won't
+      // do anything.)
+      //
+      for (Folder<Recipe> * folder : {importedDefaultRecipesFolder, Folder<Recipe>::get(IMPORT_FOLDER_PATH)}) {
+         if (folder && folder->empty()) {
+            qDebug() << Q_FUNC_INFO << "Deleting empty folder:" << folder;
+            ObjectStoreWrapper::hardDelete(*folder);
+         }
+      }
+   }
+
+   //
+   // Record that we're up-to-date on default content, so we don't try to read the files in again next time.
+   //
+   if (!dbTransaction.isOk() ||
+       !DatabaseSchemaHelper::setDefaultContentVersionFromDb(db, DefaultContentLoader::availableContentVersion) ||
+       !dbTransaction.commit()) {
+      qCritical() << Q_FUNC_INFO << "Database error after importing default content";
+      userMessage << Database::writeFailureMessage();
+      return false;
+   }
+
+   return true;
 }

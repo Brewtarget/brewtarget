@@ -37,5 +37,19 @@ namespace DefaultContentLoader {
     * \brief Populates (or updates) default Recipes, Hops, Styles, etc in the DB
     */
    UpdateResult updateContentIfNecessary(QSqlDatabase & db, QTextStream & userMessage);
+
+   /**
+    * \brief This is the last part of \c updateContentIfNecessary, called once all the files have been imported.  It moves
+    *        newly-imported default Recipes to the right folder, removes the folder(s) they were in, and records in the DB
+    *        that we're up-to-date on default content.  Either all of this gets written to the DB or none of it does.
+    *
+    *        It's a separate function so that we can unit test it.
+    *
+    * \param db
+    * \param userMessage If there is an error, this is where we write a message to show to the user
+    *
+    * \return \c true if succeeded, \c false otherwise
+    */
+   bool tidyUpAfterImport(QSqlDatabase & db, QTextStream & userMessage);
 }
 #endif

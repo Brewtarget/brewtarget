@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Comment: This file is needed for creating .deb packages on Linux - see https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/ for format
-Source: https://github.com/Brewken/brewken
+Source: https://github.com/Brewtarget/brewtarget
 
 Files: *
 Copyright:

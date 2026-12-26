@@ -132,10 +132,11 @@ class Recipe;
  *                adjust the sulfate:chloride balance in the kettle.  This would need some way for the user to say
  *                which salts can go where, and the mash pH would then depend on how the salts are split.
  *              - Work out how much acid to add to the sparge water to get it to a target pH (typically somewhere
- *                around 5.5 - 6.0).  This would need a new "target sparge pH" field on Recipe, and a model of the
+ *                around 5.5 - 6.0).  This would need a target pH for the sparge, for which we should probably use
+ *                \c Step::startAcidity_pH of the sparge step rather than add a new field, and a model of the
  *                alkalinity of the sparge water (base water diluted with \c Recipe::roWaterSparge_pct of RO, plus any
  *                salts).
- *              - Treat kettle top-up water (\c Equipment::topUpKettle_l) as another lot of water, both for dilution
+ *              - Treat kettle top-up water (\c Recipe::kettleTopUp_l) as another lot of water, both for dilution
  *                and for additions to it.  At the moment it is ignored in both modes.
  */
 class WaterAutoAdjuster {

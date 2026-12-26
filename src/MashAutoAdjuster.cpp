@@ -22,6 +22,7 @@
 #include <QSet>
 #include <QUndoCommand>
 
+#include "PersistentSettings.h"
 #include "measurement/Measurement.h"
 #include "measurement/PhysicalConstants.h"
 #include "model/Equipment.h"
@@ -155,7 +156,9 @@ MashAutoAdjuster::Inputs MashAutoAdjuster::Inputs::fromRecipe(Recipe const & rec
    inputs.grainTemp_c           = mash ? mash->grainTemp_c() : 20.0;
    inputs.tunHeatCapacity_kcalC = recipe.mashTunHeatCapacity_kcalC();
    inputs.tunTemp_c             = recipe.mashTunTemp_c();
-   inputs.boilingPoint_c        = equipment ? equipment->boilingPoint_c() : 100.0;
+   inputs.boilingPoint_c        =
+      PersistentSettings::value_ck(PersistentSettings::Names::boilingPoint_c,
+                                   PhysicalConstants::boilingPointOfWater_c).toDouble();
    inputs.grainAbsorption_LKg   =
       equipment ? equipment->grainAbsorption_LKg().value_or(Equipment::default_grainAbsorption_LKg) :
                   PhysicalConstants::grainAbsorption_Lkg;
@@ -248,8 +251,7 @@ MashAutoAdjuster::SpargeMethod MashAutoAdjuster::spargeMethod(QList<Step> const 
 
 void MashAutoAdjuster::setSparge(QList<Step> & steps,
                                SpargeMethod const method,
-                               int const numBatches,
-                               double const spargeTemp_c) {
+                               int const numBatches) {
    int const numBatchSparges = std::count_if(
       steps.cbegin(), steps.cend(), [](Step const & step) { return step.type == MashStep::Type::BatchSparge; }
    );
@@ -277,6 +279,15 @@ void MashAutoAdjuster::setSparge(QList<Step> & steps,
          }
          break;
    }
+
+   //
+   // Keep the temperature of the (first) sparge step we're replacing, if there is one.  (Older versions of the software
+   // could give a sparge step a temperature of 0 °C, which really means "not set".)
+   //
+   auto const oldSpargeStep = std::find_if(
+      steps.cbegin(), steps.cend(), [](Step const & step) { return step.isSparge() && step.startTemp_c > 0.0; }
+   );
+   double const spargeTemp_c = (oldSpargeStep != steps.cend()) ? oldSpargeStep->startTemp_c : defaultSpargeTemp_c;
 
    steps.removeIf([](Step const & step) { return step.isSparge(); });
 
@@ -389,21 +400,18 @@ MashAutoAdjuster::Result MashAutoAdjuster::calculate(Inputs const & inputs,
       }
       //
       // For a sparge step, the step temperature is just the target temperature for the grain bed, so, if it doesn't
-      // make sense (eg 0 °C, which older versions of the software could give a new sparge step), we can use the
-      // mash's sparge temperature (or a default) instead.  For other steps, the user needs to decide what temperature
-      // they want.
+      // make sense (eg 0 °C, which older versions of the software could give a new sparge step), we can use a default
+      // instead.  For other steps, the user needs to decide what temperature they want.
       //
       if (step.isSparge() && !options.checkOnly) {
-         double const newTemp_c =
-            temperatureMakesSense(options.spargeTemp_c) ? options.spargeTemp_c : defaultSpargeTemp_c;
          appendWarningToResult(
             Problem::StepScope{static_cast<int>(ii), *PropertyNames::StepBase::startTemp_c},
             tr("The step temperature was %1, which doesn't make sense, so it has been set to %2.").arg(
                displayTemp(step.startTemp_c),
-               displayTemp(newTemp_c)
+               displayTemp(defaultSpargeTemp_c)
             )
          );
-         step.startTemp_c = newTemp_c;
+         step.startTemp_c = defaultSpargeTemp_c;
          continue;
       }
       return appendErrorToResult(
@@ -1226,11 +1234,7 @@ std::optional<MashAutoAdjuster::Result> MashAutoAdjuster::autoAdjust(Recipe & re
       return std::nullopt;
    }
 
-   Options options;
-   if (mash->spargeTemp_c() && *mash->spargeTemp_c() > 0.0) {
-      options.spargeTemp_c = *mash->spargeTemp_c();
-   }
-   Result result = calculate(Inputs::fromRecipe(recipe, *mash), stepsFrom(*mash), options);
+   Result result = calculate(Inputs::fromRecipe(recipe, *mash), stepsFrom(*mash), Options{});
    if (result.ok()) {
       qDebug() << Q_FUNC_INFO << "Adjusting" << *mash << "for" << recipe;
       apply(result.steps, *mash);

@@ -226,11 +226,11 @@ private:
  *
  *        Similarly, instead of:
  *
- *           m_boilingPoint_c{namedParameterBundle.val<decltype(m_boilingPoint_c)>(PropertyNames::Equipment::boilingPoint_c, 100.0)}
+ *           m_kettleBoilSize_l{namedParameterBundle.val<decltype(m_kettleBoilSize_l)>(PropertyNames::Equipment::kettleBoilSize_l, 0.0)}
  *
  *        we can write:
  *
- *           SET_REGULAR_FROM_NPB(m_boilingPoint_c, namedParameterBundle, PropertyNames::Equipment::boilingPoint_c, 100.0)
+ *           SET_REGULAR_FROM_NPB(m_kettleBoilSize_l, namedParameterBundle, PropertyNames::Equipment::kettleBoilSize_l, 0.0)
  *
  *        NOTE: If we get an error "No value supplied for required parameter" during start-up, it typically means there
  *              is a mapping missing in database/ObjectStoreTyped.cpp.  (Even if a value is of type

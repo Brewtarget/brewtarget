@@ -208,8 +208,9 @@ for the strike water.  For later infusions, it uses boiling water, which needs t
 rest of the water needed between the sparge steps.
 
 *Initial grain temp*, on the first tab of the mash editor, is the temperature of the grain before you mash in, ie
-usually room temperature.  It makes a noticeable difference to the strike water temperature.  The *Legacy* tab holds
-fields from older versions of {app-name} which are now mostly worked out from the equipment.
+usually room temperature.  It makes a noticeable difference to the strike water temperature.  If you preheat
+your mash tun, you can set its temperature in *Initial tun temp* on the *Legacy* tab.  Otherwise, leave it blank, as the
+mash tun is then assumed to be at the same temperature as the grain.
 
 === Boil Profiles
 

@@ -262,6 +262,14 @@ public:
    void loadAll(Database * database = nullptr);
 
    /**
+    * \brief Forget everything we have cached in memory, and read it all in again from the database.  This is ONLY for use
+    *        in unit tests, to check that what we read back from the database is the same as what we stored in it.  In the
+    *        application, there will be all sorts of pointers to the existing objects, which would then not match what is
+    *        in the store.
+    */
+   void reloadAll();
+
+   /**
     * \brief Create a new object of the type we are handling, using the parameters read from the DB.  Subclass needs to
     *        implement.
     */
@@ -270,7 +278,11 @@ public:
    /**
     * \brief Insert a new object in the DB (and in our cache list)
     *
-    * \return The ID of what was inserted
+    * \return The ID of what was inserted, or -1 if the object could not be written to the DB (in which case it is not
+    *         added to our cache list, and its ID is not set).
+    *
+    *         Note that, if this is called inside a DB transaction that later gets rolled back, then the object is removed
+    *         from our cache list and its ID is reset to -1.
     */
    virtual int insert(std::shared_ptr<QObject> object);
 
@@ -447,7 +459,7 @@ public:
 
    /**
     * \brief Write everything in this object store to a new database.  Caller's responsibility to wrap everything in a
-    *        transaction and turn off foreign key constraints.
+    *        transaction with \c DbTransaction::SpecialBehaviour::DEFER_FOREIGN_KEYS.
     *
     * \param databaseNew
     * \param connectionNew
