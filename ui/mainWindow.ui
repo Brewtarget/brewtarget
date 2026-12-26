@@ -541,7 +541,7 @@
                           <enum>Qt::CustomContextMenu</enum>
                          </property>
                          <property name="toolTip">
-                          <string>The volume you want in the fermenter.  OG, IBU and color are worked out from this</string>
+                          <string>Volume you want in the fermenter.  OG, IBU and color are worked out from this</string>
                          </property>
                          <property name="text">
                           <string>Target</string>
@@ -554,7 +554,7 @@
                        <item row="0" column="2">
                         <widget class="SmartLineEdit" name="lineEdit_batchSize">
                          <property name="toolTip">
-                          <string>The volume you want in the fermenter.  OG, IBU and color are worked out from this</string>
+                          <string>Volume you want in the fermenter.  OG, IBU and color are worked out from this</string>
                          </property>
                          <property name="alignment">
                           <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
@@ -602,7 +602,8 @@
                           <enum>Qt::CustomContextMenu</enum>
                          </property>
                          <property name="toolTip">
-                          <string>The beer you can expect to package: the target volume, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</string>
+                          <string>How much beer you can expect to package.
+(Target volume minus what's left in the fermenter and in any aging/packaging vessels.)</string>
                          </property>
                          <property name="text">
                           <string>Into bottles/kegs:</string>

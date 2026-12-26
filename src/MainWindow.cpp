@@ -822,24 +822,21 @@ public:
          return;
       }
       QString toolTip = MainWindow::tr(
-         "The volume the recipe would actually put in the fermenter, given its mash water, top-up water, boil-off and "
-         "kettle losses."
+         "Calculated volume into fermenter: from mash water, top-up water, boil-off and kettle losses."
       );
       QString warning = "";
       std::optional<double> const shortfall_l = this->m_recipeObs->batchSizeShortfall_l();
       if (shortfall_l) {
          warning = QString{"%1  %2"}.arg(
             *shortfall_l > 0.0 ?
-               MainWindow::tr("The calculated volume is less than the target, so you would get less wort than the "
-                              "recipe expects.") :
-               MainWindow::tr("The calculated volume is more than the target, so you would get more wort than the "
-                              "recipe expects."),
+               MainWindow::tr("⚠ Less than the stated target for the recipe.") :
+               MainWindow::tr("⚠ More than the stated target for the recipe."),
             this->m_recipeObs->mash() ?
-               MainWindow::tr("To fix this, check the pre-boil volume, the top-up water and the mash water.  "
-                              "(Auto-Adjust in the mash editor sets the mash water to give the pre-boil volume.)") :
-               MainWindow::tr("To fix this, check the pre-boil volume and the top-up water.")
+               MainWindow::tr("Check pre-boil volume, top-up water and mash water.  "
+                              "(Auto-Adjust in Mash Editor sets mash water to give pre-boil volume.)") :
+               MainWindow::tr("Check pre-boil volume and top-up water.")
          );
-         toolTip = QString{"<p>%1</p><p>%2</p>"}.arg(warning, toolTip);
+         toolTip = QString{"<p>%1</p><p>%2</p>"}.arg(toolTip, warning);
       }
       setLabelText(*this->m_self.label_finalVolume, MainWindow::tr("Calculated"), shortfall_l.has_value());
       this->m_self.label_finalVolume->setToolTip(toolTip);
