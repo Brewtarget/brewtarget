@@ -4449,6 +4449,18 @@ std::optional<double> Recipe::mashWaterShortfall_l() const {
    return this->targetTotalMashVol_l() - mash->totalMashWater_l();
 }
 
+std::optional<double> Recipe::batchSizeShortfall_l() const {
+   double const target_l = this->batchSize_l();
+   if (target_l <= 0.0) {
+      return std::nullopt;
+   }
+   double const shortfall_l = target_l - this->finalVolume_l();
+   if (std::abs(shortfall_l) <= Recipe::volumeTolerance * target_l) {
+      return std::nullopt;
+   }
+   return shortfall_l;
+}
+
 double Recipe::kettleHopAbsorption_l(Equipment const * equipment) const {
    return this->pimpl->hopAbsorptionAtStage_l(equipment, RecipeAddition::Stage::Boil);
 }

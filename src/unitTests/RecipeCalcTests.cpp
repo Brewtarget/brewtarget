@@ -2894,6 +2894,95 @@ void RecipeCalcTests::testPackagedVolume() {
    return;
 }
 
+void RecipeCalcTests::testBatchSizeShortfall() {
+   double const batchSize_l     = 20.0;
+   double const kettleLoss_l    =  1.0;
+   double const evaporation_l   =  3.0; // Per hour, and we use a 60 minute boil
+   double const absorption_LKg  =  1.0;
+   double const grain_kg        =  4.0;
+   double const rightPreBoil_l  = batchSize_l + kettleLoss_l + evaporation_l;
+
+   // Without equipment, we can't calculate anything, so there is nothing to warn about
+   auto recipe = std::make_shared<Recipe>("Batch size shortfall");
+   ObjectStoreWrapper::insert(recipe);
+   recipe->setBatchSize_l(batchSize_l);
+   QVERIFY(!recipe->batchSizeShortfall_l());
+
+   auto equipment = std::make_shared<Equipment>("Batch size shortfall");
+   equipment->setFvBatchSize_l(batchSize_l);
+   equipment->setKettleBoilSize_l(rightPreBoil_l);
+   equipment->setMashTunLoss_l(0.0);
+   equipment->setLauterTunVolume_l(0.0);
+   equipment->setGrainAbsorption_LKg(absorption_LKg);
+   equipment->setKettleTrubChillerLoss_l(kettleLoss_l);
+   equipment->setKettleEvaporationPerHour_l(evaporation_l);
+   ObjectStoreWrapper::insert(equipment);
+   recipe->setEquipment(equipment);
+   auto boil = recipe->nonOptBoil();
+   boil->setBoilTime_mins(60.0);
+
+   //
+   // With no mash, we assume the kettle is topped up to the pre-boil volume, so we can use the latter to control the
+   // calculated volume
+   //
+   auto shortfallWithExtraWater_l = [&](double const extraWater_l) {
+      boil->setPreBoilSize_l(rightPreBoil_l + extraWater_l);
+      recipe->recalcAll();
+      return recipe->batchSizeShortfall_l();
+   };
+   double const tolerance_l = Recipe::volumeTolerance * batchSize_l;
+   QVERIFY(!shortfallWithExtraWater_l( 0.0              ));
+   QVERIFY(!shortfallWithExtraWater_l(-0.9 * tolerance_l));
+   QVERIFY(!shortfallWithExtraWater_l( 0.9 * tolerance_l));
+
+   std::optional<double> shortfall_l = shortfallWithExtraWater_l(-1.1 * tolerance_l);
+   QVERIFY(shortfall_l);
+   QVERIFY(fuzzyComp(*shortfall_l, 1.1 * tolerance_l, 0.0001));
+
+   shortfall_l = shortfallWithExtraWater_l(1.1 * tolerance_l);
+   QVERIFY(shortfall_l);
+   QVERIFY(fuzzyComp(*shortfall_l, -1.1 * tolerance_l, 0.0001));
+
+   //
+   // A mash with a missing sparge, as in the recipes we used to ship from the Canadian Homebrewers Association: there
+   // is not enough water to cover the losses, so the calculated volume is negative
+   //
+   auto twoRow = this->pimpl->m_twoRow;
+   if (twoRow->key() <= 0) {
+      ObjectStoreWrapper::insert(twoRow);
+   }
+   boil->setPreBoilSize_l(rightPreBoil_l);
+   auto grain = std::make_shared<RecipeAdditionFermentable>("Batch size shortfall grain");
+   grain->setFermentable(twoRow.get());
+   grain->setStage(RecipeAddition::Stage::Mash);
+   grain->setQuantity(grain_kg);
+   grain->setMeasure(Measurement::PhysicalQuantity::Mass);
+   recipe->addAddition(grain);
+   auto mash = std::make_shared<Mash>("Batch size shortfall mash");
+   ObjectStoreWrapper::insert(mash);
+   auto strike = std::make_shared<MashStep>("Strike");
+   strike->setType(MashStep::Type::Infusion);
+   strike->setStartTemp_c(66.0);
+   strike->setStepTime_mins(60.0);
+   double const strike_l = 7.0;
+   strike->setAmount_l(strike_l);
+   mash->add(strike);
+   recipe->setMash(mash);
+   recipe->recalcAll();
+
+   double const expectedFinal_l = strike_l - absorption_LKg * grain_kg - evaporation_l - kettleLoss_l; // = -1.0
+   QVERIFY(fuzzyComp(recipe->finalVolume_l(), expectedFinal_l, 0.0001));
+   shortfall_l = recipe->batchSizeShortfall_l();
+   QVERIFY(shortfall_l);
+   QVERIFY(fuzzyComp(*shortfall_l, batchSize_l - expectedFinal_l, 0.0001));
+
+   // Putting the missing water in fixes it
+   strike->setAmount_l(rightPreBoil_l + absorption_LKg * grain_kg);
+   recipe->recalcAll();
+   QVERIFY(!recipe->batchSizeShortfall_l());
+   return;
+}
+
 void RecipeCalcTests::testHltLossInWaterToHeat() {
    auto equipment = std::make_shared<Equipment>("HLT loss");
    equipment->setHltVolume_l(0.0); // HLT not used to start with

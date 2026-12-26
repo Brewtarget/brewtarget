@@ -295,6 +295,34 @@ namespace {
 
       return;
    }
+
+   /**
+    * \brief Set the text of a label, with or without a warning sign after it.  (A separate icon would take up space in
+    *        the layout even when hidden.)
+    *
+    * \param label
+    * \param text  Needs to match the label's text in mainWindow.ui, so that it gets the same translation
+    * \param showWarning
+    */
+   void setLabelText(QLabel & label, QString const & text, bool const showWarning) {
+      if (!showWarning) {
+         label.setText(text);
+         return;
+      }
+      //
+      // I've tried a couple of approaches here.  Using Unicode character ⚠ (U+26A0) works, but is a bit bland.  The
+      // next character in the range (U+26A1) is more colourful, but doesn't render properly in every font.  So,
+      // instead, we go the hard way and use markup to insert our own image.
+      //
+      QFontMetrics const fontMetrics(label.font());
+      int const iconSize = fontMetrics.height(); // Alternatively, .capHeight() would be a bit smaller.
+      label.setText(
+         QString{
+            "%1 <img src=\":/images/warning.svg\" width=\"%2\" height=\"%2\" style=\"vertical-align: middle;\">"
+         }.arg(text).arg(iconSize)
+      );
+      return;
+   }
 }
 
 // This private implementation class holds all private non-virtual members of MainWindow
@@ -764,7 +792,59 @@ public:
          this->m_self.setUndoRedoEnable();
          this->updateAllProcessStatuses();
          this->updateAllBrewLogTabTexts();
+         this->updateIbuWarning();
+         this->updateBatchSizeWarning();
       }
+      return;
+   }
+
+   /**
+    * \brief If any inputs to the IBU calculation are outside the range the IBU formula was designed for, we add a
+    *        warning sign to the IBU label, with the details in its tooltip.
+    */
+   void updateIbuWarning() {
+      if (!this->m_recipeObs) {
+         return;
+      }
+      QString const ibuRangeWarning = this->m_recipeObs->ibuRangeWarning();
+      setLabelText(*this->m_self.bitternessIBULabel, MainWindow::tr("IBU"), !ibuRangeWarning.isEmpty());
+      this->m_self.bitternessIBULabel->setToolTip(ibuRangeWarning);
+      this->m_self.bitternessIBULabel->setAccessibleDescription(ibuRangeWarning);
+      return;
+   }
+
+   /**
+    * \brief If the calculated batch size is not close to the target one, we add a warning sign to its label, and say
+    *        what to do about it in the tooltip.
+    */
+   void updateBatchSizeWarning() {
+      if (!this->m_recipeObs) {
+         return;
+      }
+      QString toolTip = MainWindow::tr(
+         "The volume the recipe would actually put in the fermenter, given its mash water, top-up water, boil-off and "
+         "kettle losses."
+      );
+      QString warning = "";
+      std::optional<double> const shortfall_l = this->m_recipeObs->batchSizeShortfall_l();
+      if (shortfall_l) {
+         warning = QString{"%1  %2"}.arg(
+            *shortfall_l > 0.0 ?
+               MainWindow::tr("The calculated volume is less than the target, so you would get less wort than the "
+                              "recipe expects.") :
+               MainWindow::tr("The calculated volume is more than the target, so you would get more wort than the "
+                              "recipe expects."),
+            this->m_recipeObs->mash() ?
+               MainWindow::tr("To fix this, check the pre-boil volume, the top-up water and the mash water.  "
+                              "(Auto-Adjust in the mash editor sets the mash water to give the pre-boil volume.)") :
+               MainWindow::tr("To fix this, check the pre-boil volume and the top-up water.")
+         );
+         toolTip = QString{"<p>%1</p><p>%2</p>"}.arg(warning, toolTip);
+      }
+      setLabelText(*this->m_self.label_finalVolume, MainWindow::tr("Calculated"), shortfall_l.has_value());
+      this->m_self.label_finalVolume->setToolTip(toolTip);
+      this->m_self.value_finalVolume->setToolTip(toolTip);
+      this->m_self.label_finalVolume->setAccessibleDescription(warning);
       return;
    }
 
@@ -981,7 +1061,7 @@ public:
     *        and ask whether to go ahead anyway.  (The brew log assumes the recipe's volumes are what the brewer is
     *        aiming for -- see BrewLog::populateNote.)
     *
-    *        We use the same 5% tolerance as the colouring of the calculated boil volume on the recipe tab.
+    *        We use the same tolerance as for the warning sign on the calculated batch size on the recipe tab.
     *
     * \return \c true if we should go ahead and create the brew log, \c false otherwise
     */
@@ -991,7 +1071,7 @@ public:
          return true;
       }
       double const preBoil_l = recipe.boil()->preBoilSize_l().value_or(0.0);
-      if (std::abs(*shortfall_l) <= 0.05 * preBoil_l) {
+      if (std::abs(*shortfall_l) <= Recipe::volumeTolerance * preBoil_l) {
          return true;
       }
 
@@ -2109,32 +2189,8 @@ void MainWindow::showChanges(QMetaProperty* prop) {
    this->styleRangeWidget_abv->setValue(this->pimpl->m_recipeObs->ABV_pct());
    this->styleRangeWidget_ibu->setValue(this->pimpl->m_recipeObs->IBU());
 
-   //
-   // If any inputs to the IBU calculation are outside the range the IBU formula was designed for, we add a warning sign
-   // to the IBU label, with the details in its tooltip.  (A separate icon would take up space in the layout even when
-   // hidden.)  NB: tr("IBU") needs to match the label's text in mainWindow.ui, so that it gets the same translation.
-   //
-   QString const ibuRangeWarning = this->pimpl->m_recipeObs->ibuRangeWarning();
-   if (ibuRangeWarning.isEmpty()) {
-      this->bitternessIBULabel->setText(tr("IBU"));
-   } else {
-      //
-      // I've tried a couple of approaches here.  Using Unicode character ⚠ (U+26A0) works, but is a bit bland.  The
-      // next character in the range (U+26A0) is more colourful, but doesn't render properly in every font.  So we go
-      // the hard way and use markup to insert our own image.
-      //
-      QFontMetrics const fontMetrics(this->bitternessIBULabel->font());
-      int const iconSize = fontMetrics.height(); // Alternatively, .capHeight() would be a bit smaller.
-      this->bitternessIBULabel->setText(
-         QString{
-            "%1 <img src=\":/images/warning.svg\" width=\"%2\" height=\"%2\" style=\"vertical-align: middle;\">"
-         }.arg(tr("IBU")).arg(iconSize)
-      );
-   }
-
-   this->bitternessIBULabel->setToolTip(ibuRangeWarning);
-   this->bitternessIBULabel->setAccessibleDescription(ibuRangeWarning);
-
+   this->pimpl->updateIbuWarning();
+   this->pimpl->updateBatchSizeWarning();
 
    this->value_finalVolume->setQuantity(this->pimpl->m_recipeObs->finalVolume_l());
    this->value_packagedVolume->setQuantity(this->pimpl->m_recipeObs->packagedVolume_l());

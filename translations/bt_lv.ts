@@ -79,6 +79,36 @@ Ar labo peles pogu varat izvēlēties mērvienības.</translation>
     </message>
 </context>
 <context>
+    <name>BeerXmlRepairer</name>
+    <message>
+        <source>line %1, %2: %3</source>
+        <extracomment>%1 is a line number. %2 and %3 are the names of XML tags.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>line %1, %2 “%3”: %4</source>
+        <extracomment>%1 is a line number. %2 and %4 are the names of XML tags. %3 is, eg, the name of a hop.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Some values in the file do not look right, so have been changed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Some values in the file are not valid, so have been ignored</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unnamed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 packet(s)</source>
+        <extracomment>Eg &quot;1 → 1 packet(s)&quot;</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Boil</name>
     <message>
         <source>Boil</source>
@@ -2420,6 +2450,12 @@ Please:
         <source>Log file may contain more details.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Connected to database &quot;%1&quot; OK, but user &quot;%2&quot; does not have permission to create tables in it.
+
+The simplest way to fix this is usually to make &quot;%2&quot; the owner of the database.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>EditorBase</name>
@@ -2577,7 +2613,7 @@ Please:
     </message>
     <message>
         <source>Boiling Point</source>
-        <translation type="unfinished">Vārīšanās temperatūra</translation>
+        <translation type="obsolete">Vārīšanās temperatūra</translation>
     </message>
     <message>
         <source>Evaporation Rate</source>
@@ -2713,11 +2749,11 @@ Please:
     </message>
     <message>
         <source>Top Up Kettle</source>
-        <translation type="unfinished">Katla papildināšana</translation>
+        <translation type="obsolete">Katla papildināšana</translation>
     </message>
     <message>
         <source>Top Up Water</source>
-        <translation type="unfinished">Papildināšanas ūdens</translation>
+        <translation type="obsolete">Papildināšanas ūdens</translation>
     </message>
     <message>
         <source>Fermentor Loss</source>
@@ -3086,7 +3122,7 @@ Please:
     </message>
     <message>
         <source>Supplier</source>
-        <translation type="unfinished">Piegādātājs</translation>
+        <translation type="obsolete">Piegādātājs</translation>
     </message>
     <message>
         <source>Viscosity</source>
@@ -3327,7 +3363,7 @@ Ja vērtība ir norādīta punktos uz mārciņu galonā (PPG), daliet to ar 1000
     </message>
     <message>
         <source>&lt;em&gt;If it&apos;s Brewtarget, we can fix it...&lt;/em&gt;</source>
-        <translation type="unfinished">&lt;em&gt;Ja tas ir Brewtarget, mēs to salabosim...&lt;/em&gt;</translation>
+        <translation type="obsolete">&lt;em&gt;Ja tas ir Brewtarget, mēs to salabosim...&lt;/em&gt;</translation>
     </message>
     <message>
         <source>Your Data</source>
@@ -4151,6 +4187,38 @@ Ja nepieciešama palīdzība, izveidojiet pieteikumu šeit: %1</translation>
         <source>IBU</source>
         <translation type="unfinished">IBU</translation>
     </message>
+    <message>
+        <source>The volume the recipe would actually put in the fermenter, given its mash water, top-up water, boil-off and kettle losses.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The calculated volume is less than the target, so you would get less wort than the recipe expects.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The calculated volume is more than the target, so you would get more wort than the recipe expects.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>To fix this, check the pre-boil volume, the top-up water and the mash water.  (Auto-Adjust in the mash editor sets the mash water to give the pre-boil volume.)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>To fix this, check the pre-boil volume and the top-up water.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Calculated</source>
+        <translation type="unfinished">Aprēķinātais</translation>
+    </message>
+    <message>
+        <source>Change Fermenter Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Kettle Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Mash</name>
@@ -4180,7 +4248,7 @@ Ja nepieciešama palīdzība, izveidojiet pieteikumu šeit: %1</translation>
     </message>
     <message>
         <source>pH</source>
-        <translation type="unfinished">pH</translation>
+        <translation type="obsolete">pH</translation>
     </message>
     <message>
         <source>Sparge Temperature</source>
@@ -4209,6 +4277,10 @@ Ja nepieciešama palīdzība, izveidojiet pieteikumu šeit: %1</translation>
     <message>
         <source>, so step validation highlighting is enabled</source>
         <translation type="unfinished">, tāpēc soļu pārbaudes izcelšana ir ieslēgta</translation>
+    </message>
+    <message>
+        <source>Sparge pH</source>
+        <translation type="unfinished">Skalošanas pH</translation>
     </message>
 </context>
 <context>
@@ -4998,7 +5070,7 @@ Vai vēlaties šai receptei izveidot iejavošanas kopiju, lai to varētu izdarī
     </message>
     <message>
         <source>Saving the options without testing the connection can cause %1 to not restart.  Your changes have been discarded, which is likely really, really crappy UX.  Please open a bug explaining exactly how you got to this message.</source>
-        <translation type="unfinished">Saglabājot opcijas bez savienojuma pārbaudes, %1 var vairs nepalaisties. Jūsu izmaiņas ir atmestas, kas, visticamāk, ir ļoti, ļoti slikta lietotāja pieredze. Lūdzu, izveidojiet kļūdas pieteikumu un precīzi aprakstiet, kā nonācāt līdz šim ziņojumam.</translation>
+        <translation type="obsolete">Saglabājot opcijas bez savienojuma pārbaudes, %1 var vairs nepalaisties. Jūsu izmaiņas ir atmestas, kas, visticamāk, ir ļoti, ļoti slikta lietotāja pieredze. Lūdzu, izveidojiet kļūdas pieteikumu un precīzi aprakstiet, kā nonācāt līdz šim ziņojumam.</translation>
     </message>
     <message>
         <source>Would you like %1 to transfer your data to the new database? NOTE: If you&apos;ve already loaded the data, say No</source>
@@ -5018,7 +5090,7 @@ Vai vēlaties šai receptei izveidot iejavošanas kopiju, lai to varētu izdarī
     </message>
     <message>
         <source>Data transfer failed.  See log file for more details.</source>
-        <translation type="unfinished">Datu pārsūtīšana neizdevās. Sīkāku informāciju skatiet žurnālfailā.</translation>
+        <translation type="obsolete">Datu pārsūtīšana neizdevās. Sīkāku informāciju skatiet žurnālfailā.</translation>
     </message>
     <message>
         <source>Default</source>
@@ -5051,6 +5123,28 @@ Vai vēlaties šai receptei izveidot iejavošanas kopiju, lai to varētu izdarī
     <message>
         <source>Sets the number of decimal places for all measurements</source>
         <translation type="unfinished">Iestata decimālzīmju skaitu visiem mērījumiem</translation>
+    </message>
+    <message>
+        <source>Boiling Point of Water</source>
+        <translation type="unfinished">Ūdens vārīšanās temperatūra</translation>
+    </message>
+    <message>
+        <source>The boiling point of water should be between %1 and %2, so has not been changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Please test the database connection before saving, or click Cancel to discard your changes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Data transfer failed.
+
+%1
+
+%2 will carry on using your current database, and your settings have not been changed.  You can either fix the problem and try again, or click Cancel.
+
+There may be more details in the log file, in %3</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -6519,6 +6613,26 @@ Programma tagad tiks aizvērta.</translation>
         <source>vols|volume|volumes</source>
         <translation type="unfinished">tilpums|tilpumi|tilpumu</translation>
     </message>
+    <message>
+        <source>There is already a database in %1.
+
+If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please move or rename that file first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Database &quot;%1&quot; already contains %2 tables (perhaps from an earlier attempt to transfer your data).
+
+If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please use an empty database.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not open file %1 for reading: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This is not a BeerXML file.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Recipe</name>
@@ -7135,6 +7249,14 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     <message>
         <source>IBU Range Warning</source>
         <translation type="unfinished">Brīdinājums par IBU diapazonu</translation>
+    </message>
+    <message>
+        <source>Fermenter Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Kettle Top-Up Water</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -9981,7 +10103,7 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Boiling Point of Water</source>
-        <translation type="unfinished">Ūdens vārīšanās temperatūra</translation>
+        <translation type="obsolete">Ūdens vārīšanās temperatūra</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -10109,15 +10231,15 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Default final top-up water</source>
-        <translation type="unfinished">Noklusējuma ūdens beigu papildināšanai</translation>
+        <translation type="obsolete">Noklusējuma ūdens beigu papildināšanai</translation>
     </message>
     <message>
         <source>Default Kettle top-up water</source>
-        <translation type="unfinished">Noklusējuma ūdens katla papildināšanai</translation>
+        <translation type="obsolete">Noklusējuma ūdens katla papildināšanai</translation>
     </message>
     <message>
         <source>The default value is 100°C (212°F), but the actual value will vary with altitude.</source>
-        <translation type="unfinished">Noklusējuma vērtība ir 100°C (212°F), bet faktiskā vērtība ir atkarīga no augstuma virs jūras līmeņa.</translation>
+        <translation type="obsolete">Noklusējuma vērtība ir 100°C (212°F), bet faktiskā vērtība ir atkarīga no augstuma virs jūras līmeņa.</translation>
     </message>
     <message>
         <source>This is equal to the vessel&apos;s Heat Capacity divided by its weight.  Typical values are • Aluminum - 0.215 c/g·C  • Copper - 0.092 c/g·C  • Iron/Steel - 0.108 c/g·C  • Plastic - 0.359 c/g·C.</source>
@@ -10157,7 +10279,7 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Adjustment factor for large batch hop utilization.  This value should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.</source>
-        <translation type="unfinished">Korekcijas koeficients apiņu izmantošanai lielās partijās. Partijām, kas mazākas par 20 galoniem, šai vērtībai jābūt 100%, bet ļoti lielu partiju iekārtām tā var būt lielāka (200% vai vairāk).</translation>
+        <translation type="obsolete">Korekcijas koeficients apiņu izmantošanai lielās partijās. Partijām, kas mazākas par 20 galoniem, šai vērtībai jābūt 100%, bet ļoti lielu partiju iekārtām tā var būt lielāka (200% vai vairāk).</translation>
     </message>
     <message>
         <source>Kettle to Fermentor Loss</source>
@@ -10325,6 +10447,10 @@ cilnes</translation>
         <source>Aging Vessel Notes</source>
         <translation type="unfinished">Nogatavināšanas trauka piezīmes</translation>
     </message>
+    <message>
+        <source>How much bitterness you get from hops with this equipment, as a percentage of what the IBU formula predicts.  This should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.  You can also use it to fine-tune the calculated IBUs if you know (eg from lab measurements) that they are too high or too low for your brewery.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>fermentableEditor</name>
@@ -10350,7 +10476,7 @@ cilnes</translation>
     </message>
     <message>
         <source>Supplier</source>
-        <translation type="unfinished">Piegādātājs</translation>
+        <translation type="obsolete">Piegādātājs</translation>
     </message>
     <message>
         <source>Coarse/Fine Diff (%)</source>
@@ -11196,7 +11322,7 @@ cilnes</translation>
     </message>
     <message>
         <source>Target batch size</source>
-        <translation type="unfinished">Mērķa partijas apjoms</translation>
+        <translation type="obsolete">Mērķa partijas apjoms</translation>
     </message>
     <message>
         <source>Equipment</source>
@@ -11640,7 +11766,7 @@ cilnes</translation>
     </message>
     <message>
         <source>Calculated final volume into the primary</source>
-        <translation type="unfinished">Aprēķinātais beigu tilpums primārajā raudzēšanas traukā</translation>
+        <translation type="obsolete">Aprēķinātais beigu tilpums primārajā raudzēšanas traukā</translation>
     </message>
     <message>
         <source>Pre-Boil Volume</source>
@@ -11676,11 +11802,11 @@ cilnes</translation>
     </message>
     <message>
         <source>Packaged</source>
-        <translation type="unfinished">Iepildīts</translation>
+        <translation type="obsolete">Iepildīts</translation>
     </message>
     <message>
         <source>Beer you can expect to package (bottle or keg): the target batch size, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
-        <translation type="unfinished">Alus daudzums, ko varat iepildīt (pudelēs vai kegā): mērķa partijas apjoms, atskaitot to, kas paliek raudzēšanas traukā (arī sausās apiņošanas apiņos) un nogatavināšanas vai iepildīšanas traukā</translation>
+        <translation type="obsolete">Alus daudzums, ko varat iepildīt (pudelēs vai kegā): mērķa partijas apjoms, atskaitot to, kas paliek raudzēšanas traukā (arī sausās apiņošanas apiņos) un nogatavināšanas vai iepildīšanas traukā</translation>
     </message>
     <message>
         <source>Target pre-boil volume (which follows the target batch size) - See Boil tab below</source>
@@ -11734,6 +11860,38 @@ cilnes</translation>
         <source>IBU</source>
         <translation type="unfinished">IBU</translation>
     </message>
+    <message>
+        <source>Into fermenter:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The beer you can expect to package: the target volume, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Into bottles/kegs:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fermenter top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added to the fermenter after the boil to make up the batch size.  Leave blank if there is none</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Kettle top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added to the kettle before the boil.  Leave blank if there is none (or, for a recipe without a mash, to add enough to give the pre-boil volume)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>mashDesigner</name>
@@ -11766,15 +11924,15 @@ cilnes</translation>
     </message>
     <message>
         <source>Sparge temp</source>
-        <translation type="unfinished">Skalošanas temp.</translation>
+        <translation type="obsolete">Skalošanas temp.</translation>
     </message>
     <message>
         <source>Sparge temp target</source>
-        <translation type="unfinished">Skalošanas mērķa temp.</translation>
+        <translation type="obsolete">Skalošanas mērķa temp.</translation>
     </message>
     <message>
         <source>Sparge pH</source>
-        <translation type="unfinished">Skalošanas pH</translation>
+        <translation type="obsolete">Skalošanas pH</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -11826,11 +11984,11 @@ cilnes</translation>
     </message>
     <message>
         <source>These are old settings that still work but might be retired in a future version of the software as there are now other ways to achieve the same same result.</source>
-        <translation type="unfinished">Šie ir veci iestatījumi, kas joprojām darbojas, bet kādā no nākamajām programmas versijām var tikt noņemti, jo to pašu rezultātu tagad var panākt citādi.</translation>
+        <translation type="obsolete">Šie ir veci iestatījumi, kas joprojām darbojas, bet kādā no nākamajām programmas versijām var tikt noņemti, jo to pašu rezultātu tagad var panākt citādi.</translation>
     </message>
     <message>
         <source>It is better to set this on the sparge step itself.</source>
-        <translation type="unfinished">To labāk iestatīt pašā skalošanas solī.</translation>
+        <translation type="obsolete">To labāk iestatīt pašā skalošanas solī.</translation>
     </message>
     <message>
         <source>Sparge</source>
@@ -11858,7 +12016,7 @@ cilnes</translation>
     </message>
     <message>
         <source>Used as the target grain bed temperature for new sparge steps when adjusting the mash.  It is better to set this on the sparge step itself.</source>
-        <translation type="unfinished">Pielāgojot iejavošanu, tiek izmantota kā graudu slāņa mērķa temperatūra jauniem skalošanas soļiem. To labāk iestatīt pašā skalošanas solī.</translation>
+        <translation type="obsolete">Pielāgojot iejavošanu, tiek izmantota kā graudu slāņa mērķa temperatūra jauniem skalošanas soļiem. To labāk iestatīt pašā skalošanas solī.</translation>
     </message>
     <message>
         <source>How the grain will be rinsed after the mash.  Changing this and clicking Auto-Adjust replaces any existing sparge steps.</source>
@@ -11891,6 +12049,10 @@ cilnes</translation>
     <message>
         <source>General</source>
         <translation type="unfinished">Vispārīgi</translation>
+    </message>
+    <message>
+        <source>This is an old setting that still works, but might be retired in a future version of the software.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -12443,7 +12605,7 @@ cilnes</translation>
   &lt;a href=&quot;https://github.com/Brewtarget/brewtarget/wiki/Translations&quot;&gt;
   provide a translation&lt;/a&gt; so that your friends can use Brewtarget!
 &lt;/qt&gt;</source>
-        <translation type="unfinished">&lt;qt&gt;
+        <translation type="obsolete">&lt;qt&gt;
    &lt;b&gt;Vai protat vēl kādu valodu?&lt;/b&gt;
    &lt;br&gt;&lt;br&gt;
    Vai varbūt vēlaties uzlabot kādu tulkojumu? Palīdziet mums un
@@ -12538,6 +12700,28 @@ Tikai mIBU un SMPH dod IBU apiņiem, kas pievienoti pēc karsēšanas izslēgša
     <message>
         <source>IBUs from first wort hops (hops put in the kettle as the wort is run off, before the boil starts), as a percentage of what the same hops would give if they were added at the start of the boil.  The default of 110% reflects the commonly reported finding that first wort hopping gives about 10% more bitterness than a full-length boil addition.  This applies whichever IBU formula is selected.</source>
         <translation type="unfinished">IBU no pirmajai misai pievienotiem apiņiem (tos ievieto katlā, kamēr misa tiek notecināta, pirms sākas vārīšana) procentos no tā, ko tie paši apiņi dotu, ja tos pievienotu vārīšanas sākumā. Noklusējuma vērtība 110% atbilst bieži minētajam novērojumam, ka apiņošana pirmajā misā dod aptuveni par 10% vairāk rūgtuma nekā apiņi, ko vāra visu laiku. Tas attiecas uz jebkuru izvēlēto IBU formulu.</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Boiling Point of Water</source>
+        <translation type="unfinished">Ūdens vārīšanās temperatūra</translation>
+    </message>
+    <message>
+        <source>The temperature at which water boils where you brew.  This is 100°C (212°F) at sea level, but is about 1°C (1.8°F) lower for every 300 m (1,000 ft) above that.  It limits how hot your mash water can be, and, in the SMPH formula, affects how much bitterness you get from hops in the boil.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;qt&gt;
+   &lt;b&gt;Know another language?&lt;/b&gt;
+   &lt;br&gt;&lt;br&gt;
+   Or, would you like to improve a translation? Help us out and
+  &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
+  provide a translation&lt;/a&gt; so that your friends can use Brewken!
+&lt;/qt&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

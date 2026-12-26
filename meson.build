@@ -2205,6 +2205,7 @@ test('Test brew log volumes'                 , testRunner, args : ['RecipeCalcTe
 test('Test kettle hop absorption'            , testRunner, args : ['RecipeCalcTests', 'testKettleHopAbsorption'              ], suite : 'recipe')
 test('Test pre-boil follows batch size'      , testRunner, args : ['RecipeCalcTests', 'testPreBoilFollowsBatchSize'          ], suite : 'recipe')
 test('Test packaged volume'                  , testRunner, args : ['RecipeCalcTests', 'testPackagedVolume'                   ], suite : 'recipe')
+test('Test batch size shortfall'             , testRunner, args : ['RecipeCalcTests', 'testBatchSizeShortfall'               ], suite : 'recipe')
 test('Test HLT loss in water to heat'        , testRunner, args : ['RecipeCalcTests', 'testHltLossInWaterToHeat'             ], suite : 'recipe')
 test('Test evaporation rate'                 , testRunner, args : ['RecipeCalcTests', 'testEvaporationRate'                  ], suite : 'recipe')
 test('Test equipment default volumes'        , testRunner, args : ['RecipeCalcTests', 'testEquipmentDefaultVolumes'          ], suite : 'recipe')

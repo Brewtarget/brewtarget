@@ -84,6 +84,13 @@ public:
    QString getlastError();
 
    /**
+    * As \c getlastError, but gives all the errors (up to a sensible maximum, as this is also intended for showing to the
+    * user), one per line, in the order they were found.  For parsing errors in particular, the first error is usually the
+    * most useful, as the others are often a consequence of it.
+    */
+   QString getErrors() const;
+
+   /**
     * If the handleError method returns true the DOM implementation should continue as if the error didn't happen when
     * possible, if the method returns false then the DOM implementation should stop the current processing when possible.
     */
