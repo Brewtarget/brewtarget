@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * database/DefaultContentLoader.h is part of Brewtarget, and is copyright the following authors 2021-2024:
+ * database/DefaultContentLoader.h is part of Brewtarget, and is copyright the following authors 2021-2026:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -17,6 +17,7 @@
 #define DATABASE_DEFAULTCONTENTLOADER_H
 #pragma once
 
+class BtSqlQuery;
 class QSqlDatabase;
 class QTextStream;
 
@@ -51,5 +52,31 @@ namespace DefaultContentLoader {
     * \return \c true if succeeded, \c false otherwise
     */
    bool tidyUpAfterImport(QSqlDatabase & db, QTextStream & userMessage);
+
+   /**
+    * \brief When we supplied them as BeerJSON (up to version 5.4.1), the hops in DefaultContent003 were missing their
+    *        notes, and the BJCP 2021 styles in DefaultContent002 were missing their category numbers and letters.  (In
+    *        both cases, the info was in the file but, because it was not where the BeerJSON standard says it should be, it
+    *        did not get read in.)  If the user has these hops and styles, this function fills in what's missing.
+    *
+    *        We don't want to touch anything that the user has changed or created.  So:
+    *           - We only fill in things that are blank.  We never overwrite anything.
+    *           - For a hop, the name, origin, substitutes, and oil and cohumulone figures all have to be what we supplied.
+    *             (We don't look at alpha and beta acids, because it's normal for the user to change these to match the hops
+    *             they bought, and the notes we supplied still apply.  The exception is when we didn't supply any oil or
+    *             cohumulone figures, in which case, we want something else to go on.)
+    *           - For a style, the name, style guide and category have to be what we supplied.
+    *
+    *        This is called when upgrading the DB, rather than from \c updateContentIfNecessary.  Normally, we want DB
+    *        upgrades to have hard-coded values, so that what they do does not change over time.  But, here, there is a lot
+    *        of text, it's all in the files we supply, and, if we make corrections to it in future, then it's better to use
+    *        the corrected version.
+    *
+    * \param q Used to run all the queries.  Any previous results from it are lost.
+    *
+    * \return \c false if there was a database error, \c true otherwise.  Not being able to read a default content file is
+    *         logged but is not treated as an error, as it's not a reason to stop the user's database being upgraded.
+    */
+   bool fillInMissingDetails(BtSqlQuery & q);
 }
 #endif

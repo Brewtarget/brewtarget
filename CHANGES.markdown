@@ -83,6 +83,10 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 * Recipe tab: clearer labels under Batch Size.  "Target" and "Calculated" are now marked as volumes into the fermenter,
   and "Packaged" is now "Into bottles/kegs".  The tooltips say more about how the three relate to each other, and there
   is a warning symbol on the Calculated label when it is more than 5% away from the target
+* Wheat is once again a type of yeast (for Hefeweizen, Witbier, etc), as it was in older versions.  Yeasts whose type was
+  changed from Wheat to Other when you previously upgraded, or when they were read in from a BeerXML file, are changed back
+  when you upgrade.  The wheat yeasts that come with the software now have this type, but any you already have as Ale are
+  not changed [1170](https://github.com/Brewtarget/brewtarget/issues/1170)
 
 ### Bug Fixes
 * Prices in currencies that don't have 2 decimal places (eg Japanese yen, which has none, or Kuwaiti dinar, which has 3)
@@ -209,6 +213,15 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   nearly always shown in floz/oz, instead of, eg, qt/lb for mash thickness
   [1248](https://github.com/Brewtarget/brewtarget/pull/1248).  **NB:** We can't tell which existing values are wrong, so
   please check any that you entered in floz/oz or gal/oz, or that came from a BeerJSON or dotBeer file using these units
+* A dotBeer file containing a wheat yeast could not be read in
+* Yeasts of type Other (eg for cider or mead) were exported to BeerXML as wheat yeasts
+* Many of the hops that come with the software were missing their notes, and the BJCP 2021 styles were missing their
+  numbers (eg 21A for American IPA).  If you already have these hops and styles, what's missing is filled in when you
+  upgrade.  Anything you have entered or changed yourself is left alone
+* The "Bt: ... - Extract" recipes that come with the software had mashes with no steps.  Now they have no mash.  (If you
+  already have these recipes, their mashes are not changed.)
+* If a recipe has no mash, but has some grain (to be steeped) and water to add to the kettle, then the calculated volumes
+  now allow for the water that the grain absorbs
 * If you chose which units to use for an individual field (eg quarts for batch size) and subsequently changed the default
   units (eg from US to metric), the software could crash.  Your choice is now ignored if it doesn't match the default units
 * The mash hop and first wort hop adjustments in the Options dialog could be misread in some countries, including Germany,

@@ -38,8 +38,8 @@ namespace JsonUtils {
     *                      being opened to be ignored (rather than generate an error).  By Postel's Law
     *                      (https://en.wikipedia.org/wiki/Robustness_principle) we accept and ignore such comments in
     *                      JSON files because (a) they do not prevent us from correctly parsing the file and (b) it is
-    *                      useful for us to have such comments in data/DefaultContent002-BJCP_2021_Styles.json and
-    *                      similar files.
+    *                      useful for us to have such comments in, eg, testData/beerJson/OldDefaultContent*.json.
+    *                      (In dotBeer, on the other hand, comments are officially part of the format.)
     *
     * \throw BtException containing text that can be displayed to the user
     */

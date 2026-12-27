@@ -2729,11 +2729,11 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
     </message>
     <message>
         <source>No Database</source>
-        <translation type="unfinished">Нет базы данных</translation>
+        <translation type="obsolete">Нет базы данных</translation>
     </message>
     <message>
         <source>SQLite</source>
-        <translation type="unfinished">SQLite</translation>
+        <translation type="obsolete">SQLite</translation>
     </message>
     <message>
         <source>Cannot create new DB schema in file &apos;%1&apos;.  File already exists!</source>
@@ -2741,7 +2741,7 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
     </message>
     <message>
         <source>PostgreSQL</source>
-        <translation type="unfinished">PostgreSQL</translation>
+        <translation type="obsolete">PostgreSQL</translation>
     </message>
     <message>
         <source>%1 was unable to save something to its database.  This means that what you see on the screen might not match what is stored in the database, and any further changes you make might not be saved.
@@ -5133,26 +5133,6 @@ If you need help, please open an issue at %1</source>
         <translation type="unfinished">IBU</translation>
     </message>
     <message>
-        <source>The volume the recipe would actually put in the fermenter, given its mash water, top-up water, boil-off and kettle losses.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The calculated volume is less than the target, so you would get less wort than the recipe expects.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The calculated volume is more than the target, so you would get more wort than the recipe expects.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>To fix this, check the pre-boil volume, the top-up water and the mash water.  (Auto-Adjust in the mash editor sets the mash water to give the pre-boil volume.)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>To fix this, check the pre-boil volume and the top-up water.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Calculated</source>
         <translation type="unfinished">Расчётное</translation>
     </message>
@@ -5162,6 +5142,26 @@ If you need help, please open an issue at %1</source>
     </message>
     <message>
         <source>Change Kettle Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Calculated volume into fermenter: from mash water, top-up water, boil-off and kettle losses.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>⚠ Less than the stated target for the recipe.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>⚠ More than the stated target for the recipe.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check pre-boil volume, top-up water and mash water.  (Auto-Adjust in Mash Editor sets mash water to give pre-boil volume.)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check pre-boil volume and top-up water.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6503,6 +6503,10 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
 
 There may be more details in the log file, in %3</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No Database</source>
+        <translation type="unfinished">Нет базы данных</translation>
     </message>
 </context>
 <context>
@@ -8246,6 +8250,18 @@ If you want to use the data that is already there, try again and say No to trans
     <message>
         <source>This is not a BeerXML file.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The value %1 for &quot;%2&quot; in %3 cannot be read in.  It should be a whole number between %4 and %5.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>and %n more error(s) (see log file)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -11760,6 +11776,10 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
         <source>%1 (%2 = %3)</source>
         <translation type="unfinished">%1 (%2 = %3)</translation>
     </message>
+    <message>
+        <source>Wheat</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>YeastDialog</name>
@@ -14973,10 +14993,6 @@ Tabs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>The volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>The beer you can expect to package: the target volume, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14998,6 +15014,15 @@ Tabs</source>
     </message>
     <message>
         <source>Water added to the kettle before the boil.  Leave blank if there is none (or, for a recipe without a mash, to add enough to give the pre-boil volume)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How much beer you can expect to package.
+(Target volume minus what&apos;s left in the fermenter and in any aging/packaging vessels.)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -16197,15 +16222,15 @@ Tabs</source>
     </message>
     <message>
         <source>Deleting a recipe</source>
-        <translation type="unfinished">Удаление рецепта</translation>
+        <translation type="obsolete">Удаление рецепта</translation>
     </message>
     <message>
         <source>Deletes all the snapshots too</source>
-        <translation type="unfinished">Удаляет также все снимки</translation>
+        <translation type="obsolete">Удаляет также все снимки</translation>
     </message>
     <message>
         <source>Deletes only the recipe</source>
-        <translation type="unfinished">Удаляет только рецепт</translation>
+        <translation type="obsolete">Удаляет только рецепт</translation>
     </message>
     <message>
         <source>&lt;qt&gt;

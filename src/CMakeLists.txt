@@ -308,6 +308,7 @@ set(unitTestFiles_cpp
     ${repoDir}/src/unitTests/BeerXmlTests.cpp
     ${repoDir}/src/unitTests/CoreTests.cpp
     ${repoDir}/src/unitTests/DatabaseTests.cpp
+    ${repoDir}/src/unitTests/LargeFileImportTests.cpp
     ${repoDir}/src/unitTests/MashAutoAdjusterTests.cpp
     ${repoDir}/src/unitTests/MashFermentabilityTests.cpp
     ${repoDir}/src/unitTests/MeasurementTests.cpp

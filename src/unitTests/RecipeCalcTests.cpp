@@ -72,7 +72,6 @@
 #include "qtModels/tableModels/RecipeAdditionFermentableTableModel.h"
 #include "qtModels/tableModels/StockCheckTableModel.h"
 #include "serialization/json/dotBeer/DotBeer.h"
-#include "serialization/xml/BeerXml.h"
 #include "StockFormatter.h"
 #include "unitTests/TestData.h"
 #include "unitTests/TestRegistry.h"
@@ -396,9 +395,9 @@ void RecipeCalcTests::testDefaultRecipes() {
    {
       QString message;
       QTextStream messageAsStream{&message};
-      QVERIFY2(BeerXML::getInstance().importFromXML("",
-                                                    dataDir.filePath("DefaultContent001-OriginalDefaultData.xml"),
-                                                    messageAsStream),
+      QVERIFY2(DotBeer::import("",
+                               dataDir.filePath("DefaultContent001-OriginalDefaultData.beer"),
+                               messageAsStream),
                qPrintable(message));
       QVERIFY2(DotBeer::import("",
                                dataDir.filePath("DefaultContent005-Fermentables-Recipes.beer"),
@@ -4524,6 +4523,23 @@ void RecipeCalcTests::testTopUpWater() {
    recipe->setTopUpKettle_l(4.0);
    QVERIFY(fuzzyComp(recipe->kettleTopUp_l()       , 4.0                    , tolerance));
    QVERIFY(fuzzyComp(recipe->targetTotalMashVol_l(), mashWaterNeeded_l - 4.0, tolerance));
+
+   //
+   // If there's grain, and water in the kettle, but no mash, then the grain is being steeped in the kettle, and will absorb
+   // some of the water.  It should not make any difference if we have a mash with nothing in it.
+   //
+   QVERIFY(!recipe->mash());
+   double const grain_kg = recipe->grainsInMash_kg();
+   QVERIFY(grain_kg > 1.0);
+   recipe->setTopUpKettle_l(preBoilSize_l);
+   double const expectedPreBoil_l =
+      preBoilSize_l + recipe->postMashAdditionVolume_l() - grain_kg * Equipment::default_grainAbsorption_LKg;
+   QVERIFY(expectedPreBoil_l < preBoilSize_l);
+   QVERIFY(fuzzyComp(recipe->calculatedPreBoilVolume_l(), expectedPreBoil_l, tolerance));
+   recipe->nonOptMash();
+   QVERIFY(recipe->mash());
+   QCOMPARE(recipe->mash()->totalMashWater_l(), 0.0);
+   QVERIFY(fuzzyComp(recipe->calculatedPreBoilVolume_l(), expectedPreBoil_l, tolerance));
    return;
 }
 

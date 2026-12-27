@@ -84,6 +84,12 @@ namespace UnitTests {
       return result;
    }
 
+   /**
+    * \return Text saying how many there are in the database of each thing we can export to dotBeer (excluding stock purchases
+    *         and brew logs)
+    */
+   QString countEverything();
+
    //! \return The first object of type \c NE in the database with the supplied name, or \c nullptr if there is none
    template<class NE>
    std::shared_ptr<NE> findByName(QString const & name) {

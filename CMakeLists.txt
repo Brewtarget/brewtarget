@@ -825,10 +825,10 @@ set(filesToCompile_qrc "${CMAKE_CURRENT_SOURCE_DIR}/resources.qrc")
 set(filesToInstall_docs ${repoDir}/README.md)
 
 # List of data files to be installed.
-set(filesToInstall_data ${repoDir}/data/DefaultContent001-OriginalDefaultData.xml
-                        ${repoDir}/data/DefaultContent002-BJCP_2021_Styles.json
-                        ${repoDir}/data/DefaultContent003-Ingredients-Hops-Yeasts.json
-                        ${repoDir}/data/DefaultContent004-MoreYeasts.json
+set(filesToInstall_data ${repoDir}/data/DefaultContent001-OriginalDefaultData.beer
+                        ${repoDir}/data/DefaultContent002-BJCP_2021_Styles.beer
+                        ${repoDir}/data/DefaultContent003-Ingredients-Hops-Yeasts.beer
+                        ${repoDir}/data/DefaultContent004-MoreYeasts.beer
                         ${repoDir}/data/DefaultContent005-Fermentables-Recipes.beer
                         ${repoDir}/data/DefaultContent006-MashAndWaterProfiles.beer)
 
@@ -1174,6 +1174,7 @@ add_test(NAME DatabaseTests.testNestedTransactions                  COMMAND ./${
 add_test(NAME DatabaseTests.testOnRollback                          COMMAND ./${fileName_unitTestRunner} DatabaseTests testOnRollback                         )
 add_test(NAME DatabaseTests.testFailedWrites                        COMMAND ./${fileName_unitTestRunner} DatabaseTests testFailedWrites                       )
 add_test(NAME DatabaseTests.testFailedDefaultContentTidyUp          COMMAND ./${fileName_unitTestRunner} DatabaseTests testFailedDefaultContentTidyUp         )
+add_test(NAME DatabaseTests.testFillInMissingDetails                COMMAND ./${fileName_unitTestRunner} DatabaseTests testFillInMissingDetails               )
 add_test(NAME DatabaseTests.testCopyToNewDatabase                    COMMAND ./${fileName_unitTestRunner} DatabaseTests testCopyToNewDatabase                  )
 add_test(NAME DatabaseTests.testFailedCopyToNewDatabase              COMMAND ./${fileName_unitTestRunner} DatabaseTests testFailedCopyToNewDatabase            )
 add_test(NAME DatabaseTests.testCanCreateTables                      COMMAND ./${fileName_unitTestRunner} DatabaseTests testCanCreateTables                    )
@@ -1303,6 +1304,7 @@ add_test(NAME SerializationTests.testDotBeerStockPurchases            COMMAND ./
 add_test(NAME SerializationTests.testFermentableYieldRequiredOnImport COMMAND ./${fileName_unitTestRunner} SerializationTests testFermentableYieldRequiredOnImport)
 add_test(NAME SerializationTests.testFailedImport                     COMMAND ./${fileName_unitTestRunner} SerializationTests testFailedImport                    )
 add_test(NAME SerializationTests.testDefaultContentEncoding           COMMAND ./${fileName_unitTestRunner} SerializationTests testDefaultContentEncoding          )
+add_test(NAME SerializationTests.testYeastTypes                       COMMAND ./${fileName_unitTestRunner} SerializationTests testYeastTypes                      )
 add_test(NAME SerializationTests.testBeerXmlEncodings                 COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerXmlEncodings                )
 add_test(NAME SerializationTests.testBeerXmlExportNonAscii            COMMAND ./${fileName_unitTestRunner} SerializationTests testBeerXmlExportNonAscii           )
 add_test(NAME SerializationTests.testAllInOneEquipmentImport          COMMAND ./${fileName_unitTestRunner} SerializationTests testAllInOneEquipmentImport         )
@@ -1318,6 +1320,10 @@ add_test(NAME SerializationTests.testStepDuplicates                   COMMAND ./
 add_test(NAME SerializationTests.testJsonNumberPrecision              COMMAND ./${fileName_unitTestRunner} SerializationTests testJsonNumberPrecision             )
 add_test(NAME SerializationTests.testExportWithoutSteps               COMMAND ./${fileName_unitTestRunner} SerializationTests testExportWithoutSteps              )
 add_test(NAME SerializationTests.testReimport                         COMMAND ./${fileName_unitTestRunner} SerializationTests testReimport                        )
+add_test(NAME LargeFileImportTests.testBeerXml                        COMMAND ./${fileName_unitTestRunner} LargeFileImportTests testBeerXml                       )
+add_test(NAME LargeFileImportTests.testBeerJsonStyles                 COMMAND ./${fileName_unitTestRunner} LargeFileImportTests testBeerJsonStyles                )
+add_test(NAME LargeFileImportTests.testBeerJsonHopsAndYeasts          COMMAND ./${fileName_unitTestRunner} LargeFileImportTests testBeerJsonHopsAndYeasts         )
+add_test(NAME LargeFileImportTests.testBeerJsonYeasts                 COMMAND ./${fileName_unitTestRunner} LargeFileImportTests testBeerJsonYeasts                )
 add_test(NAME SerializationTests.testEquipmentVolumes                 COMMAND ./${fileName_unitTestRunner} SerializationTests testEquipmentVolumes                )
 add_test(NAME SerializationTests.testClearUnusedMashTun               COMMAND ./${fileName_unitTestRunner} SerializationTests testClearUnusedMashTun              )
 add_test(NAME BeerXmlTests.testExportIsStrictlyValid                COMMAND ./${fileName_unitTestRunner} BeerXmlTests testExportIsStrictlyValid         )

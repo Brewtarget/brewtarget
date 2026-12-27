@@ -1499,25 +1499,6 @@ namespace {
       addEverything(exporter, QString{""});
       return exporter.close();
    }
-
-   template<class NE> QString countOf() {
-      return QString{"%1 %2"}.arg(ObjectStoreWrapper::getAllRaw<NE>().size()).arg(NE::staticMetaObject.className());
-   }
-
-   //! \return Text saying how many there are of each thing that \c addEverything exports
-   QString countEverything() {
-      return QStringList{countOf<Fermentable >(),
-                         countOf<Hop         >(),
-                         countOf<Misc        >(),
-                         countOf<Yeast       >(),
-                         countOf<Style       >(),
-                         countOf<Equipment   >(),
-                         countOf<Water       >(),
-                         countOf<Mash        >(),
-                         countOf<Boil        >(),
-                         countOf<Fermentation>(),
-                         countOf<Recipe      >()}.join(", ");
-   }
 }
 
 void SerializationTests::testStepDuplicates() {
@@ -1786,12 +1767,7 @@ void SerializationTests::testReimport() {
       QStringList const contentFiles = dataDir.entryList({"DefaultContent*"}, QDir::Files, QDir::Name);
       QVERIFY(contentFiles.size() >= 6);
       for (QString const & contentFile : contentFiles) {
-         QString const filePath = dataDir.filePath(contentFile);
-         bool const succeeded =
-            contentFile.endsWith(".xml" ) ? BeerXML::getInstance().importFromXML("", filePath, messageAsStream) :
-            contentFile.endsWith(".json") ? BeerJson::import("", filePath, messageAsStream) :
-                                            DotBeer ::import("", filePath, messageAsStream);
-         QVERIFY2(succeeded, qPrintable(message));
+         QVERIFY2(DotBeer::import("", dataDir.filePath(contentFile), messageAsStream), qPrintable(message));
       }
    }
 
@@ -1824,10 +1800,10 @@ void SerializationTests::testReimport() {
    QString message;
    QVERIFY2(exportEverythingToDotBeer(filePath, message), qPrintable(message));
    // We count after the export because, eg, exporting a mash with no steps will add one
-   QString const countsBefore = countEverything();
+   QString const countsBefore = UnitTests::countEverything();
    QVERIFY2(importDotBeerFile(filePath, message), qPrintable(message));
-   QVERIFY2(countEverything() == countsBefore,
-            qPrintable(QString{"Before: %1\nAfter:  %2\n%3"}.arg(countsBefore, countEverything(), message)));
+   QVERIFY2(UnitTests::countEverything() == countsBefore,
+            qPrintable(QString{"Before: %1\nAfter:  %2\n%3"}.arg(countsBefore, UnitTests::countEverything(), message)));
 
    return;
 }
@@ -3451,8 +3427,72 @@ void SerializationTests::testDefaultContentEncoding() {
                   qPrintable(QString{"Damaged character in %1, near: %2"}.arg(fileInfo.fileName(),
                                                                               text.mid(qMax(0, position - 40), 80))));
       }
-      if (fileInfo.suffix() == "xml") {
-         QVERIFY2(text.startsWith("<?xml version=\"1.0\" encoding=\"UTF-8\"?>"), qPrintable(fileInfo.fileName()));
+   }
+   return;
+}
+
+void SerializationTests::testYeastTypes() {
+   //
+   // We export yeasts with one name, and then change the name in the file, so that they don't get skipped as duplicates when
+   // we read them back in
+   //
+   QString const originalName{"Yeast Type Test Original"};
+   auto yeastName = [](QString const & prefix, int const type) { return QString{"%1 [%2]"}.arg(prefix).arg(type); };
+   int const numTypes = Yeast::typeStringMapping.size();
+   QCOMPARE(Yeast::typeDisplayNames.size(), numTypes);
+   QList<Yeast const *> yeasts;
+   for (int type = 0; type < numTypes; ++type) {
+      auto yeast = std::make_shared<Yeast>(yeastName(originalName, type));
+      yeast->setType(static_cast<Yeast::Type>(type));
+      ObjectStoreWrapper::insert(yeast);
+      yeasts.append(yeast.get());
+   }
+
+   for (QString const extension : {"beer", "xml", "json"}) {
+      QString const filePath = UnitTests::TestEnvironment::tempDir().filePath("yeastTypes." + extension);
+      QString const newName = "Yeast Type Test " + extension;
+      QString message;
+      QTextStream messageAsStream{&message};
+      {
+         QFile outFile{filePath};
+         QVERIFY(outFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+         if (extension == "beer") {
+            DotBeer::Exporter exporter{outFile, messageAsStream};
+            exporter.add("", yeasts);
+            QVERIFY2(exporter.close(), qPrintable(message));
+         } else if (extension == "json") {
+            BeerJson::Exporter exporter{outFile, messageAsStream};
+            exporter.add(yeasts);
+            QVERIFY2(exporter.close(), qPrintable(message));
+         } else {
+            BeerXML::getInstance().createXmlFile(outFile);
+            BeerXML::getInstance().toXml("", yeasts, outFile);
+         }
+      }
+      QString contents = readFile(filePath);
+      QVERIFY(contents.contains(originalName));
+      contents.replace(originalName, newName);
+      {
+         QFile outFile{filePath};
+         QVERIFY(outFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+         outFile.write(contents.toUtf8());
+      }
+      bool const succeeded =
+         extension == "beer" ? DotBeer ::import("", filePath, messageAsStream) :
+         extension == "json" ? BeerJson::import("", filePath, messageAsStream) :
+                               BeerXML::getInstance().importFromXML("", filePath, messageAsStream);
+      QVERIFY2(succeeded, qPrintable(message));
+
+      for (int type = 0; type < numTypes; ++type) {
+         auto const yeast = UnitTests::findByName<Yeast>(yeastName(newName, type));
+         QVERIFY2(yeast, qPrintable(yeastName(newName, type)));
+         auto const originalType = static_cast<Yeast::Type>(type);
+         auto const expectedType =
+            (extension == "json" && originalType == Yeast::Type::Wheat) ? Yeast::Type::Ale : originalType;
+         QVERIFY2(yeast->type() == expectedType,
+                  qPrintable(QString{"%1 yeast was read back from .%2 file as %3"}.arg(
+                     Yeast::typeStringMapping[originalType], extension, Yeast::typeStringMapping[yeast->type()]
+                  )));
       }
    }
    return;

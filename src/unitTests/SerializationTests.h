@@ -248,6 +248,12 @@ private slots:
    void testDefaultContentEncoding();
 
    /**
+    * \brief Every type of yeast should survive being written to, and read back from, dotBeer and BeerXML.  The same is true of
+    *        BeerJSON, except that BeerJSON 1.0 does not have a type for wheat yeasts, so they become ale ones.
+    */
+   void testYeastTypes();
+
+   /**
     * \brief Check that accented characters are read in correctly from BeerXML files in ISO-8859-1 (which is what the
     *        example XML header line in the BeerXML 1.0 standard has) and in UTF-8.
     */

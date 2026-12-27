@@ -1115,6 +1115,7 @@ unitTestExtraSourceFiles = files([
    'src/unitTests/BeerXmlTests.cpp',
    'src/unitTests/CoreTests.cpp',
    'src/unitTests/DatabaseTests.cpp',
+   'src/unitTests/LargeFileImportTests.cpp',
    'src/unitTests/MashAutoAdjusterTests.cpp',
    'src/unitTests/MashFermentabilityTests.cpp',
    'src/unitTests/MeasurementTests.cpp',
@@ -1329,6 +1330,7 @@ unitTestMocHeaders = files([
    'src/unitTests/BeerXmlTests.h',
    'src/unitTests/CoreTests.h',
    'src/unitTests/DatabaseTests.h',
+   'src/unitTests/LargeFileImportTests.h',
    'src/unitTests/MashAutoAdjusterTests.h',
    'src/unitTests/MashFermentabilityTests.h',
    'src/unitTests/MeasurementTests.h',
@@ -1428,10 +1430,10 @@ filesToInstall_docs = files([
 ])
 
 filesToInstall_data = files([
-   'data/DefaultContent001-OriginalDefaultData.xml',
-   'data/DefaultContent002-BJCP_2021_Styles.json',
-   'data/DefaultContent003-Ingredients-Hops-Yeasts.json',
-   'data/DefaultContent004-MoreYeasts.json',
+   'data/DefaultContent001-OriginalDefaultData.beer',
+   'data/DefaultContent002-BJCP_2021_Styles.beer',
+   'data/DefaultContent003-Ingredients-Hops-Yeasts.beer',
+   'data/DefaultContent004-MoreYeasts.beer',
    'data/DefaultContent005-Fermentables-Recipes.beer',
    'data/DefaultContent006-MashAndWaterProfiles.beer',
 ])
@@ -2116,6 +2118,7 @@ test('Test nested DB transactions'           , testRunner, args : ['DatabaseTest
 test('Test DB rollback of objects'           , testRunner, args : ['DatabaseTests', 'testOnRollback'                         ], suite : 'database')
 test('Test failed DB writes'                 , testRunner, args : ['DatabaseTests', 'testFailedWrites'                       ], suite : 'database')
 test('Test failed default content tidy-up'   , testRunner, args : ['DatabaseTests', 'testFailedDefaultContentTidyUp'         ], suite : 'database')
+test('Test fill in missing details'          , testRunner, args : ['DatabaseTests', 'testFillInMissingDetails'               ], suite : 'database')
 test('Test copy to new DB'                   , testRunner, args : ['DatabaseTests', 'testCopyToNewDatabase'                  ], suite : 'database', timeout : 60)
 test('Test failed copy to new DB'            , testRunner, args : ['DatabaseTests', 'testFailedCopyToNewDatabase'            ], suite : 'database')
 test('Test PostgreSQL permission check'      , testRunner, args : ['DatabaseTests', 'testCanCreateTables'                    ], suite : 'database')
@@ -2263,6 +2266,7 @@ test('Test dotBeer stock purchases'             , testRunner, args : ['Serializa
 test('Test fermentable yield required on import', testRunner, args : ['SerializationTests', 'testFermentableYieldRequiredOnImport'], suite : 'serialization')
 test('Test failed import leaves nothing behind' , testRunner, args : ['SerializationTests', 'testFailedImport'                    ], suite : 'serialization')
 test('Test default content encoding'            , testRunner, args : ['SerializationTests', 'testDefaultContentEncoding'          ], suite : 'serialization')
+test('Test yeast types'                         , testRunner, args : ['SerializationTests', 'testYeastTypes'                      ], suite : 'serialization')
 test('Test BeerXML encodings'                   , testRunner, args : ['SerializationTests', 'testBeerXmlEncodings'                ], suite : 'serialization')
 test('Test BeerXML export non-ASCII'            , testRunner, args : ['SerializationTests', 'testBeerXmlExportNonAscii'           ], suite : 'serialization')
 test('Test all-in-one equipment import'         , testRunner, args : ['SerializationTests', 'testAllInOneEquipmentImport'         ], suite : 'serialization')
@@ -2278,6 +2282,10 @@ test('Test boil and fermentation duplicates'    , testRunner, args : ['Serializa
 test('Test JSON number precision'               , testRunner, args : ['SerializationTests', 'testJsonNumberPrecision'             ], suite : 'serialization')
 test('Test export of things without steps'      , testRunner, args : ['SerializationTests', 'testExportWithoutSteps'              ], suite : 'serialization')
 test('Test re-import of everything'             , testRunner, args : ['SerializationTests', 'testReimport'                        ], suite : 'serialization', timeout : 120)
+test('Test import large BeerXML file'           , testRunner, args : ['LargeFileImportTests', 'testBeerXml'                       ], suite : 'serialization', timeout : 60)
+test('Test import BeerJSON styles'              , testRunner, args : ['LargeFileImportTests', 'testBeerJsonStyles'                ], suite : 'serialization', timeout : 60)
+test('Test import BeerJSON hops and yeasts'     , testRunner, args : ['LargeFileImportTests', 'testBeerJsonHopsAndYeasts'         ], suite : 'serialization', timeout : 60)
+test('Test import BeerJSON yeasts'              , testRunner, args : ['LargeFileImportTests', 'testBeerJsonYeasts'                ], suite : 'serialization', timeout : 60)
 test('Test equipment volumes'                   , testRunner, args : ['SerializationTests', 'testEquipmentVolumes'                ], suite : 'serialization')
 test('Test clear unused mash tun'               , testRunner, args : ['SerializationTests', 'testClearUnusedMashTun'              ], suite : 'serialization')
 test('Test BeerXML export strictly valid'   , testRunner, args : ['BeerXmlTests', 'testExportIsStrictlyValid'         ], suite : 'serialization', timeout : 60)

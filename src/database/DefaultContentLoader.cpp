@@ -15,14 +15,27 @@
  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
 #include "database/DefaultContentLoader.h"
 
+#include <algorithm> // For std::any_of and std::equal
+#include <cmath>
+#include <optional>
+
+#include <boost/json/array.hpp>
+#include <boost/json/value.hpp>
+
 #include <QDebug>
 #include <QDir>
+#include <QList>
 #include <QMessageBox>
+#include <QMultiHash>
+#include <QRegularExpression>
 #include <QSqlDatabase>
+#include <QSqlError>
 #include <QTextStream>
+#include <QVariant>
 
 #include "Application.h"
 #include "config.h"
+#include "database/BtSqlQuery.h"
 #include "database/Database.h"
 #include "database/DatabaseSchemaHelper.h"
 #include "database/DbTransaction.h"
@@ -30,12 +43,228 @@
 #include "model/Folder.h"
 #include "model/Recipe.h"
 #include "serialization/ImportExport.h"
+#include "serialization/json/JsonUtils.h"
+#include "utils/BtException.h"
 
 namespace {
    char const * const FOLDER_PATH_FOR_SUPPLIED_RECIPES = CONFIG_APPLICATION_NAME_LC;
 
    //! See comments in DefaultContentLoader::updateContentIfNecessary()
    char const * const IMPORT_FOLDER_PATH = "New ⭐";
+
+   QString getFilePattern(int const contentNumber) {
+      return QString{"DefaultContent%1-*"}.arg(contentNumber, 3, 10, QChar{'0'});
+   }
+
+   /**
+    * \return Names (without path) of the files in \c dir for the given default content number.  There should be exactly one.
+    */
+   QStringList findDefaultContentFiles(QDir const & dir, int const contentNumber) {
+      return dir.entryList({getFilePattern(contentNumber)}, QDir::Files);
+   }
+
+   /**
+    * \brief Used by \c fillInMissingDetails to read all the records of one type from a dotBeer default content file
+    *
+    * \return Empty array if there was a problem (which will have been logged)
+    */
+   boost::json::array readDefaultContentRecords(int const contentNumber, char const * const recordsName) {
+      QDir const dir = Application::getResourceDir();
+      QStringList const files = findDefaultContentFiles(dir, contentNumber);
+      if (files.size() != 1) {
+         qWarning() <<
+            Q_FUNC_INFO << "Found" << files.size() << "files for default content" << contentNumber << "in" << dir;
+         return {};
+      }
+      try {
+         return JsonUtils::loadJsonDocument(dir.absoluteFilePath(files.at(0))).at("DotBeer").at(recordsName).as_array();
+      } catch (BtException const & exception) {
+         qWarning() << Q_FUNC_INFO << "Could not read" << files.at(0) << ":" << exception.what();
+      } catch (std::exception const & exception) {
+         // This will be Boost.JSON telling us something is not there, or is not the type we expect
+         qWarning() << Q_FUNC_INFO << "Did not find" << recordsName << "in" << files.at(0) << ":" << exception.what();
+      }
+      return {};
+   }
+
+   //! \return The string at \c path in \c record, or empty string if there isn't one
+   QString getString(boost::json::value const & record, char const * const path) {
+      boost::system::error_code errorCode;
+      boost::json::value const * const value = record.find_pointer(path, errorCode);
+      return value && value->is_string() ? QString::fromStdString(std::string{value->get_string()}).trimmed() : QString{};
+   }
+
+   //! \return The number at \c path in \c record, or \c std::nullopt if there isn't one
+   std::optional<double> getNumber(boost::json::value const & record, char const * const path) {
+      boost::system::error_code errorCode;
+      boost::json::value const * const value = record.find_pointer(path, errorCode);
+      return value && value->is_number() ? std::optional<double>{value->to_number<double>()} : std::nullopt;
+   }
+
+   /**
+    * \brief When there was already something with the same name, we'll have added a number to the end of the name of what we
+    *        read in, eg "Cascade (1)".  This gets back to the original name.
+    */
+   QString withoutNumber(QString const & name) {
+      static QRegularExpression const numberAtEnd{" \\([0-9]+\\)$"};
+      return QString{name}.remove(numberAtEnd).trimmed();
+   }
+
+   bool runQuery(BtSqlQuery & q, QString const & sql, QList<QVariant> const & bindValues = {}) {
+      q.prepare(sql);
+      for (auto const & bindValue : bindValues) {
+         q.addBindValue(bindValue);
+      }
+      if (!q.exec()) {
+         qCritical() << Q_FUNC_INFO << "Error executing" << sql << ":" << q.lastError().text();
+         return false;
+      }
+      return true;
+   }
+
+   //! See comment on \c DefaultContentLoader::fillInMissingDetails
+   bool fillInHopNotes(BtSqlQuery & q) {
+      struct HopRecord {
+         QString                      name;
+         QString                      origin;
+         QString                      substitutes;
+         QList<std::optional<double>> figures; // In the order cohumulone, total oil, humulene, myrcene
+         std::optional<double>        alpha_pct;
+         QString                      notes = ""; // Only set for hops from file
+         int                          id = -1;    // Only set for hops from DB
+      };
+
+      QList<HopRecord> hopsWithoutNotes;
+      if (!runQuery(q,
+                    "SELECT id, name, origin, substitutes, cohumulone_pct, total_oil_ml_per_100g, humulene_pct, "
+                           "myrcene_pct, alpha_pct "
+                    "FROM hop WHERE notes IS NULL OR TRIM(notes) = ''")) {
+         return false;
+      }
+      auto toOptional = [](QVariant const & value) {
+         return value.isNull() ? std::nullopt : std::optional<double>{value.toDouble()};
+      };
+      while (q.next()) {
+         hopsWithoutNotes.append({.name        = withoutNumber(q.value(1).toString()),
+                                  .origin      = q.value(2).toString().trimmed(),
+                                  .substitutes = q.value(3).toString().trimmed(),
+                                  .figures     = {toOptional(q.value(4)),
+                                                  toOptional(q.value(5)),
+                                                  toOptional(q.value(6)),
+                                                  toOptional(q.value(7))},
+                                  .alpha_pct   = toOptional(q.value(8)),
+                                  .id          = q.value(0).toInt()});
+      }
+      if (hopsWithoutNotes.isEmpty()) {
+         // Usual case for a new database.  No need to read in the file.
+         return true;
+      }
+
+      QMultiHash<QString, HopRecord> suppliedHops;
+      for (auto const & record : readDefaultContentRecords(3, "hops")) {
+         HopRecord const hop{.name        = getString(record, "/name"),
+                             .origin      = getString(record, "/origin"),
+                             .substitutes = getString(record, "/substitutes"),
+                             .figures     = {getNumber(record, "/cohumulone/value"),
+                                             getNumber(record, "/oil_content/total_oil_ml_per_100g"),
+                                             getNumber(record, "/oil_content/humulene/value"),
+                                             getNumber(record, "/oil_content/myrcene/value")},
+                             .alpha_pct   = getNumber(record, "/alpha_acid/value"),
+                             .notes       = getString(record, "/notes")};
+         if (!hop.notes.isEmpty()) {
+            suppliedHops.insert(hop.name, hop);
+         }
+      }
+
+      auto isSame = [](std::optional<double> const & lhs, std::optional<double> const & rhs) {
+         return lhs.has_value() == rhs.has_value() && (!lhs || std::abs(*lhs - *rhs) < 0.001);
+      };
+      int numUpdated = 0;
+      for (auto const & hop : hopsWithoutNotes) {
+         for (auto const & supplied : suppliedHops.values(hop.name)) {
+            bool const hasFigures = std::any_of(supplied.figures.cbegin(),
+                                                supplied.figures.cend(),
+                                                [](auto const & figure) { return figure.has_value(); });
+            if (hop.origin == supplied.origin &&
+                hop.substitutes == supplied.substitutes &&
+                std::equal(hop.figures.cbegin(), hop.figures.cend(),
+                           supplied.figures.cbegin(), supplied.figures.cend(),
+                           isSame) &&
+                (hasFigures || isSame(hop.alpha_pct, supplied.alpha_pct))) {
+               if (!runQuery(q, "UPDATE hop SET notes = ? WHERE id = ?", {supplied.notes, hop.id})) {
+                  return false;
+               }
+               ++numUpdated;
+               break;
+            }
+         }
+      }
+      qInfo() <<
+         Q_FUNC_INFO << "Filled in notes for" << numUpdated << "of" << hopsWithoutNotes.size() << "hops without notes";
+      return true;
+   }
+
+   //! See comment on \c DefaultContentLoader::fillInMissingDetails
+   bool fillInStyleNumbers(BtSqlQuery & q) {
+      struct StyleRecord {
+         QString name;
+         QString category;
+         QString styleGuide;
+         QString categoryNumber = ""; // Only set for styles from file
+         QString styleLetter = "";    // Only set for styles from file
+         int     id = -1;             // Only set for styles from DB
+      };
+
+      // NB: We require both to be blank, because, if the user has entered one of them, we don't know that they are using the
+      //     same numbering as us.
+      QList<StyleRecord> stylesWithoutNumbers;
+      if (!runQuery(q,
+                    "SELECT id, name, category, style_guide FROM style "
+                    "WHERE (category_number IS NULL OR TRIM(category_number) = '') "
+                    "AND (style_letter IS NULL OR TRIM(style_letter) = '')")) {
+         return false;
+      }
+      while (q.next()) {
+         stylesWithoutNumbers.append({.name       = withoutNumber(q.value(1).toString()),
+                                      .category   = q.value(2).toString().trimmed(),
+                                      .styleGuide = q.value(3).toString().trimmed(),
+                                      .id         = q.value(0).toInt()});
+      }
+      if (stylesWithoutNumbers.isEmpty()) {
+         return true;
+      }
+
+      QMultiHash<QString, StyleRecord> suppliedStyles;
+      for (auto const & record : readDefaultContentRecords(2, "styles")) {
+         StyleRecord const style{.name           = getString(record, "/name"),
+                                 .category       = getString(record, "/category"),
+                                 .styleGuide     = getString(record, "/style_guide"),
+                                 .categoryNumber = getString(record, "/category_number"),
+                                 .styleLetter    = getString(record, "/style_letter")};
+         if (!style.categoryNumber.isEmpty()) {
+            suppliedStyles.insert(style.name, style);
+         }
+      }
+
+      int numUpdated = 0;
+      for (auto const & style : stylesWithoutNumbers) {
+         for (auto const & supplied : suppliedStyles.values(style.name)) {
+            if (style.category == supplied.category && style.styleGuide == supplied.styleGuide) {
+               if (!runQuery(q,
+                             "UPDATE style SET category_number = ?, style_letter = ? WHERE id = ?",
+                             {supplied.categoryNumber, supplied.styleLetter, style.id})) {
+                  return false;
+               }
+               ++numUpdated;
+               break;
+            }
+         }
+      }
+      qInfo() <<
+         Q_FUNC_INFO << "Filled in numbers for" << numUpdated << "of" << stylesWithoutNumbers.size() <<
+         "styles without numbers";
+      return true;
+   }
 }
 
 int constexpr DefaultContentLoader::availableContentVersion = 6;
@@ -71,23 +300,27 @@ DefaultContentLoader::UpdateResult DefaultContentLoader::updateContentIfNecessar
    //      We just try to import all the default data, and any records that the user already has will be skipped
    //      over.
    //
-   // The plan was then to convert this to BeerJSON once we had support for that (which we now do).  However, there are
-   // a couple of downsides to this approach:
-   //    - As we add data over time, using a single default data file starts to become cumbersome to maintain.
-   //    - Although BeerJSON is generally "better" than BeerXML, there are different nuances to both formats (eg BeerXML
-   //      includes Equipment in a Recipe, where as BeerJSON does not).  Where we have source data in one format, it's
-   //      better to retain it in that format than convert it.
-   //
-   // So, now we load a sequence of "default content" files, each of which can be BeerXML, BeerJSON or dotBeer.  Each
-   // filename begins "DefaultContentNNN-" where NNN is a unique three-digit number from a sequence starting 001.  So,
-   // eg, we can have:
-   //    DefaultContent001-OriginalBtContent.xml
-   //    DefaultContent002-BJCP_2021_Styles.json
-   //    DefaultContent003-Yeasts.json
-   //    DefaultContent004-MoreYeasts.json
+   // But, as we added data over time, a single default data file started to become cumbersome to maintain.  So, now we load
+   // a sequence of "default content" files.  Each filename begins "DefaultContentNNN-" where NNN is a unique three-digit
+   // number from a sequence starting 001.  So, eg, we can have:
+   //    DefaultContent001-OriginalDefaultData.beer
+   //    DefaultContent002-BJCP_2021_Styles.beer
+   //    DefaultContent003-Ingredients-Hops-Yeasts.beer
+   //    DefaultContent004-MoreYeasts.beer
    //    DefaultContent005-Fermentables-Recipes.beer
    //    DefaultContent006-MashAndWaterProfiles.beer
    //    etc
+   //
+   // Each of these files could be BeerXML, BeerJSON or dotBeer, as we use the same function to import them as for files that
+   // the user chooses.  For a while, we had a mixture of all three, on the grounds that it was better to keep source data in
+   // its original format than convert it.  However, both BeerXML and BeerJSON have things they can't express (eg BeerXML
+   // doesn't have a type for Kveik yeasts, and BeerJSON 1.0 doesn't have one for wheat yeasts), so, in version 5.5.0, we
+   // converted everything to dotBeer, and all new default content should be in this format.  NB: Because the files kept the
+   // same numbers, someone who already loaded the BeerXML or BeerJSON version of a file won't be asked to load the dotBeer
+   // one.
+   //
+   // (The BeerXML and BeerJSON versions of the files live on in the testData directory, as they are good test data -- see
+   // unitTests/LargeFileImportTests.h.)
    //
    // *******************************************************************************************************
    // * NOTE that when a new DefaultContentNNN- is added, there are changes to make to the following files: *
@@ -127,17 +360,15 @@ DefaultContentLoader::UpdateResult DefaultContentLoader::updateContentIfNecessar
       QStringList inputFiles;
       QDir const dir = Application::getResourceDir();
       for (auto ii = defaultContentAlreadyLoaded + 1; ii <= DefaultContentLoader::availableContentVersion; ++ii) {
-         QString const globPattern = QString{"DefaultContent%1-*"}.arg(ii, 3, 10, QChar{'0'});
-         QStringList const nameFilters{globPattern};
-         QStringList const matchingFiles = dir.entryList(nameFilters, QDir::Files);
+         QStringList const matchingFiles = findDefaultContentFiles(dir, ii);
          if (matchingFiles.size() != 1) {
             //
             // This is typically a coding error or a packaging error, unless our data directory has been messed with.
             //
             qCritical() <<
-               Q_FUNC_INFO << "Search for" << globPattern << "in directory" << dir << "yielded" <<
+               Q_FUNC_INFO << "Search for default content" << ii << "in directory" << dir << "yielded" <<
                matchingFiles.size() << "results (expecting 1):" << matchingFiles.join(", ");
-            userMessage << QObject::tr("Error matching %1 file pattern in %2 directory").arg(globPattern,
+            userMessage << QObject::tr("Error matching %1 file pattern in %2 directory").arg(getFilePattern(ii),
                                                                                              dir.absolutePath());
             return DefaultContentLoader::UpdateResult::Failed;
          }
@@ -294,4 +525,8 @@ bool DefaultContentLoader::tidyUpAfterImport(QSqlDatabase & db, QTextStream & us
    }
 
    return true;
+}
+
+bool DefaultContentLoader::fillInMissingDetails(BtSqlQuery & q) {
+   return fillInHopNotes(q) && fillInStyleNumbers(q);
 }

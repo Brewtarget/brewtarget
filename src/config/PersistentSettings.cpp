@@ -30,8 +30,8 @@
  *
  * You should have received a copy of the GNU General Public License along with this program.  If not, see
  * <http://www.gnu.org/licenses/>.
- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
-#include "PersistentSettings.h"
+ =====================================================================================================================*/
+#include "config/PersistentSettings.h"
 
 #include <memory>
 
@@ -316,7 +316,9 @@ void PersistentSettings::insert_ck(BtStringConst const & key,
 // Instantiate the above templates for values we want to support
 //
 template void PersistentSettings::insert   (QString       const & key, std::optional<int> const & value, QString const & section, Extension const extension);
+template void PersistentSettings::insert   (QString       const & key, std::optional<double> const & value, QString const & section, Extension const extension);
 template void PersistentSettings::insert_ck(BtStringConst const & key, std::optional<int> const & value, QString const & section, Extension const extension);
+template void PersistentSettings::insert_ck(BtStringConst const & key, std::optional<double> const & value, QString const & section, Extension const extension);
 
 QVariant PersistentSettings::value(QString const & key,
                                    QVariant const & defaultValue,
@@ -391,7 +393,9 @@ std::optional<T> PersistentSettings::value_ck(BtStringConst const & key,
 // Instantiate the above templates for values we want to support
 //
 template std::optional<int> PersistentSettings::value   (QString       const & key, std::optional<int> const & defaultValue, QString const & section, PersistentSettings::Extension const extension);
+template std::optional<double> PersistentSettings::value   (QString       const & key, std::optional<double> const & defaultValue, QString const & section, PersistentSettings::Extension const extension);
 template std::optional<int> PersistentSettings::value_ck(BtStringConst const & key, std::optional<int> const & defaultValue, QString const & section, PersistentSettings::Extension const extension);
+template std::optional<double> PersistentSettings::value_ck(BtStringConst const & key, std::optional<double> const & defaultValue, QString const & section, PersistentSettings::Extension const extension);
 
 void PersistentSettings::remove   (QString const & key,
                                    QString const section,
