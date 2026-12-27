@@ -237,6 +237,11 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   you are told what is in the way
 * If your computer uses a language for which we don't have translations, clicking OK in the Options dialog changed the
   language to Basque
+* The Delete button, menu item, key and context menu item are now greyed out when what is selected cannot be deleted,
+  rather than letting you click Delete and then telling you we're not going to do it.  (This is for locked items, eg
+  the example mash profiles, and for ingredients, styles etc that are used in recipes.  Delete stays available on a
+  folder that holds such things, because it is the contents rather than the folder that are in the way, and we need to
+  say so)
 
 ### Release Timestamp
 Wed, 23 Dec 2026 05:05:00 +0100

@@ -268,6 +268,11 @@ public slots:
    TreeView * getActiveTreeView() const;
 
    void deleteSelected();
+   /**
+    * \brief Enable or disable the Delete control (toolbar button, Edit menu item and Delete key) according to whether
+    *        what is currently selected can actually be deleted.  Connected to the trees' selection-changed signals.
+    */
+   void updateDeleteSelectedEnabled();
    void copySelected() const;
    //! \brief Implements "> File > Export Selected to File": export what is selected in the active tree (if any)
    void exportSelected() const;

@@ -17,6 +17,7 @@
 #define WIDGETS_COMMONCONTEXTMENUS_H
 #pragma once
 
+#include <algorithm>
 #include <concepts>
 #include <type_traits>
 
@@ -45,12 +46,52 @@ namespace CommonContextMenuHelper {
    template<class NE> void doAddToOrSetForRecipe(std::shared_ptr<NE> selected);
 
    /**
+    * \brief Check whether an item can be deleted on its own.  You can't delete a locked item (eg one of the example
+    *        mash profiles), or one that is used in a recipe (eg a hop).
+    *
+    *        This is the one place where we decide this, so that what the Delete controls allow you to do always matches
+    *        what deleting actually does.
+    *
+    *        NB: A folder containing such items can't be deleted either, but we handle that differently -- see
+    *        \c TreeViewBase::folderDeletionBlockers.
+    */
+   template<class NE>
+   bool isDeletable(NE const & item) {
+      if constexpr (IsLockable<NE>) {
+         if (item.locked()) {
+            return false;
+         }
+      }
+      //
+      // Something used in one or more recipes can't be deleted.  (The alternative would be to remove it from those
+      // recipes, which could leave them in a weird state.)  This doesn't apply to a \c Recipe (which is not used in
+      // another recipe) or a \c StockPurchase (ditto).
+      //
+      if constexpr (!std::is_same_v<NE, Recipe> && !std::is_base_of_v<StockPurchase, NE>) {
+         if (item.numRecipesUsedIn() > 0) {
+            return false;
+         }
+      }
+      return true;
+   }
+
+   //! \brief Convenience wrapper around \c isDeletable for a list of items
+   template<class NE>
+   int numDeletable(QList<std::shared_ptr<NE>> const & items) {
+      return static_cast<int>(std::count_if(items.cbegin(),
+                                            items.cend(),
+                                            [](auto const & item) { return isDeletable(*item); }));
+   }
+
+   /**
     * \brief Used to improve readability when passing counts around.
     */
    template<class NE, class SNE = void>
    struct Selected {
       struct Empty { };
       int numPrimary = 0;
+      //! How many of \c numPrimary are not locked or used in a recipe -- see \c isDeletable
+      int numDeletablePrimary = 0;
       int numSecondary = 0;
       int numFolders = 0;
       std::shared_ptr<NE> firstPrimary = nullptr;
@@ -286,14 +327,13 @@ public:
          }
       } else {
 
-         if constexpr (IsLockable<NE>) {
-            // You cannot delete a locked recipe (or locked mash etc)
-            this->m_action_delete.setEnabled((selected.numPrimary >= 1 && !selected.firstPrimary->locked()) ||
-                                             selected.numFolders >= 1);
-         } else {
-            this->m_action_delete.setEnabled(selected.numPrimary >= 1 ||
-                                             selected.numFolders >= 1);
-         }
+         //
+         // There's no point offering to delete things that can't be deleted (eg a locked mash, or a hop that is used in
+         // a recipe).  We still offer to delete a folder, even if it has such things in it, because the folder itself
+         // could in principle be deleted -- see TreeViewBase::folderDeletionBlockers for how we explain that.
+         //
+         this->m_action_delete.setEnabled(selected.numDeletablePrimary >= 1 ||
+                                          selected.numFolders          >= 1);
 
          //
          // If you have more than one type of thing enabled, we'll give precedence to primary items over secondary items

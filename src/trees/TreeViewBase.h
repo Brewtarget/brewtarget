@@ -437,13 +437,33 @@ public:
       return nullptr;
    }
 
+   /**
+    * \brief Says whether \c doDeleteSelected would actually delete anything, so that the caller can enable or disable
+    *        its Delete control accordingly
+    */
+   bool doSelectionIsDeletable() const {
+      auto const selected = this->getNumbersSelected();
+      //
+      // A folder with undeletable contents can't be deleted either, but we only tell the user that when they try, as
+      // the folder itself is not the problem.
+      //
+      return selected.numDeletablePrimary > 0 || selected.numSecondary > 0 || selected.numFolders > 0;
+   }
+
    CommonContextMenuHelper::Selected<NE, SNE> getNumbersSelected() const {
       CommonContextMenuHelper::Selected<NE, SNE> selected;
 
       for (QModelIndex const & modelIndex : this->getSelectedModelIndexes()) {
          switch (TreeNode const * treeNode = this->m_model.treeNode(modelIndex);
                  treeNode->classifier()) {
-            case TreeNodeClassifier::PrimaryItem  : ++selected.numPrimary  ; break;
+            case TreeNodeClassifier::PrimaryItem  :
+               ++selected.numPrimary;
+               if (CommonContextMenuHelper::isDeletable(
+                      *static_cast<TreeItemNode<NE> const *>(treeNode)->underlyingItem()
+                   )) {
+                  ++selected.numDeletablePrimary;
+               }
+               break;
             case TreeNodeClassifier::SecondaryItem: ++selected.numSecondary; break;
             case TreeNodeClassifier::Folder       : ++selected.numFolders  ; break;
             case TreeNodeClassifier::Root         :
@@ -533,19 +553,17 @@ public:
       QStringList lockedItems;
       QStringList itemsInUse ;
       for (auto const & item : itemsInFolder) {
+         if (CommonContextMenuHelper::isDeletable(*item)) {
+            continue;
+         }
+         // Now we know there's a problem, work out what it is, so that we can tell the user
          if constexpr (IsLockable<NE>) {
             if (item->locked()) {
                lockedItems.append(item->name());
-               // No point also checking whether it's used in a recipe, as we're already not deleting it
                continue;
             }
          }
-         // See comment in doDeleteItems about which classes can be used in a recipe
-         if constexpr (!std::same_as<NE, Recipe> && !std::is_base_of_v<StockPurchase, NE>) {
-            if (item->numRecipesUsedIn() > 0) {
-               itemsInUse.append(item->name());
-            }
-         }
+         itemsInUse.append(item->name());
       }
 
       QStringList problems;
@@ -1210,6 +1228,7 @@ using RecipeEditor = MainWindow;
       virtual std::optional<QModelIndex> deleteItems(QModelIndexList const & selectedViewIndexes) override; \
       virtual void   copySelected() override;                                         \
       virtual void deleteSelected() override;                                         \
+      virtual bool selectionIsDeletable() const override;                             \
       virtual void renameSelected();                                                  \
       virtual void   editSelected();                                                  \
                                                                                       \
@@ -1266,6 +1285,9 @@ using RecipeEditor = MainWindow;
    }                                                                                 \
    void NeName##TreeView::  copySelected() { this->  doCopySelected(); return; }     \
    void NeName##TreeView::deleteSelected() { this->doDeleteSelected(); return; }     \
+   bool NeName##TreeView::selectionIsDeletable() const {                             \
+      return this->doSelectionIsDeletable();                                         \
+   }                                                                                 \
    void NeName##TreeView::renameSelected() { this->doRenameSelected(); return; }     \
    void NeName##TreeView::  editSelected() { this->  doEditSelected(); return; }     \
                                                                                      \

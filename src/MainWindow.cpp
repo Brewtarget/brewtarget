@@ -1786,6 +1786,18 @@ void MainWindow::setupTriggers() {
    connect(actionTimers                    , &QAction::triggered, this->pimpl->m_timerMainDialog.get()      , &QWidget::show                     ); // > Tools > Timers
    connect(actionAncestors                 , &QAction::triggered, this                                      , &MainWindow::setAncestor           ); // > Tools > Ancestors
    connect(actionDeleteSelected            , &QAction::triggered, this                                      , &MainWindow::deleteSelected        );
+   //
+   // Unlike the other actions above, Delete needs to grey out when what's selected can't actually be deleted (eg a
+   // locked mash profile, or a hop that is used in a recipe).  Otherwise the user clicks Delete and we tell them we're
+   // not going to do it, which is annoying.  (A folder is different -- see CommonContextMenus::exec -- because the
+   // folder itself could be deleted; it's its contents that are in the way, which we do need to explain.)
+   //
+   for (TreeView * treeView : this->tabWidget_Trees->findChildren<TreeView *>()) {
+      connect(treeView->selectionModel(), &QItemSelectionModel::selectionChanged,
+              this, &MainWindow::updateDeleteSelectedEnabled);
+   }
+   connect(this->tabWidget_Trees, &QTabWidget::currentChanged, this, &MainWindow::updateDeleteSelectedEnabled);
+   this->updateDeleteSelectedEnabled();
    connect(action_brewit                   , &QAction::triggered, this                                      , &MainWindow::brewItHelper          );
    connect(menuRecipe                      , &QMenu::aboutToShow  , this, [this]() { this->pimpl->populatePastBrewsMenu(); }); // > Recipe > Past Brews
    //One Dialog to rule them all, at least all printing and export.
@@ -1899,6 +1911,12 @@ void MainWindow::deleteSelected() {
    }
    activeTreeView->deleteSelected();
 
+   return;
+}
+
+void MainWindow::updateDeleteSelectedEnabled() {
+   TreeView const * activeTreeView = this->getActiveTreeView();
+   this->actionDeleteSelected->setEnabled(activeTreeView && activeTreeView->selectionIsDeletable());
    return;
 }
 
@@ -2049,9 +2067,9 @@ void MainWindow::lockRecipe(int const state) {
    lineEdit_topUpKettle->setEnabled(enabled);
    checkBox_fgCalcUsesMash->setEnabled(enabled);
 
-   // locked recipes cannot be deleted
-   actionDeleteSelected->setEnabled(enabled);
-//   treeView_recipe->enableDelete(enabled); This is handled in CommonContextMenus::exec
+   // Locking (or unlocking) a recipe changes whether it can be deleted, so the Delete control may need to change too.
+   // (Enabling/disabling of the equivalent context menu item is handled in CommonContextMenus::exec.)
+   this->updateDeleteSelectedEnabled();
 
    //
    // In the past we have made the following call here:

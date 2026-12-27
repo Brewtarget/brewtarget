@@ -152,6 +152,9 @@ De même, quand vous supprimez un dossier, tout son contenu est supprimé aussi 
 peut pas être supprimé tout seul, comme un élément verrouillé ou un ingrédient utilisé dans une recette, auquel cas le
 dossier n'est pas supprimé et {app-name} vous indique ce qui l'en empêche.
 
+Lorsque quelque chose ne peut pas être supprimé tout seul, le bouton btn:[Supprimer], l'élément de menu et l'élément du
+menu contextuel sont grisés tant qu'il est sélectionné, pour que vous voyiez tout de suite qu'il ne sera pas supprimé.
+
 === Inventaire
 
 {app-name} peut suivre votre stock d'ingrédients, pour que vous sachiez ce que vous avez, ce que vous devez acheter et ce

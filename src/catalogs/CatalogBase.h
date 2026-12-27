@@ -253,13 +253,17 @@ public:
    virtual ~CatalogBase() = default;
 
    /**
-    * \brief Edit, Add to recipe and New stock purchase need exactly one item selected; Delete needs at least one.
+    * \brief Edit, Add to recipe and New stock purchase need exactly one item selected; Delete needs at least one that
+    *        can actually be deleted.
     *        (New and Show stock purchases are always available.)
     */
    void updateButtonStates() {
       int const numSelected = this->getNumSelected();
       this->m_pushButton_edit  ->setEnabled(numSelected == 1);
-      this->m_pushButton_delete->setEnabled(numSelected >= 1);
+      // There's no point offering to delete things that can't be deleted (eg a hop that is used in a recipe)
+      this->m_pushButton_delete->setEnabled(
+         CommonContextMenuHelper::numDeletable(this->getMultipleSelected()) >= 1
+      );
       this->m_pushButton_addToRecipe->setEnabled(this->m_addToRecipeAllowed && numSelected == 1);
       if constexpr (CanHaveStockPurchase<NE>) {
          this->m_pushButton_newStockPurchase->setEnabled(numSelected == 1);
@@ -525,6 +529,7 @@ public:
          this->derived().mapToGlobal(point),
          CommonContextMenuHelper::Selected<NE>{
             .numPrimary = this->getNumSelected(),
+            .numDeletablePrimary = CommonContextMenuHelper::numDeletable(this->getMultipleSelected()),
             .firstPrimary = this->getFirstSelected()
          }
       );
