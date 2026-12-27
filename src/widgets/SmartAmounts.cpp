@@ -18,7 +18,6 @@
 #include <QLabel>
 
 #include "config/PersistentSettings.h"
-#include "config/PersistentSettingsMigrator.h"
 #include "measurement/Measurement.h"
 #include "measurement/Unit.h"
 #include "utils/TypeLookup.h"
@@ -172,9 +171,8 @@ std::optional<Measurement::UnitSystem::RelativeScale> SmartAmounts::getForcedRel
       SmartAmounts::getUnitSystem(owningWindowName,
                                   fieldName,
                                   std::get<Measurement::PhysicalQuantity>(physicalQuantities));
-   Measurement::Unit const * const unit = Measurement::Units::unitStringMapping.stringToObjectAddress(
-      PersistentSettingsMigrator::unitNameFromSavedValue(savedValue, unitSystem.uniqueName)
-   );
+   // This will be null if the config file has something we don't recognise
+   Measurement::Unit const * const unit = Measurement::Units::unitStringMapping.stringToObjectAddress(savedValue);
    return unit ? unitSystem.relativeScaleOf(*unit) : std::nullopt;
 }
 

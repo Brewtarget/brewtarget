@@ -51,12 +51,18 @@ private slots:
    //! \brief Verify that we only do each migration once, and that a new config file needs no special handling
    void testMigrateOnlyOnce();
 
+   /**
+    * \brief Verify that, when the user has chosen a unit for a particular field, we correctly convert the way that this
+    *        used to be stored
+    */
+   void testMigrateUnitsForFields();
+
    //! \brief Verify that what we save is what we subsequently read back
    void testDatabaseTypeAndDateFormat();
 
    /**
-    * \brief Verify the units chosen for individual fields: that we save them by name, that we can still read old
-    *        settings, and that they are ignored if the user switches to different units.
+    * \brief Verify the units chosen for individual fields: that we save them by name, that we can read them back, and
+    *        that they are ignored if the user switches to different units.
     */
    void testUnitsForFields();
 

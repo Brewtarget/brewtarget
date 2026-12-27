@@ -2196,6 +2196,7 @@ test('Test model BeerJSON round trip'        , testRunner, args : ['ModelPropert
 test('Test settings migration to strings'    , testRunner, args : ['PersistentSettingsTests', 'testMigrateNumbersToStrings'  ], suite : 'settings')
 test('Test volume per mass scales update'    , testRunner, args : ['PersistentSettingsTests', 'testVolumePerMassScalesUpdate'], suite : 'settings')
 test('Test settings migration only once'     , testRunner, args : ['PersistentSettingsTests', 'testMigrateOnlyOnce'          ], suite : 'settings')
+test('Test migration of units for fields'    , testRunner, args : ['PersistentSettingsTests', 'testMigrateUnitsForFields'    ], suite : 'settings')
 test('Test DB type and date format'          , testRunner, args : ['PersistentSettingsTests', 'testDatabaseTypeAndDateFormat'], suite : 'settings')
 test('Test units for fields'                 , testRunner, args : ['PersistentSettingsTests', 'testUnitsForFields'           ], suite : 'settings')
 test('Test settings in other locales'        , testRunner, args : ['PersistentSettingsTests', 'testNumbersInOtherLocales'    ], suite : 'settings')

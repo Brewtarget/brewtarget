@@ -210,7 +210,7 @@ namespace PersistentSettings {
       /**
        * \brief Used to store the forced (ie overriding general default) \c Measurement::Unit for displaying a particular
        *        field, eg "us_quarts_per_pound".  (For historical reasons, the name is about scales, and UNIT below is
-       *        something else.)  See comments in SmartAmounts.cpp for what we stored in the past.
+       *        something else.)  See PersistentSettingsMigrator.cpp for what we stored in the past.
        */
       SCALE,
       /**

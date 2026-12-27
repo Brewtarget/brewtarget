@@ -29,6 +29,8 @@
 #include "config/PersistentSettings.h"
 #include "config/PersistentSettingsMigrator.h"
 #include "database/Database.h"
+#include "editors/EquipmentEditor.h"
+#include "editors/MashStepEditor.h"
 #include "Localization.h"
 #include "measurement/Measurement.h"
 #include "measurement/PhysicalQuantity.h"
@@ -36,6 +38,7 @@
 #include "measurement/UnitSystem.h"
 #include "unitTests/TestRegistry.h"
 #include "widgets/SmartAmounts.h"
+#include "widgets/SmartLabel.h"
 
 REGISTER_TEST_CLASS(PersistentSettingsTests)
 
@@ -82,11 +85,11 @@ namespace {
    Setting const mashHopAdjustment     {"mashHopAdjustment"     };
    Setting const firstWortHopAdjustment{"firstWortHopAdjustment"};
    Setting const volumePerMassSystem   {"unitSystem_volumePerMass"};
-   Setting const thicknessUnit         {"lineEdit_thickness"          , "MashStepEditor"    , Extension::SCALE};
+   Setting const thicknessUnit         {"label_thickness"             , "MashStepEditor"    , Extension::SCALE};
    Setting const thicknessTableUnit    {"WaterToGrain"                , "MashStepTableModel", Extension::SCALE};
-   Setting const grainAbsorptionUnit   {"lineEdit_grainAbsorption"    , "EquipmentEditor"   , Extension::SCALE};
-   Setting const hopAbsorptionUnit     {"lineEdit_hopAbsorptionLeaf"  , "EquipmentEditor"   , Extension::SCALE};
-   Setting const hopAbsorptionSystem   {"lineEdit_hopAbsorptionLeaf"  , "EquipmentEditor"   , Extension::UNIT };
+   Setting const grainAbsorptionUnit   {"label_grainAbsorption"       , "EquipmentEditor"   , Extension::SCALE};
+   Setting const hopAbsorptionUnit     {"label_hopAbsorptionLeaf"     , "EquipmentEditor"   , Extension::SCALE};
+   Setting const hopAbsorptionSystem   {"label_hopAbsorptionLeaf"     , "EquipmentEditor"   , Extension::UNIT };
    Setting const testFieldUnit         {"testField"                   , "TestWindow"        , Extension::SCALE};
    Setting const testFieldSystem       {"testField"                   , "TestWindow"        , Extension::UNIT };
 
@@ -96,16 +99,11 @@ namespace {
    class CleanSettings {
    public:
       CleanSettings() {
-         for (auto const setting : {&configVersion, &oldDatabaseType, &databaseType, &dateFormat, &converted, &deleteWhat,
+         for (Setting const * const setting : {&configVersion, &oldDatabaseType, &databaseType, &dateFormat, &converted, &deleteWhat,
                                     &mashHopAdjustment, &firstWortHopAdjustment, &volumePerMassSystem,
                                     &thicknessUnit, &thicknessTableUnit, &grainAbsorptionUnit,
                                     &hopAbsorptionUnit, &hopAbsorptionSystem, &testFieldUnit, &testFieldSystem}) {
-            this->originalValues.append({setting,
-                                         PersistentSettings::value(setting->key,
-                                                                   QVariant{},
-                                                                   setting->section,
-                                                                   setting->extension)});
-            setting->remove();
+            this->clear(*setting);
          }
          return;
       }
@@ -113,9 +111,9 @@ namespace {
       ~CleanSettings() {
          for (auto const & [setting, value] : this->originalValues) {
             if (value.isValid()) {
-               setting->write(value);
+               setting.write(value);
             } else {
-               setting->remove();
+               setting.remove();
             }
          }
          for (auto const unitSystem : this->originalUnitSystems) {
@@ -126,8 +124,19 @@ namespace {
          return;
       }
 
+      //! \brief Remove a setting that isn't in the list in the constructor, and put it back at the end of the test
+      void clear(Setting const & setting) {
+         this->originalValues.append({setting,
+                                      PersistentSettings::value(setting.key,
+                                                                QVariant{},
+                                                                setting.section,
+                                                                setting.extension)});
+         setting.remove();
+         return;
+      }
+
    private:
-      QList<std::pair<Setting const *, QVariant>> originalValues;
+      QList<std::pair<Setting, QVariant>> originalValues;
       QList<UnitSystem const *> const originalUnitSystems {
          &Measurement::getDisplayUnitSystem(PhysicalQuantity::Volume       ),
          &Measurement::getDisplayUnitSystem(PhysicalQuantity::VolumePerMass)
@@ -143,6 +152,12 @@ namespace {
       auto const relativeScale = SmartAmounts::getForcedRelativeScale(owningWindowName, fieldName, physicalQuantity);
       return relativeScale ?
          SmartAmounts::getUnitSystem(owningWindowName, fieldName, physicalQuantity).scaleUnit(*relativeScale) : nullptr;
+   }
+
+   //! \brief As above, but for a real field.  We do this via the label because that's where the user makes the choice.
+   Unit const * chosenUnit(SmartLabel const & label) {
+      auto const relativeScale = label.getForcedRelativeScale();
+      return relativeScale ? label.getDisplayUnitSystem().scaleUnit(*relativeScale) : nullptr;
    }
 }
 
@@ -217,6 +232,79 @@ void PersistentSettingsTests::testVolumePerMassScalesUpdate() {
    QCOMPARE(chosenUnit(thicknessTableUnit , PhysicalQuantity::VolumePerMass), &Measurement::Units::cubicFeetPerPound     );
    QCOMPARE(chosenUnit(grainAbsorptionUnit, PhysicalQuantity::VolumePerMass), &Measurement::Units::us_gallonsPerPound    );
    QCOMPARE(chosenUnit(hopAbsorptionUnit  , PhysicalQuantity::VolumePerMass), &Measurement::Units::cubicMetersPerKilogram);
+
+   // Check that we have been using the same setting names as the fields themselves
+   EquipmentEditor const equipmentEditor{nullptr};
+   MashStepEditor  const mashStepEditor {nullptr};
+   QCOMPARE(chosenUnit(*equipmentEditor.label_grainAbsorption  ), &Measurement::Units::us_gallonsPerPound    );
+   QCOMPARE(chosenUnit(*equipmentEditor.label_hopAbsorptionLeaf), &Measurement::Units::cubicMetersPerKilogram);
+   QCOMPARE(chosenUnit(*mashStepEditor .label_thickness        ), &Measurement::Units::us_quartsPerPound     );
+   return;
+}
+
+void PersistentSettingsTests::testMigrateUnitsForFields() {
+   struct TestCase {
+      QString window;
+      QString field;
+      QString globalSetting;
+      QString globalUnitSystem;
+      QString fieldSystem;
+      QString oldValue;
+      QString newValue;
+   };
+   for (auto const & testCase : {
+           // Same old value, but different meanings
+           TestCase{"EquipmentEditor"  , "label_kettleWeight" , "unitSystem_weight"  , "mass_Metric"       , ""     , "scaleSmall", "grams"          },
+           TestCase{"EquipmentEditor"  , "label_kettleWeight" , "unitSystem_weight"  , "mass_UsCustomary"  , ""     , "scaleSmall", "pounds"         },
+           TestCase{"EquipmentEditor"  , "label_kettleWeight" , "unitSystem_weight"  , "mass_Imperial"     , ""     , "scaleSmall", "imperial_pounds"},
+           TestCase{"EquipmentEditor"  , "label_fvBatchSize"  , "unitSystem_volume"  , "volume_Metric"     , ""     , "scaleSmall", "liters"         },
+           TestCase{"EquipmentEditor"  , "label_fvBatchSize"  , "unitSystem_volume"  , "volume_UsCustomary", ""     , "scaleSmall", "us_tablespoons" },
+           TestCase{"MashStepTableModel", "Amount"            , "unitSystem_volume"  , "volume_UsCustomary", ""     , "scaleLarge", "us_quarts"      },
+           TestCase{"MainWindow", "beerColorWidget_pathLength", "unitSystem_length"  , "length_UsCustomary", ""     , "scaleSmall", "feet"           },
+           TestCase{"BoilStepEditor"   , "label_stepTime"     , "unitSystem_time"    , "time_CoordinatedUniversalTime", "", "scaleMedium", "hours"    },
+           TestCase{"WaterEditor"      , "label_ca"           , "unitSystem_massFractionOrConc", "massFractionOrConc_Brewing", "", "scaleMedium", "milligrams_per_liter"},
+           TestCase{"MashEditor"       , "label_thickness"    , "unitSystem_volumePerMass", "specificVolume_UsCustomary", "", "scaleSmall", "us_quarts_per_pound"},
+           // If the field has its own system of measurement, that's the one that matters
+           TestCase{"EquipmentEditor"  , "label_fvBatchSize"  , "unitSystem_volume"  , "volume_UsCustomary", "Metric"     , "scaleSmall"     , "liters"          },
+           TestCase{"EquipmentEditor"  , "label_fvBatchSize"  , "unitSystem_volume"  , "volume_Metric"     , "UsCustomary", "scaleExtraLarge", "us_gallons"      },
+           TestCase{"EquipmentEditor"  , "label_fvBatchSize"  , "unitSystem_volume"  , "volume_Metric"     , "Imperial"   , "scaleExtraLarge", "imperial_gallons"},
+           // If there's no global setting, the default is metric
+           TestCase{"EquipmentEditor"  , "label_fvBatchSize"  , "unitSystem_volume"  , ""                  , ""           , "scaleSmall"     , "liters"          },
+           // There isn't a sixth metric unit of volume
+           TestCase{"EquipmentEditor"  , "label_fvBatchSize"  , "unitSystem_volume"  , "volume_Metric"     , ""           , "scaleHuge"      , "[Not set]"       },
+        }) {
+      Setting const globalSetting{testCase.globalSetting};
+      Setting const fieldSystem  {testCase.field, testCase.window, Extension::UNIT };
+      Setting const fieldUnit    {testCase.field, testCase.window, Extension::SCALE};
+      CleanSettings cleanSettings;
+      for (Setting const * const setting : {&globalSetting, &fieldSystem, &fieldUnit}) {
+         cleanSettings.clear(*setting);
+      }
+
+      configVersion.write("2");
+      if (!testCase.globalUnitSystem.isEmpty()) {
+         globalSetting.write(testCase.globalUnitSystem);
+      }
+      if (!testCase.fieldSystem.isEmpty()) {
+         fieldSystem.write(testCase.fieldSystem);
+      }
+      fieldUnit.write(testCase.oldValue);
+
+      PersistentSettingsMigrator::migrate();
+
+      QVERIFY2(fieldUnit.read() == testCase.newValue,
+               qPrintable(QString{"%1 %2 %3 %4 gave %5 instead of %6"}.arg(testCase.window,
+                                                                           testCase.field,
+                                                                           testCase.globalUnitSystem,
+                                                                           testCase.oldValue,
+                                                                           fieldUnit.read(),
+                                                                           testCase.newValue)));
+      // What we stored should be the name of a real unit
+      if (testCase.newValue != "[Not set]") {
+         QVERIFY2(Measurement::Units::unitStringMapping.stringToObjectAddress(testCase.newValue),
+                  qPrintable(testCase.newValue));
+      }
+   }
    return;
 }
 
@@ -228,10 +316,11 @@ void PersistentSettingsTests::testMigrateOnlyOnce() {
       volumePerMassSystem.write("specificVolume_UsCustomary");
       thicknessUnit      .write("scaleLarge");
       PersistentSettingsMigrator::migrate();
-      QCOMPARE(thicknessUnit.read(), "scaleSmall");
-      // This would change the setting back if we did it again
+      QCOMPARE(thicknessUnit.read(), "us_quarts_per_pound");
+      // If we put the old value back, nothing should happen to it as we don't do the same migration again
+      thicknessUnit.write("scaleLarge");
       PersistentSettingsMigrator::migrate();
-      QCOMPARE(thicknessUnit.read(), "scaleSmall");
+      QCOMPARE(thicknessUnit.read(), "scaleLarge");
       QCOMPARE(configVersion.read(), latestVersion);
    }
    {
@@ -329,41 +418,10 @@ void PersistentSettingsTests::testUnitsForFields() {
    Measurement::setDisplayUnitSystem(PhysicalQuantity::Volume, volume_UsCustomary);
    QCOMPARE(chosenUnit(testFieldUnit, PhysicalQuantity::Volume), &Measurement::Units::us_quarts);
 
-   // Things as they were stored before version 3 of the config file
-   struct TestCase {
-      UnitSystem const & unitSystem;
-      QString            oldValue;
-      Unit const *       expected;
-   };
-   using namespace Measurement; // Makes the table below more readable
-   for (auto const & testCase : {
-           TestCase{UnitSystems::mass_Metric                  , "scaleSmall"     , &Units::grams                   },
-           TestCase{UnitSystems::mass_UsCustomary             , "scaleSmall"     , &Units::pounds                  },
-           TestCase{UnitSystems::mass_Imperial                , "scaleSmall"     , &Units::imperial_pounds         },
-           TestCase{UnitSystems::volume_Metric                , "scaleSmall"     , &Units::liters                  },
-           TestCase{UnitSystems::volume_UsCustomary           , "scaleExtraSmall", &Units::us_teaspoons            },
-           TestCase{UnitSystems::volume_UsCustomary           , "scaleLarge"     , &Units::us_quarts               },
-           TestCase{UnitSystems::volume_UsCustomary           , "scaleHuge"      , &Units::us_barrels              },
-           TestCase{UnitSystems::volume_Imperial              , "scaleExtraLarge", &Units::imperial_gallons        },
-           TestCase{UnitSystems::length_Metric                , "scaleSmall"     , &Units::centimeters             },
-           TestCase{UnitSystems::length_UsCustomary           , "scaleSmall"     , &Units::feet                    },
-           TestCase{UnitSystems::time_CoordinatedUniversalTime, "scaleMedium"    , &Units::hours                   },
-           TestCase{UnitSystems::massFractionOrConc_Brewing   , "scaleMedium"    , &Units::milligramsPerLiter      },
-           TestCase{UnitSystems::volumePerMass_Metric         , "scaleExtraSmall", &Units::litresPerKilogram       },
-           TestCase{UnitSystems::volumePerMass_UsCustomary    , "scaleSmall"     , &Units::us_quartsPerPound       },
-           TestCase{UnitSystems::energyPerVolume_Metric       , "scaleExtraLarge", &Units::kilocaloriesPer100ml    },
-           TestCase{UnitSystems::energyPerVolume_UsCustomary  , "scaleSmall"     , &Units::kilocaloriesPer12us_floz},
-           // Things that don't exist
-           TestCase{UnitSystems::volume_Metric                , "scaleHuge"      , nullptr                         },
-           TestCase{UnitSystems::volume_Metric                , "banana"         , nullptr                         },
-        }) {
-      testFieldSystem.write(getUniqueName(testCase.unitSystem.systemOfMeasurement));
-      testFieldUnit  .write(testCase.oldValue);
-      Unit const * const actual = chosenUnit(testFieldUnit, testCase.unitSystem.getPhysicalQuantity());
-      QVERIFY2(actual == testCase.expected,
-               qPrintable(QString{"%1 %2 gave %3"}.arg(testCase.unitSystem.uniqueName,
-                                                       testCase.oldValue,
-                                                       actual ? actual->getDisplayAbbreviation() : "nothing")));
+   // If there is something in the config file that we don't recognise, we should ignore it
+   for (auto const badValue : {"scaleLarge", "banana"}) {
+      testFieldUnit.write(badValue);
+      QVERIFY(!chosenUnit(testFieldUnit, PhysicalQuantity::Volume));
    }
 
    SmartAmounts::setForcedRelativeScale("TestWindow", "testField", PhysicalQuantity::Volume, std::nullopt);

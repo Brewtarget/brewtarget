@@ -18,8 +18,6 @@
 #define CONFIG_PERSISTENTSETTINGSMIGRATOR_H
 #pragma once
 
-#include <QString>
-
 /**
  * \brief Brings settings saved by older versions of the software (see \c PersistentSettings) up to date.  This is to the
  *        config file what \c DatabaseSchemaHelper is to the database.
@@ -40,22 +38,6 @@ namespace PersistentSettingsMigrator {
     *        might need to be migrated.
     */
    void migrate();
-
-   /**
-    * \brief When the user chooses a unit for a particular field, we store the name of that unit in
-    *        \c Measurement::Units::unitStringMapping (eg "us_quarts").  However, in config files before version 3, we
-    *        stored its position in the list of units for the \c UnitSystem (eg "scaleLarge").  This function takes
-    *        either type of value and returns a unit name (or empty string if we can't make sense of the value).
-    *
-    *        We can't do this in \c migrate because nothing in the config file tells us which \c PhysicalQuantity a field
-    *        holds, and thus which list of units to look in.  Instead, old values stay in the config file until the next
-    *        time the user chooses a unit for the field in question, and \c SmartAmounts calls this function when it reads
-    *        them.
-    *
-    * \param savedValue
-    * \param unitSystemName  \c Measurement::UnitSystem::uniqueName of the \c UnitSystem used for the field
-    */
-   QString unitNameFromSavedValue(QString const & savedValue, QString const & unitSystemName);
 }
 
 #endif

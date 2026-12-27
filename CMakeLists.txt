@@ -1238,6 +1238,7 @@ add_test(NAME ModelPropertyTests.testBeerJsonRoundTrip              COMMAND ./${
 add_test(NAME PersistentSettingsTests.testMigrateNumbersToStrings   COMMAND ./${fileName_unitTestRunner} PersistentSettingsTests testMigrateNumbersToStrings  )
 add_test(NAME PersistentSettingsTests.testVolumePerMassScalesUpdate COMMAND ./${fileName_unitTestRunner} PersistentSettingsTests testVolumePerMassScalesUpdate)
 add_test(NAME PersistentSettingsTests.testMigrateOnlyOnce           COMMAND ./${fileName_unitTestRunner} PersistentSettingsTests testMigrateOnlyOnce          )
+add_test(NAME PersistentSettingsTests.testMigrateUnitsForFields     COMMAND ./${fileName_unitTestRunner} PersistentSettingsTests testMigrateUnitsForFields    )
 add_test(NAME PersistentSettingsTests.testDatabaseTypeAndDateFormat COMMAND ./${fileName_unitTestRunner} PersistentSettingsTests testDatabaseTypeAndDateFormat)
 add_test(NAME PersistentSettingsTests.testUnitsForFields            COMMAND ./${fileName_unitTestRunner} PersistentSettingsTests testUnitsForFields           )
 add_test(NAME PersistentSettingsTests.testNumbersInOtherLocales     COMMAND ./${fileName_unitTestRunner} PersistentSettingsTests testNumbersInOtherLocales    )
