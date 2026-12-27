@@ -3770,6 +3770,8 @@ void RecipeCalcTests::testRecipeSnapshot() {
    QVERIFY(snapshot->hasAncestors());
    QCOMPARE(snapshot->ancestors().size(), 1);
    QCOMPARE(snapshot->ancestors().first()->key(), recipe->key());
+   QCOMPARE(RecipeUtils::deletionWarning(*recipe  ), "");
+   QCOMPARE(RecipeUtils::deletionWarning(*snapshot), "Deleting this recipe also deletes 1 snapshot(s).");
 
    //
    // Changing the copy (ie the new version) should not affect the original (ie the snapshot of how it was)
@@ -3820,6 +3822,10 @@ void RecipeCalcTests::testRecipeSnapshot() {
    QVERIFY(snapshot->brewLogs().isEmpty());
    QCOMPARE(autoVersion->brewLogs().size(), 1);
    QCOMPARE(autoVersion->brewLogs().first()->key(), brewLog->key());
+   // Whether or not a brew log belongs to a snapshot, the user should know that it will be deleted
+   QCOMPARE(RecipeUtils::deletionWarning(*recipe     ), "");
+   QCOMPARE(RecipeUtils::deletionWarning(*autoVersion), "Deleting this recipe also deletes 1 snapshot(s) and 1 brew log(s).");
+   QCOMPARE(RecipeUtils::deletionWarning(*snapshot   ), "Deleting this recipe also deletes 2 snapshot(s) and 1 brew log(s).");
    QCOMPARE(autoVersion->hopAdditions().size(), 4);
    for (auto const & addition : autoVersion->hopAdditions()) {
       QCOMPARE(addition->recipeId(), autoVersion->key());

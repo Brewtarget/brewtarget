@@ -35,6 +35,7 @@
 
 #include "model/Folder.h"
 #include "model/LockablePropertyBase.h" // For IsLockable
+#include "model/RecipeUtils.h"
 #include "model/StockPurchase.h"
 #include "utils/CuriouslyRecurringTemplateBase.h"
 #include "utils/WindowDistributor.h"
@@ -599,6 +600,16 @@ public:
 
             }
             // TBD do we want to show any special message for a folder?
+         }
+
+         if constexpr (std::same_as<NE, Recipe>) {
+            if (treeNode->classifier() == TreeNodeClassifier::PrimaryItem) {
+               TreeItemNode<NE> const & primaryTreeNode = static_cast<TreeItemNode<NE> &>(*treeNode);
+               if (QString const warning = RecipeUtils::deletionWarning(*primaryTreeNode.underlyingItem());
+                   !warning.isEmpty()) {
+                  confirmationMessage.append(QString{"\n\n%1"}.arg(warning));
+               }
+            }
          }
 
          // If we have already said "Yes To All", we skip asking for subsequent items

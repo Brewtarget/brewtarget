@@ -230,7 +230,8 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 * Malts with no diastatic power (eg crystal and roasted malts) were shown as having -16 WK if you use Windisch-Kolbach
   units, and 0 WK in a file was imported as 4.6 Lintner
 * Removed the "Deleting a recipe" option from the Recipe Snapshots tab of the Options dialog, as it had no effect.  When
-  you delete a recipe, its snapshots always disappear from the recipe tree too
+  you delete a recipe, its snapshots, and all their brew logs, always go too.  We now warn you about this before you
+  confirm the deletion, and tell you how many there are
 
 ### Release Timestamp
 Wed, 23 Dec 2026 05:05:00 +0100
