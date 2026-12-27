@@ -19,7 +19,7 @@
 
 #include <QCoreApplication>
 
-#include "PersistentSettings.h"
+#include "config/PersistentSettings.h"
 #include "database/ObjectStoreWrapper.h"
 #include "model/Boil.h"
 #include "model/Equipment.h"

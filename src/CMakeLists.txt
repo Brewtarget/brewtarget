@@ -63,7 +63,6 @@ set(filesToCompile_cpp
     ${repoDir}/src/MashAutoAdjuster.cpp
     ${repoDir}/src/NewRecipeDialog.cpp
     ${repoDir}/src/OptionDialog.cpp
-    ${repoDir}/src/PersistentSettings.cpp
     ${repoDir}/src/PrintAndPreviewDialog.cpp
     ${repoDir}/src/RadarChart.cpp
     ${repoDir}/src/RangedSlider.cpp
@@ -91,6 +90,8 @@ set(filesToCompile_cpp
     ${repoDir}/src/catalogs/StyleCatalog.cpp
     ${repoDir}/src/catalogs/WaterCatalog.cpp
     ${repoDir}/src/catalogs/YeastCatalog.cpp
+    ${repoDir}/src/config/PersistentSettings.cpp
+    ${repoDir}/src/config/PersistentSettingsMigrator.cpp
     ${repoDir}/src/database/BtSqlQuery.cpp
     ${repoDir}/src/database/Database.cpp
     ${repoDir}/src/database/DatabaseSchemaHelper.cpp
@@ -311,6 +312,8 @@ set(unitTestFiles_cpp
     ${repoDir}/src/unitTests/MashFermentabilityTests.cpp
     ${repoDir}/src/unitTests/MeasurementTests.cpp
     ${repoDir}/src/unitTests/ModelPropertyTests.cpp
+    ${repoDir}/src/unitTests/OptionDialogTests.cpp
+    ${repoDir}/src/unitTests/PersistentSettingsTests.cpp
     ${repoDir}/src/unitTests/RecipeCalcTests.cpp
     ${repoDir}/src/unitTests/RecipeExtrasWidgetTests.cpp
     ${repoDir}/src/unitTests/SerializationTests.cpp

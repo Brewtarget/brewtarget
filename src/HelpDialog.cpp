@@ -23,7 +23,7 @@
 
 #include "config.h" // For CONFIG_VERSION_STRING
 #include "Logging.h"
-#include "PersistentSettings.h"
+#include "config/PersistentSettings.h"
 
 #ifdef MANUALLY_INCLUDE_MOC
    // Explicitly doing this include reduces potential problems with AUTOMOC when compiling with CMake

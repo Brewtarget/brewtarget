@@ -23,12 +23,12 @@
 #include <QStringList>
 
 #include "Html.h"
+#include "config/PersistentSettings.h"
 #include "measurement/Measurement.h"
 #include "model/Boil.h"
 #include "model/Instruction.h"
 #include "model/Mash.h"
 #include "model/Style.h"
-#include "PersistentSettings.h"
 
 #ifdef MANUALLY_INCLUDE_MOC
    // Explicitly doing this include reduces potential problems with AUTOMOC when compiling with CMake

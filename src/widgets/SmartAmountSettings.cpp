@@ -92,7 +92,13 @@ void SmartAmountSettings::setForcedRelativeScale(std::optional<Measurement::Unit
    // It's a coding error to call this when we have a fixed display unit
    Q_ASSERT(!this->pimpl->m_fixedDisplayUnit);
 
-   SmartAmounts::setForcedRelativeScale(this->pimpl->m_editorName, this->pimpl->m_labelOrFieldName, relativeScale);
+   // It's a coding error to call this for NonPhysicalQuantity
+   Q_ASSERT(!std::holds_alternative<NonPhysicalQuantity>(*this->pimpl->m_typeInfo.fieldType));
+
+   SmartAmounts::setForcedRelativeScale(this->pimpl->m_editorName,
+                                        this->pimpl->m_labelOrFieldName,
+                                        ConvertToPhysicalQuantities(*this->pimpl->m_typeInfo.fieldType),
+                                        relativeScale);
    return;
 }
 
@@ -119,7 +125,12 @@ std::optional<Measurement::UnitSystem::RelativeScale> SmartAmountSettings::getFo
       //
       return std::nullopt;
    }
-   return SmartAmounts::getForcedRelativeScale(this->pimpl->m_editorName, this->pimpl->m_labelOrFieldName);
+   if (std::holds_alternative<NonPhysicalQuantity>(*this->pimpl->m_typeInfo.fieldType)) {
+      return std::nullopt;
+   }
+   return SmartAmounts::getForcedRelativeScale(this->pimpl->m_editorName,
+                                               this->pimpl->m_labelOrFieldName,
+                                               ConvertToPhysicalQuantities(*this->pimpl->m_typeInfo.fieldType));
 }
 
 std::optional<Measurement::NumDecimalPlaces> SmartAmountSettings::getForcedDecimalPlaces() const {

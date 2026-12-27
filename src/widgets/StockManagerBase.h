@@ -19,7 +19,7 @@
 
 #include <memory>
 
-#include "PersistentSettings.h"
+#include "config/PersistentSettings.h"
 #include "utils/CuriouslyRecurringTemplateBase.h"
 
 /**

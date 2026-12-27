@@ -209,6 +209,15 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   nearly always shown in floz/oz, instead of, eg, qt/lb for mash thickness
   [1248](https://github.com/Brewtarget/brewtarget/pull/1248).  **NB:** We can't tell which existing values are wrong, so
   please check any that you entered in floz/oz or gal/oz, or that came from a BeerJSON or dotBeer file using these units
+* If you chose which units to use for an individual field (eg quarts for batch size) and subsequently changed the default
+  units (eg from US to metric), the software could crash.  Your choice is now ignored if it doesn't match the default units
+* The mash hop and first wort hop adjustments in the Options dialog could be misread in some countries, including Germany,
+  Italy, the Netherlands, Denmark, Portugal and Brazil.  Eg, with a mash hop adjustment of 12.5%, IBUs from mash hops were
+  1,000 times too high.  If you live in one of these countries and changed these adjustments, please check they are correct
+* Malts with no diastatic power (eg crystal and roasted malts) were shown as having -16 WK if you use Windisch-Kolbach
+  units, and 0 WK in a file was imported as 4.6 Lintner
+* Removed the "Deleting a recipe" option from the Recipe Snapshots tab of the Options dialog, as it had no effect.  When
+  you delete a recipe, its snapshots always disappear from the recipe tree too
 
 ### Release Timestamp
 Wed, 23 Dec 2026 05:05:00 +0100

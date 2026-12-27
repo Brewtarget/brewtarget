@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * widgets/SmartAmounts.h is part of Brewtarget, and is copyright the following authors 2023-2025:
+ * widgets/SmartAmounts.h is part of Brewtarget, and is copyright the following authors 2023-2026:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -88,9 +88,15 @@ namespace SmartAmounts {
 
    /**
     * \brief Similar to setForcedSystemOfMeasurement
+    *
+    * \param physicalQuantities What the field measures.  We need this because what we store is a \c Measurement::Unit
+    *                           rather than a \c RelativeScale.  (The latter would mean something different if we added a
+    *                           unit to a \c UnitSystem or if the user changed which \c UnitSystem to use.)  We don't
+    *                           support setting a scale on a field that has a \c ChoiceOfPhysicalQuantity.
     */
    void setForcedRelativeScale(char const * const owningWindowName,
                                char const * const fieldName,
+                               Measurement::PhysicalQuantities const & physicalQuantities,
                                std::optional<Measurement::UnitSystem::RelativeScale> forcedScale);
 
    /**
@@ -112,9 +118,18 @@ namespace SmartAmounts {
 
    /**
     * \brief Similar to getForcedSystemOfMeasurement
+    *
+    * \param physicalQuantities See \c setForcedRelativeScale
+    *
+    * \return \c std::nullopt if there is no setting, or if the unit the user chose is not in the \c UnitSystem now used
+    *         for this field -- eg because the user chose to see something in quarts and subsequently changed the default
+    *         units for volume to metric
     */
-   std::optional<Measurement::UnitSystem::RelativeScale> getForcedRelativeScale(char const * const owningWindowName,
-                                                                                char const * const fieldName);
+   std::optional<Measurement::UnitSystem::RelativeScale> getForcedRelativeScale(
+      char const * const owningWindowName,
+      char const * const fieldName,
+      Measurement::PhysicalQuantities const & physicalQuantities
+   );
 
    /**
     * \brief Similar to getForcedSystemOfMeasurement and getForcedRelativeScale

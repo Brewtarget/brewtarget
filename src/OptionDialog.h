@@ -68,8 +68,6 @@ public slots:
    void testRequired();
    //! \brief handle the dialogs for saving passwords
    void savePassword(bool state);
-   //! \brief does the version options
-   void versioningChanged(bool state);
 
    void setFileLocationState(bool state);
 
@@ -92,8 +90,6 @@ private:
    bool transferDatabase();
    void saveSqliteConfig();
    void saveFormulae();
-
-   bool saveDateFormat();
 
    void signalAncestors();
 };

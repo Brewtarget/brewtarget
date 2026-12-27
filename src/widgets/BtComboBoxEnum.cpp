@@ -42,6 +42,61 @@ public:
 
    ~impl() = default;
 
+   /**
+    * \brief Does the parts of initialisation that are common to both versions of \c BtComboBoxEnum::init.  Needs to be
+    *        called after \c m_typeInfo and \c m_controlledFields have been set (if they are going to be).
+    */
+   void init(char const * const             editorName        ,
+             char const * const             comboBoxName      ,
+             char const * const             comboBoxFqName    ,
+             EnumStringMapping      const & nameMapping       ,
+             EnumDisplayNameMapping const & displayNameMapping,
+             std::vector<int>       const * restrictTo        ) {
+      this->m_editorName         =  editorName        ;
+      this->m_comboBoxName       =  comboBoxName      ;
+      this->m_comboBoxFqName     =  comboBoxFqName    ;
+      this->m_nameMapping        = &nameMapping       ;
+      this->m_displayNameMapping = &displayNameMapping;
+
+      // It's a coding error if we already have any items in the combo box.  (This could eg happen if any were defined in
+      // the .ui file.)
+      Q_ASSERT(0 == this->m_self.count());
+
+      // If this is an optional enum, then we need a blank value.  (See isOptional() for why this does not apply when we
+      // are controlling the physical quantity of other fields.)
+      if (this->m_self.isOptional()) {
+         this->m_self.addItem("", "");
+      }
+
+      // It's a coding error if the two enum mappings do not have the same number of entries
+      auto const numEnumVals = this->m_nameMapping->size();
+      Q_ASSERT(this->m_displayNameMapping->size() == numEnumVals);
+      if (restrictTo) {
+         for (int const enumVal : *restrictTo) {
+            this->addEnumVal(enumVal);
+         }
+      } else {
+         for (int enumVal = 0; enumVal < numEnumVals; ++enumVal) {
+            this->addEnumVal(enumVal);
+         }
+      }
+
+      //
+      // By default, a QComboBox "will adjust to its contents the first time it is shown", which means that, on some
+      // platforms at least, if it somehow gets shown before it is populated, then it will be far too narrow.
+      //
+      this->m_self.setSizeAdjustPolicy(QComboBox::AdjustToContents);
+
+      this->m_initialised = true;
+      return;
+   }
+
+   void addEnumVal(int const enumVal) {
+      this->m_self.addItem(*this->m_displayNameMapping->enumAsIntToValue(enumVal),
+                           *this->m_nameMapping       ->enumAsIntToValue(enumVal));
+      return;
+   }
+
    BtComboBoxEnum &             m_self              ;
    bool                         m_initialised       ;
    char const *                 m_editorName        ;
@@ -49,6 +104,7 @@ public:
    char const *                 m_comboBoxFqName    ;
    EnumStringMapping      const * m_nameMapping       ;
    EnumDisplayNameMapping const * m_displayNameMapping;
+   //! Null if the enum is not a property of a model class
    TypeInfo          const *    m_typeInfo          ;
    std::vector<SmartLineEdit *> m_controlledFields  ;
 
@@ -87,36 +143,9 @@ void BtComboBoxEnum::init(char const * const             editorName        ,
    // UNLESS we are in a table model.
 //   Q_ASSERT(typeInfo.isEnum() == (controlledField == nullptr));
 
-   this->pimpl->m_editorName         =  editorName        ;
-   this->pimpl->m_comboBoxName       =  comboBoxName      ;
-   this->pimpl->m_comboBoxFqName     =  comboBoxFqName    ;
-   this->pimpl->m_nameMapping        = &nameMapping       ;
-   this->pimpl->m_displayNameMapping = &displayNameMapping;
    this->pimpl->m_typeInfo           = &typeInfo          ;
    this->pimpl->m_controlledFields   =  controlledFields  ;
-
-   // It's a coding error if we already have any items in the combo box.  (This could eg happen if any were defined in
-   // the .ui file.)
-   Q_ASSERT(0 == this->count());
-
-   // If this is an optional enum, then we need a blank value.  (See isOptional() for why this does not apply when we
-   // are controlling the physical quantity of other fields.)
-   if (this->isOptional()) {
-      this->addItem("", "");
-   }
-
-   // It's a coding error if the two enum mappings do not have the same number of entries
-   auto const numEnumVals = this->pimpl->m_nameMapping->size();
-   Q_ASSERT(this->pimpl->m_displayNameMapping->size() == numEnumVals);
-   for (auto ii = 0; ii < numEnumVals; ++ii) {
-      if (!restrictTo ||
-          std::find(restrictTo->cbegin(), restrictTo->cend(), ii) != restrictTo->cend()) {
-         this->addItem(*this->pimpl->m_displayNameMapping->enumAsIntToValue(ii),
-                       *this->pimpl->m_nameMapping       ->enumAsIntToValue(ii));
-      }
-   }
-
-   this->pimpl->m_initialised = true;
+   this->pimpl->init(editorName, comboBoxName, comboBoxFqName, nameMapping, displayNameMapping, restrictTo);
 
    // In the special case where we're handling Measurement::ChoiceOfPhysicalQuantity, we need to pick up the right
    // initial value
@@ -124,12 +153,19 @@ void BtComboBoxEnum::init(char const * const             editorName        ,
       this->autoSetFromControlledField();
    }
 
-   //
-   // By default, a QComboBox "will adjust to its contents the first time it is shown", which means that, on some
-   // platforms at least, if it somehow gets shown before it is populated, then it will be far too narrow.
-   //
-   this->QComboBox::setSizeAdjustPolicy(QComboBox::AdjustToContents);
+   return;
+}
 
+void BtComboBoxEnum::init(char const * const             editorName        ,
+                          char const * const             comboBoxName      ,
+                          char const * const             comboBoxFqName    ,
+                          EnumStringMapping      const & nameMapping       ,
+                          EnumDisplayNameMapping const & displayNameMapping,
+                          std::vector<int>       const * restrictTo        ) {
+   // It's a coding error to call init twice
+   Q_ASSERT(!this->pimpl->m_initialised);
+
+   this->pimpl->init(editorName, comboBoxName, comboBoxFqName, nameMapping, displayNameMapping, restrictTo);
    return;
 }
 
@@ -165,7 +201,9 @@ void BtComboBoxEnum::autoSetFromControlledField() {
    //
    // NB: This is called from init(), so we can't assert that m_initialised is set
    //
-   return this->pimpl->m_typeInfo->isOptional() && this->pimpl->m_controlledFields.empty();
+   return this->pimpl->m_typeInfo &&
+          this->pimpl->m_typeInfo->isOptional() &&
+          this->pimpl->m_controlledFields.empty();
 }
 
 void BtComboBoxEnum::setNull() {

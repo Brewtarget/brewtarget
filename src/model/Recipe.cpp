@@ -43,6 +43,7 @@
 #include "calculations/ColorMethods.h"
 #include "calculations/IbuMethods.h"
 #include "calculations/MashFermentability.h"
+#include "config/PersistentSettings.h"
 #include "database/ObjectStoreWrapper.h"
 #include "Localization.h"
 #include "MashAutoAdjuster.h"
@@ -73,7 +74,6 @@
 #include "model/Style.h"
 #include "model/Water.h"
 #include "model/Yeast.h"
-#include "PersistentSettings.h"
 #include "utils/AutoCompare.h"
 
 #ifdef MANUALLY_INCLUDE_MOC
@@ -1708,14 +1708,8 @@ public:
     */
    IbuContext ibuContext() const {
       IbuContext context;
-      context.fwhAdjust = Localization::toDouble(
-         PersistentSettings::value_ck(PersistentSettings::Names::firstWortHopAdjustment, 1.1).toString(),
-         Q_FUNC_INFO
-      );
-      context.mashHopAdjust = Localization::toDouble(
-         PersistentSettings::value_ck(PersistentSettings::Names::mashHopAdjustment, 0).toString(),
-         Q_FUNC_INFO
-      );
+      context.fwhAdjust     = IbuMethods::getFirstWortHopAdjustment();
+      context.mashHopAdjust = IbuMethods::getMashHopAdjustment();
 
       auto const equipment = this->m_self.equipment();
       context.hopUtilization = getValueOrDefault<Equipment,

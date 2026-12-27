@@ -40,8 +40,8 @@
 #include <QtTest/QtTest>
 
 #include "config.h"
+#include "config/PersistentSettings.h"
 #include "database/BtSqlQuery.h"
-#include "PersistentSettings.h"
 #include "database/Database.h"
 #include "database/DatabaseSchemaHelper.h"
 #include "database/DbTransaction.h"

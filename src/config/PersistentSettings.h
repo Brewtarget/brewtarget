@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * PersistentSettings.h is part of Brewtarget, and is copyright the following authors 2009-2026:
+ * config/PersistentSettings.h is part of Brewtarget, and is copyright the following authors 2009-2026:
  *   • Dan Cavanagh <dan@dancavanagh.com>
  *   • Daniel Pettersson <pettson81@gmail.com>
  *   • Greg Meess <Daedalus12@gmail.com>
@@ -24,9 +24,9 @@
  *
  * You should have received a copy of the GNU General Public License along with this program.  If not, see
  * <http://www.gnu.org/licenses/>.
- ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
-#ifndef PERSISTENTSETTINGS_H
-#define PERSISTENTSETTINGS_H
+ =====================================================================================================================*/
+#ifndef CONFIG_PERSISTENTSETTINGS_H
+#define CONFIG_PERSISTENTSETTINGS_H
 #pragma once
 
 #include <QDir>
@@ -49,15 +49,14 @@ AddSettingName(check_version)
 AddSettingName(color_formula)
 AddSettingName(colorBarPathLength_cm)             // See BeerColorWidget
 AddSettingName(config_version)
-AddSettingName(converted)
 AddSettingName(count)                            // backups section
+AddSettingName(databaseType)                      // See Database::getConfiguredDbType
 AddSettingName(date_format)
 AddSettingName(dbHostname)
 AddSettingName(dbName)
 AddSettingName(dbPassword)
 AddSettingName(dbPortnum)
 AddSettingName(dbSchema)
-AddSettingName(dbType)
 AddSettingName(dbUsername)
 AddSettingName(defaultBatchSize_l)
 AddSettingName(defaultPreBoilSize_l)
@@ -65,7 +64,6 @@ AddSettingName(defaultBoilTime_mins)
 AddSettingName(defaultEfficiency_pct)
 AddSettingName(defaultEquipmentKey)
 AddSettingName(defaultFgCalcUsesMash)          // See Recipe::defaultFgCalcUsesMash
-AddSettingName(deletewhat)
 AddSettingName(directory)                        // backups section
 AddSettingName(files)                            // backups section
 AddSettingName(firstWortHopAdjustment)
@@ -171,8 +169,6 @@ AddSettingSection(StockWindow)
  */
 namespace PersistentSettings {
 
-   int constexpr latestConfigVersion = 2;
-
    /**
     * \brief Sets up where persistent settings are stored.  This needs to be called \b after calls to
     *        \c QApplication::setOrganizationName() etc
@@ -212,8 +208,9 @@ namespace PersistentSettings {
    enum class Extension {
       NONE,
       /**
-       * \brief Used to store the forced (ie overriding general default) \c Measurement::UnitSystem::RelativeScale for
-       *        displaying a particular field.
+       * \brief Used to store the forced (ie overriding general default) \c Measurement::Unit for displaying a particular
+       *        field, eg "us_quarts_per_pound".  (For historical reasons, the name is about scales, and UNIT below is
+       *        something else.)  See comments in SmartAmounts.cpp for what we stored in the past.
        */
       SCALE,
       /**

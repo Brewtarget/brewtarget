@@ -50,17 +50,16 @@
 #include "LatestReleaseFinder.h"
 #include "Localization.h"
 #include "MainWindow.h"
-#include "PersistentSettings.h"
 #include "ScreenshotTaker.h"
 #include "calculations/Algorithms.h"
 #include "calculations/ColorMethods.h"
 #include "calculations/IbuMethods.h"
 #include "calculations/RefractometerMethods.h"
 #include "config.h"
+#include "config/PersistentSettings.h"
+#include "config/PersistentSettingsMigrator.h"
 #include "database/Database.h"
 #include "measurement/Measurement.h"
-#include "measurement/PhysicalQuantity.h"
-#include "measurement/UnitSystem.h"
 #include "model/BrewLog.h"
 #include "model/Equipment.h"
 #include "model/Fermentable.h"
@@ -71,7 +70,6 @@
 #include "model/Style.h"
 #include "model/Water.h"
 #include "model/Yeast.h"
-#include "widgets/SmartAmounts.h"
 
 // Needed for kill(2)
 #if defined(Q_OS_UNIX)
@@ -171,80 +169,6 @@ namespace {
    }
 
    /**
-    * \brief The units in \c Measurement::UnitSystems::volumePerMass_UsCustomary used to be in the wrong order.  When we
-    *        corrected this, qt/lb and ft^3/lb swapped places.  Since what we store in the config file is the position of
-    *        the unit in the list (eg "scaleSmall"), we need to update this for any field where the user chose one of
-    *        those two units.  Otherwise, eg, a mash thickness that the user wants to see in qt/lb would be in ft^3/lb.
-    */
-   void updateVolumePerMassScales() {
-      using RelativeScale = Measurement::UnitSystem::RelativeScale;
-
-      // NB: We get called before Measurement::loadMeasurementDisplayPreferences, so we have to look directly at the
-      //     setting for which units to use when the user didn't choose anything for a specific field.
-      bool const usCustomaryByDefault =
-         Measurement::UnitSystems::volumePerMass_UsCustomary.uniqueName ==
-         PersistentSettings::value_ck(
-            Measurement::getSettingsNameUnitSystem(Measurement::PhysicalQuantity::VolumePerMass)
-         ).toString();
-
-      // These are all the places we show a Measurement::PhysicalQuantity::VolumePerMass
-      struct Field {
-         char const * owningWindowName;
-         char const * fieldName;
-      };
-      for (auto const & field : {Field{"EquipmentEditor"   , "lineEdit_grainAbsorption"    },
-                                 Field{"EquipmentEditor"   , "lineEdit_hopAbsorptionLeaf"  },
-                                 Field{"EquipmentEditor"   , "lineEdit_hopAbsorptionPellet"},
-                                 Field{"MashEditor"        , "lineEdit_thickness"          },
-                                 Field{"MashStepEditor"    , "lineEdit_thickness"          },
-                                 Field{"MashStepTableModel", "WaterToGrain"                }}) {
-         auto const systemOfMeasurement = SmartAmounts::getForcedSystemOfMeasurement(field.owningWindowName,
-                                                                                    field.fieldName);
-         bool const isUsCustomary =
-            systemOfMeasurement ? *systemOfMeasurement == Measurement::SystemOfMeasurement::UsCustomary :
-                                  usCustomaryByDefault;
-         if (!isUsCustomary) {
-            continue;
-         }
-
-         auto const oldScale = SmartAmounts::getForcedRelativeScale(field.owningWindowName, field.fieldName);
-         if (oldScale == RelativeScale::Large) {
-            SmartAmounts::setForcedRelativeScale(field.owningWindowName, field.fieldName, RelativeScale::Small);
-         } else if (oldScale == RelativeScale::Small) {
-            SmartAmounts::setForcedRelativeScale(field.owningWindowName, field.fieldName, RelativeScale::Large);
-         }
-      }
-      return;
-   }
-
-   //! \brief Every so often, we need to update the config file itself. This does that.
-   void updateConfig() {
-      int configVersion = PersistentSettings::value_ck(PersistentSettings::Names::config_version, QVariant(0)).toInt();
-      while ( configVersion < PersistentSettings::latestConfigVersion ) {
-         switch ( ++configVersion ) {
-            case 1:
-               {
-                  // Update the dbtype, because I had to increase the NODB value from -1 to 0
-                  Database::DbType newType =
-                     static_cast<Database::DbType>(
-                        PersistentSettings::value_ck(PersistentSettings::Names::dbType,
-                                                     static_cast<int>(Database::DbType::None)).toInt() + 1
-                     );
-                  // Write that back to the config file
-                  PersistentSettings::insert_ck(PersistentSettings::Names::dbType, static_cast<int>(newType));
-               }
-               break;
-            case 2:
-               updateVolumePerMassScales();
-               break;
-         }
-         // Make sure we don't do it again
-         PersistentSettings::insert_ck(PersistentSettings::Names::config_version, QVariant(configVersion));
-      }
-      return;
-   }
-
-   /**
     * \brief This is only called from \c Application::getResourceDir to initialise the variable it returns
     *
     * \param resourceDirVar The static local variable inside Application::getResourceDir that is normally not accessible
@@ -278,7 +202,7 @@ namespace {
       // people were doing their own compilation.   So, now, we do (2) for everything but use (3) as the back-up on
       // Linux in the (hopefully extremely rare) case that /proc is not available.
       //
-      // ADDITIONALLY, we need to handle the case of the brewtarget_tests application we build to run unit tests.  This
+      // ADDITIONALLY, we need to handle the case of the brewken_tests application we build to run unit tests.  This
       // lives in the mbuild (meson) or build (CMake) directory and needs to get its resources from the source tree
       // (../data directory).
       //
@@ -542,7 +466,7 @@ int Application::run() {
 
 void Application::readSystemOptions() {
    // update the config file before we do anything
-   updateConfig();
+   PersistentSettingsMigrator::migrate();
 
    //================Version Checking========================
    tellUserAboutNewRelease = PersistentSettings::value_ck(PersistentSettings::Names::check_version, QVariant(true)).toBool();

@@ -119,6 +119,12 @@ private slots:
    void testAbsorptionRatesImport();
 
    /**
+    * \brief Check that we correctly read amounts in each of the units used in dotBeer and BeerJSON files for volume, mass,
+    *        volume per mass, specific heat capacity, color and diastatic power
+    */
+   void testUnitsImport();
+
+   /**
     * \brief Check mash tun foundation volume survives a BeerXML round trip (via our extension tag)
     */
    void testBeerXmlFoundationVolume();

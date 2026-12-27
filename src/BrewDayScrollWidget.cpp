@@ -30,6 +30,7 @@
 #include <QPrinter>
 #include <QVector>
 
+#include "config/PersistentSettings.h"
 #include "database/ObjectStoreWrapper.h"
 #include "Html.h"
 #include "measurement/Measurement.h"
@@ -38,7 +39,6 @@
 #include "model/Instruction.h"
 #include "model/Mash.h"
 #include "model/Style.h"
-#include "PersistentSettings.h"
 #include "TimerWidget.h"
 
 #ifdef MANUALLY_INCLUDE_MOC

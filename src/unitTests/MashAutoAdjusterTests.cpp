@@ -23,8 +23,8 @@
 #include <QUndoStack>
 
 #include "MashAutoAdjuster.h"
-#include "PersistentSettings.h"
 #include "config.h"
+#include "config/PersistentSettings.h"
 #include "database/ObjectStoreWrapper.h"
 #include "measurement/PhysicalConstants.h"
 #include "model/Boil.h"

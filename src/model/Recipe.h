@@ -282,12 +282,6 @@ public:
     */
    static bool defaultFgCalcUsesMash();
 
-    //! \brief the user can select what delete means
-   enum delOptions {
-      ANCESTOR,   // delete the recipe and all its ancestors
-      DESCENDANT  // delete only the recipe (orphan and delete)
-   };
-
    //! \brief The type of recipe
    enum class Type {
       Extract    ,

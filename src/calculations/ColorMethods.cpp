@@ -27,7 +27,7 @@
 #include <QObject>
 #include <qglobal.h> // For Q_ASSERT and Q_UNREACHABLE
 
-#include "PersistentSettings.h"
+#include "config/PersistentSettings.h"
 
 namespace {
    //

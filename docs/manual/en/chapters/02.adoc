@@ -131,8 +131,8 @@ menu:Snapshots[Show Snapshots], or tick *Show snapshots by default* in the optio
 
 You can also link existing recipes together, with one as a snapshot of another, using menu:Tools[Ancestors].
 
-The *Deleting a recipe* option, on the same tab of the options, says whether deleting a recipe also deletes its
-snapshots.
+When you delete a recipe, its snapshots, and their brew logs, disappear from the tree too.  If you want to keep them, use
+*Detach Recipe* first.
 
 === Inventory
 

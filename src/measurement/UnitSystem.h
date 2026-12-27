@@ -221,6 +221,13 @@ namespace Measurement {
        */
       Unit const * scaleUnit(UnitSystem::RelativeScale scale) const;
 
+      /**
+       * \brief The inverse of \c scaleUnit
+       *
+       * \return \c std::nullopt if \c unit is not one of the units in which this \c UnitSystem displays things
+       */
+      std::optional<UnitSystem::RelativeScale> relativeScaleOf(Unit const & unit) const;
+
       /*!
        * \brief Returns the unit associated with thickness. If this unit system is US weight, it would return lb. If it
        *        were US volume, it would return quarts.
@@ -263,13 +270,12 @@ namespace Measurement {
        */
       static QList<UnitSystem const *> getUnitSystems(Measurement::PhysicalQuantity const physicalQuantity);
 
-      static QString getUniqueName(Measurement::UnitSystem::RelativeScale relativeScale);
-
       /**
-       * \brief Returns a \c RelativeScale from its unique name.  Useful for serialising.
-       *        Returns \c std::nullopt if no \c RelativeScale exists for the supplied name
+       * \brief Returns the name of a \c RelativeScale for logging.  This should \b not be used for serialisation, because
+       *        which unit a \c RelativeScale refers to will change if we add a unit to (the middle of) a \c UnitSystem.
+       *        Use \c Units::unitStringMapping instead.
        */
-      static std::optional<Measurement::UnitSystem::RelativeScale> getScaleFromUniqueName(QString relativeScaleAsString);
+      static QString getUniqueName(Measurement::UnitSystem::RelativeScale relativeScale);
 
    private:
       // Private implementation details - see https://herbsutter.com/gotw/_100/

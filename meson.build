@@ -865,7 +865,6 @@ commonSourceFiles = files([
    'src/MashAutoAdjuster.cpp',
    'src/NewRecipeDialog.cpp',
    'src/OptionDialog.cpp',
-   'src/PersistentSettings.cpp',
    'src/PrintAndPreviewDialog.cpp',
    'src/RadarChart.cpp',
    'src/RangedSlider.cpp',
@@ -893,6 +892,8 @@ commonSourceFiles = files([
    'src/catalogs/StyleCatalog.cpp',
    'src/catalogs/WaterCatalog.cpp',
    'src/catalogs/YeastCatalog.cpp',
+   'src/config/PersistentSettings.cpp',
+   'src/config/PersistentSettingsMigrator.cpp',
    'src/database/BtSqlQuery.cpp',
    'src/database/Database.cpp',
    'src/database/DatabaseSchemaHelper.cpp',
@@ -1118,6 +1119,8 @@ unitTestExtraSourceFiles = files([
    'src/unitTests/MashFermentabilityTests.cpp',
    'src/unitTests/MeasurementTests.cpp',
    'src/unitTests/ModelPropertyTests.cpp',
+   'src/unitTests/OptionDialogTests.cpp',
+   'src/unitTests/PersistentSettingsTests.cpp',
    'src/unitTests/RecipeCalcTests.cpp',
    'src/unitTests/RecipeExtrasWidgetTests.cpp',
    'src/unitTests/SerializationTests.cpp',
@@ -1330,6 +1333,8 @@ unitTestMocHeaders = files([
    'src/unitTests/MashFermentabilityTests.h',
    'src/unitTests/MeasurementTests.h',
    'src/unitTests/ModelPropertyTests.h',
+   'src/unitTests/OptionDialogTests.h',
+   'src/unitTests/PersistentSettingsTests.h',
    'src/unitTests/RecipeCalcTests.h',
    'src/unitTests/RecipeExtrasWidgetTests.h',
    'src/unitTests/SerializationTests.h',
@@ -2158,9 +2163,13 @@ test('Test water auto later stage agents'    , testRunner, args : ['WaterAutoAdj
 test('Test water auto example profiles'      , testRunner, args : ['WaterAutoAdjusterTests', 'testExampleProfiles'           ], suite : 'water')
 test('Test unit conversions'                 , testRunner, args : ['MeasurementTests', 'testUnitConversions'                 ], suite : 'measurement')
 test('Test unit inverses'                    , testRunner, args : ['MeasurementTests', 'testUnitInverses'                    ], suite : 'measurement')
-test('Test volume per mass units'            , testRunner, args : ['MeasurementTests', 'testVolumePerMass'                   ], suite : 'measurement')
+test('Test units against references'         , testRunner, args : ['MeasurementTests', 'testUnitsAgainstReferences'          ], suite : 'measurement')
+test('Test unit names match factors'         , testRunner, args : ['MeasurementTests', 'testUnitNamesMatchFactors'           ], suite : 'measurement')
+test('Test display and reread'               , testRunner, args : ['MeasurementTests', 'testDisplayAndReread'                ], suite : 'measurement')
+test('Test low diastatic power'              , testRunner, args : ['MeasurementTests', 'testLowDiastaticPower'               ], suite : 'measurement')
+test('Test typical amounts are readable'     , testRunner, args : ['MeasurementTests', 'testTypicalAmountsAreReadable'       ], suite : 'measurement')
+test('Test volume per mass display'          , testRunner, args : ['MeasurementTests', 'testVolumePerMassDisplay'            ], suite : 'measurement')
 test('Test unit sizes in unit systems'       , testRunner, args : ['MeasurementTests', 'testUnitsAreSmallestToLargest'       ], suite : 'measurement')
-test('Test volume per mass scales update'    , testRunner, args : ['MeasurementTests', 'testVolumePerMassScalesUpdate'       ], suite : 'measurement')
 test('Test number display and parsing'       , testRunner, args : ['MeasurementTests', 'testNumberDisplayAndParsing'         ], suite : 'measurement')
 test('Test input that is not a number'       , testRunner, args : ['MeasurementTests', 'testInputThatIsNotANumber'           ], suite : 'measurement')
 test('Test finding numbers in user input'    , testRunner, args : ['MeasurementTests', 'testFindNumber'                      ], suite : 'measurement')
@@ -2184,6 +2193,14 @@ test('Test model copying'                    , testRunner, args : ['ModelPropert
 test('Test model database round trip'        , testRunner, args : ['ModelPropertyTests', 'testDatabase'                      ], suite : 'model')
 test('Test model dotBeer round trip'         , testRunner, args : ['ModelPropertyTests', 'testDotBeerRoundTrip'              ], suite : 'model')
 test('Test model BeerJSON round trip'        , testRunner, args : ['ModelPropertyTests', 'testBeerJsonRoundTrip'             ], suite : 'model')
+test('Test settings migration to strings'    , testRunner, args : ['PersistentSettingsTests', 'testMigrateNumbersToStrings'  ], suite : 'settings')
+test('Test volume per mass scales update'    , testRunner, args : ['PersistentSettingsTests', 'testVolumePerMassScalesUpdate'], suite : 'settings')
+test('Test settings migration only once'     , testRunner, args : ['PersistentSettingsTests', 'testMigrateOnlyOnce'          ], suite : 'settings')
+test('Test DB type and date format'          , testRunner, args : ['PersistentSettingsTests', 'testDatabaseTypeAndDateFormat'], suite : 'settings')
+test('Test units for fields'                 , testRunner, args : ['PersistentSettingsTests', 'testUnitsForFields'           ], suite : 'settings')
+test('Test settings in other locales'        , testRunner, args : ['PersistentSettingsTests', 'testNumbersInOtherLocales'    ], suite : 'settings')
+test('Test option combo boxes show settings' , testRunner, args : ['OptionDialogTests', 'testComboBoxesShowSettings'         ], suite : 'settings')
+test('Test option combo box choices'         , testRunner, args : ['OptionDialogTests', 'testComboBoxChoices'                ], suite : 'settings')
 test('Test recipe calculations - all grain'  , testRunner, args : ['RecipeCalcTests', 'recipeCalcTest_allGrain'              ], suite : 'recipe')
 test('Test post boil loss OG'                , testRunner, args : ['RecipeCalcTests', 'postBoilLossOgTest'                   ], suite : 'recipe')
 test('Test default recipe calculations'      , testRunner, args : ['RecipeCalcTests', 'testDefaultRecipes'                   ], suite : 'recipe', timeout : 120)
@@ -2249,6 +2266,7 @@ test('Test BeerXML encodings'                   , testRunner, args : ['Serializa
 test('Test BeerXML export non-ASCII'            , testRunner, args : ['SerializationTests', 'testBeerXmlExportNonAscii'           ], suite : 'serialization')
 test('Test all-in-one equipment import'         , testRunner, args : ['SerializationTests', 'testAllInOneEquipmentImport'         ], suite : 'serialization')
 test('Test absorption rates import'             , testRunner, args : ['SerializationTests', 'testAbsorptionRatesImport'           ], suite : 'serialization')
+test('Test units import'                        , testRunner, args : ['SerializationTests', 'testUnitsImport'                     ], suite : 'serialization')
 test('Test BeerXML foundation volume'           , testRunner, args : ['SerializationTests', 'testBeerXmlFoundationVolume'         ], suite : 'serialization')
 test('Test BeerXML mash tun figures'            , testRunner, args : ['SerializationTests', 'testBeerXmlMashTunFigures'           ], suite : 'serialization')
 test('Test BeerXML top-up water'                , testRunner, args : ['SerializationTests', 'testBeerXmlTopUpWater'               ], suite : 'serialization')

@@ -17,7 +17,7 @@
 #include "trees/RecipeTreeModel.h"
 
 #include "OptionDialog.h"
-#include "PersistentSettings.h"
+#include "config/PersistentSettings.h"
 #include "model/BrewLog.h"
 #include "model/RecipeUtils.h"
 #include "tools/AncestorDialog.h"

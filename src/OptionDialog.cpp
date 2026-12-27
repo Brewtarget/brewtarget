@@ -50,10 +50,10 @@
 #include "Localization.h"
 #include "Logging.h"
 #include "MainWindow.h"
-#include "PersistentSettings.h"
 #include "calculations/ColorMethods.h"
 #include "calculations/IbuMethods.h"
 #include "config.h"
+#include "config/PersistentSettings.h"
 #include "database/Database.h"
 #include "measurement/Measurement.h"
 #include "measurement/PhysicalConstants.h"
@@ -61,6 +61,7 @@
 #include "measurement/SystemOfMeasurement.h"
 #include "measurement/UnitSystem.h"
 #include "model/RecipeUtils.h"
+#include "widgets/BtComboBoxEnum.h"
 #include "widgets/ToggleSwitch.h"
 
 #ifdef MANUALLY_INCLUDE_MOC
@@ -115,31 +116,14 @@ namespace {
    };
 
    /**
-    * \brief For a given QComboBox, save the UnitSystem it has selected
-    *
-    * \param comboBox
-    * \param physicalQuantity
-    *
-    * \return \c true if succeeded, \c false otherwise
+    * \brief Converts a list of \c SystemOfMeasurement values to the form in which \c BtComboBoxEnum::init needs them
     */
-   bool saveComboBoxChoiceOfUnitSystem(QComboBox const & comboBox,
-                                       Measurement::PhysicalQuantity physicalQuantity) {
-      // A QVariant can always be converted to a QString (albeit sometimes an empty one!) so there is no success/failure
-      // notification from QVariant::toString()
-      QString const selection = comboBox.itemData(comboBox.currentIndex()).toString();
-      for (auto const unitSystem : Measurement::UnitSystem::getUnitSystems(physicalQuantity)) {
-         if (selection == unitSystem->uniqueName) {
-            qDebug() <<
-               Q_FUNC_INFO << "Setting UnitSystem for" << physicalQuantity << "to" << unitSystem->uniqueName;
-            Measurement::setDisplayUnitSystem(physicalQuantity, *unitSystem);
-            return true;
-         }
+   std::vector<int> asInts(std::vector<Measurement::SystemOfMeasurement> const & systemsOfMeasurement) {
+      std::vector<int> result;
+      for (auto const systemOfMeasurement : systemsOfMeasurement) {
+         result.push_back(static_cast<int>(systemOfMeasurement));
       }
-
-      qWarning() <<
-         Q_FUNC_INFO << "Unable to interpret value " << selection << "of combo box as UnitSystem name for" <<
-         physicalQuantity;
-      return false;
+      return result;
    }
 
    /**
@@ -258,7 +242,7 @@ public:
       QVector<Localization::LanguageInfo> const & languageInfos {Localization::languageInfo()};
       for (int ii = 0; ii < languageInfos.size(); ++ii) {
          QString nameInCurrentLang = tr(languageInfos[ii].nameInEnglish);
-         this->m_self.comboBox_lang->setItemText(ii, nameInCurrentLang);
+         this->m_self.comboBox_language->setItemText(ii, nameInCurrentLang);
       }
       return;
    }
@@ -267,7 +251,7 @@ public:
       QVector<Localization::LanguageInfo> const & languageInfos {Localization::languageInfo()};
       for (auto langInfo : languageInfos) {
          QString nameInCurrentLang = tr(langInfo.nameInEnglish);
-         this->m_self.comboBox_lang->addItem(langInfo.countryFlag, nameInCurrentLang, langInfo.iso639_1Code);
+         this->m_self.comboBox_language->addItem(langInfo.countryFlag, nameInCurrentLang, langInfo.iso639_1Code);
       }
 
       //
@@ -280,7 +264,7 @@ public:
       // RangedSlider.cpp.  But in the meantime, hopefully 36 wide × 24 high is an OK compromise for the various
       // different screen resolutions commonly in use.
       //
-      this->m_self.comboBox_lang->setIconSize(QSize(36, 24));
+      this->m_self.comboBox_language->setIconSize(QSize(36, 24));
 
       return;
    }
@@ -318,25 +302,29 @@ public:
       this->m_unitsAdvancedModeSwitch = new ToggleSwitch{this->m_self.tab_units};
       layout.addWidget(this->m_unitsAdvancedModeSwitch, 0, 0, 1, 3, Qt::AlignLeft);
 
-      this->m_simpleUnitsLabel    = new QLabel   {this->m_self.tab_units};
-      this->m_simpleUnitsComboBox = new QComboBox{this->m_self.tab_units};
-      for (auto const systemOfMeasurement : simpleModeSystemsOfMeasurement) {
-         // Text is set in retranslateUnitsTab
-         this->m_simpleUnitsComboBox->addItem("", QVariant::fromValue(static_cast<int>(systemOfMeasurement)));
-      }
-      this->m_simpleUnitsLabel->setBuddy(this->m_simpleUnitsComboBox);
-      layout.addWidget(this->m_simpleUnitsLabel   , 1, 0);
-      layout.addWidget(this->m_simpleUnitsComboBox, 1, 1);
+      this->m_simpleUnitsLabel     = new QLabel        {this->m_self.tab_units};
+      this->m_comboBox_simpleUnits = new BtComboBoxEnum{this->m_self.tab_units};
+      std::vector<int> const simpleModeOptions = asInts({simpleModeSystemsOfMeasurement.cbegin(),
+                                                         simpleModeSystemsOfMeasurement.cend()});
+      this->m_comboBox_simpleUnits->init("OptionDialog",
+                                         "m_comboBox_simpleUnits",
+                                         "OptionDialog->m_comboBox_simpleUnits",
+                                         Measurement::systemOfMeasurementStringMapping,
+                                         Measurement::systemOfMeasurementDisplayNames,
+                                         &simpleModeOptions);
+      this->m_simpleUnitsLabel->setBuddy(this->m_comboBox_simpleUnits);
+      layout.addWidget(this->m_simpleUnitsLabel    , 1, 0);
+      layout.addWidget(this->m_comboBox_simpleUnits, 1, 1);
 
-      this->m_simpleDecimalPlacesLabel    = new QLabel   {this->m_self.tab_units};
-      this->m_simpleDecimalPlacesComboBox = new QComboBox{this->m_self.tab_units};
-      this->m_simpleDecimalPlacesComboBox->addItem(tr("Default"), QVariant(decimalPlacesDefault));
+      this->m_simpleDecimalPlacesLabel     = new QLabel   {this->m_self.tab_units};
+      this->m_comboBox_simpleDecimalPlaces = new QComboBox{this->m_self.tab_units};
+      this->m_comboBox_simpleDecimalPlaces->addItem(tr("Default"), QVariant(decimalPlacesDefault));
       for (int numDecimalPlaces = 0; numDecimalPlaces <= Measurement::NumDecimalPlaces::maxValue; ++numDecimalPlaces) {
-         this->m_simpleDecimalPlacesComboBox->addItem(QString::number(numDecimalPlaces), QVariant(numDecimalPlaces));
+         this->m_comboBox_simpleDecimalPlaces->addItem(QString::number(numDecimalPlaces), QVariant(numDecimalPlaces));
       }
-      this->m_simpleDecimalPlacesLabel->setBuddy(this->m_simpleDecimalPlacesComboBox);
-      layout.addWidget(this->m_simpleDecimalPlacesLabel   , 2, 0);
-      layout.addWidget(this->m_simpleDecimalPlacesComboBox, 2, 1);
+      this->m_simpleDecimalPlacesLabel->setBuddy(this->m_comboBox_simpleDecimalPlaces);
+      layout.addWidget(this->m_simpleDecimalPlacesLabel    , 2, 0);
+      layout.addWidget(this->m_comboBox_simpleDecimalPlaces, 2, 1);
 
       // Move the column headings down from row 0 (where they are in the .ui file)
       layout.removeWidget(this->m_self.label_unitSystemHeading   );
@@ -350,37 +338,47 @@ public:
 
          auto * label = new QLabel{Measurement::physicalQuantityDisplayNames[physicalQuantity], this->m_self.tab_units};
 
-         auto * unitSystemComboBox = new QComboBox{this->m_self.tab_units};
-         auto unitSystems = Measurement::UnitSystem::getUnitSystems(physicalQuantity);
-         // QMultiMap::values() returns the most recently inserted value first, so reverse to get UnitSystems in the
-         // order they are defined in measurement/UnitSystem.cpp
-         std::reverse(unitSystems.begin(), unitSystems.end());
-         for (auto const * unitSystem : unitSystems) {
-            unitSystemComboBox->addItem(Measurement::getDisplayName(unitSystem->systemOfMeasurement),
-                                        QVariant(unitSystem->uniqueName));
+         //
+         // Each UnitSystem for a given PhysicalQuantity has a different SystemOfMeasurement, so we can use the latter as
+         // the options in the combo box.  Note that QMultiMap::values() returns the most recently inserted value first,
+         // so we reverse to get things in the order they are defined in measurement/UnitSystem.cpp
+         //
+         std::vector<Measurement::SystemOfMeasurement> systemsOfMeasurement;
+         for (auto const * unitSystem : Measurement::UnitSystem::getUnitSystems(physicalQuantity)) {
+            systemsOfMeasurement.push_back(unitSystem->systemOfMeasurement);
          }
-         unitSystemComboBox->setEnabled(unitSystems.size() > 1);
+         std::reverse(systemsOfMeasurement.begin(), systemsOfMeasurement.end());
+         std::vector<int> const unitSystemOptions = asInts(systemsOfMeasurement);
 
-         auto * decimalPlacesComboBox = new QComboBox{this->m_self.tab_units};
-         decimalPlacesComboBox->addItem(tr("Default"), QVariant(decimalPlacesDefault));
+         auto * comboBox_unitSystem = new BtComboBoxEnum{this->m_self.tab_units};
+         comboBox_unitSystem->init("OptionDialog",
+                                   "comboBox_unitSystem",
+                                   "OptionDialog->comboBox_unitSystem",
+                                   Measurement::systemOfMeasurementStringMapping,
+                                   Measurement::systemOfMeasurementDisplayNames,
+                                   &unitSystemOptions);
+         comboBox_unitSystem->setEnabled(unitSystemOptions.size() > 1);
+
+         auto * comboBox_decimalPlaces = new QComboBox{this->m_self.tab_units};
+         comboBox_decimalPlaces->addItem(tr("Default"), QVariant(decimalPlacesDefault));
          for (int numDecimalPlaces = 0; numDecimalPlaces <= Measurement::NumDecimalPlaces::maxValue; ++numDecimalPlaces) {
-            decimalPlacesComboBox->addItem(QString::number(numDecimalPlaces), QVariant(numDecimalPlaces));
+            comboBox_decimalPlaces->addItem(QString::number(numDecimalPlaces), QVariant(numDecimalPlaces));
          }
 
-         label->setBuddy(unitSystemComboBox->isEnabled() ? unitSystemComboBox : decimalPlacesComboBox);
+         label->setBuddy(comboBox_unitSystem->isEnabled() ? comboBox_unitSystem : comboBox_decimalPlaces);
          this->m_physicalQuantityLabels.push_back({physicalQuantity, label});
-         layout.addWidget(label                , row, 0);
-         layout.addWidget(unitSystemComboBox   , row, 1);
-         layout.addWidget(decimalPlacesComboBox, row, 2);
-         this->m_physicalQuantityRows.push_back({physicalQuantity, label, unitSystemComboBox, decimalPlacesComboBox});
+         layout.addWidget(label                 , row, 0);
+         layout.addWidget(comboBox_unitSystem   , row, 1);
+         layout.addWidget(comboBox_decimalPlaces, row, 2);
+         this->m_physicalQuantityRows.push_back({physicalQuantity, label, comboBox_unitSystem, comboBox_decimalPlaces});
          ++row;
 
          // Keep the simple mode controls in step with the advanced ones, however the latter get changed
-         QObject::connect(unitSystemComboBox   , &QComboBox::currentIndexChanged, &this->m_self, [this]() {
+         QObject::connect(comboBox_unitSystem   , &QComboBox::currentIndexChanged, &this->m_self, [this]() {
             this->updateSimpleModeControls();
             return;
          });
-         QObject::connect(decimalPlacesComboBox, &QComboBox::currentIndexChanged, &this->m_self, [this]() {
+         QObject::connect(comboBox_decimalPlaces, &QComboBox::currentIndexChanged, &this->m_self, [this]() {
             this->updateSimpleModeControls();
             return;
          });
@@ -390,11 +388,11 @@ public:
       // We use QComboBox::activated (rather than currentIndexChanged) for the simple mode controls, as it is only
       // emitted when the user makes a choice, and not when we set the current index in updateSimpleModeControls.
       //
-      QObject::connect(this->m_simpleUnitsComboBox        , &QComboBox::activated, &this->m_self, [this]() {
+      QObject::connect(this->m_comboBox_simpleUnits        , &QComboBox::activated, &this->m_self, [this]() {
          this->applySimpleModeUnits();
          return;
       });
-      QObject::connect(this->m_simpleDecimalPlacesComboBox, &QComboBox::activated, &this->m_self, [this]() {
+      QObject::connect(this->m_comboBox_simpleDecimalPlaces, &QComboBox::activated, &this->m_self, [this]() {
          this->applySimpleModeDecimalPlaces();
          return;
       });
@@ -413,13 +411,9 @@ public:
 
       // Removing the widgets before re-adding them avoids a "moved to new layout" warning from Qt
       layout.removeWidget(this->m_self.dateLabel);
-      layout.removeWidget(this->m_self.dateComboBox);
-      layout.addWidget(this->m_self.dateLabel   , row, 0);
-      layout.addWidget(this->m_self.dateComboBox, row, 1);
-      // Text for these items is set in retranslateUnitsTab
-      this->m_self.dateComboBox->addItem("", QVariant(Localization::NumericDateFormat::MonthDayYear));
-      this->m_self.dateComboBox->addItem("", QVariant(Localization::NumericDateFormat::DayMonthYear));
-      this->m_self.dateComboBox->addItem("", QVariant(Localization::NumericDateFormat::YearMonthDay));
+      layout.removeWidget(this->m_self.comboBox_dateFormat);
+      layout.addWidget(this->m_self.dateLabel          , row, 0);
+      layout.addWidget(this->m_self.comboBox_dateFormat, row, 1);
       this->retranslateUnitsTab();
       ++row;
 
@@ -441,8 +435,8 @@ public:
     */
    void setUnitsTabMode() {
       this->updateSimpleModeControls();
-      bool const currentSettingsAreSimple = this->m_simpleUnitsComboBox        ->currentIndex() >= 0 &&
-                                            this->m_simpleDecimalPlacesComboBox->currentIndex() >= 0;
+      bool const currentSettingsAreSimple = this->m_comboBox_simpleUnits        ->currentIndex() >= 0 &&
+                                            this->m_comboBox_simpleDecimalPlaces->currentIndex() >= 0;
       this->m_unitsAdvancedModeSwitch->setChecked(
          PersistentSettings::value_ck(unitsTabAdvancedMode,
                                       !currentSettingsAreSimple,
@@ -458,16 +452,16 @@ public:
     */
    void showOrHideAdvancedUnitsControls() {
       bool const advanced = this->m_unitsAdvancedModeSwitch->isChecked();
-      this->m_simpleUnitsLabel           ->setVisible(!advanced);
-      this->m_simpleUnitsComboBox        ->setVisible(!advanced);
-      this->m_simpleDecimalPlacesLabel   ->setVisible(!advanced);
-      this->m_simpleDecimalPlacesComboBox->setVisible(!advanced);
+      this->m_simpleUnitsLabel            ->setVisible(!advanced);
+      this->m_comboBox_simpleUnits        ->setVisible(!advanced);
+      this->m_simpleDecimalPlacesLabel    ->setVisible(!advanced);
+      this->m_comboBox_simpleDecimalPlaces->setVisible(!advanced);
       this->m_self.label_unitSystemHeading   ->setVisible(advanced);
       this->m_self.label_decimalPlacesHeading->setVisible(advanced);
-      for (auto const & [physicalQuantity, label, unitSystemComboBox, decimalPlacesComboBox] : this->m_physicalQuantityRows) {
-         label                ->setVisible(advanced);
-         unitSystemComboBox   ->setVisible(advanced);
-         decimalPlacesComboBox->setVisible(advanced);
+      for (auto const & [physicalQuantity, label, comboBox_unitSystem, comboBox_decimalPlaces] : this->m_physicalQuantityRows) {
+         label                 ->setVisible(advanced);
+         comboBox_unitSystem   ->setVisible(advanced);
+         comboBox_decimalPlaces->setVisible(advanced);
       }
       return;
    }
@@ -478,7 +472,7 @@ public:
     */
    void updateSimpleModeControls() {
       // We get called while the advanced mode rows are being created, before the simple mode controls exist
-      if (!this->m_simpleUnitsComboBox || !this->m_simpleDecimalPlacesComboBox) {
+      if (!this->m_comboBox_simpleUnits || !this->m_comboBox_simpleDecimalPlaces) {
          return;
       }
 
@@ -486,25 +480,17 @@ public:
       bool unitsAgree = true;
       std::optional<int> commonDecimalPlaces;
       bool decimalPlacesAgree = true;
-      for (auto const & [physicalQuantity, label, unitSystemComboBox, decimalPlacesComboBox] : this->m_physicalQuantityRows) {
+      for (auto const & [physicalQuantity, label, comboBox_unitSystem, comboBox_decimalPlaces] : this->m_physicalQuantityRows) {
          if (simpleModeSetsUnitsFor(physicalQuantity)) {
-            QString const uniqueName = unitSystemComboBox->currentData().toString();
-            auto const unitSystems = Measurement::UnitSystem::getUnitSystems(physicalQuantity);
-            auto const match = std::find_if(unitSystems.cbegin(),
-                                            unitSystems.cend(),
-                                            [&uniqueName](Measurement::UnitSystem const * unitSystem) {
-                                               return unitSystem->uniqueName == uniqueName;
-                                            });
-            if (match == unitSystems.cend()) {
-               unitsAgree = false;
-            } else if (!commonSystemOfMeasurement) {
-               commonSystemOfMeasurement = (*match)->systemOfMeasurement;
-            } else if (*commonSystemOfMeasurement != (*match)->systemOfMeasurement) {
+            auto const systemOfMeasurement = comboBox_unitSystem->getNonOptValue<Measurement::SystemOfMeasurement>();
+            if (!commonSystemOfMeasurement) {
+               commonSystemOfMeasurement = systemOfMeasurement;
+            } else if (*commonSystemOfMeasurement != systemOfMeasurement) {
                unitsAgree = false;
             }
          }
 
-         int const decimalPlaces = decimalPlacesComboBox->currentData().toInt();
+         int const decimalPlaces = comboBox_decimalPlaces->currentData().toInt();
          if (!commonDecimalPlaces) {
             commonDecimalPlaces = decimalPlaces;
          } else if (*commonDecimalPlaces != decimalPlaces) {
@@ -512,14 +498,19 @@ public:
          }
       }
 
-      // Note that findData returns -1 if not found, which is what we want if, eg, everything is Imperial
-      this->m_simpleUnitsComboBox->setCurrentIndex(
-         (unitsAgree && commonSystemOfMeasurement) ?
-            this->m_simpleUnitsComboBox->findData(QVariant::fromValue(static_cast<int>(*commonSystemOfMeasurement))) : -1
-      );
-      this->m_simpleDecimalPlacesComboBox->setCurrentIndex(
+      // If everything is, eg, Imperial, then we can't show that in simple mode
+      if (unitsAgree &&
+          commonSystemOfMeasurement &&
+          std::find(simpleModeSystemsOfMeasurement.cbegin(),
+                    simpleModeSystemsOfMeasurement.cend(),
+                    *commonSystemOfMeasurement) != simpleModeSystemsOfMeasurement.cend()) {
+         this->m_comboBox_simpleUnits->setValue(*commonSystemOfMeasurement);
+      } else {
+         this->m_comboBox_simpleUnits->setCurrentIndex(-1);
+      }
+      this->m_comboBox_simpleDecimalPlaces->setCurrentIndex(
          (decimalPlacesAgree && commonDecimalPlaces) ?
-            this->m_simpleDecimalPlacesComboBox->findData(QVariant(*commonDecimalPlaces)) : -1
+            this->m_comboBox_simpleDecimalPlaces->findData(QVariant(*commonDecimalPlaces)) : -1
       );
       return;
    }
@@ -528,16 +519,14 @@ public:
     * \brief The user has chosen units in simple mode, so set the advanced mode combo boxes accordingly
     */
    void applySimpleModeUnits() {
-      QVariant const selected = this->m_simpleUnitsComboBox->currentData();
-      if (!selected.isValid()) {
+      if (this->m_comboBox_simpleUnits->currentIndex() < 0) {
          return;
       }
-      auto const systemOfMeasurement = static_cast<Measurement::SystemOfMeasurement>(selected.toInt());
-      for (auto const & [physicalQuantity, label, unitSystemComboBox, decimalPlacesComboBox] : this->m_physicalQuantityRows) {
+      auto const systemOfMeasurement =
+         this->m_comboBox_simpleUnits->getNonOptValue<Measurement::SystemOfMeasurement>();
+      for (auto const & [physicalQuantity, label, comboBox_unitSystem, comboBox_decimalPlaces] : this->m_physicalQuantityRows) {
          if (simpleModeSetsUnitsFor(physicalQuantity)) {
-            Measurement::UnitSystem const & unitSystem =
-               Measurement::UnitSystem::getInstance(systemOfMeasurement, physicalQuantity);
-            unitSystemComboBox->setCurrentIndex(unitSystemComboBox->findData(unitSystem.uniqueName));
+            comboBox_unitSystem->setValue(systemOfMeasurement);
          }
       }
       return;
@@ -547,22 +536,19 @@ public:
     * \brief The user has chosen decimal places in simple mode, so set the advanced mode combo boxes accordingly
     */
    void applySimpleModeDecimalPlaces() {
-      QVariant const selected = this->m_simpleDecimalPlacesComboBox->currentData();
+      QVariant const selected = this->m_comboBox_simpleDecimalPlaces->currentData();
       if (!selected.isValid()) {
          return;
       }
-      for (auto const & [physicalQuantity, label, unitSystemComboBox, decimalPlacesComboBox] : this->m_physicalQuantityRows) {
-         decimalPlacesComboBox->setCurrentIndex(decimalPlacesComboBox->findData(selected));
+      for (auto const & [physicalQuantity, label, comboBox_unitSystem, comboBox_decimalPlaces] : this->m_physicalQuantityRows) {
+         comboBox_decimalPlaces->setCurrentIndex(comboBox_decimalPlaces->findData(selected));
       }
       return;
    }
 
    void configure_logging() {
       // Populate options on the "Logging" tab
-      for (auto ii : Logging::levelDetails) {
-         this->m_self.loggingLevelComboBox->addItem(ii.description.translated(), QVariant(ii.level));
-      }
-      this->m_self.loggingLevelComboBox->setCurrentIndex(Logging::getLogLevel());
+      this->m_self.comboBox_loggingLevel->setValue(Logging::getLogLevel());
       this->m_self.checkBox_LogFileLocationUseDefault->setChecked(Logging::getLogInConfigDir());
       this->m_self.lineEdit_LogFileLocation->setText(Logging::getDirectory().absolutePath());
       this->m_self.setFileLocationState(Logging::getLogInConfigDir());
@@ -719,14 +705,6 @@ public:
       this->retranslateLanguageComboBox();
       this->retranslateUnitsTab();
 
-      // Items on the logging tab -- see configure_logging
-      for (int ii = 0; ii < this->m_self.loggingLevelComboBox->count() && ii < Logging::levelDetails.size(); ++ii) {
-         this->m_self.loggingLevelComboBox->setItemText(ii, Logging::levelDetails[ii].description.translated());
-      }
-
-      // Items on the database tab -- see OptionDialog constructor
-      this->retranslateEngineComboBox();
-
       return;
    }
 
@@ -739,14 +717,8 @@ public:
       for (auto const & [physicalQuantity, label] : this->m_physicalQuantityLabels) {
          label->setText(Measurement::physicalQuantityDisplayNames[physicalQuantity]);
       }
-      for (auto const & [physicalQuantity, label, unitSystemComboBox, decimalPlacesComboBox] : this->m_physicalQuantityRows) {
-         // Same order as in configure_unitCombos
-         auto unitSystems = Measurement::UnitSystem::getUnitSystems(physicalQuantity);
-         std::reverse(unitSystems.begin(), unitSystems.end());
-         for (int ii = 0; ii < unitSystemComboBox->count() && ii < unitSystems.size(); ++ii) {
-            unitSystemComboBox->setItemText(ii, Measurement::getDisplayName(unitSystems.at(ii)->systemOfMeasurement));
-         }
-         decimalPlacesComboBox->setItemText(0, tr("Default"));
+      for (auto const & [physicalQuantity, label, comboBox_unitSystem, comboBox_decimalPlaces] : this->m_physicalQuantityRows) {
+         comboBox_decimalPlaces->setItemText(0, tr("Default"));
       }
       this->m_unitsAdvancedModeSwitch->setText(tr("Advanced Mode"));
       this->m_unitsAdvancedModeSwitch->setToolTip(
@@ -754,34 +726,14 @@ public:
       );
       this->m_simpleUnitsLabel        ->setText(tr("Units"));
       this->m_simpleDecimalPlacesLabel->setText(tr("Decimal places"));
-      for (int ii = 0; ii < this->m_simpleUnitsComboBox->count(); ++ii) {
-         this->m_simpleUnitsComboBox->setItemText(
-            ii,
-            Measurement::getDisplayName(
-               static_cast<Measurement::SystemOfMeasurement>(this->m_simpleUnitsComboBox->itemData(ii).toInt())
-            )
-         );
-      }
-      this->m_simpleUnitsComboBox->setPlaceholderText(tr("Mixed"));
-      this->m_simpleUnitsComboBox->setToolTip(
+      this->m_comboBox_simpleUnits->setPlaceholderText(tr("Mixed"));
+      this->m_comboBox_simpleUnits->setToolTip(
          tr("Sets the units for weight, volume, length, temperature and other measurements that can be Metric or US "
             "Customary.  Units for color, gravity, etc can be set in advanced mode.")
       );
-      this->m_simpleDecimalPlacesComboBox->setItemText(0, tr("Default"));
-      this->m_simpleDecimalPlacesComboBox->setPlaceholderText(tr("Mixed"));
-      this->m_simpleDecimalPlacesComboBox->setToolTip(tr("Sets the number of decimal places for all measurements"));
-      this->m_self.dateComboBox->setItemText(0, tr("mm-dd-YYYY"));
-      this->m_self.dateComboBox->setItemText(1, tr("dd-mm-YYYY"));
-      this->m_self.dateComboBox->setItemText(2, tr("YYYY-mm-dd"));
-      return;
-   }
-
-   //! Set the text for the items in \c comboBox_engine
-   void retranslateEngineComboBox() {
-      if (this->m_self.comboBox_engine->count() >= 2) {
-         this->m_self.comboBox_engine->setItemText(0, tr("SQLite (default)"));
-         this->m_self.comboBox_engine->setItemText(1, tr("PostgreSQL"));
-      }
+      this->m_comboBox_simpleDecimalPlaces->setItemText(0, tr("Default"));
+      this->m_comboBox_simpleDecimalPlaces->setPlaceholderText(tr("Mixed"));
+      this->m_comboBox_simpleDecimalPlaces->setToolTip(tr("Sets the number of decimal places for all measurements"));
       return;
    }
 
@@ -820,26 +772,24 @@ public:
     */
    void showChanges() {
       // Set the right language
-      if (int const index = this->m_self.comboBox_lang->findData(Localization::getCurrentLanguage());
+      if (int const index = this->m_self.comboBox_language->findData(Localization::getCurrentLanguage());
           index >= 0) {
-         this->m_self.comboBox_lang->setCurrentIndex(index);
+         this->m_self.comboBox_language->setCurrentIndex(index);
       }
 
-      for (auto const & [physicalQuantity, label, unitSystemComboBox, decimalPlacesComboBox] : this->m_physicalQuantityRows) {
-         unitSystemComboBox->setCurrentIndex(
-            unitSystemComboBox->findData(Measurement::getDisplayUnitSystem(physicalQuantity).uniqueName)
-         );
+      for (auto const & [physicalQuantity, label, comboBox_unitSystem, comboBox_decimalPlaces] : this->m_physicalQuantityRows) {
+         comboBox_unitSystem->setValue(Measurement::getDisplayUnitSystem(physicalQuantity).systemOfMeasurement);
          std::optional<Measurement::NumDecimalPlaces> const numDecimalPlaces =
             Measurement::getUserSpecifiedDecimalPlaces(physicalQuantity);
-         decimalPlacesComboBox->setCurrentIndex(
-            decimalPlacesComboBox->findData(numDecimalPlaces ? numDecimalPlaces->value() : decimalPlacesDefault)
+         comboBox_decimalPlaces->setCurrentIndex(
+            comboBox_decimalPlaces->findData(numDecimalPlaces ? numDecimalPlaces->value() : decimalPlacesDefault)
          );
       }
-      this->m_self.dateComboBox->setCurrentIndex(this->m_self.dateComboBox->findData(Localization::getDateFormat()));
+      this->m_self.comboBox_dateFormat->setValue(Localization::getDateFormat());
       this->setUnitsTabMode();
 
-      this->m_self.colorFormulaComboBox->setValue(ColorMethods::formula);
-      this->m_self.  ibuFormulaComboBox->setValue(  IbuMethods::formula);
+      this->m_self.comboBox_colorFormula->setValue(ColorMethods::formula);
+      this->m_self.comboBox_ibuFormula  ->setValue(IbuMethods  ::formula);
 
       // User data directory
       this->input_userDataDir.setText(PersistentSettings::getUserDataDir().absolutePath());
@@ -857,28 +807,16 @@ public:
                                                                     PersistentSettings::Sections::backups).toInt());
 
       // The IBU modifications. These will all be calculated from a 60 min boil. This is gonna get confusing.
-      double amt = Localization::toDouble(
-         PersistentSettings::value_ck(PersistentSettings::Names::mashHopAdjustment, 0).toString(),
-         Q_FUNC_INFO
-      );
-      this->m_self.ibuAdjustmentMashHopDoubleSpinBox->setValue(amt * 100);
-
-      amt = Localization::toDouble(
-         PersistentSettings::value_ck(PersistentSettings::Names::firstWortHopAdjustment, 1.1).toString(),
-         Q_FUNC_INFO
-      );
-      this->m_self.ibuAdjustmentFirstWortDoubleSpinBox->setValue(amt * 100);
+      this->m_self.ibuAdjustmentMashHopDoubleSpinBox  ->setValue(IbuMethods::getMashHopAdjustment     () * 100);
+      this->m_self.ibuAdjustmentFirstWortDoubleSpinBox->setValue(IbuMethods::getFirstWortHopAdjustment() * 100);
 
       this->m_self.lineEdit_boilingPoint->setQuantity(
          PersistentSettings::value_ck(PersistentSettings::Names::boilingPoint_c,
                                       PhysicalConstants::boilingPointOfWater_c).toDouble()
       );
 
-      // Database stuff -- this looks weird, but trust me. We want SQLITE to be
-      // the default for this field
-      int const tmp = PersistentSettings::value_ck(PersistentSettings::Names::dbType,
-                                                   static_cast<int>(Database::DbType::SQLite)).toInt() - 1;
-      this->m_self.comboBox_engine->setCurrentIndex(tmp);
+      // Database stuff
+      this->m_self.comboBox_dbType->setValue(Database::getConfiguredDbType());
 
       this->input_pgHostname.setText(PersistentSettings::value_ck(PersistentSettings::Names::dbHostname, "localhost").toString());
       this->input_pgPortNum .setText(PersistentSettings::value_ck(PersistentSettings::Names::dbPortnum , "5432").toString());
@@ -891,21 +829,7 @@ public:
       this->dbConnectionTestState = NO_CHANGE;
       this->changeColors();
 
-      if (RecipeUtils::getAutomaticVersioningEnabled()) {
-         this->m_self.checkBox_versioning->setCheckState(Qt::Checked);
-         this->m_self.groupBox_deleteBehavior->setEnabled(true);
-         switch (PersistentSettings::value_ck(PersistentSettings::Names::deletewhat, Recipe::DESCENDANT).toInt()) {
-            case Recipe::ANCESTOR:
-               this->m_self.radioButton_deleteAncestor->setChecked(true);
-               break;
-            default:
-               this->m_self.radioButton_deleteDescendant->setChecked(true);
-               break;
-         }
-      } else {
-         this->m_self.checkBox_versioning->setCheckState(Qt::Unchecked);
-         this->m_self.groupBox_deleteBehavior->setEnabled(false);
-      }
+      this->m_self.checkBox_versioning->setChecked(RecipeUtils::getAutomaticVersioningEnabled());
 
       if (PersistentSettings::value_ck(PersistentSettings::Names::showsnapshots, false).toBool()) {
          this->m_self.checkBox_alwaysShowSnaps->setCheckState(Qt::Checked);
@@ -998,8 +922,8 @@ public:
    struct PhysicalQuantityRow {
       Measurement::PhysicalQuantity physicalQuantity;
       QLabel *                      label;
-      QComboBox *                   unitSystemComboBox;
-      QComboBox *                   decimalPlacesComboBox;
+      BtComboBoxEnum *              comboBox_unitSystem;
+      QComboBox *                   comboBox_decimalPlaces;
    };
    std::vector<PhysicalQuantityRow> m_physicalQuantityRows;
 
@@ -1008,11 +932,11 @@ public:
 
    //! \name Simple/advanced mode controls on the "Units & Precision" tab.  (All owned by their Qt parent.)
    //! @{
-   ToggleSwitch * m_unitsAdvancedModeSwitch     = nullptr;
-   QLabel *       m_simpleUnitsLabel            = nullptr;
-   QComboBox *    m_simpleUnitsComboBox         = nullptr;
-   QLabel *       m_simpleDecimalPlacesLabel    = nullptr;
-   QComboBox *    m_simpleDecimalPlacesComboBox = nullptr;
+   ToggleSwitch *   m_unitsAdvancedModeSwitch      = nullptr;
+   QLabel *         m_simpleUnitsLabel             = nullptr;
+   BtComboBoxEnum * m_comboBox_simpleUnits         = nullptr;
+   QLabel *         m_simpleDecimalPlacesLabel     = nullptr;
+   QComboBox *      m_comboBox_simpleDecimalPlaces = nullptr;
    //! @}
 
 };
@@ -1034,11 +958,12 @@ OptionDialog::OptionDialog(QWidget * parent) :
    }
 
    // populate the combo boxes on the units tab
+   BT_COMBO_BOX_INIT_FS(OptionDialog, comboBox_dateFormat, Localization::numericDateFormat);
    this->pimpl->configure_unitCombos();
 
    // Populate the combo boxes on the formulas tab
-   BT_COMBO_BOX_INIT(OptionDialog, colorFormulaComboBox, ColorMethods, formula);
-   BT_COMBO_BOX_INIT(OptionDialog,   ibuFormulaComboBox,   IbuMethods, formula);
+   BT_COMBO_BOX_INIT(OptionDialog, comboBox_colorFormula, ColorMethods, formula);
+   BT_COMBO_BOX_INIT(OptionDialog, comboBox_ibuFormula  , IbuMethods  , formula);
    // Set up other smart fields
    SMART_FIELD_INIT_FS(OptionDialog, label_defaultBatchSize_l  , lineEdit_defaultBatchSize_l  , double, Measurement::PhysicalQuantity::Volume, 2);
    SMART_FIELD_INIT_FS(OptionDialog, label_defaultPreBoilSize_l, lineEdit_defaultPreBoilSize_l, double, Measurement::PhysicalQuantity::Volume, 2);
@@ -1047,18 +972,17 @@ OptionDialog::OptionDialog(QWidget * parent) :
    SMART_FIELD_INIT   (OptionDialog, label_defaultEfficiency   , lineEdit_defaultEfficiency   , Recipe, PropertyNames::Recipe::efficiency_pct, 1);
 
    // populate the combo boxes on the logging tab
+   BT_COMBO_BOX_INIT_FS(OptionDialog, comboBox_loggingLevel, Logging::level);
    this->pimpl->configure_logging();
 
    // database panel stuff
-   // Text for these items is set in retranslateEngineComboBox
-   comboBox_engine->addItem("", QVariant(static_cast<int>(Database::DbType::SQLite)));
-   comboBox_engine->addItem("", QVariant(static_cast<int>(Database::DbType::PostgreSQL)));
-   this->pimpl->retranslateEngineComboBox();
+   // We don't offer Database::DbType::None as an option
+   std::vector<int> const dbTypeOptions {static_cast<int>(Database::DbType::SQLite    ),
+                                         static_cast<int>(Database::DbType::PostgreSQL)};
+   BT_COMBO_BOX_INIT_FS(OptionDialog, comboBox_dbType, Database::dbType, &dbTypeOptions);
 
    // figure out which database we have
-   int idx = comboBox_engine->findData(PersistentSettings::value_ck(PersistentSettings::Names::dbType,
-                                                                    static_cast<int>(Database::DbType::SQLite)).toInt());
-   this->pimpl->setDbDialog(static_cast<Database::DbType>(idx));
+   this->pimpl->setDbDialog(Database::getConfiguredDbType());
 
    // connect all the signals
    connect_signals();
@@ -1079,13 +1003,11 @@ void OptionDialog::connect_signals() {
 
    // QOverload is needed on next line because the signal currentIndexChanged is overloaded in QComboBox - see
    // https://doc.qt.io/qt-5/qcombobox.html#currentIndexChanged
-   connect(comboBox_engine, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &OptionDialog::setEngine);
+   connect(comboBox_dbType, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &OptionDialog::setEngine);
    connect(pushButton_testConnection, &QAbstractButton::clicked, this, &OptionDialog::testConnection);
 
    // figure out which database we have
-   int idx = comboBox_engine->findData(PersistentSettings::value_ck(PersistentSettings::Names::dbType,
-                                                                    static_cast<int>(Database::DbType::SQLite)).toInt());
-   this->pimpl->setDbDialog(static_cast<Database::DbType>(idx));
+   this->pimpl->setDbDialog(Database::getConfiguredDbType());
 
    // Set the signals
    connect(&this->pimpl->checkBox_savePgPassword, &QAbstractButton::clicked, this, &OptionDialog::savePassword);
@@ -1104,7 +1026,6 @@ void OptionDialog::connect_signals() {
    connect(pushButton_LogFileLocationBrowse, &QAbstractButton::clicked, this, &OptionDialog::setLogDir);
    pushButton_testConnection->setEnabled(false);
 
-   connect(checkBox_versioning     , &QAbstractButton::clicked, this, &OptionDialog::versioningChanged);
    connect(checkBox_alwaysShowSnaps, &QAbstractButton::clicked, this, &OptionDialog::signalAncestors);
 
    // Call this here to set up translatable strings.
@@ -1151,7 +1072,7 @@ void OptionDialog::setLogDir() {
 }
 
 void OptionDialog::resetToDefault() {
-   if (auto const engine = static_cast<Database::DbType>(comboBox_engine->currentData().toInt());
+   if (auto const engine = comboBox_dbType->getNonOptValue<Database::DbType>();
        engine == Database::DbType::PostgreSQL) {
       this->pimpl->input_pgHostname.setText(QString("localhost"));
       this->pimpl->input_pgPortNum.setText(QString("5432"));
@@ -1189,17 +1110,13 @@ void OptionDialog::changeEvent(QEvent * e) {
 }
 
 void OptionDialog::setEngine([[maybe_unused]] int selected) {
-
-   QVariant const data = comboBox_engine->currentData();
-   auto const newEngine = static_cast<Database::DbType>(data.toInt());
-
-   this->pimpl->setDbDialog(newEngine);
+   this->pimpl->setDbDialog(comboBox_dbType->getNonOptValue<Database::DbType>());
    this->testRequired();
    return;
 }
 
 void OptionDialog::testConnection() {
-   auto const newType = static_cast<Database::DbType>(comboBox_engine->currentData().toInt());
+   auto const newType = comboBox_dbType->getNonOptValue<Database::DbType>();
    // Do nothing if nothing is required.
    if (this->pimpl->dbConnectionTestState == NO_CHANGE || this->pimpl->dbConnectionTestState == TEST_PASSED) {
       return;
@@ -1263,10 +1180,6 @@ void OptionDialog::setFileLocationState(bool state) {
    return;
 }
 
-void OptionDialog::versioningChanged(bool state) {
-   groupBox_deleteBehavior->setEnabled(state);
-}
-
 void OptionDialog::saveAndClose() {
    // If there was a problem with the database settings then we neither save anything nor close the dialog.  This gives
    // the user a chance to fix the problem and try again (or cancel).
@@ -1280,7 +1193,7 @@ void OptionDialog::saveAndClose() {
    this->pimpl->saveDefaults();
 
    // Set the right language.
-   Localization::setLanguage(this->comboBox_lang->currentData().toString());
+   Localization::setLanguage(this->comboBox_language->currentData().toString());
 
    setVisible(false);
    return;
@@ -1289,19 +1202,23 @@ void OptionDialog::saveAndClose() {
 bool OptionDialog::saveDefaultUnits() {
    bool okay = true;
 
-   for (auto const & [physicalQuantity, label, unitSystemComboBox, decimalPlacesComboBox] : this->pimpl->m_physicalQuantityRows) {
-      okay &= saveComboBoxChoiceOfUnitSystem(*unitSystemComboBox, physicalQuantity);
-      okay &= saveComboBoxChoiceOfDecimalPlaces(*decimalPlacesComboBox, physicalQuantity);
+   for (auto const & [physicalQuantity, label, comboBox_unitSystem, comboBox_decimalPlaces] : this->pimpl->m_physicalQuantityRows) {
+      Measurement::setDisplayUnitSystem(
+         physicalQuantity,
+         Measurement::UnitSystem::getInstance(comboBox_unitSystem->getNonOptValue<Measurement::SystemOfMeasurement>(),
+                                              physicalQuantity)
+      );
+      okay &= saveComboBoxChoiceOfDecimalPlaces(*comboBox_decimalPlaces, physicalQuantity);
    }
-   okay &= saveDateFormat();
+   Localization::setDateFormat(comboBox_dateFormat->getNonOptValue<Localization::NumericDateFormat>());
 
    return okay;
 }
 
 void OptionDialog::saveFormulae() {
 
-     IbuMethods::formula =   ibuFormulaComboBox->getNonOptValue<Ibu::Formula>();
-   ColorMethods::formula = colorFormulaComboBox->getNonOptValue<ColorMethods::ColorFormula>();
+   IbuMethods  ::formula = comboBox_ibuFormula  ->getNonOptValue<Ibu::Formula>();
+   ColorMethods::formula = comboBox_colorFormula->getNonOptValue<ColorMethods::ColorFormula>();
 
    PersistentSettings::insert_ck(PersistentSettings::Names::mashHopAdjustment     , ibuAdjustmentMashHopDoubleSpinBox->value() / 100);
    PersistentSettings::insert_ck(PersistentSettings::Names::firstWortHopAdjustment, ibuAdjustmentFirstWortDoubleSpinBox->value() / 100);
@@ -1330,7 +1247,7 @@ void OptionDialog::saveFormulae() {
 
 void OptionDialog::saveLoggingSettings() {
    // Saving Logging Options to the Log object
-   Logging::setLogLevel(static_cast<Logging::Level>(loggingLevelComboBox->currentData().toInt()));
+   Logging::setLogLevel(comboBox_loggingLevel->getNonOptValue<Logging::Level>());
    Logging::setDirectory(
       checkBox_LogFileLocationUseDefault->isChecked() ?
       std::optional<QDir>(std::nullopt) : std::optional<QDir>(lineEdit_LogFileLocation->text())
@@ -1342,18 +1259,7 @@ void OptionDialog::saveLoggingSettings() {
 
 void OptionDialog::saveVersioningSettings() {
    // Save versioning options
-   if (checkBox_versioning->checkState() == Qt::Checked) {
-      RecipeUtils::setAutomaticVersioningEnabled(true);
-      if (radioButton_deleteAncestor->isChecked()) {
-         PersistentSettings::insert_ck(PersistentSettings::Names::deletewhat, Recipe::ANCESTOR);
-      } else {
-         PersistentSettings::insert_ck(PersistentSettings::Names::deletewhat, Recipe::DESCENDANT);
-      }
-   } else {
-      // the default when versioning is off is to only delete descendant
-      RecipeUtils::setAutomaticVersioningEnabled(false);
-      PersistentSettings::insert_ck(PersistentSettings::Names::deletewhat, Recipe::DESCENDANT);
-   }
+   RecipeUtils::setAutomaticVersioningEnabled(checkBox_versioning->isChecked());
 
    PersistentSettings::insert_ck(PersistentSettings::Names::showsnapshots, checkBox_alwaysShowSnaps->checkState() == Qt::Checked);
 
@@ -1382,7 +1288,7 @@ bool OptionDialog::saveDatabaseConfig() {
       PersistentSettings::remove_ck(PersistentSettings::Names::dbPassword);
    }
 
-   if (auto const dbEngine = static_cast<Database::DbType>(comboBox_engine->currentData().toInt());
+   if (auto const dbEngine = comboBox_dbType->getNonOptValue<Database::DbType>();
        dbEngine == Database::DbType::SQLite) {
       saveSqliteConfig();
    }
@@ -1394,7 +1300,7 @@ bool OptionDialog::transferDatabase() {
    // This got unpleasant. There are multiple possible transfer paths.
    // SQLite->Pgsql, Pgsql->Pgsql and Pgsql->SQLite. This will ensure we
    // preserve the information required.
-   auto const newDbType = static_cast<Database::DbType>(this->comboBox_engine->currentData().toInt());
+   auto const newDbType = this->comboBox_dbType->getNonOptValue<Database::DbType>();
    QString const theQuestion =
       tr("Would you like %1 to transfer your data to the new database? "
          "NOTE: If you've already loaded the data, say No").arg(CONFIG_APPLICATION_NAME_UC);
@@ -1429,7 +1335,7 @@ bool OptionDialog::transferDatabase() {
    }
 
    // Database engine stuff
-   PersistentSettings::insert_ck(PersistentSettings::Names::dbType, static_cast<int>(newDbType));
+   Database::setConfiguredDbType(newDbType);
    // only write these changes when switching TO pgsql
    if (newDbType == Database::DbType::PostgreSQL) {
       PersistentSettings::insert_ck(PersistentSettings::Names::dbHostname, this->pimpl->input_pgHostname.text());
@@ -1477,19 +1383,4 @@ void OptionDialog::saveSqliteConfig() {
    PersistentSettings::insert_ck(PersistentSettings::Names::directory, this->pimpl->input_backupDir.text(),     PersistentSettings::Sections::backups);
 
    return;
-}
-
-bool OptionDialog::saveDateFormat() {
-   bool okay = false;
-   Localization::NumericDateFormat numericDateFormat =
-      static_cast<Localization::NumericDateFormat>(dateComboBox->itemData(dateComboBox->currentIndex()).toInt(&okay));
-   if (!okay) {
-      qWarning() <<
-         Q_FUNC_INFO << "Unable to interpret data format selection" <<
-         dateComboBox->itemData(dateComboBox->currentIndex()) << "as integer";
-      return false;
-   }
-
-   Localization::setDateFormat(numericDateFormat);
-   return okay;
 }

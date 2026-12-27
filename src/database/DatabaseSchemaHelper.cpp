@@ -37,7 +37,7 @@
 #include <QVariant>
 
 #include "Application.h"
-#include "PersistentSettings.h"
+#include "config/PersistentSettings.h"
 #include "database/BtSqlQuery.h"
 #include "database/Database.h"
 #include "database/DbTransaction.h"
