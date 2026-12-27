@@ -27,12 +27,12 @@
 #include <QVector>
 #include <QWidget>
 
+#include "config/PersistentSettings.h"
 #include "database/ObjectStoreWrapper.h"
 #include "MainWindow.h"
 #include "measurement/Measurement.h"
 #include "measurement/Unit.h"
 #include "model/FermentationStep.h"
-#include "PersistentSettings.h"
 
 #ifdef MANUALLY_INCLUDE_MOC
    // Explicitly doing this include reduces potential problems with AUTOMOC when compiling with CMake

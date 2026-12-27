@@ -218,9 +218,8 @@ namespace {
             {"lacto"        , "Ale<!--Lacto-->"      }, {"lactobacillus", "Ale<!--Lacto-->"        },
             {"malolactic"   , "Ale<!--Malolactic-->" }, {"mixedculture" , "Ale<!--Mixed-culture-->"},
             {"pedio"        , "Ale<!--Pedio-->"      }, {"pediococcus"  , "Ale<!--Pedio-->"        },
-            {"spontaneous"  , "Ale<!--Spontaneous-->"},
+            {"spontaneous"  , "Ale<!--Spontaneous-->"}, {"other"       , "Ale<!--Other-->"        },
             {"hybrid"       , "Ale"                  }, {"weizen"       , "Wheat"                  },
-            {"other"        , "Wheat"                }, // See comment on BEER_XML_YEAST_TYPE_MAPPER in BeerXml.cpp
          }},
          {"YEAST/FORM", {
             {"dried" , "Dry"               }, {"powder" , "Dry"   },

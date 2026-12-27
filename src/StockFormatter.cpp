@@ -26,6 +26,7 @@
 #include <QMap>
 #include <QStringList>
 
+#include "config/PersistentSettings.h"
 #include "database/ObjectStoreWrapper.h"
 #include "Html.h"
 #include "Localization.h"
@@ -40,7 +41,6 @@
 #include "model/StockPurchaseMisc.h"
 #include "model/StockPurchaseYeast.h"
 #include "model/Yeast.h"
-#include "PersistentSettings.h"
 #include "qtModels/tableModels/StockCheckTableModel.h"
 
 namespace {

@@ -18,6 +18,7 @@
  =====================================================================================================================*/
 #include "unitTests/MeasurementTests.h"
 
+#include <algorithm>
 #include <cmath>
 #include <optional>
 #include <utility>
@@ -29,6 +30,7 @@
 #include <QMap>
 #include <QScopeGuard>
 #include <QString>
+#include <QStringList>
 #include <QTableView>
 #include <QTextStream>
 #include <QTranslator>
@@ -36,13 +38,11 @@
 #include <QVector>
 #include <QWidget>
 
-#include "Application.h"
 #include "calculations/Algorithms.h"
 #include "calculations/Priming.h"
 #include "measurement/PhysicalConstants.h"
 #include "calculations/RefractometerMethods.h"
 #include "Localization.h"
-#include "PersistentSettings.h"
 #include "measurement/CurrencyAmount.h"
 #include "measurement/Measurement.h"
 #include "measurement/NonPhysicalQuantity.h"
@@ -68,69 +68,13 @@ REGISTER_TEST_CLASS(MeasurementTests)
 namespace {
    using UnitTests::fuzzyComp;
 
-   //
-   // There isn't a list of all units, so we have to make one.  (If you add a new Unit, please add it here!)
-   //
-   std::vector<std::pair<char const *, Measurement::Unit const *>> const allUnits {
-      {"kilograms"               , &Measurement::Units::kilograms               },
-      {"grams"                   , &Measurement::Units::grams                   },
-      {"milligrams"              , &Measurement::Units::milligrams              },
-      {"pounds"                  , &Measurement::Units::pounds                  },
-      {"ounces"                  , &Measurement::Units::ounces                  },
-      {"imperial_pounds"         , &Measurement::Units::imperial_pounds         },
-      {"imperial_ounces"         , &Measurement::Units::imperial_ounces         },
-      {"liters"                  , &Measurement::Units::liters                  },
-      {"milliliters"             , &Measurement::Units::milliliters             },
-      {"centiliters"             , &Measurement::Units::centiliters             },
-      {"hectoliters"             , &Measurement::Units::hectoliters             },
-      {"us_barrels"              , &Measurement::Units::us_barrels              },
-      {"us_gallons"              , &Measurement::Units::us_gallons              },
-      {"us_quarts"               , &Measurement::Units::us_quarts               },
-      {"us_pints"                , &Measurement::Units::us_pints                },
-      {"us_cups"                 , &Measurement::Units::us_cups                 },
-      {"us_fluidOunces"          , &Measurement::Units::us_fluidOunces          },
-      {"us_tablespoons"          , &Measurement::Units::us_tablespoons          },
-      {"us_teaspoons"            , &Measurement::Units::us_teaspoons            },
-      {"imperial_barrels"        , &Measurement::Units::imperial_barrels        },
-      {"imperial_gallons"        , &Measurement::Units::imperial_gallons        },
-      {"imperial_quarts"         , &Measurement::Units::imperial_quarts         },
-      {"imperial_pints"          , &Measurement::Units::imperial_pints          },
-      {"imperial_cups"           , &Measurement::Units::imperial_cups           },
-      {"imperial_fluidOunces"    , &Measurement::Units::imperial_fluidOunces    },
-      {"imperial_tablespoons"    , &Measurement::Units::imperial_tablespoons    },
-      {"imperial_teaspoons"      , &Measurement::Units::imperial_teaspoons      },
-      {"millimeters"             , &Measurement::Units::millimeters             },
-      {"centimeters"             , &Measurement::Units::centimeters             },
-      {"meters"                  , &Measurement::Units::meters                  },
-      {"inches"                  , &Measurement::Units::inches                  },
-      {"feet"                    , &Measurement::Units::feet                    },
-      {"numberOf"                , &Measurement::Units::numberOf                },
-      {"celsius"                 , &Measurement::Units::celsius                 },
-      {"fahrenheit"              , &Measurement::Units::fahrenheit              },
-      {"minutes"                 , &Measurement::Units::minutes                 },
-      {"weeks"                   , &Measurement::Units::weeks                   },
-      {"days"                    , &Measurement::Units::days                    },
-      {"hours"                   , &Measurement::Units::hours                   },
-      {"seconds"                 , &Measurement::Units::seconds                 },
-      {"srm"                     , &Measurement::Units::srm                     },
-      {"ebc"                     , &Measurement::Units::ebc                     },
-      {"lovibond"                , &Measurement::Units::lovibond                },
-      {"specificGravity"         , &Measurement::Units::specificGravity         },
-      {"gravityPoints"           , &Measurement::Units::gravityPoints           },
-      {"plato"                   , &Measurement::Units::plato                   },
-      {"brix"                    , &Measurement::Units::brix                    },
-      {"lintner"                 , &Measurement::Units::lintner                 },
-      {"wk"                      , &Measurement::Units::wk                      },
-      {"pH"                      , &Measurement::Units::pH                      },
-      {"ibu"                     , &Measurement::Units::ibu                     },
-      {"carbonationVolumes"      , &Measurement::Units::carbonationVolumes      },
-      {"carbonationGramsPerLiter", &Measurement::Units::carbonationGramsPerLiter},
-      {"partsPerMillionMass"     , &Measurement::Units::partsPerMillionMass     },
-      {"partsPerBillionMass"     , &Measurement::Units::partsPerBillionMass     },
-      {"milligramsPerLiter"      , &Measurement::Units::milligramsPerLiter      },
-      {"centipoise"              , &Measurement::Units::centipoise              },
-      {"millipascalSecond"       , &Measurement::Units::millipascalSecond       },
-   };
+   /**
+    * \brief What a unit is called in log messages and test failures.  (The display abbreviation isn't enough, as several
+    *        units have the same one, eg US and Imperial gallons.)
+    */
+   QString nameOf(Measurement::Unit const & unit) {
+      return Measurement::Units::unitStringMapping.objectAddressToString(&unit);
+   }
 
    /**
     * \brief Minimal stand-in for an editor with a percentage field, for \c testPercentageDecimalPlaces.  (We need the
@@ -498,11 +442,11 @@ void MeasurementTests::testUnitConversions() {
 
 void MeasurementTests::testUnitInverses() {
    // Values in the range that makes sense for most units, including ones (eg Plato, Brix) where we interpolate
-   for (auto const & [unitName, unit] : allUnits) {
+   for (Measurement::Unit const * const unit : Measurement::Unit::getAllUnits()) {
       for (double const value : {1.05, 5.0, 12.3, 25.0}) {
          double const roundTrip = unit->fromCanonical(unit->toCanonical(value).quantity);
          QVERIFY2(fuzzyComp(roundTrip, value, value * 1e-6),
-                  qPrintable(QString{"%1: %2 -> %3 (canonical) -> %4"}.arg(unitName)
+                  qPrintable(QString{"%1: %2 -> %3 (canonical) -> %4"}.arg(nameOf(*unit))
                                                                       .arg(value)
                                                                       .arg(unit->toCanonical(value).quantity)
                                                                       .arg(roundTrip)));
@@ -511,37 +455,376 @@ void MeasurementTests::testUnitInverses() {
    return;
 }
 
-void MeasurementTests::testVolumePerMass() {
+void MeasurementTests::testUnitsAgainstReferences() {
    using namespace Measurement;
 
-   double const pound_kg = Units::pounds.toCanonical(1.0).quantity;
-   double const ounce_kg = Units::ounces.toCanonical(1.0).quantity;
-   double const gram_kg  = Units::grams .toCanonical(1.0).quantity;
-   // There are 1,000 cubic centimeters in a liter
-   double const cubicFoot_l  = std::pow(Units::feet  .toCanonical(1.0).quantity, 3) / 1000.0;
-   double const cubicMeter_l = std::pow(Units::meters.toCanonical(1.0).quantity, 3) / 1000.0;
+   //
+   // The numbers here are deliberately NOT taken from, or calculated by, the rest of the code.  Please don't "fix" a
+   // failure by copying a number from Unit.cpp!
+   //
+   // Exact definitions:
+   //    - US Customary volumes: 1 gallon = 231 cubic inches = 4 quarts = 8 pints = 128 fluid ounces.  See Appendix C of
+   //      NIST Handbook 44 (https://www.nist.gov/document/2026-nist-handbook-44-appendix-c).
+   //    - US beer barrel: 31 gallons.  See https://www.law.cornell.edu/cfr/text/27/25.11.
+   //    - Imperial volumes, and pounds, ounces, inches, feet and BTUs: Schedule to the Units of Measurement Regulations
+   //      1995 (https://www.legislation.gov.uk/uksi/1995/1804/schedule/made).
+   //    - 1 (thermochemical) calorie = 4.184 J.  See
+   //      https://www.nist.gov/pml/special-publication-811/nist-guide-si-footnotes.
+   //
+   double constexpr usGallon_l     = 3.785411784;
+   double constexpr usFluidOunce_l = 0.0295735295625;
+   double constexpr pound_kg       = 0.45359237;
+   double constexpr ounce_kg       = 0.028349523125;
+   double constexpr cubicFoot_l    = 28.316846592;
+   double constexpr btu_j          = 1055.05585257348;
+   double constexpr calorie_j      = 4.184;
+
+   double constexpr exact = 1e-7;
+
    struct TestCase {
       Unit const & unit;
-      double volume_l;
-      double mass_kg;
+      double quantity;
+      double expected; // In canonical units
+      double relativeTolerance = exact;
    };
-   for (auto const & testCase : {
-           TestCase{Units::litresPerKilogram     , 1.0                                            , 1.0     },
-           TestCase{Units::litresPerGram         , 1.0                                            , gram_kg },
-           TestCase{Units::cubicMetersPerKilogram, cubicMeter_l                                   , 1.0     },
-           TestCase{Units::us_fluidOuncesPerOunce, Units::us_fluidOunces.toCanonical(1.0).quantity, ounce_kg},
-           TestCase{Units::us_quartsPerPound     , Units::us_quarts     .toCanonical(1.0).quantity, pound_kg},
-           TestCase{Units::us_gallonsPerPound    , Units::us_gallons    .toCanonical(1.0).quantity, pound_kg},
-           TestCase{Units::us_gallonsPerOunce    , Units::us_gallons    .toCanonical(1.0).quantity, ounce_kg},
-           TestCase{Units::cubicFeetPerPound     , cubicFoot_l                                    , pound_kg},
-        }) {
-      double const actual   = testCase.unit.toCanonical(1.0).quantity;
-      double const expected = testCase.volume_l / testCase.mass_kg;
-      QVERIFY2(fuzzyComp(actual, expected, expected * 1e-8),
-               qPrintable(QString{"1 %1 is %2 L/kg but should be %3"}.arg(testCase.unit.getDisplayAbbreviation())
-                                                                     .arg(actual  , 0, 'g', 12)
-                                                                     .arg(expected, 0, 'g', 12)));
+   std::vector<TestCase> const testCases {
+      // === Mass ===
+      {Units::kilograms               ,   1.0, 1.0                 },
+      {Units::grams                   ,   1.0, 0.001               },
+      {Units::milligrams              ,   1.0, 0.000001            },
+      {Units::pounds                  ,   1.0, pound_kg            },
+      {Units::ounces                  ,   1.0, ounce_kg            },
+      {Units::imperial_pounds         ,   1.0, pound_kg            },
+      {Units::imperial_ounces         ,   1.0, ounce_kg            },
+      // === Volume ===
+      {Units::liters                  ,   1.0,   1.0               },
+      {Units::milliliters             ,   1.0,   0.001             },
+      {Units::centiliters             ,   1.0,   0.01              },
+      {Units::hectoliters             ,   1.0, 100.0               },
+      {Units::us_barrels              ,   1.0, 117.347765304       },
+      {Units::us_gallons              ,   1.0, usGallon_l          },
+      {Units::us_quarts               ,   1.0,   0.946352946       },
+      {Units::us_pints                ,   1.0,   0.473176473       },
+      {Units::us_cups                 ,   1.0,   0.2365882365      }, // Half a pint
+      {Units::us_fluidOunces          ,   1.0, usFluidOunce_l      },
+      {Units::us_tablespoons          ,   1.0,   0.01478676478125  }, // Half a fluid ounce
+      {Units::us_teaspoons            ,   1.0,   0.00492892159375  }, // One sixth of a fluid ounce
+      {Units::imperial_barrels        ,   1.0, 163.65924           }, // 36 gallons
+      {Units::imperial_gallons        ,   1.0,   4.54609           },
+      {Units::imperial_quarts         ,   1.0,   1.1365225         },
+      {Units::imperial_pints          ,   1.0,   0.56826125        },
+      {Units::imperial_cups           ,   1.0,   0.284130625       }, // Half a pint
+      {Units::imperial_fluidOunces    ,   1.0,   0.0284130625      },
+      // Imperial spoons have no legal definition, so this is just the one we use, ie 1/2 and 1/8 of a fluid ounce
+      {Units::imperial_tablespoons    ,   1.0,   0.01420653125     },
+      {Units::imperial_teaspoons      ,   1.0,   0.0035516328125   },
+      // === Length ===
+      {Units::centimeters             ,   1.0,   1.0               },
+      {Units::millimeters             ,   1.0,   0.1               },
+      {Units::meters                  ,   1.0, 100.0               },
+      {Units::inches                  ,   1.0,   2.54              },
+      {Units::feet                    ,   1.0,  30.48              },
+      // === Count ===
+      {Units::numberOf                ,   1.0,   1.0               },
+      // === Temperature ===
+      {Units::celsius                 ,   1.0,   1.0               },
+      {Units::fahrenheit              ,  32.0,   0.0               },
+      {Units::fahrenheit              , 212.0, 100.0               },
+      {Units::fahrenheit              , -40.0, -40.0               },
+      // === Time ===
+      {Units::minutes                 ,   1.0,     1.0             },
+      {Units::seconds                 ,  60.0,     1.0             },
+      {Units::hours                   ,   1.0,    60.0             },
+      {Units::days                    ,   1.0,  1440.0             },
+      {Units::weeks                   ,   1.0, 10080.0             },
+      // === Color ===
+      // By definition, SRM is 12.7 times the absorbance at 430nm and EBC is 25 times it.  See
+      // https://en.wikipedia.org/wiki/Standard_Reference_Method
+      {Units::srm                     ,   1.0,  1.0                },
+      {Units::ebc                     ,  25.0, 12.7                },
+      //
+      // There isn't an exact conversion for Lovibond, so we check against malts where the maltster gives both EBC and
+      // Lovibond.  These are the minima and maxima on the Weyermann specification sheets for:
+      //    - Munich Type 2         (https://morewine.com/cdn/shop/files/GS405-Specifications.pdf)
+      //    - CARAMUNICH Type 1     (https://cdn.shopify.com/s/files/1/0615/0291/4742/files/Weyermann_CARAMUNICHType1_Specification.pdf)
+      //    - CARAFA Special Type 3 (https://morewine.com/cdn/shop/files/GR693-Specifications.pdf)
+      //
+      {Units::lovibond                ,   8.0,   20.0 * 12.7 / 25.0, 0.01},
+      {Units::lovibond                ,   9.9,   25.0 * 12.7 / 25.0, 0.01},
+      {Units::lovibond                ,  30.6,   80.0 * 12.7 / 25.0, 0.01},
+      {Units::lovibond                ,  38.2,  100.0 * 12.7 / 25.0, 0.01},
+      {Units::lovibond                , 490.6, 1300.0 * 12.7 / 25.0, 0.01},
+      {Units::lovibond                , 566.0, 1500.0 * 12.7 / 25.0, 0.01},
+      // === Gravity ===
+      // See testPlatoAndBrix for a lot more on this
+      {Units::specificGravity         ,   1.05, 1.05               },
+      {Units::gravityPoints           ,  50.0,  1.05               },
+      {Units::plato                   ,  10.0,  1.0400, 0.0001     },
+      {Units::brix                    ,  10.0,  1.0400, 0.0001     },
+      // === Diastatic power ===
+      // Viking Malt gives these as equivalent for one of its base malts -- see
+      // https://static1.squarespace.com/static/5776113859cc68cf6ce129f1/t/5f0e659fd160317551928ec2/1594779129924/viking_FB.pdf
+      {Units::lintner                 ,   1.0,  1.0                },
+      {Units::wk                      , 300.0, 90.0, 0.01          },
+      // Both scales measure the same thing, so no diastatic power is 0 on both
+      {Units::wk                      ,   0.0,  0.0                },
+      // === Acidity and bitterness ===
+      {Units::pH                      ,   5.2,  5.2                },
+      {Units::ibu                     ,   1.0,  1.0                },
+      // === Carbonation ===
+      // An ideal gas at 0°C and 1 atmosphere is 22.414 l/mol (https://physics.nist.gov/cgi-bin/cuu/Value?mvolstd) and CO2
+      // is 44.0095 g/mol (https://webbook.nist.gov/cgi/cbook.cgi?ID=C124389)
+      {Units::carbonationVolumes      ,   1.0,  1.0                },
+      {Units::carbonationGramsPerLiter, 44.0095 / 22.414, 1.0, 0.003},
+      // === Mass fraction & mass concentration ===
+      {Units::partsPerMillionMass     ,   1.0,  1.0                },
+      {Units::partsPerBillionMass     ,   1.0,  0.001              },
+      {Units::milligramsPerLiter      ,   1.0,  1.0                },
+      // === Viscosity ===
+      {Units::centipoise              ,   1.0,  1.0                },
+      {Units::millipascalSecond       ,   1.0,  1.0                },
+      // === Specific heat capacity and heat capacity ===
+      // The tolerance on BTUs is because there are several slightly different definitions of a BTU (and of a calorie)
+      {Units::caloriesPerCelsiusPerGram, 1.0,  1.0                 },
+      {Units::joulesPerKelvinPerKg    , 1000.0, 1.0 / calorie_j    },
+      {Units::btuPerFahrenheitPerPound,   1.0, btu_j / (pound_kg * 5.0/9.0) / (1000.0 * calorie_j), 0.001},
+      {Units::kilocaloriesPerCelsius  ,   1.0,  1.0                },
+      {Units::joulesPerKelvin         , 1000.0, 1.0 / calorie_j    },
+      {Units::btuPerFahrenheit        ,   1.0, btu_j / (5.0/9.0) / (1000.0 * calorie_j), 0.001},
+      // === Volume per mass ===
+      {Units::litresPerKilogram       ,   1.0,    1.0              },
+      {Units::litresPerGram           ,   1.0, 1000.0              },
+      {Units::cubicMetersPerKilogram  ,   1.0, 1000.0              },
+      {Units::us_fluidOuncesPerOunce  ,   1.0, usFluidOunce_l / ounce_kg},
+      {Units::us_quartsPerPound       ,   4.0, usGallon_l     / pound_kg},
+      {Units::us_gallonsPerPound      ,   1.0, usGallon_l     / pound_kg},
+      {Units::us_gallonsPerOunce      ,   1.0, usGallon_l     / ounce_kg},
+      {Units::cubicFeetPerPound       ,   1.0, cubicFoot_l    / pound_kg},
+      // === Energy per volume ===
+      // We only have 4 significant figures for some of these
+      {Units::kilocaloriesPerLiter     ,  1.0, 1.0                 },
+      {Units::kilocaloriesPer50cl      ,  1.0, 1.0 / 0.5           },
+      {Units::kilocaloriesPer33cl      ,  1.0, 1.0 / 0.33          },
+      {Units::kilocaloriesPer25cl      ,  1.0, 1.0 / 0.25          },
+      {Units::kilocaloriesPer100ml     ,  1.0, 1.0 / 0.1           },
+      {Units::kilocaloriesPer16us_floz ,  1.0, 1.0 / (16.0 * usFluidOunce_l), 0.0005},
+      {Units::kilocaloriesPer12us_floz ,  1.0, 1.0 / (12.0 * usFluidOunce_l), 0.0005},
+      {Units::kilocaloriesPer20imp_floz,  1.0, 1.0 / 0.56826125             , 0.0005},
+      {Units::kilojoulesPer100ml       ,  1.0, 1.0 / (0.1 * calorie_j)     },
+   };
+
+   QStringList problems;
+   for (auto const & testCase : testCases) {
+      double const actual = testCase.unit.toCanonical(testCase.quantity).quantity;
+      if (std::abs(actual - testCase.expected) > std::max(std::abs(testCase.expected), 1e-6) * testCase.relativeTolerance) {
+         problems.append(QString{"%1 %2 is %3 but should be %4"}.arg(testCase.quantity)
+                                                                .arg(nameOf(testCase.unit))
+                                                                .arg(actual           , 0, 'g', 12)
+                                                                .arg(testCase.expected, 0, 'g', 12));
+      }
    }
+   // If you add a new unit, it needs to be in the list above
+   for (Unit const * const unit : Unit::getAllUnits()) {
+      if (std::ranges::none_of(testCases, [unit](TestCase const & testCase) { return &testCase.unit == unit; })) {
+         problems.append(QString{"%1 is not tested"}.arg(nameOf(*unit)));
+      }
+   }
+   QVERIFY(UnitTests::noProblems(problems));
+   return;
+}
+
+void MeasurementTests::testUnitNamesMatchFactors() {
+   using namespace Measurement;
+
+   /**
+    * \return Size, in canonical units, of an amount with or without a number in it -- eg "gal", "12floz" or "ft^3" -- or
+    *         \c std::nullopt if we can't parse it.
+    */
+   auto const sizeOf = [](QString const & text,
+                          SystemOfMeasurement const systemOfMeasurement,
+                          PhysicalQuantity const physicalQuantity) -> std::optional<double> {
+      if (physicalQuantity == PhysicalQuantity::Volume && text.endsWith("^3")) {
+         // Length is stored in cm, and there are 1,000 cubic centimeters in a liter
+         auto const & unitSystem = UnitSystem::getInstance(systemOfMeasurement, PhysicalQuantity::Length);
+         bool ok = false;
+         double const length_cm = unitSystem.qstringToSI(QString{"1 %1"}.arg(text.chopped(2)), *unitSystem.unit(), &ok).quantity;
+         return ok ? std::optional<double>{std::pow(length_cm, 3) / 1000.0} : std::nullopt;
+      }
+      auto const & unitSystem = UnitSystem::getInstance(systemOfMeasurement, physicalQuantity);
+      bool ok = false;
+      double const size = unitSystem.qstringToSI(text.at(0).isDigit() ? text : QString{"1 %1"}.arg(text),
+                                                 *unitSystem.unit(),
+                                                 &ok).quantity;
+      return ok ? std::optional<double>{size} : std::nullopt;
+   };
+
+   QStringList problems;
+   int numChecked = 0;
+   for (Unit const * const unit : Unit::getAllUnits()) {
+      PhysicalQuantity const physicalQuantity = unit->getPhysicalQuantity();
+      if (physicalQuantity != PhysicalQuantity::VolumePerMass && physicalQuantity != PhysicalQuantity::EnergyPerVolume) {
+         continue;
+      }
+      ++numChecked;
+
+      QStringList const parts = unit->getDisplayAbbreviation().split('/');
+      QVERIFY2(parts.size() == 2, qPrintable(nameOf(*unit)));
+      // We only have one type of "alternate" metric units, and it doesn't affect volume
+      SystemOfMeasurement const systemOfMeasurement =
+         unit->getUnitSystem().systemOfMeasurement == SystemOfMeasurement::MetricAlternate ?
+            SystemOfMeasurement::Metric : unit->getUnitSystem().systemOfMeasurement;
+
+      std::optional<double> numerator;
+      std::optional<double> denominator;
+      if (physicalQuantity == PhysicalQuantity::VolumePerMass) {
+         numerator   = sizeOf(parts[0], systemOfMeasurement, PhysicalQuantity::Volume);
+         denominator = sizeOf(parts[1], systemOfMeasurement, PhysicalQuantity::Mass  );
+      } else {
+         // We don't have units for energy on its own
+         numerator   = parts[0] == "kcal" ? std::optional<double>{1.0        } :
+                       parts[0] == "kJ"   ? std::optional<double>{1.0 / 4.184} : std::nullopt;
+         denominator = sizeOf(parts[1], systemOfMeasurement, PhysicalQuantity::Volume);
+      }
+      if (!numerator || !denominator) {
+         problems.append(QString{"%1: couldn't understand %2"}.arg(nameOf(*unit), unit->getDisplayAbbreviation()));
+         continue;
+      }
+
+      double const actual   = unit->toCanonical(1.0).quantity;
+      double const expected = *numerator / *denominator;
+      if (std::abs(actual - expected) > expected * 0.0005) {
+         problems.append(QString{"%1 is %2 but, from its name (%3), should be %4"}.arg(nameOf(*unit))
+                                                                                  .arg(actual  , 0, 'g', 12)
+                                                                                  .arg(unit->getDisplayAbbreviation())
+                                                                                  .arg(expected, 0, 'g', 12));
+      }
+   }
+   QVERIFY(UnitTests::noProblems(problems));
+   // Make sure we were actually testing something
+   QVERIFY(numChecked >= 17);
+   return;
+}
+
+void MeasurementTests::testDisplayAndReread() {
+   using namespace Measurement;
+
+   // Per comment in TestEnvironment, we're using a French locale, so this covers decimal commas etc
+   QStringList problems;
+   for (auto const & mapping : physicalQuantityStringMapping) {
+      auto const physicalQuantity = static_cast<PhysicalQuantity>(mapping.key);
+      // For most of these, we correct implausible values (see testInputCorrection), so we only want sensible ones.  For
+      // diastatic power, anything between 0 and 4.6 Lintner is shown as 0 WK (see testLowDiastaticPower).
+      std::vector<double> const canonicalQuantities =
+         physicalQuantity == PhysicalQuantity::Gravity              ? std::vector<double>{0.998, 1.0125, 1.05, 1.11} :
+         physicalQuantity == PhysicalQuantity::Acidity              ? std::vector<double>{3.2, 5.35, 7.0}            :
+         physicalQuantity == PhysicalQuantity::SpecificHeatCapacity ? std::vector<double>{0.1, 0.215, 1.0}           :
+         physicalQuantity == PhysicalQuantity::DiastaticPower       ? std::vector<double>{0.0, 25.0, 112.5, 160.0}   :
+                                                                      std::vector<double>{0.5, 1.125, 12.345, 1234.5};
+      for (UnitSystem const * const unitSystem : UnitSystem::getUnitSystems(physicalQuantity)) {
+         QList<std::optional<UnitSystem::RelativeScale>> scales{std::nullopt};
+         for (auto const relativeScale : unitSystem->getRelativeScales()) {
+            scales.append(relativeScale);
+         }
+         for (auto const & scale : scales) {
+            for (double const quantity : canonicalQuantities) {
+               Amount const amount{quantity, Unit::getCanonicalUnit(physicalQuantity)};
+               QString const displayed = unitSystem->displayAmount(amount, 9, scale);
+               bool ok = false;
+               double const reread = unitSystem->qstringToSI(displayed, *unitSystem->unit(), &ok).quantity;
+               // One unit in the last decimal place displayed can be quite a lot in, eg, barrels
+               if (!ok || std::abs(reread - quantity) > quantity * 1e-5) {
+                  problems.append(QString{"%1: %2 was displayed as \"%3\", which was read as %4"}
+                                  .arg(unitSystem->uniqueName)
+                                  .arg(quantity, 0, 'g', 12)
+                                  .arg(displayed)
+                                  .arg(ok ? QString::number(reread, 'g', 12) : "invalid"));
+               }
+            }
+         }
+      }
+   }
+   QVERIFY(UnitTests::noProblems(problems));
+   return;
+}
+
+void MeasurementTests::testLowDiastaticPower() {
+   using namespace Measurement;
+
+   // We used to show 0 Lintner (eg for crystal or roasted malt) as -16 WK, and then not accept that as valid input
+   auto const & unitSystem = UnitSystems::diastaticPower_WindischKolbach;
+   QCOMPARE(unitSystem.displayAmount({  0.0, Units::lintner}, 0), QString{"0 WK"});
+   QCOMPARE(unitSystem.displayAmount({  2.0, Units::lintner}, 0), QString{"0 WK"});
+   QCOMPARE(unitSystem.displayAmount({ 10.0, Units::lintner}, 0), QString{"19 WK"});
+   QCOMPARE(unitSystem.displayAmount({100.0, Units::lintner}, 0), QString{"334 WK"});
+
+   // Equally, 0 WK used to be read as 4.6 Lintner
+   bool ok = false;
+   QCOMPARE(unitSystem.qstringToSI("0 WK", Units::wk, &ok).quantity, 0.0);
+   QVERIFY(ok);
+   return;
+}
+
+void MeasurementTests::testTypicalAmountsAreReadable() {
+   using namespace Measurement;
+
+   //
+   // If we choose the wrong units, or get a conversion wrong, we end up showing very large or very small numbers.  Eg, we
+   // used to show a mash thickness of 1.25 qt/lb as 0.039 floz/oz.
+   //
+   struct TestCase {
+      char const * description;
+      double       quantity;
+      Unit const & unit;
+   };
+   QStringList problems;
+   for (auto const & testCase : {
+           TestCase{"Base malt"             , 5.0  , Units::kilograms                },
+           TestCase{"Hop addition"          , 28.0 , Units::grams                    },
+           TestCase{"Dry yeast"             , 11.5 , Units::grams                    },
+           TestCase{"Water salts"           , 5.0  , Units::grams                    },
+           TestCase{"Batch size"            , 20.0 , Units::liters                   },
+           TestCase{"Boil-off"              , 3.5  , Units::liters                   },
+           TestCase{"Liquid yeast"          , 125.0, Units::milliliters              },
+           TestCase{"Lactic acid"           , 5.0  , Units::milliliters              },
+           TestCase{"Glass diameter"        , 7.5  , Units::centimeters              },
+           TestCase{"Kettle diameter"       , 40.0 , Units::centimeters              },
+           TestCase{"Fermentation"          , 20.0 , Units::celsius                  },
+           TestCase{"Mash"                  , 67.0 , Units::celsius                  },
+           TestCase{"Hop stand"             , 15.0 , Units::minutes                  },
+           TestCase{"Boil"                  , 60.0 , Units::minutes                  },
+           TestCase{"Primary"               , 14.0 , Units::days                     },
+           TestCase{"Pale beer"             , 4.0  , Units::srm                      },
+           TestCase{"Stout"                 , 40.0 , Units::srm                      },
+           TestCase{"Original gravity"      , 1.050, Units::specificGravity          },
+           TestCase{"Pale malt"             , 140.0, Units::lintner                  },
+           TestCase{"Mash pH"               , 5.4  , Units::pH                       },
+           TestCase{"Bitterness"            , 35.0 , Units::ibu                      },
+           TestCase{"Carbonation"           , 2.4  , Units::carbonationVolumes       },
+           TestCase{"Calcium"               , 50.0 , Units::partsPerMillionMass      },
+           TestCase{"Sulfate"               , 350.0, Units::partsPerMillionMass      },
+           TestCase{"Wort viscosity"        , 1.5  , Units::centipoise               },
+           TestCase{"Stainless steel"       , 0.12 , Units::caloriesPerCelsiusPerGram},
+           TestCase{"Grain absorption"      , 1.0  , Units::litresPerKilogram        },
+           TestCase{"Mash thickness"        , 2.6  , Units::litresPerKilogram        },
+           TestCase{"Hop absorption"        , 7.0  , Units::litresPerKilogram        },
+           TestCase{"Calories"              , 450.0, Units::kilocaloriesPerLiter     },
+        }) {
+      for (UnitSystem const * const unitSystem : UnitSystem::getUnitSystems(testCase.unit.getPhysicalQuantity())) {
+         Amount const amount{testCase.quantity, testCase.unit};
+         double const displayed = unitSystem->quantityOfDisplayAmount(amount);
+         if (displayed < 0.1 || displayed >= 1000.0) {
+            problems.append(QString{"%1 (%2): %3"}.arg(testCase.description,
+                                                       unitSystem->uniqueName,
+                                                       unitSystem->displayAmount(amount, 4)));
+         }
+      }
+   }
+   QVERIFY(UnitTests::noProblems(problems));
+   return;
+}
+
+void MeasurementTests::testVolumePerMassDisplay() {
+   using namespace Measurement;
 
    struct DisplayTestCase {
       double       amount_LKg;
@@ -580,61 +863,6 @@ void MeasurementTests::testUnitsAreSmallestToLargest() {
             previous = unit;
          }
       }
-   }
-   return;
-}
-
-void MeasurementTests::testVolumePerMassScalesUpdate() {
-   using namespace Measurement;
-   using RelativeScale = UnitSystem::RelativeScale;
-
-   auto const & unitSystemSettingName = getSettingsNameUnitSystem(PhysicalQuantity::VolumePerMass);
-   QVariant const originalUnitSystem    = PersistentSettings::value_ck(unitSystemSettingName);
-   QVariant const originalConfigVersion = PersistentSettings::value_ck(PersistentSettings::Names::config_version);
-   auto const restoreSettings = qScopeGuard([&]() {
-      for (auto const fieldName : {"lineEdit_grainAbsorption", "lineEdit_hopAbsorptionLeaf", "lineEdit_hopAbsorptionPellet"}) {
-         SmartAmounts::setForcedRelativeScale      ("EquipmentEditor", fieldName, std::nullopt);
-         SmartAmounts::setForcedSystemOfMeasurement("EquipmentEditor", fieldName, std::nullopt);
-      }
-      SmartAmounts::setForcedRelativeScale("MashStepEditor"    , "lineEdit_thickness", std::nullopt);
-      SmartAmounts::setForcedRelativeScale("MashStepTableModel", "WaterToGrain"      , std::nullopt);
-      if (originalUnitSystem.isValid()) {
-         PersistentSettings::insert_ck(unitSystemSettingName, originalUnitSystem);
-      } else {
-         PersistentSettings::remove_ck(unitSystemSettingName);
-      }
-      PersistentSettings::insert_ck(PersistentSettings::Names::config_version, originalConfigVersion);
-      Application::readSystemOptions();
-      return;
-   });
-
-   // Settings as they would have been written before we corrected the order of the units
-   PersistentSettings::insert_ck(PersistentSettings::Names::config_version, 1);
-   PersistentSettings::insert_ck(unitSystemSettingName, UnitSystems::volumePerMass_UsCustomary.uniqueName);
-   SmartAmounts::setForcedRelativeScale("MashStepEditor"    , "lineEdit_thickness"          , RelativeScale::Large ); // qt/lb
-   SmartAmounts::setForcedRelativeScale("MashStepTableModel", "WaterToGrain"                , RelativeScale::Small ); // ft^3/lb
-   SmartAmounts::setForcedRelativeScale("EquipmentEditor"   , "lineEdit_grainAbsorption"    , RelativeScale::Medium); // gal/lb
-   // This field is metric, so its setting should not be changed
-   SmartAmounts::setForcedSystemOfMeasurement("EquipmentEditor", "lineEdit_hopAbsorptionLeaf", SystemOfMeasurement::Metric);
-   SmartAmounts::setForcedRelativeScale      ("EquipmentEditor", "lineEdit_hopAbsorptionLeaf", RelativeScale::Small ); // m^3/kg
-
-   auto const chosenUnit = [](char const * const owningWindowName, char const * const fieldName) -> Unit const * {
-      auto const relativeScale = SmartAmounts::getForcedRelativeScale(owningWindowName, fieldName);
-      return relativeScale ? SmartAmounts::getUnitSystem(owningWindowName,
-                                                         fieldName,
-                                                         PhysicalQuantity::VolumePerMass).scaleUnit(*relativeScale) :
-                             nullptr;
-   };
-   // Second time around should not change anything, as we should only do the update once
-   for (int ii = 0; ii < 2; ++ii) {
-      Application::readSystemOptions();
-      QCOMPARE(chosenUnit("MashStepEditor"    , "lineEdit_thickness"          ), &Units::us_quartsPerPound     );
-      QCOMPARE(chosenUnit("MashStepTableModel", "WaterToGrain"                ), &Units::cubicFeetPerPound     );
-      QCOMPARE(chosenUnit("EquipmentEditor"   , "lineEdit_grainAbsorption"    ), &Units::us_gallonsPerPound    );
-      QCOMPARE(chosenUnit("EquipmentEditor"   , "lineEdit_hopAbsorptionLeaf"  ), &Units::cubicMetersPerKilogram);
-      QVERIFY(!chosenUnit("EquipmentEditor"   , "lineEdit_hopAbsorptionPellet"));
-      QCOMPARE(PersistentSettings::value_ck(PersistentSettings::Names::config_version).toInt(),
-               PersistentSettings::latestConfigVersion);
    }
    return;
 }
@@ -1005,16 +1233,16 @@ void MeasurementTests::testAmountParsing() {
 }
 
 void MeasurementTests::testUnitNamesAreUnique() {
-   for (auto const & [unitName, unit] : allUnits) {
+   for (Measurement::Unit const * const unit : Measurement::Unit::getAllUnits()) {
       Measurement::UnitSystem const & unitSystem = unit->getUnitSystem();
       auto const [foundUnit, remainder] = Measurement::Unit::splitUnitName(unit->getDisplayAbbreviation(), unitSystem);
       // NB: Need to compare pointers here, as operator== says US Customary and Imperial pounds (etc) are equal
-      QVERIFY2(foundUnit == unit, qPrintable(QString{"%1 (%2)"}.arg(unitName, unit->getDisplayAbbreviation())));
-      QVERIFY2(remainder.isEmpty(), unitName);
-      for (auto const & [otherUnitName, otherUnit] : allUnits) {
+      QVERIFY2(foundUnit == unit, qPrintable(QString{"%1 (%2)"}.arg(nameOf(*unit), unit->getDisplayAbbreviation())));
+      QVERIFY2(remainder.isEmpty(), qPrintable(nameOf(*unit)));
+      for (Measurement::Unit const * const otherUnit : Measurement::Unit::getAllUnits()) {
          if (otherUnit != unit && &otherUnit->getUnitSystem() == &unitSystem) {
             QVERIFY2(!unit->sharesNameWith(*otherUnit),
-                     qPrintable(QString{"%1 and %2"}.arg(unitName, otherUnitName)));
+                     qPrintable(QString{"%1 and %2"}.arg(nameOf(*unit), nameOf(*otherUnit))));
          }
       }
    }

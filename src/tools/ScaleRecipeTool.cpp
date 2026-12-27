@@ -22,6 +22,7 @@
 #include <QButtonGroup>
 
 #include "config.h"
+#include "config/PersistentSettings.h"
 #include "database/ObjectStoreWrapper.h"
 #include "qtModels/listModels/EquipmentListModel.h"
 #include "model/Boil.h"
@@ -38,7 +39,6 @@
 #include "model/RecipeAdditionYeast.h"
 #include "model/Water.h"
 #include "model/Yeast.h"
-#include "PersistentSettings.h"
 
 #ifdef MANUALLY_INCLUDE_MOC
    // Explicitly doing this include reduces potential problems with AUTOMOC when compiling with CMake

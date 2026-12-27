@@ -36,7 +36,7 @@
 #include "MainWindow.h"
 #include "OptionDialog.h"
 #include "StockWindow.h"
-#include "PersistentSettings.h"
+#include "config/PersistentSettings.h"
 #include "database/Database.h"
 #include "database/DatabaseSchemaHelper.h"
 #include "database/DefaultContentLoader.h"

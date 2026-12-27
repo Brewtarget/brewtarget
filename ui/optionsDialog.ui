@@ -54,7 +54,7 @@
         </widget>
        </item>
        <item row="1" column="1">
-        <widget class="QComboBox" name="dateComboBox">
+        <widget class="BtComboBoxEnum" name="comboBox_dateFormat">
          <property name="minimumSize">
           <size>
            <width>200</width>
@@ -91,7 +91,7 @@
            </widget>
           </item>
           <item row="0" column="2">
-           <widget class="BtComboBoxEnum" name="ibuFormulaComboBox"/>
+           <widget class="BtComboBoxEnum" name="comboBox_ibuFormula"/>
           </item>
           <item row="1" column="1" colspan="2">
            <widget class="InfoText" name="infoText_ibuFormula">
@@ -119,7 +119,7 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
            </widget>
           </item>
           <item row="2" column="2">
-           <widget class="BtComboBoxEnum" name="colorFormulaComboBox"/>
+           <widget class="BtComboBoxEnum" name="comboBox_colorFormula"/>
           </item>
          </layout>
         </widget>
@@ -252,7 +252,7 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
        <item>
         <layout class="QVBoxLayout" name="verticalLayout_14">
          <item>
-          <widget class="QComboBox" name="comboBox_lang">
+          <widget class="QComboBox" name="comboBox_language">
            <property name="sizeAdjustPolicy">
             <enum>QComboBox::AdjustToContents</enum>
            </property>
@@ -317,7 +317,7 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
            </widget>
           </item>
           <item>
-           <widget class="QComboBox" name="comboBox_engine"/>
+           <widget class="BtComboBoxEnum" name="comboBox_dbType"/>
           </item>
           <item>
            <widget class="QPushButton" name="pushButton_testConnection">
@@ -385,7 +385,7 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
          </property>
          <layout class="QHBoxLayout" name="horizontalLayout_5">
           <item>
-           <widget class="QComboBox" name="loggingLevelComboBox"/>
+           <widget class="BtComboBoxEnum" name="comboBox_loggingLevel"/>
           </item>
          </layout>
         </widget>
@@ -462,29 +462,6 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
          <property name="text">
           <string>Enable Automatic Snapshots</string>
          </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QGroupBox" name="groupBox_deleteBehavior">
-         <property name="title">
-          <string>Deleting a recipe</string>
-         </property>
-         <layout class="QVBoxLayout" name="verticalLayout_5">
-          <item>
-           <widget class="QRadioButton" name="radioButton_deleteAncestor">
-            <property name="text">
-             <string>Deletes all the snapshots too</string>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QRadioButton" name="radioButton_deleteDescendant">
-            <property name="text">
-             <string>Deletes only the recipe</string>
-            </property>
-           </widget>
-          </item>
-         </layout>
         </widget>
        </item>
        <item>

@@ -35,7 +35,8 @@
 #include <QTime>
 
 #include "config.h"
-#include "PersistentSettings.h"
+#include "config/PersistentSettings.h"
+#include "utils/EnumStringMapping.h"
 
 //
 // Anonymous namespace for constants, global variables and functions used only in this file
@@ -318,31 +319,32 @@ namespace {
 }
 
 
-QVector<Logging::LevelDetail> const Logging::levelDetails{
-   { Logging::LogLevel_DEBUG,   "DEBUG",   {"QObject", QT_TRANSLATE_NOOP("QObject", "Detailed (for debugging)")}},
-   { Logging::LogLevel_INFO,    "INFO",    {"QObject", QT_TRANSLATE_NOOP("QObject", "Normal"                  )}},
-   { Logging::LogLevel_WARNING, "WARNING", {"QObject", QT_TRANSLATE_NOOP("QObject", "Warnings and Errors only")}},
-   { Logging::LogLevel_ERROR,   "ERROR",   {"QObject", QT_TRANSLATE_NOOP("QObject", "Errors only"             )}}
+EnumStringMapping const Logging::levelStringMapping {
+   {Logging::LogLevel_DEBUG  , "DEBUG"  },
+   {Logging::LogLevel_INFO   , "INFO"   },
+   {Logging::LogLevel_WARNING, "WARNING"},
+   {Logging::LogLevel_ERROR  , "ERROR"  },
 };
 
-QString Logging::getStringFromLogLevel(const Logging::Level level) {
-   auto match = std::find_if(Logging::levelDetails.begin(),
-                             Logging::levelDetails.end(),
-                             [level](LevelDetail ld) {return ld.level == level;});
-   // It's a coding error if we couldn't find the level
-   Q_ASSERT(match != Logging::levelDetails.end());
+EnumDisplayNameMapping const Logging::levelDisplayNames {"QObject", {
+   {Logging::LogLevel_DEBUG  , QT_TRANSLATE_NOOP("QObject", "Detailed (for debugging)")},
+   {Logging::LogLevel_INFO   , QT_TRANSLATE_NOOP("QObject", "Normal"                  )},
+   {Logging::LogLevel_WARNING, QT_TRANSLATE_NOOP("QObject", "Warnings and Errors only")},
+   {Logging::LogLevel_ERROR  , QT_TRANSLATE_NOOP("QObject", "Errors only"             )},
+}};
 
-   return QString(match->name);
+QString Logging::getStringFromLogLevel(const Logging::Level level) {
+   // NB: We get called for every message we log, so we deliberately don't use EnumStringMapping::enumToValue here, as it
+   //     would log an error if it did not recognise the level, and we would end up going round in circles.
+   std::optional<QString> const name = Logging::levelStringMapping.enumAsIntToValue(level);
+   // It's a coding error if we couldn't find the level
+   Q_ASSERT(name);
+
+   return name.value_or("");
 }
 
 Logging::Level Logging::getLogLevelFromString(QString const name) {
-   auto match = std::find_if(Logging::levelDetails.begin(),
-                              Logging::levelDetails.end(),
-                              [name](LevelDetail ld) {return ld.name == name;});
-   // It's a coding error if we couldn't find the level
-   Q_ASSERT(match != Logging::levelDetails.end());
-
-   return match->level;
+   return Logging::levelStringMapping.stringToEnumOrNull<Logging::Level>(name).value_or(Logging::LogLevel_INFO);
 }
 
 Logging::Level Logging::getLogLevel() {

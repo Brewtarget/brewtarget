@@ -2304,11 +2304,11 @@ Daha yeni bir sürüme yükseltebilmeniz için %2 programını kapatmak üzere &
     </message>
     <message>
         <source>No Database</source>
-        <translation type="unfinished">Veritabanı Yok</translation>
+        <translation type="obsolete">Veritabanı Yok</translation>
     </message>
     <message>
         <source>SQLite</source>
-        <translation type="unfinished">SQLite</translation>
+        <translation type="obsolete">SQLite</translation>
     </message>
     <message>
         <source>Cannot create new DB schema in file &apos;%1&apos;.  File already exists!</source>
@@ -2316,7 +2316,7 @@ Daha yeni bir sürüme yükseltebilmeniz için %2 programını kapatmak üzere &
     </message>
     <message>
         <source>PostgreSQL</source>
-        <translation type="unfinished">PostgreSQL</translation>
+        <translation type="obsolete">PostgreSQL</translation>
     </message>
     <message>
         <source>%1 was unable to save something to its database.  This means that what you see on the screen might not match what is stored in the database, and any further changes you make might not be saved.
@@ -3991,26 +3991,6 @@ Yardıma ihtiyacınız varsa lütfen şu adreste bir kayıt açın: %1</translat
         <translation type="unfinished">IBU</translation>
     </message>
     <message>
-        <source>The volume the recipe would actually put in the fermenter, given its mash water, top-up water, boil-off and kettle losses.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The calculated volume is less than the target, so you would get less wort than the recipe expects.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The calculated volume is more than the target, so you would get more wort than the recipe expects.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>To fix this, check the pre-boil volume, the top-up water and the mash water.  (Auto-Adjust in the mash editor sets the mash water to give the pre-boil volume.)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>To fix this, check the pre-boil volume and the top-up water.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Calculated</source>
         <translation type="unfinished">Hesaplanan</translation>
     </message>
@@ -4020,6 +4000,26 @@ Yardıma ihtiyacınız varsa lütfen şu adreste bir kayıt açın: %1</translat
     </message>
     <message>
         <source>Change Kettle Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Calculated volume into fermenter: from mash water, top-up water, boil-off and kettle losses.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>⚠ Less than the stated target for the recipe.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>⚠ More than the stated target for the recipe.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check pre-boil volume, top-up water and mash water.  (Auto-Adjust in Mash Editor sets mash water to give pre-boil volume.)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check pre-boil volume and top-up water.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4939,6 +4939,10 @@ Başka hiçbir şeyi etkilemeden bunu yapabilmek için bu mayşenin o reçeteye 
 
 There may be more details in the log file, in %3</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No Database</source>
+        <translation type="unfinished">Veritabanı Yok</translation>
     </message>
 </context>
 <context>
@@ -6446,6 +6450,16 @@ If you want to use the data that is already there, try again and say No to trans
     <message>
         <source>This is not a BeerXML file.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The value %1 for &quot;%2&quot; in %3 cannot be read in.  It should be a whole number between %4 and %5.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>and %n more error(s) (see log file)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -9199,6 +9213,10 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
         <source>%1 (%2 = %3)</source>
         <translation type="unfinished">%1 (%2 = %3)</translation>
     </message>
+    <message>
+        <source>Wheat</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>YeastEditor</name>
@@ -11314,10 +11332,6 @@ Sekmeleri</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>The volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>The beer you can expect to package: the target volume, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11339,6 +11353,15 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Water added to the kettle before the boil.  Leave blank if there is none (or, for a recipe without a mash, to add enough to give the pre-boil volume)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How much beer you can expect to package.
+(Target volume minus what&apos;s left in the fermenter and in any aging/packaging vessels.)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -11993,15 +12016,15 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Deleting a recipe</source>
-        <translation type="unfinished">Bir reçeteyi silmek</translation>
+        <translation type="obsolete">Bir reçeteyi silmek</translation>
     </message>
     <message>
         <source>Deletes all the snapshots too</source>
-        <translation>Tüm anlık görüntüleri de siler</translation>
+        <translation type="vanished">Tüm anlık görüntüleri de siler</translation>
     </message>
     <message>
         <source>Deletes only the recipe</source>
-        <translation type="unfinished">Yalnızca reçeteyi siler</translation>
+        <translation type="obsolete">Yalnızca reçeteyi siler</translation>
     </message>
     <message>
         <source>&lt;qt&gt;

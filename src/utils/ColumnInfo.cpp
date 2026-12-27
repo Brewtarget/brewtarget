@@ -43,7 +43,12 @@ void ColumnInfo::setForcedSystemOfMeasurement(std::optional<Measurement::SystemO
 }
 
 void ColumnInfo::setForcedRelativeScale(std::optional<Measurement::UnitSystem::RelativeScale> const forcedScale) const {
-   SmartAmounts::setForcedRelativeScale(this->modelName, this->columnName, forcedScale);
+   // It's a coding error to call this for a column that does not hold a physical quantity
+   Q_ASSERT(this->typeInfo.fieldType && !std::holds_alternative<NonPhysicalQuantity>(*this->typeInfo.fieldType));
+   SmartAmounts::setForcedRelativeScale(this->modelName,
+                                        this->columnName,
+                                        ConvertToPhysicalQuantities(*this->typeInfo.fieldType),
+                                        forcedScale);
    return;
 }
 
@@ -57,7 +62,12 @@ std::optional<Measurement::SystemOfMeasurement> ColumnInfo::getForcedSystemOfMea
 }
 
 std::optional<Measurement::UnitSystem::RelativeScale> ColumnInfo::getForcedRelativeScale() const {
-   return SmartAmounts::getForcedRelativeScale(this->modelName, this->columnName);
+   if (!this->typeInfo.fieldType || std::holds_alternative<NonPhysicalQuantity>(*this->typeInfo.fieldType)) {
+      return std::nullopt;
+   }
+   return SmartAmounts::getForcedRelativeScale(this->modelName,
+                                               this->columnName,
+                                               ConvertToPhysicalQuantities(*this->typeInfo.fieldType));
 }
 
 std::optional<Measurement::NumDecimalPlaces> ColumnInfo::getForcedDecimalPlaces() const {

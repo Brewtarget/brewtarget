@@ -311,11 +311,12 @@ namespace {
    EnumStringMapping const BEER_XML_YEAST_TYPE_MAPPER {
       {Yeast::Type::Ale      , "Ale"      },
       {Yeast::Type::Lager    , "Lager"    },
-      {Yeast::Type::Other    , "Wheat"    }, // Wheat doesn't exist in BeerJSON and Other doesn't exist in BeerXML.  This is a bit of a bodge.
+      {Yeast::Type::Wheat    , "Wheat"    },
+      {Yeast::Type::Other    , "Ale<!--Other-->"}, // See comment below
       {Yeast::Type::Wine     , "Wine"     },
       {Yeast::Type::Champagne, "Champagne"},
-      // These other types are in BeerJSON but are not mentioned in the BeerXML 1.0 Standard.  They get an (extremely)
-      // approximate mapping when we write to BeerXML
+      // These types (and Other, which is above because entries have to be in the same order as the enum) are in BeerJSON but
+      // are not mentioned in the BeerXML 1.0 Standard.  They get an (extremely) approximate mapping when we write to BeerXML
       // Note that we include a comment here to ensure we don't have multiple mappings for the same strings
       {Yeast::Type::Bacteria    , "Ale<!--Bacteria-->"     },
       {Yeast::Type::Brett       , "Ale<!--Brett-->"        },

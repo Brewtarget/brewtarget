@@ -463,10 +463,38 @@ namespace {
    //»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»
    // Field mappings for cultures BeerJSON records - see schemas/beerjson/1.0/culture.json
    //»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»
+   /**
+    * \brief This is the same as \c Yeast::typeStringMapping, except for Wheat.
+    *
+    *        BeerJSON 1.0 does not have "wheat" as a culture type, so we have to write something else, otherwise the file
+    *        would not be valid.  "ale" is better than "other", because (a) it's true and (b) it's what we have seen used for
+    *        these yeasts in BeerJSON files (including in what used to be our own default content).
+    *
+    *        Because Ale comes before Wheat, reading "ale" gives Ale.
+    *
+    *        "wheat" is added in BeerJSON 3.0 (see https://github.com/beerjson/beerjson/issues/217) so, once we move to
+    *        that, we'll no longer need this, and can just use \c Yeast::typeStringMapping
+    */
+   EnumStringMapping const BEER_JSON_YEAST_TYPE_MAPPER {
+      {Yeast::Type::Ale         , "ale"          },
+      {Yeast::Type::Lager       , "lager"        },
+      {Yeast::Type::Wheat       , "ale"          },
+      {Yeast::Type::Other       , "other"        },
+      {Yeast::Type::Wine        , "wine"         },
+      {Yeast::Type::Champagne   , "champagne"    },
+      {Yeast::Type::Bacteria    , "bacteria"     },
+      {Yeast::Type::Brett       , "brett"        },
+      {Yeast::Type::Kveik       , "kveik"        },
+      {Yeast::Type::Lacto       , "lacto"        },
+      {Yeast::Type::Malolactic  , "malolactic"   },
+      {Yeast::Type::MixedCulture, "mixed-culture"},
+      {Yeast::Type::Pedio       , "pedio"        },
+      {Yeast::Type::Spontaneous , "spontaneous"  },
+   };
    std::initializer_list<JsonRecordDefinition::FieldDefinition> const BeerJson_YeastBase {
       // Type                                   XPath         Q_PROPERTY                        Value Decoder
       {JsonRecordDefinition::FieldType::String, "name"      , PropertyNames::NamedEntity::name, {}, Serialization::emptyString()},
-      {JsonRecordDefinition::FieldType::Enum  , "type"      , PropertyNames::Yeast::type      , &Yeast::typeStringMapping},
+      {JsonRecordDefinition::FieldType::Enum  , "type"      , PropertyNames::Yeast::type      , &BEER_JSON_YEAST_TYPE_MAPPER},
       {JsonRecordDefinition::FieldType::Enum  , "form"      , PropertyNames::Yeast::form      , &Yeast::formStringMapping},
       {JsonRecordDefinition::FieldType::String, "producer"  , PropertyNames::Yeast::laboratory},
       {JsonRecordDefinition::FieldType::String, "product_id", PropertyNames::Yeast::productId },

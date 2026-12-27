@@ -30,6 +30,7 @@
 #include <QMultiMap>
 #include <QObject>
 #include <QString>
+#include <QVector>
 
 #include "measurement/Amount.h"
 #include "measurement/PhysicalQuantity.h"
@@ -237,6 +238,12 @@ namespace Measurement {
        * \brief Returns the \c Measurement::UnitSystem to which this \c Measurement::Unit belongs.
        */
       Measurement::UnitSystem const & getUnitSystem() const;
+
+      /**
+       * \brief Get a list of all the units.  This is mostly useful for testing, as it means we can check something is true
+       *        for every unit, including any we add in future.
+       */
+      static QVector<Measurement::Unit const *> const & getAllUnits();
 
       /**
        * \brief Used by \c UnitSystem

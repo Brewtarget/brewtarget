@@ -37,10 +37,11 @@
 #include <QVariant>
 
 #include "Application.h"
-#include "PersistentSettings.h"
+#include "config/PersistentSettings.h"
 #include "database/BtSqlQuery.h"
 #include "database/Database.h"
 #include "database/DbTransaction.h"
+#include "database/DefaultContentLoader.h"
 #include "database/ObjectStoreTyped.h"
 #include "model/NamedEntity.h"
 #include "utils/AutoCompare.h"
@@ -4574,9 +4575,12 @@ namespace {
     *        least, we used for the maltster.  BeerJSON made the same change (in
     *        https://github.com/beerjson/beerjson/pull/135).  Who you bought something from is on the stock purchase.
     *
+    *        Yeast::Type::Wheat is reinstated -- see comments in model/Yeast.h.
+    *
     *        Also fix some errors in how we store money amounts for certain currencies, and in the default content
     *        (including repairing damaged accented characters in records read in from some versions of it, and
-    *        correcting the water and hop additions in some recipes).
+    *        correcting the water and hop additions in some recipes, and filling in missing hop notes and BJCP style
+    *        numbers).
     */
    bool migrate_to_25([[maybe_unused]] Database & db, BtSqlQuery & q) {
       if (!copyBoilingPointToSettings(q) || !logSuppliersToDrop(q)) {
@@ -4719,6 +4723,26 @@ namespace {
          {QString("UPDATE style SET fg_min = fg_min / 1000.0 WHERE fg_min > 900")},
          {QString("UPDATE style SET fg_max = fg_max / 1000.0 WHERE fg_max > 900")},
          {QString("UPDATE yeast SET max_temperature = 30 WHERE name = 'Spooky Saison' AND max_temperature < 0")},
+
+         //
+         // Now that we have a wheat yeast type again, we want to change back yeasts that we changed from 'Wheat' to 'other' in
+         // migrate_to_11 and migrate_to_12, plus ones subsequently read in from BeerXML (where "Wheat" also became 'other').
+         //
+         // We don't have a record of which yeasts these were, but we can recognise them by name.  (Most other yeasts of type
+         // 'other' are for cider, mead or sake.)  We deliberately don't look at any other types, because, eg, if a wheat
+         // yeast is of type 'ale' then that's how it was when it was read in, or it's what the user chose.
+         //
+         // See comment in model/Yeast.h for why we don't include ones for Berliner Weisse.
+         //
+         {QString("UPDATE yeast SET ytype = 'wheat' "
+                  "WHERE ytype = 'other' "
+                  "AND (lower(name) LIKE '%wheat%' "
+                    "OR lower(name) LIKE '%weizen%' "
+                    "OR lower(name) LIKE '%hefe%' "
+                    "OR lower(name) LIKE '%weiss%' "
+                    "OR lower(name) LIKE '%witbier%' "
+                    "OR lower(name) LIKE '%belgian wit%') "
+                  "AND lower(name) NOT LIKE '%berliner%'")},
       };
       //
       // In earlier versions of the code, it was possible to create a purchase with neither date ordered nor date
@@ -4789,7 +4813,8 @@ namespace {
              executeSqlQueries(q, stockPurchaseQueries) &&
              repairDefaultContentAccents(q) &&
              correctSuppliedMashes(q) &&
-             correctSuppliedExtractRecipes(q);
+             correctSuppliedExtractRecipes(q) &&
+             DefaultContentLoader::fillInMissingDetails(q); // Needs to be after repairDefaultContentAccents
    }
 
    //

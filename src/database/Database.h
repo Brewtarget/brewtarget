@@ -59,7 +59,6 @@ public:
    //! \brief Supported databases. I am not 100% sure I'm digging this
    //  solution, but this is more extensible than what I was doing previously
    enum class DbType {
-      // TODO: We should fix places in the code that rely on the actual values of this enum.  (Config file.)
       None      = 0,  // No Database -- a problem!
       SQLite    ,     // SQLite -- https://sqlite.org/
       PostgreSQL,     // PostgreSQL -- https://www.postgresql.org/
@@ -69,6 +68,18 @@ public:
     * \brief Mapping between \c Database::DbType and string values suitable for serialisation
     */
    static EnumStringMapping const dbTypeStringMapping;
+
+   /**
+    * \brief Read, from \c PersistentSettings, which type of database the user wants to use.  Note that this can be
+    *        different from what we're currently using, because a change here only takes effect when the program is
+    *        restarted.
+    *
+    * \return Never returns \c DbType::None.  If there is no (valid) setting, then we default to \c DbType::SQLite.
+    */
+   static DbType getConfiguredDbType();
+
+   //! \brief Write, to \c PersistentSettings, which type of database the user wants to use
+   static void setConfiguredDbType(DbType const dbType);
 
    /*!
     * \brief Localised names of \c Database::DbType values suitable for displaying to the end user

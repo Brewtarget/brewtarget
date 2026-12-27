@@ -22,7 +22,7 @@
 #include <QSet>
 #include <QUndoCommand>
 
-#include "PersistentSettings.h"
+#include "config/PersistentSettings.h"
 #include "measurement/Measurement.h"
 #include "measurement/PhysicalConstants.h"
 #include "model/Equipment.h"

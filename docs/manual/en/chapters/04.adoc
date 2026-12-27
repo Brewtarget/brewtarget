@@ -128,7 +128,6 @@ Default location* to choose a different folder.  You can also see where the log 
 The options for snapshots, which are described in Chapter 2:
 
 * *Enable Automatic Snapshots*: whether to take a snapshot of a recipe the first time you change it after brewing it;
-* *Deleting a recipe*: whether this *Deletes all the snapshots too*, or *Deletes only the recipe*;
 * *Show snapshots by default*: whether to show snapshots in the recipe tree without having to ask.
 
 === Default Values

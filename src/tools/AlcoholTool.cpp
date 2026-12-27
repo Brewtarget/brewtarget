@@ -26,10 +26,10 @@
 #include <QWidget>
 
 #include "calculations/Algorithms.h"
+#include "config/PersistentSettings.h"
 #include "widgets/SmartLabel.h"
 #include "widgets/SmartLineEdit.h"
 #include "Localization.h"
-#include "PersistentSettings.h"
 #include "measurement/SystemOfMeasurement.h"
 #include "widgets/ToggleSwitch.h"
 

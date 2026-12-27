@@ -40,8 +40,8 @@
 #include <QtTest/QtTest>
 
 #include "config.h"
+#include "config/PersistentSettings.h"
 #include "database/BtSqlQuery.h"
-#include "PersistentSettings.h"
 #include "database/Database.h"
 #include "database/DatabaseSchemaHelper.h"
 #include "database/DbTransaction.h"
@@ -59,6 +59,7 @@
 #include "model/RecipeAdditionMisc.h"
 #include "model/RecipeUtils.h"
 #include "model/StockPurchaseHop.h"
+#include "serialization/json/beerJson/BeerJson.h"
 #include "serialization/json/dotBeer/DotBeer.h"
 #include "unitTests/TestData.h"
 #include "unitTests/TestEnvironment.h"
@@ -553,6 +554,8 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
       QVERIFY2(numRows > 0, qPrintable(QString{"No rows in %1 before upgrade"}.arg(tableName)));
       rowCountsBefore.insert(tableName, numRows);
    }
+   int const numOldWheatYeasts = countRows(connection, "yeast WHERE ytype = 'Wheat'");
+   QVERIFY(numOldWheatYeasts > 0);
 
    //
    // This is the main thing we are testing!  We do it in two stages so that we can set up some data to test the
@@ -923,6 +926,34 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
                        {false, name, false, name}));
    }
 
+   //
+   // A hop and a style that are missing details we should fill in -- see DefaultContentLoader::fillInMissingDetails (which has
+   // its own test in testFillInMissingDetails, so here we just need to know that it gets called)
+   //
+   QVERIFY(runQuery(connection,
+                    "INSERT INTO hop (name, deleted, origin, substitutes, alpha_pct, cohumulone_pct, "
+                                     "total_oil_ml_per_100g, humulene_pct, myrcene_pct) "
+                    "VALUES ('Adeena', ?, 'United States of America (USA)', 'Hallertau Mittelfruh, Styrian Golding', "
+                            "4.3, 36, 1, 38, 28.5)",
+                    {false}));
+   QVERIFY(runQuery(connection,
+                    "INSERT INTO style (name, deleted, category, style_guide) "
+                    "VALUES ('American Light Lager', ?, 'Standard American Beer', 'BJCP2021')",
+                    {false}));
+
+   //
+   // At this point, the wheat yeasts in the old database are of type 'other', which should get corrected.  We also need some
+   // that should stay as 'other'.
+   //
+   QCOMPARE(countRows(connection, "yeast WHERE ytype = 'other'"), numOldWheatYeasts);
+   QVERIFY(runQuery(connection, "UPDATE yeast SET ytype = 'other' WHERE ytype = 'wine' OR name LIKE '%Berliner%'"));
+   int const numNonWheatOtherYeasts = countRows(connection, "yeast WHERE ytype = 'other'") - numOldWheatYeasts;
+   QVERIFY(countRows(connection, "yeast WHERE ytype = 'other' AND name LIKE '%Berliner%'") > 0);
+   QVERIFY(numNonWheatOtherYeasts > countRows(connection, "yeast WHERE ytype = 'other' AND name LIKE '%Berliner%'"));
+   // And we shouldn't change things that aren't 'other', even if they have "wheat" in their name
+   int const numAleYeasts = countRows(connection, "yeast WHERE ytype = 'ale'");
+   QVERIFY(countRows(connection, "yeast WHERE ytype = 'ale' AND name LIKE '%Wheat%'") > 0);
+
    QVERIFY(DatabaseSchemaHelper::migrate(Database::instance(Database::DbType::SQLite),
                                          lastSchemaVersionWithMashTunFigures,
                                          firstSchemaVersionWithHopAbsorption,
@@ -1284,6 +1315,18 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    QVERIFY(packetSizeCheck.next());
    QVERIFY2(packetSizeCheck.value(0).toInt() == 0,
             "Upgraded yeasts should have no packet size and a packet size unit of kilograms");
+
+   //
+   // The yeasts that were of type 'Wheat' in the old database should be 'wheat' again, and other yeasts should not have
+   // changed type -- see migrate_to_25.
+   //
+   QCOMPARE(countRows(connection, "yeast WHERE ytype = 'wheat'"), numOldWheatYeasts     );
+   QCOMPARE(countRows(connection, "yeast WHERE ytype = 'other'"), numNonWheatOtherYeasts);
+   QCOMPARE(countRows(connection, "yeast WHERE ytype = 'ale'"  ), numAleYeasts          );
+
+   QCOMPARE(countRows(connection, "hop WHERE name = 'Adeena' AND notes LIKE 'Adeena is a cross between%'"), 1);
+   QCOMPARE(countRows(connection,
+                      "style WHERE style_guide = 'BJCP2021' AND category_number = '1' AND style_letter = 'A'"), 1);
 
    //
    // Fermentables with no yield should have been given a fine grind yield of 0, and others left alone -- see
@@ -1869,6 +1912,87 @@ void DatabaseTests::testFailedDefaultContentTidyUp() {
 
    for (auto const & recipe : recipes) {
       ObjectStoreWrapper::hardDelete(*recipe);
+   }
+   return;
+}
+
+void DatabaseTests::testFillInMissingDetails() {
+   QSqlDatabase db = Database::instance().sqlDatabase();
+
+   //
+   // The BeerJSON files we used to supply are how these hops and styles got into users' databases, so we use them here
+   //
+   QDir const testDataDir{CONFIG_TEST_DATA_DIR};
+   for (char const * const fileName : {"beerJson/OldDefaultContent002-BJCP_2021_Styles.json",
+                                       "beerJson/OldDefaultContent003-Ingredients-Hops-Yeasts.json"}) {
+      QString message;
+      QTextStream messageAsStream{&message};
+      QVERIFY2(BeerJson::import("", testDataDir.filePath(fileName), messageAsStream), qPrintable(message));
+   }
+   QString const noNotes  {"hop WHERE (notes IS NULL OR notes = '')"};
+   QString const noNumbers{"style WHERE style_guide = 'BJCP2021' "
+                           "AND (category_number IS NULL OR category_number = '') "
+                           "AND (style_letter    IS NULL OR style_letter    = '')"};
+   int const numHops   = countRows(db, noNotes  );
+   int const numStyles = countRows(db, noNumbers);
+   QVERIFY(numHops   > 200);
+   QVERIFY(numStyles > 100);
+
+   //
+   // These changes should not stop us filling in what's missing: updating alpha and beta for this year's harvest, and having
+   // had a number put on the end of the name because there was already something else with the same name
+   //
+   QVERIFY(runQuery(db, "UPDATE hop SET alpha_pct = 5.1, beta_pct = 3.9 WHERE name = 'Adeena'"));
+   QVERIFY(runQuery(db, "UPDATE hop   SET name = 'Admiral (1)'      WHERE name = 'Admiral'"));
+   QVERIFY(runQuery(db, "UPDATE style SET name = 'American IPA (1)' WHERE name = 'American IPA'"));
+
+   //
+   // Things we should leave alone: 5 hops and 4 styles
+   //
+   QVERIFY(runQuery(db, "UPDATE hop SET notes = 'My notes'         WHERE name = 'Cascade'"));
+   QVERIFY(runQuery(db, "UPDATE hop SET name  = 'My Centennial'    WHERE name = 'Centennial'"));
+   QVERIFY(runQuery(db, "UPDATE hop SET cohumulone_pct = 1.23      WHERE name = 'Citra'"));
+   QVERIFY(runQuery(db, "UPDATE hop SET substitutes = 'My choice'  WHERE name = 'Chinook'"));
+   QVERIFY(runQuery(db, "INSERT INTO hop (name, deleted, alpha_pct) VALUES ('Amarillo (7)', ?, 8.0)", {false}));
+   QVERIFY(runQuery(db, "UPDATE style SET category_number = '99'   WHERE name = 'American Lager'"));
+   QVERIFY(runQuery(db, "UPDATE style SET style_letter    = 'Z'    WHERE name = 'Cream Ale'"));
+   QVERIFY(runQuery(db, "UPDATE style SET category = 'My category' WHERE name = 'Festbier'"));
+   QVERIFY(runQuery(db, "UPDATE style SET style_guide = 'My guide' WHERE name = 'Weissbier'"));
+   for (char const * const changed : {"hop   WHERE notes = 'My notes'",
+                                      "hop   WHERE name = 'My Centennial'",
+                                      "hop   WHERE name = 'Citra' AND cohumulone_pct = 1.23",
+                                      "hop   WHERE name = 'Chinook' AND substitutes = 'My choice'",
+                                      "hop   WHERE name = 'Adeena' AND alpha_pct = 5.1",
+                                      "hop   WHERE name = 'Admiral (1)'",
+                                      "style WHERE name = 'American IPA (1)'",
+                                      "style WHERE category_number = '99'",
+                                      "style WHERE style_letter = 'Z'",
+                                      "style WHERE name = 'Festbier' AND category = 'My category'",
+                                      "style WHERE name = 'Weissbier' AND style_guide = 'My guide'"}) {
+      // Make sure what we just did actually had an effect
+      QVERIFY2(countRows(db, changed) == 1, changed);
+   }
+
+   // It should not matter if we do this more than once
+   for (int ii = 0; ii < 2; ++ii) {
+      BtSqlQuery query{db};
+      QVERIFY(DefaultContentLoader::fillInMissingDetails(query));
+
+      QCOMPARE(countRows(db, noNotes), 4);
+      QCOMPARE(countRows(db, noNotes + " AND name IN ('My Centennial', 'Citra', 'Chinook', 'Amarillo (7)')"), 4);
+      QCOMPARE(countRows(db, "hop WHERE name = 'Cascade' AND notes = 'My notes'"), 1);
+      QCOMPARE(countRows(db, "hop WHERE name = 'Adeena' AND notes LIKE 'Adeena is a cross between%'"
+                             " AND alpha_pct = 5.1 AND beta_pct = 3.9"), 1);
+      QCOMPARE(countRows(db, "hop WHERE name = 'Admiral (1)' AND notes LIKE '%Admiral%'"), 1);
+
+      QCOMPARE(countRows(db, noNumbers), 1);
+      QCOMPARE(countRows(db, noNumbers + " AND name = 'Festbier'"), 1);
+      QCOMPARE(countRows(db, "style WHERE category_number = '99' AND (style_letter IS NULL OR style_letter = '')"), 1);
+      QCOMPARE(countRows(db, "style WHERE style_letter = 'Z' AND (category_number IS NULL OR category_number = '')"), 1);
+      QCOMPARE(countRows(db, "style WHERE style_guide = 'My guide' AND "
+                             "(category_number IS NULL OR category_number = '')"), 1);
+      QCOMPARE(countRows(db, "style WHERE name = 'American IPA (1)' AND category_number = '21' AND style_letter = 'A'"), 1);
+      QCOMPARE(countRows(db, "style WHERE name = 'Hazy IPA' AND category_number = '21' AND style_letter = 'C'"), 1);
    }
    return;
 }

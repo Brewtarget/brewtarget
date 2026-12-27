@@ -56,8 +56,8 @@ namespace {
 
    // .:TBD:. See if we can eliminate all this and get compile-time checking benefits
    //
-   // We sometimes want to be able to access RelativeScale enum values via a string name (eg in persistent settings
-   // files) so it's useful to be able to map between them.  There is some functionality built in to Qt to do this via
+   // We sometimes want to be able to access RelativeScale enum values via a string name (eg in log messages) so it's
+   // useful to be able to map between them.  There is some functionality built in to Qt to do this via
    // QMetaEnum, but this is at the cost of inheriting from QObject, which seems overkill here.  Alternatively, we could
    // use Magic Enum C++ -- see https://github.com/Neargye/magic_enum -- at the cost of having to convert between
    // std::string and QString.  For the moment, this more manual approach seems appropriate to the scale of what we
@@ -398,6 +398,15 @@ Measurement::Unit const * Measurement::UnitSystem::scaleUnit(Measurement::UnitSy
    return this->pimpl->getUnitForRelativeScale(scale);
 }
 
+std::optional<Measurement::UnitSystem::RelativeScale> Measurement::UnitSystem::relativeScaleOf(Measurement::Unit const & unit) const {
+   for (auto const & [relativeScale, scaleUnit] : this->pimpl->scaleToUnit.asKeyValueRange()) {
+      if (scaleUnit == &unit) {
+         return relativeScale;
+      }
+   }
+   return std::nullopt;
+}
+
 Measurement::Unit const * Measurement::UnitSystem::thicknessUnit() const {
    return this->pimpl->thickness;
 }
@@ -454,10 +463,6 @@ QString Measurement::UnitSystem::getUniqueName(Measurement::UnitSystem::Relative
    // It's a coding error if we define a name for a RelativeScale (in which case EnumStringMapping::enumToValue will
    // log an error and throw an exception).
    return relativeScaleToName[relativeScale];
-}
-
-std::optional<Measurement::UnitSystem::RelativeScale> Measurement::UnitSystem::getScaleFromUniqueName(QString relativeScaleAsString) {
-   return relativeScaleToName.stringToEnumOrNull<Measurement::UnitSystem::RelativeScale>(relativeScaleAsString);
 }
 
 template<class S>

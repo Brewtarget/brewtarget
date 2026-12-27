@@ -31,9 +31,9 @@
 
 #include "Html.h"
 #include "Localization.h"
-#include "PersistentSettings.h"
 #include "calculations/ColorMethods.h"
 #include "calculations/IbuMethods.h"
+#include "config/PersistentSettings.h"
 #include "measurement/Measurement.h"
 #include "model/BrewLog.h"
 #include "model/Equipment.h"

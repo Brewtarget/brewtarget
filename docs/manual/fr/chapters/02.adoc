@@ -146,8 +146,8 @@ dans les options.  Le même menu propose aussi :
 Vous pouvez aussi relier des recettes existantes entre elles, l'une étant un instantané de l'autre, avec
 menu:Outils[Ancêtres].
 
-L'option *Suppression d'une recette*, dans le même onglet des options, indique si la suppression d'une recette supprime
-aussi ses instantanés.
+Quand vous supprimez une recette, ses instantanés, et tous leurs journaux de brassage, sont supprimés aussi.  {app-name}
+vous indique leur nombre avant que vous confirmiez.  Si vous voulez les garder, utilisez d'abord *Détacher la recette*.
 
 === Inventaire
 

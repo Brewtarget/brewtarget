@@ -56,7 +56,8 @@ public:
     * \param displayNameMapping Localised displayable names for the enum values
     * \param typeInfo           Mainly used to determine whether this is an optional enum
     * \param restrictTo         If specified, then, instead of offering all the enum values in \c nameMapping /
-    *                           \c displayNameMapping, the combo box should show only the values in the supplied list.
+    *                           \c displayNameMapping, the combo box should show only the values in the supplied list,
+    *                           in the order they are in that list.
     *                           This is useful eg for offering a choice of \c Measurement::PhysicalQuantity values for a
     *                           \c Measurement::ChoiceOfPhysicalQuantity value.
     * \param controlledFields   If specified, then this is, usually, the single other field whose
@@ -74,6 +75,19 @@ public:
              TypeInfo               const & typeInfo,
              std::vector<int>  const * restrictTo = nullptr,
              std::vector<SmartLineEdit *> controlledFields = {});
+
+   /**
+    * \brief Alternate version of \c init for when the enum is not a property of a model class (eg because it's something
+    *        we store in \c PersistentSettings), and thus we don't have a \c TypeInfo.  In this case, the enum is
+    *        never optional and there are no controlled fields.  Other parameters are as above.  Usually called via
+    *        \c BT_COMBO_BOX_INIT_FS macro.
+    */
+   void init(char const * const editorName,
+             char const * const comboBoxName,
+             char const * const comboBoxFqName,
+             EnumStringMapping      const & nameMapping,
+             EnumDisplayNameMapping const & displayNameMapping,
+             std::vector<int>  const * restrictTo = nullptr);
 
    /**
     * \brief For the case where we have a controlledField (see last parameter to \c init above), we want to be able to
@@ -240,6 +254,31 @@ private:
                             enumFqPrefix##StringMapping,                                         \
                             enumFqPrefix##DisplayNames,                                          \
                             modelClass::typeLookup.getType(PropertyNames::modelClass::propertyName))
+
+/**
+ * \brief Alternate version of \c BT_COMBO_BOX_INIT for when there is no \c modelClass.  Eg instead of writing:
+ *
+ *           this->comboBox_dateFormat->init("OptionDialog",
+ *                                           "comboBox_dateFormat",
+ *                                           "OptionDialog->comboBox_dateFormat",
+ *                                           Localization::numericDateFormatStringMapping,
+ *                                           Localization::numericDateFormatDisplayNames)
+ *
+ *        you write:
+ *
+ *           BT_COMBO_BOX_INIT_FS(OptionDialog, comboBox_dateFormat, Localization::numericDateFormat);
+ *
+ *        As with \c SMART_FIELD_INIT_FS, the _FS in the name stands for "free-standing".
+ *
+ * \param ... If present, this is the \c restrictTo parameter of \c BtComboBoxEnum::init
+ */
+#define BT_COMBO_BOX_INIT_FS(editorClass, comboBoxName, enumFqPrefix, ...) \
+   this->comboBoxName->init(#editorClass,                                  \
+                            #comboBoxName,                                 \
+                            #editorClass "->" #comboBoxName,               \
+                            enumFqPrefix##StringMapping,                   \
+                            enumFqPrefix##DisplayNames                     \
+                            __VA_OPT__(, __VA_ARGS__))
 
 /**
  * \brief Alternate version of \c BT_COMBO_BOX_INIT for when we have Measurement::ChoiceOfPhysicalQuantity

@@ -632,6 +632,10 @@ Measurement::PhysicalQuantity Measurement::Unit::getPhysicalQuantity() const {
    return this->pimpl->m_unitSystem.getPhysicalQuantity();
 }
 
+QVector<Measurement::Unit const *> const & Measurement::Unit::getAllUnits() {
+   return listOfAllUnits;
+}
+
 Measurement::UnitSystem const & Measurement::Unit::getUnitSystem() const {
    return this->pimpl->m_unitSystem;
 }
@@ -879,7 +883,7 @@ namespace Measurement::Units {
    Unit const us_fluidOunces      {Measurement::UnitSystems::volume_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "floz"), QT_TRANSLATE_NOOP("QObject", "fluid ounce|fluid ounces")}, defaultSanitiser,   0.029573529564112 , &liters}; // 1/16 of US pint
    Unit const us_tablespoons      {Measurement::UnitSystems::volume_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "tbsp"), QT_TRANSLATE_NOOP("QObject", "tbsps|tablespoon|tablespoons")}, defaultSanitiser,   0.014786764782056 , &liters}; // 1/2 US fluid ounce
    Unit const us_teaspoons        {Measurement::UnitSystems::volume_UsCustomary, {QT_TRANSLATE_NOOP("QObject", "tsp" ), QT_TRANSLATE_NOOP("QObject", "tsps|teaspoon|teaspoons")}, defaultSanitiser,   0.0049289215940186, &liters}; // 1/3 US tablespoon
-   Unit const imperial_barrels    {Measurement::UnitSystems::volume_Imperial   , {QT_TRANSLATE_NOOP("QObject", "bbl" ), QT_TRANSLATE_NOOP("QObject", "bbls|barrel|barrels")}, defaultSanitiser, 163.659             , &liters};
+   Unit const imperial_barrels    {Measurement::UnitSystems::volume_Imperial   , {QT_TRANSLATE_NOOP("QObject", "bbl" ), QT_TRANSLATE_NOOP("QObject", "bbls|barrel|barrels")}, defaultSanitiser, 163.65924           , &liters};
    Unit const imperial_gallons    {Measurement::UnitSystems::volume_Imperial   , {QT_TRANSLATE_NOOP("QObject", "gal" ), QT_TRANSLATE_NOOP("QObject", "gals|gallon|gallons")}, defaultSanitiser,   4.54609           , &liters}; // See https://en.wikipedia.org/wiki/Gallon
    Unit const imperial_quarts     {Measurement::UnitSystems::volume_Imperial   , {QT_TRANSLATE_NOOP("QObject", "qt"  ), QT_TRANSLATE_NOOP("QObject", "qts|quart|quarts")}, defaultSanitiser,   1.1365225         , &liters};
    Unit const imperial_pints      {Measurement::UnitSystems::volume_Imperial   , {QT_TRANSLATE_NOOP("QObject", "pt"  ), QT_TRANSLATE_NOOP("QObject", "pts|pint|pints")}, defaultSanitiser,   0.56826125        , &liters};
@@ -975,9 +979,19 @@ namespace Measurement::Units {
 
    // == Diastatic power ==
    Unit const lintner{Measurement::UnitSystems::diastaticPower_Lintner        , {QT_TRANSLATE_NOOP("QObject", "L" ), "Lintner"}, defaultSanitiser};
+   //
+   // Windisch-Kolbach units are the amount of maltose formed, in 30 minutes at 20°C, by the enzymes from 100g of malt --
+   // see https://en.wikipedia.org/wiki/Windisch%E2%80%93Kolbach_unit and
+   // https://www.mebak.org/en/methode/r-200-23-031/diastatic-power-of-malt/2675.  So, 0 WK means no diastatic power, the
+   // same as 0 Lintner, and negative values are meaningless.
+   //
+   // However, the usual conversion, WK = 3.5 × Lintner - 16, is only an approximation for malts that do have diastatic
+   // power, and doesn't work near 0.  So, we need to treat 0 as a special case, and, below about 4.6 Lintner, where the
+   // formula gives a negative number, we use 0 WK.
+   //
    Unit const wk     {Measurement::UnitSystems::diastaticPower_WindischKolbach, {QT_TRANSLATE_NOOP("QObject", "WK")}, defaultSanitiser,
-                      [](double const val_wk     ){return (val_wk + 16.0) / 3.5;},
-                      [](double const val_lintner){return (3.5 * val_lintner) - 16.0;},
+                      [](double const val_wk     ){return val_wk <= 0.0 ? 0.0 : (val_wk + 16.0) / 3.5;},
+                      [](double const val_lintner){return std::max(0.0, (3.5 * val_lintner) - 16.0);},
                       &lintner};
 
    // == Acidity ==
@@ -1096,6 +1110,7 @@ namespace Measurement::Units {
          {lovibond                      , "lovibond"                     },
          // == Density ===
          {specificGravity               , "specific_gravity"             },
+         {gravityPoints                 , "gravity_points"               },
          {plato                         , "plato"                        },
          {brix                          , "brix"                         },
          // == Diastatic power ==
@@ -1119,6 +1134,10 @@ namespace Measurement::Units {
          {caloriesPerCelsiusPerGram     , "calories_per_celsius_per_gram"},
          {joulesPerKelvinPerKg          , "joules_per_kelvin_per_kg"     },
          {btuPerFahrenheitPerPound      , "btu_per_fahrenheit_per_pound" },
+         // == Heat Capacity ==
+         {kilocaloriesPerCelsius        , "kilocalories_per_celsius"     },
+         {joulesPerKelvin               , "joules_per_kelvin"            },
+         {btuPerFahrenheit              , "btu_per_fahrenheit"           },
          // == Specific Volume ==
          {litresPerKilogram             , "litres_per_kilogram"          },
          {litresPerGram                 , "litres_per_gram"              },
@@ -1128,6 +1147,16 @@ namespace Measurement::Units {
          {us_gallonsPerOunce            , "us_gallons_per_ounce"         },
          {us_fluidOuncesPerOunce        , "us_fluid_ounces_per_ounce"    },
          {cubicFeetPerPound             , "cubic_feet_per_pound"         },
+         // == Energy Per Volume ==
+         {kilocaloriesPerLiter          , "kilocalories_per_liter"       },
+         {kilocaloriesPer50cl           , "kilocalories_per_50_cl"       },
+         {kilocaloriesPer33cl           , "kilocalories_per_33_cl"       },
+         {kilocaloriesPer25cl           , "kilocalories_per_25_cl"       },
+         {kilocaloriesPer100ml          , "kilocalories_per_100_ml"      },
+         {kilocaloriesPer16us_floz      , "kilocalories_per_16_us_floz"  },
+         {kilocaloriesPer12us_floz      , "kilocalories_per_12_us_floz"  },
+         {kilocaloriesPer20imp_floz     , "kilocalories_per_20_imp_floz" },
+         {kilojoulesPer100ml            , "kilojoules_per_100_ml"        },
       }
    };
 

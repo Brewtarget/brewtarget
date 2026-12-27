@@ -31,10 +31,10 @@
 
 #include <QToolButton>
 
+#include "config/PersistentSettings.h"
 #include "database/ObjectStoreWrapper.h"
 #include "MainWindow.h"
 #include "model/Ingredient.h"
-#include "PersistentSettings.h"
 #include "StockWindow.h"
 #include "utils/BtStringStream.h"
 #include "utils/CastAndConvert.h"

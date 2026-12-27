@@ -26,7 +26,6 @@
 
 #include <QApplication>
 #include <QCommandLineParser>
-#include <QDate>
 #include <QDebug>
 #include <QDir>
 #include <QLocale>
@@ -35,10 +34,10 @@
 
 #include "Application.h"
 #include "config.h"
+#include "config/PersistentSettings.h"
 #include "database/Database.h"
 #include "Localization.h"
 #include "Logging.h"
-#include "PersistentSettings.h"
 #include "serialization/xml/BeerXml.h"
 #include "utils/MetaTypes.h"
 
@@ -306,7 +305,6 @@ int main(int argc, char **argv) {
          return 1;
       }
       Database::instance().unload();
-      PersistentSettings::insert_ck(PersistentSettings::Names::converted, QDate().currentDate().toString());
 
       return 0;
    }

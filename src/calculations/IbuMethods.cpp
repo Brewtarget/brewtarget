@@ -36,11 +36,11 @@
 #include <qglobal.h> // For Q_ASSERT and Q_UNREACHABLE
 
 #include "calculations/Algorithms.h"
+#include "config/PersistentSettings.h"
 #include "measurement/Measurement.h"
 #include "measurement/PhysicalConstants.h"
 #include "measurement/Unit.h"
 #include "model/Fermentation.h"
-#include "PersistentSettings.h"
 
 namespace {
    //! Add this to a Celsius temperature to get Kelvin
@@ -1122,6 +1122,22 @@ namespace {
       return formulaInfos[index];
    }
 
+}
+
+//
+// NB: Numbers in the config file are always written with "." as the decimal separator, regardless of the user's locale, so
+//     we don't want to use Localization::toDouble to read them.  (In, eg, a German locale, it would read "0.125" as 125.)
+//
+double IbuMethods::getMashHopAdjustment() {
+   double constexpr defaultAdjustment = 0.0;
+   return PersistentSettings::value_ck<double>(PersistentSettings::Names::mashHopAdjustment,
+                                               defaultAdjustment).value_or(defaultAdjustment);
+}
+
+double IbuMethods::getFirstWortHopAdjustment() {
+   double constexpr defaultAdjustment = 1.1;
+   return PersistentSettings::value_ck<double>(PersistentSettings::Names::firstWortHopAdjustment,
+                                               defaultAdjustment).value_or(defaultAdjustment);
 }
 
 QString IbuMethods::localisedName_formula() { return QObject::tr("Formula"); }

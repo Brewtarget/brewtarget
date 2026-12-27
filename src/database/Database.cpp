@@ -62,10 +62,10 @@
 
 #include "Application.h"
 #include "config.h"
+#include "config/PersistentSettings.h"
 #include "database/BtSqlQuery.h"
 #include "database/DefaultContentLoader.h"
 #include "database/DatabaseSchemaHelper.h"
-#include "PersistentSettings.h"
 #include "utils/BtStringConst.h"
 #include "utils/EnumStringMapping.h"
 #include "utils/ErrorCodeToStream.h"
@@ -692,10 +692,12 @@ EnumStringMapping const Database::dbTypeStringMapping {
    {Database::DbType::PostgreSQL, "PostgreSQL"},
 };
 
-EnumDisplayNameMapping const Database::dbTypeDisplayNames {"Database", {
-      {Database::DbType::None      , QT_TRANSLATE_NOOP("Database", "No Database")},
-      {Database::DbType::SQLite    , QT_TRANSLATE_NOOP("Database", "SQLite"     )},
-      {Database::DbType::PostgreSQL, QT_TRANSLATE_NOOP("Database", "PostgreSQL" )},
+// We use the OptionDialog translation context because that is where these are shown (and, historically, where they were
+// defined, so we already have translations for them there)
+EnumDisplayNameMapping const Database::dbTypeDisplayNames {"OptionDialog", {
+      {Database::DbType::None      , QT_TRANSLATE_NOOP("OptionDialog", "No Database"     )},
+      {Database::DbType::SQLite    , QT_TRANSLATE_NOOP("OptionDialog", "SQLite (default)")},
+      {Database::DbType::PostgreSQL, QT_TRANSLATE_NOOP("OptionDialog", "PostgreSQL"      )},
 }};
 
 QString const Database::sqliteDbFileName = QStringLiteral("database.sqlite");
@@ -1014,6 +1016,23 @@ void Database::unload() {
    return;
 }
 
+Database::DbType Database::getConfiguredDbType() {
+   Database::DbType dbType = Database::DbType::SQLite;
+   PersistentSettings::readEnum(PersistentSettings::Names::databaseType,
+                                Database::dbTypeStringMapping,
+                                dbType,
+                                Database::DbType::SQLite);
+   // The user can't choose to have no database, so, if the config file somehow says "None", ignore it and use the default
+   return dbType == Database::DbType::None ? Database::DbType::SQLite : dbType;
+}
+
+void Database::setConfiguredDbType(Database::DbType const dbType) {
+   // It's a coding error to say we don't want a database
+   Q_ASSERT(dbType != Database::DbType::None);
+   PersistentSettings::insert_ck(PersistentSettings::Names::databaseType, Database::dbTypeStringMapping[dbType]);
+   return;
+}
+
 Database& Database::instance(Database::DbType dbType) {
    //
    // For the moment, with only two types of database supported, we don't do anything too sophisticated here, but we
@@ -1024,10 +1043,7 @@ Database& Database::instance(Database::DbType dbType) {
       // remember that value for future requests in case PersistentSettings changes (see comment at definition of
       // currentDbType).
       if (Database::DbType::None == currentDbType) {
-         currentDbType = static_cast<Database::DbType>(
-            PersistentSettings::value_ck(PersistentSettings::Names::dbType,
-                                         static_cast<int>(Database::DbType::SQLite)).toInt()
-         );
+         currentDbType = Database::getConfiguredDbType();
       }
       dbType = currentDbType;
    }

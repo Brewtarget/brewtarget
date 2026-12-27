@@ -19,13 +19,16 @@
 
 #include <QCoreApplication>
 
-#include "PersistentSettings.h"
+#include "config/PersistentSettings.h"
 #include "database/ObjectStoreWrapper.h"
 #include "model/Boil.h"
 #include "model/Equipment.h"
 #include "model/Fermentation.h"
 #include "model/Mash.h"
 #include "model/Style.h"
+
+// See "IMPORTANT NOTE ABOUT TRANSLATABLE STRINGS" in utils/CuriouslyRecurringTemplateBase.h
+class RecipeUtilsTranslations { Q_DECLARE_TR_FUNCTIONS(RecipeUtilsTranslations) };
 
 QList<std::shared_ptr<BrewLog>> RecipeUtils::brewLogsForRecipeAndAncestors(Recipe const & recipe) {
    QList<std::shared_ptr<BrewLog>> brewLogs = recipe.brewLogs();
@@ -160,6 +163,24 @@ void RecipeUtils::prepareForPropertyChange(NamedEntity & ne, BtStringConst const
 /**
  * \brief Turn automatic versioning on or off
  */
+QString RecipeUtils::deletionWarning(Recipe const & recipe) {
+   int const numSnapshots = recipe.ancestors().size();
+   int const numBrewLogs  = RecipeUtils::brewLogsForRecipeAndAncestors(recipe).size();
+
+   QString const snapshots = RecipeUtilsTranslations::tr("%n snapshot(s)", "", numSnapshots);
+   QString const brewLogs  = RecipeUtilsTranslations::tr("%n brew log(s)", "", numBrewLogs );
+
+   if (numSnapshots > 0 && numBrewLogs > 0) {
+      return RecipeUtilsTranslations::tr("Deleting this recipe also deletes %1 and %2.").arg(snapshots, brewLogs);
+   }
+   if (numSnapshots > 0 || numBrewLogs > 0) {
+      return RecipeUtilsTranslations::tr("Deleting this recipe also deletes %1.").arg(
+         numSnapshots > 0 ? snapshots : brewLogs
+      );
+   }
+   return QString{};
+}
+
 void RecipeUtils::setAutomaticVersioningEnabled(bool enabled) {
    PersistentSettings::insert_ck(PersistentSettings::Names::versioning, enabled);
    return;
@@ -200,9 +221,6 @@ RecipeUtils::SuspendRecipeCalcs::~SuspendRecipeCalcs() {
    this->m_recipe->setCalcsEnabled(this->m_savedCalcsEnabled);
    return;
 }
-
-// See "IMPORTANT NOTE ABOUT TRANSLATABLE STRINGS" in utils/CuriouslyRecurringTemplateBase.h
-class RecipeUtilsTranslations { Q_DECLARE_TR_FUNCTIONS(RecipeUtilsTranslations) };
 
 template<class NE> QList<Recipe *> RecipeUtils::recipesUsing(NE const & item) {
    return ObjectStoreWrapper::findAllMatching<Recipe>(

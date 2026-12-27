@@ -20,8 +20,8 @@
 #include <QString>
 #include <qglobal.h> // For Q_ASSERT and Q_UNREACHABLE
 
-#include "PersistentSettings.h"
 #include "calculations/Algorithms.h"
+#include "config/PersistentSettings.h"
 
 namespace {
    //
