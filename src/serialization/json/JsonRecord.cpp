@@ -17,11 +17,14 @@
 #include "serialization/json/JsonRecord.h"
 
 #include <cmath>
+#include <concepts>
 #include <cstdint>
+#include <limits>
 #include <optional>
 #include <string_view>
 #include <system_error>
 
+#include <boost/json/serialize.hpp>
 #include <boost/numeric/conversion/cast.hpp>
 
 #include <QDate>
@@ -50,6 +53,57 @@
 // Variables and constant definitions that we need only in this file
 //
 namespace {
+   /**
+    * \brief Read an integer from a JSON record, checking that it fits in the type we are going to store it in
+    *
+    *        We assume that the field is a number because this should have been enforced already by JSON schema
+    *        validation.  However, the schemas do not, in general, limit how big an integer can be.  A number that is
+    *        too big for us most likely means that something went rather wrong in whatever program created the file, so
+    *        we treat it as an error, rather than carry on with a value that is not what is in the file.
+    *
+    *        Boost.JSON does all the range checking for us, whichever of \c std::int64_t, \c std::uint64_t or \c double
+    *        it used to store the number (eg 5.0 and 5e0 are valid integers in JSON, but are stored as \c double).  Note
+    *        that:
+    *          - We have to ask for the type we actually want.  If we asked for, say, \c std::int64_t and then converted
+    *            it to \c int, there would be no check on the second step.
+    *          - We use the version of \c to_number that takes an error code because the other one throws an exception
+    *            if the number doesn't fit.
+    *
+    * \param recordDefinition
+    * \param fieldDefinition
+    * \param recordData
+    * \param userMessage Where to write an explanation for the user if there is an error
+    * \return The value, or \c std::nullopt if there was an error
+    */
+   template<std::integral T>
+   std::optional<T> readInteger(JsonRecordDefinition const & recordDefinition,
+                                JsonRecordDefinition::FieldDefinition const & fieldDefinition,
+                                boost::json::value const & recordData,
+                                QTextStream & userMessage) {
+      std::error_code errorCode;
+      T const value = recordData.to_number<T>(errorCode);
+      if (errorCode) {
+         QString const valueAsText = QString::fromStdString(boost::json::serialize(recordData));
+         qWarning() <<
+            Q_FUNC_INFO << "Cannot import" << recordDefinition.m_namedEntityClassName << "node" <<
+            fieldDefinition.xPath << "because" << valueAsText << "is not an integer between" <<
+            std::numeric_limits<T>::min() << "and" << std::numeric_limits<T>::max() << ":" << errorCode;
+         userMessage << QObject::tr(
+            "The value %1 for \"%2\" in %3 cannot be read in.  It should be a whole number between %4 and %5."
+         ).arg(
+            valueAsText,
+            fieldDefinition.xPath.asXPath_c_str(),
+            *recordDefinition.m_namedEntityClassName
+         ).arg(
+            std::numeric_limits<T>::min()
+         ).arg(
+            std::numeric_limits<T>::max()
+         );
+         return std::nullopt;
+      }
+      return value;
+   }
+
    /**
     * \brief Read value and unit fields from a JSON record
     *
@@ -481,9 +535,8 @@ SerializationRecordDefinition const & JsonRecord::recordDefinition() const {
             // The correct thing to do for general purpose handling is to assert is_number() and use the templated
             // to_number() function to get back the type WE want rather than Boost.JSON's internal storage type.
             //
-            // Of course, having extracted std::int64_t or std::uint64_t, we then just cast them to int and unsigned
-            // int.  This should be OK for the foreseeable future on the platforms we target and for the likely ranges
-            // of values that we're reading in.
+            // For integers, there is the added complication that the schemas do not put an upper limit on them, so a
+            // file that passes validation can still contain a number that doesn't fit in an int.  See readInteger().
             //
             switch (fieldDefinition.type) {
 
@@ -499,8 +552,14 @@ SerializationRecordDefinition const & JsonRecord::recordDefinition() const {
                case JsonRecordDefinition::FieldType::Int:
                   Q_ASSERT(container->is_number());
                   {
-                     int rawValue = container->to_number<std::int64_t>();
-                     parsedValue = Optional::variantFromRaw(rawValue, propertyIsOptional);
+                     auto const rawValue = readInteger<int>(this->m_recordDefinition,
+                                                            fieldDefinition,
+                                                            *container,
+                                                            userMessage);
+                     if (!rawValue) {
+                        return false;
+                     }
+                     parsedValue = Optional::variantFromRaw(*rawValue, propertyIsOptional);
                      parsedValueOk = true;
                   }
                   break;
@@ -508,8 +567,14 @@ SerializationRecordDefinition const & JsonRecord::recordDefinition() const {
                case JsonRecordDefinition::FieldType::UInt:
                   Q_ASSERT(container->is_number());
                   {
-                     unsigned int rawValue = container->to_number<std::uint64_t>();
-                     parsedValue = Optional::variantFromRaw(rawValue, propertyIsOptional);
+                     auto const rawValue = readInteger<unsigned int>(this->m_recordDefinition,
+                                                                     fieldDefinition,
+                                                                     *container,
+                                                                     userMessage);
+                     if (!rawValue) {
+                        return false;
+                     }
+                     parsedValue = Optional::variantFromRaw(*rawValue, propertyIsOptional);
                      parsedValueOk = true;
                   }
                   break;

@@ -257,5 +257,9 @@ finished and so on.  It calculates the efficiency into the kettle, the brewhouse
 shows them next to the figures the recipe predicted.  Use the brewhouse efficiency to correct the efficiency on the
 recipe for next time, and any shortfall in volumes to correct the losses in the equipment profile.
 
+Both efficiencies are the share of the fermentables' potential extract that you got.  So the efficiency into the kettle
+tells you how well the mash and sparge went, and the difference between the two is mostly what was left behind in the
+kettle.
+
 Once you have brewed a recipe, you may want to tick *Recipe Locked* on the Recipe tab, so that it can't be changed by
 accident.  To brew a variation, copy it and change the copy.

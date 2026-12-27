@@ -1476,8 +1476,8 @@ public:
     *        for the pre-boil gravity (\c recalcBoilGrav) and for the gravity of the wort that each hop addition sees
     *        (\c kettleGravity_sg and \c averageKettleGravity_sg).
     *
-    *        All amounts are after applying mash efficiency to sugars from starch, because the efficiency refers to how
-    *        much sugar we get into the fermenter.
+    *        Except where otherwise stated, amounts are after applying mash efficiency to sugars from starch, because
+    *        the efficiency refers to how much sugar we get into the fermenter.
     */
    struct KettleSugars {
       /**
@@ -1485,6 +1485,11 @@ public:
        *        before or at the start of the boil proper (including in a pre-boil step).
        */
       double atStartOfBoil_kg = 0.0;
+
+      /**
+       * \brief What \c atStartOfBoil_kg would be with an efficiency of 100%
+       */
+      double maxAtStartOfBoil_kg = 0.0;
 
       struct InBoilAddition {
          double addedBeforeFlameOut_mins;
@@ -1533,8 +1538,8 @@ public:
          }
 
          auto const fermentable = fermentableAddition->fermentable();
-         double const sugar_kg =
-            fermentableAddition->equivSucrose_kg() * ((fermentable && fermentable->isExistingSugar()) ? 1.0 : efficiency);
+         double const maxSugar_kg = fermentableAddition->equivSucrose_kg();
+         double const sugar_kg = maxSugar_kg * ((fermentable && fermentable->isExistingSugar()) ? 1.0 : efficiency);
 
          if (stage == RecipeAddition::Stage::Boil) {
             auto const timing = this->m_self.boilAdditionTiming(*fermentableAddition);
@@ -1556,7 +1561,8 @@ public:
             }
          }
 
-         ret.atStartOfBoil_kg += sugar_kg;
+         ret.atStartOfBoil_kg    += sugar_kg;
+         ret.maxAtStartOfBoil_kg += maxSugar_kg;
       }
 
       return ret;
@@ -3906,6 +3912,10 @@ void Recipe::recalcAll() {
 // Other efficiency calculations need access to the maximum theoretical sugars
 // available. The only way I can see of doing that which doesn't suck is to
 // split that calculation out of recalcOgFg();
+double Recipe::maxPreBoilSugar_kg() const {
+   return this->pimpl->kettleSugars().maxAtStartOfBoil_kg;
+}
+
 Recipe::Sugars Recipe::sugarTotals() const {
    Recipe::Sugars ret;
 

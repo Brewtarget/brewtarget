@@ -472,9 +472,10 @@ void RecipeCalcTests::testDefaultRecipes() {
 
       //
       // This is a check on the default content rather than on the calculations.  We used to have some recipes with a
-      // mash step missing, which meant there was not enough water in them.
+      // mash step missing, or without enough top-up water.  We don't want any of the recipes we supply to show the
+      // warning sign for this on the recipe tab.
       //
-      if (!(std::abs(recipe->finalVolume_l() - recipe->batchSize_l()) <= 0.15 * recipe->batchSize_l())) {
+      if (recipe->batchSizeShortfall_l()) {
          differences.append(QString{"%1: final volume is %2 L but batch size is %3 L"}.arg(recipeName)
                                                                                       .arg(recipe->finalVolume_l())
                                                                                       .arg(recipe->batchSize_l()));
@@ -2597,17 +2598,104 @@ void RecipeCalcTests::testBrewLogVolumes() {
    QVERIFY(fuzzyComp(brewLog->expectedVolumeIntoFv_l (), batchSize_l              , 0.0001));
    QVERIFY(fuzzyComp(brewLog->measuredVolumeIntoFv_l (), batchSize_l              , 0.0001));
    QVERIFY(fuzzyComp(brewLog->measuredFinalVolume_l  (), batchSize_l              , 0.0001));
-   // With the measured values the same as the expected ones, we should get the efficiency into the boil kettle and
-   // the OG that the recipe expects.  (Make sure there is some sugar in the wort, otherwise the efficiency is 0 / 0.)
+   // With the measured values the same as the expected ones, we should get the efficiency and the OG that the recipe
+   // expects.  (Make sure there is some sugar in the wort, otherwise the efficiency is 0 / 0.)
    QVERIFY2(brewLog->expectedPreBoilGravity_sg() > 1.010, "Test set-up should give a real pre-boil gravity");
-   QVERIFY(fuzzyComp(brewLog->calculateEffIntoBK_pct(), 100.0       , 0.0001));
-   QVERIFY(fuzzyComp(brewLog->calculateOg()           , recipe->og(), 0.001 ));
+   QVERIFY(fuzzyComp(brewLog->calculateEffIntoBK_pct(), 70.0        , 0.01 ));
+   QVERIFY(fuzzyComp(brewLog->calculateOg()           , recipe->og(), 0.001));
 
    //
    // With the right amount of water in the mash, there is no shortfall
    //
    strike->setAmount_l(neededWater_l);
    QVERIFY(recipe->mashWaterShortfall_l() && fuzzyComp(*recipe->mashWaterShortfall_l(), 0.0, 0.0001));
+   return;
+}
+
+void RecipeCalcTests::testPreBoilEfficiency() {
+   // We want to change the recipe without that creating a new version of it
+   RecipeUtils::SuspendRecipeVersioning suspendRecipeVersioning;
+
+   double constexpr preBoil_l = 25.0;
+   double constexpr tolerance = 0.01;
+
+   auto grain = std::make_shared<Fermentable>("Pre-boil efficiency test grain");
+   grain->setType(Fermentable::Type::Grain);
+   grain->setFineGrindYield_pct(80.0);
+   ObjectStoreWrapper::insert(grain);
+   auto extract = std::make_shared<Fermentable>("Pre-boil efficiency test extract");
+   extract->setType(Fermentable::Type::Dry_Extract);
+   extract->setFineGrindYield_pct(95.0);
+   ObjectStoreWrapper::insert(extract);
+
+   auto recipe = std::make_shared<Recipe>("Pre-boil efficiency test recipe");
+   ObjectStoreWrapper::insert(recipe);
+   recipe->setBatchSize_l(20.0);
+   recipe->setEfficiency_pct(75.0);
+   auto boil = recipe->nonOptBoil();
+   boil->setPreBoilSize_l(preBoil_l);
+   boil->setBoilTime_mins(60.0);
+   auto grainAddition = std::make_shared<RecipeAdditionFermentable>(*recipe, *grain);
+   grainAddition->setStage(RecipeAddition::Stage::Mash);
+   grainAddition->setQuantity(5.0);
+   recipe->addAddition(grainAddition);
+
+   auto brewLog = std::make_shared<BrewLog>(*recipe);
+   brewLog->populateNote(recipe.get());
+   ObjectStoreWrapper::insert(brewLog);
+
+   //
+   // 5 kg of grain at 80% yield is 4 kg of sugar.  If everything goes to plan, we get the efficiency in the recipe.
+   //
+   QVERIFY(fuzzyComp(recipe->maxPreBoilSugar_kg()            , 4.0 , 0.0001   ));
+   QVERIFY(fuzzyComp(brewLog->computedPreBoilEfficiency_pct(), 75.0, tolerance));
+
+   //
+   // 1.050 is 12.39°P.  25 L of that weighs 25 × 1.050 × 0.9982 = 26.20 kg, so has 3.246 kg of sugar in it, which is
+   // 81.2% of 4 kg.
+   //
+   brewLog->setMeasuredPreBoilGravity_sg(1.050);
+   QVERIFY(fuzzyComp(brewLog->computedPreBoilEfficiency_pct(), 81.2, 0.1));
+   // Half the volume is half the sugar
+   brewLog->setMeasuredPreBoilVolume_l(preBoil_l / 2.0);
+   QVERIFY(fuzzyComp(brewLog->computedPreBoilEfficiency_pct(), 40.6, 0.1));
+   brewLog->setMeasuredPreBoilVolume_l(preBoil_l);
+
+   //
+   // Something that gets added after we measured the pre-boil gravity makes no difference
+   //
+   auto extractAddition = std::make_shared<RecipeAdditionFermentable>(*recipe, *extract);
+   extractAddition->setStage(RecipeAddition::Stage::Boil);
+   extractAddition->setAddAtTime_mins(10.0);
+   extractAddition->setQuantity(1.0);
+   extractAddition = recipe->addAddition(extractAddition);
+   QVERIFY(fuzzyComp(recipe->maxPreBoilSugar_kg()     , 4.0 , 0.0001));
+   QVERIFY(fuzzyComp(brewLog->calculateEffIntoBK_pct(), 81.2, 0.1   ));
+   extractAddition->setStage(RecipeAddition::Stage::Fermentation);
+   QVERIFY(fuzzyComp(brewLog->calculateEffIntoBK_pct(), 81.2, 0.1   ));
+
+   // But extract that is there for the whole boil does count, and all of it is available
+   extractAddition->setStage(RecipeAddition::Stage::Boil);
+   extractAddition->setAddAtTime_mins(60.0);
+   QVERIFY(fuzzyComp(recipe->maxPreBoilSugar_kg()     , 4.95        , 0.0001));
+   QVERIFY(fuzzyComp(brewLog->calculateEffIntoBK_pct(), 324.6 / 4.95, 0.1   ));
+
+   // If we haven't measured something, then we don't know the efficiency
+   brewLog->setMeasuredPreBoilGravity_sg(0.0);
+   QCOMPARE(brewLog->computedPreBoilEfficiency_pct(), 0.0);
+   brewLog->setMeasuredPreBoilGravity_sg(1.050);
+
+   //
+   // This is what happens on start-up after upgrading a database from an earlier version.  Only missing values should
+   // be calculated.
+   //
+   auto otherBrewLog = std::make_shared<BrewLog>(*brewLog);
+   ObjectStoreWrapper::insert(otherBrewLog);
+   brewLog->setComputedPreBoilEfficiency_pct(0.0);
+   otherBrewLog->setComputedPreBoilEfficiency_pct(12.3);
+   BrewLog::calculateMissingPreBoilEfficiencies();
+   QVERIFY(fuzzyComp(brewLog->computedPreBoilEfficiency_pct(), 324.6 / 4.95, 0.1));
+   QCOMPARE(otherBrewLog->computedPreBoilEfficiency_pct(), 12.3);
    return;
 }
 

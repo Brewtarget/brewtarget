@@ -2172,6 +2172,77 @@ void SerializationTests::testOmitEmptyOptionalFields() {
    return;
 }
 
+void SerializationTests::testJsonIntegerRange_data() {
+   QTest::addColumn<QString>("valueInFile");
+   QTest::addColumn<bool>("shouldImport");
+   QTest::addColumn<int>("expectedValue"); // Ignored if we expect the import to fail
+
+   QTest::newRow("zero"                 ) << QString{"0"                   } << true  << 0;
+   QTest::newRow("small"                ) << QString{"5"                   } << true  << 5;
+   QTest::newRow("decimal-point"        ) << QString{"5.0"                 } << true  << 5;
+   QTest::newRow("exponent"             ) << QString{"5e0"                 } << true  << 5;
+   QTest::newRow("int-max"              ) << QString{"2147483647"          } << true  << 2147483647;
+   QTest::newRow("above-int-max"        ) << QString{"2147483648"          } << false << 0;
+   // This is 2³² + 5, so it is 5 if we just discard the top 32 bits
+   QTest::newRow("wraps-to-small-number") << QString{"4294967301"          } << false << 0;
+   // Boost.JSON stores this one as std::uint64_t...
+   QTest::newRow("above-int64-max"      ) << QString{"9223372036854775808" } << false << 0;
+   // ...and these ones as double
+   QTest::newRow("above-uint64-max"     ) << QString{"18446744073709551616"} << false << 0;
+   QTest::newRow("huge"                 ) << QString{"1e30"                } << false << 0;
+   // Negative numbers are only possible in BeerJSON, as the dotBeer schema doesn't allow them
+   QTest::newRow("negative"             ) << QString{"-5"                  } << true  << -5;
+   QTest::newRow("below-int-min"        ) << QString{"-2147483649"         } << false << 0;
+   return;
+}
+
+void SerializationTests::testJsonIntegerRange() {
+   QFETCH(QString, valueInFile);
+   QFETCH(bool, shouldImport);
+   QFETCH(int, expectedValue);
+
+   auto const checkImport = [&](QString const & formatName, QString const & fileTemplate, auto const & importFile) {
+      QString const yeastName = QString{"Integer Range %1 %2"}.arg(formatName, QTest::currentDataTag());
+      QString const filePath = writeTempFile(QString{"integerRange.%1"}.arg(formatName),
+                                             fileTemplate.arg(yeastName, valueInFile));
+      QString message;
+      QTextStream messageStream{&message};
+      bool const succeeded = importFile(filePath, messageStream);
+      messageStream.flush();
+      auto const yeast = UnitTests::findByName<Yeast>(yeastName);
+      if (shouldImport) {
+         QVERIFY2(succeeded, qPrintable(message));
+         QVERIFY2(yeast, "Yeast not read in");
+         QCOMPARE(yeast->maxReuse(), std::optional<int>{expectedValue});
+      } else {
+         QVERIFY2(!succeeded, "Should not read in a number that is out of range");
+         QVERIFY2(!yeast, "Yeast stored despite failed import");
+         // User needs to be able to tell what is wrong with the file
+         QVERIFY2(message.contains("max_reuse"), qPrintable(message));
+      }
+      return;
+   };
+
+   checkImport(
+      "beerjson",
+      R"({"beerjson": {"version": 2.06, "cultures": [
+         {"name": "%1", "type": "ale", "form": "dry", "max_reuse": %2}
+      ]}})",
+      [](QString const & filePath, QTextStream & message) { return BeerJson::import("", filePath, message); }
+   );
+   if (QTest::currentTestFailed() || valueInFile.startsWith('-')) {
+      return;
+   }
+   checkImport(
+      "beer",
+      R"({"DotBeer": {"version": "1.3.0", "output_by": "Test", "timestamp": "2026-12-26T12:00:00Z", "cultures": [
+         {"name": "%1", "culture_type": "ale", "form": "dry", "max_reuse": %2}
+      ]}})",
+      [](QString const & filePath, QTextStream & message) { return DotBeer::import("", filePath, message); }
+   );
+   return;
+}
+
 void SerializationTests::testBeerJsonHopAdditionTiming() {
    auto recipe = std::make_shared<Recipe>("Hop timing recipe");
    ObjectStoreWrapper::insert(recipe);

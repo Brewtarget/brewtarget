@@ -323,6 +323,14 @@ public:
 
    // Calculations
    double calculateEffIntoBK_pct();
+   /**
+    * \brief Call \c calculateEffIntoBK_pct for every \c BrewLog that does not have a value for
+    *        \c computedPreBoilEfficiency_pct.  This needs to be called once everything has been read in from the
+    *        database, because \c migrate_to_25 (in \c DatabaseSchemaHelper.cpp) removes values that were wrongly
+    *        calculated by earlier versions of the software, but can't work out the right ones as it doesn't have access
+    *        to \c Recipe objects.
+    */
+   static void calculateMissingPreBoilEfficiencies();
    double calculateOg();
    double calculateBrewHouseEff_pct();
    //! Projected ABV after fermentation.
