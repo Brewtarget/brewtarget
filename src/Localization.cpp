@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * Localization.cpp is part of Brewtarget, and is copyright the following authors 2011-2025:
+ * Localization.cpp is part of Brewtarget, and is copyright the following authors 2011-2026:
  *   • Greg Meess <Daedalus12@gmail.com>
  *   • Matt Young <mfsy@yahoo.com>
  *   • Mik Firestone <mikfire@gmail.com>
@@ -30,8 +30,8 @@
 #include <QTranslator>
 
 #include "Application.h"
+#include "config/PersistentSettings.h"
 #include "model/NamedEntity.h"
-#include "PersistentSettings.h"
 #include "utils/BtStringConst.h"
 
 //
@@ -212,6 +212,20 @@ QLocale const & Localization::getLocale() {
 
    return systemLocale;
 }
+
+EnumStringMapping const Localization::numericDateFormatStringMapping {
+   {Localization::YearMonthDay, "YearMonthDay"},
+   {Localization::DayMonthYear, "DayMonthYear"},
+   {Localization::MonthDayYear, "MonthDayYear"},
+};
+
+// We use the OptionDialog translation context because that is where these are shown (and, historically, where they were
+// defined, so we already have translations for them there)
+EnumDisplayNameMapping const Localization::numericDateFormatDisplayNames {"OptionDialog", {
+   {Localization::YearMonthDay, QT_TRANSLATE_NOOP("OptionDialog", "YYYY-mm-dd")},
+   {Localization::DayMonthYear, QT_TRANSLATE_NOOP("OptionDialog", "dd-mm-YYYY")},
+   {Localization::MonthDayYear, QT_TRANSLATE_NOOP("OptionDialog", "mm-dd-YYYY")},
+}};
 
 void Localization::setDateFormat(NumericDateFormat newDateFormat) {
    dateFormat = newDateFormat;
@@ -599,14 +613,15 @@ void Localization::loadSettings() {
       }
    }
 
-   dateFormat = static_cast<Localization::NumericDateFormat>(
-      PersistentSettings::value_ck(PersistentSettings::Names::date_format, Localization::YearMonthDay).toInt()
-   );
+   PersistentSettings::readEnum(PersistentSettings::Names::date_format,
+                                Localization::numericDateFormatStringMapping,
+                                dateFormat,
+                                Localization::YearMonthDay);
    return;
 }
 
 void Localization::saveSettings() {
    PersistentSettings::insert_ck(PersistentSettings::Names::language   , currentTwoLetterLanguageCode);
-   PersistentSettings::insert_ck(PersistentSettings::Names::date_format, dateFormat);
+   PersistentSettings::insert_ck(PersistentSettings::Names::date_format, Localization::numericDateFormatStringMapping[dateFormat]);
    return;
 }

@@ -133,15 +133,26 @@ public:
    /**
     * \brief What type of yeast or other culture this is.
     *
-    *        NB: This is a slightly loose classification, with overlap between some of the categories.  BeerJSON has
-    *        somewhat expanded this list of types, and corrected what is arguably an error of having a Wheat category.
+    *        NB: This is a slightly loose classification, with overlap between some of the categories.  BeerJSON somewhat
+    *        expanded the list of types from BeerXML.  It also dropped Wheat, but this was put back in BeerJSON 3.0 (see
+    *        https://github.com/beerjson/beerjson/issues/217), and it is in dotBeer.
+    *
+    *        We don't use the type in any calculations.  It's just to help the user find and choose yeasts.
     */
    enum class Type {
       Ale         , // Saccharomyces cerevisiae strains used for beer
       Lager       , // Saccharomyces pastorianus - https://en.wikipedia.org/wiki/Saccharomyces_pastorianus
-      Other       , // Was Wheat.  In BeerXML, there was a "Wheat" yeast type, for the subset of Ale yeasts used in
-                    // Wheat beers.  In BeerJSON, this category doesn't exist, so we subsumed it into "Other".
-                    // TBD: We could bring Wheat back (and just map it to Other for BeerJSON).
+      Wheat       , // The subset of ale strains that are mainly for wheat beers, eg Hefeweizen, Witbier, American wheat.
+                    // Strictly speaking, these are Saccharomyces cerevisiae too.  However, the German ones at least are a
+                    // recognisable group, having mixed ancestry and, unlike most ale yeasts, working copies of the genes
+                    // that give clove flavours -- see "Domestication and Divergence of Saccharomyces cerevisiae Beer
+                    // Yeasts", Gallone et al, 2016 (https://pmc.ncbi.nlm.nih.gov/articles/PMC5018251).
+                    //    Cultures for Berliner Weisse are not in this category, as they are usually a mixture that includes
+                    // Lactobacillus and/or Brettanomyces.
+                    //    NB: From when we first supported BeerJSON until version 5.4, we did not have this type, so used Other
+                    // instead.
+                    //    NB: This needs to be after Ale -- see BEER_JSON_YEAST_TYPE_MAPPER in BeerJson.cpp
+      Other       , // Anything else, eg yeasts for cider, mead or sake
       Wine        , // Typically Saccharomyces cerevisiae and/or Saccharomyces bayanus
       Champagne   , // Wine yeast strains used for sparkling wines
       // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞

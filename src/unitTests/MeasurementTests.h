@@ -51,22 +51,37 @@ private slots:
    void testUnitInverses();
 
    /**
-    * \brief Verify the conversion factors for volume per mass units (eg qt/lb) by working them out from the volume and
-    *        mass units.  Also check that we choose sensible units in which to display such amounts.
+    * \brief Verify every unit against legal definitions, manufacturers' data, etc -- ie numbers that we did not work out
+    *        ourselves.
     */
-   void testVolumePerMass();
+   void testUnitsAgainstReferences();
+
+   /**
+    * \brief Verify that units that are a combination of two others (eg "gal/lb") are the size that their names say they
+    *        are.
+    */
+   void testUnitNamesMatchFactors();
+
+   //! \brief Verify that, whatever units we use to display something, we can read back what we displayed
+   void testDisplayAndReread();
+
+   //! \brief Verify that we never show negative diastatic power, and that no diastatic power is 0 in all units
+   void testLowDiastaticPower();
+
+   /**
+    * \brief Verify that, for typical amounts of things, the units in which we choose to display them give sensible
+    *        numbers (ie neither very large nor very small).
+    */
+   void testTypicalAmountsAreReadable();
+
+   //! \brief Verify the units in which we choose to display volume per mass (eg mash thickness)
+   void testVolumePerMassDisplay();
 
    /**
     * \brief Verify that, in every \c Measurement::UnitSystem, the units are listed from smallest to largest.  (If not,
     *        we'll choose the wrong units in which to display things.)
     */
    void testUnitsAreSmallestToLargest();
-
-   /**
-    * \brief Verify that, if the user chose which volume per mass units to use for a field before we corrected the order
-    *        of these units, then we still use the units they chose.
-    */
-   void testVolumePerMassScalesUpdate();
 
    //! \brief Verify various number extractions and conversions, including with localisation.
    void testNumberDisplayAndParsing();

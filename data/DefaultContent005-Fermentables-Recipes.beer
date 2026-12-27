@@ -42096,7 +42096,7 @@
             "step_type": "sparge",
             "amount": {
               "unit": "l",
-              "value": 15.5
+              "value": 16.7
             },
             "start_temperature": {
               "unit": "C",
@@ -42106,7 +42106,7 @@
               "unit": "min",
               "value": 15
             },
-            "step_description": "Add 15.5 L of water at 76 C"
+            "step_description": "Add 16.7 L of water at 76 C"
           }
         ]
       },
@@ -42466,7 +42466,7 @@
         "boil_description": "Automatically created by BeerXML import",
         "pre_boil_size": {
           "unit": "l",
-          "value": 24.7931
+          "value": 25.97
         },
         "boil_steps": [
           {

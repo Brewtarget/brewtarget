@@ -25,9 +25,17 @@
 #include <QTextStream>
 
 #include "config.h"
+#include "model/Boil.h"
 #include "model/Equipment.h"
 #include "model/Fermentable.h"
+#include "model/Fermentation.h"
 #include "model/Hop.h"
+#include "model/Mash.h"
+#include "model/Misc.h"
+#include "model/Recipe.h"
+#include "model/Style.h"
+#include "model/Water.h"
+#include "model/Yeast.h"
 #include "serialization/json/dotBeer/DotBeer.h"
 #include "utils/ImportRecordCount.h"
 
@@ -87,6 +95,26 @@ std::shared_ptr<Fermentable> UnitTests::makeFermentable_TwoRow() {
    twoRow->setColor_srm(2.0);
    twoRow->setMoisture_pct(0);
    return twoRow;
+}
+
+namespace {
+   template<class NE> QString countOf() {
+      return QString{"%1 %2"}.arg(ObjectStoreWrapper::getAllRaw<NE>().size()).arg(NE::staticMetaObject.className());
+   }
+}
+
+QString UnitTests::countEverything() {
+   return QStringList{countOf<Fermentable >(),
+                      countOf<Hop         >(),
+                      countOf<Misc        >(),
+                      countOf<Yeast       >(),
+                      countOf<Style       >(),
+                      countOf<Equipment   >(),
+                      countOf<Water       >(),
+                      countOf<Mash        >(),
+                      countOf<Boil        >(),
+                      countOf<Fermentation>(),
+                      countOf<Recipe      >()}.join(", ");
 }
 
 namespace {

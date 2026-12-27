@@ -90,6 +90,36 @@ Right-click to choose units.</source>
     </message>
 </context>
 <context>
+    <name>BeerXmlRepairer</name>
+    <message>
+        <source>line %1, %2: %3</source>
+        <extracomment>%1 is a line number. %2 and %3 are the names of XML tags.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>line %1, %2 “%3”: %4</source>
+        <extracomment>%1 is a line number. %2 and %4 are the names of XML tags. %3 is, eg, the name of a hop.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Some values in the file do not look right, so have been changed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Some values in the file are not valid, so have been ignored</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unnamed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 packet(s)</source>
+        <extracomment>Eg &quot;1 → 1 packet(s)&quot;</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Boil</name>
     <message>
         <source>Boil</source>
@@ -2578,11 +2608,11 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
     </message>
     <message>
         <source>No Database</source>
-        <translation type="unfinished">无数据库</translation>
+        <translation type="obsolete">无数据库</translation>
     </message>
     <message>
         <source>SQLite</source>
-        <translation type="unfinished">SQLite</translation>
+        <translation type="obsolete">SQLite</translation>
     </message>
     <message>
         <source>Cannot create new DB schema in file &apos;%1&apos;.  File already exists!</source>
@@ -2590,7 +2620,7 @@ Click &apos;OK&apos; to terminate %2 so you can upgrade to a newer version.
     </message>
     <message>
         <source>PostgreSQL</source>
-        <translation type="unfinished">PostgreSQL</translation>
+        <translation type="obsolete">PostgreSQL</translation>
     </message>
     <message>
         <source>%1 was unable to save something to its database.  This means that what you see on the screen might not match what is stored in the database, and any further changes you make might not be saved.
@@ -2607,6 +2637,12 @@ Please:
     </message>
     <message>
         <source>Log file may contain more details.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Connected to database &quot;%1&quot; OK, but user &quot;%2&quot; does not have permission to create tables in it.
+
+The simplest way to fix this is usually to make &quot;%2&quot; the owner of the database.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2773,7 +2809,7 @@ Please:
     </message>
     <message>
         <source>Boiling Point</source>
-        <translation type="unfinished">沸点</translation>
+        <translation type="obsolete">沸点</translation>
     </message>
     <message>
         <source>Evaporation Rate</source>
@@ -2909,11 +2945,11 @@ Please:
     </message>
     <message>
         <source>Top Up Kettle</source>
-        <translation type="unfinished">煮沸锅补水</translation>
+        <translation type="obsolete">煮沸锅补水</translation>
     </message>
     <message>
         <source>Top Up Water</source>
-        <translation type="unfinished">补充水</translation>
+        <translation type="obsolete">补充水</translation>
     </message>
     <message>
         <source>Boil Size</source>
@@ -3443,7 +3479,7 @@ Please:
     </message>
     <message>
         <source>Supplier</source>
-        <translation type="unfinished">供应商</translation>
+        <translation type="obsolete">供应商</translation>
     </message>
     <message>
         <source>Viscosity</source>
@@ -3777,7 +3813,7 @@ If you have a figure in points per pound per gallon (PPG), divide it by 1000 and
     </message>
     <message>
         <source>&lt;em&gt;If it&apos;s Brewtarget, we can fix it...&lt;/em&gt;</source>
-        <translation type="unfinished">&lt;em&gt;只要是 Brewtarget 的问题，我们就能修好……&lt;/em&gt;</translation>
+        <translation type="obsolete">&lt;em&gt;只要是 Brewtarget 的问题，我们就能修好……&lt;/em&gt;</translation>
     </message>
     <message>
         <source>Your Data</source>
@@ -4861,6 +4897,38 @@ If you need help, please open an issue at %1</source>
         <source>IBU</source>
         <translation type="unfinished">IBU</translation>
     </message>
+    <message>
+        <source>Calculated</source>
+        <translation type="unfinished">计算值</translation>
+    </message>
+    <message>
+        <source>Change Fermenter Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Kettle Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Calculated volume into fermenter: from mash water, top-up water, boil-off and kettle losses.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>⚠ Less than the stated target for the recipe.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>⚠ More than the stated target for the recipe.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check pre-boil volume, top-up water and mash water.  (Auto-Adjust in Mash Editor sets mash water to give pre-boil volume.)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check pre-boil volume and top-up water.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Mash</name>
@@ -4902,7 +4970,7 @@ If you need help, please open an issue at %1</source>
     </message>
     <message>
         <source>pH</source>
-        <translation type="unfinished">pH</translation>
+        <translation type="obsolete">pH</translation>
     </message>
     <message>
         <source>Sparge Temperature</source>
@@ -4939,6 +5007,10 @@ If you need help, please open an issue at %1</source>
     <message>
         <source>, so step validation highlighting is enabled</source>
         <translation type="unfinished">，因此已启用步骤验证高亮</translation>
+    </message>
+    <message>
+        <source>Sparge pH</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -6042,7 +6114,7 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     </message>
     <message>
         <source>Saving the options without testing the connection can cause %1 to not restart.  Your changes have been discarded, which is likely really, really crappy UX.  Please open a bug explaining exactly how you got to this message.</source>
-        <translation type="unfinished">未测试连接就保存选项可能导致 %1 无法重新启动。您的更改已被丢弃，这种用户体验可能真的很糟糕。请提交一个错误报告，详细说明您是如何看到此消息的。</translation>
+        <translation type="obsolete">未测试连接就保存选项可能导致 %1 无法重新启动。您的更改已被丢弃，这种用户体验可能真的很糟糕。请提交一个错误报告，详细说明您是如何看到此消息的。</translation>
     </message>
     <message>
         <source>Would you like %1 to transfer your data to the new database? NOTE: If you&apos;ve already loaded the data, say No</source>
@@ -6062,7 +6134,7 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     </message>
     <message>
         <source>Data transfer failed.  See log file for more details.</source>
-        <translation type="unfinished">数据迁移失败。详情请查看日志文件。</translation>
+        <translation type="obsolete">数据迁移失败。详情请查看日志文件。</translation>
     </message>
     <message>
         <source>Default</source>
@@ -6095,6 +6167,32 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     <message>
         <source>Sets the number of decimal places for all measurements</source>
         <translation type="unfinished">设置所有计量的小数位数</translation>
+    </message>
+    <message>
+        <source>Boiling Point of Water</source>
+        <translation type="unfinished">水的沸点</translation>
+    </message>
+    <message>
+        <source>The boiling point of water should be between %1 and %2, so has not been changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Please test the database connection before saving, or click Cancel to discard your changes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Data transfer failed.
+
+%1
+
+%2 will carry on using your current database, and your settings have not been changed.  You can either fix the problem and try again, or click Cancel.
+
+There may be more details in the log file, in %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No Database</source>
+        <translation type="unfinished">无数据库</translation>
     </message>
 </context>
 <context>
@@ -7791,6 +7889,36 @@ Program will now exit.</source>
         <source>vols|volume|volumes</source>
         <translation type="unfinished">体积|倍体积</translation>
     </message>
+    <message>
+        <source>There is already a database in %1.
+
+If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please move or rename that file first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Database &quot;%1&quot; already contains %2 tables (perhaps from an earlier attempt to transfer your data).
+
+If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please use an empty database.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not open file %1 for reading: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This is not a BeerXML file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The value %1 for &quot;%2&quot; in %3 cannot be read in.  It should be a whole number between %4 and %5.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>and %n more error(s) (see log file)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>Recipe</name>
@@ -8501,6 +8629,14 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message>
         <source>IBU Range Warning</source>
         <translation type="unfinished">IBU 范围警告</translation>
+    </message>
+    <message>
+        <source>Fermenter Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Kettle Top-Up Water</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10794,7 +10930,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Wheat</source>
-        <translation type="obsolete">小麦Wheat</translation>
+        <translation type="unfinished">小麦Wheat</translation>
     </message>
     <message>
         <source>Wine</source>
@@ -11893,7 +12029,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Boiling Point of Water</source>
-        <translation type="unfinished">水的沸点</translation>
+        <translation type="obsolete">水的沸点</translation>
     </message>
     <message>
         <source>Volume of mash tun</source>
@@ -12025,15 +12161,15 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Default final top-up water</source>
-        <translation type="unfinished">默认最终补充水</translation>
+        <translation type="obsolete">默认最终补充水</translation>
     </message>
     <message>
         <source>Default Kettle top-up water</source>
-        <translation type="unfinished">默认煮沸锅补充水</translation>
+        <translation type="obsolete">默认煮沸锅补充水</translation>
     </message>
     <message>
         <source>The default value is 100°C (212°F), but the actual value will vary with altitude.</source>
-        <translation type="unfinished">默认值为 100°C (212°F)，但实际值会随海拔而变化。</translation>
+        <translation type="obsolete">默认值为 100°C (212°F)，但实际值会随海拔而变化。</translation>
     </message>
     <message>
         <source>This is equal to the vessel&apos;s Heat Capacity divided by its weight.  Typical values are • Aluminum - 0.215 c/g·C  • Copper - 0.092 c/g·C  • Iron/Steel - 0.108 c/g·C  • Plastic - 0.359 c/g·C.</source>
@@ -12073,7 +12209,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Adjustment factor for large batch hop utilization.  This value should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.</source>
-        <translation type="unfinished">大批量啤酒花利用率的调整系数。对于小于 20 加仑的批次，此值应为 100%，但对于非常大批量的设备可能更高（200% 或更多）。</translation>
+        <translation type="obsolete">大批量啤酒花利用率的调整系数。对于小于 20 加仑的批次，此值应为 100%，但对于非常大批量的设备可能更高（200% 或更多）。</translation>
     </message>
     <message>
         <source>Kettle to Fermentor Loss</source>
@@ -12241,6 +12377,10 @@ Tabs</source>
         <source>Aging Vessel Notes</source>
         <translation type="unfinished">陈酿容器备注</translation>
     </message>
+    <message>
+        <source>How much bitterness you get from hops with this equipment, as a percentage of what the IBU formula predicts.  This should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.  You can also use it to fine-tune the calculated IBUs if you know (eg from lab measurements) that they are too high or too low for your brewery.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>fermentableEditor</name>
@@ -12310,7 +12450,7 @@ Tabs</source>
     </message>
     <message>
         <source>Supplier</source>
-        <translation type="unfinished">供应商</translation>
+        <translation type="obsolete">供应商</translation>
     </message>
     <message>
         <source>Coarse/Fine Diff (%)</source>
@@ -13514,7 +13654,7 @@ Tabs</source>
     </message>
     <message>
         <source>Target batch size</source>
-        <translation>目标批量大小</translation>
+        <translation type="vanished">目标批量大小</translation>
     </message>
     <message>
         <source>Target Batch Size</source>
@@ -14126,7 +14266,7 @@ Tabs</source>
     </message>
     <message>
         <source>Calculated final volume into the primary</source>
-        <translation type="unfinished">计算得出的进入主发酵罐的最终体积</translation>
+        <translation type="obsolete">计算得出的进入主发酵罐的最终体积</translation>
     </message>
     <message>
         <source>Pre-Boil Volume</source>
@@ -14166,11 +14306,11 @@ Tabs</source>
     </message>
     <message>
         <source>Packaged</source>
-        <translation type="unfinished">包装量</translation>
+        <translation type="obsolete">包装量</translation>
     </message>
     <message>
         <source>Beer you can expect to package (bottle or keg): the target batch size, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
-        <translation type="unfinished">预计可包装（装瓶或装桶）的啤酒量：目标批次量减去残留在发酵罐中（包括被干投酒花吸收）以及陈酿容器或包装容器中的部分</translation>
+        <translation type="obsolete">预计可包装（装瓶或装桶）的啤酒量：目标批次量减去残留在发酵罐中（包括被干投酒花吸收）以及陈酿容器或包装容器中的部分</translation>
     </message>
     <message>
         <source>Target pre-boil volume (which follows the target batch size) - See Boil tab below</source>
@@ -14223,6 +14363,43 @@ Tabs</source>
     <message>
         <source>IBU</source>
         <translation type="unfinished">IBU</translation>
+    </message>
+    <message>
+        <source>Into fermenter:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The beer you can expect to package: the target volume, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Into bottles/kegs:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fermenter top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added to the fermenter after the boil to make up the batch size.  Leave blank if there is none</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Kettle top-up water</source>
+        <translation type="unfinished">水壶补足水Kettle top-up water</translation>
+    </message>
+    <message>
+        <source>Water added to the kettle before the boil.  Leave blank if there is none (or, for a recipe without a mash, to add enough to give the pre-boil volume)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How much beer you can expect to package.
+(Target volume minus what&apos;s left in the fermenter and in any aging/packaging vessels.)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -14316,15 +14493,15 @@ Tabs</source>
     </message>
     <message>
         <source>Sparge temp</source>
-        <translation type="unfinished">洗糟水温度</translation>
+        <translation type="obsolete">洗糟水温度</translation>
     </message>
     <message>
         <source>Sparge temp target</source>
-        <translation type="unfinished">洗糟目标温度</translation>
+        <translation type="obsolete">洗糟目标温度</translation>
     </message>
     <message>
         <source>Sparge pH</source>
-        <translation type="unfinished">洗糟水 pH</translation>
+        <translation type="obsolete">洗糟水 pH</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -14408,11 +14585,11 @@ Tabs</source>
     </message>
     <message>
         <source>These are old settings that still work but might be retired in a future version of the software as there are now other ways to achieve the same same result.</source>
-        <translation type="unfinished">这些是旧的设置，目前仍然有效，但由于现在已有其他方式实现相同效果，可能会在软件的未来版本中移除。</translation>
+        <translation type="obsolete">这些是旧的设置，目前仍然有效，但由于现在已有其他方式实现相同效果，可能会在软件的未来版本中移除。</translation>
     </message>
     <message>
         <source>It is better to set this on the sparge step itself.</source>
-        <translation type="unfinished">最好在洗糟步骤本身中设置此项。</translation>
+        <translation type="obsolete">最好在洗糟步骤本身中设置此项。</translation>
     </message>
     <message>
         <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
@@ -14448,7 +14625,7 @@ Tabs</source>
     </message>
     <message>
         <source>Used as the target grain bed temperature for new sparge steps when adjusting the mash.  It is better to set this on the sparge step itself.</source>
-        <translation type="unfinished">调整糖化时，用作新洗糟步骤的目标麦床温度。最好在洗糟步骤本身中设置此项。</translation>
+        <translation type="obsolete">调整糖化时，用作新洗糟步骤的目标麦床温度。最好在洗糟步骤本身中设置此项。</translation>
     </message>
     <message>
         <source>How the grain will be rinsed after the mash.  Changing this and clicking Auto-Adjust replaces any existing sparge steps.</source>
@@ -14481,6 +14658,10 @@ Tabs</source>
     <message>
         <source>General</source>
         <translation type="unfinished">常规</translation>
+    </message>
+    <message>
+        <source>This is an old setting that still works, but might be retired in a future version of the software.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -15425,15 +15606,15 @@ Tabs</source>
     </message>
     <message>
         <source>Deleting a recipe</source>
-        <translation type="unfinished">删除配方时</translation>
+        <translation type="obsolete">删除配方时</translation>
     </message>
     <message>
         <source>Deletes all the snapshots too</source>
-        <translation type="unfinished">同时删除所有快照</translation>
+        <translation type="obsolete">同时删除所有快照</translation>
     </message>
     <message>
         <source>Deletes only the recipe</source>
-        <translation type="unfinished">仅删除配方</translation>
+        <translation type="obsolete">仅删除配方</translation>
     </message>
     <message>
         <source>&lt;qt&gt;
@@ -15443,7 +15624,7 @@ Tabs</source>
   &lt;a href=&quot;https://github.com/Brewtarget/brewtarget/wiki/Translations&quot;&gt;
   provide a translation&lt;/a&gt; so that your friends can use Brewtarget!
 &lt;/qt&gt;</source>
-        <translation type="unfinished">&lt;qt&gt;
+        <translation type="obsolete">&lt;qt&gt;
    &lt;b&gt;懂其他语言？&lt;/b&gt;
    &lt;br&gt;&lt;br&gt;
    或者，想改进现有翻译？欢迎帮助我们
@@ -15538,6 +15719,28 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     <message>
         <source>IBUs from first wort hops (hops put in the kettle as the wort is run off, before the boil starts), as a percentage of what the same hops would give if they were added at the start of the boil.  The default of 110% reflects the commonly reported finding that first wort hopping gives about 10% more bitterness than a full-length boil addition.  This applies whichever IBU formula is selected.</source>
         <translation type="unfinished">头道麦汁投花（在麦汁流出时放入煮沸锅、煮沸开始前的啤酒花）产生的 IBU，以同样的啤酒花在煮沸开始时添加所产生 IBU 的百分比表示。默认值 110% 反映了普遍报道的结论：头道麦汁投花比全程煮沸添加多产生约 10% 的苦度。无论选择哪种 IBU 公式均适用。</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Boiling Point of Water</source>
+        <translation type="unfinished">水的沸点</translation>
+    </message>
+    <message>
+        <source>The temperature at which water boils where you brew.  This is 100°C (212°F) at sea level, but is about 1°C (1.8°F) lower for every 300 m (1,000 ft) above that.  It limits how hot your mash water can be, and, in the SMPH formula, affects how much bitterness you get from hops in the boil.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;qt&gt;
+   &lt;b&gt;Know another language?&lt;/b&gt;
+   &lt;br&gt;&lt;br&gt;
+   Or, would you like to improve a translation? Help us out and
+  &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
+  provide a translation&lt;/a&gt; so that your friends can use Brewken!
+&lt;/qt&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

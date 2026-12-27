@@ -119,6 +119,12 @@ private slots:
    void testAbsorptionRatesImport();
 
    /**
+    * \brief Check that we correctly read amounts in each of the units used in dotBeer and BeerJSON files for volume, mass,
+    *        volume per mass, specific heat capacity, color and diastatic power
+    */
+   void testUnitsImport();
+
+   /**
     * \brief Check mash tun foundation volume survives a BeerXML round trip (via our extension tag)
     */
    void testBeerXmlFoundationVolume();
@@ -194,6 +200,13 @@ private slots:
     */
    void testBeerJsonIntegerTimes_data();
    void testBeerJsonIntegerTimes();
+   /**
+    * \brief Check that, when reading a whole number from dotBeer or BeerJSON, we accept anything that fits in an
+    *        \c int, however it is written (eg 5, 5.0 or 5e0), and that a number that does not fit gives an error, rather
+    *        than being silently changed to some other number (or crashing).
+    */
+   void testJsonIntegerRange_data();
+   void testJsonIntegerRange();
    //! Verify BeerJSON hop additions export the addition time and duration independently.
    void testBeerJsonHopAdditionTiming();
 
@@ -233,6 +246,12 @@ private slots:
     *        ISO-8859-1.)
     */
    void testDefaultContentEncoding();
+
+   /**
+    * \brief Every type of yeast should survive being written to, and read back from, dotBeer and BeerXML.  The same is true of
+    *        BeerJSON, except that BeerJSON 1.0 does not have a type for wheat yeasts, so they become ale ones.
+    */
+   void testYeastTypes();
 
    /**
     * \brief Check that accented characters are read in correctly from BeerXML files in ISO-8859-1 (which is what the

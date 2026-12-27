@@ -72,7 +72,8 @@ QString Yeast::localisedName_type                     () { return tr("Type"     
 EnumStringMapping const Yeast::typeStringMapping {
    {Yeast::Type::Ale         , "ale"          },
    {Yeast::Type::Lager       , "lager"        },
-   {Yeast::Type::Other       , "other"        },  // Was Wheat / wheat
+   {Yeast::Type::Wheat       , "wheat"        },
+   {Yeast::Type::Other       , "other"        },
    {Yeast::Type::Wine        , "wine"         },
    {Yeast::Type::Champagne   , "champagne"    },
    {Yeast::Type::Bacteria    , "bacteria"     },
@@ -88,6 +89,7 @@ EnumStringMapping const Yeast::typeStringMapping {
 EnumDisplayNameMapping const Yeast::typeDisplayNames {"Yeast", {
    {Yeast::Type::Ale         , QT_TRANSLATE_NOOP("Yeast", "Ale"          )},
    {Yeast::Type::Lager       , QT_TRANSLATE_NOOP("Yeast", "Lager"        )},
+   {Yeast::Type::Wheat       , QT_TRANSLATE_NOOP("Yeast", "Wheat"        )},
    {Yeast::Type::Other       , QT_TRANSLATE_NOOP("Yeast", "Other"        )},
    {Yeast::Type::Wine        , QT_TRANSLATE_NOOP("Yeast", "Wine"         )},
    {Yeast::Type::Champagne   , QT_TRANSLATE_NOOP("Yeast", "Champagne"    )},

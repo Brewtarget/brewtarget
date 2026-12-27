@@ -15,77 +15,74 @@
  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
 #include "measurement/SystemOfMeasurement.h"
 
-#include <QDebug>
-#include <qglobal.h> // For Q_ASSERT and Q_UNREACHABLE
-
 #include "utils/EnumStringMapping.h"
 
-namespace {
-   EnumStringMapping const systemOfMeasurementToUniqueName {
-      {Measurement::SystemOfMeasurement::Imperial                    , "Imperial"                    },
-      {Measurement::SystemOfMeasurement::UsCustomary                 , "UsCustomary"                 },
-      {Measurement::SystemOfMeasurement::Metric                      , "Metric"                      },
-      {Measurement::SystemOfMeasurement::MetricAlternate             , "MetricAlternate"             },
-      {Measurement::SystemOfMeasurement::UniversalStandard           , "UniversalStandard"           },
-      {Measurement::SystemOfMeasurement::StandardReferenceMethod     , "StandardReferenceMethod"     },
-      {Measurement::SystemOfMeasurement::EuropeanBreweryConvention   , "EuropeanBreweryConvention"   },
-      {Measurement::SystemOfMeasurement::Lovibond                    , "Lovibond"                    },
-      {Measurement::SystemOfMeasurement::SpecificGravity             , "SpecificGravity"             },
-      {Measurement::SystemOfMeasurement::GravityPoints               , "GravityPoints"               },
-      {Measurement::SystemOfMeasurement::Plato                       , "Plato"                       },
-      {Measurement::SystemOfMeasurement::Brix                        , "Brix"                        },
-      {Measurement::SystemOfMeasurement::Lintner                     , "Lintner"                     },
-      {Measurement::SystemOfMeasurement::WindischKolbach             , "WindischKolbach"             },
-      {Measurement::SystemOfMeasurement::CarbonationVolumes          , "CarbonationVolumes"          },
-      {Measurement::SystemOfMeasurement::CarbonationMassPerVolume    , "CarbonationMassPerVolume"    },
-      {Measurement::SystemOfMeasurement::BrewingConcentration        , "BrewingConcentration"        },
-      {Measurement::SystemOfMeasurement::SpecificHeatCapacityCalories, "SpecificHeatCapacityCalories"},
-      {Measurement::SystemOfMeasurement::SpecificHeatCapacityJoules  , "SpecificHeatCapacityJoules"  },
-      {Measurement::SystemOfMeasurement::SpecificHeatCapacityBtus    , "SpecificHeatCapacityBtus"    },
-      {Measurement::SystemOfMeasurement::HeatCapacityKilocalories    , "HeatCapacityKilocalories"    },
-      {Measurement::SystemOfMeasurement::HeatCapacityJoules          , "HeatCapacityJoules"          },
-      {Measurement::SystemOfMeasurement::HeatCapacityBtus            , "HeatCapacityBtus"            },
-   };
-}
+EnumStringMapping const Measurement::systemOfMeasurementStringMapping {
+   {Measurement::SystemOfMeasurement::Imperial                    , "Imperial"                    },
+   {Measurement::SystemOfMeasurement::UsCustomary                 , "UsCustomary"                 },
+   {Measurement::SystemOfMeasurement::Metric                      , "Metric"                      },
+   {Measurement::SystemOfMeasurement::MetricAlternate             , "MetricAlternate"             },
+   {Measurement::SystemOfMeasurement::UniversalStandard           , "UniversalStandard"           },
+   {Measurement::SystemOfMeasurement::StandardReferenceMethod     , "StandardReferenceMethod"     },
+   {Measurement::SystemOfMeasurement::EuropeanBreweryConvention   , "EuropeanBreweryConvention"   },
+   {Measurement::SystemOfMeasurement::Lovibond                    , "Lovibond"                    },
+   {Measurement::SystemOfMeasurement::SpecificGravity             , "SpecificGravity"             },
+   {Measurement::SystemOfMeasurement::GravityPoints               , "GravityPoints"               },
+   {Measurement::SystemOfMeasurement::Plato                       , "Plato"                       },
+   {Measurement::SystemOfMeasurement::Brix                        , "Brix"                        },
+   {Measurement::SystemOfMeasurement::Lintner                     , "Lintner"                     },
+   {Measurement::SystemOfMeasurement::WindischKolbach             , "WindischKolbach"             },
+   {Measurement::SystemOfMeasurement::CarbonationVolumes          , "CarbonationVolumes"          },
+   {Measurement::SystemOfMeasurement::CarbonationMassPerVolume    , "CarbonationMassPerVolume"    },
+   {Measurement::SystemOfMeasurement::BrewingConcentration        , "BrewingConcentration"        },
+   {Measurement::SystemOfMeasurement::SpecificHeatCapacityCalories, "SpecificHeatCapacityCalories"},
+   {Measurement::SystemOfMeasurement::SpecificHeatCapacityJoules  , "SpecificHeatCapacityJoules"  },
+   {Measurement::SystemOfMeasurement::SpecificHeatCapacityBtus    , "SpecificHeatCapacityBtus"    },
+   {Measurement::SystemOfMeasurement::HeatCapacityKilocalories    , "HeatCapacityKilocalories"    },
+   {Measurement::SystemOfMeasurement::HeatCapacityJoules          , "HeatCapacityJoules"          },
+   {Measurement::SystemOfMeasurement::HeatCapacityBtus            , "HeatCapacityBtus"            },
+};
+
+EnumDisplayNameMapping const Measurement::systemOfMeasurementDisplayNames {"QObject", {
+   // TBD: Maybe we need a better display name for BrewingConcentration.  "Mass Fraction or Mass Concentration for
+   //      Brewers" seems a bit unwieldy though!
+   {Measurement::SystemOfMeasurement::Imperial                    , QT_TRANSLATE_NOOP("QObject", "British Imperial"                       )},
+   {Measurement::SystemOfMeasurement::UsCustomary                 , QT_TRANSLATE_NOOP("QObject", "US Customary"                           )},
+   {Measurement::SystemOfMeasurement::Metric                      , QT_TRANSLATE_NOOP("QObject", "Metric"                                 )},
+   {Measurement::SystemOfMeasurement::MetricAlternate             , QT_TRANSLATE_NOOP("QObject", "Metric Alternate"                       )},
+   {Measurement::SystemOfMeasurement::UniversalStandard           , QT_TRANSLATE_NOOP("QObject", "Universal Standard"                     )},
+   {Measurement::SystemOfMeasurement::StandardReferenceMethod     , QT_TRANSLATE_NOOP("QObject", "SRM (Standard Reference Method)"        )},
+   {Measurement::SystemOfMeasurement::EuropeanBreweryConvention   , QT_TRANSLATE_NOOP("QObject", "EBC (European Brewery Convention)"      )},
+   {Measurement::SystemOfMeasurement::Lovibond                    , QT_TRANSLATE_NOOP("QObject", "Lovibond"                               )},
+   {Measurement::SystemOfMeasurement::SpecificGravity             , QT_TRANSLATE_NOOP("QObject", "SG (Specific Gravity)"                  )},
+   {Measurement::SystemOfMeasurement::GravityPoints               , QT_TRANSLATE_NOOP("QObject", "Gravity Points"                         )},
+   {Measurement::SystemOfMeasurement::Plato                       , QT_TRANSLATE_NOOP("QObject", "Plato"                                  )},
+   {Measurement::SystemOfMeasurement::Brix                        , QT_TRANSLATE_NOOP("QObject", "Brix"                                   )},
+   {Measurement::SystemOfMeasurement::Lintner                     , QT_TRANSLATE_NOOP("QObject", "Lintner"                                )},
+   {Measurement::SystemOfMeasurement::WindischKolbach             , QT_TRANSLATE_NOOP("QObject", "Windisch Kolbach"                       )},
+   {Measurement::SystemOfMeasurement::CarbonationVolumes          , QT_TRANSLATE_NOOP("QObject", "Carbonation Volumes"                    )},
+   {Measurement::SystemOfMeasurement::CarbonationMassPerVolume    , QT_TRANSLATE_NOOP("QObject", "Carbonation Mass Per Volume"            )},
+   {Measurement::SystemOfMeasurement::BrewingConcentration        , QT_TRANSLATE_NOOP("QObject", "Brewing Concentration"                  )},
+   {Measurement::SystemOfMeasurement::SpecificHeatCapacityCalories, QT_TRANSLATE_NOOP("QObject", "Specific Heat Capacity Calories per ...")}, // calories per degree Celsius per gram
+   {Measurement::SystemOfMeasurement::SpecificHeatCapacityJoules  , QT_TRANSLATE_NOOP("QObject", "Specific Heat Capacity Joules per ..."  )}, // joules per degree Kelvin per kg
+   {Measurement::SystemOfMeasurement::SpecificHeatCapacityBtus    , QT_TRANSLATE_NOOP("QObject", "Specific Heat Capacity BTUs per ..."    )}, // BTUs Per degree Fahrenheit per pound
+   {Measurement::SystemOfMeasurement::HeatCapacityKilocalories    , QT_TRANSLATE_NOOP("QObject", "Heat Capacity Kilocalories per ..."     )}, // kilocalories per degree Celsius
+   {Measurement::SystemOfMeasurement::HeatCapacityJoules          , QT_TRANSLATE_NOOP("QObject", "Heat Capacity Joules per ..."           )}, // joules per degree Kelvin
+   {Measurement::SystemOfMeasurement::HeatCapacityBtus            , QT_TRANSLATE_NOOP("QObject", "Heat Capacity BTUs per ..."             )}, // BTUs Per degree Fahrenheit
+}};
 
 QString Measurement::getDisplayName(Measurement::SystemOfMeasurement const systemOfMeasurement) {
-   switch (systemOfMeasurement) {
-      // TBD: Maybe we need a better display name for BrewingConcentration.  "Mass Fraction or Mass Concentration for
-      //      Brewers" seems a bit unwieldy though!
-      case Measurement::SystemOfMeasurement::Imperial                    : return QObject::tr("British Imperial"                   );
-      case Measurement::SystemOfMeasurement::UsCustomary                 : return QObject::tr("US Customary"                       );
-      case Measurement::SystemOfMeasurement::Metric                      : return QObject::tr("Metric"                             );
-      case Measurement::SystemOfMeasurement::MetricAlternate             : return QObject::tr("Metric Alternate"                   );
-      case Measurement::SystemOfMeasurement::UniversalStandard           : return QObject::tr("Universal Standard"                 );
-      case Measurement::SystemOfMeasurement::StandardReferenceMethod     : return QObject::tr("SRM (Standard Reference Method)"    );
-      case Measurement::SystemOfMeasurement::EuropeanBreweryConvention   : return QObject::tr("EBC (European Brewery Convention)"  );
-      case Measurement::SystemOfMeasurement::Lovibond                    : return QObject::tr("Lovibond"                           );
-      case Measurement::SystemOfMeasurement::SpecificGravity             : return QObject::tr("SG (Specific Gravity)"              );
-      case Measurement::SystemOfMeasurement::GravityPoints               : return QObject::tr("Gravity Points"                     );
-      case Measurement::SystemOfMeasurement::Plato                       : return QObject::tr("Plato"                              );
-      case Measurement::SystemOfMeasurement::Brix                        : return QObject::tr("Brix"                               );
-      case Measurement::SystemOfMeasurement::Lintner                     : return QObject::tr("Lintner"                            );
-      case Measurement::SystemOfMeasurement::WindischKolbach             : return QObject::tr("Windisch Kolbach"                   );
-      case Measurement::SystemOfMeasurement::CarbonationVolumes          : return QObject::tr("Carbonation Volumes"                );
-      case Measurement::SystemOfMeasurement::CarbonationMassPerVolume    : return QObject::tr("Carbonation Mass Per Volume"        );
-      case Measurement::SystemOfMeasurement::BrewingConcentration        : return QObject::tr("Brewing Concentration"              );
-      case Measurement::SystemOfMeasurement::SpecificHeatCapacityCalories: return QObject::tr("Specific Heat Capacity Calories per ..."); // calories per degree Celsius per gram
-      case Measurement::SystemOfMeasurement::SpecificHeatCapacityJoules  : return QObject::tr("Specific Heat Capacity Joules per ..."  ); // joules per degree Kelvin per kg
-      case Measurement::SystemOfMeasurement::SpecificHeatCapacityBtus    : return QObject::tr("Specific Heat Capacity BTUs per ..."    ); // BTUs Per degree Fahrenheit per pound
-      case Measurement::SystemOfMeasurement::HeatCapacityKilocalories    : return QObject::tr("Heat Capacity Kilocalories per ..."     ); // kilocalories per degree Celsius
-      case Measurement::SystemOfMeasurement::HeatCapacityJoules          : return QObject::tr("Heat Capacity Joules per ..."           ); // joules per degree Kelvin
-      case Measurement::SystemOfMeasurement::HeatCapacityBtus            : return QObject::tr("Heat Capacity BTUs per ..."             ); // BTUs Per degree Fahrenheit
-   }
-   // It's a coding error if we get here
-   Q_UNREACHABLE();
+   // It's a coding error if we don't find a result (in which case EnumDisplayNameMapping::enumToValue will log an error
+   // and throw an exception).
+   return Measurement::systemOfMeasurementDisplayNames[systemOfMeasurement];
 }
 
 QString Measurement::getUniqueName(SystemOfMeasurement systemOfMeasurement) {
    // It's a coding error if we don't find a result (in which case EnumStringMapping::enumToValue will log an error and
    // throw an exception).
-   return systemOfMeasurementToUniqueName[systemOfMeasurement];
+   return Measurement::systemOfMeasurementStringMapping[systemOfMeasurement];
 }
 
 std::optional<Measurement::SystemOfMeasurement> Measurement::getFromUniqueName(QString const & uniqueName) {
-   return systemOfMeasurementToUniqueName.stringToEnumOrNull<Measurement::SystemOfMeasurement>(uniqueName);
+   return Measurement::systemOfMeasurementStringMapping.stringToEnumOrNull<Measurement::SystemOfMeasurement>(uniqueName);
 }

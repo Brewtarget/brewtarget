@@ -27,12 +27,12 @@
 
 #include "calculations/Algorithms.h"
 #include "Localization.h"
+#include "config/PersistentSettings.h"
 #include "measurement/Measurement.h"
 #include "measurement/Unit.h"
 #include "model/IngredientAmount.h"
 #include "model/RecipeAdditionYeast.h"
 #include "model/Yeast.h"
-#include "PersistentSettings.h"
 
 #ifdef MANUALLY_INCLUDE_MOC
    // Explicitly doing this include reduces potential problems with AUTOMOC when compiling with CMake

@@ -83,6 +83,36 @@ Højreklik for at vælge enheder.</translation>
     </message>
 </context>
 <context>
+    <name>BeerXmlRepairer</name>
+    <message>
+        <source>line %1, %2: %3</source>
+        <extracomment>%1 is a line number. %2 and %3 are the names of XML tags.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>line %1, %2 “%3”: %4</source>
+        <extracomment>%1 is a line number. %2 and %4 are the names of XML tags. %3 is, eg, the name of a hop.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Some values in the file do not look right, so have been changed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Some values in the file are not valid, so have been ignored</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unnamed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 packet(s)</source>
+        <extracomment>Eg &quot;1 → 1 packet(s)&quot;</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Boil</name>
     <message>
         <source>Boil</source>
@@ -2684,11 +2714,11 @@ Klik &apos;OK&apos;for at afslutte %2 så du kan opgradere til en nyere version.
     </message>
     <message>
         <source>No Database</source>
-        <translation type="unfinished">Ingen database</translation>
+        <translation type="obsolete">Ingen database</translation>
     </message>
     <message>
         <source>SQLite</source>
-        <translation type="unfinished">SQLite</translation>
+        <translation type="obsolete">SQLite</translation>
     </message>
     <message>
         <source>Cannot create new DB schema in file &apos;%1&apos;.  File already exists!</source>
@@ -2696,7 +2726,7 @@ Klik &apos;OK&apos;for at afslutte %2 så du kan opgradere til en nyere version.
     </message>
     <message>
         <source>PostgreSQL</source>
-        <translation type="unfinished">PostgreSQL</translation>
+        <translation type="obsolete">PostgreSQL</translation>
     </message>
     <message>
         <source>%1 was unable to save something to its database.  This means that what you see on the screen might not match what is stored in the database, and any further changes you make might not be saved.
@@ -2713,6 +2743,12 @@ Please:
     </message>
     <message>
         <source>Log file may contain more details.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Connected to database &quot;%1&quot; OK, but user &quot;%2&quot; does not have permission to create tables in it.
+
+The simplest way to fix this is usually to make &quot;%2&quot; the owner of the database.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2907,7 +2943,7 @@ Please:
     </message>
     <message>
         <source>Boiling Point</source>
-        <translation>Kogepunkt</translation>
+        <translation type="vanished">Kogepunkt</translation>
     </message>
     <message>
         <source>Evaporation Rate</source>
@@ -3051,11 +3087,11 @@ Please:
     </message>
     <message>
         <source>Top Up Kettle</source>
-        <translation>Opfyldning kogekar</translation>
+        <translation type="vanished">Opfyldning kogekar</translation>
     </message>
     <message>
         <source>Top Up Water</source>
-        <translation>Opfyldning vand</translation>
+        <translation type="vanished">Opfyldning vand</translation>
     </message>
     <message>
         <source>Fermentor Loss</source>
@@ -3488,7 +3524,7 @@ Please:
     </message>
     <message>
         <source>Supplier</source>
-        <translation>Forhandler</translation>
+        <translation type="vanished">Forhandler</translation>
     </message>
     <message>
         <source>Viscosity</source>
@@ -3885,7 +3921,7 @@ Hvis du har et tal i point pr. pund pr. gallon (PPG), skal du dividere det med 1
     </message>
     <message>
         <source>&lt;em&gt;If it&apos;s Brewtarget, we can fix it...&lt;/em&gt;</source>
-        <translation type="unfinished">&lt;em&gt;Hvis det er Brewtarget, kan vi rette det...&lt;/em&gt;</translation>
+        <translation type="obsolete">&lt;em&gt;Hvis det er Brewtarget, kan vi rette det...&lt;/em&gt;</translation>
     </message>
 </context>
 <context>
@@ -4934,6 +4970,38 @@ Hvis du har brug for hjælp, bedes du åbne en sag (issue) på %1</translation>
         <source>IBU</source>
         <translation type="unfinished">IBU</translation>
     </message>
+    <message>
+        <source>Calculated</source>
+        <translation type="unfinished">Beregnet</translation>
+    </message>
+    <message>
+        <source>Change Fermenter Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Kettle Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Calculated volume into fermenter: from mash water, top-up water, boil-off and kettle losses.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>⚠ Less than the stated target for the recipe.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>⚠ More than the stated target for the recipe.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check pre-boil volume, top-up water and mash water.  (Auto-Adjust in Mash Editor sets mash water to give pre-boil volume.)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check pre-boil volume and top-up water.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Mash</name>
@@ -4975,7 +5043,7 @@ Hvis du har brug for hjælp, bedes du åbne en sag (issue) på %1</translation>
     </message>
     <message>
         <source>pH</source>
-        <translation>pH</translation>
+        <translation type="vanished">pH</translation>
     </message>
     <message>
         <source>Sparge Temperature</source>
@@ -5008,6 +5076,10 @@ Hvis du har brug for hjælp, bedes du åbne en sag (issue) på %1</translation>
     <message>
         <source>, so step validation highlighting is enabled</source>
         <translation type="unfinished">, så fremhævning ved validering af trin er slået til</translation>
+    </message>
+    <message>
+        <source>Sparge pH</source>
+        <translation type="unfinished">pH af eftergydningsvand</translation>
     </message>
 </context>
 <context>
@@ -6302,7 +6374,7 @@ Vil du lave en kopi af denne mæskning til den opskrift, så du kan gøre dette 
     </message>
     <message>
         <source>Saving the options without testing the connection can cause %1 to not restart.  Your changes have been discarded, which is likely really, really crappy UX.  Please open a bug explaining exactly how you got to this message.</source>
-        <translation>At gemme indstillinger uden at teste forbindelsen kan betyde, at %1 ikke genstarter. Dine ændringer er mistet, hvilket er meget uheldigt. Åbn venligst venligst en fejlsag og forklar, hvordan du har fået denne fejlmeddelelse.</translation>
+        <translation type="vanished">At gemme indstillinger uden at teste forbindelsen kan betyde, at %1 ikke genstarter. Dine ændringer er mistet, hvilket er meget uheldigt. Åbn venligst venligst en fejlsag og forklar, hvordan du har fået denne fejlmeddelelse.</translation>
     </message>
     <message>
         <source>Would you like %1 to transfer your data to the new database? NOTE: If you&apos;ve already loaded the data, say No</source>
@@ -6326,7 +6398,7 @@ Vil du lave en kopi af denne mæskning til den opskrift, så du kan gøre dette 
     </message>
     <message>
         <source>Data transfer failed.  See log file for more details.</source>
-        <translation type="unfinished">Dataoverførsel mislykkedes.  Se logfilen for flere detaljer.</translation>
+        <translation type="obsolete">Dataoverførsel mislykkedes.  Se logfilen for flere detaljer.</translation>
     </message>
     <message>
         <source>Default</source>
@@ -6359,6 +6431,32 @@ Vil du lave en kopi af denne mæskning til den opskrift, så du kan gøre dette 
     <message>
         <source>Sets the number of decimal places for all measurements</source>
         <translation type="unfinished">Angiver antallet af decimaler for alle målinger</translation>
+    </message>
+    <message>
+        <source>Boiling Point of Water</source>
+        <translation type="unfinished">Kogepunkt for vand</translation>
+    </message>
+    <message>
+        <source>The boiling point of water should be between %1 and %2, so has not been changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Please test the database connection before saving, or click Cancel to discard your changes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Data transfer failed.
+
+%1
+
+%2 will carry on using your current database, and your settings have not been changed.  You can either fix the problem and try again, or click Cancel.
+
+There may be more details in the log file, in %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No Database</source>
+        <translation type="unfinished">Ingen database</translation>
     </message>
 </context>
 <context>
@@ -7973,6 +8071,37 @@ Logfil indeholder evt. flere detaljer.</translation>
         <source>vols|volume|volumes</source>
         <translation type="unfinished">volumen|volumener</translation>
     </message>
+    <message>
+        <source>There is already a database in %1.
+
+If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please move or rename that file first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Database &quot;%1&quot; already contains %2 tables (perhaps from an earlier attempt to transfer your data).
+
+If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please use an empty database.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not open file %1 for reading: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This is not a BeerXML file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The value %1 for &quot;%2&quot; in %3 cannot be read in.  It should be a whole number between %4 and %5.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>and %n more error(s) (see log file)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>Recipe</name>
@@ -8713,6 +8842,14 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     <message>
         <source>IBU Range Warning</source>
         <translation type="unfinished">Advarsel om IBU-område</translation>
+    </message>
+    <message>
+        <source>Fermenter Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Kettle Top-Up Water</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -11840,6 +11977,10 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
         <source>%1 (%2 = %3)</source>
         <translation type="unfinished">%1 (%2 = %3)</translation>
     </message>
+    <message>
+        <source>Wheat</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>YeastEditor</name>
@@ -12578,11 +12719,11 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Default final top-up water</source>
-        <translation>Standardmængde sluttilsætning af vand</translation>
+        <translation type="vanished">Standardmængde sluttilsætning af vand</translation>
     </message>
     <message>
         <source>Default Kettle top-up water</source>
-        <translation>Standardmængde tilsætning til kogekar vand</translation>
+        <translation type="vanished">Standardmængde tilsætning til kogekar vand</translation>
     </message>
     <message>
         <source>Hop % Utilization</source>
@@ -12590,11 +12731,11 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Boiling Point of Water</source>
-        <translation>Kogepunkt for vand</translation>
+        <translation type="vanished">Kogepunkt for vand</translation>
     </message>
     <message>
         <source>The default value is 100°C (212°F), but the actual value will vary with altitude.</source>
-        <translation>Standardværdi er 100°C (212°F), men aktuel værdi varierer med højde over havet.</translation>
+        <translation type="vanished">Standardværdi er 100°C (212°F), men aktuel værdi varierer med højde over havet.</translation>
     </message>
     <message>
         <source>Hot Liquor Tank Type</source>
@@ -12790,7 +12931,7 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Adjustment factor for large batch hop utilization.  This value should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.</source>
-        <translation type="unfinished">Justeringsfaktor for humleudnyttelse ved store batcher.  Denne værdi bør være 100% for batcher under 20 gallons, men kan være højere (200% eller mere) for udstyr til meget store batcher.</translation>
+        <translation type="obsolete">Justeringsfaktor for humleudnyttelse ved store batcher.  Denne værdi bør være 100% for batcher under 20 gallons, men kan være højere (200% eller mere) for udstyr til meget store batcher.</translation>
     </message>
     <message>
         <source>Kettle to Fermentor Loss</source>
@@ -12958,6 +13099,10 @@ faner</translation>
         <source>Aging Vessel Notes</source>
         <translation type="unfinished">Lagringsbeholder notater</translation>
     </message>
+    <message>
+        <source>How much bitterness you get from hops with this equipment, as a percentage of what the IBU formula predicts.  This should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.  You can also use it to fine-tune the calculated IBUs if you know (eg from lab measurements) that they are too high or too low for your brewery.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>fermentableEditor</name>
@@ -13015,7 +13160,7 @@ faner</translation>
     </message>
     <message>
         <source>Supplier</source>
-        <translation>Forhandler</translation>
+        <translation type="vanished">Forhandler</translation>
     </message>
     <message>
         <source>Coarse/Fine Diff (%)</source>
@@ -14315,7 +14460,7 @@ faner</translation>
     </message>
     <message>
         <source>Target batch size</source>
-        <translation>Tilsigtet volumen af portion</translation>
+        <translation type="vanished">Tilsigtet volumen af portion</translation>
     </message>
     <message>
         <source>Equipment</source>
@@ -14955,7 +15100,7 @@ faner</translation>
     </message>
     <message>
         <source>Calculated final volume into the primary</source>
-        <translation type="unfinished">Beregnet slutvolumen til første gæring</translation>
+        <translation type="obsolete">Beregnet slutvolumen til første gæring</translation>
     </message>
     <message>
         <source>Pre-Boil Volume</source>
@@ -14995,11 +15140,11 @@ faner</translation>
     </message>
     <message>
         <source>Packaged</source>
-        <translation type="unfinished">Aftappet</translation>
+        <translation type="obsolete">Aftappet</translation>
     </message>
     <message>
         <source>Beer you can expect to package (bottle or keg): the target batch size, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
-        <translation type="unfinished">Øl, du kan forvente at aftappe (på flaske eller fustage): den tilsigtede batchstørrelse minus det, der bliver tilbage i gæringsbeholderen (herunder i tørhumle) og i en eventuel lagrings- eller opbevaringsbeholder</translation>
+        <translation type="obsolete">Øl, du kan forvente at aftappe (på flaske eller fustage): den tilsigtede batchstørrelse minus det, der bliver tilbage i gæringsbeholderen (herunder i tørhumle) og i en eventuel lagrings- eller opbevaringsbeholder</translation>
     </message>
     <message>
         <source>Target pre-boil volume (which follows the target batch size) - See Boil tab below</source>
@@ -15052,6 +15197,43 @@ faner</translation>
     <message>
         <source>IBU</source>
         <translation type="unfinished">IBU</translation>
+    </message>
+    <message>
+        <source>Into fermenter:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The beer you can expect to package: the target volume, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Into bottles/kegs:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fermenter top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added to the fermenter after the boil to make up the batch size.  Leave blank if there is none</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Kettle top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added to the kettle before the boil.  Leave blank if there is none (or, for a recipe without a mash, to add enough to give the pre-boil volume)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How much beer you can expect to package.
+(Target volume minus what&apos;s left in the fermenter and in any aging/packaging vessels.)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -15149,15 +15331,15 @@ faner</translation>
     </message>
     <message>
         <source>Sparge temp</source>
-        <translation>Temperatur eftergydningsvand</translation>
+        <translation type="vanished">Temperatur eftergydningsvand</translation>
     </message>
     <message>
         <source>Sparge temp target</source>
-        <translation>Tilsigtet temp. af eftergydningsvand</translation>
+        <translation type="vanished">Tilsigtet temp. af eftergydningsvand</translation>
     </message>
     <message>
         <source>Sparge pH</source>
-        <translation>pH af eftergydningsvand</translation>
+        <translation type="vanished">pH af eftergydningsvand</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -15245,11 +15427,11 @@ faner</translation>
     </message>
     <message>
         <source>These are old settings that still work but might be retired in a future version of the software as there are now other ways to achieve the same same result.</source>
-        <translation>Dette er gamle værdier, som stadig fungerer, men som evt. fjernes i fremtidige versioner af programmet, idet der nu er andre veje til at opnå samme resultat.</translation>
+        <translation type="vanished">Dette er gamle værdier, som stadig fungerer, men som evt. fjernes i fremtidige versioner af programmet, idet der nu er andre veje til at opnå samme resultat.</translation>
     </message>
     <message>
         <source>It is better to set this on the sparge step itself.</source>
-        <translation>Det anbefales at vælge denne i eftergydningstrinet.</translation>
+        <translation type="vanished">Det anbefales at vælge denne i eftergydningstrinet.</translation>
     </message>
     <message>
         <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
@@ -15285,7 +15467,7 @@ faner</translation>
     </message>
     <message>
         <source>Used as the target grain bed temperature for new sparge steps when adjusting the mash.  It is better to set this on the sparge step itself.</source>
-        <translation type="unfinished">Bruges som måltemperatur for maltlejet for nye spargningstrin, når mæskningen justeres.  Det er bedre at angive dette på selve spargningstrinnet.</translation>
+        <translation type="obsolete">Bruges som måltemperatur for maltlejet for nye spargningstrin, når mæskningen justeres.  Det er bedre at angive dette på selve spargningstrinnet.</translation>
     </message>
     <message>
         <source>How the grain will be rinsed after the mash.  Changing this and clicking Auto-Adjust replaces any existing sparge steps.</source>
@@ -15318,6 +15500,10 @@ faner</translation>
     <message>
         <source>General</source>
         <translation type="unfinished">Generelt</translation>
+    </message>
+    <message>
+        <source>This is an old setting that still works, but might be retired in a future version of the software.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -16146,15 +16332,15 @@ faner</translation>
     </message>
     <message>
         <source>Deleting a recipe</source>
-        <translation>Slette en opskrift</translation>
+        <translation type="vanished">Slette en opskrift</translation>
     </message>
     <message>
         <source>Deletes all the snapshots too</source>
-        <translation>Sletter også alle snapshots</translation>
+        <translation type="vanished">Sletter også alle snapshots</translation>
     </message>
     <message>
         <source>Deletes only the recipe</source>
-        <translation>Sletter kun opskriften</translation>
+        <translation type="vanished">Sletter kun opskriften</translation>
     </message>
     <message>
         <source>Always show snapshots</source>
@@ -16163,22 +16349,6 @@ faner</translation>
     <message>
         <source>How many times %1 needs to be run to trigger another backup: 1 means always backup</source>
         <translation>Hvor man gange %1 skal anvendes for at starte en ny sikkerhedskopiering: 1 betyder altid sikkerhedskopiering</translation>
-    </message>
-    <message>
-        <source>&lt;qt&gt;
-   &lt;b&gt;Know another language?&lt;/b&gt;
-   &lt;br&gt;&lt;br&gt;
-   Or, would you like to improve a translation? Help us out and
-  &lt;a href=&quot;https://github.com/Brewtarget/brewtarget/wiki/Translations&quot;&gt;
-  provide a translation&lt;/a&gt; so that your friends can use Brewtarget!
-&lt;/qt&gt;</source>
-        <translation type="unfinished">&lt;qt&gt;
-   &lt;b&gt;Kan du et andet sprog?&lt;/b&gt;
-   &lt;br&gt;&lt;br&gt;
-   Eller vil du forbedre en oversættelse? Hjælp os og
-  &lt;a href=&quot;https://github.com/Brewtarget/brewtarget/wiki/Translations&quot;&gt;
-  lav en oversættelse&lt;/a&gt;, så dine venner kan bruge Brewtarget!
-&lt;/qt&gt;</translation>
     </message>
     <message>
         <source>Default Values</source>
@@ -16263,6 +16433,28 @@ Kun mIBU og SMPH giver IBU for humle tilsat efter slukning af varmen (fx whirlpo
     <message>
         <source>IBUs from first wort hops (hops put in the kettle as the wort is run off, before the boil starts), as a percentage of what the same hops would give if they were added at the start of the boil.  The default of 110% reflects the commonly reported finding that first wort hopping gives about 10% more bitterness than a full-length boil addition.  This applies whichever IBU formula is selected.</source>
         <translation type="unfinished">IBU fra first wort-humle (humle, der kommes i kogekarret, mens urten løber fra, før kogningen starter) som procentdel af, hvad den samme humle ville give, hvis den blev tilsat ved kogningens start.  Standardværdien på 110% afspejler den ofte rapporterede erfaring, at first wort-humling giver ca. 10% mere bitterhed end en tilsætning med fuld kogetid.  Dette gælder uanset valgt IBU-formel.</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Boiling Point of Water</source>
+        <translation type="unfinished">Kogepunkt for vand</translation>
+    </message>
+    <message>
+        <source>The temperature at which water boils where you brew.  This is 100°C (212°F) at sea level, but is about 1°C (1.8°F) lower for every 300 m (1,000 ft) above that.  It limits how hot your mash water can be, and, in the SMPH formula, affects how much bitterness you get from hops in the boil.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;qt&gt;
+   &lt;b&gt;Know another language?&lt;/b&gt;
+   &lt;br&gt;&lt;br&gt;
+   Or, would you like to improve a translation? Help us out and
+  &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
+  provide a translation&lt;/a&gt; so that your friends can use Brewken!
+&lt;/qt&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

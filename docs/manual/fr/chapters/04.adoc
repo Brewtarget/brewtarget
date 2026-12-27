@@ -139,7 +139,6 @@ Les options des instantanés, décrits au chapitre 2 :
 
 * *Activer les instantanés automatiques* : s'il faut prendre un instantané d'une recette la première fois que vous la
   modifiez après l'avoir brassée ;
-* *Suppression d'une recette* : si cela *Supprime aussi tous les instantanés*, ou *Supprime uniquement la recette* ;
 * *Afficher les instantanés par défaut* : s'il faut afficher les instantanés dans l'arborescence des recettes sans avoir
   à le demander.
 

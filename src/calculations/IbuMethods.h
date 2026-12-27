@@ -75,6 +75,15 @@ namespace IbuMethods {
     */
    extern EnumStringMapping const formulaStringMappingUc;
 
+   /**
+    * \brief How much of the IBUs from an equivalent 60-minute boil addition we get from mash hops, eg 0.1 for 10%.  This
+    *        is set by the user in the Options dialog.
+    */
+   double getMashHopAdjustment();
+
+   //! \brief Same as \c getMashHopAdjustment but for first wort hops, eg 1.1 for 110%
+   double getFirstWortHopAdjustment();
+
    /*!
     * \brief Localised names of \c Ibu::Formula values suitable for displaying to the end user
     */

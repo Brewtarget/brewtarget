@@ -493,27 +493,39 @@ void BrewLog::setExpectedBoilOff_l            (double const var) { SET_AND_NOTIF
 // form
 double BrewLog::calculateEffIntoBK_pct() {
    //
-   // Compare the extract (sugar) we actually got into the boil kettle with what we expected.  (We used to compare
-   // "gravity points × volume", which is only approximately proportional to the amount of extract.)
+   // This is the same idea as brewhouse efficiency (see calculateBrewHouseEff_pct below), but for what gets into the
+   // kettle.  Ie, it is the percentage of the sugar that could theoretically be extracted from the fermentables that is
+   // actually in the wort at the start of the boil.  So, we don't count fermentables that are added later.
    //
-   double const expectedExtract_kg =
-      Algorithms::WortComposition::fromSgAndVolume(m_expectedPreBoilGravity_sg, m_expectedPreBoilVolume_l).extract_kg;
-   double const actualExtract_kg =
-      Algorithms::WortComposition::fromSgAndVolume(m_measuredPreBoilGravity_sg, m_measuredPreBoilVolume_l).extract_kg;
-   qDebug() <<
-      Q_FUNC_INFO << "Expected pre-boil:" << m_expectedPreBoilGravity_sg << "SG," << m_expectedPreBoilVolume_l << "L =" <<
-      expectedExtract_kg << "kg extract; measured:" << m_measuredPreBoilGravity_sg << "SG," <<
-      m_measuredPreBoilVolume_l << "L =" << actualExtract_kg << "kg extract";
-   // this can happen under normal circumstances (eg, load)
-   if (expectedExtract_kg <= 0.0) {
-      return 0.0;
+   // (Between versions 5.2.0 and 5.4.0, we instead compared with the amount of sugar the recipe expected to be in the
+   // kettle, so the result was 100% if everything went to plan.)
+   //
+   double efficiency_pct = 0.0;
+   auto const recipe = this->recipe();
+   if (recipe && this->m_measuredPreBoilVolume_l > 0.0 && this->m_measuredPreBoilGravity_sg > 1.0) {
+      double const maxSugar_kg = recipe->maxPreBoilSugar_kg();
+      if (maxSugar_kg > 0.0) {
+         double const actualSugar_kg =
+            Algorithms::WortComposition::fromSgAndVolume(this->m_measuredPreBoilGravity_sg,
+                                                         this->m_measuredPreBoilVolume_l).extract_kg;
+         efficiency_pct = 100.0 * actualSugar_kg / maxSugar_kg;
+      }
    }
+   qDebug() <<
+      Q_FUNC_INFO << "Measured pre-boil gravity:" << this->m_measuredPreBoilGravity_sg << ", volume:" <<
+      this->m_measuredPreBoilVolume_l << "L, so efficiency into boil kettle:" << efficiency_pct << "%";
 
-   double const efficiencyIntoBoilKettle = actualExtract_kg/expectedExtract_kg * 100;
-   qDebug() << Q_FUNC_INFO << "efficiencyIntoBoilKettle:" << efficiencyIntoBoilKettle;
-   this->setComputedPreBoilEfficiency_pct(efficiencyIntoBoilKettle);
+   this->setComputedPreBoilEfficiency_pct(efficiency_pct);
+   return efficiency_pct;
+}
 
-   return efficiencyIntoBoilKettle;
+void BrewLog::calculateMissingPreBoilEfficiencies() {
+   for (BrewLog * brewLog : ObjectStoreWrapper::getAllRaw<BrewLog>()) {
+      if (brewLog->m_computedPreBoilEfficiency_pct <= 0.0) {
+         brewLog->calculateEffIntoBK_pct();
+      }
+   }
+   return;
 }
 
 // The idea is that based on the preboil gravity, estimate what the actual OG will be.

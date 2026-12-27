@@ -18,8 +18,30 @@
 #include <QDebug>
 
 XmlDocument::XmlDocument(QByteArray const & documentData,
-                         QString const & fileName) :
+                         QString const & fileName,
+                         XmlErrorHandler * errorHandler) :
    m_fileName{fileName} {
+   CWrappers::unique_ptr<xmlParserCtxt, xmlFreeParserCtxt> parserContext{xmlNewParserCtxt()};
+   if (!parserContext) {
+      qCritical() << Q_FUNC_INFO << "Unable to create parser context for XML document" << fileName;
+      throw std::runtime_error("Unable to create XML parser -- see log file for more details");
+   }
+
+   if (errorHandler) {
+      //
+      // Newer versions of libxml2 allow us to set the error callback for an individual parser context.  In older versions,
+      // the simplest thing that works is to set it globally (or, more accurately, for the current thread), and then unset
+      // it when we've finished.
+      //
+#if LIBXML_VERSION < 21300
+      xmlSetStructuredErrorFunc(static_cast<void *>(errorHandler), &XmlErrorHandler::xmlStructuredErrorFunc);
+#else
+      xmlCtxtSetErrorHandler(parserContext.get(),
+                             &XmlErrorHandler::xmlStructuredErrorFunc,
+                             static_cast<void *>(errorHandler));
+#endif
+   }
+
    //
    // For the final parameter is a combination of xmlParserOption flags:
    //    XML_PARSE_NONET     = Disable network access with the built-in HTTP or FTP clients.  Serves no purpose after 2.15.0
@@ -27,7 +49,8 @@ XmlDocument::XmlDocument(QByteArray const & documentData,
    //    XML_PARSE_BIG_LINES = Enable reporting of line numbers larger than 65535.
    //
    this->m_document.reset(
-      xmlReadMemory(
+      xmlCtxtReadMemory(
+         parserContext.get(),
          documentData.constData(),
          documentData.length(),
          nullptr,
@@ -35,6 +58,13 @@ XmlDocument::XmlDocument(QByteArray const & documentData,
          XML_PARSE_NONET | /*XML_PARSE_NO_XXE |*/ XML_PARSE_BIG_LINES
       )
    );
+
+#if LIBXML_VERSION < 21300
+   if (errorHandler) {
+      xmlSetStructuredErrorFunc(nullptr, nullptr);
+   }
+#endif
+
    if (!this->m_document) {
       qWarning() << Q_FUNC_INFO << "Unable to read XML document" << fileName;
       throw std::runtime_error("Error reading XML document -- see log file for more details");

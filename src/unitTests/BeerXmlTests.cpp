@@ -162,9 +162,7 @@ namespace {
       QDir const dataDir{QDir{CONFIG_TEST_DATA_DIR}.filePath("../data")};
       QTextStream messageStream{&message};
       return
-         BeerXML::getInstance().importFromXML("",
-                                              dataDir.filePath("DefaultContent001-OriginalDefaultData.xml"),
-                                              messageStream) &&
+         DotBeer::import("", dataDir.filePath("DefaultContent001-OriginalDefaultData.beer"), messageStream) &&
          DotBeer::import("", dataDir.filePath("DefaultContent005-Fermentables-Recipes.beer"), messageStream) &&
          DotBeer::import("", dataDir.filePath("DefaultContent006-MashAndWaterProfiles.beer"), messageStream);
    }
@@ -468,6 +466,8 @@ void BeerXmlTests::testRepairs_data() {
    QTest::newRow("enum missing space"  ) << inHop("<USE>DryHop</USE>") << hopPath + "USE" << "Dry Hop" << false;
    QTest::newRow("enum synonym"        ) << inHop("<USE>Hop Stand</USE>") << hopPath + "USE" << "Aroma" << false;
    QTest::newRow("enum not in BeerXML" ) << inHop("<FORM>Extract</FORM>") << hopPath + "FORM" << "Pellet<!--Extract-->" << false;
+   QTest::newRow("yeast type weizen"   ) << inYeast("<TYPE>Weizen</TYPE>") << yeastPath + "TYPE" << "Wheat" << false;
+   QTest::newRow("yeast type other"    ) << inYeast("<TYPE>Other</TYPE>") << yeastPath + "TYPE" << "Ale<!--Other-->" << false;
    QTest::newRow("enum not recognised" ) << inHop("<USE>Garnish</USE>") << hopPath + "USE" << "" << true;
 
    //

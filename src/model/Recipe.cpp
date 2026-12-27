@@ -43,6 +43,7 @@
 #include "calculations/ColorMethods.h"
 #include "calculations/IbuMethods.h"
 #include "calculations/MashFermentability.h"
+#include "config/PersistentSettings.h"
 #include "database/ObjectStoreWrapper.h"
 #include "Localization.h"
 #include "MashAutoAdjuster.h"
@@ -73,7 +74,6 @@
 #include "model/Style.h"
 #include "model/Water.h"
 #include "model/Yeast.h"
-#include "PersistentSettings.h"
 #include "utils/AutoCompare.h"
 
 #ifdef MANUALLY_INCLUDE_MOC
@@ -878,8 +878,13 @@ public:
       if (auto const equipment = this->m_self.equipment(); equipment) {
          wortInBoil_l -= equipment->getLauteringDeadspaceLoss_l();
       }
-      QString str = tr("You should now have %1 wort.")
-                  .arg(Measurement::displayAmount(Measurement::Amount{wortInBoil_l, Measurement::Units::liters}, 1));
+      // If there wasn't a mash, there's no wort yet (and wortInBoil_l can be negative -- see comment in
+      // recalcVolumeEstimates)
+      QString str;
+      if (wortInBoil_l > 0.0) {
+         str = tr("You should now have %1 wort.")
+               .arg(Measurement::displayAmount(Measurement::Amount{wortInBoil_l, Measurement::Units::liters}, 1));
+      }
 
       wortInBoil_l += kettleTopUp_l;
       str += tr(" Add %1 water to the kettle, bringing pre-boil volume to %2.")
@@ -891,7 +896,7 @@ public:
                         1,
                         0.0,
                         tr("Pre-boil"),
-                        str)
+                        str.trimmed())
       );
 
       return;
@@ -966,10 +971,17 @@ public:
       auto equipment = this->m_self.equipment();
 
       // wortFromMash_l ==========================
-      if (!this->m_self.mash()) {
-         this->m_wortFromMash_l = 0.0;
-      } else {
-         double const waterAdded_l = this->m_self.mash()->totalMashWater_l();
+      //
+      // Extract recipes usually don't have a mash, but can have some grain that gets steeped in the water in the kettle.
+      // This grain still absorbs water, so we need to allow for that.  In this case, the figure we calculate here will be
+      // negative, because the water is in Recipe::kettleTopUp_l, which gets added on below.
+      //
+      // If there is grain, but neither a mash nor any water in the kettle, it's probably because the user hasn't yet set up
+      // the mash, so there's nothing useful we can calculate.
+      //
+      auto const mash = this->m_self.mash();
+      if (mash || this->m_self.topUpKettle_l().value_or(0.0) > 0.0) {
+         double const waterAdded_l = mash ? mash->totalMashWater_l() : 0.0;
          double const absorption_lKg{
             equipment ? equipment->grainAbsorption_LKg().value_or(Equipment::default_grainAbsorption_LKg) :
                         PhysicalConstants::grainAbsorption_Lkg
@@ -1476,8 +1488,8 @@ public:
     *        for the pre-boil gravity (\c recalcBoilGrav) and for the gravity of the wort that each hop addition sees
     *        (\c kettleGravity_sg and \c averageKettleGravity_sg).
     *
-    *        All amounts are after applying mash efficiency to sugars from starch, because the efficiency refers to how
-    *        much sugar we get into the fermenter.
+    *        Except where otherwise stated, amounts are after applying mash efficiency to sugars from starch, because
+    *        the efficiency refers to how much sugar we get into the fermenter.
     */
    struct KettleSugars {
       /**
@@ -1485,6 +1497,11 @@ public:
        *        before or at the start of the boil proper (including in a pre-boil step).
        */
       double atStartOfBoil_kg = 0.0;
+
+      /**
+       * \brief What \c atStartOfBoil_kg would be with an efficiency of 100%
+       */
+      double maxAtStartOfBoil_kg = 0.0;
 
       struct InBoilAddition {
          double addedBeforeFlameOut_mins;
@@ -1533,8 +1550,8 @@ public:
          }
 
          auto const fermentable = fermentableAddition->fermentable();
-         double const sugar_kg =
-            fermentableAddition->equivSucrose_kg() * ((fermentable && fermentable->isExistingSugar()) ? 1.0 : efficiency);
+         double const maxSugar_kg = fermentableAddition->equivSucrose_kg();
+         double const sugar_kg = maxSugar_kg * ((fermentable && fermentable->isExistingSugar()) ? 1.0 : efficiency);
 
          if (stage == RecipeAddition::Stage::Boil) {
             auto const timing = this->m_self.boilAdditionTiming(*fermentableAddition);
@@ -1556,7 +1573,8 @@ public:
             }
          }
 
-         ret.atStartOfBoil_kg += sugar_kg;
+         ret.atStartOfBoil_kg    += sugar_kg;
+         ret.maxAtStartOfBoil_kg += maxSugar_kg;
       }
 
       return ret;
@@ -1702,14 +1720,8 @@ public:
     */
    IbuContext ibuContext() const {
       IbuContext context;
-      context.fwhAdjust = Localization::toDouble(
-         PersistentSettings::value_ck(PersistentSettings::Names::firstWortHopAdjustment, 1.1).toString(),
-         Q_FUNC_INFO
-      );
-      context.mashHopAdjust = Localization::toDouble(
-         PersistentSettings::value_ck(PersistentSettings::Names::mashHopAdjustment, 0).toString(),
-         Q_FUNC_INFO
-      );
+      context.fwhAdjust     = IbuMethods::getFirstWortHopAdjustment();
+      context.mashHopAdjust = IbuMethods::getMashHopAdjustment();
 
       auto const equipment = this->m_self.equipment();
       context.hopUtilization = getValueOrDefault<Equipment,
@@ -3915,6 +3927,10 @@ void Recipe::recalcAll() {
 // Other efficiency calculations need access to the maximum theoretical sugars
 // available. The only way I can see of doing that which doesn't suck is to
 // split that calculation out of recalcOgFg();
+double Recipe::maxPreBoilSugar_kg() const {
+   return this->pimpl->kettleSugars().maxAtStartOfBoil_kg;
+}
+
 Recipe::Sugars Recipe::sugarTotals() const {
    Recipe::Sugars ret;
 
@@ -4456,6 +4472,18 @@ std::optional<double> Recipe::mashWaterShortfall_l() const {
       return std::nullopt;
    }
    return this->targetTotalMashVol_l() - mash->totalMashWater_l();
+}
+
+std::optional<double> Recipe::batchSizeShortfall_l() const {
+   double const target_l = this->batchSize_l();
+   if (target_l <= 0.0) {
+      return std::nullopt;
+   }
+   double const shortfall_l = target_l - this->finalVolume_l();
+   if (std::abs(shortfall_l) <= Recipe::volumeTolerance * target_l) {
+      return std::nullopt;
+   }
+   return shortfall_l;
 }
 
 double Recipe::kettleHopAbsorption_l(Equipment const * equipment) const {

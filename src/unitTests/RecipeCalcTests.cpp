@@ -72,10 +72,12 @@
 #include "qtModels/tableModels/RecipeAdditionFermentableTableModel.h"
 #include "qtModels/tableModels/StockCheckTableModel.h"
 #include "serialization/json/dotBeer/DotBeer.h"
-#include "serialization/xml/BeerXml.h"
 #include "StockFormatter.h"
 #include "unitTests/TestData.h"
 #include "unitTests/TestRegistry.h"
+#include "trees/NamedEntityTreeView.h"
+#include "widgets/CommonContextMenus.h"
+#include "trees/RecipeTreeView.h"
 
 REGISTER_TEST_CLASS(RecipeCalcTests)
 
@@ -396,9 +398,9 @@ void RecipeCalcTests::testDefaultRecipes() {
    {
       QString message;
       QTextStream messageAsStream{&message};
-      QVERIFY2(BeerXML::getInstance().importFromXML("",
-                                                    dataDir.filePath("DefaultContent001-OriginalDefaultData.xml"),
-                                                    messageAsStream),
+      QVERIFY2(DotBeer::import("",
+                               dataDir.filePath("DefaultContent001-OriginalDefaultData.beer"),
+                               messageAsStream),
                qPrintable(message));
       QVERIFY2(DotBeer::import("",
                                dataDir.filePath("DefaultContent005-Fermentables-Recipes.beer"),
@@ -472,9 +474,10 @@ void RecipeCalcTests::testDefaultRecipes() {
 
       //
       // This is a check on the default content rather than on the calculations.  We used to have some recipes with a
-      // mash step missing, which meant there was not enough water in them.
+      // mash step missing, or without enough top-up water.  We don't want any of the recipes we supply to show the
+      // warning sign for this on the recipe tab.
       //
-      if (!(std::abs(recipe->finalVolume_l() - recipe->batchSize_l()) <= 0.15 * recipe->batchSize_l())) {
+      if (recipe->batchSizeShortfall_l()) {
          differences.append(QString{"%1: final volume is %2 L but batch size is %3 L"}.arg(recipeName)
                                                                                       .arg(recipe->finalVolume_l())
                                                                                       .arg(recipe->batchSize_l()));
@@ -2802,17 +2805,104 @@ void RecipeCalcTests::testBrewLogVolumes() {
    QVERIFY(fuzzyComp(brewLog->expectedVolumeIntoFv_l (), batchSize_l              , 0.0001));
    QVERIFY(fuzzyComp(brewLog->measuredVolumeIntoFv_l (), batchSize_l              , 0.0001));
    QVERIFY(fuzzyComp(brewLog->measuredFinalVolume_l  (), batchSize_l              , 0.0001));
-   // With the measured values the same as the expected ones, we should get the efficiency into the boil kettle and
-   // the OG that the recipe expects.  (Make sure there is some sugar in the wort, otherwise the efficiency is 0 / 0.)
+   // With the measured values the same as the expected ones, we should get the efficiency and the OG that the recipe
+   // expects.  (Make sure there is some sugar in the wort, otherwise the efficiency is 0 / 0.)
    QVERIFY2(brewLog->expectedPreBoilGravity_sg() > 1.010, "Test set-up should give a real pre-boil gravity");
-   QVERIFY(fuzzyComp(brewLog->calculateEffIntoBK_pct(), 100.0       , 0.0001));
-   QVERIFY(fuzzyComp(brewLog->calculateOg()           , recipe->og(), 0.001 ));
+   QVERIFY(fuzzyComp(brewLog->calculateEffIntoBK_pct(), 70.0        , 0.01 ));
+   QVERIFY(fuzzyComp(brewLog->calculateOg()           , recipe->og(), 0.001));
 
    //
    // With the right amount of water in the mash, there is no shortfall
    //
    strike->setAmount_l(neededWater_l);
    QVERIFY(recipe->mashWaterShortfall_l() && fuzzyComp(*recipe->mashWaterShortfall_l(), 0.0, 0.0001));
+   return;
+}
+
+void RecipeCalcTests::testPreBoilEfficiency() {
+   // We want to change the recipe without that creating a new version of it
+   RecipeUtils::SuspendRecipeVersioning suspendRecipeVersioning;
+
+   double constexpr preBoil_l = 25.0;
+   double constexpr tolerance = 0.01;
+
+   auto grain = std::make_shared<Fermentable>("Pre-boil efficiency test grain");
+   grain->setType(Fermentable::Type::Grain);
+   grain->setFineGrindYield_pct(80.0);
+   ObjectStoreWrapper::insert(grain);
+   auto extract = std::make_shared<Fermentable>("Pre-boil efficiency test extract");
+   extract->setType(Fermentable::Type::Dry_Extract);
+   extract->setFineGrindYield_pct(95.0);
+   ObjectStoreWrapper::insert(extract);
+
+   auto recipe = std::make_shared<Recipe>("Pre-boil efficiency test recipe");
+   ObjectStoreWrapper::insert(recipe);
+   recipe->setBatchSize_l(20.0);
+   recipe->setEfficiency_pct(75.0);
+   auto boil = recipe->nonOptBoil();
+   boil->setPreBoilSize_l(preBoil_l);
+   boil->setBoilTime_mins(60.0);
+   auto grainAddition = std::make_shared<RecipeAdditionFermentable>(*recipe, *grain);
+   grainAddition->setStage(RecipeAddition::Stage::Mash);
+   grainAddition->setQuantity(5.0);
+   recipe->addAddition(grainAddition);
+
+   auto brewLog = std::make_shared<BrewLog>(*recipe);
+   brewLog->populateNote(recipe.get());
+   ObjectStoreWrapper::insert(brewLog);
+
+   //
+   // 5 kg of grain at 80% yield is 4 kg of sugar.  If everything goes to plan, we get the efficiency in the recipe.
+   //
+   QVERIFY(fuzzyComp(recipe->maxPreBoilSugar_kg()            , 4.0 , 0.0001   ));
+   QVERIFY(fuzzyComp(brewLog->computedPreBoilEfficiency_pct(), 75.0, tolerance));
+
+   //
+   // 1.050 is 12.39°P.  25 L of that weighs 25 × 1.050 × 0.9982 = 26.20 kg, so has 3.246 kg of sugar in it, which is
+   // 81.2% of 4 kg.
+   //
+   brewLog->setMeasuredPreBoilGravity_sg(1.050);
+   QVERIFY(fuzzyComp(brewLog->computedPreBoilEfficiency_pct(), 81.2, 0.1));
+   // Half the volume is half the sugar
+   brewLog->setMeasuredPreBoilVolume_l(preBoil_l / 2.0);
+   QVERIFY(fuzzyComp(brewLog->computedPreBoilEfficiency_pct(), 40.6, 0.1));
+   brewLog->setMeasuredPreBoilVolume_l(preBoil_l);
+
+   //
+   // Something that gets added after we measured the pre-boil gravity makes no difference
+   //
+   auto extractAddition = std::make_shared<RecipeAdditionFermentable>(*recipe, *extract);
+   extractAddition->setStage(RecipeAddition::Stage::Boil);
+   extractAddition->setAddAtTime_mins(10.0);
+   extractAddition->setQuantity(1.0);
+   extractAddition = recipe->addAddition(extractAddition);
+   QVERIFY(fuzzyComp(recipe->maxPreBoilSugar_kg()     , 4.0 , 0.0001));
+   QVERIFY(fuzzyComp(brewLog->calculateEffIntoBK_pct(), 81.2, 0.1   ));
+   extractAddition->setStage(RecipeAddition::Stage::Fermentation);
+   QVERIFY(fuzzyComp(brewLog->calculateEffIntoBK_pct(), 81.2, 0.1   ));
+
+   // But extract that is there for the whole boil does count, and all of it is available
+   extractAddition->setStage(RecipeAddition::Stage::Boil);
+   extractAddition->setAddAtTime_mins(60.0);
+   QVERIFY(fuzzyComp(recipe->maxPreBoilSugar_kg()     , 4.95        , 0.0001));
+   QVERIFY(fuzzyComp(brewLog->calculateEffIntoBK_pct(), 324.6 / 4.95, 0.1   ));
+
+   // If we haven't measured something, then we don't know the efficiency
+   brewLog->setMeasuredPreBoilGravity_sg(0.0);
+   QCOMPARE(brewLog->computedPreBoilEfficiency_pct(), 0.0);
+   brewLog->setMeasuredPreBoilGravity_sg(1.050);
+
+   //
+   // This is what happens on start-up after upgrading a database from an earlier version.  Only missing values should
+   // be calculated.
+   //
+   auto otherBrewLog = std::make_shared<BrewLog>(*brewLog);
+   ObjectStoreWrapper::insert(otherBrewLog);
+   brewLog->setComputedPreBoilEfficiency_pct(0.0);
+   otherBrewLog->setComputedPreBoilEfficiency_pct(12.3);
+   BrewLog::calculateMissingPreBoilEfficiencies();
+   QVERIFY(fuzzyComp(brewLog->computedPreBoilEfficiency_pct(), 324.6 / 4.95, 0.1));
+   QCOMPARE(otherBrewLog->computedPreBoilEfficiency_pct(), 12.3);
    return;
 }
 
@@ -3096,6 +3186,95 @@ void RecipeCalcTests::testPackagedVolume() {
    auto brewLog = std::make_shared<BrewLog>(*recipe);
    brewLog->populateNote(recipe.get());
    QVERIFY(fuzzyComp(brewLog->measuredFinalVolume_l(), expected_l, 0.0001));
+   return;
+}
+
+void RecipeCalcTests::testBatchSizeShortfall() {
+   double const batchSize_l     = 20.0;
+   double const kettleLoss_l    =  1.0;
+   double const evaporation_l   =  3.0; // Per hour, and we use a 60 minute boil
+   double const absorption_LKg  =  1.0;
+   double const grain_kg        =  4.0;
+   double const rightPreBoil_l  = batchSize_l + kettleLoss_l + evaporation_l;
+
+   // Without equipment, we can't calculate anything, so there is nothing to warn about
+   auto recipe = std::make_shared<Recipe>("Batch size shortfall");
+   ObjectStoreWrapper::insert(recipe);
+   recipe->setBatchSize_l(batchSize_l);
+   QVERIFY(!recipe->batchSizeShortfall_l());
+
+   auto equipment = std::make_shared<Equipment>("Batch size shortfall");
+   equipment->setFvBatchSize_l(batchSize_l);
+   equipment->setKettleBoilSize_l(rightPreBoil_l);
+   equipment->setMashTunLoss_l(0.0);
+   equipment->setLauterTunVolume_l(0.0);
+   equipment->setGrainAbsorption_LKg(absorption_LKg);
+   equipment->setKettleTrubChillerLoss_l(kettleLoss_l);
+   equipment->setKettleEvaporationPerHour_l(evaporation_l);
+   ObjectStoreWrapper::insert(equipment);
+   recipe->setEquipment(equipment);
+   auto boil = recipe->nonOptBoil();
+   boil->setBoilTime_mins(60.0);
+
+   //
+   // With no mash, we assume the kettle is topped up to the pre-boil volume, so we can use the latter to control the
+   // calculated volume
+   //
+   auto shortfallWithExtraWater_l = [&](double const extraWater_l) {
+      boil->setPreBoilSize_l(rightPreBoil_l + extraWater_l);
+      recipe->recalcAll();
+      return recipe->batchSizeShortfall_l();
+   };
+   double const tolerance_l = Recipe::volumeTolerance * batchSize_l;
+   QVERIFY(!shortfallWithExtraWater_l( 0.0              ));
+   QVERIFY(!shortfallWithExtraWater_l(-0.9 * tolerance_l));
+   QVERIFY(!shortfallWithExtraWater_l( 0.9 * tolerance_l));
+
+   std::optional<double> shortfall_l = shortfallWithExtraWater_l(-1.1 * tolerance_l);
+   QVERIFY(shortfall_l);
+   QVERIFY(fuzzyComp(*shortfall_l, 1.1 * tolerance_l, 0.0001));
+
+   shortfall_l = shortfallWithExtraWater_l(1.1 * tolerance_l);
+   QVERIFY(shortfall_l);
+   QVERIFY(fuzzyComp(*shortfall_l, -1.1 * tolerance_l, 0.0001));
+
+   //
+   // A mash with a missing sparge, as in the recipes we used to ship from the Canadian Homebrewers Association: there
+   // is not enough water to cover the losses, so the calculated volume is negative
+   //
+   auto twoRow = this->pimpl->m_twoRow;
+   if (twoRow->key() <= 0) {
+      ObjectStoreWrapper::insert(twoRow);
+   }
+   boil->setPreBoilSize_l(rightPreBoil_l);
+   auto grain = std::make_shared<RecipeAdditionFermentable>("Batch size shortfall grain");
+   grain->setFermentable(twoRow.get());
+   grain->setStage(RecipeAddition::Stage::Mash);
+   grain->setQuantity(grain_kg);
+   grain->setMeasure(Measurement::PhysicalQuantity::Mass);
+   recipe->addAddition(grain);
+   auto mash = std::make_shared<Mash>("Batch size shortfall mash");
+   ObjectStoreWrapper::insert(mash);
+   auto strike = std::make_shared<MashStep>("Strike");
+   strike->setType(MashStep::Type::Infusion);
+   strike->setStartTemp_c(66.0);
+   strike->setStepTime_mins(60.0);
+   double const strike_l = 7.0;
+   strike->setAmount_l(strike_l);
+   mash->add(strike);
+   recipe->setMash(mash);
+   recipe->recalcAll();
+
+   double const expectedFinal_l = strike_l - absorption_LKg * grain_kg - evaporation_l - kettleLoss_l; // = -1.0
+   QVERIFY(fuzzyComp(recipe->finalVolume_l(), expectedFinal_l, 0.0001));
+   shortfall_l = recipe->batchSizeShortfall_l();
+   QVERIFY(shortfall_l);
+   QVERIFY(fuzzyComp(*shortfall_l, batchSize_l - expectedFinal_l, 0.0001));
+
+   // Putting the missing water in fixes it
+   strike->setAmount_l(rightPreBoil_l + absorption_LKg * grain_kg);
+   recipe->recalcAll();
+   QVERIFY(!recipe->batchSizeShortfall_l());
    return;
 }
 
@@ -3799,6 +3978,8 @@ void RecipeCalcTests::testRecipeSnapshot() {
    QVERIFY(snapshot->hasAncestors());
    QCOMPARE(snapshot->ancestors().size(), 1);
    QCOMPARE(snapshot->ancestors().first()->key(), recipe->key());
+   QCOMPARE(RecipeUtils::deletionWarning(*recipe  ), "");
+   QCOMPARE(RecipeUtils::deletionWarning(*snapshot), "Deleting this recipe also deletes 1 snapshot(s).");
 
    //
    // Changing the copy (ie the new version) should not affect the original (ie the snapshot of how it was)
@@ -3849,6 +4030,44 @@ void RecipeCalcTests::testRecipeSnapshot() {
    QVERIFY(snapshot->brewLogs().isEmpty());
    QCOMPARE(autoVersion->brewLogs().size(), 1);
    QCOMPARE(autoVersion->brewLogs().first()->key(), brewLog->key());
+   // Whether or not a brew log belongs to a snapshot, the user should know that it will be deleted
+   QCOMPARE(RecipeUtils::deletionWarning(*recipe     ), "");
+   QCOMPARE(RecipeUtils::deletionWarning(*autoVersion), "Deleting this recipe also deletes 1 snapshot(s) and 1 brew log(s).");
+   QCOMPARE(RecipeUtils::deletionWarning(*snapshot   ), "Deleting this recipe also deletes 2 snapshot(s) and 1 brew log(s).");
+   auto const otherRecipe = std::make_shared<Recipe>("Without snapshots");
+   QCOMPARE(RecipeUtils::folderDeletionWarning({}), "");
+   QCOMPARE(RecipeUtils::folderDeletionWarning({otherRecipe}), "Deleting this folder also deletes 1 recipe(s).");
+   QCOMPARE(RecipeUtils::folderDeletionWarning({otherRecipe, snapshot}),
+            "Deleting this folder also deletes 2 recipe(s), 2 snapshot(s) and 1 brew log(s).");
+
+   //
+   // CommonContextMenuHelper::isDeletable is where we decide whether something can be deleted on its own.  Both the
+   // Delete controls (which grey out when it says no) and the folder checks below rely on it.
+   //
+   QVERIFY(recipe->locked());
+   QVERIFY(!snapshot->locked());
+   QVERIFY(!CommonContextMenuHelper::isDeletable(*recipe     ));
+   QVERIFY( CommonContextMenuHelper::isDeletable(*snapshot   ));
+   QVERIFY( CommonContextMenuHelper::isDeletable(*otherRecipe));
+
+   //
+   // Deleting a folder deletes everything in it, so we should refuse if any of that is locked or used in a recipe
+   //
+   QCOMPARE(RecipeTreeView::folderDeletionBlockers({}                        ), "");
+   QCOMPARE(RecipeTreeView::folderDeletionBlockers({snapshot, otherRecipe}   ), "");
+   QCOMPARE(RecipeTreeView::folderDeletionBlockers({snapshot, recipe}        ),
+            "Cannot delete this folder, as the following cannot be deleted:\n\nLocked: Snapshot Test");
+
+   // A hop in a folder can't be deleted either, if it's used in a recipe
+   QVERIFY(this->pimpl->m_cascade_4pct->numRecipesUsedIn() > 0);
+   auto unusedHop = std::make_shared<Hop>("Not used in any recipe");
+   ObjectStoreWrapper::insert(unusedHop);
+   QVERIFY(!CommonContextMenuHelper::isDeletable(*this->pimpl->m_cascade_4pct));
+   QVERIFY( CommonContextMenuHelper::isDeletable(*unusedHop                  ));
+   QCOMPARE(HopTreeView::folderDeletionBlockers({unusedHop}), "");
+   QCOMPARE(HopTreeView::folderDeletionBlockers({unusedHop, this->pimpl->m_cascade_4pct}),
+            "Cannot delete this folder, as the following cannot be deleted:\n\nUsed in recipes: Cascade 4pct");
+   ObjectStoreWrapper::softDelete(*unusedHop);
    QCOMPARE(autoVersion->hopAdditions().size(), 4);
    for (auto const & addition : autoVersion->hopAdditions()) {
       QCOMPARE(addition->recipeId(), autoVersion->key());
@@ -4603,6 +4822,23 @@ void RecipeCalcTests::testTopUpWater() {
    recipe->setTopUpKettle_l(4.0);
    QVERIFY(fuzzyComp(recipe->kettleTopUp_l()       , 4.0                    , tolerance));
    QVERIFY(fuzzyComp(recipe->targetTotalMashVol_l(), mashWaterNeeded_l - 4.0, tolerance));
+
+   //
+   // If there's grain, and water in the kettle, but no mash, then the grain is being steeped in the kettle, and will absorb
+   // some of the water.  It should not make any difference if we have a mash with nothing in it.
+   //
+   QVERIFY(!recipe->mash());
+   double const grain_kg = recipe->grainsInMash_kg();
+   QVERIFY(grain_kg > 1.0);
+   recipe->setTopUpKettle_l(preBoilSize_l);
+   double const expectedPreBoil_l =
+      preBoilSize_l + recipe->postMashAdditionVolume_l() - grain_kg * Equipment::default_grainAbsorption_LKg;
+   QVERIFY(expectedPreBoil_l < preBoilSize_l);
+   QVERIFY(fuzzyComp(recipe->calculatedPreBoilVolume_l(), expectedPreBoil_l, tolerance));
+   recipe->nonOptMash();
+   QVERIFY(recipe->mash());
+   QCOMPARE(recipe->mash()->totalMashWater_l(), 0.0);
+   QVERIFY(fuzzyComp(recipe->calculatedPreBoilVolume_l(), expectedPreBoil_l, tolerance));
    return;
 }
 

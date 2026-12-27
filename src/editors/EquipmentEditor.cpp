@@ -35,6 +35,7 @@
 #include <QStringList>
 
 #include "config.h"
+#include "config/PersistentSettings.h"
 #include "database/ObjectStoreWrapper.h"
 #include "Localization.h"
 #include "MainWindow.h"
@@ -44,7 +45,6 @@
 #include "model/Boil.h"
 #include "model/Recipe.h"
 #include "model/RecipeUtils.h"
-#include "PersistentSettings.h"
 
 #ifdef MANUALLY_INCLUDE_MOC
    // Explicitly doing this include reduces potential problems with AUTOMOC when compiling with CMake

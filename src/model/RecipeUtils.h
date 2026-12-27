@@ -18,6 +18,7 @@
 #pragma once
 
 #include <QList>
+#include <QString>
 
 #include "model/BrewLog.h"
 #include "model/Recipe.h"
@@ -38,6 +39,25 @@ namespace RecipeUtils {
     * \return The supplied Recipe if it has no descendants
     */
    std::shared_ptr<Recipe> latestVersion(Recipe const & recipe);
+
+   /**
+    * \brief When we delete a \c Recipe, its snapshots (ie ancestors) and all their brew logs go with it, so we want to
+    *        tell the user about this when asking them to confirm the deletion.
+    *
+    * \return Localised text to show the user, eg "Deleting this recipe also deletes 3 snapshot(s) and 5 brew log(s).", or
+    *         empty string if the \c Recipe has neither snapshots nor brew logs
+    */
+   QString deletionWarning(Recipe const & recipe);
+
+   /**
+    * \brief Similar to \c deletionWarning, but for when we are deleting a folder of recipes
+    *
+    * \param recipes Everything in the folder, and in any folders inside it
+    *
+    * \return Localised text to show the user, eg "Deleting this folder also deletes 4 recipe(s), 3 snapshot(s) and 5 brew
+    *         log(s).", or empty string if there are no recipes
+    */
+   QString folderDeletionWarning(QList<std::shared_ptr<Recipe>> const & recipes);
 
    /**
     * \brief Turn automatic versioning on or off

@@ -21,11 +21,11 @@
 #include <QHeaderView>
 #include <QMenu>
 
+#include "config/PersistentSettings.h"
 #include "measurement/Measurement.h"
 #include "measurement/QuantityFieldType.h"
 #include "measurement/Unit.h"
 #include "measurement/UnitSystem.h"
-#include "PersistentSettings.h"
 #include "utils/OptionalHelpers.h"
 #include "widgets/SmartAmounts.h"
 #include "widgets/UnitAndScalePopUpMenu.h"

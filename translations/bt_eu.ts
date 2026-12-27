@@ -79,6 +79,36 @@ Egin klik eskuineko botoiarekin unitateak aukeratzeko.</translation>
     </message>
 </context>
 <context>
+    <name>BeerXmlRepairer</name>
+    <message>
+        <source>line %1, %2: %3</source>
+        <extracomment>%1 is a line number. %2 and %3 are the names of XML tags.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>line %1, %2 “%3”: %4</source>
+        <extracomment>%1 is a line number. %2 and %4 are the names of XML tags. %3 is, eg, the name of a hop.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Some values in the file do not look right, so have been changed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Some values in the file are not valid, so have been ignored</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unnamed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 packet(s)</source>
+        <extracomment>Eg &quot;1 → 1 packet(s)&quot;</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Boil</name>
     <message>
         <source>Boil</source>
@@ -2274,11 +2304,11 @@ Egin klik &apos;Ados&apos; botoian %2 amaitzeko, bertsio berriago batera egunera
     </message>
     <message>
         <source>No Database</source>
-        <translation type="unfinished">Datu-baserik ez</translation>
+        <translation type="obsolete">Datu-baserik ez</translation>
     </message>
     <message>
         <source>SQLite</source>
-        <translation type="unfinished">SQLite</translation>
+        <translation type="obsolete">SQLite</translation>
     </message>
     <message>
         <source>Cannot create new DB schema in file &apos;%1&apos;.  File already exists!</source>
@@ -2286,7 +2316,7 @@ Egin klik &apos;Ados&apos; botoian %2 amaitzeko, bertsio berriago batera egunera
     </message>
     <message>
         <source>PostgreSQL</source>
-        <translation type="unfinished">PostgreSQL</translation>
+        <translation type="obsolete">PostgreSQL</translation>
     </message>
     <message>
         <source>%1 was unable to save something to its database.  This means that what you see on the screen might not match what is stored in the database, and any further changes you make might not be saved.
@@ -2303,6 +2333,12 @@ Please:
     </message>
     <message>
         <source>Log file may contain more details.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Connected to database &quot;%1&quot; OK, but user &quot;%2&quot; does not have permission to create tables in it.
+
+The simplest way to fix this is usually to make &quot;%2&quot; the owner of the database.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2462,7 +2498,7 @@ Please:
     </message>
     <message>
         <source>Boiling Point</source>
-        <translation type="unfinished">Irakite-puntua</translation>
+        <translation type="obsolete">Irakite-puntua</translation>
     </message>
     <message>
         <source>Evaporation Rate</source>
@@ -2598,11 +2634,11 @@ Please:
     </message>
     <message>
         <source>Top Up Kettle</source>
-        <translation type="unfinished">Galdara osatzeko ura</translation>
+        <translation type="obsolete">Galdara osatzeko ura</translation>
     </message>
     <message>
         <source>Top Up Water</source>
-        <translation type="unfinished">Osatze-ura</translation>
+        <translation type="obsolete">Osatze-ura</translation>
     </message>
     <message>
         <source>Fermentor Loss</source>
@@ -2952,7 +2988,7 @@ Please:
     </message>
     <message>
         <source>Supplier</source>
-        <translation type="unfinished">Hornitzailea</translation>
+        <translation type="obsolete">Hornitzailea</translation>
     </message>
     <message>
         <source>Viscosity</source>
@@ -3142,7 +3178,7 @@ Balioa libera eta galoi bakoitzeko puntutan (PPG) baduzu, zatitu 1000z eta gehit
     </message>
     <message>
         <source>&lt;em&gt;If it&apos;s Brewtarget, we can fix it...&lt;/em&gt;</source>
-        <translation type="unfinished">&lt;em&gt;Brewtarget bada, konpon dezakegu...&lt;/em&gt;</translation>
+        <translation type="obsolete">&lt;em&gt;Brewtarget bada, konpon dezakegu...&lt;/em&gt;</translation>
     </message>
     <message>
         <source>Your Data</source>
@@ -3956,6 +3992,38 @@ Laguntza behar baduzu, ireki arazo-txosten bat hemen: %1</translation>
         <source>IBU</source>
         <translation type="unfinished">IBU</translation>
     </message>
+    <message>
+        <source>Calculated</source>
+        <translation type="unfinished">Kalkulatua</translation>
+    </message>
+    <message>
+        <source>Change Fermenter Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Kettle Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Calculated volume into fermenter: from mash water, top-up water, boil-off and kettle losses.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>⚠ Less than the stated target for the recipe.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>⚠ More than the stated target for the recipe.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check pre-boil volume, top-up water and mash water.  (Auto-Adjust in Mash Editor sets mash water to give pre-boil volume.)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check pre-boil volume and top-up water.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Mash</name>
@@ -3993,7 +4061,7 @@ Laguntza behar baduzu, ireki arazo-txosten bat hemen: %1</translation>
     </message>
     <message>
         <source>pH</source>
-        <translation type="unfinished">pH</translation>
+        <translation type="obsolete">pH</translation>
     </message>
     <message>
         <source>Sparge Temperature</source>
@@ -4022,6 +4090,10 @@ Laguntza behar baduzu, ireki arazo-txosten bat hemen: %1</translation>
     <message>
         <source>, so step validation highlighting is enabled</source>
         <translation type="unfinished">, beraz urratsen balidazio-nabarmentzea gaituta dago</translation>
+    </message>
+    <message>
+        <source>Sparge pH</source>
+        <translation type="unfinished">Ikuzketaren pH-a</translation>
     </message>
 </context>
 <context>
@@ -4794,7 +4866,7 @@ Maserazio honen kopia bat egin nahi duzu errezeta horrentzat, beste ezeri eragin
     </message>
     <message>
         <source>Saving the options without testing the connection can cause %1 to not restart.  Your changes have been discarded, which is likely really, really crappy UX.  Please open a bug explaining exactly how you got to this message.</source>
-        <translation type="unfinished">Aukerak konexioa probatu gabe gordetzeak %1 ez berrabiaraztea eragin dezake.  Zure aldaketak baztertu egin dira, eta hori erabiltzaile-esperientzia oso-oso txarra da seguruenik.  Ireki akats-txosten bat mezu honetara nola iritsi zaren zehatz azalduz.</translation>
+        <translation type="obsolete">Aukerak konexioa probatu gabe gordetzeak %1 ez berrabiaraztea eragin dezake.  Zure aldaketak baztertu egin dira, eta hori erabiltzaile-esperientzia oso-oso txarra da seguruenik.  Ireki akats-txosten bat mezu honetara nola iritsi zaren zehatz azalduz.</translation>
     </message>
     <message>
         <source>Would you like %1 to transfer your data to the new database? NOTE: If you&apos;ve already loaded the data, say No</source>
@@ -4814,7 +4886,7 @@ Maserazio honen kopia bat egin nahi duzu errezeta horrentzat, beste ezeri eragin
     </message>
     <message>
         <source>Data transfer failed.  See log file for more details.</source>
-        <translation type="unfinished">Datu-transferentziak huts egin du.  Xehetasun gehiago egunkari-fitxategian.</translation>
+        <translation type="obsolete">Datu-transferentziak huts egin du.  Xehetasun gehiago egunkari-fitxategian.</translation>
     </message>
     <message>
         <source>Default</source>
@@ -4847,6 +4919,32 @@ Maserazio honen kopia bat egin nahi duzu errezeta horrentzat, beste ezeri eragin
     <message>
         <source>Sets the number of decimal places for all measurements</source>
         <translation type="unfinished">Neurketa guztietarako hamartar kopurua ezartzen du</translation>
+    </message>
+    <message>
+        <source>Boiling Point of Water</source>
+        <translation type="unfinished">Uraren irakite-puntua</translation>
+    </message>
+    <message>
+        <source>The boiling point of water should be between %1 and %2, so has not been changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Please test the database connection before saving, or click Cancel to discard your changes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Data transfer failed.
+
+%1
+
+%2 will carry on using your current database, and your settings have not been changed.  You can either fix the problem and try again, or click Cancel.
+
+There may be more details in the log file, in %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No Database</source>
+        <translation type="unfinished">Datu-baserik ez</translation>
     </message>
 </context>
 <context>
@@ -6347,6 +6445,37 @@ Programatik irtengo da orain.</translation>
         <source>vols|volume|volumes</source>
         <translation type="unfinished">bolumen</translation>
     </message>
+    <message>
+        <source>There is already a database in %1.
+
+If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please move or rename that file first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Database &quot;%1&quot; already contains %2 tables (perhaps from an earlier attempt to transfer your data).
+
+If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please use an empty database.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not open file %1 for reading: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This is not a BeerXML file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The value %1 for &quot;%2&quot; in %3 cannot be read in.  It should be a whole number between %4 and %5.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>and %n more error(s) (see log file)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>Recipe</name>
@@ -6970,6 +7099,14 @@ Kontuan hartu %1 inguru galduko direla hartzitzailetik ontziratzera bitartean (h
     <message>
         <source>IBU Range Warning</source>
         <translation type="unfinished">IBU tartearen abisua</translation>
+    </message>
+    <message>
+        <source>Fermenter Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Kettle Top-Up Water</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -9148,6 +9285,10 @@ Kontuan hartu %1 inguru galduko direla hartzitzailetik ontziratzera bitartean (h
         <source>%1 (%2 = %3)</source>
         <translation type="unfinished">%1 (%2 = %3)</translation>
     </message>
+    <message>
+        <source>Wheat</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>YeastEditor</name>
@@ -9613,7 +9754,7 @@ Kontuan hartu %1 inguru galduko direla hartzitzailetik ontziratzera bitartean (h
     </message>
     <message>
         <source>Boiling Point of Water</source>
-        <translation type="unfinished">Uraren irakite-puntua</translation>
+        <translation type="obsolete">Uraren irakite-puntua</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -9745,15 +9886,15 @@ Kontuan hartu %1 inguru galduko direla hartzitzailetik ontziratzera bitartean (h
     </message>
     <message>
         <source>Default final top-up water</source>
-        <translation type="unfinished">Amaierako osatze-ur lehenetsia</translation>
+        <translation type="obsolete">Amaierako osatze-ur lehenetsia</translation>
     </message>
     <message>
         <source>Default Kettle top-up water</source>
-        <translation type="unfinished">Galdarako osatze-ur lehenetsia</translation>
+        <translation type="obsolete">Galdarako osatze-ur lehenetsia</translation>
     </message>
     <message>
         <source>The default value is 100°C (212°F), but the actual value will vary with altitude.</source>
-        <translation type="unfinished">Balio lehenetsia 100°C (212°F) da, baina benetako balioa altitudearen arabera aldatzen da.</translation>
+        <translation type="obsolete">Balio lehenetsia 100°C (212°F) da, baina benetako balioa altitudearen arabera aldatzen da.</translation>
     </message>
     <message>
         <source>This is equal to the vessel&apos;s Heat Capacity divided by its weight.  Typical values are • Aluminum - 0.215 c/g·C  • Copper - 0.092 c/g·C  • Iron/Steel - 0.108 c/g·C  • Plastic - 0.359 c/g·C.</source>
@@ -9793,7 +9934,7 @@ Kontuan hartu %1 inguru galduko direla hartzitzailetik ontziratzera bitartean (h
     </message>
     <message>
         <source>Adjustment factor for large batch hop utilization.  This value should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.</source>
-        <translation type="unfinished">Sorta handietan lupuluaren aprobetxamendurako doikuntza-faktorea.  Balio hau % 100 izan behar da 20 galoi baino gutxiagoko sortetan, baina handiagoa izan daiteke (% 200 edo gehiago) sorta oso handietarako ekipamenduan.</translation>
+        <translation type="obsolete">Sorta handietan lupuluaren aprobetxamendurako doikuntza-faktorea.  Balio hau % 100 izan behar da 20 galoi baino gutxiagoko sortetan, baina handiagoa izan daiteke (% 200 edo gehiago) sorta oso handietarako ekipamenduan.</translation>
     </message>
     <message>
         <source>Kettle to Fermentor Loss</source>
@@ -9961,6 +10102,10 @@ fitxak</translation>
         <source>Aging Vessel Notes</source>
         <translation type="unfinished">Heltze-ontziaren oharrak</translation>
     </message>
+    <message>
+        <source>How much bitterness you get from hops with this equipment, as a percentage of what the IBU formula predicts.  This should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.  You can also use it to fine-tune the calculated IBUs if you know (eg from lab measurements) that they are too high or too low for your brewery.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>fermentableEditor</name>
@@ -9994,7 +10139,7 @@ fitxak</translation>
     </message>
     <message>
         <source>Supplier</source>
-        <translation type="unfinished">Hornitzailea</translation>
+        <translation type="obsolete">Hornitzailea</translation>
     </message>
     <message>
         <source>Coarse/Fine Diff (%)</source>
@@ -10780,7 +10925,7 @@ fitxak</translation>
     </message>
     <message>
         <source>Target batch size</source>
-        <translation type="unfinished">Helburuko sortaren tamaina</translation>
+        <translation type="obsolete">Helburuko sortaren tamaina</translation>
     </message>
     <message>
         <source>Equipment</source>
@@ -11228,7 +11373,7 @@ fitxak</translation>
     </message>
     <message>
         <source>Calculated final volume into the primary</source>
-        <translation type="unfinished">Lehen hartzidurarako kalkulatutako azken bolumena</translation>
+        <translation type="obsolete">Lehen hartzidurarako kalkulatutako azken bolumena</translation>
     </message>
     <message>
         <source>Pre-Boil Volume</source>
@@ -11268,11 +11413,11 @@ fitxak</translation>
     </message>
     <message>
         <source>Packaged</source>
-        <translation type="unfinished">Ontziratua</translation>
+        <translation type="obsolete">Ontziratua</translation>
     </message>
     <message>
         <source>Beer you can expect to package (bottle or keg): the target batch size, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
-        <translation type="unfinished">Ontziratzea (botilan edo upelean) espero dezakezun garagardoa: sortaren helburuko tamaina, ken hartzitzailean geratzen dena (lupulizazio lehorreko lupuluekin geratzen dena barne) eta heltze- edo ontziratze-ontzietan geratzen dena</translation>
+        <translation type="obsolete">Ontziratzea (botilan edo upelean) espero dezakezun garagardoa: sortaren helburuko tamaina, ken hartzitzailean geratzen dena (lupulizazio lehorreko lupuluekin geratzen dena barne) eta heltze- edo ontziratze-ontzietan geratzen dena</translation>
     </message>
     <message>
         <source>Target pre-boil volume (which follows the target batch size) - See Boil tab below</source>
@@ -11326,6 +11471,43 @@ fitxak</translation>
         <source>IBU</source>
         <translation type="unfinished">IBU</translation>
     </message>
+    <message>
+        <source>Into fermenter:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The beer you can expect to package: the target volume, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Into bottles/kegs:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fermenter top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added to the fermenter after the boil to make up the batch size.  Leave blank if there is none</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Kettle top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added to the kettle before the boil.  Leave blank if there is none (or, for a recipe without a mash, to add enough to give the pre-boil volume)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How much beer you can expect to package.
+(Target volume minus what&apos;s left in the fermenter and in any aging/packaging vessels.)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>mashDesigner</name>
@@ -11350,15 +11532,15 @@ fitxak</translation>
     </message>
     <message>
         <source>Sparge temp</source>
-        <translation type="unfinished">Ikuzketa-tenp.</translation>
+        <translation type="obsolete">Ikuzketa-tenp.</translation>
     </message>
     <message>
         <source>Sparge temp target</source>
-        <translation type="unfinished">Ikuzketaren helburuko tenp.</translation>
+        <translation type="obsolete">Ikuzketaren helburuko tenp.</translation>
     </message>
     <message>
         <source>Sparge pH</source>
-        <translation type="unfinished">Ikuzketaren pH-a</translation>
+        <translation type="obsolete">Ikuzketaren pH-a</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -11426,11 +11608,11 @@ fitxak</translation>
     </message>
     <message>
         <source>These are old settings that still work but might be retired in a future version of the software as there are now other ways to achieve the same same result.</source>
-        <translation type="unfinished">Ezarpen zahar hauek oraindik funtzionatzen dute, baina softwarearen etorkizuneko bertsio batean ken litezke, orain emaitza bera lortzeko beste modu batzuk daudelako.</translation>
+        <translation type="obsolete">Ezarpen zahar hauek oraindik funtzionatzen dute, baina softwarearen etorkizuneko bertsio batean ken litezke, orain emaitza bera lortzeko beste modu batzuk daudelako.</translation>
     </message>
     <message>
         <source>It is better to set this on the sparge step itself.</source>
-        <translation type="unfinished">Hobe da hau ikuzketa-urratsean bertan ezartzea.</translation>
+        <translation type="obsolete">Hobe da hau ikuzketa-urratsean bertan ezartzea.</translation>
     </message>
     <message>
         <source>It is better to set this on the Equipment (Mash Tun tab).  This value is only used if the recipe&apos;s equipment has a mash tun with no weight and specific heat set.  It is ignored if the equipment has no separate mash tun (ie the mash happens in the kettle), because the strike water is then heated in the same vessel as the mash.</source>
@@ -11462,7 +11644,7 @@ fitxak</translation>
     </message>
     <message>
         <source>Used as the target grain bed temperature for new sparge steps when adjusting the mash.  It is better to set this on the sparge step itself.</source>
-        <translation type="unfinished">Maserazioa doitzean ikuzketa-urrats berrietarako ale-ohearen helburuko tenperatura gisa erabiltzen da.  Hobe da hau ikuzketa-urratsean bertan ezartzea.</translation>
+        <translation type="obsolete">Maserazioa doitzean ikuzketa-urrats berrietarako ale-ohearen helburuko tenperatura gisa erabiltzen da.  Hobe da hau ikuzketa-urratsean bertan ezartzea.</translation>
     </message>
     <message>
         <source>How the grain will be rinsed after the mash.  Changing this and clicking Auto-Adjust replaces any existing sparge steps.</source>
@@ -11495,6 +11677,10 @@ fitxak</translation>
     <message>
         <source>General</source>
         <translation type="unfinished">Orokorra</translation>
+    </message>
+    <message>
+        <source>This is an old setting that still works, but might be retired in a future version of the software.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -12002,15 +12188,15 @@ fitxak</translation>
     </message>
     <message>
         <source>Deleting a recipe</source>
-        <translation type="unfinished">Errezeta bat ezabatzean</translation>
+        <translation type="obsolete">Errezeta bat ezabatzean</translation>
     </message>
     <message>
         <source>Deletes all the snapshots too</source>
-        <translation type="unfinished">Argazki guztiak ere ezabatzen ditu</translation>
+        <translation type="obsolete">Argazki guztiak ere ezabatzen ditu</translation>
     </message>
     <message>
         <source>Deletes only the recipe</source>
-        <translation type="unfinished">Errezeta soilik ezabatzen du</translation>
+        <translation type="obsolete">Errezeta soilik ezabatzen du</translation>
     </message>
     <message>
         <source>&lt;qt&gt;
@@ -12020,7 +12206,7 @@ fitxak</translation>
   &lt;a href=&quot;https://github.com/Brewtarget/brewtarget/wiki/Translations&quot;&gt;
   provide a translation&lt;/a&gt; so that your friends can use Brewtarget!
 &lt;/qt&gt;</source>
-        <translation type="unfinished">&lt;qt&gt;
+        <translation type="obsolete">&lt;qt&gt;
    &lt;b&gt;Beste hizkuntza bat badakizu?&lt;/b&gt;
    &lt;br&gt;&lt;br&gt;
    Edo itzulpen bat hobetu nahi duzu? Lagun iezaguzu eta
@@ -12115,6 +12301,28 @@ mIBU eta SMPH soilik ematen dituzte IBUak sua itzali ondoren gehitutako lupuluet
     <message>
         <source>IBUs from first wort hops (hops put in the kettle as the wort is run off, before the boil starts), as a percentage of what the same hops would give if they were added at the start of the boil.  The default of 110% reflects the commonly reported finding that first wort hopping gives about 10% more bitterness than a full-length boil addition.  This applies whichever IBU formula is selected.</source>
         <translation type="unfinished">Lehen mostoko lupuluen IBUak (mostoa ateratzen den bitartean, irakitea hasi aurretik, galdaran jartzen diren lupuluak), lupulu berberek irakitearen hasieran gehituta emango luketenaren ehuneko gisa.  % 110eko lehenetsiak islatzen du lehen mostoko lupulizazioak irakite osoko gehiketa batek baino % 10 mingostasun gehiago ematen duela, sarri jakinarazi den bezala.  Hau aplikatzen da edozein IBU formula hautatuta dagoela ere.</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Boiling Point of Water</source>
+        <translation type="unfinished">Uraren irakite-puntua</translation>
+    </message>
+    <message>
+        <source>The temperature at which water boils where you brew.  This is 100°C (212°F) at sea level, but is about 1°C (1.8°F) lower for every 300 m (1,000 ft) above that.  It limits how hot your mash water can be, and, in the SMPH formula, affects how much bitterness you get from hops in the boil.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;qt&gt;
+   &lt;b&gt;Know another language?&lt;/b&gt;
+   &lt;br&gt;&lt;br&gt;
+   Or, would you like to improve a translation? Help us out and
+  &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
+  provide a translation&lt;/a&gt; so that your friends can use Brewken!
+&lt;/qt&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

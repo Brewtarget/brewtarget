@@ -18,14 +18,45 @@
 #include <type_traits>
 
 #include <QCoreApplication>
+#include <QStringList>
 
-#include "PersistentSettings.h"
+#include "config/PersistentSettings.h"
 #include "database/ObjectStoreWrapper.h"
 #include "model/Boil.h"
 #include "model/Equipment.h"
 #include "model/Fermentation.h"
 #include "model/Mash.h"
 #include "model/Style.h"
+
+// See "IMPORTANT NOTE ABOUT TRANSLATABLE STRINGS" in utils/CuriouslyRecurringTemplateBase.h
+class RecipeUtilsTranslations { Q_DECLARE_TR_FUNCTIONS(RecipeUtilsTranslations) };
+
+namespace {
+   /**
+    * \brief Used by \c RecipeUtils::deletionWarning and \c RecipeUtils::folderDeletionWarning
+    *
+    * \return Eg "4 recipe(s), 3 snapshot(s) and 5 brew log(s)", leaving out anything of which there are none
+    */
+   QString describeNumbers(int const numRecipes, int const numSnapshots, int const numBrewLogs) {
+      QStringList parts;
+      if (numRecipes > 0) {
+         parts.append(RecipeUtilsTranslations::tr("%n recipe(s)", "", numRecipes));
+      }
+      if (numSnapshots > 0) {
+         parts.append(RecipeUtilsTranslations::tr("%n snapshot(s)", "", numSnapshots));
+      }
+      if (numBrewLogs > 0) {
+         parts.append(RecipeUtilsTranslations::tr("%n brew log(s)", "", numBrewLogs));
+      }
+
+      switch (parts.size()) {
+         case 0:  return QString{};
+         case 1:  return parts[0];
+         case 2:  return RecipeUtilsTranslations::tr("%1 and %2").arg(parts[0], parts[1]);
+         default: return RecipeUtilsTranslations::tr("%1, %2 and %3").arg(parts[0], parts[1], parts[2]);
+      }
+   }
+}
 
 QList<std::shared_ptr<BrewLog>> RecipeUtils::brewLogsForRecipeAndAncestors(Recipe const & recipe) {
    QList<std::shared_ptr<BrewLog>> brewLogs = recipe.brewLogs();
@@ -160,6 +191,26 @@ void RecipeUtils::prepareForPropertyChange(NamedEntity & ne, BtStringConst const
 /**
  * \brief Turn automatic versioning on or off
  */
+QString RecipeUtils::deletionWarning(Recipe const & recipe) {
+   QString const whatElse = describeNumbers(0,
+                                            recipe.ancestors().size(),
+                                            RecipeUtils::brewLogsForRecipeAndAncestors(recipe).size());
+   return whatElse.isEmpty() ?
+      QString{} : RecipeUtilsTranslations::tr("Deleting this recipe also deletes %1.").arg(whatElse);
+}
+
+QString RecipeUtils::folderDeletionWarning(QList<std::shared_ptr<Recipe>> const & recipes) {
+   int numSnapshots = 0;
+   int numBrewLogs  = 0;
+   for (auto const & recipe : recipes) {
+      numSnapshots += recipe->ancestors().size();
+      numBrewLogs  += RecipeUtils::brewLogsForRecipeAndAncestors(*recipe).size();
+   }
+   QString const whatElse = describeNumbers(recipes.size(), numSnapshots, numBrewLogs);
+   return whatElse.isEmpty() ?
+      QString{} : RecipeUtilsTranslations::tr("Deleting this folder also deletes %1.").arg(whatElse);
+}
+
 void RecipeUtils::setAutomaticVersioningEnabled(bool enabled) {
    PersistentSettings::insert_ck(PersistentSettings::Names::versioning, enabled);
    return;
@@ -200,9 +251,6 @@ RecipeUtils::SuspendRecipeCalcs::~SuspendRecipeCalcs() {
    this->m_recipe->setCalcsEnabled(this->m_savedCalcsEnabled);
    return;
 }
-
-// See "IMPORTANT NOTE ABOUT TRANSLATABLE STRINGS" in utils/CuriouslyRecurringTemplateBase.h
-class RecipeUtilsTranslations { Q_DECLARE_TR_FUNCTIONS(RecipeUtilsTranslations) };
 
 template<class NE> QList<Recipe *> RecipeUtils::recipesUsing(NE const & item) {
    return ObjectStoreWrapper::findAllMatching<Recipe>(

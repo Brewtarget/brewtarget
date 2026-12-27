@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * Localization.h is part of Brewtarget, and is copyright the following authors 2011-2025:
+ * Localization.h is part of Brewtarget, and is copyright the following authors 2011-2026:
  *   • Greg Meess <Daedalus12@gmail.com>
  *   • Matt Young <mfsy@yahoo.com>
  *   • Mik Firestone <mikfire@gmail.com>
@@ -27,6 +27,8 @@
 #include <QLocale>
 #include <QString>
 #include <QVector>
+
+#include "utils/EnumStringMapping.h"
 
 class BtStringConst;
 class NamedEntity;
@@ -57,19 +59,16 @@ namespace Localization {
     *        See https://en.wikipedia.org/wiki/Date_format_by_country for which countries use which date formats
     */
    enum NumericDateFormat {
-      //
-      // The numbers here are for backwards compatibility.  We used to (ab)use Measurement::Unit::unitDisplay as the
-      // code for date format with
-      //              Measurement::Unit::displayUS  = mm-dd-YYYY,
-      //              Measurement::Unit::displayImp = dd-mm-YYYY,
-      //              Measurement::Unit::displaySI  = YYYY-mm-dd.
-      // By keeping the same numeric values for the new date-specific flags, we should still correctly load config from
-      // persistent settings (where the value of the enum is stored as an int).
-      //
-      YearMonthDay = 0x100,  // AKA ISO 8601, AKA the one true date format
-      DayMonthYear = 0x102,  // What's mostly used outside the USA
-      MonthDayYear = 0x101   // What's used in the USA
+      YearMonthDay,  // AKA ISO 8601, AKA the one true date format
+      DayMonthYear,  // What's mostly used outside the USA
+      MonthDayYear   // What's used in the USA
    };
+
+   //! \brief Mapping between \c NumericDateFormat and string values suitable for storing in \c PersistentSettings
+   extern EnumStringMapping const numericDateFormatStringMapping;
+
+   //! \brief Localised names of \c NumericDateFormat values suitable for displaying to the end user
+   extern EnumDisplayNameMapping const numericDateFormatDisplayNames;
 
    /**
     * \brief Set the current date format

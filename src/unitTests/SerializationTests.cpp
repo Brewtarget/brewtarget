@@ -872,6 +872,181 @@ void SerializationTests::testAbsorptionRatesImport() {
    return;
 }
 
+void SerializationTests::testUnitsImport() {
+   struct TestUnit {
+      char const * name;
+      double       expected; // For one of the unit in question
+   };
+
+   // See MeasurementTests::testUnitsAgainstReferences for where these numbers come from
+   std::vector<TestUnit> const volumes_l {
+      {"ml"   , 0.001           }, {"l"    , 1.0             }, {"tsp"  , 0.00492892159375}, {"tbsp" , 0.01478676478125},
+      {"floz" , 0.0295735295625 }, {"cup"  , 0.2365882365    }, {"pt"   , 0.473176473     }, {"qt"   , 0.946352946     },
+      {"gal"  , 3.785411784     }, {"bbl"  , 117.347765304   }, {"ifloz", 0.0284130625    }, {"ipt"  , 0.56826125      },
+      {"iqt"  , 1.1365225       }, {"igal" , 4.54609         }, {"ibbl" , 163.65924       },
+   };
+   std::vector<TestUnit> dotBeerVolumes_l {volumes_l};
+   dotBeerVolumes_l.insert(dotBeerVolumes_l.end(), {
+      {"itsp" , 0.0035516328125 }, {"itbsp", 0.01420653125   }, {"icup" , 0.284130625     },
+   });
+   std::vector<TestUnit> const masses_kg {
+      {"mg", 0.000001}, {"g", 0.001}, {"kg", 1.0}, {"lb", 0.45359237}, {"oz", 0.028349523125},
+   };
+   std::vector<TestUnit> const volumesPerMass_LKg {
+      {"l/kg" , 1.0           }, {"l/g"    , 1000.0         }, {"m^3/kg" , 1000.0         }, {"floz/oz", 1.0431755565   },
+      {"qt/lb", 2.086351113   }, {"gal/lb" , 8.345404452    }, {"gal/oz" , 133.526471232  }, {"ft^3/lb", 62.42796058    },
+   };
+   std::vector<TestUnit> const dotBeerSpecificHeats_calGC {
+      {"c/g·C"    , 1.0}, {"J/kg·K"  , 1.0 / 4184.0}, {"BTU/lb·F"  , 1.0},
+   };
+   std::vector<TestUnit> const beerJsonSpecificHeats_calGC {
+      {"Cal/(g C)", 1.0}, {"J/(kg K)", 1.0 / 4184.0}, {"BTU/(lb F)", 1.0},
+   };
+   // To keep things simple, we use one amount for each of these, rather than working out the size of "one" unit
+   double constexpr color        = 100.0;
+   std::vector<TestUnit> const colors_srm {
+      {"SRM", 100.0}, {"EBC", 50.8}, {"Lovi", 134.7},
+   };
+   double constexpr diastaticPower = 300.0;
+   std::vector<TestUnit> const diastaticPowers_lintner {
+      {"Lintner", 300.0}, {"WK", 90.29},
+   };
+
+   for (bool const isDotBeer : {true, false}) {
+      QString const prefix = isDotBeer ? "dotBeer" : "BeerJSON";
+      auto const & volumes       = isDotBeer ? dotBeerVolumes_l           : volumes_l;
+      auto const & specificHeats = isDotBeer ? dotBeerSpecificHeats_calGC : beerJsonSpecificHeats_calGC;
+
+      auto const amount = [](TestUnit const & unit, double const value) {
+         return QString{R"({"unit": "%1", "value": %2})"}.arg(unit.name).arg(value);
+      };
+
+      //
+      // We need one piece of equipment for each volume unit.  There aren't as many units for the other things, so we just
+      // cycle through them more than once.
+      //
+      QStringList equipments;
+      for (size_t ii = 0; ii < volumes.size(); ++ii) {
+         QString const volume       = amount(volumes[ii], 10.0);
+         QString const mass         = amount(masses_kg         [ii % masses_kg         .size()], 10.0);
+         QString const absorption   = amount(volumesPerMass_LKg[ii % volumesPerMass_LKg.size()],  2.0);
+         QString const specificHeat = amount(specificHeats     [ii % specificHeats     .size()],  0.5);
+         equipments.append(
+            (isDotBeer ?
+               QString{R"({
+                  "name": "%1 Units %2",
+                  "local_id": "equip_units_%2",
+                  "grain_absorption_rate": %5,
+                  "mash_tun": {
+                     "max_volume": %3,
+                     "loss": { "unit": "l", "value": 0 },
+                     "weight": %4,
+                     "specific_heat_capacity": %6
+                  },
+                  "kettle": {
+                     "max_volume": { "unit": "l", "value": 50 },
+                     "loss": { "unit": "l", "value": 0 }
+                  }
+               })"} :
+               QString{R"({
+                  "name": "%1 Units %2",
+                  "equipment_items": [
+                     {
+                        "name": "Mash Tun",
+                        "form": "Mash Tun",
+                        "maximum_volume": %3,
+                        "loss": { "unit": "l", "value": 0 },
+                        "weight": %4,
+                        "grain_absorption_rate": %5,
+                        "specific_heat": %6
+                     },
+                     {
+                        "name": "Kettle",
+                        "form": "Brew Kettle",
+                        "maximum_volume": { "unit": "l", "value": 50 },
+                        "loss": { "unit": "l", "value": 0 }
+                     }
+                  ]
+               })"}).arg(prefix).arg(ii).arg(volume, mass, absorption, specificHeat)
+         );
+      }
+      QStringList fermentables;
+      for (size_t ii = 0; ii < colors_srm.size(); ++ii) {
+         fermentables.append(
+            (isDotBeer ?
+               QString{R"({
+                  "name": "%1 Units %2",
+                  "local_id": "ferm_units_%2",
+                  "fermentable_type": "grain",
+                  "yield_fine_grind": { "unit": "%", "value": 80 },
+                  "color": %3,
+                  "diastatic_power": %4
+               })"} :
+               QString{R"({
+                  "name": "%1 Units %2",
+                  "type": "grain",
+                  "yield": { "fine_grind": { "unit": "%", "value": 80 } },
+                  "color": %3,
+                  "diastatic_power": %4
+               })"}).arg(prefix).arg(ii).arg(amount(colors_srm[ii], color),
+                                             amount(diastaticPowers_lintner[ii % diastaticPowers_lintner.size()],
+                                                    diastaticPower))
+         );
+      }
+
+      QString const contents =
+         (isDotBeer ?
+            QString{R"({
+               "DotBeer": {
+                  "version": "1.0.0",
+                  "output_by": "Brewken unit tests",
+                  "timestamp": "2026-12-26T12:00:00Z",
+                  "equipments": [%1],
+                  "fermentables": [%2]
+               }
+            })"} :
+            QString{R"({"beerjson": {"version": 2.06, "equipments": [%1], "fermentables": [%2]}})"}
+         ).arg(equipments.join(","), fermentables.join(","));
+      QString const filePath = writeTempFile(isDotBeer ? "units.beer" : "units.json", contents);
+      QString message;
+      QTextStream messageAsStream{&message};
+      bool const succeeded =
+         isDotBeer ? DotBeer::import("", filePath, messageAsStream) : BeerJson::import("", filePath, messageAsStream);
+      messageAsStream.flush();
+      QVERIFY2(succeeded, qPrintable(message));
+
+      QStringList problems;
+      auto const check = [&](TestUnit const & unit, std::optional<double> const actual, double const expected) {
+         if (!actual || std::abs(*actual - expected) > expected * 0.0001) {
+            problems.append(QString{"%1 %2: %3 but should be %4"}.arg(prefix, unit.name)
+                                                                 .arg(actual ? QString::number(*actual, 'g', 10) : "Not set")
+                                                                 .arg(expected, 0, 'g', 10));
+         }
+         return;
+      };
+      for (size_t ii = 0; ii < volumes.size(); ++ii) {
+         auto const equipment = UnitTests::findByName<Equipment>(QString{"%1 Units %2"}.arg(prefix).arg(ii));
+         QVERIFY(equipment);
+         auto const & mass         = masses_kg         [ii % masses_kg         .size()];
+         auto const & absorption   = volumesPerMass_LKg[ii % volumesPerMass_LKg.size()];
+         auto const & specificHeat = specificHeats     [ii % specificHeats     .size()];
+         check(volumes[ii]  , equipment->mashTunVolume_l()          , volumes[ii].expected   * 10.0);
+         check(mass         , equipment->mashTunWeight_kg()         , mass.expected          * 10.0);
+         check(absorption   , equipment->grainAbsorption_LKg()      , absorption.expected    *  2.0);
+         check(specificHeat , equipment->mashTunSpecificHeat_calGC(), specificHeat.expected  *  0.5);
+      }
+      for (size_t ii = 0; ii < colors_srm.size(); ++ii) {
+         auto const fermentable = UnitTests::findByName<Fermentable>(QString{"%1 Units %2"}.arg(prefix).arg(ii));
+         QVERIFY(fermentable);
+         auto const & diastaticPowerUnit = diastaticPowers_lintner[ii % diastaticPowers_lintner.size()];
+         check(colors_srm[ii]    , fermentable->color_srm()             , colors_srm[ii].expected    );
+         check(diastaticPowerUnit, fermentable->diastaticPower_lintner(), diastaticPowerUnit.expected);
+      }
+      QVERIFY(UnitTests::noProblems(problems));
+   }
+   return;
+}
+
 void SerializationTests::testAllInOneEquipmentImport() {
    // AllInOneBrewingSystems.beer was imported (into the root folder) in initTestClass
    auto const g30 = equipmentNamed("Grainfather G30 (v3)");
@@ -1324,25 +1499,6 @@ namespace {
       addEverything(exporter, QString{""});
       return exporter.close();
    }
-
-   template<class NE> QString countOf() {
-      return QString{"%1 %2"}.arg(ObjectStoreWrapper::getAllRaw<NE>().size()).arg(NE::staticMetaObject.className());
-   }
-
-   //! \return Text saying how many there are of each thing that \c addEverything exports
-   QString countEverything() {
-      return QStringList{countOf<Fermentable >(),
-                         countOf<Hop         >(),
-                         countOf<Misc        >(),
-                         countOf<Yeast       >(),
-                         countOf<Style       >(),
-                         countOf<Equipment   >(),
-                         countOf<Water       >(),
-                         countOf<Mash        >(),
-                         countOf<Boil        >(),
-                         countOf<Fermentation>(),
-                         countOf<Recipe      >()}.join(", ");
-   }
 }
 
 void SerializationTests::testStepDuplicates() {
@@ -1611,12 +1767,7 @@ void SerializationTests::testReimport() {
       QStringList const contentFiles = dataDir.entryList({"DefaultContent*"}, QDir::Files, QDir::Name);
       QVERIFY(contentFiles.size() >= 6);
       for (QString const & contentFile : contentFiles) {
-         QString const filePath = dataDir.filePath(contentFile);
-         bool const succeeded =
-            contentFile.endsWith(".xml" ) ? BeerXML::getInstance().importFromXML("", filePath, messageAsStream) :
-            contentFile.endsWith(".json") ? BeerJson::import("", filePath, messageAsStream) :
-                                            DotBeer ::import("", filePath, messageAsStream);
-         QVERIFY2(succeeded, qPrintable(message));
+         QVERIFY2(DotBeer::import("", dataDir.filePath(contentFile), messageAsStream), qPrintable(message));
       }
    }
 
@@ -1649,10 +1800,10 @@ void SerializationTests::testReimport() {
    QString message;
    QVERIFY2(exportEverythingToDotBeer(filePath, message), qPrintable(message));
    // We count after the export because, eg, exporting a mash with no steps will add one
-   QString const countsBefore = countEverything();
+   QString const countsBefore = UnitTests::countEverything();
    QVERIFY2(importDotBeerFile(filePath, message), qPrintable(message));
-   QVERIFY2(countEverything() == countsBefore,
-            qPrintable(QString{"Before: %1\nAfter:  %2\n%3"}.arg(countsBefore, countEverything(), message)));
+   QVERIFY2(UnitTests::countEverything() == countsBefore,
+            qPrintable(QString{"Before: %1\nAfter:  %2\n%3"}.arg(countsBefore, UnitTests::countEverything(), message)));
 
    return;
 }
@@ -2169,6 +2320,77 @@ void SerializationTests::testOmitEmptyOptionalFields() {
       return BeerXML::getInstance().importFromXML("", filePath, message);
    });
    QVERIFY2(beerXmlReimport.isEmpty(), qPrintable(beerXmlReimport));
+   return;
+}
+
+void SerializationTests::testJsonIntegerRange_data() {
+   QTest::addColumn<QString>("valueInFile");
+   QTest::addColumn<bool>("shouldImport");
+   QTest::addColumn<int>("expectedValue"); // Ignored if we expect the import to fail
+
+   QTest::newRow("zero"                 ) << QString{"0"                   } << true  << 0;
+   QTest::newRow("small"                ) << QString{"5"                   } << true  << 5;
+   QTest::newRow("decimal-point"        ) << QString{"5.0"                 } << true  << 5;
+   QTest::newRow("exponent"             ) << QString{"5e0"                 } << true  << 5;
+   QTest::newRow("int-max"              ) << QString{"2147483647"          } << true  << 2147483647;
+   QTest::newRow("above-int-max"        ) << QString{"2147483648"          } << false << 0;
+   // This is 2³² + 5, so it is 5 if we just discard the top 32 bits
+   QTest::newRow("wraps-to-small-number") << QString{"4294967301"          } << false << 0;
+   // Boost.JSON stores this one as std::uint64_t...
+   QTest::newRow("above-int64-max"      ) << QString{"9223372036854775808" } << false << 0;
+   // ...and these ones as double
+   QTest::newRow("above-uint64-max"     ) << QString{"18446744073709551616"} << false << 0;
+   QTest::newRow("huge"                 ) << QString{"1e30"                } << false << 0;
+   // Negative numbers are only possible in BeerJSON, as the dotBeer schema doesn't allow them
+   QTest::newRow("negative"             ) << QString{"-5"                  } << true  << -5;
+   QTest::newRow("below-int-min"        ) << QString{"-2147483649"         } << false << 0;
+   return;
+}
+
+void SerializationTests::testJsonIntegerRange() {
+   QFETCH(QString, valueInFile);
+   QFETCH(bool, shouldImport);
+   QFETCH(int, expectedValue);
+
+   auto const checkImport = [&](QString const & formatName, QString const & fileTemplate, auto const & importFile) {
+      QString const yeastName = QString{"Integer Range %1 %2"}.arg(formatName, QTest::currentDataTag());
+      QString const filePath = writeTempFile(QString{"integerRange.%1"}.arg(formatName),
+                                             fileTemplate.arg(yeastName, valueInFile));
+      QString message;
+      QTextStream messageStream{&message};
+      bool const succeeded = importFile(filePath, messageStream);
+      messageStream.flush();
+      auto const yeast = UnitTests::findByName<Yeast>(yeastName);
+      if (shouldImport) {
+         QVERIFY2(succeeded, qPrintable(message));
+         QVERIFY2(yeast, "Yeast not read in");
+         QCOMPARE(yeast->maxReuse(), std::optional<int>{expectedValue});
+      } else {
+         QVERIFY2(!succeeded, "Should not read in a number that is out of range");
+         QVERIFY2(!yeast, "Yeast stored despite failed import");
+         // User needs to be able to tell what is wrong with the file
+         QVERIFY2(message.contains("max_reuse"), qPrintable(message));
+      }
+      return;
+   };
+
+   checkImport(
+      "beerjson",
+      R"({"beerjson": {"version": 2.06, "cultures": [
+         {"name": "%1", "type": "ale", "form": "dry", "max_reuse": %2}
+      ]}})",
+      [](QString const & filePath, QTextStream & message) { return BeerJson::import("", filePath, message); }
+   );
+   if (QTest::currentTestFailed() || valueInFile.startsWith('-')) {
+      return;
+   }
+   checkImport(
+      "beer",
+      R"({"DotBeer": {"version": "1.3.0", "output_by": "Test", "timestamp": "2026-12-26T12:00:00Z", "cultures": [
+         {"name": "%1", "culture_type": "ale", "form": "dry", "max_reuse": %2}
+      ]}})",
+      [](QString const & filePath, QTextStream & message) { return DotBeer::import("", filePath, message); }
+   );
    return;
 }
 
@@ -3205,8 +3427,72 @@ void SerializationTests::testDefaultContentEncoding() {
                   qPrintable(QString{"Damaged character in %1, near: %2"}.arg(fileInfo.fileName(),
                                                                               text.mid(qMax(0, position - 40), 80))));
       }
-      if (fileInfo.suffix() == "xml") {
-         QVERIFY2(text.startsWith("<?xml version=\"1.0\" encoding=\"UTF-8\"?>"), qPrintable(fileInfo.fileName()));
+   }
+   return;
+}
+
+void SerializationTests::testYeastTypes() {
+   //
+   // We export yeasts with one name, and then change the name in the file, so that they don't get skipped as duplicates when
+   // we read them back in
+   //
+   QString const originalName{"Yeast Type Test Original"};
+   auto yeastName = [](QString const & prefix, int const type) { return QString{"%1 [%2]"}.arg(prefix).arg(type); };
+   int const numTypes = Yeast::typeStringMapping.size();
+   QCOMPARE(Yeast::typeDisplayNames.size(), numTypes);
+   QList<Yeast const *> yeasts;
+   for (int type = 0; type < numTypes; ++type) {
+      auto yeast = std::make_shared<Yeast>(yeastName(originalName, type));
+      yeast->setType(static_cast<Yeast::Type>(type));
+      ObjectStoreWrapper::insert(yeast);
+      yeasts.append(yeast.get());
+   }
+
+   for (QString const extension : {"beer", "xml", "json"}) {
+      QString const filePath = UnitTests::TestEnvironment::tempDir().filePath("yeastTypes." + extension);
+      QString const newName = "Yeast Type Test " + extension;
+      QString message;
+      QTextStream messageAsStream{&message};
+      {
+         QFile outFile{filePath};
+         QVERIFY(outFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+         if (extension == "beer") {
+            DotBeer::Exporter exporter{outFile, messageAsStream};
+            exporter.add("", yeasts);
+            QVERIFY2(exporter.close(), qPrintable(message));
+         } else if (extension == "json") {
+            BeerJson::Exporter exporter{outFile, messageAsStream};
+            exporter.add(yeasts);
+            QVERIFY2(exporter.close(), qPrintable(message));
+         } else {
+            BeerXML::getInstance().createXmlFile(outFile);
+            BeerXML::getInstance().toXml("", yeasts, outFile);
+         }
+      }
+      QString contents = readFile(filePath);
+      QVERIFY(contents.contains(originalName));
+      contents.replace(originalName, newName);
+      {
+         QFile outFile{filePath};
+         QVERIFY(outFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+         outFile.write(contents.toUtf8());
+      }
+      bool const succeeded =
+         extension == "beer" ? DotBeer ::import("", filePath, messageAsStream) :
+         extension == "json" ? BeerJson::import("", filePath, messageAsStream) :
+                               BeerXML::getInstance().importFromXML("", filePath, messageAsStream);
+      QVERIFY2(succeeded, qPrintable(message));
+
+      for (int type = 0; type < numTypes; ++type) {
+         auto const yeast = UnitTests::findByName<Yeast>(yeastName(newName, type));
+         QVERIFY2(yeast, qPrintable(yeastName(newName, type)));
+         auto const originalType = static_cast<Yeast::Type>(type);
+         auto const expectedType =
+            (extension == "json" && originalType == Yeast::Type::Wheat) ? Yeast::Type::Ale : originalType;
+         QVERIFY2(yeast->type() == expectedType,
+                  qPrintable(QString{"%1 yeast was read back from .%2 file as %3"}.arg(
+                     Yeast::typeStringMapping[originalType], extension, Yeast::typeStringMapping[yeast->type()]
+                  )));
       }
    }
    return;

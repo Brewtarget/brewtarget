@@ -84,6 +84,12 @@ private slots:
    void testFailedDefaultContentTidyUp();
 
    /**
+    * \brief Check that, for hops and styles that we supplied without notes or category numbers respectively, we fill in what
+    *        is missing without changing anything that the user has entered
+    */
+   void testFillInMissingDetails();
+
+   /**
     * \brief Check that we can copy all our data to a new database, as happens when the user switches from SQLite to
     *        PostgreSQL (or vice versa).
     *

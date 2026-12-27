@@ -68,6 +68,11 @@ public:
    virtual void copySelected() = 0;
    //! \brief Delete the selected items in this tree -- called from \c MainWindow::deleteSelected
    virtual void deleteSelected() = 0;
+   /**
+    * \brief Says whether \c deleteSelected would actually delete anything.  Used by \c MainWindow to enable or disable
+    *        its Delete control, so that we don't offer to delete, eg, a locked mash or a hop used in a recipe.
+    */
+   virtual bool selectionIsDeletable() const = 0;
    //! \brief Export the selected items in this tree -- called from \c MainWindow::exportSelected (as well as from
    //!        this tree's context menu)
    virtual void exportSelected() const = 0;

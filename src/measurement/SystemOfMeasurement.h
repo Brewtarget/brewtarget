@@ -21,6 +21,9 @@
 
 #include <QString>
 
+class EnumDisplayNameMapping;
+class EnumStringMapping;
+
 namespace Measurement {
    /**
     * \brief It is helpful for every \c UnitSystem to correspond to a \c SystemOfMeasurement.  This is at the cost of
@@ -140,6 +143,17 @@ namespace Measurement {
       HeatCapacityBtus,
    };
 
+   /**
+    * \brief Mapping between \c SystemOfMeasurement and string values suitable for storing in config files.  See also
+    *        \c getUniqueName and \c getFromUniqueName.
+    */
+   extern EnumStringMapping const systemOfMeasurementStringMapping;
+
+   /**
+    * \brief Localised names of \c SystemOfMeasurement values suitable for displaying to the end user.  See also
+    *        \c getDisplayName.
+    */
+   extern EnumDisplayNameMapping const systemOfMeasurementDisplayNames;
 
    /**
     * \brief Return the (translated if necessary) name of a \c SystemOfMeasurement suitable for display to the user

@@ -25,8 +25,9 @@
 #include <QFileInfoList>
 #include <QString>
 
-#include "utils/TranslatableText.h"
-#include <QVector>
+// NB: We can't include utils/EnumStringMapping.h here because it includes this file
+class EnumDisplayNameMapping;
+class EnumStringMapping;
 
 /*!
  * \brief Provides a proxy to an OS agnostic log file.
@@ -56,19 +57,15 @@ namespace Logging {
    };
 
    /**
-    * \brief User-friendly info about logging levels.  Although we use an enum internally to identify a logging level,
-    *        we also need:
-    *           - A string name to record the level in the log messages themselves and to use in the config file
-    *           - A description to show the user on the Options dialog
+    * \brief Mapping between \c Logging::Level and the string values we use to record the level in the log messages
+    *        themselves and in \c PersistentSettings
     */
-   struct LevelDetail {
-      Level level;
-      char const * name;
-      //! Translated when used, as \c levelDetails is created during static initialisation, before any translator is
-      //  installed.  (See comments in \c utils/TranslatableText.h.)
-      TranslatableText description;
-   };
-   extern QVector<LevelDetail> const levelDetails;
+   extern EnumStringMapping const levelStringMapping;
+
+   /**
+    * \brief Localised descriptions of \c Logging::Level values, to show the user on the Options dialog
+    */
+   extern EnumDisplayNameMapping const levelDisplayNames;
 
    /**
     * \brief Convert logging level to a string representation
@@ -77,6 +74,8 @@ namespace Logging {
 
    /**
     * \brief Convert a string representation of a logging level to a logging level
+    *
+    * \return \c LogLevel_INFO if \c level is not valid (eg because someone made a mistake editing the config file)
     */
    extern Level getLogLevelFromString(QString const level = QString("INFO"));
 

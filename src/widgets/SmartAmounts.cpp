@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * widgets/SmartAmounts.cpp is part of Brewtarget, and is copyright the following authors 2023:
+ * widgets/SmartAmounts.cpp is part of Brewtarget, and is copyright the following authors 2023-2026:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -17,8 +17,9 @@
 
 #include <QLabel>
 
+#include "config/PersistentSettings.h"
 #include "measurement/Measurement.h"
-#include "PersistentSettings.h"
+#include "measurement/Unit.h"
 #include "utils/TypeLookup.h"
 #include "widgets/SmartLabel.h"
 #include "widgets/SmartField.h"
@@ -103,17 +104,27 @@ void SmartAmounts::setForcedSystemOfMeasurement(char const * const owningWindowN
 
 void SmartAmounts::setForcedRelativeScale(char const * const owningWindowName,
                                           char const * const fieldName,
+                                          Measurement::PhysicalQuantities const & physicalQuantities,
                                           std::optional<Measurement::UnitSystem::RelativeScale> const forcedScale) {
-   if (forcedScale) {
-      PersistentSettings::insert(fieldName,
-                                 Measurement::UnitSystem::getUniqueName(*forcedScale),
-                                 owningWindowName,
-                                 PersistentSettings::Extension::SCALE);
-   } else {
+   if (!forcedScale) {
       PersistentSettings::remove(fieldName,
                                  owningWindowName,
                                  PersistentSettings::Extension::SCALE);
+      return;
    }
+
+   // It's a coding error to try to set a scale on a field with a ChoiceOfPhysicalQuantity
+   Q_ASSERT(std::holds_alternative<Measurement::PhysicalQuantity>(physicalQuantities));
+   Measurement::Unit const * const unit =
+      SmartAmounts::getUnitSystem(owningWindowName,
+                                  fieldName,
+                                  std::get<Measurement::PhysicalQuantity>(physicalQuantities)).scaleUnit(*forcedScale);
+   // It's a coding error to try to set a scale that is not in the UnitSystem
+   Q_ASSERT(unit);
+   PersistentSettings::insert(fieldName,
+                              Measurement::Units::unitStringMapping.objectAddressToString(unit),
+                              owningWindowName,
+                              PersistentSettings::Extension::SCALE);
    return;
 }
 
@@ -138,14 +149,31 @@ std::optional<Measurement::SystemOfMeasurement> SmartAmounts::getForcedSystemOfM
    );
 }
 
-std::optional<Measurement::UnitSystem::RelativeScale> SmartAmounts::getForcedRelativeScale(char const * const owningWindowName,
-                                                                                           char const * const fieldName) {
-   return Measurement::UnitSystem::getScaleFromUniqueName(
-      PersistentSettings::value(fieldName,
-                                "None", // This, or any invalid name, will give "no value" return from getFromUniqueName()
-                                owningWindowName,
-                                PersistentSettings::Extension::SCALE).toString()
-   );
+std::optional<Measurement::UnitSystem::RelativeScale> SmartAmounts::getForcedRelativeScale(
+   char const * const owningWindowName,
+   char const * const fieldName,
+   Measurement::PhysicalQuantities const & physicalQuantities
+) {
+   // Per comment in the header, we don't support setting a scale when there's a choice of physical quantity
+   if (!std::holds_alternative<Measurement::PhysicalQuantity>(physicalQuantities)) {
+      return std::nullopt;
+   }
+
+   QString const savedValue = PersistentSettings::value(fieldName,
+                                                        QVariant{""},
+                                                        owningWindowName,
+                                                        PersistentSettings::Extension::SCALE).toString();
+   if (savedValue.isEmpty()) {
+      return std::nullopt;
+   }
+
+   Measurement::UnitSystem const & unitSystem =
+      SmartAmounts::getUnitSystem(owningWindowName,
+                                  fieldName,
+                                  std::get<Measurement::PhysicalQuantity>(physicalQuantities));
+   // This will be null if the config file has something we don't recognise
+   Measurement::Unit const * const unit = Measurement::Units::unitStringMapping.stringToObjectAddress(savedValue);
+   return unit ? unitSystem.relativeScaleOf(*unit) : std::nullopt;
 }
 
 std::optional<Measurement::NumDecimalPlaces> SmartAmounts::getForcedDecimalPlaces(char const * const owningWindowName,
@@ -189,6 +217,6 @@ SmartAmounts::ScaleInfo SmartAmounts::getScaleInfo(char const * const owningWind
                                                    Measurement::PhysicalQuantities physicalQuantities) {
    return SmartAmounts::ScaleInfo{
       SmartAmounts::getSystemOfMeasurement(owningWindowName, fieldName, physicalQuantities),
-      SmartAmounts::getForcedRelativeScale(owningWindowName, fieldName)
+      SmartAmounts::getForcedRelativeScale(owningWindowName, fieldName, physicalQuantities)
    };
 }

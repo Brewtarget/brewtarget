@@ -81,7 +81,12 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   unless there already is one.  (If you want to record where you bought something, put it on the stock purchase.)  In
   BeerXML files, the producer is written as the supplier as well, as that's where other programs expect to find it
 * Recipe tab: clearer labels under Batch Size.  "Target" and "Calculated" are now marked as volumes into the fermenter,
-  and "Packaged" is now "Into bottles/kegs".  The tooltips say more about how the three relate to each other
+  and "Packaged" is now "Into bottles/kegs".  The tooltips say more about how the three relate to each other, and there
+  is a warning symbol on the Calculated label when it is more than 5% away from the target
+* Wheat is once again a type of yeast (for Hefeweizen, Witbier, etc), as it was in older versions.  Yeasts whose type was
+  changed from Wheat to Other when you previously upgraded, or when they were read in from a BeerXML file, are changed back
+  when you upgrade.  The wheat yeasts that come with the software now have this type, but any you already have as Ale are
+  not changed [1170](https://github.com/Brewtarget/brewtarget/issues/1170)
 
 * Mosher and Burch IBU formulas.  Mosher uses separate tables for whole hops and pellets, and Burch also estimates
   bitterness from dry hops added during fermentation or packaging [1213](https://github.com/Brewtarget/brewtarget/issues/1213)
@@ -112,6 +117,9 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   fermentation, except for bacteria and mixed cultures (which could be for souring)
 * A brew log no longer has a negative attenuation if the measured FG is higher than the measured OG.  If you exported
   such a brew log to a dotBeer file, the file could not be read back in
+* The efficiency into the boil kettle in a brew log was calculated as a percentage of what the recipe expected, so was
+  100% if everything went to plan.  As in versions before 5.2.0, it is now a percentage of all the sugar available from
+  the fermentables, so you can compare it with the brewhouse efficiency.  Existing brew logs are corrected
 * A dotBeer file containing a brew log with an efficiency over 100% (eg because of an error in measuring the gravity or
   volume) can now be read back in
 * Transferring data to a new database no longer results in being asked to add all the default ingredients etc again
@@ -164,6 +172,9 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   time you run the program [1244](https://github.com/Brewtarget/brewtarget/issues/1244)
 * If there is a problem part-way through importing a file, nothing is now imported from it.  Previously, for dotBeer and
   BeerJSON files, everything before the item with the problem would be imported
+* If a whole number in a dotBeer or BeerJSON file is far too big (eg a yeast's maximum number of reuses is 5 billion),
+  you now get a message saying which field is wrong.  Previously, it could be imported as a completely different number,
+  or make the program crash
 * When importing a recipe, its boil or fermentation could be mistaken for an existing one with the same name, even if its
   times or temperatures were different, so the recipe ended up with the wrong boil time or fermentation temperature.
   Also, a recipe that differed from an existing one only in its fermentation was not imported
@@ -185,8 +196,10 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   (recipe); alkalinity (water); and projected OG (brew log).  This also meant that you could get duplicates if you
   re-imported the file
 * Corrected some of the recipes that come with the software.  The recipes from the Canadian Homebrewers Association had no
-  sparge steps, so did not have enough water.  The "Bt: ... - Extract" recipes had all their hops, even bittering ones,
-  added after the boil.  (Recipes that you already have are not changed.)
+  sparge steps, so did not have enough water.  The "Bt: ... - Extract" recipes had the wrong addition times for all
+  their hops, which, in some cases, more than doubled the IBUs, and not enough top-up water.  Two all-grain recipes with
+  a lot of hops did not allow for the wort lost with them.  If you already have these recipes, they are corrected when
+  you upgrade, except where you have locked the recipe, or changed the batch size or the things that need correcting
 * A dotBeer file from exporting everything could not be read back in, because of mistakes in the default content: 103%
   farnesene for Marynka hops, and missing decimal points in the gravities for the IPA Argenta style.  Also corrected the
   maximum temperature for Spooky Saison yeast, which was 0°F.  All of these are corrected when you upgrade
@@ -203,6 +216,35 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   nearly always shown in floz/oz, instead of, eg, qt/lb for mash thickness
   [1248](https://github.com/Brewtarget/brewtarget/pull/1248).  **NB:** We can't tell which existing values are wrong, so
   please check any that you entered in floz/oz or gal/oz, or that came from a BeerJSON or dotBeer file using these units
+* A dotBeer file containing a wheat yeast could not be read in
+* Yeasts of type Other (eg for cider or mead) were exported to BeerXML as wheat yeasts
+* Many of the hops that come with the software were missing their notes, and the BJCP 2021 styles were missing their
+  numbers (eg 21A for American IPA).  If you already have these hops and styles, what's missing is filled in when you
+  upgrade.  Anything you have entered or changed yourself is left alone
+* The "Bt: ... - Extract" recipes that come with the software had mashes with no steps.  Now they have no mash.  (If you
+  already have these recipes, their mashes are not changed.)
+* If a recipe has no mash, but has some grain (to be steeped) and water to add to the kettle, then the calculated volumes
+  now allow for the water that the grain absorbs
+* If you chose which units to use for an individual field (eg quarts for batch size) and subsequently changed the default
+  units (eg from US to metric), the software could crash.  Your choice is now ignored if it doesn't match the default units
+* The mash hop and first wort hop adjustments in the Options dialog could be misread in some countries, including Germany,
+  Italy, the Netherlands, Denmark, Portugal and Brazil.  Eg, with a mash hop adjustment of 12.5%, IBUs from mash hops were
+  1,000 times too high.  If you live in one of these countries and changed these adjustments, please check they are correct
+* Malts with no diastatic power (eg crystal and roasted malts) were shown as having -16 WK if you use Windisch-Kolbach
+  units, and 0 WK in a file was imported as 4.6 Lintner
+* Removed the "Deleting a recipe" option from the Recipe Snapshots tab of the Options dialog, as it had no effect.  When
+  you delete a recipe, its snapshots, and all their brew logs, always go too.  We now warn you about this before you
+  confirm the deletion, and tell you how many there are.  We do the same if you delete a folder of recipes
+* Deleting a folder deleted everything in it, including things that cannot be deleted on their own, ie locked items (eg
+  the example mash profiles) and ingredients, styles etc that are used in recipes.  Such a folder is now left alone, and
+  you are told what is in the way
+* If your computer uses a language for which we don't have translations, clicking OK in the Options dialog changed the
+  language to Basque
+* The Delete button, menu item, key and context menu item are now greyed out when what is selected cannot be deleted,
+  rather than letting you click Delete and then telling you we're not going to do it.  (This is for locked items, eg
+  the example mash profiles, and for ingredients, styles etc that are used in recipes.  Delete stays available on a
+  folder that holds such things, because it is the contents rather than the folder that are in the way, and we need to
+  say so)
 
 ### Release Timestamp
 Wed, 23 Dec 2026 05:05:00 +0100

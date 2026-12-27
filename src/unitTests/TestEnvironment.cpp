@@ -39,7 +39,7 @@
 #include "Application.h"
 #include "config.h"
 #include "Logging.h"
-#include "PersistentSettings.h"
+#include "config/PersistentSettings.h"
 #include "utils/MetaTypes.h"
 
 namespace {

@@ -26,6 +26,7 @@
 #include "serialization/xml/XmlErrorHandler.h"
 #include "serialization/xml/XmlLibHelpers.h"
 #include "serialization/xml/XmlSchema.h"
+#include "serialization/xml/XmlSchemaOutline.h"
 #include "utils/ImportRecordCount.h"
 
 //
@@ -91,12 +92,14 @@ public:
    impl(XmlCoding & self,
         QString const & name,
         QString const & schemaResource,
-        XmlRecordDefinition const & rootRecordDefinition) :
+        XmlRecordDefinition const & rootRecordDefinition,
+        RepairFunction const repairFunction) :
       m_self{self},
       m_initialised{false},
       m_name{name},
       m_schemaResource{schemaResource},
-      m_rootRecordDefinition{rootRecordDefinition} {
+      m_rootRecordDefinition{rootRecordDefinition},
+      m_repairFunction{repairFunction} {
       // We don't want to call loadSchema yet, as the main application will not have initialised Xerces and Xalan
       return;
    }
@@ -116,6 +119,9 @@ public:
    void loadSchema(QString const & schemaResource, XmlErrorHandler & errorHandler) {
       // We leave it to our caller to catch any exceptions thrown in XmlSchema's constructor
       this->m_schema = std::make_unique<XmlSchema>(schemaResource, errorHandler);
+      if (this->m_repairFunction) {
+         this->m_schemaOutline = std::make_unique<XmlSchemaOutline>(schemaResource);
+      }
 
       return;
    }
@@ -148,7 +154,13 @@ public:
             m_initialised = true;
          }
 
-         XmlDocument xmlDocument{documentData, fileName};
+         XmlDocument xmlDocument{documentData, fileName, &errorHandler};
+
+         ImportRecordCount stats;
+         if (this->m_repairFunction) {
+            this->m_repairFunction(xmlDocument, *this->m_schemaOutline, stats);
+         }
+
          if (!this->m_schema->validate(xmlDocument, errorHandler, userMessage)) {
             //
             // We cannot express all the rules of BeerXML in an XSD.  This means that certain schema validation errors
@@ -157,7 +169,7 @@ public:
             // that is not on our OK-to-ignore list.
             //
             if (errorHandler.failed()) {
-               userMessage << "\n" << errorHandler.getlastError();
+               userMessage << "\n" << errorHandler.getErrors();
                return false;
             } else {
                qDebug() << Q_FUNC_INFO << "Validation errors were all ignorable";
@@ -165,11 +177,17 @@ public:
          }
 
          // If we got this far, the validation has succeeded, and we can now proceed to loading
-         return this->loadValidated(targetFolderPath, xmlDocument, userMessage);
+         return this->loadValidated(targetFolderPath, xmlDocument, userMessage, stats);
 
       } catch (std::runtime_error const & re) {
          qCritical() << Q_FUNC_INFO << "Caught std::exception: " << re.what();
-         userMessage << "Caught std::exception: " << re.what();
+         if (errorHandler.failed()) {
+            // Usually this means the file isn't valid XML, eg there's an opening tag without a corresponding closing one.
+            // It's helpful for the user to know where the problem is.
+            userMessage << "\n" << errorHandler.getErrors();
+         } else {
+            userMessage << "Caught std::exception: " << re.what();
+         }
       }
 
       //
@@ -184,13 +202,15 @@ public:
     * \param xmlDocument
     * \param userMessage Any message that we want the top-level caller to display to the user (either about an error
     *                    or, in the event of success, summarising what was read in) should be appended to this.
+    * \param stats Might already have messages in it about corrections that were made to the document
     *
     * \return true if file validated OK (including if there were "errors" that we can safely ignore)
     *         false if there was a problem that means it's not worth trying to read in the data from the file
     */
    bool loadValidated(QString const & targetFolderPath,
                       XmlDocument & xmlDocument,
-                      QTextStream & userMessage) {
+                      QTextStream & userMessage,
+                      ImportRecordCount & stats) {
 
       xmlNode * rootNode = xmlDocGetRootElement(xmlDocument.get());
       if (!rootNode) {
@@ -212,7 +232,8 @@ public:
                                              xmlDocument,
                                              rootNode,
                                              rootNodeName,
-                                             userMessage);
+                                             userMessage,
+                                             stats);
    }
 
 
@@ -228,7 +249,8 @@ public:
                                   XmlDocument & xmlDocument,
                                   xmlNode * rootNode,
                                   QString const & rootNodeName,
-                                  QTextStream & userMessage) const {
+                                  QTextStream & userMessage,
+                                  ImportRecordCount & stats) const {
 
       qDebug() << Q_FUNC_INFO << "Processing root node: " << rootNodeName;
 
@@ -239,8 +261,6 @@ public:
       qDebug() <<
          Q_FUNC_INFO << "Looking at field definitions of root element (" <<
          this->m_rootRecordDefinition.m_recordName << ")";
-
-      ImportRecordCount stats;
 
       if (!rootRecord.load(xmlDocument, *rootNode, userMessage)) {
          return false;
@@ -267,8 +287,11 @@ public:
    QString const m_name;
    QString const m_schemaResource;
    XmlRecordDefinition const & m_rootRecordDefinition;
+   RepairFunction const m_repairFunction;
 
    std::unique_ptr<XmlSchema> m_schema = nullptr;
+   //! \brief Only set if there is a repair function that needs it
+   std::unique_ptr<XmlSchemaOutline> m_schemaOutline = nullptr;
 
 };
 
@@ -276,8 +299,9 @@ public:
 
 XmlCoding::XmlCoding(QString const name,
                      QString const schemaResource,
-                     XmlRecordDefinition const & rootRecordDefinition) :
-   pimpl{std::make_unique<impl>(*this, name, schemaResource, rootRecordDefinition)} {
+                     XmlRecordDefinition const & rootRecordDefinition,
+                     RepairFunction const repairFunction) :
+   pimpl{std::make_unique<impl>(*this, name, schemaResource, rootRecordDefinition, repairFunction)} {
    // As a general rule, it's not helpful to try to log anything in this constructor as the object will be created
    // before logging has been initialised.
    return;

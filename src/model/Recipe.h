@@ -282,12 +282,6 @@ public:
     */
    static bool defaultFgCalcUsesMash();
 
-    //! \brief the user can select what delete means
-   enum delOptions {
-      ANCESTOR,   // delete the recipe and all its ancestors
-      DESCENDANT  // delete only the recipe (orphan and delete)
-   };
-
    //! \brief The type of recipe
    enum class Type {
       Extract    ,
@@ -875,6 +869,19 @@ public:
     */
    std::optional<double> mashWaterShortfall_l() const;
    /**
+    * \brief How far (as a proportion) a calculated volume can be from its target before we warn the user about it.  See
+    *        \c batchSizeShortfall_l and \c MainWindow::impl::confirmMashWaterForBrewing.
+    */
+   static constexpr double volumeTolerance = 0.05;
+   /**
+    * \brief How much less wort (or, if negative, how much more) the recipe would actually put in the fermenter than the
+    *        target, ie \c batchSize_l less \c finalVolume_l.  This can be more than \c batchSize_l, because
+    *        \c finalVolume_l is negative if there is not enough water to cover the losses.
+    *
+    *        Returns \c std::nullopt if the volumes are close enough (see \c volumeTolerance) or there is no target.
+    */
+   std::optional<double> batchSizeShortfall_l() const;
+   /**
     * \brief The volume of wort lost with kettle hops, ie, for each boil-stage hop addition measured by weight
     *        (including first wort, flameout and whirlpool additions), the mass of hops times the rate given by
     *        \c Equipment::hopAbsorption_LKg for its form.  Mash hops and dry hops are not included.  (For the latter,
@@ -1272,6 +1279,12 @@ public:
    };
 
    Sugars sugarTotals() const;
+
+   /**
+    * \brief The most sugar there could be in the kettle at the start of the boil, ie if the efficiency were 100%.  This
+    *        does not include any fermentables added later (eg extract added near the end of the boil).
+    */
+   double maxPreBoilSugar_kg() const;
 
    // Setters that are not slots
    void setType              (Type    const   val);

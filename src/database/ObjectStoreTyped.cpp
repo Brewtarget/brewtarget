@@ -57,16 +57,25 @@ namespace {
    // foreign key references).  However, as long as we don't want circular foreign key references in the database,
    // there should always be an order that works!
    //
-   // We only use specialisations of these templates (PRIMARY_TABLE and JUNCTION_TABLES)
-   //
-   // It would be nice to be able to write here:
-   //    template<class NE> ObjectStore::TableDefinition          const PRIMARY_TABLE   = delete;
-   //    template<class NE> ObjectStore::JunctionTableDefinitions const JUNCTION_TABLES = delete;
+   // Every class we store needs its own specialisation of PRIMARY_TABLE.  It would be nice to be able to enforce this
+   // by writing here:
+   //    template<class NE> ObjectStore::TableDefinition const PRIMARY_TABLE = delete;
    // However, this is not currently valid C++.  There was a proposal that would have made it so (see
    // https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2021/p2041r1.html) however, AFAICT this never made it into the
    // standard.
    //
-   template<class NE> ObjectStore::TableDefinition          const PRIMARY_TABLE  {"", {}};
+   // Instead, we have a static_assert that always fails if the compiler ever needs to instantiate the unspecialised
+   // template (ie because we forgot to write a specialisation).  The assert has to depend on the template parameter,
+   // otherwise some compilers will evaluate it even when the template is not instantiated.
+   //
+   // We don't do the same for JUNCTION_TABLES because the unspecialised version (ie an empty list) is what we want for
+   // any class with no junction tables, so not all such classes have a specialisation.
+   //
+   template<class NE> constexpr bool HAS_PRIMARY_TABLE = false;
+   template<class NE> ObjectStore::TableDefinition const PRIMARY_TABLE = [] {
+      static_assert(HAS_PRIMARY_TABLE<NE>, "Missing specialisation of PRIMARY_TABLE for this class");
+      return ObjectStore::TableDefinition{"", {}};
+   }();
    template<class NE> ObjectStore::JunctionTableDefinitions const JUNCTION_TABLES{};
 
    //
@@ -1108,6 +1117,8 @@ bool InitialiseAllObjectStores(QString & errorMessage) {
    postLoadInit(ObjectStoreTyped<Style                    >::getInstance());
    postLoadInit(ObjectStoreTyped<Water                    >::getInstance());
    postLoadInit(ObjectStoreTyped<Yeast                    >::getInstance());
+
+   BrewLog::calculateMissingPreBoilEfficiencies();
 
    return true;
 }

@@ -22,7 +22,7 @@
 #include <QToolButton>
 #include <QVBoxLayout>
 
-#include "PersistentSettings.h"
+#include "config/PersistentSettings.h"
 #include "widgets/StockManagerIngredient.h"
 
 // This private implementation class holds all private non-virtual members of StockWindow

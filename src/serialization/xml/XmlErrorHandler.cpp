@@ -18,6 +18,8 @@
 #include <QDebug>
 #include <QRegularExpression>
 #include <QString>
+#include <QStringList>
+#include <QTextStream>
 
 
 namespace {
@@ -139,6 +141,7 @@ public:
 
    bool m_couldntHandleError = false;
    QString m_lastError = "";
+   QStringList m_errors = {};
    QVector<XmlErrorHandler::PatternAndReason> const * const m_errorPatternsToIgnore;
    unsigned int const m_numberOfLinesInserted;
    unsigned int const m_lineAfterWhichInserted;
@@ -162,6 +165,8 @@ bool XmlErrorHandler::failed() const {
 
 void XmlErrorHandler::reset() {
    this->pimpl->m_couldntHandleError = false;
+   this->pimpl->m_lastError = "";
+   this->pimpl->m_errors.clear();
    return;
 }
 
@@ -169,9 +174,26 @@ QString XmlErrorHandler::getlastError() {
    return this->pimpl->m_lastError;
 }
 
+QString XmlErrorHandler::getErrors() const {
+   static constexpr int maxErrorsToShow = 5;
+   QStringList const & errors = this->pimpl->m_errors;
+   QString result = errors.mid(0, maxErrorsToShow).join("\n");
+   if (errors.size() > maxErrorsToShow) {
+      result += "\n" + QObject::tr("and %n more error(s) (see log file)",
+                                   "",
+                                   static_cast<int>(errors.size()) - maxErrorsToShow);
+   }
+   return result;
+}
+
 void XmlErrorHandler::handleError(xmlError const * error) {
    qWarning() <<
       Q_FUNC_INFO << errorLevelToString(error->level) << errorDomainToString(error->domain);
+   if (error->level <= XML_ERR_WARNING) {
+      // Things such as libxml2 not liking the name of something shouldn't stop us from reading the file
+      qWarning() << Q_FUNC_INFO << "Line" << error->line << ":" << error->message;
+      return;
+   }
 
    //
    // Here we create two versions of the error message - "short" is (potentially) to show on the screen (unless we
@@ -211,6 +233,8 @@ void XmlErrorHandler::handleError(xmlError const * error) {
    //
    qCritical() << fullErrorMessage;
    this->pimpl->m_lastError = shortErrorMessage;
+   // The messages from libxml2 usually have a newline on the end
+   this->pimpl->m_errors.append(shortErrorMessage.trimmed());
    this->pimpl->m_couldntHandleError = true;
    return;
 }
