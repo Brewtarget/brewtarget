@@ -232,6 +232,9 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 * Removed the "Deleting a recipe" option from the Recipe Snapshots tab of the Options dialog, as it had no effect.  When
   you delete a recipe, its snapshots, and all their brew logs, always go too.  We now warn you about this before you
   confirm the deletion, and tell you how many there are.  We do the same if you delete a folder of recipes
+* Deleting a folder deleted everything in it, including things that cannot be deleted on their own, ie locked items (eg
+  the example mash profiles) and ingredients, styles etc that are used in recipes.  Such a folder is now left alone, and
+  you are told what is in the way
 * If your computer uses a language for which we don't have translations, clicking OK in the Options dialog changed the
   language to Basque
 

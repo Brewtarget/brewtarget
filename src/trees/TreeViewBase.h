@@ -31,6 +31,7 @@
 #include <QModelIndex>
 #include <QItemSelection>
 #include <QString>
+#include <QStringList>
 #include <QWidget>
 
 #include "model/Folder.h"
@@ -520,6 +521,64 @@ public:
    }
 
    /**
+    * \brief Check whether anything in a folder stops us deleting it.  You can't delete a locked item (eg an example
+    *        mash profile), or one that is used in a recipe (eg a hop), so we don't delete a folder that contains any
+    *        such items -- otherwise deleting the folder would be a way round these restrictions.
+    *
+    * \param itemsInFolder Usually the result of calling \c primaryItemsInFolder
+    *
+    * \return Localised text to show the user, saying what is in the way, or empty string if nothing is
+    */
+   static QString folderDeletionBlockers(QList<std::shared_ptr<NE>> const & itemsInFolder) {
+      QStringList lockedItems;
+      QStringList itemsInUse ;
+      for (auto const & item : itemsInFolder) {
+         if constexpr (IsLockable<NE>) {
+            if (item->locked()) {
+               lockedItems.append(item->name());
+               // No point also checking whether it's used in a recipe, as we're already not deleting it
+               continue;
+            }
+         }
+         // See comment in doDeleteItems about which classes can be used in a recipe
+         if constexpr (!std::same_as<NE, Recipe> && !std::is_base_of_v<StockPurchase, NE>) {
+            if (item->numRecipesUsedIn() > 0) {
+               itemsInUse.append(item->name());
+            }
+         }
+      }
+
+      QStringList problems;
+      if (!lockedItems.isEmpty()) {
+         problems.append(TreeViewTranslations::tr("Locked: %1"         ).arg(namesForMessage(lockedItems)));
+      }
+      if (!itemsInUse.isEmpty()) {
+         problems.append(TreeViewTranslations::tr("Used in recipes: %1").arg(namesForMessage(itemsInUse )));
+      }
+      if (problems.isEmpty()) {
+         return QString{};
+      }
+
+      return QString{"%1\n\n%2"}.arg(
+         TreeViewTranslations::tr("Cannot delete this folder, as the following cannot be deleted:"),
+         problems.join("\n")
+      );
+   }
+
+   /**
+    * \brief Join item names together for \c folderDeletionBlockers, keeping the list short enough to show in a message
+    *        box
+    */
+   static QString namesForMessage(QStringList const & names) {
+      constexpr int maxToShow = 10;
+      if (names.size() <= maxToShow) {
+         return names.join(", ");
+      }
+      QStringList const shown = names.first(maxToShow);
+      return TreeViewTranslations::tr("%1 and %n other(s)", "", names.size() - maxToShow).arg(shown.join(", "));
+   }
+
+   /**
     * \brief Delete the selected nodes (and their contents) and return the closest node that could become the new
     *        selected one.  Eg, if nodes [n, m] are to be deleted then, if node m+1 exists, it will become node n after
     *        the deletion and thus the new current selection.  If there is no node m+1, then node n-1, if it exists,
@@ -575,6 +634,22 @@ public:
          }
 
          //
+         // Deleting a folder deletes everything in it, so we have to make the same checks on its contents as we would
+         // if the user were deleting them individually
+         //
+         if (treeNode->classifier() == TreeNodeClassifier::Folder) {
+            if (QString const blockers = folderDeletionBlockers(primaryItemsInFolder(*treeNode));
+                !blockers.isEmpty()) {
+               QMessageBox::warning(&this->derived(),
+                                    TreeViewTranslations::tr("Cannot delete folder"),
+                                    blockers,
+                                    QMessageBox::Ok);
+               // Skip the current item
+               continue;
+            }
+         }
+
+         //
          // When we ask the user for confirmation "Delete Hop such-and-such?", we want to flag up to them if that Hop
          // (or Style, Equipment, Mash, etc) is used in any Recipes.  If so, we want to prevent them from deleting it.
          // TODO: This is similar logic to that in CatalogBase, and we should combine in one place at some point.
@@ -616,7 +691,6 @@ public:
                }
 
             }
-            // TBD do we want to show any special message for a folder?
          }
 
          if constexpr (std::same_as<NE, Recipe>) {
