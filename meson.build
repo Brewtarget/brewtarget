@@ -2205,6 +2205,7 @@ test('Test units for fields'                 , testRunner, args : ['PersistentSe
 test('Test settings in other locales'        , testRunner, args : ['PersistentSettingsTests', 'testNumbersInOtherLocales'    ], suite : 'settings')
 test('Test option combo boxes show settings' , testRunner, args : ['OptionDialogTests', 'testComboBoxesShowSettings'         ], suite : 'settings')
 test('Test option combo box choices'         , testRunner, args : ['OptionDialogTests', 'testComboBoxChoices'                ], suite : 'settings')
+test('Test option dialog language'           , testRunner, args : ['OptionDialogTests', 'testLanguage'                       ], suite : 'settings')
 test('Test recipe calculations - all grain'  , testRunner, args : ['RecipeCalcTests', 'recipeCalcTest_allGrain'              ], suite : 'recipe')
 test('Test post boil loss OG'                , testRunner, args : ['RecipeCalcTests', 'postBoilLossOgTest'                   ], suite : 'recipe')
 test('Test default recipe calculations'      , testRunner, args : ['RecipeCalcTests', 'testDefaultRecipes'                   ], suite : 'recipe', timeout : 120)

@@ -132,7 +132,12 @@ menu:Snapshots[Show Snapshots], or tick *Show snapshots by default* in the optio
 You can also link existing recipes together, with one as a snapshot of another, using menu:Tools[Ancestors].
 
 When you delete a recipe, its snapshots, and all their brew logs, are deleted too.  {app-name} tells you how many there are
-before you confirm.  If you want to keep them, use *Detach Recipe* first.
+before you confirm.  If you want to keep them, use *Detach Recipe* first.  Similarly, when you delete a folder, everything
+in it is deleted too -- unless it holds something that cannot be deleted on its own, such as a locked item or an
+ingredient used in a recipe, in which case the folder is left alone and {app-name} tells you what is in the way.
+
+Where something cannot be deleted on its own, the Delete button, menu item and right-click menu item are greyed out
+while it is selected, so you can see straight away that it is not going to go anywhere.
 
 === Inventory
 

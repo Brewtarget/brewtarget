@@ -771,11 +771,17 @@ public:
     * \brief Update dialog with current options.
     */
    void showChanges() {
+      //
       // Set the right language
-      if (int const index = this->m_self.comboBox_language->findData(Localization::getCurrentLanguage());
-          index >= 0) {
-         this->m_self.comboBox_language->setCurrentIndex(index);
-      }
+      //
+      // If we don't have translations for the system language, and the user has not chosen a different one, then there is
+      // no current language, and everything is in English.  So, that's what we need to show here -- otherwise the combo
+      // box would show the first language in the list, and the software would switch to it when the user clicks OK.
+      //
+      int const languageIndex = this->m_self.comboBox_language->findData(Localization::getCurrentLanguage());
+      this->m_self.comboBox_language->setCurrentIndex(
+         languageIndex >= 0 ? languageIndex : this->m_self.comboBox_language->findData("en")
+      );
 
       for (auto const & [physicalQuantity, label, comboBox_unitSystem, comboBox_decimalPlaces] : this->m_physicalQuantityRows) {
          comboBox_unitSystem->setValue(Measurement::getDisplayUnitSystem(physicalQuantity).systemOfMeasurement);

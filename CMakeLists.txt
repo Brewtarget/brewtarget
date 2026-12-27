@@ -1245,6 +1245,7 @@ add_test(NAME PersistentSettingsTests.testUnitsForFields            COMMAND ./${
 add_test(NAME PersistentSettingsTests.testNumbersInOtherLocales     COMMAND ./${fileName_unitTestRunner} PersistentSettingsTests testNumbersInOtherLocales    )
 add_test(NAME OptionDialogTests.testComboBoxesShowSettings          COMMAND ./${fileName_unitTestRunner} OptionDialogTests testComboBoxesShowSettings         )
 add_test(NAME OptionDialogTests.testComboBoxChoices                 COMMAND ./${fileName_unitTestRunner} OptionDialogTests testComboBoxChoices                )
+add_test(NAME OptionDialogTests.testLanguage                        COMMAND ./${fileName_unitTestRunner} OptionDialogTests testLanguage                       )
 add_test(NAME RecipeCalcTests.recipeCalcTest_allGrain               COMMAND ./${fileName_unitTestRunner} RecipeCalcTests recipeCalcTest_allGrain              )
 add_test(NAME RecipeCalcTests.postBoilLossOgTest                    COMMAND ./${fileName_unitTestRunner} RecipeCalcTests postBoilLossOgTest                   )
 add_test(NAME RecipeCalcTests.testDefaultRecipes                    COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testDefaultRecipes                   )

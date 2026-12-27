@@ -75,6 +75,9 @@
 #include "StockFormatter.h"
 #include "unitTests/TestData.h"
 #include "unitTests/TestRegistry.h"
+#include "trees/NamedEntityTreeView.h"
+#include "widgets/CommonContextMenus.h"
+#include "trees/RecipeTreeView.h"
 
 REGISTER_TEST_CLASS(RecipeCalcTests)
 
@@ -3826,6 +3829,40 @@ void RecipeCalcTests::testRecipeSnapshot() {
    QCOMPARE(RecipeUtils::deletionWarning(*recipe     ), "");
    QCOMPARE(RecipeUtils::deletionWarning(*autoVersion), "Deleting this recipe also deletes 1 snapshot(s) and 1 brew log(s).");
    QCOMPARE(RecipeUtils::deletionWarning(*snapshot   ), "Deleting this recipe also deletes 2 snapshot(s) and 1 brew log(s).");
+   auto const otherRecipe = std::make_shared<Recipe>("Without snapshots");
+   QCOMPARE(RecipeUtils::folderDeletionWarning({}), "");
+   QCOMPARE(RecipeUtils::folderDeletionWarning({otherRecipe}), "Deleting this folder also deletes 1 recipe(s).");
+   QCOMPARE(RecipeUtils::folderDeletionWarning({otherRecipe, snapshot}),
+            "Deleting this folder also deletes 2 recipe(s), 2 snapshot(s) and 1 brew log(s).");
+
+   //
+   // CommonContextMenuHelper::isDeletable is where we decide whether something can be deleted on its own.  Both the
+   // Delete controls (which grey out when it says no) and the folder checks below rely on it.
+   //
+   QVERIFY(recipe->locked());
+   QVERIFY(!snapshot->locked());
+   QVERIFY(!CommonContextMenuHelper::isDeletable(*recipe     ));
+   QVERIFY( CommonContextMenuHelper::isDeletable(*snapshot   ));
+   QVERIFY( CommonContextMenuHelper::isDeletable(*otherRecipe));
+
+   //
+   // Deleting a folder deletes everything in it, so we should refuse if any of that is locked or used in a recipe
+   //
+   QCOMPARE(RecipeTreeView::folderDeletionBlockers({}                        ), "");
+   QCOMPARE(RecipeTreeView::folderDeletionBlockers({snapshot, otherRecipe}   ), "");
+   QCOMPARE(RecipeTreeView::folderDeletionBlockers({snapshot, recipe}        ),
+            "Cannot delete this folder, as the following cannot be deleted:\n\nLocked: Snapshot Test");
+
+   // A hop in a folder can't be deleted either, if it's used in a recipe
+   QVERIFY(this->pimpl->m_cascade_4pct->numRecipesUsedIn() > 0);
+   auto unusedHop = std::make_shared<Hop>("Not used in any recipe");
+   ObjectStoreWrapper::insert(unusedHop);
+   QVERIFY(!CommonContextMenuHelper::isDeletable(*this->pimpl->m_cascade_4pct));
+   QVERIFY( CommonContextMenuHelper::isDeletable(*unusedHop                  ));
+   QCOMPARE(HopTreeView::folderDeletionBlockers({unusedHop}), "");
+   QCOMPARE(HopTreeView::folderDeletionBlockers({unusedHop, this->pimpl->m_cascade_4pct}),
+            "Cannot delete this folder, as the following cannot be deleted:\n\nUsed in recipes: Cascade 4pct");
+   ObjectStoreWrapper::softDelete(*unusedHop);
    QCOMPARE(autoVersion->hopAdditions().size(), 4);
    for (auto const & addition : autoVersion->hopAdditions()) {
       QCOMPARE(addition->recipeId(), autoVersion->key());
