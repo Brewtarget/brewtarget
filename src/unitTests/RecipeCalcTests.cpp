@@ -18,6 +18,7 @@
  =====================================================================================================================*/
 #include "unitTests/RecipeCalcTests.h"
 
+#include <array>
 #include <cmath>
 #include <limits>
 #include <numbers> // For std::numbers::pi
@@ -30,6 +31,7 @@
 #include <QDir>
 #include <QFile>
 #include <QMap>
+#include <QRandomGenerator>
 #include <QString>
 #include <QScopeGuard>
 #include <QStringList>
@@ -4240,6 +4242,149 @@ void RecipeCalcTests::testAdditionStepsFollowStepChanges() {
    return;
 }
 
+void RecipeCalcTests::testMosherBurchInterpolation_data() {
+   QTest::addColumn<int   >("formula"       );
+   QTest::addColumn<bool  >("pellets"       );
+   QTest::addColumn<double>("minutes"       );
+   QTest::addColumn<double>("gravity"       );
+   QTest::addColumn<double>("expected_pct"  );
+
+   auto addMosher = [](char const * name, double const minutes, double const gravity,
+                       double const whole_pct, double const pellet_pct) {
+      QTest::newRow(qPrintable(QString{"Mosher whole: %1"}.arg(name)))
+         << static_cast<int>(Ibu::Formula::Mosher) << false << minutes << gravity << whole_pct;
+      QTest::newRow(qPrintable(QString{"Mosher pellet: %1"}.arg(name)))
+         << static_cast<int>(Ibu::Formula::Mosher) << true  << minutes << gravity << pellet_pct;
+   };
+
+   // 60-90 minutes, 1.070-1.080: four distinct corners.  Whole: 21, 20 / 25, 23.  Pellet: 26, 25 / 31, 29.
+   addMosher("off-center, one quarter time, three quarters gravity", 67.5, 1.0775, 21.0625, 26.3125);
+   addMosher("off-center, three quarters time, one quarter gravity", 82.5, 1.0725, 23.5625, 29.3125);
+
+   // Between 0 and 5 minutes and between two gravity columns
+   addMosher("early boil, interpolated gravity", 1.25, 1.0875, 0.75, 0.8125);
+   addMosher("early boil, low gravity",          1.25, 1.0200, 1.25, 1.50  );
+   addMosher("early boil, high gravity",         1.25, 1.1000, 0.75, 0.75  );
+
+   // One or both inputs outside the table
+   addMosher("long boil, high gravity",          120.0, 1.1000, 21.0, 27.0);
+   addMosher("long boil, low gravity",           120.0, 1.0200, 28.0, 35.0);
+   addMosher("long boil, interpolated gravity",  120.0, 1.0775, 23.5, 29.5);
+   addMosher("interpolated time, low gravity",    18.75, 1.0200, 13.25, 16.75);
+   addMosher("interpolated time, high gravity",   18.75, 1.1000, 10.0,  12.25);
+   addMosher("negative time",                    -5.0, 1.0500,  0.0,  0.0);
+   addMosher("negative time, low gravity",       -5.0, 1.0200,  0.0,  0.0);
+   addMosher("negative time, high gravity",      -5.0, 1.1000,  0.0,  0.0);
+
+   struct BurchCase {
+      char const * name;
+      double       minutes;
+      double       gravity;
+      double       expected_pct;
+   };
+   for (auto const & testCase : {BurchCase{"negative time",             -5.0,    1.050,  5.0},
+                                 BurchCase{"just below 15 minutes",     14.9999, 1.020,  5.0},
+                                 BurchCase{"15 minutes",                15.0,    1.100, 10.0},
+                                 BurchCase{"just below 45 minutes",     44.9999, 1.020, 10.0},
+                                 BurchCase{"45 minutes",                45.0,    1.100, 29.0},
+                                 BurchCase{"very long boil",           500.0,    1.100, 29.0}}) {
+      QTest::newRow(qPrintable(QString{"Burch: %1"}.arg(testCase.name)))
+         << static_cast<int>(Ibu::Formula::Burch) << false
+         << testCase.minutes << testCase.gravity << testCase.expected_pct;
+   }
+
+   //
+   // Reproducible random samples in every cell of both grids, including the initial ramp from 0 to 5 minutes.
+   // The expected value is the weighted sum of the four corners.
+   //
+   std::array<double, 7> constexpr times{0.0, 5.0, 15.0, 30.0, 45.0, 60.0, 90.0};
+   std::array<double, 7> constexpr gravities{1.030, 1.040, 1.050, 1.060, 1.070, 1.080, 1.090};
+   double constexpr whole[7][7] = {
+      { 0,  0,  0,  0,  0,  0,  0},
+      { 5,  5,  4,  4,  3,  3,  3},
+      {12, 12, 11, 11, 11, 10,  9},
+      {17, 17, 16, 16, 15, 15, 13},
+      {21, 21, 20, 19, 18, 17, 16},
+      {24, 23, 23, 22, 21, 20, 18},
+      {28, 27, 26, 26, 25, 23, 21},
+   };
+   double constexpr pellet[7][7] = {
+      { 0,  0,  0,  0,  0,  0,  0},
+      { 6,  6,  5,  5,  4,  4,  3},
+      {15, 15, 14, 14, 13, 13, 11},
+      {22, 21, 21, 20, 19, 18, 16},
+      {26, 26, 25, 24, 23, 22, 21},
+      {29, 28, 28, 27, 26, 25, 23},
+      {35, 34, 33, 32, 31, 29, 27},
+   };
+   QRandomGenerator random{1213};
+   for (std::size_t row = 0; row + 1 < times.size(); ++row) {
+      for (std::size_t column = 0; column + 1 < gravities.size(); ++column) {
+         double const t = random.generateDouble();
+         double const g = random.generateDouble();
+         double const minutes = times[row] + t * (times[row + 1] - times[row]);
+         double const gravity = gravities[column] + g * (gravities[column + 1] - gravities[column]);
+         auto weighted = [t, g, row, column](double const (& grid)[7][7]) {
+            return (1.0 - t) * (1.0 - g) * grid[row    ][column    ] +
+                   (1.0 - t) *         g * grid[row    ][column + 1] +
+                           t * (1.0 - g) * grid[row + 1][column    ] +
+                           t *         g * grid[row + 1][column + 1];
+         };
+         QByteArray const name = QString{"random cell %1,%2"}.arg(row).arg(column).toUtf8();
+         addMosher(name.constData(), minutes, gravity, weighted(whole), weighted(pellet));
+      }
+   }
+   return;
+}
+
+void RecipeCalcTests::testMosherBurchInterpolation() {
+   QFETCH(int   , formula     );
+   QFETCH(bool  , pellets     );
+   QFETCH(double, minutes     );
+   QFETCH(double, gravity     );
+   QFETCH(double, expected_pct);
+
+   Ibu::Formula const saved = IbuMethods::formula;
+   auto restore = qScopeGuard([saved]() { IbuMethods::formula = saved; });
+   IbuMethods::formula = static_cast<Ibu::Formula>(formula);
+
+   // With these amounts, the IBU value equals the utilization percentage.
+   IbuMethods::IbuCalculationParms parms{
+      .AArating              = 0.10,
+      .hops_grams            = 10.0,
+      .postBoilVolume_liters = 10.0,
+      .wortGravity_sg        = gravity,
+      .timeInBoil_minutes    = minutes,
+      .hopForm               = pellets ? IbuMethods::HopForm::Pellet : IbuMethods::HopForm::Whole,
+      .originalGravity_sg    = 1.050,
+   };
+   double const actual = IbuMethods::getIbus(parms);
+   QString const context = QString{"%1: %2 minutes, SG %3, actual %4%, expected %5%"}
+                              .arg(QString::fromUtf8(QTest::currentDataTag()))
+                              .arg(minutes, 0, 'g', 12)
+                              .arg(gravity, 0, 'g', 12)
+                              .arg(actual,  0, 'g', 12)
+                              .arg(expected_pct, 0, 'g', 12);
+   QVERIFY2(std::isfinite(actual) && fuzzyComp(actual, expected_pct, 1.0e-6), qPrintable(context));
+
+   if (IbuMethods::formula == Ibu::Formula::Mosher) {
+      // Values beyond the table must give the same result as its nearest edge.
+      auto clamped = parms;
+      clamped.timeInBoil_minutes = std::clamp(minutes, 0.0, 90.0);
+      clamped.wortGravity_sg     = std::clamp(gravity, 1.030, 1.090);
+      QVERIFY2(fuzzyComp(IbuMethods::getIbus(clamped), actual, 1.0e-6), qPrintable(context));
+
+      // Longer boiling does not reduce utilization; higher gravity does not increase it.
+      auto longer = parms;
+      longer.timeInBoil_minutes = minutes + 1.0;
+      QVERIFY2(IbuMethods::getIbus(longer) + 1.0e-6 >= actual, qPrintable(context));
+      auto denser = parms;
+      denser.wortGravity_sg = gravity + 0.001;
+      QVERIFY2(IbuMethods::getIbus(denser) <= actual + 1.0e-6, qPrintable(context));
+   }
+   return;
+}
+
 void RecipeCalcTests::testUtilizationTable() {
    using UT = IbuMethods::UtilizationTable;
 
@@ -4299,6 +4444,89 @@ void RecipeCalcTests::testUtilizationTable() {
    QVERIFY(fuzzyComp(mixed.lookUp(45.0, 1.050), 1.0, 1.0e-9));
    QVERIFY(fuzzyComp(mixed.lookUp(45.0, 1.051), (0.9333 + 0.9286) / 2.0, 1.0e-9));
    QVERIFY(fuzzyComp(mixed.lookUp(10.0, 1.060), 0.9333, 1.0e-9));
+
+   //
+   // Reproducible random tables with unevenly spaced axes and values that rise and fall.  Include tables with a single
+   // time or a single gravity.
+   //
+   QRandomGenerator random{1240};
+   for (std::size_t const rows : {1u, 2u, 4u, 6u}) {
+      for (std::size_t const columns : {1u, 2u, 4u, 5u}) {
+         std::vector<double> times{0.0};
+         std::vector<double> gravities{1.020};
+         while (times.size() < rows) {
+            times.push_back(times.back() + 1.0 + 29.0 * random.generateDouble());
+         }
+         while (gravities.size() < columns) {
+            gravities.push_back(gravities.back() + 0.002 + 0.020 * random.generateDouble());
+         }
+         std::vector<std::vector<double>> values(rows, std::vector<double>(columns));
+         for (auto & row : values) {
+            for (double & value : row) {
+               value = 40.0 * random.generateDouble();
+            }
+         }
+         IbuMethods::UtilizationTable const table{
+            {IbuMethods::UtilizationTable::Lookup::Linear, times},
+            {IbuMethods::UtilizationTable::Lookup::Linear, gravities},
+            values
+         };
+
+         for (std::size_t row = 0; row < rows; ++row) {
+            for (std::size_t column = 0; column < columns; ++column) {
+               QVERIFY(fuzzyComp(table.lookUp(times[row], gravities[column]), values[row][column], 1.0e-9));
+            }
+         }
+
+         for (std::size_t row = 0; row < std::max<std::size_t>(1, rows - 1); ++row) {
+            for (std::size_t column = 0; column < std::max<std::size_t>(1, columns - 1); ++column) {
+               std::size_t const nextRow    = std::min(row + 1, rows - 1);
+               std::size_t const nextColumn = std::min(column + 1, columns - 1);
+               for (int sample = 0; sample < 4; ++sample) {
+                  double const t = 0.05 + 0.90 * random.generateDouble();
+                  double const g = 0.05 + 0.90 * random.generateDouble();
+                  double const minutes = times[row] + t * (times[nextRow] - times[row]);
+                  double const gravity = gravities[column] + g * (gravities[nextColumn] - gravities[column]);
+                  std::array<double, 4> const corners{values[row    ][column    ],
+                                                      values[row    ][nextColumn],
+                                                      values[nextRow][column    ],
+                                                      values[nextRow][nextColumn]};
+                  double const expected = (1.0 - t) * (1.0 - g) * corners[0] +
+                                          (1.0 - t) *         g * corners[1] +
+                                                   t * (1.0 - g) * corners[2] +
+                                                   t *         g * corners[3];
+                  double const actual = table.lookUp(minutes, gravity);
+                  QString const context = QString{"Seed 1240, table %1x%2, cell %3,%4: %5 minutes, SG %6, "
+                                                  "actual %7, expected %8"}
+                                             .arg(rows).arg(columns).arg(row).arg(column)
+                                             .arg(minutes, 0, 'g', 12).arg(gravity, 0, 'g', 12)
+                                             .arg(actual, 0, 'g', 12).arg(expected, 0, 'g', 12);
+                  QVERIFY2(std::isfinite(actual) && fuzzyComp(actual, expected, 1.0e-9), qPrintable(context));
+                  auto const [minimum, maximum] = std::minmax_element(corners.begin(), corners.end());
+                  QVERIFY2(actual >= *minimum - 1.0e-9 && actual <= *maximum + 1.0e-9, qPrintable(context));
+               }
+            }
+         }
+
+         // Values outside the table clamp to the nearest corner or edge.
+         for (double const minutes : {times.front() - 10.0, times.front(), times.back(), times.back() + 10.0}) {
+            for (double const gravity : {gravities.front() - 0.010, gravities.front(),
+                                         gravities.back(), gravities.back() + 0.010}) {
+               std::size_t const row    = minutes <= times.front()     ? 0 : rows - 1;
+               std::size_t const column = gravity <= gravities.front() ? 0 : columns - 1;
+               QVERIFY(fuzzyComp(table.lookUp(minutes, gravity), values[row][column], 1.0e-9));
+            }
+         }
+         for (std::size_t row = 0; row < rows; ++row) {
+            QVERIFY(fuzzyComp(table.lookUp(times[row], gravities.front() - 0.010), values[row].front(), 1.0e-9));
+            QVERIFY(fuzzyComp(table.lookUp(times[row], gravities.back()  + 0.010), values[row].back(),  1.0e-9));
+         }
+         for (std::size_t column = 0; column < columns; ++column) {
+            QVERIFY(fuzzyComp(table.lookUp(times.front() - 10.0, gravities[column]), values.front()[column], 1.0e-9));
+            QVERIFY(fuzzyComp(table.lookUp(times.back()  + 10.0, gravities[column]), values.back()[column],  1.0e-9));
+         }
+      }
+   }
 
    //
    // The flags from IbuMethods' table of formulae

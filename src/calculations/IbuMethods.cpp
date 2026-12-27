@@ -929,12 +929,16 @@ namespace {
       if (parms.postBoilAddition || parms.postBoilVolume_liters <= 0.0) {
          return {};
       }
-      using UT = IbuMethods::UtilizationTable;
-      static UT::Axis const timeAxis   {UT::Lookup::Linear, {0.0, 5.0, 15.0, 30.0, 45.0, 60.0, 90.0}};
-      static UT::Axis const gravityAxis{UT::Lookup::Linear, {1.030, 1.040, 1.050, 1.060, 1.070, 1.080, 1.090}};
+      static IbuMethods::UtilizationTable::Axis const timeAxis{
+         IbuMethods::UtilizationTable::Lookup::Linear, {0.0, 5.0, 15.0, 30.0, 45.0, 60.0, 90.0}
+      };
+      static IbuMethods::UtilizationTable::Axis const gravityAxis{
+         IbuMethods::UtilizationTable::Lookup::Linear, {1.030, 1.040, 1.050, 1.060, 1.070, 1.080, 1.090}
+      };
+
       // Rows are boil time, columns are specific gravity, values are utilization percent.  Gravity and hop form are
       // already in the cells.
-      static UT const wholeHopTable{
+      static IbuMethods::UtilizationTable const wholeHopTable{
          timeAxis, gravityAxis,
          {
             { 0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0},
@@ -946,7 +950,8 @@ namespace {
             {28.0, 27.0, 26.0, 26.0, 25.0, 23.0, 21.0},
          }
       };
-      static UT const pelletTable{
+
+      static IbuMethods::UtilizationTable const pelletTable{
          timeAxis, gravityAxis,
          {
             { 0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0},
@@ -958,6 +963,7 @@ namespace {
             {35.0, 34.0, 33.0, 32.0, 31.0, 29.0, 27.0},
          }
       };
+
       // Powder follows the pellet grid, as in the other table-based formulae.
       double const utilization_pct = (isPelletOrPowder(parms) ? pelletTable : wholeHopTable).lookUp(
          parms.timeInBoil_minutes, parms.wortGravity_sg);
