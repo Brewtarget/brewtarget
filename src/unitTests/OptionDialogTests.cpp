@@ -17,6 +17,7 @@
 
 #include <QComboBox>
 #include <QLabel>
+#include <QLocale>
 #include <QString>
 #include <QStringList>
 #include <QtTest/QtTest>
@@ -120,5 +121,30 @@ void OptionDialogTests::testComboBoxChoices() {
    QCOMPARE(choicesIn(*comboBox_mass ), (QStringList{"Metric", "UsCustomary", "Imperial"}));
    QCOMPARE(choicesIn(*comboBox_color),
             (QStringList{"EuropeanBreweryConvention", "StandardReferenceMethod", "Lovibond"}));
+   return;
+}
+
+void OptionDialogTests::testLanguage() {
+   OptionDialog dialog;
+   QString const savedLanguage = Localization::getCurrentLanguage();
+
+   for (auto const language : {"de", "en", "eu"}) {
+      Localization::setLanguage(QString{language});
+      dialog.display();
+      QCOMPARE(dialog.comboBox_language->currentData().toString(), language);
+   }
+
+   // This is what happens at start-up if the system language is one for which we don't have translations.  We used to show
+   // Basque in this case, simply because it is the first in the list.
+   Localization::setLanguage(QLocale{QLocale::Korean});
+   QCOMPARE(Localization::getCurrentLanguage(), "");
+   dialog.display();
+   QCOMPARE(dialog.comboBox_language->currentData().toString(), "en");
+
+   if (savedLanguage.isEmpty()) {
+      Localization::setLanguage(Localization::getLocale());
+   } else {
+      Localization::setLanguage(savedLanguage);
+   }
    return;
 }

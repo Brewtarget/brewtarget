@@ -50,6 +50,16 @@ namespace RecipeUtils {
    QString deletionWarning(Recipe const & recipe);
 
    /**
+    * \brief Similar to \c deletionWarning, but for when we are deleting a folder of recipes
+    *
+    * \param recipes Everything in the folder, and in any folders inside it
+    *
+    * \return Localised text to show the user, eg "Deleting this folder also deletes 4 recipe(s), 3 snapshot(s) and 5 brew
+    *         log(s).", or empty string if there are no recipes
+    */
+   QString folderDeletionWarning(QList<std::shared_ptr<Recipe>> const & recipes);
+
+   /**
     * \brief Turn automatic versioning on or off
     */
    void setAutomaticVersioningEnabled(bool enabled);

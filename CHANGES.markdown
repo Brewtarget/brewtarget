@@ -231,7 +231,9 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   units, and 0 WK in a file was imported as 4.6 Lintner
 * Removed the "Deleting a recipe" option from the Recipe Snapshots tab of the Options dialog, as it had no effect.  When
   you delete a recipe, its snapshots, and all their brew logs, always go too.  We now warn you about this before you
-  confirm the deletion, and tell you how many there are
+  confirm the deletion, and tell you how many there are.  We do the same if you delete a folder of recipes
+* If your computer uses a language for which we don't have translations, clicking OK in the Options dialog changed the
+  language to Basque
 
 ### Release Timestamp
 Wed, 23 Dec 2026 05:05:00 +0100

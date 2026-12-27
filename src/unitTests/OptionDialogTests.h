@@ -37,6 +37,9 @@ private slots:
 
    //! \brief Verify that each combo box offers the choices we expect
    void testComboBoxChoices();
+
+   //! \brief Verify that we show the right language, including when we don't have translations for the system language
+   void testLanguage();
 };
 
 #endif

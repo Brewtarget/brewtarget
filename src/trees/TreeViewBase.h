@@ -503,6 +503,23 @@ public:
    }
 
    /**
+    * \brief Get all the primary items (eg recipes) in a folder, including those in any folders inside it.  NB: This is
+    *        everything in the folder, regardless of whether it is currently hidden by the search filter, because that's
+    *        what gets deleted when we delete the folder.
+    */
+   static QList<std::shared_ptr<NE>> primaryItemsInFolder(TreeNode const & folderNode) {
+      QList<std::shared_ptr<NE>> primaryItems;
+      for (TreeNode * childNode : folderNode.rawChildren()) {
+         if (childNode->classifier() == TreeNodeClassifier::PrimaryItem) {
+            primaryItems.append(static_cast<TreeItemNode<NE> &>(*childNode).underlyingItem());
+         } else if (childNode->classifier() == TreeNodeClassifier::Folder) {
+            primaryItems.append(primaryItemsInFolder(*childNode));
+         }
+      }
+      return primaryItems;
+   }
+
+   /**
     * \brief Delete the selected nodes (and their contents) and return the closest node that could become the new
     *        selected one.  Eg, if nodes [n, m] are to be deleted then, if node m+1 exists, it will become node n after
     *        the deletion and thus the new current selection.  If there is no node m+1, then node n-1, if it exists,
@@ -603,12 +620,15 @@ public:
          }
 
          if constexpr (std::same_as<NE, Recipe>) {
+            QString warning;
             if (treeNode->classifier() == TreeNodeClassifier::PrimaryItem) {
                TreeItemNode<NE> const & primaryTreeNode = static_cast<TreeItemNode<NE> &>(*treeNode);
-               if (QString const warning = RecipeUtils::deletionWarning(*primaryTreeNode.underlyingItem());
-                   !warning.isEmpty()) {
-                  confirmationMessage.append(QString{"\n\n%1"}.arg(warning));
-               }
+               warning = RecipeUtils::deletionWarning(*primaryTreeNode.underlyingItem());
+            } else if (treeNode->classifier() == TreeNodeClassifier::Folder) {
+               warning = RecipeUtils::folderDeletionWarning(primaryItemsInFolder(*treeNode));
+            }
+            if (!warning.isEmpty()) {
+               confirmationMessage.append(QString{"\n\n%1"}.arg(warning));
             }
          }
 

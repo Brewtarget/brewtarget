@@ -3826,6 +3826,11 @@ void RecipeCalcTests::testRecipeSnapshot() {
    QCOMPARE(RecipeUtils::deletionWarning(*recipe     ), "");
    QCOMPARE(RecipeUtils::deletionWarning(*autoVersion), "Deleting this recipe also deletes 1 snapshot(s) and 1 brew log(s).");
    QCOMPARE(RecipeUtils::deletionWarning(*snapshot   ), "Deleting this recipe also deletes 2 snapshot(s) and 1 brew log(s).");
+   auto const otherRecipe = std::make_shared<Recipe>("Without snapshots");
+   QCOMPARE(RecipeUtils::folderDeletionWarning({}), "");
+   QCOMPARE(RecipeUtils::folderDeletionWarning({otherRecipe}), "Deleting this folder also deletes 1 recipe(s).");
+   QCOMPARE(RecipeUtils::folderDeletionWarning({otherRecipe, snapshot}),
+            "Deleting this folder also deletes 2 recipe(s), 2 snapshot(s) and 1 brew log(s).");
    QCOMPARE(autoVersion->hopAdditions().size(), 4);
    for (auto const & addition : autoVersion->hopAdditions()) {
       QCOMPARE(addition->recipeId(), autoVersion->key());

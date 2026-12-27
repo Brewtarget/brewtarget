@@ -148,6 +148,7 @@ menu:Outils[Ancêtres].
 
 Quand vous supprimez une recette, ses instantanés, et tous leurs journaux de brassage, sont supprimés aussi.  {app-name}
 vous indique leur nombre avant que vous confirmiez.  Si vous voulez les garder, utilisez d'abord *Détacher la recette*.
+De même, quand vous supprimez un dossier, tout son contenu est supprimé aussi.
 
 === Inventaire
 
