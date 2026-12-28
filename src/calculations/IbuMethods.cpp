@@ -1025,9 +1025,9 @@ namespace {
     *        \c IbuMethods::RangeProblem.
     *
     *        We only record ranges for which we have a source.  In particular, most of the older formulae (Tinseth,
-    *        Rager, Noonan, Garetz, Daniels) were published as tables or equations without saying what data they were
-    *        fitted to, so we have no ranges for them.  (The extent of a published table -- eg Tinseth's gravities of
-    *        1.030 to 1.130 -- is not the same thing, so we don't use it.)
+    *        Rager, Noonan, Garetz, Daniels, Mosher, Burch) were published as tables or equations without saying what
+    *        data they were fitted to, so we have no ranges for them.  (The extent of a published table -- eg Tinseth's
+    *        gravities of 1.030 to 1.130, or Mosher's of 1.030 to 1.090 -- is not the same thing, so we don't use it.)
     */
    struct InputRange {
       //! Untranslated name of the input, marked with QT_TRANSLATE_NOOP("IbuMethods", ...)

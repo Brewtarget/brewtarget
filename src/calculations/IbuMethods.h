@@ -272,7 +272,7 @@ namespace IbuMethods {
 
    /**
     * \return \c true if \c ibuFormula gives IBUs for dry hops (ie hops added at the fermentation or packaging stage).
-    **/
+    */
    bool modelsDryHopBitterness(Ibu::Formula const ibuFormula);
 
    /**
