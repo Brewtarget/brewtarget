@@ -410,7 +410,7 @@
     </message>
     <message>
         <source>Category</source>
-        <translation>Categori­a</translation>
+        <translation>Categoria</translation>
     </message>
     <message>
         <source>Number</source>
@@ -742,7 +742,7 @@
     </message>
     <message>
         <source>How much water boils off per hour</source>
-        <translation>Quantidade de águar fervida por hora</translation>
+        <translation>Quantidade de água fervida por hora</translation>
     </message>
     <message>
         <source>How much water is added to kettle immediately pre-boil</source>
@@ -1223,7 +1223,7 @@
     </message>
     <message>
         <source>Could not copy the files for some reason.</source>
-        <translation>Não possível copiar os arquivos por algum motivo.</translation>
+        <translation>Não foi possível copiar os arquivos por algum motivo.</translation>
     </message>
     <message>
         <source>A Warning</source>
@@ -1247,7 +1247,7 @@
     </message>
     <message>
         <source>Trying to add a mash step without a mash. Please create a mash first.</source>
-        <translation>Antes de adicionar um passo de mosto, deve-se criar uma mosto.</translation>
+        <translation>Antes de adicionar um passo de mosto, deve-se criar um mosto.</translation>
     </message>
     <message>
         <source>Copy Recipe</source>
@@ -1299,7 +1299,7 @@
     </message>
     <message>
         <source>The original XML files can be found in </source>
-        <translation>Os arquivos XML originais podem ser encontradas em </translation>
+        <translation>Os arquivos XML originais podem ser encontrados em </translation>
     </message>
     <message>
         <source>The import contained invalid beerXML. It has been imported, but please make certain it makes sense.</source>
@@ -1350,7 +1350,7 @@
     </message>
     <message>
         <source>You have not set an equipment for this recipe. We really cannot continue without one.</source>
-        <translation>Não é possível continuar sem que seja selecionado um equipamento para a essa receita.</translation>
+        <translation>Não é possível continuar sem que seja selecionado um equipamento para essa receita.</translation>
     </message>
     <message>
         <source>Tun Temp</source>
@@ -1452,7 +1452,7 @@
     </message>
     <message>
         <source>Sparge temp.</source>
-        <translation>Temperatura de Epata.</translation>
+        <translation>Temperatura de aspersão.</translation>
     </message>
     <message>
         <source>In order to hit your sparge temp, the sparge water must be above boiling. Lower your sparge temp, or allow for more sparge water.</source>
@@ -1464,7 +1464,7 @@
     </message>
     <message>
         <source>You have too much wort from the mash for your boil size. I suggest increasing the boil size by increasing the boil time, or reducing your mash thickness.</source>
-        <translation>Você tem muito mosto para o tamanho a fervura. Eu sugiro que melhore a mostura aumentando o tempo de cozimento ou reduzindo o volume mosto.</translation>
+        <translation>Você tem muito mosto para o volume da fervura. Eu sugiro que aumente o volume da fervura aumentando o tempo de fervura, ou reduzindo a relação águal/malte do mosto.</translation>
     </message>
     <message>
         <source>Batch Sparge %1</source>
@@ -1667,7 +1667,7 @@
     </message>
     <message>
         <source>There do not seem to be any data files in this directory, so we will copy your old data here.</source>
-        <translation>Não parece haver qualquer arquivos de dados nesse diretório, por isso vamos copiar os dados antigos aqui.</translation>
+        <translation>Não parece haver quaisquer arquivos de dados nesse diretório, por isso vamos copiar os dados antigos aqui.</translation>
     </message>
     <message>
         <source>Restart</source>
@@ -1918,11 +1918,11 @@
     </message>
     <message>
         <source>Multiple Databases Found</source>
-        <translation type="vanished">Múltiplos Banco de Dados Encontrados</translation>
+        <translation type="vanished">Múltiplos Bancos de Dados Encontrados</translation>
     </message>
     <message>
         <source>Multiple databases were found.  Do you want to restore the changes you made during your last Brewtarget session, or rollback to before last session&apos;s changes?</source>
-        <translation type="vanished">Múltiplos Bancos de Dados foram encontrados. Deseja restaurar suas mudanças feitas durante a última sessão do Brewtarget ou descartá-las restaurando a versão anterior as mudanças?</translation>
+        <translation type="vanished">Múltiplos Bancos de Dados foram encontrados. Deseja restaurar suas mudanças feitas durante a última sessão do Brewtarget ou descartá-las restaurando a versão anterior às mudanças?</translation>
     </message>
     <message>
         <source>Restore</source>
@@ -2197,7 +2197,7 @@
     </message>
     <message>
         <source>Do first wort hopping with </source>
-        <translation>Faça a primeira adição do lúpulo . </translation>
+        <translation>Faça a primeira adição do lúpulo. </translation>
     </message>
     <message>
         <source>First wort hopping</source>
@@ -2209,7 +2209,7 @@
     </message>
     <message>
         <source> Add %1 water to the kettle, bringing pre-boil volume to %2.</source>
-        <translation> Adicionar %1 de água à tina, trzaendo o volume da pré-fervura para %2.</translation>
+        <translation> Adicionar %1 de água à tina, trazendo o volume da pré-fervura para %2.</translation>
     </message>
     <message>
         <source>Pre-boil</source>
@@ -2283,11 +2283,11 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Cool wort and pitch </source>
-        <translation>Mosto refriado e inóculo </translation>
+        <translation>Mosto resfriado e inóculo </translation>
     </message>
     <message>
         <source>%1 %2 yeast, </source>
-        <translation>%1 %2 levedura, . </translation>
+        <translation>%1 %2 levedura, </translation>
     </message>
     <message>
         <source>to the primary.</source>
@@ -2550,7 +2550,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Category</source>
-        <translation>Categori­a</translation>
+        <translation>Categoria</translation>
     </message>
     <message>
         <source>Code</source>
@@ -2877,7 +2877,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Start/Stop timer</source>
-        <translation type="vanished">Iniciar/Para temporizador</translation>
+        <translation type="vanished">Iniciar/Parar temporizador</translation>
     </message>
     <message>
         <source>Set a sound as the alarm</source>
@@ -3404,7 +3404,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>This ingredient is added post boil.</source>
-        <translation>Esse ingrediente é adicionado na pós-fevura.</translation>
+        <translation>Esse ingrediente é adicionado na pós-fervura.</translation>
     </message>
     <message>
         <source>Origin</source>
@@ -3416,7 +3416,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Coarse/Fine Diff (%)</source>
-        <translation>Groso/Fino Diff (%)</translation>
+        <translation>Grosso/Fino Diff (%)</translation>
     </message>
     <message>
         <source>Yield difference between coarse and fine grind</source>
@@ -3432,7 +3432,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>DP (Lintner)</source>
-        <translation>PD (Lintner)</translation>
+        <translation>DP (Lintner)</translation>
     </message>
     <message>
         <source>Diastatic power in Lintner</source>
@@ -3452,7 +3452,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Maximum recommended percentage of total grist</source>
-        <translation>Percentagem máxima recomendada da carga total</translation>
+        <translation>Porcentagem máxima recomendada da carga total</translation>
     </message>
     <message>
         <source>Recommend Mash</source>
@@ -3468,7 +3468,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Checked if it is present in mash</source>
-        <translation>Verifique se isto esta presente na mostura</translation>
+        <translation>Verifique se isto está presente na mostura</translation>
     </message>
     <message>
         <source>Bitterness (IBU*gal/lb)</source>
@@ -4053,7 +4053,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Pr&amp;iming Calculator</source>
-        <translation>&amp;Calculadora de Gaseficação</translation>
+        <translation>&amp;Calculadora de Gaseificação</translation>
     </message>
     <message>
         <source>&amp;Refractometer Tools</source>
@@ -4650,7 +4650,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Plato (percent by mass of equivalent sucrose)</source>
-        <translation>Plato (percentagem, em massa, equivalente de sacarose</translation>
+        <translation>Plato (porcentagem, em massa, equivalente de sacarose)</translation>
     </message>
     <message>
         <source>Pre-Boil Volume</source>
@@ -5112,7 +5112,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>How many smack packs or vials required to reach pitch rate</source>
-        <translation>Quantos pacotes ou fracos são necessários para atingir a contagem</translation>
+        <translation>Quantos pacotes ou frascos são necessários para atingir a contagem</translation>
     </message>
     <message>
         <source>Amount of dry yeast needed to reach pitch rate</source>
@@ -5699,7 +5699,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Apparent attenuation as percentage of OG points</source>
-        <translation>Atenuação aparente como percentagem de medida do OG</translation>
+        <translation>Atenuação aparente como porcentagem de medida do OG</translation>
     </message>
     <message>
         <source>Times Recultured</source>
