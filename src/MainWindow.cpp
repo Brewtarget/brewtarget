@@ -423,7 +423,8 @@ public:
       m_aboutDialog                = std::make_unique<AboutDialog               >(&m_self);
       m_helpDialog                 = std::make_unique<HelpDialog                >(&m_self);
       m_stockWindow                = std::make_unique<StockWindow               >(&m_self);
-      m_brewReadyBeersWindow       = std::make_unique<BrewReadyBeersWindow      >(&m_self);
+      // No parent -- see comment in BrewReadyBeersWindow.h
+      m_brewReadyBeersWindow       = std::make_unique<BrewReadyBeersWindow      >(nullptr);
       m_optionDialog               = std::make_unique<OptionDialog              >(&m_self);
       m_recipeScaler               = std::make_unique<ScaleRecipeTool           >(&m_self);
       m_recipeFormatter            = std::make_unique<RecipeFormatter           >(&m_self);
@@ -1804,6 +1805,10 @@ void MainWindow::setupTriggers() {
                                                                                 StockMatching::ExactIngredient
       );
       this->tabWidget_recipeView->setCurrentWidget(this->tab_stockCheck);
+      // Bring the main window to the front and give it focus, so the user can see the recipe they chose
+      if (this->isMinimized()) {
+         this->showNormal();
+      }
       this->raise();
       this->activateWindow();
       return;
@@ -3232,6 +3237,8 @@ void MainWindow::closeEvent(QCloseEvent* /*event*/) {
    PersistentSettings::saveGeometry(PersistentSettings::Names::geometry_optionsDialog, *this->pimpl->m_optionDialog);
    PersistentSettings::saveGeometry(PersistentSettings::Names::geometry_stockWindow  , *this->pimpl->m_stockWindow);
    PersistentSettings::saveGeometry(PersistentSettings::Names::geometry_brewReadyBeersWindow, *this->pimpl->m_brewReadyBeersWindow);
+   // The Brew-Ready Beers window has no parent (see comment in BrewReadyBeersWindow.h) so won't close automatically
+   this->pimpl->m_brewReadyBeersWindow->close();
    this->pimpl->m_stockWindow->saveUiState();
 
    // After unloading the database, can't make any more queries to it, so first

@@ -17,6 +17,7 @@
 
 #include <QEvent>
 #include <QHeaderView>
+#include <QIcon>
 #include <QStringList>
 
 #include "database/ObjectStoreTyped.h"
@@ -46,10 +47,24 @@ BrewReadyBeersWindow::BrewReadyBeersWindow(QWidget * parent) :
    m_model{new BrewReadyBeersTableModel{this}},
    m_refreshTimer{} {
    this->setupUi(this);
+   // See comment in header about why we want to be an ordinary window rather than a dialog
+   this->setWindowFlags(Qt::Window);
+
+   // Doing the icon here rather than in the .ui file means we get a properly rendered (rather than scaled) image,
+   // including on high DPI screens.
+   QIcon const icon{QStringLiteral(":/images/iconBrewReadyBeers.svg")};
+   this->label_icon->setPixmap(icon.pixmap(QSize{48, 48}, this->devicePixelRatioF()));
+   // We're a separate window (see header), so show the same icon in the title bar / task bar
+   this->setWindowIcon(icon);
 
    this->tableView_recipes->setModel(this->m_model);
    this->tableView_recipes->verticalHeader()->setVisible(false);
    this->tableView_recipes->horizontalHeader()->setStretchLastSection(true);
+   // Set the sort indicator before enabling sorting, as enabling sorting sorts by whatever the indicator says
+   this->tableView_recipes->horizontalHeader()->setSortIndicator(
+      static_cast<int>(BrewReadyBeersTableModel::Column::BrewReady), Qt::AscendingOrder
+   );
+   this->tableView_recipes->setSortingEnabled(true);
 
    // See comment in StockCheckWidget constructor
    this->m_refreshTimer.setSingleShot(true);
@@ -137,7 +152,7 @@ void BrewReadyBeersWindow::updateSummary() {
                              RecipeStockStatus::Status::CanBrewOnceOrdersArrive,
                              RecipeStockStatus::Status::CantTell,
                              RecipeStockStatus::Status::CannotBrew}) {
-      parts.append(tr("%1: %2").arg(BrewReadyBeersTableModel::statusText(status))
+      parts.append(tr("%1: %2").arg(BrewReadyBeersTableModel::statusDescription(status))
                                .arg(this->m_model->numWithStatus(status)));
    }
    this->label_summary->setText(parts.join(QStringLiteral(" · ")));

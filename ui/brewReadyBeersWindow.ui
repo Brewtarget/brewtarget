@@ -15,6 +15,39 @@
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_header">
+     <item>
+      <widget class="QLabel" name="label_icon">
+       <property name="minimumSize">
+        <size>
+         <width>48</width>
+         <height>48</height>
+        </size>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignLeft|Qt::AlignTop</set>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="label_explanation">
+       <property name="text">
+        <string>Brew-Ready = recipes that can be brewed with stock on hand.  Other recipes show how many ingredients are missing.</string>
+       </property>
+       <property name="wordWrap">
+        <bool>true</bool>
+       </property>
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+         <horstretch>1</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
     <layout class="QHBoxLayout" name="horizontalLayout_controls">
      <item>
       <widget class="QCheckBox" name="checkBox_matchByName">
@@ -47,7 +80,7 @@
    <item>
     <widget class="QTableView" name="tableView_recipes">
      <property name="toolTip">
-      <string>Double-click a recipe to open it on its Stock Check tab</string>
+      <string>Double-click a recipe to open it on its Stock Check tab.  Click a column heading to sort by that column.</string>
      </property>
      <property name="editTriggers">
       <set>QAbstractItemView::NoEditTriggers</set>

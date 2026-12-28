@@ -32,7 +32,13 @@ class BrewReadyBeersTableModel;
  * \brief The "Brew-Ready Beers" window: lists all current recipes, showing which ones can be brewed with ingredients in
  *        stock and, for the others, what's missing.  See \c RecipeStockStatus for details.
  *
- *        Double-clicking a recipe opens it in the main window on its Stock Check tab.
+ *        Double-clicking a recipe opens it in the main window on its Stock Check tab, and brings the main window to
+ *        the front.
+ *
+ *        Although we inherit from \c QDialog, we are an ordinary window (\c Qt::Window), and \c MainWindow creates us
+ *        without a parent.  This is because a window with a parent is always kept in front of its parent, but here
+ *        the user wants to switch back and forth between the main window and this one.  (Because we have no parent,
+ *        \c MainWindow has to close us explicitly when it closes.)
  *
  *        As with \c StockCheckWidget, we recalculate when anything relevant changes (recipes, recipe additions,
  *        ingredients, stock), but only while the window is visible, and several changes in quick succession result in

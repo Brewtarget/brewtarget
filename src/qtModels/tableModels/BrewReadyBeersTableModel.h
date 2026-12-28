@@ -29,6 +29,10 @@
  *
  *        As with \c StockCheckTableModel, the model does not listen for changes itself; the owner calls \c refresh()
  *        when something has changed (see \c BrewReadyBeersWindow).
+ *
+ *        The model does its own sorting (see \c sort), rather than having a \c QSortFilterProxyModel in front of it.
+ *        This keeps things simple for \c statusForRow, and means we can always fall back to the default order (see
+ *        \c RecipeStockStatus::operator<=>) for rows that are equal on the column being sorted.
  */
 class BrewReadyBeersTableModel : public QAbstractTableModel {
    Q_OBJECT
@@ -37,7 +41,7 @@ public:
    enum class Column : int {
       Recipe            ,
       Style             ,
-      Status            ,
+      BrewReady         ,
       NumMissing        ,
       MissingIngredients,
       Notes             ,
@@ -62,8 +66,15 @@ public:
    //! \brief Number of recipes with the given status
    int numWithStatus(RecipeStockStatus::Status const status) const;
 
-   //! \brief Short, translated, description of a status, eg "Can brew"
+   /**
+    * \brief Very short, translated, text for a status, for the "Brew-Ready?" column -- eg "Yes", "No", "?"
+    */
    static QString statusText(RecipeStockStatus::Status const status);
+
+   /**
+    * \brief Translated description of a status, eg "Missing ingredients", for the summary line and tooltips
+    */
+   static QString statusDescription(RecipeStockStatus::Status const status);
 
    //! \name Reimplemented from QAbstractTableModel
    //! @{
@@ -72,13 +83,20 @@ public:
    QVariant data      (QModelIndex const & index, int role = Qt::DisplayRole) const override;
    QVariant headerData(int section, Qt::Orientation orientation, int role = Qt::DisplayRole) const override;
    Qt::ItemFlags flags(QModelIndex const & index) const override;
+   void sort(int column, Qt::SortOrder order = Qt::AscendingOrder) override;
    //! @}
 
 private:
    QString notes(RecipeStockStatus const & status) const;
 
+   //! \brief Sort \c m_rows by \c m_sortColumn and \c m_sortOrder.  Caller is responsible for telling the view.
+   void sortRows();
+
    StockMatching            m_stockMatching = StockMatching::ByName;
    QList<RecipeStockStatus> m_rows;
+   //! Sorting by the Brew-Ready? column, ascending, gives the default order -- see \c RecipeStockStatus::operator<=>
+   Column                   m_sortColumn = Column::BrewReady;
+   Qt::SortOrder            m_sortOrder  = Qt::AscendingOrder;
 };
 
 #endif
