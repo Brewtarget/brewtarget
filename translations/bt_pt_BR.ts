@@ -5,7 +5,7 @@
     <name>AboutDialog</name>
     <message>
         <source>About Brewtarget</source>
-        <translation>About Brewtarget</translation>
+        <translation>Sobre Brewtarget</translation>
     </message>
 </context>
 <context>
@@ -52,7 +52,7 @@
     </message>
     <message>
         <source>ABV</source>
-        <translation>ABV</translation>
+        <translation>Teor Alcoólico</translation>
     </message>
     <message>
         <source>Instructions</source>
@@ -353,11 +353,11 @@
     </message>
     <message>
         <source>In range for style.</source>
-        <translation>Dentro da Variação do Estilo.</translation>
+        <translation>Dentro da variação do estilo.</translation>
     </message>
     <message>
         <source>Too high for style.</source>
-        <translation>Muito Alto para o Estilo.</translation>
+        <translation>Muito alto para o Estilo.</translation>
     </message>
 </context>
 <context>
@@ -434,11 +434,11 @@
     </message>
     <message>
         <source>Could not copy</source>
-        <translation type="unfinished"></translation>
+        <translation>Não foi possível copiar</translation>
     </message>
     <message>
         <source>There was an unexpected error creating %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ocorreu um erro inesperado ao criar %1</translation>
     </message>
 </context>
 <context>
@@ -453,11 +453,11 @@
     </message>
     <message>
         <source>Brew It!</source>
-        <translation>Inicie Produção de Cerveja!</translation>
+        <translation>Iniciar a Brassagem!</translation>
     </message>
     <message>
         <source>Brew Again</source>
-        <translation>Fazer cerveja novamente</translation>
+        <translation>Brassar novamente</translation>
     </message>
     <message>
         <source>Change date</source>
@@ -541,11 +541,11 @@
     </message>
     <message>
         <source>To XML</source>
-        <translation type="unfinished"></translation>
+        <translation>Para XML</translation>
     </message>
     <message>
         <source>To HTML</source>
-        <translation type="unfinished"></translation>
+        <translation>Para HTML</translation>
     </message>
 </context>
 <context>
@@ -595,19 +595,19 @@
     </message>
     <message>
         <source>Database password</source>
-        <translation type="unfinished"></translation>
+        <translation>Senha do Banco de Dados</translation>
     </message>
     <message>
         <source>Password</source>
-        <translation type="unfinished"></translation>
+        <translation>Senha</translation>
     </message>
     <message>
         <source>Connection failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Falha na conexão</translation>
     </message>
     <message>
         <source>Could not connect to %1 : %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Não foi possível conectar a %1 : %2</translation>
     </message>
 </context>
 <context>
@@ -626,11 +626,11 @@
     </message>
     <message>
         <source>Equipment name</source>
-        <translation>Nome do Equipamento</translation>
+        <translation>Nome do equipamento</translation>
     </message>
     <message>
         <source>Equipment name:</source>
-        <translation>Nome do Equipamento</translation>
+        <translation>Nome do equipamento:</translation>
     </message>
     <message>
         <source>The tun volume you entered is 0. This may cause problems</source>
@@ -662,7 +662,7 @@
     </message>
     <message>
         <source>Required Fields</source>
-        <translation>Campos obrigatórios</translation>
+        <translation>Campos Obrigatórios</translation>
     </message>
     <message>
         <source>Name</source>
@@ -670,7 +670,7 @@
     </message>
     <message>
         <source>Pre-boil volume</source>
-        <translation>Volume para Pré-fervura</translation>
+        <translation>Volume Pré-fervura</translation>
     </message>
     <message>
         <source>Calculate pre-boil volume</source>
@@ -686,15 +686,15 @@
     </message>
     <message>
         <source>Boil time</source>
-        <translation>Tempo de Fervura</translation>
+        <translation>Tempo de fervura</translation>
     </message>
     <message>
         <source>Evaporation rate (per hr)</source>
-        <translation>Taxa de evaporação por hora</translation>
+        <translation>Taxa de evaporação (por hora)</translation>
     </message>
     <message>
         <source>Kettle top-up water</source>
-        <translation>Água adicionada à panela</translation>
+        <translation>Água adicionada à tina</translation>
     </message>
     <message>
         <source>Final top-up water</source>
@@ -714,11 +714,11 @@
     </message>
     <message>
         <source>Boiling Point of Water</source>
-        <translation>Ponto de Ebolição da Água</translation>
+        <translation>Ponto de Ebulição da Água</translation>
     </message>
     <message>
         <source>Mash Tun</source>
-        <translation>Panela de Mosturação</translation>
+        <translation>Tina de Mostura</translation>
     </message>
     <message>
         <source>Volume</source>
@@ -746,7 +746,7 @@
     </message>
     <message>
         <source>How much water is added to kettle immediately pre-boil</source>
-        <translation>Quantidade de água adicionada à panela imediatamente antes da fervura</translation>
+        <translation>Quantidade de água adicionada à tina imediatamente antes da fervura</translation>
     </message>
     <message>
         <source>Water added to fermenter</source>
@@ -754,19 +754,19 @@
     </message>
     <message>
         <source>Volume of mash tun</source>
-        <translation>Volume da panela de mosturação</translation>
+        <translation>Volume da tina de mostura</translation>
     </message>
     <message>
         <source>Mass or weight of mash tun</source>
-        <translation>Massa ou peso da panela de mostura</translation>
+        <translation>Massa ou peso da tina de mostura</translation>
     </message>
     <message>
         <source>Wort lost between kettle and fermenter</source>
-        <translation>Perda de mosto entre panela e fermentador</translation>
+        <translation>Perda de mosto entre tina e fermentador</translation>
     </message>
     <message>
         <source>Volume of wort lost to lauter deadspace</source>
-        <translation>Volume do mosto perdido para o espaço morto do tanque de filtração</translation>
+        <translation>Volume do mosto perdido para o espaço morto do tina de filtração</translation>
     </message>
     <message>
         <source>New equipment</source>
@@ -782,27 +782,27 @@
     </message>
     <message>
         <source>This equipment profile may break brewtarget&apos;s maths</source>
-        <translation type="unfinished"></translation>
+        <translation>Este perfil de equipamento pode quebrar os cálculos do Brewtarget</translation>
     </message>
     <message>
         <source>The following values are not set:</source>
-        <translation type="unfinished"></translation>
+        <translation>Os seguintes valores não estão definidos:</translation>
     </message>
     <message>
         <source>mash tun volume (all-grain and BIAB only)</source>
-        <translation type="unfinished"></translation>
+        <translation>volume da tina de mostura (apenas all-grain e BIAB)</translation>
     </message>
     <message>
         <source>batch size</source>
-        <translation type="unfinished"></translation>
+        <translation>volume do lote</translation>
     </message>
     <message>
         <source>hop utilization</source>
-        <translation type="unfinished"></translation>
+        <translation>utilização de lúpulo</translation>
     </message>
     <message>
         <source>Calculation Warnings</source>
-        <translation type="unfinished"></translation>
+        <translation>Avisos de Cálculo</translation>
     </message>
 </context>
 <context>
@@ -832,11 +832,11 @@
     <name>FermentableDialog</name>
     <message>
         <source>Fermentable name</source>
-        <translation>Nome do Fermentável</translation>
+        <translation>Nome do fermentável</translation>
     </message>
     <message>
         <source>Fermentable name:</source>
-        <translation>Nome do Fermentável</translation>
+        <translation>Nome do fermentável:</translation>
     </message>
     <message>
         <source>Fermentable Database</source>
@@ -1000,11 +1000,11 @@
     <name>HopDialog</name>
     <message>
         <source>Hop name</source>
-        <translation>Nome do Lúpulo</translation>
+        <translation>Nome do lúpulo</translation>
     </message>
     <message>
         <source>Hop name:</source>
-        <translation>Nome do Lúpulo:</translation>
+        <translation>Nome do lúpulo:</translation>
     </message>
     <message>
         <source>Hop Database</source>
@@ -1012,7 +1012,7 @@
     </message>
     <message>
         <source>Add to Recipe</source>
-        <translation>Adicionar a receita</translation>
+        <translation>Adicionar a Receita</translation>
     </message>
     <message>
         <source>New</source>
@@ -1105,31 +1105,31 @@
     <name>HydrometerTool</name>
     <message>
         <source>Hydrometer Tool</source>
-        <translation type="unfinished"></translation>
+        <translation>Ferramenta de Hidrômetro</translation>
     </message>
     <message>
         <source>SG Reading</source>
-        <translation type="unfinished"></translation>
+        <translation>Leitura de Densidade (SG)</translation>
     </message>
     <message>
         <source>Temperature</source>
-        <translation type="unfinished">Temperatura</translation>
+        <translation>Temperatura</translation>
     </message>
     <message>
         <source>Adjust SG</source>
-        <translation type="unfinished"></translation>
+        <translation>Ajustar Densidade (SG)</translation>
     </message>
     <message>
         <source>Convert</source>
-        <translation type="unfinished">Converter</translation>
+        <translation>Converter</translation>
     </message>
     <message>
         <source>Measured gravity</source>
-        <translation type="unfinished"></translation>
+        <translation>Densidade medida</translation>
     </message>
     <message>
         <source>Corrected gravity</source>
-        <translation type="unfinished"></translation>
+        <translation>Densidade corrigida</translation>
     </message>
 </context>
 <context>
@@ -1327,11 +1327,11 @@
     </message>
     <message>
         <source>Error copying recipe</source>
-        <translation type="unfinished"></translation>
+        <translation>Erro ao copiar a receita</translation>
     </message>
     <message>
         <source>An error was returned while creating %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ocorreu um erro ao criar %1</translation>
     </message>
 </context>
 <context>
@@ -1468,11 +1468,11 @@
     </message>
     <message>
         <source>Batch Sparge %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Lavagem em Lote %1</translation>
     </message>
     <message>
         <source>Fly Sparge</source>
-        <translation type="unfinished"></translation>
+        <translation>Lavagem Contínua</translation>
     </message>
 </context>
 <context>
@@ -1731,143 +1731,143 @@
     </message>
     <message>
         <source>SI units</source>
-        <translation type="unfinished"></translation>
+        <translation>Unidades SI</translation>
     </message>
     <message>
         <source>US traditional units</source>
-        <translation type="unfinished"></translation>
+        <translation>Unidades Tradicionais dos EUA</translation>
     </message>
     <message>
         <source>British imperial units</source>
-        <translation type="unfinished"></translation>
+        <translation>Unidades Imperiais Britânicas</translation>
     </message>
     <message>
         <source>Celsius</source>
-        <translation type="unfinished">Celsius</translation>
+        <translation>Celsius</translation>
     </message>
     <message>
         <source>Fahrenheit</source>
-        <translation type="unfinished">Fahrenheit</translation>
+        <translation>Fahrenheit</translation>
     </message>
     <message>
         <source>20C/20C Specific Gravity</source>
-        <translation type="unfinished">20C/20C Gravidade Específica</translation>
+        <translation>20C/20C Densidade Específica</translation>
     </message>
     <message>
         <source>Plato/Brix/Balling</source>
-        <translation type="unfinished">Plato/Brix/Balling</translation>
+        <translation>Plato/Brix/Balling</translation>
     </message>
     <message>
         <source>mm-dd-YYYY</source>
-        <translation type="unfinished">MM-DD-AAAA</translation>
+        <translation>mm-dd-AAAA</translation>
     </message>
     <message>
         <source>dd-mm-YYYY</source>
-        <translation type="unfinished"></translation>
+        <translation>dd-mm-AAAA</translation>
     </message>
     <message>
         <source>YYYY-mm-dd</source>
-        <translation type="unfinished">AAAA-MM-DD</translation>
+        <translation>AAAA-mm-dd</translation>
     </message>
     <message>
         <source>SRM</source>
-        <translation type="unfinished">SRM</translation>
+        <translation>SRM</translation>
     </message>
     <message>
         <source>EBC</source>
-        <translation type="unfinished">EBC</translation>
+        <translation>EBC</translation>
     </message>
     <message>
         <source>Tinseth&apos;s approximation</source>
-        <translation type="unfinished">Aproximação de Tinseth</translation>
+        <translation>Aproximação de Tinseth</translation>
     </message>
     <message>
         <source>Rager&apos;s approximation</source>
-        <translation type="unfinished">Aproximação de Rager</translation>
+        <translation>Aproximação de Rager</translation>
     </message>
     <message>
         <source>Noonan&apos;s approximation</source>
-        <translation type="unfinished">Aproximação por Noonan</translation>
+        <translation>Aproximação por Noonan</translation>
     </message>
     <message>
         <source>Mosher&apos;s approximation</source>
-        <translation type="unfinished">Aproximação de Mosher</translation>
+        <translation>Aproximação de Mosher</translation>
     </message>
     <message>
         <source>Daniel&apos;s approximation</source>
-        <translation type="unfinished"></translation>
+        <translation>Aproximação de Daniel</translation>
     </message>
     <message>
         <source>Morey&apos;s approximation</source>
-        <translation type="unfinished">Aproximação de Morey</translation>
+        <translation>Aproximação de Morey</translation>
     </message>
     <message>
         <source>SQLite (default)</source>
-        <translation type="unfinished"></translation>
+        <translation>SQLite (padrão)</translation>
     </message>
     <message>
         <source>PostgreSQL</source>
-        <translation type="unfinished"></translation>
+        <translation>PostgreSQL</translation>
     </message>
     <message>
         <source>Danish</source>
-        <translation type="unfinished"></translation>
+        <translation>Dinamarquês</translation>
     </message>
     <message>
         <source>Estonian</source>
-        <translation type="unfinished"></translation>
+        <translation>Estoniano</translation>
     </message>
     <message>
         <source>Basque</source>
-        <translation type="unfinished"></translation>
+        <translation>Basco</translation>
     </message>
     <message>
         <source>Galician</source>
-        <translation type="unfinished"></translation>
+        <translation>Galego</translation>
     </message>
     <message>
         <source>Hungarian</source>
-        <translation type="unfinished"></translation>
+        <translation>Húngaro</translation>
     </message>
     <message>
         <source>Latvian</source>
-        <translation type="unfinished"></translation>
+        <translation>Letão</translation>
     </message>
     <message>
         <source>Norwegian Bokmål</source>
-        <translation type="unfinished"></translation>
+        <translation>Norueguês (Bokmål)</translation>
     </message>
     <message>
         <source>Serbian</source>
-        <translation type="unfinished"></translation>
+        <translation>Sérvio</translation>
     </message>
     <message>
         <source>Swedish</source>
-        <translation type="unfinished"></translation>
+        <translation>Sueco</translation>
     </message>
     <message>
         <source>Turkish</source>
-        <translation type="unfinished"></translation>
+        <translation>Turco</translation>
     </message>
     <message>
         <source>Test connection or cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Testar conexão ou cancelar</translation>
     </message>
     <message>
         <source>Saving the options without testing the connection can cause brewtarget to not restart. Your changes have been discarded, which is likely really, really crappy UX. Please open a bug explaining exactly how you got to this message.</source>
-        <translation type="unfinished"></translation>
+        <translation>Salvar as opções sem testar a conexão pode causar a não reinicialização do Brewtarget. Suas alterações foram descartadas, o que é provavelmente uma má experiência de usuário. Por favor, abra um bug explicando exatamente como você chegou a esta mensagem.</translation>
     </message>
     <message>
         <source>Would you like brewtarget to transfer your data to the new database? NOTE: If you&apos;ve already loaded the data, say No</source>
-        <translation type="unfinished"></translation>
+        <translation>Deseja que o Brewtarget transfira seus dados para o novo banco de dados? NOTA: Se você já carregou os dados, diga Não</translation>
     </message>
     <message>
         <source>Transfer database</source>
-        <translation type="unfinished"></translation>
+        <translation>Transferir banco de dados</translation>
     </message>
     <message>
         <source>Please restart brewtarget to connect to the new database</source>
-        <translation type="unfinished"></translation>
+        <translation>Favor reiniciar o Brewtarget para conectar ao novo banco de dados</translation>
     </message>
 </context>
 <context>
@@ -1882,7 +1882,7 @@
     </message>
     <message>
         <source>Directory Problem</source>
-        <translation>Problema de Diretório</translation>
+        <translation>Problema no Diretório</translation>
     </message>
     <message>
         <source>&quot;%1&quot; cannot be read.</source>
@@ -2070,42 +2070,42 @@
     </message>
     <message>
         <source>Error attempting to create directory &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Erro ao tentar criar o diretório &quot;%1&quot;</translation>
     </message>
     <message>
-        <source>Data directory &quot;%1&quot; is missing.  Some features will be unavaliable.</source>
-        <translation type="unfinished"></translation>
+        <source>Data directory &quot;%1&quot; is missing. Some features will be unavaliable.</source>
+        <translation>O diretório de dados &quot;%1&quot; não existe. Algumas funcionalidades estarão indisponíveis.</translation>
     </message>
     <message>
         <source>Fly Sparge</source>
-        <translation type="unfinished"></translation>
+        <translation>Lavagem Contínua</translation>
     </message>
     <message>
         <source>Batch Sparge</source>
-        <translation type="unfinished">Aspersão do Lote</translation>
+        <translation>Lavagem em Lote</translation>
     </message>
     <message>
         <source>Connection Test</source>
-        <translation type="unfinished"></translation>
+        <translation>Teste de Conexão</translation>
     </message>
     <message>
         <source>Connection to database was successful</source>
-        <translation type="unfinished"></translation>
+        <translation>Conexão ao banco de dados foi bem-sucedida</translation>
     </message>
     <message>
         <source>Plaintext</source>
-        <translation type="unfinished"></translation>
+        <translation>Texto simples</translation>
     </message>
     <message>
         <source>Passwords are saved in plaintext. We make no effort to hide, obscure or otherwise protect the password. By enabling this option, you take full responsibility for any potential problems.</source>
-        <translation type="unfinished"></translation>
+        <translation>As senhas são salvas em texto simples. Não fazemos nenhum esforço para ocultar, obscurecer ou proteger a senha. Ao habilitar esta opção, você assume a responsabilidade por quaisquer problemas potenciais.</translation>
     </message>
 </context>
 <context>
     <name>Recipe</name>
     <message>
         <source>Add grains</source>
-        <translation>Adicionar Grãos</translation>
+        <translation>Adicionar grãos</translation>
     </message>
     <message>
         <source>Add </source>
@@ -2113,15 +2113,15 @@
     </message>
     <message>
         <source>to the mash tun.</source>
-        <translation>para o tonel do mosto.</translation>
+        <translation>para a tina de mosto.</translation>
     </message>
     <message>
         <source>Heat water</source>
-        <translation>Água quente</translation>
+        <translation>Aquecer a água</translation>
     </message>
     <message>
         <source>Bring </source>
-        <translation>Produzir </translation>
+        <translation>Trazer </translation>
     </message>
     <message>
         <source>%1 water to %2, </source>
@@ -2141,7 +2141,7 @@
     </message>
     <message>
         <source>Bring %1 of the mash to a boil and return to the mash tun to bring it to %2.</source>
-        <translation>Trazer %1 do mosto para ferver e voltar para a panela de mosto para trazê-lo para %2.</translation>
+        <translation>Trazer %1 do mosto para ferver e voltar para a tina de mosto para trazê-lo para %2.</translation>
     </message>
     <message>
         <source> Hold for %1.</source>
@@ -2209,7 +2209,7 @@
     </message>
     <message>
         <source> Add %1 water to the kettle, bringing pre-boil volume to %2.</source>
-        <translation> Adicionar %1 de água à panela, trzaendo o volume da pré-fervura para %2.</translation>
+        <translation> Adicionar %1 de água à tina, trzaendo o volume da pré-fervura para %2.</translation>
     </message>
     <message>
         <source>Pre-boil</source>
@@ -2510,7 +2510,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Eff into BK</source>
-        <translation>Eficiência da panela de fervura</translation>
+        <translation>Eficiência da tina de fervura</translation>
     </message>
     <message>
         <source>Projected OG</source>
@@ -2610,31 +2610,31 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Total</source>
-        <translation type="unfinished"></translation>
+        <translation>Total</translation>
     </message>
     <message>
         <source>Hostname</source>
-        <translation type="unfinished"></translation>
+        <translation>Nome do host</translation>
     </message>
     <message>
         <source>Port</source>
-        <translation type="unfinished"></translation>
+        <translation>Porta</translation>
     </message>
     <message>
         <source>Schema</source>
-        <translation type="unfinished"></translation>
+        <translation>Esquema</translation>
     </message>
     <message>
         <source>Database</source>
-        <translation type="unfinished"></translation>
+        <translation>Banco de dados</translation>
     </message>
     <message>
         <source>Username</source>
-        <translation type="unfinished"></translation>
+        <translation>Nome de usuário</translation>
     </message>
     <message>
         <source>Saved Password</source>
-        <translation type="unfinished"></translation>
+        <translation>Senha Salva</translation>
     </message>
 </context>
 <context>
@@ -2682,11 +2682,11 @@ O volume final do fermentador primário é %1.</translation>
     <name>ScaleRecipeTool</name>
     <message>
         <source>Recipe Scaled</source>
-        <translation>Receita Dimensionada</translation>
+        <translation>Receita Redimensionada</translation>
     </message>
     <message>
         <source>The equipment and mash have been reset due to the fact that mash temperatures do not scale easily. Please re-run the mash wizard.</source>
-        <translation>O equipamento e esquema de mosturação devem ser redefinidos devido à dificuldade de dimensionar as temperaturas de mosturação. Por favor, execute novamente o assistente de mosturação.</translation>
+        <translation>O equipamento e esquema de mostura devem ser redefinidos devido à dificuldade de dimensionar as temperaturas de mostura. Por favor, execute novamente o assistente de mostura.</translation>
     </message>
 </context>
 <context>
@@ -2704,149 +2704,149 @@ O volume final do fermentador primário é %1.</translation>
     <name>TimerDialog</name>
     <message>
         <source>Addition Timer</source>
-        <translation type="unfinished"></translation>
+        <translation>Temporizador de Adição</translation>
     </message>
     <message>
         <source>Set Addition Time(min):</source>
-        <translation type="unfinished"></translation>
+        <translation>Definir Tempo de Adição(min):</translation>
     </message>
     <message>
         <source>Time Remaining:</source>
-        <translation type="unfinished"></translation>
+        <translation>Tempo Restante:</translation>
     </message>
     <message>
         <source>Notes: </source>
-        <translation type="unfinished"></translation>
+        <translation>Notas: </translation>
     </message>
     <message>
         <source>Notes...</source>
-        <translation type="unfinished"></translation>
+        <translation>Notas...</translation>
     </message>
     <message>
         <source>Set Alarm sound</source>
-        <translation type="unfinished"></translation>
+        <translation>Definir alarme</translation>
     </message>
     <message>
         <source>Stop Alarm</source>
-        <translation type="unfinished"></translation>
+        <translation>Parar alarme</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Cancelar</translation>
+        <translation>Cancelar</translation>
     </message>
 </context>
 <context>
     <name>TimerListDialog</name>
     <message>
         <source>Addition Timers</source>
-        <translation type="unfinished"></translation>
+        <translation>Temporizadores de Adição</translation>
     </message>
 </context>
 <context>
     <name>TimerMainDialog</name>
     <message>
         <source>Main Boil Timer</source>
-        <translation type="unfinished"></translation>
+        <translation>Temporizador de Fervura Principal</translation>
     </message>
     <message>
         <source>Add Timer</source>
-        <translation type="unfinished"></translation>
+        <translation>Adicionar Temporizador</translation>
     </message>
     <message>
         <source>Start</source>
-        <translation type="unfinished">Iniciar</translation>
+        <translation>Iniciar</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation type="unfinished">Parar</translation>
+        <translation>Parar</translation>
     </message>
     <message>
         <source>Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>Reiniciar</translation>
     </message>
     <message>
         <source>Hide Timers</source>
-        <translation type="unfinished"></translation>
+        <translation>Ocultar Temporizadores</translation>
     </message>
     <message>
         <source>Show Timers</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostrar Temporizadores</translation>
     </message>
     <message>
         <source>Cancel Timers</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancelar Temporizadores</translation>
     </message>
     <message>
         <source>Load Current Recipe</source>
-        <translation type="unfinished"></translation>
+        <translation>Carregar Receita Atual</translation>
     </message>
     <message>
         <source>Set Boil Timer (mins):</source>
-        <translation type="unfinished"></translation>
+        <translation>Definir Temporizador de Fervura (min):</translation>
     </message>
     <message>
         <source>Set Boil Time Here</source>
-        <translation type="unfinished"></translation>
+        <translation>Definir Tempo de Fervura Aqui</translation>
     </message>
     <message>
         <source>Limit Alarm Ring Time </source>
-        <translation type="unfinished"></translation>
+        <translation>Limitar Tempo de Alarme</translation>
     </message>
     <message>
         <source>Alarm Ring Time (secs):</source>
-        <translation type="unfinished"></translation>
+        <translation>Tempo de Alarme (segundos):</translation>
     </message>
     <message>
         <source>No Timers</source>
-        <translation type="unfinished"></translation>
+        <translation>Nenhum Temporizador</translation>
     </message>
     <message>
         <source>There are currently no timers to show.</source>
-        <translation type="unfinished"></translation>
+        <translation>Não há temporizadores para mostrar.</translation>
     </message>
     <message>
         <source>KNOCKOUT</source>
-        <translation type="unfinished"></translation>
+        <translation>KNOCKOUT</translation>
     </message>
     <message>
         <source>Active Timers</source>
-        <translation type="unfinished"></translation>
+        <translation>Temporizadores Ativos</translation>
     </message>
     <message>
         <source>You currently have active timers, would you like to replace them or add to them?</source>
-        <translation type="unfinished"></translation>
+        <translation>Você atualmente tem temporizadores ativos, deseja substituí-los ou adicionar a eles?</translation>
     </message>
     <message>
         <source>Replace</source>
-        <translation type="unfinished"></translation>
+        <translation>Substituir</translation>
     </message>
     <message>
         <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>Adicionar</translation>
     </message>
     <message>
         <source>%1 of %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 de %2</translation>
     </message>
     <message>
         <source>%1 hop addition is already timed and has been ignored.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 adição de lúpulo já está cronometrada e foi ignorada.</translation>
     </message>
     <message>
         <source>%1 hop additions are already timed and have been ignored.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 adições de lúpulo já estão cronometradas e foram ignoradas.</translation>
     </message>
     <message>
         <source>Duplicate Timers Ignored</source>
-        <translation type="unfinished"></translation>
+        <translation>Temporizadores Duplicados Ignorados</translation>
     </message>
     <message>
         <source>No Addition Timers</source>
-        <translation type="unfinished"></translation>
+        <translation>Nenhum Temporizador de Adição</translation>
     </message>
     <message>
         <source>There are no boil addition, no timers generated.</source>
-        <translation type="unfinished"></translation>
+        <translation>Não há adição de fervura, nenhum temporizador gerado.</translation>
     </message>
 </context>
 <context>
@@ -2861,15 +2861,15 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation type="vanished">Parar</translation>
+        <translation>Parar</translation>
     </message>
     <message>
         <source>Start</source>
-        <translation type="vanished">Iniciar</translation>
+        <translation>Iniciar</translation>
     </message>
     <message>
         <source>Set the timer to the specified value</source>
-        <translation type="vanished">Estabelecer um valor especificado para o temporizador</translation>
+        <translation>Defina o temporizador para o valor especificado</translation>
     </message>
     <message>
         <source>HH:MM:SS</source>
@@ -2893,19 +2893,19 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Notes...</source>
-        <translation type="unfinished"></translation>
+        <translation>Notas...</translation>
     </message>
     <message>
         <source> and </source>
-        <translation type="unfinished"></translation>
+        <translation> e </translation>
     </message>
     <message>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Erro</translation>
     </message>
     <message>
         <source>Addition time cannot be longer than remaining boil time</source>
-        <translation type="unfinished"></translation>
+        <translation>O tempo de adição não pode ser maior que o tempo de fervura restante</translation>
     </message>
 </context>
 <context>
@@ -3238,7 +3238,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Volume of wort in BK after boil</source>
-        <translation>Volume de mosto na panela após a fervura</translation>
+        <translation>Volume de mosto na tina após a fervura</translation>
     </message>
     <message>
         <source>Volume of wort transferred to fermenter</source>
@@ -3270,11 +3270,11 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>percent efficiency into boil kettle</source>
-        <translation>percentual de eficiência na panela de fervura</translation>
+        <translation>percentual de eficiência na tina de fervura</translation>
     </message>
     <message>
         <source>Eff into BK</source>
-        <translation>Eficiência da panela de fervura</translation>
+        <translation>Eficiência da tina de fervura</translation>
     </message>
     <message>
         <source>Expected OG, based on measure fg</source>
@@ -3333,11 +3333,11 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Kettle to fermenter</source>
-        <translation>Panela de fervura para o fermentador</translation>
+        <translation>Tina de fervura para o fermentador</translation>
     </message>
     <message>
         <source>Lauter deadspace</source>
-        <translation>Volume morto do tanque de filtração</translation>
+        <translation>Volume morto do tina de filtração</translation>
     </message>
     <message>
         <source>equipmentEditor</source>
@@ -3468,7 +3468,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Checked if it is present in mash</source>
-        <translation>Verifique se isto esta presente na mosturação</translation>
+        <translation>Verifique se isto esta presente na mostura</translation>
     </message>
     <message>
         <source>Bitterness (IBU*gal/lb)</source>
@@ -4161,7 +4161,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Hydrometer Temp Adjustment</source>
-        <translation type="unfinished"></translation>
+        <translation>Ajuste de Temperatura do Hidrômetro</translation>
     </message>
 </context>
 <context>
@@ -4228,7 +4228,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Tun Fullness</source>
-        <translation>Capacidade de enchimento panela</translation>
+        <translation>Capacidade de enchimento tina</translation>
     </message>
     <message>
         <source>tunVol</source>
@@ -4240,15 +4240,15 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>&amp;Name</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Nome</translation>
     </message>
     <message>
         <source>&amp;Type</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Tipo</translation>
     </message>
     <message>
         <source>Tar&amp;get temp.</source>
-        <translation type="unfinished"></translation>
+        <translation>Temp. Alvo</translation>
     </message>
 </context>
 <context>
@@ -4409,19 +4409,19 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>No Spar&amp;ge</source>
-        <translation type="unfinished"></translation>
+        <translation>Sem lavagem</translation>
     </message>
     <message>
         <source>Fl&amp;y Sparge</source>
-        <translation type="unfinished"></translation>
+        <translation>Lavagem contínua</translation>
     </message>
     <message>
         <source>Ba&amp;tch Sparge</source>
-        <translation type="unfinished"></translation>
+        <translation>Lavagem em lote</translation>
     </message>
     <message>
         <source>Batches</source>
-        <translation type="unfinished"></translation>
+        <translation>Lotes</translation>
     </message>
 </context>
 <context>
@@ -4618,7 +4618,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>SG</source>
-        <translation>SG (gravidade inicial)</translation>
+        <translation>SG (densidade inicial)</translation>
     </message>
     <message>
         <source>Measured gravity pre-boil</source>
@@ -4694,7 +4694,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>ogAdjuster</source>
-        <translation type="unfinished"></translation>
+        <translation>Corretor de OG</translation>
     </message>
 </context>
 <context>
@@ -4869,123 +4869,123 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Forumulas</source>
-        <translation type="unfinished"></translation>
+        <translation>Fórmulas</translation>
     </message>
     <message>
         <source>Mash Hop (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Mosto Lupulado (%)</translation>
     </message>
     <message>
         <source>First Wort (%)</source>
-        <translation type="unfinished"></translation>
+        <translation>Primeiro mosto (%)</translation>
     </message>
     <message>
         <source>Databases</source>
-        <translation type="unfinished"></translation>
+        <translation>Bancos de dados</translation>
     </message>
     <message>
         <source>Engines</source>
-        <translation type="unfinished"></translation>
+        <translation>Mecanismos</translation>
     </message>
     <message>
         <source>RDBMS Engine</source>
-        <translation type="unfinished"></translation>
+        <translation>Mecanismo RDBMS</translation>
     </message>
     <message>
         <source>Test Connection</source>
-        <translation type="unfinished"></translation>
+        <translation>Testar Conexão</translation>
     </message>
     <message>
         <source>Configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>Configuração</translation>
     </message>
     <message>
         <source>Restore defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>Restaurar padrões</translation>
     </message>
     <message>
         <source>Hostname</source>
-        <translation type="unfinished"></translation>
+        <translation>Nome do host</translation>
     </message>
     <message>
         <source>Port</source>
-        <translation type="unfinished"></translation>
+        <translation>Porta</translation>
     </message>
     <message>
         <source>Schema</source>
-        <translation type="unfinished"></translation>
+        <translation>Esquema</translation>
     </message>
     <message>
         <source>Database</source>
-        <translation type="unfinished"></translation>
+        <translation>Banco de dados</translation>
     </message>
     <message>
         <source>Username</source>
-        <translation type="unfinished"></translation>
+        <translation>Nome de usuário</translation>
     </message>
     <message>
         <source>Password</source>
-        <translation type="unfinished"></translation>
+        <translation>Senha</translation>
     </message>
     <message>
         <source>Save password</source>
-        <translation type="unfinished"></translation>
+        <translation>Salvar senha</translation>
     </message>
     <message>
         <source>Data Directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Diretório de dados</translation>
     </message>
     <message>
         <source>Backup Directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Diretório de backup</translation>
     </message>
     <message>
         <source>Number of Backups</source>
-        <translation type="unfinished"></translation>
+        <translation>Número de backups</translation>
     </message>
     <message>
         <source>Frequency of Backups</source>
-        <translation type="unfinished"></translation>
+        <translation>Frequência de backups</translation>
     </message>
     <message>
         <source>PostgresSQL&apos;s host name or IP address</source>
-        <translation type="unfinished"></translation>
+        <translation>Nome do host ou endereço IP do PostgresSQL</translation>
     </message>
     <message>
         <source>Port the PostgreSQL is listening on</source>
-        <translation type="unfinished"></translation>
+        <translation>Porta na qual o PostgresSQL está escutando</translation>
     </message>
     <message>
         <source>The schema containing the database</source>
-        <translation type="unfinished"></translation>
+        <translation>O esquema contendo o banco de dados</translation>
     </message>
     <message>
         <source>User with create/delete table access</source>
-        <translation type="unfinished"></translation>
+        <translation>Usuário com acesso a criar/deletar tabelas</translation>
     </message>
     <message>
         <source>Password for the user</source>
-        <translation type="unfinished"></translation>
+        <translation>Senha para o usuário</translation>
     </message>
     <message>
         <source>The name of the database</source>
-        <translation type="unfinished"></translation>
+        <translation>O nome do banco de dados</translation>
     </message>
     <message>
         <source>Where your database file is</source>
-        <translation type="unfinished"></translation>
+        <translation>Onde está o arquivo do banco de dados</translation>
     </message>
     <message>
         <source>Where to save your backups</source>
-        <translation type="unfinished"></translation>
+        <translation>Onde salvar os backups</translation>
     </message>
     <message>
         <source>Number of backups to keep: -1 means never remove, 0 means never backup</source>
-        <translation type="unfinished"></translation>
+        <translation>Número de backups a manter: -1 significa nunca remover, 0 significa nunca fazer backup</translation>
     </message>
     <message>
         <source>How frequently a backup is made: 1 means always backup</source>
-        <translation type="unfinished"></translation>
+        <translation>Quão frequentemente um backup é feito: 1 significa sempre fazer backup</translation>
     </message>
 </context>
 <context>
@@ -5534,30 +5534,30 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Addition Timers</source>
-        <translation type="unfinished"></translation>
+        <translation>Temporizadores de Adição</translation>
     </message>
 </context>
 <context>
     <name>timerWidget</name>
     <message>
         <source>Form</source>
-        <translation type="unfinished"></translation>
+        <translation>Formulário</translation>
     </message>
     <message>
         <source>Add:</source>
-        <translation type="unfinished"></translation>
+        <translation>Adicionar:</translation>
     </message>
     <message>
         <source>Notes...</source>
-        <translation type="unfinished"></translation>
+        <translation>Notas...</translation>
     </message>
     <message>
         <source>At:</source>
-        <translation type="unfinished"></translation>
+        <translation>Em:</translation>
     </message>
     <message>
         <source>mins</source>
-        <translation type="unfinished"></translation>
+        <translation>min</translation>
     </message>
 </context>
 <context>
