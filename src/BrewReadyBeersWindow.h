@@ -88,9 +88,9 @@ private:
    bool                     m_needsRefresh = true;
 
    /**
-    * \brief For the summary line under the table, for each status (in the order shown -- see \c summaryStatuses), a
-    *        traffic light icon and a label for the number of recipes with that status.  The labels are owned by
-    *        \c widget_summary.
+    * \brief For the summary line (under the explanation, next to the icon), for each status (in the order shown --
+    *        see \c summaryStatuses), a traffic light icon and a label for the number of recipes with that status.  The
+    *        labels are owned by \c widget_summary.
     */
    struct SummaryItem {
       QLabel * icon;

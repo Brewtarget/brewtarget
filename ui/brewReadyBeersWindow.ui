@@ -30,20 +30,28 @@
       </widget>
      </item>
      <item>
-      <widget class="QLabel" name="label_explanation">
-       <property name="text">
-        <string>Brew-Ready = recipes that can be brewed with stock on hand.  Other recipes show how many ingredients are missing.</string>
-       </property>
-       <property name="wordWrap">
-        <bool>true</bool>
-       </property>
-       <property name="sizePolicy">
-        <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
-         <horstretch>1</horstretch>
-         <verstretch>0</verstretch>
-        </sizepolicy>
-       </property>
-      </widget>
+      <layout class="QVBoxLayout" name="verticalLayout_headerText">
+       <item>
+        <widget class="QLabel" name="label_explanation">
+         <property name="text">
+          <string>Brew-Ready = recipes that can be brewed with stock on hand.  Other recipes show how many ingredients are missing.</string>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+           <horstretch>1</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <!-- Contents are set up in code: see BrewReadyBeersWindow constructor -->
+        <widget class="QWidget" name="widget_summary"/>
+       </item>
+      </layout>
      </item>
     </layout>
    </item>
@@ -95,10 +103,6 @@
       <bool>false</bool>
      </property>
     </widget>
-   </item>
-   <item>
-    <!-- Contents are set up in code: see BrewReadyBeersWindow constructor -->
-    <widget class="QWidget" name="widget_summary"/>
    </item>
    <item>
     <widget class="QLabel" name="label_hint">
