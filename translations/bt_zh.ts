@@ -14204,7 +14204,7 @@ Tabs</source>
     </message>
     <message>
         <source>&amp;Equipments</source>
-        <translation>及设备</translation>
+        <translation type="unfinished">设备(&amp;E)</translation>
     </message>
     <message>
         <source>Ctrl+E</source>
@@ -14212,7 +14212,7 @@ Tabs</source>
     </message>
     <message>
         <source>&amp;Styles</source>
-        <translation>与样式</translation>
+        <translation type="unfinished">风格(&amp;S)</translation>
     </message>
     <message>
         <source>Ctrl+T</source>
@@ -14236,15 +14236,15 @@ Tabs</source>
     </message>
     <message>
         <source>&amp;Manual</source>
-        <translation>手动</translation>
+        <translation type="unfinished">手册(&amp;M)</translation>
     </message>
     <message>
         <source>&amp;Scale Recipe</source>
-        <translation>和规模配方</translation>
+        <translation type="unfinished">缩放配方(&amp;S)</translation>
     </message>
     <message>
         <source>Recipe to Clipboard as &amp;Text</source>
-        <translation>配方和文字到剪贴板</translation>
+        <translation type="unfinished">将配方以文本形式复制到剪贴板(&amp;T)</translation>
     </message>
     <message>
         <source>&amp;OG Correction Help</source>
@@ -14272,11 +14272,11 @@ Tabs</source>
     </message>
     <message>
         <source>&amp;Refractometer Tools</source>
-        <translation>折射工具</translation>
+        <translation>折射工具(&amp;R)</translation>
     </message>
     <message>
         <source>&amp;Pitch Rate Calculator</source>
-        <translation>间距率计算器</translation>
+        <translation type="unfinished">接种率计算器(&amp;P)</translation>
     </message>
     <message>
         <source>Merge Databases</source>
@@ -14304,7 +14304,7 @@ Tabs</source>
     </message>
     <message>
         <source>&amp;Backup</source>
-        <translation>与备份</translation>
+        <translation type="unfinished">备份(&amp;B)</translation>
     </message>
     <message>
         <source>Save all recipes, ingredients, etc. to a backup folder</source>
@@ -14312,7 +14312,7 @@ Tabs</source>
     </message>
     <message>
         <source>&amp;Restore</source>
-        <translation>和恢复</translation>
+        <translation type="unfinished">还原(&amp;R)</translation>
     </message>
     <message>
         <source>Restore recipes, ingredients, etc. from a previous backup</source>
