@@ -179,16 +179,32 @@ cools or during a whirlpool or hop stand.
 as well, and allows for: how much alpha acid can dissolve in the wort; the age of the hops; the pH of the wort; and the
 bitterness lost during fermentation, which depends on the yeast's flocculation, the clarity of the wort and what happens
 to the krausen.
+
+|Mosher
+|From Randy Mosher's _The Brewer's Companion_ (1994), as tabulated in Thesseling et al. (2019), Table 3.  Separate
+tables for whole hops and for pellets, depending on boil time and the average gravity of the wort while the hops are in
+the boil.  Lupulin powder uses the pellet table; plugs and extract use the whole-hop table, with no further adjustment
+for hop form.  Between listed values, utilisation is interpolated linearly.  From 0 to 5 minutes, it rises from 0% to
+the value at 5 minutes.  Boils longer than 90 minutes use the 90-minute values, and gravities outside 1.030–1.090 use
+the nearest value in the table.
+
+|Burch
+|From Byron Burch's _Brewing Quality Beers_ (2nd ed., 1992).  Utilisation is 5% for less than 15 minutes, 10% from
+15 minutes to just under 45 minutes, and 29% from 45 minutes onwards.  The last two values are the midpoints of the
+ranges Burch gives (8–12% and 28–30%), so moving a hop addition to 45 minutes nearly triples its bitterness.  Wort
+gravity has no effect.  Dry hops added during fermentation or packaging give 5% utilisation.  The usual adjustments for
+hop form apply to both boiled hops and dry hops.
 |===
 
 For all of the formulas:
 
 * The concentration is the weight of alpha acids in the hops, divided by the recipe's batch size.
-* The time is the time in the boil proper, not counting any post-boil steps (see *Boil Profiles* in Chapter 5).  For
-  mIBU and SMPH, hops added after the boil are counted separately, from how hot the wort is and for how long.
+* The time is the time in the boil proper, not counting any post-boil steps (see *Boil Profiles* in Chapter 5).  Only
+  mIBU and SMPH count bitterness from hops added to hot wort after the boil, based on how hot it is and for how long.
 * For formulas that don't have their own allowance for hop form, pellets get 10% more bitterness and plugs 2% more.
 * First wort hops and mash hops are counted as if boiled for the whole boil, then multiplied by the percentages on the
-  *Formulas* tab of the options.  Dry hops give no bitterness.
+  *Formulas* tab of the options.
+* Only Burch counts bitterness from dry hops added during fermentation or packaging.
 * The total is multiplied by the equipment's *Hop % Utilization*, which you can use to fine-tune the results for your
   own brewery.
 * Pre-hopped extracts are not counted.  To include the bitterness of a pre-hopped kit, add a hop to the recipe and
@@ -202,7 +218,11 @@ kinds of warning:
   Currently, this is only checked for SMPH, whose author has published the data behind it: the pH of the wort, and
   the original gravity (for hops boiled for 30 minutes or more).
 * The formula doesn't take account of an input at all, but the recipe's value is well outside what is normal.
-  Currently, this is the pH of the wort (eg for a kettle sour), for all the formulas except SMPH.
+  Currently, this is the pH of the wort (eg for a kettle sour), for all the formulas except SMPH, including Mosher and
+  Burch.  These formulas warn when the post-boil pH is below 5.0 or above 6.0.
+
+Using the nearest value in a table, as Mosher does for boil times over 90 minutes or gravities outside 1.030–1.090,
+does not by itself show a warning.
 
 Most of the other formulas were published without saying what data they were based on, so the absence of a warning
 means only that there is no _known_ problem, not that the IBUs are accurate.

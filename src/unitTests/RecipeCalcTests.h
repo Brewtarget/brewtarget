@@ -100,8 +100,8 @@ private slots:
    void testPostBoilRampTime();
 
    /**
-    * \brief Verify the Garetz, Daniels and SMPH IBU formulae, including against John-Paul Hosom's published SMPH
-    *        worked examples.
+    * \brief Verify the Garetz, Daniels, Mosher, Burch and SMPH IBU formulae, including against John-Paul Hosom's
+    *        published SMPH worked examples.
     */
    void testIbuFormulas();
 
@@ -110,6 +110,31 @@ private slots:
     *        that depend on gravity as well as time), plus the flags from IbuMethods' table of formulae
     */
    void testUtilizationTable();
+
+   /**
+    * \brief Provides the test cases for \c testMosherBurchInterpolation()
+    *
+    *        Qt Test calls this function automatically before running \c testMosherBurchInterpolation(), because its
+    *        name is the test name followed by \c _data.  The test then runs once for each row defined here.
+    *
+    *        The cases cover Mosher interpolation for whole hops and pellets, including off-center points, the first
+    *        five minutes of the boil and values outside the tables, as well as the boundaries between Burch's time
+    *        bands.  They also include one random sample from every cell of each Mosher grid, generated with a fixed
+    *        seed so that the results are reproducible.
+    *
+    *        Each row contains the IBU formula, whether the hops are pellets, the boil time in minutes, the wort
+    *        specific gravity and the expected utilization percentage.
+    */
+   void testMosherBurchInterpolation_data();
+
+   /**
+    * \brief Verify Mosher interpolation and clamping, and Burch band boundaries
+    *
+    *        Runs once for each row provided by \c testMosherBurchInterpolation_data() and compares the calculated
+    *        utilization with the expected value.  For Mosher, also checks that values outside the table are clamped
+    *        to its edges, and that utilization does not decrease with a longer boil or increase with a higher gravity.
+    */
+   void testMosherBurchInterpolation();
 
    //! \brief \c IbuMethods::checkInputRanges, ie which IBU inputs are outside the range the formula was designed for
    void testIbuInputRanges();

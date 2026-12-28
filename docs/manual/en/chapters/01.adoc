@@ -214,8 +214,8 @@ As with the mash, you can tick the box to keep the water agents in sync with the
 
 A new recipe starts with a standard boil profile: heating up to the boil, the boil itself, and cooling.  Set the length
 of the boil in the boil step on the *Boil* tab.  If you do a hop stand or whirlpool, add a step for it after the boil.
-Only some IBU formulas (currently mIBU and SMPH) estimate the bitterness from hops added after the boil; the others
-treat them as adding none.
+Only mIBU and SMPH estimate bitterness from hop stand or whirlpool additions.  For dry hops during fermentation or
+packaging, only Burch estimates bitterness.
 
 Likewise, a new recipe starts with a single primary fermentation step.  On the *Fermentation* tab, set its temperature
 and length -- eg 19°C for ten days -- and add more steps if you do, eg, a diacetyl rest or a cold crash.

@@ -1125,6 +1125,8 @@ namespace {
       {Ibu::Formula::Daniels, "Other"  },
       {Ibu::Formula::mIbu   , "Other"  },
       {Ibu::Formula::Smph   , "Other"  },
+      {Ibu::Formula::Mosher , "Other"  },
+      {Ibu::Formula::Burch  , "Other"  },
    };
 
    //»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»

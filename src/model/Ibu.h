@@ -1,6 +1,7 @@
 /*======================================================================================================================
  * model/Ibu.h is part of Brewtarget, and is copyright the following authors 2026:
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -29,8 +30,8 @@ namespace Ibu {
    /**
     * \brief The formula used to get IBUs.
     *
-    *        Tinseth, Rager, Noonan, Garetz and Daniels are long-established formulae.  mIBU and SMPH are more recent
-    *        refinements.
+    *        Tinseth, Rager, Noonan, Garetz, Daniels, Mosher and Burch are long-established formulae.  mIBU and SMPH are
+    *        more recent refinements.
     *
     *        The Tinseth, Rager and Garetz methods are explained and discussed at http://www.realbeer.com/hops/FAQ.html
     *        Garetz and Daniels (along with Tinseth, Rager, Noonan and Mosher) are summarised in Michael L. Hall, "What's
@@ -55,6 +56,8 @@ namespace Ibu {
       Daniels,
       mIbu   ,
       Smph   ,
+      Mosher ,
+      Burch  ,
    };
    // Note that we can't use the Q_ENUM macro here to allow storing the above enum class in a QVariant, because Q_ENUM
    // is designed to be used inside a class that derives from QObject.
@@ -65,8 +68,8 @@ namespace Ibu {
     *          - \c postBoil_ibus: IAA from isomerization after flameout (eg during a whirlpool or hop stand, or simply
     *            while the wort is cooling).  Formulae that do not model post-boil isomerization always give 0 for this.
     *          - \c nonIaa_ibus: "auxiliary bittering compounds" (oxidized alpha and beta acids, and polyphenols), which
-    *            dissolve quickly rather than needing isomerization.  Only SMPH models these separately -- other
-    *            formulae fold them into their utilization curves, and give 0 for this.
+    *            dissolve quickly rather than needing isomerization.  SMPH models these separately; other formulae
+    *            fold them into their utilization curves.  Burch also puts its estimate for dry hops here.
     */
    struct Breakdown {
       double boil_ibus     = 0.0;

@@ -1131,8 +1131,8 @@ public:
    double ibuFromHopAddition(RecipeAdditionHop const & hopAddition) const;
 
    /**
-    * \brief Get the IBUs from a given \c hop addition, split between those from isomerization during the boil and those
-    *        from isomerization after flameout.  (The sum of the two is what \c ibuFromHopAddition returns.)
+    * \brief Get the IBU components for a given hop addition.  See \c Ibu::Breakdown for the components;
+    *        \c ibuFromHopAddition returns their sum.
     */
    Ibu::Breakdown ibuBreakdownFromHopAddition(RecipeAdditionHop const & hopAddition) const;
 
