@@ -192,6 +192,22 @@ QString BrewReadyBeersTableModel::statusText(RecipeStockStatus::Status const sta
    return QString{};
 }
 
+QIcon BrewReadyBeersTableModel::statusIcon(RecipeStockStatus::Status const status) {
+   // QIcon is implicitly shared, so it's cheap to return copies of these
+   static QIcon const green{QStringLiteral(":/images/iconTrafficLightGreen.svg")};
+   static QIcon const amber{QStringLiteral(":/images/iconTrafficLightAmber.svg")};
+   static QIcon const red  {QStringLiteral(":/images/iconTrafficLightRed.svg"  )};
+   static QIcon const off  {QStringLiteral(":/images/iconTrafficLightOff.svg"  )};
+   switch (status) {
+      case RecipeStockStatus::Status::CanBrew                : return green;
+      case RecipeStockStatus::Status::CanBrewOnceOrdersArrive: return amber;
+      case RecipeStockStatus::Status::CantTell               : return off;
+      case RecipeStockStatus::Status::CannotBrew             : return red;
+   }
+   // Should be unreachable
+   return QIcon{};
+}
+
 QString BrewReadyBeersTableModel::statusDescription(RecipeStockStatus::Status const status) {
    switch (status) {
       case RecipeStockStatus::Status::CanBrew                : return tr("Brew-ready");
@@ -252,7 +268,8 @@ QVariant BrewReadyBeersTableModel::data(QModelIndex const & index, int role) con
                }
                return QString{};
             case Column::BrewReady:
-               return statusText(status->m_status);
+               // We show an icon instead of text -- see Qt::DecorationRole below
+               return QVariant{};
             case Column::NumMissing:
                if (status->m_missing.isEmpty()) {
                   return QString{};
@@ -280,7 +297,12 @@ QVariant BrewReadyBeersTableModel::data(QModelIndex const & index, int role) con
             return lines.join(QStringLiteral("\n"));
          }
          if (column == Column::Notes) {
-            QString const notes = this->notes(*status);
+            QString notes = this->notes(*status);
+            if (!status->m_usingExpiredStock.isEmpty()) {
+               notes += QStringLiteral("\n") +
+                        tr("Some of the stock needed is past its best before date.  If you don't want to use it, you "
+                           "can mark it as disposed of in the inventory.");
+            }
             if (!notes.isEmpty()) {
                return notes;
             }
@@ -303,18 +325,22 @@ QVariant BrewReadyBeersTableModel::data(QModelIndex const & index, int role) con
                   toolTip = tr("Some ingredients need to be bought.");
                   break;
             }
-            if (!status->m_usingExpiredStock.isEmpty()) {
-               toolTip += QStringLiteral("\n") +
-                          tr("Some of the stock needed is past its best before date.  If you don't want to use it, you "
-                             "can mark it as disposed of in the inventory.");
-            }
-            return toolTip;
+            return statusDescription(status->m_status) + QStringLiteral(": ") + toolTip;
+         }
+         break;
+
+      case Qt::AccessibleTextRole:
+         if (column == Column::BrewReady) {
+            return statusText(status->m_status);
          }
          break;
 
       case Qt::DecorationRole:
+         if (column == Column::BrewReady) {
+            return statusIcon(status->m_status);
+         }
          // Warn about stock past its best before date with an icon as well as a note
-         if (column == Column::BrewReady && !status->m_usingExpiredStock.isEmpty()) {
+         if (column == Column::Notes && !status->m_usingExpiredStock.isEmpty()) {
             return QApplication::style()->standardIcon(QStyle::SP_MessageBoxWarning);
          }
          break;
@@ -331,9 +357,6 @@ QVariant BrewReadyBeersTableModel::data(QModelIndex const & index, int role) con
       case Qt::TextAlignmentRole:
          if (column == Column::NumMissing) {
             return QVariant{Qt::AlignRight | Qt::AlignVCenter};
-         }
-         if (column == Column::BrewReady) {
-            return QVariant{Qt::AlignCenter};
          }
          break;
 

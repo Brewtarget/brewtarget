@@ -15,9 +15,15 @@
  =====================================================================================================================*/
 #include "BrewReadyBeersWindow.h"
 
+#include <algorithm>
+
+#include <QApplication>
 #include <QEvent>
+#include <QHBoxLayout>
 #include <QHeaderView>
 #include <QIcon>
+#include <QPainter>
+#include <QStyledItemDelegate>
 #include <QStringList>
 
 #include "database/ObjectStoreTyped.h"
@@ -42,6 +48,61 @@
    #include "moc_BrewReadyBeersWindow.cpp"
 #endif
 
+namespace {
+   /**
+    * \brief The statuses in the order they are shown in the summary line, which is also the order of
+    *        \c BrewReadyBeersWindow::m_summaryItems
+    */
+   constexpr std::array<RecipeStockStatus::Status, 4> summaryStatuses{
+      RecipeStockStatus::Status::CanBrew,
+      RecipeStockStatus::Status::CanBrewOnceOrdersArrive,
+      RecipeStockStatus::Status::CantTell,
+      RecipeStockStatus::Status::CannotBrew,
+   };
+
+   //! \brief Height of the traffic light icons in the summary line
+   constexpr int summaryIconHeight = 20;
+
+   /**
+    * \brief Item delegate for the "Brew-Ready?" column, which has an icon and no text.  The standard delegate always
+    *        draws the icon at the left of the cell, but we want it in the middle (and as tall as the cell allows, as the
+    *        traffic light is a lot taller than it is wide).
+    */
+   class CentredIconDelegate : public QStyledItemDelegate {
+   public:
+      using QStyledItemDelegate::QStyledItemDelegate;
+
+      void paint(QPainter * painter, QStyleOptionViewItem const & option, QModelIndex const & index) const override {
+         // Let the standard delegate draw everything except the icon (eg background colour, selection, focus)
+         QStyleOptionViewItem opt{option};
+         this->initStyleOption(&opt, index);
+         QIcon const icon = opt.icon;
+         opt.icon = QIcon{};
+         opt.features &= ~QStyleOptionViewItem::HasDecoration;
+         QWidget const * widget = opt.widget;
+         QStyle * style = widget ? widget->style() : QApplication::style();
+         style->drawControl(QStyle::CE_ItemViewItem, &opt, painter, widget);
+
+         if (!icon.isNull()) {
+            constexpr int margin = 2;
+            QRect const available = option.rect.adjusted(margin, margin, -margin, -margin);
+            // Ask for as much space as there is -- QIcon will keep the aspect ratio of the SVG
+            QSize const iconSize = icon.actualSize(available.size());
+            QRect const iconRect = QStyle::alignedRect(option.direction, Qt::AlignCenter, iconSize, available);
+            icon.paint(painter, iconRect);
+         }
+         return;
+      }
+
+      QSize sizeHint(QStyleOptionViewItem const & option, QModelIndex const & index) const override {
+         QSize size = this->QStyledItemDelegate::sizeHint(option, index);
+         // Make sure there's room for a reasonable size of traffic light
+         size.setHeight(std::max(size.height(), 24));
+         return size;
+      }
+   };
+}
+
 BrewReadyBeersWindow::BrewReadyBeersWindow(QWidget * parent) :
    QDialog{parent},
    m_model{new BrewReadyBeersTableModel{this}},
@@ -57,7 +118,29 @@ BrewReadyBeersWindow::BrewReadyBeersWindow(QWidget * parent) :
    // We're a separate window (see header), so show the same icon in the title bar / task bar
    this->setWindowIcon(icon);
 
+   //
+   // Summary line, with the same traffic light icons as the table.  (We use separate labels for the icons rather than
+   // putting <img> tags in a single rich text label because images in rich text are loaded via the SVG image format
+   // plugin rather than the SVG icon engine that QIcon uses, so we'd be relying on one more plugin being deployed.)
+   //
+   auto * summaryLayout = new QHBoxLayout{this->widget_summary};
+   summaryLayout->setContentsMargins(0, 0, 0, 0);
+   for (std::size_t ii = 0; ii < summaryStatuses.size(); ++ii) {
+      QIcon const statusIcon = BrewReadyBeersTableModel::statusIcon(summaryStatuses[ii]);
+      SummaryItem & item = this->m_summaryItems[ii];
+      item.icon = new QLabel{this->widget_summary};
+      item.icon->setPixmap(statusIcon.pixmap(statusIcon.actualSize(QSize{summaryIconHeight, summaryIconHeight}),
+                                             this->devicePixelRatioF()));
+      item.text = new QLabel{this->widget_summary};
+      summaryLayout->addWidget(item.icon);
+      summaryLayout->addWidget(item.text);
+      summaryLayout->addSpacing(12);
+   }
+   summaryLayout->addStretch(1);
+
    this->tableView_recipes->setModel(this->m_model);
+   this->tableView_recipes->setItemDelegateForColumn(static_cast<int>(BrewReadyBeersTableModel::Column::BrewReady),
+                                                     new CentredIconDelegate{this->tableView_recipes});
    this->tableView_recipes->verticalHeader()->setVisible(false);
    this->tableView_recipes->horizontalHeader()->setStretchLastSection(true);
    // Set the sort indicator before enabling sorting, as enabling sorting sorts by whatever the indicator says
@@ -147,15 +230,12 @@ void BrewReadyBeersWindow::updateSummary() {
    // We deliberately avoid "%n recipe(s)" style plurals here, as the counts are shown as numbers against labels that
    // read the same whatever the count.
    //
-   QStringList parts;
-   for (auto const status : {RecipeStockStatus::Status::CanBrew,
-                             RecipeStockStatus::Status::CanBrewOnceOrdersArrive,
-                             RecipeStockStatus::Status::CantTell,
-                             RecipeStockStatus::Status::CannotBrew}) {
-      parts.append(tr("%1: %2").arg(BrewReadyBeersTableModel::statusDescription(status))
-                               .arg(this->m_model->numWithStatus(status)));
+   for (std::size_t ii = 0; ii < summaryStatuses.size(); ++ii) {
+      QString const description = BrewReadyBeersTableModel::statusDescription(summaryStatuses[ii]);
+      SummaryItem & item = this->m_summaryItems[ii];
+      item.text->setText(tr("%1: %2").arg(description).arg(this->m_model->numWithStatus(summaryStatuses[ii])));
+      item.icon->setToolTip(description);
    }
-   this->label_summary->setText(parts.join(QStringLiteral(" · ")));
    return;
 }
 

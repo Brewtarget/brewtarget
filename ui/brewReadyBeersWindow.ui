@@ -97,11 +97,8 @@
     </widget>
    </item>
    <item>
-    <widget class="QLabel" name="label_summary">
-     <property name="text">
-      <string/>
-     </property>
-    </widget>
+    <!-- Contents are set up in code: see BrewReadyBeersWindow constructor -->
+    <widget class="QWidget" name="widget_summary"/>
    </item>
    <item>
     <widget class="QLabel" name="label_hint">

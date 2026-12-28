@@ -18,6 +18,7 @@
 #pragma once
 
 #include <QAbstractTableModel>
+#include <QIcon>
 #include <QList>
 
 #include "model/RecipeStockStatus.h"
@@ -67,9 +68,16 @@ public:
    int numWithStatus(RecipeStockStatus::Status const status) const;
 
    /**
-    * \brief Very short, translated, text for a status, for the "Brew-Ready?" column -- eg "Yes", "No", "?"
+    * \brief Very short, translated, text for a status -- eg "Yes", "No", "?".  The "Brew-Ready?" column shows
+    *        \c statusIcon rather than text, but we still use this for accessibility (eg screen readers).
     */
    static QString statusText(RecipeStockStatus::Status const status);
+
+   /**
+    * \brief Traffic light icon for a status: green = brew-ready, amber = brew-ready once orders arrive, red = missing
+    *        ingredients, all lights out = can't tell.
+    */
+   static QIcon statusIcon(RecipeStockStatus::Status const status);
 
    /**
     * \brief Translated description of a status, eg "Missing ingredients", for the summary line and tooltips

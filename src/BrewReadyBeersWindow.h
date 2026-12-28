@@ -17,7 +17,10 @@
 #define BREWREADYBEERSWINDOW_H
 #pragma once
 
+#include <array>
+
 #include <QDialog>
+#include <QLabel>
 #include <QTimer>
 
 #include "ui_brewReadyBeersWindow.h"
@@ -83,6 +86,17 @@ private:
    BrewReadyBeersTableModel * m_model;
    QTimer                   m_refreshTimer;
    bool                     m_needsRefresh = true;
+
+   /**
+    * \brief For the summary line under the table, for each status (in the order shown -- see \c summaryStatuses), a
+    *        traffic light icon and a label for the number of recipes with that status.  The labels are owned by
+    *        \c widget_summary.
+    */
+   struct SummaryItem {
+      QLabel * icon;
+      QLabel * text;
+   };
+   std::array<SummaryItem, 4> m_summaryItems;
 };
 
 #endif
