@@ -1115,6 +1115,7 @@ bool InitialiseAllObjectStores(QString & errorMessage) {
    postLoadInit(ObjectStoreTyped<Yeast                    >::getInstance());
 
    BrewLog::calculateMissingPreBoilEfficiencies();
+   BrewLog::calculateMissingExpectedAbvs();
 
    return true;
 }

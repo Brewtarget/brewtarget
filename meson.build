@@ -2239,6 +2239,7 @@ test('Test yeast packet stock'               , testRunner, args : ['RecipeCalcTe
 test('Test mash water volumes'               , testRunner, args : ['RecipeCalcTests', 'testMashWaterVolumes'                 ], suite : 'recipe')
 test('Test brew log volumes'                 , testRunner, args : ['RecipeCalcTests', 'testBrewLogVolumes'                   ], suite : 'recipe')
 test('Test pre-boil efficiency'              , testRunner, args : ['RecipeCalcTests', 'testPreBoilEfficiency'                ], suite : 'recipe')
+test('Test brew log ABV'                     , testRunner, args : ['RecipeCalcTests', 'testBrewLogAbv'                       ], suite : 'recipe')
 test('Test kettle hop absorption'            , testRunner, args : ['RecipeCalcTests', 'testKettleHopAbsorption'              ], suite : 'recipe')
 test('Test pre-boil follows batch size'      , testRunner, args : ['RecipeCalcTests', 'testPreBoilFollowsBatchSize'          ], suite : 'recipe')
 test('Test packaged volume'                  , testRunner, args : ['RecipeCalcTests', 'testPackagedVolume'                   ], suite : 'recipe')

@@ -49,7 +49,7 @@ QString BrewLog::localisedName_computedAlcoholByVolume_pct  () { return tr("ABV"
 QString BrewLog::localisedName_computedAttenuation_pct      () { return tr("Attenuation"                       ); }
 QString BrewLog::localisedName_computedEfficiency_pct       () { return tr("Brewhouse Efficiency"              ); }
 QString BrewLog::localisedName_computedPreBoilEfficiency_pct() { return tr("Efficiency Into Boil Kettle"       ); }
-QString BrewLog::localisedName_expectedAlcoholByVolume_pct  () { return tr("Projected ABV"                     ); }
+QString BrewLog::localisedName_expectedAlcoholByVolume_pct  () { return tr("Planned ABV"                       ); }
 QString BrewLog::localisedName_expectedAttenuation_pct      () { return tr("Projected Attenuation"             ); }
 QString BrewLog::localisedName_expectedBoilOff_l            () { return tr("Expected Boil-Off"                 ); }
 QString BrewLog::localisedName_expectedEfficiency_pct       () { return tr("Projected Efficiency"              ); }
@@ -61,6 +61,7 @@ QString BrewLog::localisedName_expectedPreBoilVolume_l      () { return tr("Proj
 QString BrewLog::localisedName_expectedStrikeTemp_c         () { return tr("Projected Strike Temperature"      ); }
 QString BrewLog::localisedName_expectedVolumeIntoFv_l       () { return tr("Projected Volume Into Fermentation Vessel"); }
 QString BrewLog::localisedName_fermentDate                  () { return tr("Ferment Date"                      ); }
+QString BrewLog::localisedName_forecastAlcoholByVolume_pct  () { return tr("Projected ABV"                     ); }
 QString BrewLog::localisedName_forecastOriginalGravity_sg   () { return tr("Projected OG"                      ); }
 QString BrewLog::localisedName_measuredFinalGravity_sg      () { return tr("Measured FG"                       ); }
 QString BrewLog::localisedName_measuredFinalVolume_l        () { return tr("Final Volume"                      ); }
@@ -116,6 +117,7 @@ TypeLookup const BrewLog::typeLookup {
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, expectedStrikeTemp_c         , m_expectedStrikeTemp_c         , Measurement::PhysicalQuantity::Temperature),
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, expectedVolumeIntoFv_l, m_expectedVolumeIntoFv_l, Measurement::PhysicalQuantity::Volume     ),
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, fermentDate                  , m_fermentDate                  ,           NonPhysicalQuantity::Date       ),
+      PROPERTY_TYPE_LOOKUP_NO_MV(BrewLog, forecastAlcoholByVolume_pct  , forecastAlcoholByVolume_pct    ,           NonPhysicalQuantity::Percentage ), // Calculated, not in DB
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, forecastOriginalGravity_sg   , m_forecastOriginalGravity_sg   , Measurement::PhysicalQuantity::Gravity    ),
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, measuredFinalGravity_sg      , m_measuredFinalGravity_sg      , Measurement::PhysicalQuantity::Gravity    ),
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, measuredFinalVolume_l        , m_measuredFinalVolume_l        , Measurement::PhysicalQuantity::Volume     ),
@@ -379,6 +381,32 @@ double  BrewLog::expectedAlcoholByVolume_pct  () const { return this->m_expected
 double  BrewLog::expectedAttenuation_pct      () const { return this->m_expectedAttenuation_pct      ; }
 double  BrewLog::expectedBoilOff_l            () const { return this->m_expectedBoilOff_l            ; }
 
+double  BrewLog::forecastAlcoholByVolume_pct  () const {
+   // As elsewhere, 0.0 means "not (yet) measured"
+   if (this->m_measuredOriginalGravity_sg <= 1.0) {
+      return this->m_expectedAlcoholByVolume_pct;
+   }
+
+   //
+   // We assume that the fermentation goes as the recipe expects, ie that we get the same apparent attenuation.  We work
+   // this out from the expected OG and FG, rather than using m_expectedAttenuation_pct, because the latter is just the
+   // figure for the yeast, so does not allow for the mash profile (see Recipe::fgCalcUsesMash) or for unfermentable
+   // sugars (eg lactose).  This also means that, if the measured OG is the same as the expected one, then the forecast
+   // ABV is the same as the expected one too.
+   //
+   double attenuation = this->m_expectedAttenuation_pct / 100.0;
+   if (this->m_expectedOriginalGravity_sg > 1.0 && this->m_expectedFinalGravity_sg > 0.0) {
+      attenuation = (this->m_expectedOriginalGravity_sg - this->m_expectedFinalGravity_sg) /
+                    (this->m_expectedOriginalGravity_sg - 1.0);
+   }
+   double const forecastFinalGravity_sg = 1.0 + (this->m_measuredOriginalGravity_sg - 1.0) * (1.0 - attenuation);
+   if (forecastFinalGravity_sg > this->m_measuredOriginalGravity_sg) {
+      // Can only happen with a negative attenuation
+      return this->m_expectedAlcoholByVolume_pct;
+   }
+   return Algorithms::abvFromOgAndFg(this->m_measuredOriginalGravity_sg, forecastFinalGravity_sg);
+}
+
 // Setters=====================================================================
 void BrewLog::setBrewDate(QDate const & date) {
    SET_AND_NOTIFY(PropertyNames::BrewLog::brewDate, this->m_brewDate, date);
@@ -431,7 +459,6 @@ void BrewLog::setMeasuredOriginalGravity_sg(double var) {
 
    if (!this->loading) {
       this->calculateBrewHouseEff_pct();
-      this->calculateABV_pct();
       this->calculateActualABV_pct();
       this->calculateAttenuation_pct();
    }
@@ -528,6 +555,20 @@ void BrewLog::calculateMissingPreBoilEfficiencies() {
    return;
 }
 
+void BrewLog::calculateMissingExpectedAbvs() {
+   for (BrewLog * brewLog : ObjectStoreWrapper::getAllRaw<BrewLog>()) {
+      if (brewLog->m_expectedAlcoholByVolume_pct <= 0.0 &&
+          brewLog->m_expectedOriginalGravity_sg  >  1.0 &&
+          brewLog->m_expectedFinalGravity_sg     >  0.0 &&
+          brewLog->m_expectedOriginalGravity_sg  >= brewLog->m_expectedFinalGravity_sg) {
+         brewLog->setExpectedAlcoholByVolume_pct(
+            Algorithms::abvFromOgAndFg(brewLog->m_expectedOriginalGravity_sg, brewLog->m_expectedFinalGravity_sg)
+         );
+      }
+   }
+   return;
+}
+
 // The idea is that based on the preboil gravity, estimate what the actual OG will be.
 double BrewLog::calculateOg() {
    double const expectedVolume_l = m_expectedPreBoilVolume_l - m_expectedBoilOff_l;
@@ -578,35 +619,6 @@ double BrewLog::calculateBrewHouseEff_pct() {
 
    this->setComputedEfficiency_pct(efficiency_pct);
    return efficiency_pct;
-}
-
-// Need to do some work here to figure out what the expected FG will be based
-// on the actual OG, not the calculated.
-double BrewLog::calculateABV_pct() {
-   //
-   // If we don't have a measured OG yet, we can't improve on the expected ABV we already have (from the Recipe).
-   // (Previously, we would call Algorithms::abvFromOgAndFg with OG 0, which asserts that OG >= FG.)
-   //
-   if (this->m_measuredOriginalGravity_sg <= 1.0) {
-      return this->m_expectedAlcoholByVolume_pct;
-   }
-
-   double const attenuation_pct = m_expectedAttenuation_pct;
-
-   // This looks weird, but the math works. (Yes, I am showing my work)
-   // 1 + [(og-1) * 1000 * (1.0 - %/100)] / 1000  =
-   // 1 + [(og - 1) * (1.0 - %/100)]
-   double const estFg = 1 + ((m_measuredOriginalGravity_sg-1.0)*(1.0 - attenuation_pct/100.0));
-   if (estFg > this->m_measuredOriginalGravity_sg) {
-      // Can only happen with a negative attenuation
-      return this->m_expectedAlcoholByVolume_pct;
-   }
-
-   double const calculatedAlcoholByVolume_pct = Algorithms::abvFromOgAndFg(this->m_measuredOriginalGravity_sg, estFg);
-
-   this->setExpectedAlcoholByVolume_pct(calculatedAlcoholByVolume_pct);
-
-   return calculatedAlcoholByVolume_pct;
 }
 
 double BrewLog::calculateActualABV_pct() {

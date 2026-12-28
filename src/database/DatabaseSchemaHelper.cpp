@@ -4710,6 +4710,14 @@ namespace {
          //
          {QString("UPDATE brew_log SET computed_pre_boil_efficiency_pct = 0 "
                   "WHERE measured_pre_boil_gravity_sg > 1 AND measured_pre_boil_volume_l > 0")},
+         //
+         // Similarly, the ABV expected from the recipe used to get overwritten whenever the measured OG was set (or the
+         // recipe was printed).  So, wherever we can work it out from the expected OG and FG, we reset it to "not known"
+         // -- see BrewLog::calculateMissingExpectedAbvs.
+         //
+         {QString("UPDATE brew_log SET expected_alcohol_by_volume_pct = 0 "
+                  "WHERE expected_original_gravity_sg > 1 AND expected_final_gravity_sg > 0 "
+                  "AND expected_original_gravity_sg >= expected_final_gravity_sg")},
 
          //
          // Every fermentable now needs at least one of fine grind yield, coarse grind yield and potential yield (see

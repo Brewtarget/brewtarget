@@ -3164,6 +3164,79 @@ void RecipeCalcTests::testPreBoilEfficiency() {
    return;
 }
 
+void RecipeCalcTests::testBrewLogAbv() {
+   RecipeUtils::SuspendRecipeVersioning suspendRecipeVersioning;
+
+   double constexpr tolerance = 0.01;
+
+   auto grain = std::make_shared<Fermentable>("Brew log ABV test grain");
+   grain->setType(Fermentable::Type::Grain);
+   grain->setFineGrindYield_pct(80.0);
+   ObjectStoreWrapper::insert(grain);
+
+   auto recipe = std::make_shared<Recipe>("Brew log ABV test recipe");
+   ObjectStoreWrapper::insert(recipe);
+   recipe->setBatchSize_l(20.0);
+   recipe->setEfficiency_pct(75.0);
+   auto grainAddition = std::make_shared<RecipeAdditionFermentable>(*recipe, *grain);
+   grainAddition->setStage(RecipeAddition::Stage::Mash);
+   grainAddition->setQuantity(4.5);
+   recipe->addAddition(grainAddition);
+   auto yeast = std::make_shared<Yeast>("Brew log ABV test yeast");
+   ObjectStoreWrapper::insert(yeast);
+   auto yeastAddition = std::make_shared<RecipeAdditionYeast>(*recipe, *yeast);
+   yeastAddition->setStage(RecipeAddition::Stage::Fermentation);
+   yeastAddition->setAttenuation_pct(80.0);
+   recipe->addAddition(yeastAddition);
+   double const recipeAbv_pct = recipe->ABV_pct();
+   QVERIFY2(recipeAbv_pct > 3.0, "Test set-up should give a real ABV");
+
+   auto brewLog = std::make_shared<BrewLog>(*recipe);
+   brewLog->populateNote(recipe.get());
+   ObjectStoreWrapper::insert(brewLog);
+   QVERIFY(fuzzyComp(brewLog->expectedAlcoholByVolume_pct(), recipeAbv_pct, tolerance));
+   QVERIFY(fuzzyComp(brewLog->forecastAlcoholByVolume_pct(), recipeAbv_pct, tolerance));
+
+   //
+   // Use some round numbers so that we can work out the answers by hand.  OG 1.050 and FG 1.010 is 80% attenuation.  We
+   // deliberately use a different figure for the yeast, as we'd have if the recipe's FG calculation were using the mash
+   // profile.
+   //
+   // If the measured OG is 1.060, then 80% attenuation means FG will be 1.012.  That's a difference of 48 points, for
+   // which the factor in the HMRC table is 0.131, so ABV = 48 × 0.131 = 6.29%.
+   //
+   brewLog->setExpectedOriginalGravity_sg(1.050);
+   brewLog->setExpectedFinalGravity_sg   (1.010);
+   brewLog->setExpectedAttenuation_pct   (75.0 );
+   brewLog->setMeasuredOriginalGravity_sg(1.060);
+   QVERIFY(fuzzyComp(brewLog->forecastAlcoholByVolume_pct(), 6.29         , tolerance));
+   QVERIFY(fuzzyComp(brewLog->expectedAlcoholByVolume_pct(), recipeAbv_pct, tolerance));
+
+   // If we haven't measured OG, then the best forecast is what the recipe says
+   brewLog->setMeasuredOriginalGravity_sg(0.0);
+   QVERIFY(fuzzyComp(brewLog->forecastAlcoholByVolume_pct(), recipeAbv_pct, tolerance));
+
+   // If we don't have the expected gravities (eg a BeerXML file that doesn't have them), then we do use the yeast's
+   // attenuation: 75% of 60 points is 45 points, for which the factor is 0.130, giving 5.85%.
+   brewLog->setMeasuredOriginalGravity_sg(1.060);
+   brewLog->setExpectedFinalGravity_sg(0.0);
+   QVERIFY(fuzzyComp(brewLog->forecastAlcoholByVolume_pct(), 5.85, tolerance));
+   brewLog->setExpectedFinalGravity_sg(1.010);
+
+   //
+   // This is what happens on start-up after upgrading a database from an earlier version.  Only missing values should
+   // be calculated.  40 points × 0.130 = 5.20%.
+   //
+   auto otherBrewLog = std::make_shared<BrewLog>(*brewLog);
+   ObjectStoreWrapper::insert(otherBrewLog);
+   brewLog->setExpectedAlcoholByVolume_pct(0.0);
+   otherBrewLog->setExpectedAlcoholByVolume_pct(12.3);
+   BrewLog::calculateMissingExpectedAbvs();
+   QVERIFY(fuzzyComp(brewLog->expectedAlcoholByVolume_pct(), 5.20, tolerance));
+   QCOMPARE(otherBrewLog->expectedAlcoholByVolume_pct(), 12.3);
+   return;
+}
+
 void RecipeCalcTests::testKettleHopAbsorption() {
    double const batchSize_l     = 23.0;
    double const kettleLoss_l    =  1.0;

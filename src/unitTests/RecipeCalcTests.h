@@ -186,6 +186,12 @@ private slots:
    void testPreBoilEfficiency();
 
    /**
+    * \brief Check that the ABV a brew log takes from the recipe isn't changed by measuring the OG (which should instead
+    *        change the forecast ABV)
+    */
+   void testBrewLogAbv();
+
+   /**
     * \brief Check that wort lost with kettle hops (Equipment hop absorption rates) is counted as a kettle loss, that
     *        only boil-stage hops of the relevant forms count, and that a calculated pre-boil size follows the kettle
     *        hops, but a pre-boil size the user has chosen, or a locked boil, does not.  See

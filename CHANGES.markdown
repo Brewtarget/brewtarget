@@ -125,6 +125,10 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 * The efficiency into the boil kettle in a brew log was calculated as a percentage of what the recipe expected, so was
   100% if everything went to plan.  As in versions before 5.2.0, it is now a percentage of all the sugar available from
   the fermentables, so you can compare it with the brewhouse efficiency.  Existing brew logs are corrected
+* The ABV a brew log took from the recipe was overwritten as soon as you entered a measured OG (or printed the recipe).
+  A brew log now shows both "Recipe ABV", which doesn't change, and "Projected ABV", which is based on the measured OG.
+  The projected ABV now also allows for the mash profile (if the recipe does) and for unfermentable sugars such as
+  lactose.  Existing brew logs are corrected
 * A dotBeer file containing a brew log with an efficiency over 100% (eg because of an error in measuring the gravity or
   volume) can now be read back in
 * Transferring data to a new database no longer results in being asked to add all the default ingredients etc again

@@ -1076,7 +1076,7 @@ public:
                   .arg(Measurement::displayQuantity(note->calculateBrewHouseEff_pct(), 2));
          bnTable += QString("<tr><td class=\"left\">%1</td><td class=\"value\">%2%</td></tr>")
                   .arg(tr("Projected ABV"))
-                  .arg(Measurement::displayQuantity(note->calculateABV_pct(), 2));
+                  .arg(Measurement::displayQuantity(note->forecastAlcoholByVolume_pct(), 2));
          bnTable += "</table>";
 
 
