@@ -14872,7 +14872,7 @@ edények lapjai</translation>
     </message>
     <message>
         <source>&amp;Refractometer Tools</source>
-        <translation>Refraktométereszközök</translation>
+        <translation>R&amp;efraktométereszközök</translation>
     </message>
     <message>
         <source>&amp;Pitch Rate Calculator</source>

@@ -128,6 +128,26 @@ namespace {
       return labels;
    }
 
+   /**
+    * \brief The text of everything in the main window that has a letter (menus, items on them, and labels), keyed by
+    *        object name
+    */
+   QMap<QString, QString> getTextsWithLetters(MainWindow const & mainWindow) {
+      QMap<QString, QString> texts;
+      for (QAction const * action : mainWindow.findChildren<QAction *>()) {
+         // The action for a menu or sub-menu doesn't have a name, but the menu itself does.  Things we create at
+         // run-time, eg for brew logs, don't have names, but they don't have letters either.
+         QString const name = action->menu() ? action->menu()->objectName() : action->objectName();
+         if (!name.isEmpty() && !QKeySequence::mnemonic(action->text()).isEmpty()) {
+            texts.insert(name, action->text());
+         }
+      }
+      for (QLabel const * label : getLabelsWithLetters(mainWindow)) {
+         texts.insert(label->objectName(), label->text());
+      }
+      return texts;
+   }
+
    //! \brief Text of each item seen so far, keyed by its letter (in the form returned by \c QKeySequence::mnemonic)
    using ItemsByLetter = QHash<QKeySequence, QString>;
 
@@ -260,6 +280,7 @@ void MainWindowTests::testMenuLetters() {
 
    MainWindow & mainWindow = MainWindow::instance();
    auto const shortcutsInEnglish = getShortcuts(mainWindow);
+   auto const textsInEnglish     = getTextsWithLetters(mainWindow);
 
    TsFileTranslator translator;
    QString const error = translator.readFile(
@@ -275,13 +296,21 @@ void MainWindowTests::testMenuLetters() {
    QString const fileMenuTitle = mainWindow.menuFile->title();
    QString const expectedTitle = QCoreApplication::translate("mainWindow", "&File");
    auto    const shortcuts     = getShortcuts(mainWindow);
-   QStringList const problems  = findProblems(mainWindow);
+   auto    const texts         = getTextsWithLetters(mainWindow);
+   QStringList   problems      = findProblems(mainWindow);
 
    QCoreApplication::removeTranslator(&translator);
    QCoreApplication::sendPostedEvents(nullptr, QEvent::LanguageChange);
 
    // Check that the language really did change
    QCOMPARE(fileMenuTitle, expectedTitle);
+
+   // Anything that has a letter in English should have one in every other language
+   for (auto ii = textsInEnglish.cbegin(); ii != textsInEnglish.cend(); ++ii) {
+      if (!texts.contains(ii.key())) {
+         problems.append(QString{"%1: no letter in translation of \"%2\""}.arg(ii.key(), ii.value()));
+      }
+   }
 
    QVERIFY2(problems.isEmpty(), qPrintable(problems.join("; ")));
    QCOMPARE(shortcuts, shortcutsInEnglish);

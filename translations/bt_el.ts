@@ -14809,7 +14809,7 @@ Tabs</source>
     </message>
     <message>
         <source>Pr&amp;iming Calculator</source>
-        <translation>Υπολογισμός ανθρακικού</translation>
+        <translation>Υπολογισμός &amp;ανθρακικού</translation>
     </message>
     <message>
         <source>&amp;Refractometer Tools</source>

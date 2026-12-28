@@ -274,6 +274,8 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
       Portuguese were ones that could not be typed, so have been changed
     - Corrected some menu items in Chinese, including several where the ampersand that marks the underlined letter had
       been translated as "and"
+    - Added underlined letters to menu items that did not have them in Catalan, Danish, German, Greek, Hungarian and
+      Italian
 
 ### Release Timestamp
 Wed, 23 Dec 2026 05:05:00 +0100

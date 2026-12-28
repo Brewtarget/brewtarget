@@ -41,8 +41,8 @@ private slots:
    /**
     * \brief Verify, for each language, that no two items on the same menu share a letter -- ie the one after the
     *        ampersand in, eg, "&File" -- that the menu bar and the field labels in the main window don't share any
-    *        either, that none of these letters is one that can't be typed with the Alt key, and that the keyboard
-    *        shortcuts are the same as in English
+    *        either, that none of these letters is one that can't be typed with the Alt key, that nothing that has a
+    *        letter in English is missing one, and that the keyboard shortcuts are the same as in English
     */
    void testMenuLetters_data();
    void testMenuLetters();
