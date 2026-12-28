@@ -14925,7 +14925,7 @@ Tabs</source>
     </message>
     <message>
         <source>&amp;Style</source>
-        <translation type="unfinished">&amp;Στυλ</translation>
+        <translation type="unfinished">Σ&amp;τυλ</translation>
     </message>
     <message>
         <source>Recipe Locked</source>

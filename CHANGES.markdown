@@ -262,6 +262,10 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
       software in Catalan, Danish, Polish or Spanish
     - Where two items on the same menu had the same underlined letter, one of them now has a different letter.  This
       affected the View menu in English, and various menus in most other languages
+    - Similarly, the underlined letters of Name, Style, Equipment and Efficiency on the Recipe tab no longer clash with
+      those on the menu bar, which they did in most languages other than English
+    - Pressing Alt and the underlined letter for Style or Equipment (Alt+S and Alt+Q in English) did nothing.  Now it
+      takes you to the field, as it already did for Name and Efficiency
 
 ### Release Timestamp
 Wed, 23 Dec 2026 05:05:00 +0100

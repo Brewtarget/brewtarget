@@ -15012,7 +15012,7 @@ Tabs</source>
     </message>
     <message>
         <source>&amp;Style</source>
-        <translation type="unfinished">&amp;Стиль</translation>
+        <translation type="unfinished">С&amp;тиль</translation>
     </message>
     <message>
         <source>Recipe Locked</source>

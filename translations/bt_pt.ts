@@ -15165,7 +15165,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>&amp;Style</source>
-        <translation type="unfinished">E&amp;stilo</translation>
+        <translation type="unfinished">Es&amp;tilo</translation>
     </message>
     <message>
         <source>Recipe Locked</source>
@@ -15345,7 +15345,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>Efficienc&amp;y</source>
-        <translation type="unfinished">Eficiênci&amp;a</translation>
+        <translation type="unfinished">Efi&amp;ciência</translation>
     </message>
     <message>
         <source>Target</source>

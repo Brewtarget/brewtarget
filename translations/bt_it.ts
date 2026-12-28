@@ -15191,7 +15191,7 @@ facoltativi</translation>
     </message>
     <message>
         <source>&amp;Style</source>
-        <translation type="unfinished">&amp;Stile</translation>
+        <translation type="unfinished">Sti&amp;le</translation>
     </message>
     <message>
         <source>Recipe Locked</source>

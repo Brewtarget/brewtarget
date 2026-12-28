@@ -11215,7 +11215,7 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>&amp;Tools</source>
-        <translation>&amp;Araçlar</translation>
+        <translation>Araç&amp;lar</translation>
     </message>
     <message>
         <source>toolBar</source>

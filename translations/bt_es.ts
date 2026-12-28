@@ -15158,7 +15158,7 @@ recipientes opcionales</translation>
     </message>
     <message>
         <source>&amp;Style</source>
-        <translation type="unfinished">E&amp;stilo</translation>
+        <translation type="unfinished">Es&amp;tilo</translation>
     </message>
     <message>
         <source>Recipe Locked</source>

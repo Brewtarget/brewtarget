@@ -15093,7 +15093,7 @@ nádob</translation>
     </message>
     <message>
         <source>&amp;Name</source>
-        <translation type="unfinished">&amp;Název</translation>
+        <translation type="unfinished">Náz&amp;ev</translation>
     </message>
     <message>
         <source>E&amp;quipment</source>
@@ -15101,7 +15101,7 @@ nádob</translation>
     </message>
     <message>
         <source>&amp;Style</source>
-        <translation type="unfinished">&amp;Styl</translation>
+        <translation type="unfinished">Sty&amp;l</translation>
     </message>
     <message>
         <source>Recipe Locked</source>

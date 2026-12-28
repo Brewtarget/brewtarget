@@ -15544,7 +15544,7 @@ vaten</translation>
     </message>
     <message>
         <source>Efficienc&amp;y</source>
-        <translation type="unfinished">&amp;Rendement</translation>
+        <translation type="unfinished">Ren&amp;dement</translation>
     </message>
     <message>
         <source>Target</source>

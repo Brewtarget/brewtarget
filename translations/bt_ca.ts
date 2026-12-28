@@ -15320,7 +15320,7 @@ recipients opcionals</translation>
     </message>
     <message>
         <source>E&amp;quipment</source>
-        <translation type="unfinished">E&amp;quip</translation>
+        <translation type="unfinished">Eq&amp;uip</translation>
     </message>
     <message>
         <source>&amp;Style</source>
@@ -15504,7 +15504,7 @@ recipients opcionals</translation>
     </message>
     <message>
         <source>Efficienc&amp;y</source>
-        <translation type="unfinished">E&amp;ficiència</translation>
+        <translation type="unfinished">Efi&amp;ciència</translation>
     </message>
     <message>
         <source>Target</source>

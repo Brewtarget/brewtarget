@@ -14807,7 +14807,7 @@ naczyń</translation>
     </message>
     <message>
         <source>&amp;Name</source>
-        <translation type="unfinished">&amp;Nazwa</translation>
+        <translation type="unfinished">Na&amp;zwa</translation>
     </message>
     <message>
         <source>E&amp;quipment</source>
@@ -14995,7 +14995,7 @@ naczyń</translation>
     </message>
     <message>
         <source>Efficienc&amp;y</source>
-        <translation type="unfinished">&amp;Wydajność</translation>
+        <translation type="unfinished">Wy&amp;dajność</translation>
     </message>
     <message>
         <source>Target</source>

@@ -14037,7 +14037,7 @@ Tabs</source>
     </message>
     <message>
         <source>E&amp;quipment</source>
-        <translation type="unfinished">&amp;Опрема</translation>
+        <translation type="unfinished">Опре&amp;ма</translation>
     </message>
     <message>
         <source>&amp;Style</source>

@@ -11912,11 +11912,11 @@ cilnes</translation>
     </message>
     <message>
         <source>E&amp;quipment</source>
-        <translation type="unfinished">I&amp;ekārtas</translation>
+        <translation type="unfinished">Ie&amp;kārtas</translation>
     </message>
     <message>
         <source>&amp;Style</source>
-        <translation type="unfinished">&amp;Stils</translation>
+        <translation type="unfinished">S&amp;tils</translation>
     </message>
     <message>
         <source>Recipe Locked</source>
@@ -12088,7 +12088,7 @@ cilnes</translation>
     </message>
     <message>
         <source>Efficienc&amp;y</source>
-        <translation type="unfinished">E&amp;fektivitāte</translation>
+        <translation type="unfinished">Efekti&amp;vitāte</translation>
     </message>
     <message>
         <source>Target</source>

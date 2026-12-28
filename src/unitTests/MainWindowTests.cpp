@@ -24,6 +24,8 @@
 #include <QFile>
 #include <QHash>
 #include <QKeySequence>
+#include <QLabel>
+#include <QList>
 #include <QMap>
 #include <QMenu>
 #include <QMenuBar>
@@ -112,35 +114,80 @@ namespace {
       return shortcuts;
    }
 
+   //! \brief The labels in the main window that have a letter to jump to the corresponding field, eg "&Name"
+   QList<QLabel const *> getLabelsWithLetters(MainWindow const & mainWindow) {
+      QList<QLabel const *> labels;
+      for (QLabel const * label : mainWindow.findChildren<QLabel *>()) {
+         // QLabel ignores ampersands if there is no buddy.  The check on window() is to skip labels in any dialogs that
+         // are children of the main window.
+         if (label->buddy() && label->window() == &mainWindow && !QKeySequence::mnemonic(label->text()).isEmpty()) {
+            labels.append(label);
+         }
+      }
+      return labels;
+   }
+
+   //! \brief Text of each item seen so far, keyed by its letter (in the form returned by \c QKeySequence::mnemonic)
+   using ItemsByLetter = QHash<QKeySequence, QString>;
+
    /**
-    * \brief Append to \c clashes a description of each pair of items on \c menu that share a letter, then do the same
-    *        for its sub-menus
-    *
-    * \param menu     \c QMenu or \c QMenuBar
-    * \param menuName Used in the descriptions
+    * \brief If \c text has the same letter as something already in \c itemsByLetter, append a description of this to
+    *        \c clashes.  Otherwise, add it to \c itemsByLetter.
     */
-   void findClashes(QWidget const & menu, QString const & menuName, QStringList & clashes) {
-      QHash<QKeySequence, QString> itemsByLetter;
+   void checkLetter(QString const & text, QString const & where, ItemsByLetter & itemsByLetter, QStringList & clashes) {
+      // This is the same function that QMenu, QMenuBar and QLabel use.  It ignores "&&" (which is a literal ampersand).
+      QKeySequence const letter = QKeySequence::mnemonic(text);
+      if (letter.isEmpty()) {
+         return;
+      }
+      if (itemsByLetter.contains(letter)) {
+         clashes.append(QString{"%1: \"%2\" and \"%3\""}.arg(where, itemsByLetter.value(letter), text));
+      } else {
+         itemsByLetter.insert(letter, text);
+      }
+      return;
+   }
+
+   /**
+    * \brief Check for items on \c menu that share a letter, then do the same for its sub-menus
+    *
+    * \param menu          \c QMenu or \c QMenuBar
+    * \param menuName      Used in the descriptions
+    * \param itemsByLetter Anything not on the menu that nevertheless must not share a letter with something on it
+    * \param clashes       What we append the descriptions to
+    */
+   void findClashes(QWidget const & menu,
+                    QString const & menuName,
+                    ItemsByLetter   itemsByLetter,
+                    QStringList   & clashes) {
       for (QAction const * action : menu.actions()) {
          if (action->isSeparator()) {
             continue;
          }
-         // This is the same function that QMenu and QMenuBar use.  It ignores "&&" (which is a literal ampersand).
-         QKeySequence const letter = QKeySequence::mnemonic(action->text());
-         if (!letter.isEmpty()) {
-            if (itemsByLetter.contains(letter)) {
-               clashes.append(
-                  QString{"%1: \"%2\" and \"%3\""}.arg(menuName, itemsByLetter.value(letter), action->text())
-               );
-            } else {
-               itemsByLetter.insert(letter, action->text());
-            }
-         }
+         checkLetter(action->text(), menuName, itemsByLetter, clashes);
          if (action->menu()) {
-            findClashes(*action->menu(), action->menu()->objectName(), clashes);
+            findClashes(*action->menu(), action->menu()->objectName(), ItemsByLetter{}, clashes);
          }
       }
       return;
+   }
+
+   /**
+    * \brief Find everything in the main window that shares a letter with something else that is active at the same time
+    */
+   QStringList findClashes(MainWindow const & mainWindow) {
+      QStringList clashes;
+      //
+      // Alt plus the letter is what you press both for the menus on the menu bar and to jump to a field, so all of
+      // these have to be different from each other.  (Strictly, it would be OK for two labels to share a letter if they
+      // were on different tabs, but we don't need that at the moment.)
+      //
+      ItemsByLetter itemsByLetter;
+      for (QLabel const * label : getLabelsWithLetters(mainWindow)) {
+         checkLetter(label->text(), "Labels", itemsByLetter, clashes);
+      }
+      findClashes(*mainWindow.menuBar(), "Menu bar", itemsByLetter, clashes);
+      return clashes;
    }
 }
 
@@ -161,6 +208,14 @@ void MainWindowTests::testShortcuts() {
    // also notice the problem when running the tests on other platforms.
    QString const ctrlY = actionNames.value(Qt::CTRL | Qt::Key_Y, "actionRedo");
    QCOMPARE(ctrlY, "actionRedo");
+
+   // The letter on a label does nothing if the label's buddy can't have the focus, eg because it is a plain QWidget
+   // containing the field rather than the field itself
+   auto const labels = getLabelsWithLetters(mainWindow);
+   QVERIFY(!labels.isEmpty());
+   for (QLabel const * label : labels) {
+      QVERIFY2(label->buddy()->focusPolicy() != Qt::NoFocus, qPrintable(label->text()));
+   }
    return;
 }
 
@@ -192,8 +247,7 @@ void MainWindowTests::testMenuLetters() {
    QString const fileMenuTitle = mainWindow.menuFile->title();
    QString const expectedTitle = QCoreApplication::translate("mainWindow", "&File");
    auto    const shortcuts     = getShortcuts(mainWindow);
-   QStringList clashes;
-   findClashes(*mainWindow.menuBar(), "Menu bar", clashes);
+   QStringList const clashes   = findClashes(mainWindow);
 
    QCoreApplication::removeTranslator(&translator);
    QCoreApplication::sendPostedEvents(nullptr, QEvent::LanguageChange);

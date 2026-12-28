@@ -12211,7 +12211,7 @@ opcionais</translation>
     </message>
     <message>
         <source>&amp;Style</source>
-        <translation type="unfinished">E&amp;stilo</translation>
+        <translation type="unfinished">Esti&amp;lo</translation>
     </message>
     <message>
         <source>Recipe Locked</source>

@@ -433,7 +433,7 @@
                        <string>&amp;Style</string>
                       </property>
                       <property name="buddy">
-                       <cstring>qWidget_styleBox</cstring>
+                       <cstring>styleComboBox</cstring>
                       </property>
                      </widget>
                     </item>
@@ -477,7 +477,7 @@
                        <string>E&amp;quipment</string>
                       </property>
                       <property name="buddy">
-                       <cstring>qWidget_equipmentBox</cstring>
+                       <cstring>equipmentComboBox</cstring>
                       </property>
                      </widget>
                     </item>

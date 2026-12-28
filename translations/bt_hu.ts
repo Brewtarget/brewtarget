@@ -14976,11 +14976,11 @@ edények lapjai</translation>
     </message>
     <message>
         <source>&amp;Name</source>
-        <translation type="unfinished">&amp;Név</translation>
+        <translation type="unfinished">Né&amp;v</translation>
     </message>
     <message>
         <source>E&amp;quipment</source>
-        <translation type="unfinished">F&amp;elszerelés</translation>
+        <translation type="unfinished">Fe&amp;lszerelés</translation>
     </message>
     <message>
         <source>&amp;Style</source>

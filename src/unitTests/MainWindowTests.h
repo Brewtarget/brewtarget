@@ -32,12 +32,16 @@ public:
    ~MainWindowTests() override;
 
 private slots:
-   //! \brief Verify that no two commands have the same keyboard shortcut
+   /**
+    * \brief Verify that no two commands have the same keyboard shortcut, and that, where a field's label has a letter
+    *        (eg "&Name"), it is possible to jump to the field
+    */
    void testShortcuts();
 
    /**
-    * \brief Verify, for each language, that no two items on the same menu (or on the menu bar) share a letter -- ie the
-    *        one after the ampersand in, eg, "&File" -- and that the keyboard shortcuts are the same as in English
+    * \brief Verify, for each language, that no two items on the same menu share a letter -- ie the one after the
+    *        ampersand in, eg, "&File" -- that the menu bar and the field labels in the main window don't share any
+    *        either, and that the keyboard shortcuts are the same as in English
     */
    void testMenuLetters_data();
    void testMenuLetters();

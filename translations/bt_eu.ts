@@ -11491,7 +11491,7 @@ fitxak</translation>
     </message>
     <message>
         <source>&amp;Name</source>
-        <translation type="unfinished">&amp;Izena</translation>
+        <translation type="unfinished">I&amp;zena</translation>
     </message>
     <message>
         <source>E&amp;quipment</source>

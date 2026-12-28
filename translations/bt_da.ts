@@ -15398,7 +15398,7 @@ faner</translation>
     </message>
     <message>
         <source>Efficienc&amp;y</source>
-        <translation type="unfinished">Effekti&amp;vitet</translation>
+        <translation type="unfinished">&amp;Effektivitet</translation>
     </message>
     <message>
         <source>Target</source>

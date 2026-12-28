@@ -15336,7 +15336,7 @@ faner</translation>
     </message>
     <message>
         <source>Efficienc&amp;y</source>
-        <translation type="unfinished">Effektivi&amp;tet</translation>
+        <translation type="unfinished">&amp;Effektivitet</translation>
     </message>
     <message>
         <source>Target</source>

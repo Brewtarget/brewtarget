@@ -11379,11 +11379,11 @@ vahekaardid</translation>
     </message>
     <message>
         <source>E&amp;quipment</source>
-        <translation type="unfinished">V&amp;arustus</translation>
+        <translation type="unfinished">Var&amp;ustus</translation>
     </message>
     <message>
         <source>&amp;Style</source>
-        <translation type="unfinished">Õlle&amp;tüüp</translation>
+        <translation type="unfinished">Õ&amp;lletüüp</translation>
     </message>
     <message>
         <source>Recipe Locked</source>
