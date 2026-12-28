@@ -345,6 +345,22 @@ Jobb kattintás: mértékegység kiválasztása.</translation>
         <source>Volume into fermentor</source>
         <translation type="unfinished">Erjesztőbe kerülő mennyiség</translation>
     </message>
+    <message>
+        <source>Total Grain Bill</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Grain in Mash</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total Hops</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total Mash Water</source>
+        <translation type="unfinished">Összes cefrézővíz</translation>
+    </message>
 </context>
 <context>
     <name>BrewDayScrollWidget</name>
@@ -761,14 +777,6 @@ Jobb kattintás: mértékegység kiválasztása.</translation>
 <context>
     <name>BrewReadyBeersTableModel</name>
     <message>
-        <source>Can brew</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Can brew once orders arrive</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Can&apos;t tell</source>
         <translation type="unfinished"></translation>
     </message>
@@ -805,20 +813,65 @@ Jobb kattintás: mértékegység kiválasztása.</translation>
         <translation type="unfinished">Stílus</translation>
     </message>
     <message>
-        <source>Status</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Number Missing</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Missing Ingredients</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Notes</source>
         <translation type="unfinished">Megjegyzések</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <extracomment>Answer to &quot;Brew-Ready?&quot; when there is enough of everything in stock</extracomment>
+        <translation type="unfinished">Igen</translation>
+    </message>
+    <message>
+        <source>When orders arrive</source>
+        <extracomment>Answer to &quot;Brew-Ready?&quot; when there will be enough of everything in stock once orders arrive</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>?</source>
+        <extracomment>Answer to &quot;Brew-Ready?&quot; when we can&apos;t tell if there&apos;s enough because stock is measured differently</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No</source>
+        <extracomment>Answer to &quot;Brew-Ready?&quot; when some ingredients are missing</extracomment>
+        <translation type="unfinished">Nem</translation>
+    </message>
+    <message>
+        <source>Brew-ready</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brew-ready once orders arrive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>There is enough of every ingredient in stock.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>There will be enough of every ingredient in stock once the orders you have placed arrive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Can&apos;t tell, because stock of some ingredients is measured differently from the recipe (eg by volume rather than by weight).  See Notes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Some ingredients need to be bought.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brew-Ready?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source># Missing</source>
+        <extracomment>Column heading for the number of ingredients missing. &quot;#&quot; is short for &quot;Number&quot;</extracomment>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5352,6 +5405,34 @@ Ha segítségre van szükséged, nyiss egy hibajegyet itt: %1</translation>
         <source>Check pre-boil volume and top-up water.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>%1 at %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Strike water: %1 (suggested: %2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Strike water: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Suggested strike water: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The water for the first step of the mash.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The suggestion is based on the grain, equipment and mash thickness.  To use it, click Auto-Adjust in the Mash Editor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Mash</name>
@@ -8403,6 +8484,10 @@ If you want to use the data that is already there, try again and say No to trans
         <source>Flag</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Burch&apos;s approximation</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Recipe</name>
@@ -9122,6 +9207,10 @@ Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az er
         <source>Kettle Top-Up Water</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Total Fermentables</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RecipeAddition</name>
@@ -9676,7 +9765,7 @@ Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az er
     </message>
     <message>
         <source>Total grain:</source>
-        <translation>Összes gabona:</translation>
+        <translation type="vanished">Összes gabona:</translation>
     </message>
     <message>
         <source>Name</source>
@@ -9918,6 +10007,26 @@ Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az er
         <source>Pre-Boil Size</source>
         <translation type="unfinished">Forralás előtti mennyiség</translation>
     </message>
+    <message>
+        <source>Grain in mash</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Grain in mash:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total water:</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RecipeNotesWidget</name>
@@ -10049,6 +10158,10 @@ Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az er
     </message>
     <message>
         <source>Deleting this folder also deletes %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 (%2 dry hop)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -12743,11 +12856,15 @@ Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az er
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Double-click a recipe to open it on its Stock Check tab</source>
+        <source>Double-click a recipe to open it on its Stock Check tab.  To have an ingredient always treated as in stock, tick &quot;Assume always on hand&quot; in its editor.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Double-click a recipe to open it on its Stock Check tab.  To have an ingredient always treated as in stock, tick &quot;Assume always on hand&quot; in its editor.</source>
+        <source>Brew-Ready = recipes that can be brewed with stock on hand.  Other recipes show how many ingredients are missing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Double-click a recipe to open it on its Stock Check tab.  Click a column heading to sort by that column.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -14659,7 +14776,7 @@ edények lapjai</translation>
     </message>
     <message>
         <source>Ctrl+F</source>
-        <translation>Ctrl+F</translation>
+        <translation type="vanished">Ctrl+F</translation>
     </message>
     <message>
         <source>&amp;Hops</source>
@@ -14667,7 +14784,7 @@ edények lapjai</translation>
     </message>
     <message>
         <source>Ctrl+H</source>
-        <translation>Ctrl+H</translation>
+        <translation type="vanished">Ctrl+H</translation>
     </message>
     <message>
         <source>&amp;Miscs</source>
@@ -14675,7 +14792,7 @@ edények lapjai</translation>
     </message>
     <message>
         <source>Ctrl+M</source>
-        <translation>Ctrl+M</translation>
+        <translation type="vanished">Ctrl+M</translation>
     </message>
     <message>
         <source>&amp;Yeasts</source>
@@ -14683,7 +14800,7 @@ edények lapjai</translation>
     </message>
     <message>
         <source>Ctrl+Y</source>
-        <translation>Ctrl+Y</translation>
+        <translation type="vanished">Ctrl+Y</translation>
     </message>
     <message>
         <source>&amp;Equipments</source>
@@ -14691,7 +14808,7 @@ edények lapjai</translation>
     </message>
     <message>
         <source>Ctrl+E</source>
-        <translation>Ctrl+E</translation>
+        <translation type="vanished">Ctrl+E</translation>
     </message>
     <message>
         <source>&amp;Styles</source>
@@ -14699,7 +14816,7 @@ edények lapjai</translation>
     </message>
     <message>
         <source>Ctrl+T</source>
-        <translation>Ctrl+T</translation>
+        <translation type="vanished">Ctrl+T</translation>
     </message>
     <message>
         <source>&amp;Exit</source>
@@ -14707,7 +14824,7 @@ edények lapjai</translation>
     </message>
     <message>
         <source>Ctrl+Q</source>
-        <translation>Ctrl+Q</translation>
+        <translation type="vanished">Ctrl+Q</translation>
     </message>
     <message>
         <source>&amp;Import Recipes</source>
@@ -14891,7 +15008,7 @@ edények lapjai</translation>
     </message>
     <message>
         <source>Ctrl+P</source>
-        <translation type="unfinished">Ctrl+P</translation>
+        <translation type="obsolete">Ctrl+P</translation>
     </message>
     <message>
         <source>E&amp;xit</source>
@@ -15188,6 +15305,22 @@ edények lapjai</translation>
     </message>
     <message>
         <source>Brew-Ready Beers: recipes for the ingredients you have on hand</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total Grain Bill</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total weight of everything on the Fermentables tab below, including any sugars and extracts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Grain in Mash</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Weight of grain in the mash, including flaked cereals, rice hulls, etc, but not sugars and extracts.  This is what the mash water is worked out from</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -16224,7 +16357,7 @@ edények lapjai</translation>
  • mIBU: John-Paul Hosom&apos;s extension of Tinseth, adding bitterness from hops in hot wort after flameout.
  • SMPH: Hosom&apos;s detailed model, which also allows for oxidized alpha acids, polyphenols, hopping rate, wort pH and yeast flocculation.
 Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels and SMPH, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
-        <translation type="unfinished">Hogyan becsülje a program a keserűséget (IBU) a recept komlóadagolásaiból.
+        <translation type="obsolete">Hogyan becsülje a program a keserűséget (IBU) a recept komlóadagolásaiból.
  • Tinseth: a legelterjedtebb képlet.  Figyelembe veszi a forralási időt és a sörlé fajsúlyát.
  • Rager: régebbi; általában magasabb IBU-t ad, mint a Tinseth.
  • Noonan: Greg Noonan &quot;New Brewing Lager Beer&quot; című könyvéből.
@@ -16262,6 +16395,20 @@ Csak az mIBU és az SMPH ad IBU-t a forralás befejezése után adagolt komlóra
   &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
   provide a translation&lt;/a&gt; so that your friends can use Brewken!
 &lt;/qt&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How bitterness (IBUs) is estimated from the recipe&apos;s hop additions.
+ • Tinseth: the most widely used formula.  Allows for boil time and wort gravity.
+ • Rager: older; generally gives higher IBUs than Tinseth.
+ • Noonan: from Greg Noonan&apos;s &quot;New Brewing Lager Beer&quot;.
+ • Garetz: from Mark Garetz&apos;s &quot;Using Hops&quot;.  Generally lower IBUs, none for 10 minutes&apos; boil or less, and allows for high hopping rates.
+ • Daniels: from Ray Daniels&apos; &quot;Designing Great Beers&quot;.  Separate figures for pellets and whole hops.
+ • mIBU: John-Paul Hosom&apos;s extension of Tinseth, adding bitterness from hops in hot wort after flameout.
+ • SMPH: Hosom&apos;s detailed model, which also allows for oxidized alpha acids, polyphenols, hopping rate, wort pH and yeast flocculation.
+ • Mosher: separate utilization tables for whole hops and pellets, based on boil time and wort gravity.
+ • Burch: 5% below 15 minutes, 10% from 15 to below 45 minutes, then a jump to 29% at 45 minutes; 5% for dry hops.
+Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels, SMPH and Mosher, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

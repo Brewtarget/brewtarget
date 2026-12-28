@@ -1,0 +1,207 @@
+/*======================================================================================================================
+ * unitTests/MainWindowTests.cpp is part of Brewken, and is copyright the following authors 2026:
+ *   • Matt Young <mfsy@yahoo.com>
+ *
+ * Brewken is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
+ * version.
+ *
+ * Brewken is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more
+ * details.
+ *
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see
+ * <http://www.gnu.org/licenses/>.
+ =====================================================================================================================*/
+#include "unitTests/MainWindowTests.h"
+
+#include <utility>
+
+#include <QAction>
+#include <QCoreApplication>
+#include <QDir>
+#include <QEvent>
+#include <QFile>
+#include <QHash>
+#include <QKeySequence>
+#include <QMap>
+#include <QMenu>
+#include <QMenuBar>
+#include <QString>
+#include <QStringList>
+#include <QTranslator>
+#include <QXmlStreamReader>
+#include <QtTest/QtTest>
+
+#include "config.h"
+#include "Localization.h"
+#include "MainWindow.h"
+#include "unitTests/TestRegistry.h"
+
+REGISTER_TEST_CLASS(MainWindowTests)
+
+MainWindowTests::MainWindowTests() = default;
+
+MainWindowTests::~MainWindowTests() = default;
+
+namespace {
+   /**
+    * \brief Supplies translations directly from a .ts file in the source tree.  (We don't use the .qm files because
+    *        where they are depends on which build system is being used, and they are not necessarily built before the
+    *        tests are run.)
+    */
+   class TsFileTranslator : public QTranslator {
+   public:
+      //! \return Empty string if the file was read OK, or a description of the problem otherwise
+      QString readFile(QString const & filePath) {
+         QFile file{filePath};
+         if (!file.open(QIODevice::ReadOnly)) {
+            return QString{"Could not open %1: %2"}.arg(filePath, file.errorString());
+         }
+
+         QString context;
+         QString source;
+         QXmlStreamReader xml{&file};
+         while (!xml.atEnd()) {
+            if (xml.readNext() != QXmlStreamReader::StartElement) {
+               continue;
+            }
+            if (xml.name() == QLatin1String{"name"}) {
+               context = xml.readElementText();
+            } else if (xml.name() == QLatin1String{"source"}) {
+               source = xml.readElementText();
+            } else if (xml.name() == QLatin1String{"translation"}) {
+               // As in the real .qm files, we include unfinished translations, but not ones that are no longer used
+               QString const type = xml.attributes().value("type").toString();
+               // We're not interested here in translations with plural forms, but we do have to skip over them
+               QString const translation = xml.readElementText(QXmlStreamReader::SkipChildElements);
+               if (type != "vanished" && type != "obsolete" && !translation.isEmpty()) {
+                  this->m_translations.insert(std::pair{context, source}, translation);
+               }
+            }
+         }
+         return xml.hasError() ? QString{"Error reading %1: %2"}.arg(filePath, xml.errorString()) : QString{};
+      }
+
+      // QCoreApplication::installTranslator ignores empty translators.  We don't want that because bt_en.ts has no
+      // translations in it.
+      virtual bool isEmpty() const override { return false; }
+
+      virtual QString translate(char const * context,
+                                char const * sourceText,
+                                [[maybe_unused]] char const * disambiguation = nullptr,
+                                [[maybe_unused]] int n = -1) const override {
+         // Per https://doc.qt.io/qt-6/qtranslator.html#translate, null string means no translation
+         return this->m_translations.value(std::pair{QString::fromUtf8(context), QString::fromUtf8(sourceText)},
+                                           QString{});
+      }
+
+   private:
+      //! Key is context and source text
+      QHash<std::pair<QString, QString>, QString> m_translations;
+   };
+
+   //! \brief The keyboard shortcuts for all the menu and toolbar commands, keyed by the name of the \c QAction
+   QMap<QString, QKeySequence> getShortcuts(MainWindow const & mainWindow) {
+      QMap<QString, QKeySequence> shortcuts;
+      for (QAction const * action : mainWindow.findChildren<QAction *>(Qt::FindDirectChildrenOnly)) {
+         if (!action->shortcut().isEmpty()) {
+            shortcuts.insert(action->objectName(), action->shortcut());
+         }
+      }
+      return shortcuts;
+   }
+
+   /**
+    * \brief Append to \c clashes a description of each pair of items on \c menu that share a letter, then do the same
+    *        for its sub-menus
+    *
+    * \param menu     \c QMenu or \c QMenuBar
+    * \param menuName Used in the descriptions
+    */
+   void findClashes(QWidget const & menu, QString const & menuName, QStringList & clashes) {
+      QHash<QKeySequence, QString> itemsByLetter;
+      for (QAction const * action : menu.actions()) {
+         if (action->isSeparator()) {
+            continue;
+         }
+         // This is the same function that QMenu and QMenuBar use.  It ignores "&&" (which is a literal ampersand).
+         QKeySequence const letter = QKeySequence::mnemonic(action->text());
+         if (!letter.isEmpty()) {
+            if (itemsByLetter.contains(letter)) {
+               clashes.append(
+                  QString{"%1: \"%2\" and \"%3\""}.arg(menuName, itemsByLetter.value(letter), action->text())
+               );
+            } else {
+               itemsByLetter.insert(letter, action->text());
+            }
+         }
+         if (action->menu()) {
+            findClashes(*action->menu(), action->menu()->objectName(), clashes);
+         }
+      }
+      return;
+   }
+}
+
+void MainWindowTests::testShortcuts() {
+   MainWindow const & mainWindow = MainWindow::instance();
+   auto const shortcuts = getShortcuts(mainWindow);
+
+   QMap<QKeySequence, QString> actionNames;
+   for (auto ii = shortcuts.cbegin(); ii != shortcuts.cend(); ++ii) {
+      QVERIFY2(!actionNames.contains(ii.value()),
+               qPrintable(QString{"%1 is the shortcut for both %2 and %3"}.arg(
+                  ii.value().toString(QKeySequence::PortableText), actionNames.value(ii.value()), ii.key()
+               )));
+      actionNames.insert(ii.value(), ii.key());
+   }
+
+   // Ctrl+Y is Redo on Windows, so should not be used for anything else.  We check this explicitly so that we would
+   // also notice the problem when running the tests on other platforms.
+   QString const ctrlY = actionNames.value(Qt::CTRL | Qt::Key_Y, "actionRedo");
+   QCOMPARE(ctrlY, "actionRedo");
+   return;
+}
+
+void MainWindowTests::testMenuLetters_data() {
+   QTest::addColumn<QString>("languageCode");
+   for (auto const & language : Localization::languageInfo()) {
+      QTest::newRow(language.nameInEnglish) << language.iso639_1Code;
+   }
+   return;
+}
+
+void MainWindowTests::testMenuLetters() {
+   QFETCH(QString, languageCode);
+
+   MainWindow & mainWindow = MainWindow::instance();
+   auto const shortcutsInEnglish = getShortcuts(mainWindow);
+
+   TsFileTranslator translator;
+   QString const error = translator.readFile(
+      QDir{CONFIG_TEST_DATA_DIR}.filePath(QString{"../translations/bt_%1.ts"}.arg(languageCode))
+   );
+   QVERIFY2(error.isEmpty(), qPrintable(error));
+
+   // Installing a translator posts a LanguageChange event to the main window, which makes it update all its text
+   QVERIFY(QCoreApplication::installTranslator(&translator));
+   QCoreApplication::sendPostedEvents(nullptr, QEvent::LanguageChange);
+
+   // Get everything we need before we check anything, because QVERIFY etc return from the function on failure
+   QString const fileMenuTitle = mainWindow.menuFile->title();
+   QString const expectedTitle = QCoreApplication::translate("mainWindow", "&File");
+   auto    const shortcuts     = getShortcuts(mainWindow);
+   QStringList clashes;
+   findClashes(*mainWindow.menuBar(), "Menu bar", clashes);
+
+   QCoreApplication::removeTranslator(&translator);
+   QCoreApplication::sendPostedEvents(nullptr, QEvent::LanguageChange);
+
+   // Check that the language really did change
+   QCOMPARE(fileMenuTitle, expectedTitle);
+
+   QVERIFY2(clashes.isEmpty(), qPrintable(clashes.join("; ")));
+   QCOMPARE(shortcuts, shortcutsInEnglish);
+   return;
+}
