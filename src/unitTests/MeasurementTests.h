@@ -65,7 +65,7 @@ private slots:
    //! \brief Verify that, whatever units we use to display something, we can read back what we displayed
    void testDisplayAndReread();
 
-   //! \brief Verify that we never show negative diastatic power, and that no diastatic power is 0 in all units
+   //! \brief Verify that low diastatic power is never negative, and can be converted between units without losing anything
    void testLowDiastaticPower();
 
    /**

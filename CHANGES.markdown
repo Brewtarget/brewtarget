@@ -231,7 +231,8 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   Italy, the Netherlands, Denmark, Portugal and Brazil.  Eg, with a mash hop adjustment of 12.5%, IBUs from mash hops were
   1,000 times too high.  If you live in one of these countries and changed these adjustments, please check they are correct
 * Malts with no diastatic power (eg crystal and roasted malts) were shown as having -16 WK if you use Windisch-Kolbach
-  units, and 0 WK in a file was imported as 4.6 Lintner
+  units, and 0 WK in a file was imported as 4.6 Lintner.  We now convert values below 20 Lintner (54 WK) in a way that
+  can't give negative numbers.  Higher values are not affected
 * Removed the "Deleting a recipe" option from the Recipe Snapshots tab of the Options dialog, as it had no effect.  When
   you delete a recipe, its snapshots, and all their brew logs, always go too.  We now warn you about this before you
   confirm the deletion, and tell you how many there are.  We do the same if you delete a folder of recipes
