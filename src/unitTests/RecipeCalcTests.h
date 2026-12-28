@@ -328,6 +328,17 @@ private slots:
     *        ABV, nor the efficiency calculated from the OG measured on brew day
     */
    void testPrimingSugar();
+
+   /**
+    * \brief Check that flaked cereals, rice hulls, etc count towards the amount of grain in the mash, and therefore the
+    *        mash water, even if their type is "Other Adjunct" rather than "Grain", but that sugars and extracts don't
+    */
+   void testGrainInMash();
+
+   /**
+    * \brief Check the total amounts of fermentables and hops we show for a recipe
+    */
+   void testIngredientTotals();
 };
 
 #endif

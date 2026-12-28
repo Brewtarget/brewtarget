@@ -2142,6 +2142,7 @@ test('Test mash auto sensible temperatures'  , testRunner, args : ['MashAutoAdju
 test('Test mash auto check'                  , testRunner, args : ['MashAutoAdjusterTests', 'testCheck'                      ], suite : 'mash')
 test('Test mash auto rounded values'         , testRunner, args : ['MashAutoAdjusterTests', 'testRoundedValues'              ], suite : 'mash')
 test('Test mash auto with recipe'            , testRunner, args : ['MashAutoAdjusterTests', 'testWithRecipe'                 ], suite : 'mash')
+test('Test strike water suggestion'          , testRunner, args : ['MashAutoAdjusterTests', 'testStrikeWaterSuggestion'      ], suite : 'mash')
 test('Test mash auto example profiles'       , testRunner, args : ['MashAutoAdjusterTests', 'testExampleProfiles'            ], suite : 'mash')
 test('Test mash auto adjust'                 , testRunner, args : ['MashAutoAdjusterTests', 'testAutoAdjust'                 ], suite : 'mash')
 test('Test mash auto volumes'                , testRunner, args : ['MashAutoAdjusterTests', 'testVolumes'                    ], suite : 'mash')
@@ -2254,6 +2255,8 @@ test('Test potential yield'                  , testRunner, args : ['RecipeCalcTe
 test('Test top-up water'                     , testRunner, args : ['RecipeCalcTests', 'testTopUpWater'                       ], suite : 'recipe')
 test('Test yeast addition stage'             , testRunner, args : ['RecipeCalcTests', 'testYeastAdditionStage'               ], suite : 'recipe')
 test('Test priming sugar'                    , testRunner, args : ['RecipeCalcTests', 'testPrimingSugar'                     ], suite : 'recipe')
+test('Test grain in mash'                    , testRunner, args : ['RecipeCalcTests', 'testGrainInMash'                      ], suite : 'recipe')
+test('Test ingredient totals'                , testRunner, args : ['RecipeCalcTests', 'testIngredientTotals'                 ], suite : 'recipe')
 test('Test decimal taste rating'             , testRunner, args : ['RecipeExtrasWidgetTests', 'testDecimalTasteRating'       ], suite : 'recipe')
 # A couple of the serialization and BeerXML tests process everything in the default content, so might take a while on a slow machine
 test('Test dotBeer imported recipe calcs'       , testRunner, args : ['SerializationTests', 'testDotBeerImportedRecipeCalcs'      ], suite : 'serialization')

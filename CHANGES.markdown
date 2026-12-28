@@ -90,6 +90,11 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 
 * Mosher and Burch IBU formulas.  Mosher uses separate tables for whole hops and pellets, and Burch also estimates
   bitterness from dry hops added during fermentation or packaging [1213](https://github.com/Brewtarget/brewtarget/issues/1213)
+* The Recipe tab now shows the total grain bill and how much of it is in the mash, and the Hops tab shows the total amount
+  of hops, including how much is dry hops.  The totals, including for mash water, are also on the recipe printout and the
+  brew day instructions [917](https://github.com/Brewtarget/brewtarget/discussions/917)
+* The Mash tab now shows the strike water.  If it is missing, or doesn't suit the recipe (eg because the mash was set up for
+  a different one), we suggest an amount and temperature [917](https://github.com/Brewtarget/brewtarget/discussions/917)
 
 ### Bug Fixes
 * Prices in currencies that don't have 2 decimal places (eg Japanese yen, which has none, or Kuwaiti dinar, which has 3)
@@ -225,6 +230,9 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   already have these recipes, their mashes are not changed.)
 * If a recipe has no mash, but has some grain (to be steeped) and water to add to the kettle, then the calculated volumes
   now allow for the water that the grain absorbs
+* Flaked cereals, rice hulls and other fermentables of type "Other Adjunct" in the mash were not counted as grain when
+  working out how much water the mash needs, how thick it is, and how much wort you get from it.  If you have recipes that
+  use these, their calculated volumes will be lower than before, and you might need to click Auto-Adjust in the mash editor
 * If you chose which units to use for an individual field (eg quarts for batch size) and subsequently changed the default
   units (eg from US to metric), the software could crash.  Your choice is now ignored if it doesn't match the default units
 * The mash hop and first wort hop adjustments in the Options dialog could be misread in some countries, including Germany,

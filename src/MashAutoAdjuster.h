@@ -108,7 +108,7 @@ public:
     *        \c Recipe (see \c fromRecipe) but can be set directly (eg in unit tests).
     */
    struct Inputs {
-      //! Mass of the grains (and other fermentables) in the mash -- see \c Recipe::grainsInMash_kg
+      //! Mass of the grains (including flaked cereals, rice hulls, etc) in the mash -- see \c Recipe::grainsInMash_kg
       double grain_kg               = 0.0;
       //! See \c Mash::grainTemp_c
       double grainTemp_c            = 20.0;
@@ -353,6 +353,39 @@ public:
     *        As with \c calculate, checking stops at the first error.
     */
    static Result check(Inputs const & inputs, QList<Step> const & steps);
+
+   struct StrikeWater {
+      struct Values {
+         std::optional<double> amount_l = std::nullopt;
+         std::optional<double> temp_c   = std::nullopt;
+      };
+      //! What is on the first step of the recipe's mash.  Either or both values can be missing.
+      Values                actual    = {};
+      /**
+       * \brief What \c calculate comes up with, for whichever of the values are missing from \c actual or clearly
+       *        different there.  Not set if neither is.
+       */
+      std::optional<Values> suggested = std::nullopt;
+   };
+
+   /**
+    * \brief Get the strike water in \c recipe's mash and, if that isn't right for the recipe (eg because the mash hasn't
+    *        been adjusted for it), what we would suggest instead.  Nothing is changed.
+    *
+    *        Unlike the checks in \c MashStepTableModel, this also works for a mash that is used by several recipes.
+    *
+    *        The mash thickness we aim for is the one stored on the first step (see \c Step::liquorToGristRatio_lKg).  If
+    *        there isn't one, we use \c defaultThickness_LKg rather than, as \c calculate would, the thickness that the
+    *        existing amount gives, otherwise we would always agree with the existing amount.
+    *
+    * \return \c std::nullopt if the recipe has no mash, or the first step of its mash is not an infusion.
+    */
+   static std::optional<StrikeWater> strikeWater(Recipe const & recipe);
+
+   //! How far, as a proportion, the amount of strike water has to be from our calculation before we suggest changing it
+   static constexpr double strikeWaterAmountTolerance = 0.05;
+   //! Same for the temperature of the strike water
+   static constexpr double strikeWaterTempTolerance_c = 1.0;
 
    /**
     * \brief Write the results of \c calculate back to the supplied \c Mash, which must either be the one we got the

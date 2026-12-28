@@ -776,6 +776,47 @@
                      <widget class="SmartValueDisplay" name="value_boilSg">
                      </widget>
                     </item>
+
+                    <item row="8" column="0" colspan="2">
+                     <widget class="SmartLabel" name="label_totalFermentables">
+                      <property name="contextMenuPolicy">
+                       <enum>Qt::CustomContextMenu</enum>
+                      </property>
+                      <property name="text">
+                       <string>Total Grain Bill</string>
+                      </property>
+                      <property name="buddy">
+                       <cstring>value_totalFermentables</cstring>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="8" column="2">
+                     <widget class="SmartValueDisplay" name="value_totalFermentables">
+                      <property name="toolTip">
+                       <string>Total weight of everything on the Fermentables tab below, including any sugars and extracts</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="8" column="4">
+                     <widget class="SmartLabel" name="label_grainsInMash">
+                      <property name="contextMenuPolicy">
+                       <enum>Qt::CustomContextMenu</enum>
+                      </property>
+                      <property name="text">
+                       <string>Grain in Mash</string>
+                      </property>
+                      <property name="buddy">
+                       <cstring>value_grainsInMash</cstring>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="8" column="5">
+                     <widget class="SmartValueDisplay" name="value_grainsInMash">
+                      <property name="toolTip">
+                       <string>Weight of grain in the mash, including flaked cereals, rice hulls, etc, but not sugars and extracts.  This is what the mash water is worked out from</string>
+                      </property>
+                     </widget>
+                    </item>
                     <item row="7" column="6">
                      <spacer name="spacer_boil">
                       <property name="orientation">
@@ -1158,7 +1199,16 @@
              </attribute>
              <layout class="QHBoxLayout" name="horizontalLayout_20">
               <item>
-               <widget class="QTableView" name="hopAdditionTable"/>
+               <layout class="QVBoxLayout" name="verticalLayout_hopTable">
+                <item>
+                 <widget class="QTableView" name="hopAdditionTable"/>
+                </item>
+                <item>
+                 <!-- Text is set in MainWindow::impl::updateTotalHops -->
+                 <widget class="QLabel" name="label_totalHops">
+                 </widget>
+                </item>
+               </layout>
               </item>
               <item>
                <layout class="QVBoxLayout" name="verticalLayout_hops">
@@ -1452,6 +1502,44 @@
                   <property name="sizeHint" stdset="0">
                    <size>
                     <width>40</width>
+                    <height>20</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+                <item>
+                 <!-- The spacer above can shrink to nothing, so we need another to be sure of a gap -->
+                 <spacer name="horizontalSpacer_mashStatus">
+                  <property name="orientation">
+                   <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeType">
+                   <enum>QSizePolicy::Fixed</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>12</width>
+                    <height>20</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+                <item>
+                 <!-- Text and tooltip are set in MainWindow::impl::updateStrikeWater -->
+                 <widget class="QLabel" name="label_strikeWater">
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="horizontalSpacer_strikeWater">
+                  <property name="orientation">
+                   <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeType">
+                   <enum>QSizePolicy::Fixed</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>12</width>
                     <height>20</height>
                    </size>
                   </property>

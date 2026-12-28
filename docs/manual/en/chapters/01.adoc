@@ -114,7 +114,8 @@ catalogue.  (Alternatively, drag fermentables from the tree on the left onto the
 For the Best Bitter, add Maris Otter and a medium crystal malt, eg *Caramel/Crystal Malt – 60L*.  New additions start
 with no amount, so double-click in the *Amount* column to set one.  As you do, the OG, colour and ABV on the Recipe tab
 update.  Aim for something like 92% pale malt and 8% crystal by weight, and adjust the total to put the OG in the middle
-of the style's range.
+of the style's range.  *Total Grain Bill*, on the Recipe tab, is the total weight of all the fermentables, and *Grain in
+Mash* is the part of it that goes in the mash tun (so not sugars and extracts).
 
 image::screenshots/fermentablesTab.png["The Fermentables tab",pdfwidth=100%]
 
@@ -134,7 +135,7 @@ addition, set:
 
 For the Best Bitter, add Challenger at 60 minutes for bitterness and East Kent Goldings at 15 minutes for flavour and
 aroma, and adjust the amounts to get about 35 IBU.  The *IBU/GU* scale on the Recipe tab shows how bitter the beer
-will taste relative to its strength.
+will taste relative to its strength.  The total amount of hops is shown below the table.
 
 Check the *Alpha %* column against the packet, as it varies from crop to crop.  Alpha acid belongs to the hop rather
 than to the recipe, so changing it -- here or in the hop's editor -- changes it for every recipe that uses that hop.  If
@@ -181,7 +182,9 @@ changes, eg if you add more grain or change the batch size.  This is only possib
 uses.
 
 Click btn:[Save] to close the mash editor.  Back on the Mash tab, the line next to the drop-down tells you whether the
-mash is shared with other recipes, and whether it is locked.
+mash is shared with other recipes, and whether it is locked.  Further along the same line is the amount and temperature
+of the strike water.  If these are missing, or don't suit your recipe (eg because you have changed the grain bill, or the
+mash was set up for a different recipe), {app-name} suggests what they should be.
 
 *Use mash profile in FG calculation*, on the Mash tab, makes the FG estimate allow for the mash temperatures and
 thickness, so that, eg, a hotter mash gives a higher FG.  Without it, the FG depends only on the yeast's attenuation.

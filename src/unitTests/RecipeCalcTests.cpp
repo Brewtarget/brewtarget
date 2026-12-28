@@ -45,6 +45,7 @@
 #include "database/ObjectStoreWrapper.h"
 #include "calculations/IbuMethods.h"
 #include "measurement/Measurement.h"
+#include "measurement/PhysicalConstants.h"
 #include "measurement/Unit.h"
 #include "model/Boil.h"
 #include "model/BrewLog.h"
@@ -5448,5 +5449,150 @@ void RecipeCalcTests::testPrimingSugar() {
    }
    primingSugar->setStage(RecipeAddition::Stage::Packaging);
    QCOMPARE(recipe->og(), og);
+   return;
+}
+
+void RecipeCalcTests::testGrainInMash() {
+   double constexpr thickness_LKg = 2.7;
+   double constexpr tolerance     = 0.0001;
+   using Type  = Fermentable::Type;
+   using Stage = RecipeAddition::Stage;
+
+   auto recipe = std::make_shared<Recipe>("Grain in mash test recipe");
+   ObjectStoreWrapper::insert(recipe);
+   recipe->setBatchSize_l(20.0);
+   recipe->nonOptBoil()->setPreBoilSize_l(25.0);
+
+   auto addFermentable = [&](QString const & name, Type const type, Stage const stage, double const mass_kg) {
+      auto fermentable = std::make_shared<Fermentable>(name);
+      fermentable->setType(type);
+      fermentable->setFineGrindYield_pct(70.0);
+      ObjectStoreWrapper::insert(fermentable);
+      auto addition = std::make_shared<RecipeAdditionFermentable>(name);
+      addition->setFermentable(fermentable.get());
+      addition->setStage(stage);
+      addition->setMeasure(Measurement::PhysicalQuantity::Mass);
+      addition->setQuantity(mass_kg);
+      recipe->addAddition(addition);
+      return fermentable;
+   };
+
+   addFermentable("Grain in mash test malt", Type::Grain, Stage::Mash, 4.0);
+   QVERIFY(fuzzyComp(recipe->grainsInMash_kg(), 4.0, tolerance));
+   double const maltStrikeWater_l = recipe->targetStrikeWater_l(thickness_LKg);
+   double const maltTotalWater_l  = recipe->targetTotalMashVol_l();
+
+   //
+   // 1 kg of flaked oats needs the same water whichever of the two types it has
+   //
+   auto const flakedOats = addFermentable("Grain in mash test flaked oats", Type::Other_Adjunct, Stage::Mash, 1.0);
+   for (auto const type : {Type::Other_Adjunct, Type::Grain}) {
+      flakedOats->setType(type);
+      QVERIFY(fuzzyComp(recipe->grainsInMash_kg(), 5.0, tolerance));
+      QVERIFY(fuzzyComp(recipe->grains_kg      (), 5.0, tolerance));
+      QVERIFY(fuzzyComp(recipe->targetStrikeWater_l(thickness_LKg), maltStrikeWater_l + thickness_LKg, tolerance));
+      QVERIFY(fuzzyComp(recipe->targetTotalMashVol_l(),
+                        maltTotalWater_l + PhysicalConstants::grainAbsorption_Lkg,
+                        tolerance));
+   }
+
+   //
+   // Things that dissolve don't count, even if they are in the mash
+   //
+   for (auto const type : {Type::Sugar, Type::Extract, Type::Dry_Extract, Type::Fruit, Type::Juice, Type::Honey}) {
+      addFermentable(QString{"Grain in mash test type %1"}.arg(static_cast<int>(type)), type, Stage::Mash, 0.5);
+      QVERIFY2(fuzzyComp(recipe->grainsInMash_kg(), 5.0, tolerance),
+               qPrintable(Fermentable::typeStringMapping[type]));
+   }
+
+   //
+   // Grain that isn't in the mash only counts towards the total
+   //
+   addFermentable("Grain in mash test late oats", Type::Other_Adjunct, Stage::Boil, 0.3);
+   QVERIFY(fuzzyComp(recipe->grainsInMash_kg(), 5.0, tolerance));
+   QVERIFY(fuzzyComp(recipe->grains_kg      (), 5.3, tolerance));
+   return;
+}
+
+void RecipeCalcTests::testIngredientTotals() {
+   double constexpr tolerance = 0.0001;
+   using Stage = RecipeAddition::Stage;
+
+   auto recipe = std::make_shared<Recipe>("Ingredient totals test recipe");
+   ObjectStoreWrapper::insert(recipe);
+   recipe->setBatchSize_l(20.0);
+
+   QVERIFY(fuzzyComp(recipe->totalFermentables_kg(), 0.0, tolerance));
+   QVERIFY(RecipeUtils::describeHopTotals(*recipe).isEmpty());
+
+   //
+   // The total for fermentables includes everything, whatever its type and whenever it is added.  Things measured by volume
+   // are converted.
+   //
+   auto addFermentable = [&](Fermentable::Type const type,
+                             Stage const stage,
+                             double const quantity,
+                             Measurement::PhysicalQuantity const measure) {
+      auto const name = QString{"Ingredient totals test %1"}.arg(Fermentable::typeStringMapping[type]);
+      auto fermentable = std::make_shared<Fermentable>(name);
+      fermentable->setType(type);
+      fermentable->setFineGrindYield_pct(75.0);
+      ObjectStoreWrapper::insert(fermentable);
+      auto addition = std::make_shared<RecipeAdditionFermentable>(name);
+      addition->setFermentable(fermentable.get());
+      addition->setStage(stage);
+      addition->setMeasure(measure);
+      addition->setQuantity(quantity);
+      return recipe->addAddition(addition);
+   };
+   auto const grain =
+      addFermentable(Fermentable::Type::Grain  , Stage::Mash     , 5.0, Measurement::PhysicalQuantity::Mass  );
+   addFermentable(   Fermentable::Type::Sugar  , Stage::Packaging, 0.1, Measurement::PhysicalQuantity::Mass  );
+   addFermentable(   Fermentable::Type::Extract, Stage::Boil     , 1.0, Measurement::PhysicalQuantity::Volume);
+   QVERIFY(fuzzyComp(recipe->totalFermentables_kg(),
+                     5.1 + PhysicalConstants::Density::liquidExtract_kgL,
+                     tolerance));
+   QVERIFY(fuzzyComp(recipe->grainsInMash_kg(), 5.0, tolerance));
+   grain->setQuantity(4.0);
+   QVERIFY(fuzzyComp(recipe->totalFermentables_kg(),
+                     4.1 + PhysicalConstants::Density::liquidExtract_kgL,
+                     tolerance));
+
+   //
+   // For hops, we keep mass and volume separate, and say how much is dry hop
+   //
+   auto hop = std::make_shared<Hop>("Ingredient totals test hop");
+   hop->setAlpha_pct(10.0);
+   ObjectStoreWrapper::insert(hop);
+   auto addHop = [&](Stage const stage, double const quantity, Measurement::PhysicalQuantity const measure) {
+      auto addition = std::make_shared<RecipeAdditionHop>(hop->name());
+      addition->setHop(hop.get());
+      addition->setStage(stage);
+      addition->setMeasure(measure);
+      addition->setQuantity(quantity);
+      recipe->addAddition(addition);
+      return;
+   };
+   auto const grams       = [](double const val) {
+      return Measurement::displayAmount(Measurement::Amount{val / 1000.0, Measurement::Units::kilograms}, 1);
+   };
+   auto const milliliters = [](double const val) {
+      return Measurement::displayAmount(Measurement::Amount{val / 1000.0, Measurement::Units::liters}, 1);
+   };
+
+   addHop(Stage::Boil, 0.070, Measurement::PhysicalQuantity::Mass);
+   QCOMPARE(RecipeUtils::describeHopTotals(*recipe), grams(70.0));
+
+   addHop(Stage::Fermentation, 0.040, Measurement::PhysicalQuantity::Mass);
+   addHop(Stage::Packaging   , 0.010, Measurement::PhysicalQuantity::Mass);
+   auto const totals = RecipeUtils::hopTotals(*recipe);
+   QVERIFY(fuzzyComp(totals.mass_kg  , 0.120, tolerance));
+   QVERIFY(fuzzyComp(totals.dryHop_kg, 0.050, tolerance));
+   QVERIFY(fuzzyComp(totals.volume_l , 0.0  , tolerance));
+   QCOMPARE(RecipeUtils::describeHopTotals(*recipe), QString("%1 (%2 dry hop)").arg(grams(120.0), grams(50.0)));
+
+   addHop(Stage::Boil, 0.005, Measurement::PhysicalQuantity::Volume);
+   QCOMPARE(RecipeUtils::describeHopTotals(*recipe),
+            QString("%1 (%2 dry hop) + %3").arg(grams(120.0), grams(50.0), milliliters(5.0)));
    return;
 }

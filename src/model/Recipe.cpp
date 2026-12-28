@@ -245,6 +245,7 @@ public:
       m_caloriesPerLiter     {other.pimpl->m_caloriesPerLiter     },
       m_grainsInMash_kg      {other.pimpl->m_grainsInMash_kg      },
       m_grains_kg            {other.pimpl->m_grains_kg            },
+      m_totalFermentables_kg {other.pimpl->m_totalFermentables_kg },
       m_og_fermentable       {other.pimpl->m_og_fermentable       },
       m_fg_fermentable       {other.pimpl->m_fg_fermentable       } {
       return;
@@ -912,21 +913,33 @@ public:
 
    //============================================== Calculation Functions ==============================================
    /**
-    * Calculates: m_grains_kg       = total mass of grains in recipe
-    *             m_grainsInMash_kg = total mass of grains in mash
+    * Calculates: m_grains_kg            = total mass of grains in recipe
+    *             m_grainsInMash_kg      = total mass of grains in mash
+    *             m_totalFermentables_kg = total mass of all fermentables in recipe
     *
-    * Emits changed(grains_kg), changed(grainsInMash_kg). Depends on: --.
+    * What matters for the mash (how much water it needs, how much room it takes up, etc) is everything solid that stays
+    * in the grain bed.  So, besides things whose type is "Grain", we count "Other Adjunct".  Different data sources use
+    * different types for the same things, so, eg, flaked cereals can be either.  It also includes rice hulls, which don't
+    * add any extract, but do absorb water.  Anything where Fermentable::isExistingSugar is true just dissolves or, in the
+    * case of fruit, is mostly water already.
+    *
+    * Emits changed(grains_kg), changed(grainsInMash_kg), changed(totalFermentables_kg). Depends on: --.
     */
    void recalcGrains() {
       double calculatedGrains_kg = 0.0;
       double calculatedGrainsInMash_kg = 0.0;
+      double calculatedTotalFermentables_kg = 0.0;
 
       for (auto const & fermentableAddition : this->m_self.fermentableAdditions()) {
          qDebug() << Q_FUNC_INFO << "fermentableAddition:" << *fermentableAddition;
-         if (fermentableAddition->fermentable() &&
-             fermentableAddition->fermentable()->type() == Fermentable::Type::Grain) {
-            // I wouldn't have thought you would want to measure grain by volume, but, if someone does, mass_kg() copes
-            double const mass_kg = fermentableAddition->mass_kg();
+         if (!fermentableAddition->fermentable()) {
+            continue;
+         }
+         // Note that this also copes with things measured by volume.  (I wouldn't have thought you would want to measure
+         // grain by volume, but liquid extract is another matter.)
+         double const mass_kg = fermentableAddition->mass_kg();
+         calculatedTotalFermentables_kg += mass_kg;
+         if (!fermentableAddition->fermentable()->isExistingSugar()) {
             calculatedGrains_kg += mass_kg;
             if (fermentableAddition->stage() == RecipeAddition::Stage::Mash) {
                calculatedGrainsInMash_kg += mass_kg;
@@ -954,6 +967,14 @@ public:
          if (!this->m_self.m_uninitializedCalcs) {
             emit this->m_self.changed(this->m_self.metaProperty(*PropertyNames::Recipe::grainsInMash_kg),
                                       this->m_grainsInMash_kg);
+         }
+      }
+
+      if (!qFuzzyCompare(calculatedTotalFermentables_kg, this->m_totalFermentables_kg)) {
+         this->m_totalFermentables_kg = calculatedTotalFermentables_kg;
+         if (!this->m_self.m_uninitializedCalcs) {
+            emit this->m_self.changed(this->m_self.metaProperty(*PropertyNames::Recipe::totalFermentables_kg),
+                                      this->m_totalFermentables_kg);
          }
       }
       return;
@@ -2298,6 +2319,7 @@ public:
    double        m_caloriesPerLiter     {0.0};
    double        m_grainsInMash_kg      {0.0};
    double        m_grains_kg            {0.0};
+   double        m_totalFermentables_kg {0.0};
    double        m_og_fermentable       {0.0};
    double        m_fg_fermentable       {0.0};
 
@@ -2390,6 +2412,7 @@ QString Recipe::localisedName_packagedVolume_l       () { return tr("Packaged Vo
 QString Recipe::localisedName_forcedCarbonation      () { return tr("Forced Carbonation"     ); }
 QString Recipe::localisedName_grainsInMash_kg        () { return tr("Grains In Mash"         ); }
 QString Recipe::localisedName_grains_kg              () { return tr("Grains"                 ); }
+QString Recipe::localisedName_totalFermentables_kg   () { return tr("Total Fermentables"     ); }
 QString Recipe::localisedName_hopAdditions           () { return tr("Hop Additions"          ); }
 QString Recipe::localisedName_ibuFormula             () { return tr("IBU Formula"            ); }
 QString Recipe::localisedName_IBU                    () { return tr("IBU"                    ); }
@@ -2568,6 +2591,7 @@ TypeLookup const Recipe::typeLookup {
       PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, packagedVolume_l   , packagedVolume_l  , Measurement::PhysicalQuantity::Volume    ), // Calculated, not in DB
       PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, grainsInMash_kg    , grainsInMash_kg   , Measurement::PhysicalQuantity::Mass      ), // Calculated, not in DB
       PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, grains_kg          , grains_kg         , Measurement::PhysicalQuantity::Mass      ), // Calculated, not in DB
+      PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, totalFermentables_kg, totalFermentables_kg, Measurement::PhysicalQuantity::Mass ), // Calculated, not in DB
       PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, ibuFormula         , ibuFormula        ,           NonPhysicalQuantity::Enum      ), // Cached, not in DB
       PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, IBU                , IBU               , Measurement::PhysicalQuantity::Bitterness), // Calculated, not in DB
 //      PROPERTY_TYPE_LOOKUP_ENTRY(PropertyNames::Recipe::IBUs              , Recipe::m_IBUs              ),
@@ -3655,6 +3679,7 @@ double        Recipe::finalVolume_l   () const { return this->pimpl->getCalculat
 double        Recipe::packagedVolume_l() const { return this->pimpl->getCalculated(this->pimpl->m_packagedVolume_l);}
 double        Recipe::grainsInMash_kg () const { return this->pimpl->getCalculated(this->pimpl->m_grainsInMash_kg );}
 double        Recipe::grains_kg       () const { return this->pimpl->getCalculated(this->pimpl->m_grains_kg       );}
+double        Recipe::totalFermentables_kg() const { return this->pimpl->getCalculated(this->pimpl->m_totalFermentables_kg);}
 
 double Recipe::points() const {
    return (this->og() - 1.0) * 1e3;

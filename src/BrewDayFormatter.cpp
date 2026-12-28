@@ -28,6 +28,7 @@
 #include "model/Boil.h"
 #include "model/Instruction.h"
 #include "model/Mash.h"
+#include "model/RecipeUtils.h"
 #include "model/Style.h"
 
 #ifdef MANUALLY_INCLUDE_MOC
@@ -119,6 +120,21 @@ QString BrewDayFormatter::buildTitleHtml(bool includeImage) {
            .arg(metricVolume ? tr("Estimated calories (per 33 cl)") : tr("Estimated calories (per 12 oz)"))
            .arg(Measurement::displayQuantity(recObs->caloriesPerServing_kcal(metricVolume), 0));
 
+   // seventh row: total grain bill and grain in mash
+   body += QString("<tr><td class=\"left\">%1</td><td class=\"value\">%2</td><td class=\"right\">%3</td><td class=\"value\">%4</td></tr>")
+           .arg(tr("Total Grain Bill"))
+           .arg(Measurement::displayAmount(Measurement::Amount{recObs->totalFermentables_kg(), Measurement::Units::kilograms}))
+           .arg(tr("Grain in Mash"))
+           .arg(Measurement::displayAmount(Measurement::Amount{recObs->grainsInMash_kg(), Measurement::Units::kilograms}));
+
+   // eighth row: total hops and total mash water
+   body += QString("<tr><td class=\"left\">%1</td><td class=\"value\">%2</td><td class=\"right\">%3</td><td class=\"value\">%4</td></tr>")
+           .arg(tr("Total Hops"))
+           .arg(RecipeUtils::describeHopTotals(*recObs))
+           .arg(tr("Total Mash Water"))
+           .arg(Measurement::displayAmount(Measurement::Amount{recObs->mash() ? recObs->mash()->totalMashWater_l() : 0.0,
+                                                               Measurement::Units::liters}, 1));
+
    body += "</table>";
 
    return header + body;
@@ -188,6 +204,23 @@ QList<QStringList> BrewDayFormatter::buildTitleList() {
 
    row.append(metricVolume ? tr("Estimated calories (per 33 cl)") : tr("Estimated calories (per 12 oz)"));
    row.append(Measurement::displayQuantity(recObs->caloriesPerServing_kcal(metricVolume), 0));
+   ret.append(row);
+   row.clear();
+
+   // seventh row: total grain bill and grain in mash
+   row.append(tr("Total Grain Bill"));
+   row.append(Measurement::displayAmount(Measurement::Amount{recObs->totalFermentables_kg(), Measurement::Units::kilograms}));
+   row.append(tr("Grain in Mash"));
+   row.append(Measurement::displayAmount(Measurement::Amount{recObs->grainsInMash_kg(), Measurement::Units::kilograms}));
+   ret.append(row);
+   row.clear();
+
+   // eighth row: total hops and total mash water
+   row.append(tr("Total Hops"));
+   row.append(RecipeUtils::describeHopTotals(*recObs));
+   row.append(tr("Total Mash Water"));
+   row.append(Measurement::displayAmount(Measurement::Amount{recObs->mash() ? recObs->mash()->totalMashWater_l() : 0.0,
+                                                             Measurement::Units::liters}, 1));
    ret.append(row);
    row.clear();
 

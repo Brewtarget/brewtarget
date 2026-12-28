@@ -1678,3 +1678,119 @@ void MashAutoAdjusterTests::testUndo() {
    undoStack.clear();
    return;
 }
+
+void MashAutoAdjusterTests::testStrikeWaterSuggestion() {
+   double constexpr tolerance = 0.001;
+
+   auto malt = std::make_shared<Fermentable>("Strike water suggestion test malt");
+   malt->setType(Fermentable::Type::Grain);
+   malt->setFineGrindYield_pct(80.0);
+   ObjectStoreWrapper::insert(malt);
+
+   auto makeRecipe = [&](QString const & name, double const grain_kg) {
+      auto recipe = std::make_shared<Recipe>(name);
+      ObjectStoreWrapper::insert(recipe);
+      recipe->setBatchSize_l(20.0);
+      recipe->nonOptBoil()->setPreBoilSize_l(25.0);
+      if (grain_kg > 0.0) {
+         auto addition = std::make_shared<RecipeAdditionFermentable>(name + " malt");
+         addition->setFermentable(malt.get());
+         addition->setStage(RecipeAddition::Stage::Mash);
+         addition->setMeasure(Measurement::PhysicalQuantity::Mass);
+         addition->setQuantity(grain_kg);
+         recipe->addAddition(addition);
+      }
+      return recipe;
+   };
+
+   auto recipe = makeRecipe("Strike water suggestion test recipe", 5.0);
+   QVERIFY2(!MashAutoAdjuster::strikeWater(*recipe), "No mash, so no strike water");
+
+   //
+   // A mash with no amounts, like our example profiles
+   //
+   auto mash = std::make_shared<Mash>("Strike water suggestion test mash");
+   ObjectStoreWrapper::insert(mash);
+   auto strike = std::make_shared<MashStep>("Strike");
+   strike->setType(MashStep::Type::Infusion);
+   strike->setStartTemp_c(66.0);
+   strike->setStepTime_mins(60.0);
+   mash->add(strike);
+   auto sparge = std::make_shared<MashStep>("Sparge");
+   sparge->setType(MashStep::Type::BatchSparge);
+   sparge->setStartTemp_c(75.0);
+   sparge->setStepTime_mins(15.0);
+   mash->add(sparge);
+   recipe->setMash(mash);
+
+   auto strikeWater = MashAutoAdjuster::strikeWater(*recipe);
+   QVERIFY(strikeWater);
+   QVERIFY(!strikeWater->actual.amount_l);
+   QVERIFY(strikeWater->suggested);
+   QVERIFY(strikeWater->suggested->amount_l && strikeWater->suggested->temp_c);
+   QVERIFY(fuzzyComp(*strikeWater->suggested->amount_l, 5.0 * MashAutoAdjuster::defaultThickness_LKg, tolerance));
+   QVERIFY(*strikeWater->suggested->temp_c > 66.0);
+   QVERIFY2(strike->amount_l() == 0.0, "Asking for a suggestion must not change the mash");
+
+   //
+   // An existing amount that doesn't suit the recipe, with no thickness stored.  The suggestion must not just be the
+   // existing amount.
+   //
+   strike->setAmount_l(25.0);
+   strike->setInfuseTemp_c(70.0);
+   strikeWater = MashAutoAdjuster::strikeWater(*recipe);
+   QVERIFY(strikeWater && strikeWater->suggested);
+   QVERIFY(fuzzyComp(*strikeWater->actual.amount_l    , 25.0                                          , tolerance));
+   QVERIFY(fuzzyComp(*strikeWater->actual.temp_c      , 70.0                                          , tolerance));
+   QVERIFY(fuzzyComp(*strikeWater->suggested->amount_l, 5.0 * MashAutoAdjuster::defaultThickness_LKg, tolerance));
+
+   //
+   // Once we've adjusted the mash for the recipe, there's nothing to suggest.  This includes when the user wants a thinner
+   // mash than usual.
+   //
+   for (double const thickness_LKg : {MashAutoAdjuster::defaultThickness_LKg, 3.7}) {
+      auto const result = MashAutoAdjuster::calculate(MashAutoAdjuster::Inputs::fromRecipe(*recipe),
+                                                      MashAutoAdjuster::stepsFrom(*mash),
+                                                      MashAutoAdjuster::Options{.thickness_LKg = thickness_LKg});
+      QVERIFY(result.ok());
+      MashAutoAdjuster::apply(result.steps, *mash);
+      strikeWater = MashAutoAdjuster::strikeWater(*recipe);
+      QVERIFY(strikeWater);
+      QVERIFY(fuzzyComp(*strikeWater->actual.amount_l, 5.0 * thickness_LKg, tolerance));
+      QVERIFY(!strikeWater->suggested);
+   }
+
+   //
+   // If another recipe with less grain uses the same mash, it needs less water, but the first recipe is still fine
+   //
+   auto smallerRecipe = makeRecipe("Strike water suggestion test smaller recipe", 4.0);
+   smallerRecipe->setMash(mash);
+   QCOMPARE(smallerRecipe->mash()->key(), mash->key());
+   strikeWater = MashAutoAdjuster::strikeWater(*smallerRecipe);
+   QVERIFY(strikeWater && strikeWater->suggested);
+   QVERIFY(fuzzyComp(*strikeWater->actual.amount_l    , 5.0 * 3.7, tolerance));
+   QVERIFY(fuzzyComp(*strikeWater->suggested->amount_l, 4.0 * 3.7, tolerance));
+   strikeWater = MashAutoAdjuster::strikeWater(*recipe);
+   QVERIFY(strikeWater && !strikeWater->suggested);
+
+   //
+   // If the user has pinned the amount, we only suggest a temperature
+   //
+   strike->setAmount_l(15.0);
+   strike->setAmountFixed(true);
+   strikeWater = MashAutoAdjuster::strikeWater(*recipe);
+   QVERIFY(strikeWater && strikeWater->suggested);
+   QVERIFY(!strikeWater->suggested->amount_l);
+   QVERIFY(strikeWater->suggested->temp_c);
+   QVERIFY(*strikeWater->suggested->temp_c > *strikeWater->actual.temp_c);
+
+   //
+   // With no grain, there's nothing to base a suggestion on, but we can still say what's in the mash
+   //
+   auto emptyRecipe = makeRecipe("Strike water suggestion test empty recipe", 0.0);
+   emptyRecipe->setMash(mash);
+   strikeWater = MashAutoAdjuster::strikeWater(*emptyRecipe);
+   QVERIFY(strikeWater && !strikeWater->suggested);
+   QVERIFY(fuzzyComp(*strikeWater->actual.amount_l, 15.0, tolerance));
+   return;
+}
