@@ -23,6 +23,8 @@
 
 #include <QFlags> // For Q_DECLARE_FLAGS
 
+#include "model/StockOverview.h" // For StockMatching
+
 class QString;
 class Recipe;
 
@@ -53,12 +55,18 @@ namespace StockFormatter {
     * \param batchMultiplier How many batches of the recipe the brewer wants to brew
     * \param onlyShowItemsToBuy If \c true, omit ingredients of which there is already enough in stock
     */
-   QString createStockCheckHtmlBody(Recipe const & recipe, double batchMultiplier, bool onlyShowItemsToBuy);
+   QString createStockCheckHtmlBody(Recipe const & recipe,
+                                    double batchMultiplier,
+                                    bool onlyShowItemsToBuy,
+                                    StockMatching stockMatching = StockMatching::ExactIngredient);
 
    /**
     * \brief As \c createStockCheckHtmlBody, but as a complete HTML document
     */
-   QString createStockCheckHtml(Recipe const & recipe, double batchMultiplier, bool onlyShowItemsToBuy);
+   QString createStockCheckHtml(Recipe const & recipe,
+                                double batchMultiplier,
+                                bool onlyShowItemsToBuy,
+                                StockMatching stockMatching = StockMatching::ExactIngredient);
 
 }
 

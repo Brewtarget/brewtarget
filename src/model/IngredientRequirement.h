@@ -17,14 +17,17 @@
 #define MODEL_INGREDIENTREQUIREMENT_H
 #pragma once
 
+#include <memory>
 #include <optional>
 
 #include <QDate>
 #include <QList>
+#include <QStringList>
 
 #include "measurement/Amount.h"
 #include "model/Ingredient.h"
 #include "model/Recipe.h"
+#include "model/StockOverview.h"
 #include "model/StockPurchase.h"
 #include "model/StockPurchaseBase.h" // For StockSummary
 
@@ -52,29 +55,75 @@ struct RecipeMultiple {
  *        Similarly, we do not attempt to convert between volume and mass when comparing what is needed with what is in
  *        stock (see comment on \c StockReductionResult).  But we do convert between packets and mass or volume for a
  *        \c Yeast that has a packet size (see \c StockPurchaseBase::convertAmount).
+ *
+ *        With \c StockMatching::ByName, stock of other ingredients with the same name (eg "Cascade (1)" as well as
+ *        "Cascade") also counts.  In that case, additions of different-but-same-named ingredients in the recipe(s) are
+ *        also added together, so that we don't count the same stock twice.
+ *
+ *        If the brewer has said they always have enough of an ingredient on hand (\c Ingredient::assumeAlwaysOnHand),
+ *        we assume there is always enough of it.  With \c StockMatching::ByName, this applies if any of the same-named
+ *        ingredients has that setting (as it's likely to be the brewer's own record of the ingredient that has the
+ *        setting and the recipe's that doesn't).
+ *
+ *        The member variables are public (as this is essentially a calculation result), but are only expected to be set
+ *        by \c calculate.
  */
 class IngredientRequirement {
 public:
-   //! \brief The ingredient.  This will actually be a \c Fermentable, \c Hop, \c Misc or \c Yeast.
-   Ingredient const * ingredient = nullptr;
+   /**
+    * \brief The ingredient.  This will actually be a \c Fermentable, \c Hop, \c Misc or \c Yeast.
+    *
+    *        We use shared pointers (as \c ObjectStoreTyped does), for this and the ingredient lists below, so that the
+    *        ingredients stay valid for as long as the requirement exists -- eg in a table model -- even if an ingredient
+    *        is removed from the object store in the meantime.
+    */
+   std::shared_ptr<Ingredient const> m_ingredient;
 
    //! \brief Total amount needed, in canonical units of its physical quantity
-   Measurement::Amount needed;
+   Measurement::Amount m_needed;
 
-   //! \brief Stock on hand measured in the same physical quantity as \c needed (zero if none)
-   StockSummary stock;
+   //! \brief Stock on hand measured in the same physical quantity as \c m_needed (zero if none)
+   StockSummary m_stock;
 
    //! \brief Total stock on hand (if any) in each other physical quantity that we could not convert to that of
-   //!        \c needed -- eg by volume if \c needed is by mass
-   QList<Measurement::Amount> stockInOtherMeasures;
+   //!        \c m_needed -- eg by volume if \c m_needed is by mass
+   QList<Measurement::Amount> m_stockInOtherMeasures;
 
    /**
-    * \brief If \c true, then you can only buy whole numbers of the ingredient in the physical quantity of \c needed, so
-    *        \c minimumToBuy rounds up.  At the moment, this is only the case for yeast measured in packets.  (Other
+    * \brief If \c true, then you can only buy whole numbers of the ingredient in the physical quantity of \c m_needed,
+    *        so \c minimumToBuy rounds up.  At the moment, this is only the case for yeast measured in packets.  (Other
     *        things measured by count, eg Whirlfloc tablets, can come in packs of several, so we don't try to second
     *        guess them.)
     */
-   bool buyInWholeUnits = false;
+   bool m_buyInWholeUnits = false;
+
+   /**
+    * \brief All the ingredients whose stock counts towards this requirement under the \c StockMatching rule used --
+    *        ie, \c m_ingredient (first) and, for \c StockMatching::ByName, any other non-deleted ingredients of the same
+    *        type with the same name.
+    */
+   QList<std::shared_ptr<Ingredient const>> m_matchingIngredients;
+
+   /**
+    * \brief Those of \c m_matchingIngredients, other than \c m_ingredient, that actually have some stock (on hand or on
+    *        order) -- so we can tell the brewer where the stock came from.
+    */
+   QList<std::shared_ptr<Ingredient const>> m_otherIngredientsWithStock;
+
+   /**
+    * \brief Returns \c true if the brewer has said they always have enough of this ingredient on hand (see
+    *        \c Ingredient::assumeAlwaysOnHand), in which case we assume there is always enough of it in stock.  For
+    *        \c StockMatching::ByName, this is \c true if it is set on any of \c m_matchingIngredients.
+    *
+    *        If this is \c true, \c m_stock and \c m_stockInOtherMeasures are still filled in, but are not used by
+    *        \c canCompare and \c minimumToBuy.
+    */
+   bool isAssumedAlwaysOnHand() const;
+
+   /**
+    * \brief Names of \c m_otherIngredientsWithStock, for display
+    */
+   QStringList otherIngredientsWithStockNames() const;
 
    /**
     * \brief Returns \c false if we cannot tell whether we have enough stock, because what we have in the same physical
@@ -88,9 +137,9 @@ public:
    bool canCompare() const;
 
    /**
-    * \brief The minimum amount the brewer needs to buy (in the same units as \c needed), or \c std::nullopt if we can't
-    *        tell (because \c canCompare() returned \c false).  Zero if there is already enough in stock.  If \c buyInWholeUnits is set, this is
-    *        rounded up to a whole number.
+    * \brief The minimum amount the brewer needs to buy (in the same units as \c m_needed), or \c std::nullopt if we
+    *        can't tell (because \c canCompare() returned \c false).  Zero if there is already enough in stock.  If
+    *        \c m_buyInWholeUnits is set, this is rounded up to a whole number.
     *
     *        Note that, per comments on \c StockSummary, stock that is past its best before date is counted as being in
     *        stock (and it's up to the brewer to decide whether to use it), but stock that is on order (ie not yet
@@ -99,24 +148,57 @@ public:
    std::optional<Measurement::Amount> minimumToBuy() const;
 
    /**
+    * \brief Returns \c true if there is enough stock, but only by using some that is past its best before date.  (We
+    *        count such stock as available, as it's the brewer's judgement whether to use it, but we should warn about
+    *        it.)
+    */
+   bool usesExpiredStock() const;
+
+   /**
+    * \brief Returns \c true if there is not enough stock on hand, but there will be once the stock that is on order
+    *        arrives.
+    */
+   bool enoughOnceOrdersArrive() const;
+
+   /**
     * \brief Work out the requirements for one type of ingredient across one or more recipes.
     *
     * \param IngredientClass \c Fermentable, \c Hop, \c Misc or \c Yeast
     * \param recipes The recipes we want to brew, with how many batches of each
-    * \param asOf The date at which we decide whether stock is past its best before date
+    * \param stockOverview The stock to compare against.  (When checking lots of recipes, it's much quicker to make one
+    *                      \c StockOverview and use it for all of them.)
+    * \param matching Which stock counts towards each ingredient
     *
-    * \return One entry per ingredient per physical quantity, sorted by ingredient name
+    * \return One entry per ingredient (or group of same-named ingredients for \c StockMatching::ByName) per physical
+    *         quantity, sorted by ingredient name
     */
    template<class IngredientClass>
    static QList<IngredientRequirement> calculate(QList<RecipeMultiple> const & recipes,
-                                                 QDate const & asOf = QDate::currentDate());
+                                                 StockOverview const & stockOverview,
+                                                 StockMatching const matching);
+
+   /**
+    * \brief Convenience version of the above that makes its own \c StockOverview
+    *
+    * \param intendedUseDate The date on which the brewer intends to use the stock, which is what we use to decide
+    *                        whether stock is past its best before date
+    */
+   template<class IngredientClass>
+   static QList<IngredientRequirement> calculate(QList<RecipeMultiple> const & recipes,
+                                                 QDate const & intendedUseDate = QDate::currentDate(),
+                                                 StockMatching const matching = StockMatching::ExactIngredient) {
+      return calculate<IngredientClass>(recipes, StockOverview{intendedUseDate}, matching);
+   }
 
    //! \brief Convenience version of the above for a single recipe
    template<class IngredientClass>
    static QList<IngredientRequirement> calculate(Recipe const & recipe,
                                                  double const multiplier = 1.0,
-                                                 QDate const & asOf = QDate::currentDate()) {
-      return calculate<IngredientClass>(QList<RecipeMultiple>{RecipeMultiple{&recipe, multiplier}}, asOf);
+                                                 QDate const & intendedUseDate = QDate::currentDate(),
+                                                 StockMatching const matching = StockMatching::ExactIngredient) {
+      return calculate<IngredientClass>(QList<RecipeMultiple>{RecipeMultiple{&recipe, multiplier}},
+                                        intendedUseDate,
+                                        matching);
    }
 };
 

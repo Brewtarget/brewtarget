@@ -133,9 +133,13 @@
     "xanthohumol": {
       "description": "Xanthohumol as a percentage of hop mass.\n\nXanthohumol is a natural flavonoid found in the female inflorescences of hops.  Its impact on beer taste is not as significant as that of alpha acids or essential oils, but it may contribute to the overall complexity and subtle nuances in beer flavors.  (Xanthohumol has also been the subject of considerable research for its potential health benefits, but typically in quantities far exceeding any amount that could be obtained by ordinary dietary intake.)",
       "$ref": "Measurement.beer.schema#/$defs/PercentageSimple"
-    }
+    },
     // BeerJSON and BeerXML have `inventory` here, but we prefer to keep inventory separate and more detailed via
-    // StockPurchaseHop and StockUseHop
+    // StockPurchaseHop and StockUseHop.  However, see StockPurchase.beer.schema for assume_always_on_hand.
+    "assume_always_on_hand": {
+      "x-since": "1.3.0",
+      "$ref": "StockPurchase.beer.schema#/$defs/AssumeAlwaysOnHand"
+    }
   },
   "required": [
     "name",

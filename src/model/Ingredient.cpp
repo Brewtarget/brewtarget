@@ -24,14 +24,15 @@
 #endif
 
 QString Ingredient::localisedName() { return tr("Ingredient"); }
+QString Ingredient::localisedName_assumeAlwaysOnHand() { return tr("Assume Always On Hand"); }
 QString Ingredient::localisedName_totalInventory(){ return tr("Total Inventory"); }
 
 TypeLookup const Ingredient::typeLookup {
    "Ingredient",
    {
-      // Empty list - for now at least.  (We can't do PropertyNames::Ingredient::totalInventory here because the
-      // QuantityFieldType value for it depends on the Ingredient subclass.  Hence, it is instead done in
-      // IngredientBase.
+      PROPERTY_TYPE_LOOKUP_ENTRY(Ingredient, assumeAlwaysOnHand, m_assumeAlwaysOnHand, BOOL_INFO_NO_YES),
+      // (We can't do PropertyNames::Ingredient::totalInventory here because the QuantityFieldType value for it depends
+      // on the Ingredient subclass.  Hence, it is instead done in IngredientBase.)
    },
    // Parent classes lookup
    {&OutlineableNamedEntity::typeLookup}
@@ -39,24 +40,37 @@ TypeLookup const Ingredient::typeLookup {
 static_assert(std::is_base_of<OutlineableNamedEntity, Ingredient>::value);
 
 Ingredient::Ingredient(QString const & name) :
-   OutlineableNamedEntity{name} {
+   OutlineableNamedEntity{name},
+   m_assumeAlwaysOnHand{false} {
 
    CONSTRUCTOR_END
    return;
 }
 
 Ingredient::Ingredient(NamedParameterBundle const & namedParameterBundle) :
-   OutlineableNamedEntity{namedParameterBundle} {
+   OutlineableNamedEntity{namedParameterBundle},
+   // Not set in serialized files (it's not in BeerXML, BeerJSON or dotBeer), so we need a default
+   SET_REGULAR_FROM_NPB(m_assumeAlwaysOnHand, namedParameterBundle, PropertyNames::Ingredient::assumeAlwaysOnHand, false) {
 
    CONSTRUCTOR_END
    return;
 }
 
 Ingredient::Ingredient(Ingredient const & other) :
-   OutlineableNamedEntity{other} {
+   OutlineableNamedEntity{other},
+   m_assumeAlwaysOnHand{other.m_assumeAlwaysOnHand} {
 
    CONSTRUCTOR_END
    return;
 }
 
 Ingredient::~Ingredient() = default;
+
+bool Ingredient::assumeAlwaysOnHand() const {
+   return this->m_assumeAlwaysOnHand;
+}
+
+void Ingredient::setAssumeAlwaysOnHand(bool const val) {
+   SET_AND_NOTIFY(PropertyNames::Ingredient::assumeAlwaysOnHand, this->m_assumeAlwaysOnHand, val);
+   return;
+}

@@ -49,6 +49,19 @@
       </widget>
      </item>
      <item>
+      <widget class="QCheckBox" name="checkBox_matchByName">
+       <property name="toolTip">
+        <string>Count stock of other ingredients with the same name (eg stock of "Cascade (2)" counts towards "Cascade").  This is useful when recipes imported from files use their own copies of ingredients.</string>
+       </property>
+       <property name="text">
+        <string>Match ingredients by name</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
       <widget class="QCheckBox" name="checkBox_onlyToBuy">
        <property name="toolTip">
         <string>Hide ingredients of which you already have enough in stock</string>

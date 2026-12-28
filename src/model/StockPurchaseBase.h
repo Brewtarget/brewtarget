@@ -479,47 +479,73 @@ public:
     *        non-zero stock on hand or on order are included in the result.
     *
     * \param ingredient
-    * \param asOf The date at which we decide whether stock is past its best before date.  (This is a parameter mainly
-    *             to make testing easier.)
+    * \param intendedUseDate The date on which the brewer intends to use the stock, which is what we use to decide
+    *                        whether stock is past its best before date.  (This is a parameter mainly to make testing
+    *                        easier.)
     */
    static QMap<Measurement::PhysicalQuantity, StockSummary> getStockByMeasure(
       IngredientClass const & ingredient,
-      QDate const & asOf = QDate::currentDate()
+      QDate const & intendedUseDate = QDate::currentDate()
    ) {
       QMap<Measurement::PhysicalQuantity, StockSummary> result;
-      for (Derived const * purchase : getUnexhaustedPurchases(ingredient)) {
-         Measurement::Amount const remaining = purchase->amountRemaining().toCanonical();
-         Measurement::PhysicalQuantity const physicalQuantity = remaining.unit->getPhysicalQuantity();
-         if (!result.contains(physicalQuantity)) {
-            result.insert(physicalQuantity, StockSummary{physicalQuantity});
-         }
-         StockSummary & summary = result[physicalQuantity];
-         summary.total.quantity += remaining.quantity;
-         std::optional<QDate> const bestBefore = purchase->dateBestBefore();
-         if (bestBefore && *bestBefore < asOf) {
-            summary.expired.quantity += remaining.quantity;
-         }
-      }
-
-      //
-      // Stock on order has nothing remaining (because nothing has been received), so it's not in the purchases above
-      //
       int const ingredientKey = ingredient.key();
-      auto const purchasesOnOrder = ObjectStoreWrapper::findAllMatching<Derived>(
-         [ingredientKey](Derived const * sp) {
-            return !sp->deleted() && ingredientKey == sp->ingredientId() && sp->isOnOrder();
-         }
+      auto const purchases = ObjectStoreWrapper::findAllMatching<Derived>(
+         [ingredientKey](Derived const * sp) { return ingredientKey == sp->ingredientId(); }
       );
-      for (auto const & purchase : purchasesOnOrder) {
-         // isOnOrder() means amountOrdered() is set
-         Measurement::Amount const onOrder = purchase->amountOrdered()->toCanonical();
-         Measurement::PhysicalQuantity const physicalQuantity = onOrder.unit->getPhysicalQuantity();
-         if (!result.contains(physicalQuantity)) {
-            result.insert(physicalQuantity, StockSummary{physicalQuantity});
-         }
-         result[physicalQuantity].onOrder.quantity += onOrder.quantity;
+      for (Derived const * purchase : purchases) {
+         purchase->addToStockByMeasure(result, intendedUseDate);
       }
       return result;
+   }
+
+   /**
+    * \brief Add this purchase to a summary of stock (as returned by \c getStockByMeasure).  This is the one place where
+    *        we decide how a purchase counts towards stock, so that \c getStockByMeasure and \c StockTotal (and
+    *        therefore \c StockOverview, which does all ingredients at once) always agree:
+    *           - Deleted purchases don't count at all
+    *           - A purchase that is on order (see \c isOnOrder) counts towards \c StockSummary::onOrder
+    *           - Otherwise, whatever is remaining from the purchase counts towards \c StockSummary::total (and also
+    *             towards \c StockSummary::expired if the purchase is past its best before date)
+    *
+    * \param stockByMeasure The summary to add to.  A new entry is created for the purchase's physical quantity if
+    *                       needed, but only if the purchase actually adds something.
+    * \param intendedUseDate The date on which the brewer intends to use the stock, which is what we use to decide
+    *                        whether stock is past its best before date
+    */
+   void addToStockByMeasure(QMap<Measurement::PhysicalQuantity, StockSummary> & stockByMeasure,
+                            QDate const & intendedUseDate) const {
+      Derived const & purchase = this->derived();
+      if (purchase.deleted()) {
+         return;
+      }
+
+      auto summaryFor = [&stockByMeasure](Measurement::PhysicalQuantity const physicalQuantity) -> StockSummary & {
+         if (!stockByMeasure.contains(physicalQuantity)) {
+            stockByMeasure.insert(physicalQuantity, StockSummary{physicalQuantity});
+         }
+         return stockByMeasure[physicalQuantity];
+      };
+
+      if (purchase.isOnOrder()) {
+         // Stock on order has nothing remaining (because nothing has been received).  isOnOrder() means
+         // amountOrdered() is set.
+         Measurement::Amount const onOrder = purchase.amountOrdered()->toCanonical();
+         summaryFor(onOrder.unit->getPhysicalQuantity()).onOrder.quantity += onOrder.quantity;
+         return;
+      }
+
+      Measurement::Amount const remaining = purchase.amountRemaining().toCanonical();
+      if (qFuzzyIsNull(remaining.quantity)) {
+         // Skip ~0.0 amounts -- same as getUnexhaustedPurchases
+         return;
+      }
+      StockSummary & summary = summaryFor(remaining.unit->getPhysicalQuantity());
+      summary.total.quantity += remaining.quantity;
+      std::optional<QDate> const bestBefore = purchase.dateBestBefore();
+      if (bestBefore && *bestBefore < intendedUseDate) {
+         summary.expired.quantity += remaining.quantity;
+      }
+      return;
    }
 
    /**

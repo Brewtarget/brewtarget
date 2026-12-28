@@ -138,6 +138,9 @@ namespace {
       "RecipeAdditionYeast::attenuation_pct", "RecipeAdditionYeast::cellCountBillions",
       "RecipeAdditionYeast::timesCultured",
       "Water::alkalinityAsHCO3", "Water::alkalinity_ppm",
+      // How the brewer manages their stock, rather than anything about the ingredient -- see Ingredient.h
+      "Fermentable::assumeAlwaysOnHand", "Hop::assumeAlwaysOnHand", "Misc::assumeAlwaysOnHand",
+      "Yeast::assumeAlwaysOnHand",
    };
 
    QSet<QString> const notCopied {
@@ -179,6 +182,9 @@ namespace {
       "Recipe::wortClarity",
       "Water::alkalinityAsHCO3", "Water::alkalinity_ppm",
       "Yeast::packetSizeQuantity",
+      // Our own extension (in dotBeer but not BeerJSON) -- see comment in Ingredient.h
+      "Fermentable::assumeAlwaysOnHand", "Hop::assumeAlwaysOnHand", "Misc::assumeAlwaysOnHand",
+      "Yeast::assumeAlwaysOnHand",
    };
 
    /**

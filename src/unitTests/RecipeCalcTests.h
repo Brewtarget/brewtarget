@@ -125,6 +125,13 @@ private slots:
    void testStockCheck();
 
    /**
+    * \brief Check the "Brew-Ready Beers" calculations (see \c RecipeStockStatus and \c StockOverview): matching stock to
+    *        ingredients by name, ingredients that are assumed always to be on hand, stock past its best before date,
+    *        stock on order, which recipes are included, and the order of the results.
+    */
+   void testBrewReadyBeers();
+
+   /**
     * \brief Check that, for a yeast with a packet size, we convert between packets and mass when checking and using
     *        stock (and that we don't when there's no packet size).
     */

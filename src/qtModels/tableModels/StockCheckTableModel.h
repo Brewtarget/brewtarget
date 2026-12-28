@@ -23,6 +23,7 @@
 #include <QList>
 #include <QPointer>
 #include <QString>
+#include <QStringList>
 
 #include "measurement/Measurement.h"
 #include "measurement/SystemOfMeasurement.h"
@@ -84,6 +85,9 @@ public:
    //! \brief Set whether to hide rows where there is already enough in stock.  Does not call \c refresh().
    void setOnlyShowItemsToBuy(bool const onlyShowItemsToBuy);
 
+   //! \brief Set which stock counts towards each ingredient (see \c StockMatching).  Does not call \c refresh().
+   void setStockMatching(StockMatching const stockMatching);
+
    //! \brief Recalculate everything
    void refresh();
 
@@ -110,6 +114,9 @@ public:
 
    //! \brief Whether we are hiding rows where there is already enough in stock
    bool onlyShowItemsToBuy() const;
+
+   //! \brief Which stock counts towards each ingredient
+   StockMatching stockMatching() const;
 
    /**
     * \brief Whether the user can choose units and decimal places for the given column (ie whether it is one of the
@@ -155,13 +162,16 @@ public:
 private:
    struct Row {
       IngredientType        ingredientType;
-      IngredientRequirement requirement;
       /**
-       * We take a copy of the ingredient name when we calculate the row, so that we never need to dereference
-       * \c requirement.ingredient after that point.  (The ingredient could get deleted before we get round to
-       * refreshing.)
+       * Note that \c IngredientRequirement holds shared pointers to the ingredients, so it's safe to look at them even if
+       * one gets deleted before we get round to refreshing.
        */
-      QString               ingredientName;
+      IngredientRequirement requirement;
+
+      //! \brief Does this row need the brewer to buy something?
+      bool needsBuying() const;
+      //! \brief Should this row be shown when we're only showing items to buy?
+      bool showWhenOnlyItemsToBuy() const;
    };
 
    QString notes(Row const & row) const;
@@ -172,6 +182,7 @@ private:
    QPointer<Recipe const> m_recipe;
    double                 m_batchMultiplier    = 1.0;
    bool                   m_onlyShowItemsToBuy = false;
+   StockMatching          m_stockMatching      = StockMatching::ByName;
 
    //! All the rows, including any we are hiding
    QList<Row> m_allRows;

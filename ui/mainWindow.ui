@@ -1724,6 +1724,8 @@
     <addaction name="actionStrikeWater_Calculator"/>
     <addaction name="actionAncestors"/>
     <addaction name="actionTimers"/>
+    <addaction name="separator"/>
+    <addaction name="actionBrewReadyBeers"/>
    </widget>
    <widget class="QMenu" name="menuRecipe">
     <property name="title">
@@ -1809,6 +1811,7 @@
    <addaction name="actionStrikeWater_Calculator"/>
    <addaction name="actionAncestors"/>
    <addaction name="actionTimers"/>
+   <addaction name="actionBrewReadyBeers"/>
    <addaction name="separator"/>
    <!-- Same actions as on Recipe menu -->
    <addaction name="action_brewit"/>
@@ -2280,6 +2283,18 @@
    </property>
   </action>
 
+  <action name="actionBrewReadyBeers">
+   <property name="icon">
+    <iconset resource="../resources.qrc">
+     <normaloff>:/images/iconBrewReadyBeers.svg</normaloff>:/images/iconBrewReadyBeers.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Brew-Ready Beers</string>
+   </property>
+   <property name="toolTip">
+    <string>Brew-Ready Beers: recipes for the ingredients you have on hand</string>
+   </property>
+  </action>
   <action name="actionInventory">
    <property name="icon">
     <iconset resource="../resources.qrc">

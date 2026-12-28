@@ -219,7 +219,6 @@ namespace {
          {ObjectStore::FieldType::String, {"origin"                   }, PropertyNames::Fermentable::origin                    },
          {ObjectStore::FieldType::Double, {"protein"                  }, PropertyNames::Fermentable::protein_pct               },
          {ObjectStore::FieldType::Bool  , {"recommend_mash"           }, PropertyNames::Fermentable::recommendMash             },
-         // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞
          {ObjectStore::FieldType::Enum  , {"grain_group"              }, PropertyNames::Fermentable::grainGroup                , &Fermentable::grainGroupStringMapping},
          {ObjectStore::FieldType::String, {"producer"                 }, PropertyNames::Fermentable::producer                  },
          {ObjectStore::FieldType::String, {"product_id"               }, PropertyNames::Fermentable::productId                 },
@@ -240,10 +239,9 @@ namespace {
          {ObjectStore::FieldType::Double, {"fan_ppm"                  }, PropertyNames::Fermentable::fan_ppm                   },
          {ObjectStore::FieldType::Double, {"fermentability_pct"       }, PropertyNames::Fermentable::fermentability_pct        },
          {ObjectStore::FieldType::Double, {"beta_glucan_ppm"          }, PropertyNames::Fermentable::betaGlucan_ppm            },
-         //
          {ObjectStore::FieldType::Double, {"lactic_acid_by_weight_pct"}, PropertyNames::Fermentable::lacticAcidByWeight_pct    },
          {ObjectStore::FieldType::Double, {"fermentable_fraction_pct" }, PropertyNames::Fermentable::fermentableFraction_pct   },
-
+         {ObjectStore::FieldType::Bool  , {"assume_always_on_hand"    }, PropertyNames::Ingredient::assumeAlwaysOnHand         },
       },
       {&NAMED_ENTITY_COMMON_FIELDS}
    };
@@ -272,7 +270,6 @@ namespace {
          {ObjectStore::FieldType::String, {"origin"                }, PropertyNames::Hop::origin                            },
          {ObjectStore::FieldType::String, {"substitutes"           }, PropertyNames::Hop::substitutes                       },
          {ObjectStore::FieldType::Enum  , {"htype"                 }, PropertyNames::Hop::type                              , &Hop::typeStringMapping},
-         // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞
          {ObjectStore::FieldType::String, {"producer"              }, PropertyNames::Hop::producer                          },
          {ObjectStore::FieldType::String, {"product_id"            }, PropertyNames::Hop::productId                         },
          {ObjectStore::FieldType::String, {"year"                  }, PropertyNames::Hop::year                              },
@@ -286,6 +283,7 @@ namespace {
          {ObjectStore::FieldType::Double, {"pinene_pct"            }, PropertyNames::Hop::pinene_pct                        },
          {ObjectStore::FieldType::Double, {"polyphenols_pct"       }, PropertyNames::Hop::polyphenols_pct                   },
          {ObjectStore::FieldType::Double, {"xanthohumol_pct"       }, PropertyNames::Hop::xanthohumol_pct                   },
+         {ObjectStore::FieldType::Bool  , {"assume_always_on_hand" }, PropertyNames::Ingredient::assumeAlwaysOnHand         },
       },
       {&NAMED_ENTITY_COMMON_FIELDS}
    };
@@ -442,17 +440,16 @@ namespace {
    template<> ObjectStore::TableDefinition const PRIMARY_TABLE<Misc> {
       "misc",
       {
-         {ObjectStore::FieldType::Int   , {"id"                      }, PropertyNames::NamedEntity::key           },
+         {ObjectStore::FieldType::Int   , {"id"                      }, PropertyNames::NamedEntity::key              },
          {ObjectStore::FieldType::Int   , {"contained_in_folder_id"  }, PropertyNames::FolderPropertyBase::containedInFolderId, &PRIMARY_TABLE<Folder<Misc>>},
-         {ObjectStore::FieldType::Enum  , {"mtype"                   }, PropertyNames::Misc::type                 , &Misc::typeStringMapping},
-         {ObjectStore::FieldType::String, {"use_for"                 }, PropertyNames::Misc::useFor               },
-         {ObjectStore::FieldType::String, {"notes"                   }, PropertyNames::Misc::notes                },
-         // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞
-         {ObjectStore::FieldType::String, {"producer"                }, PropertyNames::Misc::producer             },
-         {ObjectStore::FieldType::String, {"product_id"              }, PropertyNames::Misc::productId            },
-         // Below added for migration of Salt to Misc
-         {ObjectStore::FieldType::Enum  , {"water_agent_type"        }, PropertyNames::Misc::waterAgentType       , &Misc::waterAgentTypeStringMapping},
-         {ObjectStore::FieldType::Double, {"water_agent_percent_acid"}, PropertyNames::Misc::waterAgentPercentAcid},
+         {ObjectStore::FieldType::Enum  , {"mtype"                   }, PropertyNames::Misc::type                    , &Misc::typeStringMapping},
+         {ObjectStore::FieldType::String, {"use_for"                 }, PropertyNames::Misc::useFor                  },
+         {ObjectStore::FieldType::String, {"notes"                   }, PropertyNames::Misc::notes                   },
+         {ObjectStore::FieldType::String, {"producer"                }, PropertyNames::Misc::producer                },
+         {ObjectStore::FieldType::String, {"product_id"              }, PropertyNames::Misc::productId               },
+         {ObjectStore::FieldType::Enum  , {"water_agent_type"        }, PropertyNames::Misc::waterAgentType          , &Misc::waterAgentTypeStringMapping},
+         {ObjectStore::FieldType::Double, {"water_agent_percent_acid"}, PropertyNames::Misc::waterAgentPercentAcid   },
+         {ObjectStore::FieldType::Bool  , {"assume_always_on_hand"   }, PropertyNames::Ingredient::assumeAlwaysOnHand},
       },
       {&NAMED_ENTITY_COMMON_FIELDS}
    };
@@ -542,7 +539,6 @@ namespace {
          {ObjectStore::FieldType::String, {"laboratory"                  }, PropertyNames::Yeast::laboratory                      },
          {ObjectStore::FieldType::String, {"notes"                       }, PropertyNames::Yeast::notes                           },
          {ObjectStore::FieldType::String, {"product_id"                  }, PropertyNames::Yeast::productId                       }, // Manufacturer's product ID, so, unlike other blah_id fields, not a foreign key!
-         // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞
          {ObjectStore::FieldType::Double, {"alcohol_tolerance_pct"       }, PropertyNames::Yeast::alcoholTolerance_pct            },
          {ObjectStore::FieldType::Double, {"attenuation_min_pct"         }, PropertyNames::Yeast::attenuationMin_pct              },
          {ObjectStore::FieldType::Double, {"attenuation_max_pct"         }, PropertyNames::Yeast::attenuationMax_pct              },
@@ -553,9 +549,9 @@ namespace {
          {ObjectStore::FieldType::Bool  , {"killer_producing_k28_toxin"  }, PropertyNames::Yeast::killerProducingK28Toxin         },
          {ObjectStore::FieldType::Bool  , {"killer_producing_klus_toxin" }, PropertyNames::Yeast::killerProducingKlusToxin        },
          {ObjectStore::FieldType::Bool  , {"killer_neutral"              }, PropertyNames::Yeast::killerNeutral                   },
-         // ⮜⮜⮜ All below are our own extensions -- ie not in BeerXML or BeerJSON ⮞⮞⮞
          {ObjectStore::FieldType::Double, {"packet_size_quantity"        }, PropertyNames::Yeast::packetSizeQuantity              },
          {ObjectStore::FieldType::Unit  , {"packet_size_unit"            }, PropertyNames::Yeast::packetSizeUnit                  , &Measurement::Units::unitStringMapping},
+         {ObjectStore::FieldType::Bool  , {"assume_always_on_hand"       }, PropertyNames::Ingredient::assumeAlwaysOnHand         },
       },
       {&NAMED_ENTITY_COMMON_FIELDS}
    };

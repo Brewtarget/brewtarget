@@ -29,6 +29,7 @@ namespace {
       {JsonRecordDefinition::FieldType::Double                    , QObject::tr("Double"                        )},
       {JsonRecordDefinition::FieldType::String                    , QObject::tr("String"                        )},
       {JsonRecordDefinition::FieldType::Enum                      , QObject::tr("Enum"                          )},
+      {JsonRecordDefinition::FieldType::Flag                      , QObject::tr("Flag"                          )},
       {JsonRecordDefinition::FieldType::Record                    , QObject::tr("Record"                        )},
       {JsonRecordDefinition::FieldType::ListOfRecords             , QObject::tr("List-Of-Records"               )},
       {JsonRecordDefinition::FieldType::Date                      , QObject::tr("Date"                          )},

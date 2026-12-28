@@ -43,17 +43,18 @@ MiscEditor::MiscEditor(QWidget * parent, QString const editorName) :
       // Note that we do not need to store the value of comboBox_amountType.  It merely controls the available unit for
       // lineEdit_inventory
       //
-      EDITOR_FIELD_NORM(Misc, label_name      , lineEdit_name      , NamedEntity::name         ),
-      EDITOR_FIELD_NORM(Misc, label_totalInventory, display_totalInventory, Ingredient::totalInventory, 1, WhenToWriteField::Never),
-      EDITOR_FIELD_ENUM(Misc, label_type      , comboBox_type      , Misc::type                ),
-      EDITOR_FIELD_NORM(Misc, tab_useFor      , textEdit_useFor    , Misc::useFor              ),
-      EDITOR_FIELD_NORM(Misc, tab_notes       , textEdit_notes     , Misc::notes               ),
+      EDITOR_FIELD_NORM(Misc, label_name                 , lineEdit_name                 , NamedEntity::name             ),
+      EDITOR_FIELD_NORM(Misc, label_totalInventory       , display_totalInventory        , Ingredient::totalInventory    , 1, WhenToWriteField::Never),
+      EDITOR_FIELD_NORM(Misc, label_assumeAlwaysOnHand   , checkBox_assumeAlwaysOnHand   , Ingredient::assumeAlwaysOnHand),
+      EDITOR_FIELD_ENUM(Misc, label_type                 , comboBox_type                 , Misc::type                    ),
+      EDITOR_FIELD_NORM(Misc, tab_useFor                 , textEdit_useFor               , Misc::useFor                  ),
+      EDITOR_FIELD_NORM(Misc, tab_notes                  , textEdit_notes                , Misc::notes                   ),
       // ⮜⮜⮜ All below added for BeerJSON support ⮞⮞⮞
-      EDITOR_FIELD_NORM(Misc, label_producer  , lineEdit_producer  , Misc::producer            ),
-      EDITOR_FIELD_NORM(Misc, label_productId , lineEdit_productId , Misc::productId           ),
+      EDITOR_FIELD_NORM(Misc, label_producer             , lineEdit_producer             , Misc::producer                ),
+      EDITOR_FIELD_NORM(Misc, label_productId            , lineEdit_productId            , Misc::productId               ),
       // Moved from Salt
-      EDITOR_FIELD_ENUM(Misc, label_waterAgentType       , comboBox_waterAgentType       , Misc::waterAgentType       ),
-      EDITOR_FIELD_NORM(Misc, label_waterAgentPercentAcid, lineEdit_waterAgentPercentAcid, Misc::waterAgentPercentAcid, 1),
+      EDITOR_FIELD_ENUM(Misc, label_waterAgentType       , comboBox_waterAgentType       , Misc::waterAgentType          ),
+      EDITOR_FIELD_NORM(Misc, label_waterAgentPercentAcid, lineEdit_waterAgentPercentAcid, Misc::waterAgentPercentAcid   , 1),
    });
 
    connect(this->comboBox_type          , &QComboBox::currentIndexChanged, this, &MiscEditor::hideOrShowWaterAgentFields);

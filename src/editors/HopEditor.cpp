@@ -50,6 +50,7 @@ HopEditor::HopEditor(QWidget * parent, QString const editorName) :
       EDITOR_FIELD_NORM(Hop, label_alphaMin          , lineEdit_alphaMin          , Hop::alphaMin_pct         , 1),
       EDITOR_FIELD_NORM(Hop, label_alphaMax          , lineEdit_alphaMax          , Hop::alphaMax_pct         , 1),
       EDITOR_FIELD_NORM(Hop, label_totalInventory    , display_totalInventory     , Ingredient::totalInventory, 1, WhenToWriteField::Never),
+      EDITOR_FIELD_NORM(Hop, label_assumeAlwaysOnHand, checkBox_assumeAlwaysOnHand, Ingredient::assumeAlwaysOnHand),
       EDITOR_FIELD_NORM(Hop, label_beta              , lineEdit_beta              , Hop::beta_pct             , 1),
       EDITOR_FIELD_NORM(Hop, label_betaMin           , lineEdit_betaMin           , Hop::betaMin_pct          , 1),
       EDITOR_FIELD_NORM(Hop, label_betaMax           , lineEdit_betaMax           , Hop::betaMax_pct          , 1),

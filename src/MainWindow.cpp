@@ -78,6 +78,7 @@
 #include "Application.h"
 #include "BrewLogWidget.h"
 #include "BeerColorWidget.h"
+#include "BrewReadyBeersWindow.h"
 #include "BtDatePopup.h"
 #include "BtHorizontalTabs.h"
 #include "BtTabWidget.h"
@@ -422,6 +423,7 @@ public:
       m_aboutDialog                = std::make_unique<AboutDialog               >(&m_self);
       m_helpDialog                 = std::make_unique<HelpDialog                >(&m_self);
       m_stockWindow                = std::make_unique<StockWindow               >(&m_self);
+      m_brewReadyBeersWindow       = std::make_unique<BrewReadyBeersWindow      >(&m_self);
       m_optionDialog               = std::make_unique<OptionDialog              >(&m_self);
       m_recipeScaler               = std::make_unique<ScaleRecipeTool           >(&m_self);
       m_recipeFormatter            = std::make_unique<RecipeFormatter           >(&m_self);
@@ -1280,6 +1282,7 @@ public:
    std::unique_ptr<ScaleRecipeTool      > m_recipeScaler         ;
    std::unique_ptr<StrikeWaterDialog    > m_strikeWaterDialog    ;
    std::unique_ptr<StockWindow          > m_stockWindow          ;
+   std::unique_ptr<BrewReadyBeersWindow > m_brewReadyBeersWindow ;
    std::unique_ptr<TimerMainDialog      > m_timerMainDialog      ;
 
    QString highSS, lowSS, goodSS, boldSS; // Palette replacements
@@ -1721,6 +1724,7 @@ void MainWindow::restoreSavedState() {
 
    PersistentSettings::restoreGeometry(PersistentSettings::Names::geometry_optionsDialog, *this->pimpl->m_optionDialog);
    PersistentSettings::restoreGeometry(PersistentSettings::Names::geometry_stockWindow  , *this->pimpl->m_stockWindow);
+   PersistentSettings::restoreGeometry(PersistentSettings::Names::geometry_brewReadyBeersWindow, *this->pimpl->m_brewReadyBeersWindow);
    this->pimpl->m_stockWindow->restoreUiState();
    return;
 }
@@ -1784,6 +1788,26 @@ void MainWindow::setupTriggers() {
    connect(actionRefractometer_Tools       , &QAction::triggered, this->pimpl->m_refractoDialog.get()       , &QWidget::show                     ); // > Tools > Refractometer Tools
    connect(actionPitch_Rate_Calculator     , &QAction::triggered, this                                      , &MainWindow::showPitchDialog       ); // > Tools > Pitch Rate Calculator
    connect(actionTimers                    , &QAction::triggered, this->pimpl->m_timerMainDialog.get()      , &QWidget::show                     ); // > Tools > Timers
+   connect(actionBrewReadyBeers            , &QAction::triggered, this->pimpl->m_brewReadyBeersWindow.get() , &QWidget::show                     ); // > Tools > Brew-Ready Beers
+   //
+   // When the user double-clicks a recipe in the "Brew-Ready Beers" window, we show it on its Stock Check tab, using
+   // the same rule for matching stock to ingredients as in the window, so the two agree.
+   //
+   connect(this->pimpl->m_brewReadyBeersWindow.get(), &BrewReadyBeersWindow::recipeChosen, this, [this](Recipe * recipe) {
+      if (!recipe) {
+         return;
+      }
+      this->setTreeSelection(this->treeView_recipe->findElement(recipe));
+      this->setRecipe(recipe);
+      this->stockCheckWidget->setStockMatching(
+         this->pimpl->m_brewReadyBeersWindow->checkBox_matchByName->isChecked() ? StockMatching::ByName :
+                                                                                StockMatching::ExactIngredient
+      );
+      this->tabWidget_recipeView->setCurrentWidget(this->tab_stockCheck);
+      this->raise();
+      this->activateWindow();
+      return;
+   });
    connect(actionAncestors                 , &QAction::triggered, this                                      , &MainWindow::setAncestor           ); // > Tools > Ancestors
    connect(actionDeleteSelected            , &QAction::triggered, this                                      , &MainWindow::deleteSelected        );
    //
@@ -3207,6 +3231,7 @@ void MainWindow::closeEvent(QCloseEvent* /*event*/) {
 
    PersistentSettings::saveGeometry(PersistentSettings::Names::geometry_optionsDialog, *this->pimpl->m_optionDialog);
    PersistentSettings::saveGeometry(PersistentSettings::Names::geometry_stockWindow  , *this->pimpl->m_stockWindow);
+   PersistentSettings::saveGeometry(PersistentSettings::Names::geometry_brewReadyBeersWindow, *this->pimpl->m_brewReadyBeersWindow);
    this->pimpl->m_stockWindow->saveUiState();
 
    // After unloading the database, can't make any more queries to it, so first

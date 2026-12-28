@@ -83,6 +83,7 @@
       <file alias="images/hydrometer.svg"            >images/hydrometer.svg</file>
       <file alias="images/iconAlcoholPct.svg"        >images/iconAlcoholPct.svg</file>
       <file alias="images/iconBoil.svg"              >images/iconBoil.svg</file>
+      <file alias="images/iconBrewReadyBeers.svg"    >images/iconBrewReadyBeers.svg</file>
       <file alias="images/iconFermentation.svg"      >images/iconFermentation.svg</file>
       <file alias="images/iconGravityCorrection.svg" >images/iconGravityCorrection.svg</file>
       <file alias="images/iconInventory.svg"         >images/iconInventory.svg</file>

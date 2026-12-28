@@ -628,6 +628,76 @@ Ar labo peles pogu varat izvēlēties mērvienības.</translation>
     </message>
 </context>
 <context>
+    <name>BrewReadyBeersTableModel</name>
+    <message>
+        <source>Can brew</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Can brew once orders arrive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Can&apos;t tell</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Missing ingredients</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Uses stock past best before date: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Waiting for orders: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stock measured differently from recipe: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1: buy %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Some of the stock needed is past its best before date.  If you don&apos;t want to use it, you can mark it as disposed of in the inventory.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Recipe</source>
+        <translation type="unfinished">Recepte</translation>
+    </message>
+    <message>
+        <source>Style</source>
+        <translation type="unfinished">Stils</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Number Missing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Missing Ingredients</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation type="unfinished">Piezīmes</translation>
+    </message>
+</context>
+<context>
+    <name>BrewReadyBeersWindow</name>
+    <message>
+        <source>%1: %2</source>
+        <translation type="unfinished">%1: %2</translation>
+    </message>
+</context>
+<context>
     <name>Brewtarget</name>
     <message>
         <source>Default</source>
@@ -3762,6 +3832,10 @@ Ja vērtība ir norādīta punktos uz mārciņu galonā (PPG), daliet to ar 1000
         <source>Amount Type</source>
         <translation type="unfinished">Daudzuma veids</translation>
     </message>
+    <message>
+        <source>Assume Always On Hand</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>IngredientAmountTranslations</name>
@@ -6649,6 +6723,10 @@ If you want to use the data that is already there, try again and say No to trans
             <numerusform></numerusform>
         </translation>
     </message>
+    <message>
+        <source>Flag</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Recipe</name>
@@ -7956,6 +8034,46 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
             <numerusform>Ņemiet vērā, ka tostarp ir %n bloķētu recepšu: %1.</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <source>%n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n snapshot(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n brew log(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 and %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1, %2 and %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Deleting this recipe also deletes %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Deleting this folder also deletes %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RecipeWaterWidget</name>
@@ -8302,6 +8420,22 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     <message>
         <source>%1 on order</source>
         <translation type="unfinished">%1 pasūtīts</translation>
+    </message>
+    <message>
+        <source>Includes stock of %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Always on hand</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This ingredient is set to &quot;Assume always on hand&quot;, so we don&apos;t track stock of it and assume you always have enough.  You can change this in the ingredient editor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Matching ingredients by name</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -9002,6 +9136,30 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     <message>
         <source>Folder name cannot be blank (and cannot contain &apos;/&apos;)</source>
         <translation type="unfinished">Mapes nosaukums nevar būt tukšs (un tajā nedrīkst būt &quot;/&quot;)</translation>
+    </message>
+    <message>
+        <source>Locked: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Used in recipes: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot delete this folder, as the following cannot be deleted:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 and %n other(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Cannot delete folder</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10088,6 +10246,29 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
 </context>
 <context>
+    <name>brewReadyBeersWindow</name>
+    <message>
+        <source>Brew-Ready Beers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Match ingredients by name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Double-click a recipe to open it on its Stock Check tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Double-click a recipe to open it on its Stock Check tab.  To have an ingredient always treated as in stock, tick &quot;Assume always on hand&quot; in its editor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>equipmentEditor</name>
     <message>
         <source>Equipment Editor</source>
@@ -10738,6 +10919,14 @@ cilnes</translation>
         <source>At least one of fine grind yield, coarse grind yield and potential yield is required</source>
         <translation type="unfinished">Obligāts ir vismaz viens no šiem: smalka maluma iznākums, rupja maluma iznākums vai potenciālais iznākums</translation>
     </message>
+    <message>
+        <source>Assume always on hand</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>fermentationEditor</name>
@@ -11174,6 +11363,14 @@ cilnes</translation>
     <message>
         <source>General</source>
         <translation type="unfinished">Vispārīgi</translation>
+    </message>
+    <message>
+        <source>Assume always on hand</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -11917,6 +12114,14 @@ cilnes</translation>
 (Target volume minus what&apos;s left in the fermenter and in any aging/packaging vessels.)</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Brew-Ready Beers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brew-Ready Beers: recipes for the ingredients you have on hand</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>mashDesigner</name>
@@ -12304,6 +12509,14 @@ cilnes</translation>
     <message>
         <source>General</source>
         <translation type="unfinished">Vispārīgi</translation>
+    </message>
+    <message>
+        <source>Assume always on hand</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -13380,6 +13593,14 @@ Tikai mIBU un SMPH dod IBU apiņiem, kas pievienoti pēc karsēšanas izslēgša
         <source>Only show what I need to buy</source>
         <translation type="unfinished">Rādīt tikai to, kas jānopērk</translation>
     </message>
+    <message>
+        <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Match ingredients by name</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>stockPurchaseFermentableEditor</name>
@@ -14195,6 +14416,14 @@ Tikai mIBU un SMPH dod IBU apiņiem, kas pievienoti pēc karsēšanas izslēgša
     <message>
         <source>General</source>
         <translation type="unfinished">Vispārīgi</translation>
+    </message>
+    <message>
+        <source>Assume always on hand</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

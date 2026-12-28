@@ -876,6 +876,7 @@ commonSourceFiles = files([
    'src/TimerListDialog.cpp',
    'src/TimerWidget.cpp',
    'src/WaterAutoAdjuster.cpp',
+   'src/BrewReadyBeersWindow.cpp',
    'src/calculations/Algorithms.cpp',
    'src/calculations/ColorMethods.cpp',
    'src/calculations/IbuMethods.cpp',
@@ -955,6 +956,7 @@ commonSourceFiles = files([
    'src/model/RecipeAdditionHop.cpp',
    'src/model/RecipeAdditionMisc.cpp',
    'src/model/RecipeAdditionYeast.cpp',
+   'src/model/RecipeStockStatus.cpp',
    'src/model/RecipeUtils.cpp',
    'src/model/Step.cpp',
    'src/model/StepExtended.cpp',
@@ -963,6 +965,7 @@ commonSourceFiles = files([
    'src/model/StockPurchaseHop.cpp',
    'src/model/StockPurchaseMisc.cpp',
    'src/model/StockPurchaseYeast.cpp',
+   'src/model/StockOverview.cpp',
    'src/model/StockUse.cpp',
    'src/model/StockUseIngredient.cpp',
    'src/model/Style.cpp',
@@ -1008,6 +1011,7 @@ commonSourceFiles = files([
    'src/qtModels/tableModels/StockUseYeastTableModel.cpp',
    'src/qtModels/tableModels/StyleTableModel.cpp',
    'src/qtModels/tableModels/WaterTableModel.cpp',
+   'src/qtModels/tableModels/BrewReadyBeersTableModel.cpp',
    'src/qtModels/tableModels/YeastTableModel.cpp',
    'src/serialization/ImportExport.cpp',
    'src/serialization/json/JsonCoding.cpp',
@@ -1164,6 +1168,7 @@ mocHeaders = files([
    'src/StyleRangeWidget.h',
    'src/TimerListDialog.h',
    'src/TimerWidget.h',
+   'src/BrewReadyBeersWindow.h',
    'src/BoilTimer.h',
    'src/catalogs/BoilCatalog.h',
    'src/catalogs/EquipmentCatalog.h',
@@ -1283,6 +1288,7 @@ mocHeaders = files([
    'src/qtModels/tableModels/StockUseYeastTableModel.h',
    'src/qtModels/tableModels/StyleTableModel.h',
    'src/qtModels/tableModels/WaterTableModel.h',
+   'src/qtModels/tableModels/BrewReadyBeersTableModel.h',
    'src/qtModels/tableModels/YeastTableModel.h',
    'src/tools/AlcoholTool.h',
    'src/tools/AncestorDialog.h',
@@ -1384,6 +1390,7 @@ uiFiles = files([
    'ui/timerMainDialog.ui',
    'ui/timerWidget.ui',
    'ui/waterEditor.ui',
+   'ui/brewReadyBeersWindow.ui',
    'ui/yeastEditor.ui',
 ])
 
@@ -2221,6 +2228,7 @@ test('Test IBU input ranges'                 , testRunner, args : ['RecipeCalcTe
 test('Test kettle souring'                   , testRunner, args : ['RecipeCalcTests', 'testKettleSouring'                    ], suite : 'recipe')
 test('Test inventory'                        , testRunner, args : ['RecipeCalcTests', 'testInventory'                        ], suite : 'recipe')
 test('Test stock check'                      , testRunner, args : ['RecipeCalcTests', 'testStockCheck'                       ], suite : 'recipe')
+test('Test brew-ready beers'                 , testRunner, args : ['RecipeCalcTests', 'testBrewReadyBeers'                   ], suite : 'recipe')
 test('Test yeast packet stock'               , testRunner, args : ['RecipeCalcTests', 'testYeastPacketStock'                 ], suite : 'recipe')
 test('Test mash water volumes'               , testRunner, args : ['RecipeCalcTests', 'testMashWaterVolumes'                 ], suite : 'recipe')
 test('Test brew log volumes'                 , testRunner, args : ['RecipeCalcTests', 'testBrewLogVolumes'                   ], suite : 'recipe')
@@ -2283,10 +2291,10 @@ test('Test boil and fermentation duplicates'    , testRunner, args : ['Serializa
 test('Test JSON number precision'               , testRunner, args : ['SerializationTests', 'testJsonNumberPrecision'             ], suite : 'serialization')
 test('Test export of things without steps'      , testRunner, args : ['SerializationTests', 'testExportWithoutSteps'              ], suite : 'serialization')
 test('Test re-import of everything'             , testRunner, args : ['SerializationTests', 'testReimport'                        ], suite : 'serialization', timeout : 120)
-test('Test import large BeerXML file'           , testRunner, args : ['LargeFileImportTests', 'testBeerXml'                       ], suite : 'serialization', timeout : 60)
-test('Test import BeerJSON styles'              , testRunner, args : ['LargeFileImportTests', 'testBeerJsonStyles'                ], suite : 'serialization', timeout : 60)
-test('Test import BeerJSON hops and yeasts'     , testRunner, args : ['LargeFileImportTests', 'testBeerJsonHopsAndYeasts'         ], suite : 'serialization', timeout : 60)
-test('Test import BeerJSON yeasts'              , testRunner, args : ['LargeFileImportTests', 'testBeerJsonYeasts'                ], suite : 'serialization', timeout : 60)
+test('Test import large BeerXML file'           , testRunner, args : ['LargeFileImportTests', 'testBeerXml'                       ], suite : 'serialization', timeout :  60)
+test('Test import BeerJSON styles'              , testRunner, args : ['LargeFileImportTests', 'testBeerJsonStyles'                ], suite : 'serialization', timeout :  60)
+test('Test import BeerJSON hops and yeasts'     , testRunner, args : ['LargeFileImportTests', 'testBeerJsonHopsAndYeasts'         ], suite : 'serialization', timeout :  60)
+test('Test import BeerJSON yeasts'              , testRunner, args : ['LargeFileImportTests', 'testBeerJsonYeasts'                ], suite : 'serialization', timeout :  60)
 test('Test equipment volumes'                   , testRunner, args : ['SerializationTests', 'testEquipmentVolumes'                ], suite : 'serialization')
 test('Test clear unused mash tun'               , testRunner, args : ['SerializationTests', 'testClearUnusedMashTun'              ], suite : 'serialization')
 test('Test BeerXML export strictly valid'   , testRunner, args : ['BeerXmlTests', 'testExportIsStrictlyValid'         ], suite : 'serialization', timeout : 60)

@@ -4559,6 +4559,8 @@ namespace {
     *
     *        Add Yeast::packetSize (stored as packet_size_quantity and packet_size_unit).
     *
+    *        Add Ingredient::assumeAlwaysOnHand (stored as assume_always_on_hand on fermentable, hop, misc and yeast).
+    *
     *        Every stock purchase now needs at least one of date ordered and date received (as enforced by the stock
     *        purchase editors and required by dotBeer).
     *
@@ -4670,6 +4672,19 @@ namespace {
          {QString("ALTER TABLE yeast ADD COLUMN packet_size_quantity %1").arg(db.getDbNativeTypeName<double>())},
          {QString("ALTER TABLE yeast ADD COLUMN packet_size_unit     %1").arg(db.getDbNativeTypeName<QString>())},
          {QString("UPDATE yeast SET packet_size_unit = ?"), {QVariant{QString{"kilograms"}}}},
+
+         //
+         // Add "ignore for inventory" flag to ingredients (see Ingredient::assumeAlwaysOnHand).  It defaults to false,
+         // ie we track stock of every existing ingredient, as before.
+         //
+         {QString("ALTER TABLE fermentable ADD COLUMN assume_always_on_hand %1").arg(db.getDbNativeTypeName<bool>())},
+         {QString("ALTER TABLE hop         ADD COLUMN assume_always_on_hand %1").arg(db.getDbNativeTypeName<bool>())},
+         {QString("ALTER TABLE misc        ADD COLUMN assume_always_on_hand %1").arg(db.getDbNativeTypeName<bool>())},
+         {QString("ALTER TABLE yeast       ADD COLUMN assume_always_on_hand %1").arg(db.getDbNativeTypeName<bool>())},
+         {QString("UPDATE fermentable SET assume_always_on_hand = ?"), {QVariant{false}}},
+         {QString("UPDATE hop         SET assume_always_on_hand = ?"), {QVariant{false}}},
+         {QString("UPDATE misc        SET assume_always_on_hand = ?"), {QVariant{false}}},
+         {QString("UPDATE yeast       SET assume_always_on_hand = ?"), {QVariant{false}}},
 
          //
          // Previously, when you added a yeast to a recipe, it was, by default, added in the mash.  This didn't matter,
