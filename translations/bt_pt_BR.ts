@@ -2046,11 +2046,11 @@
     </message>
     <message>
         <source>Hops</source>
-        <translation>Lúpulo</translation>
+        <translation>Lúpulos</translation>
     </message>
     <message>
         <source>Miscellaneous</source>
-        <translation>Adjuntos</translation>
+        <translation>Diversos</translation>
     </message>
     <message>
         <source>Yeast</source>
@@ -2221,7 +2221,7 @@
     </message>
     <message>
         <source>Boil/steep fermentables</source>
-        <translation>Cozimento/Passos fermentáveis</translation>
+        <translation>Ferver/infundir fermentáveis</translation>
     </message>
     <message>
         <source>to the boil at knockout.</source>
@@ -2283,7 +2283,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Cool wort and pitch </source>
-        <translation>Mosto resfriado e inóculo </translation>
+        <translation>Resfrie o mosto e inocule </translation>
     </message>
     <message>
         <source>%1 %2 yeast, </source>
@@ -2303,7 +2303,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Ferment</source>
-        <translation>Fermento</translation>
+        <translation>Fermentar</translation>
     </message>
     <message>
         <source>Transfer beer to secondary.</source>
@@ -2315,7 +2315,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Add %1 %2 to boil at %3.</source>
-        <translation>Adicionar %1 %2 à fervura às %3.</translation>
+        <translation>Adicionar %1 %2 à fervura faltando %3.</translation>
     </message>
     <message>
         <source>Raise water to boil and then remove from heat. Stir in  </source>
@@ -2323,7 +2323,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Add Extracts to water</source>
-        <translation>Adicionar essências à água</translation>
+        <translation>Adicionar extratos à água</translation>
     </message>
     <message>
         <source>%1 water to %2 </source>
@@ -2350,7 +2350,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Batch Size</source>
-        <translation>Volume da batelada</translation>
+        <translation>Volume do lote</translation>
     </message>
     <message>
         <source>Boil Size</source>
@@ -2406,7 +2406,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Late</source>
-        <translation>Tarde</translation>
+        <translation>Tardia</translation>
     </message>
     <message>
         <source>Yield</source>
@@ -2438,7 +2438,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Form</source>
-        <translation>Formulário</translation>
+        <translation>Forma</translation>
     </message>
     <message>
         <source>IBU</source>
@@ -3416,7 +3416,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Coarse/Fine Diff (%)</source>
-        <translation>Grosso/Fino Diff (%)</translation>
+        <translation>Dif. grosso/fino (%)</translation>
     </message>
     <message>
         <source>Yield difference between coarse and fine grind</source>
@@ -3567,7 +3567,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Form</source>
-        <translation>Formulário</translation>
+        <translation>Forma</translation>
     </message>
     <message>
         <source>Leaf</source>
@@ -3623,7 +3623,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Cohumulone</source>
-        <translation>Cohumuleno</translation>
+        <translation>Cohumulona</translation>
     </message>
     <message>
         <source>Myrcene (%)</source>
@@ -3697,7 +3697,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Miscs</source>
-        <translation>Adjuntos</translation>
+        <translation>Diversos</translation>
     </message>
     <message>
         <source>Yeasts</source>
@@ -3825,19 +3825,19 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Miscellaneous</source>
-        <translation>Adjuntos</translation>
+        <translation>Diversos</translation>
     </message>
     <message>
         <source>Add misc</source>
-        <translation>Adicionar Adjunto</translation>
+        <translation>Adicionar item diverso</translation>
     </message>
     <message>
         <source>Remove selected misc</source>
-        <translation>Remover adjunto selecionado</translation>
+        <translation>Remover item diverso selecionado</translation>
     </message>
     <message>
         <source>Edit selected misc</source>
-        <translation>Editar adjunto selecionado</translation>
+        <translation>Editar item diverso selecionado</translation>
     </message>
     <message>
         <source>Yeast</source>
@@ -4045,7 +4045,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Restore Database</source>
-        <translation>Restaura Banco de Dados</translation>
+        <translation>Restaurar banco de dados</translation>
     </message>
     <message>
         <source>&amp;Copy Recipe</source>
@@ -4053,7 +4053,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Pr&amp;iming Calculator</source>
-        <translation>&amp;Calculadora de Gaseificação</translation>
+        <translation>&amp;Calculadora de priming</translation>
     </message>
     <message>
         <source>&amp;Refractometer Tools</source>
@@ -4829,7 +4829,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Language</source>
-        <translation>Línguas</translation>
+        <translation>Idioma</translation>
     </message>
     <message>
         <source>&lt;qt&gt;
@@ -5012,7 +5012,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Pitch Rate (M cells)/(mL*P)</source>
-        <translation>Taxa de inóculo (M cells)/(mL*P)</translation>
+        <translation>Taxa de inóculo (M células)/(mL*P)</translation>
     </message>
     <message>
         <source>Aeration Method</source>
@@ -5036,7 +5036,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Stir Plate</source>
-        <translation>Stir Plate</translation>
+        <translation>Agitador magnético</translation>
     </message>
     <message>
         <source>MM/dd/yyyy</source>
@@ -5068,7 +5068,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source># Vials/Smack Packs w/o Starter</source>
-        <translation># Frascos/SmackPacks w/o Starter</translation>
+        <translation># Frascos/SmackPacks sem starter</translation>
     </message>
     <message>
         <source>Dry Yeast</source>
@@ -5084,7 +5084,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Starting gravity of the wort</source>
-        <translation>Gravidade inicial do mosto</translation>
+        <translation>Densidade inicial do mosto</translation>
     </message>
     <message>
         <source>Aeration method</source>
@@ -5305,7 +5305,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Refractive Index</source>
-        <translation>Índice Refrativo</translation>
+        <translation>Índice de refração</translation>
     </message>
     <message>
         <source>Real Extract (Plato)</source>
@@ -5344,7 +5344,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Target Mash Temperature</source>
-        <translation>Temperatura Alvo do Mosto</translation>
+        <translation>Temperatura alvo da mostura</translation>
     </message>
     <message>
         <source>Weight of Grain</source>
@@ -5423,7 +5423,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Style letter</source>
-        <translation>Estilo de Letra</translation>
+        <translation>Letra do estilo</translation>
     </message>
     <message>
         <source>Style guide</source>
