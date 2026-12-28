@@ -88,6 +88,9 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   when you upgrade.  The wheat yeasts that come with the software now have this type, but any you already have as Ale are
   not changed [1170](https://github.com/Brewtarget/brewtarget/issues/1170)
 
+* Mosher and Burch IBU formulas.  Mosher uses separate tables for whole hops and pellets, and Burch also estimates
+  bitterness from dry hops added during fermentation or packaging [1213](https://github.com/Brewtarget/brewtarget/issues/1213)
+
 ### Bug Fixes
 * Prices in currencies that don't have 2 decimal places (eg Japanese yen, which has none, or Kuwaiti dinar, which has 3)
   were stored and shown wrongly.  Existing prices in these currencies are corrected when you upgrade.  Also corrected

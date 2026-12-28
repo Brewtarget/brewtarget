@@ -3,6 +3,7 @@
  *   • Daniel Pettersson <pettson81@gmail.com>
  *   • Matt Young <mfsy@yahoo.com>
  *   • Philip Greggory Lee <rocketman768@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -135,9 +136,9 @@ namespace IbuMethods {
     *        https://alchemyoverlord.wordpress.com/2015/05/12/a-modified-ibu-measurement-especially-for-late-hopping/
     *        say that Tinseth himself confirmed "Post boil volume is correct" because "We are concerned with the mg/L
     *        and any portions of a liter lost post boil doesn’t affect the calculation".
-    * \param wortGravity_sg - (Used in Tinseth, Rager, Noonan, Daniels and mIBU)  Average specific gravity of the wort
-    *                         while the hops are in the boil -- ie from when they are added until flameout.  For
-    *                         post-boil additions, the gravity at flameout.
+    * \param wortGravity_sg - (Used in Tinseth, Rager, Noonan, Daniels, Mosher and mIBU)  Average specific gravity of
+    *                         the wort while the hops are in the boil -- ie from when they are added until flameout.
+    *                         For post-boil additions, the gravity at flameout.
     * \param flameoutWortGravity_sg - (Only used in mIBU)  Specific gravity of the wort at flameout, for isomerization
     *                                 after flameout.  If not set, we use \c wortGravity_sg.
     * \param timeInBoil_minutes - minutes that the hops are in the boil: usually measured from the point at which hops
@@ -165,6 +166,8 @@ namespace IbuMethods {
     *                           Formulae that do not model post-boil isomerization give no IBUs for such additions.
     *                           (Note that this is not the same as \c timeInBoil_minutes being 0 -- eg Rager's formula
     *                           gives some IBUs for a hop added right at the end of the boil.)
+    * \param dryHop - \c true for a dry hop (a fermentation or packaging addition).  Only used in Burch.  This is not the
+    *                 same as \c postBoilAddition, which is for hops added to hot wort.
     * \param postBoilTemperatureProfile - (Only used in mIbu and SMPH)  Wort temperature profile after flameout -- see
     *                                     \c Boil::PostBoil::TemperatureSegment.  If empty, we assume natural cooling from
     *                                     flameout, per Hosom's model.
@@ -172,10 +175,10 @@ namespace IbuMethods {
     * The remaining parameters are optional, and are used only by some formulae.  Where a formula needs one that isn't
     * set, it falls back to a documented default.
     *
-    * \param hopForm - Used by Garetz (pellet factor), Daniels (separate utilization table for pellets) and SMPH (pellets
-    *                  produce about twice as many oxidized alpha acids during the boil as cones).  For all other
-    *                  formulae, we apply Brewken's long-standing generic adjustment (+10% for pellets, +2% for plugs).
-    *                  If not set, we assume whole hops.
+    * \param hopForm - Used by Garetz (pellet factor), Daniels and Mosher (separate utilization tables for pellets) and
+    *                  SMPH (pellets produce about twice as many oxidized alpha acids during the boil as cones).  For
+    *                  all other formulae, we apply Brewken's long-standing generic adjustment (+10% for pellets, +2%
+    *                  for plugs).  If not set, we assume whole hops.
     * \param betaAcidRating - (Only used in SMPH)  Decimal beta-acid rating of the hops in [0,1].  If not set, we ignore
     *                         oxidized beta acids.  (In SMPH, oxidized beta acids only come from the beta acids lost
     *                         during storage, so they are zero for well-preserved hops, which is what we currently
@@ -230,6 +233,7 @@ namespace IbuMethods {
       std::optional<double> kettleOpeningDiameter_cm  = std::nullopt;
       double                postBoilDelay_minutes     = 0.0;
       bool                  postBoilAddition          = false;
+      bool                  dryHop                    = false;
       std::vector<Boil::PostBoil::TemperatureSegment> postBoilTemperatureProfile = {};
       std::optional<HopForm>           hopForm                       = std::nullopt;
       std::optional<double>            betaAcidRating                = std::nullopt;
@@ -268,7 +272,6 @@ namespace IbuMethods {
 
    /**
     * \return \c true if \c ibuFormula gives IBUs for dry hops (ie hops added at the fermentation or packaging stage).
-    *         (Currently no formula does, but see https://github.com/Brewtarget/brewtarget/issues/1213.)
     */
    bool modelsDryHopBitterness(Ibu::Formula const ibuFormula);
 

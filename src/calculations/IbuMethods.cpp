@@ -4,6 +4,7 @@
  *   • Mattias Måhl <mattias@kejsarsten.com>
  *   • Matt Young <mfsy@yahoo.com>
  *   • Philip Greggory Lee <rocketman768@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -911,6 +912,94 @@ namespace {
       return result;
    }
 
+   /*!
+    * \brief Calculates the IBU by Randy Mosher's tables, from The Brewer's Companion (1994), pp. 160-161, as tabulated
+    *        from Mosher & Finkel and published by Thesseling et al. (2019), Table 3.
+    *
+    *        IBU = (Utilization × AA × hop grams × 1000) / Volume (l)
+    *
+    *        Pellets and powder use a separate grid.  Whole hops, plugs and extract use the whole-hop grid.  There is no
+    *        extra pellet factor on top of that grid.  Mosher does not model post-boil isomerization.
+    *
+    *        Between listed boil times or gravities the value is linearly interpolated.  Gravity outside 1.030–1.090
+    *        uses the nearest column.  Boils longer than 90 minutes keep the 90-minute row.  From 0 to 5 minutes the
+    *        value is interpolated from 0% at 0 minutes up to the 5-minute cell.
+    */
+   Ibu::Breakdown mosher(IbuMethods::IbuCalculationParms const & parms) {
+      if (parms.postBoilAddition || parms.postBoilVolume_liters <= 0.0) {
+         return {};
+      }
+      static IbuMethods::UtilizationTable::Axis const timeAxis{
+         IbuMethods::UtilizationTable::Lookup::Linear, {0.0, 5.0, 15.0, 30.0, 45.0, 60.0, 90.0}
+      };
+      static IbuMethods::UtilizationTable::Axis const gravityAxis{
+         IbuMethods::UtilizationTable::Lookup::Linear, {1.030, 1.040, 1.050, 1.060, 1.070, 1.080, 1.090}
+      };
+
+      // Rows are boil time, columns are specific gravity, values are utilization percent.  Gravity and hop form are
+      // already in the cells.
+      static IbuMethods::UtilizationTable const wholeHopTable{
+         timeAxis, gravityAxis,
+         {
+            { 0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0},
+            { 5.0,  5.0,  4.0,  4.0,  3.0,  3.0,  3.0},
+            {12.0, 12.0, 11.0, 11.0, 11.0, 10.0,  9.0},
+            {17.0, 17.0, 16.0, 16.0, 15.0, 15.0, 13.0},
+            {21.0, 21.0, 20.0, 19.0, 18.0, 17.0, 16.0},
+            {24.0, 23.0, 23.0, 22.0, 21.0, 20.0, 18.0},
+            {28.0, 27.0, 26.0, 26.0, 25.0, 23.0, 21.0},
+         }
+      };
+
+      static IbuMethods::UtilizationTable const pelletTable{
+         timeAxis, gravityAxis,
+         {
+            { 0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0},
+            { 6.0,  6.0,  5.0,  5.0,  4.0,  4.0,  3.0},
+            {15.0, 15.0, 14.0, 14.0, 13.0, 13.0, 11.0},
+            {22.0, 21.0, 21.0, 20.0, 19.0, 18.0, 16.0},
+            {26.0, 26.0, 25.0, 24.0, 23.0, 22.0, 21.0},
+            {29.0, 28.0, 28.0, 27.0, 26.0, 25.0, 23.0},
+            {35.0, 34.0, 33.0, 32.0, 31.0, 29.0, 27.0},
+         }
+      };
+
+      // Powder follows the pellet grid, as in the other table-based formulae.
+      double const utilization_pct = (isPelletOrPowder(parms) ? pelletTable : wholeHopTable).lookUp(
+         parms.timeInBoil_minutes, parms.wortGravity_sg);
+      double const result =
+         (utilization_pct / 100.0) * parms.AArating * parms.hops_grams * 1000.0 / parms.postBoilVolume_liters;
+      qDebug() << Q_FUNC_INFO << "utilization_pct:" << utilization_pct << " = " << result;
+      return {.boil_ibus = result};
+   }
+
+   /*!
+    * \brief Calculates the IBU by Byron Burch's utilization bands, from Brewing Quality Beers (2nd ed., 1992).
+    *
+    *        The book gives a range for two of the bands.  We use the midpoint: under 15 minutes is 5%, from 15 minutes
+    *        up to 45 minutes is 10% (midpoint of 8–12; the unlisted 40–45 minutes stay in this band), and 45 minutes
+    *        or longer is 29% (midpoint of 28–30).  A dry hop is 5%.  There is no gravity correction.  Hop form is not
+    *        in the table, so the generic pellet and plug factors are applied by the caller.
+    *
+    *        Whirlpool and hop-stand additions are not dry hops, and Burch does not model them.
+    */
+   Ibu::Breakdown burch(IbuMethods::IbuCalculationParms const & parms) {
+      if (parms.postBoilVolume_liters <= 0.0 || (parms.postBoilAddition && !parms.dryHop)) {
+         return {};
+      }
+      // As in Daniels, each entry covers [lower bound, next lower bound).  The book gives 8–12% and 28–30%
+      // ranges; use their midpoints, 10% and 29%.  The unlisted 40–45 minutes remain in the 10% band.
+      static IbuMethods::UtilizationTable const utilizationTable{
+         {IbuMethods::UtilizationTable::Lookup::StepLowerBound, {0.0, 15.0, 45.0}},
+         {5.0, 10.0, 29.0}
+      };
+      double const utilization_pct = parms.dryHop ? 5.0 : utilizationTable.lookUp(parms.timeInBoil_minutes);
+      double const result =
+         (utilization_pct / 100.0) * parms.AArating * parms.hops_grams * 1000.0 / parms.postBoilVolume_liters;
+      qDebug() << Q_FUNC_INFO << "utilization_pct:" << utilization_pct << " = " << result;
+      return parms.dryHop ? Ibu::Breakdown{.nonIaa_ibus = result} : Ibu::Breakdown{.boil_ibus = result};
+   }
+
    /**
     * \brief For formulae that don't handle hop form themselves, this is Brewken's long-standing adjustment.  Tinseth's
     *        table was created from whole cone data, and it seems other formulae are optimized that way as well.  So,
@@ -936,9 +1025,9 @@ namespace {
     *        \c IbuMethods::RangeProblem.
     *
     *        We only record ranges for which we have a source.  In particular, most of the older formulae (Tinseth,
-    *        Rager, Noonan, Garetz, Daniels) were published as tables or equations without saying what data they were
-    *        fitted to, so we have no ranges for them.  (The extent of a published table -- eg Tinseth's gravities of
-    *        1.030 to 1.130 -- is not the same thing, so we don't use it.)
+    *        Rager, Noonan, Garetz, Daniels, Mosher, Burch) were published as tables or equations without saying what
+    *        data they were fitted to, so we have no ranges for them.  (The extent of a published table -- eg Tinseth's
+    *        gravities of 1.030 to 1.130, or Mosher's of 1.030 to 1.090 -- is not the same thing, so we don't use it.)
     */
    struct InputRange {
       //! Untranslated name of the input, marked with QT_TRANSLATE_NOOP("IbuMethods", ...)
@@ -1096,6 +1185,26 @@ namespace {
          .inputRanges                 = smphInputRanges,
          .calculate                   = smph,
       },
+      FormulaInfo{
+         .formula                     = Ibu::Formula::Mosher,
+         .modelsPostBoilIsomerization = false,
+         .handlesHopForm              = true,
+         .usesHoppingRateFactor       = false,
+         .modelsDryHopBitterness      = false,
+         .modelsPh                    = false,
+         .inputRanges                 = {},
+         .calculate                   = mosher,
+      },
+      FormulaInfo{
+         .formula                     = Ibu::Formula::Burch,
+         .modelsPostBoilIsomerization = false,
+         .handlesHopForm              = false,
+         .usesHoppingRateFactor       = false,
+         .modelsDryHopBitterness      = true,
+         .modelsPh                    = false,
+         .inputRanges                 = {},
+         .calculate                   = burch,
+      },
    };
 
    constexpr bool formulaInfosAreInEnumOrder() {
@@ -1150,13 +1259,13 @@ EnumStringMapping const IbuMethods::formulaStringMapping {
    {Ibu::Formula::Daniels, "daniels"},
    {Ibu::Formula::mIbu   , "mibu"   },
    {Ibu::Formula::Smph   , "smph"   },
+   {Ibu::Formula::Mosher , "mosher" },
+   {Ibu::Formula::Burch  , "burch"  },
 };
 
 //
 // This is what we write to dotBeer files, so the values have to be in the enum for ibu_estimate_formula in
 // schemas/dotBeer/Recipe.beer.schema.
-//
-// TODO: Implement Mosher and Burch (see https://github.com/Brewtarget/brewtarget/issues/1213)
 //
 EnumStringMapping const IbuMethods::formulaStringMappingUc {
    {Ibu::Formula::Tinseth, "Tinseth"},
@@ -1166,6 +1275,8 @@ EnumStringMapping const IbuMethods::formulaStringMappingUc {
    {Ibu::Formula::Daniels, "Daniels"},
    {Ibu::Formula::mIbu   , "mIBU"   },
    {Ibu::Formula::Smph   , "SMPH"   },
+   {Ibu::Formula::Mosher , "Mosher" },
+   {Ibu::Formula::Burch  , "Burch"  },
 };
 
 EnumDisplayNameMapping const IbuMethods::formulaDisplayNames {"QObject", {
@@ -1176,6 +1287,8 @@ EnumDisplayNameMapping const IbuMethods::formulaDisplayNames {"QObject", {
    {Ibu::Formula::Daniels, QT_TRANSLATE_NOOP("QObject", "Daniels' approximation" )},
    {Ibu::Formula::mIbu   , QT_TRANSLATE_NOOP("QObject", "mIBU"                   )},
    {Ibu::Formula::Smph   , QT_TRANSLATE_NOOP("QObject", "SMPH"                   )},
+   {Ibu::Formula::Mosher , QT_TRANSLATE_NOOP("QObject", "Mosher's approximation" )},
+   {Ibu::Formula::Burch  , QT_TRANSLATE_NOOP("QObject", "Burch's approximation"  )},
 }};
 
 TypeLookup const IbuMethods::typeLookup {

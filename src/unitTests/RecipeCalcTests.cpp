@@ -18,6 +18,7 @@
  =====================================================================================================================*/
 #include "unitTests/RecipeCalcTests.h"
 
+#include <array>
 #include <cmath>
 #include <limits>
 #include <numbers> // For std::numbers::pi
@@ -30,6 +31,7 @@
 #include <QDir>
 #include <QFile>
 #include <QMap>
+#include <QRandomGenerator>
 #include <QString>
 #include <QScopeGuard>
 #include <QStringList>
@@ -952,6 +954,11 @@ void RecipeCalcTests::testPostBoilIbus() {
    QVERIFY(tinsethBoil60 > 1.0);
    QVERIFY2(fuzzyComp(recipe->ibuFromHopAddition(*hopStandStart), 0.0, 0.0001), "Tinseth gave IBUs for hop stand");
 
+   IbuMethods::formula = Ibu::Formula::Burch;
+   QVERIFY(recipe->ibuFromHopAddition(*boil60) > 0.0);
+   QCOMPARE(recipe->ibuBreakdownFromHopAddition(*hopStandStart).total(), 0.0);
+   QCOMPARE(recipe->ibuBreakdownFromHopAddition(*chillStart).total(), 0.0);
+
    IbuMethods::formula = Ibu::Formula::mIbu;
    auto const boil60Breakdown = recipe->ibuBreakdownFromHopAddition(*boil60);
    QVERIFY2(fuzzyComp(boil60Breakdown.boil_ibus, tinsethBoil60, 0.0001), "mIBU boil IBUs differ from Tinseth");
@@ -1194,6 +1201,16 @@ void RecipeCalcTests::testIbuFormulas() {
    parms = makeParms(60.0);
    parms.hopForm = IbuMethods::HopForm::Pellet;
    QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.20, 0.001));
+   // The pellet adjustment ends immediately after 30 minutes.
+   parms = makeParms(30.0);
+   parms.hopForm = IbuMethods::HopForm::Powder;
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.11 * 1.10, 0.001));
+   parms = makeParms(30.0001);
+   parms.hopForm = IbuMethods::HopForm::Pellet;
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.14, 0.001));
+   parms = makeParms(30.0);
+   parms.hopForm = IbuMethods::HopForm::Plug;
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.11, 0.001));
    // Concentration factor and gravity factor: 23.66 l pre-boil, 19.87 l post-boil, OG 1.060.  CF = 0.8398, so boil
    // gravity = 1.05039 and gravity factor = 1.00194
    parms = makeParms(60.0);
@@ -1242,6 +1259,18 @@ void RecipeCalcTests::testIbuFormulas() {
    parms = makeParms(60.0);
    parms.wortGravity_sg = 1.060;
    QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.24 / 1.05, 0.001));
+   for (auto const & [minutes, whole_pct, pellet_pct] : {std::tuple{19.9, 12.0, 15.0},
+                                                         std::tuple{20.0, 15.0, 19.0},
+                                                         std::tuple{44.9, 19.0, 24.0},
+                                                         std::tuple{45.0, 22.0, 27.0}}) {
+      parms = makeParms(minutes);
+      QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * whole_pct / 100.0, 0.001));
+      parms.hopForm = IbuMethods::HopForm::Powder;
+      QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * pellet_pct / 100.0, 0.001));
+   }
+   parms = makeParms(20.0);
+   parms.hopForm = IbuMethods::HopForm::Plug;
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.15, 0.001));
 
    //
    // Part 2a: Noonan, per Michael Hall's Tables 1 and 2.  Utilization is linear between Hall's values (every 2.5
@@ -1302,7 +1331,139 @@ void RecipeCalcTests::testIbuFormulas() {
    QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), tinsethWhole * 1.02, 0.0001));
 
    //
-   // Part 3: SMPH, against John-Paul Hosom's worked examples in section 4.4 of "A Summary of Factors Affecting IBUs"
+   // Part 3: Mosher.  Separate whole-hop and pellet grids that already include gravity.  60 minutes at SG 1.050 is 23%
+   // whole and 28% pellet.
+   //
+   IbuMethods::formula = Ibu::Formula::Mosher;
+   QCOMPARE(IbuMethods::formulaStringMappingUc[Ibu::Formula::Mosher], QString("Mosher"));
+   QVERIFY(!IbuMethods::modelsPostBoilIsomerization(Ibu::Formula::Mosher));
+   QVERIFY(!IbuMethods::usesHoppingRateFactor     (Ibu::Formula::Mosher));
+   double constexpr mosherTimes[] = {5, 15, 30, 45, 60, 90};
+   double constexpr mosherGravities[] = {1.030, 1.040, 1.050, 1.060, 1.070, 1.080, 1.090};
+   double constexpr expectedWhole[][7] = {
+      {5, 5, 4, 4, 3, 3, 3}, {12, 12, 11, 11, 11, 10, 9},
+      {17, 17, 16, 16, 15, 15, 13}, {21, 21, 20, 19, 18, 17, 16},
+      {24, 23, 23, 22, 21, 20, 18}, {28, 27, 26, 26, 25, 23, 21}
+   };
+   double constexpr expectedPellet[][7] = {
+      {6, 6, 5, 5, 4, 4, 3}, {15, 15, 14, 14, 13, 13, 11},
+      {22, 21, 21, 20, 19, 18, 16}, {26, 26, 25, 24, 23, 22, 21},
+      {29, 28, 28, 27, 26, 25, 23}, {35, 34, 33, 32, 31, 29, 27}
+   };
+   for (int row = 0; row < 6; ++row) {
+      for (int column = 0; column < 7; ++column) {
+         for (auto const form : {IbuMethods::HopForm::Whole, IbuMethods::HopForm::Pellet}) {
+            parms = makeParms(mosherTimes[row]);
+            parms.wortGravity_sg = mosherGravities[column];
+            parms.hopForm = form;
+            double const expected = form == IbuMethods::HopForm::Pellet ?
+                                    expectedPellet[row][column] : expectedWhole[row][column];
+            QVERIFY2(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * expected / 100.0, 0.001),
+                     QString("Mosher form %1, row %2, column %3").arg(static_cast<int>(form)).arg(row).arg(column)
+                        .toLocal8Bit().constData());
+         }
+      }
+   }
+   parms = makeParms(60.0);
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.23, 0.001));
+   parms.hopForm = IbuMethods::HopForm::Plug;
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.23, 0.001));
+   parms.hopForm = IbuMethods::HopForm::Pellet;
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.28, 0.001));
+   parms.hopForm = IbuMethods::HopForm::Powder;
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.28, 0.001));
+   parms.hopForm = IbuMethods::HopForm::Extract;
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.23, 0.001));
+   parms.hopForm = std::nullopt;
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.23, 0.001));
+   parms = makeParms(60.0);
+   parms.wortGravity_sg = 1.060;
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.22, 0.001));
+   // Gravity below the first column uses that column.  60 minutes at 1.030 is 24%.
+   parms.wortGravity_sg = 1.020;
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.24, 0.001));
+   parms.wortGravity_sg = 1.100;
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.18, 0.001));
+   parms = makeParms(2.5);
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.02, 0.001));
+   parms.hopForm = IbuMethods::HopForm::Powder;
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.025, 0.001));
+   parms = makeParms(120.0);
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.26, 0.001));
+   // 0 minutes and post-boil additions contribute nothing.
+   parms = makeParms(0.0);
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), 0.0, 0.0001));
+   parms.postBoilAddition = true;
+   parms.coolTime_minutes = 30.0;
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), 0.0, 0.0001));
+   // 75 minutes at SG 1.055 is halfway from 60 to 90 minutes and halfway from 1.050 to 1.060.
+   // At 60 minutes that gravity is halfway between 23% and 22% (22.5%).  At 90 minutes both columns are 26%.
+   // Halfway in time is 24.25%.
+   parms = makeParms(75.0);
+   parms.wortGravity_sg = 1.055;
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.2425, 0.001));
+   parms.hopForm = IbuMethods::HopForm::Pellet;
+   // At 60 minutes SG 1.055 is 27.5%; at 90 it is 32.5%.
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.30, 0.001));
+   parms.postBoilVolume_liters = 0.0;
+   QCOMPARE(IbuMethods::getIbus(parms), 0.0);
+
+   //
+   // Part 4: Burch.  Midpoint of each published range.  Under 15 minutes is 5%, from 15 up to 45 minutes is 10%, and
+   // 45 minutes or longer is 29%.  Gravity does not change the result.  Pellets get the generic 1.10 factor.
+   //
+   IbuMethods::formula = Ibu::Formula::Burch;
+   QCOMPARE(IbuMethods::formulaStringMappingUc[Ibu::Formula::Burch], QString("Burch"));
+   QVERIFY(!IbuMethods::modelsPostBoilIsomerization(Ibu::Formula::Burch));
+   QVERIFY(!IbuMethods::usesHoppingRateFactor     (Ibu::Formula::Burch));
+   for (auto const formula : {Ibu::Formula::Tinseth, Ibu::Formula::Rager, Ibu::Formula::Noonan,
+                              Ibu::Formula::Garetz, Ibu::Formula::Daniels, Ibu::Formula::mIbu,
+                              Ibu::Formula::Smph, Ibu::Formula::Mosher}) {
+      QVERIFY(!IbuMethods::modelsDryHopBitterness(formula));
+   }
+   for (auto const & [minutes, utilization_pct] : {std::pair{ 0.0,  5.0}, std::pair{10.0,  5.0}, std::pair{14.9,  5.0},
+                                                   std::pair{15.0, 10.0}, std::pair{30.0, 10.0}, std::pair{42.0, 10.0},
+                                                   std::pair{44.9, 10.0}, std::pair{45.0, 29.0},
+                                                   std::pair{60.0, 29.0}, std::pair{90.0, 29.0}}) {
+      parms = makeParms(minutes);
+      QVERIFY2(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * utilization_pct / 100.0, 0.001),
+               QString("Burch at %1 minutes").arg(minutes).toLocal8Bit().constData());
+   }
+   parms = makeParms(60.0);
+   parms.wortGravity_sg = 1.080;
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.29, 0.001));
+   parms.hopForm = IbuMethods::HopForm::Pellet;
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.29 * 1.10, 0.001));
+   parms.hopForm = IbuMethods::HopForm::Plug;
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.29 * 1.02, 0.001));
+   parms = makeParms(0.0);
+   parms.postBoilAddition = true;
+   parms.coolTime_minutes = 30.0;
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), 0.0, 0.0001));
+   parms = makeParms(60.0);
+   parms.postBoilAddition = true;
+   QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), 0.0, 0.0001));
+   parms = makeParms(60.0);
+   parms.postBoilVolume_liters = 0.0;
+   QCOMPARE(IbuMethods::getIbus(parms), 0.0);
+   parms = makeParms(60.0);
+   parms.dryHop = true;
+   auto const dryHopBreakdown = IbuMethods::getIbuBreakdown(parms);
+   QCOMPARE(dryHopBreakdown.boil_ibus, 0.0);
+   QCOMPARE(dryHopBreakdown.postBoil_ibus, 0.0);
+   QVERIFY(fuzzyComp(dryHopBreakdown.nonIaa_ibus, mgPerLiter * 0.05, 0.001));
+   QVERIFY(fuzzyComp(dryHopBreakdown.total(), mgPerLiter * 0.05, 0.001));
+   parms.timeInBoil_minutes = 0.0;
+   parms.wortGravity_sg = 1.090;
+   parms.hopForm = IbuMethods::HopForm::Pellet;
+   QVERIFY(fuzzyComp(IbuMethods::getIbuBreakdown(parms).nonIaa_ibus, mgPerLiter * 0.05 * 1.10, 0.001));
+   parms.hopForm = IbuMethods::HopForm::Plug;
+   QVERIFY(fuzzyComp(IbuMethods::getIbuBreakdown(parms).nonIaa_ibus, mgPerLiter * 0.05 * 1.02, 0.001));
+   parms.postBoilVolume_liters = 0.0;
+   QCOMPARE(IbuMethods::getIbuBreakdown(parms).total(), 0.0);
+
+   //
+   // Part 5: SMPH, against John-Paul Hosom's worked examples in section 4.4 of "A Summary of Factors Affecting IBUs"
    // (https://jphosom.github.io/alchemyoverlord/blog/11-a-summary-of-factors-affecting-ibus/alchemyoverlord-blog-content11.html):
    // OG 1.055, post-boil volume 5.25 gallons (19.87 l), 8.8% AA well-preserved hop cones, 10 minutes natural cooling
    // after flameout, and IBUs one week after the start of fermentation.  He gives:
@@ -1549,7 +1710,7 @@ void RecipeCalcTests::testIbuFormulas() {
    QVERIFY(at80 < at100 / 2.0);
 
    //
-   // Part 4: Recipe level.  With Garetz, doubling the hops gives less than double the IBUs (because of the hopping rate
+   // Part 6: Recipe level.  With Garetz, doubling the hops gives less than double the IBUs (because of the hopping rate
    // factor), whereas with Tinseth it gives exactly double.
    //
    auto recipe = std::make_shared<Recipe>("IBU Formulas Test");
@@ -1606,6 +1767,52 @@ void RecipeCalcTests::testIbuFormulas() {
    recipe->setWortClarity(std::nullopt);
    fermentation->setKrausenHandling(std::nullopt);
    QVERIFY(fuzzyComp(ibusAt(Ibu::Formula::Smph, 0.050), smph50, 0.0001));
+
+   //
+   // Burch counts a dry hop at 5% utilization.  Cascade here is a pellet, so the generic 1.10 factor applies.  Other
+   // formulae still give a dry hop nothing.  50 g of 4% AA pellets in a 20 l batch: 0.05 × 1.10 × 0.04 × 50 × 1000 / 20.
+   //
+   auto dryHop = std::make_shared<RecipeAdditionHop>("Dry hop");
+   dryHop->setHop(this->pimpl->m_cascade_4pct.get());
+   dryHop->setStage(RecipeAddition::Stage::Fermentation);
+   dryHop->setQuantity(0.050);
+   dryHop->setMeasure(Measurement::PhysicalQuantity::Mass);
+   dryHop = recipe->addAddition(dryHop);
+   IbuMethods::formula = Ibu::Formula::Tinseth;
+   QVERIFY(fuzzyComp(recipe->ibuFromHopAddition(*dryHop), 0.0, 0.0001));
+   IbuMethods::formula = Ibu::Formula::Burch;
+   QVERIFY(IbuMethods::modelsDryHopBitterness(Ibu::Formula::Burch));
+   QVERIFY(!IbuMethods::modelsDryHopBitterness(Ibu::Formula::Tinseth));
+   double const burchDryHopIbus = 0.05 * 1.10 * 0.04 * 50.0 * 1000.0 / 20.0;
+   auto const fermentationBreakdown = recipe->ibuBreakdownFromHopAddition(*dryHop);
+   QCOMPARE(fermentationBreakdown.boil_ibus, 0.0);
+   QVERIFY(fuzzyComp(fermentationBreakdown.nonIaa_ibus, burchDryHopIbus, 0.001));
+   QVERIFY(fuzzyComp(fermentationBreakdown.total(), burchDryHopIbus, 0.001));
+
+   // Packaging-stage hops are dry hops too (RecipeAdditionHop::use()).
+   auto packagingHop = std::make_shared<RecipeAdditionHop>("Packaging hop");
+   packagingHop->setHop(this->pimpl->m_cascade_4pct.get());
+   packagingHop->setStage(RecipeAddition::Stage::Packaging);
+   packagingHop->setQuantity(0.050);
+   packagingHop->setMeasure(Measurement::PhysicalQuantity::Mass);
+   packagingHop = recipe->addAddition(packagingHop);
+   IbuMethods::formula = Ibu::Formula::Tinseth;
+   QVERIFY(fuzzyComp(recipe->ibuFromHopAddition(*packagingHop), 0.0, 0.0001));
+   IbuMethods::formula = Ibu::Formula::Burch;
+   auto const packagingBreakdown = recipe->ibuBreakdownFromHopAddition(*packagingHop);
+   QCOMPARE(packagingBreakdown.boil_ibus, 0.0);
+   QVERIFY(fuzzyComp(packagingBreakdown.nonIaa_ibus, burchDryHopIbus, 0.001));
+   QVERIFY(fuzzyComp(packagingBreakdown.total(), burchDryHopIbus, 0.001));
+
+   // A dry-hop-only recipe has no IBU estimate until it has a positive batch size.
+   recipe->removeAddition(addition);
+   QVERIFY(fuzzyComp(recipe->IBU(), 2.0 * burchDryHopIbus, 0.001));
+   recipe->setBatchSize_l(0.0);
+   QCOMPARE(recipe->IBU(), 0.0);
+   QCOMPARE(recipe->ibuFromHopAddition(*dryHop), 0.0);
+   QCOMPARE(recipe->ibuFromHopAddition(*packagingHop), 0.0);
+   recipe->setBatchSize_l(20.0);
+   QVERIFY(fuzzyComp(recipe->IBU(), 2.0 * burchDryHopIbus, 0.001));
 
    return;
 }
@@ -4290,6 +4497,149 @@ void RecipeCalcTests::testAdditionStepsFollowStepChanges() {
    return;
 }
 
+void RecipeCalcTests::testMosherBurchInterpolation_data() {
+   QTest::addColumn<int   >("formula"       );
+   QTest::addColumn<bool  >("pellets"       );
+   QTest::addColumn<double>("minutes"       );
+   QTest::addColumn<double>("gravity"       );
+   QTest::addColumn<double>("expected_pct"  );
+
+   auto addMosher = [](char const * name, double const minutes, double const gravity,
+                       double const whole_pct, double const pellet_pct) {
+      QTest::newRow(qPrintable(QString{"Mosher whole: %1"}.arg(name)))
+         << static_cast<int>(Ibu::Formula::Mosher) << false << minutes << gravity << whole_pct;
+      QTest::newRow(qPrintable(QString{"Mosher pellet: %1"}.arg(name)))
+         << static_cast<int>(Ibu::Formula::Mosher) << true  << minutes << gravity << pellet_pct;
+   };
+
+   // 60-90 minutes, 1.070-1.080: four distinct corners.  Whole: 21, 20 / 25, 23.  Pellet: 26, 25 / 31, 29.
+   addMosher("off-center, one quarter time, three quarters gravity", 67.5, 1.0775, 21.0625, 26.3125);
+   addMosher("off-center, three quarters time, one quarter gravity", 82.5, 1.0725, 23.5625, 29.3125);
+
+   // Between 0 and 5 minutes and between two gravity columns
+   addMosher("early boil, interpolated gravity", 1.25, 1.0875, 0.75, 0.8125);
+   addMosher("early boil, low gravity",          1.25, 1.0200, 1.25, 1.50  );
+   addMosher("early boil, high gravity",         1.25, 1.1000, 0.75, 0.75  );
+
+   // One or both inputs outside the table
+   addMosher("long boil, high gravity",          120.0, 1.1000, 21.0, 27.0);
+   addMosher("long boil, low gravity",           120.0, 1.0200, 28.0, 35.0);
+   addMosher("long boil, interpolated gravity",  120.0, 1.0775, 23.5, 29.5);
+   addMosher("interpolated time, low gravity",    18.75, 1.0200, 13.25, 16.75);
+   addMosher("interpolated time, high gravity",   18.75, 1.1000, 10.0,  12.25);
+   addMosher("negative time",                    -5.0, 1.0500,  0.0,  0.0);
+   addMosher("negative time, low gravity",       -5.0, 1.0200,  0.0,  0.0);
+   addMosher("negative time, high gravity",      -5.0, 1.1000,  0.0,  0.0);
+
+   struct BurchCase {
+      char const * name;
+      double       minutes;
+      double       gravity;
+      double       expected_pct;
+   };
+   for (auto const & testCase : {BurchCase{"negative time",             -5.0,    1.050,  5.0},
+                                 BurchCase{"just below 15 minutes",     14.9999, 1.020,  5.0},
+                                 BurchCase{"15 minutes",                15.0,    1.100, 10.0},
+                                 BurchCase{"just below 45 minutes",     44.9999, 1.020, 10.0},
+                                 BurchCase{"45 minutes",                45.0,    1.100, 29.0},
+                                 BurchCase{"very long boil",           500.0,    1.100, 29.0}}) {
+      QTest::newRow(qPrintable(QString{"Burch: %1"}.arg(testCase.name)))
+         << static_cast<int>(Ibu::Formula::Burch) << false
+         << testCase.minutes << testCase.gravity << testCase.expected_pct;
+   }
+
+   //
+   // Reproducible random samples in every cell of both grids, including the initial ramp from 0 to 5 minutes.
+   // The expected value is the weighted sum of the four corners.
+   //
+   std::array<double, 7> constexpr times{0.0, 5.0, 15.0, 30.0, 45.0, 60.0, 90.0};
+   std::array<double, 7> constexpr gravities{1.030, 1.040, 1.050, 1.060, 1.070, 1.080, 1.090};
+   double constexpr whole[7][7] = {
+      { 0,  0,  0,  0,  0,  0,  0},
+      { 5,  5,  4,  4,  3,  3,  3},
+      {12, 12, 11, 11, 11, 10,  9},
+      {17, 17, 16, 16, 15, 15, 13},
+      {21, 21, 20, 19, 18, 17, 16},
+      {24, 23, 23, 22, 21, 20, 18},
+      {28, 27, 26, 26, 25, 23, 21},
+   };
+   double constexpr pellet[7][7] = {
+      { 0,  0,  0,  0,  0,  0,  0},
+      { 6,  6,  5,  5,  4,  4,  3},
+      {15, 15, 14, 14, 13, 13, 11},
+      {22, 21, 21, 20, 19, 18, 16},
+      {26, 26, 25, 24, 23, 22, 21},
+      {29, 28, 28, 27, 26, 25, 23},
+      {35, 34, 33, 32, 31, 29, 27},
+   };
+   QRandomGenerator random{1213};
+   for (std::size_t row = 0; row + 1 < times.size(); ++row) {
+      for (std::size_t column = 0; column + 1 < gravities.size(); ++column) {
+         double const t = random.generateDouble();
+         double const g = random.generateDouble();
+         double const minutes = times[row] + t * (times[row + 1] - times[row]);
+         double const gravity = gravities[column] + g * (gravities[column + 1] - gravities[column]);
+         auto weighted = [t, g, row, column](double const (& grid)[7][7]) {
+            return (1.0 - t) * (1.0 - g) * grid[row    ][column    ] +
+                   (1.0 - t) *         g * grid[row    ][column + 1] +
+                           t * (1.0 - g) * grid[row + 1][column    ] +
+                           t *         g * grid[row + 1][column + 1];
+         };
+         QByteArray const name = QString{"random cell %1,%2"}.arg(row).arg(column).toUtf8();
+         addMosher(name.constData(), minutes, gravity, weighted(whole), weighted(pellet));
+      }
+   }
+   return;
+}
+
+void RecipeCalcTests::testMosherBurchInterpolation() {
+   QFETCH(int   , formula     );
+   QFETCH(bool  , pellets     );
+   QFETCH(double, minutes     );
+   QFETCH(double, gravity     );
+   QFETCH(double, expected_pct);
+
+   Ibu::Formula const saved = IbuMethods::formula;
+   auto restore = qScopeGuard([saved]() { IbuMethods::formula = saved; });
+   IbuMethods::formula = static_cast<Ibu::Formula>(formula);
+
+   // With these amounts, the IBU value equals the utilization percentage.
+   IbuMethods::IbuCalculationParms parms{
+      .AArating              = 0.10,
+      .hops_grams            = 10.0,
+      .postBoilVolume_liters = 10.0,
+      .wortGravity_sg        = gravity,
+      .timeInBoil_minutes    = minutes,
+      .hopForm               = pellets ? IbuMethods::HopForm::Pellet : IbuMethods::HopForm::Whole,
+      .originalGravity_sg    = 1.050,
+   };
+   double const actual = IbuMethods::getIbus(parms);
+   QString const context = QString{"%1: %2 minutes, SG %3, actual %4%, expected %5%"}
+                              .arg(QString::fromUtf8(QTest::currentDataTag()))
+                              .arg(minutes, 0, 'g', 12)
+                              .arg(gravity, 0, 'g', 12)
+                              .arg(actual,  0, 'g', 12)
+                              .arg(expected_pct, 0, 'g', 12);
+   QVERIFY2(std::isfinite(actual) && fuzzyComp(actual, expected_pct, 1.0e-6), qPrintable(context));
+
+   if (IbuMethods::formula == Ibu::Formula::Mosher) {
+      // Values beyond the table must give the same result as its nearest edge.
+      auto clamped = parms;
+      clamped.timeInBoil_minutes = std::clamp(minutes, 0.0, 90.0);
+      clamped.wortGravity_sg     = std::clamp(gravity, 1.030, 1.090);
+      QVERIFY2(fuzzyComp(IbuMethods::getIbus(clamped), actual, 1.0e-6), qPrintable(context));
+
+      // Longer boiling does not reduce utilization; higher gravity does not increase it.
+      auto longer = parms;
+      longer.timeInBoil_minutes = minutes + 1.0;
+      QVERIFY2(IbuMethods::getIbus(longer) + 1.0e-6 >= actual, qPrintable(context));
+      auto denser = parms;
+      denser.wortGravity_sg = gravity + 0.001;
+      QVERIFY2(IbuMethods::getIbus(denser) <= actual + 1.0e-6, qPrintable(context));
+   }
+   return;
+}
+
 void RecipeCalcTests::testUtilizationTable() {
    using UT = IbuMethods::UtilizationTable;
 
@@ -4351,6 +4701,89 @@ void RecipeCalcTests::testUtilizationTable() {
    QVERIFY(fuzzyComp(mixed.lookUp(10.0, 1.060), 0.9333, 1.0e-9));
 
    //
+   // Reproducible random tables with unevenly spaced axes and values that rise and fall.  Include tables with a single
+   // time or a single gravity.
+   //
+   QRandomGenerator random{1240};
+   for (std::size_t const rows : {1u, 2u, 4u, 6u}) {
+      for (std::size_t const columns : {1u, 2u, 4u, 5u}) {
+         std::vector<double> times{0.0};
+         std::vector<double> gravities{1.020};
+         while (times.size() < rows) {
+            times.push_back(times.back() + 1.0 + 29.0 * random.generateDouble());
+         }
+         while (gravities.size() < columns) {
+            gravities.push_back(gravities.back() + 0.002 + 0.020 * random.generateDouble());
+         }
+         std::vector<std::vector<double>> values(rows, std::vector<double>(columns));
+         for (auto & row : values) {
+            for (double & value : row) {
+               value = 40.0 * random.generateDouble();
+            }
+         }
+         IbuMethods::UtilizationTable const table{
+            {IbuMethods::UtilizationTable::Lookup::Linear, times},
+            {IbuMethods::UtilizationTable::Lookup::Linear, gravities},
+            values
+         };
+
+         for (std::size_t row = 0; row < rows; ++row) {
+            for (std::size_t column = 0; column < columns; ++column) {
+               QVERIFY(fuzzyComp(table.lookUp(times[row], gravities[column]), values[row][column], 1.0e-9));
+            }
+         }
+
+         for (std::size_t row = 0; row < std::max<std::size_t>(1, rows - 1); ++row) {
+            for (std::size_t column = 0; column < std::max<std::size_t>(1, columns - 1); ++column) {
+               std::size_t const nextRow    = std::min(row + 1, rows - 1);
+               std::size_t const nextColumn = std::min(column + 1, columns - 1);
+               for (int sample = 0; sample < 4; ++sample) {
+                  double const t = 0.05 + 0.90 * random.generateDouble();
+                  double const g = 0.05 + 0.90 * random.generateDouble();
+                  double const minutes = times[row] + t * (times[nextRow] - times[row]);
+                  double const gravity = gravities[column] + g * (gravities[nextColumn] - gravities[column]);
+                  std::array<double, 4> const corners{values[row    ][column    ],
+                                                      values[row    ][nextColumn],
+                                                      values[nextRow][column    ],
+                                                      values[nextRow][nextColumn]};
+                  double const expected = (1.0 - t) * (1.0 - g) * corners[0] +
+                                          (1.0 - t) *         g * corners[1] +
+                                                   t * (1.0 - g) * corners[2] +
+                                                   t *         g * corners[3];
+                  double const actual = table.lookUp(minutes, gravity);
+                  QString const context = QString{"Seed 1240, table %1x%2, cell %3,%4: %5 minutes, SG %6, "
+                                                  "actual %7, expected %8"}
+                                             .arg(rows).arg(columns).arg(row).arg(column)
+                                             .arg(minutes, 0, 'g', 12).arg(gravity, 0, 'g', 12)
+                                             .arg(actual, 0, 'g', 12).arg(expected, 0, 'g', 12);
+                  QVERIFY2(std::isfinite(actual) && fuzzyComp(actual, expected, 1.0e-9), qPrintable(context));
+                  auto const [minimum, maximum] = std::minmax_element(corners.begin(), corners.end());
+                  QVERIFY2(actual >= *minimum - 1.0e-9 && actual <= *maximum + 1.0e-9, qPrintable(context));
+               }
+            }
+         }
+
+         // Values outside the table clamp to the nearest corner or edge.
+         for (double const minutes : {times.front() - 10.0, times.front(), times.back(), times.back() + 10.0}) {
+            for (double const gravity : {gravities.front() - 0.010, gravities.front(),
+                                         gravities.back(), gravities.back() + 0.010}) {
+               std::size_t const row    = minutes <= times.front()     ? 0 : rows - 1;
+               std::size_t const column = gravity <= gravities.front() ? 0 : columns - 1;
+               QVERIFY(fuzzyComp(table.lookUp(minutes, gravity), values[row][column], 1.0e-9));
+            }
+         }
+         for (std::size_t row = 0; row < rows; ++row) {
+            QVERIFY(fuzzyComp(table.lookUp(times[row], gravities.front() - 0.010), values[row].front(), 1.0e-9));
+            QVERIFY(fuzzyComp(table.lookUp(times[row], gravities.back()  + 0.010), values[row].back(),  1.0e-9));
+         }
+         for (std::size_t column = 0; column < columns; ++column) {
+            QVERIFY(fuzzyComp(table.lookUp(times.front() - 10.0, gravities[column]), values.front()[column], 1.0e-9));
+            QVERIFY(fuzzyComp(table.lookUp(times.back()  + 10.0, gravities[column]), values.back()[column],  1.0e-9));
+         }
+      }
+   }
+
+   //
    // The flags from IbuMethods' table of formulae
    //
    QVERIFY( IbuMethods::modelsPostBoilIsomerization(Ibu::Formula::Smph   ));
@@ -4360,6 +4793,10 @@ void RecipeCalcTests::testUtilizationTable() {
    QVERIFY( IbuMethods::handlesHopForm             (Ibu::Formula::Garetz ));
    QVERIFY(!IbuMethods::handlesHopForm             (Ibu::Formula::Rager  ));
    QVERIFY(!IbuMethods::modelsDryHopBitterness     (Ibu::Formula::Smph   ));
+   QVERIFY( IbuMethods::handlesHopForm             (Ibu::Formula::Mosher ));
+   QVERIFY(!IbuMethods::handlesHopForm             (Ibu::Formula::Burch  ));
+   QVERIFY(!IbuMethods::modelsDryHopBitterness     (Ibu::Formula::Mosher ));
+   QVERIFY( IbuMethods::modelsDryHopBitterness     (Ibu::Formula::Burch  ));
    return;
 }
 
@@ -4421,7 +4858,8 @@ void RecipeCalcTests::testIbuInputRanges() {
    // for OG
    //
    for (auto const formula : {Ibu::Formula::Tinseth, Ibu::Formula::Rager, Ibu::Formula::Noonan,
-                              Ibu::Formula::Garetz , Ibu::Formula::Daniels, Ibu::Formula::mIbu}) {
+                              Ibu::Formula::Garetz , Ibu::Formula::Daniels, Ibu::Formula::mIbu,
+                              Ibu::Formula::Mosher , Ibu::Formula::Burch}) {
       IbuMethods::formula = formula;
       QVERIFY(!IbuMethods::modelsPh(formula));
       parms = makeParms(60.0);
@@ -4606,6 +5044,52 @@ void RecipeCalcTests::testKettleSouring() {
    QVERIFY(fuzzyComp(recipe->ibuFromHopAddition(*hops), ibuSoured, 0.0001));
    boilSteps[1]->setEndAcidity_pH(5.75);
    QVERIFY(fuzzyComp(recipe->ibuFromHopAddition(*hops), ibuWithLacto, 0.0001));
+
+   //
+   // Mosher and Burch don't model pH either, so the recipe warns once about soured wort.  Burch also warns when the only
+   // hop addition is a dry hop, because it still estimates bitterness from that addition.
+   //
+   boilSteps[1]->setEndAcidity_pH(3.3);
+   for (auto const formula : {Ibu::Formula::Mosher, Ibu::Formula::Burch}) {
+      IbuMethods::formula = formula;
+      recipe->recalcAll();
+      rangeProblems = recipe->ibuRangeProblems();
+      QCOMPARE(rangeProblems.size(), 1);
+      QCOMPARE(rangeProblems.first().kind, IbuMethods::RangeProblem::Kind::NotModelled);
+      QCOMPARE(rangeProblems.first().formula, formula);
+      QVERIFY(!recipe->ibuRangeWarning().isEmpty());
+   }
+
+   recipe->removeAddition(hops);
+   auto dryHop = std::make_shared<RecipeAdditionHop>("Kettle Souring Test Dry Hop");
+   dryHop->setHop(this->pimpl->m_cascade_4pct.get());
+   dryHop->setStage(RecipeAddition::Stage::Fermentation);
+   dryHop->setQuantity(0.050);
+   dryHop->setMeasure(Measurement::PhysicalQuantity::Mass);
+   dryHop = recipe->addAddition(dryHop);
+
+   for (auto const stage : {RecipeAddition::Stage::Fermentation, RecipeAddition::Stage::Packaging}) {
+      dryHop->setStage(stage);
+      IbuMethods::formula = Ibu::Formula::Burch;
+      recipe->recalcAll();
+      QVERIFY(recipe->IBU() > 0.0);
+      rangeProblems = recipe->ibuRangeProblems();
+      QCOMPARE(rangeProblems.size(), 1);
+      QCOMPARE(rangeProblems.first().kind, IbuMethods::RangeProblem::Kind::NotModelled);
+      QCOMPARE(rangeProblems.first().formula, Ibu::Formula::Burch);
+      QVERIFY(fuzzyComp(rangeProblems.first().value, 3.3, 0.0001));
+
+      // Mosher gives no bitterness for dry hops, so there is nothing to warn about
+      IbuMethods::formula = Ibu::Formula::Mosher;
+      recipe->recalcAll();
+      QCOMPARE(recipe->IBU(), 0.0);
+      QVERIFY(recipe->ibuRangeWarning().isEmpty());
+   }
+
+   boilSteps[1]->setEndAcidity_pH(5.4);
+   IbuMethods::formula = Ibu::Formula::Burch;
+   recipe->recalcAll();
+   QVERIFY(recipe->ibuRangeWarning().isEmpty());
    return;
 }
 
