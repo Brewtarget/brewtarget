@@ -14844,7 +14844,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>&amp;Hops</source>
-        <translation>&amp;Lúpulos</translation>
+        <translation>Lú&amp;pulos</translation>
     </message>
     <message>
         <source>Ctrl+H</source>
@@ -14932,7 +14932,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>Pr&amp;iming Calculator</source>
-        <translation>&amp;Calculadora de Gaseficação</translation>
+        <translation>Calculadora de &amp;Gaseficação</translation>
     </message>
     <message>
         <source>&amp;Refractometer Tools</source>
@@ -15100,7 +15100,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>&amp;Hydrometer Temp Adjustment</source>
-        <translation type="unfinished">Ajuste de Temperatura do &amp;Densímetro</translation>
+        <translation type="unfinished">Ajuste de Temperatura do Den&amp;símetro</translation>
     </message>
     <message>
         <source>Alcohol Percentage Tool</source>
@@ -15168,10 +15168,10 @@ Opcionais</translation>
     </message>
     <message>
         <source>&amp;Boil Profiles</source>
-        <translation type="unfinished">Perfis de &amp;Fervura</translation>
+        <translation type="unfinished">Perfis de Fer&amp;vura</translation>
     </message>
     <message>
-        <source>&amp;Fermentation Profiles</source>
+        <source>Fermentatio&amp;n Profiles</source>
         <translation type="unfinished">Perfis de Fe&amp;rmentação</translation>
     </message>
     <message>

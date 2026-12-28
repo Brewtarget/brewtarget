@@ -15315,7 +15315,7 @@ valfria kärl</translation>
         <translation>&amp;Kokprofiler</translation>
     </message>
     <message>
-        <source>&amp;Fermentation Profiles</source>
+        <source>Fermentatio&amp;n Profiles</source>
         <translation>J&amp;äsningsprofiler</translation>
     </message>
     <message>

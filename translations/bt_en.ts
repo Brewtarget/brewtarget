@@ -10879,7 +10879,7 @@ Tabs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>&amp;Fermentation Profiles</source>
+        <source>Fermentatio&amp;n Profiles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

@@ -14986,7 +14986,7 @@ edények lapjai</translation>
         <translation type="unfinished">&amp;Forralási profilok</translation>
     </message>
     <message>
-        <source>&amp;Fermentation Profiles</source>
+        <source>Fermentatio&amp;n Profiles</source>
         <translation type="unfinished">Er&amp;jesztési profilok</translation>
     </message>
     <message>

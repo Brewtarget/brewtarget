@@ -1380,6 +1380,9 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), pimpl{std::make_u
    // Need to call this parent class method to get all the widgets added (I think).
    this->setupUi(this);
 
+   // This only needs the actions created by setupUi
+   this->setupShortCuts();
+
    // Initialise smart labels etc early, but after call to this->setupUi() because otherwise member variables such as
    // label_name will not yet be set.
    //
@@ -1507,8 +1510,6 @@ void MainWindow::initialiseAndMakeVisible() {
    this->pimpl->setupComboBoxes();
    // do all the work to configure the tables models and their proxies
    this->pimpl->setupTables();
-   // Create the keyboard shortcuts
-   this->setupShortCuts();
    // Once more with the context menus too
    this->pimpl->setupTreeViews();
    // do all the work for checkboxes (just one right now)
@@ -1591,11 +1592,32 @@ void MainWindow::DeleteMainWindow() {
 
 // Setup the keyboard shortcuts
 void MainWindow::setupShortCuts() {
-   this->actionNewRecipe->setShortcut(QKeySequence::New);
-   this->actionCopySelected->setShortcut(QKeySequence::Copy);
+   //
+   // Please add any new shortcuts here rather than in mainWindow.ui.  If they are in the .ui file, then (unless you
+   // remember to mark them notr="true") they are translatable strings, and we have had problems with translations that
+   // were not valid key sequences (eg "Crtl+Q"), or that were the usual shortcut for something else (eg Ctrl+S for
+   // Exit).
+   //
+   // Where there is a standard shortcut, we let Qt give us the right one for the platform.  See
+   // https://doc.qt.io/qt-6/qkeysequence.html#standard-shortcuts for what these are.  In particular, note that Redo is
+   // Ctrl+Y on Windows and Ctrl+Shift+Z elsewhere, so Ctrl+Y must not be used for anything else.
+   //
+   // (We don't use QKeySequence::Quit for Exit because it is not defined on Windows.)
+   //
+   this->actionNewRecipe     ->setShortcut(QKeySequence::New   );
+   this->actionPrint         ->setShortcut(QKeySequence::Print );
+   this->actionExit          ->setShortcut(Qt::CTRL | Qt::Key_Q);
+   this->actionCopySelected  ->setShortcut(QKeySequence::Copy  );
    this->actionDeleteSelected->setShortcut(QKeySequence::Delete);
-   this->actionUndo->setShortcut(QKeySequence::Undo);
-   this->actionRedo->setShortcut(QKeySequence::Redo);
+   this->actionUndo          ->setShortcut(QKeySequence::Undo  );
+   this->actionRedo          ->setShortcut(QKeySequence::Redo  );
+
+   this->actionEquipments  ->setShortcut(Qt::CTRL | Qt::Key_E);
+   this->actionStyles      ->setShortcut(Qt::CTRL | Qt::Key_T);
+   this->actionFermentables->setShortcut(Qt::CTRL | Qt::Key_F);
+   this->actionHops        ->setShortcut(Qt::CTRL | Qt::Key_H);
+   this->actionMiscs       ->setShortcut(Qt::CTRL | Qt::Key_M);
+   this->actionYeasts      ->setShortcut(Qt::CTRL | Qt::SHIFT | Qt::Key_Y);
    return;
 }
 

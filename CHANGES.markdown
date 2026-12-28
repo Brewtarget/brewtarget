@@ -254,6 +254,14 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   the example mash profiles, and for ingredients, styles etc that are used in recipes.  Delete stays available on a
   folder that holds such things, because it is the contents rather than the folder that are in the way, and we need to
   say so)
+* Clashing and mistranslated keyboard shortcuts in the main window
+  [1246](https://github.com/Brewtarget/brewtarget/issues/1246):
+    - The shortcut for the Yeasts window is now Ctrl+Shift+Y instead of Ctrl+Y, which stopped Redo from working on Windows
+    - Shortcuts are now the same in all languages.  Previously, some translations changed them to ones that usually mean
+      something else (eg, in Catalan, Ctrl+S closed the program).  This means some shortcuts have changed if you use the
+      software in Catalan, Danish, Polish or Spanish
+    - Where two items on the same menu had the same underlined letter, one of them now has a different letter.  This
+      affected the View menu in English, and various menus in most other languages
 
 ### Release Timestamp
 Wed, 23 Dec 2026 05:05:00 +0100

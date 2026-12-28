@@ -15259,7 +15259,7 @@ recipients opcionals</translation>
     </message>
     <message>
         <source>&amp;Hydrometer Temp Adjustment</source>
-        <translation type="unfinished">Ajust de temperatura del &amp;densímetre</translation>
+        <translation type="unfinished">Ajust de temperatura del den&amp;símetre</translation>
     </message>
     <message>
         <source>Alcohol Percentage Tool</source>
@@ -15330,8 +15330,8 @@ recipients opcionals</translation>
         <translation type="unfinished">Perfils d&apos;e&amp;bullició</translation>
     </message>
     <message>
-        <source>&amp;Fermentation Profiles</source>
-        <translation type="unfinished">Perfils de &amp;fermentació</translation>
+        <source>Fermentatio&amp;n Profiles</source>
+        <translation type="unfinished">Perfils de fe&amp;rmentació</translation>
     </message>
     <message>
         <source>Mash Designer</source>

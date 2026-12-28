@@ -11381,7 +11381,7 @@ vahekaardid</translation>
         <translation type="unfinished">Kee&amp;tmisprofiilid</translation>
     </message>
     <message>
-        <source>&amp;Fermentation Profiles</source>
+        <source>Fermentatio&amp;n Profiles</source>
         <translation type="unfinished">Kää&amp;ritamisprofiilid</translation>
     </message>
     <message>

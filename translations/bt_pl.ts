@@ -14486,7 +14486,7 @@ naczyń</translation>
     </message>
     <message>
         <source>&amp;Fermentables</source>
-        <translation>&amp;Składniki fermentacji</translation>
+        <translation>S&amp;kładniki fermentacji</translation>
     </message>
     <message>
         <source>Ctrl+F</source>
@@ -14510,7 +14510,7 @@ naczyń</translation>
     </message>
     <message>
         <source>&amp;Yeasts</source>
-        <translation>&amp;Drożdze</translation>
+        <translation>D&amp;rożdze</translation>
     </message>
     <message>
         <source>Ctrl+Y</source>
@@ -14821,7 +14821,7 @@ naczyń</translation>
         <translation type="unfinished">Profile &amp;gotowania</translation>
     </message>
     <message>
-        <source>&amp;Fermentation Profiles</source>
+        <source>Fermentatio&amp;n Profiles</source>
         <translation type="unfinished">Profile &amp;fermentacji</translation>
     </message>
     <message>

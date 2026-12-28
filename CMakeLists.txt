@@ -1244,6 +1244,8 @@ add_test(NAME PersistentSettingsTests.testMigrateUnitsForFields     COMMAND ./${
 add_test(NAME PersistentSettingsTests.testDatabaseTypeAndDateFormat COMMAND ./${fileName_unitTestRunner} PersistentSettingsTests testDatabaseTypeAndDateFormat)
 add_test(NAME PersistentSettingsTests.testUnitsForFields            COMMAND ./${fileName_unitTestRunner} PersistentSettingsTests testUnitsForFields           )
 add_test(NAME PersistentSettingsTests.testNumbersInOtherLocales     COMMAND ./${fileName_unitTestRunner} PersistentSettingsTests testNumbersInOtherLocales    )
+add_test(NAME MainWindowTests.testShortcuts                         COMMAND ./${fileName_unitTestRunner} MainWindowTests testShortcuts                        )
+add_test(NAME MainWindowTests.testMenuLetters                       COMMAND ./${fileName_unitTestRunner} MainWindowTests testMenuLetters                      )
 add_test(NAME OptionDialogTests.testComboBoxesShowSettings          COMMAND ./${fileName_unitTestRunner} OptionDialogTests testComboBoxesShowSettings         )
 add_test(NAME OptionDialogTests.testComboBoxChoices                 COMMAND ./${fileName_unitTestRunner} OptionDialogTests testComboBoxChoices                )
 add_test(NAME OptionDialogTests.testLanguage                        COMMAND ./${fileName_unitTestRunner} OptionDialogTests testLanguage                       )

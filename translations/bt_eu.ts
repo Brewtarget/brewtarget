@@ -11266,7 +11266,7 @@ fitxak</translation>
     </message>
     <message>
         <source>&amp;Yeasts</source>
-        <translation type="unfinished">&amp;Legamiak</translation>
+        <translation type="unfinished">Le&amp;gamiak</translation>
     </message>
     <message>
         <source>Ctrl+Y</source>
@@ -11410,7 +11410,7 @@ fitxak</translation>
     </message>
     <message>
         <source>E&amp;xit</source>
-        <translation type="unfinished">&amp;Irten</translation>
+        <translation type="unfinished">I&amp;rten</translation>
     </message>
     <message>
         <source>&amp;Import from File</source>
@@ -11430,7 +11430,7 @@ fitxak</translation>
     </message>
     <message>
         <source>&amp;Hydrometer Temp Adjustment</source>
-        <translation type="unfinished">&amp;Dentsimetroaren tenp. doikuntza</translation>
+        <translation type="unfinished">Dentsi&amp;metroaren tenp. doikuntza</translation>
     </message>
     <message>
         <source>Alcohol Percentage Tool</source>
@@ -11501,8 +11501,8 @@ fitxak</translation>
         <translation type="unfinished">&amp;Irakite-profilak</translation>
     </message>
     <message>
-        <source>&amp;Fermentation Profiles</source>
-        <translation type="unfinished">&amp;Hartzidura-profilak</translation>
+        <source>Fermentatio&amp;n Profiles</source>
+        <translation type="unfinished">Har&amp;tzidura-profilak</translation>
     </message>
     <message>
         <source>Inventory</source>
@@ -11522,7 +11522,7 @@ fitxak</translation>
     </message>
     <message>
         <source>&amp;Recipe</source>
-        <translation type="unfinished">&amp;Errezeta</translation>
+        <translation type="unfinished">E&amp;rrezeta</translation>
     </message>
     <message>
         <source>&amp;Gravity Correction Tool</source>

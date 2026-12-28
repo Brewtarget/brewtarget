@@ -11357,7 +11357,7 @@ Sekmeleri</translation>
         <translation type="unfinished">&amp;Kaynatma Profilleri</translation>
     </message>
     <message>
-        <source>&amp;Fermentation Profiles</source>
+        <source>Fermentatio&amp;n Profiles</source>
         <translation type="unfinished">&amp;Fermantasyon Profilleri</translation>
     </message>
     <message>

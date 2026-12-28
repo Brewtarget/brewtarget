@@ -15007,7 +15007,7 @@ vaten</translation>
     </message>
     <message>
         <source>&amp;View</source>
-        <translation>&amp;Bekijk</translation>
+        <translation>Be&amp;kijk</translation>
     </message>
     <message>
         <source>&amp;Tools</source>
@@ -15115,7 +15115,7 @@ vaten</translation>
     </message>
     <message>
         <source>Pr&amp;iming Calculator</source>
-        <translation>Rekenhulp &amp;suiker toevoeging</translation>
+        <translation>Rekenhulp s&amp;uiker toevoeging</translation>
     </message>
     <message>
         <source>&amp;Refractometer Tools</source>
@@ -15243,7 +15243,7 @@ vaten</translation>
     </message>
     <message>
         <source>E&amp;xit</source>
-        <translation>&amp;Afsluiten</translation>
+        <translation>A&amp;fsluiten</translation>
     </message>
     <message>
         <source>Optio&amp;ns</source>
@@ -15370,8 +15370,8 @@ vaten</translation>
         <translation type="unfinished">&amp;Kookprofielen</translation>
     </message>
     <message>
-        <source>&amp;Fermentation Profiles</source>
-        <translation type="unfinished">&amp;Vergistingsprofielen</translation>
+        <source>Fermentatio&amp;n Profiles</source>
+        <translation type="unfinished">Vergistings&amp;profielen</translation>
     </message>
     <message>
         <source>Mash Designer</source>
@@ -15391,7 +15391,7 @@ vaten</translation>
     </message>
     <message>
         <source>W&amp;aters</source>
-        <translation type="unfinished">W&amp;aterprofielen</translation>
+        <translation type="unfinished">&amp;Waterprofielen</translation>
     </message>
     <message>
         <source>&amp;Unit Conversion Tool</source>
@@ -15399,7 +15399,7 @@ vaten</translation>
     </message>
     <message>
         <source>&amp;Gravity Correction Tool</source>
-        <translation type="unfinished">SG-&amp;correctiehulpmiddel</translation>
+        <translation type="unfinished">SG-c&amp;orrectiehulpmiddel</translation>
     </message>
     <message>
         <source>Edit this style</source>

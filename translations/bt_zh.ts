@@ -14386,8 +14386,8 @@ Tabs</source>
         <translation type="unfinished">煮沸方案(&amp;B)</translation>
     </message>
     <message>
-        <source>&amp;Fermentation Profiles</source>
-        <translation type="unfinished">发酵方案(&amp;F)</translation>
+        <source>Fermentatio&amp;n Profiles</source>
+        <translation type="unfinished">发酵方案(&amp;N)</translation>
     </message>
     <message>
         <source>Mash Designer</source>

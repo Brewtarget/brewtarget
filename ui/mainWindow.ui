@@ -1977,9 +1977,6 @@
    <property name="text">
     <string>&amp;Fermentables</string>
    </property>
-   <property name="shortcut">
-    <string>Ctrl+F</string>
-   </property>
   </action>
   <action name="actionHops">
    <property name="icon">
@@ -1988,9 +1985,6 @@
    </property>
    <property name="text">
     <string>&amp;Hops</string>
-   </property>
-   <property name="shortcut">
-    <string>Ctrl+H</string>
    </property>
   </action>
   <action name="actionMiscs">
@@ -2001,9 +1995,6 @@
    <property name="text">
     <string>M&amp;iscs</string>
    </property>
-   <property name="shortcut">
-    <string>Ctrl+M</string>
-   </property>
   </action>
   <action name="actionYeasts">
    <property name="icon">
@@ -2012,9 +2003,6 @@
    </property>
    <property name="text">
     <string>&amp;Yeasts</string>
-   </property>
-   <property name="shortcut">
-    <string>Ctrl+Y</string>
    </property>
   </action>
   <action name="actionEquipments">
@@ -2025,9 +2013,6 @@
    <property name="text">
     <string>&amp;Equipments</string>
    </property>
-   <property name="shortcut">
-    <string>Ctrl+E</string>
-   </property>
   </action>
   <action name="actionStyles">
    <property name="icon">
@@ -2036,9 +2021,6 @@
    </property>
    <property name="text">
     <string>&amp;Styles</string>
-   </property>
-   <property name="shortcut">
-    <string>Ctrl+T</string>
    </property>
   </action>
 
@@ -2060,9 +2042,6 @@
    <property name="text">
     <string>&amp;Print and preview</string>
    </property>
-   <property name="shortcut">
-    <string>Ctrl+P</string>
-   </property>
   </action>
   <action name="actionExit">
    <property name="icon">
@@ -2071,9 +2050,6 @@
    </property>
    <property name="text">
     <string>E&amp;xit</string>
-   </property>
-   <property name="shortcut">
-    <string>Ctrl+Q</string>
    </property>
   </action>
   <action name="actionImportFromXml">
@@ -2296,7 +2272,7 @@
      <normalon>:/images/bubbles.svg</normalon>:/images/iconFermentation.svg</iconset>
    </property>
    <property name="text">
-    <string>&amp;Fermentation Profiles</string>
+    <string>Fermentatio&amp;n Profiles</string>
    </property>
    <property name="toolTip">
     <string>Fermentations</string>

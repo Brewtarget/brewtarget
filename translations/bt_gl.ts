@@ -12209,7 +12209,7 @@ opcionais</translation>
         <translation type="unfinished">Perfís de fer&amp;vura</translation>
     </message>
     <message>
-        <source>&amp;Fermentation Profiles</source>
+        <source>Fermentatio&amp;n Profiles</source>
         <translation type="unfinished">Perfís de fermen&amp;tación</translation>
     </message>
     <message>

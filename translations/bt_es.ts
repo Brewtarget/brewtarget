@@ -14873,7 +14873,7 @@ recipientes opcionales</translation>
     </message>
     <message>
         <source>&amp;Styles</source>
-        <translation>Est&amp;ilos</translation>
+        <translation>E&amp;stilos</translation>
     </message>
     <message>
         <source>Ctrl+T</source>
@@ -15089,11 +15089,11 @@ recipientes opcionales</translation>
     </message>
     <message>
         <source>Strike &amp;Water Calculator</source>
-        <translation type="unfinished">Calculadora de agua de &amp;empaste</translation>
+        <translation type="unfinished">Calculadora de &amp;agua de empaste</translation>
     </message>
     <message>
         <source>&amp;Hydrometer Temp Adjustment</source>
-        <translation type="unfinished">Ajuste de temperatura del &amp;densímetro</translation>
+        <translation type="unfinished">Ajuste de temperatura del den&amp;símetro</translation>
     </message>
     <message>
         <source>Alcohol Percentage Tool</source>
@@ -15164,8 +15164,8 @@ recipientes opcionales</translation>
         <translation type="unfinished">Perfiles de &amp;hervido</translation>
     </message>
     <message>
-        <source>&amp;Fermentation Profiles</source>
-        <translation type="unfinished">Perfiles de &amp;fermentación</translation>
+        <source>Fermentatio&amp;n Profiles</source>
+        <translation type="unfinished">Perfiles de fermen&amp;tación</translation>
     </message>
     <message>
         <source>Mash Designer</source>

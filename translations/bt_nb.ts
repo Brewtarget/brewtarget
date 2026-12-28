@@ -14783,7 +14783,7 @@ faner</translation>
     </message>
     <message>
         <source>&amp;About</source>
-        <translation>&amp;Om</translation>
+        <translation>O&amp;m</translation>
     </message>
     <message>
         <source>&amp;File</source>
@@ -14807,7 +14807,7 @@ faner</translation>
     </message>
     <message>
         <source>&amp;Tools</source>
-        <translation>&amp;Verktøy</translation>
+        <translation>Ver&amp;ktøy</translation>
     </message>
     <message>
         <source>toolBar</source>
@@ -14827,7 +14827,7 @@ faner</translation>
     </message>
     <message>
         <source>&amp;Fermentables</source>
-        <translation>&amp;Gjærbare</translation>
+        <translation>Gjær&amp;bare</translation>
     </message>
     <message>
         <source>Ctrl+F</source>
@@ -14923,7 +14923,7 @@ faner</translation>
     </message>
     <message>
         <source>Pr&amp;iming Calculator</source>
-        <translation>Ka&amp;rboneringskalkulator</translation>
+        <translation>&amp;Karboneringskalkulator</translation>
     </message>
     <message>
         <source>&amp;Refractometer Tools</source>
@@ -15083,7 +15083,7 @@ faner</translation>
     </message>
     <message>
         <source>Ti&amp;mers</source>
-        <translation type="unfinished">&amp;Tidtakere</translation>
+        <translation type="unfinished">T&amp;idtakere</translation>
     </message>
     <message>
         <source>Strike &amp;Water Calculator</source>
@@ -15091,7 +15091,7 @@ faner</translation>
     </message>
     <message>
         <source>&amp;Hydrometer Temp Adjustment</source>
-        <translation type="unfinished">&amp;Temperaturkorreksjon for hydrometer</translation>
+        <translation type="unfinished">Temperaturkorreksjon for &amp;hydrometer</translation>
     </message>
     <message>
         <source>Alcohol Percentage Tool</source>
@@ -15162,8 +15162,8 @@ faner</translation>
         <translation type="unfinished">&amp;Kokeprofiler</translation>
     </message>
     <message>
-        <source>&amp;Fermentation Profiles</source>
-        <translation type="unfinished">&amp;Gjæringsprofiler</translation>
+        <source>Fermentatio&amp;n Profiles</source>
+        <translation type="unfinished">Gjærings&amp;profiler</translation>
     </message>
     <message>
         <source>Mash Designer</source>

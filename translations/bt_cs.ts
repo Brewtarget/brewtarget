@@ -14876,7 +14876,7 @@ nádob</translation>
     </message>
     <message>
         <source>&amp;Pitch Rate Calculator</source>
-        <translation>Vý&amp;počet rozkvašení kvasnic</translation>
+        <translation>Výpočet &amp;rozkvašení kvasnic</translation>
     </message>
     <message>
         <source>Merge Databases</source>
@@ -15028,15 +15028,15 @@ nádob</translation>
     </message>
     <message>
         <source>Ti&amp;mers</source>
-        <translation type="unfinished">Časo&amp;vače</translation>
+        <translation type="unfinished">Č&amp;asovače</translation>
     </message>
     <message>
         <source>Strike &amp;Water Calculator</source>
-        <translation type="unfinished">Výpočet &amp;nálevu</translation>
+        <translation type="unfinished">Výpočet ná&amp;levu</translation>
     </message>
     <message>
         <source>&amp;Hydrometer Temp Adjustment</source>
-        <translation type="unfinished">Teplotní korekce &amp;hustoměru</translation>
+        <translation type="unfinished">&amp;Teplotní korekce hustoměru</translation>
     </message>
     <message>
         <source>Alcohol Percentage Tool</source>
@@ -15104,11 +15104,11 @@ nádob</translation>
     </message>
     <message>
         <source>&amp;Boil Profiles</source>
-        <translation type="unfinished">Profily &amp;chmelovaru</translation>
+        <translation type="unfinished">Profily ch&amp;melovaru</translation>
     </message>
     <message>
-        <source>&amp;Fermentation Profiles</source>
-        <translation type="unfinished">Profily &amp;kvašení</translation>
+        <source>Fermentatio&amp;n Profiles</source>
+        <translation type="unfinished">Profily kv&amp;ašení</translation>
     </message>
     <message>
         <source>Mash Designer</source>
@@ -15128,7 +15128,7 @@ nádob</translation>
     </message>
     <message>
         <source>W&amp;aters</source>
-        <translation type="unfinished">&amp;Vody</translation>
+        <translation type="unfinished">V&amp;ody</translation>
     </message>
     <message>
         <source>&amp;Unit Conversion Tool</source>
