@@ -18,6 +18,7 @@
 #include <utility>
 
 #include <QAction>
+#include <QChar>
 #include <QCoreApplication>
 #include <QDir>
 #include <QEvent>
@@ -131,17 +132,42 @@ namespace {
    using ItemsByLetter = QHash<QKeySequence, QString>;
 
    /**
-    * \brief If \c text has the same letter as something already in \c itemsByLetter, append a description of this to
-    *        \c clashes.  Otherwise, add it to \c itemsByLetter.
+    * \brief Whether a letter can only be typed with an input method (as is the case for Chinese, Japanese and Korean).
+    *        Input methods don't work in combination with the Alt key, so such a letter is no use on a menu or label.
+    *        Eg, in Chinese, we need "文件(&F)" rather than "&文件".
+    *
+    *        Note that we don't check for accented letters that need a dead key (eg "Ú" on a Spanish keyboard, but not
+    *        on a Hungarian one), as this depends on the keyboard layout.
     */
-   void checkLetter(QString const & text, QString const & where, ItemsByLetter & itemsByLetter, QStringList & clashes) {
+   bool needsInputMethod(QKeySequence const & letter) {
+      switch (QChar::script(static_cast<char32_t>(letter[0].key()))) {
+         case QChar::Script_Han:
+         case QChar::Script_Hiragana:
+         case QChar::Script_Katakana:
+         case QChar::Script_Hangul:
+            return true;
+         default:
+            return false;
+      }
+   }
+
+   /**
+    * \brief If \c text has a letter that can't be typed, or the same letter as something already in \c itemsByLetter,
+    *        append a description of this to \c problems.  Otherwise, add it to \c itemsByLetter.
+    */
+   void checkLetter(QString const & text,
+                    QString const & where,
+                    ItemsByLetter & itemsByLetter,
+                    QStringList   & problems) {
       // This is the same function that QMenu, QMenuBar and QLabel use.  It ignores "&&" (which is a literal ampersand).
       QKeySequence const letter = QKeySequence::mnemonic(text);
       if (letter.isEmpty()) {
          return;
       }
-      if (itemsByLetter.contains(letter)) {
-         clashes.append(QString{"%1: \"%2\" and \"%3\""}.arg(where, itemsByLetter.value(letter), text));
+      if (needsInputMethod(letter)) {
+         problems.append(QString{"%1: can't type the letter in \"%2\""}.arg(where, text));
+      } else if (itemsByLetter.contains(letter)) {
+         problems.append(QString{"%1: \"%2\" and \"%3\""}.arg(where, itemsByLetter.value(letter), text));
       } else {
          itemsByLetter.insert(letter, text);
       }
@@ -149,34 +175,36 @@ namespace {
    }
 
    /**
-    * \brief Check for items on \c menu that share a letter, then do the same for its sub-menus
+    * \brief Check for items on \c menu that share a letter, or have one that can't be typed, then do the same for its
+    *        sub-menus
     *
     * \param menu          \c QMenu or \c QMenuBar
     * \param menuName      Used in the descriptions
     * \param itemsByLetter Anything not on the menu that nevertheless must not share a letter with something on it
-    * \param clashes       What we append the descriptions to
+    * \param problems      What we append the descriptions to
     */
-   void findClashes(QWidget const & menu,
-                    QString const & menuName,
-                    ItemsByLetter   itemsByLetter,
-                    QStringList   & clashes) {
+   void findProblems(QWidget const & menu,
+                     QString const & menuName,
+                     ItemsByLetter   itemsByLetter,
+                     QStringList   & problems) {
       for (QAction const * action : menu.actions()) {
          if (action->isSeparator()) {
             continue;
          }
-         checkLetter(action->text(), menuName, itemsByLetter, clashes);
+         checkLetter(action->text(), menuName, itemsByLetter, problems);
          if (action->menu()) {
-            findClashes(*action->menu(), action->menu()->objectName(), ItemsByLetter{}, clashes);
+            findProblems(*action->menu(), action->menu()->objectName(), ItemsByLetter{}, problems);
          }
       }
       return;
    }
 
    /**
-    * \brief Find everything in the main window that shares a letter with something else that is active at the same time
+    * \brief Find everything in the main window that has a letter that can't be typed, or that shares a letter with
+    *        something else that is active at the same time
     */
-   QStringList findClashes(MainWindow const & mainWindow) {
-      QStringList clashes;
+   QStringList findProblems(MainWindow const & mainWindow) {
+      QStringList problems;
       //
       // Alt plus the letter is what you press both for the menus on the menu bar and to jump to a field, so all of
       // these have to be different from each other.  (Strictly, it would be OK for two labels to share a letter if they
@@ -184,10 +212,10 @@ namespace {
       //
       ItemsByLetter itemsByLetter;
       for (QLabel const * label : getLabelsWithLetters(mainWindow)) {
-         checkLetter(label->text(), "Labels", itemsByLetter, clashes);
+         checkLetter(label->text(), "Labels", itemsByLetter, problems);
       }
-      findClashes(*mainWindow.menuBar(), "Menu bar", itemsByLetter, clashes);
-      return clashes;
+      findProblems(*mainWindow.menuBar(), "Menu bar", itemsByLetter, problems);
+      return problems;
    }
 }
 
@@ -247,7 +275,7 @@ void MainWindowTests::testMenuLetters() {
    QString const fileMenuTitle = mainWindow.menuFile->title();
    QString const expectedTitle = QCoreApplication::translate("mainWindow", "&File");
    auto    const shortcuts     = getShortcuts(mainWindow);
-   QStringList const clashes   = findClashes(mainWindow);
+   QStringList const problems  = findProblems(mainWindow);
 
    QCoreApplication::removeTranslator(&translator);
    QCoreApplication::sendPostedEvents(nullptr, QEvent::LanguageChange);
@@ -255,7 +283,7 @@ void MainWindowTests::testMenuLetters() {
    // Check that the language really did change
    QCOMPARE(fileMenuTitle, expectedTitle);
 
-   QVERIFY2(clashes.isEmpty(), qPrintable(clashes.join("; ")));
+   QVERIFY2(problems.isEmpty(), qPrintable(problems.join("; ")));
    QCOMPARE(shortcuts, shortcutsInEnglish);
    return;
 }

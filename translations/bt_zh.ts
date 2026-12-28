@@ -14152,7 +14152,7 @@ Tabs</source>
     </message>
     <message>
         <source>&amp;Tools</source>
-        <translation>&amp;工具</translation>
+        <translation>工具(&amp;T)</translation>
     </message>
     <message>
         <source>toolBar</source>

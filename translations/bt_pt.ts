@@ -15213,7 +15213,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>Strike &amp;Water Calculator</source>
-        <translation type="unfinished">Calculadora de &amp;Água Inicial</translation>
+        <translation type="unfinished">Calculadora de Água &amp;Inicial</translation>
     </message>
     <message>
         <source>&amp;Hydrometer Temp Adjustment</source>

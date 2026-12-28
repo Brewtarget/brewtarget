@@ -15120,7 +15120,7 @@ recipients opcionals</translation>
     </message>
     <message>
         <source>&amp;Hops</source>
-        <translation>Ll&amp;úpols</translation>
+        <translation>Llúp&amp;ols</translation>
     </message>
     <message>
         <source>Ctrl+H</source>

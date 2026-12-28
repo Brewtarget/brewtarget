@@ -270,6 +270,8 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
       those on the menu bar, which they did in most languages other than English
     - Pressing Alt and the underlined letter for Style or Equipment (Alt+S and Alt+Q in English) did nothing.  Now it
       takes you to the field, as it already did for Name and Efficiency
+    - The underlined letters for the Tools menu in Chinese, Hops in Catalan and the strike water calculator in
+      Portuguese were ones that could not be typed, so have been changed
 
 ### Release Timestamp
 Wed, 23 Dec 2026 05:05:00 +0100
