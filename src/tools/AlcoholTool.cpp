@@ -16,6 +16,8 @@
  =====================================================================================================================*/
 #include "tools/AlcoholTool.h"
 
+#include <optional>
+
 #include <QEvent>
 #include <QGridLayout>
 #include <QLabel>
@@ -98,6 +100,13 @@ public:
    ~impl() = default;
 
    void doLayout() {
+      // Amongst other things, these names allow unit tests to find the fields
+      this->input_og                     ->setObjectName(QStringLiteral("input_og"                     ));
+      this->input_og_temperature         ->setObjectName(QStringLiteral("input_og_temperature"         ));
+      this->corrected_og                 ->setObjectName(QStringLiteral("corrected_og"                 ));
+      this->input_calibration_temperature->setObjectName(QStringLiteral("input_calibration_temperature"));
+      this->enableAdvancedInputs         ->setObjectName(QStringLiteral("enableAdvancedInputs"         ));
+
       this->input_og->setMinimumSize(QSize(80, 0));
       this->input_fg->setMinimumSize(QSize(80, 0));
 
@@ -151,26 +160,39 @@ public:
       return;
    }
 
+   /**
+    * \brief Get the temperature the user entered in a field, or \c std::nullopt if it's blank or not a valid number.
+    *        (We can't treat 0 as "not set" because it's a valid temperature in °C.)
+    */
+   static std::optional<double> getTemperature_c(SmartLineEdit const & input) {
+      if (input.isBlank()) {
+         return std::nullopt;
+      }
+      bool ok = false;
+      double const temperature_c = input.getNonOptCanonicalQty(&ok);
+      return ok ? std::optional<double>{temperature_c} : std::nullopt;
+   }
+
    void updateCalculatedFields() {
       double og = this->input_og->getNonOptCanonicalQty();
       double fg = this->input_fg->getNonOptCanonicalQty();
       if (this->enableAdvancedInputs->isChecked()) {
          // User wants temperature correction
-         double const calibrationTempInC = this->input_calibration_temperature->getNonOptCanonicalQty();
-         double const ogReadTempInC      = this->input_og_temperature->getNonOptCanonicalQty();
-         double const fgReadTempInC      = this->input_fg_temperature->getNonOptCanonicalQty();
-         if (0.0 == calibrationTempInC || 0.0 == ogReadTempInC) {
+         std::optional<double> const calibrationTempInC = getTemperature_c(*this->input_calibration_temperature);
+         std::optional<double> const ogReadTempInC      = getTemperature_c(*this->input_og_temperature);
+         std::optional<double> const fgReadTempInC      = getTemperature_c(*this->input_fg_temperature);
+         if (!calibrationTempInC || !ogReadTempInC) {
             og = 0.0;
             this->corrected_og->setText("? sg");
          } else {
-            og = Algorithms::correctSgForTemperature(og, ogReadTempInC, calibrationTempInC);
+            og = Algorithms::correctSgForTemperature(og, *ogReadTempInC, *calibrationTempInC);
             this->corrected_og->setText(Localization::getLocale().toString(og, 'f', 3).append(" sg")); //¥¥¥ Measurement::displayQuantity()
          }
-         if (0.0 == calibrationTempInC || 0.0 == fgReadTempInC) {
+         if (!calibrationTempInC || !fgReadTempInC) {
             fg = 0.0;
             this->corrected_fg->setText("? sg");
          } else {
-            fg = Algorithms::correctSgForTemperature(fg, fgReadTempInC, calibrationTempInC);
+            fg = Algorithms::correctSgForTemperature(fg, *fgReadTempInC, *calibrationTempInC);
             this->corrected_fg->setText(Localization::getLocale().toString(fg, 'f', 3).append(" sg")); //¥¥¥ Measurement::displayQuantity()
          }
       }

@@ -201,7 +201,7 @@ QString StockFormatter::createStockCheckHtmlBody(Recipe const & recipe,
    // We use the same model as the Stock Check tab, so that the printout says exactly the same as the screen
    //
    StockCheckTableModel model;
-   model.setRecipe(&recipe);
+   model.setRecipe(ObjectStoreWrapper::getShared(recipe));
    model.setBatchMultiplier(batchMultiplier);
    model.setOnlyShowItemsToBuy(onlyShowItemsToBuy);
    model.setStockMatching(stockMatching);

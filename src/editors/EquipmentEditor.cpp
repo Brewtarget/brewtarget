@@ -67,7 +67,7 @@ namespace {
     *        infoText_optionalVessels.)
     */
    void showOptionalVesselIfPresent(QCheckBox * const checkBox, double const volume_l) {
-      bool const inUse{volume_l != 0.0};
+      bool const inUse{!qFuzzyIsNull(volume_l)};
       checkBox->setChecked(inUse);
       QString text = checkBox->text();
       if (text.endsWith(" *")) {

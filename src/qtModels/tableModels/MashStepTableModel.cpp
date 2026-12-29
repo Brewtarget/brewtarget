@@ -41,6 +41,7 @@
 #include "model/RecipeUtils.h"
 #include "qtModels/tableModels/BtTableModel.h"
 #include "undoRedo/Undoable.h"
+#include "utils/FuzzyCompare.h"
 #include "utils/PropertyHelper.h"
 
 #ifdef MANUALLY_INCLUDE_MOC
@@ -499,10 +500,10 @@ bool MashStepTableModel::setData(QModelIndex const & index, QVariant const & val
    bool const retVal = this->doSetDataDefault(index, value, role);
    if (retVal && textChanged) {
       if (pinAmount) {
-         if (stepToPin->amount_l() != oldAmount_l) {
+         if (!Utils::FuzzyCompare(stepToPin->amount_l(), oldAmount_l)) {
             Undoable::doOrRedoUpdate(*stepToPin, TYPE_INFO(MashStep, amountFixed), true, tr("Pin mash step amount"));
          }
-      } else if (stepToPin->infuseTemp_c() != oldInfuseTemp_c) {
+      } else if (!Utils::FuzzyCompare(stepToPin->infuseTemp_c(), oldInfuseTemp_c)) {
          Undoable::doOrRedoUpdate(*stepToPin,
                                   TYPE_INFO(MashStep, infuseTempFixed),
                                   true,

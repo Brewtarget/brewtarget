@@ -308,7 +308,11 @@ namespace IbuMethods {
       //! Where the range comes from (untranslated, as it's a citation)
       char const * source;
 
-      bool operator==(RangeProblem const & other) const = default;
+      /**
+       * Not defaulted, as we want fuzzy comparison of the \c double members, so that rounding errors don't make us
+       * report the same problem twice.  NB: Needs to be updated if members are added to the struct.
+       */
+      bool operator==(RangeProblem const & other) const;
 
       //! \return One or two sentences, translated, saying what the problem is and where the range comes from
       [[nodiscard]] QString description() const;

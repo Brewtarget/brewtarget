@@ -1134,6 +1134,7 @@ unitTestExtraSourceFiles = files([
    'src/unitTests/TestData.cpp',
    'src/unitTests/TestEnvironment.cpp',
    'src/unitTests/TestMain.cpp',
+   'src/unitTests/ToolTests.cpp',
    'src/unitTests/WaterAutoAdjusterTests.cpp',
 ])
 
@@ -1349,6 +1350,7 @@ unitTestMocHeaders = files([
    'src/unitTests/RecipeExtrasWidgetTests.h',
    'src/unitTests/SerializationTests.h',
    'src/unitTests/TestClassBase.h',
+   'src/unitTests/ToolTests.h',
    'src/unitTests/WaterAutoAdjusterTests.h',
 ])
 
@@ -2119,6 +2121,7 @@ test('Test MultiVector'                      , testRunner, args : ['CoreTests', 
 # Need a bit longer than the default 30 second timeout for the log rotation test on some platforms
 test('Test log rotation'                     , testRunner, args : ['CoreTests', 'testLogRotation'                            ], suite : 'core', timeout : 60)
 test('Test SRM to display color'             , testRunner, args : ['CoreTests', 'testSrmToDisplayColor'                      ], suite : 'core')
+test('Test setters ignore rounding errors'   , testRunner, args : ['CoreTests', 'testSettersIgnoreRoundingErrors'            ], suite : 'core')
 test('Test DB upgrade from Brewtarget 2.3.1' , testRunner, args : ['DatabaseTests', 'testUpgradeBrewtarget231Database'       ], suite : 'database')
 test('Test locking and sharing'              , testRunner, args : ['DatabaseTests', 'testLockingAndSharing'                  ], suite : 'database')
 test('Test automatic recipe versioning'      , testRunner, args : ['DatabaseTests', 'testAutomaticVersioning'                ], suite : 'database')
@@ -2263,6 +2266,8 @@ test('Test priming sugar'                    , testRunner, args : ['RecipeCalcTe
 test('Test grain in mash'                    , testRunner, args : ['RecipeCalcTests', 'testGrainInMash'                      ], suite : 'recipe')
 test('Test ingredient totals'                , testRunner, args : ['RecipeCalcTests', 'testIngredientTotals'                 ], suite : 'recipe')
 test('Test decimal taste rating'             , testRunner, args : ['RecipeExtrasWidgetTests', 'testDecimalTasteRating'       ], suite : 'recipe')
+test('Test mash infusion tool'               , testRunner, args : ['ToolTests', 'testMashInfusion'                           ], suite : 'recipe')
+test('Test alcohol tool at zero Celsius'     , testRunner, args : ['ToolTests', 'testAlcoholToolZeroCelsius'                 ], suite : 'recipe')
 # A couple of the serialization and BeerXML tests process everything in the default content, so might take a while on a slow machine
 test('Test dotBeer imported recipe calcs'       , testRunner, args : ['SerializationTests', 'testDotBeerImportedRecipeCalcs'      ], suite : 'serialization')
 test('Test dotBeer addition step correction'    , testRunner, args : ['SerializationTests', 'testDotBeerAdditionStepCorrection'   ], suite : 'serialization')

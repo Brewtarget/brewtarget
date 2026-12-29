@@ -37,6 +37,7 @@
 
 #include "model/NamedEntityCasters.h"
 #include "utils/BtStringConst.h"
+#include "utils/FuzzyCompare.h"
 #include "utils/MetaTypes.h"
 #include "utils/TypeLookup.h"
 
@@ -642,13 +643,24 @@ protected:
     * \brief Convenience function to check for the set being a no-op. (Sometimes the UI will call all setters, even on
     *        fields that haven't changed.)
     *
+    *        We use fuzzy comparison for \c double and \c std::optional<double>, so that rounding errors (eg from unit
+    *        conversions) don't count as changes.  (Amounts already have a fuzzy \c operator==.)  We deliberately do not
+    *        use \c Utils::AutoCompare here as it ignores leading and trailing spaces in strings, which would prevent the
+    *        user from adding or removing them.
+    *
     * \return \c true if there's nothing to change, \c false otherwise
     */
    template<typename T>
    bool newValueMatchesExisting(BtStringConst const & propertyName,
                                 T & memberVariable,
                                 T const newValue) {
-      if (newValue == memberVariable) {
+      bool valuesMatch;
+      if constexpr (std::is_same_v<T, double> || std::is_same_v<T, std::optional<double>>) {
+         valuesMatch = Utils::FuzzyCompare(newValue, memberVariable);
+      } else {
+         valuesMatch = (newValue == memberVariable);
+      }
+      if (valuesMatch) {
          //
          // Don't bother with this log whilst we're still in the constructor, otherwise we'll get lots of messages about
          // NULL and 0 not changing.

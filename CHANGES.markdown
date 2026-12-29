@@ -258,6 +258,9 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   the example mash profiles, and for ingredients, styles etc that are used in recipes.  Delete stays available on a
   folder that holds such things, because it is the contents rather than the folder that are in the way, and we need to
   say so)
+* Strike water tool gave a ridiculously large volume to add if the target mash temperature and the infusion water
+  temperature were the same but entered in different units (eg 54°C and 129.2°F)
+* Alcohol tool did not accept 0°C (or 32°F) as a temperature
 * Clashing and mistranslated keyboard shortcuts in the main window
   [1246](https://github.com/Brewtarget/brewtarget/issues/1246):
     - The shortcut for the Yeasts window is now Ctrl+Shift+Y instead of Ctrl+Y, which stopped Redo from working on Windows

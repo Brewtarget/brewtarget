@@ -42,6 +42,7 @@
 #include "measurement/PhysicalConstants.h"
 #include "measurement/Unit.h"
 #include "model/Fermentation.h"
+#include "utils/FuzzyCompare.h"
 
 namespace {
    //! Add this to a Celsius temperature to get Kelvin
@@ -1366,6 +1367,17 @@ QList<IbuMethods::RangeProblem> IbuMethods::checkInputRanges(IbuMethods::IbuCalc
       check(ordinaryWortPh, RangeProblem::Kind::NotModelled);
    }
    return problems;
+}
+
+bool IbuMethods::RangeProblem::operator==(IbuMethods::RangeProblem const & other) const {
+   return this->kind    == other.kind                     &&
+          this->formula == other.formula                  &&
+          this->input   == other.input                    &&
+          Utils::FuzzyCompare(this->value, other.value)   &&
+          Utils::FuzzyCompare(this->min  , other.min  )   &&
+          Utils::FuzzyCompare(this->max  , other.max  )   &&
+          this->unit    == other.unit                     &&
+          this->source  == other.source;
 }
 
 QString IbuMethods::RangeProblem::description() const {

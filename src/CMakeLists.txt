@@ -327,5 +327,6 @@ set(unitTestFiles_cpp
     ${repoDir}/src/unitTests/TestData.cpp
     ${repoDir}/src/unitTests/TestEnvironment.cpp
     ${repoDir}/src/unitTests/TestMain.cpp
+    ${repoDir}/src/unitTests/ToolTests.cpp
     ${repoDir}/src/unitTests/WaterAutoAdjusterTests.cpp
 )

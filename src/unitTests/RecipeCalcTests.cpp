@@ -2460,7 +2460,7 @@ void RecipeCalcTests::testStockCheck() {
    //
    StockCheckTableModel model;
    QCOMPARE(model.hasRecipe(), false);
-   model.setRecipe(recipe.get());
+   model.setRecipe(recipe);
    model.refresh();
    QCOMPARE(model.hasRecipe()     , true);
    QCOMPARE(model.rowCount()      , 5);
@@ -2526,6 +2526,20 @@ void RecipeCalcTests::testStockCheck() {
    model.setRecipe(nullptr);
    model.refresh();
    QCOMPARE(model.rowCount(), 0);
+
+   //
+   // The model should not keep a recipe in existence, and should cope with it being deleted
+   //
+   {
+      StockCheckTableModel otherModel;
+      auto shortLivedRecipe = std::make_shared<Recipe>(QStringLiteral("Short-lived recipe"));
+      otherModel.setRecipe(shortLivedRecipe);
+      QCOMPARE(otherModel.hasRecipe(), true);
+      shortLivedRecipe.reset();
+      QCOMPARE(otherModel.hasRecipe(), false);
+      otherModel.refresh();
+      QCOMPARE(otherModel.rowCount(), 0);
+   }
 
    //
    // The printout uses the same model, so we just check that it picks up the right rows and the summary

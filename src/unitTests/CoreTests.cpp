@@ -24,6 +24,7 @@
 #include <QDir>
 #include <QFile>
 #include <QRandomGenerator>
+#include <QSignalSpy>
 #include <QString>
 #include <QTextStream>
 #include <QtTest/QtTest>
@@ -279,6 +280,40 @@ void CoreTests::testSrmToDisplayColor() {
    // A wider glass, or a darker beer, should look darker
    QVERIFY(ColorMethods::srmToDisplayColor(10.0, 7.5).lightness() < ColorMethods::srmToDisplayColor(10.0, 5.0).lightness());
    QVERIFY(ColorMethods::srmToDisplayColor(40.0     ).lightness() < ColorMethods::srmToDisplayColor(20.0     ).lightness());
+
+   return;
+}
+
+void CoreTests::testSettersIgnoreRoundingErrors() {
+   Hop hop{QStringLiteral("Rounding error hop")};
+   hop.setAlpha_pct(0.3);
+   hop.setBeta_pct(0.3);
+   QSignalSpy changedSpy{&hop, &NamedEntity::changed};
+
+   // In floating point arithmetic, 0.1 + 0.2 is not exactly 0.3
+   double const notQuite = 0.1 + 0.2;
+   QVERIFY(notQuite != 0.3);
+
+   // Alpha is not optional but beta is
+   hop.setAlpha_pct(notQuite);
+   hop.setBeta_pct(notQuite);
+   QCOMPARE(changedSpy.count(), 0);
+
+   // Real changes, including to and from "not set" and zero, must still get through
+   hop.setAlpha_pct(0.3001);
+   QCOMPARE(changedSpy.count(), 1);
+   hop.setBeta_pct(std::nullopt);
+   QCOMPARE(changedSpy.count(), 2);
+   hop.setBeta_pct(0.0);
+   QCOMPARE(changedSpy.count(), 3);
+   QVERIFY(hop.beta_pct().has_value());
+
+   // For strings, any change counts
+   hop.setNotes(QStringLiteral("Citrus"));
+   QCOMPARE(changedSpy.count(), 4);
+   hop.setNotes(QStringLiteral("Citrus "));
+   QCOMPARE(changedSpy.count(), 5);
+   QCOMPARE(hop.notes(), QStringLiteral("Citrus "));
 
    return;
 }
