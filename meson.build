@@ -1059,6 +1059,7 @@ commonSourceFiles = files([
    'src/undoRedo/SimpleUndoableUpdate.cpp',
    'src/undoRedo/Undoable.cpp',
    'src/undoRedo/UndoableAutoAdjust.cpp',
+   'src/uiUtils/IndicateAlwaysOnHand.cpp',
    'src/utils/BtException.cpp',
    'src/utils/BtStringConst.cpp',
    'src/utils/BtStringStream.cpp',
@@ -1105,6 +1106,7 @@ commonSourceFiles = files([
    'src/widgets/StockManagerIngredient.cpp',
    'src/widgets/TableViewKeys.cpp',
    'src/widgets/ToggleSwitch.cpp',
+   'src/widgets/TrailingIconDelegate.cpp',
    'src/widgets/UnitAndScalePopUpMenu.cpp',
 ])
 

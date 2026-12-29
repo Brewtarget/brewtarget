@@ -257,6 +257,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/undoRedo/SimpleUndoableUpdate.cpp
     ${repoDir}/src/undoRedo/Undoable.cpp
     ${repoDir}/src/undoRedo/UndoableAutoAdjust.cpp
+    ${repoDir}/src/uiUtils/IndicateAlwaysOnHand.cpp
     ${repoDir}/src/utils/BtException.cpp
     ${repoDir}/src/utils/BtStringConst.cpp
     ${repoDir}/src/utils/BtStringStream.cpp
@@ -303,6 +304,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/widgets/StockManagerIngredient.cpp
     ${repoDir}/src/widgets/TableViewKeys.cpp
     ${repoDir}/src/widgets/ToggleSwitch.cpp
+    ${repoDir}/src/widgets/TrailingIconDelegate.cpp
     ${repoDir}/src/widgets/UnitAndScalePopUpMenu.cpp
 )
 #

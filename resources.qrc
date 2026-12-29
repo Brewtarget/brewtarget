@@ -82,6 +82,7 @@
       <file alias="images/help-contents.png"         >images/help-contents.png</file>
       <file alias="images/hydrometer.svg"            >images/hydrometer.svg</file>
       <file alias="images/iconAlcoholPct.svg"        >images/iconAlcoholPct.svg</file>
+      <file alias="images/iconAssumeAlwaysOnHand.svg">images/iconAssumeAlwaysOnHand.svg</file>
       <file alias="images/iconBoil.svg"              >images/iconBoil.svg</file>
       <file alias="images/iconBrewReadyBeers.svg"    >images/iconBrewReadyBeers.svg</file>
       <file alias="images/iconTrafficLightAmber.svg" >images/iconTrafficLightAmber.svg</file>

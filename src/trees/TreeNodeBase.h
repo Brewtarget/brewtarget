@@ -17,14 +17,19 @@
 #define TREES_TREENODEBASE_H
 #pragma once
 
+#include <type_traits>
+
 #include <qglobal.h> // For Q_ASSERT and Q_UNREACHABLE
 
+#include "model/Ingredient.h"
 #include "trees/TreeNode.h"
 #include "trees/TreeNodeTraits.h"
+#include "uiUtils/IndicateAlwaysOnHand.h"
 #include "utils/ColumnInfo.h"
 #include "utils/ColumnOwnerTraits.h"
 #include "utils/CuriouslyRecurringTemplateBase.h"
 #include "utils/PropertyHelper.h"
+#include "widgets/TrailingIconDelegate.h"
 
 /**
  * \brief \c TreeNodeBase provides Curiously Recurring Template Base for NewTreeNode subclasses
@@ -223,6 +228,18 @@ public:
          case Qt::DecorationRole:
             if (column == 0 && NodeClassifier == TreeNodeClassifier::Folder) {
                return QIcon(":images/folder.png");
+            }
+            break;
+
+         case TrailingIcon::role:
+            // For ingredients, show an icon after the name if the ingredient is set to "assume always on hand".  (The
+            // tooltip -- see getToolTip -- explains the icon.)
+            if constexpr (NodeClassifier != TreeNodeClassifier::Folder &&
+                          NodeClassifier != TreeNodeClassifier::Root   &&
+                          std::is_base_of_v<Ingredient, NE>) {
+               if (column == 0 && this->m_underlyingItem) {
+                  return IndicateAlwaysOnHand::trailingIcon(*this->m_underlyingItem);
+               }
             }
             break;
 
