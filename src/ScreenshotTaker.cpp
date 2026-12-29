@@ -391,7 +391,9 @@ namespace {
             mw.treeView_recipe->showAncestors();
             settle();
             mw.treeView_recipe->expandRecursively(mw.treeView_recipe->findElement(recipe.get()));
-            mw.tabWidget_Trees->setCurrentWidget(mw.treeView_recipe);
+            // NB: It has to be the tab page here, not the tree view inside it.  QTabWidget silently ignores a widget
+            //     that is not one of its pages, so passing the tree view looks right but does nothing.
+            mw.tabWidget_Trees->setCurrentWidget(mw.tabTree_recipe);
             // Just the top of the tree, as that's where everything is
             if (!this->shoot(*mw.tabWidget_Trees, "recipeTree.png", QRect{0, 0, 420, 300})) { return false; }
          }

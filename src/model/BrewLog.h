@@ -54,6 +54,7 @@ AddPropertyName(expectedPreBoilVolume_l      )
 AddPropertyName(expectedStrikeTemp_c         )
 AddPropertyName(expectedVolumeIntoFv_l       )
 AddPropertyName(fermentDate                  )
+AddPropertyName(forecastAlcoholByVolume_pct  )
 AddPropertyName(forecastOriginalGravity_sg   )
 AddPropertyName(measuredFinalGravity_sg      )
 AddPropertyName(measuredFinalVolume_l        )
@@ -112,6 +113,7 @@ public:
    static QString localisedName_expectedStrikeTemp_c         ();
    static QString localisedName_expectedVolumeIntoFv_l       ();
    static QString localisedName_fermentDate                  ();
+   static QString localisedName_forecastAlcoholByVolume_pct  ();
    static QString localisedName_forecastOriginalGravity_sg   ();
    static QString localisedName_measuredFinalGravity_sg      ();
    static QString localisedName_measuredFinalVolume_l        ();
@@ -222,8 +224,15 @@ public:
     * \c Recipe::packagedVolume_l.
     */
    Q_PROPERTY(double  measuredFinalVolume_l           READ measuredFinalVolume_l           WRITE setMeasuredFinalVolume_l        )
-   //! Expected alcohol by volume based on the Recipe OG
+   //! Expected alcohol by volume from the Recipe.  (This does not depend on any measurements.)
    Q_PROPERTY(double  expectedAlcoholByVolume_pct     READ expectedAlcoholByVolume_pct     WRITE setExpectedAlcoholByVolume_pct  )
+   /**
+    * \brief Forecast alcohol by volume, based on the measured OG and the attenuation the Recipe expects.  If OG has not
+    *        been measured, this is the same as \c expectedAlcoholByVolume_pct.
+    *
+    *        We don't store this because it only depends on other properties of \c BrewLog.
+    */
+   Q_PROPERTY(double  forecastAlcoholByVolume_pct     READ forecastAlcoholByVolume_pct     STORED false                          )
    //! Actual alcohol by volume based on "original" and "final" gravity readings
    Q_PROPERTY(double  computedAlcoholByVolume_pct     READ computedAlcoholByVolume_pct     WRITE setComputedAlcoholByVolume_pct  )
    //! Expected attenuation from the Recipe
@@ -277,6 +286,7 @@ public:
    double  expectedStrikeTemp_c         () const;
    double  expectedMashFinalTemp_c      () const;
    double  expectedOriginalGravity_sg   () const;
+   double  forecastAlcoholByVolume_pct  () const;
    double  forecastOriginalGravity_sg   () const;
    double  expectedVolumeIntoFv_l() const;
    double  expectedFinalGravity_sg      () const;
@@ -331,10 +341,14 @@ public:
     *        to \c Recipe objects.
     */
    static void calculateMissingPreBoilEfficiencies();
+   /**
+    * \brief Set \c expectedAlcoholByVolume_pct, from the expected OG and FG, for every \c BrewLog that does not have a
+    *        value for it.  As with \c calculateMissingPreBoilEfficiencies, this is needed because \c migrate_to_25
+    *        removes values that might have been overwritten by earlier versions of the software.
+    */
+   static void calculateMissingExpectedAbvs();
    double calculateOg();
    double calculateBrewHouseEff_pct();
-   //! Projected ABV after fermentation.
-   double calculateABV_pct();
    /**
     * Actual ABV after we have measured measuredOriginalGravity_sg/measuredFinalGravity_sg.
     *

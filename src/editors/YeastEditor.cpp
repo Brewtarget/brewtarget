@@ -46,10 +46,11 @@ YeastEditor::YeastEditor(QWidget * parent, QString const editorName) :
          // Note that we do not need to store the value of comboBox_amountType.  It merely controls the available unit
          // for lineEdit_inventory
          //
-         EDITOR_FIELD_NORM(Yeast, label_name          , lineEdit_name             , NamedEntity::name            ),
-         EDITOR_FIELD_NORM(Yeast, label_laboratory    , lineEdit_laboratory       , Yeast::laboratory            ),
-         EDITOR_FIELD_NORM(Yeast, label_totalInventory, display_totalInventory    , Ingredient::totalInventory, 1, WhenToWriteField::Never),
-         EDITOR_FIELD_NORM(Yeast, label_productId     , lineEdit_productId        , Yeast::productId             ),
+         EDITOR_FIELD_NORM(Yeast, label_name              , lineEdit_name              , NamedEntity::name            ),
+         EDITOR_FIELD_NORM(Yeast, label_laboratory        , lineEdit_laboratory        , Yeast::laboratory            ),
+         EDITOR_FIELD_NORM(Yeast, label_totalInventory    , display_totalInventory     , Ingredient::totalInventory, 1, WhenToWriteField::Never),
+         EDITOR_FIELD_NORM(Yeast, label_assumeAlwaysOnHand, checkBox_assumeAlwaysOnHand, Ingredient::assumeAlwaysOnHand),
+         EDITOR_FIELD_NORM(Yeast, label_productId         , lineEdit_productId         , Yeast::productId             ),
          //
          // As for StockPurchase editors, we don't need to store the value of comboBox_packetSizeType.  It just
          // controls whether lineEdit_packetSize is mass or volume.  (NB: Per comment in EditorBase::readFieldsFromEditItem,

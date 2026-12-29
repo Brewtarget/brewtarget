@@ -492,10 +492,10 @@
                 <enum>Qt::CustomContextMenu</enum>
                </property>
                <property name="statusTip">
-                <string>Expected ABV based on recipe OG</string>
+                <string>Expected ABV, based on recipe</string>
                </property>
                <property name="text">
-                <string>Projected ABV</string>
+                <string>Recipe ABV</string>
                </property>
               </widget>
              </item>
@@ -507,6 +507,26 @@
               </widget>
              </item>
              <item row="10" column="0">
+              <widget class="SmartLabel" name="label_forecastAlcoholByVolume">
+               <property name="contextMenuPolicy">
+                <enum>Qt::CustomContextMenu</enum>
+               </property>
+               <property name="statusTip">
+                <string>Projected ABV, based on measured OG and the attenuation expected from the recipe</string>
+               </property>
+               <property name="text">
+                <string>Projected ABV</string>
+               </property>
+              </widget>
+             </item>
+             <item row="10" column="1">
+              <widget class="SmartDigitWidget" name="lcdnumber_forecastAlcoholByVolume">
+               <property name="text">
+                <string/>
+               </property>
+              </widget>
+             </item>
+             <item row="12" column="0">
               <widget class="SmartLabel" name="label_computedAlcoholByVolume">
                <property name="contextMenuPolicy">
                 <enum>Qt::CustomContextMenu</enum>
@@ -519,14 +539,14 @@
                </property>
               </widget>
              </item>
-             <item row="10" column="1">
+             <item row="12" column="1">
               <widget class="SmartDigitWidget" name="lcdnumber_computedAlcoholByVolume">
                <property name="text">
                 <string/>
                </property>
               </widget>
              </item>
-             <item row="12" column="0">
+             <item row="14" column="0">
               <widget class="SmartLabel" name="label_expectedAttenuation">
                <property name="contextMenuPolicy">
                 <enum>Qt::CustomContextMenu</enum>
@@ -539,14 +559,14 @@
                </property>
               </widget>
              </item>
-             <item row="12" column="1">
+             <item row="14" column="1">
               <widget class="SmartDigitWidget" name="lcdnumber_expectedAttenuation">
                <property name="text">
                 <string/>
                </property>
               </widget>
              </item>
-             <item row="14" column="0">
+             <item row="16" column="0">
               <widget class="SmartLabel" name="label_computedAttenuation">
                <property name="contextMenuPolicy">
                 <enum>Qt::CustomContextMenu</enum>
@@ -559,7 +579,7 @@
                </property>
               </widget>
              </item>
-             <item row="14" column="1">
+             <item row="16" column="1">
               <widget class="SmartDigitWidget" name="lcdnumber_computedAttenuation">
                <property name="text">
                 <string/>

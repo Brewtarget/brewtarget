@@ -1,0 +1,318 @@
+/*======================================================================================================================
+ * unitTests/MainWindowTests.cpp is part of Brewken, and is copyright the following authors 2026:
+ *   • Matt Young <mfsy@yahoo.com>
+ *
+ * Brewken is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
+ * version.
+ *
+ * Brewken is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more
+ * details.
+ *
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see
+ * <http://www.gnu.org/licenses/>.
+ =====================================================================================================================*/
+#include "unitTests/MainWindowTests.h"
+
+#include <utility>
+
+#include <QAction>
+#include <QChar>
+#include <QCoreApplication>
+#include <QDir>
+#include <QEvent>
+#include <QFile>
+#include <QHash>
+#include <QKeySequence>
+#include <QLabel>
+#include <QList>
+#include <QMap>
+#include <QMenu>
+#include <QMenuBar>
+#include <QString>
+#include <QStringList>
+#include <QTranslator>
+#include <QXmlStreamReader>
+#include <QtTest/QtTest>
+
+#include "config.h"
+#include "Localization.h"
+#include "MainWindow.h"
+#include "unitTests/TestRegistry.h"
+
+REGISTER_TEST_CLASS(MainWindowTests)
+
+MainWindowTests::MainWindowTests() = default;
+
+MainWindowTests::~MainWindowTests() = default;
+
+namespace {
+   /**
+    * \brief Supplies translations directly from a .ts file in the source tree.  (We don't use the .qm files because
+    *        where they are depends on which build system is being used, and they are not necessarily built before the
+    *        tests are run.)
+    */
+   class TsFileTranslator : public QTranslator {
+   public:
+      //! \return Empty string if the file was read OK, or a description of the problem otherwise
+      QString readFile(QString const & filePath) {
+         QFile file{filePath};
+         if (!file.open(QIODevice::ReadOnly)) {
+            return QString{"Could not open %1: %2"}.arg(filePath, file.errorString());
+         }
+
+         QString context;
+         QString source;
+         QXmlStreamReader xml{&file};
+         while (!xml.atEnd()) {
+            if (xml.readNext() != QXmlStreamReader::StartElement) {
+               continue;
+            }
+            if (xml.name() == QLatin1String{"name"}) {
+               context = xml.readElementText();
+            } else if (xml.name() == QLatin1String{"source"}) {
+               source = xml.readElementText();
+            } else if (xml.name() == QLatin1String{"translation"}) {
+               // As in the real .qm files, we include unfinished translations, but not ones that are no longer used
+               QString const type = xml.attributes().value("type").toString();
+               // We're not interested here in translations with plural forms, but we do have to skip over them
+               QString const translation = xml.readElementText(QXmlStreamReader::SkipChildElements);
+               if (type != "vanished" && type != "obsolete" && !translation.isEmpty()) {
+                  this->m_translations.insert(std::pair{context, source}, translation);
+               }
+            }
+         }
+         return xml.hasError() ? QString{"Error reading %1: %2"}.arg(filePath, xml.errorString()) : QString{};
+      }
+
+      // QCoreApplication::installTranslator ignores empty translators.  We don't want that because bt_en.ts has no
+      // translations in it.
+      virtual bool isEmpty() const override { return false; }
+
+      virtual QString translate(char const * context,
+                                char const * sourceText,
+                                [[maybe_unused]] char const * disambiguation = nullptr,
+                                [[maybe_unused]] int n = -1) const override {
+         // Per https://doc.qt.io/qt-6/qtranslator.html#translate, null string means no translation
+         return this->m_translations.value(std::pair{QString::fromUtf8(context), QString::fromUtf8(sourceText)},
+                                           QString{});
+      }
+
+   private:
+      //! Key is context and source text
+      QHash<std::pair<QString, QString>, QString> m_translations;
+   };
+
+   //! \brief The keyboard shortcuts for all the menu and toolbar commands, keyed by the name of the \c QAction
+   QMap<QString, QKeySequence> getShortcuts(MainWindow const & mainWindow) {
+      QMap<QString, QKeySequence> shortcuts;
+      for (QAction const * action : mainWindow.findChildren<QAction *>(Qt::FindDirectChildrenOnly)) {
+         if (!action->shortcut().isEmpty()) {
+            shortcuts.insert(action->objectName(), action->shortcut());
+         }
+      }
+      return shortcuts;
+   }
+
+   //! \brief The labels in the main window that have a letter to jump to the corresponding field, eg "&Name"
+   QList<QLabel const *> getLabelsWithLetters(MainWindow const & mainWindow) {
+      QList<QLabel const *> labels;
+      for (QLabel const * label : mainWindow.findChildren<QLabel *>()) {
+         // QLabel ignores ampersands if there is no buddy.  The check on window() is to skip labels in any dialogs that
+         // are children of the main window.
+         if (label->buddy() && label->window() == &mainWindow && !QKeySequence::mnemonic(label->text()).isEmpty()) {
+            labels.append(label);
+         }
+      }
+      return labels;
+   }
+
+   /**
+    * \brief The text of everything in the main window that has a letter (menus, items on them, and labels), keyed by
+    *        object name
+    */
+   QMap<QString, QString> getTextsWithLetters(MainWindow const & mainWindow) {
+      QMap<QString, QString> texts;
+      for (QAction const * action : mainWindow.findChildren<QAction *>()) {
+         // The action for a menu or sub-menu doesn't have a name, but the menu itself does.  Things we create at
+         // run-time, eg for brew logs, don't have names, but they don't have letters either.
+         QString const name = action->menu() ? action->menu()->objectName() : action->objectName();
+         if (!name.isEmpty() && !QKeySequence::mnemonic(action->text()).isEmpty()) {
+            texts.insert(name, action->text());
+         }
+      }
+      for (QLabel const * label : getLabelsWithLetters(mainWindow)) {
+         texts.insert(label->objectName(), label->text());
+      }
+      return texts;
+   }
+
+   //! \brief Text of each item seen so far, keyed by its letter (in the form returned by \c QKeySequence::mnemonic)
+   using ItemsByLetter = QHash<QKeySequence, QString>;
+
+   /**
+    * \brief Whether a letter can only be typed with an input method (as is the case for Chinese, Japanese and Korean).
+    *        Input methods don't work in combination with the Alt key, so such a letter is no use on a menu or label.
+    *        Eg, in Chinese, we need "文件(&F)" rather than "&文件".
+    *
+    *        Note that we don't check for accented letters that need a dead key (eg "Ú" on a Spanish keyboard, but not
+    *        on a Hungarian one), as this depends on the keyboard layout.
+    */
+   bool needsInputMethod(QKeySequence const & letter) {
+      switch (QChar::script(static_cast<char32_t>(letter[0].key()))) {
+         case QChar::Script_Han:
+         case QChar::Script_Hiragana:
+         case QChar::Script_Katakana:
+         case QChar::Script_Hangul:
+            return true;
+         default:
+            return false;
+      }
+   }
+
+   /**
+    * \brief If \c text has a letter that can't be typed, or the same letter as something already in \c itemsByLetter,
+    *        append a description of this to \c problems.  Otherwise, add it to \c itemsByLetter.
+    */
+   void checkLetter(QString const & text,
+                    QString const & where,
+                    ItemsByLetter & itemsByLetter,
+                    QStringList   & problems) {
+      // This is the same function that QMenu, QMenuBar and QLabel use.  It ignores "&&" (which is a literal ampersand).
+      QKeySequence const letter = QKeySequence::mnemonic(text);
+      if (letter.isEmpty()) {
+         return;
+      }
+      if (needsInputMethod(letter)) {
+         problems.append(QString{"%1: can't type the letter in \"%2\""}.arg(where, text));
+      } else if (itemsByLetter.contains(letter)) {
+         problems.append(QString{"%1: \"%2\" and \"%3\""}.arg(where, itemsByLetter.value(letter), text));
+      } else {
+         itemsByLetter.insert(letter, text);
+      }
+      return;
+   }
+
+   /**
+    * \brief Check for items on \c menu that share a letter, or have one that can't be typed, then do the same for its
+    *        sub-menus
+    *
+    * \param menu          \c QMenu or \c QMenuBar
+    * \param menuName      Used in the descriptions
+    * \param itemsByLetter Anything not on the menu that nevertheless must not share a letter with something on it
+    * \param problems      What we append the descriptions to
+    */
+   void findProblems(QWidget const & menu,
+                     QString const & menuName,
+                     ItemsByLetter   itemsByLetter,
+                     QStringList   & problems) {
+      for (QAction const * action : menu.actions()) {
+         if (action->isSeparator()) {
+            continue;
+         }
+         checkLetter(action->text(), menuName, itemsByLetter, problems);
+         if (action->menu()) {
+            findProblems(*action->menu(), action->menu()->objectName(), ItemsByLetter{}, problems);
+         }
+      }
+      return;
+   }
+
+   /**
+    * \brief Find everything in the main window that has a letter that can't be typed, or that shares a letter with
+    *        something else that is active at the same time
+    */
+   QStringList findProblems(MainWindow const & mainWindow) {
+      QStringList problems;
+      //
+      // Alt plus the letter is what you press both for the menus on the menu bar and to jump to a field, so all of
+      // these have to be different from each other.  (Strictly, it would be OK for two labels to share a letter if they
+      // were on different tabs, but we don't need that at the moment.)
+      //
+      ItemsByLetter itemsByLetter;
+      for (QLabel const * label : getLabelsWithLetters(mainWindow)) {
+         checkLetter(label->text(), "Labels", itemsByLetter, problems);
+      }
+      findProblems(*mainWindow.menuBar(), "Menu bar", itemsByLetter, problems);
+      return problems;
+   }
+}
+
+void MainWindowTests::testShortcuts() {
+   MainWindow const & mainWindow = MainWindow::instance();
+   auto const shortcuts = getShortcuts(mainWindow);
+
+   QMap<QKeySequence, QString> actionNames;
+   for (auto ii = shortcuts.cbegin(); ii != shortcuts.cend(); ++ii) {
+      QVERIFY2(!actionNames.contains(ii.value()),
+               qPrintable(QString{"%1 is the shortcut for both %2 and %3"}.arg(
+                  ii.value().toString(QKeySequence::PortableText), actionNames.value(ii.value()), ii.key()
+               )));
+      actionNames.insert(ii.value(), ii.key());
+   }
+
+   // Ctrl+Y is Redo on Windows, so should not be used for anything else.  We check this explicitly so that we would
+   // also notice the problem when running the tests on other platforms.
+   QString const ctrlY = actionNames.value(Qt::CTRL | Qt::Key_Y, "actionRedo");
+   QCOMPARE(ctrlY, "actionRedo");
+
+   // The letter on a label does nothing if the label's buddy can't have the focus, eg because it is a plain QWidget
+   // containing the field rather than the field itself
+   auto const labels = getLabelsWithLetters(mainWindow);
+   QVERIFY(!labels.isEmpty());
+   for (QLabel const * label : labels) {
+      QVERIFY2(label->buddy()->focusPolicy() != Qt::NoFocus, qPrintable(label->text()));
+   }
+   return;
+}
+
+void MainWindowTests::testMenuLetters_data() {
+   QTest::addColumn<QString>("languageCode");
+   for (auto const & language : Localization::languageInfo()) {
+      QTest::newRow(language.nameInEnglish) << language.iso639_1Code;
+   }
+   return;
+}
+
+void MainWindowTests::testMenuLetters() {
+   QFETCH(QString, languageCode);
+
+   MainWindow & mainWindow = MainWindow::instance();
+   auto const shortcutsInEnglish = getShortcuts(mainWindow);
+   auto const textsInEnglish     = getTextsWithLetters(mainWindow);
+
+   TsFileTranslator translator;
+   QString const error = translator.readFile(
+      QDir{CONFIG_TEST_DATA_DIR}.filePath(QString{"../translations/bt_%1.ts"}.arg(languageCode))
+   );
+   QVERIFY2(error.isEmpty(), qPrintable(error));
+
+   // Installing a translator posts a LanguageChange event to the main window, which makes it update all its text
+   QVERIFY(QCoreApplication::installTranslator(&translator));
+   QCoreApplication::sendPostedEvents(nullptr, QEvent::LanguageChange);
+
+   // Get everything we need before we check anything, because QVERIFY etc return from the function on failure
+   QString const fileMenuTitle = mainWindow.menuFile->title();
+   QString const expectedTitle = QCoreApplication::translate("mainWindow", "&File");
+   auto    const shortcuts     = getShortcuts(mainWindow);
+   auto    const texts         = getTextsWithLetters(mainWindow);
+   QStringList   problems      = findProblems(mainWindow);
+
+   QCoreApplication::removeTranslator(&translator);
+   QCoreApplication::sendPostedEvents(nullptr, QEvent::LanguageChange);
+
+   // Check that the language really did change
+   QCOMPARE(fileMenuTitle, expectedTitle);
+
+   // Anything that has a letter in English should have one in every other language
+   for (auto ii = textsInEnglish.cbegin(); ii != textsInEnglish.cend(); ++ii) {
+      if (!texts.contains(ii.key())) {
+         problems.append(QString{"%1: no letter in translation of \"%2\""}.arg(ii.key(), ii.value()));
+      }
+   }
+
+   QVERIFY2(problems.isEmpty(), qPrintable(problems.join("; ")));
+   QCOMPARE(shortcuts, shortcutsInEnglish);
+   return;
+}

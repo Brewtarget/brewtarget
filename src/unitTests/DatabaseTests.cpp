@@ -751,6 +751,15 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
                     {recipeIds.at(0), recipeIds.at(0), recipeIds.at(0)}));
 
    //
+   // Similarly for ABV expected from the recipe
+   //
+   QVERIFY(runQuery(connection,
+                    "INSERT INTO brew_log (recipe_id, expected_alcohol_by_volume_pct, "
+                                          "expected_original_gravity_sg, expected_final_gravity_sg) "
+                    "VALUES (?, 5.1, 1.050, 1.010), (?, 5.2, 0.0, 1.010), (?, 5.3, 1.050, 0.0), (?, 5.4, 1.010, 1.050)",
+                    {recipeIds.at(0), recipeIds.at(0), recipeIds.at(0), recipeIds.at(0)}));
+
+   //
    // Styles, a yeast and a fermentable with accented characters damaged in the same way as in some releases' default
    // content (see repairDefaultContentAccents in DatabaseSchemaHelper.cpp)
    //
@@ -1206,6 +1215,13 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    for (double const expected : {0.0, 102.5, 103.5}) {
       QVERIFY(preBoilEfficiencyQuery.next());
       QVERIFY2(isValue(preBoilEfficiencyQuery.value(0), expected), "Wrong efficiency into boil kettle after upgrade");
+   }
+   QSqlQuery expectedAbvQuery{connection};
+   QVERIFY(expectedAbvQuery.exec("SELECT expected_alcohol_by_volume_pct FROM brew_log "
+                                 "WHERE expected_alcohol_by_volume_pct IS NOT NULL ORDER BY id"));
+   for (double const expected : {0.0, 5.2, 5.3, 5.4}) {
+      QVERIFY(expectedAbvQuery.next());
+      QVERIFY2(isValue(expectedAbvQuery.value(0), expected), "Wrong expected ABV after upgrade");
    }
 
    //

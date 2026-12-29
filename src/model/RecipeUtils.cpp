@@ -22,10 +22,13 @@
 
 #include "config/PersistentSettings.h"
 #include "database/ObjectStoreWrapper.h"
+#include "measurement/Measurement.h"
+#include "measurement/Unit.h"
 #include "model/Boil.h"
 #include "model/Equipment.h"
 #include "model/Fermentation.h"
 #include "model/Mash.h"
+#include "model/RecipeAdditionHop.h"
 #include "model/Style.h"
 
 // See "IMPORTANT NOTE ABOUT TRANSLATABLE STRINGS" in utils/CuriouslyRecurringTemplateBase.h
@@ -197,6 +200,42 @@ QString RecipeUtils::deletionWarning(Recipe const & recipe) {
                                             RecipeUtils::brewLogsForRecipeAndAncestors(recipe).size());
    return whatElse.isEmpty() ?
       QString{} : RecipeUtilsTranslations::tr("Deleting this recipe also deletes %1.").arg(whatElse);
+}
+
+RecipeUtils::HopTotals RecipeUtils::hopTotals(Recipe const & recipe) {
+   HopTotals totals;
+   for (auto const & hopAddition : recipe.hopAdditions()) {
+      if (!hopAddition->amountIsWeight()) {
+         totals.volume_l += hopAddition->quantity();
+         continue;
+      }
+      totals.mass_kg += hopAddition->quantity();
+      if (hopAddition->stage() == RecipeAddition::Stage::Fermentation ||
+          hopAddition->stage() == RecipeAddition::Stage::Packaging) {
+         totals.dryHop_kg += hopAddition->quantity();
+      }
+   }
+   return totals;
+}
+
+QString RecipeUtils::describeHopTotals(Recipe const & recipe) {
+   // One decimal place is the same as for the amounts in the table of hop additions (see RecipeAdditionHopTableModel)
+   HopTotals const totals = RecipeUtils::hopTotals(recipe);
+   QStringList parts;
+   if (totals.mass_kg > 0.0) {
+      QString mass = Measurement::displayAmount(Measurement::Amount{totals.mass_kg, Measurement::Units::kilograms}, 1);
+      if (totals.dryHop_kg > 0.0) {
+         mass = RecipeUtilsTranslations::tr("%1 (%2 dry hop)").arg(
+            mass,
+            Measurement::displayAmount(Measurement::Amount{totals.dryHop_kg, Measurement::Units::kilograms}, 1)
+         );
+      }
+      parts.append(mass);
+   }
+   if (totals.volume_l > 0.0) {
+      parts.append(Measurement::displayAmount(Measurement::Amount{totals.volume_l, Measurement::Units::liters}, 1));
+   }
+   return parts.join(" + ");
 }
 
 QString RecipeUtils::folderDeletionWarning(QList<std::shared_ptr<Recipe>> const & recipes) {

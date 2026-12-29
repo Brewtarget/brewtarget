@@ -87,6 +87,7 @@ AddPropertyName(packagedVolume_l       )
 AddPropertyName(forcedCarbonation      )
 AddPropertyName(grainsInMash_kg        )
 AddPropertyName(grains_kg              )
+AddPropertyName(totalFermentables_kg   )
 AddPropertyName(hopAdditions           )
 AddPropertyName(ibuFormula             )
 AddPropertyName(instructions           )
@@ -219,6 +220,7 @@ public:
    static QString localisedName_forcedCarbonation      ();
    static QString localisedName_grainsInMash_kg        ();
    static QString localisedName_grains_kg              ();
+   static QString localisedName_totalFermentables_kg   ();
    static QString localisedName_hopAdditions           ();
    static QString localisedName_ibuFormula             ();
    static QString localisedName_instructions           ();
@@ -519,10 +521,18 @@ public:
     *        \c calories_per_pint is a plain number rather than a measurement with units.
     */
    Q_PROPERTY(double  caloriesPerUsPint   READ caloriesPerUsPint   STORED false)
-   //! \brief The amount of grains in the mash in kg.
+   /**
+    * \brief The amount of grains in the mash in kg.  This includes other solid adjuncts such as flaked cereals and rice
+    *        hulls, even if their type is not \c Fermentable::Type::Grain, but not sugars, extracts, etc.
+    */
    Q_PROPERTY(double  grainsInMash_kg     READ grainsInMash_kg     STORED false)
-   //! \brief The total amount of grains in the recipe in kg.
+   //! \brief The total amount of grains in the recipe in kg.  See \c grainsInMash_kg for what this includes.
    Q_PROPERTY(double  grains_kg           READ grains_kg           STORED false)
+   /**
+    * \brief The total amount, in kg, of all the fermentables in the recipe, ie not just grains but also sugars, extracts,
+    *        etc, whenever they are added.  Anything measured by volume (eg liquid extract) is converted to its mass.
+    */
+   Q_PROPERTY(double  totalFermentables_kg READ totalFermentables_kg STORED false)
 
    //============================================== RELATIONAL PROPERTIES ==============================================
    // NB: the setBlahId() calls are needed by ObjectStore and are not intended for more general use.
@@ -993,6 +1003,7 @@ public:
    double        caloriesPerServing_kcal(bool const metric) const;
    double        grainsInMash_kg         () const;
    double        grains_kg               () const;
+   double        totalFermentables_kg    () const;
    QList<double> IBUs                    () const;
    QString       ibuRangeWarning         () const;
    //! \brief Structured version of \c ibuRangeWarning

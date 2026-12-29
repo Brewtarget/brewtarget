@@ -4559,6 +4559,8 @@ namespace {
     *
     *        Add Yeast::packetSize (stored as packet_size_quantity and packet_size_unit).
     *
+    *        Add Ingredient::assumeAlwaysOnHand (stored as assume_always_on_hand on fermentable, hop, misc and yeast).
+    *
     *        Every stock purchase now needs at least one of date ordered and date received (as enforced by the stock
     *        purchase editors and required by dotBeer).
     *
@@ -4672,6 +4674,19 @@ namespace {
          {QString("UPDATE yeast SET packet_size_unit = ?"), {QVariant{QString{"kilograms"}}}},
 
          //
+         // Add "ignore for inventory" flag to ingredients (see Ingredient::assumeAlwaysOnHand).  It defaults to false,
+         // ie we track stock of every existing ingredient, as before.
+         //
+         {QString("ALTER TABLE fermentable ADD COLUMN assume_always_on_hand %1").arg(db.getDbNativeTypeName<bool>())},
+         {QString("ALTER TABLE hop         ADD COLUMN assume_always_on_hand %1").arg(db.getDbNativeTypeName<bool>())},
+         {QString("ALTER TABLE misc        ADD COLUMN assume_always_on_hand %1").arg(db.getDbNativeTypeName<bool>())},
+         {QString("ALTER TABLE yeast       ADD COLUMN assume_always_on_hand %1").arg(db.getDbNativeTypeName<bool>())},
+         {QString("UPDATE fermentable SET assume_always_on_hand = ?"), {QVariant{false}}},
+         {QString("UPDATE hop         SET assume_always_on_hand = ?"), {QVariant{false}}},
+         {QString("UPDATE misc        SET assume_always_on_hand = ?"), {QVariant{false}}},
+         {QString("UPDATE yeast       SET assume_always_on_hand = ?"), {QVariant{false}}},
+
+         //
          // Previously, when you added a yeast to a recipe, it was, by default, added in the mash.  This didn't matter,
          // as we didn't use the stage of yeast additions in any calculations.  But now we take a yeast added in the
          // mash to be a souring culture, so it doesn't affect the final gravity (see Recipe::fermentingYeastAdditions).
@@ -4695,6 +4710,14 @@ namespace {
          //
          {QString("UPDATE brew_log SET computed_pre_boil_efficiency_pct = 0 "
                   "WHERE measured_pre_boil_gravity_sg > 1 AND measured_pre_boil_volume_l > 0")},
+         //
+         // Similarly, the ABV expected from the recipe used to get overwritten whenever the measured OG was set (or the
+         // recipe was printed).  So, wherever we can work it out from the expected OG and FG, we reset it to "not known"
+         // -- see BrewLog::calculateMissingExpectedAbvs.
+         //
+         {QString("UPDATE brew_log SET expected_alcohol_by_volume_pct = 0 "
+                  "WHERE expected_original_gravity_sg > 1 AND expected_final_gravity_sg > 0 "
+                  "AND expected_original_gravity_sg >= expected_final_gravity_sg")},
 
          //
          // Every fermentable now needs at least one of fine grind yield, coarse grind yield and potential yield (see

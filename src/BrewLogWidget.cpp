@@ -80,6 +80,7 @@ BrewLogWidget::BrewLogWidget(QWidget *parent) : QWidget(parent) {
    SMART_FIELD_INIT(BrewLogWidget, label_computedPreBoilEfficiency  , lcdnumber_computedPreBoilEfficiency , BrewLog, PropertyNames::BrewLog::computedPreBoilEfficiency_pct, 2);
    SMART_FIELD_INIT(BrewLogWidget, label_computedEfficiency         , lcdnumber_computedEfficiency        , BrewLog, PropertyNames::BrewLog::computedEfficiency_pct       , 2);
    SMART_FIELD_INIT(BrewLogWidget, label_expectedAlcoholByVolume    , lcdnumber_expectedAlcoholByVolume   , BrewLog, PropertyNames::BrewLog::expectedAlcoholByVolume_pct  , 2);
+   SMART_FIELD_INIT(BrewLogWidget, label_forecastAlcoholByVolume    , lcdnumber_forecastAlcoholByVolume   , BrewLog, PropertyNames::BrewLog::forecastAlcoholByVolume_pct  , 2);
    SMART_FIELD_INIT(BrewLogWidget, label_computedAlcoholByVolume    , lcdnumber_computedAlcoholByVolume   , BrewLog, PropertyNames::BrewLog::computedAlcoholByVolume_pct  , 2);
    SMART_FIELD_INIT(BrewLogWidget, label_expectedAttenuation        , lcdnumber_expectedAttenuation       , BrewLog, PropertyNames::BrewLog::expectedAttenuation_pct      , 2);
    SMART_FIELD_INIT(BrewLogWidget, label_computedAttenuation        , lcdnumber_computedAttenuation       , BrewLog, PropertyNames::BrewLog::computedAttenuation_pct      , 2);
@@ -176,6 +177,9 @@ void BrewLogWidget::setBrewLog(BrewLog* bNote) {
       this->lcdnumber_expectedAlcoholByVolume->setLowLim (m_brewLog->expectedAlcoholByVolume_pct() * lowLimitPct);
       this->lcdnumber_expectedAlcoholByVolume->setHighLim(m_brewLog->expectedAlcoholByVolume_pct() * highLimitPct);
 
+      this->lcdnumber_forecastAlcoholByVolume->setLowLim (m_brewLog->expectedAlcoholByVolume_pct() * lowLimitPct);
+      this->lcdnumber_forecastAlcoholByVolume->setHighLim(m_brewLog->expectedAlcoholByVolume_pct() * highLimitPct);
+
       this->lcdnumber_computedAlcoholByVolume->setLowLim (m_brewLog->expectedAlcoholByVolume_pct() * lowLimitPct);
       this->lcdnumber_computedAlcoholByVolume->setHighLim(m_brewLog->expectedAlcoholByVolume_pct() * highLimitPct);
 
@@ -251,6 +255,7 @@ void BrewLogWidget::showChanges([[maybe_unused]] QString field) {
 
    this->lcdnumber_computedEfficiency->setQuantity(m_brewLog->computedEfficiency_pct());
    this->lcdnumber_expectedAlcoholByVolume ->setQuantity(m_brewLog->expectedAlcoholByVolume_pct());
+   this->lcdnumber_forecastAlcoholByVolume ->setQuantity(m_brewLog->forecastAlcoholByVolume_pct());
    this->lcdnumber_computedAlcoholByVolume ->setQuantity(m_brewLog->computedAlcoholByVolume_pct());
    this->lcdnumber_computedAttenuation->setQuantity(m_brewLog->computedAttenuation_pct());
    this->lcdnumber_expectedAttenuation->setQuantity(m_brewLog->expectedAttenuation_pct());

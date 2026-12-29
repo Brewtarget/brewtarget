@@ -74,6 +74,9 @@ private slots:
    //! \brief \c MashAutoAdjuster::Inputs::fromRecipe and \c MashAutoAdjuster::apply, including applying to a copy of a mash
    void testWithRecipe();
 
+   //! \brief Check the strike water we suggest for a recipe, including where its mash is shared with another recipe
+   void testStrikeWaterSuggestion();
+
    /**
     * \brief The example mash profiles in \c data/DefaultContent006-MashAndWaterProfiles.beer import as locked, and
     *        can be calculated for a typical recipe

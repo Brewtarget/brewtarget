@@ -21,6 +21,7 @@
 #include <QTimer>
 #include <QWidget>
 
+#include "model/StockOverview.h"
 #include "ui_stockCheckWidget.h"
 
 // Forward declarations
@@ -55,6 +56,12 @@ public:
    //! \brief Whether the user has asked to hide rows where there is enough in stock (so printing can do the same)
    bool onlyShowItemsToBuy() const;
 
+   //! \brief Which stock counts towards each ingredient (so printing can do the same)
+   StockMatching stockMatching() const;
+
+   //! \brief Set which stock counts towards each ingredient (eg to be the same as in the "Brew-Ready Beers" window)
+   void setStockMatching(StockMatching const stockMatching);
+
 public slots:
    /**
     * \brief Something has changed that might affect the stock check.  Recalculate (soon) if we're visible, otherwise
@@ -71,6 +78,7 @@ private slots:
 
    void batchMultiplierChanged(double value);
    void onlyToBuyToggled(bool checked);
+   void matchByNameToggled(bool checked);
    void refresh();
 
 protected:

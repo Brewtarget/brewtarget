@@ -712,13 +712,12 @@ void MeasurementTests::testDisplayAndReread() {
    QStringList problems;
    for (auto const & mapping : physicalQuantityStringMapping) {
       auto const physicalQuantity = static_cast<PhysicalQuantity>(mapping.key);
-      // For most of these, we correct implausible values (see testInputCorrection), so we only want sensible ones.  For
-      // diastatic power, anything between 0 and 4.6 Lintner is shown as 0 WK (see testLowDiastaticPower).
+      // For most of these, we correct implausible values (see testInputCorrection), so we only want sensible ones
       std::vector<double> const canonicalQuantities =
          physicalQuantity == PhysicalQuantity::Gravity              ? std::vector<double>{0.998, 1.0125, 1.05, 1.11} :
          physicalQuantity == PhysicalQuantity::Acidity              ? std::vector<double>{3.2, 5.35, 7.0}            :
          physicalQuantity == PhysicalQuantity::SpecificHeatCapacity ? std::vector<double>{0.1, 0.215, 1.0}           :
-         physicalQuantity == PhysicalQuantity::DiastaticPower       ? std::vector<double>{0.0, 25.0, 112.5, 160.0}   :
+         physicalQuantity == PhysicalQuantity::DiastaticPower       ? std::vector<double>{0.0, 2.0, 25.0, 112.5}     :
                                                                       std::vector<double>{0.5, 1.125, 12.345, 1234.5};
       for (UnitSystem const * const unitSystem : UnitSystem::getUnitSystems(physicalQuantity)) {
          QList<std::optional<UnitSystem::RelativeScale>> scales{std::nullopt};
@@ -753,14 +752,36 @@ void MeasurementTests::testLowDiastaticPower() {
    // We used to show 0 Lintner (eg for crystal or roasted malt) as -16 WK, and then not accept that as valid input
    auto const & unitSystem = UnitSystems::diastaticPower_WindischKolbach;
    QCOMPARE(unitSystem.displayAmount({  0.0, Units::lintner}, 0), QString{"0 WK"});
-   QCOMPARE(unitSystem.displayAmount({  2.0, Units::lintner}, 0), QString{"0 WK"});
-   QCOMPARE(unitSystem.displayAmount({ 10.0, Units::lintner}, 0), QString{"19 WK"});
+   QCOMPARE(unitSystem.displayAmount({  2.0, Units::lintner}, 0), QString{"5 WK"});
+   QCOMPARE(unitSystem.displayAmount({ 10.0, Units::lintner}, 0), QString{"27 WK"});
    QCOMPARE(unitSystem.displayAmount({100.0, Units::lintner}, 0), QString{"334 WK"});
 
    // Equally, 0 WK used to be read as 4.6 Lintner
    bool ok = false;
    QCOMPARE(unitSystem.qstringToSI("0 WK", Units::wk, &ok).quantity, 0.0);
    QVERIFY(ok);
+
+   // Where the standard formula is OK to use, that's what we should be using
+   QCOMPARE(Algorithms::LintnerToWindischKolbach( 20.0),  54.0);
+   QCOMPARE(Algorithms::LintnerToWindischKolbach( 40.0), 124.0);
+   QCOMPARE(Algorithms::LintnerToWindischKolbach(160.0), 544.0);
+   QCOMPARE(Algorithms::WindischKolbachToLintner( 54.0),  20.0);
+   QCOMPARE(Algorithms::WindischKolbachToLintner(124.0),  40.0);
+
+   // More diastatic power on one scale should always mean more on the other (including where we switch between formulas),
+   // and converting there and back again should always give us what we started with
+   QStringList problems;
+   double previousWk = -1.0;
+   for (int ii = 0; ii <= 2000; ++ii) {
+      double const lintner = ii / 10.0;
+      double const wk = Algorithms::LintnerToWindischKolbach(lintner);
+      double const roundTrip = Algorithms::WindischKolbachToLintner(wk);
+      if (wk < 0.0 || wk <= previousWk || std::abs(roundTrip - lintner) > 1e-9) {
+         problems.append(QString{"%1 Lintner gave %2 WK, which gave %3 Lintner"}.arg(lintner).arg(wk).arg(roundTrip));
+      }
+      previousWk = wk;
+   }
+   QVERIFY(UnitTests::noProblems(problems));
    return;
 }
 

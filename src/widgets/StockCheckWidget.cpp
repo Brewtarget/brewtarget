@@ -62,6 +62,7 @@ StockCheckWidget::StockCheckWidget(QWidget * parent) :
 
    connect(this->doubleSpinBox_batchMultiplier, &QDoubleSpinBox::valueChanged, this, &StockCheckWidget::batchMultiplierChanged);
    connect(this->checkBox_onlyToBuy           , &QCheckBox::toggled          , this, &StockCheckWidget::onlyToBuyToggled      );
+   connect(this->checkBox_matchByName         , &QCheckBox::toggled          , this, &StockCheckWidget::matchByNameToggled    );
 
    this->connectStockSignals();
    this->updateSummary();
@@ -210,6 +211,22 @@ double StockCheckWidget::batchMultiplier() const {
 
 bool StockCheckWidget::onlyShowItemsToBuy() const {
    return this->m_model->onlyShowItemsToBuy();
+}
+
+StockMatching StockCheckWidget::stockMatching() const {
+   return this->m_model->stockMatching();
+}
+
+void StockCheckWidget::setStockMatching(StockMatching const stockMatching) {
+   // This will result in matchByNameToggled being called if the setting has changed
+   this->checkBox_matchByName->setChecked(stockMatching == StockMatching::ByName);
+   return;
+}
+
+void StockCheckWidget::matchByNameToggled(bool checked) {
+   this->m_model->setStockMatching(checked ? StockMatching::ByName : StockMatching::ExactIngredient);
+   this->scheduleRefresh();
+   return;
 }
 
 void StockCheckWidget::showEvent(QShowEvent * event) {

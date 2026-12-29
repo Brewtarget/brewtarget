@@ -90,6 +90,14 @@ namespace {
    }
 
    /**
+    * \brief Diastatic power below which we don't use the standard conversion formula, in degrees Lintner and in the
+    *        corresponding (per that formula) number of Windisch-Kolbach units.  See comments in
+    *        \c Algorithms::LintnerToWindischKolbach.
+    */
+   constexpr double standardWindischKolbachFormulaMin_lintner = 20.0;
+   constexpr double standardWindischKolbachFormulaMin_wk      = 3.5 * standardWindischKolbachFormulaMin_lintner - 16.0;
+
+   /**
     * \brief Extension of std::lower_bound to find an interpolated conversion in a sorted range
     *
     * \param first As \c std::lower_bound, first \c T in the sorted range
@@ -265,6 +273,39 @@ double Algorithms::SG_20C20C_toPlato(double const sg) {
 double Algorithms::PlatoToSG_20C20C(double const plato) {
    // See comment in SG_20C20C_toPlato above
    return Algorithms::BrixToSgAt20C(plato);
+}
+
+double Algorithms::LintnerToWindischKolbach(double const lintner) {
+   //
+   // Windisch-Kolbach units are the amount of maltose formed, in 30 minutes at 20°C, by the enzymes from 100g of malt --
+   // see https://en.wikipedia.org/wiki/Windisch%E2%80%93Kolbach_unit and
+   // https://www.mebak.org/en/methode/r-200-23-031/diastatic-power-of-malt/2675.  So, 0 WK means no diastatic power, the
+   // same as 0 Lintner, and negative values are meaningless.
+   //
+   // The standard conversion is WK = 3.5 × Lintner - 16.  This is what the European Brewery Convention (EBC) gives in its
+   // method for measuring diastatic power -- see
+   // https://brewingscience.de/index.php/brewingscience/article/download/439/337/836.  However, it can't be correct for
+   // very low values, as it gives negative numbers below about 4.6 Lintner.
+   //
+   // As far as we know, there is no published low-range dataset that supports a better formula for barley malt.  (There
+   // is one for sorghum malt, at https://cdn.aussiehomebrewer.com/attach/6/6029-G-2004-1229-210.pdf.  It is consistent
+   // with a straight line through 0, but the slope is very different from that of the standard formula, so we can't use
+   // it for other malts.)  So, for low values, we just use a straight line between 0 and the standard formula.  This
+   // ensures that we never convert to a negative number, and that, whatever the value, we can convert it back again.
+   //
+   // The point at which we switch over is our own choice.  It is the lowest non-zero diastatic power of the malts in our
+   // default content.  Real malts are nearly always either above this or have no diastatic power at all.
+   //
+   return lintner >= standardWindischKolbachFormulaMin_lintner ?
+      3.5 * lintner - 16.0 :
+      lintner * standardWindischKolbachFormulaMin_wk / standardWindischKolbachFormulaMin_lintner;
+}
+
+double Algorithms::WindischKolbachToLintner(double const windischKolbach) {
+   // See comment in LintnerToWindischKolbach above
+   return windischKolbach >= standardWindischKolbachFormulaMin_wk ?
+      (windischKolbach + 16.0) / 3.5 :
+      windischKolbach * standardWindischKolbachFormulaMin_lintner / standardWindischKolbachFormulaMin_wk;
 }
 
 double Algorithms::SgAt20CToBrix(double const sg) {

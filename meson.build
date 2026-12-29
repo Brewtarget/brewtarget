@@ -876,6 +876,7 @@ commonSourceFiles = files([
    'src/TimerListDialog.cpp',
    'src/TimerWidget.cpp',
    'src/WaterAutoAdjuster.cpp',
+   'src/BrewReadyBeersWindow.cpp',
    'src/calculations/Algorithms.cpp',
    'src/calculations/ColorMethods.cpp',
    'src/calculations/IbuMethods.cpp',
@@ -955,6 +956,7 @@ commonSourceFiles = files([
    'src/model/RecipeAdditionHop.cpp',
    'src/model/RecipeAdditionMisc.cpp',
    'src/model/RecipeAdditionYeast.cpp',
+   'src/model/RecipeStockStatus.cpp',
    'src/model/RecipeUtils.cpp',
    'src/model/Step.cpp',
    'src/model/StepExtended.cpp',
@@ -963,6 +965,7 @@ commonSourceFiles = files([
    'src/model/StockPurchaseHop.cpp',
    'src/model/StockPurchaseMisc.cpp',
    'src/model/StockPurchaseYeast.cpp',
+   'src/model/StockOverview.cpp',
    'src/model/StockUse.cpp',
    'src/model/StockUseIngredient.cpp',
    'src/model/Style.cpp',
@@ -1008,6 +1011,7 @@ commonSourceFiles = files([
    'src/qtModels/tableModels/StockUseYeastTableModel.cpp',
    'src/qtModels/tableModels/StyleTableModel.cpp',
    'src/qtModels/tableModels/WaterTableModel.cpp',
+   'src/qtModels/tableModels/BrewReadyBeersTableModel.cpp',
    'src/qtModels/tableModels/YeastTableModel.cpp',
    'src/serialization/ImportExport.cpp',
    'src/serialization/json/JsonCoding.cpp',
@@ -1116,6 +1120,7 @@ unitTestExtraSourceFiles = files([
    'src/unitTests/CoreTests.cpp',
    'src/unitTests/DatabaseTests.cpp',
    'src/unitTests/LargeFileImportTests.cpp',
+   'src/unitTests/MainWindowTests.cpp',
    'src/unitTests/MashAutoAdjusterTests.cpp',
    'src/unitTests/MashFermentabilityTests.cpp',
    'src/unitTests/MeasurementTests.cpp',
@@ -1164,6 +1169,7 @@ mocHeaders = files([
    'src/StyleRangeWidget.h',
    'src/TimerListDialog.h',
    'src/TimerWidget.h',
+   'src/BrewReadyBeersWindow.h',
    'src/BoilTimer.h',
    'src/catalogs/BoilCatalog.h',
    'src/catalogs/EquipmentCatalog.h',
@@ -1283,6 +1289,7 @@ mocHeaders = files([
    'src/qtModels/tableModels/StockUseYeastTableModel.h',
    'src/qtModels/tableModels/StyleTableModel.h',
    'src/qtModels/tableModels/WaterTableModel.h',
+   'src/qtModels/tableModels/BrewReadyBeersTableModel.h',
    'src/qtModels/tableModels/YeastTableModel.h',
    'src/tools/AlcoholTool.h',
    'src/tools/AncestorDialog.h',
@@ -1331,6 +1338,7 @@ unitTestMocHeaders = files([
    'src/unitTests/CoreTests.h',
    'src/unitTests/DatabaseTests.h',
    'src/unitTests/LargeFileImportTests.h',
+   'src/unitTests/MainWindowTests.h',
    'src/unitTests/MashAutoAdjusterTests.h',
    'src/unitTests/MashFermentabilityTests.h',
    'src/unitTests/MeasurementTests.h',
@@ -1384,6 +1392,7 @@ uiFiles = files([
    'ui/timerMainDialog.ui',
    'ui/timerWidget.ui',
    'ui/waterEditor.ui',
+   'ui/brewReadyBeersWindow.ui',
    'ui/yeastEditor.ui',
 ])
 
@@ -2135,6 +2144,7 @@ test('Test mash auto sensible temperatures'  , testRunner, args : ['MashAutoAdju
 test('Test mash auto check'                  , testRunner, args : ['MashAutoAdjusterTests', 'testCheck'                      ], suite : 'mash')
 test('Test mash auto rounded values'         , testRunner, args : ['MashAutoAdjusterTests', 'testRoundedValues'              ], suite : 'mash')
 test('Test mash auto with recipe'            , testRunner, args : ['MashAutoAdjusterTests', 'testWithRecipe'                 ], suite : 'mash')
+test('Test strike water suggestion'          , testRunner, args : ['MashAutoAdjusterTests', 'testStrikeWaterSuggestion'      ], suite : 'mash')
 test('Test mash auto example profiles'       , testRunner, args : ['MashAutoAdjusterTests', 'testExampleProfiles'            ], suite : 'mash')
 test('Test mash auto adjust'                 , testRunner, args : ['MashAutoAdjusterTests', 'testAutoAdjust'                 ], suite : 'mash')
 test('Test mash auto volumes'                , testRunner, args : ['MashAutoAdjusterTests', 'testVolumes'                    ], suite : 'mash')
@@ -2203,6 +2213,8 @@ test('Test migration of units for fields'    , testRunner, args : ['PersistentSe
 test('Test DB type and date format'          , testRunner, args : ['PersistentSettingsTests', 'testDatabaseTypeAndDateFormat'], suite : 'settings')
 test('Test units for fields'                 , testRunner, args : ['PersistentSettingsTests', 'testUnitsForFields'           ], suite : 'settings')
 test('Test settings in other locales'        , testRunner, args : ['PersistentSettingsTests', 'testNumbersInOtherLocales'    ], suite : 'settings')
+test('Test main window shortcuts'            , testRunner, args : ['MainWindowTests', 'testShortcuts'                        ], suite : 'ui')
+test('Test main window menu letters'         , testRunner, args : ['MainWindowTests', 'testMenuLetters'                      ], suite : 'ui')
 test('Test option combo boxes show settings' , testRunner, args : ['OptionDialogTests', 'testComboBoxesShowSettings'         ], suite : 'settings')
 test('Test option combo box choices'         , testRunner, args : ['OptionDialogTests', 'testComboBoxChoices'                ], suite : 'settings')
 test('Test option dialog language'           , testRunner, args : ['OptionDialogTests', 'testLanguage'                       ], suite : 'settings')
@@ -2222,10 +2234,12 @@ test('Test IBU input ranges'                 , testRunner, args : ['RecipeCalcTe
 test('Test kettle souring'                   , testRunner, args : ['RecipeCalcTests', 'testKettleSouring'                    ], suite : 'recipe')
 test('Test inventory'                        , testRunner, args : ['RecipeCalcTests', 'testInventory'                        ], suite : 'recipe')
 test('Test stock check'                      , testRunner, args : ['RecipeCalcTests', 'testStockCheck'                       ], suite : 'recipe')
+test('Test brew-ready beers'                 , testRunner, args : ['RecipeCalcTests', 'testBrewReadyBeers'                   ], suite : 'recipe')
 test('Test yeast packet stock'               , testRunner, args : ['RecipeCalcTests', 'testYeastPacketStock'                 ], suite : 'recipe')
 test('Test mash water volumes'               , testRunner, args : ['RecipeCalcTests', 'testMashWaterVolumes'                 ], suite : 'recipe')
 test('Test brew log volumes'                 , testRunner, args : ['RecipeCalcTests', 'testBrewLogVolumes'                   ], suite : 'recipe')
 test('Test pre-boil efficiency'              , testRunner, args : ['RecipeCalcTests', 'testPreBoilEfficiency'                ], suite : 'recipe')
+test('Test brew log ABV'                     , testRunner, args : ['RecipeCalcTests', 'testBrewLogAbv'                       ], suite : 'recipe')
 test('Test kettle hop absorption'            , testRunner, args : ['RecipeCalcTests', 'testKettleHopAbsorption'              ], suite : 'recipe')
 test('Test pre-boil follows batch size'      , testRunner, args : ['RecipeCalcTests', 'testPreBoilFollowsBatchSize'          ], suite : 'recipe')
 test('Test packaged volume'                  , testRunner, args : ['RecipeCalcTests', 'testPackagedVolume'                   ], suite : 'recipe')
@@ -2246,6 +2260,8 @@ test('Test potential yield'                  , testRunner, args : ['RecipeCalcTe
 test('Test top-up water'                     , testRunner, args : ['RecipeCalcTests', 'testTopUpWater'                       ], suite : 'recipe')
 test('Test yeast addition stage'             , testRunner, args : ['RecipeCalcTests', 'testYeastAdditionStage'               ], suite : 'recipe')
 test('Test priming sugar'                    , testRunner, args : ['RecipeCalcTests', 'testPrimingSugar'                     ], suite : 'recipe')
+test('Test grain in mash'                    , testRunner, args : ['RecipeCalcTests', 'testGrainInMash'                      ], suite : 'recipe')
+test('Test ingredient totals'                , testRunner, args : ['RecipeCalcTests', 'testIngredientTotals'                 ], suite : 'recipe')
 test('Test decimal taste rating'             , testRunner, args : ['RecipeExtrasWidgetTests', 'testDecimalTasteRating'       ], suite : 'recipe')
 # A couple of the serialization and BeerXML tests process everything in the default content, so might take a while on a slow machine
 test('Test dotBeer imported recipe calcs'       , testRunner, args : ['SerializationTests', 'testDotBeerImportedRecipeCalcs'      ], suite : 'serialization')
@@ -2284,10 +2300,10 @@ test('Test boil and fermentation duplicates'    , testRunner, args : ['Serializa
 test('Test JSON number precision'               , testRunner, args : ['SerializationTests', 'testJsonNumberPrecision'             ], suite : 'serialization')
 test('Test export of things without steps'      , testRunner, args : ['SerializationTests', 'testExportWithoutSteps'              ], suite : 'serialization')
 test('Test re-import of everything'             , testRunner, args : ['SerializationTests', 'testReimport'                        ], suite : 'serialization', timeout : 120)
-test('Test import large BeerXML file'           , testRunner, args : ['LargeFileImportTests', 'testBeerXml'                       ], suite : 'serialization', timeout : 60)
-test('Test import BeerJSON styles'              , testRunner, args : ['LargeFileImportTests', 'testBeerJsonStyles'                ], suite : 'serialization', timeout : 60)
-test('Test import BeerJSON hops and yeasts'     , testRunner, args : ['LargeFileImportTests', 'testBeerJsonHopsAndYeasts'         ], suite : 'serialization', timeout : 60)
-test('Test import BeerJSON yeasts'              , testRunner, args : ['LargeFileImportTests', 'testBeerJsonYeasts'                ], suite : 'serialization', timeout : 60)
+test('Test import large BeerXML file'           , testRunner, args : ['LargeFileImportTests', 'testBeerXml'                       ], suite : 'serialization', timeout :  60)
+test('Test import BeerJSON styles'              , testRunner, args : ['LargeFileImportTests', 'testBeerJsonStyles'                ], suite : 'serialization', timeout :  60)
+test('Test import BeerJSON hops and yeasts'     , testRunner, args : ['LargeFileImportTests', 'testBeerJsonHopsAndYeasts'         ], suite : 'serialization', timeout :  60)
+test('Test import BeerJSON yeasts'              , testRunner, args : ['LargeFileImportTests', 'testBeerJsonYeasts'                ], suite : 'serialization', timeout :  60)
 test('Test equipment volumes'                   , testRunner, args : ['SerializationTests', 'testEquipmentVolumes'                ], suite : 'serialization')
 test('Test clear unused mash tun'               , testRunner, args : ['SerializationTests', 'testClearUnusedMashTun'              ], suite : 'serialization')
 test('Test BeerXML export strictly valid'   , testRunner, args : ['BeerXmlTests', 'testExportIsStrictlyValid'         ], suite : 'serialization', timeout : 60)

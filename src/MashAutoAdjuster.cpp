@@ -962,6 +962,48 @@ MashAutoAdjuster::Result MashAutoAdjuster::calculate(Inputs const & inputs, QLis
    return calculate(inputs, steps, Options{});
 }
 
+std::optional<MashAutoAdjuster::StrikeWater> MashAutoAdjuster::strikeWater(Recipe const & recipe) {
+   auto const mash = recipe.mash();
+   if (!mash) {
+      return std::nullopt;
+   }
+   QList<Step> const steps = stepsFrom(*mash);
+   if (steps.isEmpty() || !steps.first().isInfusion()) {
+      return std::nullopt;
+   }
+
+   StrikeWater strikeWater;
+   Step const & actual = steps.first();
+   if (actual.amount_l > 0.0) {
+      strikeWater.actual.amount_l = actual.amount_l;
+   }
+   strikeWater.actual.temp_c = actual.infuseTemp_c;
+
+   Options options;
+   if (actual.liquorToGristRatio_lKg.value_or(0.0) <= 0.0) {
+      options.thickness_LKg = defaultThickness_LKg;
+   }
+   Result const result = calculate(Inputs::fromRecipe(recipe, *mash), steps, options);
+   if (!result.ok()) {
+      // Eg there's no grain yet
+      return strikeWater;
+   }
+
+   Step const & calculated = result.steps.first();
+   bool const amountOk =
+      strikeWater.actual.amount_l &&
+      std::abs(*strikeWater.actual.amount_l - calculated.amount_l) <= strikeWaterAmountTolerance * calculated.amount_l;
+   bool const tempOk =
+      strikeWater.actual.temp_c && calculated.infuseTemp_c &&
+      std::abs(*strikeWater.actual.temp_c - *calculated.infuseTemp_c) <= strikeWaterTempTolerance_c;
+   if (!amountOk || !tempOk) {
+      strikeWater.suggested = StrikeWater::Values{};
+      if (!amountOk) { strikeWater.suggested->amount_l = calculated.amount_l    ; }
+      if (!tempOk  ) { strikeWater.suggested->temp_c   = calculated.infuseTemp_c; }
+   }
+   return strikeWater;
+}
+
 bool MashAutoAdjuster::usesAmount(MashStep::Type const type) {
    switch (type) {
       case MashStep::Type::Infusion   :

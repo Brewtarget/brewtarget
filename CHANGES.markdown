@@ -90,6 +90,11 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 
 * Mosher and Burch IBU formulas.  Mosher uses separate tables for whole hops and pellets, and Burch also estimates
   bitterness from dry hops added during fermentation or packaging [1213](https://github.com/Brewtarget/brewtarget/issues/1213)
+* The Recipe tab now shows the total grain bill and how much of it is in the mash, and the Hops tab shows the total amount
+  of hops, including how much is dry hops.  The totals, including for mash water, are also on the recipe printout and the
+  brew day instructions [917](https://github.com/Brewtarget/brewtarget/discussions/917)
+* The Mash tab now shows the strike water.  If it is missing, or doesn't suit the recipe (eg because the mash was set up for
+  a different one), we suggest an amount and temperature [917](https://github.com/Brewtarget/brewtarget/discussions/917)
 
 ### Bug Fixes
 * Prices in currencies that don't have 2 decimal places (eg Japanese yen, which has none, or Kuwaiti dinar, which has 3)
@@ -120,6 +125,10 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 * The efficiency into the boil kettle in a brew log was calculated as a percentage of what the recipe expected, so was
   100% if everything went to plan.  As in versions before 5.2.0, it is now a percentage of all the sugar available from
   the fermentables, so you can compare it with the brewhouse efficiency.  Existing brew logs are corrected
+* The ABV a brew log took from the recipe was overwritten as soon as you entered a measured OG (or printed the recipe).
+  A brew log now shows both "Recipe ABV", which doesn't change, and "Projected ABV", which is based on the measured OG.
+  The projected ABV now also allows for the mash profile (if the recipe does) and for unfermentable sugars such as
+  lactose.  Existing brew logs are corrected
 * A dotBeer file containing a brew log with an efficiency over 100% (eg because of an error in measuring the gravity or
   volume) can now be read back in
 * Transferring data to a new database no longer results in being asked to add all the default ingredients etc again
@@ -225,13 +234,17 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   already have these recipes, their mashes are not changed.)
 * If a recipe has no mash, but has some grain (to be steeped) and water to add to the kettle, then the calculated volumes
   now allow for the water that the grain absorbs
+* Flaked cereals, rice hulls and other fermentables of type "Other Adjunct" in the mash were not counted as grain when
+  working out how much water the mash needs, how thick it is, and how much wort you get from it.  If you have recipes that
+  use these, their calculated volumes will be lower than before, and you might need to click Auto-Adjust in the mash editor
 * If you chose which units to use for an individual field (eg quarts for batch size) and subsequently changed the default
   units (eg from US to metric), the software could crash.  Your choice is now ignored if it doesn't match the default units
 * The mash hop and first wort hop adjustments in the Options dialog could be misread in some countries, including Germany,
   Italy, the Netherlands, Denmark, Portugal and Brazil.  Eg, with a mash hop adjustment of 12.5%, IBUs from mash hops were
   1,000 times too high.  If you live in one of these countries and changed these adjustments, please check they are correct
 * Malts with no diastatic power (eg crystal and roasted malts) were shown as having -16 WK if you use Windisch-Kolbach
-  units, and 0 WK in a file was imported as 4.6 Lintner
+  units, and 0 WK in a file was imported as 4.6 Lintner.  We now convert values below 20 Lintner (54 WK) in a way that
+  can't give negative numbers.  Higher values are not affected
 * Removed the "Deleting a recipe" option from the Recipe Snapshots tab of the Options dialog, as it had no effect.  When
   you delete a recipe, its snapshots, and all their brew logs, always go too.  We now warn you about this before you
   confirm the deletion, and tell you how many there are.  We do the same if you delete a folder of recipes
@@ -245,6 +258,24 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   the example mash profiles, and for ingredients, styles etc that are used in recipes.  Delete stays available on a
   folder that holds such things, because it is the contents rather than the folder that are in the way, and we need to
   say so)
+* Clashing and mistranslated keyboard shortcuts in the main window
+  [1246](https://github.com/Brewtarget/brewtarget/issues/1246):
+    - The shortcut for the Yeasts window is now Ctrl+Shift+Y instead of Ctrl+Y, which stopped Redo from working on Windows
+    - Shortcuts are now the same in all languages.  Previously, some translations changed them to ones that usually mean
+      something else (eg, in Catalan, Ctrl+S closed the program).  This means some shortcuts have changed if you use the
+      software in Catalan, Danish, Polish or Spanish
+    - Where two items on the same menu had the same underlined letter, one of them now has a different letter.  This
+      affected the View menu in English, and various menus in most other languages
+    - Similarly, the underlined letters of Name, Style, Equipment and Efficiency on the Recipe tab no longer clash with
+      those on the menu bar, which they did in most languages other than English
+    - Pressing Alt and the underlined letter for Style or Equipment (Alt+S and Alt+Q in English) did nothing.  Now it
+      takes you to the field, as it already did for Name and Efficiency
+    - The underlined letters for the Tools menu in Chinese, Hops in Catalan and the strike water calculator in
+      Portuguese were ones that could not be typed, so have been changed
+    - Corrected some menu items in Chinese, including several where the ampersand that marks the underlined letter had
+      been translated as "and"
+    - Added underlined letters to menu items that did not have them in Catalan, Danish, German, Greek, Hungarian and
+      Italian
 
 ### Release Timestamp
 Wed, 23 Dec 2026 05:05:00 +0100

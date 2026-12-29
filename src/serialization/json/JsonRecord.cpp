@@ -541,6 +541,12 @@ SerializationRecordDefinition const & JsonRecord::recordDefinition() const {
             switch (fieldDefinition.type) {
 
                case JsonRecordDefinition::FieldType::Bool:
+               case JsonRecordDefinition::FieldType::Flag:
+                  //
+                  // Strictly, a Flag should only be present if it's true.  In practice, for reading the file, we can
+                  // just treat it the same as any other bool (provided that the relevant field in the model defaults to
+                  // false).
+                  //
                   Q_ASSERT(container->is_bool());
                   {
                      auto rawValue = container->get_bool();
@@ -1082,8 +1088,13 @@ bool JsonRecord::insertValue(QString const & baseFolderPath,
 
    switch(fieldDefinition.type) {
       case JsonRecordDefinition::FieldType::Bool:
+      case JsonRecordDefinition::FieldType::Flag:
          if (Optional::removeOptionalWrapperIfPresent<bool>(value, propertyIsOptional)) {
-            recordDataAsObject.emplace(key, value.toBool());
+            // For a Flag, we can (should) skip writing it out if it's false
+            if (bool const boolValue = value.toBool();
+                boolValue || fieldDefinition.type == JsonRecordDefinition::FieldType::Bool) {
+               recordDataAsObject.emplace(key, boolValue);
+            }
          }
          break;
 
