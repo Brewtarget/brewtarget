@@ -57,6 +57,9 @@ from the recipe's pre-boil volume and works out how much water the mash needs to
 The efficiency is "brewhouse" efficiency: the share of the grain's potential extract that ends up in the fermenter.  It
 therefore already allows for the wort lost in the mash tun and the kettle.
 
+NOTE: Before version 5.5.0, the calculation treated the efficiency as being into the kettle rather than into the fermenter.
+When you upgrade from an older version, the efficiencies of your recipes are lowered so that their OGs stay the same.
+
 {app-name} then works out the concentration of the sugar, in °Plato (the percentage of sugar by weight), when dissolved
 in the batch size (which includes any top-up water added to the fermenter).  This uses the fact that one
 kilogram of sucrose takes up about 0.63 litres in solution.  The concentration is then converted to specific gravity

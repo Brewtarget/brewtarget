@@ -217,7 +217,7 @@ void ScaleRecipeEquipmentPage::doLayout() {
 
    layout->addRow(m_equipLabel, m_equipComboBox);
    layout->addRow(m_efficiencyLabel, m_efficiencyLineEdit);
-   m_efficiencyLineEdit->setText(PersistentSettings::value_ck(PersistentSettings::Names::defaultEfficiency_pct, Recipe::default_efficiency_pct).toString());
+   m_efficiencyLineEdit->setText(PersistentSettings::value_ck(PersistentSettings::Names::defaultBrewhouseEfficiency_pct, Recipe::default_efficiency_pct).toString());
    setLayout(layout);
    return;
 }

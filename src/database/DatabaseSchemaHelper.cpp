@@ -4549,6 +4549,195 @@ namespace {
    }
 
    /**
+    * \brief The efficiency on a recipe is now consistently the brewhouse efficiency (ie how much of the potential extract
+    *        ends up in the fermenter).  Prior to v5.5.0, although that's what we said it was, we calculated OG as though it
+    *        were the efficiency into the kettle at the end of the boil -- ie, for sugar from the mash:
+    *           concentration = potential extract × efficiency ÷ (batch size + kettle losses)
+    *        whereas now it's:
+    *           concentration = potential extract × efficiency ÷ batch size
+    *
+    *        We don't want the OG of every existing recipe to change on upgrade, not least because the user might well have
+    *        adjusted the efficiency to make the OG match what she gets on brew day.  So we correct the efficiency instead,
+    *        by multiplying it by:
+    *           batch size ÷ (batch size + kettle losses)
+    *
+    *        This includes locked and deleted recipes and snapshots, as what we are trying to do is keep them the same.  We
+    *        don't round the result, as that would change the OG slightly.
+    *
+    *        NB: This does not help with extracts and sugars, as they are not affected by efficiency.  There, OG does go up
+    *            if there are kettle losses, as we used to deduct the losses twice.
+    *
+    *        We leave brew logs alone, as a record of what was expected at the time.
+    *
+    *        This needs to be called after the hop absorption columns were added to equipment in \c migrate_to_24.
+    */
+   bool convertRecipeEfficiencies(BtSqlQuery & q) {
+      //
+      // Kettle losses include wort absorbed by hops in the boil.  We deliberately hard-code things here, rather than use the
+      // constants and functions on Equipment and Recipe, so that this migration does not change if they do.  Per
+      // Equipment::hopAbsorption_LKg, as at v5.5.0: "not set" on equipment means the default rate, "not set" on a hop means
+      // pellet, and we assume nothing is absorbed for other forms (extract and wet leaf).
+      //
+      // For equipment that existed before v5.4.0, the hop absorption rates are 0 unless the user changed them.
+      //
+      static constexpr double defaultPelletAbsorption_lkg = 7.0;
+      static constexpr double defaultLeafAbsorption_lkg   = 5.0;
+      struct KettleHops {
+         double pellet_kg = 0.0;
+         double leaf_kg   = 0.0;
+      };
+      QMap<int, KettleHops> recipeHops;
+      if (!executeQuery(q,
+                        "SELECT hop_in_recipe.recipe_id, hop_in_recipe.quantity, hop_in_recipe.deleted, hop.form "
+                        "FROM hop_in_recipe "
+                        "INNER JOIN hop ON hop.id = hop_in_recipe.hop_id "
+                        "WHERE hop_in_recipe.recipe_id IS NOT NULL "
+                        "AND hop_in_recipe.stage = 'add_to_boil' "
+                        "AND hop_in_recipe.unit = 'kilograms'",
+                        {})) {
+         return false;
+      }
+      while (q.next()) {
+         if (q.value(2).toBool()) {
+            continue;
+         }
+         KettleHops & kettleHops = recipeHops[q.value(0).toInt()];
+         double  const quantity_kg = q.value(1).toDouble();
+         QString const form        = q.value(3).toString();
+         if (form.isEmpty() || form == "pellet" || form == "powder") {
+            kettleHops.pellet_kg += quantity_kg;
+         } else if (form == "leaf" || form == "plug") {
+            kettleHops.leaf_kg += quantity_kg;
+         }
+      }
+
+      if (!executeQuery(q,
+                        "SELECT recipe.id, recipe.efficiency, recipe.batch_size, equipment.kettle_trub_chiller_loss_l, "
+                               "equipment.hop_absorption_pellet_lkg, equipment.hop_absorption_leaf_lkg "
+                        "FROM recipe "
+                        "INNER JOIN equipment ON equipment.id = recipe.equipment_id "
+                        "WHERE recipe.efficiency > 0 AND recipe.batch_size > 0 "
+                        "ORDER BY recipe.id",
+                        {})) {
+         return false;
+      }
+      QVector<QueryAndParameters> updateQueries;
+      while (q.next()) {
+         int    const recipeId       = q.value(0).toInt();
+         double const efficiency_pct = q.value(1).toDouble();
+         double const batchSize_l    = q.value(2).toDouble();
+         KettleHops const kettleHops = recipeHops.value(recipeId);
+         double const kettleLoss_l =
+            q.value(3).toDouble() +
+            kettleHops.pellet_kg * (q.value(4).isNull() ? defaultPelletAbsorption_lkg : q.value(4).toDouble()) +
+            kettleHops.leaf_kg   * (q.value(5).isNull() ? defaultLeafAbsorption_lkg   : q.value(5).toDouble());
+         if (kettleLoss_l > 0.0) {
+            updateQueries.append({QString("UPDATE recipe SET efficiency = ? WHERE id = ?"),
+                                  {QVariant{efficiency_pct * batchSize_l / (batchSize_l + kettleLoss_l)},
+                                   QVariant{recipeId}}});
+         }
+      }
+      qInfo() << Q_FUNC_INFO << "Converting efficiency on" << updateQueries.size() << "recipes";
+      return updateQueries.isEmpty() || executeSqlQueries(q, updateQueries);
+   }
+
+   /**
+    * \brief The default efficiency (for new recipes) is a setting, and its meaning has changed in the same way as that of
+    *        the efficiency on a recipe -- see \c convertRecipeEfficiencies.  So we need to do the equivalent conversion.
+    *        Otherwise a new recipe would come out stronger than the same one created before the upgrade.
+    *
+    *        We store the new value in a new setting, \c PersistentSettings::Names::defaultBrewhouseEfficiency_pct, so that
+    *        we can tell whether we already did this (eg because the user upgraded another database), and so that nothing
+    *        changes for an older version of the software using the same settings.
+    */
+   bool convertDefaultEfficiency(BtSqlQuery & q) {
+      if (PersistentSettings::contains_ck(PersistentSettings::Names::defaultBrewhouseEfficiency_pct)) {
+         qInfo() <<
+            Q_FUNC_INFO << "Default brewhouse efficiency is already" <<
+            PersistentSettings::value_ck(PersistentSettings::Names::defaultBrewhouseEfficiency_pct).toDouble();
+         return true;
+      }
+      // This is the only place we still need the name of the old setting, so it's not in PersistentSettings::Names
+      static BtStringConst const oldSettingName{"defaultEfficiency_pct"};
+      bool const setByUser = PersistentSettings::contains_ck(oldSettingName);
+      // In older versions, the default was 70% if there was no setting
+      double const oldDefault_pct = PersistentSettings::value_ck(oldSettingName, 70.0).toDouble();
+
+      //
+      // The kettle losses depend on the equipment.  If the user chose a default equipment, that's what will be used for new
+      // recipes.  Otherwise, the best guess is the one used by most of her recipes.  (After that, we use the equipment ID
+      // just so that the result is predictable.)
+      //
+      // Recipes we supplied don't tell us anything about the user's equipment, so we ignore them.  (As elsewhere, we use
+      // startsWith because there would be a number after the name if there was already a recipe with the same name.)
+      //
+      int const defaultEquipmentId =
+         PersistentSettings::value_ck(PersistentSettings::Names::defaultEquipmentKey, -1).toInt();
+      if (!executeQuery(q,
+                        "SELECT equipment.id, equipment.fv_batch_size_l, equipment.kettle_trub_chiller_loss_l, "
+                               "recipe.name, recipe.deleted "
+                        "FROM equipment "
+                        "LEFT JOIN recipe ON recipe.equipment_id = equipment.id "
+                        "ORDER BY equipment.id",
+                        {})) {
+         return false;
+      }
+      static QStringList const suppliedRecipeNames{
+         "Bt: ",
+         "Betty Blonde",
+         "Catalina Wine Mixer",
+         "Darkness English Porter",
+         "Diamond Park Mild",
+         "Ginger Beer-Beer",
+         "Lemondrop Saison",
+         "Love Lies Bleeding (Blue)",
+         "Oneborg Pilsner",
+         "Temperanceville Tropical Stout"
+      };
+      struct Candidate {
+         double batchSize_l  = 0.0;
+         double kettleLoss_l = 0.0;
+         int    numRecipes   = 0;
+      };
+      QMap<int, Candidate> candidates; // Key is equipment ID
+      while (q.next()) {
+         Candidate & candidate = candidates[q.value(0).toInt()];
+         candidate.batchSize_l  = q.value(1).toDouble();
+         candidate.kettleLoss_l = q.value(2).toDouble();
+         QString const recipeName = q.value(3).toString();
+         bool const isSupplied = std::any_of(suppliedRecipeNames.cbegin(),
+                                             suppliedRecipeNames.cend(),
+                                             [&](QString const & name) { return recipeName.startsWith(name); });
+         if (!q.value(3).isNull() && !q.value(4).toBool() && !isSupplied) {
+            ++candidate.numRecipes;
+         }
+      }
+      std::optional<Candidate> chosen = std::nullopt;
+      if (candidates.contains(defaultEquipmentId)) {
+         chosen = candidates.value(defaultEquipmentId);
+      } else {
+         for (Candidate const & candidate : std::as_const(candidates)) {
+            if (candidate.numRecipes > (chosen ? chosen->numRecipes : 0)) {
+               chosen = candidate;
+            }
+         }
+      }
+
+      double newDefault_pct = oldDefault_pct;
+      if (chosen && chosen->batchSize_l > 0.0 && chosen->kettleLoss_l > 0.0) {
+         // Unlike for recipes, there's no OG to preserve, so we can round to the one decimal place that's shown in the UI
+         newDefault_pct =
+            std::round(10.0 * oldDefault_pct * chosen->batchSize_l / (chosen->batchSize_l + chosen->kettleLoss_l)) / 10.0;
+      } else if (!setByUser) {
+         // Nothing to convert, so we don't need a setting
+         return true;
+      }
+      qInfo() << Q_FUNC_INFO << "Converting default efficiency from" << oldDefault_pct << "to" << newDefault_pct;
+      PersistentSettings::insert_ck(PersistentSettings::Names::defaultBrewhouseEfficiency_pct, newDefault_pct);
+      return true;
+   }
+
+   /**
     * \brief Some numeric fields that used to default to 0 are now optional (ie can be "not set"):
     *          - Recipe::tasteRating, Recipe::carbonationTemp_c, Recipe::primingSugarEquiv, Recipe::kegPrimingFactor
     *          - Style::ogMin, Style::ogMax, Style::fgMin, Style::fgMax, Style::ibuMin, Style::ibuMax,
@@ -4578,6 +4767,8 @@ namespace {
     *        https://github.com/beerjson/beerjson/pull/135).  Who you bought something from is on the stock purchase.
     *
     *        Yeast::Type::Wheat is reinstated -- see comments in model/Yeast.h.
+    *
+    *        Recipe::efficiency_pct is now really the brewhouse efficiency -- see comments on convertRecipeEfficiencies.
     *
     *        Also fix some errors in how we store money amounts for certain currencies, and in the default content
     *        (including repairing damaged accented characters in records read in from some versions of it, and
@@ -4837,6 +5028,8 @@ namespace {
              repairDefaultContentAccents(q) &&
              correctSuppliedMashes(q) &&
              correctSuppliedExtractRecipes(q) &&
+             convertRecipeEfficiencies(q) &&
+             convertDefaultEfficiency(q) &&
              DefaultContentLoader::fillInMissingDetails(q); // Needs to be after repairDefaultContentAccents
    }
 

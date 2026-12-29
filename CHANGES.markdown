@@ -129,9 +129,17 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 * A recipe's efficiency is now consistently the brewhouse efficiency (how much of the potential extract of the grain ends up
   in the fermenter), so it is the same thing as the brewhouse efficiency in a brew log.  Previously, OG was calculated as
   though it were the efficiency into the kettle and, for extract and sugar, the wort left behind in the kettle was deducted
-  twice.  This means the calculated OG, FG and ABV of existing recipes go up if the equipment has kettle losses or the hops
-  absorb wort (typically by 3 to 7 points of OG for all-grain recipes, but more for strong or very hoppy ones).  If you had
-  adjusted a recipe's efficiency to make the OG match what you get, you will need to lower it
+  twice.
+    - When you upgrade, the efficiency on each of your recipes is lowered to allow for this, eg from 70% to 64.8% for 25 L
+      with 2 L of kettle losses.  This is so that OG, FG and ABV stay the same: your recipes haven't changed, just the way
+      we show the efficiency.  The default efficiency for new recipes, and the efficiencies on the recipes we supply, are
+      changed in the same way.  Existing brew logs still show the efficiency that was expected at the time
+    - Extract and sugar don't depend on efficiency.  So, if you have kettle losses, recipes that use them will have a higher
+      OG than before, because of no longer deducting the losses twice
+    - If you copied a recipe's efficiency from the brewhouse efficiency in a brew log, it was right before and you should
+      set it back to that figure.  (The recipe's OG was too low, and this will correct it.)
+    - If you import a recipe that was exported by an older version, its efficiency is not changed, so its OG will be higher
+      than before
 * Gravity, color and IBUs did not properly allow for top-up water in the fermenter.  In particular, with SMPH, IBUs were not
   diluted at all; and, with Garetz and Daniels, the wort in the kettle was assumed to be weaker than it is
 * The brew day instructions did not include the volume of extract and sugar when saying how much wort there should be at the

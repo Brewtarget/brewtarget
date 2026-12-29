@@ -64,6 +64,10 @@ l'obtenir.
 L'efficacité est l'efficacité « de l'installation » : la part de l'extrait potentiel du grain qui finit dans le
 fermenteur.  Elle tient donc déjà compte du moût perdu dans la cuve matière et dans la chaudière.
 
+NOTE: Avant la version 5.5.0, le calcul traitait l'efficacité comme si elle s'arrêtait à la chaudière, et non au
+fermenteur.  Quand vous passez d'une version antérieure à celle-ci, l'efficacité de vos recettes est abaissée pour que
+leur DI reste la même.
+
 {app-name} calcule ensuite la concentration du sucre, en degrés Plato (le pourcentage de sucre en poids), une fois
 dissous dans le volume du brassin (qui comprend l'éventuelle eau d'appoint ajoutée dans le fermenteur).  Le calcul
 s'appuie sur le fait qu'un kilogramme de saccharose occupe environ 0,63 litre en solution.  La concentration est

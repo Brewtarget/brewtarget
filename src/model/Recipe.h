@@ -275,7 +275,7 @@ public:
     * \brief Some default values we use in calculations when no value is set
     */
    //! @{
-   static constexpr double default_efficiency_pct = 70.0; // See also PersistentSettings::Names::defaultEfficiency_pct
+   static constexpr double default_efficiency_pct = 70.0; // See also PersistentSettings::Names::defaultBrewhouseEfficiency_pct
    static constexpr double default_batchSize_l    = 18.93; // 5 gallons See also PersistentSettings::Names::defaultBatchSize_l
    //! @}
 
@@ -1437,7 +1437,7 @@ private:
    QString               m_assistantBrewer             = QString{"%1: free beer software"}.arg(CONFIG_APPLICATION_NAME_UC);
    double                m_batchSize_l            = 0.0;
    // NB: Where the user is creating a new recipe, MainWindow overrides this with the user's preferred default (see
-   //     PersistentSettings::Names::defaultEfficiency_pct).  Otherwise, 0% would mean no sugar from the grain.
+   //     PersistentSettings::Names::defaultBrewhouseEfficiency_pct).  Otherwise, 0% would mean no sugar from the grain.
    double                m_efficiency_pct         = Recipe::default_efficiency_pct;
    std::optional<double> m_age_days               = std::nullopt;
    std::optional<double> m_ageTemp_c              = std::nullopt;
