@@ -15006,7 +15006,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>&amp;Hops</source>
-        <translation>&amp;Lúpulos</translation>
+        <translation>Lú&amp;pulos</translation>
     </message>
     <message>
         <source>Ctrl+H</source>
@@ -15094,7 +15094,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>Pr&amp;iming Calculator</source>
-        <translation>&amp;Calculadora de priming</translation>
+        <translation>Calculadora de &amp;priming</translation>
     </message>
     <message>
         <source>&amp;Refractometer Tools</source>
