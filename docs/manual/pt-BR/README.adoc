@@ -1,0 +1,21 @@
+## Introdução
+
+{app-name} ajuda há muito tempo cervejeiros caseiros e microcervejarias a criar as cervejas que querem brassar. Este manual apresenta o aplicativo e explica como aproveitar melhor seus recursos. Ele não pretende ser completo; em vez disso, concentra-se em exemplos práticos para ajudar você a começar. Se tiver alguma dúvida ou achar algo pouco claro, avise-nos pelo link:{app-github-url}/issues[nosso rastreador de problemas].
+
+Capítulo 1: Um passeio pelo programa::
+A melhor forma de começar é brassar uma cerveja. Este capítulo acompanha você na criação da sua primeira receita com o {app-name}, com um guia direto, passo a passo.
+
+Capítulo 2: Conceitos gerais::
+Explica como o {app-name} organiza as coisas: o banco de dados, as receitas e o que é compartilhado entre elas, as pastas, os registros de brassagem, os instantâneos, o inventário e a importação e a exportação.
+
+Capítulo 3: Ferramentas::
+Descreve as ferramentas individuais disponíveis no {app-name}, o que cada uma faz e como usá-la.
+
+Capítulo 4: Opções::
+Cobre a caixa de diálogo Opções, onde você define unidades, fórmulas, idioma, onde os dados ficam guardados e os valores padrão das novas receitas.
+
+Capítulo 5: Ingredientes e perfis::
+Percorre os editores de ingredientes, estilos, águas e perfis de mostura, fervura e fermentação, e diz quais campos afetam os cálculos.
+
+Apêndice A: Como os números são calculados::
+Explica como o {app-name} calcula volumes, densidades, álcool, cor, amargor, química da água e temperaturas de mostura.

@@ -2,6 +2,7 @@
 #-----------------------------------------------------------------------------------------------------------------------
 # scripts/takeScreenshots.py is part of Brewtarget, and is copyright the following authors 2026:
 #   • Matt Young <mfsy@yahoo.com>
+#   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
 #
 # Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
 # as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -25,9 +26,9 @@
 # the main window, the editors, etc all work.  In that case, we use --output-dir so that we don't change anything in the
 # source tree.
 #
-# The language is a two-letter code, eg fr for French, and defaults to en (English).  For a language other than
-# English, the program runs with that language and locale (so, eg, French screenshots have French number and date
-# formats), and the program must have a translation for it.
+# The language is a language code, eg fr for French or pt-BR for Brazilian Portuguese, and defaults to en (English).
+# For a language other than English, the program runs with that language and locale (so, eg, French screenshots have
+# French number and date formats), and the program must have a translation for it.
 #
 # The build directory defaults to mbuild.  The script does a staged install (`meson install --destdir`) of that build
 # into a temporary directory, because the program finds its data files relative to where it is installed, and runs it
@@ -53,7 +54,7 @@ def main() -> int:
    parser = argparse.ArgumentParser(description = "Regenerate the screenshots for the user manual")
    parser.add_argument("--language",
                        default = "en",
-                       help = "two-letter code of the language to take the screenshots in (default: en)")
+                       help = "language code to take the screenshots in, eg fr or pt-BR (default: en)")
    parser.add_argument("--output-dir",
                        help = "where to put the screenshots (default: docs/manual/<language>/assets/screenshots)")
    parser.add_argument("build_dir",
@@ -62,7 +63,12 @@ def main() -> int:
                        help = "Meson build directory (default: mbuild)")
    args = parser.parse_args()
 
-   language = args.language
+   language = args.language.replace("_", "-")
+   if language.lower() == "pt":
+      language = "pt-BR"
+   elif language.lower().startswith("pt-"):
+      region = language.split("-", 1)[1].upper()
+      language = "pt-BR" if region == "BR" else "pt-PT"
    build_dir = Path(args.build_dir)
    output_dir = (
       Path(args.output_dir).resolve() if args.output_dir else

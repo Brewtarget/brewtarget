@@ -1,0 +1,163 @@
+== Capítulo 3: Ferramentas
+
+O menu *Ferramentas* tem um conjunto de calculadoras para o dia de brassagem e para trabalhar nas receitas.  A
+maioria é independente: você informa alguns números, elas devolvem uma resposta, e nada no seu banco de dados muda.
+Quando uma ferramenta parte de números da receita atual, isso é mencionado abaixo.  Todas recalculam assim que você
+altera uma entrada, então não há botão Calcular.
+
+=== Ferramenta de Conversão de Unidades
+
+Converte uma quantidade de uma unidade para outra.  Digite a quantidade e a unidade em *Entrada* (por exemplo
+`5 gal`) e a unidade desejada em *Unidades de Saída* (por exemplo `L`).
+
+Algumas unidades têm o mesmo nome em mais de um sistema -- por exemplo, um pint imperial é diferente de um pint
+americano.  A ferramenta usa o sistema que você escolheu na aba *Unidades & Precisão* das opções.
+
+=== Ferramenta de Correção de Densidade
+
+Para quando a densidade antes da fervura não é a que você esperava, em geral porque a eficiência ficou acima ou
+abaixo do que a receita previa.  Ela diz como corrigir as coisas para ainda atingir a OG da receita.
+
+image::screenshots/gravityCorrectionTool.png["A Ferramenta de Correção de Densidade",pdfwidth=75%]
+
+A *OG Alvo* vem da receita atual.  Informe a densidade que você mediu antes da fervura e o volume de mosto que tem.
+Se mediu com densímetro e o mosto não estava na temperatura de calibração do densímetro, informe as duas
+temperaturas, e a leitura é corrigida.  (Leituras em Plato ou Brix são usadas como estão.)
+
+A *OG Prevista* é o que você obterá se seguir como planejado.  Abaixo dela estão as correções:
+
+* se a densidade estiver alta demais, quanta água acrescentar à fervura;
+* se estiver baixa demais, quanta água a mais evaporar, ou quanto açúcar ou extrato de malte seco acrescentar.
+
+Nos dois casos, ela também mostra qual será o volume final do lote.  A ferramenta assume que você não acrescentará
+água depois da fervura.
+
+=== Calculadora de Inoculação
+
+Calcula quanta levedura você precisa.  Parte da OG e do volume da receita atual.
+
+image::screenshots/pitchRateCalculator.png["A Calculadora de Inoculação",pdfwidth=75%]
+
+Defina a *Taxa de Inoculação* com o controle deslizante: 0,75 a 1 milhão de células por mililitro por grau Plato é
+típico para ales, e 1,5 a 2 para lagers.  Para levedura líquida, defina a *Viabilidade da Levedura*, ou marque
+*Calcular viabilidade a partir da data* e informe a data de produção da levedura.  A ferramenta então diz:
+
+* o número de células de levedura de que você precisa;
+* quantos frascos ou smack packs isso representa sem um starter;
+* quanta levedura seca isso representa;
+* ou, se você for fazer um starter, de que tamanho ele precisa ser, dado o número de frascos ou pacotes que você
+  coloca nele e como você o aera.
+
+Ela também usa a levedura da receita atual (a primeira, se houver mais de uma).  Se a levedura tiver tamanho de
+pacote, a ferramenta diz quantos pacotes você precisa.  Para levedura líquida, se o acréscimo de levedura da receita
+tiver uma contagem de células, a ferramenta usa isso como o número de células de um pacote, em vez de assumir 100
+bilhões.  E, quando consegue calcular, mostra quantas células a receita inocula no momento, como porcentagem do que
+você precisa.
+
+=== Calculadora de Priming
+
+Calcula quanto acrescentar no envase em garrafa ou barril para obter a carbonatação desejada.  Parte do volume
+envasado, da carbonatação, da OG e da FG da receita atual, todos os quais você pode alterar.
+
+Informe o volume de cerveja, a carbonatação desejada (em volumes de CO~2~) e a temperatura mais alta que a cerveja
+atingiu desde o fim da fermentação.  A cerveja fica saturada de CO~2~ no fim da fermentação, mas aquecê-la expulsa
+parte desse gás, então essa temperatura diz à ferramenta quanto CO~2~ já está na cerveja.  (Ela usa a fórmula de
+A.J. deLange, ajustada às tabelas da ASBC de CO~2~ dissolvido em cerveja.)  A ferramenta mostra isso como
+*CO~2~ residual*.
+
+Depois escolha com o que você vai fazer o priming:
+
+* *Açúcar de milho (glicose monoidratada)*, *glicose anidra* ou *açúcar de mesa (sacarose)*.  A ferramenta dá o peso
+  a acrescentar.
+* *Extrato de malte seco*.  O extrato de malte não é totalmente fermentável: ele fermenta mais ou menos até o mesmo
+  ponto da cerveja.  Por isso a ferramenta também precisa da OG e da FG da cerveja, e dá o peso a acrescentar.
+* *Speise* (também chamado *gyle*): mosto não fermentado, em geral separado no dia de brassagem e mantido frio ou
+  congelado até a hora de usar.  Informe a densidade dele (para mosto do mesmo lote, a OG da receita) e a densidade
+  até a qual ele vai fermentar (normalmente a FG da cerveja).  A ferramenta dá o volume a acrescentar.  Como isso
+  pode ser calculado a partir da receita antes de brassar, ela também diz quanto mosto separar.
+* *Krausen*: cerveja em fermentação ativa, em geral de um lote posterior, acrescentada à cerveja pronta.  Informe a
+  densidade atual e a densidade até a qual ela vai fermentar.  A ferramenta dá o volume a acrescentar.  Se você medir
+  o krausen com refratômetro, corrija a leitura com a ferramenta de Refratômetro primeiro, pois o krausen já contém
+  álcool.
+
+Para speise e krausen, a ferramenta leva em conta que o líquido acrescentado também precisa ser carbonatado, e mostra
+a quantidade de açúcar de mesa que daria a mesma carbonatação, para comparação.  Se a resposta for mais de um quarto
+do volume de cerveja, ela avisa: pequenos erros na medição das densidades passam a fazer grande diferença.  Se o
+speise ou o krausen for fraco demais para chegar à carbonatação desejada, ela diz isso.
+
+=== Ferramentas de Refratômetro
+
+Depois que a fermentação começa, o álcool distorce as leituras do refratômetro.  Esta ferramenta corrige isso.
+Informe a densidade original -- seja como você a leu no refratômetro (em Brix) antes da fermentação, seja como uma
+densidade medida com densímetro -- e a leitura atual do refratômetro.  Você obtém:
+
+* a densidade atual real;
+* o ABV e o ABW (álcool em peso);
+* o índice de refração e o extrato real.
+
+Informe as leituras exatamente como as leu no refratômetro: a ferramenta aplica o *fator de correção do mosto* (WCF)
+ela mesma.  Um refratômetro é calibrado para soluções puras de açúcar, então a leitura em Brix do mosto costuma ficar
+alguns por cento acima do valor verdadeiro que um densímetro daria.  O WCF é a razão entre os dois.  Ele varia de um
+refratômetro para outro; 1,04 é típico, e é o padrão.  Para medir o seu, faça uma leitura de refratômetro e uma de
+densímetro do mesmo mosto não fermentado, e informe as duas como densidade original.  A ferramenta mostra o WCF que
+elas implicam, com um botão para usá-lo.  (Quando você informa as duas, os cálculos usam a leitura do densímetro.)
+O WCF e a fórmula ficam lembrados para a próxima vez.
+
+Há várias fórmulas para corrigir uma leitura de refratômetro pelo álcool, e os cervejeiros não concordam sobre qual é
+a melhor.  Você pode escolher entre:
+
+* *Novotný* (quadrática ou linear), do artigo de Petr Novotný de 2017 na Zymurgy.  Elas se destinam a funcionar em
+  qualquer ponto da fermentação.  A quadrática, que é o padrão, é tida como um pouco mais precisa.
+* *Terrill* (cúbica ou linear), do trabalho de Sean Terrill de 2011.  Elas foram ajustadas a cervejas bem
+  fermentadas, então são menos confiáveis no início da fermentação.
+
+Se você tiver um densímetro, comparar a leitura dele no fim de algumas fermentações com os resultados da ferramenta é
+a melhor forma de decidir qual fórmula combina com as suas cervejas e o seu refratômetro.
+
+=== Escalonar Receita
+
+Escala a receita atual para outro volume de lote, outra eficiência, ou os dois.  Ela toma esses valores de um perfil
+de equipamento, então crie um com o novo volume e a nova eficiência primeiro, se precisar.
+
+A ferramenta altera a própria receita, então copie a receita antes (menu:Editar[Copiar Item(ns) Selecionado(s)]) se
+quiser manter a original.  Fermentáveis, lúpulos, ingredientes diversos e água de complemento são escalados.  A
+levedura e o tempo de fervura não são.  Se a mostura estiver sincronizada com a receita, as quantidades de água e as
+temperaturas são recalculadas; senão, abra o editor de mostura e clique em btn:[Ajuste Automático].
+
+=== Ajuste de Temperatura do Densímetro
+
+Os densímetros são calibrados para ler corretamente em uma temperatura, em geral 20°C (ou, nos mais antigos,
+15,5°C / 60°F).  Para corrigir uma leitura feita em outra temperatura, informe a leitura, a temperatura do mosto e a
+temperatura de calibração.
+
+=== Ferramenta de Teor Alcoólico
+
+Calcula o ABV a partir da OG e da FG, com a fórmula do Laboratory of the Government Chemist do Reino Unido.  Marque
+*Modo Avançado* para também corrigir as duas leituras pela temperatura, como na ferramenta do densímetro.
+
+=== Calculadora de Água Inicial
+
+A metade de cima calcula a temperatura da água de mostura.  Informe a temperatura do grão, a temperatura de mostura
+desejada e as quantidades de grão e de água.
+
+A metade de baixo serve para mosturas em etapas por infusão: dadas a quantidade de água já presente na mostura, a
+quantidade de grão, as temperaturas de mostura atual e alvo e a temperatura da água que você está acrescentando, ela
+calcula quanta água acrescentar.
+
+As duas assumem que a tina de mostura foi pré-aquecida.  Para uma mostura completa, é mais fácil usar
+btn:[Ajuste Automático] no editor de mostura (veja o capítulo 1), que faz esses cálculos para cada etapa.
+
+=== Antecessores
+
+Liga duas receitas existentes, uma como instantâneo da outra.  Veja *Instantâneos* no capítulo 2.
+
+=== Temporizadores
+
+Um conjunto de temporizadores para o dia de brassagem.  Defina a duração da fervura e então acrescente
+temporizadores você mesmo ou clique em btn:[Carregar Receita Atual] para acrescentar um para cada acréscimo de lúpulo
+na fervura da receita atual.  Clique em btn:[Iniciar] quando a fervura começar, e cada temporizador toca um alarme
+quando o seu acréscimo chega a hora.  Cada temporizador pode ter o próprio som, e você pode limitar quanto tempo os
+alarmes tocam.  btn:[Ocultar Temporizadores] tira os temporizadores do caminho sem pará-los.
+
+Os temporizadores contam regressivamente até o fim da fervura, então lúpulos de primeiro mosto e lúpulos
+acrescentados depois da fervura (por exemplo no whirlpool) não ganham temporizador.

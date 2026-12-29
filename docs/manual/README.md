@@ -17,8 +17,11 @@ docs/manual/
     chapters/         One file per chapter
     assets/           Screenshots and other images
     license.adoc      Text of the GFDL
-  fr/                 French translation (incomplete, and from an older version of the manual -- not currently built)
+  fr/                 French translation
+  pt-BR/              Brazilian Portuguese translation
 ```
+
+A European Portuguese manual would live in `pt-PT/`, with the same layout.
 
 Write `{app-name}` rather than "Brewken" or "Brewtarget" in the text, so that the same source works for both.  The
 other attributes you can use are `{app-version}` and `{app-github-url}`.  Defaults are set at the top of
@@ -40,15 +43,17 @@ Chapter 1 step by step and saves a screenshot at each point the manual has one. 
 images come out the same every time, so after re-running it, `git status` shows only the screenshots that have actually
 changed.
 
-For a translated manual, give the language as a two-letter code, eg:
+For a translated manual, give the language code, eg:
 
 ```bash
-scripts/takeScreenshots.py --language fr
+scripts/takeScreenshots.py --language pt-BR
 ```
 
-This puts the screenshots in `fr/assets/screenshots`, with the program running in that language and with that
-language's number and date formats.  The program needs to have a translation for the language.  The ingredients,
-styles and so on in the example recipe keep their English names, as the default content isn't translated.
+This puts the screenshots in `pt-BR/assets/screenshots`, with the program running in that language and with that
+language's number and date formats.  Use a two-letter code such as `fr` when the language has one UI translation, and
+a locale code such as `pt-BR` or `pt-PT` when variants coexist.  The program needs to have a translation for the
+language.  The ingredients, styles and so on in the example recipe keep their English names, as the default content
+isn't translated.
 
 To add a screenshot, add a step to `src/ScreenshotTaker.cpp` and an `image::screenshots/...png[]` line to the manual.
 If the code can't find something it needs (eg an item has been renamed in the default content), or something pops up a

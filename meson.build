@@ -1116,6 +1116,7 @@ unitTestExtraSourceFiles = files([
    'src/unitTests/CoreTests.cpp',
    'src/unitTests/DatabaseTests.cpp',
    'src/unitTests/LargeFileImportTests.cpp',
+   'src/unitTests/LocalizationTests.cpp',
    'src/unitTests/MashAutoAdjusterTests.cpp',
    'src/unitTests/MashFermentabilityTests.cpp',
    'src/unitTests/MeasurementTests.cpp',
@@ -1331,6 +1332,7 @@ unitTestMocHeaders = files([
    'src/unitTests/CoreTests.h',
    'src/unitTests/DatabaseTests.h',
    'src/unitTests/LargeFileImportTests.h',
+   'src/unitTests/LocalizationTests.h',
    'src/unitTests/MashAutoAdjusterTests.h',
    'src/unitTests/MashFermentabilityTests.h',
    'src/unitTests/MeasurementTests.h',
@@ -1412,7 +1414,8 @@ translationSourceFiles = files([
    'translations/bt_lv.ts', # Latvian
    'translations/bt_nl.ts', # Dutch
    'translations/bt_pl.ts', # Polish
-   'translations/bt_pt.ts', # Portuguese
+   'translations/bt_pt_BR.ts', # Portuguese (Brazil)
+   'translations/bt_pt_PT.ts', # Portuguese (Portugal)
    'translations/bt_hu.ts', # Hungarian
    'translations/bt_ru.ts', # Russian
    'translations/bt_sr.ts', # Serbian
@@ -1925,9 +1928,9 @@ endif
 # Asciidoctor PDF is a Ruby program, so not every build environment will have it.  If it is not found, we just build
 # without the PDF manual, and About > Manual in the program falls back to opening the online version.
 #
-# There is one manual per language, each in its own directory (docs/manual/en, docs/manual/fr, etc), giving
-# manual-en.pdf, manual-fr.pdf, etc.  About > Manual opens the one for the current language if there is one, otherwise
-# the English one.
+# There is one manual per language, each in its own directory (docs/manual/en, docs/manual/fr, docs/manual/pt-BR, etc),
+# giving manual-en.pdf, manual-fr.pdf, manual-pt-BR.pdf, etc.  About > Manual opens the one for the current language if
+# there is one, otherwise the English one.
 #
 # The attributes we pass in on the command line override the defaults at the top of each language's book.adoc.
 #
@@ -1948,7 +1951,7 @@ if asciidoctorPdf.found()
       'chapters/appendix-calculations.adoc',
       'license.adoc',
    ]
-   foreach manualLanguage : ['en', 'fr']
+   foreach manualLanguage : ['en', 'fr', 'pt-BR']
       manualSources = []
       foreach manualFile : manualFiles
          manualSources += files('docs/manual' / manualLanguage / manualFile)
@@ -2206,6 +2209,8 @@ test('Test settings in other locales'        , testRunner, args : ['PersistentSe
 test('Test option combo boxes show settings' , testRunner, args : ['OptionDialogTests', 'testComboBoxesShowSettings'         ], suite : 'settings')
 test('Test option combo box choices'         , testRunner, args : ['OptionDialogTests', 'testComboBoxChoices'                ], suite : 'settings')
 test('Test option dialog language'           , testRunner, args : ['OptionDialogTests', 'testLanguage'                       ], suite : 'settings')
+test('Test canonical Portuguese language codes', testRunner, args : ['LocalizationTests', 'testCanonicalPortugueseCodes'     ], suite : 'settings')
+test('Test Portuguese language selection'    , testRunner, args : ['LocalizationTests', 'testPortugueseLanguageSelection'    ], suite : 'settings')
 test('Test recipe calculations - all grain'  , testRunner, args : ['RecipeCalcTests', 'recipeCalcTest_allGrain'              ], suite : 'recipe')
 test('Test post boil loss OG'                , testRunner, args : ['RecipeCalcTests', 'postBoilLossOgTest'                   ], suite : 'recipe')
 test('Test default recipe calculations'      , testRunner, args : ['RecipeCalcTests', 'testDefaultRecipes'                   ], suite : 'recipe', timeout : 120)

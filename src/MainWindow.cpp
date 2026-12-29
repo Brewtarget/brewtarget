@@ -17,6 +17,7 @@
  *   • Mik Firestone <mikfire@gmail.com>
  *   • Philip Greggory Lee <rocketman768@gmail.com>
  *   • Ryan Hoobler <rhoob@yahoo.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *   • Samuel Östling <MrOstling@gmail.com>
  *   • Ted Wright <tedwright@users.sourceforge.net>
  *   • Théophane Martin <theophane.m@gmail.com>
@@ -3275,8 +3276,8 @@ void MainWindow::showPitchDialog() {
 void MainWindow::openManual() {
    //
    // The PDF manual is generated and installed by the Meson build if Asciidoctor PDF is available -- see meson.build.
-   // We look first for one in the current language (eg manual-fr.pdf), then fall back to English, then to the online
-   // manual.
+   // We look first for one in the current language (eg manual-fr.pdf or manual-pt-BR.pdf), then fall back to English,
+   // then to the online manual.
    //
    QString const manualDir{Application::getResourceDir().canonicalPath() + "/manual/"};
    QStringList fileNames;
@@ -3307,9 +3308,10 @@ void MainWindow::openManual() {
 void MainWindow::openOnlineManual() {
    //
    // The English manual is at the top level of the site, and translations are in subdirectories -- see
-   // .github/workflows/manual.yml.  If you add a translation there, add its language code here.
+   // .github/workflows/manual.yml.  If you add a translation there, add its language code here.  When a Portugal
+   // manual is added, include "pt-PT" in this list.
    //
-   static QStringList const onlineTranslations{"fr"};
+   static QStringList const onlineTranslations{"fr", "pt-BR"};
    QString url{CONFIG_MANUAL_URL};
    if (QString const language = Localization::getCurrentLanguage(); onlineTranslations.contains(language)) {
       url += language + "/";

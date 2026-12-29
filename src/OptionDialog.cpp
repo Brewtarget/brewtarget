@@ -11,6 +11,7 @@
  *   • Mik Firestone <mikfire@gmail.com>
  *   • Philip Greggory Lee <rocketman768@gmail.com>
  *   • Rob Taylor <robtaylor@floopily.org>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *   • Théophane Martin <theophane.m@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -251,7 +252,7 @@ public:
       QVector<Localization::LanguageInfo> const & languageInfos {Localization::languageInfo()};
       for (auto langInfo : languageInfos) {
          QString nameInCurrentLang = tr(langInfo.nameInEnglish);
-         this->m_self.comboBox_language->addItem(langInfo.countryFlag, nameInCurrentLang, langInfo.iso639_1Code);
+         this->m_self.comboBox_language->addItem(langInfo.countryFlag, nameInCurrentLang, langInfo.languageCode);
       }
 
       //

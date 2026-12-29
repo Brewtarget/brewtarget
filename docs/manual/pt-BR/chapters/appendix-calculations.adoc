@@ -1,0 +1,300 @@
+[appendix]
+== Como os números são calculados
+
+Este apêndice explica como o {app-name} calcula os números que mostra para uma receita.  Você não precisa lê-lo para
+usar o {app-name}, mas ele ajuda se um número parecer errado, ou não bater com o que você mede.
+
+Internamente, o {app-name} trabalha em unidades métricas (litros, quilogramas, °C) e converte para a exibição.
+Algumas das fórmulas de brassagem abaixo foram publicadas em unidades americanas; quando é o caso, o {app-name}
+converte de e para elas conforme necessário.
+
+=== Volumes
+
+Os volumes acompanham o mosto da mostura até a cerveja envasada.  Tudo depende do equipamento; se uma receita não
+tiver equipamento, o {app-name} assume que não há perdas.
+
+[cols="1,3",options="header"]
+|===
+|Volume |Como é calculado
+
+|Mosto da mostura
+|Toda a água acrescentada na mostura (infusões e lavagem), menos o que o grão absorve (a *Absorção dos grãos* do
+equipamento vezes o peso de grão na mostura).
+
+|Volume de pré-fervura
+|O mosto da mostura, menos a *Perda na Tina de Mostura* e a *Perda na Tina de Clarificação*, mais a eventual *Água de
+complemento da panela* da receita, mais o volume de eventuais açúcares ou extratos acrescentados na mostura.  Para
+uma receita sem mostura, se você deixar a água de complemento em branco, ela é assumida como suficiente para chegar
+ao volume de pré-fervura da receita.
+
+|Volume pós-fervura
+|O volume de pré-fervura, menos a *Taxa de evaporação por hora* vezes o tempo de fervura.
+
+|No fermentador
+|O volume pós-fervura, mais a eventual *Água de complemento do fermentador* da receita, menos a *Perda da Panela ao
+Fermentador* e o mosto absorvido pelos lúpulos na panela.
+
+|Envasado
+|O volume do lote, menos as *Perdas por Volume Morto* do fermentador, a cerveja absorvida por eventuais dry hops e as
+perdas nos recipientes de maturação e envase (se você os usar).
+|===
+
+A quantidade absorvida pelos lúpulos é o peso deles vezes o valor de *Absorção de lúpulo* do equipamento para aquela
+forma de lúpulo.
+
+Quando a mostura é ajustada (veja *Perfis de Mostura* no capítulo 5), o cálculo vai no sentido contrário.  O
+{app-name} parte do volume de pré-fervura da receita e calcula quanta água a mostura precisa para obtê-lo.
+
+=== Densidade original
+
+O {app-name} calcula quanto açúcar cada fermentável acrescenta:
+
+* A quantidade básica é o peso do fermentável vezes o rendimento (veja *Fermentáveis* no capítulo 5), menos a
+  umidade.
+* Para grãos e outros adjuntos, que precisam ser mosturados, isso é então multiplicado pela *Eficiência* da receita.
+  Um grão infundido em vez de mosturado é contado como dando 60% do que daria se fosse mosturado.
+* Para açúcares, extratos, frutas, sucos e mel, a eficiência não se aplica.  Em vez disso, a quantidade é reduzida na
+  proporção do mosto perdido entre a panela e o fermentador.
+* O que é acrescentado no envase (isto é, o açúcar de priming) não é contado, pois a OG e a FG são ambas da cerveja
+  antes do envase.  Isso significa que o ABV não inclui o pouco álcool extra da carbonatação na garrafa.
+
+A eficiência é a eficiência "da brassagem": a parcela do extrato potencial do grão que acaba no fermentador.  Ela
+portanto já leva em conta o mosto perdido na tina de mostura e na panela.
+
+O {app-name} então calcula a concentração do açúcar, em °Plato (a porcentagem de açúcar em peso), quando dissolvido
+no volume do lote mais as perdas da panela, isto é, em todo o mosto no fim da fervura.  Isso usa o fato de que um
+quilograma de sacarose ocupa cerca de 0,63 litro em solução.  A concentração é então convertida em densidade pela
+fórmula padrão que relaciona as duas (a rigor, para uma solução de sacarose a 20°C).
+
+A densidade de pré-fervura da aba Receita é calculada da mesma forma, para o açúcar na panela no início da fervura e
+o volume de pré-fervura.
+
+=== Densidade final
+
+A densidade final é calculada a partir da OG e da atenuação da levedura (veja *Leveduras* no capítulo 5):
+
+....
+pontos de FG = pontos de OG fermentáveis × (1 - atenuação) + pontos de OG não fermentáveis
+....
+
+onde os pontos de OG são (OG − 1) × 1000, por exemplo 48 para uma OG de 1,048, e os pontos não fermentáveis vêm de
+fermentáveis como a lactose.  Se uma receita tiver mais de uma levedura, usa-se a de maior atenuação.
+
+==== Usando o perfil de mostura
+
+Os valores de atenuação das leveduras são medidos em um mosto "típico".  Se *Usar o perfil de mostura no cálculo da
+FG* estiver marcado na aba Mostura, o {app-name} ajusta a atenuação conforme a mostura da receita torne o mosto mais
+ou menos fermentável do que isso.
+
+Para isso, usa um modelo de como o amido é quebrado na mostura, publicado por Brandam et al. em 2003.  O modelo
+acompanha as duas enzimas que quebram o amido (α- e β-amilase), cada uma das quais funciona melhor na própria faixa
+de temperatura e é destruída pelo calor no próprio ritmo.  Ele leva em conta:
+
+* a temperatura de cada etapa e quanto ela dura, inclusive eventual tempo de rampa;
+* o poder diastático do grão, isto é, quanta enzima há no início;
+* a espessura da mostura, pois uma mostura mais rala dilui as enzimas.
+
+O {app-name} não confia no modelo para prever com exatidão a fermentabilidade de um mosto caseiro, então compara a
+mostura com uma mostura de referência: uma infusão simples de um malte claro típico a 66°C por 60 minutos, a 3 L/kg.
+A atenuação da levedura é então multiplicada pela razão entre as duas.  Por exemplo, se o modelo disser que a
+mostura da receita dá um mosto 5% mais fermentável do que a referência, uma levedura com 75% de atenuação é tomada
+como dando 78,75%.
+
+Para impedir que o modelo seja levado além do que foi testado, esse multiplicador fica limitado entre 0,81 e 1,20, e
+a atenuação ajustada não pode passar de 95% (a menos que o valor da própria levedura já seja maior).
+
+=== Álcool
+
+O ABV é calculado a partir da OG e da FG pelo método que o HM Revenue and Customs, a autoridade fiscal do Reino
+Unido, manda as cervejarias britânicas usarem se não tiverem laboratório.  (Isso é mais preciso do que as fórmulas
+práticas usadas com frequência em livros e programas de brassagem caseira.)  A diferença entre os pontos de OG e de
+FG é multiplicada por um fator, tirado de uma tabela, que vai de 0,125 para cervejas muito fracas a 0,135 para as
+fortes.  Por exemplo, uma cerveja que vai de 1,048 a 1,012 tem 36 pontos de diferença e recebe um fator de 0,129, o
+que dá 4,6% de ABV.
+
+A tabela só vai até uma diferença de cerca de 100 pontos (13,6% de ABV).  Além disso, o {app-name} usa esta
+aproximação amplamente usada:
+
+....
+ABV = 76,08 × (OG - FG) / (1,775 - OG) × FG / 0,794
+....
+
+=== Cor
+
+O {app-name} primeiro calcula as unidades de cor do malte (MCU) da receita:
+
+....
+MCU = Σ (peso de cada fermentável em lb × a sua cor em °L) / volume em galões americanos
+....
+
+onde o volume é o do mosto no fim da fervura (como para a OG).  As MCU são só um ponto de partida, porque a cor não
+se soma em linha reta: uma cerveja com o dobro de malte cristal não fica duas vezes mais escura.  Então o {app-name}
+converte as MCU em SRM com a fórmula escolhida na aba *Fórmulas* das opções:
+
+[cols="1,2",options="header"]
+|===
+|Fórmula |SRM
+
+|Aproximação de Morey
+|1,4922 × MCU^0,6859^
+
+|Aproximação de Daniel
+|0,2 × MCU + 8,4
+
+|Aproximação de Mosher
+|0,3 × MCU + 4,7
+|===
+
+Para converter entre unidades, EBC = SRM × 1,97, e SRM = 1,3546 × °L − 0,76.
+
+=== Amargor
+
+Para cada acréscimo de lúpulo, os IBUs são, em linhas gerais, a concentração de alfa-ácidos que os lúpulos
+acrescentam à cerveja, vezes a *utilização*: a parcela desses alfa-ácidos que acaba como amargor.  As fórmulas
+diferem em como calculam a utilização, que depende sobretudo de quanto tempo os lúpulos fervem e da densidade do
+mosto (quanto maior a densidade, menor a utilização).
+
+[cols="1,3",options="header"]
+|===
+|Fórmula |Notas
+
+|Tinseth
+|A mais usada.  Utilização = 1,65 × 0,000125^(G−1)^ × (1 − e^−0,04t^) / 4,15, onde _t_ é o tempo na fervura em
+minutos e _G_ é a densidade média do mosto enquanto os lúpulos estão nele.
+
+|Rager
+|A utilização é uma curva tanh do tempo de fervura, reduzida para densidades de mosto acima de 1,050.
+
+|Noonan
+|Utilização a partir das tabelas de tempos de fervura de Noonan (como dadas por Michael Hall), reduzida para
+densidades de mosto acima de 1,050.
+
+|Garetz
+|Utilização a partir de uma tabela de tempos de fervura, sem amargor de lúpulos fervidos por menos de 10 minutos.
+Correções para a densidade do mosto, para a forma do lúpulo e para lupulagens muito pesadas (que dão menos amargor
+por grama de lúpulo).
+
+|Daniels
+|Utilização a partir de tabelas de tempos de fervura, uma para pellets e uma para lúpulo em folha, com a mesma
+correção de densidade de Rager e a mesma correção de lupulagem pesada de Garetz.
+
+|mIBU
+|De John-Paul Hosom.  Como Tinseth, mas também conta o amargor dos lúpulos no mosto quente depois da fervura, por
+exemplo enquanto ele esfria ou durante um whirlpool ou hop stand.
+
+|SMPH
+|De John-Paul Hosom.  Um modelo bem mais detalhado, que também conta o amargor de compostos além dos iso-alfa-ácidos
+e leva em conta: quanto alfa-ácido consegue se dissolver no mosto; a idade dos lúpulos; o pH do mosto; e o amargor
+perdido durante a fermentação, que depende da floculação da levedura, da limpidez do mosto e do que acontece com o
+krausen.
+
+|Mosher
+|De _The Brewer's Companion_ (1994), de Randy Mosher, como tabelado em Thesseling et al. (2019), Tabela 3.  Tabelas
+separadas para lúpulo inteiro e para pellets, conforme o tempo de fervura e a densidade média do mosto enquanto os
+lúpulos estão na fervura.  O pó de lupulina usa a tabela de pellets; plugs e extrato usam a tabela de lúpulo
+inteiro, sem ajuste adicional pela forma.  Entre valores listados, a utilização é interpolada linearmente.  De 0 a
+5 minutos, sobe de 0% até o valor aos 5 minutos.  Fervuras com mais de 90 minutos usam os valores de 90 minutos, e
+densidades fora de 1,030–1,090 usam o valor mais próximo da tabela.
+
+|Burch
+|De _Brewing Quality Beers_ (2ª ed., 1992), de Byron Burch.  A utilização é 5% para menos de 15 minutos, 10% de
+15 minutos até pouco menos de 45 minutos, e 29% a partir de 45 minutos.  Os dois últimos valores são os pontos
+médios das faixas que Burch dá (8–12% e 28–30%), então passar um acréscimo de lúpulo para 45 minutos quase triplica
+o amargor.  A densidade do mosto não tem efeito.  Dry hops acrescentados durante a fermentação ou o envase dão 5% de
+utilização.  Os ajustes habituais pela forma do lúpulo valem tanto para lúpulos fervidos quanto para dry hops.
+|===
+
+Para todas as fórmulas:
+
+* A concentração é o peso de alfa-ácidos nos lúpulos, dividido pelo volume do lote da receita.
+* O tempo é o tempo na fervura propriamente dita, sem contar etapas pós-fervura (veja *Perfis de Fervura* no
+  capítulo 5).  Só mIBU e SMPH contam o amargor de lúpulos acrescentados ao mosto quente depois da fervura, com base
+  em quão quente ele está e por quanto tempo.
+* Para fórmulas que não têm o próprio tratamento da forma do lúpulo, pellets recebem 10% a mais de amargor e plugs
+  2% a mais.
+* Lúpulos de primeiro mosto e lúpulos na mostura são contados como se fervessem a fervura inteira, e então
+  multiplicados pelas porcentagens da aba *Fórmulas* das opções.
+* Só Burch conta o amargor de dry hops acrescentados durante a fermentação ou o envase.
+* O total é multiplicado pelo *% de Utilização de Lúpulo* do equipamento, que você pode usar para afinar os
+  resultados da sua própria brassagem.
+* Extratos já lupulados não são contados.  Para incluir o amargor de um kit já lupulado, acrescente um lúpulo à
+  receita e ajuste a quantidade até obter os IBUs indicados no kit.
+
+Se o rótulo *IBU* da aba Receita tiver um símbolo de aviso (⚠) depois dele, a receita está fora das condições para as
+quais a fórmula de IBU escolhida foi pensada, então trate os IBUs como uma estimativa grosseira.  Passe o mouse sobre
+o rótulo para ver os detalhes.  Há dois tipos de aviso:
+
+* Uma entrada está fora da faixa dos dados experimentais em que a fórmula se baseia, então a fórmula está
+  extrapolando.  No momento, isso só é verificado para SMPH, cujo autor publicou os dados por trás dela: o pH do
+  mosto e a densidade original (para lúpulos fervidos por 30 minutos ou mais).
+* A fórmula não leva uma entrada em conta de jeito nenhum, mas o valor da receita está bem fora do normal.  No
+  momento, isso é o pH do mosto (por exemplo em uma kettle sour), para todas as fórmulas exceto SMPH, inclusive
+  Mosher e Burch.  Essas fórmulas avisam quando o pH pós-fervura está abaixo de 5,0 ou acima de 6,0.
+
+Usar o valor mais próximo de uma tabela, como Mosher faz para tempos de fervura acima de 90 minutos ou densidades
+fora de 1,030–1,090, não mostra um aviso por si só.
+
+A maior parte das outras fórmulas foi publicada sem dizer em que dados se baseava, então a ausência de aviso
+significa só que não há problema _conhecido_, e não que os IBUs sejam precisos.
+
+A razão IBU/GU da aba Receita é os IBUs divididos pelos pontos de OG: por exemplo, 35 IBU em uma cerveja de 1,048 dão
+0,73.
+
+=== Água
+
+==== Sais
+
+Dada uma água base, uma água alvo e as quantidades de água de mostura e de lavagem, o {app-name} procura as
+quantidades de sais que aproximam o máximo os seis íons principais (cálcio, magnésio, sódio, cloreto, sulfato e
+bicarbonato) do alvo.  Como a maior parte dos sais acrescenta dois íons em uma proporção fixa (por exemplo o gesso
+acrescenta cálcio e sulfato), e os sais só conseguem acrescentar íons, não retirá-los, o alvo raramente pode ser
+igualado com exatidão.  "O mais próximo" significa a menor soma dos quadrados das diferenças, medidas como
+porcentagem do alvo de cada íon, de modo que errar 10 ppm no magnésio conta mais do que errar 10 ppm no sulfato.
+Quantidades pequenas demais para pesar são descartadas.
+
+Os sais são assumidos como indo para toda a água, de mostura e de lavagem, e os valores de *% RO* diluem a água base
+com água de osmose reversa antes de qualquer acréscimo.
+
+Corretores de água que você acrescenta em uma etapa posterior à mostura (por exemplo sais na panela, ou ácido no
+fermentador), ou em uma etapa de mostura de *Acidificação do Mosto*, entram no perfil final da água, mas não no pH
+da mostura, e o Ajuste Automático não os altera.
+
+==== pH da mostura
+
+O pH da mostura é estimado com o modelo de Kai Troester:
+
+....
+pH = pH(DI) + (RA × água de mostura em L - ácido em mEq) / (50 × grão em kg)
+....
+
+onde:
+
+* pH(DI) é o pH que a mostura teria com água destilada.  Isso é estimado a partir da cor e da densidade da cerveja,
+  e de quanto da cor vem de maltes cristal e torrados, pois maltes escuros são mais ácidos.
+* RA é a alcalinidade residual da água de mostura, em mEq/L, pela fórmula de Kolbach: alcalinidade − cálcio/3,5 −
+  magnésio/7 (tudo em mEq/L).
+* O ácido vem dos acréscimos de ácido na mostura e do malte acidificado.
+* 50 é quantos miliequivalentes de ácido são precisos para baixar o pH da mostura em 1 por kg de grão (na realidade,
+  isso varia de cerca de 30 a 60 conforme o malte).
+
+Como o pH desce em linha reta com a quantidade de ácido, a quantidade de ácido necessária para chegar a um pH alvo
+sai diretamente.  Se o pH já estiver abaixo do alvo, nenhum ácido é acrescentado, e você é avisado.
+
+=== Temperaturas de mostura
+
+Para calcular a temperatura da água de mostura e das outras infusões, o {app-name} equilibra o calor na mostura: o
+calor perdido pela água quente é igual ao calor ganho pelo grão e pela tina de mostura.  Ele usa a capacidade
+térmica de cada um:
+
+* água: 1 kcal por kg por °C (e 1 litro de água é tomado como pesando 1 kg);
+* grão: cerca de 0,4 kcal por kg por °C;
+* a tina de mostura: o peso vezes o calor específico, tirados do equipamento.  (Se não houver tina de mostura
+  separada, a mostura fica na panela, e a capacidade térmica da panela não é contada.)
+
+A tina de mostura é tomada como começando na mesma temperatura do grão (a menos que você defina a *Temperatura
+inicial da tina* na aba *Legado* do editor de mostura) e, depois da primeira etapa, como estando na mesma
+temperatura da mostura.
+
+Para uma decocção, o {app-name} calcula quanto da mostura precisa ser fervido e devolvido para elevar o restante à
+temperatura da etapa seguinte.  Para uma lavagem em lote, calcula o quão quente a água precisa estar para levar o
+leito de grãos drenado à temperatura da etapa.

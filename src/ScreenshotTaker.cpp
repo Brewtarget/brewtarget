@@ -1,6 +1,7 @@
 /*======================================================================================================================
  * ScreenshotTaker.cpp is part of Brewtarget, and is copyright the following authors 2026:
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -523,8 +524,9 @@ bool ScreenshotTaker::takeAll(MainWindow & mainWindow, QString const & directory
    // If a language was requested (with --screenshots-language -- see main.cpp), check we actually got it, ie that the
    // translation was found and loaded.  Otherwise we would silently produce English screenshots for a translation.
    //
-   QString const requestedLanguage =
-      PersistentSettings::value_ck(PersistentSettings::Names::language, QString{}).toString();
+   QString const requestedLanguage = Localization::canonicalLanguageCode(
+      PersistentSettings::value_ck(PersistentSettings::Names::language, QString{}).toString()
+   );
    if (!requestedLanguage.isEmpty() && Localization::getCurrentLanguage() != requestedLanguage) {
       qCritical().noquote() <<
          Q_FUNC_INFO << "Requested language" << requestedLanguage << "but the program is running in" <<

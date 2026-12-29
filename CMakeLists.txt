@@ -859,7 +859,8 @@ set(translationSourceFiles ${repoDir}/translations/bt_ca.ts # Catalan
                            ${repoDir}/translations/bt_lv.ts # Latvian
                            ${repoDir}/translations/bt_nl.ts # Dutch
                            ${repoDir}/translations/bt_pl.ts # Polish
-                           ${repoDir}/translations/bt_pt.ts # Portuguese
+                           ${repoDir}/translations/bt_pt_BR.ts # Portuguese (Brazil)
+                           ${repoDir}/translations/bt_pt_PT.ts # Portuguese (Portugal)
                            ${repoDir}/translations/bt_hu.ts # Hungarian
                            ${repoDir}/translations/bt_ru.ts # Russian
                            ${repoDir}/translations/bt_sr.ts # Serbian
@@ -1246,6 +1247,8 @@ add_test(NAME PersistentSettingsTests.testNumbersInOtherLocales     COMMAND ./${
 add_test(NAME OptionDialogTests.testComboBoxesShowSettings          COMMAND ./${fileName_unitTestRunner} OptionDialogTests testComboBoxesShowSettings         )
 add_test(NAME OptionDialogTests.testComboBoxChoices                 COMMAND ./${fileName_unitTestRunner} OptionDialogTests testComboBoxChoices                )
 add_test(NAME OptionDialogTests.testLanguage                        COMMAND ./${fileName_unitTestRunner} OptionDialogTests testLanguage                       )
+add_test(NAME LocalizationTests.testCanonicalPortugueseCodes        COMMAND ./${fileName_unitTestRunner} LocalizationTests testCanonicalPortugueseCodes       )
+add_test(NAME LocalizationTests.testPortugueseLanguageSelection     COMMAND ./${fileName_unitTestRunner} LocalizationTests testPortugueseLanguageSelection    )
 add_test(NAME RecipeCalcTests.recipeCalcTest_allGrain               COMMAND ./${fileName_unitTestRunner} RecipeCalcTests recipeCalcTest_allGrain              )
 add_test(NAME RecipeCalcTests.postBoilLossOgTest                    COMMAND ./${fileName_unitTestRunner} RecipeCalcTests postBoilLossOgTest                   )
 add_test(NAME RecipeCalcTests.testDefaultRecipes                    COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testDefaultRecipes                   )
