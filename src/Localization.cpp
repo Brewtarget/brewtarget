@@ -321,6 +321,24 @@ namespace {
       }
       return match->languageCode;
    }
+
+   QLocale applicationLocale(QLocale const & locale, QDir const & directory) {
+      // Qt cannot infer that e.g. pt-AO should use bt_pt_PT.qm. Only substitute a Portuguese
+      // variant if it is the first available preference, preserving Qt's normal lookup otherwise.
+      for (QString const & tag : locale.uiLanguages()) {
+         QLocale const preference{tag};
+         QString catalogCode = languageCodeForLocale(preference);
+         catalogCode.replace('-', '_');
+         if (catalogCode.isEmpty() || !directory.exists(QString{"bt_%1.qm"}.arg(catalogCode))) {
+            continue;
+         }
+         if (preference.language() == QLocale::Portuguese) {
+            return QLocale{catalogCode};
+         }
+         break;
+      }
+      return locale;
+   }
 }
 
 [[nodiscard]] QString Localization::canonicalLanguageCode(QString const & languageCode) {
@@ -364,9 +382,6 @@ void Localization::setLanguage(QLocale const & newLanguageLocale) {
       Q_FUNC_INFO << "Changing language from that for locale" << currentLanguageLocale << "to that for locale" <<
       newLanguageLocale;
 
-   QString const languageCode = languageCodeForLocale(newLanguageLocale);
-   QLocale const loadLocale = languageCode.isEmpty() ? newLanguageLocale : localeForLanguageCode(languageCode);
-
    //
    // On Linux, because there is a built-in package manager, we don't ship the Qt framework translation files.  Provided
    // qt6-translations-l10n is installed, the Qt translation files will be in a standard location (eg
@@ -380,15 +395,17 @@ void Localization::setLanguage(QLocale const & newLanguageLocale) {
    //
    static const QDir qtFrameworkTranslationsDir{QLibraryInfo::path(QLibraryInfo::TranslationsPath)};
    static const QDir applicationTranslationsDir{Application::getResourceDir().canonicalPath() + "/translations_qm"};
-   loadTranslator(qtFrameworkTranslator, loadLocale, "qt_", qtFrameworkTranslationsDir);
-   loadTranslator(applicationTranslator, loadLocale, "bt_", applicationTranslationsDir);
-   currentLanguageLocale = loadLocale;
+   // Keep the system locale's ordered UI languages, which can differ from its regional language.
+   loadTranslator(qtFrameworkTranslator, newLanguageLocale, "qt_", qtFrameworkTranslationsDir);
+   QLocale const catalogLocale = applicationLocale(newLanguageLocale, applicationTranslationsDir);
+   loadTranslator(applicationTranslator, catalogLocale, "bt_", applicationTranslationsDir);
+   currentLanguageLocale = newLanguageLocale;
 
-   currentLanguageCode = languageCode;
-   if (currentLanguageCode.isEmpty()) {
-      currentLanguageCode = Localization::canonicalLanguageCode(applicationTranslator.language());
-      if (!Localization::isSupportedLanguage(currentLanguageCode)) {
-         currentLanguageCode.clear();
+   currentLanguageCode = Localization::canonicalLanguageCode(applicationTranslator.language());
+   if (!Localization::isSupportedLanguage(currentLanguageCode)) {
+      // A catalog may be missing or have no target language metadata.
+      currentLanguageCode = languageCodeForLocale(catalogLocale);
+      if (currentLanguageCode.isEmpty()) {
          qWarning() <<
             Q_FUNC_INFO << "Could not deduce language from locale" << newLanguageLocale << ".  This may be a bug!";
          qDebug().noquote() << Q_FUNC_INFO << Logging::getStackTrace();

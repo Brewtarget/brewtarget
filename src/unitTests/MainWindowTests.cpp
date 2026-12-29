@@ -1,6 +1,7 @@
 /*======================================================================================================================
  * unitTests/MainWindowTests.cpp is part of Brewken, and is copyright the following authors 2026:
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewken is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -270,7 +271,7 @@ void MainWindowTests::testShortcuts() {
 void MainWindowTests::testMenuLetters_data() {
    QTest::addColumn<QString>("languageCode");
    for (auto const & language : Localization::languageInfo()) {
-      QTest::newRow(language.nameInEnglish) << language.iso639_1Code;
+      QTest::newRow(language.nameInEnglish) << language.languageCode;
    }
    return;
 }
@@ -283,6 +284,7 @@ void MainWindowTests::testMenuLetters() {
    auto const textsInEnglish     = getTextsWithLetters(mainWindow);
 
    TsFileTranslator translator;
+   languageCode.replace('-', '_');
    QString const error = translator.readFile(
       QDir{CONFIG_TEST_DATA_DIR}.filePath(QString{"../translations/bt_%1.ts"}.arg(languageCode))
    );

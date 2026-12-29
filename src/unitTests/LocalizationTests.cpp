@@ -62,6 +62,9 @@ void LocalizationTests::testPortugueseLanguageSelection() {
    Localization::setLanguage(QLocale{QLocale::Portuguese, QLocale::Portugal});
    QCOMPARE(Localization::getCurrentLanguage(), QString{"pt-PT"});
 
+   Localization::setLanguage(QLocale{QLocale::Portuguese, QLocale::Angola});
+   QCOMPARE(Localization::getCurrentLanguage(), QString{"pt-PT"});
+
    if (savedLanguage.isEmpty()) {
       Localization::setLanguage(Localization::getLocale());
    } else {
