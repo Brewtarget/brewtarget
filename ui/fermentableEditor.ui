@@ -204,6 +204,26 @@
            </property>
           </widget>
          </item>
+         <item>
+          <widget class="QLabel" name="label_assumeAlwaysOnHand">
+           <property name="text">
+            <string>Assume always on hand</string>
+           </property>
+           <property name="toolTip">
+            <string>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</string>
+           </property>
+           <property name="buddy">
+            <cstring>checkBox_assumeAlwaysOnHand</cstring>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QCheckBox" name="checkBox_assumeAlwaysOnHand">
+           <property name="toolTip">
+            <string>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</string>
+           </property>
+          </widget>
+         </item>
         </layout>
        </item>
        <item row="6" column="4">

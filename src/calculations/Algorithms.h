@@ -102,6 +102,18 @@ namespace Algorithms {
    double PlatoToSG_20C20C(double plato);
 
    /**
+    * \brief Convert diastatic power from degrees Lintner to Windisch-Kolbach units.
+    *
+    *        This is the standard formula, except for very low values, where we make sure that we don't return a negative
+    *        number (see comments in the implementation).
+    */
+   double LintnerToWindischKolbach(double lintner);
+
+   //! \brief Convert diastatic power from Windisch-Kolbach units to degrees Lintner.  Exact inverse of
+   //!        \c LintnerToWindischKolbach.
+   double WindischKolbachToLintner(double windischKolbach);
+
+   /**
     * \brief Convert specific gravity (20°C/20°C) to degrees Brix, by interpolating the USDA sucrose conversion table
     *        (see \c Measurement::sucroseConversions).  For SG below 1.000, we extrapolate, giving negative values.
     */

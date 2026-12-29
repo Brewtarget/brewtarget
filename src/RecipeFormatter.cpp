@@ -53,6 +53,7 @@
 #include "model/RecipeAdditionHop.h"
 #include "model/RecipeAdditionMisc.h"
 #include "model/RecipeAdditionYeast.h"
+#include "model/RecipeUtils.h"
 #include "model/Style.h"
 #include "model/Water.h"
 #include "model/Yeast.h"
@@ -479,15 +480,22 @@ public:
                .arg(yield ? Measurement::displayQuantity(*yield, 0) : "?")
                .arg(Measurement::displayAmount(Measurement::Amount{fermentable->color_srm(), Measurement::Units::srm}, 1));
       }
-      // One row for the total grain (QTextBrowser does not know the caption tag)
-      ftable += QString("<tr><td><b>%1</b></td><td>%2</td><td>%3</td><td>%4</td><td>%5</td><td>%6</td><td>%7</td></tr>")
-               .arg(tr("Total"))
-               .arg("&mdash;" )
-               .arg(Measurement::displayAmount(Measurement::Amount{rec->grains_kg(), Measurement::Units::kilograms}))
-               .arg("&mdash;")
-               .arg("&mdash;")
-               .arg("&mdash;")
-               .arg("&mdash;");
+      // Rows for the totals (QTextBrowser does not know the caption tag)
+      auto appendTotal = [&ftable](QString const & name, double const total_kg) {
+         ftable += QString("<tr><td><b>%1</b></td><td>%2</td><td>%3</td><td>%4</td><td>%5</td><td>%6</td><td>%7</td></tr>")
+                  .arg(name)
+                  .arg("&mdash;" )
+                  .arg(Measurement::displayAmount(Measurement::Amount{total_kg, Measurement::Units::kilograms}))
+                  .arg("&mdash;")
+                  .arg("&mdash;")
+                  .arg("&mdash;")
+                  .arg("&mdash;");
+         return;
+      };
+      appendTotal(tr("Total"), rec->totalFermentables_kg());
+      if (rec->grainsInMash_kg() > 0.0) {
+         appendTotal(tr("Grain in mash"), rec->grainsInMash_kg());
+      }
       ftable += "</table>";
       return ftable;
    }
@@ -537,9 +545,14 @@ public:
             ret += names.at(ii) + types.at(ii) + amounts.at(ii) + masheds.at(ii) + lates.at(ii) + yields.at(ii) + colors.at(ii) + "\n";
          }
 
-         ret += QString("%1 %2\n").arg(tr("Total grain:")).arg(
-            Measurement::displayAmount(Measurement::Amount{rec->grains_kg(), Measurement::Units::kilograms})
+         ret += QString("%1 %2\n").arg(tr("Total:")).arg(
+            Measurement::displayAmount(Measurement::Amount{rec->totalFermentables_kg(), Measurement::Units::kilograms})
          );
+         if (rec->grainsInMash_kg() > 0.0) {
+            ret += QString("%1 %2\n").arg(tr("Grain in mash:")).arg(
+               Measurement::displayAmount(Measurement::Amount{rec->grainsInMash_kg(), Measurement::Units::kilograms})
+            );
+         }
       }
       return ret;
    }
@@ -590,6 +603,9 @@ public:
                .arg(Hop::formDisplayNames[hopAddition->hop()->form()])
                .arg(Measurement::displayQuantity(rec->ibuFromHopAddition(*hopAddition), 1) );
       }
+      // The description of the total can be longer than an individual amount, so we let it go across several columns
+      hTable += QString("<tr><td><b>%1</b></td><td>&mdash;</td><td colspan=\"5\">%2</td></tr>")
+               .arg(tr("Total"), RecipeUtils::describeHopTotals(*rec));
       hTable += "</table>";
       return hTable;
    }
@@ -634,6 +650,7 @@ public:
          for (int ii = 0; ii < size + 1; ++ii) {
             ret += names.at(ii) + alphas.at(ii) + amounts.at(ii) + stages.at(ii) + times.at(ii) + forms.at(ii) + ibus.at(ii) + "\n";
          }
+         ret += QString("%1 %2\n").arg(tr("Total:"), RecipeUtils::describeHopTotals(*this->rec));
       }
       return ret;
    }
@@ -857,6 +874,11 @@ public:
 
          mtable += tmp + "</tr>";
       }
+      if (double const totalWater_l = this->rec->mash()->totalMashWater_l(); totalWater_l > 0.0) {
+         mtable += QString("<tr><td><b>%1</b></td><td>&mdash;</td><td>%2</td><td>---</td><td>---</td><td>---</td></tr>")
+                  .arg(tr("Total water"),
+                       Measurement::displayAmount(Measurement::Amount{totalWater_l, Measurement::Units::liters}));
+      }
 
       mtable += "</table>";
 
@@ -914,6 +936,12 @@ public:
 
          for (int ii = 0; ii < size+1; ++ii) {
             ret += names.at(ii) + types.at(ii) + amounts.at(ii) + temps.at(ii) + targets.at(ii) + times.at(ii) + "\n";
+         }
+         if (double const totalWater_l = this->rec->mash()->totalMashWater_l(); totalWater_l > 0.0) {
+            ret += QString("%1 %2\n").arg(
+               tr("Total water:"),
+               Measurement::displayAmount(Measurement::Amount{totalWater_l, Measurement::Units::liters})
+            );
          }
       }
       return ret;
@@ -1048,7 +1076,7 @@ public:
                   .arg(Measurement::displayQuantity(note->calculateBrewHouseEff_pct(), 2));
          bnTable += QString("<tr><td class=\"left\">%1</td><td class=\"value\">%2%</td></tr>")
                   .arg(tr("Projected ABV"))
-                  .arg(Measurement::displayQuantity(note->calculateABV_pct(), 2));
+                  .arg(Measurement::displayQuantity(note->forecastAlcoholByVolume_pct(), 2));
          bnTable += "</table>";
 
 

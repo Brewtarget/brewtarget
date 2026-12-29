@@ -150,6 +150,13 @@ private slots:
    void testStockCheck();
 
    /**
+    * \brief Check the "Brew-Ready Beers" calculations (see \c RecipeStockStatus and \c StockOverview): matching stock to
+    *        ingredients by name, ingredients that are assumed always to be on hand, stock past its best before date,
+    *        stock on order, which recipes are included, and the order of the results.
+    */
+   void testBrewReadyBeers();
+
+   /**
     * \brief Check that, for a yeast with a packet size, we convert between packets and mass when checking and using
     *        stock (and that we don't when there's no packet size).
     */
@@ -177,6 +184,12 @@ private slots:
     *        what's in the wort at the start of the boil (and not, eg, of what the recipe expects)
     */
    void testPreBoilEfficiency();
+
+   /**
+    * \brief Check that the ABV a brew log takes from the recipe isn't changed by measuring the OG (which should instead
+    *        change the forecast ABV)
+    */
+   void testBrewLogAbv();
 
    /**
     * \brief Check that wort lost with kettle hops (Equipment hop absorption rates) is counted as a kettle loss, that
@@ -321,6 +334,17 @@ private slots:
     *        ABV, nor the efficiency calculated from the OG measured on brew day
     */
    void testPrimingSugar();
+
+   /**
+    * \brief Check that flaked cereals, rice hulls, etc count towards the amount of grain in the mash, and therefore the
+    *        mash water, even if their type is "Other Adjunct" rather than "Grain", but that sugars and extracts don't
+    */
+   void testGrainInMash();
+
+   /**
+    * \brief Check the total amounts of fermentables and hops we show for a recipe
+    */
+   void testIngredientTotals();
 };
 
 #endif

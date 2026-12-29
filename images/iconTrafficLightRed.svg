@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="296 176 408 702" width="100%" height="100%">
+  <!-- Red light lit.  Same traffic light as iconBrewReadyBeers.svg, but cropped to the light itself (no background or
+       pole) so that it is as large as possible when shown small, eg in a table cell. -->
+  <!-- Left visors -->
+  <path d="M 306 210 L 380 210 L 380 330 A 120 120 0 0 1 306 210 Z" fill="#3A3A3A" />
+  <path d="M 306 423 L 380 423 L 380 543 A 120 120 0 0 1 306 423 Z" fill="#3A3A3A" />
+  <path d="M 306 636 L 380 636 L 380 756 A 120 120 0 0 1 306 636 Z" fill="#3A3A3A" />
+  <!-- Right visors -->
+  <path d="M 694 210 L 620 210 L 620 330 A 120 120 0 0 0 694 210 Z" fill="#3A3A3A" />
+  <path d="M 694 423 L 620 423 L 620 543 A 120 120 0 0 0 694 423 Z" fill="#3A3A3A" />
+  <path d="M 694 636 L 620 636 L 620 756 A 120 120 0 0 0 694 636 Z" fill="#3A3A3A" />
+  <!-- Housing -->
+  <rect x="376" y="186" width="248" height="682" rx="20" ry="20" fill="#424242" />
+  <!-- Red -->
+  <circle cx="500" cy="311" r="103" fill="#3A3A3A" />
+  <circle cx="500" cy="311" r="90" fill="#FF3B30" />
+  <circle cx="470" cy="281" r="28" fill="#FFFFFF" fill-opacity="0.45" />
+  <!-- Amber -->
+  <circle cx="500" cy="524" r="103" fill="#3A3A3A" />
+  <circle cx="500" cy="524" r="90" fill="#4A3C24" />
+  <!-- Green -->
+  <circle cx="500" cy="737" r="103" fill="#3A3A3A" />
+  <circle cx="500" cy="737" r="90" fill="#1E3A20" />
+</svg>

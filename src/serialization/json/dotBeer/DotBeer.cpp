@@ -342,13 +342,13 @@ namespace {
       {JsonRecordDefinition::FieldType::String              , "producer"                    , PropertyNames::Fermentable::producer            ,                                      },
       {JsonRecordDefinition::FieldType::String              , "product_id"                  , PropertyNames::Fermentable::productId           ,                                      },
       {JsonRecordDefinition::FieldType::Enum                , "grain_group"                 , PropertyNames::Fermentable::grainGroup          , &Fermentable::grainGroupStringMapping},
-      {JsonRecordDefinition::FieldType::SingleUnitValue     , "yield_fine_grind"            , PropertyNames::Fermentable::fineGrindYield_pct  , &DOT_BEER_PERCENT_UNIT              },
-      {JsonRecordDefinition::FieldType::SingleUnitValue     , "yield_coarse_grind"          , PropertyNames::Fermentable::coarseGrindYield_pct, &DOT_BEER_PERCENT_UNIT              },
-      {JsonRecordDefinition::FieldType::SingleUnitValue     , "yield_fine_coarse_difference", PropertyNames::Fermentable::coarseFineDiff_pct  , &DOT_BEER_PERCENT_UNIT              },
-      {JsonRecordDefinition::FieldType::MeasurementWithUnits, "yield_potential"             , PropertyNames::Fermentable::potentialYield_sg   , &DOT_BEER_DENSITY_UNIT_MAPPER       },
+      {JsonRecordDefinition::FieldType::SingleUnitValue     , "yield_fine_grind"            , PropertyNames::Fermentable::fineGrindYield_pct  , &DOT_BEER_PERCENT_UNIT               },
+      {JsonRecordDefinition::FieldType::SingleUnitValue     , "yield_coarse_grind"          , PropertyNames::Fermentable::coarseGrindYield_pct, &DOT_BEER_PERCENT_UNIT               },
+      {JsonRecordDefinition::FieldType::SingleUnitValue     , "yield_fine_coarse_difference", PropertyNames::Fermentable::coarseFineDiff_pct  , &DOT_BEER_PERCENT_UNIT               },
+      {JsonRecordDefinition::FieldType::MeasurementWithUnits, "yield_potential"             , PropertyNames::Fermentable::potentialYield_sg   , &DOT_BEER_DENSITY_UNIT_MAPPER        },
       // Note that, when reading from dotBeer, we always convert things to canonical units for storage, hence why we use
       // Fermentable::color_srm here even though we use Fermentable::color_lovibond for BeerXML and for DB storage.
-      {JsonRecordDefinition::FieldType::MeasurementWithUnits      , "color"                , PropertyNames::Fermentable::color_srm           , &DOT_BEER_COLOR_UNIT_MAPPER         },
+      {JsonRecordDefinition::FieldType::MeasurementWithUnits      , "color"                , PropertyNames::Fermentable::color_srm             , &DOT_BEER_COLOR_UNIT_MAPPER          },
       {JsonRecordDefinition::FieldType::String                    , "notes"                , PropertyNames::Fermentable::notes                 ,                                      },
       {JsonRecordDefinition::FieldType::SingleUnitValue           , "moisture"             , PropertyNames::Fermentable::moisture_pct          , &DOT_BEER_PERCENT_UNIT               },
       {JsonRecordDefinition::FieldType::Double                    , "alpha_amylase"        , PropertyNames::Fermentable::alphaAmylase_dextUnits,                                      },
@@ -358,6 +358,8 @@ namespace {
       {JsonRecordDefinition::FieldType::SingleUnitValue           , "max_in_batch"         , PropertyNames::Fermentable::maxInBatch_pct        , &DOT_BEER_PERCENT_UNIT               },
       {JsonRecordDefinition::FieldType::Bool                      , "recommend_mash"       , PropertyNames::Fermentable::recommendMash         ,                                      },
       // DotBeer deliberately excludes `inventory` in favour of separate lists of stock purchases
+      // Added in dotBeer 1.3.0.  Only written when true -- see comment in model/Ingredient.h
+      {JsonRecordDefinition::FieldType::Flag                      , "assume_always_on_hand", PropertyNames::Ingredient::assumeAlwaysOnHand     ,                                      },
       {JsonRecordDefinition::FieldType::SingleUnitValue           , "hardness_prp_glassy"  , PropertyNames::Fermentable::hardnessPrpGlassy_pct , &DOT_BEER_PERCENT_UNIT               },
       {JsonRecordDefinition::FieldType::SingleUnitValue           , "hardness_prp_half"    , PropertyNames::Fermentable::hardnessPrpHalf_pct   , &DOT_BEER_PERCENT_UNIT               },
       {JsonRecordDefinition::FieldType::SingleUnitValue           , "hardness_prp_mealy"   , PropertyNames::Fermentable::hardnessPrpMealy_pct  , &DOT_BEER_PERCENT_UNIT               },
@@ -416,6 +418,8 @@ namespace {
       {JsonRecordDefinition::FieldType::SingleUnitValue           , "polyphenols"                      , PropertyNames::Hop::polyphenols_pct      , &DOT_BEER_PERCENT_UNIT},
       {JsonRecordDefinition::FieldType::SingleUnitValue           , "xanthohumol"                      , PropertyNames::Hop::xanthohumol_pct      , &DOT_BEER_PERCENT_UNIT},
       // DotBeer deliberately excludes `inventory` in favour of separate lists of stock purchases
+      // Added in dotBeer 1.3.0.  Only written when true -- see comment in model/Ingredient.h
+      {JsonRecordDefinition::FieldType::Flag                      , "assume_always_on_hand"            , PropertyNames::Ingredient::assumeAlwaysOnHand},
    };
    template<> JsonRecordDefinition const DOT_BEER_RECORD_DEFN<Hop> {
       std::in_place_type_t<Hop>{},
@@ -433,9 +437,11 @@ namespace {
       {JsonRecordDefinition::FieldType::Enum           , "misc_type"               , PropertyNames::Misc::type                 , &Misc::typeStringMapping},
       {JsonRecordDefinition::FieldType::Enum           , "water_agent_type"        , PropertyNames::Misc::waterAgentType       , &Misc::waterAgentTypeStringMapping},
       {JsonRecordDefinition::FieldType::SingleUnitValue, "water_agent_percent_acid", PropertyNames::Misc::waterAgentPercentAcid, &DOT_BEER_PERCENT_UNIT           },
-      {JsonRecordDefinition::FieldType::String                    , "use_for"         , PropertyNames::Misc::useFor              },
-      {JsonRecordDefinition::FieldType::String                    , "notes"           , PropertyNames::Misc::notes               },
+      {JsonRecordDefinition::FieldType::String         , "use_for"                 , PropertyNames::Misc::useFor               },
+      {JsonRecordDefinition::FieldType::String         , "notes"                   , PropertyNames::Misc::notes                },
       // DotBeer deliberately excludes `inventory` in favour of separate lists of stock purchases
+      // Added in dotBeer 1.3.0.  Only written when true -- see comment in model/Ingredient.h
+      {JsonRecordDefinition::FieldType::Flag           , "assume_always_on_hand", PropertyNames::Ingredient::assumeAlwaysOnHand},
    };
    template<> JsonRecordDefinition const DOT_BEER_RECORD_DEFN<Misc> {
       std::in_place_type_t<Misc>{},
@@ -465,6 +471,8 @@ namespace {
       {JsonRecordDefinition::FieldType::Bool                      , "pof"                        , PropertyNames::Yeast::phenolicOffFlavorPositive},
       {JsonRecordDefinition::FieldType::Bool                      , "glucoamylase"               , PropertyNames::Yeast::glucoamylasePositive     },
       // DotBeer deliberately excludes `inventory` in favour of separate lists of stock purchases
+      // Added in dotBeer 1.3.0.  Only written when true -- see comment in model/Ingredient.h
+      {JsonRecordDefinition::FieldType::Flag                      , "assume_always_on_hand"      , PropertyNames::Ingredient::assumeAlwaysOnHand  },
       {JsonRecordDefinition::FieldType::Bool                      , "killer/producing_K1_toxin"  , PropertyNames::Yeast::killerProducingK1Toxin   },
       {JsonRecordDefinition::FieldType::Bool                      , "killer/producing_K2_toxin"  , PropertyNames::Yeast::killerProducingK2Toxin   },
       {JsonRecordDefinition::FieldType::Bool                      , "killer/producing_K28_toxin" , PropertyNames::Yeast::killerProducingK28Toxin  },

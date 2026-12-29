@@ -27,6 +27,7 @@ class NamedParameterBundle;
 //========================================== Start of property name constants ==========================================
 // See comment in model/NamedEntity.h
 #define AddPropertyName(property) namespace PropertyNames::Ingredient { inline BtStringConst const property{#property}; }
+AddPropertyName(assumeAlwaysOnHand)
 AddPropertyName(totalInventory)
 #undef AddPropertyName
 //=========================================== End of property name constants ===========================================
@@ -45,6 +46,7 @@ public:
     * \brief See comment in model/NamedEntity.h
     */
    static QString localisedName();
+   static QString localisedName_assumeAlwaysOnHand();
    static QString localisedName_totalInventory();
 
    /**
@@ -67,8 +69,33 @@ public:
     */
    Q_PROPERTY(Measurement::Amount totalInventory   READ totalInventory   STORED false)
 
+   /**
+    * \brief If \c true, the brewer always has enough of this ingredient on hand (eg tap water salts they always have
+    *        plenty of), so there is no need to track stock of it.  For the Stock Check tab, the "Brew-Ready Beers"
+    *        window, etc, we then assume there is always enough of it in stock.  Default is \c false.
+    *
+    *        The name describes the brewer's intent rather than how we process it.  It's deliberately an explicit
+    *        setting, rather than something we try to infer (eg from there being no stock purchases for the ingredient),
+    *        so that the brewer stays in control of it.
+    *
+    *        Strictly, this is a per-brewery setting rather than an inherent attribute of the ingredient, but it is
+    *        convenient and pragmatic to treat it as an ingredient attribute.  So:
+    *          - It is not part of what makes two ingredients "the same" (see \c NamedEntity::isEqualTo).
+    *          - It is not in BeerXML or BeerJSON, which have no notion of a brewery's stock.
+    *          - It is in dotBeer, so brewers retain it when they export their data, but as an optional field that is
+    *            only written when \c true, so it never appears in, eg, our DefaultContent files.
+    */
+   Q_PROPERTY(bool assumeAlwaysOnHand   READ assumeAlwaysOnHand   WRITE setAssumeAlwaysOnHand)
+
    //============================================ "GETTER" MEMBER FUNCTIONS ============================================
    [[nodiscard]] virtual Measurement::Amount totalInventory() const = 0;
+   [[nodiscard]] bool assumeAlwaysOnHand() const;
+
+   //============================================ "SETTER" MEMBER FUNCTIONS ============================================
+   void setAssumeAlwaysOnHand(bool const val);
+
+protected:
+   bool m_assumeAlwaysOnHand = false;
 };
 
 #endif

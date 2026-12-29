@@ -1,0 +1,51 @@
+/*======================================================================================================================
+ * unitTests/MainWindowTests.h is part of Brewken, and is copyright the following authors 2026:
+ *   • Matt Young <mfsy@yahoo.com>
+ *
+ * Brewken is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
+ * version.
+ *
+ * Brewken is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more
+ * details.
+ *
+ * You should have received a copy of the GNU General Public License along with this program.  If not, see
+ * <http://www.gnu.org/licenses/>.
+ =====================================================================================================================*/
+#ifndef UNITTESTS_MAINWINDOWTESTS_H
+#define UNITTESTS_MAINWINDOWTESTS_H
+#pragma once
+
+#include "unitTests/TestClassBase.h"
+
+/**
+ * \brief Unit tests for \c MainWindow.
+ *
+ *        See comment in \c unitTests/TestRegistry.h for how to add new tests.
+ */
+class MainWindowTests : public UnitTests::TestClassBase {
+   Q_OBJECT
+
+public:
+   MainWindowTests();
+   ~MainWindowTests() override;
+
+private slots:
+   /**
+    * \brief Verify that no two commands have the same keyboard shortcut, and that, where a field's label has a letter
+    *        (eg "&Name"), it is possible to jump to the field
+    */
+   void testShortcuts();
+
+   /**
+    * \brief Verify, for each language, that no two items on the same menu share a letter -- ie the one after the
+    *        ampersand in, eg, "&File" -- that the menu bar and the field labels in the main window don't share any
+    *        either, that none of these letters is one that can't be typed with the Alt key, that nothing that has a
+    *        letter in English is missing one, and that the keyboard shortcuts are the same as in English
+    */
+   void testMenuLetters_data();
+   void testMenuLetters();
+};
+
+#endif

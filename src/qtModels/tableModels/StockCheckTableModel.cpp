@@ -91,18 +91,15 @@ namespace {
       Q_ASSERT(false);
       return "";
    }
+}
 
-   //! \brief Does this row need the brewer to buy something?
-   bool needsBuying(IngredientRequirement const & requirement) {
-      std::optional<Measurement::Amount> const minimumToBuy = requirement.minimumToBuy();
-      return minimumToBuy && minimumToBuy->quantity > 0.0;
-   }
+bool StockCheckTableModel::Row::needsBuying() const {
+   std::optional<Measurement::Amount> const minimumToBuy = this->requirement.minimumToBuy();
+   return minimumToBuy && minimumToBuy->quantity > 0.0;
+}
 
-   //! \brief Should this row be shown when we're only showing items to buy?
-   bool showWhenOnlyItemsToBuy(IngredientRequirement const & requirement) {
-      return needsBuying(requirement) || !requirement.canCompare();
-   }
-
+bool StockCheckTableModel::Row::showWhenOnlyItemsToBuy() const {
+   return this->needsBuying() || !this->requirement.canCompare();
 }
 
 StockCheckTableModel::StockCheckTableModel(QObject * parent) : QAbstractTableModel{parent} {
@@ -126,6 +123,15 @@ void StockCheckTableModel::setOnlyShowItemsToBuy(bool const onlyShowItemsToBuy) 
    return;
 }
 
+void StockCheckTableModel::setStockMatching(StockMatching const stockMatching) {
+   this->m_stockMatching = stockMatching;
+   return;
+}
+
+StockMatching StockCheckTableModel::stockMatching() const {
+   return this->m_stockMatching;
+}
+
 void StockCheckTableModel::refresh() {
    this->beginResetModel();
 
@@ -133,11 +139,13 @@ void StockCheckTableModel::refresh() {
    this->m_rows.clear();
 
    if (this->m_recipe) {
-      Recipe const & recipe = *this->m_recipe;
+      QList<RecipeMultiple> const recipes{RecipeMultiple{this->m_recipe.data(), this->m_batchMultiplier}};
+      // One overview of the stock for all ingredient types
+      StockOverview const stockOverview;
       auto addRows = [&]<class IngredientClass>(IngredientType const ingredientType) {
          for (IngredientRequirement const & requirement :
-              IngredientRequirement::calculate<IngredientClass>(recipe, this->m_batchMultiplier)) {
-            this->m_allRows.append(Row{ingredientType, requirement, requirement.ingredient->name()});
+              IngredientRequirement::calculate<IngredientClass>(recipes, stockOverview, this->m_stockMatching)) {
+            this->m_allRows.append(Row{.ingredientType = ingredientType, .requirement = requirement});
          }
       };
       addRows.template operator()<Fermentable>(IngredientType::Fermentable);
@@ -147,7 +155,7 @@ void StockCheckTableModel::refresh() {
    }
 
    for (Row const & row : this->m_allRows) {
-      if (!this->m_onlyShowItemsToBuy || showWhenOnlyItemsToBuy(row.requirement)) {
+      if (!this->m_onlyShowItemsToBuy || row.showWhenOnlyItemsToBuy()) {
          this->m_rows.append(row);
       }
    }
@@ -165,7 +173,7 @@ int StockCheckTableModel::numIngredients() const {
 }
 
 int StockCheckTableModel::numToBuy() const {
-   return std::ranges::count_if(this->m_allRows, [](Row const & row) { return needsBuying(row.requirement); });
+   return std::ranges::count_if(this->m_allRows, [](Row const & row) { return row.needsBuying(); });
 }
 
 int StockCheckTableModel::numCantCompare() const {
@@ -285,15 +293,19 @@ QString StockCheckTableModel::displayAmount(Measurement::Amount const & amount, 
 
 QString StockCheckTableModel::notes(Row const & row) const {
    QStringList notes;
-   StockSummary const & stock = row.requirement.stock;
+   StockSummary const & stock = row.requirement.m_stock;
    if (stock.expired.quantity > 0.0) {
       notes.append(tr("%1 past best before date").arg(displayAmount(stock.expired, Column::InStock)));
    }
    if (stock.onOrder.quantity > 0.0) {
       notes.append(tr("%1 on order").arg(displayAmount(stock.onOrder, Column::InStock)));
    }
-   for (Measurement::Amount const & otherStock : row.requirement.stockInOtherMeasures) {
+   for (Measurement::Amount const & otherStock : row.requirement.m_stockInOtherMeasures) {
       notes.append(tr("Also %1 in stock, measured differently").arg(displayAmount(otherStock, Column::InStock)));
+   }
+   QStringList const otherIngredientsWithStockNames = row.requirement.otherIngredientsWithStockNames();
+   if (!otherIngredientsWithStockNames.isEmpty()) {
+      notes.append(tr("Includes stock of %1").arg(otherIngredientsWithStockNames.join(QStringLiteral(", "))));
    }
    return notes.join(QStringLiteral("; "));
 }
@@ -312,13 +324,16 @@ QVariant StockCheckTableModel::data(QModelIndex const & index, int role) const {
       case Qt::DisplayRole:
          switch (column) {
             case Column::Type      : return typeName(row.ingredientType);
-            case Column::Ingredient: return row.ingredientName;
-            case Column::Needed    : return displayAmount(requirement.needed, Column::Needed);
+            case Column::Ingredient: return requirement.m_ingredient->name();
+            case Column::Needed    : return displayAmount(requirement.m_needed, Column::Needed);
             case Column::InStock   :
-               if (requirement.stock.total.quantity <= 0.0) {
+               if (requirement.isAssumedAlwaysOnHand()) {
+                  return tr("Always on hand");
+               }
+               if (requirement.m_stock.total.quantity <= 0.0) {
                   return tr("None");
                }
-               return displayAmount(requirement.stock.total, Column::InStock);
+               return displayAmount(requirement.m_stock.total, Column::InStock);
             case Column::ToBuy     :
                if (!minimumToBuy) {
                   return tr("Can't compare");
@@ -332,6 +347,10 @@ QVariant StockCheckTableModel::data(QModelIndex const & index, int role) const {
          break;
 
       case Qt::ToolTipRole:
+         if (column == Column::InStock && requirement.isAssumedAlwaysOnHand()) {
+            return tr("This ingredient is set to \"Assume always on hand\", so we don't track stock of it and assume you "
+                      "always have enough.  You can change this in the ingredient editor.");
+         }
          if (column == Column::ToBuy && !minimumToBuy) {
             return tr("Some of the stock of this ingredient is measured differently from the way it is measured in the "
                       "recipe (eg by volume rather than by weight), so we can't tell how much more you need.");
@@ -348,7 +367,7 @@ QVariant StockCheckTableModel::data(QModelIndex const & index, int role) const {
          return backgroundColor(row.ingredientType);
 
       case Qt::FontRole:
-         if (column == Column::ToBuy && (needsBuying(requirement) || !minimumToBuy)) {
+         if (column == Column::ToBuy && (row.needsBuying() || !minimumToBuy)) {
             QFont font;
             font.setBold(true);
             return font;

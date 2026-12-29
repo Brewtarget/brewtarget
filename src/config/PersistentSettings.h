@@ -81,6 +81,7 @@ AddSettingName(geometry_styleCatalog       )  // MainWindow section
 AddSettingName(geometry_waterCatalog       )  // MainWindow section
 AddSettingName(geometry_yeastCatalog       )  // MainWindow section
 AddSettingName(geometry_stockWindow  ) // MainWindow section
+AddSettingName(geometry_brewReadyBeersWindow) // MainWindow section
 AddSettingName(geometry_optionsDialog) // MainWindow section
 AddSettingName(ibu_formula)
 AddSettingName(language)

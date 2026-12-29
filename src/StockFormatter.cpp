@@ -195,7 +195,8 @@ namespace {
 
 QString StockFormatter::createStockCheckHtmlBody(Recipe const & recipe,
                                                  double const batchMultiplier,
-                                                 bool const onlyShowItemsToBuy) {
+                                                 bool const onlyShowItemsToBuy,
+                                                 StockMatching const stockMatching) {
    //
    // We use the same model as the Stock Check tab, so that the printout says exactly the same as the screen
    //
@@ -203,6 +204,7 @@ QString StockFormatter::createStockCheckHtmlBody(Recipe const & recipe,
    model.setRecipe(&recipe);
    model.setBatchMultiplier(batchMultiplier);
    model.setOnlyShowItemsToBuy(onlyShowItemsToBuy);
+   model.setStockMatching(stockMatching);
    model.refresh();
 
    QString result = QString("<h2>%1</h2>").arg(StockCheckTableModel::tr("Stock Check"));
@@ -211,6 +213,9 @@ QString StockFormatter::createStockCheckHtmlBody(Recipe const & recipe,
    settings.append(StockCheckTableModel::tr("Number of batches: %1").arg(Localization::getLocale().toString(batchMultiplier)));
    if (onlyShowItemsToBuy) {
       settings.append(StockCheckTableModel::tr("Only showing what needs to be bought"));
+   }
+   if (stockMatching == StockMatching::ByName) {
+      settings.append(StockCheckTableModel::tr("Matching ingredients by name"));
    }
    settings.append(Localization::displayDateUserFormated(QDate::currentDate()));
    result += QString("<p>%1</p>").arg(settings.join(QStringLiteral(" &middot; ")));
@@ -263,10 +268,11 @@ QString StockFormatter::createStockCheckHtmlBody(Recipe const & recipe,
 
 QString StockFormatter::createStockCheckHtml(Recipe const & recipe,
                                              double const batchMultiplier,
-                                             bool const onlyShowItemsToBuy) {
+                                             bool const onlyShowItemsToBuy,
+                                             StockMatching const stockMatching) {
    return Html::createHeader(StockCheckTableModel::tr("Stock Check"), ":css/recipe.css") +
           QString("<h1>%1</h1>").arg(recipe.name().toHtmlEscaped()) +
-          createStockCheckHtmlBody(recipe, batchMultiplier, onlyShowItemsToBuy) +
+          createStockCheckHtmlBody(recipe, batchMultiplier, onlyShowItemsToBuy, stockMatching) +
           Html::createFooter();
 }
 

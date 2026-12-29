@@ -433,7 +433,7 @@
                        <string>&amp;Style</string>
                       </property>
                       <property name="buddy">
-                       <cstring>qWidget_styleBox</cstring>
+                       <cstring>styleComboBox</cstring>
                       </property>
                      </widget>
                     </item>
@@ -477,7 +477,7 @@
                        <string>E&amp;quipment</string>
                       </property>
                       <property name="buddy">
-                       <cstring>qWidget_equipmentBox</cstring>
+                       <cstring>equipmentComboBox</cstring>
                       </property>
                      </widget>
                     </item>
@@ -774,6 +774,47 @@
                     </item>
                     <item row="7" column="5">
                      <widget class="SmartValueDisplay" name="value_boilSg">
+                     </widget>
+                    </item>
+
+                    <item row="8" column="0" colspan="2">
+                     <widget class="SmartLabel" name="label_totalFermentables">
+                      <property name="contextMenuPolicy">
+                       <enum>Qt::CustomContextMenu</enum>
+                      </property>
+                      <property name="text">
+                       <string>Total Grain Bill</string>
+                      </property>
+                      <property name="buddy">
+                       <cstring>value_totalFermentables</cstring>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="8" column="2">
+                     <widget class="SmartValueDisplay" name="value_totalFermentables">
+                      <property name="toolTip">
+                       <string>Total weight of everything on the Fermentables tab below, including any sugars and extracts</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="8" column="4">
+                     <widget class="SmartLabel" name="label_grainsInMash">
+                      <property name="contextMenuPolicy">
+                       <enum>Qt::CustomContextMenu</enum>
+                      </property>
+                      <property name="text">
+                       <string>Grain in Mash</string>
+                      </property>
+                      <property name="buddy">
+                       <cstring>value_grainsInMash</cstring>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="8" column="5">
+                     <widget class="SmartValueDisplay" name="value_grainsInMash">
+                      <property name="toolTip">
+                       <string>Weight of grain in the mash, including flaked cereals, rice hulls, etc, but not sugars and extracts.  This is what the mash water is worked out from</string>
+                      </property>
                      </widget>
                     </item>
                     <item row="7" column="6">
@@ -1158,7 +1199,16 @@
              </attribute>
              <layout class="QHBoxLayout" name="horizontalLayout_20">
               <item>
-               <widget class="QTableView" name="hopAdditionTable"/>
+               <layout class="QVBoxLayout" name="verticalLayout_hopTable">
+                <item>
+                 <widget class="QTableView" name="hopAdditionTable"/>
+                </item>
+                <item>
+                 <!-- Text is set in MainWindow::impl::updateTotalHops -->
+                 <widget class="QLabel" name="label_totalHops">
+                 </widget>
+                </item>
+               </layout>
               </item>
               <item>
                <layout class="QVBoxLayout" name="verticalLayout_hops">
@@ -1458,6 +1508,44 @@
                  </spacer>
                 </item>
                 <item>
+                 <!-- The spacer above can shrink to nothing, so we need another to be sure of a gap -->
+                 <spacer name="horizontalSpacer_mashStatus">
+                  <property name="orientation">
+                   <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeType">
+                   <enum>QSizePolicy::Fixed</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>12</width>
+                    <height>20</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+                <item>
+                 <!-- Text and tooltip are set in MainWindow::impl::updateStrikeWater -->
+                 <widget class="QLabel" name="label_strikeWater">
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="horizontalSpacer_strikeWater">
+                  <property name="orientation">
+                   <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeType">
+                   <enum>QSizePolicy::Fixed</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>12</width>
+                    <height>20</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+                <item>
                  <widget class="QCheckBox" name="checkBox_fgCalcUsesMash">
                   <property name="text">
                    <string>Use mash profile in FG calculation</string>
@@ -1724,6 +1812,8 @@
     <addaction name="actionStrikeWater_Calculator"/>
     <addaction name="actionAncestors"/>
     <addaction name="actionTimers"/>
+    <addaction name="separator"/>
+    <addaction name="actionBrewReadyBeers"/>
    </widget>
    <widget class="QMenu" name="menuRecipe">
     <property name="title">
@@ -1809,6 +1899,7 @@
    <addaction name="actionStrikeWater_Calculator"/>
    <addaction name="actionAncestors"/>
    <addaction name="actionTimers"/>
+   <addaction name="actionBrewReadyBeers"/>
    <addaction name="separator"/>
    <!-- Same actions as on Recipe menu -->
    <addaction name="action_brewit"/>
@@ -1886,9 +1977,6 @@
    <property name="text">
     <string>&amp;Fermentables</string>
    </property>
-   <property name="shortcut">
-    <string>Ctrl+F</string>
-   </property>
   </action>
   <action name="actionHops">
    <property name="icon">
@@ -1897,9 +1985,6 @@
    </property>
    <property name="text">
     <string>&amp;Hops</string>
-   </property>
-   <property name="shortcut">
-    <string>Ctrl+H</string>
    </property>
   </action>
   <action name="actionMiscs">
@@ -1910,9 +1995,6 @@
    <property name="text">
     <string>M&amp;iscs</string>
    </property>
-   <property name="shortcut">
-    <string>Ctrl+M</string>
-   </property>
   </action>
   <action name="actionYeasts">
    <property name="icon">
@@ -1921,9 +2003,6 @@
    </property>
    <property name="text">
     <string>&amp;Yeasts</string>
-   </property>
-   <property name="shortcut">
-    <string>Ctrl+Y</string>
    </property>
   </action>
   <action name="actionEquipments">
@@ -1934,9 +2013,6 @@
    <property name="text">
     <string>&amp;Equipments</string>
    </property>
-   <property name="shortcut">
-    <string>Ctrl+E</string>
-   </property>
   </action>
   <action name="actionStyles">
    <property name="icon">
@@ -1945,9 +2021,6 @@
    </property>
    <property name="text">
     <string>&amp;Styles</string>
-   </property>
-   <property name="shortcut">
-    <string>Ctrl+T</string>
    </property>
   </action>
 
@@ -1969,9 +2042,6 @@
    <property name="text">
     <string>&amp;Print and preview</string>
    </property>
-   <property name="shortcut">
-    <string>Ctrl+P</string>
-   </property>
   </action>
   <action name="actionExit">
    <property name="icon">
@@ -1980,9 +2050,6 @@
    </property>
    <property name="text">
     <string>E&amp;xit</string>
-   </property>
-   <property name="shortcut">
-    <string>Ctrl+Q</string>
    </property>
   </action>
   <action name="actionImportFromXml">
@@ -2205,7 +2272,7 @@
      <normalon>:/images/bubbles.svg</normalon>:/images/iconFermentation.svg</iconset>
    </property>
    <property name="text">
-    <string>&amp;Fermentation Profiles</string>
+    <string>Fermentatio&amp;n Profiles</string>
    </property>
    <property name="toolTip">
     <string>Fermentations</string>
@@ -2280,6 +2347,18 @@
    </property>
   </action>
 
+  <action name="actionBrewReadyBeers">
+   <property name="icon">
+    <iconset resource="../resources.qrc">
+     <normaloff>:/images/iconBrewReadyBeers.svg</normaloff>:/images/iconBrewReadyBeers.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Brew-Ready Beers</string>
+   </property>
+   <property name="toolTip">
+    <string>Brew-Ready Beers: recipes for the ingredients you have on hand</string>
+   </property>
+  </action>
   <action name="actionInventory">
    <property name="icon">
     <iconset resource="../resources.qrc">

@@ -17,6 +17,23 @@
   "description": "Each type of ingredient (Culture, Fermentable, Hop, Misc) has a corresponding stock purchase.  A \"stock purchase\" can actually be any sort of stock acquisition, including by gift or self-production.",
   "$defs": {
     //
+    // Used in the Fermentable, Hop, Misc and Culture schemas.  It's defined here because it is about how the brewer
+    // manages stock rather than about the ingredient itself.
+    //
+    // Strictly, this is a setting for a brewery rather than an attribute of the ingredient.  But it's simpler and
+    // more practical to store it on the ingredient.  It's optional, and programs should only write it when it is
+    // `true`.  It should therefore never appear in files of ingredient data that are meant to be shared with other
+    // brewers (eg the default ingredients a program supplies).
+    //
+    "AssumeAlwaysOnHand": {
+      "x-since": "1.3.0",
+      "description": "True if the brewer always has enough of this ingredient on hand (eg salts for treating tap water, which they always have plenty of), so there is no need to track stock of it.  A program can then always treat the ingredient as being in stock -- eg when working out what needs to be bought to brew a recipe -- regardless of any stock purchases for it.\n\nThis is about how a particular brewer manages their stock, rather than about the ingredient itself, so it is not part of what makes two ingredients the same, and it should not appear in ingredient data meant to be shared between brewers.  It is optional, and a program that supports this field should treat it as `false` if it is absent.  Programs should write it only when it is `true`.",
+      "type": "boolean",
+      // Note that "default" in a JSON schema doesn't do anything.  It's an annotation.  So it's up to the parser to
+      // provide the default value when needed.
+      "default": false
+    },
+    //
     // A stock purchase's amounts (ordered, received and used) must all be the same kind of measure (eg all mass) --
     // otherwise, for one thing, there is no way of knowing how much stock is left.  Each of the following schemas
     // requires that whichever of these amounts are present are all of one kind of measure.  (As with if/then,

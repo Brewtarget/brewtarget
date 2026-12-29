@@ -60,6 +60,25 @@ namespace RecipeUtils {
    QString folderDeletionWarning(QList<std::shared_ptr<Recipe>> const & recipes);
 
    /**
+    * \brief The total amount of hops in a \c Recipe.  Hops can be measured by mass or volume, and, as with
+    *        \c Recipe::kettleHopAbsorption_l, there isn't a sensible way to convert one to the other (as something measured
+    *        by volume is probably an extract), so we keep them separate.
+    */
+   struct HopTotals {
+      double mass_kg     = 0.0;
+      double volume_l    = 0.0;
+      //! The part of \c mass_kg that is added after the boil has finished and the wort is in the fermenter or package
+      double dryHop_kg   = 0.0;
+   };
+   HopTotals hopTotals(Recipe const & recipe);
+
+   /**
+    * \return \c hopTotals as localised text to show the user, eg "120 g (50 g dry hop)" or "120 g + 5 mL", or empty string
+    *         if there are no hops
+    */
+   QString describeHopTotals(Recipe const & recipe);
+
+   /**
     * \brief Turn automatic versioning on or off
     */
    void setAutomaticVersioningEnabled(bool enabled);

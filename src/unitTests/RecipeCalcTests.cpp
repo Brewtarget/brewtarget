@@ -45,6 +45,7 @@
 #include "database/ObjectStoreWrapper.h"
 #include "calculations/IbuMethods.h"
 #include "measurement/Measurement.h"
+#include "measurement/PhysicalConstants.h"
 #include "measurement/Unit.h"
 #include "model/Boil.h"
 #include "model/BrewLog.h"
@@ -59,6 +60,7 @@
 #include "model/MashStep.h"
 #include "model/Misc.h"
 #include "model/Recipe.h"
+#include "model/RecipeStockStatus.h"
 #include "model/RecipeAdditionFermentable.h"
 #include "model/RecipeAdditionHop.h"
 #include "model/RecipeAdditionMisc.h"
@@ -68,6 +70,7 @@
 #include "model/StockPurchaseHop.h"
 #include "model/StockPurchaseMisc.h"
 #include "model/StockPurchaseYeast.h"
+#include "model/StockOverview.h"
 #include "model/Style.h"
 #include "model/Water.h"
 #include "model/Yeast.h"
@@ -2104,7 +2107,7 @@ void RecipeCalcTests::testInventory() {
 
 void RecipeCalcTests::testYeastPacketStock() {
    double const tolerance = 0.0000001;
-   QDate const asOf{2026, 6, 1};
+   QDate const intendedUseDate{2026, 6, 1};
 
    auto yeast = std::make_shared<Yeast>("Packet Stock US-05");
    ObjectStoreWrapper::insert(yeast);
@@ -2155,19 +2158,19 @@ void RecipeCalcTests::testYeastPacketStock() {
    addition->setMeasure(Measurement::PhysicalQuantity::Count);
    recipe->addAddition(addition);
 
-   QList<IngredientRequirement> requirements = IngredientRequirement::calculate<Yeast>(*recipe, 1.0, asOf);
+   QList<IngredientRequirement> requirements = IngredientRequirement::calculate<Yeast>(*recipe, 1.0, intendedUseDate);
    QCOMPARE(requirements.size(), 1);
-   QVERIFY(requirements[0].needed.unit == &Measurement::Units::numberOf);
-   QVERIFY(fuzzyComp(requirements[0].stock.total.quantity, 3.0, tolerance));
-   QVERIFY(requirements[0].stockInOtherMeasures.isEmpty());
+   QVERIFY(requirements[0].m_needed.unit == &Measurement::Units::numberOf);
+   QVERIFY(fuzzyComp(requirements[0].m_stock.total.quantity, 3.0, tolerance));
+   QVERIFY(requirements[0].m_stockInOtherMeasures.isEmpty());
    QVERIFY(requirements[0].canCompare());
    QVERIFY(fuzzyComp(requirements[0].minimumToBuy()->quantity, 0.0, tolerance));
 
    // Without a packet size, we can't use the stock measured by mass, so we need to buy one packet
    yeast->setPacketSize(std::nullopt);
-   requirements = IngredientRequirement::calculate<Yeast>(*recipe, 1.0, asOf);
-   QVERIFY(fuzzyComp(requirements[0].stock.total.quantity, 1.0, tolerance));
-   QCOMPARE(requirements[0].stockInOtherMeasures.size(), 1);
+   requirements = IngredientRequirement::calculate<Yeast>(*recipe, 1.0, intendedUseDate);
+   QVERIFY(fuzzyComp(requirements[0].m_stock.total.quantity, 1.0, tolerance));
+   QCOMPARE(requirements[0].m_stockInOtherMeasures.size(), 1);
    QVERIFY(!requirements[0].canCompare());
    yeast->setPacketSize(Measurement::Amount{11.5, Measurement::Units::grams});
 
@@ -2215,10 +2218,10 @@ void RecipeCalcTests::testYeastPacketStock() {
    // Stock check: recipe needs 2.5 packets, and we have 1, so we need to buy 2 (not 1.5)
    //
    addition->setQuantity(2.5);
-   requirements = IngredientRequirement::calculate<Yeast>(*recipe, 1.0, asOf);
+   requirements = IngredientRequirement::calculate<Yeast>(*recipe, 1.0, intendedUseDate);
    QCOMPARE(requirements.size(), 1);
-   QVERIFY(requirements[0].buyInWholeUnits);
-   QVERIFY(fuzzyComp(requirements[0].stock.total.quantity, 1.0, tolerance));
+   QVERIFY(requirements[0].m_buyInWholeUnits);
+   QVERIFY(fuzzyComp(requirements[0].m_stock.total.quantity, 1.0, tolerance));
    QVERIFY(fuzzyComp(requirements[0].minimumToBuy()->quantity, 2.0, tolerance));
 
    //
@@ -2248,7 +2251,7 @@ void RecipeCalcTests::testStockCheck() {
    // We use our own ingredients here, rather than the shared ones in pimpl, so that stock purchases made in other tests
    // (eg testInventory) don't affect the results.
    //
-   QDate const asOf{2026, 6, 1};
+   QDate const intendedUseDate{2026, 6, 1};
    QDate const longAgo{2025, 1, 1};
    QDate const expiredDate{2026, 1, 1};
    QDate const futureDate{2027, 1, 1};
@@ -2300,7 +2303,7 @@ void RecipeCalcTests::testStockCheck() {
       auto hopOrder = makePurchase.template operator()<StockPurchaseHop>(
          *fuggles, Measurement::Amount{0.0, Measurement::Units::kilograms}, std::nullopt, futureDate
       );
-      hopOrder->setDateOrdered(asOf.addDays(-7));
+      hopOrder->setDateOrdered(intendedUseDate.addDays(-7));
       hopOrder->setAmountOrdered(Measurement::Amount{0.100, Measurement::Units::kilograms});
       QVERIFY(hopOrder->isOnOrder());
    }
@@ -2346,24 +2349,24 @@ void RecipeCalcTests::testStockCheck() {
    //
    // Fermentables: 4.5 kg needed, 4 kg in stock (of which 1 kg expired) => buy 0.5 kg
    //
-   QList<IngredientRequirement> const fermentables = IngredientRequirement::calculate<Fermentable>(*recipe, 1.0, asOf);
+   QList<IngredientRequirement> const fermentables = IngredientRequirement::calculate<Fermentable>(*recipe, 1.0, intendedUseDate);
    QCOMPARE(fermentables.size(), 1);
    IngredientRequirement const & malt = fermentables[0];
-   QVERIFY(malt.ingredient == marisOtter.get());
-   QVERIFY(malt.needed.unit == &Measurement::Units::kilograms);
-   QVERIFY(fuzzyComp(malt.needed.quantity           , 4.5, tolerance));
-   QVERIFY(fuzzyComp(malt.stock.total.quantity      , 4.0, tolerance));
-   QVERIFY(fuzzyComp(malt.stock.expired.quantity    , 1.0, tolerance));
-   QVERIFY(fuzzyComp(malt.stock.onOrder.quantity, 0.0, tolerance));
-   QVERIFY(malt.stockInOtherMeasures.isEmpty());
+   QVERIFY(malt.m_ingredient == marisOtter);
+   QVERIFY(malt.m_needed.unit == &Measurement::Units::kilograms);
+   QVERIFY(fuzzyComp(malt.m_needed.quantity           , 4.5, tolerance));
+   QVERIFY(fuzzyComp(malt.m_stock.total.quantity      , 4.0, tolerance));
+   QVERIFY(fuzzyComp(malt.m_stock.expired.quantity    , 1.0, tolerance));
+   QVERIFY(fuzzyComp(malt.m_stock.onOrder.quantity, 0.0, tolerance));
+   QVERIFY(malt.m_stockInOtherMeasures.isEmpty());
    QVERIFY(malt.canCompare());
    QVERIFY(malt.minimumToBuy());
    QVERIFY(fuzzyComp(malt.minimumToBuy()->quantity, 0.5, tolerance));
 
    // Double batch => buy 5 kg
-   QList<IngredientRequirement> const fermentablesX2 = IngredientRequirement::calculate<Fermentable>(*recipe, 2.0, asOf);
+   QList<IngredientRequirement> const fermentablesX2 = IngredientRequirement::calculate<Fermentable>(*recipe, 2.0, intendedUseDate);
    QCOMPARE(fermentablesX2.size(), 1);
-   QVERIFY(fuzzyComp(fermentablesX2[0].needed.quantity        , 9.0, tolerance));
+   QVERIFY(fuzzyComp(fermentablesX2[0].m_needed.quantity        , 9.0, tolerance));
    QVERIFY(fuzzyComp(fermentablesX2[0].minimumToBuy()->quantity, 5.0, tolerance));
 
    // Two recipes: this one plus another using 2 kg of the same malt => buy 2.5 kg
@@ -2371,29 +2374,29 @@ void RecipeCalcTests::testStockCheck() {
    ObjectStoreWrapper::insert(otherRecipe);
    addToRecipe.template operator()<RecipeAdditionFermentable>(*otherRecipe, *marisOtter, 2.0, Measurement::PhysicalQuantity::Mass);
    QList<IngredientRequirement> const fermentablesBoth = IngredientRequirement::calculate<Fermentable>(
-      QList<RecipeMultiple>{{recipe.get(), 1.0}, {otherRecipe.get(), 1.0}}, asOf
+      QList<RecipeMultiple>{{recipe.get(), 1.0}, {otherRecipe.get(), 1.0}}, intendedUseDate
    );
    QCOMPARE(fermentablesBoth.size(), 1);
-   QVERIFY(fuzzyComp(fermentablesBoth[0].needed.quantity        , 6.5, tolerance));
+   QVERIFY(fuzzyComp(fermentablesBoth[0].m_needed.quantity        , 6.5, tolerance));
    QVERIFY(fuzzyComp(fermentablesBoth[0].minimumToBuy()->quantity, 2.5, tolerance));
 
    // Stock that's expired now wasn't expired a year earlier
    QList<IngredientRequirement> const fermentablesLastYear =
-      IngredientRequirement::calculate<Fermentable>(*recipe, 1.0, asOf.addYears(-1));
-   QVERIFY(fuzzyComp(fermentablesLastYear[0].stock.expired.quantity, 0.0, tolerance));
+      IngredientRequirement::calculate<Fermentable>(*recipe, 1.0, intendedUseDate.addYears(-1));
+   QVERIFY(fuzzyComp(fermentablesLastYear[0].m_stock.expired.quantity, 0.0, tolerance));
 
    //
    // Hops: three additions totalling 50 g needed; 60 g in stock (plus 100 g on order, which doesn't count) => buy
    // nothing
    //
-   QList<IngredientRequirement> const hops = IngredientRequirement::calculate<Hop>(*recipe, 1.0, asOf);
+   QList<IngredientRequirement> const hops = IngredientRequirement::calculate<Hop>(*recipe, 1.0, intendedUseDate);
    QCOMPARE(hops.size(), 1);
    IngredientRequirement const & hop = hops[0];
-   QVERIFY(hop.ingredient == fuggles.get());
-   QVERIFY(fuzzyComp(hop.needed.quantity           , 0.050, tolerance));
-   QVERIFY(fuzzyComp(hop.stock.total.quantity  , 0.060, tolerance));
-   QVERIFY(fuzzyComp(hop.stock.expired.quantity, 0.0  , tolerance));
-   QVERIFY(fuzzyComp(hop.stock.onOrder.quantity, 0.100, tolerance));
+   QVERIFY(hop.m_ingredient == fuggles);
+   QVERIFY(fuzzyComp(hop.m_needed.quantity           , 0.050, tolerance));
+   QVERIFY(fuzzyComp(hop.m_stock.total.quantity  , 0.060, tolerance));
+   QVERIFY(fuzzyComp(hop.m_stock.expired.quantity, 0.0  , tolerance));
+   QVERIFY(fuzzyComp(hop.m_stock.onOrder.quantity, 0.100, tolerance));
    QVERIFY(fuzzyComp(fuggles->totalInventory().quantity, 0.060, tolerance));
    QVERIFY(hop.canCompare());
    QVERIFY(fuzzyComp(hop.minimumToBuy()->quantity, 0.0, tolerance));
@@ -2403,20 +2406,20 @@ void RecipeCalcTests::testStockCheck() {
    //    - Gypsum: none in stock => buy all 5 g
    //    - Lactic Acid: recipe is by volume but stock is by mass => can't compare
    //
-   QList<IngredientRequirement> const miscs = IngredientRequirement::calculate<Misc>(*recipe, 1.0, asOf);
+   QList<IngredientRequirement> const miscs = IngredientRequirement::calculate<Misc>(*recipe, 1.0, intendedUseDate);
    QCOMPARE(miscs.size(), 2);
    IngredientRequirement const & gypsumReq = miscs[0];
    IngredientRequirement const & lacticReq = miscs[1];
-   QVERIFY(gypsumReq.ingredient == gypsum.get());
-   QVERIFY(lacticReq.ingredient == lacticAcid.get());
-   QVERIFY(fuzzyComp(gypsumReq.stock.total.quantity, 0.0, tolerance));
+   QVERIFY(gypsumReq.m_ingredient == gypsum);
+   QVERIFY(lacticReq.m_ingredient == lacticAcid);
+   QVERIFY(fuzzyComp(gypsumReq.m_stock.total.quantity, 0.0, tolerance));
    QVERIFY(gypsumReq.canCompare());
    QVERIFY(fuzzyComp(gypsumReq.minimumToBuy()->quantity, 0.005, tolerance));
-   QVERIFY(lacticReq.needed.unit == &Measurement::Units::liters);
-   QVERIFY(fuzzyComp(lacticReq.stock.total.quantity, 0.0, tolerance));
-   QCOMPARE(lacticReq.stockInOtherMeasures.size(), 1);
-   QVERIFY(lacticReq.stockInOtherMeasures[0].unit == &Measurement::Units::kilograms);
-   QVERIFY(fuzzyComp(lacticReq.stockInOtherMeasures[0].quantity, 0.100, tolerance));
+   QVERIFY(lacticReq.m_needed.unit == &Measurement::Units::liters);
+   QVERIFY(fuzzyComp(lacticReq.m_stock.total.quantity, 0.0, tolerance));
+   QCOMPARE(lacticReq.m_stockInOtherMeasures.size(), 1);
+   QVERIFY(lacticReq.m_stockInOtherMeasures[0].unit == &Measurement::Units::kilograms);
+   QVERIFY(fuzzyComp(lacticReq.m_stockInOtherMeasures[0].quantity, 0.100, tolerance));
    QVERIFY(!lacticReq.canCompare());
    QVERIFY(!lacticReq.minimumToBuy());
 
@@ -2426,9 +2429,9 @@ void RecipeCalcTests::testStockCheck() {
    // sum of mass and volume.
    //
    makePurchase.template operator()<StockPurchaseMisc>(
-      *lacticAcid, Measurement::Amount{0.25, Measurement::Units::liters}, asOf, std::nullopt
+      *lacticAcid, Measurement::Amount{0.25, Measurement::Units::liters}, intendedUseDate, std::nullopt
    );
-   QList<IngredientRequirement> const miscsAfter = IngredientRequirement::calculate<Misc>(*recipe, 1.0, asOf);
+   QList<IngredientRequirement> const miscsAfter = IngredientRequirement::calculate<Misc>(*recipe, 1.0, intendedUseDate);
    QCOMPARE(miscsAfter.size(), 2);
    QVERIFY(miscsAfter[1].canCompare());
    QVERIFY(fuzzyComp(miscsAfter[1].minimumToBuy()->quantity, 0.0, tolerance));
@@ -2443,11 +2446,11 @@ void RecipeCalcTests::testStockCheck() {
    //
    // Yeast: 1 packet needed, 2 in stock => buy nothing
    //
-   QList<IngredientRequirement> const yeasts = IngredientRequirement::calculate<Yeast>(*recipe, 1.0, asOf);
+   QList<IngredientRequirement> const yeasts = IngredientRequirement::calculate<Yeast>(*recipe, 1.0, intendedUseDate);
    QCOMPARE(yeasts.size(), 1);
-   QVERIFY(yeasts[0].needed.unit == &Measurement::Units::numberOf);
-   QVERIFY(fuzzyComp(yeasts[0].needed.quantity     , 1.0, tolerance));
-   QVERIFY(fuzzyComp(yeasts[0].stock.total.quantity, 2.0, tolerance));
+   QVERIFY(yeasts[0].m_needed.unit == &Measurement::Units::numberOf);
+   QVERIFY(fuzzyComp(yeasts[0].m_needed.quantity     , 1.0, tolerance));
+   QVERIFY(fuzzyComp(yeasts[0].m_stock.total.quantity, 2.0, tolerance));
    QVERIFY(fuzzyComp(yeasts[0].minimumToBuy()->quantity, 0.0, tolerance));
 
    //
@@ -2552,6 +2555,259 @@ void RecipeCalcTests::testStockCheck() {
    // Lactic acid has stock by mass and by volume, so it gets two rows
    QCOMPARE(inventoryHtml.count("Stock Check Lactic Acid"), 2);
    QVERIFY(inventoryHtml.contains(Measurement::displayAmount(Measurement::Amount{4.0, Measurement::Units::kilograms})));
+
+   return;
+}
+
+
+void RecipeCalcTests::testBrewReadyBeers() {
+   //
+   // As in testStockCheck, we use our own ingredients (with names no other test or the default data will have), so
+   // that stock from other tests doesn't affect the results.
+   //
+   QDate const intendedUseDate{2026, 6, 1};
+   QDate const longAgo{2025, 1, 1};
+   QDate const expiredDate{2026, 1, 1};
+   QDate const futureDate{2027, 1, 1};
+   double const tolerance = 0.0000001;
+
+   //
+   // Ingredients.  Note the differently-numbered and differently-cased copies of some of them, as would typically result
+   // from importing recipes from files.
+   //
+   auto cascade        = std::make_shared<Hop        >("BRB Cascade"    );
+   auto cascade1       = std::make_shared<Hop        >("BRB Cascade (1)");
+   auto cascade2       = std::make_shared<Hop        >("brb cascade (2)");
+   auto saaz           = std::make_shared<Hop        >("BRB Saaz"       );
+   auto pilsner        = std::make_shared<Fermentable>("BRB Pilsner"    );
+   auto rye            = std::make_shared<Fermentable>("BRB Rye"        );
+   auto gypsum         = std::make_shared<Misc       >("BRB Gypsum"     );
+   auto gypsum1        = std::make_shared<Misc       >("BRB Gypsum (1)" );
+   auto unobtainium    = std::make_shared<Misc       >("BRB Unobtainium");
+   gypsum->setAssumeAlwaysOnHand(true);
+   for (auto hop : {cascade, cascade1, cascade2, saaz}) {
+      ObjectStoreWrapper::insert(hop);
+   }
+   for (auto fermentable : {pilsner, rye}) {
+      ObjectStoreWrapper::insert(fermentable);
+   }
+   for (auto misc : {gypsum, gypsum1, unobtainium}) {
+      ObjectStoreWrapper::insert(misc);
+   }
+
+   //
+   // Stock
+   //
+   //    BRB Cascade:     100 g
+   //    brb cascade (2):  20 g
+   //    BRB Saaz:         20 g on hand + 100 g on order
+   //    BRB Pilsner:       5 kg, of which 3 kg is past its best before date
+   //    Everything else:   none
+   //
+   auto makePurchase = []<class StockPurchaseClass, class IngredientClass>(IngredientClass & ingredient,
+                                                                           Measurement::Amount const & amount,
+                                                                           std::optional<QDate> const dateBestBefore) {
+      auto purchase = std::make_shared<StockPurchaseClass>();
+      purchase->setIngredient(ingredient);
+      purchase->setAmount(amount);
+      purchase->setDateReceived(QDate{2025, 1, 1});
+      purchase->setDateBestBefore(dateBestBefore);
+      ObjectStoreWrapper::insert(purchase);
+      return purchase;
+   };
+   makePurchase.template operator()<StockPurchaseHop        >(*cascade , Measurement::Amount{0.100, Measurement::Units::kilograms}, futureDate );
+   makePurchase.template operator()<StockPurchaseHop        >(*cascade2, Measurement::Amount{0.020, Measurement::Units::kilograms}, futureDate );
+   makePurchase.template operator()<StockPurchaseHop        >(*saaz    , Measurement::Amount{0.020, Measurement::Units::kilograms}, futureDate );
+   makePurchase.template operator()<StockPurchaseFermentable>(*pilsner , Measurement::Amount{3.0  , Measurement::Units::kilograms}, expiredDate);
+   makePurchase.template operator()<StockPurchaseFermentable>(*pilsner , Measurement::Amount{2.0  , Measurement::Units::kilograms}, futureDate );
+   {
+      // On order -- ie ordered but nothing received yet (see StockPurchaseBase::isOnOrder)
+      auto saazOrder = std::make_shared<StockPurchaseHop>();
+      saazOrder->setIngredient(*saaz);
+      saazOrder->setAmount(Measurement::Amount{0.0, Measurement::Units::kilograms});
+      saazOrder->setAmountOrdered(Measurement::Amount{0.100, Measurement::Units::kilograms});
+      saazOrder->setDateOrdered(longAgo);
+      ObjectStoreWrapper::insert(saazOrder);
+      QVERIFY(saazOrder->isOnOrder());
+   }
+
+   //
+   // The overview should give exactly the same results as looking up each ingredient individually
+   //
+   StockOverview const stockOverview{intendedUseDate};
+   {
+      auto const individually = StockPurchaseFermentable::getStockByMeasure(*pilsner, intendedUseDate);
+      auto const fromOverview = stockOverview.stockTotal<Fermentable>(pilsner).byMeasure();
+      QCOMPARE(fromOverview.keys(), individually.keys());
+      StockSummary const & lhs = fromOverview.value(Measurement::PhysicalQuantity::Mass);
+      StockSummary const & rhs = individually.value(Measurement::PhysicalQuantity::Mass);
+      QVERIFY(fuzzyComp(lhs.total  .quantity, rhs.total  .quantity, tolerance));
+      QVERIFY(fuzzyComp(lhs.expired.quantity, rhs.expired.quantity, tolerance));
+      QVERIFY(fuzzyComp(lhs.total  .quantity, 5.0                 , tolerance));
+      QVERIFY(fuzzyComp(lhs.expired.quantity, 3.0                 , tolerance));
+      auto const saazFromOverview = stockOverview.stockTotal<Hop>(saaz).byMeasure();
+      QVERIFY(fuzzyComp(saazFromOverview.value(Measurement::PhysicalQuantity::Mass).total  .quantity, 0.020, tolerance));
+      QVERIFY(fuzzyComp(saazFromOverview.value(Measurement::PhysicalQuantity::Mass).onOrder.quantity, 0.100, tolerance));
+   }
+
+   // Name matching ignores case and differentiator numbers, and always puts the ingredient itself first
+   {
+      auto const exact  = stockOverview.matchingIngredients<Hop>(cascade1, StockMatching::ExactIngredient);
+      auto const byName = stockOverview.matchingIngredients<Hop>(cascade1, StockMatching::ByName         );
+      QCOMPARE(exact.size(), 1);
+      QCOMPARE(byName.size(), 3);
+      QVERIFY(byName.first() == cascade1);
+      QVERIFY(byName.contains(cascade));
+      QVERIFY(byName.contains(cascade2));
+      QVERIFY(!byName.contains(saaz));
+   }
+
+   auto addToRecipe = []<class RecipeAdditionClass, class IngredientClass>(Recipe & rec,
+                                                                           IngredientClass & ingredient,
+                                                                           double const quantity) {
+      auto addition = std::make_shared<RecipeAdditionClass>(rec, ingredient);
+      addition->setQuantity(quantity);
+      addition->setMeasure(Measurement::PhysicalQuantity::Mass);
+      rec.addAddition(addition);
+      return;
+   };
+   auto makeRecipe = [](QString const & name) {
+      auto recipe = std::make_shared<Recipe>(name);
+      ObjectStoreWrapper::insert(recipe);
+      return recipe;
+   };
+
+   //
+   // Recipe A uses 50 g of "BRB Cascade (1)", which has no stock of its own, but "BRB Cascade" does.  It also uses
+   // "BRB Gypsum (1)", which has no stock, but "BRB Gypsum" is set to "assume always on hand".
+   //
+   auto recipeA = makeRecipe("BRB Recipe A");
+   addToRecipe.template operator()<RecipeAdditionHop >(*recipeA, *cascade1, 0.050);
+   addToRecipe.template operator()<RecipeAdditionMisc>(*recipeA, *gypsum1 , 0.005);
+   {
+      RecipeStockStatus const exact  = RecipeStockStatus::check(recipeA, stockOverview, StockMatching::ExactIngredient);
+      RecipeStockStatus const byName = RecipeStockStatus::check(recipeA, stockOverview, StockMatching::ByName         );
+      QVERIFY(exact.m_status == RecipeStockStatus::Status::CannotBrew);
+      QCOMPARE(exact.m_missing.size(), 2);
+      QVERIFY(byName.m_status == RecipeStockStatus::Status::CanBrew);
+      QCOMPARE(byName.m_missing.size(), 0);
+
+      QList<IngredientRequirement> const hops =
+         IngredientRequirement::calculate<Hop>(QList<RecipeMultiple>{{recipeA.get(), 1.0}}, stockOverview, StockMatching::ByName);
+      QCOMPARE(hops.size(), 1);
+      // 100 g of "BRB Cascade" plus 20 g of "brb cascade (2)"
+      QVERIFY(fuzzyComp(hops[0].m_stock.total.quantity, 0.120, tolerance));
+      QCOMPARE(hops[0].m_otherIngredientsWithStock.size(), 2);
+      QVERIFY(hops[0].m_otherIngredientsWithStock.contains(cascade));
+      QVERIFY(hops[0].m_otherIngredientsWithStock.contains(cascade2));
+      QCOMPARE(hops[0].m_matchingIngredients.size(), 3);
+
+      QList<IngredientRequirement> const miscs =
+         IngredientRequirement::calculate<Misc>(QList<RecipeMultiple>{{recipeA.get(), 1.0}}, stockOverview, StockMatching::ByName);
+      QCOMPARE(miscs.size(), 1);
+      QVERIFY(miscs[0].isAssumedAlwaysOnHand());
+      QVERIFY(miscs[0].canCompare());
+      QVERIFY(fuzzyComp(miscs[0].minimumToBuy()->quantity, 0.0, tolerance));
+      QList<IngredientRequirement> const miscsExact =
+         IngredientRequirement::calculate<Misc>(QList<RecipeMultiple>{{recipeA.get(), 1.0}}, stockOverview, StockMatching::ExactIngredient);
+      QVERIFY(!miscsExact[0].isAssumedAlwaysOnHand());
+   }
+
+   //
+   // Recipe B uses 80 g of "BRB Cascade" and 50 g of "BRB Cascade (1)".  With name matching, these must be added
+   // together (130 g needed against 120 g in stock), not each compared with the same 120 g.  It also uses 4 kg of
+   // "BRB Pilsner", which we have, but only by using some that is past its best before date.
+   //
+   auto recipeB = makeRecipe("BRB Recipe B");
+   addToRecipe.template operator()<RecipeAdditionHop        >(*recipeB, *cascade , 0.080);
+   addToRecipe.template operator()<RecipeAdditionHop        >(*recipeB, *cascade1, 0.050);
+   addToRecipe.template operator()<RecipeAdditionFermentable>(*recipeB, *pilsner , 4.0  );
+   {
+      QList<IngredientRequirement> const hops =
+         IngredientRequirement::calculate<Hop>(QList<RecipeMultiple>{{recipeB.get(), 1.0}}, stockOverview, StockMatching::ByName);
+      QCOMPARE(hops.size(), 1);
+      QVERIFY(fuzzyComp(hops[0].m_needed.quantity, 0.130, tolerance));
+      QVERIFY(fuzzyComp(hops[0].minimumToBuy()->quantity, 0.010, tolerance));
+      QList<IngredientRequirement> const hopsExact =
+         IngredientRequirement::calculate<Hop>(QList<RecipeMultiple>{{recipeB.get(), 1.0}}, stockOverview, StockMatching::ExactIngredient);
+      QCOMPARE(hopsExact.size(), 2);
+      // Where the recipe uses both "BRB Cascade" and "BRB Cascade (1)", we show the plain name
+      QVERIFY(hops[0].m_ingredient == cascade);
+      QCOMPARE(hops[0].otherIngredientsWithStockNames(), QStringList{"brb cascade (2)"});
+
+      RecipeStockStatus const byName = RecipeStockStatus::check(recipeB, stockOverview, StockMatching::ByName);
+      QVERIFY(byName.m_status == RecipeStockStatus::Status::CannotBrew);
+      QCOMPARE(byName.m_missing.size(), 1);
+      QCOMPARE(byName.m_usingExpiredStock.size(), 1);
+      QVERIFY(byName.m_usingExpiredStock[0].m_ingredient == pilsner);
+   }
+
+   //
+   // Recipe C uses 50 g of "BRB Saaz": only 20 g on hand, but another 100 g on order.  And 2 kg of "BRB Pilsner",
+   // which doesn't need any of the expired stock.
+   //
+   auto recipeC = makeRecipe("BRB Recipe C");
+   addToRecipe.template operator()<RecipeAdditionHop        >(*recipeC, *saaz   , 0.050);
+   addToRecipe.template operator()<RecipeAdditionFermentable>(*recipeC, *pilsner, 2.0  );
+   {
+      RecipeStockStatus const status = RecipeStockStatus::check(recipeC, stockOverview, StockMatching::ByName);
+      QVERIFY(status.m_status == RecipeStockStatus::Status::CanBrewOnceOrdersArrive);
+      QCOMPARE(status.m_awaitingOrders.size(), 1);
+      QCOMPARE(status.m_usingExpiredStock.size(), 0);
+   }
+
+   //
+   // Recipe D needs two things we don't have at all: "BRB Rye" and "BRB Unobtainium"
+   //
+   auto recipeD = makeRecipe("BRB Recipe D");
+   addToRecipe.template operator()<RecipeAdditionFermentable>(*recipeD, *rye        , 1.0  );
+   addToRecipe.template operator()<RecipeAdditionMisc       >(*recipeD, *unobtainium, 0.001);
+
+   //
+   // Recipe E would be brewable, but is deleted.  Recipe F would be brewable, but is a prior version (ancestor) of
+   // recipe G.  Recipe G is locked, but that doesn't stop us brewing it.
+   //
+   auto recipeE = makeRecipe("BRB Recipe E");
+   addToRecipe.template operator()<RecipeAdditionHop>(*recipeE, *cascade, 0.010);
+   recipeE->setDeleted(true);
+   auto recipeF = makeRecipe("BRB Recipe F");
+   addToRecipe.template operator()<RecipeAdditionHop>(*recipeF, *cascade, 0.010);
+   auto recipeG = makeRecipe("BRB Recipe G");
+   addToRecipe.template operator()<RecipeAdditionHop>(*recipeG, *cascade, 0.010);
+   recipeG->setAncestorId(recipeF->key());
+   recipeG->setLocked(true);
+
+   //
+   // Now check all recipes.  The test database will have other recipes too, so we just look at ours.
+   //
+   QList<RecipeStockStatus> const all = RecipeStockStatus::checkAllRecipes(StockMatching::ByName, intendedUseDate);
+   auto positionOf = [&all](Recipe const * recipe) -> qsizetype {
+      for (qsizetype ii = 0; ii < all.size(); ++ii) {
+         if (all[ii].m_recipe.get() == recipe) {
+            return ii;
+         }
+      }
+      return -1;
+   };
+   qsizetype const positionA = positionOf(recipeA.get());
+   qsizetype const positionB = positionOf(recipeB.get());
+   qsizetype const positionC = positionOf(recipeC.get());
+   qsizetype const positionD = positionOf(recipeD.get());
+   qsizetype const positionG = positionOf(recipeG.get());
+   QVERIFY(positionA >= 0);
+   QVERIFY(positionB >= 0);
+   QVERIFY(positionC >= 0);
+   QVERIFY(positionD >= 0);
+   QVERIFY(positionG >= 0);
+   QCOMPARE(positionOf(recipeE.get()), -1);
+   QCOMPARE(positionOf(recipeF.get()), -1);
+   // Can brew (A, G), then can brew once orders arrive (C), then can't brew, fewest missing first (B then D)
+   QVERIFY(positionA < positionC);
+   QVERIFY(positionG < positionC);
+   QVERIFY(positionC < positionB);
+   QVERIFY(positionB < positionD);
+   QVERIFY(all[positionG].m_status == RecipeStockStatus::Status::CanBrew);
+   QCOMPARE(all[positionD].m_missing.size(), 2);
 
    return;
 }
@@ -2905,6 +3161,79 @@ void RecipeCalcTests::testPreBoilEfficiency() {
    BrewLog::calculateMissingPreBoilEfficiencies();
    QVERIFY(fuzzyComp(brewLog->computedPreBoilEfficiency_pct(), 324.6 / 4.95, 0.1));
    QCOMPARE(otherBrewLog->computedPreBoilEfficiency_pct(), 12.3);
+   return;
+}
+
+void RecipeCalcTests::testBrewLogAbv() {
+   RecipeUtils::SuspendRecipeVersioning suspendRecipeVersioning;
+
+   double constexpr tolerance = 0.01;
+
+   auto grain = std::make_shared<Fermentable>("Brew log ABV test grain");
+   grain->setType(Fermentable::Type::Grain);
+   grain->setFineGrindYield_pct(80.0);
+   ObjectStoreWrapper::insert(grain);
+
+   auto recipe = std::make_shared<Recipe>("Brew log ABV test recipe");
+   ObjectStoreWrapper::insert(recipe);
+   recipe->setBatchSize_l(20.0);
+   recipe->setEfficiency_pct(75.0);
+   auto grainAddition = std::make_shared<RecipeAdditionFermentable>(*recipe, *grain);
+   grainAddition->setStage(RecipeAddition::Stage::Mash);
+   grainAddition->setQuantity(4.5);
+   recipe->addAddition(grainAddition);
+   auto yeast = std::make_shared<Yeast>("Brew log ABV test yeast");
+   ObjectStoreWrapper::insert(yeast);
+   auto yeastAddition = std::make_shared<RecipeAdditionYeast>(*recipe, *yeast);
+   yeastAddition->setStage(RecipeAddition::Stage::Fermentation);
+   yeastAddition->setAttenuation_pct(80.0);
+   recipe->addAddition(yeastAddition);
+   double const recipeAbv_pct = recipe->ABV_pct();
+   QVERIFY2(recipeAbv_pct > 3.0, "Test set-up should give a real ABV");
+
+   auto brewLog = std::make_shared<BrewLog>(*recipe);
+   brewLog->populateNote(recipe.get());
+   ObjectStoreWrapper::insert(brewLog);
+   QVERIFY(fuzzyComp(brewLog->expectedAlcoholByVolume_pct(), recipeAbv_pct, tolerance));
+   QVERIFY(fuzzyComp(brewLog->forecastAlcoholByVolume_pct(), recipeAbv_pct, tolerance));
+
+   //
+   // Use some round numbers so that we can work out the answers by hand.  OG 1.050 and FG 1.010 is 80% attenuation.  We
+   // deliberately use a different figure for the yeast, as we'd have if the recipe's FG calculation were using the mash
+   // profile.
+   //
+   // If the measured OG is 1.060, then 80% attenuation means FG will be 1.012.  That's a difference of 48 points, for
+   // which the factor in the HMRC table is 0.131, so ABV = 48 × 0.131 = 6.29%.
+   //
+   brewLog->setExpectedOriginalGravity_sg(1.050);
+   brewLog->setExpectedFinalGravity_sg   (1.010);
+   brewLog->setExpectedAttenuation_pct   (75.0 );
+   brewLog->setMeasuredOriginalGravity_sg(1.060);
+   QVERIFY(fuzzyComp(brewLog->forecastAlcoholByVolume_pct(), 6.29         , tolerance));
+   QVERIFY(fuzzyComp(brewLog->expectedAlcoholByVolume_pct(), recipeAbv_pct, tolerance));
+
+   // If we haven't measured OG, then the best forecast is what the recipe says
+   brewLog->setMeasuredOriginalGravity_sg(0.0);
+   QVERIFY(fuzzyComp(brewLog->forecastAlcoholByVolume_pct(), recipeAbv_pct, tolerance));
+
+   // If we don't have the expected gravities (eg a BeerXML file that doesn't have them), then we do use the yeast's
+   // attenuation: 75% of 60 points is 45 points, for which the factor is 0.130, giving 5.85%.
+   brewLog->setMeasuredOriginalGravity_sg(1.060);
+   brewLog->setExpectedFinalGravity_sg(0.0);
+   QVERIFY(fuzzyComp(brewLog->forecastAlcoholByVolume_pct(), 5.85, tolerance));
+   brewLog->setExpectedFinalGravity_sg(1.010);
+
+   //
+   // This is what happens on start-up after upgrading a database from an earlier version.  Only missing values should
+   // be calculated.  40 points × 0.130 = 5.20%.
+   //
+   auto otherBrewLog = std::make_shared<BrewLog>(*brewLog);
+   ObjectStoreWrapper::insert(otherBrewLog);
+   brewLog->setExpectedAlcoholByVolume_pct(0.0);
+   otherBrewLog->setExpectedAlcoholByVolume_pct(12.3);
+   BrewLog::calculateMissingExpectedAbvs();
+   QVERIFY(fuzzyComp(brewLog->expectedAlcoholByVolume_pct(), 5.20, tolerance));
+   QCOMPARE(otherBrewLog->expectedAlcoholByVolume_pct(), 12.3);
    return;
 }
 
@@ -5193,5 +5522,150 @@ void RecipeCalcTests::testPrimingSugar() {
    }
    primingSugar->setStage(RecipeAddition::Stage::Packaging);
    QCOMPARE(recipe->og(), og);
+   return;
+}
+
+void RecipeCalcTests::testGrainInMash() {
+   double constexpr thickness_LKg = 2.7;
+   double constexpr tolerance     = 0.0001;
+   using Type  = Fermentable::Type;
+   using Stage = RecipeAddition::Stage;
+
+   auto recipe = std::make_shared<Recipe>("Grain in mash test recipe");
+   ObjectStoreWrapper::insert(recipe);
+   recipe->setBatchSize_l(20.0);
+   recipe->nonOptBoil()->setPreBoilSize_l(25.0);
+
+   auto addFermentable = [&](QString const & name, Type const type, Stage const stage, double const mass_kg) {
+      auto fermentable = std::make_shared<Fermentable>(name);
+      fermentable->setType(type);
+      fermentable->setFineGrindYield_pct(70.0);
+      ObjectStoreWrapper::insert(fermentable);
+      auto addition = std::make_shared<RecipeAdditionFermentable>(name);
+      addition->setFermentable(fermentable.get());
+      addition->setStage(stage);
+      addition->setMeasure(Measurement::PhysicalQuantity::Mass);
+      addition->setQuantity(mass_kg);
+      recipe->addAddition(addition);
+      return fermentable;
+   };
+
+   addFermentable("Grain in mash test malt", Type::Grain, Stage::Mash, 4.0);
+   QVERIFY(fuzzyComp(recipe->grainsInMash_kg(), 4.0, tolerance));
+   double const maltStrikeWater_l = recipe->targetStrikeWater_l(thickness_LKg);
+   double const maltTotalWater_l  = recipe->targetTotalMashVol_l();
+
+   //
+   // 1 kg of flaked oats needs the same water whichever of the two types it has
+   //
+   auto const flakedOats = addFermentable("Grain in mash test flaked oats", Type::Other_Adjunct, Stage::Mash, 1.0);
+   for (auto const type : {Type::Other_Adjunct, Type::Grain}) {
+      flakedOats->setType(type);
+      QVERIFY(fuzzyComp(recipe->grainsInMash_kg(), 5.0, tolerance));
+      QVERIFY(fuzzyComp(recipe->grains_kg      (), 5.0, tolerance));
+      QVERIFY(fuzzyComp(recipe->targetStrikeWater_l(thickness_LKg), maltStrikeWater_l + thickness_LKg, tolerance));
+      QVERIFY(fuzzyComp(recipe->targetTotalMashVol_l(),
+                        maltTotalWater_l + PhysicalConstants::grainAbsorption_Lkg,
+                        tolerance));
+   }
+
+   //
+   // Things that dissolve don't count, even if they are in the mash
+   //
+   for (auto const type : {Type::Sugar, Type::Extract, Type::Dry_Extract, Type::Fruit, Type::Juice, Type::Honey}) {
+      addFermentable(QString{"Grain in mash test type %1"}.arg(static_cast<int>(type)), type, Stage::Mash, 0.5);
+      QVERIFY2(fuzzyComp(recipe->grainsInMash_kg(), 5.0, tolerance),
+               qPrintable(Fermentable::typeStringMapping[type]));
+   }
+
+   //
+   // Grain that isn't in the mash only counts towards the total
+   //
+   addFermentable("Grain in mash test late oats", Type::Other_Adjunct, Stage::Boil, 0.3);
+   QVERIFY(fuzzyComp(recipe->grainsInMash_kg(), 5.0, tolerance));
+   QVERIFY(fuzzyComp(recipe->grains_kg      (), 5.3, tolerance));
+   return;
+}
+
+void RecipeCalcTests::testIngredientTotals() {
+   double constexpr tolerance = 0.0001;
+   using Stage = RecipeAddition::Stage;
+
+   auto recipe = std::make_shared<Recipe>("Ingredient totals test recipe");
+   ObjectStoreWrapper::insert(recipe);
+   recipe->setBatchSize_l(20.0);
+
+   QVERIFY(fuzzyComp(recipe->totalFermentables_kg(), 0.0, tolerance));
+   QVERIFY(RecipeUtils::describeHopTotals(*recipe).isEmpty());
+
+   //
+   // The total for fermentables includes everything, whatever its type and whenever it is added.  Things measured by volume
+   // are converted.
+   //
+   auto addFermentable = [&](Fermentable::Type const type,
+                             Stage const stage,
+                             double const quantity,
+                             Measurement::PhysicalQuantity const measure) {
+      auto const name = QString{"Ingredient totals test %1"}.arg(Fermentable::typeStringMapping[type]);
+      auto fermentable = std::make_shared<Fermentable>(name);
+      fermentable->setType(type);
+      fermentable->setFineGrindYield_pct(75.0);
+      ObjectStoreWrapper::insert(fermentable);
+      auto addition = std::make_shared<RecipeAdditionFermentable>(name);
+      addition->setFermentable(fermentable.get());
+      addition->setStage(stage);
+      addition->setMeasure(measure);
+      addition->setQuantity(quantity);
+      return recipe->addAddition(addition);
+   };
+   auto const grain =
+      addFermentable(Fermentable::Type::Grain  , Stage::Mash     , 5.0, Measurement::PhysicalQuantity::Mass  );
+   addFermentable(   Fermentable::Type::Sugar  , Stage::Packaging, 0.1, Measurement::PhysicalQuantity::Mass  );
+   addFermentable(   Fermentable::Type::Extract, Stage::Boil     , 1.0, Measurement::PhysicalQuantity::Volume);
+   QVERIFY(fuzzyComp(recipe->totalFermentables_kg(),
+                     5.1 + PhysicalConstants::Density::liquidExtract_kgL,
+                     tolerance));
+   QVERIFY(fuzzyComp(recipe->grainsInMash_kg(), 5.0, tolerance));
+   grain->setQuantity(4.0);
+   QVERIFY(fuzzyComp(recipe->totalFermentables_kg(),
+                     4.1 + PhysicalConstants::Density::liquidExtract_kgL,
+                     tolerance));
+
+   //
+   // For hops, we keep mass and volume separate, and say how much is dry hop
+   //
+   auto hop = std::make_shared<Hop>("Ingredient totals test hop");
+   hop->setAlpha_pct(10.0);
+   ObjectStoreWrapper::insert(hop);
+   auto addHop = [&](Stage const stage, double const quantity, Measurement::PhysicalQuantity const measure) {
+      auto addition = std::make_shared<RecipeAdditionHop>(hop->name());
+      addition->setHop(hop.get());
+      addition->setStage(stage);
+      addition->setMeasure(measure);
+      addition->setQuantity(quantity);
+      recipe->addAddition(addition);
+      return;
+   };
+   auto const grams       = [](double const val) {
+      return Measurement::displayAmount(Measurement::Amount{val / 1000.0, Measurement::Units::kilograms}, 1);
+   };
+   auto const milliliters = [](double const val) {
+      return Measurement::displayAmount(Measurement::Amount{val / 1000.0, Measurement::Units::liters}, 1);
+   };
+
+   addHop(Stage::Boil, 0.070, Measurement::PhysicalQuantity::Mass);
+   QCOMPARE(RecipeUtils::describeHopTotals(*recipe), grams(70.0));
+
+   addHop(Stage::Fermentation, 0.040, Measurement::PhysicalQuantity::Mass);
+   addHop(Stage::Packaging   , 0.010, Measurement::PhysicalQuantity::Mass);
+   auto const totals = RecipeUtils::hopTotals(*recipe);
+   QVERIFY(fuzzyComp(totals.mass_kg  , 0.120, tolerance));
+   QVERIFY(fuzzyComp(totals.dryHop_kg, 0.050, tolerance));
+   QVERIFY(fuzzyComp(totals.volume_l , 0.0  , tolerance));
+   QCOMPARE(RecipeUtils::describeHopTotals(*recipe), QString("%1 (%2 dry hop)").arg(grams(120.0), grams(50.0)));
+
+   addHop(Stage::Boil, 0.005, Measurement::PhysicalQuantity::Volume);
+   QCOMPARE(RecipeUtils::describeHopTotals(*recipe),
+            QString("%1 (%2 dry hop) + %3").arg(grams(120.0), grams(50.0), milliliters(5.0)));
    return;
 }

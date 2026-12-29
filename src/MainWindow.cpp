@@ -79,12 +79,14 @@
 #include "Application.h"
 #include "BrewLogWidget.h"
 #include "BeerColorWidget.h"
+#include "BrewReadyBeersWindow.h"
 #include "BtDatePopup.h"
 #include "BtHorizontalTabs.h"
 #include "BtTabWidget.h"
 #include "HelpDialog.h"
 #include "Html.h"
 #include "Localization.h"
+#include "MashAutoAdjuster.h"
 #include "OptionDialog.h"
 #include "PrintAndPreviewDialog.h"
 #include "RangedSlider.h"
@@ -423,6 +425,8 @@ public:
       m_aboutDialog                = std::make_unique<AboutDialog               >(&m_self);
       m_helpDialog                 = std::make_unique<HelpDialog                >(&m_self);
       m_stockWindow                = std::make_unique<StockWindow               >(&m_self);
+      // No parent -- see comment in BrewReadyBeersWindow.h
+      m_brewReadyBeersWindow       = std::make_unique<BrewReadyBeersWindow      >(nullptr);
       m_optionDialog               = std::make_unique<OptionDialog              >(&m_self);
       m_recipeScaler               = std::make_unique<ScaleRecipeTool           >(&m_self);
       m_recipeFormatter            = std::make_unique<RecipeFormatter           >(&m_self);
@@ -585,6 +589,79 @@ public:
       label.setText(summary.join(MainWindow::tr(" · ")));
       label.setToolTip(toolTip);
       steps.setEnabled(lockReason == RecipeUtils::LockReason::NotLocked);
+      return;
+   }
+
+   /**
+    * \brief Show the strike water for the current Recipe's Mash and, if that isn't right for the recipe, what we would
+    *        suggest instead -- see \c MashAutoAdjuster::strikeWater.
+    *
+    *        Should be called whenever the Recipe changes.  Not everything that affects the strike water changes one of
+    *        the Recipe's calculated values (eg the initial grain temperature on the Mash only affects the strike water
+    *        temperature), so we also watch the Mash and the Equipment directly.
+    */
+   void updateStrikeWater() {
+      QObject::disconnect(this->m_strikeWaterMashConnection     );
+      QObject::disconnect(this->m_strikeWaterEquipmentConnection);
+
+      QLabel & label = *this->m_self.label_strikeWater;
+      if (!this->m_recipeObs) {
+         label.clear();
+         label.setToolTip("");
+         return;
+      }
+      auto update = [this]([[maybe_unused]] QMetaProperty prop, [[maybe_unused]] QVariant val) {
+         this->updateStrikeWater();
+         return;
+      };
+      if (auto const mash = this->m_recipeObs->mash(); mash) {
+         this->m_strikeWaterMashConnection =
+            this->m_self.connect(mash.get(), &NamedEntity::changed, &this->m_self, update);
+      }
+      if (auto const equipment = this->m_recipeObs->equipment(); equipment) {
+         this->m_strikeWaterEquipmentConnection =
+            this->m_self.connect(equipment.get(), &NamedEntity::changed, &this->m_self, update);
+      }
+
+      auto const display = [](MashAutoAdjuster::StrikeWater::Values const & values) -> QString {
+         QString const amount = values.amount_l ?
+            Measurement::displayAmount(Measurement::Amount{*values.amount_l, Measurement::Units::liters}, 1) : QString{};
+         QString const temp = values.temp_c ?
+            Measurement::displayAmount(Measurement::Amount{*values.temp_c, Measurement::Units::celsius}, 1) : QString{};
+         return amount.isEmpty() ? temp : temp.isEmpty() ? amount : MainWindow::tr("%1 at %2").arg(amount, temp);
+      };
+
+      auto const strikeWater = MashAutoAdjuster::strikeWater(*this->m_recipeObs);
+      QString const actual    = strikeWater ? display(strikeWater->actual) : QString{};
+      QString const suggested = strikeWater && strikeWater->suggested ? display(*strikeWater->suggested) : QString{};
+
+      QString text = "";
+      if (!actual.isEmpty() && !suggested.isEmpty()) {
+         text = MainWindow::tr("Strike water: %1 (suggested: %2)").arg(actual, suggested);
+      } else if (!actual.isEmpty()) {
+         text = MainWindow::tr("Strike water: %1").arg(actual);
+      } else if (!suggested.isEmpty()) {
+         text = MainWindow::tr("Suggested strike water: %1").arg(suggested);
+      }
+      QString toolTip = "";
+      if (!text.isEmpty()) {
+         toolTip = MainWindow::tr("The water for the first step of the mash.");
+         if (!suggested.isEmpty()) {
+            toolTip += "  " + MainWindow::tr(
+               "The suggestion is based on the grain, equipment and mash thickness.  To use it, click Auto-Adjust in the "
+               "Mash Editor."
+            );
+         }
+      }
+      label.setText(text);
+      label.setToolTip(toolTip);
+      return;
+   }
+
+   //! \brief Show the total amount of hops in the current Recipe.  Should be called whenever the Recipe changes.
+   void updateTotalHops() {
+      QString const totalHops = this->m_recipeObs ? RecipeUtils::describeHopTotals(*this->m_recipeObs) : QString{};
+      this->m_self.label_totalHops->setText(totalHops.isEmpty() ? QString{} : MainWindow::tr("Total: %1").arg(totalHops));
       return;
    }
 
@@ -795,6 +872,8 @@ public:
          this->updateAllBrewLogTabTexts();
          this->updateIbuWarning();
          this->updateBatchSizeWarning();
+         this->updateStrikeWater();
+         this->updateTotalHops();
       }
       return;
    }
@@ -1271,6 +1350,11 @@ public:
    QMetaObject::Connection m_mashSharingConnection;
    QMetaObject::Connection m_boilSharingConnection;
    QMetaObject::Connection m_fermentationSharingConnection;
+
+   // See updateStrikeWater
+   QMetaObject::Connection m_strikeWaterMashConnection;
+   QMetaObject::Connection m_strikeWaterEquipmentConnection;
+
    std::unique_ptr<OgCorrectionTool     > m_ogCorrectionTool     ;
    std::unique_ptr<OptionDialog         > m_optionDialog         ;
    std::unique_ptr<PitchDialog          > m_pitchDialog          ;
@@ -1281,6 +1365,7 @@ public:
    std::unique_ptr<ScaleRecipeTool      > m_recipeScaler         ;
    std::unique_ptr<StrikeWaterDialog    > m_strikeWaterDialog    ;
    std::unique_ptr<StockWindow          > m_stockWindow          ;
+   std::unique_ptr<BrewReadyBeersWindow > m_brewReadyBeersWindow ;
    std::unique_ptr<TimerMainDialog      > m_timerMainDialog      ;
 
    QString highSS, lowSS, goodSS, boldSS; // Palette replacements
@@ -1295,6 +1380,9 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), pimpl{std::make_u
 
    // Need to call this parent class method to get all the widgets added (I think).
    this->setupUi(this);
+
+   // This only needs the actions created by setupUi
+   this->setupShortCuts();
 
    // Initialise smart labels etc early, but after call to this->setupUi() because otherwise member variables such as
    // label_name will not yet be set.
@@ -1312,6 +1400,8 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), pimpl{std::make_u
    SMART_FIELD_INIT(MainWindow, label_topUpKettle    , lineEdit_topUpKettle, Recipe, PropertyNames::Recipe::topUpKettle_l , 2);
    SMART_FIELD_INIT(MainWindow, label_boilTime       , value_boilTime      , Boil  , PropertyNames::Boil::boilTime_mins   , 0);
    SMART_FIELD_INIT(MainWindow, label_boilSg         , value_boilSg        , Recipe, PropertyNames::Recipe::boilGrav      , 3);
+   SMART_FIELD_INIT(MainWindow, label_totalFermentables, value_totalFermentables, Recipe, PropertyNames::Recipe::totalFermentables_kg, 2);
+   SMART_FIELD_INIT(MainWindow, label_grainsInMash   , value_grainsInMash  , Recipe, PropertyNames::Recipe::grainsInMash_kg, 2);
 
    SMART_FIELD_INIT_NO_SF(MainWindow, label_og       , Recipe, PropertyNames::Recipe::og         );
    SMART_FIELD_INIT_NO_SF(MainWindow, label_fg       , Recipe, PropertyNames::Recipe::fg         );
@@ -1421,8 +1511,6 @@ void MainWindow::initialiseAndMakeVisible() {
    this->pimpl->setupComboBoxes();
    // do all the work to configure the tables models and their proxies
    this->pimpl->setupTables();
-   // Create the keyboard shortcuts
-   this->setupShortCuts();
    // Once more with the context menus too
    this->pimpl->setupTreeViews();
    // do all the work for checkboxes (just one right now)
@@ -1505,11 +1593,32 @@ void MainWindow::DeleteMainWindow() {
 
 // Setup the keyboard shortcuts
 void MainWindow::setupShortCuts() {
-   this->actionNewRecipe->setShortcut(QKeySequence::New);
-   this->actionCopySelected->setShortcut(QKeySequence::Copy);
+   //
+   // Please add any new shortcuts here rather than in mainWindow.ui.  If they are in the .ui file, then (unless you
+   // remember to mark them notr="true") they are translatable strings, and we have had problems with translations that
+   // were not valid key sequences (eg "Crtl+Q"), or that were the usual shortcut for something else (eg Ctrl+S for
+   // Exit).
+   //
+   // Where there is a standard shortcut, we let Qt give us the right one for the platform.  See
+   // https://doc.qt.io/qt-6/qkeysequence.html#standard-shortcuts for what these are.  In particular, note that Redo is
+   // Ctrl+Y on Windows and Ctrl+Shift+Z elsewhere, so Ctrl+Y must not be used for anything else.
+   //
+   // (We don't use QKeySequence::Quit for Exit because it is not defined on Windows.)
+   //
+   this->actionNewRecipe     ->setShortcut(QKeySequence::New   );
+   this->actionPrint         ->setShortcut(QKeySequence::Print );
+   this->actionExit          ->setShortcut(Qt::CTRL | Qt::Key_Q);
+   this->actionCopySelected  ->setShortcut(QKeySequence::Copy  );
    this->actionDeleteSelected->setShortcut(QKeySequence::Delete);
-   this->actionUndo->setShortcut(QKeySequence::Undo);
-   this->actionRedo->setShortcut(QKeySequence::Redo);
+   this->actionUndo          ->setShortcut(QKeySequence::Undo  );
+   this->actionRedo          ->setShortcut(QKeySequence::Redo  );
+
+   this->actionEquipments  ->setShortcut(Qt::CTRL | Qt::Key_E);
+   this->actionStyles      ->setShortcut(Qt::CTRL | Qt::Key_T);
+   this->actionFermentables->setShortcut(Qt::CTRL | Qt::Key_F);
+   this->actionHops        ->setShortcut(Qt::CTRL | Qt::Key_H);
+   this->actionMiscs       ->setShortcut(Qt::CTRL | Qt::Key_M);
+   this->actionYeasts      ->setShortcut(Qt::CTRL | Qt::SHIFT | Qt::Key_Y);
    return;
 }
 
@@ -1722,6 +1831,7 @@ void MainWindow::restoreSavedState() {
 
    PersistentSettings::restoreGeometry(PersistentSettings::Names::geometry_optionsDialog, *this->pimpl->m_optionDialog);
    PersistentSettings::restoreGeometry(PersistentSettings::Names::geometry_stockWindow  , *this->pimpl->m_stockWindow);
+   PersistentSettings::restoreGeometry(PersistentSettings::Names::geometry_brewReadyBeersWindow, *this->pimpl->m_brewReadyBeersWindow);
    this->pimpl->m_stockWindow->restoreUiState();
    return;
 }
@@ -1785,6 +1895,30 @@ void MainWindow::setupTriggers() {
    connect(actionRefractometer_Tools       , &QAction::triggered, this->pimpl->m_refractoDialog.get()       , &QWidget::show                     ); // > Tools > Refractometer Tools
    connect(actionPitch_Rate_Calculator     , &QAction::triggered, this                                      , &MainWindow::showPitchDialog       ); // > Tools > Pitch Rate Calculator
    connect(actionTimers                    , &QAction::triggered, this->pimpl->m_timerMainDialog.get()      , &QWidget::show                     ); // > Tools > Timers
+   connect(actionBrewReadyBeers            , &QAction::triggered, this->pimpl->m_brewReadyBeersWindow.get() , &QWidget::show                     ); // > Tools > Brew-Ready Beers
+   //
+   // When the user double-clicks a recipe in the "Brew-Ready Beers" window, we show it on its Stock Check tab, using
+   // the same rule for matching stock to ingredients as in the window, so the two agree.
+   //
+   connect(this->pimpl->m_brewReadyBeersWindow.get(), &BrewReadyBeersWindow::recipeChosen, this, [this](Recipe * recipe) {
+      if (!recipe) {
+         return;
+      }
+      this->setTreeSelection(this->treeView_recipe->findElement(recipe));
+      this->setRecipe(recipe);
+      this->stockCheckWidget->setStockMatching(
+         this->pimpl->m_brewReadyBeersWindow->checkBox_matchByName->isChecked() ? StockMatching::ByName :
+                                                                                StockMatching::ExactIngredient
+      );
+      this->tabWidget_recipeView->setCurrentWidget(this->tab_stockCheck);
+      // Bring the main window to the front and give it focus, so the user can see the recipe they chose
+      if (this->isMinimized()) {
+         this->showNormal();
+      }
+      this->raise();
+      this->activateWindow();
+      return;
+   });
    connect(actionAncestors                 , &QAction::triggered, this                                      , &MainWindow::setAncestor           ); // > Tools > Ancestors
    connect(actionDeleteSelected            , &QAction::triggered, this                                      , &MainWindow::deleteSelected        );
    //
@@ -2160,6 +2294,8 @@ void MainWindow::showChanges(QMetaProperty* prop) {
    this->value_preBoilSize->setQuantity(boilSize);
    this->value_boilTime->setQuantity(this->pimpl->m_recipeObs->boil() ? this->pimpl->m_recipeObs->boil()->boilTime_mins() : 0.0);
    this->value_boilSg  ->setQuantity(this->pimpl->m_recipeObs->boilGrav());
+   this->value_totalFermentables->setQuantity(this->pimpl->m_recipeObs->totalFermentables_kg());
+   this->value_grainsInMash     ->setQuantity(this->pimpl->m_recipeObs->grainsInMash_kg     ());
    this->lineEdit_name      ->setCursorPosition(0);
    this->lineEdit_batchSize ->setCursorPosition(0);
    this->lineEdit_efficiency->setCursorPosition(0);
@@ -2207,6 +2343,8 @@ void MainWindow::showChanges(QMetaProperty* prop) {
 
    this->pimpl->updateIbuWarning();
    this->pimpl->updateBatchSizeWarning();
+   this->pimpl->updateStrikeWater();
+   this->pimpl->updateTotalHops();
 
    this->value_finalVolume->setQuantity(this->pimpl->m_recipeObs->finalVolume_l());
    this->value_packagedVolume->setQuantity(this->pimpl->m_recipeObs->packagedVolume_l());
@@ -3208,6 +3346,9 @@ void MainWindow::closeEvent(QCloseEvent* /*event*/) {
 
    PersistentSettings::saveGeometry(PersistentSettings::Names::geometry_optionsDialog, *this->pimpl->m_optionDialog);
    PersistentSettings::saveGeometry(PersistentSettings::Names::geometry_stockWindow  , *this->pimpl->m_stockWindow);
+   PersistentSettings::saveGeometry(PersistentSettings::Names::geometry_brewReadyBeersWindow, *this->pimpl->m_brewReadyBeersWindow);
+   // The Brew-Ready Beers window has no parent (see comment in BrewReadyBeersWindow.h) so won't close automatically
+   this->pimpl->m_brewReadyBeersWindow->close();
    this->pimpl->m_stockWindow->saveUiState();
 
    // After unloading the database, can't make any more queries to it, so first

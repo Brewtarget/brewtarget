@@ -75,6 +75,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/TimerListDialog.cpp
     ${repoDir}/src/TimerWidget.cpp
     ${repoDir}/src/WaterAutoAdjuster.cpp
+    ${repoDir}/src/BrewReadyBeersWindow.cpp
     ${repoDir}/src/calculations/Algorithms.cpp
     ${repoDir}/src/calculations/ColorMethods.cpp
     ${repoDir}/src/calculations/IbuMethods.cpp
@@ -154,6 +155,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/model/RecipeAdditionHop.cpp
     ${repoDir}/src/model/RecipeAdditionMisc.cpp
     ${repoDir}/src/model/RecipeAdditionYeast.cpp
+    ${repoDir}/src/model/RecipeStockStatus.cpp
     ${repoDir}/src/model/RecipeUtils.cpp
     ${repoDir}/src/model/Step.cpp
     ${repoDir}/src/model/StepExtended.cpp
@@ -162,6 +164,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/model/StockPurchaseHop.cpp
     ${repoDir}/src/model/StockPurchaseMisc.cpp
     ${repoDir}/src/model/StockPurchaseYeast.cpp
+    ${repoDir}/src/model/StockOverview.cpp
     ${repoDir}/src/model/StockUse.cpp
     ${repoDir}/src/model/StockUseIngredient.cpp
     ${repoDir}/src/model/Style.cpp
@@ -207,6 +210,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/qtModels/tableModels/StockUseYeastTableModel.cpp
     ${repoDir}/src/qtModels/tableModels/StyleTableModel.cpp
     ${repoDir}/src/qtModels/tableModels/WaterTableModel.cpp
+    ${repoDir}/src/qtModels/tableModels/BrewReadyBeersTableModel.cpp
     ${repoDir}/src/qtModels/tableModels/YeastTableModel.cpp
     ${repoDir}/src/serialization/ImportExport.cpp
     ${repoDir}/src/serialization/json/JsonCoding.cpp
@@ -311,6 +315,7 @@ set(unitTestFiles_cpp
     ${repoDir}/src/unitTests/DatabaseTests.cpp
     ${repoDir}/src/unitTests/LargeFileImportTests.cpp
     ${repoDir}/src/unitTests/LocalizationTests.cpp
+    ${repoDir}/src/unitTests/MainWindowTests.cpp
     ${repoDir}/src/unitTests/MashAutoAdjusterTests.cpp
     ${repoDir}/src/unitTests/MashFermentabilityTests.cpp
     ${repoDir}/src/unitTests/MeasurementTests.cpp

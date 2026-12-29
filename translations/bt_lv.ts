@@ -314,6 +314,22 @@ Ar labo peles pogu varat izvēlēties mērvienības.</translation>
         <source>Volume into fermentor</source>
         <translation type="unfinished">Tilpums raudzēšanas traukā</translation>
     </message>
+    <message>
+        <source>Total Grain Bill</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Grain in Mash</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total Hops</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total Mash Water</source>
+        <translation type="unfinished">Iejavošanas ūdens kopā</translation>
+    </message>
 </context>
 <context>
     <name>BrewDayScrollWidget</name>
@@ -625,6 +641,113 @@ Ar labo peles pogu varat izvēlēties mērvienības.</translation>
     <message>
         <source>Notes</source>
         <translation type="obsolete">Piezīmes</translation>
+    </message>
+</context>
+<context>
+    <name>BrewReadyBeersTableModel</name>
+    <message>
+        <source>Can&apos;t tell</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Missing ingredients</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Uses stock past best before date: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Waiting for orders: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stock measured differently from recipe: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1: buy %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Some of the stock needed is past its best before date.  If you don&apos;t want to use it, you can mark it as disposed of in the inventory.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Recipe</source>
+        <translation type="unfinished">Recepte</translation>
+    </message>
+    <message>
+        <source>Style</source>
+        <translation type="unfinished">Stils</translation>
+    </message>
+    <message>
+        <source>Missing Ingredients</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation type="unfinished">Piezīmes</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <extracomment>Answer to &quot;Brew-Ready?&quot; when there is enough of everything in stock</extracomment>
+        <translation type="unfinished">Jā</translation>
+    </message>
+    <message>
+        <source>When orders arrive</source>
+        <extracomment>Answer to &quot;Brew-Ready?&quot; when there will be enough of everything in stock once orders arrive</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>?</source>
+        <extracomment>Answer to &quot;Brew-Ready?&quot; when we can&apos;t tell if there&apos;s enough because stock is measured differently</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No</source>
+        <extracomment>Answer to &quot;Brew-Ready?&quot; when some ingredients are missing</extracomment>
+        <translation type="unfinished">Nē</translation>
+    </message>
+    <message>
+        <source>Brew-ready</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brew-ready once orders arrive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>There is enough of every ingredient in stock.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>There will be enough of every ingredient in stock once the orders you have placed arrive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Can&apos;t tell, because stock of some ingredients is measured differently from the recipe (eg by volume rather than by weight).  See Notes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Some ingredients need to be bought.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brew-Ready?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source># Missing</source>
+        <extracomment>Column heading for the number of ingredients missing. &quot;#&quot; is short for &quot;Number&quot;</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>BrewReadyBeersWindow</name>
+    <message>
+        <source>%1: %2</source>
+        <translation type="unfinished">%1: %2</translation>
     </message>
 </context>
 <context>
@@ -3762,6 +3885,10 @@ Ja vērtība ir norādīta punktos uz mārciņu galonā (PPG), daliet to ar 1000
         <source>Amount Type</source>
         <translation type="unfinished">Daudzuma veids</translation>
     </message>
+    <message>
+        <source>Assume Always On Hand</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>IngredientAmountTranslations</name>
@@ -4217,6 +4344,34 @@ Ja nepieciešama palīdzība, izveidojiet pieteikumu šeit: %1</translation>
     </message>
     <message>
         <source>Check pre-boil volume and top-up water.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 at %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Strike water: %1 (suggested: %2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Strike water: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Suggested strike water: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The water for the first step of the mash.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The suggestion is based on the grain, equipment and mash thickness.  To use it, click Auto-Adjust in the Mash Editor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total: %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6649,6 +6804,14 @@ If you want to use the data that is already there, try again and say No to trans
             <numerusform></numerusform>
         </translation>
     </message>
+    <message>
+        <source>Flag</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Burch&apos;s approximation</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Recipe</name>
@@ -7274,6 +7437,10 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
         <source>Kettle Top-Up Water</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Total Fermentables</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RecipeAddition</name>
@@ -7678,7 +7845,7 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Total grain:</source>
-        <translation type="unfinished">Graudi kopā:</translation>
+        <translation type="obsolete">Graudi kopā:</translation>
     </message>
     <message>
         <source>Name</source>
@@ -7860,6 +8027,26 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
         <source>Pre-Boil Size</source>
         <translation type="unfinished">Apjoms pirms vārīšanas</translation>
     </message>
+    <message>
+        <source>Grain in mash</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Grain in mash:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total water:</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RecipeNotesWidget</name>
@@ -7955,6 +8142,50 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
             <numerusform>Ņemiet vērā, ka tostarp ir %n bloķētas receptes: %1.</numerusform>
             <numerusform>Ņemiet vērā, ka tostarp ir %n bloķētu recepšu: %1.</numerusform>
         </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n snapshot(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n brew log(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 and %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1, %2 and %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Deleting this recipe also deletes %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Deleting this folder also deletes %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 (%2 dry hop)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -8302,6 +8533,22 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     <message>
         <source>%1 on order</source>
         <translation type="unfinished">%1 pasūtīts</translation>
+    </message>
+    <message>
+        <source>Includes stock of %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Always on hand</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This ingredient is set to &quot;Assume always on hand&quot;, so we don&apos;t track stock of it and assume you always have enough.  You can change this in the ingredient editor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Matching ingredients by name</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -9002,6 +9249,30 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     <message>
         <source>Folder name cannot be blank (and cannot contain &apos;/&apos;)</source>
         <translation type="unfinished">Mapes nosaukums nevar būt tukšs (un tajā nedrīkst būt &quot;/&quot;)</translation>
+    </message>
+    <message>
+        <source>Locked: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Used in recipes: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot delete this folder, as the following cannot be deleted:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 and %n other(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Cannot delete folder</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10088,6 +10359,33 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
 </context>
 <context>
+    <name>brewReadyBeersWindow</name>
+    <message>
+        <source>Brew-Ready Beers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Match ingredients by name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Double-click a recipe to open it on its Stock Check tab.  To have an ingredient always treated as in stock, tick &quot;Assume always on hand&quot; in its editor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brew-Ready = recipes that can be brewed with stock on hand.  Other recipes show how many ingredients are missing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Double-click a recipe to open it on its Stock Check tab.  Click a column heading to sort by that column.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>equipmentEditor</name>
     <message>
         <source>Equipment Editor</source>
@@ -10738,6 +11036,14 @@ cilnes</translation>
         <source>At least one of fine grind yield, coarse grind yield and potential yield is required</source>
         <translation type="unfinished">Obligāts ir vismaz viens no šiem: smalka maluma iznākums, rupja maluma iznākums vai potenciālais iznākums</translation>
     </message>
+    <message>
+        <source>Assume always on hand</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>fermentationEditor</name>
@@ -11175,6 +11481,14 @@ cilnes</translation>
         <source>General</source>
         <translation type="unfinished">Vispārīgi</translation>
     </message>
+    <message>
+        <source>Assume always on hand</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>inventoryChangeFermentableEditor</name>
@@ -11470,7 +11784,7 @@ cilnes</translation>
     </message>
     <message>
         <source>Ctrl+F</source>
-        <translation type="unfinished">Ctrl+F</translation>
+        <translation type="obsolete">Ctrl+F</translation>
     </message>
     <message>
         <source>&amp;Hops</source>
@@ -11478,11 +11792,11 @@ cilnes</translation>
     </message>
     <message>
         <source>Ctrl+H</source>
-        <translation type="unfinished">Ctrl+H</translation>
+        <translation type="obsolete">Ctrl+H</translation>
     </message>
     <message>
         <source>Ctrl+M</source>
-        <translation type="unfinished">Ctrl+M</translation>
+        <translation type="obsolete">Ctrl+M</translation>
     </message>
     <message>
         <source>&amp;Yeasts</source>
@@ -11490,7 +11804,7 @@ cilnes</translation>
     </message>
     <message>
         <source>Ctrl+Y</source>
-        <translation type="unfinished">Ctrl+Y</translation>
+        <translation type="obsolete">Ctrl+Y</translation>
     </message>
     <message>
         <source>&amp;Equipments</source>
@@ -11498,7 +11812,7 @@ cilnes</translation>
     </message>
     <message>
         <source>Ctrl+E</source>
-        <translation type="unfinished">Ctrl+E</translation>
+        <translation type="obsolete">Ctrl+E</translation>
     </message>
     <message>
         <source>&amp;Styles</source>
@@ -11506,11 +11820,11 @@ cilnes</translation>
     </message>
     <message>
         <source>Ctrl+T</source>
-        <translation type="unfinished">Ctrl+T</translation>
+        <translation type="obsolete">Ctrl+T</translation>
     </message>
     <message>
         <source>Ctrl+Q</source>
-        <translation type="unfinished">Ctrl+Q</translation>
+        <translation type="obsolete">Ctrl+Q</translation>
     </message>
     <message>
         <source>&amp;Manual</source>
@@ -11598,11 +11912,11 @@ cilnes</translation>
     </message>
     <message>
         <source>E&amp;quipment</source>
-        <translation type="unfinished">I&amp;ekārtas</translation>
+        <translation type="unfinished">Ie&amp;kārtas</translation>
     </message>
     <message>
         <source>&amp;Style</source>
-        <translation type="unfinished">&amp;Stils</translation>
+        <translation type="unfinished">S&amp;tils</translation>
     </message>
     <message>
         <source>Recipe Locked</source>
@@ -11622,7 +11936,7 @@ cilnes</translation>
     </message>
     <message>
         <source>Ctrl+P</source>
-        <translation type="unfinished">Ctrl+P</translation>
+        <translation type="obsolete">Ctrl+P</translation>
     </message>
     <message>
         <source>E&amp;xit</source>
@@ -11721,7 +12035,7 @@ cilnes</translation>
         <translation type="unfinished">&amp;Vārīšanas profili</translation>
     </message>
     <message>
-        <source>&amp;Fermentation Profiles</source>
+        <source>Fermentatio&amp;n Profiles</source>
         <translation type="unfinished">Raudzēšanas &amp;profili</translation>
     </message>
     <message>
@@ -11774,7 +12088,7 @@ cilnes</translation>
     </message>
     <message>
         <source>Efficienc&amp;y</source>
-        <translation type="unfinished">E&amp;fektivitāte</translation>
+        <translation type="unfinished">Efekti&amp;vitāte</translation>
     </message>
     <message>
         <source>Target</source>
@@ -11915,6 +12229,30 @@ cilnes</translation>
     <message>
         <source>How much beer you can expect to package.
 (Target volume minus what&apos;s left in the fermenter and in any aging/packaging vessels.)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brew-Ready Beers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brew-Ready Beers: recipes for the ingredients you have on hand</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total Grain Bill</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total weight of everything on the Fermentables tab below, including any sugars and extracts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Grain in Mash</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Weight of grain in the mash, including flaked cereals, rice hulls, etc, but not sugars and extracts.  This is what the mash water is worked out from</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -12304,6 +12642,14 @@ cilnes</translation>
     <message>
         <source>General</source>
         <translation type="unfinished">Vispārīgi</translation>
+    </message>
+    <message>
+        <source>Assume always on hand</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -12708,7 +13054,7 @@ cilnes</translation>
  • mIBU: John-Paul Hosom&apos;s extension of Tinseth, adding bitterness from hops in hot wort after flameout.
  • SMPH: Hosom&apos;s detailed model, which also allows for oxidized alpha acids, polyphenols, hopping rate, wort pH and yeast flocculation.
 Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels and SMPH, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
-        <translation type="unfinished">Kā tiek novērtēts rūgtums (IBU) no receptes apiņu pievienojumiem.
+        <translation type="obsolete">Kā tiek novērtēts rūgtums (IBU) no receptes apiņu pievienojumiem.
  • Tinseth: visplašāk izmantotā formula. Ņem vērā vārīšanas laiku un misas blīvumu.
  • Rager: vecāka; parasti dod lielāku IBU nekā Tinseth.
  • Noonan: no Greg Noonan grāmatas &quot;New Brewing Lager Beer&quot;.
@@ -12746,6 +13092,20 @@ Tikai mIBU un SMPH dod IBU apiņiem, kas pievienoti pēc karsēšanas izslēgša
   &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
   provide a translation&lt;/a&gt; so that your friends can use Brewken!
 &lt;/qt&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How bitterness (IBUs) is estimated from the recipe&apos;s hop additions.
+ • Tinseth: the most widely used formula.  Allows for boil time and wort gravity.
+ • Rager: older; generally gives higher IBUs than Tinseth.
+ • Noonan: from Greg Noonan&apos;s &quot;New Brewing Lager Beer&quot;.
+ • Garetz: from Mark Garetz&apos;s &quot;Using Hops&quot;.  Generally lower IBUs, none for 10 minutes&apos; boil or less, and allows for high hopping rates.
+ • Daniels: from Ray Daniels&apos; &quot;Designing Great Beers&quot;.  Separate figures for pellets and whole hops.
+ • mIBU: John-Paul Hosom&apos;s extension of Tinseth, adding bitterness from hops in hot wort after flameout.
+ • SMPH: Hosom&apos;s detailed model, which also allows for oxidized alpha acids, polyphenols, hopping rate, wort pH and yeast flocculation.
+ • Mosher: separate utilization tables for whole hops and pellets, based on boil time and wort gravity.
+ • Burch: 5% below 15 minutes, 10% from 15 to below 45 minutes, then a jump to 29% at 45 minutes; 5% for dry hops.
+Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels, SMPH and Mosher, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -13379,6 +13739,14 @@ Tikai mIBU un SMPH dod IBU apiņiem, kas pievienoti pēc karsēšanas izslēgša
     <message>
         <source>Only show what I need to buy</source>
         <translation type="unfinished">Rādīt tikai to, kas jānopērk</translation>
+    </message>
+    <message>
+        <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Match ingredients by name</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -14195,6 +14563,14 @@ Tikai mIBU un SMPH dod IBU apiņiem, kas pievienoti pēc karsēšanas izslēgša
     <message>
         <source>General</source>
         <translation type="unfinished">Vispārīgi</translation>
+    </message>
+    <message>
+        <source>Assume always on hand</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

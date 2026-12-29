@@ -268,7 +268,8 @@ QString PrintAndPreviewDialog::stockCheckHtmlBody() const {
    StockCheckWidget const * stockCheckWidget = this->mainWindow->stockCheckWidget;
    return StockFormatter::createStockCheckHtmlBody(*recipe,
                                                    stockCheckWidget->batchMultiplier(),
-                                                   stockCheckWidget->onlyShowItemsToBuy());
+                                                   stockCheckWidget->onlyShowItemsToBuy(),
+                                                   stockCheckWidget->stockMatching());
 }
 
 /**
@@ -374,7 +375,8 @@ void PrintAndPreviewDialog::updatePreview() {
                if (Recipe const * recipe = mainWindow->currentRecipe(); recipe) {
                   pDoc = StockFormatter::createStockCheckHtml(*recipe,
                                                               mainWindow->stockCheckWidget->batchMultiplier(),
-                                                              mainWindow->stockCheckWidget->onlyShowItemsToBuy());
+                                                              mainWindow->stockCheckWidget->onlyShowItemsToBuy(),
+                                                              mainWindow->stockCheckWidget->stockMatching());
                }
             } else {
                //

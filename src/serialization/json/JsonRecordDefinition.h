@@ -179,6 +179,14 @@ public:
       String,   // boost::json::kind::string
       Enum,     // A string that we need to map to/from our own enum
       //
+      // A flag is a bool that is only required to be present when it's true (so not present means false).  It's used
+      // for things where it's the exception rather than the rule for them to be set, and where "not set" and "don't
+      // know" amount to the same thing.  The first field we've used it for is `assume_always_on_hand` which is,
+      // essentially, a brewer's local annotation to an ingredient and, thus, not something it's meaningful to specify
+      // in default content files etc.
+      //
+      Flag,
+      //
       // A Record is usually a single directly-contained record - eg the Mash inside a Recipe.  However, when the xPath
       // field is empty (ie set to "") then we have a special case of a "Base Record".
       //
