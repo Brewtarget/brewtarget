@@ -2903,7 +2903,7 @@ Por favor:
         <source>Connected to database &quot;%1&quot; OK, but user &quot;%2&quot; does not have permission to create tables in it.
 
 The simplest way to fix this is usually to make &quot;%2&quot; the owner of the database.</source>
-        <translation>A conexão com o banco de dados "%1" funcionou, mas o usuário "%2" não tem permissão para criar tabelas nele.  O jeito mais simples de corrigir isso costuma ser tornar "%2" o dono do banco de dados.</translation>
+        <translation>A conexão com o banco de dados &quot;%1&quot; funcionou, mas o usuário &quot;%2&quot; não tem permissão para criar tabelas nele.  O jeito mais simples de corrigir isso costuma ser tornar &quot;%2&quot; o dono do banco de dados.</translation>
     </message>
 </context>
 <context>
@@ -8479,7 +8479,7 @@ Se quiser usar os dados que já estão lá, tente de novo e responda Não à tra
         <source>Database &quot;%1&quot; already contains %2 tables (perhaps from an earlier attempt to transfer your data).
 
 If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please use an empty database.</source>
-        <translation>O banco de dados "%1" já contém %2 tabelas (talvez de uma tentativa anterior de transferir seus dados).  Se quiser usar os dados que já estão lá, tente de novo e responda Não à transferência.  Caso contrário, use um banco de dados vazio.</translation>
+        <translation>O banco de dados &quot;%1&quot; já contém %2 tabelas (talvez de uma tentativa anterior de transferir seus dados).  Se quiser usar os dados que já estão lá, tente de novo e responda Não à transferência.  Caso contrário, use um banco de dados vazio.</translation>
     </message>
     <message>
         <source>Could not open file %1 for reading: %2</source>
@@ -8491,7 +8491,7 @@ If you want to use the data that is already there, try again and say No to trans
     </message>
     <message>
         <source>The value %1 for &quot;%2&quot; in %3 cannot be read in.  It should be a whole number between %4 and %5.</source>
-        <translation>O valor %1 de "%2" em %3 não pode ser lido.  Deve ser um número inteiro entre %4 e %5.</translation>
+        <translation>O valor %1 de &quot;%2&quot; em %3 não pode ser lido.  Deve ser um número inteiro entre %4 e %5.</translation>
     </message>
     <message numerus="yes">
         <source>and %n more error(s) (see log file)</source>
@@ -10612,7 +10612,7 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>This ingredient is set to &quot;Assume always on hand&quot;, so we don&apos;t track stock of it and assume you always have enough.  You can change this in the ingredient editor.</source>
-        <translation>Este ingrediente está marcado como "Considerar sempre disponível", então o estoque não é controlado e assume-se que você sempre tem o suficiente.  Você pode alterar isso no editor do ingrediente.</translation>
+        <translation>Este ingrediente está marcado como &quot;Considerar sempre disponível&quot;, então o estoque não é controlado e assume-se que você sempre tem o suficiente.  Você pode alterar isso no editor do ingrediente.</translation>
     </message>
     <message>
         <source>Matching ingredients by name</source>
@@ -12983,7 +12983,7 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
-        <translation>Contar o estoque de outros ingredientes com o mesmo nome (por exemplo, o estoque de "Cascade (2)" conta para "Cascade").  Isso é útil quando receitas importadas de arquivos usam as próprias cópias dos ingredientes.</translation>
+        <translation>Contar o estoque de outros ingredientes com o mesmo nome (por exemplo, o estoque de &quot;Cascade (2)&quot; conta para &quot;Cascade&quot;).  Isso é útil quando receitas importadas de arquivos usam as próprias cópias dos ingredientes.</translation>
     </message>
     <message>
         <source>Match ingredients by name</source>
@@ -12991,7 +12991,7 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>Double-click a recipe to open it on its Stock Check tab.  To have an ingredient always treated as in stock, tick &quot;Assume always on hand&quot; in its editor.</source>
-        <translation>Clique duas vezes em uma receita para abri-la na aba Verificação de Estoque.  Para que um ingrediente seja sempre tratado como disponível, marque "Considerar sempre disponível" no editor dele.</translation>
+        <translation>Clique duas vezes em uma receita para abri-la na aba Verificação de Estoque.  Para que um ingrediente seja sempre tratado como disponível, marque &quot;Considerar sempre disponível&quot; no editor dele.</translation>
     </message>
     <message>
         <source>Brew-Ready = recipes that can be brewed with stock on hand.  Other recipes show how many ingredients are missing.</source>
@@ -13822,7 +13822,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation>Marque se você sempre tem o suficiente deste ingrediente, de modo que não é preciso controlar o estoque (por exemplo, sais de água da torneira dos quais você sempre tem de sobra).  A aba Verificação de Estoque e a janela "Cervejas prontas para brassar" nunca dirão que você precisa comprá-lo.</translation>
+        <translation>Marque se você sempre tem o suficiente deste ingrediente, de modo que não é preciso controlar o estoque (por exemplo, sais de água da torneira dos quais você sempre tem de sobra).  A aba Verificação de Estoque e a janela &quot;Cervejas prontas para brassar&quot; nunca dirão que você precisa comprá-lo.</translation>
     </message>
 </context>
 <context>
@@ -14411,7 +14411,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation>Marque se você sempre tem o suficiente deste ingrediente, de modo que não é preciso controlar o estoque (por exemplo, sais de água da torneira dos quais você sempre tem de sobra).  A aba Verificação de Estoque e a janela "Cervejas prontas para brassar" nunca dirão que você precisa comprá-lo.</translation>
+        <translation>Marque se você sempre tem o suficiente deste ingrediente, de modo que não é preciso controlar o estoque (por exemplo, sais de água da torneira dos quais você sempre tem de sobra).  A aba Verificação de Estoque e a janela &quot;Cervejas prontas para brassar&quot; nunca dirão que você precisa comprá-lo.</translation>
     </message>
 </context>
 <context>
@@ -16179,7 +16179,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation>Marque se você sempre tem o suficiente deste ingrediente, de modo que não é preciso controlar o estoque (por exemplo, sais de água da torneira dos quais você sempre tem de sobra).  A aba Verificação de Estoque e a janela "Cervejas prontas para brassar" nunca dirão que você precisa comprá-lo.</translation>
+        <translation>Marque se você sempre tem o suficiente deste ingrediente, de modo que não é preciso controlar o estoque (por exemplo, sais de água da torneira dos quais você sempre tem de sobra).  A aba Verificação de Estoque e a janela &quot;Cervejas prontas para brassar&quot; nunca dirão que você precisa comprá-lo.</translation>
     </message>
 </context>
 <context>
@@ -16937,7 +16937,7 @@ Apenas mIBU e SMPH dão IBUs para lúpulos adicionados após desligar o fogo (po
    &lt;b&gt;Conhece outro idioma?&lt;/b&gt;
    &lt;br&gt;&lt;br&gt;
    Ou gostaria de melhorar uma tradução? Ajude-nos e
-  &lt;a href="https://github.com/Brewken/brewken/wiki/Translations"&gt;
+  &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
   envie uma tradução&lt;/a&gt; para que seus amigos possam usar o Brewken!
 &lt;/qt&gt;</translation>
     </message>
@@ -16956,9 +16956,9 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
         <translation>Como o amargor (IBUs) é estimado a partir das adições de lúpulo da receita.
  • Tinseth: a fórmula mais usada.  Considera o tempo de fervura e a densidade do mosto.
  • Rager: mais antiga; em geral dá IBUs mais altos que Tinseth.
- • Noonan: de "New Brewing Lager Beer", de Greg Noonan.
- • Garetz: de "Using Hops", de Mark Garetz.  Em geral IBUs mais baixos, nenhum para fervura de 10 minutos ou menos, e considera taxas altas de lupulagem.
- • Daniels: de "Designing Great Beers", de Ray Daniels.  Valores separados para pastilha e lúpulo inteiro.
+ • Noonan: de &quot;New Brewing Lager Beer&quot;, de Greg Noonan.
+ • Garetz: de &quot;Using Hops&quot;, de Mark Garetz.  Em geral IBUs mais baixos, nenhum para fervura de 10 minutos ou menos, e considera taxas altas de lupulagem.
+ • Daniels: de &quot;Designing Great Beers&quot;, de Ray Daniels.  Valores separados para pastilha e lúpulo inteiro.
  • mIBU: extensão de Tinseth por John-Paul Hosom, somando o amargor dos lúpulos no mosto quente depois de desligar o fogo.
  • SMPH: modelo detalhado de Hosom, que também considera ácidos alfa oxidados, polifenóis, taxa de lupulagem, pH do mosto e floculação da levedura.
  • Mosher: tabelas de utilização separadas para lúpulo inteiro e pastilha, com base no tempo de fervura e na densidade do mosto.
@@ -17711,7 +17711,7 @@ Somente mIBU e SMPH dão IBUs para adições de whirlpool e hop stand, usando as
     </message>
     <message>
         <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
-        <translation>Contar o estoque de outros ingredientes com o mesmo nome (por exemplo, o estoque de "Cascade (2)" conta para "Cascade").  Isso é útil quando receitas importadas de arquivos usam as próprias cópias dos ingredientes.</translation>
+        <translation>Contar o estoque de outros ingredientes com o mesmo nome (por exemplo, o estoque de &quot;Cascade (2)&quot; conta para &quot;Cascade&quot;).  Isso é útil quando receitas importadas de arquivos usam as próprias cópias dos ingredientes.</translation>
     </message>
     <message>
         <source>Match ingredients by name</source>
@@ -18883,7 +18883,7 @@ Somente mIBU e SMPH dão IBUs para adições de whirlpool e hop stand, usando as
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation>Marque se você sempre tem o suficiente deste ingrediente, de modo que não é preciso controlar o estoque (por exemplo, sais de água da torneira dos quais você sempre tem de sobra).  A aba Verificação de Estoque e a janela "Cervejas prontas para brassar" nunca dirão que você precisa comprá-lo.</translation>
+        <translation>Marque se você sempre tem o suficiente deste ingrediente, de modo que não é preciso controlar o estoque (por exemplo, sais de água da torneira dos quais você sempre tem de sobra).  A aba Verificação de Estoque e a janela &quot;Cervejas prontas para brassar&quot; nunca dirão que você precisa comprá-lo.</translation>
     </message>
 </context>
 </TS>
