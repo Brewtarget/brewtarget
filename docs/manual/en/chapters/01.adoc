@@ -103,7 +103,8 @@ first brew day.
 You can usually leave the two top-up water fields blank.  *Kettle top-up water* is for water you add after the mash,
 before the boil.  (For a recipe with no mash, eg one that only uses extract, {app-name} assumes you add enough water to
 reach the pre-boil volume.)  *Fermenter top-up water* is for water you add after the boil to make up the batch size, eg
-because your kettle is too small to boil the whole batch.
+because your kettle is too small to boil the whole batch.  This means the wort is stronger at the end of the boil than the
+OG, so the *End-of-Boil SG* is shown too.  (See Appendix A for more.)
 
 === Fermentables
 

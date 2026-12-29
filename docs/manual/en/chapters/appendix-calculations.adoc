@@ -58,12 +58,30 @@ The efficiency is "brewhouse" efficiency: the share of the grain's potential ext
 therefore already allows for the wort lost in the mash tun and the kettle.
 
 {app-name} then works out the concentration of the sugar, in °Plato (the percentage of sugar by weight), when dissolved
-in the batch size plus the kettle losses, ie in all the wort at the end of the boil.  This uses the fact that one
+in the batch size (which includes any top-up water added to the fermenter).  This uses the fact that one
 kilogram of sucrose takes up about 0.63 litres in solution.  The concentration is then converted to specific gravity
 using the standard formula relating the two (strictly, for a solution of sucrose at 20°C).
 
-The pre-boil gravity on the Recipe tab is worked out the same way, for the sugar in the kettle at the start of the boil
-and the pre-boil volume.
+The *Pre-Boil SG* on the Recipe tab is worked out the same way, for the sugar in the kettle at the start of the boil and
+the pre-boil volume.  There is more sugar in the kettle than ends up in the fermenter, because some of it is lost with the
+wort that gets left behind.
+
+=== Gravity and Top-Up Water
+
+Adding water dilutes the wort: there is the same amount of sugar in a bigger volume.  So, if you add top-up water, the
+gravity you measure depends on when you measure it:
+
+* Before you add *Kettle top-up water*, the gravity is higher than the *Pre-Boil SG*, which is for after you add it.  The
+  brew day instructions give both.
+* If you add *Fermenter top-up water*, the gravity at the end of the boil is higher than the OG, which is for after you add
+  it.  In this case, the Recipe tab also shows the *End-of-Boil SG*.
+
+For example, suppose you boil 13 litres of wort down to 10 litres, and then add 10 litres of water to get a 20 litre
+batch.  For an OG of 1.046, the gravity has to be about 1.093 at the end of the boil.
+
+The *End-of-Boil SG* is for the wort in the kettle when you turn off the heat.  It is also different from the OG if you
+add sugar, extract, fruit and so on after that.  When it is the same as the OG, it is not shown.  Leaving some of the wort
+behind in the kettle makes no difference, as this doesn't change the gravity of the rest.
 
 === Final Gravity
 
@@ -121,7 +139,8 @@ ABV = 76.08 × (OG - FG) / (1.775 - OG) × FG / 0.794
 MCU = Σ (weight of each fermentable in lb × its colour in °L) / volume in US gallons
 ....
 
-where the volume is the wort at the end of the boil (as for the OG).  MCUs are only a starting point, because colour
+where the volume is the wort at the end of the boil (plus, if you add top-up water to the fermenter, enough water to dilute
+it by the same amount).  MCUs are only a starting point, because colour
 does not add up in a straight line: a beer with twice as much crystal malt is not twice as dark.  So {app-name}
 converts the MCU to SRM using the formula chosen on the *Formulas* tab of the options:
 
@@ -198,7 +217,8 @@ hop form apply to both boiled hops and dry hops.
 
 For all of the formulas:
 
-* The concentration is the weight of alpha acids in the hops, divided by the recipe's batch size.
+* The concentration is the weight of alpha acids in the hops, divided by the recipe's batch size.  As this includes any
+  top-up water added to the fermenter, the IBUs are for the diluted wort.
 * The time is the time in the boil proper, not counting any post-boil steps (see *Boil Profiles* in Chapter 5).  Only
   mIBU and SMPH count bitterness from hops added to hot wort after the boil, based on how hot it is and for how long.
 * For formulas that don't have their own allowance for hop form, pellets get 10% more bitterness and plugs 2% more.
@@ -216,7 +236,7 @@ kinds of warning:
 
 * An input is outside the range of the experimental data the formula is based on, so the formula is extrapolating.
   Currently, this is only checked for SMPH, whose author has published the data behind it: the pH of the wort, and
-  the original gravity (for hops boiled for 30 minutes or more).
+  the original gravity, before any top-up water is added to the fermenter (for hops boiled for 30 minutes or more).
 * The formula doesn't take account of an input at all, but the recipe's value is well outside what is normal.
   Currently, this is the pH of the wort (eg for a kettle sour), for all the formulas except SMPH, including Mosher and
   Burch.  These formulas warn when the post-boil pH is below 5.0 or above 6.0.

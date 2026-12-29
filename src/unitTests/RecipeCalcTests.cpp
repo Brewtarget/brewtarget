@@ -43,6 +43,7 @@
 
 #include "config.h"
 #include "database/ObjectStoreWrapper.h"
+#include "calculations/Algorithms.h"
 #include "calculations/IbuMethods.h"
 #include "measurement/Measurement.h"
 #include "measurement/PhysicalConstants.h"
@@ -312,7 +313,9 @@ void RecipeCalcTests::postBoilLossOgTest() {
    recLoss->setBatchSize_l(eLoss->fvBatchSize_l() - eLoss->kettleTrubChillerLoss_l()); // Adjust for trub losses
    recLoss->nonOptBoil()->setPreBoilSize_l(eLoss->kettleBoilSize_l() - eLoss->kettleTrubChillerLoss_l());
    recLoss->nonOptBoil()->setBoilTime_mins(60.0);
-   recLoss->setEfficiency_pct(70.0);
+   // Both recipes have the same amount of sugar in the kettle.  As efficiency is about how much gets into the fermenter,
+   // it is lower for the recipe that leaves some of the wort behind.
+   recLoss->setEfficiency_pct(70.0 * recLoss->batchSize_l() / (recLoss->batchSize_l() + eLoss->kettleTrubChillerLoss_l()));
 
    double mashWaterNoLoss_l = *recNoLoss->nonOptBoil()->preBoilSize_l()
       + this->pimpl->m_equipFiveGalNoLoss->grainAbsorption_LKg().value_or(Equipment::default_grainAbsorption_LKg) * grain_kg
@@ -368,7 +371,10 @@ void RecipeCalcTests::postBoilLossOgTest() {
 
    // The OG calc itself is verified in recipeCalcTest_*(), so just verify that
    // the two OGs are the same
-   QVERIFY2( fuzzyComp(recLoss->og(), recNoLoss->og(), 0.002), "OG of recipe with post-boil loss is different from no-loss recipe" );
+   QVERIFY2( fuzzyComp(recLoss->og(), recNoLoss->og(), 0.00001), "OG of recipe with post-boil loss is different from no-loss recipe" );
+   // Nothing is added after the boil, so there should be no difference between gravity at the end of the boil and OG
+   QVERIFY(fuzzyComp(recNoLoss->endOfBoilGravity_sg(), recNoLoss->og(), 0.00001));
+   QVERIFY(fuzzyComp(recLoss  ->endOfBoilGravity_sg(), recLoss  ->og(), 0.00001));
 }
 
 namespace {
@@ -392,6 +398,7 @@ namespace {
       {.name = "boilGrav"    , .getter = &Recipe::boilGrav           , .decimalPlaces = 5, .tolerance = 0.00002},
       {.name = "postBoil_l"  , .getter = &Recipe::postBoilVolume_l   , .decimalPlaces = 3, .tolerance = 0.002  },
       {.name = "final_l"     , .getter = &Recipe::finalVolume_l      , .decimalPlaces = 3, .tolerance = 0.002  },
+      {.name = "endOfBoil_sg", .getter = &Recipe::endOfBoilGravity_sg, .decimalPlaces = 5, .tolerance = 0.00002},
    };
 }
 
@@ -1180,7 +1187,7 @@ void RecipeCalcTests::testIbuFormulas() {
          .wortGravity_sg        = 1.050,
          .timeInBoil_minutes    = timeInBoil_minutes,
          .hopForm               = IbuMethods::HopForm::Whole,
-         .originalGravity_sg    = 1.050,
+         .undilutedOg_sg        = 1.050,
       };
    };
 
@@ -1215,7 +1222,7 @@ void RecipeCalcTests::testIbuFormulas() {
    // Concentration factor and gravity factor: 23.66 l pre-boil, 19.87 l post-boil, OG 1.060.  CF = 0.8398, so boil
    // gravity = 1.05039 and gravity factor = 1.00194
    parms = makeParms(60.0);
-   parms.originalGravity_sg   = 1.060;
+   parms.undilutedOg_sg       = 1.060;
    parms.preBoilVolume_liters = 23.66;
    QVERIFY(fuzzyComp(IbuMethods::getIbus(parms), mgPerLiter * 0.20 / 1.0019442, 0.001));
    // Hopping rate factor divides everything
@@ -1509,7 +1516,7 @@ void RecipeCalcTests::testIbuFormulas() {
          .kettleInternalDiameter_cm = 33.0,
          .kettleOpeningDiameter_cm  = 33.0,
          .hopForm                   = IbuMethods::HopForm::Whole,
-         .originalGravity_sg        = 1.055,
+         .undilutedOg_sg            = 1.055,
          .kettleVolumeAtAddition_liters = kettleVolume_l(timeInBoil_minutes),
       };
       return smphParms;
@@ -1593,7 +1600,7 @@ void RecipeCalcTests::testIbuFormulas() {
    }) {
       IbuMethods::IbuCalculationParms commonParms = makeSmphParms(0.0, 0.0, 0.0);
       commonParms.wortGravity_sg     = calculatorCase.originalGravity_sg;
-      commonParms.originalGravity_sg = calculatorCase.originalGravity_sg;
+      commonParms.undilutedOg_sg = calculatorCase.originalGravity_sg;
       commonParms.postBoilPh         = calculatorCase.postBoilPh;
       commonParms.coolTime_minutes   = calculatorCase.coolTime_minutes;
       commonParms.yeastFlocculation  = calculatorCase.flocculation;
@@ -3080,8 +3087,11 @@ void RecipeCalcTests::testBrewLogVolumes() {
    // With the measured values the same as the expected ones, we should get the efficiency and the OG that the recipe
    // expects.  (Make sure there is some sugar in the wort, otherwise the efficiency is 0 / 0.)
    QVERIFY2(brewLog->expectedPreBoilGravity_sg() > 1.010, "Test set-up should give a real pre-boil gravity");
-   QVERIFY(fuzzyComp(brewLog->calculateEffIntoBK_pct(), 70.0        , 0.01 ));
-   QVERIFY(fuzzyComp(brewLog->calculateOg()           , recipe->og(), 0.001));
+   // The recipe's efficiency is for what gets into the fermenter.  There is more sugar than that in the kettle, as some of it
+   // is lost with the wort that gets left behind.
+   QVERIFY(fuzzyComp(brewLog->calculateBrewHouseEff_pct(), 70.0        , 0.01 ));
+   QVERIFY(fuzzyComp(brewLog->calculateEffIntoBK_pct   (), 70.0 * (batchSize_l + kettleLoss_l) / batchSize_l, 0.01));
+   QVERIFY(fuzzyComp(brewLog->calculateOg()              , recipe->og(), 0.0001));
 
    //
    // With the right amount of water in the mash, there is no shortfall
@@ -4699,7 +4709,7 @@ void RecipeCalcTests::testMosherBurchInterpolation() {
       .wortGravity_sg        = gravity,
       .timeInBoil_minutes    = minutes,
       .hopForm               = pellets ? IbuMethods::HopForm::Pellet : IbuMethods::HopForm::Whole,
-      .originalGravity_sg    = 1.050,
+      .undilutedOg_sg        = 1.050,
    };
    double const actual = IbuMethods::getIbus(parms);
    QString const context = QString{"%1: %2 minutes, SG %3, actual %4%, expected %5%"}
@@ -4901,7 +4911,7 @@ void RecipeCalcTests::testIbuInputRanges() {
          .postBoilVolume_liters = 20.0,
          .wortGravity_sg        = 1.050,
          .timeInBoil_minutes    = timeInBoil_minutes,
-         .originalGravity_sg    = 1.050,
+         .undilutedOg_sg        = 1.050,
       };
    };
 
@@ -4924,7 +4934,7 @@ void RecipeCalcTests::testIbuInputRanges() {
    QVERIFY(problems.first().description().contains("Hosom"));
 
    parms = makeParms(60.0);
-   parms.originalGravity_sg = 1.090;
+   parms.undilutedOg_sg = 1.090;
    problems = IbuMethods::checkInputRanges(parms);
    QCOMPARE(problems.size(), 1);
    QVERIFY(fuzzyComp(problems.first().value, 1.090, 0.00001));
@@ -4937,7 +4947,7 @@ void RecipeCalcTests::testIbuInputRanges() {
 
    // Both at once
    parms = makeParms(60.0);
-   parms.originalGravity_sg = 1.090;
+   parms.undilutedOg_sg = 1.090;
    parms.postBoilPh         = 3.3;
    QCOMPARE(IbuMethods::checkInputRanges(parms).size(), 2);
 
@@ -4951,7 +4961,7 @@ void RecipeCalcTests::testIbuInputRanges() {
       IbuMethods::formula = formula;
       QVERIFY(!IbuMethods::modelsPh(formula));
       parms = makeParms(60.0);
-      parms.originalGravity_sg = 1.090;
+      parms.undilutedOg_sg = 1.090;
       parms.postBoilPh         = 5.1;
       QVERIFY(IbuMethods::checkInputRanges(parms).isEmpty());
       parms.postBoilPh = 3.3;
@@ -5410,6 +5420,215 @@ void RecipeCalcTests::testTopUpWater() {
    QVERIFY(recipe->mash());
    QCOMPARE(recipe->mash()->totalMashWater_l(), 0.0);
    QVERIFY(fuzzyComp(recipe->calculatedPreBoilVolume_l(), expectedPreBoil_l, tolerance));
+   return;
+}
+
+void RecipeCalcTests::testTopUpWaterGravities() {
+   double constexpr tolerance_sg = 0.00001;
+   double constexpr batchSize_l  = 20.0;
+   double constexpr boilOff_l    =  3.0; // Per hour, and we have a one-hour boil
+   double constexpr kettleLoss_l =  1.0;
+   double constexpr extract_kg   =  2.6; // As sucrose
+
+   auto wortSg = [](double const sugar_kg, double const volume_l) {
+      return Algorithms::WortComposition::fromExtractAndVolume(sugar_kg, volume_l).sg();
+   };
+
+   auto equipment = std::make_shared<Equipment>("Top-up gravities test equipment");
+   equipment->setFvBatchSize_l(batchSize_l);
+   equipment->setKettleBoilSize_l(batchSize_l + kettleLoss_l + boilOff_l);
+   equipment->setKettleEvaporationPerHour_l(boilOff_l);
+   equipment->setKettleTrubChillerLoss_l(kettleLoss_l);
+   equipment->setMashTunLoss_l(0.0);
+   equipment->setLauterTunDeadspaceLoss_l(0.0);
+   ObjectStoreWrapper::insert(equipment);
+
+   auto extract = std::make_shared<Fermentable>("Top-up gravities test extract");
+   extract->setType(Fermentable::Type::Dry_Extract);
+   extract->setFineGrindYield_pct(100.0);
+   extract->setMoisture_pct(0.0);
+   ObjectStoreWrapper::insert(extract);
+
+   auto makeRecipe = [&](QString const & name, double const preBoilSize_l) {
+      auto recipe = std::make_shared<Recipe>(name);
+      ObjectStoreWrapper::insert(recipe);
+      recipe->setBatchSize_l(batchSize_l);
+      recipe->setEquipment(equipment);
+      recipe->setEfficiency_pct(70.0);
+      auto boil = recipe->nonOptBoil();
+      boil->setBoilTime_mins(60.0);
+      boil->setPreBoilSize_l(preBoilSize_l);
+      return recipe;
+   };
+   auto addFermentable = [](Recipe & recipe,
+                            Fermentable & fermentable,
+                            double const quantity_kg,
+                            RecipeAddition::Stage const stage) {
+      auto addition = std::make_shared<RecipeAdditionFermentable>(fermentable.name());
+      addition->setFermentable(&fermentable);
+      addition->setStage(stage);
+      addition->setQuantity(quantity_kg);
+      addition->setMeasure(Measurement::PhysicalQuantity::Mass);
+      return recipe.addAddition(addition);
+   };
+
+   //
+   // Extract recipe with a full boil: 24 L -> 21 L, 1 L of which gets left in the kettle.  Leaving wort behind does not
+   // change its gravity.
+   //
+   auto recipe = makeRecipe("Top-up gravities test extract recipe", batchSize_l + kettleLoss_l + boilOff_l);
+   addFermentable(*recipe, *extract, extract_kg, RecipeAddition::Stage::Mash);
+   QVERIFY(fuzzyComp(recipe->boilGrav()           , wortSg(extract_kg, 24.0), tolerance_sg));
+   QVERIFY(fuzzyComp(recipe->endOfBoilGravity_sg(), wortSg(extract_kg, 21.0), tolerance_sg));
+   QVERIFY(fuzzyComp(recipe->og()                 , wortSg(extract_kg, 21.0), tolerance_sg));
+
+   //
+   // Now make it a partial boil: 14 L -> 11 L, 1 L of which gets left in the kettle, and then 10 L water is added.  So we
+   // lose 1/11 of the sugar.
+   //
+   recipe->nonOptBoil()->setPreBoilSize_l(14.0);
+   recipe->setTopUpFv_l(10.0);
+   qDebug() <<
+      Q_FUNC_INFO << "Partial boil: pre-boil" << recipe->boilGrav() << ", end of boil" << recipe->endOfBoilGravity_sg() <<
+      ", OG" << recipe->og();
+   QVERIFY(fuzzyComp(recipe->finalVolume_l()      , batchSize_l, 0.0001));
+   QVERIFY(fuzzyComp(recipe->boilGrav()           , wortSg(extract_kg              , 14.0), tolerance_sg));
+   QVERIFY(fuzzyComp(recipe->endOfBoilGravity_sg(), wortSg(extract_kg              , 11.0), tolerance_sg));
+   QVERIFY(fuzzyComp(recipe->og()                 , wortSg(extract_kg * 10.0 / 11.0, 20.0), tolerance_sg));
+   // We should get the same thing if we start from the gravity and volume in the kettle, take out what's boiled off, and
+   // then add the top-up water to what goes into the fermenter
+   auto const preBoilWort = Algorithms::WortComposition::fromSgAndVolume(recipe->boilGrav(), 14.0);
+   double const endOfBoil_sg = preBoilWort.withWaterAdded(-boilOff_l).sg();
+   QVERIFY(fuzzyComp(recipe->endOfBoilGravity_sg(), endOfBoil_sg, 0.0002));
+   QVERIFY(fuzzyComp(recipe->og(),
+                     Algorithms::WortComposition::fromSgAndVolume(endOfBoil_sg, 10.0).withWaterAdded(10.0).sg(),
+                     0.0002));
+
+   //
+   // The brew day instructions should have the same figures as the recipe
+   //
+   recipe->generateInstructions();
+   {
+      QString allDirections;
+      for (auto const & instruction : recipe->instructions()) {
+         allDirections += instruction->directions() + "\n";
+      }
+      auto const contains = [&](double const quantity, Measurement::Unit const & unit, int const precision) {
+         return allDirections.contains(Measurement::displayAmount(Measurement::Amount{quantity, unit}, precision));
+      };
+      QVERIFY2(contains(recipe->endOfBoilGravity_sg(), Measurement::Units::specificGravity, 3), qPrintable(allDirections));
+      QVERIFY2(contains(recipe->postBoilVolume_l   (), Measurement::Units::liters         , 1), qPrintable(allDirections));
+      QVERIFY2(contains(recipe->finalVolume_l      (), Measurement::Units::liters         , 1), qPrintable(allDirections));
+   }
+
+   //
+   // Sugar added in the fermenter counts towards OG (and none of it is lost), but is not there at the end of the boil
+   //
+   auto const inFermenter = addFermentable(*recipe, *extract, 0.5, RecipeAddition::Stage::Fermentation);
+   QVERIFY(fuzzyComp(recipe->endOfBoilGravity_sg(), wortSg(extract_kg                    , 11.0), tolerance_sg));
+   QVERIFY(fuzzyComp(recipe->og()                 , wortSg(extract_kg * 10.0 / 11.0 + 0.5, 20.0), tolerance_sg));
+   recipe->removeAddition(inFermenter);
+
+   //
+   // Top-up water that makes no sense gets ignored, rather than giving infinite or negative gravities
+   //
+   recipe->setTopUpFv_l(batchSize_l);
+   QVERIFY(fuzzyComp(recipe->og(), wortSg(extract_kg, 21.0), tolerance_sg));
+   QVERIFY(fuzzyComp(recipe->endOfBoilGravity_sg(), recipe->og(), tolerance_sg));
+
+   //
+   // Grain, with top-up water in both kettle and fermenter: 14 L -> 11 L, 1 L left behind, 10 L added.  Efficiency is for
+   // what gets into the fermenter.
+   //
+   this->pimpl->ensureFixturesStored();
+   double constexpr grain_kg = 3.0;
+   auto grainRecipe = makeRecipe("Top-up gravities test grain recipe", 14.0);
+   addFermentable(*grainRecipe, *this->pimpl->m_twoRow, grain_kg, RecipeAddition::Stage::Mash);
+   QVERIFY(!grainRecipe->gravityBeforeKettleTopUp_sg());
+   grainRecipe->nonOptMash();
+   grainRecipe->setTopUpFv_l(10.0);
+   QVERIFY(!grainRecipe->gravityBeforeKettleTopUp_sg());
+   grainRecipe->setTopUpKettle_l(4.0);
+   double const intoFermenter_kg = grainRecipe->sugarTotals().sugarsFromStarch_all_kg * 0.70;
+   double const inKettle_kg      = intoFermenter_kg * 11.0 / 10.0;
+   QVERIFY(intoFermenter_kg > 1.0);
+   QVERIFY(grainRecipe->gravityBeforeKettleTopUp_sg());
+   QVERIFY(fuzzyComp(*grainRecipe->gravityBeforeKettleTopUp_sg(), wortSg(inKettle_kg     , 10.0), tolerance_sg));
+   QVERIFY(fuzzyComp(grainRecipe->boilGrav()                    , wortSg(inKettle_kg     , 14.0), tolerance_sg));
+   QVERIFY(fuzzyComp(grainRecipe->endOfBoilGravity_sg()         , wortSg(inKettle_kg     , 11.0), tolerance_sg));
+   QVERIFY(fuzzyComp(grainRecipe->og()                          , wortSg(intoFermenter_kg, 20.0), tolerance_sg));
+   return;
+}
+
+void RecipeCalcTests::testTopUpWaterIbus() {
+   auto const savedFormula = IbuMethods::formula;
+   auto const restoreFormula = qScopeGuard([savedFormula]() { IbuMethods::formula = savedFormula; });
+
+   //
+   // Compare two recipes with the same wort and the same hops in the kettle: one where it all goes in the fermenter as is,
+   // and one where it's diluted with the same amount of water.  The second should have half the IBUs of the first.  There
+   // are no losses, and, to keep things simple, no evaporation.
+   //
+   double constexpr kettle_l = 10.0;
+   auto equipment = std::make_shared<Equipment>("Top-up IBU test equipment");
+   equipment->setFvBatchSize_l(kettle_l);
+   equipment->setKettleBoilSize_l(kettle_l);
+   equipment->setKettleEvaporationPerHour_l(0.0);
+   equipment->setKettleTrubChillerLoss_l(0.0);
+   equipment->setHopUtilization_pct(100.0);
+   ObjectStoreWrapper::insert(equipment);
+
+   auto extract = std::make_shared<Fermentable>("Top-up IBU test extract");
+   extract->setType(Fermentable::Type::Dry_Extract);
+   extract->setFineGrindYield_pct(100.0);
+   extract->setMoisture_pct(0.0);
+   ObjectStoreWrapper::insert(extract);
+
+   this->pimpl->ensureFixturesStored();
+   auto makeRecipe = [&](QString const & name, double const topUpFv_l) {
+      auto recipe = std::make_shared<Recipe>(name);
+      ObjectStoreWrapper::insert(recipe);
+      recipe->setBatchSize_l(kettle_l + topUpFv_l);
+      recipe->setEquipment(equipment);
+      auto boil = recipe->nonOptBoil();
+      boil->setBoilTime_mins(60.0);
+      boil->setPreBoilSize_l(kettle_l);
+      recipe->setTopUpFv_l(topUpFv_l);
+      auto fermentableAddition = std::make_shared<RecipeAdditionFermentable>(name);
+      fermentableAddition->setFermentable(extract.get());
+      fermentableAddition->setStage(RecipeAddition::Stage::Mash);
+      fermentableAddition->setQuantity(2.4);
+      fermentableAddition->setMeasure(Measurement::PhysicalQuantity::Mass);
+      recipe->addAddition(fermentableAddition);
+      auto hopAddition = std::make_shared<RecipeAdditionHop>(name);
+      hopAddition->setHop(this->pimpl->m_cascade_4pct.get());
+      hopAddition->setStage(RecipeAddition::Stage::Boil);
+      hopAddition->setAddAtTime_mins(60.0);
+      hopAddition->setQuantity(0.030);
+      hopAddition->setMeasure(Measurement::PhysicalQuantity::Mass);
+      recipe->addAddition(hopAddition);
+      return recipe;
+   };
+   auto const undiluted = makeRecipe("Top-up IBU test undiluted",  0.0);
+   auto const diluted   = makeRecipe("Top-up IBU test diluted"  , 10.0);
+   QVERIFY(fuzzyComp(undiluted->endOfBoilGravity_sg(), diluted->endOfBoilGravity_sg(), 0.00001));
+   QVERIFY(undiluted->og() > diluted->og() + 0.030);
+
+   for (auto const formula : {Ibu::Formula::Tinseth, Ibu::Formula::Rager , Ibu::Formula::Noonan, Ibu::Formula::Garetz,
+                              Ibu::Formula::Daniels, Ibu::Formula::mIbu  , Ibu::Formula::Smph  , Ibu::Formula::Mosher,
+                              Ibu::Formula::Burch  }) {
+      IbuMethods::formula = formula;
+      undiluted->recalcAll();
+      diluted  ->recalcAll();
+      // We look at IBUs from the hops here, as SMPH also has a (small) contribution from malt
+      double const ibusUndiluted = undiluted->IBUs().at(0);
+      double const ibusDiluted   = diluted  ->IBUs().at(0);
+      qDebug() <<
+         Q_FUNC_INFO << IbuMethods::localisedFormulaName() << ":" << ibusUndiluted << "->" << ibusDiluted;
+      QVERIFY(ibusUndiluted > 5.0);
+      // Allow for OG points and sugar concentration not being quite proportional to each other
+      QVERIFY2(std::abs(ibusDiluted / (0.5 * ibusUndiluted) - 1.0) < 0.01, qPrintable(IbuMethods::localisedFormulaName()));
+   }
    return;
 }
 

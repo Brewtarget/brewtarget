@@ -324,6 +324,17 @@ private slots:
    void testTopUpWater();
 
    /**
+    * \brief Check gravities at each stage (before kettle top-up, pre-boil, end of boil and OG) when water is added to the
+    *        kettle and/or the fermenter, and some wort is lost in between
+    */
+   void testTopUpWaterGravities();
+
+   /**
+    * \brief Check that every IBU formula allows for wort being diluted in the fermenter
+    */
+   void testTopUpWaterIbus();
+
+   /**
     * \brief Check that a newly-added yeast is used in the FG calculation and the instructions, and that we only treat
     *        yeast added in the mash as a souring culture if there is something else to ferment the beer
     */

@@ -765,7 +765,7 @@
                        <enum>Qt::CustomContextMenu</enum>
                       </property>
                       <property name="text">
-                       <string>Boil SG</string>
+                       <string>Pre-Boil SG</string>
                       </property>
                       <property name="buddy">
                        <cstring>value_boilSg</cstring>
@@ -777,7 +777,29 @@
                      </widget>
                     </item>
 
-                    <item row="8" column="0" colspan="2">
+                    <!-- This row is only visible when the end-of-boil gravity is not the same as OG -->
+                    <item row="8" column="4">
+                     <widget class="SmartLabel" name="label_endOfBoilSg">
+                      <property name="contextMenuPolicy">
+                       <enum>Qt::CustomContextMenu</enum>
+                      </property>
+                      <property name="text">
+                       <string>End-of-Boil SG</string>
+                      </property>
+                      <property name="buddy">
+                       <cstring>value_endOfBoilSg</cstring>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="8" column="5">
+                     <widget class="SmartValueDisplay" name="value_endOfBoilSg">
+                      <property name="toolTip">
+                       <string>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</string>
+                      </property>
+                     </widget>
+                    </item>
+
+                    <item row="9" column="0" colspan="2">
                      <widget class="SmartLabel" name="label_totalFermentables">
                       <property name="contextMenuPolicy">
                        <enum>Qt::CustomContextMenu</enum>
@@ -790,14 +812,14 @@
                       </property>
                      </widget>
                     </item>
-                    <item row="8" column="2">
+                    <item row="9" column="2">
                      <widget class="SmartValueDisplay" name="value_totalFermentables">
                       <property name="toolTip">
                        <string>Total weight of everything on the Fermentables tab below, including any sugars and extracts</string>
                       </property>
                      </widget>
                     </item>
-                    <item row="8" column="4">
+                    <item row="9" column="4">
                      <widget class="SmartLabel" name="label_grainsInMash">
                       <property name="contextMenuPolicy">
                        <enum>Qt::CustomContextMenu</enum>
@@ -810,7 +832,7 @@
                       </property>
                      </widget>
                     </item>
-                    <item row="8" column="5">
+                    <item row="9" column="5">
                      <widget class="SmartValueDisplay" name="value_grainsInMash">
                       <property name="toolTip">
                        <string>Weight of grain in the mash, including flaked cereals, rice hulls, etc, but not sugars and extracts.  This is what the mash water is worked out from</string>

@@ -71,6 +71,10 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   their equipment when you upgrade.  In a recipe with no mash, if you leave the kettle top-up blank, we assume you add
   enough water to reach the pre-boil volume.  BeerXML files are still read and written with top-up water as part of the
   equipment, but it is ignored on equipment that is not part of a recipe
+* When top-up water is added to the fermenter, the Recipe tab now shows the gravity at the end of the boil as well as the
+  OG, as the wort is stronger before it is diluted.  The brew day instructions also give this, and the gravity before
+  kettle top-up water is added.  Top-up water is now on the recipe printout.
+  [1232](https://github.com/Brewtarget/brewtarget/issues/1232)
 * The boiling point of water is now a setting (on the Formulas tab of the options), instead of having to be set on each
   equipment profile, as it depends on where you are rather than what equipment you have.  If you had changed it on your
   equipment, the value is copied when you upgrade
@@ -122,6 +126,16 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   fermentation, except for bacteria and mixed cultures (which could be for souring)
 * A brew log no longer has a negative attenuation if the measured FG is higher than the measured OG.  If you exported
   such a brew log to a dotBeer file, the file could not be read back in
+* A recipe's efficiency is now consistently the brewhouse efficiency (how much of the potential extract of the grain ends up
+  in the fermenter), so it is the same thing as the brewhouse efficiency in a brew log.  Previously, OG was calculated as
+  though it were the efficiency into the kettle and, for extract and sugar, the wort left behind in the kettle was deducted
+  twice.  This means the calculated OG, FG and ABV of existing recipes go up if the equipment has kettle losses or the hops
+  absorb wort (typically by 3 to 7 points of OG for all-grain recipes, but more for strong or very hoppy ones).  If you had
+  adjusted a recipe's efficiency to make the OG match what you get, you will need to lower it
+* Gravity, color and IBUs did not properly allow for top-up water in the fermenter.  In particular, with SMPH, IBUs were not
+  diluted at all; and, with Garetz and Daniels, the wort in the kettle was assumed to be weaker than it is
+* The brew day instructions did not include the volume of extract and sugar when saying how much wort there should be at the
+  end of the boil and in the fermenter
 * The efficiency into the boil kettle in a brew log was calculated as a percentage of what the recipe expected, so was
   100% if everything went to plan.  As in versions before 5.2.0, it is now a percentage of all the sugar available from
   the fermentables, so you can compare it with the brewhouse efficiency.  Existing brew logs are corrected

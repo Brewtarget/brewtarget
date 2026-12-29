@@ -75,6 +75,7 @@ AddPropertyName(carbonation_vols       )
 AddPropertyName(color_srm              )
 AddPropertyName(date                   )
 AddPropertyName(efficiency_pct         )
+AddPropertyName(endOfBoilGravity_sg    )
 AddPropertyName(equipment              )
 AddPropertyName(equipmentId            )
 AddPropertyName(fermentableAdditions   )
@@ -208,6 +209,7 @@ public:
    static QString localisedName_color_srm              ();
    static QString localisedName_date                   ();
    static QString localisedName_efficiency_pct         ();
+   static QString localisedName_endOfBoilGravity_sg    ();
    static QString localisedName_equipment              ();
    static QString localisedName_equipmentId            ();
    static QString localisedName_fermentableAdditions   ();
@@ -480,6 +482,20 @@ public:
    Q_PROPERTY(double  color_srm           READ color_srm           STORED false)
    //! \brief The calculated gravity at the start of the boil.   TODO This should be renamed boilSg or boilGravity_sg or boilDensity_sg for consistency
    Q_PROPERTY(double  boilGrav            READ boilGrav            STORED false)
+   /**
+    * \brief The calculated gravity of the wort in the kettle at the end of the boil (ie at flameout).
+    *
+    *        We deliberately don't call this "post-boil gravity" because that could be misread as the gravity of what goes
+    *        into the fermenter, which is OG.  The two are often the same.  (Losing some of the wort between the kettle and
+    *        the fermenter doesn't change its gravity.)  But they differ if:
+    *           - water is added to the fermenter (\c topUpFv_l), in which case this is higher than OG; or
+    *           - sugar is added after flameout, whether in the kettle or the fermenter, in which case this is lower than OG
+    *             (unless there is also top-up water).
+    *
+    *        Like OG, this is what the recipe is designed to give -- ie it assumes there is the right amount of wort in the
+    *        kettle to give the target batch size.
+    */
+   Q_PROPERTY(double  endOfBoilGravity_sg READ endOfBoilGravity_sg STORED false)
    //! \brief The calculated IBUs.
    Q_PROPERTY(double  IBU                 READ IBU                 STORED false)
    //! \brief The formula used to calculate IBUs.
@@ -571,7 +587,6 @@ public:
    Q_PROPERTY(int                    waterBaseId    READ getWaterBaseId    WRITE setWaterBaseId    STORED false)
    Q_PROPERTY(std::shared_ptr<Water> waterTarget    READ waterTarget       WRITE setWaterTarget    STORED false)
    Q_PROPERTY(int                    waterTargetId  READ getWaterTargetId  WRITE setWaterTargetId  STORED false)
-   //! \brief percent of the mash water that is RO (reverse osmosis)
    //
    // Top-up water
    //
@@ -603,6 +618,7 @@ public:
     *        If not set, there isn't any.
     */
    Q_PROPERTY(std::optional<double> topUpFv_l            READ topUpFv_l            WRITE setTopUpFv_l)
+   //! \brief percent of the mash water that is RO (reverse osmosis)
    Q_PROPERTY(double roWaterMash_pct       READ roWaterMash_pct       WRITE setRoWaterMash_pct)
    //! \brief percent of the sparge water that is RO (reverse osmosis)
    Q_PROPERTY(double roWaterSparge_pct     READ roWaterSparge_pct     WRITE setRoWaterSparge_pct)
@@ -834,6 +850,15 @@ public:
    double        color_mcu               () const; // Calculated color in MCU (Malt Color Units) - used by color_srm().
    double        color_srm               () const;
    double        boilGrav                () const;
+   double        endOfBoilGravity_sg     () const;
+   /**
+    * \brief The calculated gravity of the wort from the mash before the kettle is topped up with water.  (\c boilGrav is
+    *        the gravity after topping up.)
+    *
+    *        Returns \c std::nullopt if the question does not arise, ie if there is no mash, no grain in it, or no top-up
+    *        water (\c topUpKettle_l).
+    */
+   std::optional<double> gravityBeforeKettleTopUp_sg() const;
    double        IBU                     () const;
    Ibu::Formula  ibuFormula() const;
    /**
@@ -1277,6 +1302,15 @@ public:
        * \c Fermentable::fermentableFraction_pct
        */
       double existingSugars_nonFermentable_kg = 0.0;
+      /**
+       * The part of \c existingSugars_all_kg that is added in the fermenter, and so is not affected by losses between the
+       * kettle and the fermenter
+       */
+      double existingSugarsAddedInFermenter_all_kg = 0.0;
+      /**
+       * The part of \c existingSugarsAddedInFermenter_all_kg that yeast cannot ferment
+       */
+      double existingSugarsAddedInFermenter_nonFermentable_kg = 0.0;
       /**
        * Total sugars from Fermentable additions whose extract has to come from starch converted in the mash (ie for
        * which \c Fermentable::isExistingSugar() is false: grains and "other" adjuncts)

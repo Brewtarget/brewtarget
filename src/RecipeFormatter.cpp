@@ -377,15 +377,45 @@ public:
             .arg(displayMetricVolumes ? tr("Estimated calories (per 33 cl)") : tr("Estimated calories (per 12 oz)"))
             .arg(Measurement::displayQuantity(rec->caloriesPerServing_kcal(displayMetricVolumes), 0) );
 
+      // Most recipes don't have any of these, so there are only rows for the ones that apply
+      for (auto const & [name, value] : this->topUpWaterEntries()) {
+         body += QString("<tr>"
+                        "<td align=\"left\" class=\"left\">%1</td>"
+                        "<td class=\"value\">%2</td>"
+                        "<td></td><td></td></tr>").arg(name, value);
+      }
+
       body += "</table>";
 
       return header + body;
 
    }
 
-   QString buildStatTableTxt() {
-      int constexpr nbLines = 9;
+   /**
+    * \brief Names and values of things we only show when the recipe has top-up water.
+    */
+   QList<std::pair<QString, QString>> topUpWaterEntries() const {
+      QList<std::pair<QString, QString>> ret;
+      auto append = [&ret](QString const & name, double const quantity, Measurement::Unit const & unit, int const precision) {
+         ret.append({name, Measurement::displayAmount(Measurement::Amount{quantity, unit}, precision)});
+         return;
+      };
+      // NB: Recipe::kettleTopUp_l, rather than Recipe::topUpKettle_l, as we also want to say how much water is needed in an
+      //     extract recipe.
+      if (double const kettleTopUp_l = this->rec->kettleTopUp_l(); kettleTopUp_l > 0.0) {
+         append(Recipe::localisedName_topUpKettle_l(), kettleTopUp_l, Measurement::Units::liters, 1);
+      }
+      if (double const topUpFv_l = this->rec->topUpFv_l().value_or(0.0); topUpFv_l > 0.0) {
+         append(Recipe::localisedName_topUpFv_l(), topUpFv_l, Measurement::Units::liters, 1);
+         append(Recipe::localisedName_endOfBoilGravity_sg(),
+                this->rec->endOfBoilGravity_sg(),
+                Measurement::Units::specificGravity,
+                3);
+      }
+      return ret;
+   }
 
+   QString buildStatTableTxt() {
       if (this->rec == nullptr) {
          return "";
       }
@@ -423,12 +453,16 @@ public:
       value.append(QString("%1 (%2)").arg(Measurement::displayAmount(Measurement::Amount{rec->color_srm(),
                                                                                          Measurement::Units::srm}, 1))
                                      .arg(ColorMethods::formulaName()));
+      for (auto const & [entryName, entryValue] : this->topUpWaterEntries()) {
+         entry.append(entryName);
+         value.append(entryValue);
+      }
 
       padAllToMaxLength(entry);
       padAllToMaxLength(value);
 
       QString ret = "";
-      for (int ii = 0; ii < nbLines; ++ii) {
+      for (int ii = 0; ii < entry.size(); ++ii) {
          ret += entry.at(ii) + value.at(ii) + "\n";
       }
 

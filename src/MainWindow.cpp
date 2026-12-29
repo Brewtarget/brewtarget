@@ -171,6 +171,7 @@
 #include "undoRedo/UndoableAddOrRemove.h"
 #include "undoRedo/UndoableAddOrRemoveList.h"
 #include "utils/BtStringConst.h"
+#include "utils/FuzzyCompare.h"
 #include "utils/VeriTable.h"
 #include "utils/OptionalHelpers.h"
 
@@ -893,6 +894,23 @@ public:
    }
 
    /**
+    * \brief Most of the time, the gravity at the end of the boil is the same as OG, so we only show it when it's not (eg
+    *        because there is top-up water in the fermenter).
+    */
+   void updateEndOfBoilGravity() {
+      if (!this->m_recipeObs) {
+         return;
+      }
+      double const endOfBoilGravity_sg = this->m_recipeObs->endOfBoilGravity_sg();
+      this->m_self.value_endOfBoilSg->setQuantity(endOfBoilGravity_sg);
+      // Not worth showing if it would look the same as OG
+      bool const differsFromOg = !Utils::FuzzyCompare(endOfBoilGravity_sg, this->m_recipeObs->og());
+      this->m_self.label_endOfBoilSg->setVisible(differsFromOg);
+      this->m_self.value_endOfBoilSg->setVisible(differsFromOg);
+      return;
+   }
+
+   /**
     * \brief If the calculated batch size is not close to the target one, we add a warning sign to its label, and say
     *        what to do about it in the tooltip.
     */
@@ -1389,18 +1407,19 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), pimpl{std::make_u
    // TBD: Not sure what original difference was supposed to be between label_targetBatchSize & label_batchSize or
    //      between label_targetBoilSize and label_boilSize.
    //
-   SMART_FIELD_INIT(MainWindow, label_name           , lineEdit_name       , Recipe, PropertyNames::NamedEntity::name        );
-   SMART_FIELD_INIT(MainWindow, label_targetBatchSize, lineEdit_batchSize  , Recipe, PropertyNames::Recipe::batchSize_l   , 2);
-   SMART_FIELD_INIT(MainWindow, label_finalVolume    , value_finalVolume   , Recipe, PropertyNames::Recipe::finalVolume_l , 2);
-   SMART_FIELD_INIT(MainWindow, label_packagedVolume , value_packagedVolume, Recipe, PropertyNames::Recipe::packagedVolume_l, 2);
-   SMART_FIELD_INIT(MainWindow, label_targetBoilSize , value_preBoilSize   , Boil  , PropertyNames::Boil::preBoilSize_l   , 2);
-   SMART_FIELD_INIT(MainWindow, label_efficiency     , lineEdit_efficiency , Recipe, PropertyNames::Recipe::efficiency_pct, 1);
-   SMART_FIELD_INIT(MainWindow, label_topUpFv        , lineEdit_topUpFv    , Recipe, PropertyNames::Recipe::topUpFv_l     , 2);
-   SMART_FIELD_INIT(MainWindow, label_topUpKettle    , lineEdit_topUpKettle, Recipe, PropertyNames::Recipe::topUpKettle_l , 2);
-   SMART_FIELD_INIT(MainWindow, label_boilTime       , value_boilTime      , Boil  , PropertyNames::Boil::boilTime_mins   , 0);
-   SMART_FIELD_INIT(MainWindow, label_boilSg         , value_boilSg        , Recipe, PropertyNames::Recipe::boilGrav      , 3);
+   SMART_FIELD_INIT(MainWindow, label_name             , lineEdit_name          , Recipe, PropertyNames::NamedEntity::name           );
+   SMART_FIELD_INIT(MainWindow, label_targetBatchSize  , lineEdit_batchSize     , Recipe, PropertyNames::Recipe::batchSize_l         , 2);
+   SMART_FIELD_INIT(MainWindow, label_finalVolume      , value_finalVolume      , Recipe, PropertyNames::Recipe::finalVolume_l       , 2);
+   SMART_FIELD_INIT(MainWindow, label_packagedVolume   , value_packagedVolume   , Recipe, PropertyNames::Recipe::packagedVolume_l    , 2);
+   SMART_FIELD_INIT(MainWindow, label_targetBoilSize   , value_preBoilSize      , Boil  , PropertyNames::Boil::preBoilSize_l         , 2);
+   SMART_FIELD_INIT(MainWindow, label_efficiency       , lineEdit_efficiency    , Recipe, PropertyNames::Recipe::efficiency_pct      , 1);
+   SMART_FIELD_INIT(MainWindow, label_topUpFv          , lineEdit_topUpFv       , Recipe, PropertyNames::Recipe::topUpFv_l           , 2);
+   SMART_FIELD_INIT(MainWindow, label_topUpKettle      , lineEdit_topUpKettle   , Recipe, PropertyNames::Recipe::topUpKettle_l       , 2);
+   SMART_FIELD_INIT(MainWindow, label_boilTime         , value_boilTime         , Boil  , PropertyNames::Boil::boilTime_mins         , 0);
+   SMART_FIELD_INIT(MainWindow, label_boilSg           , value_boilSg           , Recipe, PropertyNames::Recipe::boilGrav            , 3);
+   SMART_FIELD_INIT(MainWindow, label_endOfBoilSg      , value_endOfBoilSg      , Recipe, PropertyNames::Recipe::endOfBoilGravity_sg , 3);
    SMART_FIELD_INIT(MainWindow, label_totalFermentables, value_totalFermentables, Recipe, PropertyNames::Recipe::totalFermentables_kg, 2);
-   SMART_FIELD_INIT(MainWindow, label_grainsInMash   , value_grainsInMash  , Recipe, PropertyNames::Recipe::grainsInMash_kg, 2);
+   SMART_FIELD_INIT(MainWindow, label_grainsInMash     , value_grainsInMash     , Recipe, PropertyNames::Recipe::grainsInMash_kg     , 2);
 
    SMART_FIELD_INIT_NO_SF(MainWindow, label_og       , Recipe, PropertyNames::Recipe::og         );
    SMART_FIELD_INIT_NO_SF(MainWindow, label_fg       , Recipe, PropertyNames::Recipe::fg         );
@@ -2293,6 +2312,7 @@ void MainWindow::showChanges(QMetaProperty* prop) {
    this->value_preBoilSize->setQuantity(boilSize);
    this->value_boilTime->setQuantity(this->pimpl->m_recipeObs->boil() ? this->pimpl->m_recipeObs->boil()->boilTime_mins() : 0.0);
    this->value_boilSg  ->setQuantity(this->pimpl->m_recipeObs->boilGrav());
+   this->pimpl->updateEndOfBoilGravity();
    this->value_totalFermentables->setQuantity(this->pimpl->m_recipeObs->totalFermentables_kg());
    this->value_grainsInMash     ->setQuantity(this->pimpl->m_recipeObs->grainsInMash_kg     ());
    this->lineEdit_name      ->setCursorPosition(0);

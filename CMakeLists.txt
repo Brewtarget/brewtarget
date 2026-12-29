@@ -1290,6 +1290,8 @@ add_test(NAME RecipeCalcTests.testKettleGravityAveragingInterval    COMMAND ./${
 add_test(NAME RecipeCalcTests.testCannotRemoveOnlyYield             COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testCannotRemoveOnlyYield            )
 add_test(NAME RecipeCalcTests.testPotentialYield                    COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testPotentialYield                   )
 add_test(NAME RecipeCalcTests.testTopUpWater                        COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testTopUpWater                       )
+add_test(NAME RecipeCalcTests.testTopUpWaterGravities               COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testTopUpWaterGravities              )
+add_test(NAME RecipeCalcTests.testTopUpWaterIbus                    COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testTopUpWaterIbus                   )
 add_test(NAME RecipeCalcTests.testYeastAdditionStage                COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testYeastAdditionStage               )
 add_test(NAME RecipeCalcTests.testPrimingSugar                      COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testPrimingSugar                     )
 add_test(NAME RecipeCalcTests.testGrainInMash                       COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testGrainInMash                      )

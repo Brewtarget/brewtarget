@@ -2261,6 +2261,8 @@ test('Test kettle gravity averaging interval', testRunner, args : ['RecipeCalcTe
 test('Test cannot remove only yield'         , testRunner, args : ['RecipeCalcTests', 'testCannotRemoveOnlyYield'            ], suite : 'recipe')
 test('Test potential yield'                  , testRunner, args : ['RecipeCalcTests', 'testPotentialYield'                   ], suite : 'recipe')
 test('Test top-up water'                     , testRunner, args : ['RecipeCalcTests', 'testTopUpWater'                       ], suite : 'recipe')
+test('Test top-up water gravities'           , testRunner, args : ['RecipeCalcTests', 'testTopUpWaterGravities'              ], suite : 'recipe')
+test('Test top-up water IBUs'                , testRunner, args : ['RecipeCalcTests', 'testTopUpWaterIbus'                   ], suite : 'recipe')
 test('Test yeast addition stage'             , testRunner, args : ['RecipeCalcTests', 'testYeastAdditionStage'               ], suite : 'recipe')
 test('Test priming sugar'                    , testRunner, args : ['RecipeCalcTests', 'testPrimingSugar'                     ], suite : 'recipe')
 test('Test grain in mash'                    , testRunner, args : ['RecipeCalcTests', 'testGrainInMash'                      ], suite : 'recipe')

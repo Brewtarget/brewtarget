@@ -113,7 +113,8 @@ Vous pouvez en général laisser vides les deux champs d'eau d'appoint.  L'*Eau 
 ajoutez après l'empâtage, avant l'ébullition.  (Pour une recette sans empâtage, par exemple uniquement à base d'extrait,
 {app-name} suppose que vous ajoutez assez d'eau pour atteindre le volume pré-ébullition.)  L'*Eau d'appoint en fermenteur*
 est l'eau que vous ajoutez après l'ébullition pour compléter le volume du brassin, par exemple parce que votre chaudière
-est trop petite pour faire bouillir tout le brassin.
+est trop petite pour faire bouillir tout le brassin.  Le moût est alors plus dense en fin d'ébullition que la DI, et la
+*Densité en fin d'ébullition* est donc affichée aussi.  (Voir l'annexe A pour en savoir plus.)
 
 === Fermentescibles
 
