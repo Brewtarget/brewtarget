@@ -304,7 +304,8 @@ namespace {
       if (locale.language() == QLocale::Portuguese) {
          // Brazilian Portuguese is the default for a bare "pt" locale.  Portugal and the other Portuguese-speaking
          // countries use European Portuguese.
-         if (locale.country() == QLocale::Brazil || locale.country() == QLocale::AnyCountry) {
+         auto const territory = locale.territory();
+         if (territory == QLocale::Brazil || territory == QLocale::AnyTerritory) {
             return QString{"pt-BR"};
          }
          return QString{"pt-PT"};
