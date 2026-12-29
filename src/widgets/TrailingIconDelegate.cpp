@@ -27,11 +27,41 @@ namespace {
    }
 
    /**
-    * \brief Same as the size we use for the warning sign after the IBU label on the recipe tab -- see setLabelText in
-    *        MainWindow.cpp
+    * \brief The icon should look the same height as a capital letter in the item's font, so that it looks the same size
+    *        as the text next to it.  (QFontMetrics::height() is the whole line height, including room for descenders
+    *        and accents, which makes the icon look too big.)
+    *
+    *        Icons usually have a little empty space round the edge (eg the disc in iconAssumeAlwaysOnHand.svg has a radius
+    *        of 30 in a 64 x 64 box), so we draw into a square that is one pixel bigger all round than the capital
+    *        letters.  See also \c capCentreFor.
     */
    int iconSizeFor(QStyleOptionViewItem const & option) {
-      return option.fontMetrics.height();
+      return std::max(1, option.fontMetrics.capHeight()) + 2;
+   }
+
+   /**
+    * \brief Where the baseline of the text is, given the rectangle the style lays the text out in.  This mirrors how the
+    *        text is positioned vertically in QCommonStylePrivate::viewItemDrawText (ie one line of text, aligned within
+    *        the rectangle according to the vertical part of \c displayAlignment).
+    */
+   int baselineFor(QStyleOptionViewItem const & option, QRect const & textRect) {
+      int const lineHeight = option.fontMetrics.height();
+      int lineTop;
+      if (option.displayAlignment & Qt::AlignTop) {
+         lineTop = textRect.top();
+      } else if (option.displayAlignment & Qt::AlignBottom) {
+         lineTop = textRect.bottom() + 1 - lineHeight;
+      } else {
+         lineTop = textRect.top() + (textRect.height() - lineHeight) / 2;
+      }
+      return lineTop + option.fontMetrics.ascent();
+   }
+
+   /**
+    * \brief Vertical middle of the capital letters of the text -- which is where we centre the icon
+    */
+   int capCentreFor(QStyleOptionViewItem const & option, QRect const & textRect) {
+      return baselineFor(option, textRect) - option.fontMetrics.capHeight() / 2;
    }
 
    //! \brief Gap between the end of the text and the icon -- the width of a space, as for the IBU warning sign
@@ -86,7 +116,8 @@ void TrailingIcon::paint(QPainter * painter, QStyleOptionViewItem & option, QIco
       textRect.adjusted(textMargin, 0, -textMargin, 0)
    );
    int const iconLeft = (option.direction == Qt::RightToLeft) ? blockRect.left() : blockRect.right() + 1 - iconSize;
-   QRect const iconRect{iconLeft, textRect.top() + (textRect.height() - iconSize) / 2, iconSize, iconSize};
+   // Line the icon up with the capital letters of the text
+   QRect const iconRect{iconLeft, capCentreFor(option, textRect) - iconSize / 2, iconSize, iconSize};
    QIcon::Mode const mode = (option.state & QStyle::State_Enabled) ? QIcon::Normal : QIcon::Disabled;
    icon.paint(painter, iconRect, Qt::AlignCenter, mode);
    return;

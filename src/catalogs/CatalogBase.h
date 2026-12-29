@@ -41,6 +41,7 @@
 #include "utils/CuriouslyRecurringTemplateBase.h"
 #include "utils/PropertyHelper.h"
 #include "widgets/CommonContextMenus.h"
+#include "widgets/TrailingIconDelegate.h"
 
 // TBD: Double-click allows in-place edit in a recipe, but not in a catalog.  Maybe we should also allow that in the
 //      latter?
@@ -140,6 +141,9 @@ public:
       }
       this->m_sortFilterProxy->setDynamicSortFilter(false);
       this->m_tableWidget->setModel(m_sortFilterProxy);
+      // The catalog table isn't editable, so it doesn't need the full item delegate for NeTableModel.  But it does need
+      // a delegate that draws trailing icons -- eg for ingredients that are set to "assume always on hand".
+      this->m_tableWidget->setItemDelegate(new TrailingIconDelegate{this->m_tableWidget});
       this->m_tableWidget->setSortingEnabled(true);
       this->m_tableWidget->sortByColumn(static_cast<int>(NeTableModel::ColumnIndex::Name), Qt::AscendingOrder);
       this->m_sortFilterProxy->setFilterKeyColumn(1);
