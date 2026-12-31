@@ -2249,11 +2249,19 @@ public:
    }
 
    /**
-    * \brief
+    * \brief Make sure we hear about changes to the ingredient (eg \c Hop) that a \c RecipeAddition refers to
     */
-   template<class RA> void connectSignalForAdditionIngredient(std::shared_ptr<RA> addition) {
-      typename RA::IngredientClass * ingredient = addition->ingredientRaw();
-      m_self.connect(ingredient, &NamedEntity::changed, &m_self, &Recipe::acceptChangeToContainedObject);
+   template<class RA> void connectSignalForAdditionIngredient(RA const & addition) {
+      typename RA::IngredientClass * ingredient = addition.ingredientRaw();
+      if (!ingredient) {
+         return;
+      }
+      // Two additions can have the same ingredient, and we only want to know once about each change to it
+      m_self.connect(ingredient,
+                     &NamedEntity::changed,
+                     &m_self,
+                     &Recipe::acceptChangeToContainedObject,
+                     Qt::UniqueConnection);
       return;
    }
 
@@ -2262,11 +2270,11 @@ public:
     */
    template<class OS> void connectSignalsForAllAdditionIngredients(OS const & additionsSet) {
       //
-      // It doesn't matter if we connect the same signal twice, so we don't bother checking whether we had the same
-      // ingredient already
+      // We don't need to check whether we had the same ingredient already, as connectSignalForAdditionIngredient won't
+      // connect the same signal twice
       //
       for (auto addition : additionsSet.items()) {
-         this->connectSignalForAdditionIngredient(addition);
+         this->connectSignalForAdditionIngredient(*addition);
       }
       return;
    }
@@ -3264,7 +3272,7 @@ template<class RA> std::shared_ptr<RA> Recipe::addAddition(std::shared_ptr<RA> a
    // OwnedSet::add handles connection of signals from RecipeAdditionHop etc, but not from the Hop etc to which the
    // RecipeAddition refers, so we do that here.
    //
-   this->pimpl->connectSignalForAdditionIngredient(addition);
+   this->pimpl->connectSignalForAdditionIngredient(*addition);
 
    this->recalcIfNeeded(addition->ingredient()->metaObject()->className());
    return addition;
@@ -4490,6 +4498,17 @@ template<class Owned> void Recipe::acceptChange(QMetaProperty prop, QVariant val
    QObject * sender = this->sender();
    Owned * item = static_cast<Owned *>(sender);
    this->ownedSetFor<Owned>().acceptItemChange(*item, prop, val);
+
+   //
+   // If, say, a RecipeAdditionHop now refers to a different Hop (eg because two Hops were merged), then we need to know
+   // about changes to the new Hop.  (We don't know here what the old Hop was, so we stay connected to it.  The worst this
+   // can do is make us do a recalculation we didn't need.)
+   //
+   if constexpr (std::is_base_of_v<RecipeAddition, Owned>) {
+      if (prop.name() == PropertyNames::IngredientAmount::ingredientId) {
+         this->pimpl->connectSignalForAdditionIngredient(*item);
+      }
+   }
 
    QString signalSenderClassName = sender->metaObject()->className();
    this->recalcIfNeeded(signalSenderClassName);

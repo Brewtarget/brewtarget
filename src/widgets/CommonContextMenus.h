@@ -34,7 +34,7 @@
 #include "serialization/ImportExport.h"
 #include "undoRedo/Undoable.h"
 #include "utils/BtStringStream.h"
-#include "utils/PropertyHelper.h"
+#include "utils/NamedEntityMerge.h"
 
 class BrewLog;
 class Ingredient;
@@ -625,6 +625,31 @@ public:
             return;
          }
 
+         //
+         // Each merge deletes one of the items, and we can't delete a locked item.  So, at most one of the items can be
+         // locked, in which case it's the one that we'll keep.
+         //
+         if constexpr (IsLockable<NE>) {
+            QStringList lockedItems;
+            for (auto const & item : selectedItems) {
+               if (item->locked()) {
+                  lockedItems.append(QString{"%1 (#%2)"}.arg(item->name()).arg(item->key()));
+               }
+            }
+            if (lockedItems.size() > 1) {
+               QMessageBox::warning(
+                  &this->m_derived,
+                  CommonContextMenusTranslations::tr("Cannot merge locked records"),
+                  CommonContextMenusTranslations::tr(
+                     "Merging deletes all but one of the selected records, and locked records cannot be deleted.  So, no "
+                     "more than one of the records can be locked.\n\n"
+                     "The following are locked:\n%1"
+                  ).arg(lockedItems.join("\n"))
+               );
+               return;
+            }
+         }
+
          auto const confirmMerge = QMessageBox::question(
             &this->m_derived,
             // It's a bit of a cheat here to use "records" to avoid having to pluralise NE::localisedName()...
@@ -655,30 +680,20 @@ public:
             // The "merge" of two records is simply the replacement of one by the other.  Specifically we will delete one
             // of the items and replace all references to it with the other one.
             //
-            // To decide which direction to do the merge, look at which is used in more recipes (and prefer to retain that
-            // one).
-            //
             // Note that we deliberately want references to shared pointers here, so we can swap the actual elements of the
             // list if needed.
             //
             std::shared_ptr<NE> & firstItem = selectedItems.first();
             std::shared_ptr<NE> & lastItem  = selectedItems.last ();
-            if (lastItem->numRecipesUsedIn() > firstItem->numRecipesUsedIn()) {
-               //
-               // The items being swapped are shared pointers, so this should be relatively efficient
-               //
-               std::swap(firstItem, lastItem);
-            }
-            qInfo() <<
-               Q_FUNC_INFO << "Attempting to merge" << *lastItem << "(used in" << lastItem->numRecipesUsedIn() <<
-               "recipes) into" << *firstItem << "(used in" << firstItem->numRecipesUsedIn() << "recipes)";
+            NamedEntityMerge::chooseWhichToKeep(firstItem, lastItem);
 
             //
             // We are going to delete lastItem and replace all references to it with references to firstItem.
             //
             // Before we do that, check whether the items are identical and, if not, give the user a chance to bail.
             //
-            QList<BtStringConst const *> propertiesThatDiffer = firstItem->getPropertiesThatDiffer(*lastItem);
+            QList<BtStringConst const *> propertiesThatDiffer =
+               NamedEntityMerge::differencesBetween(*firstItem, *lastItem);
             if (auto const numDifferences = propertiesThatDiffer.size();
                 numDifferences > 0) {
                //
@@ -709,20 +724,16 @@ public:
                                   "<td>" <<  lastItem->numRecipesUsedIn() << "</td>"
                                "</tr>";
                for (BtStringConst const * propertyName : propertiesThatDiffer) {
-                  TypeInfo const & typeInfo = NE::typeLookup.getType(*propertyName);
-
+                  //
+                  // Some values, eg notes or a list of steps, can be more than one line
+                  //
+                  auto const valueAsHtml = [propertyName](NE const & item, NE const & other) {
+                     return NamedEntityMerge::valueFor(item, other, *propertyName).toHtmlEscaped().replace("\n", "<br>");
+                  };
                   detailedText << "<tr>"
-                                  "<td>" << typeInfo.localisedName() << "</td>"
-                                  "<td>" << PropertyHelper::readDataFromPropertyValue(
-                                               firstItem->property(**propertyName),
-                                               typeInfo,
-                                               Qt::DisplayRole
-                                            ).toString().toHtmlEscaped() << "</td>"
-                                  "<td>" << PropertyHelper::readDataFromPropertyValue(
-                                               lastItem->property(**propertyName),
-                                               typeInfo,
-                                               Qt::DisplayRole
-                                            ).toString().toHtmlEscaped() << "</td>"
+                                  "<td>" << NamedEntityMerge::labelFor<NE>(*propertyName) << "</td>"
+                                  "<td>" << valueAsHtml(*firstItem, * lastItem) << "</td>"
+                                  "<td>" << valueAsHtml(* lastItem, *firstItem) << "</td>"
                                   "</tr>";
                }
                detailedText << "</table>";
@@ -756,58 +767,14 @@ public:
             }
 
             //
-            // Find all the uses of the last item on the list and replace it with the first one
+            // Replace all the uses of the last item on the list with the first one, and delete the last one.
             //
-            int const lastItemKey = lastItem->key();
-            if constexpr (std::is_base_of_v<Ingredient, NE>) {
-               QList<std::shared_ptr<typename NE::RecipeAdditionClass>> recipeAdditions =
-                  ObjectStoreWrapper::findAllMatching<typename NE::RecipeAdditionClass>(
-                     [lastItemKey](std::shared_ptr<typename NE::RecipeAdditionClass> ra) {
-                        return ra->ingredientId() == lastItemKey;
-                     }
-                  );
-               qInfo() <<
-                  Q_FUNC_INFO << "Replacing" << recipeAdditions.size() << "uses of" << lastItem << "with" << firstItem;
-               for (auto const & recipeAddition : recipeAdditions) {
-                  recipeAddition->setIngredientId(firstItem->key());
-               }
-
-               //
-               // Now we have to do the same thing for inventory entries.  The code is almost the same because, in both
-               // cases, the class we're dealing with inherits from IngredientAmount, which is the class that holds the
-               // field we care about.
-               //
-               QList<std::shared_ptr<typename NE::StockPurchaseClass>> inventoryEntries =
-                  ObjectStoreWrapper::findAllMatching<typename NE::StockPurchaseClass>(
-                     [lastItemKey](std::shared_ptr<typename NE::StockPurchaseClass> inv) {
-                        return inv->ingredientId() == lastItemKey;
-                     }
-                  );
-               qInfo() <<
-                  Q_FUNC_INFO << "Assigning" << inventoryEntries.size() << "inventory entries for" << lastItem << "to" <<
-                  firstItem;
-               for (auto const & inventoryEntry : inventoryEntries) {
-                  inventoryEntry->setIngredientId(firstItem->key());
-               }
-
-            } else {
-               QList<std::shared_ptr<Recipe>> recipes = ObjectStoreWrapper::findAllMatching<Recipe>(
-                  [&lastItem](std::shared_ptr<Recipe> rec) { return rec->uses(*lastItem); }
-               );
-               qInfo() <<
-                  Q_FUNC_INFO << "Replacing" << recipes.size() << "uses of" << lastItem << "with" << firstItem;
-               for (auto const & recipe : recipes) {
-                  recipe->set(firstItem);
-               }
+            // If this fails, it's because of a problem writing to the DB, which the user will already have been told about.
+            // There's no point trying to do any more merges until that is fixed.
+            //
+            if (!NamedEntityMerge::merge(firstItem, lastItem)) {
+               return;
             }
-
-            //
-            // Item we are about to delete should no longer be used in any recipes
-            //
-            Q_ASSERT(0 == lastItem->numRecipesUsedIn());
-
-            qInfo() << Q_FUNC_INFO << "Deleting" << lastItem;
-            ObjectStoreWrapper::softDelete(*lastItem);
          }
       }
 

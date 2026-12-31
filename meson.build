@@ -1071,6 +1071,7 @@ commonSourceFiles = files([
    'src/utils/FuzzyCompare.cpp',
    'src/utils/ImportRecordCount.cpp',
    'src/utils/MetaTypes.cpp',
+   'src/utils/NamedEntityMerge.cpp',
    'src/utils/OStreamWriterForQFile.cpp',
    'src/utils/OptionalHelpers.cpp',
    'src/utils/PropertyHelper.cpp',
@@ -1127,6 +1128,7 @@ unitTestExtraSourceFiles = files([
    'src/unitTests/MashAutoAdjusterTests.cpp',
    'src/unitTests/MashFermentabilityTests.cpp',
    'src/unitTests/MeasurementTests.cpp',
+   'src/unitTests/MergeTests.cpp',
    'src/unitTests/ModelPropertyTests.cpp',
    'src/unitTests/OptionDialogTests.cpp',
    'src/unitTests/PersistentSettingsTests.cpp',
@@ -1346,6 +1348,7 @@ unitTestMocHeaders = files([
    'src/unitTests/MashAutoAdjusterTests.h',
    'src/unitTests/MashFermentabilityTests.h',
    'src/unitTests/MeasurementTests.h',
+   'src/unitTests/MergeTests.h',
    'src/unitTests/ModelPropertyTests.h',
    'src/unitTests/OptionDialogTests.h',
    'src/unitTests/PersistentSettingsTests.h',
@@ -2138,6 +2141,13 @@ test('Test copy to new DB'                   , testRunner, args : ['DatabaseTest
 test('Test failed copy to new DB'            , testRunner, args : ['DatabaseTests', 'testFailedCopyToNewDatabase'            ], suite : 'database')
 test('Test PostgreSQL permission check'      , testRunner, args : ['DatabaseTests', 'testCanCreateTables'                    ], suite : 'database')
 test('Test PostgreSQL upgrade'               , testRunner, args : ['DatabaseTests', 'testUpgradePostgreSql'                  ], suite : 'database', timeout : 120)
+test('Test merge water profiles'             , testRunner, args : ['MergeTests', 'testWater'                                 ], suite : 'database')
+test('Test merge ingredients'                , testRunner, args : ['MergeTests', 'testIngredient'                            ], suite : 'database')
+test('Test merge brewed recipe'              , testRunner, args : ['MergeTests', 'testBrewedRecipe'                          ], suite : 'database')
+test('Test merge locked'                     , testRunner, args : ['MergeTests', 'testLocked'                                ], suite : 'database')
+test('Test merge kept-in-sync mash'          , testRunner, args : ['MergeTests', 'testKeptInSyncMash'                        ], suite : 'database')
+test('Test merge failed DB write'            , testRunner, args : ['MergeTests', 'testFailedWrite'                           ], suite : 'database')
+test('Test merge differences'                , testRunner, args : ['MergeTests', 'testDifferences'                           ], suite : 'database')
 test('Test mash auto strike water'           , testRunner, args : ['MashAutoAdjusterTests', 'testStrikeWater'                ], suite : 'mash')
 test('Test mash auto fixed values'           , testRunner, args : ['MashAutoAdjusterTests', 'testFixedValues'                ], suite : 'mash')
 test('Test mash auto step infusions'         , testRunner, args : ['MashAutoAdjusterTests', 'testStepInfusions'              ], suite : 'mash')
@@ -2178,8 +2188,8 @@ test('Test water auto acid amounts'          , testRunner, args : ['WaterAutoAdj
 test('Test water auto undo and keep in sync' , testRunner, args : ['WaterAutoAdjusterTests', 'testRecipeUndoAndKeepInSync'   ], suite : 'water')
 test('Test water auto suggested target pH'   , testRunner, args : ['WaterAutoAdjusterTests', 'testSuggestedTargetMashPh'     ], suite : 'water')
 test('Test water auto kettle souring acid'   , testRunner, args : ['WaterAutoAdjusterTests', 'testKettleSouringAcid'         ], suite : 'water')
-test('Test top-up water in water profile'   , testRunner, args : ['WaterAutoAdjusterTests', 'testTopUpWater'         ], suite : 'water')
-test('Test water profile without a mash'   , testRunner, args : ['WaterAutoAdjusterTests', 'testNoMash'         ], suite : 'water')
+test('Test top-up water in water profile'    , testRunner, args : ['WaterAutoAdjusterTests', 'testTopUpWater'                ], suite : 'water')
+test('Test water profile without a mash'     , testRunner, args : ['WaterAutoAdjusterTests', 'testNoMash'                    ], suite : 'water')
 test('Test water auto later stage agents'    , testRunner, args : ['WaterAutoAdjusterTests', 'testLaterStageWaterAgents'     ], suite : 'water')
 test('Test water auto example profiles'      , testRunner, args : ['WaterAutoAdjusterTests', 'testExampleProfiles'           ], suite : 'water')
 test('Test unit conversions'                 , testRunner, args : ['MeasurementTests', 'testUnitConversions'                 ], suite : 'measurement')
@@ -2223,7 +2233,7 @@ test('Test units for fields'                 , testRunner, args : ['PersistentSe
 test('Test settings in other locales'        , testRunner, args : ['PersistentSettingsTests', 'testNumbersInOtherLocales'    ], suite : 'settings')
 test('Test main window shortcuts'            , testRunner, args : ['MainWindowTests', 'testShortcuts'                        ], suite : 'ui')
 test('Test main window menu letters'         , testRunner, args : ['MainWindowTests', 'testMenuLetters'                      ], suite : 'ui')
-test('Test colors in brew log'               , testRunner, args : ['MainWindowTests', 'testBrewLogColors'                  ], suite : 'ui')
+test('Test colors in brew log'               , testRunner, args : ['MainWindowTests', 'testBrewLogColors'                    ], suite : 'ui')
 test('Test option combo boxes show settings' , testRunner, args : ['OptionDialogTests', 'testComboBoxesShowSettings'         ], suite : 'settings')
 test('Test option combo box choices'         , testRunner, args : ['OptionDialogTests', 'testComboBoxChoices'                ], suite : 'settings')
 test('Test option dialog language'           , testRunner, args : ['OptionDialogTests', 'testLanguage'                       ], suite : 'settings')
@@ -2322,17 +2332,17 @@ test('Test import BeerJSON hops and yeasts'     , testRunner, args : ['LargeFile
 test('Test import BeerJSON yeasts'              , testRunner, args : ['LargeFileImportTests', 'testBeerJsonYeasts'                ], suite : 'serialization', timeout :  60)
 test('Test equipment volumes'                   , testRunner, args : ['SerializationTests', 'testEquipmentVolumes'                ], suite : 'serialization')
 test('Test clear unused mash tun'               , testRunner, args : ['SerializationTests', 'testClearUnusedMashTun'              ], suite : 'serialization')
-test('Test BeerXML export strictly valid'   , testRunner, args : ['BeerXmlTests', 'testExportIsStrictlyValid'         ], suite : 'serialization', timeout : 60)
-test('Test BeerXML schemas consistent'      , testRunner, args : ['BeerXmlTests', 'testSchemasConsistent'             ], suite : 'serialization')
-test('Test BeerXML repairs'                 , testRunner, args : ['BeerXmlTests', 'testRepairs'                       ], suite : 'serialization')
-test('Test BeerXML no repairs to own files' , testRunner, args : ['BeerXmlTests', 'testNoRepairsToOwnFiles'           ], suite : 'serialization', timeout : 60)
-test('Test BeerXML amounts'                 , testRunner, args : ['BeerXmlTests', 'testAmounts'                       ], suite : 'serialization')
-test('Test BeerXML round trip details'      , testRunner, args : ['BeerXmlTests', 'testRoundTripDetails'              ], suite : 'serialization')
-test('Test BeerXML supplier'                , testRunner, args : ['BeerXmlTests', 'testSupplier'                      ], suite : 'serialization')
-test('Test BeerXML preprocessor'            , testRunner, args : ['BeerXmlTests', 'testPreprocessor'                  ], suite : 'serialization')
-test('Test BeerXML unreadable files'        , testRunner, args : ['BeerXmlTests', 'testUnreadableFiles'               ], suite : 'serialization')
-test('Test BeerXML missing fields'          , testRunner, args : ['BeerXmlTests', 'testMissingFields'                 ], suite : 'serialization')
-test('Test BeerXML from other programs'     , testRunner, args : ['BeerXmlTests', 'testImportFromOtherPrograms'       ], suite : 'serialization')
+test('Test BeerXML export strictly valid'       , testRunner, args : ['BeerXmlTests', 'testExportIsStrictlyValid'                 ], suite : 'serialization', timeout : 60)
+test('Test BeerXML schemas consistent'          , testRunner, args : ['BeerXmlTests', 'testSchemasConsistent'                     ], suite : 'serialization')
+test('Test BeerXML repairs'                     , testRunner, args : ['BeerXmlTests', 'testRepairs'                               ], suite : 'serialization')
+test('Test BeerXML no repairs to own files'     , testRunner, args : ['BeerXmlTests', 'testNoRepairsToOwnFiles'                   ], suite : 'serialization', timeout : 60)
+test('Test BeerXML amounts'                     , testRunner, args : ['BeerXmlTests', 'testAmounts'                               ], suite : 'serialization')
+test('Test BeerXML round trip details'          , testRunner, args : ['BeerXmlTests', 'testRoundTripDetails'                      ], suite : 'serialization')
+test('Test BeerXML supplier'                    , testRunner, args : ['BeerXmlTests', 'testSupplier'                              ], suite : 'serialization')
+test('Test BeerXML preprocessor'                , testRunner, args : ['BeerXmlTests', 'testPreprocessor'                          ], suite : 'serialization')
+test('Test BeerXML unreadable files'            , testRunner, args : ['BeerXmlTests', 'testUnreadableFiles'                       ], suite : 'serialization')
+test('Test BeerXML missing fields'              , testRunner, args : ['BeerXmlTests', 'testMissingFields'                         ], suite : 'serialization')
+test('Test BeerXML from other programs'         , testRunner, args : ['BeerXmlTests', 'testImportFromOtherPrograms'               ], suite : 'serialization')
 
 #===
 

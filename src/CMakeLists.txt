@@ -269,6 +269,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/utils/FuzzyCompare.cpp
     ${repoDir}/src/utils/ImportRecordCount.cpp
     ${repoDir}/src/utils/MetaTypes.cpp
+    ${repoDir}/src/utils/NamedEntityMerge.cpp
     ${repoDir}/src/utils/OStreamWriterForQFile.cpp
     ${repoDir}/src/utils/OptionalHelpers.cpp
     ${repoDir}/src/utils/PropertyHelper.cpp
@@ -320,6 +321,7 @@ set(unitTestFiles_cpp
     ${repoDir}/src/unitTests/MashAutoAdjusterTests.cpp
     ${repoDir}/src/unitTests/MashFermentabilityTests.cpp
     ${repoDir}/src/unitTests/MeasurementTests.cpp
+    ${repoDir}/src/unitTests/MergeTests.cpp
     ${repoDir}/src/unitTests/ModelPropertyTests.cpp
     ${repoDir}/src/unitTests/OptionDialogTests.cpp
     ${repoDir}/src/unitTests/PersistentSettingsTests.cpp

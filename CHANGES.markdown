@@ -70,6 +70,8 @@ NOTE: When you upgrade, some figures on your existing recipes will change.  In p
   * If there's a problem part-way through importing a file, nothing is imported from it.
   * Liquid yeast in BeerXML files from other programs was read in as a weight (eg 125 ml became 125 g), and an imported recipe could be given the boil or fermentation of another one with the same name.  You might want to check recipes you imported with an earlier version.
 * **Deleting:** we now warn you if deleting a recipe or folder will also delete snapshots and brew logs.  A folder can no longer be deleted if it contains something that is locked, or an ingredient, style, etc that is used in a recipe.
+* **Merge selected:** you are now shown more of what is different before you merge two items (eg the details of mash steps), and locked items are no longer deleted. [1260](https://github.com/Brewtarget/brewtarget/issues/1260)
+  * Merging water profiles could change the wrong one in a recipe.  If you have merged any, please check the base and target water of the recipes that used them.
 * **Recipe snapshots:** older snapshots could lose their connection to the recipe when you restarted the program.
 * **Keyboard shortcuts:** corrected ones that clashed or were mistranslated. [1246](https://github.com/Brewtarget/brewtarget/issues/1246)
   * The shortcut for the Yeasts window is now Ctrl+Shift+Y, as Ctrl+Y is Redo on Windows.
@@ -83,7 +85,7 @@ NOTE: When you upgrade, some figures on your existing recipes will change.  In p
 * Various other minor fixes.
 
 ### Release Timestamp
-Wed, 23 Dec 2026 05:05:00 +0100
+Thu, 31 Dec 2026 05:05:00 +0100
 
 ## v5.4.1
 Bug fix release
