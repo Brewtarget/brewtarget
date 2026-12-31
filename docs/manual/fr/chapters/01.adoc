@@ -209,12 +209,14 @@ Vous pouvez passer cette section si vous ne corrigez pas votre eau de brassage.
 
 L'onglet *Eau* calcule les sels de brassage à ajouter, et la quantité d'acide, pour transformer l'eau dont vous disposez
 en l'eau que vous voulez.  Il a besoin des quantités d'eau de l'empâtage : c'est pourquoi il vient après l'empâtage dans
-cette visite guidée.
+cette visite guidée.  (Il fonctionne aussi pour les recettes sans empâtage, par exemple à base d'extrait : il utilise
+alors l'eau d'appoint, et les sels vont dans la chaudière.)
 
 . Choisissez le *Profil de base* : votre eau du robinet, ou l'eau avec laquelle vous brassez.  Il existe des profils pour
   quelques villes, mais vous devrez probablement créer le vôtre à partir du rapport de votre fournisseur d'eau, avec
-  menu:Affichage[Eaux].  Si vous coupez votre eau avec de l'eau osmosée, indiquez la part d'eau osmosée pour l'empâtage
-  et pour le rinçage (*% osmosée dans l'empâtage* et *% osmosée dans le rinçage*).
+  menu:Affichage[Eaux].  Si vous coupez votre eau avec de l'eau osmosée, indiquez la part d'eau osmosée pour l'empâtage,
+  pour le rinçage et pour l'eau d'appoint éventuelle (*% osmosée dans l'empâtage*, *% osmosée dans le rinçage* et
+  *% osmosée dans l'appoint*).
 . Choisissez le *Profil cible*.  Il y en a un pour chaque grande famille de styles de bière ; pour la Best Bitter,
   choisissez *Amber, Hoppy (Bitter, ESB, Amber Ale)*.
 . Si vous voulez ajouter de l'acide pour atteindre un pH d'empâtage précis, cochez

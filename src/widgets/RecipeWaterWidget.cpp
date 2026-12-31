@@ -261,6 +261,7 @@ public:
 
    double m_roWaterMash_pct        = 0.0;
    double m_roWaterSparge_pct      = 0.0;
+   double m_roWaterTopUp_pct       = 0.0;
 
    //! Position on the undo stack just after our last auto-adjust, so we know when it's been undone, or -1 if none
    int m_autoAdjustUndoIndex = -1;
@@ -360,6 +361,7 @@ void RecipeWaterWidget::init() {
    connect(combo_waterTarget, QOverload<int>::of(&QComboBox::activated)  , this, &RecipeWaterWidget::updateTargetProfile);
    connect(spinBox_mashRO   , QOverload<int>::of(&QSpinBox::valueChanged), this, &RecipeWaterWidget::updateRoWaterMash_pct  );
    connect(spinBox_spargeRO , QOverload<int>::of(&QSpinBox::valueChanged), this, &RecipeWaterWidget::updateRoWaterSparge_pct);
+   connect(spinBox_topUpRO  , QOverload<int>::of(&QSpinBox::valueChanged), this, &RecipeWaterWidget::updateRoWaterTopUp_pct );
    // NB: We use activated rather than currentIndexChanged so we only get called when the user changes the selection
    connect(comboBox_waterTreatment, QOverload<int>::of(&QComboBox::activated), this, &RecipeWaterWidget::updateWaterTreatment);
 
@@ -443,6 +445,15 @@ void RecipeWaterWidget::updateRoWaterSparge_pct(int const val) {
    return;
 }
 
+void RecipeWaterWidget::updateRoWaterTopUp_pct(int const val) {
+   this->pimpl->m_roWaterTopUp_pct = val;
+   if (this->pimpl->m_rec) {
+      this->pimpl->m_rec->setRoWaterTopUp_pct(this->pimpl->m_roWaterTopUp_pct);
+   }
+   this->newTotals();
+   return;
+}
+
 void RecipeWaterWidget::updateWaterTreatment(int const index) {
    Recipe * const recipe = this->pimpl->m_rec;
    if (!recipe) {
@@ -476,14 +487,8 @@ void RecipeWaterWidget::setRecipe(Recipe * rec) {
    this->pimpl->m_autoAdjustUndoIndex = -1;
    this->refreshAutoAdjustControls();
 
-   auto const mash = this->pimpl->m_rec->mash();
    this->pimpl->       m_miscAdditionsVeriTable.m_tableModel->observeRecipe(this->pimpl->m_rec);
    this->pimpl->m_fermentableAdditionsVeriTable.m_tableModel->observeRecipe(this->pimpl->m_rec);
-
-   if (!mash || mash->mashSteps().size() == 0 ) {
-      qWarning() << QString("Cannot set water chemistry without a mash");
-      return;
-   }
 
    auto const waterBase   = this->pimpl->m_rec->waterBase();
    this->combo_waterBase->setItem(waterBase);
@@ -496,6 +501,8 @@ void RecipeWaterWidget::setRecipe(Recipe * rec) {
    spinBox_mashRO->setValue( QVariant(this->pimpl->m_roWaterMash_pct).toInt());
    this->pimpl->m_roWaterSparge_pct = this->pimpl->m_rec->roWaterSparge_pct();
    spinBox_spargeRO->setValue( QVariant(this->pimpl->m_roWaterSparge_pct).toInt());
+   this->pimpl->m_roWaterTopUp_pct = this->pimpl->m_rec->roWaterTopUp_pct();
+   spinBox_topUpRO->setValue( QVariant(this->pimpl->m_roWaterTopUp_pct).toInt());
 
    if (this->pimpl->m_base) {
       this->pimpl->m_editorForBase->setEditItem(this->pimpl->m_base);
@@ -542,14 +549,12 @@ void RecipeWaterWidget::newTotals() {
       return;
    }
 
-   std::optional<WaterAutoAdjuster::Prediction> const prediction = WaterAutoAdjuster::predict(*this->pimpl->m_rec);
-   if (!prediction) {
-      qDebug() << Q_FUNC_INFO << "Cannot set water chemistry without water in the mash";
-      return;
-   }
+   // If there isn't any water, we show zeros, rather than leave what was there before (possibly for another recipe)
+   WaterAutoAdjuster::Prediction const prediction =
+      WaterAutoAdjuster::predict(*this->pimpl->m_rec).value_or(WaterAutoAdjuster::Prediction{});
 
    for (auto const & [ion, digitWidget] : this->pimpl->m_waterIonDisplays) {
-      double const ionTotal_ppm = prediction->ions_ppm.value(ion, 0.0);
+      double const ionTotal_ppm = prediction.ions_ppm.value(ion, 0.0);
       digitWidget->setQuantity(ionTotal_ppm);
       this->pimpl->m_actual.setIonConcentration_ppm(ion, ionTotal_ppm);
    }
@@ -561,7 +566,7 @@ void RecipeWaterWidget::newTotals() {
    } else {
       this->btDigit_ph->setLimits(5.2, 5.6);
    }
-   this->btDigit_ph->setQuantity(prediction->mash_pH.value_or(0.0));
+   this->btDigit_ph->setQuantity(prediction.mash_pH.value_or(0.0));
 
    this->radarChart->replot();
    return;

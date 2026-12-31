@@ -106,6 +106,7 @@ AddPropertyName(primingSugarEquiv      )
 AddPropertyName(primingSugarName       )
 AddPropertyName(roWaterMash_pct        )
 AddPropertyName(roWaterSparge_pct      )
+AddPropertyName(roWaterTopUp_pct       )
 AddPropertyName(targetMashAcidity_pH   )
 AddPropertyName(topUpPreFermentation_l )
 AddPropertyName(topUpPreBoil_l         )
@@ -240,6 +241,7 @@ public:
    static QString localisedName_primingSugarName       ();
    static QString localisedName_roWaterMash_pct        ();
    static QString localisedName_roWaterSparge_pct      ();
+   static QString localisedName_roWaterTopUp_pct       ();
    static QString localisedName_targetMashAcidity_pH   ();
    static QString localisedName_topUpPreFermentation_l ();
    static QString localisedName_topUpPreBoil_l         ();
@@ -629,6 +631,11 @@ public:
    //! \brief percent of the sparge water that is RO (reverse osmosis)
    Q_PROPERTY(double roWaterSparge_pct     READ roWaterSparge_pct     WRITE setRoWaterSparge_pct)
    /**
+    * \brief percent of the top-up water (both pre-boil and pre-fermentation) that is RO (reverse osmosis).  As with the
+    *        mash and sparge water, the rest is \c waterBase.
+    */
+   Q_PROPERTY(double roWaterTopUp_pct      READ roWaterTopUp_pct      WRITE setRoWaterTopUp_pct)
+   /**
     * \brief The mash pH we are aiming for.  If set, the water "Auto-Adjust" (see \c WaterAutoAdjuster) works out how
     *        much acid to add to get it.  If not set, acids are left alone.
     */
@@ -651,7 +658,7 @@ public:
     *        Either way, an addition's \c RecipeAddition::stage and \c RecipeAddition::step say where it goes:
     *                - any stage other than \c Stage::Mash (eg \c Stage::Boil for salts added to the kettle) = not in
     *                  the mash, so it counts towards the final water profile but not the mash pH, and the water
-    *                  "Auto-Adjust" leaves it alone;
+    *                  "Auto-Adjust" leaves it alone (unless there is no mash -- see below);
     *                - \c Stage::Mash with a step that is a souring wort (ie kettle souring) step = also not in the
     *                  mash, as the wort has been run off by then (whether or not the water is treated separately);
     *                - otherwise, if the water is treated together, \c Stage::Mash = all the water;
@@ -660,8 +667,14 @@ public:
     *                - otherwise, \c Stage::Mash with any other step, or no step = the mash water (ie the strike water
     *                  and any other infusions, as we don't distinguish between them).
     *
-    *        In all cases, the final water profile (what we compare with \c waterTarget) is that of all the water mixed
-    *        together.  What differs is the mash pH, which depends only on what is in the mash water.
+    *        Top-up water (\c effectiveTopUpPreBoil_l and \c topUpPreFermentation_l) is not part of "all the water" above, as
+    *        it isn't treated before it is added.  To put salts in it, add them to the kettle.
+    *
+    *        If the recipe doesn't have a mash, all its water is top-up water.  Water agents at \c Stage::Mash or
+    *        \c Stage::Boil then both go in the kettle, and the water "Auto-Adjust" can change them.
+    *
+    *        In all cases, the final water profile (what we compare with \c waterTarget) is that of all the water, including
+    *        top-up water, mixed together.  What differs is the mash pH, which depends only on what is in the mash water.
     *
     *        This is stored in dotBeer (as \c water_treated_separately) but is not part of BeerXML or BeerJSON.
     *
@@ -841,6 +854,7 @@ public:
 
    double roWaterMash_pct  () const;
    double roWaterSparge_pct() const;
+   double roWaterTopUp_pct () const;
    std::optional<double> targetMashAcidity_pH() const;
    std::optional<double> topUpPreBoil_l        () const;
    std::optional<double> topUpPreFermentation_l() const;
@@ -1154,6 +1168,7 @@ public:
 
    void setRoWaterMash_pct  (double const val);
    void setRoWaterSparge_pct(double const val);
+   void setRoWaterTopUp_pct (double const val);
    void setTargetMashAcidity_pH(std::optional<double> const val);
    void setTopUpPreBoil_l        (std::optional<double> const val);
    void setTopUpPreFermentation_l(std::optional<double> const val);
@@ -1483,6 +1498,7 @@ private:
 
    double m_roWaterMash_pct     = 0.0;
    double m_roWaterSparge_pct   = 0.0;
+   double m_roWaterTopUp_pct    = 0.0;
    std::optional<double> m_targetMashAcidity_pH = std::nullopt;
    std::optional<double> m_topUpPreBoil_l         = std::nullopt;
    std::optional<double> m_topUpPreFermentation_l = std::nullopt;

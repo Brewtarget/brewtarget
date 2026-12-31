@@ -256,19 +256,27 @@ The IBU/GU ratio on the Recipe tab is the IBUs divided by the OG points, eg 35 I
 
 ==== Salts
 
-Given a base water, a target water and the amounts of mash and sparge water, {app-name} looks for the amounts of salts
+Given a base water, a target water and the amounts of mash, sparge and top-up water, {app-name} looks for the amounts of salts
 that bring the six main ions (calcium, magnesium, sodium, chloride, sulphate and bicarbonate) closest to the target.
 As most salts add two ions in a fixed ratio (eg gypsum adds calcium and sulphate), and salts can only add ions, not
 take them away, the target can rarely be matched exactly.  "Closest" means the smallest total of the squared differences,
 measured as a percentage of the target for each ion, so that being 10 ppm out on magnesium counts for more than being
 10 ppm out on sulphate.  Amounts too small to weigh out are dropped.
 
-The salts are assumed to go into all the water, mash and sparge, and the *% RO* figures dilute the base water with
+The salts are assumed to go into all the mash and sparge water, and the *% RO* figures dilute the base water with
 reverse osmosis water before anything is added.
 
+Top-up water, whether added before the boil or before fermentation, is assumed not to be treated.  As the target is for
+all the water together, this means that the salts have to be more concentrated in the mash and sparge water, which is
+taken into account in the mash pH.  If you would rather add some of the salts to the kettle, put them on the recipe at the
+boil stage, and Auto-Adjust will work around them.
+
+If there is no mash, all the water is top-up water, and the salts go in the kettle.  Minerals already in malt extract are
+not counted, as manufacturers don't usually say what they are.
+
 Water agents you add at a later stage than the mash (eg salts in the kettle, or acid in the fermenter), or at a
-*Souring Wort* mash step, count towards the final water profile, but not towards the mash pH, and Auto-Adjust doesn't
-change them.
+*Souring Wort* mash step, count towards the final water profile, but not towards the mash pH, and, when there is a mash,
+Auto-Adjust doesn't change them.
 
 ==== Mash pH
 

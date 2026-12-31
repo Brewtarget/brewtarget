@@ -242,17 +242,25 @@ bière à 1,048 donnent 0,73.
 
 ==== Sels
 
-À partir d'une eau de base, d'une eau cible et des quantités d'eau d'empâtage et de rinçage, {app-name} cherche les
-quantités de sels qui rapprochent le plus les six principaux ions (calcium, magnésium, sodium, chlorure, sulfate et
+À partir d'une eau de base, d'une eau cible et des quantités d'eau d'empâtage, de rinçage et d'appoint, {app-name}
+cherche les quantités de sels qui rapprochent le plus les six principaux ions (calcium, magnésium, sodium, chlorure, sulfate et
 bicarbonate) de la cible.  Comme la plupart des sels apportent deux ions dans une proportion fixe (par exemple le gypse
 apporte du calcium et du sulfate), et que les sels ne peuvent qu'ajouter des ions, pas en retirer, la cible peut
 rarement être atteinte exactement.  « Le plus proche » veut dire la plus petite somme des carrés des écarts, mesurés en
 pourcentage de la cible pour chaque ion : être à 10 ppm de la cible pour le magnésium compte donc plus que l'être pour
 le sulfate.  Les quantités trop petites pour être pesées sont abandonnées.
 
-Les sels sont supposés aller dans toute l'eau, d'empâtage comme de rinçage, et les pourcentages d'eau osmosée
-(*% osmosée dans l'empâtage* et *% osmosée dans le rinçage*) diluent l'eau de base avec de l'eau osmosée avant tout
-ajout.
+Les sels sont supposés aller dans toute l'eau d'empâtage et de rinçage, et les pourcentages d'eau osmosée
+(*% osmosée dans l'empâtage*, *% osmosée dans le rinçage* et *% osmosée dans l'appoint*) diluent l'eau de base avec de
+l'eau osmosée avant tout ajout.
+
+L'eau d'appoint, qu'elle soit ajoutée avant l'ébullition ou avant la fermentation, est supposée ne pas être traitée.
+Comme la cible vaut pour l'ensemble de l'eau, les sels doivent donc être plus concentrés dans l'eau d'empâtage et de
+rinçage, ce dont le pH de l'empâtage tient compte.  Si vous préférez ajouter une partie des sels dans la chaudière,
+mettez-les dans la recette à l'étape de l'ébullition, et l'ajustement automatique en tiendra compte.
+
+S'il n'y a pas d'empâtage, toute l'eau est de l'eau d'appoint, et les sels vont dans la chaudière.  Les minéraux déjà
+présents dans l'extrait de malt ne sont pas comptés, car les fabricants n'indiquent généralement pas lesquels.
 
 ==== pH de l'empâtage
 

@@ -650,13 +650,20 @@ double BrewLog::calculateOg() {
    // pre-boil volume to the expected post-boil volume, we take out (or add) the difference as water.  (We used to
    // assume that "gravity points × volume" stays constant, which is only an approximation.)
    //
+   // We also need to add any extract, sugar etc that the recipe adds after the pre-boil gravity is measured.  This doesn't
+   // change the volume, because the volumes in the recipe already allow for it.
+   //
+   auto const recipe = this->recipe();
+   Recipe::LateSugars const lateSugars = recipe ? recipe->lateSugars() : Recipe::LateSugars{};
+   double const extractAtEndOfBoil_kg =
+      Algorithms::WortComposition::fromSgAndVolume(this->m_measuredPreBoilGravity_sg,
+                                                   this->m_measuredPreBoilVolume_l).extract_kg + lateSugars.inKettle_kg;
    double calculatedOriginalGravity_sg =
-      Algorithms::WortComposition::fromSgAndVolume(this->m_measuredPreBoilGravity_sg, this->m_measuredPreBoilVolume_l)
-         .withWaterAdded(expectedEndOfBoil_l - this->m_measuredPreBoilVolume_l)
-         .sg();
+      Algorithms::WortComposition::fromExtractAndVolume(extractAtEndOfBoil_kg, expectedEndOfBoil_l).sg();
    //
    // What we have now is the gravity at the end of the boil, which is unaffected by leaving some of the wort behind in the
-   // kettle.  If water is added in the fermenter, we need to allow for diluting the wort that gets that far.
+   // kettle.  If water and/or sugar is added in the fermenter, we need to allow for it being mixed with the wort that
+   // gets that far.
    //
    // The expected volume into the fermenter includes the expected top-up water, so we have to take that off to get the
    // amount of wort.  As in Recipe, if that doesn't leave anything, the top-up water can't be right, so we ignore it.
@@ -664,11 +671,12 @@ double BrewLog::calculateOg() {
    double const expectedTopUpPreFermentation_l = this->m_expectedTopUpPreFermentation_l.value_or(0.0);
    double const topUpPreFermentation_l         = this->m_measuredTopUpPreFermentation_l.value_or(expectedTopUpPreFermentation_l);
    double const transferred_l                  = this->m_expectedVolumeIntoFv_l - expectedTopUpPreFermentation_l;
-   if (topUpPreFermentation_l > 0.0 && transferred_l > 0.0) {
+   if (transferred_l > 0.0 && (topUpPreFermentation_l > 0.0 || lateSugars.inFermenter_kg > 0.0)) {
+      double const extractInFermenter_kg =
+         extractAtEndOfBoil_kg * transferred_l / expectedEndOfBoil_l + lateSugars.inFermenter_kg;
       calculatedOriginalGravity_sg =
-         Algorithms::WortComposition::fromSgAndVolume(calculatedOriginalGravity_sg, transferred_l)
-            .withWaterAdded(topUpPreFermentation_l)
-            .sg();
+         Algorithms::WortComposition::fromExtractAndVolume(extractInFermenter_kg,
+                                                           transferred_l + topUpPreFermentation_l).sg();
    }
    this->setForecastOriginalGravity_sg(calculatedOriginalGravity_sg);
    return calculatedOriginalGravity_sg;

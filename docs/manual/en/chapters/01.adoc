@@ -195,11 +195,12 @@ thickness, so that, eg, a hotter mash gives a higher FG.  Without it, the FG dep
 You can skip this section if you don't adjust your brewing water.
 
 The *Water* tab works out which brewing salts to add, and how much acid, to turn the water you have into the water you
-want.  It needs the water amounts from the mash, which is why it comes after the mash in this walkthrough.
+want.  It needs the water amounts from the mash, which is why it comes after the mash in this walkthrough.  (It also works
+for recipes without a mash, eg extract recipes, where it uses the top-up water and the salts go in the kettle.)
 
 . Choose the *Base Profile*: your tap water, or whatever water you brew with.  There are profiles for a few cities, but
   you will probably need to create your own from your water supplier's report, with menu:View[Waters].  If you dilute
-  with reverse-osmosis water, set the *% RO* for the mash and the sparge.
+  with reverse-osmosis water, set the *% RO* for the mash, the sparge and any top-up water.
 . Choose the *Target Profile*.  There is one for each broad family of beer styles; for the Best Bitter, choose
   *Amber, Hoppy (Bitter, ESB, Amber Ale)*.
 . If you want acid added to hit a particular mash pH, tick *Adjust acid for mash pH of* and set the pH -- 5.4 is a good

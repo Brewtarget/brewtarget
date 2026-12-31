@@ -335,9 +335,9 @@ private slots:
    void testTopUpWaterGravities();
 
    /**
-    * \brief Check that, if the pre-boil measurements are what the recipe expects, then \c OgCorrectionTool predicts the
-    *        recipe's OG, including when there are losses, top-up water, and extract added late in the boil or in the
-    *        fermenter
+    * \brief Check that, if the pre-boil measurements are what the recipe expects, then \c OgCorrectionTool and the
+    *        brew log both predict the recipe's OG, including when there are losses, top-up water, and extract added late
+    *        in the boil or in the fermenter
     */
    void testOgCorrectionForRecipe();
 

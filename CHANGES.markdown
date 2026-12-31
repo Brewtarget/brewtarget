@@ -145,6 +145,10 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   diluted at all; and, with Garetz and Daniels, the wort in the kettle was assumed to be weaker than it is
 * The projected OG in a brew log did not allow for top-up water in the fermenter, so was far too high for a partial boil.
   Existing brew logs are corrected
+* Top-up water now counts towards the water profile on the Water tab, where you can say how much of it is reverse osmosis
+  water, and Auto-Adjust allows for it when working out salts.  The Water tab also now works for recipes without a mash,
+  such as extract recipes, where the salts go in the kettle
+* The projected OG in a brew log now allows for extract, sugar, etc that the recipe adds after the start of the boil
 * The gravity correction tool assumed no water was added after the boil.  It now allows for this (and can suggest changing
   how much), as well as for wort left behind in the kettle, and for extract or sugar the recipe adds later on.  The amount
   of sugar it said to add was too low: about 17% for the same volume, though this was partly hidden by using the pre-boil

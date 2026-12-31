@@ -2526,6 +2526,7 @@ QString Recipe::localisedName_primingSugarEquiv      () { return tr("Priming Sug
 QString Recipe::localisedName_primingSugarName       () { return tr("Priming Sugar Name"     ); }
 QString Recipe::localisedName_roWaterMash_pct        () { return tr("Percentage reverse-osmosis water in mash"  ); }
 QString Recipe::localisedName_roWaterSparge_pct      () { return tr("Percentage reverse-osmosis water in sparge"); }
+QString Recipe::localisedName_roWaterTopUp_pct       () { return tr("Percentage reverse-osmosis water in top-up"); }
 QString Recipe::localisedName_targetMashAcidity_pH   () { return tr("Target Mash pH"         ); }
 QString Recipe::localisedName_topUpPreFermentation_l () { return tr("Pre-Fermentation Top-Up Water"); }
 QString Recipe::localisedName_topUpPreBoil_l         () { return tr("Pre-Boil Top-Up Water"        ); }
@@ -2708,6 +2709,7 @@ TypeLookup const Recipe::typeLookup {
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, apparentAttenuation_pct, m_apparentAttenuation_pct,           NonPhysicalQuantity::Percentage, std::nullopt, nullptr, InputSanitiser::fractionToPercentage),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, roWaterMash_pct        , m_roWaterMash_pct  ,           NonPhysicalQuantity::Percentage        ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, roWaterSparge_pct      , m_roWaterSparge_pct,           NonPhysicalQuantity::Percentage        ),
+      PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, roWaterTopUp_pct       , m_roWaterTopUp_pct ,           NonPhysicalQuantity::Percentage        ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, targetMashAcidity_pH   , m_targetMashAcidity_pH, Measurement::PhysicalQuantity::Acidity      ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, topUpPreBoil_l         , m_topUpPreBoil_l        , Measurement::PhysicalQuantity::Volume    ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, topUpPreFermentation_l , m_topUpPreFermentation_l, Measurement::PhysicalQuantity::Volume    ),
@@ -2774,6 +2776,7 @@ Recipe::Recipe(NamedParameterBundle const & namedParameterBundle) :
    SET_REGULAR_FROM_NPB (m_apparentAttenuation_pct, namedParameterBundle, PropertyNames::Recipe::apparentAttenuation_pct, std::nullopt),
    SET_REGULAR_FROM_NPB (m_roWaterMash_pct        , namedParameterBundle, PropertyNames::Recipe::roWaterMash_pct        , 0.0),
    SET_REGULAR_FROM_NPB (m_roWaterSparge_pct      , namedParameterBundle, PropertyNames::Recipe::roWaterSparge_pct      , 0.0),
+   SET_REGULAR_FROM_NPB (m_roWaterTopUp_pct       , namedParameterBundle, PropertyNames::Recipe::roWaterTopUp_pct       , 0.0),
    SET_REGULAR_FROM_NPB (m_targetMashAcidity_pH   , namedParameterBundle, PropertyNames::Recipe::targetMashAcidity_pH   , std::nullopt),
    SET_REGULAR_FROM_NPB (m_topUpPreBoil_l         , namedParameterBundle, PropertyNames::Recipe::topUpPreBoil_l         , std::nullopt),
    SET_REGULAR_FROM_NPB (m_topUpPreFermentation_l , namedParameterBundle, PropertyNames::Recipe::topUpPreFermentation_l , std::nullopt),
@@ -2854,6 +2857,7 @@ Recipe::Recipe(Recipe const & other) :
    m_apparentAttenuation_pct{other.m_apparentAttenuation_pct},
    m_roWaterMash_pct        {other.m_roWaterMash_pct        },
    m_roWaterSparge_pct      {other.m_roWaterSparge_pct      },
+   m_roWaterTopUp_pct       {other.m_roWaterTopUp_pct       },
    m_targetMashAcidity_pH   {other.m_targetMashAcidity_pH   },
    m_topUpPreBoil_l         {other.m_topUpPreBoil_l         },
    m_topUpPreFermentation_l {other.m_topUpPreFermentation_l },
@@ -3532,17 +3536,21 @@ void Recipe::setBeerAcidity_pH         (std::optional<double> const val) { SET_A
 void Recipe::setApparentAttenuation_pct(std::optional<double> const val) { SET_AND_NOTIFY(PropertyNames::Recipe::apparentAttenuation_pct, this->m_apparentAttenuation_pct, val); return; }
 void Recipe::setRoWaterMash_pct  (double const val) { SET_AND_NOTIFY(PropertyNames::Recipe::roWaterMash_pct  , this->m_roWaterMash_pct  , val); this->scheduleWaterAutoAdjust(); return; }
 void Recipe::setRoWaterSparge_pct(double const val) { SET_AND_NOTIFY(PropertyNames::Recipe::roWaterSparge_pct, this->m_roWaterSparge_pct, val); this->scheduleWaterAutoAdjust(); return; }
+void Recipe::setRoWaterTopUp_pct (double const val) { SET_AND_NOTIFY(PropertyNames::Recipe::roWaterTopUp_pct , this->m_roWaterTopUp_pct , val); this->scheduleWaterAutoAdjust(); return; }
 void Recipe::setTargetMashAcidity_pH(std::optional<double> const val) { SET_AND_NOTIFY(PropertyNames::Recipe::targetMashAcidity_pH, this->m_targetMashAcidity_pH, val); this->scheduleWaterAutoAdjust(); return; }
 void Recipe::setTopUpPreBoil_l(std::optional<double> const val) {
    SET_AND_NOTIFY(PropertyNames::Recipe::topUpPreBoil_l, this->m_topUpPreBoil_l, this->enforceMin(val, "pre-boil top-up water"));
    // This affects all the volumes, and how much water needs to come from the mash
    this->recalcAll();
    this->scheduleMashAutoAdjust();
+   // It also dilutes the water agents
+   this->scheduleWaterAutoAdjust();
    return;
 }
 void Recipe::setTopUpPreFermentation_l(std::optional<double> const val) {
    SET_AND_NOTIFY(PropertyNames::Recipe::topUpPreFermentation_l, this->m_topUpPreFermentation_l, this->enforceMin(val, "pre-fermentation top-up water"));
    this->recalcAll();
+   this->scheduleWaterAutoAdjust();
    return;
 }
 void Recipe::setWaterKeptInSync(bool const val) { SET_AND_NOTIFY(PropertyNames::Recipe::waterKeptInSync, this->m_waterKeptInSync, val); this->scheduleWaterAutoAdjust(); return; }
@@ -3885,6 +3893,7 @@ std::optional<double> Recipe::apparentAttenuation_pct() const { return m_apparen
 
 double Recipe::roWaterMash_pct  () const { return m_roWaterMash_pct  ; }
 double Recipe::roWaterSparge_pct() const { return m_roWaterSparge_pct; }
+double Recipe::roWaterTopUp_pct () const { return m_roWaterTopUp_pct ; }
 std::optional<double> Recipe::targetMashAcidity_pH() const { return m_targetMashAcidity_pH; }
 std::optional<double> Recipe::topUpPreBoil_l        () const { return m_topUpPreBoil_l        ; }
 std::optional<double> Recipe::topUpPreFermentation_l() const { return m_topUpPreFermentation_l; }
@@ -3910,12 +3919,14 @@ void Recipe::recalcIfNeeded(QString classNameOfWhatWasAddedOrChanged) {
       this->scheduleMashAutoAdjust();
    }
    //
-   // The water agents depend on the grain bill (for mash pH), the amount of water in the mash, and the water profiles.
+   // The water agents depend on the grain bill (for mash pH), the amount of water in the mash, and the water profiles.  In a
+   // recipe without a mash, the amount of water depends on the pre-boil volume.
    // NB: Not on the water agents (ie RecipeAdditionMisc) themselves -- see comment in header for scheduleWaterAutoAdjust.
    //
    if (classNameOfWhatWasAddedOrChanged ==               Fermentable::staticMetaObject.className() ||
        classNameOfWhatWasAddedOrChanged == RecipeAdditionFermentable::staticMetaObject.className() ||
        classNameOfWhatWasAddedOrChanged ==                      Mash::staticMetaObject.className() ||
+       classNameOfWhatWasAddedOrChanged ==                      Boil::staticMetaObject.className() ||
        classNameOfWhatWasAddedOrChanged ==                     Water::staticMetaObject.className()) {
       this->scheduleWaterAutoAdjust();
    }

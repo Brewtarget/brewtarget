@@ -63,6 +63,7 @@ public slots:
    void removeSelectedAcidMalts();
    void updateRoWaterMash_pct(int val);
    void updateRoWaterSparge_pct(int val);
+   void updateRoWaterTopUp_pct(int val);
 
    /**
     * \brief Called when the user chooses whether the mash and sparge water are treated together or separately (see

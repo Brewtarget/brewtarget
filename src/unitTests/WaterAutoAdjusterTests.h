@@ -89,6 +89,16 @@ private slots:
    void testLaterStageWaterAgents();
 
    /**
+    * \brief Check that top-up water counts towards the final water profile, but not the mash pH
+    */
+   void testTopUpWater();
+
+   /**
+    * \brief Check that we can work out the water, and auto-adjust it, for a recipe without a mash
+    */
+   void testNoMash();
+
+   /**
     * \brief The water profiles in \c data/DefaultContent006-MashAndWaterProfiles.beer import, and Auto-Adjust can
     *        match all the style target profiles from RO water using its default salts
     */

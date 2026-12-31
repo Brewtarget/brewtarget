@@ -598,6 +598,7 @@ namespace {
          {ObjectStore::FieldType::Int   , {"water_target"            }, PropertyNames::Recipe::waterTargetId                  , &PRIMARY_TABLE<Water>},
          {ObjectStore::FieldType::Double, {"ro_water_mash_pct"       }, PropertyNames::Recipe::roWaterMash_pct                },
          {ObjectStore::FieldType::Double, {"ro_water_sparge_pct"     }, PropertyNames::Recipe::roWaterSparge_pct              },
+         {ObjectStore::FieldType::Double, {"ro_water_top_up_pct"     }, PropertyNames::Recipe::roWaterTopUp_pct               },
          {ObjectStore::FieldType::Double, {"target_mash_ph"          }, PropertyNames::Recipe::targetMashAcidity_pH           },
          {ObjectStore::FieldType::Double, {"top_up_pre_boil_l"       }, PropertyNames::Recipe::topUpPreBoil_l                 },
          {ObjectStore::FieldType::Double, {"top_up_pre_fermentation_l"}, PropertyNames::Recipe::topUpPreFermentation_l         },

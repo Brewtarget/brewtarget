@@ -1370,6 +1370,8 @@ add_test(NAME WaterAutoAdjusterTests.testAcidAmounts                COMMAND ./${
 add_test(NAME WaterAutoAdjusterTests.testRecipeUndoAndKeepInSync    COMMAND ./${fileName_unitTestRunner} WaterAutoAdjusterTests testRecipeUndoAndKeepInSync   )
 add_test(NAME WaterAutoAdjusterTests.testSuggestedTargetMashPh      COMMAND ./${fileName_unitTestRunner} WaterAutoAdjusterTests testSuggestedTargetMashPh     )
 add_test(NAME WaterAutoAdjusterTests.testKettleSouringAcid          COMMAND ./${fileName_unitTestRunner} WaterAutoAdjusterTests testKettleSouringAcid         )
+add_test(NAME WaterAutoAdjusterTests.testTopUpWater                 COMMAND ./${fileName_unitTestRunner} WaterAutoAdjusterTests testTopUpWater                )
+add_test(NAME WaterAutoAdjusterTests.testNoMash                     COMMAND ./${fileName_unitTestRunner} WaterAutoAdjusterTests testNoMash                    )
 add_test(NAME WaterAutoAdjusterTests.testLaterStageWaterAgents      COMMAND ./${fileName_unitTestRunner} WaterAutoAdjusterTests testLaterStageWaterAgents     )
 add_test(NAME WaterAutoAdjusterTests.testExampleProfiles            COMMAND ./${fileName_unitTestRunner} WaterAutoAdjusterTests testExampleProfiles           )
 

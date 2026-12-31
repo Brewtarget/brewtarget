@@ -6079,6 +6079,13 @@ void RecipeCalcTests::testOgCorrectionForRecipe() {
       qDebug() <<
          Q_FUNC_INFO << "Recipe OG:" << recipe->og() << ", predicted:" << (prediction ? prediction->og_sg : 0.0) <<
          ", late sugar in kettle:" << recipe->lateSugars().inKettle_kg << "kg";
+      // Similarly, if everything goes to plan, the projected OG in the brew log should be the recipe's OG
+      auto brewLog = std::make_shared<BrewLog>(*recipe);
+      brewLog->populateNote(recipe.get());
+      if (!fuzzyComp(brewLog->calculateOg(), recipe->og(), 0.0001)) {
+         qCritical() << Q_FUNC_INFO << "Projected OG in brew log is" << brewLog->calculateOg();
+         return false;
+      }
       return prediction &&
              fuzzyComp(prediction->og_sg              , recipe->og()                 , 0.0001) &&
              fuzzyComp(prediction->endOfBoilGravity_sg, recipe->endOfBoilGravity_sg(), 0.0001) &&

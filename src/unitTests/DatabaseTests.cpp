@@ -770,6 +770,21 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
                     "VALUES ('Top-up test 0', ?, 1.093, 1.070, 14), ('Top-up test 1', ?, 1.094, 0, 14), "
                            "('Top-up test 2', ?, 1.055, 1.045, 25)",
                     {recipeIds.at(0), recipeIds.at(0), recipeIds.at(1)}));
+   // Forecast OG also gets reset if there's a fermentable added after the start of the boil, even with no top-up water
+   QVERIFY(runQuery(connection,
+                    "INSERT INTO brew_log (name, recipe_id, forecast_original_gravity_sg, "
+                                          "measured_pre_boil_gravity_sg, measured_pre_boil_volume_l) "
+                    "VALUES ('Late sugar test', ?, 1.055, 1.045, 25)",
+                    {recipeIds.at(3)}));
+   QVERIFY(runQuery(connection, "UPDATE fermentable_in_recipe SET stage = 'add_to_mash'"));
+   QVERIFY(runQuery(connection,
+                    "UPDATE fermentable_in_recipe SET recipe_id = ?, stage = 'add_to_boil' "
+                    "WHERE id = (SELECT MIN(id) FROM fermentable_in_recipe)",
+                    {recipeIds.at(3)}));
+
+   // Percentage of reverse osmosis water in the top-up water starts off the same as in the mash
+   QVERIFY(runQuery(connection, "UPDATE recipe SET ro_water_mash_pct = NULL"));
+   QVERIFY(runQuery(connection, "UPDATE recipe SET ro_water_mash_pct = 40 WHERE id = ?", {recipeIds.at(0)}));
 
    //
    // Styles, a yeast and a fermentable with accented characters damaged in the same way as in some releases' default
@@ -1248,6 +1263,14 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    }
    QVERIFY(isUnset(recipeTopUp("top_up_pre_boil_l", 3)));
    QVERIFY(isUnset(recipeTopUp("top_up_pre_fermentation_l", 3)));
+   QVERIFY(isValue(recipeTopUp("ro_water_top_up_pct", 0), 40.0));
+   QVERIFY(isValue(recipeTopUp("ro_water_top_up_pct", 1),  0.0));
+   {
+      QSqlQuery query{connection};
+      QVERIFY(query.exec("SELECT forecast_original_gravity_sg FROM brew_log WHERE name = 'Late sugar test'"));
+      QVERIFY(query.next());
+      QVERIFY(isValue(query.value(0), 0.0));
+   }
    QCOMPARE(PersistentSettings::value_ck(PersistentSettings::Names::boilingPoint_c).toDouble(), 95.5);
    {
       QSqlQuery query{connection};

@@ -4837,6 +4837,12 @@ namespace {
          {QString("UPDATE recipe SET "
                   "top_up_pre_boil_l         = (SELECT NULLIF(top_up_kettle, 0) FROM equipment WHERE equipment.id = recipe.equipment_id), "
                   "top_up_pre_fermentation_l = (SELECT NULLIF(top_up_water , 0) FROM equipment WHERE equipment.id = recipe.equipment_id)")},
+         //
+         // We now count top-up water in the water profile.  Until now, there was no way to say how much of it was reverse
+         // osmosis, but someone diluting the water for the mash is likely to be doing the same for the rest.
+         //
+         {QString("ALTER TABLE recipe ADD COLUMN ro_water_top_up_pct %1").arg(db.getDbNativeTypeName<double>())},
+         {QString("UPDATE recipe SET ro_water_top_up_pct = COALESCE(ro_water_mash_pct, 0)")},
          {QString("ALTER TABLE equipment DROP COLUMN top_up_kettle")},
          {QString("ALTER TABLE equipment DROP COLUMN top_up_water")},
          // We've already dealt with this one -- see copyBoilingPointToSettings
@@ -4926,11 +4932,16 @@ namespace {
                      "(SELECT top_up_pre_fermentation_l FROM recipe WHERE recipe.id = brew_log.recipe_id)")},
          //
          // We didn't use to allow for top-up water in the fermenter when forecasting the OG, so the forecast was much too
-         // high.  As above, we reset it to "not known" wherever we can work it out again -- see
+         // high.  Nor did we allow for fermentables added after the start of the boil, so, where there were any, the forecast
+         // was too low.  As above, we reset it to "not known" wherever we can work it out again -- see
          // BrewLog::calculateMissingForecastOgs.
          //
          {QString("UPDATE brew_log SET forecast_original_gravity_sg = 0 "
-                  "WHERE expected_top_up_pre_fermentation_l > 0 "
+                  "WHERE (expected_top_up_pre_fermentation_l > 0 OR EXISTS ("
+                     "SELECT * FROM fermentable_in_recipe "
+                     "WHERE fermentable_in_recipe.recipe_id = brew_log.recipe_id "
+                     "AND fermentable_in_recipe.stage <> 'add_to_mash'"
+                  ")) "
                   "AND measured_pre_boil_gravity_sg > 1 AND measured_pre_boil_volume_l > 0")},
 
          //

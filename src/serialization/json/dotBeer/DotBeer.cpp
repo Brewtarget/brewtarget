@@ -912,6 +912,7 @@ namespace {
          {JsonRecordDefinition::FieldType::LocalId             , "water_target_id"        , PropertyNames::Recipe::waterTargetId    , &Water::staticMetaObject},
          {JsonRecordDefinition::FieldType::SingleUnitValue     , "ro_water_mash"          , PropertyNames::Recipe::roWaterMash_pct  , &DOT_BEER_PERCENT_UNIT      },
          {JsonRecordDefinition::FieldType::SingleUnitValue     , "ro_water_sparge"        , PropertyNames::Recipe::roWaterSparge_pct, &DOT_BEER_PERCENT_UNIT      },
+         {JsonRecordDefinition::FieldType::SingleUnitValue     , "ro_water_top_up"        , PropertyNames::Recipe::roWaterTopUp_pct , &DOT_BEER_PERCENT_UNIT      }, // Added in dotBeer 1.3.0
          // NB: Recipe::waterKeptInSync is deliberately not stored in dotBeer, in the same way as Mash::keptInSync
          // NB: Recipe::fgCalcUsesMash is also deliberately not stored in dotBeer, as it is a preference about how we
          //     calculate FG, not part of the recipe

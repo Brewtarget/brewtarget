@@ -2178,6 +2178,8 @@ test('Test water auto acid amounts'          , testRunner, args : ['WaterAutoAdj
 test('Test water auto undo and keep in sync' , testRunner, args : ['WaterAutoAdjusterTests', 'testRecipeUndoAndKeepInSync'   ], suite : 'water')
 test('Test water auto suggested target pH'   , testRunner, args : ['WaterAutoAdjusterTests', 'testSuggestedTargetMashPh'     ], suite : 'water')
 test('Test water auto kettle souring acid'   , testRunner, args : ['WaterAutoAdjusterTests', 'testKettleSouringAcid'         ], suite : 'water')
+test('Test top-up water in water profile'   , testRunner, args : ['WaterAutoAdjusterTests', 'testTopUpWater'         ], suite : 'water')
+test('Test water profile without a mash'   , testRunner, args : ['WaterAutoAdjusterTests', 'testNoMash'         ], suite : 'water')
 test('Test water auto later stage agents'    , testRunner, args : ['WaterAutoAdjusterTests', 'testLaterStageWaterAgents'     ], suite : 'water')
 test('Test water auto example profiles'      , testRunner, args : ['WaterAutoAdjusterTests', 'testExampleProfiles'           ], suite : 'water')
 test('Test unit conversions'                 , testRunner, args : ['MeasurementTests', 'testUnitConversions'                 ], suite : 'measurement')
