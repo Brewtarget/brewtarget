@@ -17,6 +17,11 @@ Swedish translations have been updated by Jonatan Nyberg.
 Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that is more confusing than helpful.
 
 ### New Features
+* The user manual is now available in Brazilian Portuguese, as well as English and French
+  [1257](https://github.com/Brewtarget/brewtarget/issues/1257)
+* Brazilian Portuguese and European Portuguese are now separate interface languages.  If your computer uses Portuguese
+  in Brazil, or a bare Portuguese setting, the program uses Portuguese (Brazil).  Portugal and the other
+  Portuguese-speaking countries use Portuguese (Portugal)
 * Color bar now shows beer glass below, and is adjustable for glass width. [1175](https://github.com/Brewtarget/brewtarget/issues/1175)
 * Plain number fields (eg taste rating, total hop oil) no longer show unnecessary trailing zeroes, and you can choose
   the maximum number of decimal places by right-clicking the field label (or column heading)

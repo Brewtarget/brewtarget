@@ -201,11 +201,9 @@ int main(int argc, char **argv) {
       }
       // Keep this independent of Localization::languageInfo(), which should not be called before translations load.
       screenshotsLanguage.replace('_', '-');
-      if (screenshotsLanguage.compare("pt", Qt::CaseInsensitive) == 0 ||
-          screenshotsLanguage.startsWith("pt-BR", Qt::CaseInsensitive)) {
-         screenshotsLanguage = "pt-BR";
-      } else if (screenshotsLanguage.startsWith("pt-", Qt::CaseInsensitive)) {
-         screenshotsLanguage = "pt-PT";
+      if (QString const portugueseCode = Localization::portugueseLanguageCode(QLocale{screenshotsLanguage});
+          !portugueseCode.isEmpty()) {
+         screenshotsLanguage = portugueseCode;
       }
    }
 

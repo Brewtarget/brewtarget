@@ -34,6 +34,8 @@ void LocalizationTests::testCanonicalPortugueseCodes() {
    QCOMPARE(Localization::canonicalLanguageCode("pt_BR"), QString{"pt-BR"});
    QCOMPARE(Localization::canonicalLanguageCode("pt-PT"), QString{"pt-PT"});
    QCOMPARE(Localization::canonicalLanguageCode("pt_PT"), QString{"pt-PT"});
+   QCOMPARE(Localization::canonicalLanguageCode("pt_Latn_BR"), QString{"pt-BR"});
+   QCOMPARE(Localization::canonicalLanguageCode("pt_BR.UTF-8"), QString{"pt-BR"});
    QCOMPARE(Localization::canonicalLanguageCode("fr"), QString{"fr"});
    QCOMPARE(Localization::canonicalLanguageCode("fr_FR"), QString{"fr"});
 

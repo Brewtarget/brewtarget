@@ -119,17 +119,17 @@ namespace {
       // to hard-code something and recompile).  Potentially in future we'll allow this to be set via the UI.
       //
       // Per the Qt doco, the meaningful part of the specifier for a locale has the format
-      // "language[_script][_country]" or "C", where:
+      // "language[_script][_territory]" or "C", where:
       //
       //    - language is a lowercase, two-letter, ISO 639 language code (also some three-letter codes),
       //    - script is a titlecase, four-letter, ISO 15924 script code (eg Latn, Cyrl, Hebr)
-      //    - country is an uppercase, two-letter, ISO 3166 country code (also "419" as defined by United Nations),
+      //    - territory is an uppercase, two-letter, ISO 3166 territory code (also "419" as defined by United Nations),
       //
       // The separator can be either underscore (the standard) or a minus sign (as used in Java).
       //
       // If the string violates the locale format, or language is not a valid ISO 639 code, the "C" locale is used
-      // instead.  If country is not present, or is not a valid ISO 3166 code, the most appropriate country is chosen
-      // for the specified language.
+      // instead.  If territory is not present, or is not a valid ISO 3166 code, the most appropriate territory is
+      // chosen for the specified language.
       //
       // So, eg, to force French/France locale, add the following line to the [General] section of the
       // xxxPersistentSettings.conf file:
@@ -180,30 +180,30 @@ QVector<Localization::LanguageInfo> const & Localization::languageInfo() {
       // been spoken the longest (eg France for French).  Portuguese is the exception: Brazilian and European Portuguese
       // have separate UI translations, so each has its own entry.
       //
-      {QLocale::Basque         , QLocale::AnyCountry, "eu"   , QIcon{":/images/flagBasque.svg"     }, "Basque"                 , QObject::tr("Basque"                 )},
-      {QLocale::Catalan        , QLocale::AnyCountry, "ca"   , QIcon{":/images/flagCatalonia.svg"  }, "Catalan"                , QObject::tr("Catalan"                )},
-      {QLocale::Chinese        , QLocale::AnyCountry, "zh"   , QIcon{":/images/flagChina.svg"      }, "Chinese"                , QObject::tr("Chinese"                )},
-      {QLocale::Czech          , QLocale::AnyCountry, "cs"   , QIcon{":/images/flagCzech.svg"      }, "Czech"                  , QObject::tr("Czech"                  )},
-      {QLocale::Danish         , QLocale::AnyCountry, "da"   , QIcon{":/images/flagDenmark.svg"    }, "Danish"                 , QObject::tr("Danish"                 )},
-      {QLocale::Dutch          , QLocale::AnyCountry, "nl"   , QIcon{":/images/flagNetherlands.svg"}, "Dutch"                  , QObject::tr("Dutch"                  )},
-      {QLocale::English        , QLocale::AnyCountry, "en"   , QIcon{":/images/flagUK.svg"         }, "English"                , QObject::tr("English"                )},
-      {QLocale::Estonian       , QLocale::AnyCountry, "et"   , QIcon{":/images/flagEstonia.svg"    }, "Estonian"               , QObject::tr("Estonian"               )},
-      {QLocale::French         , QLocale::AnyCountry, "fr"   , QIcon{":/images/flagFrance.svg"     }, "French"                 , QObject::tr("French"                 )},
-      {QLocale::Galician       , QLocale::AnyCountry, "gl"   , QIcon{":/images/flagGalicia.svg"    }, "Galician"               , QObject::tr("Galician"               )},
-      {QLocale::German         , QLocale::AnyCountry, "de"   , QIcon{":/images/flagGermany.svg"    }, "German"                 , QObject::tr("German"                 )},
-      {QLocale::Greek          , QLocale::AnyCountry, "el"   , QIcon{":/images/flagGreece.svg"     }, "Greek"                  , QObject::tr("Greek"                  )},
-      {QLocale::Hungarian      , QLocale::AnyCountry, "hu"   , QIcon{":/images/flagHungary.svg"    }, "Hungarian"              , QObject::tr("Hungarian"              )},
-      {QLocale::Italian        , QLocale::AnyCountry, "it"   , QIcon{":/images/flagItaly.svg"      }, "Italian"                , QObject::tr("Italian"                )},
-      {QLocale::Latvian        , QLocale::AnyCountry, "lv"   , QIcon{":/images/flagLatvia.svg"     }, "Latvian"                , QObject::tr("Latvian"                )},
-      {QLocale::NorwegianBokmal, QLocale::AnyCountry, "nb"   , QIcon{":/images/flagNorway.svg"     }, "Norwegian Bokmål"       , QObject::tr("Norwegian Bokmål"       )},
-      {QLocale::Polish         , QLocale::AnyCountry, "pl"   , QIcon{":/images/flagPoland.svg"     }, "Polish"                 , QObject::tr("Polish"                 )},
+      {QLocale::Basque         , QLocale::AnyTerritory, "eu"   , QIcon{":/images/flagBasque.svg"     }, "Basque"                 , QObject::tr("Basque"                 )},
+      {QLocale::Catalan        , QLocale::AnyTerritory, "ca"   , QIcon{":/images/flagCatalonia.svg"  }, "Catalan"                , QObject::tr("Catalan"                )},
+      {QLocale::Chinese        , QLocale::AnyTerritory, "zh"   , QIcon{":/images/flagChina.svg"      }, "Chinese"                , QObject::tr("Chinese"                )},
+      {QLocale::Czech          , QLocale::AnyTerritory, "cs"   , QIcon{":/images/flagCzech.svg"      }, "Czech"                  , QObject::tr("Czech"                  )},
+      {QLocale::Danish         , QLocale::AnyTerritory, "da"   , QIcon{":/images/flagDenmark.svg"    }, "Danish"                 , QObject::tr("Danish"                 )},
+      {QLocale::Dutch          , QLocale::AnyTerritory, "nl"   , QIcon{":/images/flagNetherlands.svg"}, "Dutch"                  , QObject::tr("Dutch"                  )},
+      {QLocale::English        , QLocale::AnyTerritory, "en"   , QIcon{":/images/flagUK.svg"         }, "English"                , QObject::tr("English"                )},
+      {QLocale::Estonian       , QLocale::AnyTerritory, "et"   , QIcon{":/images/flagEstonia.svg"    }, "Estonian"               , QObject::tr("Estonian"               )},
+      {QLocale::French         , QLocale::AnyTerritory, "fr"   , QIcon{":/images/flagFrance.svg"     }, "French"                 , QObject::tr("French"                 )},
+      {QLocale::Galician       , QLocale::AnyTerritory, "gl"   , QIcon{":/images/flagGalicia.svg"    }, "Galician"               , QObject::tr("Galician"               )},
+      {QLocale::German         , QLocale::AnyTerritory, "de"   , QIcon{":/images/flagGermany.svg"    }, "German"                 , QObject::tr("German"                 )},
+      {QLocale::Greek          , QLocale::AnyTerritory, "el"   , QIcon{":/images/flagGreece.svg"     }, "Greek"                  , QObject::tr("Greek"                  )},
+      {QLocale::Hungarian      , QLocale::AnyTerritory, "hu"   , QIcon{":/images/flagHungary.svg"    }, "Hungarian"              , QObject::tr("Hungarian"              )},
+      {QLocale::Italian        , QLocale::AnyTerritory, "it"   , QIcon{":/images/flagItaly.svg"      }, "Italian"                , QObject::tr("Italian"                )},
+      {QLocale::Latvian        , QLocale::AnyTerritory, "lv"   , QIcon{":/images/flagLatvia.svg"     }, "Latvian"                , QObject::tr("Latvian"                )},
+      {QLocale::NorwegianBokmal, QLocale::AnyTerritory, "nb"   , QIcon{":/images/flagNorway.svg"     }, "Norwegian Bokmål"       , QObject::tr("Norwegian Bokmål"       )},
+      {QLocale::Polish         , QLocale::AnyTerritory, "pl"   , QIcon{":/images/flagPoland.svg"     }, "Polish"                 , QObject::tr("Polish"                 )},
       {QLocale::Portuguese     , QLocale::Brazil    , "pt-BR", QIcon{":/images/flagBrazil.svg"     }, "Portuguese (Brazil)"    , QObject::tr("Portuguese (Brazil)"    )},
       {QLocale::Portuguese     , QLocale::Portugal  , "pt-PT", QIcon{":/images/flagPortugal.svg"   }, "Portuguese (Portugal)"  , QObject::tr("Portuguese (Portugal)"  )},
-      {QLocale::Russian        , QLocale::AnyCountry, "ru"   , QIcon{":/images/flagRussia.svg"     }, "Russian"                , QObject::tr("Russian"                )},
-      {QLocale::Serbian        , QLocale::AnyCountry, "sr"   , QIcon{":/images/flagSerbia.svg"     }, "Serbian"                , QObject::tr("Serbian"                )},
-      {QLocale::Spanish        , QLocale::AnyCountry, "es"   , QIcon{":/images/flagSpain.svg"      }, "Spanish"                , QObject::tr("Spanish"                )},
-      {QLocale::Swedish        , QLocale::AnyCountry, "sv"   , QIcon{":/images/flagSweden.svg"     }, "Swedish"                , QObject::tr("Swedish"                )},
-      {QLocale::Turkish        , QLocale::AnyCountry, "tr"   , QIcon{":/images/flagTurkey.svg"     }, "Turkish"                , QObject::tr("Turkish"                )},
+      {QLocale::Russian        , QLocale::AnyTerritory, "ru"   , QIcon{":/images/flagRussia.svg"     }, "Russian"                , QObject::tr("Russian"                )},
+      {QLocale::Serbian        , QLocale::AnyTerritory, "sr"   , QIcon{":/images/flagSerbia.svg"     }, "Serbian"                , QObject::tr("Serbian"                )},
+      {QLocale::Spanish        , QLocale::AnyTerritory, "es"   , QIcon{":/images/flagSpain.svg"      }, "Spanish"                , QObject::tr("Spanish"                )},
+      {QLocale::Swedish        , QLocale::AnyTerritory, "sv"   , QIcon{":/images/flagSweden.svg"     }, "Swedish"                , QObject::tr("Swedish"                )},
+      {QLocale::Turkish        , QLocale::AnyTerritory, "tr"   , QIcon{":/images/flagTurkey.svg"     }, "Turkish"                , QObject::tr("Turkish"                )},
    };
    return languageInfos;
 };
@@ -291,24 +291,18 @@ namespace {
 
    QLocale localeForLanguageCode(QString const & languageCode) {
       if (auto const * info = languageInfoForCode(languageCode)) {
-         if (info->qtCountry == QLocale::AnyCountry) {
+         if (info->qtTerritory == QLocale::AnyTerritory) {
             return QLocale{static_cast<QLocale::Language>(info->qtLanguageCode)};
          }
          return QLocale{static_cast<QLocale::Language>(info->qtLanguageCode),
-                        static_cast<QLocale::Country>(info->qtCountry)};
+                        static_cast<QLocale::Territory>(info->qtTerritory)};
       }
       return QLocale{languageCode};
    }
 
    QString languageCodeForLocale(QLocale const & locale) {
-      if (locale.language() == QLocale::Portuguese) {
-         // Brazilian Portuguese is the default for a bare "pt" locale.  Portugal and the other Portuguese-speaking
-         // countries use European Portuguese.
-         auto const territory = locale.territory();
-         if (territory == QLocale::Brazil || territory == QLocale::AnyTerritory) {
-            return QString{"pt-BR"};
-         }
-         return QString{"pt-PT"};
+      if (QString const portugueseCode = Localization::portugueseLanguageCode(locale); !portugueseCode.isEmpty()) {
+         return portugueseCode;
       }
 
       QVector<Localization::LanguageInfo> const & languageInfos {Localization::languageInfo()};
@@ -342,9 +336,27 @@ namespace {
    }
 }
 
+[[nodiscard]] QString Localization::portugueseLanguageCode(QLocale const & locale) {
+   if (locale.language() != QLocale::Portuguese) {
+      return QString{};
+   }
+   // QLocale gives a bare Portuguese locale the Brazil territory.  Portugal and the other Portuguese-speaking
+   // territories use European Portuguese.
+   if (locale.territory() == QLocale::Brazil) {
+      return QString{"pt-BR"};
+   }
+   return QString{"pt-PT"};
+}
+
 [[nodiscard]] QString Localization::canonicalLanguageCode(QString const & languageCode) {
    if (languageCode.isEmpty()) {
       return QString{};
+   }
+
+   // QLocale understands script and encoding suffixes, so "pt_Latn_BR" and "pt_BR.UTF-8" both become pt-BR.
+   if (QString const portugueseCode = Localization::portugueseLanguageCode(QLocale{languageCode});
+       !portugueseCode.isEmpty()) {
+      return portugueseCode;
    }
 
    QString normalised = languageCode;
@@ -352,13 +364,6 @@ namespace {
    QStringList const parts = normalised.split('-');
    QString const language = parts.at(0).toLower();
    QString const region = parts.size() > 1 ? parts.at(1).toUpper() : QString{};
-
-   if (language == "pt") {
-      if (region.isEmpty() || region == "BR") {
-         return QString{"pt-BR"};
-      }
-      return QString{"pt-PT"};
-   }
 
    QString const candidate = region.isEmpty() ? language : language + '-' + region;
    if (languageInfoForCode(candidate)) {
@@ -396,9 +401,10 @@ void Localization::setLanguage(QLocale const & newLanguageLocale) {
    //
    static const QDir qtFrameworkTranslationsDir{QLibraryInfo::path(QLibraryInfo::TranslationsPath)};
    static const QDir applicationTranslationsDir{Application::getResourceDir().canonicalPath() + "/translations_qm"};
-   // Keep the system locale's ordered UI languages, which can differ from its regional language.
-   loadTranslator(qtFrameworkTranslator, newLanguageLocale, "qt_", qtFrameworkTranslationsDir);
+   // Keep the system locale's ordered UI languages, which can differ from its regional language.  Use the same catalog
+   // locale for Qt's translations, so eg pt-AO can load qt_pt_PT.qm where that file is installed.
    QLocale const catalogLocale = applicationLocale(newLanguageLocale, applicationTranslationsDir);
+   loadTranslator(qtFrameworkTranslator, catalogLocale, "qt_", qtFrameworkTranslationsDir);
    loadTranslator(applicationTranslator, catalogLocale, "bt_", applicationTranslationsDir);
    currentLanguageLocale = newLanguageLocale;
 
@@ -456,9 +462,9 @@ QString Localization::getSystemLanguage() {
    if (QString const languageCode = languageCodeForLocale(locale); !languageCode.isEmpty()) {
       return languageCode;
    }
-   // QLocale::name() is of the form language_country,
+   // QLocale::name() is of the form language_territory,
    // where 'language' is a lowercase 2-letter ISO 639-1 language code,
-   // and 'country' is an uppercase 2-letter ISO 3166 country code.
+   // and 'territory' is an uppercase 2-letter ISO 3166 territory code.
    return locale.name().split("_")[0];
 }
 

@@ -37,7 +37,7 @@ class NamedEntity;
 namespace Localization {
    struct LanguageInfo {
       int          qtLanguageCode;     // From enum QLocale::Language
-      int          qtCountry;          // From enum QLocale::Country; QLocale::AnyCountry when the language has one UI
+      int          qtTerritory;        // From enum QLocale::Territory; QLocale::AnyTerritory when the language has one UI
       QString      languageCode;       // Code used by Localization::setLanguage(), eg "fr" or "pt-BR"
       QIcon        countryFlag;
       char const * nameInEnglish;
@@ -118,13 +118,22 @@ namespace Localization {
     */
    [[nodiscard]] QString canonicalLanguageCode(QString const & languageCode);
 
+   /**
+    * \brief Choose Brazilian or European Portuguese for a locale.
+    *
+    *        Returns \c "pt-BR" for Brazil, and for a bare Portuguese locale.  Other Portuguese territories become
+    *        \c "pt-PT".  Returns an empty string when \c locale is not Portuguese.  This does not call
+    *        \c languageInfo(), so it can be used before translations are loaded.
+    */
+   [[nodiscard]] QString portugueseLanguageCode(QLocale const & locale);
+
    void setLanguage(QLocale const & newLanguageLocale);
 
    /**
     * \brief Loads the translator for a language code.
     *
-    *        For example, for Spanish, it would be \c "es", and for Brazilian Portuguese \c "pt-BR".  Currently, this
-    *        does NO checking to make sure the locale code is acceptable beyond \c isSupportedLanguage().
+    *        For example, for Spanish, it would be \c "es", and for Brazilian Portuguese \c "pt-BR".  Unsupported
+    *        language codes are ignored.
     *
     * \param languageCode language code such as \c "es" or \c "pt-BR"
     */
