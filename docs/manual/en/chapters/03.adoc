@@ -117,8 +117,8 @@ way to decide which formula suits your beers and your refractometer.
 
 === Scale Recipe
 
-Scales the current recipe to a different batch size, efficiency, or both.  It takes these from an equipment profile, so
-create one with the new batch size and efficiency first if you need to.
+Scales the current recipe to a different batch size, brewhouse efficiency, or both.  It takes the batch size from an
+equipment profile, so create one with the new batch size first if you need to.
 
 The tool changes the recipe itself, so copy the recipe first (menu:Edit[Copy Selected Item(s)]) if you want to keep
 the original.  Fermentables, hops, miscellaneous ingredients and top-up water are scaled.  The yeast and the boil time are not.  If

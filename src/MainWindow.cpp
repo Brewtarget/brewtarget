@@ -837,6 +837,10 @@ public:
     *        them from mainWindow.ui.  (Note that this means the generated retranslateUi will overwrite them.)
     */
    void setTextsReplacingUiFile() {
+      for (QWidget * const widget : {static_cast<QWidget *>(this->m_self.label_brewhouseEfficiency),
+                                     static_cast<QWidget *>(this->m_self.lineEdit_brewhouseEfficiency)}) {
+         widget->setToolTip(Recipe::explanationOfBrewhouseEfficiency());
+      }
       this->m_self.setWindowTitle(QString{"%1 - %2"}.arg(CONFIG_APPLICATION_NAME_UC, CONFIG_VERSION_STRING) );
       this->m_self.actionAbout->setText   (tr("About %1").arg(CONFIG_APPLICATION_NAME_UC));
       this->m_self.actionAbout->setToolTip(tr("About %1").arg(CONFIG_APPLICATION_NAME_UC));
@@ -1412,7 +1416,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), pimpl{std::make_u
    SMART_FIELD_INIT(MainWindow, label_finalVolume      , value_finalVolume      , Recipe, PropertyNames::Recipe::finalVolume_l       , 2);
    SMART_FIELD_INIT(MainWindow, label_packagedVolume   , value_packagedVolume   , Recipe, PropertyNames::Recipe::packagedVolume_l    , 2);
    SMART_FIELD_INIT(MainWindow, label_targetBoilSize   , value_preBoilSize      , Boil  , PropertyNames::Boil::preBoilSize_l         , 2);
-   SMART_FIELD_INIT(MainWindow, label_efficiency       , lineEdit_efficiency    , Recipe, PropertyNames::Recipe::efficiency_pct      , 1);
+   SMART_FIELD_INIT(MainWindow, label_brewhouseEfficiency , lineEdit_brewhouseEfficiency , Recipe, PropertyNames::Recipe::brewhouseEfficiency_pct, 1);
    SMART_FIELD_INIT(MainWindow, label_topUpPreFermentation, lineEdit_topUpPreFermentation, Recipe, PropertyNames::Recipe::topUpPreFermentation_l, 2);
    SMART_FIELD_INIT(MainWindow, label_topUpPreBoil        , lineEdit_topUpPreBoil        , Recipe, PropertyNames::Recipe::topUpPreBoil_l        , 2);
    SMART_FIELD_INIT(MainWindow, label_boilTime         , value_boilTime         , Boil  , PropertyNames::Boil::boilTime_mins         , 0);
@@ -2024,7 +2028,7 @@ void MainWindow::setupActivate() {
 void MainWindow::setupTextEdit() {
    connect(this->lineEdit_name      , &QLineEdit::editingFinished,  this, &MainWindow::updateRecipeName);
    connect(this->lineEdit_batchSize , &SmartLineEdit::textModified, this, &MainWindow::updateRecipeBatchSize);
-   connect(this->lineEdit_efficiency, &SmartLineEdit::textModified, this, &MainWindow::updateRecipeEfficiency);
+   connect(this->lineEdit_brewhouseEfficiency, &SmartLineEdit::textModified, this, &MainWindow::updateRecipeBrewhouseEfficiency);
    connect(this->lineEdit_topUpPreFermentation, &SmartLineEdit::textModified, this, &MainWindow::updateRecipeTopUpPreFermentation);
    connect(this->lineEdit_topUpPreBoil        , &SmartLineEdit::textModified, this, &MainWindow::updateRecipeTopUpPreBoil);
    return;
@@ -2215,7 +2219,7 @@ void MainWindow::lockRecipe(int const state) {
    qWidget_styleBox->setEnabled(enabled);
    qWidget_equipmentBox->setEnabled(enabled);
    lineEdit_batchSize->setEnabled(enabled);
-   lineEdit_efficiency->setEnabled(enabled);
+   lineEdit_brewhouseEfficiency->setEnabled(enabled);
    lineEdit_topUpPreFermentation->setEnabled(enabled);
    lineEdit_topUpPreBoil->setEnabled(enabled);
    checkBox_fgCalcUsesMash->setEnabled(enabled);
@@ -2304,7 +2308,7 @@ void MainWindow::showChanges(QMetaProperty* prop) {
    // May St. Stevens preserve me
    this->lineEdit_name      ->setText    (this->pimpl->m_recipeObs->name          ());
    this->lineEdit_batchSize ->setQuantity(this->pimpl->m_recipeObs->batchSize_l   ());
-   this->lineEdit_efficiency->setQuantity(this->pimpl->m_recipeObs->efficiency_pct());
+   this->lineEdit_brewhouseEfficiency->setQuantity(this->pimpl->m_recipeObs->brewhouseEfficiency_pct());
    this->lineEdit_topUpPreFermentation->setQuantity(this->pimpl->m_recipeObs->topUpPreFermentation_l());
    this->lineEdit_topUpPreBoil        ->setQuantity(this->pimpl->m_recipeObs->topUpPreBoil_l        ());
    // TODO: One day we'll want to do some work to properly handle no-boil recipes....
@@ -2317,7 +2321,7 @@ void MainWindow::showChanges(QMetaProperty* prop) {
    this->value_grainsInMash     ->setQuantity(this->pimpl->m_recipeObs->grainsInMash_kg     ());
    this->lineEdit_name      ->setCursorPosition(0);
    this->lineEdit_batchSize ->setCursorPosition(0);
-   this->lineEdit_efficiency->setCursorPosition(0);
+   this->lineEdit_brewhouseEfficiency->setCursorPosition(0);
    this->lineEdit_topUpPreFermentation->setCursorPosition(0);
    this->lineEdit_topUpPreBoil        ->setCursorPosition(0);
    this->checkBox_fgCalcUsesMash->setChecked(this->pimpl->m_recipeObs->fgCalcUsesMash());
@@ -2830,16 +2834,16 @@ void MainWindow::updateRecipeFgCalcUsesMash(bool const checked) {
    return;
 }
 
-void MainWindow::updateRecipeEfficiency() {
-   qDebug() << Q_FUNC_INFO << lineEdit_efficiency->getNonOptValue<double>();
+void MainWindow::updateRecipeBrewhouseEfficiency() {
+   qDebug() << Q_FUNC_INFO << lineEdit_brewhouseEfficiency->getNonOptValue<double>();
    if (!this->pimpl->m_recipeObs) {
       return;
    }
 
    Undoable::doOrRedoUpdate(*this->pimpl->m_recipeObs,
-                        TYPE_INFO(Recipe, efficiency_pct),
-                        lineEdit_efficiency->getNonOptValue<double>(),
-                        tr("Change Recipe Efficiency"));
+                        TYPE_INFO(Recipe, brewhouseEfficiency_pct),
+                        lineEdit_brewhouseEfficiency->getNonOptValue<double>(),
+                        tr("Change Brewhouse Efficiency"));
    return;
 }
 
@@ -3144,7 +3148,7 @@ std::shared_ptr<Recipe> MainWindow::createRecipe(NewRecipeChoices const & choice
    // Set the following stuff so everything appears nice
    // and the calculations don't divide by zero... things like that.
    newRec ->setBatchSize_l   (PersistentSettings::value_ck(PersistentSettings::Names::defaultBatchSize_l   , Recipe::default_batchSize_l).toDouble());
-   newRec ->setEfficiency_pct(PersistentSettings::value_ck(PersistentSettings::Names::defaultBrewhouseEfficiency_pct, Recipe::default_efficiency_pct).toDouble());
+   newRec ->setBrewhouseEfficiency_pct(PersistentSettings::value_ck(PersistentSettings::Names::defaultBrewhouseEfficiency_pct, Recipe::default_brewhouseEfficiency_pct).toDouble());
    if (newBoil) {
       newBoil->setPreBoilSize_l (PersistentSettings::value_ck(PersistentSettings::Names::defaultPreBoilSize_l , Boil::default_preBoilSize_l).toDouble());
       newBoil->setBoilTime_mins (PersistentSettings::value_ck(PersistentSettings::Names::defaultBoilTime_mins , Boil::default_boilTime_mins).toDouble());

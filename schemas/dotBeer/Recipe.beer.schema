@@ -67,7 +67,7 @@
         // BeerJSON has additional efficiencies for "conversion", "lauter" and "mash", but we don't support these in
         // Brewken or Brewtarget.
         "brewhouse": {
-          "description": "The percentage of the available sugar that makes it from the fermentables into the fermenter.  This only applies to fermentables whose sugars have to be extracted (eg grain that is mashed or steeped).  The sugar in extracts and sugars is assumed to be fully available.  So, in an extract recipe with no grain, this value has no effect.",
+          "description": "The percentage of the grain's potential sugar that ends up in the fermenter.  This allows for everything lost on the way there (eg in the mash tun and the kettle).  It only applies to fermentables whose sugars have to be extracted (eg grain that is mashed or steeped).  The sugar in extracts, sugars, honey, fruit and juice is assumed to be fully available (though some of it will be lost with any wort left behind in the kettle).  So, in an extract recipe with no grain, this value has no effect.",
           "$ref": "Measurement.beer.schema#/$defs/PercentageSimple"
         }
       },
@@ -639,7 +639,7 @@
     },
     "BrewLog": {
       "type": "object",
-      "description": "Record of a \"brewday\", ie of an individual brew of a recipe.  Note that:<br> • Fields beginning with \"expected_\" are values taken from the Recipe (either directly or by calculation)<br> • Fields beginning with \"measured_\" are supplied by the brewer for this batch -- eg measured OG and FG<br> • Fields beginning with \"computed_\" are derived from values supplied by the brewer -- eg ABV calculated from measured OG and FG<br>Strictly speaking, \"expected_\" and \"computed_\" fields are not needed because they can be derived from other information.  However, we include them because (a) a recipe might have been modified after a brewday and (b) some calculations (eg alcohol by volume) might be done differently by different programs.",
+      "description": "Record of a \"brewday\", ie of an individual brew of a recipe.  Note that:<br> • Fields beginning with \"expected_\" are values taken from the Recipe (either directly or by calculation)<br> • Fields beginning with \"measured_\" are supplied by the brewer for this batch -- eg measured OG and FG<br> • Fields beginning with \"computed_\" are derived from values supplied by the brewer -- eg ABV calculated from measured OG and FG<br> • Fields beginning with \"forecast_\" are interim values, derived from what the brewer has measured so far, until there is a \"measured_\" value -- eg OG forecast at the start of the boil<br>Strictly speaking, \"expected_\", \"computed_\" and \"forecast_\" fields are not needed because they can be derived from other information.  However, we include them because (a) a recipe might have been modified after a brewday and (b) some calculations (eg alcohol by volume) might be done differently by different programs.",
       "properties": {
         "local_id" : {
           "description": "The \"local ID\" that allows other objects in this file (eg stock use instances) to refer to this brew log.",
@@ -711,7 +711,7 @@
           "$ref": "Measurement.beer.schema#/$defs/Gravity"
         },
         // Not in BeerJSON
-        "projected_original_gravity" : {
+        "forecast_original_gravity" : {
           "x-since": "1.3.0",
           "description": "The original (post-boil, pre-fermentation) specific gravity to expect given the measured volume and gravity of the wort before the boil, and the amount of any top-up water added after it.  (Compare `expected_original_gravity`, which is from the recipe, and so does not depend on how the mash went.)",
           "$ref": "Measurement.beer.schema#/$defs/Gravity"
@@ -782,15 +782,15 @@
           "$ref": "Measurement.beer.schema#/$defs/PercentageNoMax"
         },
         "expected_efficiency": {
-          "description" : "Expected brewhouse (ie overall) efficiency from the Recipe, capturing the combined impact of mash conversion, lautering, kettle losses, and transfer",
+          "description" : "Expected brewhouse efficiency from the recipe.  See `efficiency/brewhouse` in the recipe for the definition.",
           "$ref": "Measurement.beer.schema#/$defs/PercentageSimple"
         },
         "computed_efficiency": {
-          "description" : "Actual brewhouse (ie overall) efficiency based on gravity readings.  (This can be more than 100% if, eg, there is an error in measuring gravity or volume.)",
+          "description" : "Actual brewhouse efficiency based on gravity readings.  See `efficiency/brewhouse` in the recipe for the definition.  In particular, sugar from extracts etc is excluded.  (Before version 1.3.0, this was not clear, and it was typically included.)  A value of 0 means that the efficiency is not known, or that it isn't meaningful because most or all of the sugar comes from extracts etc.  (This can be more than 100% if, eg, there is an error in measuring gravity or volume.)",
           "$ref": "Measurement.beer.schema#/$defs/PercentageNoMax"
         },
         "computed_pre_boil_efficiency": {
-          "description" : "Actual pre-boil (aka \"into boil kettle\") efficiency, measuring the percentage of total available sugars that made it into the kettle.  (As with `computed_efficiency`, this can be more than 100%.)",
+          "description" : "Actual grain to kettle efficiency (also often called mash efficiency), ie the percentage of the grain's potential sugar that is in the kettle at the start of the boil.  This is the same as brewhouse efficiency, except that it doesn't include what gets left behind in the kettle.  (As with `computed_efficiency`, sugar from extracts etc is excluded, 0 means \"not known\" or \"not meaningful\", and the value can be more than 100%.)",
           "$ref": "Measurement.beer.schema#/$defs/PercentageNoMax"
         },
         "expected_boil_off": {

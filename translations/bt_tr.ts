@@ -633,6 +633,41 @@ Birimleri seçmek için sağ tıklayın.</translation>
         <source>Wort Clarity</source>
         <translation type="unfinished">Şıra Berraklığı</translation>
     </message>
+    <message>
+        <source>Planned ABV</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected Top-Up Water (Pre-Fermentation)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected Top-Up Water (Pre-Boil)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Top-Up Water (Pre-Fermentation)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Top-Up Water (Pre-Boil)</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>BrewLogWidget</name>
+    <message>
+        <source>Lower than expected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>As expected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Higher than expected.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>BrewNote</name>
@@ -1063,6 +1098,17 @@ Birimleri seçmek için sağ tıklayın.</translation>
     <message>
         <source>Export (to dotBeer)</source>
         <translation type="unfinished">Dışa Aktar (dotBeer olarak)</translation>
+    </message>
+    <message>
+        <source>Cannot merge locked records</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Merging deletes all but one of the selected records, and locked records cannot be deleted.  So, no more than one of the records can be locked.
+
+The following are locked:
+%1</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -3628,7 +3674,11 @@ Elinizde galon başına pound başına puan (PPG) cinsinden bir değer varsa öz
     </message>
     <message>
         <source>original gravity</source>
-        <translation type="unfinished">ilk yoğunluk</translation>
+        <translation type="obsolete">ilk yoğunluk</translation>
+    </message>
+    <message>
+        <source>original gravity (before any top-up water)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -3666,6 +3716,13 @@ Elinizde galon başına pound başına puan (PPG) cinsinden bir değer varsa öz
         <translation type="unfinished">
             <numerusform>ve %n tane daha (günlük dosyasına bakın)</numerusform>
         </translation>
+    </message>
+</context>
+<context>
+    <name>IndicateAlwaysOnHand</name>
+    <message>
+        <source>Assumed always on-hand (ie ignore inventory)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4122,14 +4179,6 @@ Yardıma ihtiyacınız varsa lütfen şu adreste bir kayıt açın: %1</translat
         <translation type="unfinished">Hesaplanan</translation>
     </message>
     <message>
-        <source>Change Fermenter Top-Up</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Change Kettle Top-Up</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Calculated volume into fermenter: from mash water, top-up water, boil-off and kettle losses.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4175,6 +4224,14 @@ Yardıma ihtiyacınız varsa lütfen şu adreste bir kayıt açın: %1</translat
     </message>
     <message>
         <source>Total: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Pre-Fermentation Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Pre-Boil Top-Up</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4961,6 +5018,10 @@ Başka hiçbir şeyi etkilemeden bunu yapabilmek için bu mayşenin o reçeteye 
     <message>
         <source>Recipe &quot;%1&quot; has no fermentables, so there is no OG to correct to.</source>
         <translation type="unfinished">&quot;%1&quot; reçetesinde fermente edilebilir yok, bu nedenle düzeltilecek bir OG hedefi de yok.</translation>
+    </message>
+    <message>
+        <source>With this volume, there would not be any wort left to go into the fermenter after the boil.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -6685,7 +6746,7 @@ If you want to use the data that is already there, try again and say No to trans
     </message>
     <message>
         <source>You should have %1 wort post-boil.</source>
-        <translation type="unfinished">Kaynatma sonrasında %1 şıranız olmalı.</translation>
+        <translation type="obsolete">Kaynatma sonrasında %1 şıranız olmalı.</translation>
     </message>
     <message>
         <source>
@@ -7232,15 +7293,35 @@ Fermantör ile paketleme arasında yaklaşık %1 kayıp öngörün (kuru şerbet
         <translation type="unfinished">IBU Aralığı Uyarısı</translation>
     </message>
     <message>
-        <source>Fermenter Top-Up Water</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Kettle Top-Up Water</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Total Fermentables</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>At the end of the boil, you should have %1 wort, with a gravity of %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>You should now have %1 wort, with a gravity of %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> (This will be %1 once extract and/or sugar is added.)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End-of-Boil Gravity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Percentage reverse-osmosis water in top-up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-Fermentation Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-Boil Top-Up Water</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9103,7 +9184,7 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     <name>WaterAutoAdjuster</name>
     <message>
         <source>The recipe&apos;s mash has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor).</source>
-        <translation type="unfinished">Reçetenin mayşesinde su yok, bu nedenle tuz eklenecek bir şey de yok.  Önce mayşeyi ayarlayın (ör. mayşe düzenleyicisindeki Otomatik Ayarla ile).</translation>
+        <translation type="obsolete">Reçetenin mayşesinde su yok, bu nedenle tuz eklenecek bir şey de yok.  Önce mayşeyi ayarlayın (ör. mayşe düzenleyicisindeki Otomatik Ayarla ile).</translation>
     </message>
     <message>
         <source>There is nothing to adjust: none of the water agents can be used to match the target profile (chalk and pickling lime are left alone), and no acid is being adjusted for mash pH.</source>
@@ -9188,6 +9269,14 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     <message>
         <source>Add water agents</source>
         <translation type="unfinished">Su katkıları ekle</translation>
+    </message>
+    <message>
+        <source>The recipe has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor) or, if there isn&apos;t one, set the pre-boil volume.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>There is no mash, so the salts go in the kettle.  Any minerals already in malt extract are not included, as manufacturers don&apos;t usually say what they are.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -9738,7 +9827,7 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>Preboil gravity</source>
-        <translation type="unfinished">Kaynatma öncesi yoğunluk</translation>
+        <translation type="obsolete">Kaynatma öncesi yoğunluk</translation>
     </message>
     <message>
         <source>Volume</source>
@@ -9746,7 +9835,7 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>Volume of wort collected</source>
-        <translation type="unfinished">Toplanan şıra hacmi</translation>
+        <translation type="obsolete">Toplanan şıra hacmi</translation>
     </message>
     <message>
         <source>Strike Temp</source>
@@ -9774,7 +9863,7 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>Post boil gravity</source>
-        <translation type="unfinished">Kaynatma sonrası yoğunluk</translation>
+        <translation type="obsolete">Kaynatma sonrası yoğunluk</translation>
     </message>
     <message>
         <source>Postboil Volume</source>
@@ -9782,11 +9871,11 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>Volume of wort in BK after boil</source>
-        <translation type="unfinished">Kaynatmadan sonra kaynatma kazanındaki şıra hacmi</translation>
+        <translation type="obsolete">Kaynatmadan sonra kaynatma kazanındaki şıra hacmi</translation>
     </message>
     <message>
         <source>Volume of wort transferred to fermenter</source>
-        <translation type="unfinished">Fermantöre aktarılan şıra hacmi</translation>
+        <translation type="obsolete">Fermantöre aktarılan şıra hacmi</translation>
     </message>
     <message>
         <source>Volume into fermenter</source>
@@ -9830,7 +9919,7 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>Expected ABV based on recipe OG</source>
-        <translation type="unfinished">Reçetenin OG değerine göre beklenen ABV</translation>
+        <translation type="obsolete">Reçetenin OG değerine göre beklenen ABV</translation>
     </message>
     <message>
         <source>Projected ABV</source>
@@ -9899,6 +9988,54 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     <message>
         <source>How clear the wort was, judged by eye, when it went into the fermenter</source>
         <translation type="unfinished">Şıranın fermantöre aktarıldığında gözle değerlendirilen berraklığı</translation>
+    </message>
+    <message>
+        <source>Gravity of the wort in the kettle before the boil (after adding any top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume of wort in the kettle before the boil (including any top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-boil top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added after the mash and before the boil</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gravity of the wort in the fermenter (after adding any top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume of wort in the kettle after the boil</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-fermentation top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added after the boil and before fermentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume of wort in the fermenter (including any top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Expected ABV, based on recipe</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Recipe ABV</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected ABV, based on measured OG and the attenuation expected from the recipe</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -11111,7 +11248,7 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Boil SG</source>
-        <translation type="unfinished">Kaynatma SG</translation>
+        <translation type="obsolete">Kaynatma SG</translation>
     </message>
     <message>
         <source>FG</source>
@@ -11646,22 +11783,6 @@ Sekmeleri</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Fermenter top-up water</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Water added to the fermenter after the boil to make up the batch size.  Leave blank if there is none</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Kettle top-up water</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Water added to the kettle before the boil.  Leave blank if there is none (or, for a recipe without a mash, to add enough to give the pre-boil volume)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11692,6 +11813,34 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Weight of grain in the mash, including flaked cereals, rice hulls, etc, but not sugars and extracts.  This is what the mash water is worked out from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-fermentation top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added between boil and fermentation to make up the batch size.  Blank means none.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-boil top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added between mash (if any) and boil.  Blank means none (or enough to give the pre-boil volume for a recipe without a mash).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-Boil SG</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End-of-Boil SG</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -12111,7 +12260,7 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Measured pre-boil volume</source>
-        <translation type="unfinished">Ölçülen kaynatma öncesi hacim</translation>
+        <translation type="obsolete">Ölçülen kaynatma öncesi hacim</translation>
     </message>
     <message>
         <source>Final Batch Size</source>
@@ -12119,15 +12268,15 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Estimated batch size after correction</source>
-        <translation type="unfinished">Düzeltmeden sonraki tahmini parti boyutu</translation>
+        <translation type="obsolete">Düzeltmeden sonraki tahmini parti boyutu</translation>
     </message>
     <message>
         <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG in the boil.</source>
-        <translation type="unfinished">Beklediğiniz verimin üstüne çıkar veya altında kalırsanız bu araç, kaynatma sırasında OG değerini düzeltmenize yardımcı olur.</translation>
+        <translation type="obsolete">Beklediğiniz verimin üstüne çıkar veya altında kalırsanız bu araç, kaynatma sırasında OG değerini düzeltmenize yardımcı olur.</translation>
     </message>
     <message>
         <source>NB: this tool makes the assumption that you are not going to add any water post boil.</source>
-        <translation type="unfinished">Not: Bu araç, kaynatmadan sonra su eklemeyeceğinizi varsayar.</translation>
+        <translation type="obsolete">Not: Bu araç, kaynatmadan sonra su eklemeyeceğinizi varsayar.</translation>
     </message>
     <message>
         <source>From current recipe</source>
@@ -12171,11 +12320,71 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Amount To Add</source>
-        <translation type="unfinished">Eklenecek Miktar</translation>
+        <translation type="obsolete">Eklenecek Miktar</translation>
     </message>
     <message>
         <source>Amount of Sugar or DME to add to the boil</source>
-        <translation type="unfinished">Kaynatmaya eklenecek şeker veya DME miktarı</translation>
+        <translation type="obsolete">Kaynatmaya eklenecek şeker veya DME miktarı</translation>
+    </message>
+    <message>
+        <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Take the gravity and volume after adding any pre-boil top-up water, and after stirring it in well.  The tool allows for what the boil evaporates, for wort left behind in the kettle, and for any extract or sugar in the recipe that you have not added yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Measured pre-boil volume (including any pre-boil top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-fermentation top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water you are planning to add after the boil and before fermentation.  From current recipe, but you can change it here</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End-of-Boil Gravity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What the gravity in the kettle should be at the end of the boil, before adding the pre-fermentation top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Estimated amount of wort in the fermenter after correction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remedy: Change Pre-Fermentation Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total to Add</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount of water to add before fermentation, instead of what you had planned</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount of Sugar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount of table sugar (sucrose) to add to the boil, if not using DME</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OR Amount of DME</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount of dry malt extract to add to the boil, if not using sugar</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -13001,7 +13210,7 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.</source>
-        <translation type="unfinished">Demleme suyunuza tuz ve asidi nasıl eklediğiniz.  Demlemenin başında tüm suyu (mayşe ve yıkama) birlikte işlerseniz her su katkısı suyun tamamına eklenir.  Mayşe ve yıkama suyunu ayrı ayrı işlerseniz her su katkısı, eklemesinde belirtilen yere gider: adımsız Mayşe (veya yıkama adımı olmayan bir adım) mayşe suyunu, yıkama adımlı Mayşe yıkama suyunu, Kaynatma ise kazanı belirtir.  Son su profili her iki durumda da aynıdır, ancak mayşe pH&apos;ını yalnızca mayşe suyundakiler etkiler.  Su ayrı ayrı işlenirken Otomatik Ayarla, her tuzu mayşe ve yıkama suyunun miktarlarına göre ikisi arasında paylaştırır.</translation>
+        <translation type="obsolete">Demleme suyunuza tuz ve asidi nasıl eklediğiniz.  Demlemenin başında tüm suyu (mayşe ve yıkama) birlikte işlerseniz her su katkısı suyun tamamına eklenir.  Mayşe ve yıkama suyunu ayrı ayrı işlerseniz her su katkısı, eklemesinde belirtilen yere gider: adımsız Mayşe (veya yıkama adımı olmayan bir adım) mayşe suyunu, yıkama adımlı Mayşe yıkama suyunu, Kaynatma ise kazanı belirtir.  Son su profili her iki durumda da aynıdır, ancak mayşe pH&apos;ını yalnızca mayşe suyundakiler etkiler.  Su ayrı ayrı işlenirken Otomatik Ayarla, her tuzu mayşe ve yıkama suyunun miktarlarına göre ikisi arasında paylaştırır.</translation>
     </message>
     <message>
         <source>Treat all water together at start of brew</source>
@@ -13010,6 +13219,18 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     <message>
         <source>Treat mash and sparge water separately</source>
         <translation type="unfinished">Mayşe ve yıkama suyunu ayrı ayrı işle</translation>
+    </message>
+    <message>
+        <source>% RO in Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How much of the top-up water (pre-boil and pre-fermentation) is reverse osmosis water.  The rest is the base profile.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.  Top-up water is assumed not to be treated before it is added.  In a recipe without a mash, water agents go in the kettle.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

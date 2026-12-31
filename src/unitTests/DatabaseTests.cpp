@@ -782,6 +782,43 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
                     "WHERE id = (SELECT MIN(id) FROM fermentable_in_recipe)",
                     {recipeIds.at(3)}));
 
+   //
+   // Brewhouse efficiency on brew logs gets reset if the recipe has any extract, sugar, etc,
+   // but only if we have what we need to calculate it.
+   //
+   struct BrewLogEfficiencyTest {
+      QString name;
+      QString fermentableType;
+      QString stage;
+      double  measuredOg;
+      double  volumeIntoFv_l;
+      bool    shouldBeReset;
+   };
+   QList<BrewLogEfficiencyTest> const brewLogEfficiencyTests{
+      {"Brew log efficiency: grain"      , "grain"      , "add_to_mash"        , 1.050, 20.0, false},
+      {"Brew log efficiency: extract"    , "dry extract", "add_to_boil"        , 1.050, 20.0, true },
+      {"Brew log efficiency: honey"      , "honey"      , "add_to_fermentation", 1.050, 20.0, true },
+      {"Brew log efficiency: priming"    , "sugar"      , "add_to_package"     , 1.050, 20.0, true },
+      {"Brew log efficiency: no gravity" , "extract"    , "add_to_boil"        , 0.0  , 20.0, false},
+      {"Brew log efficiency: no volume"  , "extract"    , "add_to_boil"        , 1.050,  0.0, false},
+   };
+   for (auto const & test : brewLogEfficiencyTests) {
+      QVERIFY(runQuery(connection, "INSERT INTO recipe (name, deleted) VALUES (?, ?)", {test.name, false}));
+      QVERIFY(runQuery(connection,
+                       "INSERT INTO fermentable (name, ftype, deleted) VALUES (?, ?, ?)",
+                       {test.name, test.fermentableType, false}));
+      QVERIFY(runQuery(connection,
+                       "INSERT INTO fermentable_in_recipe (recipe_id, fermentable_id, stage, quantity, unit) "
+                       "VALUES ((SELECT id FROM recipe WHERE name = ?), (SELECT id FROM fermentable WHERE name = ?), ?, 1.0, "
+                               "'kilograms')",
+                       {test.name, test.name, test.stage}));
+      QVERIFY(runQuery(connection,
+                       "INSERT INTO brew_log (name, recipe_id, computed_efficiency_pct, measured_original_gravity_sg, "
+                                             "measured_volume_into_fv_l) "
+                       "VALUES (?, (SELECT id FROM recipe WHERE name = ?), 79.5, ?, ?)",
+                       {test.name, test.name, test.measuredOg, test.volumeIntoFv_l}));
+   }
+
    // Percentage of reverse osmosis water in the top-up water starts off the same as in the mash
    QVERIFY(runQuery(connection, "UPDATE recipe SET ro_water_mash_pct = NULL"));
    QVERIFY(runQuery(connection, "UPDATE recipe SET ro_water_mash_pct = 40 WHERE id = ?", {recipeIds.at(0)}));
@@ -1293,7 +1330,7 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    //
    for (auto const & test : efficiencyTests) {
       QSqlQuery query{connection};
-      query.prepare("SELECT efficiency FROM recipe WHERE name = ?");
+      query.prepare("SELECT brewhouse_efficiency_pct FROM recipe WHERE name = ?");
       query.addBindValue(test.name);
       QVERIFY(query.exec());
       QVERIFY(query.next());
@@ -1376,11 +1413,18 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    QVERIFY2(isValue(attenuationQuery.value(0),  0.0), "Negative attenuation not removed");
    QVERIFY2(isValue(attenuationQuery.value(1), 75.5), "Attenuation changed");
    QSqlQuery preBoilEfficiencyQuery{connection};
-   QVERIFY(preBoilEfficiencyQuery.exec("SELECT computed_pre_boil_efficiency_pct FROM brew_log "
-                                       "WHERE computed_pre_boil_efficiency_pct IS NOT NULL ORDER BY id"));
+   QVERIFY(preBoilEfficiencyQuery.exec("SELECT computed_grain_to_kettle_efficiency_pct FROM brew_log "
+                                       "WHERE computed_grain_to_kettle_efficiency_pct IS NOT NULL ORDER BY id"));
    for (double const expected : {0.0, 102.5, 103.5}) {
       QVERIFY(preBoilEfficiencyQuery.next());
       QVERIFY2(isValue(preBoilEfficiencyQuery.value(0), expected), "Wrong efficiency into boil kettle after upgrade");
+   }
+   for (auto const & test : brewLogEfficiencyTests) {
+      QSqlQuery brewhouseEfficiencyQuery{connection};
+      brewhouseEfficiencyQuery.prepare("SELECT computed_brewhouse_efficiency_pct FROM brew_log WHERE name = ?");
+      brewhouseEfficiencyQuery.addBindValue(test.name);
+      QVERIFY(brewhouseEfficiencyQuery.exec() && brewhouseEfficiencyQuery.next());
+      QVERIFY2(isValue(brewhouseEfficiencyQuery.value(0), test.shouldBeReset ? 0.0 : 79.5), qPrintable(test.name));
    }
    QSqlQuery expectedAbvQuery{connection};
    QVERIFY(expectedAbvQuery.exec("SELECT expected_alcohol_by_volume_pct FROM brew_log "

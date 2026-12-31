@@ -319,6 +319,37 @@ namespace {
    }
 
    /**
+    * \brief Settings for individual fields are stored under the name of the field (or its label), so, when we rename
+    *        one, we need to carry over the user's choice of how many decimal places to show.  (These are all
+    *        percentages, so there aren't any settings for units.)  It is part of \c migrate_to_3.
+    */
+   void migrateRenamedFields() {
+      struct RenamedField {
+         QString owningWindowName;
+         QString oldName;
+         QString newName;
+      };
+      for (auto const & renamedField : {
+         RenamedField{"MainWindow"   , "label_efficiency"        , "label_brewhouseEfficiency"        },
+         RenamedField{"OptionDialog" , "label_defaultEfficiency" , "label_defaultBrewhouseEfficiency" },
+         RenamedField{"BrewLogWidget", "label_computedEfficiency", "label_computedBrewhouseEfficiency"},
+      }) {
+         auto constexpr extension = PersistentSettings::Extension::PRECISION;
+         if (PersistentSettings::contains(renamedField.oldName, renamedField.owningWindowName, extension)) {
+            PersistentSettings::insert(renamedField.newName,
+                                       PersistentSettings::value(renamedField.oldName,
+                                                                 QVariant{},
+                                                                 renamedField.owningWindowName,
+                                                                 extension),
+                                       renamedField.owningWindowName,
+                                       extension);
+            PersistentSettings::remove(renamedField.oldName, renamedField.owningWindowName, extension);
+         }
+      }
+      return;
+   }
+
+   /**
     * \brief Database type and date format used to be stored as numbers, and are now stored as strings.
     *
     *        For the database type, we also change the name of the setting (from "dbType" to "databaseType").  This is
@@ -328,7 +359,7 @@ namespace {
     *        We also remove a couple of settings that never did anything.
     *
     *        The units that the user chose for individual fields were stored as positions in lists -- see
-    *        \c migrateUnitsForFields.
+    *        \c migrateUnitsForFields.  A few fields have also been renamed -- see \c migrateRenamedFields.
     */
    void migrate_to_3() {
       if (PersistentSettings::contains("dbType")) {
@@ -361,6 +392,7 @@ namespace {
       }
 
       migrateUnitsForFields();
+      migrateRenamedFields();
 
       PersistentSettings::remove("converted" );
       PersistentSettings::remove("deletewhat");

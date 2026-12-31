@@ -74,7 +74,7 @@ AddPropertyName(carbonationTemp_c      )
 AddPropertyName(carbonation_vols       )
 AddPropertyName(color_srm              )
 AddPropertyName(date                   )
-AddPropertyName(efficiency_pct         )
+AddPropertyName(brewhouseEfficiency_pct)
 AddPropertyName(endOfBoilGravity_sg    )
 AddPropertyName(equipment              )
 AddPropertyName(equipmentId            )
@@ -209,7 +209,7 @@ public:
    static QString localisedName_carbonation_vols       ();
    static QString localisedName_color_srm              ();
    static QString localisedName_date                   ();
-   static QString localisedName_efficiency_pct         ();
+   static QString localisedName_brewhouseEfficiency_pct();
    static QString localisedName_endOfBoilGravity_sg    ();
    static QString localisedName_equipment              ();
    static QString localisedName_equipmentId            ();
@@ -277,7 +277,7 @@ public:
     * \brief Some default values we use in calculations when no value is set
     */
    //! @{
-   static constexpr double default_efficiency_pct = 70.0; // See also PersistentSettings::Names::defaultBrewhouseEfficiency_pct
+   static constexpr double default_brewhouseEfficiency_pct = 70.0; // See also PersistentSettings::Names::defaultBrewhouseEfficiency_pct
    static constexpr double default_batchSize_l    = 18.93; // 5 gallons See also PersistentSettings::Names::defaultBatchSize_l
    //! @}
 
@@ -334,11 +334,28 @@ public:
     */
    Q_PROPERTY(double  batchSize_l        READ batchSize_l        WRITE setBatchSize_l      )
    /**
-    * \brief The overall (aka brewhouse) efficiency in percent.
+    * \brief Brewhouse efficiency is the percentage of the grain's potential sugar that ends up in the fermenter.
     *
-    *        Brewhouse efficiency counts all losses to the fermentor.
+    *        This is the definition to use throughout the code (and the UI and the manual), as there are lots of other
+    *        sorts of efficiency, and even brewhouse efficiency isn't always defined in the same way.  In particular:
+    *
+    *           - It covers everything that is lost along the way: starch that isn't converted, sugar left behind in the mash
+    *             tun, wort left behind in the kettle, and so on.  (Some people instead define brewhouse efficiency as
+    *             what gets into the kettle.  We call that "grain to kettle" efficiency.  It's also often called mash
+    *             efficiency.)
+    *           - "Grain" means everything whose sugar has to come from starch, ie for which \c Fermentable::isExistingSugar is
+    *             \c false.
+    *           - Extract, sugar, honey, fruit and so on (ie things for which \c Fermentable::isExistingSugar is \c true) do not
+    *             count, neither in what we could get nor in what we did get.  So, for an all-extract brew, brewhouse
+    *             efficiency is meaningless.  See also \c isPredominantlyExtract.
+    *
+    *        This is the same as "brewhouse" in the EfficiencyType of BeerJSON (and hence dotBeer), and EFFICIENCY in
+    *        the recipe record of BeerXML.
+    *
+    *        See \c BrewLog::computedBrewhouseEfficiency_pct for what the brewer actually achieved.  It's important that
+    *        the two are consistent, so that someone can take the figure from a brew log and use it in the recipe.
     */
-   Q_PROPERTY(double  efficiency_pct     READ efficiency_pct     WRITE setEfficiency_pct   )
+   Q_PROPERTY(double  brewhouseEfficiency_pct READ brewhouseEfficiency_pct WRITE setBrewhouseEfficiency_pct)
    //! \brief The assistant brewer.  This becomes "coauthor" in BeerJSON
    Q_PROPERTY(QString assistantBrewer         READ assistantBrewer         WRITE setAssistantBrewer       )
    //! \brief The notes.
@@ -829,7 +846,7 @@ public:
    Type    type              () const;
    QString brewer            () const;
    double  batchSize_l       () const;
-   double  efficiency_pct    () const;
+   double  brewhouseEfficiency_pct() const;
    QString assistantBrewer        () const;
    QString notes             () const;
    QString tasteNotes        () const;
@@ -1298,7 +1315,7 @@ public:
    QList<QString> getInfusionWaterToHeat() const;
 
    /**
-    * This structure holds some intermediate values that are used for calculating brewhouse efficiency etc.
+    * This structure holds some intermediate values that are used for calculating OG, brewhouse efficiency, etc.
     *
     * It covers everything that goes into the fermenter, including anything added during fermentation, as we count that
     * towards OG.  However, it does \b not include anything added at packaging, ie priming sugar.  That is too late to
@@ -1307,7 +1324,7 @@ public:
     */
    struct Sugars {
       /**
-       * Mass of sugars present before the mash (and is therefore *not* affected by mash efficiency).
+       * Mass of sugars present before the mash (and is therefore *not* affected by \c brewhouseEfficiency_pct).
        *
        * This is Fermentable additions for which \c Fermentable::isExistingSugar() is true, ie of type:
        *    Fermentable::Type::Sugar
@@ -1339,7 +1356,7 @@ public:
       double sugarsFromStarch_all_kg = 0.0;
       /**
        * The part of \c sugarsFromStarch_all_kg that yeast cannot ferment, per \c Fermentable::fermentableFraction_pct.
-       * NB: Like \c sugarsFromStarch_all_kg, this is \b before applying mash efficiency.
+       * NB: Like \c sugarsFromStarch_all_kg, this is \b before applying \c brewhouseEfficiency_pct.
        */
       double sugarsFromStarch_nonFermentable_kg = 0.0;
    };
@@ -1360,16 +1377,54 @@ public:
    LateSugars lateSugars() const;
 
    /**
-    * \brief The most sugar there could be in the kettle at the start of the boil, ie if the efficiency were 100%.  This
-    *        does not include any fermentables added later (eg extract added near the end of the boil).
+    * \brief What we show the user (eg in tooltips) to explain what \c brewhouseEfficiency_pct is.  This is here so that
+    *        the user gets the same explanation everywhere.
     */
-   double maxPreBoilSugar_kg() const;
+   static QString explanationOfBrewhouseEfficiency();
+
+   /**
+    * \brief Returns \c true if most (or all) of the potential sugar in the recipe is from extract, sugar, honey, etc,
+    *        rather than from grain.
+    *
+    *        In this case, it isn't meaningful to work out the brewhouse efficiency from the measurements in a brew log.
+    *        With no grain at all, there is nothing to calculate.  With only a little grain, any inaccuracy in the
+    *        measurements makes a huge difference.  Eg, with 0.5 kg of grain in 20 liters, if a hydrometer reading is
+    *        out by one gravity point, the calculated efficiency is out by about 13 percentage points.
+    *
+    *        Note that this is about the ingredients, so doesn't depend on \c type, which is just what the user chose.
+    */
+   bool isPredominantlyExtract() const;
+
+   /**
+    * \brief How much of the extract, sugar, honey, etc (see \c Fermentable::isExistingSugar) should end up in the
+    *        fermenter, allowing for what gets left behind in the kettle.  Does not include sugar from grain.
+    */
+   double existingSugarsIntoFermenter_kg() const;
+
+   /**
+    * \brief The proportion of the wort in the kettle at the end of the boil that should make it into the fermenter.
+    *        (The same proportion applies to the sugar in it.)  This is 1.0 if there are no kettle losses.
+    */
+   double kettleToFermenterFraction() const;
+
+   /**
+    * \brief The sugar that is, or could be, in the kettle at the start of the boil.  This does not include any
+    *        fermentables added later (eg extract added near the end of the boil).
+    */
+   struct PreBoilSugars {
+      //! \brief The most sugar we could have from grain, ie if none were lost before the kettle
+      double maxFromGrain_kg = 0.0;
+      //! \brief Extract, sugar, honey, etc -- see \c Fermentable::isExistingSugar
+      double existing_kg     = 0.0;
+   };
+
+   PreBoilSugars preBoilSugars() const;
 
    // Setters that are not slots
    void setType              (Type    const   val);
    void setBrewer            (QString const & val);
    void setBatchSize_l       (double  const   val);
-   void setEfficiency_pct    (double  const   val);
+   void setBrewhouseEfficiency_pct(double  const   val);
    void setAssistantBrewer        (QString const & val);
    void setNotes             (QString const & val);
    void setTasteNotes        (QString const & val);
@@ -1472,7 +1527,7 @@ private:
    double                m_batchSize_l            = 0.0;
    // NB: Where the user is creating a new recipe, MainWindow overrides this with the user's preferred default (see
    //     PersistentSettings::Names::defaultBrewhouseEfficiency_pct).  Otherwise, 0% would mean no sugar from the grain.
-   double                m_efficiency_pct         = Recipe::default_efficiency_pct;
+   double                m_brewhouseEfficiency_pct = Recipe::default_brewhouseEfficiency_pct;
    std::optional<double> m_age_days               = std::nullopt;
    std::optional<double> m_ageTemp_c              = std::nullopt;
    std::optional<QDate>  m_date                   ;

@@ -81,8 +81,8 @@ lectures avant de les saisir.
 
 === Adapter la recette
 
-Adapte la recette en cours à un autre volume de brassin, à une autre efficacité, ou aux deux.  Ces valeurs sont prises
-dans un profil d'équipement : créez-en donc d'abord un avec le nouveau volume et la nouvelle efficacité si nécessaire.
+Adapte la recette en cours à un autre volume de brassin, à une autre efficacité de l'installation, ou aux deux.
+Le volume est pris dans un profil d'équipement : créez-en donc d'abord un avec le nouveau volume si nécessaire.
 
 L'outil modifie la recette elle-même : copiez donc d'abord la recette
 (menu:Édition[Copier le ou les éléments sélectionnés]) si vous voulez garder l'originale.  Les fermentescibles, les

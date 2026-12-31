@@ -145,8 +145,8 @@ Les options des instantanés, décrits au chapitre 2 :
 === Valeurs par défaut
 
 Les valeurs de départ d'une nouvelle recette : *Volume du brassin*, *Volume pré-ébullition*, *Durée d'ébullition* et
-*Efficacité*.  Elles n'ont aucun effet sur les recettes existantes.  Quand vous choisissez l'équipement d'une recette,
-{app-name} propose de reprendre plutôt le volume du brassin et le volume pré-ébullition de l'équipement (voir le
+*Efficacité de l'installation*.  Elles n'ont aucun effet sur les recettes existantes.  Quand vous choisissez
+l'équipement d'une recette, {app-name} propose de reprendre plutôt le volume du brassin et le volume pré-ébullition de l'équipement (voir le
 chapitre 1).
 
 La case à cocher du bas indique si les nouvelles recettes, et celles que vous importez, utilisent le profil d'empâtage

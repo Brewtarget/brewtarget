@@ -78,8 +78,10 @@
 #include "model/Yeast.h"
 #include "qtModels/tableModels/RecipeAdditionFermentableTableModel.h"
 #include "qtModels/tableModels/StockCheckTableModel.h"
+#include "RecipeFormatter.h"
 #include "serialization/json/dotBeer/DotBeer.h"
 #include "StockFormatter.h"
+#include "tools/ScaleRecipeTool.h"
 #include "unitTests/TestData.h"
 #include "unitTests/TestRegistry.h"
 #include "trees/NamedEntityTreeView.h"
@@ -145,7 +147,7 @@ void RecipeCalcTests::recipeCalcTest_allGrain() {
    rec->setBatchSize_l(this->pimpl->m_equipFiveGalNoLoss->fvBatchSize_l());
    rec->nonOptBoil()->setPreBoilSize_l(this->pimpl->m_equipFiveGalNoLoss->kettleBoilSize_l());
    rec->nonOptBoil()->setBoilTime_mins(60.0); // This also ensures the standard boil profile
-   rec->setEfficiency_pct(70.0);
+   rec->setBrewhouseEfficiency_pct(70.0);
 
    // Single conversion, single sparge
    auto singleConversion = std::make_shared<Mash>();
@@ -223,7 +225,7 @@ void RecipeCalcTests::recipeCalcTest_allGrain() {
    };
    double constexpr waterDensity_kgL = 0.9982; // At 20°C
    double const extract_kg =
-      grain_kg * *this->pimpl->m_twoRow->fineGrindYield_pct() / 100.0 * rec->efficiency_pct() / 100.0;
+      grain_kg * *this->pimpl->m_twoRow->fineGrindYield_pct() / 100.0 * rec->brewhouseEfficiency_pct() / 100.0;
    double og = 1.050;
    for (int ii = 0; ii < 50; ++ii) {
       double const plato = 100.0 * extract_kg / (rec->batchSize_l() * og * waterDensity_kgL);
@@ -309,14 +311,14 @@ void RecipeCalcTests::postBoilLossOgTest() {
    recNoLoss->setBatchSize_l(this->pimpl->m_equipFiveGalNoLoss->fvBatchSize_l());
    recNoLoss->nonOptBoil()->setPreBoilSize_l(this->pimpl->m_equipFiveGalNoLoss->kettleBoilSize_l());
    recNoLoss->nonOptBoil()->setBoilTime_mins(60.0); // This also ensures the standard boil profile
-   recNoLoss->setEfficiency_pct(70.0);
+   recNoLoss->setBrewhouseEfficiency_pct(70.0);
 
    recLoss->setBatchSize_l(eLoss->fvBatchSize_l() - eLoss->kettleTrubChillerLoss_l()); // Adjust for trub losses
    recLoss->nonOptBoil()->setPreBoilSize_l(eLoss->kettleBoilSize_l() - eLoss->kettleTrubChillerLoss_l());
    recLoss->nonOptBoil()->setBoilTime_mins(60.0);
    // Both recipes have the same amount of sugar in the kettle.  As efficiency is about how much gets into the fermenter,
    // it is lower for the recipe that leaves some of the wort behind.
-   recLoss->setEfficiency_pct(70.0 * recLoss->batchSize_l() / (recLoss->batchSize_l() + eLoss->kettleTrubChillerLoss_l()));
+   recLoss->setBrewhouseEfficiency_pct(70.0 * recLoss->batchSize_l() / (recLoss->batchSize_l() + eLoss->kettleTrubChillerLoss_l()));
 
    double mashWaterNoLoss_l = *recNoLoss->nonOptBoil()->preBoilSize_l()
       + this->pimpl->m_equipFiveGalNoLoss->grainAbsorption_LKg().value_or(Equipment::default_grainAbsorption_LKg) * grain_kg
@@ -1941,7 +1943,7 @@ void RecipeCalcTests::testBoilChangesRecalculate() {
    auto recipe = std::make_shared<Recipe>("Boil Changes Recalculate Test");
    ObjectStoreWrapper::insert(recipe);
    recipe->setBatchSize_l(20.0);
-   recipe->setEfficiency_pct(70.0);
+   recipe->setBrewhouseEfficiency_pct(70.0);
    recipe->setEquipment(this->pimpl->m_equipFiveGalNoLoss);
    auto grain = std::make_shared<RecipeAdditionFermentable>("Two Row");
    grain->setFermentable(this->pimpl->m_twoRow.get());
@@ -3034,7 +3036,7 @@ void RecipeCalcTests::testBrewLogVolumes() {
    recipe->setBatchSize_l(batchSize_l);
    // A newly-constructed Recipe has 0% efficiency, which would mean no sugar from the grain, and so no meaningful
    // gravities to check below
-   recipe->setEfficiency_pct(70.0);
+   recipe->setBrewhouseEfficiency_pct(70.0);
    recipe->setEquipment(equipment);
    auto boil = recipe->nonOptBoil();
    boil->setPreBoilSize_l(preBoil_l);
@@ -3094,8 +3096,8 @@ void RecipeCalcTests::testBrewLogVolumes() {
    QVERIFY2(brewLog->expectedPreBoilGravity_sg() > 1.010, "Test set-up should give a real pre-boil gravity");
    // The recipe's efficiency is for what gets into the fermenter.  There is more sugar than that in the kettle, as some of it
    // is lost with the wort that gets left behind.
-   QVERIFY(fuzzyComp(brewLog->calculateBrewHouseEff_pct(), 70.0        , 0.01 ));
-   QVERIFY(fuzzyComp(brewLog->calculateEffIntoBK_pct   (), 70.0 * (batchSize_l + kettleLoss_l) / batchSize_l, 0.01));
+   QVERIFY(fuzzyComp(brewLog->calculateBrewhouseEfficiency_pct(), 70.0        , 0.01 ));
+   QVERIFY(fuzzyComp(brewLog->calculateGrainToKettleEfficiency_pct(), 70.0 * (batchSize_l + kettleLoss_l) / batchSize_l, 0.01));
    QVERIFY(fuzzyComp(brewLog->calculateOg()              , recipe->og(), 0.0001));
 
    //
@@ -3136,7 +3138,7 @@ void RecipeCalcTests::testBrewLogTopUpWater() {
    auto recipe = std::make_shared<Recipe>("Brew log top-up test recipe");
    ObjectStoreWrapper::insert(recipe);
    recipe->setBatchSize_l(batchSize_l);
-   recipe->setEfficiency_pct(70.0);
+   recipe->setBrewhouseEfficiency_pct(70.0);
    recipe->setEquipment(equipment);
    auto boil = recipe->nonOptBoil();
    boil->setBoilTime_mins(60.0);
@@ -3195,7 +3197,7 @@ void RecipeCalcTests::testBrewLogTopUpWater() {
    // 1/11 of what's in the kettle is not going to make it to the fermenter, so we need a higher efficiency there to get
    // 70% into the fermenter
    //
-   QVERIFY(fuzzyComp(brewLog->expectedPreBoilEfficiency_pct(), 70.0 * 11.0 / 10.0, 0.001));
+   QVERIFY(fuzzyComp(brewLog->expectedGrainToKettleEfficiency_pct(), 70.0 * 11.0 / 10.0, 0.001));
 
    //
    // This is what happens on start-up after upgrading a database from an earlier version.  Only missing values should be
@@ -3228,26 +3230,26 @@ void RecipeCalcTests::testBrewLogTopUpWater() {
    return;
 }
 
-void RecipeCalcTests::testPreBoilEfficiency() {
+void RecipeCalcTests::testGrainToKettleEfficiency() {
    // We want to change the recipe without that creating a new version of it
    RecipeUtils::SuspendRecipeVersioning suspendRecipeVersioning;
 
    double constexpr preBoil_l = 25.0;
    double constexpr tolerance = 0.01;
 
-   auto grain = std::make_shared<Fermentable>("Pre-boil efficiency test grain");
+   auto grain = std::make_shared<Fermentable>("Grain to kettle efficiency test grain");
    grain->setType(Fermentable::Type::Grain);
    grain->setFineGrindYield_pct(80.0);
    ObjectStoreWrapper::insert(grain);
-   auto extract = std::make_shared<Fermentable>("Pre-boil efficiency test extract");
+   auto extract = std::make_shared<Fermentable>("Grain to kettle efficiency test extract");
    extract->setType(Fermentable::Type::Dry_Extract);
    extract->setFineGrindYield_pct(95.0);
    ObjectStoreWrapper::insert(extract);
 
-   auto recipe = std::make_shared<Recipe>("Pre-boil efficiency test recipe");
+   auto recipe = std::make_shared<Recipe>("Grain to kettle efficiency test recipe");
    ObjectStoreWrapper::insert(recipe);
    recipe->setBatchSize_l(20.0);
-   recipe->setEfficiency_pct(75.0);
+   recipe->setBrewhouseEfficiency_pct(75.0);
    auto boil = recipe->nonOptBoil();
    boil->setPreBoilSize_l(preBoil_l);
    boil->setBoilTime_mins(60.0);
@@ -3263,18 +3265,18 @@ void RecipeCalcTests::testPreBoilEfficiency() {
    //
    // 5 kg of grain at 80% yield is 4 kg of sugar.  If everything goes to plan, we get the efficiency in the recipe.
    //
-   QVERIFY(fuzzyComp(recipe->maxPreBoilSugar_kg()            , 4.0 , 0.0001   ));
-   QVERIFY(fuzzyComp(brewLog->computedPreBoilEfficiency_pct(), 75.0, tolerance));
+   QVERIFY(fuzzyComp(recipe->preBoilSugars().maxFromGrain_kg            , 4.0 , 0.0001   ));
+   QVERIFY(fuzzyComp(brewLog->computedGrainToKettleEfficiency_pct(), 75.0, tolerance));
 
    //
    // 1.050 is 12.39°P.  25 L of that weighs 25 × 1.050 × 0.9982 = 26.20 kg, so has 3.246 kg of sugar in it, which is
    // 81.2% of 4 kg.
    //
    brewLog->setMeasuredPreBoilGravity_sg(1.050);
-   QVERIFY(fuzzyComp(brewLog->computedPreBoilEfficiency_pct(), 81.2, 0.1));
+   QVERIFY(fuzzyComp(brewLog->computedGrainToKettleEfficiency_pct(), 81.2, 0.1));
    // Half the volume is half the sugar
    brewLog->setMeasuredPreBoilVolume_l(preBoil_l / 2.0);
-   QVERIFY(fuzzyComp(brewLog->computedPreBoilEfficiency_pct(), 40.6, 0.1));
+   QVERIFY(fuzzyComp(brewLog->computedGrainToKettleEfficiency_pct(), 40.6, 0.1));
    brewLog->setMeasuredPreBoilVolume_l(preBoil_l);
 
    //
@@ -3285,20 +3287,26 @@ void RecipeCalcTests::testPreBoilEfficiency() {
    extractAddition->setAddAtTime_mins(10.0);
    extractAddition->setQuantity(1.0);
    extractAddition = recipe->addAddition(extractAddition);
-   QVERIFY(fuzzyComp(recipe->maxPreBoilSugar_kg()     , 4.0 , 0.0001));
-   QVERIFY(fuzzyComp(brewLog->calculateEffIntoBK_pct(), 81.2, 0.1   ));
+   QVERIFY(fuzzyComp(recipe->preBoilSugars().maxFromGrain_kg            , 4.0 , 0.0001));
+   QVERIFY(fuzzyComp(brewLog->calculateGrainToKettleEfficiency_pct(), 81.2, 0.1   ));
    extractAddition->setStage(RecipeAddition::Stage::Fermentation);
-   QVERIFY(fuzzyComp(brewLog->calculateEffIntoBK_pct(), 81.2, 0.1   ));
+   QVERIFY(fuzzyComp(brewLog->calculateGrainToKettleEfficiency_pct(), 81.2, 0.1   ));
 
-   // But extract that is there for the whole boil does count, and all of it is available
+   //
+   // Extract that is there for the whole boil is in the wort when we measure it, but doesn't tell us anything about how
+   // much sugar we got from the grain.  So, of the 3.246 kg, we have to take off 1 kg × 95% to see what came from the
+   // grain.
+   //
    extractAddition->setStage(RecipeAddition::Stage::Boil);
    extractAddition->setAddAtTime_mins(60.0);
-   QVERIFY(fuzzyComp(recipe->maxPreBoilSugar_kg()     , 4.95        , 0.0001));
-   QVERIFY(fuzzyComp(brewLog->calculateEffIntoBK_pct(), 324.6 / 4.95, 0.1   ));
+   double constexpr withExtract_pct = 100.0 * (3.246 - 0.95) / 4.0;
+   QVERIFY(fuzzyComp(recipe->preBoilSugars().maxFromGrain_kg        , 4.0            , 0.0001));
+   QVERIFY(fuzzyComp(recipe->preBoilSugars().existing_kg            , 0.95           , 0.0001));
+   QVERIFY(fuzzyComp(brewLog->calculateGrainToKettleEfficiency_pct(), withExtract_pct, 0.1   ));
 
    // If we haven't measured something, then we don't know the efficiency
    brewLog->setMeasuredPreBoilGravity_sg(0.0);
-   QCOMPARE(brewLog->computedPreBoilEfficiency_pct(), 0.0);
+   QCOMPARE(brewLog->computedGrainToKettleEfficiency_pct(), 0.0);
    brewLog->setMeasuredPreBoilGravity_sg(1.050);
 
    //
@@ -3307,11 +3315,257 @@ void RecipeCalcTests::testPreBoilEfficiency() {
    //
    auto otherBrewLog = std::make_shared<BrewLog>(*brewLog);
    ObjectStoreWrapper::insert(otherBrewLog);
-   brewLog->setComputedPreBoilEfficiency_pct(0.0);
-   otherBrewLog->setComputedPreBoilEfficiency_pct(12.3);
-   BrewLog::calculateMissingPreBoilEfficiencies();
-   QVERIFY(fuzzyComp(brewLog->computedPreBoilEfficiency_pct(), 324.6 / 4.95, 0.1));
-   QCOMPARE(otherBrewLog->computedPreBoilEfficiency_pct(), 12.3);
+   double const brewhouseEfficiency_pct = brewLog->calculateBrewhouseEfficiency_pct();
+   QVERIFY(brewhouseEfficiency_pct > 0.0);
+   brewLog->setComputedGrainToKettleEfficiency_pct(0.0);
+   brewLog->setComputedBrewhouseEfficiency_pct(0.0);
+   otherBrewLog->setComputedGrainToKettleEfficiency_pct(12.3);
+   otherBrewLog->setComputedBrewhouseEfficiency_pct(11.1);
+   BrewLog::calculateMissingEfficiencies();
+   QVERIFY(fuzzyComp(brewLog->computedGrainToKettleEfficiency_pct(), withExtract_pct, 0.1));
+   QCOMPARE(brewLog->computedBrewhouseEfficiency_pct(), brewhouseEfficiency_pct);
+   QCOMPARE(otherBrewLog->computedGrainToKettleEfficiency_pct(), 12.3);
+   QCOMPARE(otherBrewLog->computedBrewhouseEfficiency_pct(), 11.1);
+   return;
+}
+
+namespace {
+   /**
+    * \brief Different mixes of ingredients for tests relating to brewhouse efficiency.  All the recipes made with these
+    *        should have an OG somewhere between 1.030 and 1.080 with 20 liters in the fermenter.
+    */
+   struct EfficiencyTestCase {
+      QString name;
+      // Amounts are all in kilograms
+      double mashedGrain      = 0.0;
+      double steepedGrain     = 0.0;
+      double extractWholeBoil = 0.0;
+      double extractLate      = 0.0;
+      double honeyInFermenter = 0.0;
+      double primingSugar     = 0.0;
+      double topUpPreFermentation_l = 0.0;
+      bool   predominantlyExtract   = false;
+   };
+   QList<EfficiencyTestCase> const efficiencyTestCases {
+      {.name = "All grain"         , .mashedGrain = 5.0},
+      {.name = "Grain and sugar"   , .mashedGrain = 4.5, .extractWholeBoil = 0.5, .primingSugar = 0.13},
+      {.name = "Late extract"      , .mashedGrain = 4.0, .extractLate = 1.0},
+      {.name = "Honey in fermenter", .mashedGrain = 4.0, .honeyInFermenter = 1.0},
+      {.name = "Partial mash"      , .mashedGrain = 2.5, .extractWholeBoil = 1.0, .extractLate = 0.7},
+      {.name = "Topped up"         , .mashedGrain = 4.0, .extractWholeBoil = 0.8, .honeyInFermenter = 0.5,
+                                     .topUpPreFermentation_l = 6.0},
+      {.name = "Mostly extract"    , .steepedGrain = 0.5, .extractWholeBoil = 2.0, .extractLate = 1.0, .predominantlyExtract = true},
+      {.name = "All extract"       , .extractWholeBoil = 3.2, .predominantlyExtract = true},
+   };
+
+   std::shared_ptr<Equipment> makeEfficiencyTestEquipment(QString const & name,
+                                                          double const batchSize_l,
+                                                          double const kettleLoss_l) {
+      auto equipment = std::make_shared<Equipment>(name);
+      equipment->setFvBatchSize_l(batchSize_l);
+      equipment->setKettleEvaporationPerHour_l(4.0);
+      equipment->setKettleTrubChillerLoss_l(kettleLoss_l);
+      equipment->setHopAbsorptionPellet_LKg(7.0);
+      equipment->setKettleBoilSize_l(batchSize_l + kettleLoss_l + 4.0);
+      ObjectStoreWrapper::insert(equipment);
+      return equipment;
+   }
+
+   std::shared_ptr<Recipe> makeEfficiencyTestRecipe(EfficiencyTestCase const & testCase,
+                                                    std::shared_ptr<Equipment> equipment,
+                                                    double const brewhouseEfficiency_pct) {
+      static std::shared_ptr<Fermentable> grain   = std::make_shared<Fermentable>("Brewhouse efficiency test grain"  );
+      static std::shared_ptr<Fermentable> extract = std::make_shared<Fermentable>("Brewhouse efficiency test extract");
+      static std::shared_ptr<Fermentable> honey   = std::make_shared<Fermentable>("Brewhouse efficiency test honey"  );
+      static std::shared_ptr<Hop>         hop     = std::make_shared<Hop>        ("Brewhouse efficiency test hop"    );
+      if (grain->key() <= 0) {
+         grain  ->setType(Fermentable::Type::Grain      );
+         extract->setType(Fermentable::Type::Dry_Extract);
+         honey  ->setType(Fermentable::Type::Honey      );
+         grain  ->setFineGrindYield_pct(80.0);
+         extract->setFineGrindYield_pct(95.0);
+         honey  ->setFineGrindYield_pct(75.0);
+         hop->setAlpha_pct(5.0);
+         hop->setForm(Hop::Form::Pellet);
+         ObjectStoreWrapper::insert(grain  );
+         ObjectStoreWrapper::insert(extract);
+         ObjectStoreWrapper::insert(honey  );
+         ObjectStoreWrapper::insert(hop    );
+      }
+
+      auto recipe = std::make_shared<Recipe>("Brewhouse efficiency test: " + testCase.name);
+      ObjectStoreWrapper::insert(recipe);
+      recipe->setBatchSize_l(equipment->fvBatchSize_l());
+      recipe->setBrewhouseEfficiency_pct(brewhouseEfficiency_pct);
+      recipe->setEquipment(equipment);
+      recipe->nonOptBoil()->setBoilTime_mins(60.0);
+      if (testCase.topUpPreFermentation_l > 0.0) {
+         recipe->setTopUpPreFermentation_l(testCase.topUpPreFermentation_l);
+      }
+
+      auto add = [&](Fermentable & fermentable,
+                     RecipeAddition::Stage const stage,
+                     double const quantity_kg,
+                     std::optional<double> const time_mins = std::nullopt) {
+         if (quantity_kg > 0.0) {
+            auto addition = std::make_shared<RecipeAdditionFermentable>(*recipe, fermentable);
+            addition->setStage(stage);
+            addition->setAddAtTime_mins(time_mins);
+            addition->setQuantity(quantity_kg);
+            recipe->addAddition(addition);
+         }
+         return;
+      };
+      add(*grain  , RecipeAddition::Stage::Mash        , testCase.mashedGrain           );
+      add(*grain  , RecipeAddition::Stage::Boil        , testCase.steepedGrain    , 60.0);
+      add(*extract, RecipeAddition::Stage::Boil        , testCase.extractWholeBoil, 60.0);
+      add(*extract, RecipeAddition::Stage::Boil        , testCase.extractLate     , 10.0);
+      add(*honey  , RecipeAddition::Stage::Fermentation, testCase.honeyInFermenter      );
+      add(*extract, RecipeAddition::Stage::Packaging   , testCase.primingSugar          );
+
+      // 100 g of pellets soaks up another 0.7 L of wort
+      auto hopAddition = std::make_shared<RecipeAdditionHop>(*recipe, *hop);
+      hopAddition->setStage(RecipeAddition::Stage::Boil);
+      hopAddition->setAddAtTime_mins(60.0);
+      hopAddition->setQuantity(0.1);
+      recipe->addAddition(hopAddition);
+
+      recipe->nonOptBoil()->setPreBoilSize_l(recipe->defaultPreBoilSize_l(*equipment));
+      return recipe;
+   }
+}
+
+void RecipeCalcTests::testBrewhouseEfficiencyToPlan() {
+   // We want to change the recipe without that creating a new version of it
+   RecipeUtils::SuspendRecipeVersioning suspendRecipeVersioning;
+
+   double constexpr planned_pct = 68.0;
+   double constexpr tolerance   = 0.05;
+   for (double const kettleLoss_l : {0.0, 2.5}) {
+      auto equipment = makeEfficiencyTestEquipment("Brewhouse efficiency to plan", 20.0, kettleLoss_l);
+      for (auto const & testCase : efficiencyTestCases) {
+         auto recipe = makeEfficiencyTestRecipe(testCase, equipment, planned_pct);
+         auto const describe = [&](char const * const what, double const value) {
+            return QString{"%1, kettle loss %2: %3 %4"}.arg(testCase.name).arg(kettleLoss_l).arg(what).arg(value).toUtf8();
+         };
+         QVERIFY2(recipe->og() > 1.030 && recipe->og() < 1.080, describe("OG", recipe->og()));
+         QCOMPARE(recipe->isPredominantlyExtract(), testCase.predominantlyExtract);
+
+         auto brewLog = std::make_shared<BrewLog>(*recipe);
+         brewLog->populateNote(recipe.get());
+         ObjectStoreWrapper::insert(brewLog);
+
+         QCOMPARE(brewLog->isBrewhouseEfficiencyMeaningful(), !testCase.predominantlyExtract);
+         QCOMPARE(brewLog->expectedBrewhouseEfficiency_pct(), planned_pct);
+         if (testCase.predominantlyExtract) {
+            // Efficiency should be "not known", both to start with and once there are measurements
+            QCOMPARE(brewLog->computedBrewhouseEfficiency_pct(), 0.0);
+            brewLog->setMeasuredPreBoilGravity_sg (brewLog->measuredPreBoilGravity_sg () + 0.001);
+            brewLog->setMeasuredOriginalGravity_sg(brewLog->measuredOriginalGravity_sg() + 0.001);
+            QCOMPARE(brewLog->computedBrewhouseEfficiency_pct(), 0.0);
+            QCOMPARE(brewLog->computedGrainToKettleEfficiency_pct(), 0.0);
+            continue;
+         }
+
+         //
+         // If everything goes to plan, we should get the efficiency on the recipe, whatever the ingredients
+         //
+         double const computed_pct = brewLog->calculateBrewhouseEfficiency_pct();
+         QVERIFY2(fuzzyComp(computed_pct, planned_pct, tolerance), describe("computed", computed_pct));
+         QCOMPARE(brewLog->computedBrewhouseEfficiency_pct(), computed_pct);
+         double const grainToKettle_pct = brewLog->calculateGrainToKettleEfficiency_pct();
+         QVERIFY2(fuzzyComp(grainToKettle_pct, brewLog->expectedGrainToKettleEfficiency_pct(), tolerance),
+                  describe("grain to kettle", grainToKettle_pct));
+         QVERIFY2(grainToKettle_pct > planned_pct, describe("grain to kettle", grainToKettle_pct));
+
+         //
+         // If it didn't go to plan, then putting the efficiency from the brew log in the recipe should make the
+         // recipe's OG the same as what we measured
+         //
+         for (double const difference_sg : {-0.004, 0.003}) {
+            recipe->setBrewhouseEfficiency_pct(planned_pct);
+            double const measured_sg = recipe->og() + difference_sg;
+            brewLog->setMeasuredOriginalGravity_sg(measured_sg);
+            double const actual_pct = brewLog->computedBrewhouseEfficiency_pct();
+            QVERIFY2((actual_pct < planned_pct) == (difference_sg < 0.0), describe("actual", actual_pct));
+            recipe->setBrewhouseEfficiency_pct(actual_pct);
+            QVERIFY2(fuzzyComp(recipe->og(), measured_sg, 0.0001), describe("OG", recipe->og()));
+         }
+
+         // A measurement that can't be right should not give a negative efficiency
+         brewLog->setMeasuredOriginalGravity_sg(1.001);
+         QVERIFY(brewLog->computedBrewhouseEfficiency_pct() >= 0.0);
+      }
+   }
+
+   // With no ingredients, there is nothing to say
+   auto recipe = std::make_shared<Recipe>("Brewhouse efficiency test: no ingredients");
+   ObjectStoreWrapper::insert(recipe);
+   QVERIFY(!recipe->isPredominantlyExtract());
+   return;
+}
+
+void RecipeCalcTests::testScaleRecipe() {
+   RecipeUtils::SuspendRecipeVersioning suspendRecipeVersioning;
+
+   // Kettle losses are the same proportion of the batch in the first of the new sets of equipment, but not in the
+   // others
+   auto oldEquipment = makeEfficiencyTestEquipment("Scale recipe test: old", 20.0, 2.0);
+   QList<std::shared_ptr<Equipment>> const newEquipments{
+      makeEfficiencyTestEquipment("Scale recipe test: same proportion", 40.0, 4.0),
+      makeEfficiencyTestEquipment("Scale recipe test: bigger"         , 40.0, 2.0),
+      makeEfficiencyTestEquipment("Scale recipe test: smaller"        , 10.0, 2.0),
+   };
+   for (auto const & newEquipment : newEquipments) {
+      for (double const newEfficiency_pct : {70.0, 60.0}) {
+         for (auto const & testCase : efficiencyTestCases) {
+            auto recipe = makeEfficiencyTestRecipe(testCase, oldEquipment, 70.0);
+            double const oldOg = recipe->og();
+            ScaleRecipeTool::scale(*recipe, newEquipment, newEfficiency_pct);
+            QCOMPARE(recipe->batchSize_l(), newEquipment->fvBatchSize_l());
+            QCOMPARE(recipe->brewhouseEfficiency_pct(), newEfficiency_pct);
+            QVERIFY2(fuzzyComp(recipe->og(), oldOg, 0.0001),
+                     qPrintable(QString{"%1, %2, %3%: OG was %4, now %5"}.arg(newEquipment->name(), testCase.name)
+                                                                         .arg(newEfficiency_pct)
+                                                                         .arg(oldOg, 0, 'f', 4)
+                                                                         .arg(recipe->og(), 0, 'f', 4)));
+         }
+      }
+   }
+   return;
+}
+
+void RecipeCalcTests::testPrintingBrewLog() {
+   RecipeUtils::SuspendRecipeVersioning suspendRecipeVersioning;
+
+   auto equipment = makeEfficiencyTestEquipment("Printing brew log", 20.0, 2.0);
+   for (auto const & testCase : efficiencyTestCases) {
+      auto recipe = makeEfficiencyTestRecipe(testCase, equipment, 70.0);
+      auto brewLog = std::make_shared<BrewLog>(*recipe);
+      brewLog->populateNote(recipe.get());
+      ObjectStoreWrapper::insert(brewLog);
+
+      // These are deliberately not what we would calculate from the measurements
+      brewLog->setComputedBrewhouseEfficiency_pct(12.34);
+      brewLog->setComputedGrainToKettleEfficiency_pct(23.45);
+      brewLog->setComputedAlcoholByVolume_pct        ( 3.21);
+      brewLog->setForecastOriginalGravity_sg         (1.099);
+
+      RecipeFormatter recipeFormatter;
+      recipeFormatter.setRecipe(recipe.get());
+      QString const html = recipeFormatter.getHtmlFormat();
+
+      // Printing should not change anything
+      QCOMPARE(brewLog->computedBrewhouseEfficiency_pct(), 12.34);
+      QCOMPARE(brewLog->computedGrainToKettleEfficiency_pct(), 23.45);
+      QCOMPARE(brewLog->computedAlcoholByVolume_pct        (),  3.21);
+      QCOMPARE(brewLog->forecastOriginalGravity_sg         (), 1.099);
+
+      // We should only show efficiency where it's meaningful, and otherwise should say why not
+      QCOMPARE(html.contains(Measurement::displayQuantity(12.34, 2)), !testCase.predominantlyExtract);
+      QCOMPARE(html.contains(BrewLog::explanationOfNoBrewhouseEfficiency()), testCase.predominantlyExtract);
+      QVERIFY(!html.contains(Measurement::displayQuantity(23.45, 2)));
+   }
    return;
 }
 
@@ -3328,7 +3582,7 @@ void RecipeCalcTests::testBrewLogAbv() {
    auto recipe = std::make_shared<Recipe>("Brew log ABV test recipe");
    ObjectStoreWrapper::insert(recipe);
    recipe->setBatchSize_l(20.0);
-   recipe->setEfficiency_pct(75.0);
+   recipe->setBrewhouseEfficiency_pct(75.0);
    auto grainAddition = std::make_shared<RecipeAdditionFermentable>(*recipe, *grain);
    grainAddition->setStage(RecipeAddition::Stage::Mash);
    grainAddition->setQuantity(4.5);
@@ -4071,7 +4325,7 @@ void RecipeCalcTests::testLateFermentableAdditions() {
    auto recipe = std::make_shared<Recipe>("Late Fermentable Additions Test");
    ObjectStoreWrapper::insert(recipe);
    recipe->setBatchSize_l(20.0);
-   recipe->setEfficiency_pct(70.0);
+   recipe->setBrewhouseEfficiency_pct(70.0);
    recipe->setEquipment(this->pimpl->m_equipFiveGalNoLoss);
    auto grain = std::make_shared<RecipeAdditionFermentable>("Two Row");
    grain->setFermentable(this->pimpl->m_twoRow.get());
@@ -4175,7 +4429,7 @@ void RecipeCalcTests::testTimeWeightedBoilGravity() {
    auto recipe = std::make_shared<Recipe>("Time-Weighted Boil Gravity Test");
    ObjectStoreWrapper::insert(recipe);
    recipe->setBatchSize_l(20.0);
-   recipe->setEfficiency_pct(70.0);
+   recipe->setBrewhouseEfficiency_pct(70.0);
    recipe->setEquipment(this->pimpl->m_equipFiveGalNoLoss);
    auto grain = std::make_shared<RecipeAdditionFermentable>("Two Row");
    grain->setFermentable(this->pimpl->m_twoRow.get());
@@ -4296,7 +4550,7 @@ void RecipeCalcTests::testRecipeSnapshot() {
    auto recipe = std::make_shared<Recipe>("Snapshot Test");
    ObjectStoreWrapper::insert(recipe);
    recipe->setBatchSize_l(20.0);
-   recipe->setEfficiency_pct(70.0);
+   recipe->setBrewhouseEfficiency_pct(70.0);
    recipe->setEquipment(this->pimpl->m_equipFiveGalNoLoss);
    auto grain = std::make_shared<RecipeAdditionFermentable>("Two Row");
    grain->setFermentable(this->pimpl->m_twoRow.get());
@@ -5581,7 +5835,7 @@ void RecipeCalcTests::testTopUpWaterGravities() {
       ObjectStoreWrapper::insert(recipe);
       recipe->setBatchSize_l(batchSize_l);
       recipe->setEquipment(equipment);
-      recipe->setEfficiency_pct(70.0);
+      recipe->setBrewhouseEfficiency_pct(70.0);
       auto boil = recipe->nonOptBoil();
       boil->setBoilTime_mins(60.0);
       boil->setPreBoilSize_l(preBoilSize_l);
@@ -5822,10 +6076,10 @@ void RecipeCalcTests::testYeastAdditionStage() {
 void RecipeCalcTests::testPrimingSugar() {
    double constexpr batchSize_l = 20.0;
 
-   auto extract = std::make_shared<Fermentable>("Priming sugar test extract");
-   extract->setType(Fermentable::Type::Extract);
-   extract->setFineGrindYield_pct(80.0);
-   ObjectStoreWrapper::insert(extract);
+   auto grain = std::make_shared<Fermentable>("Priming sugar test grain");
+   grain->setType(Fermentable::Type::Grain);
+   grain->setFineGrindYield_pct(80.0);
+   ObjectStoreWrapper::insert(grain);
    auto sugar = std::make_shared<Fermentable>("Priming sugar test sugar");
    sugar->setType(Fermentable::Type::Sugar);
    sugar->setFineGrindYield_pct(100.0);
@@ -5843,7 +6097,7 @@ void RecipeCalcTests::testPrimingSugar() {
       addition->setQuantity(mass_kg);
       return recipe->addAddition(addition);
    };
-   addFermentable(*extract, RecipeAddition::Stage::Boil, 3.0);
+   addFermentable(*grain, RecipeAddition::Stage::Mash, 4.0);
 
    auto yeast = std::make_shared<Yeast>("Priming sugar test yeast");
    yeast->setAttenuationMin_pct(75.0);
@@ -5859,16 +6113,16 @@ void RecipeCalcTests::testPrimingSugar() {
    double const og             = recipe->og();
    double const fg             = recipe->fg();
    double const abv_pct        = recipe->ABV_pct();
-   double const efficiency_pct = brewLog->calculateBrewHouseEff_pct();
+   double const brewhouseEfficiency_pct = brewLog->calculateBrewhouseEfficiency_pct();
    QVERIFY(og > 1.030);
    QVERIFY(abv_pct > 0.0);
-   QVERIFY(efficiency_pct > 0.0);
+   QVERIFY(brewhouseEfficiency_pct > 0.0);
 
    auto primingSugar = addFermentable(*sugar, RecipeAddition::Stage::Packaging, 0.13);
    QCOMPARE(recipe->og(), og);
    QCOMPARE(recipe->fg(), fg);
    QCOMPARE(recipe->ABV_pct(), abv_pct);
-   QCOMPARE(brewLog->calculateBrewHouseEff_pct(), efficiency_pct);
+   QCOMPARE(brewLog->calculateBrewhouseEfficiency_pct(), brewhouseEfficiency_pct);
 
    //
    // As a check that this is testing something, the same sugar does count if we add it earlier.  130 g of sucrose in 20
@@ -5878,7 +6132,7 @@ void RecipeCalcTests::testPrimingSugar() {
       primingSugar->setStage(stage);
       QVERIFY(fuzzyComp(recipe->og(), og + 0.0025, 0.0002));
       QVERIFY(recipe->ABV_pct() > abv_pct);
-      QVERIFY(brewLog->calculateBrewHouseEff_pct() < efficiency_pct);
+      QVERIFY(brewLog->calculateBrewhouseEfficiency_pct() < brewhouseEfficiency_pct);
    }
    primingSugar->setStage(RecipeAddition::Stage::Packaging);
    QCOMPARE(recipe->og(), og);
@@ -6053,7 +6307,7 @@ void RecipeCalcTests::testOgCorrectionForRecipe() {
    auto recipe = std::make_shared<Recipe>("OG correction test recipe");
    ObjectStoreWrapper::insert(recipe);
    recipe->setBatchSize_l(20.0);
-   recipe->setEfficiency_pct(70.0);
+   recipe->setBrewhouseEfficiency_pct(70.0);
    recipe->setEquipment(equipment);
    recipe->nonOptBoil()->setBoilTime_mins(60.0);
    recipe->nonOptBoil()->setPreBoilSize_l(24.0);

@@ -640,7 +640,8 @@ public:
    bool    isSugar               () const;
    /**
     * \brief Returns \c true if this fermentable's extract is already present as sugar (sugars, extracts, honey, fruit,
-    *        juice) and so is \b not subject to mash efficiency; \c false if it is starch that has to be converted by
+    *        juice) and so is \b not subject to brewhouse efficiency; \c false if it is starch that has to be converted
+    *        by
     *        the mash (grains and, by default, "other" adjuncts such as flaked or torrified cereals).
     */
    bool    isExistingSugar       () const;

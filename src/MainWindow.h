@@ -153,7 +153,7 @@ public slots:
    //! \brief Update Recipe batch size to that given by the relevant widget.
    void updateRecipeBatchSize();
    //! \brief Update Recipe efficiency to that given by the relevant widget.
-   void updateRecipeEfficiency();
+   void updateRecipeBrewhouseEfficiency();
    //! \brief Update Recipe's top-up water (into the fermentation vessel and kettle respectively)
    //! @{
    void updateRecipeTopUpPreFermentation();

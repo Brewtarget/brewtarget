@@ -99,8 +99,7 @@ BrewLogWidget::BrewLogWidget(QWidget *parent) : QWidget(parent) {
    SMART_FIELD_INIT(BrewLogWidget, label_expectedOriginalGravity    , lcdnumber_expectedOriginalGravity   , BrewLog, PropertyNames::BrewLog::expectedOriginalGravity_sg   );
    SMART_FIELD_INIT(BrewLogWidget, label_forecastOriginalGravity    , lcdnumber_forecastOriginalGravity   , BrewLog, PropertyNames::BrewLog::forecastOriginalGravity_sg   );
    // TODO: Add forecast here
-   SMART_FIELD_INIT(BrewLogWidget, label_computedPreBoilEfficiency  , lcdnumber_computedPreBoilEfficiency , BrewLog, PropertyNames::BrewLog::computedPreBoilEfficiency_pct, 2);
-   SMART_FIELD_INIT(BrewLogWidget, label_computedEfficiency         , lcdnumber_computedEfficiency        , BrewLog, PropertyNames::BrewLog::computedEfficiency_pct       , 2);
+   SMART_FIELD_INIT(BrewLogWidget, label_computedBrewhouseEfficiency , lcdnumber_computedBrewhouseEfficiency , BrewLog, PropertyNames::BrewLog::computedBrewhouseEfficiency_pct, 2);
    SMART_FIELD_INIT(BrewLogWidget, label_expectedAlcoholByVolume    , lcdnumber_expectedAlcoholByVolume   , BrewLog, PropertyNames::BrewLog::expectedAlcoholByVolume_pct  , 2);
    SMART_FIELD_INIT(BrewLogWidget, label_forecastAlcoholByVolume    , lcdnumber_forecastAlcoholByVolume   , BrewLog, PropertyNames::BrewLog::forecastAlcoholByVolume_pct  , 2);
    SMART_FIELD_INIT(BrewLogWidget, label_computedAlcoholByVolume    , lcdnumber_computedAlcoholByVolume   , BrewLog, PropertyNames::BrewLog::computedAlcoholByVolume_pct  , 2);
@@ -135,6 +134,7 @@ BrewLogWidget::BrewLogWidget(QWidget *parent) : QWidget(parent) {
    connect(this->label_forecastOriginalGravity, &SmartLabel::changedUnitsOrPrecision, this, &BrewLogWidget::updateForecastOg);
 
    this->setResultMessages();
+   this->label_computedBrewhouseEfficiency->setToolTip(Recipe::explanationOfBrewhouseEfficiency());
 
    // I think this might work
    this->updateDateFormat();
@@ -150,6 +150,8 @@ void BrewLogWidget::changeEvent(QEvent * event) {
       // Note that the date edit display formats are marked notr in the .ui file, so this won't reset them
       this->retranslateUi(this);
       this->setResultMessages();
+      this->label_computedBrewhouseEfficiency->setToolTip(Recipe::explanationOfBrewhouseEfficiency());
+      this->updateBrewhouseEfficiency();
    }
    this->QWidget::changeEvent(event);
    return;
@@ -184,6 +186,23 @@ void BrewLogWidget::updateForecastOg() {
                  *this->lcdnumber_forecastOriginalGravity,
                  this->m_brewLog->forecastOriginalGravity_sg(),
                  this->m_brewLog->expectedOriginalGravity_sg());
+   return;
+}
+
+void BrewLogWidget::updateBrewhouseEfficiency() {
+   if (!this->m_brewLog) {
+      return;
+   }
+   if (this->m_brewLog->isBrewhouseEfficiencyMeaningful()) {
+      showResult(*this->lcdnumber_computedBrewhouseEfficiency,
+                 this->m_brewLog->computedBrewhouseEfficiency_pct(),
+                 this->m_brewLog->expectedBrewhouseEfficiency_pct());
+   } else {
+      this->lcdnumber_computedBrewhouseEfficiency->setRawText(tr("N/A"));
+      this->lcdnumber_computedBrewhouseEfficiency->setConstantColor(SmartDigitWidget::ColorType::Black);
+      // This has to be last, as the functions above can clear the tooltip
+      this->lcdnumber_computedBrewhouseEfficiency->setToolTip(BrewLog::explanationOfNoBrewhouseEfficiency());
+   }
    return;
 }
 
@@ -264,15 +283,10 @@ void BrewLogWidget::showChanges([[maybe_unused]] QString field) {
    //
    this->updateExpectedOg();
    this->updateForecastOg();
+   this->updateBrewhouseEfficiency();
 
    double const expectedAbv_pct         = this->m_brewLog->expectedAlcoholByVolume_pct();
    double const expectedAttenuation_pct = this->m_brewLog->expectedAttenuation_pct();
-   showResult(*this->lcdnumber_computedPreBoilEfficiency,
-              this->m_brewLog->computedPreBoilEfficiency_pct(),
-              this->m_brewLog->expectedPreBoilEfficiency_pct());
-   showResult(*this->lcdnumber_computedEfficiency,
-              this->m_brewLog->computedEfficiency_pct(),
-              this->m_brewLog->expectedEfficiency_pct());
    showResult(*this->lcdnumber_expectedAlcoholByVolume, expectedAbv_pct                               , expectedAbv_pct        );
    showResult(*this->lcdnumber_forecastAlcoholByVolume, this->m_brewLog->forecastAlcoholByVolume_pct(), expectedAbv_pct        );
    showResult(*this->lcdnumber_computedAlcoholByVolume, this->m_brewLog->computedAlcoholByVolume_pct(), expectedAbv_pct        );

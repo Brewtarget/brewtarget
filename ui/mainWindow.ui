@@ -641,23 +641,20 @@
                     </item>
 
                     <item row="5" column="0" colspan="2">
-                     <widget class="SmartLabel" name="label_efficiency">
+                     <widget class="SmartLabel" name="label_brewhouseEfficiency">
                       <property name="contextMenuPolicy">
                        <enum>Qt::CustomContextMenu</enum>
                       </property>
                       <property name="text">
-                       <string>Efficienc&amp;y</string>
+                       <string>Brewhouse Efficienc&amp;y</string>
                       </property>
                       <property name="buddy">
-                       <cstring>lineEdit_efficiency</cstring>
+                       <cstring>lineEdit_brewhouseEfficiency</cstring>
                       </property>
                      </widget>
                     </item>
                     <item row="5" column="2">
-                     <widget class="SmartLineEdit" name="lineEdit_efficiency">
-                      <property name="toolTip">
-                       <string>The extraction efficiency you expect</string>
-                      </property>
+                     <widget class="SmartLineEdit" name="lineEdit_brewhouseEfficiency">
                      </widget>
                     </item>
                     <item row="5" column="3">
@@ -2572,7 +2569,7 @@
   <tabstop>pushButton_editEquipment</tabstop>
   <tabstop>lineEdit_batchSize</tabstop>
   <tabstop>value_preBoilSize</tabstop>
-  <tabstop>lineEdit_efficiency</tabstop>
+  <tabstop>lineEdit_brewhouseEfficiency</tabstop>
   <tabstop>lineEdit_topUpPreFermentation</tabstop>
   <tabstop>lineEdit_topUpPreBoil</tabstop>
   <tabstop>value_boilTime</tabstop>

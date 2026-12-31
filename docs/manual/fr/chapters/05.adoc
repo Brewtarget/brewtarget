@@ -35,7 +35,7 @@ Les champs les plus importants sont :
 *Type*::
 Si le fermentescible est un *Grain* (ce qui comprend les grains maltés et les adjuvants non maltés comme les flocons
 d'avoine), un *Autre adjuvant*, ou quelque chose qui est déjà du sucre : *Sucre*, *Extrait*, *Extrait sec*, *Fruit*,
-*Jus* ou *Miel*.  La différence compte, car l'efficacité de l'empâtage ne s'applique qu'aux grains et aux autres
+*Jus* ou *Miel*.  La différence compte, car l'efficacité de l'installation ne s'applique qu'aux grains et aux autres
 adjuvants, dont l'amidon doit être transformé en sucre pendant l'empâtage.  Les sucres, extraits, etc. donnent tout
 leur sucre quelle que soit votre efficacité.  Un grain infusé plutôt qu'empâté, c'est-à-dire ajouté à la recette à une
 autre phase que l'empâtage, est compté comme ne donnant que 60 % de son extrait habituel.

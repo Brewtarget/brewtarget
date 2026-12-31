@@ -458,26 +458,6 @@
              <property name="fieldGrowthPolicy">
               <enum>QFormLayout::ExpandingFieldsGrow</enum>
              </property>
-             <item row="0" column="0">
-              <widget class="SmartLabel" name="label_computedPreBoilEfficiency">
-               <property name="contextMenuPolicy">
-                <enum>Qt::CustomContextMenu</enum>
-               </property>
-               <property name="statusTip">
-                <string>Percent efficiency into boil kettle</string>
-               </property>
-               <property name="text">
-                <string>Efficiency into boil kettle</string>
-               </property>
-              </widget>
-             </item>
-             <item row="0" column="1">
-              <widget class="SmartDigitWidget" name="lcdnumber_computedPreBoilEfficiency">
-               <property name="text">
-                <string/>
-               </property>
-              </widget>
-             </item>
              <item row="2" column="0">
               <widget class="SmartLabel" name="label_expectedOriginalGravity">
                <property name="contextMenuPolicy">
@@ -519,12 +499,9 @@
               </widget>
              </item>
              <item row="6" column="0">
-              <widget class="SmartLabel" name="label_computedEfficiency">
+              <widget class="SmartLabel" name="label_computedBrewhouseEfficiency">
                <property name="contextMenuPolicy">
                 <enum>Qt::CustomContextMenu</enum>
-               </property>
-               <property name="statusTip">
-                <string>Brewhouse efficiency</string>
                </property>
                <property name="text">
                 <string>Brewhouse efficiency</string>
@@ -532,7 +509,7 @@
               </widget>
              </item>
              <item row="6" column="1">
-              <widget class="SmartDigitWidget" name="lcdnumber_computedEfficiency">
+              <widget class="SmartDigitWidget" name="lcdnumber_computedBrewhouseEfficiency">
                <property name="text">
                 <string/>
                </property>

@@ -629,6 +629,41 @@ Paremklõps võimaldab valida ühikud.</translation>
         <source>Wort Clarity</source>
         <translation type="unfinished">Virde selgus</translation>
     </message>
+    <message>
+        <source>Planned ABV</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected Top-Up Water (Pre-Fermentation)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected Top-Up Water (Pre-Boil)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Top-Up Water (Pre-Fermentation)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Top-Up Water (Pre-Boil)</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>BrewLogWidget</name>
+    <message>
+        <source>Lower than expected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>As expected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Higher than expected.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>BrewNote</name>
@@ -1062,6 +1097,17 @@ Paremklõps võimaldab valida ühikud.</translation>
     <message>
         <source>Export (to dotBeer)</source>
         <translation type="unfinished">Ekspordi (dotBeer-vormingusse)</translation>
+    </message>
+    <message>
+        <source>Cannot merge locked records</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Merging deletes all but one of the selected records, and locked records cannot be deleted.  So, no more than one of the records can be locked.
+
+The following are locked:
+%1</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -3627,7 +3673,11 @@ Kui teil on väärtus tihedusühikutes naela ja galloni kohta (PPG), jagage see 
     </message>
     <message>
         <source>original gravity</source>
-        <translation type="unfinished">algtihedus</translation>
+        <translation type="obsolete">algtihedus</translation>
+    </message>
+    <message>
+        <source>original gravity (before any top-up water)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -3666,6 +3716,13 @@ Kui teil on väärtus tihedusühikutes naela ja galloni kohta (PPG), jagage see 
             <numerusform>ja veel %n (vt logifaili)</numerusform>
             <numerusform>ja veel %n (vt logifaili)</numerusform>
         </translation>
+    </message>
+</context>
+<context>
+    <name>IndicateAlwaysOnHand</name>
+    <message>
+        <source>Assumed always on-hand (ie ignore inventory)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4123,14 +4180,6 @@ Kui vajate abi, looge palun teema aadressil %1</translation>
         <translation type="unfinished">Arvutatud</translation>
     </message>
     <message>
-        <source>Change Fermenter Top-Up</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Change Kettle Top-Up</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Calculated volume into fermenter: from mash water, top-up water, boil-off and kettle losses.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4176,6 +4225,14 @@ Kui vajate abi, looge palun teema aadressil %1</translation>
     </message>
     <message>
         <source>Total: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Pre-Fermentation Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Pre-Boil Top-Up</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4962,6 +5019,10 @@ Kas soovite teha sellest mäskist selle retsepti jaoks koopia, et saaksite seda 
     <message>
         <source>Recipe &quot;%1&quot; has no fermentables, so there is no OG to correct to.</source>
         <translation type="unfinished">Retseptis &quot;%1&quot; pole ühtki kääritatavat, seega pole OG-d, mille järgi korrigeerida.</translation>
+    </message>
+    <message>
+        <source>With this volume, there would not be any wort left to go into the fermenter after the boil.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -6691,7 +6752,7 @@ If you want to use the data that is already there, try again and say No to trans
     </message>
     <message>
         <source>You should have %1 wort post-boil.</source>
-        <translation type="unfinished">Keedujärgselt peaks virret olema %1.</translation>
+        <translation type="obsolete">Keedujärgselt peaks virret olema %1.</translation>
     </message>
     <message>
         <source>
@@ -7239,15 +7300,35 @@ Arvestage, et käärimisanuma ja villimise vahel läheb kaduma umbes %1 (see, mi
         <translation type="unfinished">IBU vahemiku hoiatus</translation>
     </message>
     <message>
-        <source>Fermenter Top-Up Water</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Kettle Top-Up Water</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Total Fermentables</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>At the end of the boil, you should have %1 wort, with a gravity of %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>You should now have %1 wort, with a gravity of %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> (This will be %1 once extract and/or sugar is added.)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End-of-Boil Gravity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Percentage reverse-osmosis water in top-up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-Fermentation Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-Boil Top-Up Water</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9118,7 +9199,7 @@ Arvestage, et käärimisanuma ja villimise vahel läheb kaduma umbes %1 (see, mi
     <name>WaterAutoAdjuster</name>
     <message>
         <source>The recipe&apos;s mash has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor).</source>
-        <translation type="unfinished">Retsepti mäskis pole vett, seega pole soolasid millelegi lisada. Seadistage esmalt mäsk (nt automaatse korrigeerimisega mäskiredaktoris).</translation>
+        <translation type="obsolete">Retsepti mäskis pole vett, seega pole soolasid millelegi lisada. Seadistage esmalt mäsk (nt automaatse korrigeerimisega mäskiredaktoris).</translation>
     </message>
     <message>
         <source>There is nothing to adjust: none of the water agents can be used to match the target profile (chalk and pickling lime are left alone), and no acid is being adjusted for mash pH.</source>
@@ -9203,6 +9284,14 @@ Arvestage, et käärimisanuma ja villimise vahel läheb kaduma umbes %1 (see, mi
     <message>
         <source>Add water agents</source>
         <translation type="unfinished">Lisa veetöötlusained</translation>
+    </message>
+    <message>
+        <source>The recipe has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor) or, if there isn&apos;t one, set the pre-boil volume.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>There is no mash, so the salts go in the kettle.  Any minerals already in malt extract are not included, as manufacturers don&apos;t usually say what they are.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -9762,7 +9851,7 @@ Arvestage, et käärimisanuma ja villimise vahel läheb kaduma umbes %1 (see, mi
     </message>
     <message>
         <source>Preboil gravity</source>
-        <translation type="unfinished">Keedueelne tihedus</translation>
+        <translation type="obsolete">Keedueelne tihedus</translation>
     </message>
     <message>
         <source>Volume</source>
@@ -9770,7 +9859,7 @@ Arvestage, et käärimisanuma ja villimise vahel läheb kaduma umbes %1 (see, mi
     </message>
     <message>
         <source>Volume of wort collected</source>
-        <translation type="unfinished">Kogutud virde kogus</translation>
+        <translation type="obsolete">Kogutud virde kogus</translation>
     </message>
     <message>
         <source>Strike Temp</source>
@@ -9798,7 +9887,7 @@ Arvestage, et käärimisanuma ja villimise vahel läheb kaduma umbes %1 (see, mi
     </message>
     <message>
         <source>Post boil gravity</source>
-        <translation type="unfinished">Keedujärgne tihedus</translation>
+        <translation type="obsolete">Keedujärgne tihedus</translation>
     </message>
     <message>
         <source>Postboil Volume</source>
@@ -9806,11 +9895,11 @@ Arvestage, et käärimisanuma ja villimise vahel läheb kaduma umbes %1 (see, mi
     </message>
     <message>
         <source>Volume of wort in BK after boil</source>
-        <translation type="unfinished">Virde kogus keedupotis pärast keetmist</translation>
+        <translation type="obsolete">Virde kogus keedupotis pärast keetmist</translation>
     </message>
     <message>
         <source>Volume of wort transferred to fermenter</source>
-        <translation type="unfinished">Käärimisanumasse viidud virde kogus</translation>
+        <translation type="obsolete">Käärimisanumasse viidud virde kogus</translation>
     </message>
     <message>
         <source>Volume into fermenter</source>
@@ -9854,7 +9943,7 @@ Arvestage, et käärimisanuma ja villimise vahel läheb kaduma umbes %1 (see, mi
     </message>
     <message>
         <source>Expected ABV based on recipe OG</source>
-        <translation type="unfinished">Eeldatav ABV retsepti OG põhjal</translation>
+        <translation type="obsolete">Eeldatav ABV retsepti OG põhjal</translation>
     </message>
     <message>
         <source>Projected ABV</source>
@@ -9923,6 +10012,54 @@ Arvestage, et käärimisanuma ja villimise vahel läheb kaduma umbes %1 (see, mi
     <message>
         <source>How clear the wort was, judged by eye, when it went into the fermenter</source>
         <translation type="unfinished">Kui selge oli virre silma järgi hinnates käärimisanumasse viimisel</translation>
+    </message>
+    <message>
+        <source>Gravity of the wort in the kettle before the boil (after adding any top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume of wort in the kettle before the boil (including any top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-boil top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added after the mash and before the boil</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gravity of the wort in the fermenter (after adding any top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume of wort in the kettle after the boil</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-fermentation top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added after the boil and before fermentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume of wort in the fermenter (including any top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Expected ABV, based on recipe</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Recipe ABV</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected ABV, based on measured OG and the attenuation expected from the recipe</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -11135,7 +11272,7 @@ vahekaardid</translation>
     </message>
     <message>
         <source>Boil SG</source>
-        <translation type="unfinished">Keedu SG</translation>
+        <translation type="obsolete">Keedu SG</translation>
     </message>
     <message>
         <source>FG</source>
@@ -11670,22 +11807,6 @@ vahekaardid</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Fermenter top-up water</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Water added to the fermenter after the boil to make up the batch size.  Leave blank if there is none</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Kettle top-up water</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Water added to the kettle before the boil.  Leave blank if there is none (or, for a recipe without a mash, to add enough to give the pre-boil volume)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11716,6 +11837,34 @@ vahekaardid</translation>
     </message>
     <message>
         <source>Weight of grain in the mash, including flaked cereals, rice hulls, etc, but not sugars and extracts.  This is what the mash water is worked out from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-fermentation top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added between boil and fermentation to make up the batch size.  Blank means none.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-boil top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added between mash (if any) and boil.  Blank means none (or enough to give the pre-boil volume for a recipe without a mash).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-Boil SG</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End-of-Boil SG</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -12135,7 +12284,7 @@ vahekaardid</translation>
     </message>
     <message>
         <source>Measured pre-boil volume</source>
-        <translation type="unfinished">Mõõdetud keedueelne kogus</translation>
+        <translation type="obsolete">Mõõdetud keedueelne kogus</translation>
     </message>
     <message>
         <source>Final Batch Size</source>
@@ -12143,15 +12292,15 @@ vahekaardid</translation>
     </message>
     <message>
         <source>Estimated batch size after correction</source>
-        <translation type="unfinished">Hinnanguline partii suurus pärast korrigeerimist</translation>
+        <translation type="obsolete">Hinnanguline partii suurus pärast korrigeerimist</translation>
     </message>
     <message>
         <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG in the boil.</source>
-        <translation type="unfinished">Kui tegelik efektiivsus on eeldatust suurem või väiksem, aitab see tööriist OG-d keetmise ajal korrigeerida.</translation>
+        <translation type="obsolete">Kui tegelik efektiivsus on eeldatust suurem või väiksem, aitab see tööriist OG-d keetmise ajal korrigeerida.</translation>
     </message>
     <message>
         <source>NB: this tool makes the assumption that you are not going to add any water post boil.</source>
-        <translation type="unfinished">NB: see tööriist eeldab, et te ei lisa pärast keetmist enam vett.</translation>
+        <translation type="obsolete">NB: see tööriist eeldab, et te ei lisa pärast keetmist enam vett.</translation>
     </message>
     <message>
         <source>From current recipe</source>
@@ -12195,11 +12344,71 @@ vahekaardid</translation>
     </message>
     <message>
         <source>Amount To Add</source>
-        <translation type="unfinished">Lisatav kogus</translation>
+        <translation type="obsolete">Lisatav kogus</translation>
     </message>
     <message>
         <source>Amount of Sugar or DME to add to the boil</source>
-        <translation type="unfinished">Keedule lisatav suhkru või DME kogus</translation>
+        <translation type="obsolete">Keedule lisatav suhkru või DME kogus</translation>
+    </message>
+    <message>
+        <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Take the gravity and volume after adding any pre-boil top-up water, and after stirring it in well.  The tool allows for what the boil evaporates, for wort left behind in the kettle, and for any extract or sugar in the recipe that you have not added yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Measured pre-boil volume (including any pre-boil top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-fermentation top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water you are planning to add after the boil and before fermentation.  From current recipe, but you can change it here</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End-of-Boil Gravity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What the gravity in the kettle should be at the end of the boil, before adding the pre-fermentation top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Estimated amount of wort in the fermenter after correction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remedy: Change Pre-Fermentation Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total to Add</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount of water to add before fermentation, instead of what you had planned</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount of Sugar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount of table sugar (sucrose) to add to the boil, if not using DME</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OR Amount of DME</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount of dry malt extract to add to the boil, if not using sugar</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -13025,7 +13234,7 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.</source>
-        <translation type="unfinished">Kuidas te soolasid ja hapet pruulimisveele lisate. Kui töötlete kogu vett (mäski- ja loputusvett) pruulimise alguses koos, läheb iga veetöötlusaine kogu vette. Kui töötlete mäski- ja loputusvett eraldi, läheb iga veetöötlusaine sinna, mida näitab selle lisamine: mäsk ilma sammuta (või sammuga, mis pole loputussamm) on mäskivesi, mäsk loputussammuga on loputusvesi ja keetmine on keedupott. Lõplik veeprofiil on mõlemal juhul sama, kuid mäski pH-d mõjutab ainult see, mis on mäskivees. Vee eraldi töötlemisel jagab automaatne korrigeerimine iga soola mäski- ja loputusvee vahel nende koguste järgi.</translation>
+        <translation type="obsolete">Kuidas te soolasid ja hapet pruulimisveele lisate. Kui töötlete kogu vett (mäski- ja loputusvett) pruulimise alguses koos, läheb iga veetöötlusaine kogu vette. Kui töötlete mäski- ja loputusvett eraldi, läheb iga veetöötlusaine sinna, mida näitab selle lisamine: mäsk ilma sammuta (või sammuga, mis pole loputussamm) on mäskivesi, mäsk loputussammuga on loputusvesi ja keetmine on keedupott. Lõplik veeprofiil on mõlemal juhul sama, kuid mäski pH-d mõjutab ainult see, mis on mäskivees. Vee eraldi töötlemisel jagab automaatne korrigeerimine iga soola mäski- ja loputusvee vahel nende koguste järgi.</translation>
     </message>
     <message>
         <source>Treat all water together at start of brew</source>
@@ -13034,6 +13243,18 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     <message>
         <source>Treat mash and sparge water separately</source>
         <translation type="unfinished">Töötle mäski- ja loputusvett eraldi</translation>
+    </message>
+    <message>
+        <source>% RO in Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How much of the top-up water (pre-boil and pre-fermentation) is reverse osmosis water.  The rest is the base profile.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.  Top-up water is assumed not to be treated before it is added.  In a recipe without a mash, water agents go in the kettle.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

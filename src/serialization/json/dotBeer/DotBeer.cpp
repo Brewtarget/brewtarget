@@ -852,7 +852,7 @@ namespace {
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "expected_mash_final_temperature", PropertyNames::BrewLog::expectedMashFinalTemp_c      , &DOT_BEER_TEMPERATURE_UNIT_MAPPER},
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "measured_mash_final_temperature", PropertyNames::BrewLog::measuredMashFinalTemp_c      , &DOT_BEER_TEMPERATURE_UNIT_MAPPER},
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "expected_original_gravity"      , PropertyNames::BrewLog::expectedOriginalGravity_sg   , &DOT_BEER_DENSITY_UNIT_MAPPER    },
-         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "projected_original_gravity"     , PropertyNames::BrewLog::forecastOriginalGravity_sg   , &DOT_BEER_DENSITY_UNIT_MAPPER    }, // Added in dotBeer 1.3.0
+         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "forecast_original_gravity"      , PropertyNames::BrewLog::forecastOriginalGravity_sg   , &DOT_BEER_DENSITY_UNIT_MAPPER    }, // Added in dotBeer 1.3.0
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "measured_original_gravity"      , PropertyNames::BrewLog::measuredOriginalGravity_sg   , &DOT_BEER_DENSITY_UNIT_MAPPER    },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "measured_post_boil_volume"      , PropertyNames::BrewLog::measuredPostBoilVolume_l     , &DOT_BEER_VOLUME_UNIT_MAPPER     },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "expected_volume_into_fv"        , PropertyNames::BrewLog::expectedVolumeIntoFv_l       , &DOT_BEER_VOLUME_UNIT_MAPPER     },
@@ -866,9 +866,9 @@ namespace {
          {JsonRecordDefinition::FieldType::SingleUnitValue     , "computed_alcohol_by_volume"     , PropertyNames::BrewLog::computedAlcoholByVolume_pct  , &DOT_BEER_PERCENT_UNIT           },
          {JsonRecordDefinition::FieldType::SingleUnitValue     , "expected_attenuation"           , PropertyNames::BrewLog::expectedAttenuation_pct      , &DOT_BEER_PERCENT_UNIT           },
          {JsonRecordDefinition::FieldType::SingleUnitValue     , "computed_attenuation"           , PropertyNames::BrewLog::computedAttenuation_pct      , &DOT_BEER_PERCENT_UNIT           },
-         {JsonRecordDefinition::FieldType::SingleUnitValue     , "expected_efficiency"            , PropertyNames::BrewLog::expectedEfficiency_pct       , &DOT_BEER_PERCENT_UNIT           },
-         {JsonRecordDefinition::FieldType::SingleUnitValue     , "computed_efficiency"            , PropertyNames::BrewLog::computedEfficiency_pct       , &DOT_BEER_PERCENT_UNIT           },
-         {JsonRecordDefinition::FieldType::SingleUnitValue     , "computed_pre_boil_efficiency"   , PropertyNames::BrewLog::computedPreBoilEfficiency_pct, &DOT_BEER_PERCENT_UNIT           },
+         {JsonRecordDefinition::FieldType::SingleUnitValue     , "expected_efficiency"            , PropertyNames::BrewLog::expectedBrewhouseEfficiency_pct, &DOT_BEER_PERCENT_UNIT           },
+         {JsonRecordDefinition::FieldType::SingleUnitValue     , "computed_efficiency"            , PropertyNames::BrewLog::computedBrewhouseEfficiency_pct, &DOT_BEER_PERCENT_UNIT           },
+         {JsonRecordDefinition::FieldType::SingleUnitValue     , "computed_pre_boil_efficiency"   , PropertyNames::BrewLog::computedGrainToKettleEfficiency_pct, &DOT_BEER_PERCENT_UNIT           },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "expected_boil_off"              , PropertyNames::BrewLog::expectedBoilOff_l            , &DOT_BEER_VOLUME_UNIT_MAPPER     },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "expected_top_up_pre_boil"        , PropertyNames::BrewLog::expectedTopUpPreBoil_l        , &DOT_BEER_VOLUME_UNIT_MAPPER}, // Added in dotBeer 1.3.0
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "expected_top_up_pre_fermentation", PropertyNames::BrewLog::expectedTopUpPreFermentation_l, &DOT_BEER_VOLUME_UNIT_MAPPER}, // Added in dotBeer 1.3.0
@@ -892,7 +892,7 @@ namespace {
          {JsonRecordDefinition::FieldType::String              , "coauthor"               , PropertyNames::Recipe::assistantBrewer  },
          {JsonRecordDefinition::FieldType::DateOrDateTimeLocal , "created"                , PropertyNames::Recipe::date             },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "batch_size"             , PropertyNames::Recipe::batchSize_l      , &DOT_BEER_VOLUME_UNIT_MAPPER},
-         {JsonRecordDefinition::FieldType::SingleUnitValue     , "efficiency/brewhouse"   , PropertyNames::Recipe::efficiency_pct   , &DOT_BEER_PERCENT_UNIT      },
+         {JsonRecordDefinition::FieldType::SingleUnitValue     , "efficiency/brewhouse"   , PropertyNames::Recipe::brewhouseEfficiency_pct, &DOT_BEER_PERCENT_UNIT      },
          {JsonRecordDefinition::FieldType::LocalId             , "style_id"               , PropertyNames::Recipe::styleId          , &Style::staticMetaObject    },
          {JsonRecordDefinition::FieldType::LocalId             , "equipment_id"           , PropertyNames::Recipe::equipmentId      , &Equipment::staticMetaObject},
          {JsonRecordDefinition::FieldType::ListOfRecords       , "ingredients/"

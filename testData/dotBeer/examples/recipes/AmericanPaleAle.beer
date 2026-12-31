@@ -628,7 +628,7 @@
             "expected_mash_final_temperature": { "unit": "C", "value": 65.0 },
             "measured_mash_final_temperature": { "unit": "C", "value": 64.5 },
             "expected_original_gravity": { "unit": "sg", "value": 1.052 },
-            "projected_original_gravity": { "unit": "sg", "value": 1.0515 },
+            "forecast_original_gravity": { "unit": "sg", "value": 1.0515 },
             "measured_original_gravity": { "unit": "sg", "value": 1.051 },
             "measured_post_boil_volume": { "unit": "l", "value": 24.0 },
             "expected_volume_into_fv": { "unit": "l", "value": 21.0 },

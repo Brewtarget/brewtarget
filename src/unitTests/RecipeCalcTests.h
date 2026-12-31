@@ -188,7 +188,10 @@ private slots:
     * \brief Check that a brew log's efficiency into the boil kettle is a percentage of all the sugar available from
     *        what's in the wort at the start of the boil (and not, eg, of what the recipe expects)
     */
-   void testPreBoilEfficiency();
+   void testGrainToKettleEfficiency();
+   void testBrewhouseEfficiencyToPlan();
+   void testScaleRecipe();
+   void testPrintingBrewLog();
 
    /**
     * \brief Check that the ABV a brew log takes from the recipe isn't changed by measuring the OG (which should instead

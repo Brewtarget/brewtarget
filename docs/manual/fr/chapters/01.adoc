@@ -105,7 +105,7 @@ d'amertume, de DI, de DF et d'ABV affichent la plage du style, ce qui vous perme
 y correspond.  Les styles fournis comprennent le guide BJCP 2021, et vous pouvez ajouter les vôtres avec
 menu:Affichage[Styles].
 
-L'*Efficacité* est l'efficacité de l'installation : la part de l'extrait potentiel du grain qui finit dans le
+L'*Efficacité de l'installation* est le pourcentage du sucre potentiel du grain qui finit dans le
 fermenteur.  Si vous ne connaissez pas la vôtre, 70 % est une estimation raisonnable pour la plupart des systèmes ; le
 journal de brassage vous donnera le vrai chiffre après votre première journée de brassage.
 
@@ -280,9 +280,9 @@ Cela :
 image::screenshots/brewLog.png["Un journal de brassage",pdfwidth=100%]
 
 Pendant le brassage, remplissez le journal de brassage : les volumes et densités que vous mesurez, les températures
-d'empâtage, la date de fin de fermentation, etc.  Il calcule l'efficacité jusqu'à la chaudière, l'efficacité de
-l'installation et l'atténuation, et les affiche à côté des valeurs prévues par la recette.  Servez-vous de l'efficacité
-de l'installation pour corriger l'efficacité de la recette la prochaine fois, et de tout écart de volume pour corriger
+d'empâtage, la date de fin de fermentation, etc.  Il calcule l'efficacité de l'installation et
+l'atténuation, et vous montre si elles correspondent aux valeurs prévues par la recette.  Servez-vous de l'efficacité
+de l'installation pour corriger celle de la recette la prochaine fois, et de tout écart de volume pour corriger
 les pertes du profil d'équipement.
 
 Si vous ajoutez de l'eau d'appoint, notez-en la quantité.  Le volume et la densité avant l'ébullition s'entendent après
@@ -291,9 +291,13 @@ fermenteur.  (Il faut beaucoup remuer pour bien mélanger l'eau et le moût.  Si
 prévue, calculée à partir de vos mesures avant l'ébullition et de la quantité d'eau ajoutée, peut être plus juste que la
 lecture de votre densimètre.)
 
-Les deux efficacités sont la part de l'extrait potentiel des ingrédients fermentescibles que vous avez obtenue.
-L'efficacité jusqu'à la chaudière vous dit donc si l'empâtage et le rinçage se sont bien passés, et l'écart entre les
-deux est surtout ce qui est resté dans la chaudière.
+La DI prévue vous dit aussi, avant de commencer l'ébullition, si l'empâtage et le rinçage se sont bien passés.  Si elle est
+inférieure à la DI de la recette, vous n'avez pas tiré autant de sucre du grain que prévu.
+
+L'efficacité de l'installation a le même sens dans le journal de brassage que dans la recette.  Elle ne concerne que le
+grain : l'extrait, le sucre, le miel, etc. ne sont pas comptés.  Si la plus grande partie du sucre de la recette vient de
+ceux-ci plutôt que du grain, l'efficacité de l'installation n'a pas vraiment de sens, et le journal de brassage ne
+l'affiche donc pas.
 
 Une fois une recette brassée, vous voudrez peut-être cocher *Recette verrouillée* dans l'onglet Recette, pour qu'elle ne
 puisse pas être modifiée par mégarde.  Pour brasser une variante, copiez-la et modifiez la copie.

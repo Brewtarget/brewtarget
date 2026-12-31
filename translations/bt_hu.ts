@@ -730,6 +730,41 @@ Jobb kattintás: mértékegység kiválasztása.</translation>
         <source>Wort Clarity</source>
         <translation type="unfinished">Sörlé tisztasága</translation>
     </message>
+    <message>
+        <source>Planned ABV</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected Top-Up Water (Pre-Fermentation)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected Top-Up Water (Pre-Boil)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Top-Up Water (Pre-Fermentation)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Top-Up Water (Pre-Boil)</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>BrewLogWidget</name>
+    <message>
+        <source>Lower than expected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>As expected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Higher than expected.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>BrewNote</name>
@@ -1489,6 +1524,17 @@ Jobb kattintás: mértékegység kiválasztása.</translation>
     <message>
         <source>Export (to dotBeer)</source>
         <translation type="unfinished">Exportálás (dotBeer formátumba)</translation>
+    </message>
+    <message>
+        <source>Cannot merge locked records</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Merging deletes all but one of the selected records, and locked records cannot be deleted.  So, no more than one of the records can be locked.
+
+The following are locked:
+%1</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4724,7 +4770,11 @@ Ha az értéked pont/font/gallonban (PPG) van megadva, oszd el 1000-rel, és adj
     </message>
     <message>
         <source>original gravity</source>
-        <translation type="unfinished">kezdeti fajsúly</translation>
+        <translation type="obsolete">kezdeti fajsúly</translation>
+    </message>
+    <message>
+        <source>original gravity (before any top-up water)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4769,6 +4819,13 @@ Ha az értéked pont/font/gallonban (PPG) van megadva, oszd el 1000-rel, és adj
         <translation type="unfinished">
             <numerusform>és még %n (lásd a naplófájlt)</numerusform>
         </translation>
+    </message>
+</context>
+<context>
+    <name>IndicateAlwaysOnHand</name>
+    <message>
+        <source>Assumed always on-hand (ie ignore inventory)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5378,14 +5435,6 @@ Ha segítségre van szükséged, nyiss egy hibajegyet itt: %1</translation>
         <translation type="unfinished">Számított</translation>
     </message>
     <message>
-        <source>Change Fermenter Top-Up</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Change Kettle Top-Up</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Calculated volume into fermenter: from mash water, top-up water, boil-off and kettle losses.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5431,6 +5480,14 @@ Ha segítségre van szükséged, nyiss egy hibajegyet itt: %1</translation>
     </message>
     <message>
         <source>Total: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Pre-Fermentation Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Pre-Boil Top-Up</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6554,6 +6611,10 @@ Készítesz másolatot erről a cefréről ehhez a recepthez, hogy ezt anélkül
     <message>
         <source>Recipe &quot;%1&quot; has no fermentables, so there is no OG to correct to.</source>
         <translation type="unfinished">A(z) &quot;%1&quot; receptben nincs erjeszthető anyag, így nincs OG, amelyhez igazítani lehetne.</translation>
+    </message>
+    <message>
+        <source>With this volume, there would not be any wort left to go into the fermenter after the boil.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -8621,7 +8682,7 @@ If you want to use the data that is already there, try again and say No to trans
     </message>
     <message>
         <source>You should have %1 wort post-boil.</source>
-        <translation>Forralás utáni sörlé mennyiség %1</translation>
+        <translation type="vanished">Forralás utáni sörlé mennyiség %1</translation>
     </message>
     <message>
         <source>
@@ -9200,15 +9261,35 @@ Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az er
         <translation type="unfinished">IBU-tartomány figyelmeztetés</translation>
     </message>
     <message>
-        <source>Fermenter Top-Up Water</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Kettle Top-Up Water</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Total Fermentables</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>At the end of the boil, you should have %1 wort, with a gravity of %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>You should now have %1 wort, with a gravity of %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> (This will be %1 once extract and/or sugar is added.)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End-of-Boil Gravity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Percentage reverse-osmosis water in top-up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-Fermentation Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-Boil Top-Up Water</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -11645,7 +11726,7 @@ Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az er
     <name>WaterAutoAdjuster</name>
     <message>
         <source>The recipe&apos;s mash has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor).</source>
-        <translation type="unfinished">A recept cefréjében nincs víz, ezért nincs mihez sókat adni.  Előbb állítsd be a cefrét (pl. a cefrézés szerkesztő automatikus igazítás funkciójával).</translation>
+        <translation type="obsolete">A recept cefréjében nincs víz, ezért nincs mihez sókat adni.  Előbb állítsd be a cefrét (pl. a cefrézés szerkesztő automatikus igazítás funkciójával).</translation>
     </message>
     <message>
         <source>There is nothing to adjust: none of the water agents can be used to match the target profile (chalk and pickling lime are left alone), and no acid is being adjusted for mash pH.</source>
@@ -11730,6 +11811,14 @@ Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az er
     <message>
         <source>Add water agents</source>
         <translation type="unfinished">Vízkezelő anyagok hozzáadása</translation>
+    </message>
+    <message>
+        <source>The recipe has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor) or, if there isn&apos;t one, set the pre-boil volume.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>There is no mash, so the salts go in the kettle.  Any minerals already in malt extract are not included, as manufacturers don&apos;t usually say what they are.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -12547,7 +12636,7 @@ Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az er
     </message>
     <message>
         <source>Preboil gravity</source>
-        <translation type="unfinished">forralás előtti fajsúly</translation>
+        <translation type="obsolete">forralás előtti fajsúly</translation>
     </message>
     <message>
         <source>Volume</source>
@@ -12555,7 +12644,7 @@ Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az er
     </message>
     <message>
         <source>Volume of wort collected</source>
-        <translation type="unfinished">Színlé mennyisége</translation>
+        <translation type="obsolete">Színlé mennyisége</translation>
     </message>
     <message>
         <source>Strike Temp</source>
@@ -12583,7 +12672,7 @@ Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az er
     </message>
     <message>
         <source>Post boil gravity</source>
-        <translation type="unfinished">Forralás utáni fajsúly</translation>
+        <translation type="obsolete">Forralás utáni fajsúly</translation>
     </message>
     <message>
         <source>Postboil Volume</source>
@@ -12591,11 +12680,11 @@ Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az er
     </message>
     <message>
         <source>Volume of wort in BK after boil</source>
-        <translation type="unfinished">Sörlé mennyisége forralás után</translation>
+        <translation type="obsolete">Sörlé mennyisége forralás után</translation>
     </message>
     <message>
         <source>Volume of wort transferred to fermenter</source>
-        <translation type="unfinished">Erjesztőbe átfejtett sörlé mennyisége</translation>
+        <translation type="obsolete">Erjesztőbe átfejtett sörlé mennyisége</translation>
     </message>
     <message>
         <source>Volume into fermenter</source>
@@ -12639,7 +12728,7 @@ Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az er
     </message>
     <message>
         <source>Expected ABV based on recipe OG</source>
-        <translation type="unfinished">Várható ABV a recept OG értéke alapján</translation>
+        <translation type="obsolete">Várható ABV a recept OG értéke alapján</translation>
     </message>
     <message>
         <source>Projected ABV</source>
@@ -12708,6 +12797,54 @@ Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az er
     <message>
         <source>How clear the wort was, judged by eye, when it went into the fermenter</source>
         <translation type="unfinished">Mennyire volt tiszta a sörlé szemre megítélve, amikor az erjesztőbe került</translation>
+    </message>
+    <message>
+        <source>Gravity of the wort in the kettle before the boil (after adding any top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume of wort in the kettle before the boil (including any top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-boil top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added after the mash and before the boil</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gravity of the wort in the fermenter (after adding any top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume of wort in the kettle after the boil</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-fermentation top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added after the boil and before fermentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume of wort in the fermenter (including any top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Expected ABV, based on recipe</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Recipe ABV</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected ABV, based on measured OG and the attenuation expected from the recipe</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -14584,7 +14721,7 @@ edények lapjai</translation>
     </message>
     <message>
         <source>Boil SG</source>
-        <translation>Fajsúly forraláskor</translation>
+        <translation type="vanished">Fajsúly forraláskor</translation>
     </message>
     <message>
         <source>FG</source>
@@ -15275,20 +15412,8 @@ edények lapjai</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Fermenter top-up water</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Water added to the fermenter after the boil to make up the batch size.  Leave blank if there is none</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Kettle top-up water</source>
-        <translation type="unfinished">Vízpótlás mennyisége forraláskor</translation>
-    </message>
-    <message>
-        <source>Water added to the kettle before the boil.  Leave blank if there is none (or, for a recipe without a mash, to add enough to give the pre-boil volume)</source>
-        <translation type="unfinished"></translation>
+        <translation type="obsolete">Vízpótlás mennyisége forraláskor</translation>
     </message>
     <message>
         <source>Volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
@@ -15321,6 +15446,34 @@ edények lapjai</translation>
     </message>
     <message>
         <source>Weight of grain in the mash, including flaked cereals, rice hulls, etc, but not sugars and extracts.  This is what the mash water is worked out from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-fermentation top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added between boil and fermentation to make up the batch size.  Blank means none.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-boil top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added between mash (if any) and boil.  Blank means none (or enough to give the pre-boil volume for a recipe without a mash).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-Boil SG</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End-of-Boil SG</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -15986,7 +16139,7 @@ edények lapjai</translation>
     </message>
     <message>
         <source>Measured pre-boil volume</source>
-        <translation type="unfinished">Mért forralás előtti mennyiség</translation>
+        <translation type="obsolete">Mért forralás előtti mennyiség</translation>
     </message>
     <message>
         <source>Output</source>
@@ -15998,15 +16151,15 @@ edények lapjai</translation>
     </message>
     <message>
         <source>Estimated batch size after correction</source>
-        <translation type="unfinished">Becsült főzetméret a korrekció után</translation>
+        <translation type="obsolete">Becsült főzetméret a korrekció után</translation>
     </message>
     <message>
         <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG in the boil.</source>
-        <translation type="unfinished">Ha a tényleges kihozatal eltér a várttól, ez az eszköz segít az OG korrigálásában a forralás során.</translation>
+        <translation type="obsolete">Ha a tényleges kihozatal eltér a várttól, ez az eszköz segít az OG korrigálásában a forralás során.</translation>
     </message>
     <message>
         <source>NB: this tool makes the assumption that you are not going to add any water post boil.</source>
-        <translation type="unfinished">Megjegyzés: ez az eszköz feltételezi, hogy a forralás után nem adsz hozzá vizet.</translation>
+        <translation type="obsolete">Megjegyzés: ez az eszköz feltételezi, hogy a forralás után nem adsz hozzá vizet.</translation>
     </message>
     <message>
         <source>From current recipe</source>
@@ -16050,11 +16203,71 @@ edények lapjai</translation>
     </message>
     <message>
         <source>Amount To Add</source>
-        <translation type="unfinished">Hozzáadandó mennyiség</translation>
+        <translation type="obsolete">Hozzáadandó mennyiség</translation>
     </message>
     <message>
         <source>Amount of Sugar or DME to add to the boil</source>
-        <translation type="unfinished">A forraláshoz adandó cukor vagy DME mennyisége</translation>
+        <translation type="obsolete">A forraláshoz adandó cukor vagy DME mennyisége</translation>
+    </message>
+    <message>
+        <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Take the gravity and volume after adding any pre-boil top-up water, and after stirring it in well.  The tool allows for what the boil evaporates, for wort left behind in the kettle, and for any extract or sugar in the recipe that you have not added yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Measured pre-boil volume (including any pre-boil top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-fermentation top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water you are planning to add after the boil and before fermentation.  From current recipe, but you can change it here</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End-of-Boil Gravity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What the gravity in the kettle should be at the end of the boil, before adding the pre-fermentation top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Estimated amount of wort in the fermenter after correction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remedy: Change Pre-Fermentation Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total to Add</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount of water to add before fermentation, instead of what you had planned</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount of Sugar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount of table sugar (sucrose) to add to the boil, if not using DME</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OR Amount of DME</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount of dry malt extract to add to the boil, if not using sugar</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -16908,7 +17121,7 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.</source>
-        <translation type="unfinished">Hogyan adod a sókat és a savat a sörfőző vízhez.  Ha az összes vizet (cefrézővíz és máslóvíz) a főzés elején együtt kezeled, minden vízkezelő anyag a teljes vízmennyiségbe kerül.  Ha a cefrézővizet és a máslóvizet külön kezeled, minden vízkezelő anyag oda kerül, amit az adagolása megad: a Cefrézés lépés nélkül (vagy nem máslási lépéssel) a cefrézővizet, a Cefrézés máslási lépéssel a máslóvizet, a Forralás pedig az üstöt jelenti.  A végső vízprofil mindkét esetben azonos, de a cefre pH-ját csak az befolyásolja, ami a cefrézővízben van.  Külön kezelésnél az automatikus igazítás minden sót a cefrézővíz és a máslóvíz mennyiségének arányában oszt el.</translation>
+        <translation type="obsolete">Hogyan adod a sókat és a savat a sörfőző vízhez.  Ha az összes vizet (cefrézővíz és máslóvíz) a főzés elején együtt kezeled, minden vízkezelő anyag a teljes vízmennyiségbe kerül.  Ha a cefrézővizet és a máslóvizet külön kezeled, minden vízkezelő anyag oda kerül, amit az adagolása megad: a Cefrézés lépés nélkül (vagy nem máslási lépéssel) a cefrézővizet, a Cefrézés máslási lépéssel a máslóvizet, a Forralás pedig az üstöt jelenti.  A végső vízprofil mindkét esetben azonos, de a cefre pH-ját csak az befolyásolja, ami a cefrézővízben van.  Külön kezelésnél az automatikus igazítás minden sót a cefrézővíz és a máslóvíz mennyiségének arányában oszt el.</translation>
     </message>
     <message>
         <source>Treat all water together at start of brew</source>
@@ -16917,6 +17130,18 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     <message>
         <source>Treat mash and sparge water separately</source>
         <translation type="unfinished">A cefrézővíz és a máslóvíz külön kezelése</translation>
+    </message>
+    <message>
+        <source>% RO in Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How much of the top-up water (pre-boil and pre-fermentation) is reverse osmosis water.  The rest is the base profile.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.  Top-up water is assumed not to be treated before it is added.  In a recipe without a mash, water agents go in the kettle.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

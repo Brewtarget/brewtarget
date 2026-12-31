@@ -324,7 +324,7 @@ public:
             .arg(Measurement::displayAmount(
                Measurement::Amount{rec->calculatedPreBoilVolume_l(), Measurement::Units::liters}
             ));
-      // Second row: Boil Time and Efficiency
+      // Second row: Boil Time and Brewhouse Efficiency
       body += QString("<tr>"
                      "<td align=\"left\" class=\"left\">%1</td>"
                      "<td class=\"value\">%2</td>")
@@ -335,8 +335,8 @@ public:
                                             }));
       body += QString("<td align=\"right\" class=\"right\">%1</td>"
                      "<td class=\"value\">%2</td></tr>")
-            .arg(tr("Efficiency"))
-            .arg(rec->efficiency_pct(), 0, 'f', 0);
+            .arg(Recipe::localisedName_brewhouseEfficiency_pct())
+            .arg(Measurement::displayQuantity(rec->brewhouseEfficiency_pct(), 0, NonPhysicalQuantity::Percentage));
 
       // Third row: OG and FG
       body += QString("<tr>"
@@ -435,8 +435,8 @@ public:
                                                            Measurement::Units::minutes})
          )
       );
-      entry.append(tr("Efficiency"));
-      value.append(QString("%1%").arg(rec->efficiency_pct(), 0, 'f', 0));
+      entry.append(Recipe::localisedName_brewhouseEfficiency_pct());
+      value.append(Measurement::displayQuantity(rec->brewhouseEfficiency_pct(), 0, NonPhysicalQuantity::Percentage));
       entry.append(tr("OG"));
       value.append(QString("%1").arg(Measurement::displayAmount(Measurement::Amount{rec->og(),
                                                                                     Measurement::Units::specificGravity}, 3)));
@@ -1048,6 +1048,11 @@ public:
       return ret;
    }
 
+   /**
+    * NB: For the calculated values, we have to be careful to show the ones that are stored in the brew log, rather than
+    *     to call BrewLog::calculateOg() and so on.  This is because the latter update the brew log.  Printing a recipe
+    *     should not change its brew logs!
+    */
    QString buildBrewLogsHtml() {
       if (this->rec == nullptr) {
          return "";
@@ -1097,11 +1102,9 @@ public:
          };
          addTopUpRow(BrewLog::localisedName_measuredTopUpPreBoil_l(), note->measuredTopUpPreBoil_l());
 
-         bnTable += QString("<tr><td class=\"left\">%1</td><td class=\"value\">%2%</td><td class=\"right\">%3</td><td class=\"value\">%4</td></tr>")
-                  .arg(tr("Eff into BK"))
-                  .arg(Measurement::displayQuantity(note->calculateEffIntoBK_pct(), 2))
+         bnTable += QString("<tr><td class=\"left\">%1</td><td class=\"value\">%2</td><td></td><td></td></tr>")
                   .arg(tr("Projected OG"))
-                  .arg(Measurement::displayAmount(Measurement::Amount{note->calculateOg(),
+                  .arg(Measurement::displayAmount(Measurement::Amount{note->forecastOriginalGravity_sg(),
                                                                       Measurement::Units::specificGravity}, 3));
          bnTable += "</table>";
 
@@ -1120,12 +1123,19 @@ public:
                   .arg(BrewLog::localisedName_measuredVolumeIntoFv_l())
                   .arg(Measurement::displayAmount(Measurement::Amount{note->measuredVolumeIntoFv_l(),
                                                                       Measurement::Units::liters}))
-                  .arg(tr("Brewhouse Eff"))
-                  .arg(Measurement::displayQuantity(note->calculateBrewHouseEff_pct(), 2));
+                  .arg(BrewLog::localisedName_computedBrewhouseEfficiency_pct())
+                  .arg(note->isBrewhouseEfficiencyMeaningful() ?
+                       Measurement::displayQuantity(note->computedBrewhouseEfficiency_pct(),
+                                                    2,
+                                                    NonPhysicalQuantity::Percentage) :
+                       tr("N/A"));
          bnTable += QString("<tr><td class=\"left\">%1</td><td class=\"value\">%2%</td></tr>")
                   .arg(tr("Projected ABV"))
                   .arg(Measurement::displayQuantity(note->forecastAlcoholByVolume_pct(), 2));
          bnTable += "</table>";
+         if (!note->isBrewhouseEfficiencyMeaningful()) {
+            bnTable += QString("<p>%1</p>").arg(BrewLog::explanationOfNoBrewhouseEfficiency());
+         }
 
 
          // POSTFERMENT
@@ -1143,7 +1153,7 @@ public:
                   .arg(tr("Date"))
                   .arg(note->fermentDate_short())
                   .arg(tr("ABV"))
-                  .arg(Measurement::displayQuantity(note->calculateActualABV_pct(), 2));
+                  .arg(Measurement::displayQuantity(note->computedAlcoholByVolume_pct(), 2));
          bnTable += "</table>";
 
       }

@@ -375,8 +375,8 @@ void SerializationTests::testBrewLogCalcs() {
    brewLog->setMeasuredOriginalGravity_sg(1.050);
    QVERIFY2(brewLog->computedAlcoholByVolume_pct() == 0.0, "ABV should be 0 until FG measured");
    QVERIFY2(brewLog->computedAttenuation_pct()     == 0.0, "Attenuation should be 0 until FG measured");
-   qInfo() << Q_FUNC_INFO << "Brewhouse efficiency" << brewLog->computedEfficiency_pct();
-   QVERIFY2(brewLog->computedEfficiency_pct() > 40.0 && brewLog->computedEfficiency_pct() < 100.0,
+   qInfo() << Q_FUNC_INFO << "Brewhouse efficiency" << brewLog->computedBrewhouseEfficiency_pct();
+   QVERIFY2(brewLog->computedBrewhouseEfficiency_pct() > 40.0 && brewLog->computedBrewhouseEfficiency_pct() < 100.0,
             "Wrong brewhouse efficiency");
 
    // Both
@@ -473,8 +473,8 @@ void SerializationTests::testDotBeerExport() {
       nanBrewLog->setComputedAlcoholByVolume_pct(std::numeric_limits<double>::quiet_NaN());
 
       // Calculated efficiencies can be more than 100%, eg if there was an error in measuring gravity or volume
-      nanBrewLog->setComputedEfficiency_pct(104.5);
-      nanBrewLog->setComputedPreBoilEfficiency_pct(103.5);
+      nanBrewLog->setComputedBrewhouseEfficiency_pct(104.5);
+      nanBrewLog->setComputedGrainToKettleEfficiency_pct(103.5);
 
       // Wort clarity (expected on the recipe, measured on the brew log) and krausen handling (on the fermentation) were
       // added in dotBeer 1.1.0

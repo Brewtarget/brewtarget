@@ -32,7 +32,7 @@ The fields that matter most are:
 *Type*::
 Whether the fermentable is a *Grain* (which includes malted grain and unmalted adjuncts such as flaked oats), an
 *Other Adjunct*, or something that is already sugar: *Sugar*, *Extract*, *Dry Extract*, *Fruit*, *Juice* or *Honey*.
-The difference matters because mash efficiency only applies to grains and other adjuncts, whose starch has to be
+The difference matters because brewhouse efficiency only applies to grains and other adjuncts, whose starch has to be
 turned into sugar in the mash.  Sugars, extracts and so on give all their sugar whatever your efficiency.  A grain
 that is steeped rather than mashed, ie added to the recipe at a stage other than the mash, is counted as giving only
 60% of its usual extract.

@@ -730,6 +730,41 @@ Feu clic amb el botó dret per triar les unitats.</translation>
         <source>Wort Clarity</source>
         <translation type="unfinished">Claredat del most</translation>
     </message>
+    <message>
+        <source>Planned ABV</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected Top-Up Water (Pre-Fermentation)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected Top-Up Water (Pre-Boil)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Top-Up Water (Pre-Fermentation)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Top-Up Water (Pre-Boil)</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>BrewLogWidget</name>
+    <message>
+        <source>Lower than expected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>As expected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Higher than expected.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>BrewNote</name>
@@ -1484,6 +1519,17 @@ Feu clic amb el botó dret per triar les unitats.</translation>
     <message>
         <source>Export (to dotBeer)</source>
         <translation type="unfinished">Exporta (a dotBeer)</translation>
+    </message>
+    <message>
+        <source>Cannot merge locked records</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Merging deletes all but one of the selected records, and locked records cannot be deleted.  So, no more than one of the records can be locked.
+
+The following are locked:
+%1</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4739,7 +4785,11 @@ Si teniu un valor en punts per lliura per galó (PPG), dividiu-lo per 1000 i sum
     </message>
     <message>
         <source>original gravity</source>
-        <translation type="unfinished">la densitat inicial</translation>
+        <translation type="obsolete">la densitat inicial</translation>
+    </message>
+    <message>
+        <source>original gravity (before any top-up water)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4785,6 +4835,13 @@ Si teniu un valor en punts per lliura per galó (PPG), dividiu-lo per 1000 i sum
             <numerusform>i %n més (vegeu el fitxer de registre)</numerusform>
             <numerusform>i %n més (vegeu el fitxer de registre)</numerusform>
         </translation>
+    </message>
+</context>
+<context>
+    <name>IndicateAlwaysOnHand</name>
+    <message>
+        <source>Assumed always on-hand (ie ignore inventory)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5403,14 +5460,6 @@ Si necessiteu ajuda, obriu una incidència a %1</translation>
         <translation type="unfinished">Calculat</translation>
     </message>
     <message>
-        <source>Change Fermenter Top-Up</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Change Kettle Top-Up</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Calculated volume into fermenter: from mash water, top-up water, boil-off and kettle losses.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5456,6 +5505,14 @@ Si necessiteu ajuda, obriu una incidència a %1</translation>
     </message>
     <message>
         <source>Total: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Pre-Fermentation Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Pre-Boil Top-Up</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6583,6 +6640,10 @@ Voleu fer una còpia d&apos;aquesta maceració per a aquesta recepta, de manera 
     <message>
         <source>Recipe &quot;%1&quot; has no fermentables, so there is no OG to correct to.</source>
         <translation type="unfinished">La recepta «%1» no té fermentables, de manera que no hi ha cap DI objectiu per a la correcció.</translation>
+    </message>
+    <message>
+        <source>With this volume, there would not be any wort left to go into the fermenter after the boil.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -8727,7 +8788,7 @@ If you want to use the data that is already there, try again and say No to trans
     </message>
     <message>
         <source>You should have %1 wort post-boil.</source>
-        <translation>Hauríeu de tenir %1 de most després de bullir.</translation>
+        <translation type="vanished">Hauríeu de tenir %1 de most després de bullir.</translation>
     </message>
     <message>
         <source>
@@ -9315,15 +9376,35 @@ Compteu que es perdran aproximadament %1 entre el fermentador i l&apos;envasamen
         <translation type="unfinished">Avís de rang d&apos;IBU</translation>
     </message>
     <message>
-        <source>Fermenter Top-Up Water</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Kettle Top-Up Water</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Total Fermentables</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>At the end of the boil, you should have %1 wort, with a gravity of %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>You should now have %1 wort, with a gravity of %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> (This will be %1 once extract and/or sugar is added.)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End-of-Boil Gravity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Percentage reverse-osmosis water in top-up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-Fermentation Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-Boil Top-Up Water</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -11863,7 +11944,7 @@ Compteu que es perdran aproximadament %1 entre el fermentador i l&apos;envasamen
     <name>WaterAutoAdjuster</name>
     <message>
         <source>The recipe&apos;s mash has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor).</source>
-        <translation type="unfinished">La maceració de la recepta no té aigua, de manera que no hi ha on afegir sals. Configureu primer la maceració (p. ex. amb l&apos;ajust automàtic de l&apos;editor de maceració).</translation>
+        <translation type="obsolete">La maceració de la recepta no té aigua, de manera que no hi ha on afegir sals. Configureu primer la maceració (p. ex. amb l&apos;ajust automàtic de l&apos;editor de maceració).</translation>
     </message>
     <message>
         <source>There is nothing to adjust: none of the water agents can be used to match the target profile (chalk and pickling lime are left alone), and no acid is being adjusted for mash pH.</source>
@@ -11948,6 +12029,14 @@ Compteu que es perdran aproximadament %1 entre el fermentador i l&apos;envasamen
     <message>
         <source>Add water agents</source>
         <translation type="unfinished">Afegeix agents per a l&apos;aigua</translation>
+    </message>
+    <message>
+        <source>The recipe has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor) or, if there isn&apos;t one, set the pre-boil volume.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>There is no mash, so the salts go in the kettle.  Any minerals already in malt extract are not included, as manufacturers don&apos;t usually say what they are.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -12787,7 +12876,7 @@ Compteu que es perdran aproximadament %1 entre el fermentador i l&apos;envasamen
     </message>
     <message>
         <source>Preboil gravity</source>
-        <translation type="unfinished">Densitat abans de bullir</translation>
+        <translation type="obsolete">Densitat abans de bullir</translation>
     </message>
     <message>
         <source>Volume</source>
@@ -12795,7 +12884,7 @@ Compteu que es perdran aproximadament %1 entre el fermentador i l&apos;envasamen
     </message>
     <message>
         <source>Volume of wort collected</source>
-        <translation type="unfinished">Volum de most resultant</translation>
+        <translation type="obsolete">Volum de most resultant</translation>
     </message>
     <message>
         <source>Strike Temp</source>
@@ -12823,7 +12912,7 @@ Compteu que es perdran aproximadament %1 entre el fermentador i l&apos;envasamen
     </message>
     <message>
         <source>Post boil gravity</source>
-        <translation type="unfinished">Densitat després de bullir</translation>
+        <translation type="obsolete">Densitat després de bullir</translation>
     </message>
     <message>
         <source>Postboil Volume</source>
@@ -12831,11 +12920,11 @@ Compteu que es perdran aproximadament %1 entre el fermentador i l&apos;envasamen
     </message>
     <message>
         <source>Volume of wort in BK after boil</source>
-        <translation type="unfinished">Volum de most en el recipient d&apos;ebullició després de bullir</translation>
+        <translation type="obsolete">Volum de most en el recipient d&apos;ebullició després de bullir</translation>
     </message>
     <message>
         <source>Volume of wort transferred to fermenter</source>
-        <translation type="unfinished">Volum de most transferit al fermentador</translation>
+        <translation type="obsolete">Volum de most transferit al fermentador</translation>
     </message>
     <message>
         <source>Volume into fermenter</source>
@@ -12883,7 +12972,7 @@ Compteu que es perdran aproximadament %1 entre el fermentador i l&apos;envasamen
     </message>
     <message>
         <source>Expected ABV based on recipe OG</source>
-        <translation type="unfinished">ABV previst segons la DI de la recepta</translation>
+        <translation type="obsolete">ABV previst segons la DI de la recepta</translation>
     </message>
     <message>
         <source>Projected ABV</source>
@@ -12952,6 +13041,54 @@ Compteu que es perdran aproximadament %1 entre el fermentador i l&apos;envasamen
     <message>
         <source>How clear the wort was, judged by eye, when it went into the fermenter</source>
         <translation type="unfinished">Com de clar era el most, a ull, en passar al fermentador</translation>
+    </message>
+    <message>
+        <source>Gravity of the wort in the kettle before the boil (after adding any top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume of wort in the kettle before the boil (including any top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-boil top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added after the mash and before the boil</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gravity of the wort in the fermenter (after adding any top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume of wort in the kettle after the boil</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-fermentation top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added after the boil and before fermentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume of wort in the fermenter (including any top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Expected ABV, based on recipe</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Recipe ABV</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected ABV, based on measured OG and the attenuation expected from the recipe</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -14920,7 +15057,7 @@ recipients opcionals</translation>
     </message>
     <message>
         <source>Boil SG</source>
-        <translation>Densitat d&apos;ebullició</translation>
+        <translation type="vanished">Densitat d&apos;ebullició</translation>
     </message>
     <message>
         <source>FG</source>
@@ -15627,20 +15764,8 @@ recipients opcionals</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Fermenter top-up water</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Water added to the fermenter after the boil to make up the batch size.  Leave blank if there is none</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Kettle top-up water</source>
-        <translation type="unfinished">Aigua agregada a l&apos;olla</translation>
-    </message>
-    <message>
-        <source>Water added to the kettle before the boil.  Leave blank if there is none (or, for a recipe without a mash, to add enough to give the pre-boil volume)</source>
-        <translation type="unfinished"></translation>
+        <translation type="obsolete">Aigua agregada a l&apos;olla</translation>
     </message>
     <message>
         <source>Volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
@@ -15673,6 +15798,34 @@ recipients opcionals</translation>
     </message>
     <message>
         <source>Weight of grain in the mash, including flaked cereals, rice hulls, etc, but not sugars and extracts.  This is what the mash water is worked out from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-fermentation top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added between boil and fermentation to make up the batch size.  Blank means none.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-boil top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added between mash (if any) and boil.  Blank means none (or enough to give the pre-boil volume for a recipe without a mash).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-Boil SG</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End-of-Boil SG</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -16509,7 +16662,7 @@ recipients opcionals</translation>
     </message>
     <message>
         <source>Measured pre-boil volume</source>
-        <translation type="unfinished">Volum mesurat abans de bullir</translation>
+        <translation type="obsolete">Volum mesurat abans de bullir</translation>
     </message>
     <message>
         <source>Output</source>
@@ -16537,7 +16690,7 @@ recipients opcionals</translation>
     </message>
     <message>
         <source>Estimated batch size after correction</source>
-        <translation type="unfinished">Mida estimada després de la correcció</translation>
+        <translation type="obsolete">Mida estimada després de la correcció</translation>
     </message>
     <message>
         <source>Calculate</source>
@@ -16545,11 +16698,11 @@ recipients opcionals</translation>
     </message>
     <message>
         <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG in the boil.</source>
-        <translation type="unfinished">Si supereu o no arribeu a l&apos;eficiència prevista, aquesta eina us ajuda a corregir la DI durant l&apos;ebullició.</translation>
+        <translation type="obsolete">Si supereu o no arribeu a l&apos;eficiència prevista, aquesta eina us ajuda a corregir la DI durant l&apos;ebullició.</translation>
     </message>
     <message>
         <source>NB: this tool makes the assumption that you are not going to add any water post boil.</source>
-        <translation type="unfinished">NB: aquesta eina suposa que no afegireu aigua després de l&apos;ebullició.</translation>
+        <translation type="obsolete">NB: aquesta eina suposa que no afegireu aigua després de l&apos;ebullició.</translation>
     </message>
     <message>
         <source>From current recipe</source>
@@ -16593,11 +16746,71 @@ recipients opcionals</translation>
     </message>
     <message>
         <source>Amount To Add</source>
-        <translation type="unfinished">Quantitat a afegir</translation>
+        <translation type="obsolete">Quantitat a afegir</translation>
     </message>
     <message>
         <source>Amount of Sugar or DME to add to the boil</source>
-        <translation type="unfinished">Quantitat de sucre o extracte de malta sec que cal afegir a l&apos;ebullició</translation>
+        <translation type="obsolete">Quantitat de sucre o extracte de malta sec que cal afegir a l&apos;ebullició</translation>
+    </message>
+    <message>
+        <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Take the gravity and volume after adding any pre-boil top-up water, and after stirring it in well.  The tool allows for what the boil evaporates, for wort left behind in the kettle, and for any extract or sugar in the recipe that you have not added yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Measured pre-boil volume (including any pre-boil top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-fermentation top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water you are planning to add after the boil and before fermentation.  From current recipe, but you can change it here</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End-of-Boil Gravity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What the gravity in the kettle should be at the end of the boil, before adding the pre-fermentation top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Estimated amount of wort in the fermenter after correction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remedy: Change Pre-Fermentation Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total to Add</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount of water to add before fermentation, instead of what you had planned</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount of Sugar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount of table sugar (sucrose) to add to the boil, if not using DME</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OR Amount of DME</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount of dry malt extract to add to the boil, if not using sugar</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -17619,7 +17832,7 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.</source>
-        <translation type="unfinished">Com afegiu les sals i l&apos;àcid a l&apos;aigua d&apos;elaboració. Si tracteu tota l&apos;aigua (de maceració i de rentat) junta al començament de l&apos;elaboració, cada agent per a l&apos;aigua s&apos;afegeix a tota. Si tracteu per separat l&apos;aigua de maceració i la de rentat, cada agent per a l&apos;aigua va on indica la seva addició: Maceració sense cap pas (o amb un pas que no és de rentat) és l&apos;aigua de maceració, Maceració amb un pas de rentat és l&apos;aigua de rentat, i Ebullició és l&apos;olla. El perfil final de l&apos;aigua és el mateix en tots dos casos, però només el que hi ha a l&apos;aigua de maceració afecta el pH de la maceració. Quan es tracta l&apos;aigua per separat, Ajust automàtic reparteix cada sal entre l&apos;aigua de maceració i la de rentat segons la quantitat que hi ha de cadascuna.</translation>
+        <translation type="obsolete">Com afegiu les sals i l&apos;àcid a l&apos;aigua d&apos;elaboració. Si tracteu tota l&apos;aigua (de maceració i de rentat) junta al començament de l&apos;elaboració, cada agent per a l&apos;aigua s&apos;afegeix a tota. Si tracteu per separat l&apos;aigua de maceració i la de rentat, cada agent per a l&apos;aigua va on indica la seva addició: Maceració sense cap pas (o amb un pas que no és de rentat) és l&apos;aigua de maceració, Maceració amb un pas de rentat és l&apos;aigua de rentat, i Ebullició és l&apos;olla. El perfil final de l&apos;aigua és el mateix en tots dos casos, però només el que hi ha a l&apos;aigua de maceració afecta el pH de la maceració. Quan es tracta l&apos;aigua per separat, Ajust automàtic reparteix cada sal entre l&apos;aigua de maceració i la de rentat segons la quantitat que hi ha de cadascuna.</translation>
     </message>
     <message>
         <source>Treat all water together at start of brew</source>
@@ -17628,6 +17841,18 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     <message>
         <source>Treat mash and sparge water separately</source>
         <translation type="unfinished">Tracta per separat l&apos;aigua de maceració i la de rentat</translation>
+    </message>
+    <message>
+        <source>% RO in Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How much of the top-up water (pre-boil and pre-fermentation) is reverse osmosis water.  The rest is the base profile.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.  Top-up water is assumed not to be treated before it is added.  In a recipe without a mash, water agents go in the kettle.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

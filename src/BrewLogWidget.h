@@ -93,6 +93,7 @@ public slots:
     */
    void updateExpectedOg();
    void updateForecastOg();
+   void updateBrewhouseEfficiency();
 
 private:
    //! \brief Set the tool tips that say how a result compares with what was expected

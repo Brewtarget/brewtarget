@@ -4612,11 +4612,11 @@ namespace {
       }
 
       if (!executeQuery(q,
-                        "SELECT recipe.id, recipe.efficiency, recipe.batch_size, equipment.kettle_trub_chiller_loss_l, "
+                        "SELECT recipe.id, recipe.brewhouse_efficiency_pct, recipe.batch_size, equipment.kettle_trub_chiller_loss_l, "
                                "equipment.hop_absorption_pellet_lkg, equipment.hop_absorption_leaf_lkg "
                         "FROM recipe "
                         "INNER JOIN equipment ON equipment.id = recipe.equipment_id "
-                        "WHERE recipe.efficiency > 0 AND recipe.batch_size > 0 "
+                        "WHERE recipe.brewhouse_efficiency_pct > 0 AND recipe.batch_size > 0 "
                         "ORDER BY recipe.id",
                         {})) {
          return false;
@@ -4632,7 +4632,7 @@ namespace {
             kettleHops.pellet_kg * (q.value(4).isNull() ? defaultPelletAbsorption_lkg : q.value(4).toDouble()) +
             kettleHops.leaf_kg   * (q.value(5).isNull() ? defaultLeafAbsorption_lkg   : q.value(5).toDouble());
          if (kettleLoss_l > 0.0) {
-            updateQueries.append({QString("UPDATE recipe SET efficiency = ? WHERE id = ?"),
+            updateQueries.append({QString("UPDATE recipe SET brewhouse_efficiency_pct = ? WHERE id = ?"),
                                   {QVariant{efficiency_pct * batchSize_l / (batchSize_l + kettleLoss_l)},
                                    QVariant{recipeId}}});
          }
@@ -4770,7 +4770,8 @@ namespace {
     *
     *        Add expected and measured top-up water to brew logs.
     *
-    *        Recipe::efficiency_pct is now really the brewhouse efficiency -- see comments on convertRecipeEfficiencies.
+    *        The efficiency on a recipe is now really the brewhouse efficiency -- see comments on
+    *        convertRecipeEfficiencies.  Rename all the efficiency columns, on recipe and brew_log, to match.
     *
     *        Also fix some errors in how we store money amounts for certain currencies, and in the default content
     *        (including repairing damaged accented characters in records read in from some versions of it, and
@@ -4902,13 +4903,37 @@ namespace {
          //
          {QString("UPDATE brew_log SET computed_attenuation_pct = 0 WHERE computed_attenuation_pct < 0")},
          //
+         // There are lots of different sorts of efficiency, so make clear which ones we are storing.  For definitions, see
+         // Recipe::brewhouseEfficiency_pct and BrewLog::computedGrainToKettleEfficiency_pct.  NB: Everything below, including
+         // convertRecipeEfficiencies, needs to use the new names.
+         //
+         {QString("ALTER TABLE recipe   RENAME COLUMN efficiency                       TO brewhouse_efficiency_pct"               )},
+         {QString("ALTER TABLE brew_log RENAME COLUMN expected_efficiency_pct          TO expected_brewhouse_efficiency_pct"      )},
+         {QString("ALTER TABLE brew_log RENAME COLUMN computed_efficiency_pct          TO computed_brewhouse_efficiency_pct"      )},
+         {QString("ALTER TABLE brew_log RENAME COLUMN computed_pre_boil_efficiency_pct TO computed_grain_to_kettle_efficiency_pct")},
+         //
          // Between versions 5.2.0 and 5.4.0, efficiency into the boil kettle was wrongly calculated as a percentage of
          // what the recipe expected, instead of the total amount of sugar available.  It's not practical to do the
          // right calculation here, so we reset it to "not known" wherever we'll be able to calculate it once everything
-         // has been loaded -- see BrewLog::calculateMissingPreBoilEfficiencies.
+         // has been loaded -- see BrewLog::calculateMissingEfficiencies.
          //
-         {QString("UPDATE brew_log SET computed_pre_boil_efficiency_pct = 0 "
+         {QString("UPDATE brew_log SET computed_grain_to_kettle_efficiency_pct = 0 "
                   "WHERE measured_pre_boil_gravity_sg > 1 AND measured_pre_boil_volume_l > 0")},
+         //
+         // Similarly, brewhouse efficiency used to be calculated as a percentage of all the sugar available, but should
+         // be only about the sugar from grain (see Recipe::brewhouseEfficiency_pct).  This only makes a difference to
+         // recipes that have extract, sugar, etc (including priming sugar, which we also used to count).  Again, we only
+         // reset it where we'll be able to calculate it.
+         //
+         {QString("UPDATE brew_log SET computed_brewhouse_efficiency_pct = 0 "
+                  "WHERE measured_original_gravity_sg > 1 "
+                  "AND (measured_volume_into_fv_l > 0 OR expected_volume_into_fv_l > 0) "
+                  "AND EXISTS ("
+                     "SELECT * FROM fermentable_in_recipe "
+                     "INNER JOIN fermentable ON fermentable.id = fermentable_in_recipe.fermentable_id "
+                     "WHERE fermentable_in_recipe.recipe_id = brew_log.recipe_id "
+                     "AND fermentable.ftype IN ('sugar', 'extract', 'dry extract', 'fruit', 'juice', 'honey')"
+                  ")")},
          //
          // Similarly, the ABV expected from the recipe used to get overwritten whenever the measured OG was set (or the
          // recipe was printed).  So, wherever we can work it out from the expected OG and FG, we reset it to "not known"

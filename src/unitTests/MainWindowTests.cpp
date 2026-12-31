@@ -15,6 +15,7 @@
  =====================================================================================================================*/
 #include "unitTests/MainWindowTests.h"
 
+#include <memory>
 #include <utility>
 
 #include <QAction>
@@ -38,9 +39,13 @@
 
 #include "BrewLogWidget.h"
 #include "config.h"
+#include "database/ObjectStoreWrapper.h"
 #include "Localization.h"
 #include "MainWindow.h"
 #include "model/BrewLog.h"
+#include "model/Fermentable.h"
+#include "model/Recipe.h"
+#include "model/RecipeAdditionFermentable.h"
 #include "unitTests/TestRegistry.h"
 
 REGISTER_TEST_CLASS(MainWindowTests)
@@ -324,8 +329,8 @@ void MainWindowTests::testBrewLogColors() {
    brewLog.setExpectedOriginalGravity_sg  (1.046);
    brewLog.setExpectedAlcoholByVolume_pct (4.6  );
    brewLog.setComputedAlcoholByVolume_pct (4.6  );
-   brewLog.setExpectedEfficiency_pct      (70.0 );
-   brewLog.setComputedEfficiency_pct      (60.0 );
+   brewLog.setExpectedBrewhouseEfficiency_pct(70.0 );
+   brewLog.setComputedBrewhouseEfficiency_pct(60.0 );
    brewLog.setForecastOriginalGravity_sg  (1.040);
 
    BrewLogWidget widget;
@@ -338,30 +343,63 @@ void MainWindowTests::testBrewLogColors() {
    // used to compare the forecast OG with itself, and so always say it was OK.
    //
    widget.setBrewLog(&brewLog);
-   QCOMPARE(widget.lcdnumber_computedEfficiency     ->toolTip(), low );
+   QCOMPARE(widget.lcdnumber_computedBrewhouseEfficiency ->toolTip(), low );
    QCOMPARE(widget.lcdnumber_forecastOriginalGravity->toolTip(), low );
    QCOMPARE(widget.lcdnumber_expectedOriginalGravity->toolTip(), good);
    QCOMPARE(widget.lcdnumber_computedAlcoholByVolume->toolTip(), good);
 
    // The color should change as soon as the result does
-   brewLog.setComputedEfficiency_pct    (71.0 );
+   brewLog.setComputedBrewhouseEfficiency_pct(71.0 );
    brewLog.setForecastOriginalGravity_sg(1.047);
    widget.showChanges();
-   QCOMPARE(widget.lcdnumber_computedEfficiency     ->toolTip(), good);
+   QCOMPARE(widget.lcdnumber_computedBrewhouseEfficiency ->toolTip(), good);
    QCOMPARE(widget.lcdnumber_forecastOriginalGravity->toolTip(), good);
 
-   brewLog.setComputedEfficiency_pct    (80.0 );
+   brewLog.setComputedBrewhouseEfficiency_pct(80.0 );
    brewLog.setForecastOriginalGravity_sg(1.049);
    widget.showChanges();
-   QCOMPARE(widget.lcdnumber_computedEfficiency     ->toolTip(), high);
+   QCOMPARE(widget.lcdnumber_computedBrewhouseEfficiency ->toolTip(), high);
    QCOMPARE(widget.lcdnumber_forecastOriginalGravity->toolTip(), high);
-   QString const highStyle = widget.lcdnumber_computedEfficiency->styleSheet();
+   QString const highStyle = widget.lcdnumber_computedBrewhouseEfficiency->styleSheet();
 
    // No result yet is not the same as a low result
-   brewLog.setComputedEfficiency_pct(0.0);
+   brewLog.setComputedBrewhouseEfficiency_pct(0.0);
    widget.showChanges();
-   QCOMPARE(widget.lcdnumber_computedEfficiency->toolTip(), QString{});
-   QVERIFY(widget.lcdnumber_computedEfficiency->styleSheet() != highStyle);
+   QCOMPARE(widget.lcdnumber_computedBrewhouseEfficiency->toolTip(), QString{});
+   QVERIFY(widget.lcdnumber_computedBrewhouseEfficiency->styleSheet() != highStyle);
+
+   //
+   // If the recipe is predominantly extract, we shouldn't show an efficiency, even if there is one stored, but should
+   // say why
+   //
+   auto extract = std::make_shared<Fermentable>("Color test extract");
+   extract->setType(Fermentable::Type::Dry_Extract);
+   extract->setFineGrindYield_pct(95.0);
+   ObjectStoreWrapper::insert(extract);
+   auto recipe = std::make_shared<Recipe>("Color test recipe");
+   ObjectStoreWrapper::insert(recipe);
+   recipe->setBatchSize_l(20.0);
+   auto addition = std::make_shared<RecipeAdditionFermentable>(*recipe, *extract);
+   addition->setStage(RecipeAddition::Stage::Boil);
+   addition->setQuantity(3.0);
+   recipe->addAddition(addition);
+   auto extractBrewLog = std::make_shared<BrewLog>(*recipe);
+   extractBrewLog->populateNote(recipe.get());
+   ObjectStoreWrapper::insert(extractBrewLog);
+   extractBrewLog->setComputedBrewhouseEfficiency_pct(90.9);
+   widget.setBrewLog(extractBrewLog.get());
+   QCOMPARE(widget.lcdnumber_computedBrewhouseEfficiency->text(), BrewLogWidget::tr("N/A"));
+   QCOMPARE(widget.lcdnumber_computedBrewhouseEfficiency->toolTip(), BrewLog::explanationOfNoBrewhouseEfficiency());
+
+   // It should still be like that after a change of language
+   QEvent languageChange{QEvent::LanguageChange};
+   QCoreApplication::sendEvent(&widget, &languageChange);
+   QCOMPARE(widget.lcdnumber_computedBrewhouseEfficiency->toolTip(), BrewLog::explanationOfNoBrewhouseEfficiency());
+
+   // And we should go back to normal for the next brew log
+   brewLog.setComputedBrewhouseEfficiency_pct(71.0);
+   widget.setBrewLog(&brewLog);
+   QCOMPARE(widget.lcdnumber_computedBrewhouseEfficiency->toolTip(), good);
 
    widget.setBrewLog(nullptr);
    return;

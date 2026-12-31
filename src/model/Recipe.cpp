@@ -967,6 +967,25 @@ public:
       return kettleToFermenter.endOfBoil_l * kettleToFermenter.dilutionFactor;
    }
 
+   /**
+    * \brief How much, of a given amount of sugar that isn't from grain, ends up in the fermenter.  We lose some of what
+    *        goes in the kettle, but not what is added directly to the fermenter.
+    *
+    * \param existing_kg The total amount, including \c addedInFermenter_kg
+    * \param addedInFermenter_kg
+    */
+   double existingSugarsIntoFermenter_kg(double const existing_kg, double const addedInFermenter_kg) const {
+      return (existing_kg - addedInFermenter_kg) * this->kettleToFermenter().transferredFraction + addedInFermenter_kg;
+   }
+
+   /**
+    * \brief The proportion of the grain's potential sugar that gets into the kettle.  It's higher than the brewhouse
+    *        efficiency because the latter also allows for the wort that gets left behind in the kettle.
+    */
+   double grainToKettleEfficiency() const {
+      return (this->m_self.brewhouseEfficiency_pct() / 100.0) / this->kettleToFermenter().transferredFraction;
+   }
+
    //============================================== Calculation Functions ==============================================
    /**
     * Calculates: m_grains_kg            = total mass of grains in recipe
@@ -1395,13 +1414,13 @@ public:
 
       // Find out how much sugar we have.
       auto const sugars = this->m_self.sugarTotals();
-      double const efficiency = this->m_self.efficiency_pct() / 100.0;
+      double const brewhouseEfficiency = this->m_self.brewhouseEfficiency_pct() / 100.0;
 
       //
       // OG is the concentration of sugar in the fermenter, so what we need is how much sugar gets into the fermenter:
       //
-      //    - Efficiency is brewhouse efficiency.  So, for sugar that comes from starch in the mash, it already allows for
-      //      everything that is lost along the way, including between the kettle and the fermenter.
+      //    - For sugar that comes from starch in the mash, brewhouse efficiency already allows for everything that is lost
+      //      along the way, including between the kettle and the fermenter.
       //    - Other sugar (from extract etc) in the kettle is not affected by efficiency, but we lose some of it with the
       //      wort that doesn't make it from the kettle to the fermenter.
       //    - Other sugar added in the fermenter is not affected by either.
@@ -1412,21 +1431,16 @@ public:
       // here was really the efficiency into the kettle, and so not the same thing as we calculate in the brew log.  For
       // other sugar, it meant that we deducted the kettle losses twice.)
       //
-      double const transferredFraction = this->kettleToFermenter().transferredFraction;
-      auto intoFermenter_kg = [&](double const fromStarch_kg, double const existing_kg, double const addedInFermenter_kg) {
-         return fromStarch_kg * efficiency +
-                (existing_kg - addedInFermenter_kg) * transferredFraction +
-                addedInFermenter_kg;
-      };
       // Total sugars, including non-fermentable ones
-      double const sugar_kg = intoFermenter_kg(sugars.sugarsFromStarch_all_kg,
-                                               sugars.existingSugars_all_kg,
-                                               sugars.existingSugarsAddedInFermenter_all_kg);
+      double const sugar_kg = sugars.sugarsFromStarch_all_kg * brewhouseEfficiency +
+                              this->existingSugarsIntoFermenter_kg(sugars.existingSugars_all_kg,
+                                                                   sugars.existingSugarsAddedInFermenter_all_kg);
       // The part of sugar_kg that is not fermentable.  (The part of this from mashed ingredients will usually be zero, as
       // Fermentable::fermentableFraction_pct is not normally set for malts.)
-      double const nonFermentableSugars_kg = intoFermenter_kg(sugars.sugarsFromStarch_nonFermentable_kg,
-                                                              sugars.existingSugars_nonFermentable_kg,
-                                                              sugars.existingSugarsAddedInFermenter_nonFermentable_kg);
+      double const nonFermentableSugars_kg =
+         sugars.sugarsFromStarch_nonFermentable_kg * brewhouseEfficiency +
+         this->existingSugarsIntoFermenter_kg(sugars.existingSugars_nonFermentable_kg,
+                                              sugars.existingSugarsAddedInFermenter_nonFermentable_kg);
       double const batchSize_l = this->m_self.batchSize_l();
       double plato = Algorithms::platoFromSugarMassAndWortVolume(sugar_kg, batchSize_l);
 
@@ -1560,9 +1574,10 @@ public:
     *        for the pre-boil gravity (\c recalcBoilGrav) and for the gravity of the wort that each hop addition sees
     *        (\c kettleGravity_sg and \c averageKettleGravity_sg).
     *
-    *        Except where otherwise stated, amounts are after applying efficiency to sugars from starch.  Because the
-    *        recipe's efficiency refers to how much sugar we get into the fermenter, there is more than that in the kettle.
-    *        So we have to add back what will be left behind with the wort that is lost between the two.
+    *        Except where otherwise stated, amounts are after applying efficiency to sugars from starch.  Because
+    *        brewhouse efficiency refers to how much sugar we get into the fermenter, there is more than that in the
+    *        kettle. So we have to add back what will be left behind with the wort that is lost between the two -- see
+    *        \c grainToKettleEfficiency.
     */
    struct KettleSugars {
       /**
@@ -1572,9 +1587,15 @@ public:
       double atStartOfBoil_kg = 0.0;
 
       /**
-       * \brief What \c atStartOfBoil_kg would be with an efficiency of 100%
+       * \brief The part of \c atStartOfBoil_kg that is not from grain
        */
-      double maxAtStartOfBoil_kg = 0.0;
+      double existingAtStartOfBoil_kg = 0.0;
+
+      /**
+       * \brief What the rest of \c atStartOfBoil_kg (ie the part that is from grain) would be if we got all the
+       *        potential sugar out of the grain and into the kettle
+       */
+      double maxFromGrainAtStartOfBoil_kg = 0.0;
 
       /**
        * \brief The part of \c atStartOfBoil_kg that is in the wort when it comes out of the mash.  This excludes any extract
@@ -1621,8 +1642,7 @@ public:
       KettleSugars ret;
       auto const boil = this->m_self.boil();
       double const boilTime_mins = boil ? boil->boilTime_mins() : Boil::default_boilTime_mins;
-      double const efficiencyIntoKettle =
-         (this->m_self.efficiency_pct() / 100.0) / this->kettleToFermenter().transferredFraction;
+      double const grainToKettleEfficiency = this->grainToKettleEfficiency();
 
       for (auto const & fermentableAddition : this->m_self.fermentableAdditions()) {
          auto const stage = fermentableAddition->stage();
@@ -1631,9 +1651,9 @@ public:
          }
 
          auto const fermentable = fermentableAddition->fermentable();
+         bool   const isExistingSugar = fermentable && fermentable->isExistingSugar();
          double const maxSugar_kg = fermentableAddition->equivSucrose_kg();
-         double const sugar_kg = maxSugar_kg * ((fermentable && fermentable->isExistingSugar()) ?
-                                                   1.0 : efficiencyIntoKettle);
+         double const sugar_kg = maxSugar_kg * (isExistingSugar ? 1.0 : grainToKettleEfficiency);
 
          if (stage == RecipeAddition::Stage::Boil) {
             auto const timing = this->m_self.boilAdditionTiming(*fermentableAddition);
@@ -1655,8 +1675,12 @@ public:
             }
          }
 
-         ret.atStartOfBoil_kg    += sugar_kg;
-         ret.maxAtStartOfBoil_kg += maxSugar_kg;
+         ret.atStartOfBoil_kg += sugar_kg;
+         if (isExistingSugar) {
+            ret.existingAtStartOfBoil_kg     += sugar_kg;
+         } else {
+            ret.maxFromGrainAtStartOfBoil_kg += maxSugar_kg;
+         }
          if (stage == RecipeAddition::Stage::Mash && fermentable && !fermentable->isExistingSugar()) {
             ret.fromMash_kg += sugar_kg;
          }
@@ -2501,7 +2525,7 @@ QString Recipe::localisedName_carbonation_vols       () { return tr("Carbonation
 QString Recipe::localisedName_color_srm              () { return tr("Color"                  ); }
 QString Recipe::localisedName_date                   () { return tr("Date Created"           ); }
 QString Recipe::localisedName_endOfBoilGravity_sg    () { return tr("End-of-Boil Gravity"    ); }
-QString Recipe::localisedName_efficiency_pct         () { return tr("Efficiency"             ); }
+QString Recipe::localisedName_brewhouseEfficiency_pct() { return tr("Brewhouse Efficiency"   ); }
 QString Recipe::localisedName_equipment              () { return tr("Equipment"              ); }
 QString Recipe::localisedName_equipmentId            () { return tr("Equipment ID"           ); }
 QString Recipe::localisedName_fermentableAdditions   () { return tr("Fermentable Additions"  ); }
@@ -2590,7 +2614,7 @@ bool Recipe::compareWith(NamedEntity const & other, QList<BtStringConst const *>
    return (
       AUTO_PROPERTY_COMPARE   (this, rhs, m_type          , PropertyNames::Recipe::type          , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE   (this, rhs, m_batchSize_l   , PropertyNames::Recipe::batchSize_l   , propertiesThatDiffer) &&
-      AUTO_PROPERTY_COMPARE   (this, rhs, m_efficiency_pct, PropertyNames::Recipe::efficiency_pct, propertiesThatDiffer) &&
+      AUTO_PROPERTY_COMPARE   (this, rhs, m_brewhouseEfficiency_pct, PropertyNames::Recipe::brewhouseEfficiency_pct, propertiesThatDiffer) &&
       // Not set means the same as 0 for both of the next two
       Utils::LogIfFalse(
          *this, rhs, "m_topUpPreBoil_l",
@@ -2655,7 +2679,7 @@ TypeLookup const Recipe::typeLookup {
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, brewer             , m_brewer            ,           NonPhysicalQuantity::String        ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, assistantBrewer    , m_assistantBrewer        ,           NonPhysicalQuantity::String        ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, batchSize_l        , m_batchSize_l       , Measurement::PhysicalQuantity::Volume        ),
-      PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, efficiency_pct     , m_efficiency_pct    ,           NonPhysicalQuantity::Percentage, std::nullopt, nullptr, InputSanitiser::fractionToPercentage),
+      PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, brewhouseEfficiency_pct, m_brewhouseEfficiency_pct,           NonPhysicalQuantity::Percentage, std::nullopt, nullptr, InputSanitiser::fractionToPercentage),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, age_days           , m_age_days          ,           NonPhysicalQuantity::Dimensionless ), // See comment above for why Dimensionless, not Time
       PROPERTY_TYPE_LOOKUP_RD_MF(Recipe, age_mins           , age_mins            , Measurement::PhysicalQuantity::Time          ), // This is what we use to read and write dotBeer
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, ageTemp_c          , m_ageTemp_c         , Measurement::PhysicalQuantity::Temperature   ),
@@ -2759,7 +2783,7 @@ Recipe::Recipe(NamedParameterBundle const & namedParameterBundle) :
    SET_REGULAR_FROM_NPB (m_brewer                 , namedParameterBundle, PropertyNames::Recipe::brewer                 , ""),
    SET_REGULAR_FROM_NPB (m_assistantBrewer             , namedParameterBundle, PropertyNames::Recipe::assistantBrewer             , ""),
    SET_REGULAR_FROM_NPB (m_batchSize_l            , namedParameterBundle, PropertyNames::Recipe::batchSize_l            ),
-   SET_REGULAR_FROM_NPB (m_efficiency_pct         , namedParameterBundle, PropertyNames::Recipe::efficiency_pct         , Recipe::default_efficiency_pct),
+   SET_REGULAR_FROM_NPB (m_brewhouseEfficiency_pct, namedParameterBundle, PropertyNames::Recipe::brewhouseEfficiency_pct, Recipe::default_brewhouseEfficiency_pct),
    SET_REGULAR_FROM_NPB (m_age_days               , namedParameterBundle, PropertyNames::Recipe::age_days               , std::nullopt),
    SET_REGULAR_FROM_NPB (m_ageTemp_c              , namedParameterBundle, PropertyNames::Recipe::ageTemp_c              , std::nullopt),
    SET_REGULAR_FROM_NPB (m_date                   , namedParameterBundle, PropertyNames::Recipe::date                   ),
@@ -2839,7 +2863,7 @@ Recipe::Recipe(Recipe const & other) :
    m_brewer                 {other.m_brewer            },
    m_assistantBrewer             {other.m_assistantBrewer        },
    m_batchSize_l            {other.m_batchSize_l       },
-   m_efficiency_pct         {other.m_efficiency_pct    },
+   m_brewhouseEfficiency_pct{other.m_brewhouseEfficiency_pct},
    m_age_days               {other.m_age_days          },
    m_ageTemp_c              {other.m_ageTemp_c         },
    m_date                   {QDate::currentDate()      }, // When you copy a recipe, you typically want the copy to have
@@ -3454,9 +3478,9 @@ void Recipe::setBatchSize_l(double var) {
    this->scheduleMashAutoAdjust();
 }
 
-void Recipe::setEfficiency_pct(double val) {
-   SET_AND_NOTIFY(PropertyNames::Recipe::efficiency_pct,
-                      this->m_efficiency_pct,
+void Recipe::setBrewhouseEfficiency_pct(double val) {
+   SET_AND_NOTIFY(PropertyNames::Recipe::brewhouseEfficiency_pct,
+                      this->m_brewhouseEfficiency_pct,
                       this->enforceMinAndMax(val, "efficiency", 0.0, 100.0, 70.0));
 
    // If you change the efficency, you really should recalc. And I'm afraid it
@@ -3880,7 +3904,7 @@ QString                Recipe::tasteNotes       () const { return m_tasteNotes  
 QString                Recipe::primingSugarName () const { return m_primingSugarName ; }
 bool                   Recipe::forcedCarbonation() const { return m_forcedCarbonation; }
 double                 Recipe::batchSize_l      () const { return m_batchSize_l      ; }
-double                 Recipe::efficiency_pct   () const { return m_efficiency_pct   ; }
+double                 Recipe::brewhouseEfficiency_pct() const { return m_brewhouseEfficiency_pct; }
 std::optional<double>  Recipe::tasteRating      () const { return m_tasteRating      ; }
 std::optional<double>  Recipe::age_days         () const { return m_age_days         ; }
 std::optional<double>  Recipe::age_mins         () const {
@@ -4064,25 +4088,44 @@ void Recipe::recalcAll() {
    return;
 }
 
-// Other efficiency calculations need access to the maximum theoretical sugars
-// available. The only way I can see of doing that which doesn't suck is to
-// split that calculation out of recalcOgFg();
-double Recipe::maxPreBoilSugar_kg() const {
-   return this->pimpl->kettleSugars().maxAtStartOfBoil_kg;
+QString Recipe::explanationOfBrewhouseEfficiency() {
+   return tr("The percentage of the grain's potential sugar that ends up in the fermenter.  This allows for everything lost "
+             "on the way there (eg in the mash tun and the kettle).  Extract, sugar, honey, etc are not included.");
+}
+
+Recipe::PreBoilSugars Recipe::preBoilSugars() const {
+   auto const kettleSugars = this->pimpl->kettleSugars();
+   return PreBoilSugars{
+      .maxFromGrain_kg = kettleSugars.maxFromGrainAtStartOfBoil_kg,
+      .existing_kg     = kettleSugars.existingAtStartOfBoil_kg
+   };
+}
+
+bool Recipe::isPredominantlyExtract() const {
+   auto const sugars = this->sugarTotals();
+   return sugars.existingSugars_all_kg > sugars.sugarsFromStarch_all_kg;
+}
+
+double Recipe::existingSugarsIntoFermenter_kg() const {
+   auto const sugars = this->sugarTotals();
+   return this->pimpl->existingSugarsIntoFermenter_kg(sugars.existingSugars_all_kg,
+                                                      sugars.existingSugarsAddedInFermenter_all_kg);
+}
+
+double Recipe::kettleToFermenterFraction() const {
+   return this->pimpl->kettleToFermenter().transferredFraction;
 }
 
 Recipe::LateSugars Recipe::lateSugars() const {
    //
    // To make sure we are consistent with how OG is calculated, we start with the total that goes into the kettle, and take
-   // off what is there before the boil.  As in Recipe::impl::kettleSugars, for sugar from starch, we have to add back what
-   // will be left in the kettle, because our efficiency is for what gets into the fermenter.
+   // off what is there before the boil.
    //
    auto const sugars = this->sugarTotals();
    double const inFermenter_kg = sugars.existingSugarsAddedInFermenter_all_kg;
-   double const efficiencyIntoKettle =
-      (this->efficiency_pct() / 100.0) / this->pimpl->kettleToFermenter().transferredFraction;
    double const totalInKettle_kg =
-      sugars.sugarsFromStarch_all_kg * efficiencyIntoKettle + sugars.existingSugars_all_kg - inFermenter_kg;
+      sugars.sugarsFromStarch_all_kg * this->pimpl->grainToKettleEfficiency() +
+      sugars.existingSugars_all_kg - inFermenter_kg;
    return LateSugars{
       // Using std::max here just protects us against rounding errors
       .inKettle_kg    = std::max(0.0, totalInKettle_kg - this->pimpl->kettleSugars().atStartOfBoil_kg),
@@ -4114,9 +4157,10 @@ Recipe::Sugars Recipe::sugarTotals() const {
       double const unfermentableShare = 1.0 - fermentable->fermentableFraction_pct().value_or(100.0) / 100.0;
 
       //
-      // Sugar that is already present (sugars, extracts, honey, fruit, juice) is not subject to mash efficiency.  Only
+      // Sugar that is already present (sugars, extracts, honey, fruit, juice) is not subject to brewhouse efficiency.
+      // Only
       // extract that has to be converted from starch in the mash is.  (Previously only Sugar, Extract and Dry_Extract
-      // were treated as existing sugar, so eg fruit or honey additions were wrongly scaled by mash efficiency.)
+      // were treated as existing sugar, so eg fruit or honey additions were wrongly scaled by efficiency.)
       //
       // (What is in the kettle when, which matters for the boil gravity and IBUs, is handled separately, in
       // Recipe::impl::kettleSugars().)
