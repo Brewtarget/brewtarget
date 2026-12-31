@@ -109,7 +109,12 @@ QList<RecipeStockStatus> RecipeStockStatus::checkAllRecipes(StockMatching const 
       if (recipe->deleted() || ancestorIds.contains(recipe->key())) {
          continue;
       }
-      results.append(check(recipe, stockOverview, matching));
+      RecipeStockStatus const status = check(recipe, stockOverview, matching);
+      // If a recipe doesn't have any ingredients yet, then it doesn't make sense to say we have everything it needs
+      if (status.m_requirements.isEmpty()) {
+         continue;
+      }
+      results.append(status);
    }
 
    // std::stable_sort uses operator< by default, which the compiler synthesises from operator<=>

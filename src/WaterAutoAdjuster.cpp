@@ -87,7 +87,8 @@ namespace {
     *
     *        The salts we are calculating are at the same concentration in the mash water as in the sparge water: either
     *        they are treated together, or we split the salts between mash and sparge water in proportion to their
-    *        volumes.  (There are none in the top-up water.)  The fixed additions can be different -- see \c Inputs::fixedMash_ppm.
+    *        volumes.  (There are none in the top-up water.)  The fixed additions can be different -- see
+    *        \c Inputs::fixedMash_ppm.
     */
    double mashAddedPpm(WaterAutoAdjuster::Inputs const & inputs,
                        QMap<Misc::WaterAgentType, double> const & amounts_g,
@@ -324,7 +325,8 @@ namespace {
    }
 
    Measurement::Amount saltAmountFor(double const amount_g) {
-      double const rounded_g = std::round(amount_g / WaterAutoAdjuster::saltRounding_g) * WaterAutoAdjuster::saltRounding_g;
+      double const rounded_g =
+         std::round(amount_g / WaterAutoAdjuster::saltRounding_g) * WaterAutoAdjuster::saltRounding_g;
       return Measurement::Amount{rounded_g / 1000.0, Measurement::Units::kilograms};
    }
 
@@ -524,8 +526,8 @@ namespace {
    }
 
    /**
-    * \brief Count \c addition (of \c recipe) as something we are not changing.  NB: \c readRecipe must already have been
-    *        called on \c inputs.
+    * \brief Count \c addition (of \c recipe) as something we are not changing.  NB: \c readRecipe must already have
+    *        been called on \c inputs.
     */
    void addFixed(Recipe const & recipe, WaterAutoAdjuster::Inputs & inputs, RecipeAdditionMisc const & addition) {
       Misc const * const misc = addition.misc();
@@ -591,8 +593,8 @@ namespace {
       double const roTopUp_frac  = std::clamp(recipe.roWaterTopUp_pct () / 100.0, 0.0, 1.0);
 
       //
-      // If there's grain but no mash water, it means the mash hasn't been set up yet, so we don't know how much water there
-      // is, and there's no point looking at the top-up water by itself.
+      // If there's grain but no mash water, it means the mash hasn't been set up yet, so we don't know how much water
+      // there is, and there's no point looking at the top-up water by itself.
       //
       double const mashAndSparge_l = mash ? mash->totalMashWater_l() : 0.0;
       double const topUp_l = (mashAndSparge_l > 0.0 || hasNoMash(recipe)) ?
@@ -653,7 +655,8 @@ namespace {
                break;
          }
          // Acidulated malt.  NB: lacticAcidByWeight_pct is a percentage, eg 2.0 for 2%.
-         if (auto const lacticAcid_pct = fermentable->lacticAcidByWeight_pct(); lacticAcid_pct && *lacticAcid_pct > 0.0) {
+         if (auto const lacticAcid_pct = fermentable->lacticAcidByWeight_pct();
+             lacticAcid_pct && *lacticAcid_pct > 0.0) {
             double const lacticAcid_g = 1000.0 * amount_kg * *lacticAcid_pct / 100.0;
             inputs.fixedAcid_mEq += 1000.0 * lacticAcid_g / MolarMass::LacticAcid;
          }
@@ -809,7 +812,8 @@ std::optional<double> WaterAutoAdjuster::distilledWaterMashPh(Inputs const & inp
          specialtyColor_lovibond += share * color_lovibond;
       }
    }
-   double const specialtyColorRatio = weightedColor_lovibond > 0.0 ? specialtyColor_lovibond / weightedColor_lovibond : 0.0;
+   double const specialtyColorRatio =
+      weightedColor_lovibond > 0.0 ? specialtyColor_lovibond / weightedColor_lovibond : 0.0;
 
    if (inputs.og_plato <= 0.0) {
       return noColorMash_pH;
@@ -859,8 +863,8 @@ WaterAutoAdjuster::Result WaterAutoAdjuster::calculate(Inputs const & inputs) {
    Result result;
 
    if (inputs.totalWater_l <= 0.0) {
-      result.error = tr("The recipe has no water in it, so there is nothing to add salts to.  Set up the mash first (eg "
-                        "with Auto-Adjust in the mash editor) or, if there isn't one, set the pre-boil volume.");
+      result.error = tr("The recipe has no water in it, so there is nothing to add salts to.  Set up the mash first "
+                        "(eg with Auto-Adjust in the mash editor) or, if there isn't one, set the pre-boil volume.");
       return result;
    }
 
@@ -1213,8 +1217,8 @@ WaterAutoAdjuster::Preparation WaterAutoAdjuster::prepare(Recipe & recipe, QUndo
    bool const noMash = hasNoMash(recipe);
    if (noMash) {
       preparation.notes.append(
-         tr("There is no mash, so the salts go in the kettle.  Any minerals already in malt extract are not included, as "
-            "manufacturers don't usually say what they are.")
+         tr("There is no mash, so the salts go in the kettle.  Any minerals already in malt extract are not included, "
+            "as manufacturers don't usually say what they are.")
       );
    }
    Result const & result = preparation.result;
@@ -1301,7 +1305,8 @@ WaterAutoAdjuster::Preparation WaterAutoAdjuster::prepare(Recipe & recipe, QUndo
 
    if (inputs.acid) {
       if (acidAddition) {
-         setAmount(*acidAddition, acidAmountFor(acidAddition.get(), result.acid_ml, *inputs.acid, inputs.acidStrength_pct));
+         setAmount(*acidAddition,
+                   acidAmountFor(acidAddition.get(), result.acid_ml, *inputs.acid, inputs.acidStrength_pct));
          for (auto const & duplicate : duplicateAcids) {
             setAmount(*duplicate, acidAmountFor(duplicate.get(), 0.0, *inputs.acid, inputs.acidStrength_pct));
          }

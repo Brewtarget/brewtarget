@@ -2802,6 +2802,9 @@ void RecipeCalcTests::testBrewReadyBeers() {
    //
    // Now check all recipes.  The test database will have other recipes too, so we just look at ours.
    //
+   // This has no ingredients, so it shouldn't be in the list at all
+   auto recipeWithNoIngredients = makeRecipe("BRB Recipe with no ingredients");
+
    QList<RecipeStockStatus> const all = RecipeStockStatus::checkAllRecipes(StockMatching::ByName, intendedUseDate);
    auto positionOf = [&all](Recipe const * recipe) -> qsizetype {
       for (qsizetype ii = 0; ii < all.size(); ++ii) {
@@ -2811,6 +2814,7 @@ void RecipeCalcTests::testBrewReadyBeers() {
       }
       return -1;
    };
+   QCOMPARE(positionOf(recipeWithNoIngredients.get()), -1);
    qsizetype const positionA = positionOf(recipeA.get());
    qsizetype const positionB = positionOf(recipeB.get());
    qsizetype const positionC = positionOf(recipeC.get());

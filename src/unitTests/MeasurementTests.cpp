@@ -2110,5 +2110,12 @@ void MeasurementTests::testCurrencyAmount() {
    //
    QCOMPARE(CurrencyInfo::getFromIsoAlphabeticCode("ZWG")->m_isoNumericCode, QString{"924"});
    QCOMPARE(CurrencyInfo::getFromIsoAlphabeticCode("SLE")->m_isoNumericCode, QString{"925"});
+
+   //
+   // Lower case codes should work, and codes that sort after everything in the table should not cause a problem
+   //
+   QCOMPARE((CurrencyAmount{QString{"jpy 1500"}}).m_currencyInfo->m_isoAlphabeticCode, QString{"JPY"});
+   QCOMPARE(CurrencyInfo::getFromIsoAlphabeticCode("eur")->m_isoAlphabeticCode, QString{"XXX"});
+   QCOMPARE(CurrencyInfo::getFromIsoAlphabeticCode("ZZZ")->m_isoAlphabeticCode, QString{"XXX"});
    return;
 }

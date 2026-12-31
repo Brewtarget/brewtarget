@@ -31,8 +31,8 @@ class Recipe;
 
 /**
  * \brief Whether, and how nearly, a recipe can be brewed with the ingredients in stock.  This is the basis of the
- *        "Brew-Ready Beers" window.  Like \c IngredientRequirement, it's a calculated, transient, object -- not stored in
- *        the database.
+ *        "Brew-Ready Beers" window.  Like \c IngredientRequirement, it's a calculated, transient, object -- not stored
+ *        in the database.
  *
  *        As with \c IngredientRequirement, the member variables are public, but are only expected to be set by
  *        \c check.
@@ -99,8 +99,8 @@ public:
 
    /**
     * \brief Check all current recipes -- ie those that are not deleted and are not prior versions (aka snapshots aka
-    *        ancestors) of other recipes.  Locked recipes are included -- locking a recipe means you don't want to
-    *        change it, not that you don't want to brew it!
+    *        ancestors) of other recipes, and that have at least one ingredient.  Locked recipes are included -- locking
+    *        a recipe means you don't want to change it, not that you don't want to brew it!
     *
     * \param matching Which stock counts towards each ingredient
     * \param intendedUseDate The date on which the brewer intends to use the stock, which is what we use to decide

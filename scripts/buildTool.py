@@ -908,6 +908,12 @@ def doPackage():
                   if (line.rstrip() != '* None'):
                      changes.append(line.removeprefix('* '))
                   continue
+               # Long bullets can be split over several lines, and can have sub-bullets.  In both cases, the subsequent lines
+               # are indented.  We need to join them on to the end of the current change, otherwise the RPM change log
+               # will only have the first line of each bullet.
+               if (len(changes) > 0 and line.startswith('  ') and line.strip() != ''):
+                  changes[-1] = changes[-1].rstrip() + ' ' + line.strip() + '\n'
+                  continue
                # If this line is '### Release Timestamp' then we want to grab the next line as the release timestamp
                if (line.startswith('### Release Timestamp')):
                   #
