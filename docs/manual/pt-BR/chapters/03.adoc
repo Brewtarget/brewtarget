@@ -120,7 +120,7 @@ Escala a receita atual para outro volume de lote, outra eficiência, ou os dois.
 de equipamento, então crie um com o novo volume e a nova eficiência primeiro, se precisar.
 
 A ferramenta altera a própria receita, então copie a receita antes (menu:Editar[Copiar Item(ns) Selecionado(s)]) se
-quiser manter a original.  Fermentáveis, lúpulos, ingredientes diversos e água de complemento são escalados.  A
+quiser manter a original.  Fermentáveis, lúpulos, adjuntos e água de complemento são escalados.  A
 levedura e o tempo de fervura não são.  Se a mostura estiver sincronizada com a receita, as quantidades de água e as
 temperaturas são recalculadas; senão, abra o editor de mostura e clique em btn:[Ajuste Automático].
 

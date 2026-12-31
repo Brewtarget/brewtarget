@@ -110,9 +110,9 @@ levedura que fica em suspensão leva um pouco de amargor consigo quando enfim se
 Todo o resto -- tipo, forma, laboratório, a faixa de temperatura, a tolerância ao álcool e as propriedades sim/não da
 aba *Extras*, e a aba *Ideal Para* -- é para a sua informação.
 
-=== Diversos
+=== Adjuntos
 
-Os ingredientes diversos são tudo o que não é fermentável, lúpulo ou levedura: especiarias, ervas, clarificantes,
+Os adjuntos são tudo o que não é fermentável, lúpulo ou levedura: especiarias, ervas, clarificantes,
 madeira e assim por diante.  O *Tipo* deles é sobretudo informativo, mas um tipo é especial: *Corretor de água*.
 
 Os corretores de água são os sais e ácidos que a aba Água usa para ajustar a água de brassagem.  Para eles, defina

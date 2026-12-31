@@ -275,11 +275,11 @@ Clique com o botão direito para escolher as unidades.</translation>
     </message>
     <message>
         <source>Estimated calories (per 33 cl)</source>
-        <translation>Calorias estimadas (por 33 cl)</translation>
+        <translation>Calorias estimadas (por 330 ml)</translation>
     </message>
     <message>
         <source>Estimated calories (per 12 oz)</source>
-        <translation>Calorias estimadas (por 12 oz)</translation>
+        <translation>Calorias estimadas (por 12 onças)</translation>
     </message>
     <message>
         <source>Instructions</source>
@@ -358,7 +358,7 @@ Clique com o botão direito para escolher as unidades.</translation>
     </message>
     <message>
         <source>Date</source>
-        <translation>Data:</translation>
+        <translation>Data</translation>
     </message>
     <message>
         <source>Boil Time</source>
@@ -394,7 +394,7 @@ Clique com o botão direito para escolher as unidades.</translation>
     </message>
     <message>
         <source>ABV</source>
-        <translation>Teor Alcoólico</translation>
+        <translation>ABV</translation>
     </message>
     <message>
         <source>Instructions</source>
@@ -454,11 +454,11 @@ Clique com o botão direito para escolher as unidades.</translation>
     </message>
     <message>
         <source>Estimated calories (per 33 cl)</source>
-        <translation>Calorias estimadas (por 330ml)</translation>
+        <translation>Calorias estimadas (por 330 ml)</translation>
     </message>
     <message>
         <source>Estimated calories (per 12 oz)</source>
-        <translation>Calorias estimadas (por 355ml)</translation>
+        <translation>Calorias estimadas (por 12 onças)</translation>
     </message>
     <message>
         <source>Brewday</source>
@@ -1094,7 +1094,7 @@ Clique com o botão direito para escolher as unidades.</translation>
     </message>
     <message>
         <source>Miscellaneous</source>
-        <translation>Diversos</translation>
+        <translation>Adjuntos</translation>
     </message>
     <message>
         <source>What you have in stock of the ingredients for this recipe, and what you would need to buy to brew it.  This uses the number of batches and other settings from the Stock Check tab.</source>
@@ -2745,7 +2745,7 @@ Clique com o botão direito para escolher as unidades.</translation>
     </message>
     <message>
         <source>Database password</source>
-        <translation>Senha do Banco de Dados</translation>
+        <translation>Senha do banco de dados</translation>
     </message>
     <message>
         <source>Password</source>
@@ -3769,7 +3769,7 @@ The simplest way to fix this is usually to make &quot;%2&quot; the owner of the 
     </message>
     <message>
         <source>Recommend Mash</source>
-        <translation>Mosturação Recomendada</translation>
+        <translation>Mostura Recomendada</translation>
     </message>
     <message>
         <source>Supplier</source>
@@ -4578,7 +4578,7 @@ Se você tem um valor em pontos por libra por galão (PPG), divida-o por 1000 e 
     <name>HydrometerTool</name>
     <message>
         <source>Hydrometer Tool</source>
-        <translation>Ferramenta de Hidrômetro</translation>
+        <translation>Ferramenta de Densímetro</translation>
     </message>
     <message>
         <source>SG Reading</source>
@@ -5095,7 +5095,7 @@ Se precisar de ajuda, abra um chamado em %1</translation>
     </message>
     <message>
         <source>Drop misc(s) on a recipe</source>
-        <translation>Solte o(s) item(ns) diverso(s) em uma receita</translation>
+        <translation>Solte o(s) adjunto(s) em uma receita</translation>
     </message>
     <message>
         <source>Drop yeast(s) on a recipe</source>
@@ -6001,11 +6001,11 @@ Deseja fazer uma cópia desta mostura para essa receita, de modo a não afetar m
     <name>Misc</name>
     <message>
         <source>Spice</source>
-        <translation>Condimento</translation>
+        <translation>Especiaria</translation>
     </message>
     <message>
         <source>Fining</source>
-        <translation>Ajustes</translation>
+        <translation>Clarificante</translation>
     </message>
     <message>
         <source>Water Agent</source>
@@ -6017,7 +6017,7 @@ Deseja fazer uma cópia desta mostura para essa receita, de modo a não afetar m
     </message>
     <message>
         <source>Flavor</source>
-        <translation>Aroma</translation>
+        <translation>Sabor</translation>
     </message>
     <message>
         <source>Other</source>
@@ -6053,7 +6053,7 @@ Deseja fazer uma cópia desta mostura para essa receita, de modo a não afetar m
     </message>
     <message>
         <source>Miscellaneous</source>
-        <translation>Diversos</translation>
+        <translation>Adjuntos</translation>
     </message>
     <message>
         <source>Name</source>
@@ -6081,7 +6081,7 @@ Deseja fazer uma cópia desta mostura para essa receita, de modo a não afetar m
     </message>
     <message>
         <source>Misc Purchases</source>
-        <translation>Compras de Diversos</translation>
+        <translation>Compras de Adjuntos</translation>
     </message>
     <message>
         <source>Water Agent Is Acid</source>
@@ -6946,7 +6946,7 @@ Pressione OK para sair.</translation>
     </message>
     <message>
         <source>Directory Problem</source>
-        <translation>Problema no Diretório</translation>
+        <translation>Problema de Diretório</translation>
     </message>
     <message>
         <source>&quot;%1&quot; cannot be read.</source>
@@ -7114,7 +7114,7 @@ Pressione OK para sair.</translation>
     </message>
     <message>
         <source>Miscellaneous</source>
-        <translation>Diversos</translation>
+        <translation>Adjuntos</translation>
     </message>
     <message>
         <source>Yeast</source>
@@ -7146,7 +7146,7 @@ Pressione OK para sair.</translation>
     </message>
     <message>
         <source>Connection to database was successful</source>
-        <translation>Conexão ao banco de dados foi bem-sucedida</translation>
+        <translation>Conexão com o banco de dados bem-sucedida</translation>
     </message>
     <message>
         <source>Plaintext</source>
@@ -7154,7 +7154,7 @@ Pressione OK para sair.</translation>
     </message>
     <message>
         <source>Passwords are saved in plaintext. We make no effort to hide, obscure or otherwise protect the password. By enabling this option, you take full responsibility for any potential problems.</source>
-        <translation>As senhas são salvas em texto simples. Não fazemos nenhum esforço para ocultar, obscurecer ou proteger a senha. Ao habilitar esta opção, você assume a responsabilidade por quaisquer problemas potenciais.</translation>
+        <translation>As senhas são salvas em texto simples. Não fazemos nenhum esforço para ocultar, disfarçar ou proteger a senha de outra forma. Ao ativar esta opção, você assume total responsabilidade por quaisquer problemas que possam ocorrer.</translation>
     </message>
     <message>
         <source>Mash</source>
@@ -8545,11 +8545,11 @@ If you want to use the data that is already there, try again and say No to trans
     </message>
     <message>
         <source>Heat mash to %1.</source>
-        <translation>Aquecer o mosto para %1.</translation>
+        <translation>Aquecer a mostura até %1.</translation>
     </message>
     <message>
         <source>Bring %1 of the mash to a boil and return to the mash tun to bring it to %2.</source>
-        <translation>Trazer %1 do mosto para ferver e voltar para a tina de mosto para trazê-lo para %2.</translation>
+        <translation>Ferver %1 da mostura e devolver à tina de mostura para levá-la a %2.</translation>
     </message>
     <message>
         <source> Hold for %1.</source>
@@ -8617,7 +8617,7 @@ If you want to use the data that is already there, try again and say No to trans
     </message>
     <message>
         <source> Add %1 water to the kettle, bringing pre-boil volume to %2.</source>
-        <translation> Adicionar %1 de água à tina, trazendo o volume da pré-fervura para %2.</translation>
+        <translation> Adicionar %1 de água à panela, trazendo o volume da pré-fervura para %2.</translation>
     </message>
     <message>
         <source>Pre-boil</source>
@@ -8975,7 +8975,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Misc Additions</source>
-        <translation>Adições de Diversos</translation>
+        <translation>Adições de Adjuntos</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -9478,7 +9478,7 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     <name>RecipeAdditionMisc</name>
     <message>
         <source>Misc Addition</source>
-        <translation>Adição de Diversos</translation>
+        <translation>Adição de Adjunto</translation>
     </message>
     <message>
         <source>Mash</source>
@@ -9510,7 +9510,7 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>Misc</source>
-        <translation>Diversos</translation>
+        <translation>Adjunto</translation>
     </message>
     <message>
         <source>Use </source>
@@ -9735,11 +9735,11 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>Calories/33cl</source>
-        <translation>Calorias/33cl</translation>
+        <translation>Calorias/330 ml</translation>
     </message>
     <message>
         <source>Calories/12oz</source>
-        <translation>Calorias/12oz</translation>
+        <translation>Calorias/12 onças</translation>
     </message>
     <message>
         <source>Change Expected Wort Clarity</source>
@@ -9766,7 +9766,7 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>Batch Size</source>
-        <translation>Volume do lote</translation>
+        <translation>Volume do Lote</translation>
     </message>
     <message>
         <source>Boil Size</source>
@@ -9818,7 +9818,7 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>Mashed</source>
-        <translation>Mosturação</translation>
+        <translation>Mostura</translation>
     </message>
     <message>
         <source>Late</source>
@@ -9882,7 +9882,7 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>Mash</source>
-        <translation>Mosto</translation>
+        <translation>Mostura</translation>
     </message>
     <message>
         <source>Temp</source>
@@ -9926,7 +9926,7 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>Eff into BK</source>
-        <translation>Eficiência da tina de fervura</translation>
+        <translation>Eficiência da panela de fervura</translation>
     </message>
     <message>
         <source>Projected OG</source>
@@ -10002,7 +10002,7 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>Miscs</source>
-        <translation>Diversos</translation>
+        <translation>Adjuntos</translation>
     </message>
     <message>
         <source>Yeasts</source>
@@ -10010,11 +10010,11 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>Estimated calories (per 33 cl)</source>
-        <translation>Calorias estimadas (por 330ml)</translation>
+        <translation>Calorias estimadas (por 330 ml)</translation>
     </message>
     <message>
         <source>Estimated calories (per 12 oz)</source>
-        <translation>Calorias estimadas (por 355ml)</translation>
+        <translation>Calorias estimadas (por 12 onças)</translation>
     </message>
     <message>
         <source>Bitterness</source>
@@ -10375,11 +10375,11 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     <name>ScaleRecipeEquipmentPage</name>
     <message>
         <source>Select Equipment</source>
-        <translation>Selecione o equipamento</translation>
+        <translation>Selecionar Equipamento</translation>
     </message>
     <message>
         <source>The recipe will be scaled to match the batch size and efficiency of the selected equipment</source>
-        <translation>A receita será redimensionada para corresponder ao volume e eficiência do equipamento selecionado</translation>
+        <translation>A receita será redimensionada para corresponder ao volume do lote e à eficiência do equipamento selecionado</translation>
     </message>
     <message>
         <source>New Equipment</source>
@@ -10387,7 +10387,7 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>New Efficiency (%)</source>
-        <translation>Nova Eficiência</translation>
+        <translation>Nova Eficiência (%)</translation>
     </message>
 </context>
 <context>
@@ -10398,7 +10398,7 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>This wizard will help you scale a recipe to another size or efficiency.  Select another equipment with the new batch size and/or efficiency and the wizard will scale the recipe ingredients automatically.</source>
-        <translation>Este assistente ajuda você a escalonar uma receita para outro volume ou eficiência.  Selecione outro equipamento com o novo volume do lote e/ou eficiência, e o assistente escalonará os ingredientes da receita automaticamente.</translation>
+        <translation>Este assistente ajuda você a redimensionar uma receita para outro volume ou eficiência.  Selecione outro equipamento com o novo volume do lote e/ou eficiência, e o assistente redimensionará os ingredientes da receita automaticamente.</translation>
     </message>
 </context>
 <context>
@@ -10717,7 +10717,7 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     <name>StockPurchaseMiscEditor</name>
     <message>
         <source>Misc Stock Purchase Editor</source>
-        <translation>Editor de Compra de Estoque de Diversos</translation>
+        <translation>Editor de Compra de Estoque de Adjunto</translation>
     </message>
 </context>
 <context>
@@ -11049,7 +11049,7 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>Stop Alarm</source>
-        <translation>Parar alarme</translation>
+        <translation>Parar Alarme</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -11111,7 +11111,7 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>Limit Alarm Ring Time </source>
-        <translation>Limitar Tempo de Alarme</translation>
+        <translation>Limitar Tempo de Alarme </translation>
     </message>
     <message>
         <source>Alarm Ring Time (secs):</source>
@@ -11127,7 +11127,7 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>KNOCKOUT</source>
-        <translation>KNOCKOUT</translation>
+        <translation>FIM DA FERVURA</translation>
     </message>
     <message>
         <source>Active Timers</source>
@@ -13554,7 +13554,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>Recommend Mash</source>
-        <translation>Mosturação Recomendada</translation>
+        <translation>Mostura Recomendada</translation>
     </message>
     <message>
         <source>Recommend this be mashed</source>
@@ -14738,7 +14738,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>Miscs</source>
-        <translation>Diversos</translation>
+        <translation>Adjuntos</translation>
     </message>
     <message>
         <source>Yeasts</source>
@@ -14866,19 +14866,19 @@ Opcionais</translation>
     </message>
     <message>
         <source>Miscellaneous</source>
-        <translation>Diversos</translation>
+        <translation>Adjuntos</translation>
     </message>
     <message>
         <source>Add misc</source>
-        <translation>Adicionar item diverso</translation>
+        <translation>Adicionar Adjunto</translation>
     </message>
     <message>
         <source>Remove selected misc</source>
-        <translation>Remover item diverso selecionado</translation>
+        <translation>Remover Adjunto Selecionado</translation>
     </message>
     <message>
         <source>Edit selected misc</source>
-        <translation>Editar item diverso selecionado</translation>
+        <translation>Editar Adjunto Selecionado</translation>
     </message>
     <message>
         <source>Yeast</source>
@@ -14898,7 +14898,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>Mash</source>
-        <translation>Mosto</translation>
+        <translation>Mostura</translation>
     </message>
     <message>
         <source>Add mash step</source>
@@ -15066,7 +15066,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>&amp;Scale Recipe</source>
-        <translation>&amp;Escalonamento da Receita</translation>
+        <translation>&amp;Redimensionar Receita</translation>
     </message>
     <message>
         <source>Recipe to Clipboard as &amp;Text</source>
@@ -15086,7 +15086,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>Restore Database</source>
-        <translation>Restaurar banco de dados</translation>
+        <translation>Restaurar Banco de Dados</translation>
     </message>
     <message>
         <source>&amp;Copy Recipe</source>
@@ -15230,7 +15230,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>M&amp;iscs</source>
-        <translation>&amp;Diversos</translation>
+        <translation>&amp;Adjuntos</translation>
     </message>
     <message>
         <source>&amp;Print and preview</source>
@@ -16293,7 +16293,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>Temp to which the hydrometer is calibrated</source>
-        <translation type="vanished">Temperatura de calibragem do hidrômetro</translation>
+        <translation type="vanished">Temperatura de calibragem do densímetro</translation>
     </message>
     <message>
         <source>-or-</source>
@@ -16663,11 +16663,11 @@ Opcionais</translation>
     </message>
     <message>
         <source>Mash Hop (%)</source>
-        <translation>Mosto Lupulado (%)</translation>
+        <translation>Lúpulo na Mostura (%)</translation>
     </message>
     <message>
         <source>First Wort (%)</source>
-        <translation>Primeiro mosto (%)</translation>
+        <translation>Primeiro Mosto (%)</translation>
     </message>
     <message>
         <source>Databases</source>
@@ -16675,11 +16675,11 @@ Opcionais</translation>
     </message>
     <message>
         <source>Engines</source>
-        <translation>Mecanismos</translation>
+        <translation>Motores</translation>
     </message>
     <message>
         <source>RDBMS Engine</source>
-        <translation>Mecanismo RDBMS</translation>
+        <translation>Motor de SGBD</translation>
     </message>
     <message>
         <source>Test Connection</source>
@@ -16723,39 +16723,39 @@ Opcionais</translation>
     </message>
     <message>
         <source>Data Directory</source>
-        <translation>Diretório de dados</translation>
+        <translation>Diretório de Dados</translation>
     </message>
     <message>
         <source>Backup Directory</source>
-        <translation>Diretório de backup</translation>
+        <translation>Diretório de Cópias de Segurança</translation>
     </message>
     <message>
         <source>Number of Backups</source>
-        <translation>Número de backups</translation>
+        <translation>Número de Cópias de Segurança</translation>
     </message>
     <message>
         <source>Frequency of Backups</source>
-        <translation>Frequência de backups</translation>
+        <translation>Frequência das Cópias de Segurança</translation>
     </message>
     <message>
         <source>PostgresSQL&apos;s host name or IP address</source>
-        <translation>Nome do host ou endereço IP do PostgresSQL</translation>
+        <translation>Nome do host ou endereço IP do PostgreSQL</translation>
     </message>
     <message>
         <source>Port the PostgreSQL is listening on</source>
-        <translation>Porta na qual o PostgresSQL está escutando</translation>
+        <translation>Porta em que o PostgreSQL está escutando</translation>
     </message>
     <message>
         <source>The schema containing the database</source>
-        <translation>O esquema contendo o banco de dados</translation>
+        <translation>O esquema que contém o banco de dados</translation>
     </message>
     <message>
         <source>User with create/delete table access</source>
-        <translation>Usuário com acesso a criar/deletar tabelas</translation>
+        <translation>Usuário com permissão para criar/excluir tabelas</translation>
     </message>
     <message>
         <source>Password for the user</source>
-        <translation>Senha para o usuário</translation>
+        <translation>Senha do usuário</translation>
     </message>
     <message>
         <source>The name of the database</source>
@@ -16767,11 +16767,11 @@ Opcionais</translation>
     </message>
     <message>
         <source>Where to save your backups</source>
-        <translation>Onde salvar os backups</translation>
+        <translation>Onde salvar as cópias de segurança</translation>
     </message>
     <message>
         <source>Number of backups to keep: -1 means never remove, 0 means never backup</source>
-        <translation>Número de backups a manter: -1 significa nunca remover, 0 significa nunca fazer backup</translation>
+        <translation>Número de cópias de segurança a manter: -1 significa nunca remover, 0 significa nunca fazer cópia de segurança</translation>
     </message>
     <message>
         <source>Logging</source>
@@ -17034,7 +17034,7 @@ Somente mIBU e SMPH dão IBUs para adições de whirlpool e hop stand, usando as
     </message>
     <message>
         <source># Vials/Smack Packs Pitched</source>
-        <translation># Frascos/SmackPacks lançados</translation>
+        <translation># Frascos/pacotes lançados</translation>
     </message>
     <message>
         <source>Output</source>
@@ -17046,7 +17046,7 @@ Somente mIBU e SMPH dão IBUs para adições de whirlpool e hop stand, usando as
     </message>
     <message>
         <source># Vials/Smack Packs w/o Starter</source>
-        <translation># Frascos/SmackPacks sem starter</translation>
+        <translation># Frascos/pacotes sem starter</translation>
     </message>
     <message>
         <source>Dry Yeast</source>
@@ -17070,7 +17070,7 @@ Somente mIBU e SMPH dão IBUs para adições de whirlpool e hop stand, usando as
     </message>
     <message>
         <source>Production date (Best By date less three months)</source>
-        <translation>Data de produção (Melhor por data menos três meses)</translation>
+        <translation>Data de produção (data de validade menos três meses)</translation>
     </message>
     <message>
         <source>Estimated viability of the yeast</source>
@@ -17078,7 +17078,7 @@ Somente mIBU e SMPH dão IBUs para adições de whirlpool e hop stand, usando as
     </message>
     <message>
         <source>Desired pitch rate</source>
-        <translation>Contagem desejada</translation>
+        <translation>Taxa de inoculação desejada</translation>
     </message>
     <message>
         <source>Number of vials/smack packs added to starter</source>
@@ -17090,15 +17090,15 @@ Somente mIBU e SMPH dão IBUs para adições de whirlpool e hop stand, usando as
     </message>
     <message>
         <source>How many smack packs or vials required to reach pitch rate</source>
-        <translation>Quantos pacotes ou frascos são necessários para atingir a contagem</translation>
+        <translation>Quantos pacotes ou frascos são necessários para atingir a taxa de inoculação</translation>
     </message>
     <message>
         <source>Amount of dry yeast needed to reach pitch rate</source>
-        <translation>Quantidade de levedura seca necessária para atingir a contagem</translation>
+        <translation>Quantidade de levedura seca necessária para atingir a taxa de inoculação</translation>
     </message>
     <message>
         <source>Starter size to reach pitch rate</source>
-        <translation>Volume do starter para atingir a contagem</translation>
+        <translation>Volume do starter para atingir a taxa de inoculação</translation>
     </message>
     <message>
         <source>How this compares with the yeast in the current recipe</source>
@@ -17121,7 +17121,7 @@ Somente mIBU e SMPH dão IBUs para adições de whirlpool e hop stand, usando as
     </message>
     <message>
         <source>Amount of beer to prime</source>
-        <translation>Quantidade de cerveja para preparar</translation>
+        <translation>Quantidade de cerveja para o priming</translation>
     </message>
     <message>
         <source>Beer Temperature</source>
@@ -17153,7 +17153,7 @@ Somente mIBU e SMPH dão IBUs para adições de whirlpool e hop stand, usando as
     </message>
     <message>
         <source>Dry Malt Extract</source>
-        <translation>Extrair Malte Seco</translation>
+        <translation>Extrato de Malte Seco</translation>
     </message>
     <message>
         <source>Output</source>
@@ -17161,11 +17161,11 @@ Somente mIBU e SMPH dão IBUs para adições de whirlpool e hop stand, usando as
     </message>
     <message>
         <source>Prime with</source>
-        <translation>Escorvar com</translation>
+        <translation>Fazer priming com</translation>
     </message>
     <message>
         <source>How much priming ingredient to use</source>
-        <translation>Quanto ingrediente escorvado para usar</translation>
+        <translation>Quantidade de ingrediente a usar no priming</translation>
     </message>
     <message>
         <source>Calculate</source>
@@ -17356,7 +17356,7 @@ Somente mIBU e SMPH dão IBUs para adições de whirlpool e hop stand, usando as
     </message>
     <message>
         <source>Calories/12oz</source>
-        <translation>Calorias/12oz</translation>
+        <translation>Calorias/12 onças</translation>
     </message>
     <message>
         <source>1.0</source>
@@ -17490,7 +17490,7 @@ Somente mIBU e SMPH dão IBUs para adições de whirlpool e hop stand, usando as
     </message>
     <message>
         <source>Water Agents (Miscellaneous)</source>
-        <translation>Corretores de Água (Diversos)</translation>
+        <translation>Corretores de Água (Adjuntos)</translation>
     </message>
     <message>
         <source>Add a water agent</source>
@@ -17581,7 +17581,7 @@ Somente mIBU e SMPH dão IBUs para adições de whirlpool e hop stand, usando as
     </message>
     <message>
         <source>Refractive Index</source>
-        <translation>Índice de refração</translation>
+        <translation>Índice de Refração</translation>
     </message>
     <message>
         <source>Real Extract (Plato)</source>
@@ -18150,7 +18150,7 @@ Somente mIBU e SMPH dão IBUs para adições de whirlpool e hop stand, usando as
     </message>
     <message>
         <source>Target Mash Temperature</source>
-        <translation>Temperatura alvo da mostura</translation>
+        <translation>Temperatura Alvo da Mostura</translation>
     </message>
     <message>
         <source>Weight of Grain</source>
@@ -18162,7 +18162,7 @@ Somente mIBU e SMPH dão IBUs para adições de whirlpool e hop stand, usando as
     </message>
     <message>
         <source>Mash Infusion</source>
-        <translation>Infusão do Mosto</translation>
+        <translation>Infusão da Mostura</translation>
     </message>
     <message>
         <source>Total Volume of Water</source>
@@ -18174,7 +18174,7 @@ Somente mIBU e SMPH dão IBUs para adições de whirlpool e hop stand, usando as
     </message>
     <message>
         <source>Actual Mash Temperature</source>
-        <translation>Temperatura Atual do Mosto</translation>
+        <translation>Temperatura Atual da Mostura</translation>
     </message>
     <message>
         <source>Infusion Water Temperature</source>
@@ -18194,7 +18194,7 @@ Somente mIBU e SMPH dão IBUs para adições de whirlpool e hop stand, usando as
     </message>
     <message>
         <source>Note: This calculator assumes a preheated mash tun.</source>
-        <translation>Nota: esse cálculo assume um tonel de mosto pré-aquecido</translation>
+        <translation>Nota: esse cálculo assume uma tina de mostura pré-aquecida</translation>
     </message>
 </context>
 <context>

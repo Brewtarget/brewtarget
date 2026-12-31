@@ -40,7 +40,7 @@ Responder que sim não altera nem remove nada do que você já tem.
 
 === Ingredientes, receitas e o que é compartilhado
 
-Fermentáveis, lúpulos, ingredientes diversos, leveduras, estilos, equipamentos e perfis de água são guardados cada um
+Fermentáveis, lúpulos, adjuntos, leveduras, estilos, equipamentos e perfis de água são guardados cada um
 uma única vez, e as receitas fazem referência a eles.  Assim, quando você acrescenta Maris Otter a uma receita, a
 receita não ganha uma cópia própria do Maris Otter: ela ganha um *acréscimo* dele.  O acréscimo guarda o que é
 específico da receita -- a quantidade e o momento em que entra -- enquanto todo o resto (rendimento, cor, alfa-ácido
