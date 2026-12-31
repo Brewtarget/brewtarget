@@ -17,7 +17,7 @@ A janela principal tem três partes.
   Dê um duplo clique em uma receita para abri-la, ou em qualquer outro item para editá-lo.  Você também pode arrastar
   itens para a receita (à direita) para usá-los nela.
 * No canto superior direito ficam as abas sobre a receita como um todo: *Receita* (os números principais), *Extras*,
-  *Notas*, *Água* e *Dia de Confecção de Cerveja*.  Depois que você brassar uma receita, há também uma aba para cada registro de
+  *Notas*, *Água* e *Dia de Brassagem*.  Depois que você brassar uma receita, há também uma aba para cada registro de
   brassagem.
 * No canto inferior direito ficam as abas das partes da receita: *Fermentáveis*, *Lúpulos*, *Adjuntos*, *Levedura*,
   *Mostura*, *Fervura* e *Fermentação*.
@@ -241,13 +241,13 @@ image::screenshots/recipeTabDone.png["A aba Receita da receita pronta",pdfwidth=
 
 Em *Volume do Lote*, há dois números para o volume *No fermentador*: *Alvo* é o que você pretende, e *Calculado* é o
 que o equipamento e a receita realmente dariam.  Se eles diferirem em mais de 5%, aparece um sinal de aviso ao lado
-de *Calculado*: ajuste o volume de pré-fervura, a água de mostura ou a água de complemento.  *Em garrafas/barris* é o
+de *Calculado*: ajuste o volume de pré-fervura, a água de mostura ou a água de complemento.  *Nas garrafas/barris* é o
 que você pode esperar envasar: o volume alvo, menos o que fica no fermentador (inclusive com eventuais dry hops) e em
 qualquer recipiente de maturação ou envase.
 
 === Dia de brassagem
 
-Na aba *Dia de Confecção de Cerveja*, clique em btn:[Gerar Instruções] para obter a lista, passo a passo, do que fazer no dia,
+Na aba *Dia de Brassagem*, clique em btn:[Gerar Instruções] para obter a lista, passo a passo, do que fazer no dia,
 calculada a partir da receita.  Você pode editar, acrescentar, remover e reordenar as etapas.
 
 Para imprimir a receita ou as instruções do dia de brassagem, ou salvá-las em PDF ou HTML, use

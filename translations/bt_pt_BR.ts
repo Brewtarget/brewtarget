@@ -5405,7 +5405,7 @@ Se precisar de ajuda, abra um chamado em %1</translation>
     </message>
     <message>
         <source>Sparge Temperature</source>
-        <translation>Temperatura de Aspersão</translation>
+        <translation>Temperatura de Lavagem</translation>
     </message>
     <message>
         <source>Tun Temperature</source>
@@ -5441,7 +5441,7 @@ Se precisar de ajuda, abra um chamado em %1</translation>
     </message>
     <message>
         <source>Sparge pH</source>
-        <translation>pH de aspersão</translation>
+        <translation>pH de lavagem</translation>
     </message>
 </context>
 <context>
@@ -5456,11 +5456,11 @@ Se precisar de ajuda, abra um chamado em %1</translation>
     </message>
     <message>
         <source>Batch Sparge %1</source>
-        <translation>Aspersão em Lote %1</translation>
+        <translation>Lavagem em Lote %1</translation>
     </message>
     <message>
         <source>Fly Sparge</source>
-        <translation>Aspersão Contínua</translation>
+        <translation>Lavagem Contínua</translation>
     </message>
     <message>
         <source>There are no mash steps.</source>
@@ -5492,7 +5492,7 @@ Se precisar de ajuda, abra um chamado em %1</translation>
     </message>
     <message>
         <source>Sparge steps must come after all the other steps.</source>
-        <translation>As etapas de aspersão devem vir depois de todas as outras etapas.</translation>
+        <translation>As etapas de lavagem devem vir depois de todas as outras etapas.</translation>
     </message>
     <message>
         <source>The mash thickness must be positive.</source>
@@ -5504,7 +5504,7 @@ Se precisar de ajuda, abra um chamado em %1</translation>
     </message>
     <message>
         <source>With no sparge, this step has to make up the total water needed (%1), but the other steps already add %2.</source>
-        <translation>Sem aspersão, esta etapa tem de completar o total de água necessário (%1), mas as outras etapas já adicionam %2.</translation>
+        <translation>Sem lavagem, esta etapa tem de completar o total de água necessário (%1), mas as outras etapas já adicionam %2.</translation>
     </message>
     <message>
         <source>Cannot reach %1 with water at %2.</source>
@@ -5544,7 +5544,7 @@ Se precisar de ajuda, abra um chamado em %1</translation>
     </message>
     <message>
         <source>With no sparge, this step has to add the rest of the water needed.  Try having a sparge, or more water in the earlier steps.</source>
-        <translation>Sem aspersão, esta etapa tem de adicionar o resto da água necessária.  Experimente fazer uma aspersão ou usar mais água nas etapas anteriores.</translation>
+        <translation>Sem lavagem, esta etapa tem de adicionar o resto da água necessária.  Experimente fazer uma lavagem ou usar mais água nas etapas anteriores.</translation>
     </message>
     <message>
         <source>Try a thicker mash (ie less water).</source>
@@ -5588,19 +5588,19 @@ Se precisar de ajuda, abra um chamado em %1</translation>
     </message>
     <message>
         <source>There is no water left for sparging: the total water needed is %1, but the mash steps already add %2%3.  You will collect more wort than needed.  Try a thicker mash (ie less water).</source>
-        <translation>Não sobra água para a aspersão: o total de água necessário é %1, mas as etapas de mostura já adicionam %2%3.  Você coletará mais mosto do que o necessário.  Experimente uma mostura mais espessa (ou seja, menos água).</translation>
+        <translation>Não sobra água para a lavagem: o total de água necessário é %1, mas as etapas de mostura já adicionam %2%3.  Você coletará mais mosto do que o necessário.  Experimente uma mostura mais espessa (ou seja, menos água).</translation>
     </message>
     <message>
         <source> and the pinned sparge amounts add %1</source>
-        <translation> e as quantidades fixadas de aspersão adicionam %1</translation>
+        <translation> e as quantidades fixadas de lavagem adicionam %1</translation>
     </message>
     <message>
         <source>The mash and sparge water add up to %1, but %2 is needed in total.</source>
-        <translation>A água de mostura e de aspersão somam %1, mas são necessários %2 no total.</translation>
+        <translation>A água de mostura e de lavagem somam %1, mas são necessários %2 no total.</translation>
     </message>
     <message>
         <source>The sparge water temperature is pinned, but has not been set.</source>
-        <translation>A temperatura da água de aspersão está fixada, mas não foi definida.</translation>
+        <translation>A temperatura da água de lavagem está fixada, mas não foi definida.</translation>
     </message>
     <message>
         <source>%1 of water at %2 will give a grain bed temperature of %3 rather than %4.</source>
@@ -5612,11 +5612,11 @@ Se precisar de ajuda, abra um chamado em %1</translation>
     </message>
     <message>
         <source>Even with boiling water, the grain bed will only reach %1 rather than %2.  This is usually fine for a batch sparge, but you could use fewer batches (ie more water per batch) or a lower sparge temperature.</source>
-        <translation>Mesmo com água fervente, o leito de grãos só atingirá %1 em vez de %2.  Normalmente isso não é problema numa aspersão em lote, mas você pode usar menos lotes (ou seja, mais água por lote) ou uma temperatura de aspersão mais baixa.</translation>
+        <translation>Mesmo com água fervente, o leito de grãos só atingirá %1 em vez de %2.  Normalmente isso não é problema numa lavagem em lote, mas você pode usar menos lotes (ou seja, mais água por lote) ou uma temperatura de lavagem mais baixa.</translation>
     </message>
     <message>
         <source>The sparge water would need to be at %1, which is above boiling point (%2).  Try a lower sparge temperature or more sparge water.</source>
-        <translation>A água de aspersão precisaria estar a %1, acima do ponto de ebulição (%2).  Experimente uma temperatura de aspersão mais baixa ou mais água de aspersão.</translation>
+        <translation>A água de lavagem precisaria estar a %1, acima do ponto de ebulição (%2).  Experimente uma temperatura de lavagem mais baixa ou mais água de lavagem.</translation>
     </message>
     <message>
         <source>No amount is set.</source>
@@ -5628,7 +5628,7 @@ Se precisar de ajuda, abra um chamado em %1</translation>
     </message>
     <message>
         <source>Souring wort (ie kettle souring) steps must come after all the other steps, including any sparge steps.</source>
-        <translation>As etapas de acidificação do mosto (ou seja, kettle souring) devem vir depois de todas as outras etapas, inclusive as de aspersão.</translation>
+        <translation>As etapas de acidificação do mosto (ou seja, kettle souring) devem vir depois de todas as outras etapas, inclusive as de lavagem.</translation>
     </message>
 </context>
 <context>
@@ -5670,15 +5670,15 @@ Se precisar de ajuda, abra um chamado em %1</translation>
     <name>MashEditor</name>
     <message>
         <source>No sparge</source>
-        <translation>Sem aspersão</translation>
+        <translation>Sem lavagem</translation>
     </message>
     <message>
         <source>Batch sparge</source>
-        <translation>Aspersão em lote</translation>
+        <translation>Lavagem em lote</translation>
     </message>
     <message>
         <source>Fly sparge</source>
-        <translation>Aspersão contínua</translation>
+        <translation>Lavagem contínua</translation>
     </message>
     <message>
         <source>Recipe is locked</source>
@@ -5769,11 +5769,11 @@ Deseja fazer uma cópia desta mostura para essa receita, de modo a não afetar m
     </message>
     <message>
         <source>Normal (Fly) Sparge</source>
-        <translation>Aspersão Normal (Contínua)</translation>
+        <translation>Lavagem Normal (Contínua)</translation>
     </message>
     <message>
         <source>Batch Sparge (Drain Mash Tun)</source>
-        <translation>Aspersão em Lote (Drenar a Tina de Mostura)</translation>
+        <translation>Lavagem em Lote (Drenar a Tina de Mostura)</translation>
     </message>
     <message>
         <source>Souring Mash</source>
@@ -9107,7 +9107,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Percentage reverse-osmosis water in sparge</source>
-        <translation>Porcentagem de água de osmose reversa na aspersão</translation>
+        <translation>Porcentagem de água de osmose reversa na lavagem</translation>
     </message>
     <message>
         <source>Put %1 %2 into fermentor%3.</source>
@@ -9178,7 +9178,7 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>Treat Mash and Sparge Water Separately</source>
-        <translation>Tratar Separadamente a Água de Mostura e a de Aspersão</translation>
+        <translation>Tratar Separadamente a Água de Mostura e a de Lavagem</translation>
     </message>
     <message>
         <source>%1 for %2</source>
@@ -13367,7 +13367,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>The water that has to be below the false bottom (or malt pipe / basket) before the grain is covered, but which drains out with the wort and so is NOT lost.  (It is part of the Total Capacity of the mash tun or, if there is no mash tun, of the kettle.)  This is common in all-in-one systems -- eg about 3.5 liters for a Grainfather G30.  It is added to the strike water, so the mash thickness you choose applies just to the grain bed, and it is taken off the sparge water, so the total water needed does not change.  Leave at 0 if there is no such space (eg brew in a bag without a false bottom).  Other software calls this, eg, &quot;Mash-Tun Deadspace&quot; (Brewfather) or &quot;Mash Tun Addition&quot; (BeerSmith).</source>
-        <translation>A água que precisa estar abaixo do fundo falso (ou do cesto de malte) antes de os grãos ficarem cobertos, mas que é drenada junto com o mosto e, portanto, NÃO é perdida.  (Faz parte da Capacidade Total da tina de mostura ou, se não houver tina de mostura, da panela.)  É comum em sistemas tudo-em-um -- por exemplo, cerca de 3,5 litros num Grainfather G30.  É somada à água inicial, de modo que a espessura de mostura escolhida se aplica apenas ao leito de grãos, e é descontada da água de aspersão, de modo que o total de água necessário não muda.  Deixe em 0 se não houver esse espaço (por exemplo, BIAB sem fundo falso).  Outros programas chamam isto, por exemplo, de &quot;Mash-Tun Deadspace&quot; (Brewfather) ou &quot;Mash Tun Addition&quot; (BeerSmith).</translation>
+        <translation>A água que precisa estar abaixo do fundo falso (ou do cesto de malte) antes de os grãos ficarem cobertos, mas que é drenada junto com o mosto e, portanto, NÃO é perdida.  (Faz parte da Capacidade Total da tina de mostura ou, se não houver tina de mostura, da panela.)  É comum em sistemas tudo-em-um -- por exemplo, cerca de 3,5 litros num Grainfather G30.  É somada à água inicial, de modo que a espessura de mostura escolhida se aplica apenas ao leito de grãos, e é descontada da água de lavagem, de modo que o total de água necessário não muda.  Deixe em 0 se não houver esse espaço (por exemplo, BIAB sem fundo falso).  Outros programas chamam isto, por exemplo, de &quot;Mash-Tun Deadspace&quot; (Brewfather) ou &quot;Mash Tun Addition&quot; (BeerSmith).</translation>
     </message>
     <message>
         <source>How much water is permanently lost to each unit of weight of grain during mashing (ie the water the spent grain retains).  This is separate from Foundation Water and Mash Tun Loss, which are about the vessel rather than the grain.  (For an all-in-one system, anything that does not drain from the malt pipe should be included here.)  The default value is about 1.085 liters per kilogram (0.13 US gallons per pound), which is typical for a conventional mash tun.  For an all-in-one system with a malt pipe, about 0.8 liters per kilogram is more typical, and for brew in a bag with the bag squeezed, about 0.66 liters per kilogram.  It can fluctuate due to the fineness of your grind, how well the grain is drained, the malt, and other factors.  Pressing the &quot;Default Absorption&quot; button will reset the value to the default.</source>
@@ -15758,7 +15758,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>Sparge</source>
-        <translation>Aspersão</translation>
+        <translation>Lavagem</translation>
     </message>
     <message>
         <source>Batches</source>
@@ -15766,7 +15766,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>Number of batch sparges</source>
-        <translation>Número de aspersões em lote</translation>
+        <translation>Número de lavagens em lote</translation>
     </message>
     <message>
         <source>Calculate</source>
@@ -15782,7 +15782,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>Change the amounts and temperatures of the strike water and other infusions, the amounts of any decoctions, and the amounts and temperatures of sparge water, to suit this recipe&apos;s grain bill and equipment.  Values you have pinned in a step are not changed.</source>
-        <translation>Altera as quantidades e temperaturas da água inicial e das outras infusões, as quantidades de eventuais decocções e as quantidades e temperaturas da água de aspersão, de acordo com os grãos e o equipamento desta receita.  Os valores que você fixou numa etapa não são alterados.</translation>
+        <translation>Altera as quantidades e temperaturas da água inicial e das outras infusões, as quantidades de eventuais decocções e as quantidades e temperaturas da água de lavagem, de acordo com os grãos e o equipamento desta receita.  Os valores que você fixou numa etapa não são alterados.</translation>
     </message>
     <message>
         <source>Used as the target grain bed temperature for new sparge steps when adjusting the mash.  It is better to set this on the sparge step itself.</source>
@@ -15790,7 +15790,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>How the grain will be rinsed after the mash.  Changing this and clicking Auto-Adjust replaces any existing sparge steps.</source>
-        <translation>Como os grãos serão lavados após a mostura.  Alterar isto e clicar em Ajuste Automático substitui as etapas de aspersão existentes.</translation>
+        <translation>Como os grãos serão lavados após a mostura.  Alterar isto e clicar em Ajuste Automático substitui as etapas de lavagem existentes.</translation>
     </message>
     <message>
         <source>Auto-Adjust</source>
@@ -15814,7 +15814,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>Volume of strike water per mass of grain (not counting any water that sits below the grain bed) to aim for when adjusting the mash.  Most often around 2.5 to 3.2 L/kg (1.2 to 1.5 qt/lb).  Not used if there is no sparge, as then all the water goes in the mash, nor if the amount of strike water is pinned.  The Water:Grain column in the table of steps shows what the steps actually give.</source>
-        <translation>Volume de água inicial por massa de grãos (sem contar a água que fica abaixo do leito de grãos) a ser buscado ao ajustar a mostura.  Normalmente fica em torno de 2,5 a 3,2 L/kg (1,2 a 1,5 qt/lb).  Não é usado se não houver aspersão, pois então toda a água vai para a mostura, nem se a quantidade de água inicial estiver fixada.  A coluna Água:Grão da tabela de etapas mostra o que as etapas realmente dão.</translation>
+        <translation>Volume de água inicial por massa de grãos (sem contar a água que fica abaixo do leito de grãos) a ser buscado ao ajustar a mostura.  Normalmente fica em torno de 2,5 a 3,2 L/kg (1,2 a 1,5 qt/lb).  Não é usado se não houver lavagem, pois então toda a água vai para a mostura, nem se a quantidade de água inicial estiver fixada.  A coluna Água:Grão da tabela de etapas mostra o que as etapas realmente dão.</translation>
     </message>
     <message>
         <source>General</source>
@@ -17414,7 +17414,7 @@ Somente mIBU e SMPH dão IBUs para adições de whirlpool e hop stand, usando as
     </message>
     <message>
         <source>% RO in Sparge</source>
-        <translation>% OR na Aspersão</translation>
+        <translation>% OR na Lavagem</translation>
     </message>
     <message>
         <source>Target Profile</source>
@@ -17526,7 +17526,7 @@ Somente mIBU e SMPH dão IBUs para adições de whirlpool e hop stand, usando as
     </message>
     <message>
         <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.</source>
-        <translation>Como você adiciona sais e ácido à água cervejeira. Se você trata toda a água (de mostura e de aspersão) junta no início da brassagem, cada corretor de água vai para a água toda. Se você trata a água de mostura e a de aspersão separadamente, cada corretor de água vai para onde a adição indica: Mostura sem etapa (ou com uma etapa que não seja de aspersão) é a água de mostura, Mostura com uma etapa de aspersão é a água de aspersão, e Fervura é a panela. O perfil final da água é o mesmo nos dois casos, mas só o que está na água de mostura afeta o pH da mostura. Ao tratar a água separadamente, o Ajuste Automático divide cada sal entre a água de mostura e a de aspersão conforme a quantidade de cada uma.</translation>
+        <translation>Como você adiciona sais e ácido à água cervejeira. Se você trata toda a água (de mostura e de lavagem) junta no início da brassagem, cada corretor de água vai para a água toda. Se você trata a água de mostura e a de lavagem separadamente, cada corretor de água vai para onde a adição indica: Mostura sem etapa (ou com uma etapa que não seja de lavagem) é a água de mostura, Mostura com uma etapa de lavagem é a água de lavagem, e Fervura é a panela. O perfil final da água é o mesmo nos dois casos, mas só o que está na água de mostura afeta o pH da mostura. Ao tratar a água separadamente, o Ajuste Automático divide cada sal entre a água de mostura e a de lavagem conforme a quantidade de cada uma.</translation>
     </message>
     <message>
         <source>Treat all water together at start of brew</source>
@@ -17534,7 +17534,7 @@ Somente mIBU e SMPH dão IBUs para adições de whirlpool e hop stand, usando as
     </message>
     <message>
         <source>Treat mash and sparge water separately</source>
-        <translation>Tratar separadamente a água de mostura e a de aspersão</translation>
+        <translation>Tratar separadamente a água de mostura e a de lavagem</translation>
     </message>
 </context>
 <context>

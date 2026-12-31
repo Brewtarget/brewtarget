@@ -165,7 +165,7 @@ A mostura aquecida diretamente, por exemplo em um sistema tudo-em-um.
 *Decocção*::
 Parte da mostura retirada, fervida e devolvida, para elevar a temperatura do restante.
 
-*Aspersão Normal (Contínua)* e *Aspersão em Lote (Drenar a Tina de Mostura)*::
+*Lavagem Normal (Contínua)* e *Lavagem em Lote (Drenar a Tina de Mostura)*::
 A lavagem do grão.  Essas etapas em geral são acrescentadas pelo Ajuste Automático, conforme o método de *Lavagem*
 que você escolhe no editor de mostura.  Uma mostura sem etapas de lavagem é uma mostura sem lavagem (ou de volume
 completo): toda a água entra como infusões.
