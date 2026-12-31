@@ -122,7 +122,9 @@ antes de fechar o catálogo.  (Como alternativa, arraste fermentáveis da árvor
 Para a Best Bitter, acrescente Maris Otter e um malte cristal médio, por exemplo *Caramel/Crystal Malt – 60L*.  Os
 novos acréscimos começam sem quantidade, então dê um duplo clique na coluna *Quantidade* para definir uma.  À medida
 que você faz isso, a OG, a cor e o ABV da aba Receita se atualizam.  Mire em algo como 92% de malte claro e 8% de
-cristal em peso, e ajuste o total para colocar a OG no meio da faixa do estilo.
+cristal em peso, e ajuste o total para colocar a OG no meio da faixa do estilo.  *Total de Fermentáveis*, na aba
+Receita, é o peso total de todos os fermentáveis, e *Grãos na Mostura* é a parte disso que vai para a tina de mostura
+(portanto não açúcares e extratos).
 
 image::screenshots/fermentablesTab.png["A aba Fermentáveis",pdfwidth=100%]
 
@@ -142,7 +144,7 @@ receita.  Para cada acréscimo, defina:
 
 Para a Best Bitter, acrescente Challenger aos 60 minutos para o amargor e East Kent Goldings aos 15 minutos para o
 sabor e o aroma, e ajuste as quantidades para obter cerca de 35 IBU.  A escala *IBU/GU* da aba Receita mostra o quão
-amarga a cerveja vai parecer em relação à sua força.
+amarga a cerveja vai parecer em relação à sua força.  A quantidade total de lúpulos aparece abaixo da tabela.
 
 Confira a coluna *Alfa %* com o pacote, pois ela varia de safra para safra.  O alfa-ácido pertence ao lúpulo, e não à
 receita, então alterá-lo -- aqui ou no editor do lúpulo -- altera-o para todas as receitas que usam aquele lúpulo.
@@ -191,7 +193,9 @@ algo de que ela depende muda, por exemplo se você acrescentar mais grão ou mud
 para uma mostura usada por uma única receita.
 
 Clique em btn:[Salvar] para fechar o editor de mostura.  De volta à aba Mostura, a linha ao lado da lista diz se a
-mostura é compartilhada com outras receitas e se está bloqueada.
+mostura é compartilhada com outras receitas e se está bloqueada.  Mais adiante na mesma linha ficam a quantidade e a
+temperatura da água inicial.  Se esses valores faltarem, ou não servirem para a sua receita (por exemplo porque você
+alterou a lista de grãos, ou a mostura foi montada para outra receita), o {app-name} sugere quais deveriam ser.
 
 *Usar o perfil de mostura no cálculo da FG*, na aba Mostura, faz a estimativa da FG levar em conta as temperaturas e
 a espessura da mostura, de modo que, por exemplo, uma mostura mais quente dê uma FG mais alta.  Sem isso, a FG depende
