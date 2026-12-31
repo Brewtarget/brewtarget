@@ -73,6 +73,8 @@ BrewLogWidget::BrewLogWidget(QWidget *parent) : QWidget(parent) {
    SMART_FIELD_INIT(BrewLogWidget, label_measuredPostBoilVolume     , lineEdit_measuredPostBoilVolume     , BrewLog, PropertyNames::BrewLog::measuredPostBoilVolume_l     , 2);
    SMART_FIELD_INIT(BrewLogWidget, label_measuredPreBoilVolume      , lineEdit_measuredPreBoilVolume      , BrewLog, PropertyNames::BrewLog::measuredPreBoilVolume_l      , 2);
    SMART_FIELD_INIT(BrewLogWidget, label_measuredVolumeIntoFermentor, lineEdit_measuredVolumeIntoFermentor, BrewLog, PropertyNames::BrewLog::measuredVolumeIntoFv_l       , 2);
+   SMART_FIELD_INIT(BrewLogWidget, label_measuredTopUpPreFermentation, lineEdit_measuredTopUpPreFermentation, BrewLog, PropertyNames::BrewLog::measuredTopUpPreFermentation_l, 2);
+   SMART_FIELD_INIT(BrewLogWidget, label_measuredTopUpPreBoil       , lineEdit_measuredTopUpPreBoil       , BrewLog, PropertyNames::BrewLog::measuredTopUpPreBoil_l       , 2);
 //   SMART_FIELD_INIT(BrewLogWidget, label_fermentDate   , lineEdit_fermentDate  , BrewLog, PropertyNames::BrewLog::fermentDate     ); No specialisation for QDateTimeEdit
    SMART_FIELD_INIT(BrewLogWidget, label_expectedOriginalGravity    , lcdnumber_expectedOriginalGravity   , BrewLog, PropertyNames::BrewLog::expectedOriginalGravity_sg   );
    SMART_FIELD_INIT(BrewLogWidget, label_forecastOriginalGravity    , lcdnumber_forecastOriginalGravity   , BrewLog, PropertyNames::BrewLog::forecastOriginalGravity_sg   );
@@ -97,6 +99,8 @@ BrewLogWidget::BrewLogWidget(QWidget *parent) : QWidget(parent) {
    connect(this->lineEdit_measuredOriginalGravity    , &SmartLineEdit::textModified, this, &BrewLogWidget::updateOG                       );
    connect(this->lineEdit_measuredPostBoilVolume     , &SmartLineEdit::textModified, this, &BrewLogWidget::updateMeasuredPostBoilVolume_l );
    connect(this->lineEdit_measuredVolumeIntoFermentor, &SmartLineEdit::textModified, this, &BrewLogWidget::updateVolumeIntoFermentor_l    );
+   connect(this->lineEdit_measuredTopUpPreFermentation, &SmartLineEdit::textModified, this, &BrewLogWidget::updateMeasuredTopUpPreFermentation_l);
+   connect(this->lineEdit_measuredTopUpPreBoil       , &SmartLineEdit::textModified, this, &BrewLogWidget::updateMeasuredTopUpPreBoil_l        );
    connect(this->lineEdit_measuredPitchTemp          , &SmartLineEdit::textModified, this, &BrewLogWidget::updatePitchTemp_c              );
    // NB: activated() is only emitted when the user changes the selection, not when we call setValue() in showChanges()
    connect(this->comboBox_measuredWortClarity, QOverload<int>::of(&QComboBox::activated), this, &BrewLogWidget::updateMeasuredWortClarity);
@@ -162,8 +166,8 @@ void BrewLogWidget::setBrewLog(BrewLog* bNote) {
       connect(this->m_brewLog, &NamedEntity::changed, this, &BrewLogWidget::changed);
 
       // Set the highs and the lows for the lcds
-      this->lcdnumber_computedPreBoilEfficiency->setLowLim (m_brewLog->expectedEfficiency_pct() * lowLimitPct);
-      this->lcdnumber_computedPreBoilEfficiency->setHighLim(m_brewLog->expectedEfficiency_pct() * highLimitPct);
+      this->lcdnumber_computedPreBoilEfficiency->setLowLim (m_brewLog->expectedPreBoilEfficiency_pct() * lowLimitPct);
+      this->lcdnumber_computedPreBoilEfficiency->setHighLim(m_brewLog->expectedPreBoilEfficiency_pct() * highLimitPct);
 
       this->lcdnumber_expectedOriginalGravity->setLowLim (m_brewLog->expectedOriginalGravity_sg() * lowLimitPct);
       this->lcdnumber_expectedOriginalGravity->setHighLim(m_brewLog->expectedOriginalGravity_sg() * highLimitPct);
@@ -207,6 +211,8 @@ void BrewLogWidget::updateMeasuredMashFinalTemp_c()           { if (this->m_brew
 void BrewLogWidget::updateOG()                                { if (this->m_brewLog) { this->m_brewLog->setMeasuredOriginalGravity_sg(this->lineEdit_measuredOriginalGravity    ->getNonOptCanonicalQty());                      } return; }
 void BrewLogWidget::updateMeasuredPostBoilVolume_l()          { if (this->m_brewLog) { this->m_brewLog->setMeasuredPostBoilVolume_l  (this->lineEdit_measuredPostBoilVolume     ->getNonOptCanonicalQty()); this->showChanges(); } return; }
 void BrewLogWidget::updateVolumeIntoFermentor_l()             { if (this->m_brewLog) { this->m_brewLog->setMeasuredVolumeIntoFv_l    (this->lineEdit_measuredVolumeIntoFermentor->getNonOptCanonicalQty()); this->showChanges(); } return; }
+void BrewLogWidget::updateMeasuredTopUpPreFermentation_l()    { if (this->m_brewLog) { this->m_brewLog->setMeasuredTopUpPreFermentation_l(this->lineEdit_measuredTopUpPreFermentation->getOptCanonicalQty()); } return; }
+void BrewLogWidget::updateMeasuredTopUpPreBoil_l()            { if (this->m_brewLog) { this->m_brewLog->setMeasuredTopUpPreBoil_l        (this->lineEdit_measuredTopUpPreBoil        ->getOptCanonicalQty()); } return; }
 void BrewLogWidget::updateMeasuredWortClarity()               { if (this->m_brewLog) { this->m_brewLog->setMeasuredWortClarity       (this->comboBox_measuredWortClarity->getOptValue<Measurement::Qualitative::WortClarity>());                    } return; }
 void BrewLogWidget::updatePitchTemp_c()                       { if (this->m_brewLog) { this->m_brewLog->setMeasuredPitchTemp_c       (this->lineEdit_measuredPitchTemp          ->getNonOptCanonicalQty()); this->showChanges(); } return; }
 void BrewLogWidget::updateFG()                                { if (this->m_brewLog) { this->m_brewLog->setMeasuredFinalGravity_sg   (this->lineEdit_measuredFinalGravity       ->getNonOptCanonicalQty()); this->showChanges(); } return; }
@@ -238,6 +244,8 @@ void BrewLogWidget::showChanges([[maybe_unused]] QString field) {
    this->lineEdit_measuredOriginalGravity    ->setQuantity (m_brewLog->measuredOriginalGravity_sg());
    this->lineEdit_measuredPostBoilVolume     ->setQuantity (m_brewLog->measuredPostBoilVolume_l  ());
    this->lineEdit_measuredVolumeIntoFermentor->setQuantity (m_brewLog->measuredVolumeIntoFv_l    ());
+   this->lineEdit_measuredTopUpPreFermentation->setQuantity (m_brewLog->measuredTopUpPreFermentation_l());
+   this->lineEdit_measuredTopUpPreBoil        ->setQuantity (m_brewLog->measuredTopUpPreBoil_l        ());
    this->lineEdit_measuredPitchTemp          ->setQuantity (m_brewLog->measuredPitchTemp_c       ());
    this->comboBox_measuredWortClarity        ->setValue    (m_brewLog->measuredWortClarity       ());
    this->lineEdit_measuredFinalGravity       ->setQuantity (m_brewLog->measuredFinalGravity_sg   ());

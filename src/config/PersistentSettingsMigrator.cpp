@@ -173,7 +173,7 @@ namespace {
                {"EquipmentTableModel", {"MashTunVolume", "KettleVolume", "FermentorVolume", "BatchSize",
                                         "BoilOffPerHour"}},
                {"MainWindow", {"label_targetBatchSize", "label_finalVolume", "label_packagedVolume",
-                               "label_targetBoilSize", "label_topUpFv", "label_topUpKettle"}},
+                               "label_targetBoilSize", "label_topUpPreFermentation", "label_topUpPreBoil"}},
                {"MashEditor", {"label_totalMashWater"}},
                {"MashStepEditor", {"label_amount"}},
                {"MashStepTableModel", {"Amount", "MashVolume"}},

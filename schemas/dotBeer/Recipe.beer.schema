@@ -155,25 +155,23 @@
       "$ref": "Measurement.beer.schema#/$defs/Acidity"
     },
     //
-    // Not in BeerJSON.  In BeerXML, these are TOP_UP_KETTLE and TOP_UP_WATER on EQUIPMENT.  They are here, rather than on
-    // Equipment, because the amounts needed depend on the recipe.  Eg, in an extract recipe, they are most or all of the
-    // water, and depend on the volume of the extract.
     //
-    "top_up_water": {
+    // The next two fields are not in BeerJSON.  In BeerXML, they are, respectively, TOP_UP_KETTLE and TOP_UP_WATER on
+    // EQUIPMENT.  They are here, rather than on Equipment, because the amounts needed depend on the recipe.  Eg, in an
+    // extract recipe, they are most or all of the water, and depend on the volume of the extract.
+    //
+    // We name them after the stage at which the water is added, as that avoids the ambiguities of just using the vessel
+    // name.
+    //
+    "top_up_pre_boil": {
       "x-since": "1.3.0",
-      "type": "object",
-      "description": "Water added after the mash (if there is one).",
-      "properties": {
-        "kettle": {
-          "description": "Volume of water added to the kettle, after the mash (if any) and before the boil, to bring the wort up to the pre-boil volume (`pre_boil_size` in the boil procedure).  If absent, treat it as 0, unless the recipe does not have a mash.  In that case, all the water has to be added to the kettle, so assume enough is added to give the pre-boil volume.",
-          "$ref": "Measurement.beer.schema#/$defs/Volume"
-        },
-        "fermentation_vessel": {
-          "description": "Volume of water added to the wort after the boil, as (or after) it goes into the fermentation vessel, to make up the batch size.  Eg this is how a \"partial boil\" works, where the kettle is too small to boil the whole batch.  It is included in `batch_size`.  If absent, treat it as 0.",
-          "$ref": "Measurement.beer.schema#/$defs/Volume"
-        }
-      },
-      "unevaluatedProperties": false
+      "description": "Volume of water added after the mash (if any) and before the boil, usually in the kettle, to bring the wort up to the pre-boil volume (`pre_boil_size` in the boil procedure).  If absent, treat it as 0, unless the recipe does not have a mash.  In that case, all the water has to be added before the boil, so assume enough is added to give the pre-boil volume.",
+      "$ref": "Measurement.beer.schema#/$defs/Volume"
+    },
+    "top_up_pre_fermentation": {
+      "x-since": "1.3.0",
+      "description": "Volume of water added after the boil and before fermentation, usually in the fermentation vessel, to make up the batch size.  Eg this is how a \"partial boil\" works, where the kettle is too small to boil the whole batch.  It is included in `batch_size`.  If absent, treat it as 0.",
+      "$ref": "Measurement.beer.schema#/$defs/Volume"
     },
     // Not in BeerJSON
     "water_treated_separately": {
@@ -660,19 +658,31 @@
           "type": "string"
         },
         "expected_pre_boil_gravity": {
-          "description": "Expected (planned) pre-boil specific gravity",
+          "description": "Expected (planned) pre-boil specific gravity, after adding any top-up water",
           "$ref": "Measurement.beer.schema#/$defs/Gravity"
         },
         "measured_pre_boil_gravity": {
-          "description": "Actual (measured) pre-boil specific gravity",
+          "description": "Actual (measured) pre-boil specific gravity, after adding any top-up water",
           "$ref": "Measurement.beer.schema#/$defs/Gravity"
         },
         "expected_pre_boil_volume": {
-          "description" : "Expected (planned) volume of wort to be collected from mash into boil kettle",
+          "description" : "Expected (planned) volume of wort in the kettle at the start of the boil, including any top-up water",
           "$ref": "Measurement.beer.schema#/$defs/Volume"
         },
         "measured_pre_boil_volume": {
-          "description" : "Actual (measured) volume of wort collected from mash into boil kettle",
+          "description" : "Actual (measured) volume of wort in the kettle at the start of the boil, including any top-up water",
+          "$ref": "Measurement.beer.schema#/$defs/Volume"
+        },
+        // Not in BeerJSON
+        "expected_top_up_pre_boil": {
+          "x-since": "1.3.0",
+          "description": "Expected (planned) volume of water added after the mash (if any) and before the boil.  It is included in the pre-boil volume.  If absent, no top-up water was planned at this stage.",
+          "$ref": "Measurement.beer.schema#/$defs/Volume"
+        },
+        // Not in BeerJSON
+        "measured_top_up_pre_boil": {
+          "x-since": "1.3.0",
+          "description": "Actual (measured) volume of water added after the mash (if any) and before the boil.  It is included in the pre-boil volume.  If absent, it was not recorded whether any water was added at this stage.",
           "$ref": "Measurement.beer.schema#/$defs/Volume"
         },
         "expected_strike_temperature": {
@@ -692,29 +702,41 @@
           "$ref": "Measurement.beer.schema#/$defs/Temperature"
         },
         "expected_original_gravity" : {
-          "description": "Expected (planned) original (post-boil, pre-fermentation) specific gravity",
+          "description": "Expected (planned) original (post-boil, pre-fermentation) specific gravity, after adding any top-up water",
           "$ref": "Measurement.beer.schema#/$defs/Gravity"
         },
         // Not in BeerJSON
         "projected_original_gravity" : {
           "x-since": "1.3.0",
-          "description": "The original (post-boil, pre-fermentation) specific gravity to expect given the measured volume and gravity of the wort before the boil.  (Compare `expected_original_gravity`, which is from the recipe, and so does not depend on how the mash went.)",
+          "description": "The original (post-boil, pre-fermentation) specific gravity to expect given the measured volume and gravity of the wort before the boil, and the amount of any top-up water added after it.  (Compare `expected_original_gravity`, which is from the recipe, and so does not depend on how the mash went.)",
           "$ref": "Measurement.beer.schema#/$defs/Gravity"
         },
         "measured_original_gravity" : {
-          "description": "Actual (measured) original (post-boil, pre-fermentation) specific gravity",
+          "description": "Actual (measured) original (post-boil, pre-fermentation) specific gravity, after adding any top-up water",
           "$ref": "Measurement.beer.schema#/$defs/Gravity"
         },
         "measured_post_boil_volume": {
           "description" : "Actual (measured) volume of wort in kettle after boil",
           "$ref": "Measurement.beer.schema#/$defs/Volume"
         },
+        // Not in BeerJSON
+        "expected_top_up_pre_fermentation": {
+          "x-since": "1.3.0",
+          "description": "Expected (planned) volume of water added after the boil and before fermentation.  It is included in the volume into the fermentation vessel, but not in the post-boil volume (which is what is in the kettle).  If absent, no top-up water was planned at this stage.",
+          "$ref": "Measurement.beer.schema#/$defs/Volume"
+        },
+        // Not in BeerJSON
+        "measured_top_up_pre_fermentation": {
+          "x-since": "1.3.0",
+          "description": "Actual (measured) volume of water added after the boil and before fermentation.  It is included in the volume into the fermentation vessel, but not in the post-boil volume (which is what is in the kettle).  If absent, it was not recorded whether any water was added at this stage.",
+          "$ref": "Measurement.beer.schema#/$defs/Volume"
+        },
         "expected_volume_into_fv": {
-          "description" : "Expected (planned) volume of wort into fermentation vessel",
+          "description" : "Expected (planned) volume of wort into fermentation vessel, including any top-up water",
           "$ref": "Measurement.beer.schema#/$defs/Volume"
         },
         "measured_volume_into_fv": {
-          "description" : "Actual (measured) volume of wort into fermentation vessel",
+          "description" : "Actual (measured) volume of wort into fermentation vessel, including any top-up water",
           "$ref": "Measurement.beer.schema#/$defs/Volume"
         },
         "measured_wort_clarity": {

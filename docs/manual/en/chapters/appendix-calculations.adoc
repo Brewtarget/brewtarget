@@ -21,7 +21,7 @@ no equipment, {app-name} assumes no losses.
 absorption* times the weight of grain in the mash).
 
 |Pre-boil volume
-|The wort from the mash, less the *Mash Tun Loss* and *Lauter Tun Loss*, plus the recipe's *Kettle top-up water* (if
+|The wort from the mash, less the *Mash Tun Loss* and *Lauter Tun Loss*, plus the recipe's *Pre-boil top-up water* (if
 any), plus the volume of any sugars or extracts added in the mash.  For a recipe with no mash, if you leave the top-up
 water blank, it is assumed to be enough to reach the recipe's pre-boil volume.
 
@@ -29,7 +29,7 @@ water blank, it is assumed to be enough to reach the recipe's pre-boil volume.
 |The pre-boil volume, less the *Evaporation rate per hour* times the boil time.
 
 |Into the fermenter
-|The post-boil volume, plus the recipe's *Fermenter top-up water* (if any), less the *Kettle to Fermentor Loss* and
+|The post-boil volume, plus the recipe's *Pre-fermentation top-up water* (if any), less the *Kettle to Fermentor Loss* and
 the wort absorbed by the hops in the kettle.
 
 |Packaged
@@ -74,9 +74,9 @@ wort that gets left behind.
 Adding water dilutes the wort: there is the same amount of sugar in a bigger volume.  So, if you add top-up water, the
 gravity you measure depends on when you measure it:
 
-* Before you add *Kettle top-up water*, the gravity is higher than the *Pre-Boil SG*, which is for after you add it.  The
+* Before you add *Pre-boil top-up water*, the gravity is higher than the *Pre-Boil SG*, which is for after you add it.  The
   brew day instructions give both.
-* If you add *Fermenter top-up water*, the gravity at the end of the boil is higher than the OG, which is for after you add
+* If you add *Pre-fermentation top-up water*, the gravity at the end of the boil is higher than the OG, which is for after you add
   it.  In this case, the Recipe tab also shows the *End-of-Boil SG*.
 
 For example, suppose you boil 13 litres of wort down to 10 litres, and then add 10 litres of water to get a 20 litre

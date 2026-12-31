@@ -1270,6 +1270,7 @@ add_test(NAME RecipeCalcTests.testBrewReadyBeers                    COMMAND ./${
 add_test(NAME RecipeCalcTests.testYeastPacketStock                  COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testYeastPacketStock                 )
 add_test(NAME RecipeCalcTests.testMashWaterVolumes                  COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testMashWaterVolumes                 )
 add_test(NAME RecipeCalcTests.testBrewLogVolumes                    COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testBrewLogVolumes                   )
+add_test(NAME RecipeCalcTests.testBrewLogTopUpWater                 COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testBrewLogTopUpWater                )
 add_test(NAME RecipeCalcTests.testPreBoilEfficiency                 COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testPreBoilEfficiency                )
 add_test(NAME RecipeCalcTests.testBrewLogAbv                        COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testBrewLogAbv                       )
 add_test(NAME RecipeCalcTests.testKettleHopAbsorption               COMMAND ./${fileName_unitTestRunner} RecipeCalcTests testKettleHopAbsorption              )

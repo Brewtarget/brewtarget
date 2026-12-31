@@ -760,6 +760,18 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
                     {recipeIds.at(0), recipeIds.at(0), recipeIds.at(0), recipeIds.at(0)}));
 
    //
+   // Brew logs should get expected top-up water from the recipe.  Where there is some in the fermenter, the forecast OG gets
+   // reset, but only if we have what we need to calculate it.  Per above, recipe 0 has top-up water in kettle and fermenter,
+   // and recipe 1 only in kettle.
+   //
+   QVERIFY(runQuery(connection,
+                    "INSERT INTO brew_log (name, recipe_id, forecast_original_gravity_sg, "
+                                          "measured_pre_boil_gravity_sg, measured_pre_boil_volume_l) "
+                    "VALUES ('Top-up test 0', ?, 1.093, 1.070, 14), ('Top-up test 1', ?, 1.094, 0, 14), "
+                           "('Top-up test 2', ?, 1.055, 1.045, 25)",
+                    {recipeIds.at(0), recipeIds.at(0), recipeIds.at(1)}));
+
+   //
    // Styles, a yeast and a fermentable with accented characters damaged in the same way as in some releases' default
    // content (see repairDefaultContentAccents in DatabaseSchemaHelper.cpp)
    //
@@ -1124,7 +1136,7 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    //
    auto describe = [&](QString const & recipeName) {
       QSqlQuery query{connection};
-      query.prepare("SELECT top_up_kettle_l, pre_boil_size_l FROM recipe INNER JOIN boil ON boil.id = recipe.boil_id "
+      query.prepare("SELECT top_up_pre_boil_l, pre_boil_size_l FROM recipe INNER JOIN boil ON boil.id = recipe.boil_id "
                     "WHERE recipe.name = ?");
       query.addBindValue(recipeName);
       if (!query.exec() || !query.next()) {
@@ -1228,15 +1240,29 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
       query.addBindValue(recipeIds.at(index));
       return (query.exec() && query.next()) ? query.value(0) : QVariant{"Error reading top-up"};
    };
-   QVERIFY(isValue(recipeTopUp("top_up_kettle_l", 0), 12.5));
-   QVERIFY(isValue(recipeTopUp("top_up_fv_l"    , 0),  7.5));
+   QVERIFY(isValue(recipeTopUp("top_up_pre_boil_l", 0), 12.5));
+   QVERIFY(isValue(recipeTopUp("top_up_pre_fermentation_l", 0),  7.5));
    for (int const ii : {1, 2}) {
-      QVERIFY(isValue(recipeTopUp("top_up_kettle_l", ii), 3.0));
-      QVERIFY(isUnset(recipeTopUp("top_up_fv_l"    , ii)));
+      QVERIFY(isValue(recipeTopUp("top_up_pre_boil_l", ii), 3.0));
+      QVERIFY(isUnset(recipeTopUp("top_up_pre_fermentation_l", ii)));
    }
-   QVERIFY(isUnset(recipeTopUp("top_up_kettle_l", 3)));
-   QVERIFY(isUnset(recipeTopUp("top_up_fv_l"    , 3)));
+   QVERIFY(isUnset(recipeTopUp("top_up_pre_boil_l", 3)));
+   QVERIFY(isUnset(recipeTopUp("top_up_pre_fermentation_l", 3)));
    QCOMPARE(PersistentSettings::value_ck(PersistentSettings::Names::boilingPoint_c).toDouble(), 95.5);
+   {
+      QSqlQuery query{connection};
+      QVERIFY(query.exec("SELECT forecast_original_gravity_sg, expected_top_up_pre_boil_l, expected_top_up_pre_fermentation_l, "
+                                "measured_top_up_pre_boil_l, measured_top_up_pre_fermentation_l "
+                         "FROM brew_log WHERE name LIKE 'Top-up test%' ORDER BY name"));
+      for (double const expectedForecast : {0.0, 1.094, 1.055}) {
+         bool const isRecipe0 = expectedForecast != 1.055;
+         QVERIFY(query.next());
+         QVERIFY2(isValue(query.value(0), expectedForecast), "Wrong forecast OG after upgrade");
+         QVERIFY(isValue(query.value(1), isRecipe0 ? 12.5 : 3.0));
+         QVERIFY(isRecipe0 ? isValue(query.value(2), 7.5) : isUnset(query.value(2)));
+         QVERIFY2(isUnset(query.value(3)) && isUnset(query.value(4)), "Measured top-up water should be 'not recorded'");
+      }
+   }
 
    //
    // Check efficiencies.  Potential extract × efficiency ÷ volume should be the same as before, where volume used to be

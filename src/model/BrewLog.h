@@ -22,6 +22,8 @@
 #define MODEL_BREWLOG_H
 #pragma once
 
+#include <optional>
+
 #include <QDate>
 #include <QDomDocument>
 #include <QDomNode>
@@ -52,6 +54,8 @@ AddPropertyName(expectedOriginalGravity_sg   )
 AddPropertyName(expectedPreBoilGravity_sg    )
 AddPropertyName(expectedPreBoilVolume_l      )
 AddPropertyName(expectedStrikeTemp_c         )
+AddPropertyName(expectedTopUpPreFermentation_l)
+AddPropertyName(expectedTopUpPreBoil_l       )
 AddPropertyName(expectedVolumeIntoFv_l       )
 AddPropertyName(fermentDate                  )
 AddPropertyName(forecastAlcoholByVolume_pct  )
@@ -65,6 +69,8 @@ AddPropertyName(measuredPostBoilVolume_l     )
 AddPropertyName(measuredPreBoilGravity_sg    )
 AddPropertyName(measuredPreBoilVolume_l      )
 AddPropertyName(measuredStrikeTemp_c         )
+AddPropertyName(measuredTopUpPreFermentation_l)
+AddPropertyName(measuredTopUpPreBoil_l       )
 AddPropertyName(measuredVolumeIntoFv_l       )
 AddPropertyName(measuredWortClarity          )
 AddPropertyName(notes                        )
@@ -111,6 +117,8 @@ public:
    static QString localisedName_expectedPreBoilGravity_sg    ();
    static QString localisedName_expectedPreBoilVolume_l      ();
    static QString localisedName_expectedStrikeTemp_c         ();
+   static QString localisedName_expectedTopUpPreFermentation_l();
+   static QString localisedName_expectedTopUpPreBoil_l        ();
    static QString localisedName_expectedVolumeIntoFv_l       ();
    static QString localisedName_fermentDate                  ();
    static QString localisedName_forecastAlcoholByVolume_pct  ();
@@ -124,6 +132,8 @@ public:
    static QString localisedName_measuredPreBoilGravity_sg    ();
    static QString localisedName_measuredPreBoilVolume_l      ();
    static QString localisedName_measuredStrikeTemp_c         ();
+   static QString localisedName_measuredTopUpPreFermentation_l();
+   static QString localisedName_measuredTopUpPreBoil_l        ();
    static QString localisedName_measuredVolumeIntoFv_l       ();
    static QString localisedName_measuredWortClarity          ();
    static QString localisedName_notes                        ();
@@ -174,14 +184,31 @@ public:
    // code, they at have the merit of being the same length, which makes related variable names etc line up neatly. :-)
    //
 
+   //
+   // Top-up water.  Volumes and gravities, both expected and measured, are always for AFTER any top-up water is added at the
+   // corresponding point, ie:
+   //    - Pre-boil volume and gravity are for all the wort in the kettle, including any water added there after the mash.
+   //    - Volume into fermenter and OG are for all the wort in the fermenter, including any water added there.
+   //
+   // This is the same as in Recipe, and it means that extract = gravity × volume always works.  But note that post-boil
+   // volume is for what is in the kettle, so is before any water is added to the fermenter.
+   //
+
    //! Expected pre-boil specific gravity.
    Q_PROPERTY(double  expectedPreBoilGravity_sg       READ expectedPreBoilGravity_sg       WRITE setExpectedPreBoilGravity_sg    )
    //! Actual (measured) pre-boil specific gravity.
    Q_PROPERTY(double  measuredPreBoilGravity_sg       READ measuredPreBoilGravity_sg       WRITE setMeasuredPreBoilGravity_sg    )
-   //! Expected volume of wort collected from mash into boil kettle
+   //! Expected volume of wort in the kettle at the start of the boil (including any top-up water)
    Q_PROPERTY(double  expectedPreBoilVolume_l         READ expectedPreBoilVolume_l         WRITE setExpectedPreBoilVolume_l      )
-   //! Actual (measured) volume of wort collected from mash into boil kettle
+   //! Actual (measured) volume of wort in the kettle at the start of the boil (including any top-up water)
    Q_PROPERTY(double  measuredPreBoilVolume_l         READ measuredPreBoilVolume_l         WRITE setMeasuredPreBoilVolume_l      )
+   /**
+    * \brief Expected volume of water added after the mash (if any) and before the boil -- see
+    *        \c Recipe::effectiveTopUpPreBoil_l.  Not set means there isn't any.
+    */
+   Q_PROPERTY(std::optional<double> expectedTopUpPreBoil_l READ expectedTopUpPreBoil_l WRITE setExpectedTopUpPreBoil_l)
+   //! Actual volume of water added after the mash (if any) and before the boil.  Not set means not recorded.
+   Q_PROPERTY(std::optional<double> measuredTopUpPreBoil_l READ measuredTopUpPreBoil_l WRITE setMeasuredTopUpPreBoil_l)
    //! Expected (planned) strike water temperature (ie water temperature immediately prior to adding grains at mash start)
    Q_PROPERTY(double  expectedStrikeTemp_c            READ expectedStrikeTemp_c            WRITE setExpectedStrikeTemp_c         )
    //! Actual (measured) strike water temperature
@@ -192,16 +219,27 @@ public:
    Q_PROPERTY(double  measuredMashFinalTemp_c         READ measuredMashFinalTemp_c         WRITE setMeasuredMashFinalTemp_c      )
    //! Expected (planned) original (post-boil, pre-fermentation) specific gravity  TODO: At least in some places this should be computedOG!
    Q_PROPERTY(double  expectedOriginalGravity_sg      READ expectedOriginalGravity_sg      WRITE setExpectedOriginalGravity_sg   )
-   //! Forecast original (post-boil, pre-fermentation) specific gravity based on measured pre-boil volume & gravity
+   //! Forecast original (post-boil, pre-fermentation) specific gravity based on measured pre-boil volume & gravity (and on
+   //! the actual amount of any top-up water added to the fermenter)
    Q_PROPERTY(double  forecastOriginalGravity_sg      READ forecastOriginalGravity_sg      WRITE setForecastOriginalGravity_sg   )
    //! Actual (measured) original (post-boil, pre-fermentation) specific gravity
    Q_PROPERTY(double  measuredOriginalGravity_sg      READ measuredOriginalGravity_sg      WRITE setMeasuredOriginalGravity_sg   )
    // TBD: Do we need expectedPostBoilVolume_l ?
    //! Actual (measured) volume of wort in kettle after boil
    Q_PROPERTY(double  measuredPostBoilVolume_l        READ measuredPostBoilVolume_l        WRITE setMeasuredPostBoilVolume_l     )
-   //! Expected (planned) volume of wort into fermentor
+   /**
+    * \brief Expected volume of water added after the boil and before fermentation -- see
+    *        \c Recipe::topUpPreFermentation_l.  Not set means there isn't any.
+    */
+   Q_PROPERTY(std::optional<double> expectedTopUpPreFermentation_l READ expectedTopUpPreFermentation_l WRITE setExpectedTopUpPreFermentation_l)
+   /**
+    * \brief Actual volume of water added after the boil and before fermentation.  Not set means not recorded.  This
+    *        might not have been planned, eg if the brewer adds water because the gravity is too high.
+    */
+   Q_PROPERTY(std::optional<double> measuredTopUpPreFermentation_l READ measuredTopUpPreFermentation_l WRITE setMeasuredTopUpPreFermentation_l)
+   //! Expected (planned) volume of wort into fermentor (including any top-up water)
    Q_PROPERTY(double  expectedVolumeIntoFv_l   READ expectedVolumeIntoFv_l   WRITE setExpectedVolumeIntoFv_l)
-   //! Actual (measured) volume of wort into fermentor
+   //! Actual (measured) volume of wort into fermentor (including any top-up water)
    Q_PROPERTY(double  measuredVolumeIntoFv_l   READ measuredVolumeIntoFv_l   WRITE setMeasuredVolumeIntoFv_l)
    /**
     * \brief Actual clarity of the wort when it was transferred to the fermenter, as assessed by eye.  (Cf
@@ -293,6 +331,17 @@ public:
    double  expectedEfficiency_pct       () const;
    double  expectedAlcoholByVolume_pct  () const;
    double  expectedAttenuation_pct      () const;
+   std::optional<double> expectedTopUpPreBoil_l        () const;
+   std::optional<double> measuredTopUpPreBoil_l        () const;
+   std::optional<double> expectedTopUpPreFermentation_l() const;
+   std::optional<double> measuredTopUpPreFermentation_l() const;
+
+   /**
+    * \brief The efficiency into the boil kettle that corresponds to \c expectedEfficiency_pct.  It's higher than the latter
+    *        because some of what's in the kettle is not going to make it into the fermenter.  We don't store this, or have
+    *        a property for it, as it's just a point of comparison for \c computedPreBoilEfficiency_pct.
+    */
+   double  expectedPreBoilEfficiency_pct() const;
 
    //============================================ "SETTER" MEMBER FUNCTIONS ============================================
    void setComputedAlcoholByVolume_pct  (double var);
@@ -326,6 +375,10 @@ public:
    void setExpectedEfficiency_pct       (double var);
    void setExpectedAlcoholByVolume_pct  (double var);
    void setExpectedAttenuation_pct      (double var);
+   void setExpectedTopUpPreBoil_l        (std::optional<double> const val);
+   void setMeasuredTopUpPreBoil_l        (std::optional<double> const val);
+   void setExpectedTopUpPreFermentation_l(std::optional<double> const val);
+   void setMeasuredTopUpPreFermentation_l(std::optional<double> const val);
 
    // Metasetter
    void populateNote(Recipe * recipe);
@@ -347,6 +400,12 @@ public:
     *        removes values that might have been overwritten by earlier versions of the software.
     */
    static void calculateMissingExpectedAbvs();
+   /**
+    * \brief Set \c forecastOriginalGravity_sg for every \c BrewLog that does not have a value for it but does have the
+    *        measurements we need to work it out.  As with \c calculateMissingPreBoilEfficiencies, this is needed because
+    *        \c migrate_to_25 removes values that were wrongly calculated by earlier versions of the software.
+    */
+   static void calculateMissingForecastOgs();
    double calculateOg();
    double calculateBrewHouseEff_pct();
    /**
@@ -403,6 +462,10 @@ private:
    double  m_expectedAlcoholByVolume_pct   = 0.0;
    double  m_expectedAttenuation_pct       = 0.0;
    std::optional<Measurement::Qualitative::WortClarity> m_measuredWortClarity = std::nullopt;
+   std::optional<double> m_expectedTopUpPreBoil_l         = std::nullopt;
+   std::optional<double> m_measuredTopUpPreBoil_l         = std::nullopt;
+   std::optional<double> m_expectedTopUpPreFermentation_l = std::nullopt;
+   std::optional<double> m_measuredTopUpPreFermentation_l = std::nullopt;
 };
 
 BT_DECLARE_METATYPES(BrewLog)

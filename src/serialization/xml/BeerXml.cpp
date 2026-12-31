@@ -779,6 +779,18 @@ namespace {
    // Dropping this support should not impede the use of BeerXML, as we retain support for the mandatory BOIL_TIME field
    // on RECIPE records (which maps to Boil::boilTime_mins).
    //
+   // We have also dropped support for the following two fields in _freestanding_ EQUIPMENT records:
+   //
+   //    TOP_UP_WATER = "The amount of top up water normally added just prior to starting fermentation.  Usually used
+   //                    for extract brewing."
+   //
+   //    TOP_UP_KETTLE = "Amount normally added to the boil kettle before the boil."
+   //
+   // In both cases, we now put these amounts on Recipe instead of Equipment in our own internal model.  When reading in
+   // BeerXML, if a RECIPE record contains and EQUIPMENT record with these fields, they will be read into our Recipe
+   // object (via EQUIPMENT/TOP_UP_WATER and EQUIPMENT/TOP_UP_KETTLE).  However, in an EQUIPMENT record outside a RECIPE
+   // record, TOP_UP_WATER and TOP_UP_KETTLE are ignored.
+   //
    //»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»
    template<> XmlRecordDefinition const BEER_XML_RECORD_DEFN<Equipment> {
       std::in_place_type_t<Equipment>{},
@@ -794,11 +806,11 @@ namespace {
          {XmlRecordDefinition::FieldType::Double          , "TUN_VOLUME"                    , PropertyNames::Equipment::mashTunVolume_l            },
          {XmlRecordDefinition::FieldType::Double          , "TUN_WEIGHT"                    , PropertyNames::Equipment::mashTunWeight_kg           },
          {XmlRecordDefinition::FieldType::Double          , "TUN_SPECIFIC_HEAT"             , PropertyNames::Equipment::mashTunSpecificHeat_calGC  },
-         {XmlRecordDefinition::FieldType::Double          , "TOP_UP_WATER"                  , BtString::NULL_STR                                   }, // See Recipe below
+         {XmlRecordDefinition::FieldType::Double          , "TOP_UP_WATER"                  , BtString::NULL_STR                                   }, // Pre-fermentation top-up water -- see Recipe below
          {XmlRecordDefinition::FieldType::Double          , "TRUB_CHILLER_LOSS"             , PropertyNames::Equipment::kettleTrubChillerLoss_l    },
          {XmlRecordDefinition::FieldType::Double          , "EVAP_RATE"                     , PropertyNames::Equipment::evapRate_pctHr             },
          {XmlRecordDefinition::FieldType::Double          , "LAUTER_DEADSPACE"              , PropertyNames::Equipment::lauterTunDeadspaceLoss_l   },
-         {XmlRecordDefinition::FieldType::Double          , "TOP_UP_KETTLE"                 , BtString::NULL_STR                                   }, // See Recipe below
+         {XmlRecordDefinition::FieldType::Double          , "TOP_UP_KETTLE"                 , BtString::NULL_STR                                   }, // Pre-boil top-up water -- see Recipe below
          {XmlRecordDefinition::FieldType::Double          , "HOP_UTILIZATION"               , PropertyNames::Equipment::hopUtilization_pct         },
          // See comment in model/Equipment.h for why NOTES maps to brewKettleNotes
          {XmlRecordDefinition::FieldType::String          , "NOTES"                         , PropertyNames::Equipment::kettleNotes                },
@@ -927,6 +939,10 @@ namespace {
          {XmlRecordDefinition::FieldType::Double          , "PROJECTED_EFF"          , PropertyNames::BrewLog::expectedEfficiency_pct       },
          {XmlRecordDefinition::FieldType::Double          , "PROJECTED_ABV"          , PropertyNames::BrewLog::expectedAlcoholByVolume_pct  },
          {XmlRecordDefinition::FieldType::Double          , "PROJECTED_ATTEN"        , PropertyNames::BrewLog::expectedAttenuation_pct      },
+         {XmlRecordDefinition::FieldType::Double          , "TOP_UP_PRE_BOIL"        , PropertyNames::BrewLog::measuredTopUpPreBoil_l       },
+         {XmlRecordDefinition::FieldType::Double          , "TOP_UP_PRE_FERMENTATION", PropertyNames::BrewLog::measuredTopUpPreFermentation_l},
+         {XmlRecordDefinition::FieldType::Double          , "PROJECTED_TOP_UP_PRE_BOIL"        , PropertyNames::BrewLog::expectedTopUpPreBoil_l       },
+         {XmlRecordDefinition::FieldType::Double          , "PROJECTED_TOP_UP_PRE_FERMENTATION", PropertyNames::BrewLog::expectedTopUpPreFermentation_l},
       }
    };
 
@@ -1142,9 +1158,10 @@ namespace {
          {XmlRecordDefinition::FieldType::Enum            , "TYPE"                    , PropertyNames::Recipe::type              , &BEER_XML_RECIPE_STEP_TYPE_MAPPER},
          {XmlRecordDefinition::FieldType::Record          , "STYLE"                   , PropertyNames::Recipe::style             , &BEER_XML_RECORD_DEFN<Style>},
          {XmlRecordDefinition::FieldType::Record          , "EQUIPMENT"               , PropertyNames::Recipe::equipment         , &BEER_XML_RECORD_DEFN<Equipment>},
-         // We store the next two on Recipe rather than Equipment -- see comments in model/Recipe.h
-         {XmlRecordDefinition::FieldType::Double          , "EQUIPMENT/TOP_UP_KETTLE" , PropertyNames::Recipe::topUpKettle_l     },
-         {XmlRecordDefinition::FieldType::Double          , "EQUIPMENT/TOP_UP_WATER"  , PropertyNames::Recipe::topUpFv_l         },
+         // We store the next two on Recipe rather than Equipment -- see comments in model/Recipe.h.  The names of the tags are
+         // from the BeerXML standard: KETTLE is water added before the boil, and WATER is water added after it.
+         {XmlRecordDefinition::FieldType::Double          , "EQUIPMENT/TOP_UP_KETTLE" , PropertyNames::Recipe::topUpPreBoil_l    },
+         {XmlRecordDefinition::FieldType::Double          , "EQUIPMENT/TOP_UP_WATER"  , PropertyNames::Recipe::topUpPreFermentation_l},
          {XmlRecordDefinition::FieldType::String          , "BREWER"                  , PropertyNames::Recipe::brewer            , {}, Serialization::emptyString()},
          {XmlRecordDefinition::FieldType::String          , "ASST_BREWER"             , PropertyNames::Recipe::assistantBrewer        },
          {XmlRecordDefinition::FieldType::Double          , "BATCH_SIZE"              , PropertyNames::Recipe::batchSize_l       },

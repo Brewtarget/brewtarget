@@ -678,22 +678,22 @@
                      </spacer>
                     </item>
                     <item row="5" column="4">
-                     <widget class="SmartLabel" name="label_topUpFv">
+                     <widget class="SmartLabel" name="label_topUpPreFermentation">
                       <property name="contextMenuPolicy">
                        <enum>Qt::CustomContextMenu</enum>
                       </property>
                       <property name="text">
-                       <string>Fermenter top-up water</string>
+                       <string>Pre-fermentation top-up water</string>
                       </property>
                       <property name="buddy">
-                       <cstring>lineEdit_topUpFv</cstring>
+                       <cstring>lineEdit_topUpPreFermentation</cstring>
                       </property>
                      </widget>
                     </item>
                     <item row="5" column="5">
-                     <widget class="SmartLineEdit" name="lineEdit_topUpFv">
+                     <widget class="SmartLineEdit" name="lineEdit_topUpPreFermentation">
                       <property name="toolTip">
-                       <string>Water added to the fermenter after the boil to make up the batch size.  Leave blank if there is none</string>
+                       <string>Water added between boil and fermentation to make up the batch size.  Blank means none.</string>
                       </property>
                      </widget>
                     </item>
@@ -719,22 +719,22 @@
                      </widget>
                     </item>
                     <item row="6" column="4">
-                     <widget class="SmartLabel" name="label_topUpKettle">
+                     <widget class="SmartLabel" name="label_topUpPreBoil">
                       <property name="contextMenuPolicy">
                        <enum>Qt::CustomContextMenu</enum>
                       </property>
                       <property name="text">
-                       <string>Kettle top-up water</string>
+                       <string>Pre-boil top-up water</string>
                       </property>
                       <property name="buddy">
-                       <cstring>lineEdit_topUpKettle</cstring>
+                       <cstring>lineEdit_topUpPreBoil</cstring>
                       </property>
                      </widget>
                     </item>
                     <item row="6" column="5">
-                     <widget class="SmartLineEdit" name="lineEdit_topUpKettle">
+                     <widget class="SmartLineEdit" name="lineEdit_topUpPreBoil">
                       <property name="toolTip">
-                       <string>Water added to the kettle before the boil.  Leave blank if there is none (or, for a recipe without a mash, to add enough to give the pre-boil volume)</string>
+                       <string>Water added between mash (if any) and boil.  Blank means none (or enough to give the pre-boil volume for a recipe without a mash).</string>
                       </property>
                      </widget>
                     </item>
@@ -2573,8 +2573,8 @@
   <tabstop>lineEdit_batchSize</tabstop>
   <tabstop>value_preBoilSize</tabstop>
   <tabstop>lineEdit_efficiency</tabstop>
-  <tabstop>lineEdit_topUpFv</tabstop>
-  <tabstop>lineEdit_topUpKettle</tabstop>
+  <tabstop>lineEdit_topUpPreFermentation</tabstop>
+  <tabstop>lineEdit_topUpPreBoil</tabstop>
   <tabstop>value_boilTime</tabstop>
   <tabstop>scrollArea_tables</tabstop>
   <tabstop>tabWidget_ingredients</tabstop>

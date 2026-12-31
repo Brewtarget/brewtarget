@@ -156,8 +156,8 @@ public slots:
    void updateRecipeEfficiency();
    //! \brief Update Recipe's top-up water (into the fermentation vessel and kettle respectively)
    //! @{
-   void updateRecipeTopUpFv();
-   void updateRecipeTopUpKettle();
+   void updateRecipeTopUpPreFermentation();
+   void updateRecipeTopUpPreBoil();
    //! @}
    //! \brief Turn on or off "Use mash profile in FG calculation" (see \c Recipe::fgCalcUsesMash)
    void updateRecipeFgCalcUsesMash(bool const checked);

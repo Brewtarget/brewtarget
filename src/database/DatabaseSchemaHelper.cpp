@@ -4432,7 +4432,7 @@ namespace {
       QVector<QueryAndParameters> updateQueries;
       if (!executeQuery(q,
                         "SELECT recipe.id, recipe.name, recipe.batch_size, recipe.locked, recipe.deleted, "
-                               "recipe.top_up_kettle_l, recipe.equipment_id, equipment.hop_absorption_pellet_lkg "
+                               "recipe.top_up_pre_boil_l, recipe.equipment_id, equipment.hop_absorption_pellet_lkg "
                         "FROM recipe "
                         "LEFT JOIN equipment ON equipment.id = recipe.equipment_id "
                         "ORDER BY recipe.id",
@@ -4478,7 +4478,7 @@ namespace {
             // As elsewhere, hop absorption "not set" means we use the default
             bool const losesHopWort = q.value(6).toInt() > 0 && (q.value(7).isNull() || q.value(7).toDouble() > 0.0);
             double const topUp_l = correction->correctTopUp_l + (losesHopWort ? correction->lostWithHops_l : 0.0);
-            updateQueries.append({QString("UPDATE recipe SET top_up_kettle_l = ? WHERE id = ?"),
+            updateQueries.append({QString("UPDATE recipe SET top_up_pre_boil_l = ? WHERE id = ?"),
                                   {QVariant{topUp_l}, QVariant{recipeId}}});
             if (losesHopWort) {
                updateQueries.append(increasePreBoilSize(recipeId, shippedPreBoil_l, correction->lostWithHops_l));
@@ -4768,6 +4768,8 @@ namespace {
     *
     *        Yeast::Type::Wheat is reinstated -- see comments in model/Yeast.h.
     *
+    *        Add expected and measured top-up water to brew logs.
+    *
     *        Recipe::efficiency_pct is now really the brewhouse efficiency -- see comments on convertRecipeEfficiencies.
     *
     *        Also fix some errors in how we store money amounts for certain currencies, and in the default content
@@ -4830,11 +4832,11 @@ namespace {
          //
          // Move top-up water from equipment to recipe.  As above, a value of 0 becomes NULL.
          //
-         {QString("ALTER TABLE recipe ADD COLUMN top_up_kettle_l %1").arg(db.getDbNativeTypeName<double>())},
-         {QString("ALTER TABLE recipe ADD COLUMN top_up_fv_l     %1").arg(db.getDbNativeTypeName<double>())},
+         {QString("ALTER TABLE recipe ADD COLUMN top_up_pre_boil_l         %1").arg(db.getDbNativeTypeName<double>())},
+         {QString("ALTER TABLE recipe ADD COLUMN top_up_pre_fermentation_l %1").arg(db.getDbNativeTypeName<double>())},
          {QString("UPDATE recipe SET "
-                  "top_up_kettle_l = (SELECT NULLIF(top_up_kettle, 0) FROM equipment WHERE equipment.id = recipe.equipment_id), "
-                  "top_up_fv_l     = (SELECT NULLIF(top_up_water , 0) FROM equipment WHERE equipment.id = recipe.equipment_id)")},
+                  "top_up_pre_boil_l         = (SELECT NULLIF(top_up_kettle, 0) FROM equipment WHERE equipment.id = recipe.equipment_id), "
+                  "top_up_pre_fermentation_l = (SELECT NULLIF(top_up_water , 0) FROM equipment WHERE equipment.id = recipe.equipment_id)")},
          {QString("ALTER TABLE equipment DROP COLUMN top_up_kettle")},
          {QString("ALTER TABLE equipment DROP COLUMN top_up_water")},
          // We've already dealt with this one -- see copyBoilingPointToSettings
@@ -4909,6 +4911,27 @@ namespace {
          {QString("UPDATE brew_log SET expected_alcohol_by_volume_pct = 0 "
                   "WHERE expected_original_gravity_sg > 1 AND expected_final_gravity_sg > 0 "
                   "AND expected_original_gravity_sg >= expected_final_gravity_sg")},
+         //
+         // Add top-up water to brew logs.  For existing ones, the best guess at what was expected is what's on the recipe.
+         // (We don't know whether the brewer did as planned, so we leave the measured amounts as "not recorded".)
+         //
+         {QString("ALTER TABLE brew_log ADD COLUMN expected_top_up_pre_boil_l         %1").arg(db.getDbNativeTypeName<double>())},
+         {QString("ALTER TABLE brew_log ADD COLUMN measured_top_up_pre_boil_l         %1").arg(db.getDbNativeTypeName<double>())},
+         {QString("ALTER TABLE brew_log ADD COLUMN expected_top_up_pre_fermentation_l %1").arg(db.getDbNativeTypeName<double>())},
+         {QString("ALTER TABLE brew_log ADD COLUMN measured_top_up_pre_fermentation_l %1").arg(db.getDbNativeTypeName<double>())},
+         {QString("UPDATE brew_log SET "
+                  "expected_top_up_pre_boil_l = "
+                     "(SELECT top_up_pre_boil_l         FROM recipe WHERE recipe.id = brew_log.recipe_id), "
+                  "expected_top_up_pre_fermentation_l = "
+                     "(SELECT top_up_pre_fermentation_l FROM recipe WHERE recipe.id = brew_log.recipe_id)")},
+         //
+         // We didn't use to allow for top-up water in the fermenter when forecasting the OG, so the forecast was much too
+         // high.  As above, we reset it to "not known" wherever we can work it out again -- see
+         // BrewLog::calculateMissingForecastOgs.
+         //
+         {QString("UPDATE brew_log SET forecast_original_gravity_sg = 0 "
+                  "WHERE expected_top_up_pre_fermentation_l > 0 "
+                  "AND measured_pre_boil_gravity_sg > 1 AND measured_pre_boil_volume_l > 0")},
 
          //
          // Every fermentable now needs at least one of fine grind yield, coarse grind yield and potential yield (see

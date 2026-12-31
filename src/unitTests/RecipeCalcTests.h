@@ -180,6 +180,11 @@ private slots:
    void testBrewLogVolumes();
 
    /**
+    * \brief Check brew logs handle top-up water, especially in the forecast of OG from pre-boil gravity
+    */
+   void testBrewLogTopUpWater();
+
+   /**
     * \brief Check that a brew log's efficiency into the boil kettle is a percentage of all the sugar available from
     *        what's in the wort at the start of the boil (and not, eg, of what the recipe expects)
     */
@@ -318,13 +323,13 @@ private slots:
    void testPotentialYield();
 
    /**
-    * \brief Check the effect of \c Recipe::topUpKettle_l and \c Recipe::topUpFv_l on volumes, including what we assume
-    *        when they are not set
+    * \brief Check the effect of \c Recipe::topUpPreBoil_l and \c Recipe::topUpPreFermentation_l on volumes, including
+    *        what we assume when they are not set
     */
    void testTopUpWater();
 
    /**
-    * \brief Check gravities at each stage (before kettle top-up, pre-boil, end of boil and OG) when water is added to the
+    * \brief Check gravities at each stage (before pre-boil top-up, start of boil, end of boil and OG) when water is added to the
     *        kettle and/or the fermenter, and some wort is lost in between
     */
    void testTopUpWaterGravities();

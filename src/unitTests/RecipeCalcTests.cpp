@@ -3101,6 +3101,128 @@ void RecipeCalcTests::testBrewLogVolumes() {
    return;
 }
 
+void RecipeCalcTests::testBrewLogTopUpWater() {
+   // We want to change the recipe without that creating a new version of it
+   RecipeUtils::SuspendRecipeVersioning suspendRecipeVersioning;
+
+   double constexpr tolerance_sg = 0.0002;
+   double constexpr batchSize_l  = 20.0;
+   double constexpr boilOff_l    =  3.0; // Per hour, and we have a one-hour boil
+   double constexpr kettleLoss_l =  1.0;
+   double constexpr extract_kg   =  2.6; // As sucrose
+   double constexpr preBoil_l    = 14.0;
+   double constexpr topUpPreFermentation_l = 10.0;
+
+   auto equipment = std::make_shared<Equipment>("Brew log top-up test equipment");
+   equipment->setFvBatchSize_l(batchSize_l);
+   equipment->setKettleEvaporationPerHour_l(boilOff_l);
+   equipment->setKettleTrubChillerLoss_l(kettleLoss_l);
+   ObjectStoreWrapper::insert(equipment);
+
+   auto extract = std::make_shared<Fermentable>("Brew log top-up test extract");
+   extract->setType(Fermentable::Type::Dry_Extract);
+   extract->setFineGrindYield_pct(100.0);
+   extract->setMoisture_pct(0.0);
+   ObjectStoreWrapper::insert(extract);
+
+   //
+   // Partial boil: 14 L -> 11 L, 1 L of which gets left in the kettle, and then 10 L water is added
+   //
+   auto recipe = std::make_shared<Recipe>("Brew log top-up test recipe");
+   ObjectStoreWrapper::insert(recipe);
+   recipe->setBatchSize_l(batchSize_l);
+   recipe->setEfficiency_pct(70.0);
+   recipe->setEquipment(equipment);
+   auto boil = recipe->nonOptBoil();
+   boil->setBoilTime_mins(60.0);
+   boil->setPreBoilSize_l(preBoil_l);
+   auto addition = std::make_shared<RecipeAdditionFermentable>("Brew log top-up test extract");
+   addition->setFermentable(extract.get());
+   addition->setStage(RecipeAddition::Stage::Mash);
+   addition->setQuantity(extract_kg);
+   addition->setMeasure(Measurement::PhysicalQuantity::Mass);
+   recipe->addAddition(addition);
+   recipe->setTopUpPreFermentation_l(topUpPreFermentation_l);
+   QVERIFY2(recipe->endOfBoilGravity_sg() > recipe->og() + 0.030, "Test set-up should give much stronger wort in the kettle");
+
+   auto brewLog = std::make_shared<BrewLog>(*recipe);
+   brewLog->populateNote(recipe.get());
+   ObjectStoreWrapper::insert(brewLog);
+
+   //
+   // Expected and measured values start off the same.  There is no mash, so all the water in the kettle is top-up water,
+   // even though we didn't set an amount for it on the recipe.
+   //
+   QVERIFY(!recipe->topUpPreBoil_l());
+   QVERIFY(recipe->effectiveTopUpPreBoil_l() > 0.0);
+   QVERIFY(fuzzyComp(brewLog->expectedTopUpPreBoil_l().value_or(-1.0), recipe->effectiveTopUpPreBoil_l(), 0.0001));
+   QVERIFY(fuzzyComp(brewLog->measuredTopUpPreBoil_l().value_or(-1.0), recipe->effectiveTopUpPreBoil_l(), 0.0001));
+   QVERIFY(fuzzyComp(brewLog->expectedTopUpPreFermentation_l().value_or(-1.0), topUpPreFermentation_l , 0.0001));
+   QVERIFY(fuzzyComp(brewLog->measuredTopUpPreFermentation_l().value_or(-1.0), topUpPreFermentation_l , 0.0001));
+
+   // If everything goes to plan, we should get the OG the recipe expects
+   QVERIFY(fuzzyComp(brewLog->calculateOg(), recipe->og(), tolerance_sg));
+
+   //
+   // More or less top-up water than planned changes the forecast.  There are always 10 L of end-of-boil wort in the
+   // fermenter before we add the water.
+   //
+   double const endOfBoil_sg = recipe->endOfBoilGravity_sg();
+   auto dilutedSg = [&](double const water_l) {
+      return Algorithms::WortComposition::fromSgAndVolume(endOfBoil_sg, 10.0).withWaterAdded(water_l).sg();
+   };
+   brewLog->setMeasuredTopUpPreFermentation_l(12.0);
+   QVERIFY(fuzzyComp(brewLog->forecastOriginalGravity_sg(), dilutedSg(12.0), tolerance_sg));
+   QVERIFY(brewLog->forecastOriginalGravity_sg() < recipe->og() - 0.003);
+   brewLog->setMeasuredTopUpPreFermentation_l(0.0);
+   QVERIFY(fuzzyComp(brewLog->forecastOriginalGravity_sg(), endOfBoil_sg, tolerance_sg));
+   // If the amount is not recorded, we assume it is as planned
+   brewLog->setMeasuredTopUpPreFermentation_l(std::nullopt);
+   QVERIFY(fuzzyComp(brewLog->forecastOriginalGravity_sg(), recipe->og(), tolerance_sg));
+
+   // If we haven't measured the pre-boil gravity, the best forecast is what the recipe expects
+   double const measuredPreBoil_sg = brewLog->measuredPreBoilGravity_sg();
+   brewLog->setMeasuredPreBoilGravity_sg(0.0);
+   QVERIFY(fuzzyComp(brewLog->forecastOriginalGravity_sg(), recipe->og(), 0.000001));
+   brewLog->setMeasuredPreBoilGravity_sg(measuredPreBoil_sg);
+
+   //
+   // 1/11 of what's in the kettle is not going to make it to the fermenter, so we need a higher efficiency there to get
+   // 70% into the fermenter
+   //
+   QVERIFY(fuzzyComp(brewLog->expectedPreBoilEfficiency_pct(), 70.0 * 11.0 / 10.0, 0.001));
+
+   //
+   // This is what happens on start-up after upgrading a database from an earlier version.  Only missing values should be
+   // calculated.
+   //
+   auto otherBrewLog = std::make_shared<BrewLog>(*brewLog);
+   ObjectStoreWrapper::insert(otherBrewLog);
+   brewLog->setForecastOriginalGravity_sg(0.0);
+   otherBrewLog->setForecastOriginalGravity_sg(1.234);
+   BrewLog::calculateMissingForecastOgs();
+   QVERIFY(fuzzyComp(brewLog->forecastOriginalGravity_sg(), recipe->og(), tolerance_sg));
+   QCOMPARE(otherBrewLog->forecastOriginalGravity_sg(), 1.234);
+
+   //
+   // Without top-up water in the recipe, nothing is expected, but the brewer can still add some (eg because the gravity is
+   // too high)
+   //
+   recipe->setTopUpPreFermentation_l(std::nullopt);
+   boil->setPreBoilSize_l(batchSize_l + kettleLoss_l + boilOff_l);
+   auto noTopUp = std::make_shared<BrewLog>(*recipe);
+   noTopUp->populateNote(recipe.get());
+   ObjectStoreWrapper::insert(noTopUp);
+   QVERIFY(!noTopUp->expectedTopUpPreFermentation_l());
+   QVERIFY(!noTopUp->measuredTopUpPreFermentation_l());
+   QVERIFY(fuzzyComp(noTopUp->calculateOg(), recipe->og(), tolerance_sg));
+   noTopUp->setMeasuredTopUpPreFermentation_l(2.0);
+   QVERIFY(fuzzyComp(noTopUp->forecastOriginalGravity_sg(),
+                     Algorithms::WortComposition::fromSgAndVolume(recipe->og(), batchSize_l).withWaterAdded(2.0).sg(),
+                     tolerance_sg));
+   return;
+}
+
 void RecipeCalcTests::testPreBoilEfficiency() {
    // We want to change the recipe without that creating a new version of it
    RecipeUtils::SuspendRecipeVersioning suspendRecipeVersioning;
@@ -5315,7 +5437,7 @@ void RecipeCalcTests::testTopUpWater() {
    double constexpr batchSize_l   = 20.0;
    double constexpr preBoilSize_l = 13.0;
    double constexpr boilOff_l     =  3.0; // Per hour, and we have a one-hour boil
-   double constexpr topUpFv_l     = batchSize_l - (preBoilSize_l - boilOff_l);
+   double constexpr topUpPreFermentation_l = batchSize_l - (preBoilSize_l - boilOff_l);
 
    //
    // Partial boil of an extract recipe, with equipment that doesn't have any losses
@@ -5356,26 +5478,26 @@ void RecipeCalcTests::testTopUpWater() {
    // With no top-up water set and no mash, we assume enough water gets added to the kettle to give the pre-boil volume.
    // We don't make any assumption about adding water to the fermenter.
    //
-   QVERIFY(!recipe->topUpKettle_l());
-   QVERIFY(!recipe->topUpFv_l());
-   QVERIFY(fuzzyComp(recipe->kettleTopUp_l()            , preBoilSize_l - extractVolume_l, tolerance));
+   QVERIFY(!recipe->topUpPreBoil_l());
+   QVERIFY(!recipe->topUpPreFermentation_l());
+   QVERIFY(fuzzyComp(recipe->effectiveTopUpPreBoil_l()  , preBoilSize_l - extractVolume_l, tolerance));
    QVERIFY(fuzzyComp(recipe->calculatedPreBoilVolume_l(), preBoilSize_l                  , tolerance));
    QVERIFY(fuzzyComp(recipe->finalVolume_l()            , preBoilSize_l - boilOff_l      , tolerance));
 
    //
    // Water added to the fermenter changes the volume there, but not the pre-boil volume
    //
-   recipe->setTopUpFv_l(topUpFv_l);
+   recipe->setTopUpPreFermentation_l(topUpPreFermentation_l);
    QVERIFY(fuzzyComp(recipe->calculatedPreBoilVolume_l(), preBoilSize_l, tolerance));
    QVERIFY(fuzzyComp(recipe->finalVolume_l()            , batchSize_l  , tolerance));
 
    //
-   // If the kettle top-up is set, we use it
+   // If the pre-boil top-up is set, we use it
    //
-   recipe->setTopUpKettle_l(9.0);
-   QVERIFY(fuzzyComp(recipe->kettleTopUp_l()            , 9.0                                          , tolerance));
+   recipe->setTopUpPreBoil_l(9.0);
+   QVERIFY(fuzzyComp(recipe->effectiveTopUpPreBoil_l()  , 9.0                                          , tolerance));
    QVERIFY(fuzzyComp(recipe->calculatedPreBoilVolume_l(), 9.0 + extractVolume_l                        , tolerance));
-   QVERIFY(fuzzyComp(recipe->finalVolume_l()            , 9.0 + extractVolume_l - boilOff_l + topUpFv_l, tolerance));
+   QVERIFY(fuzzyComp(recipe->finalVolume_l()            , 9.0 + extractVolume_l - boilOff_l + topUpPreFermentation_l, tolerance));
 
    //
    // Top-up water belongs to the recipe, so it's copied with it, matters when comparing recipes, and doesn't change
@@ -5383,25 +5505,25 @@ void RecipeCalcTests::testTopUpWater() {
    //
    Recipe copy{*recipe};
    QVERIFY(copy == *recipe);
-   QVERIFY(copy.topUpKettle_l() == recipe->topUpKettle_l());
-   QVERIFY(copy.topUpFv_l    () == recipe->topUpFv_l    ());
-   copy.setTopUpFv_l(topUpFv_l + 1.0);
+   QVERIFY(copy.topUpPreBoil_l() == recipe->topUpPreBoil_l());
+   QVERIFY(copy.topUpPreFermentation_l() == recipe->topUpPreFermentation_l());
+   copy.setTopUpPreFermentation_l(topUpPreFermentation_l + 1.0);
    QVERIFY(copy != *recipe);
-   recipe->setTopUpFv_l(std::nullopt);
-   copy.setTopUpFv_l(0.0);
+   recipe->setTopUpPreFermentation_l(std::nullopt);
+   copy.setTopUpPreFermentation_l(0.0);
    QVERIFY(copy == *recipe);
 
    //
    // Once there's grain, we expect the water to come from the mash, so we don't make assumptions about topping up the
    // kettle.  But, if it is set, it means we need less water in the mash.
    //
-   recipe->setTopUpKettle_l(std::nullopt);
+   recipe->setTopUpPreBoil_l(std::nullopt);
    this->pimpl->ensureFixturesStored();
    addFermentable(*this->pimpl->m_twoRow);
-   QVERIFY(fuzzyComp(recipe->kettleTopUp_l(), 0.0, tolerance));
+   QVERIFY(fuzzyComp(recipe->effectiveTopUpPreBoil_l(), 0.0, tolerance));
    double const mashWaterNeeded_l = recipe->targetTotalMashVol_l();
-   recipe->setTopUpKettle_l(4.0);
-   QVERIFY(fuzzyComp(recipe->kettleTopUp_l()       , 4.0                    , tolerance));
+   recipe->setTopUpPreBoil_l(4.0);
+   QVERIFY(fuzzyComp(recipe->effectiveTopUpPreBoil_l(), 4.0                    , tolerance));
    QVERIFY(fuzzyComp(recipe->targetTotalMashVol_l(), mashWaterNeeded_l - 4.0, tolerance));
 
    //
@@ -5411,7 +5533,7 @@ void RecipeCalcTests::testTopUpWater() {
    QVERIFY(!recipe->mash());
    double const grain_kg = recipe->grainsInMash_kg();
    QVERIFY(grain_kg > 1.0);
-   recipe->setTopUpKettle_l(preBoilSize_l);
+   recipe->setTopUpPreBoil_l(preBoilSize_l);
    double const expectedPreBoil_l =
       preBoilSize_l + recipe->postMashAdditionVolume_l() - grain_kg * Equipment::default_grainAbsorption_LKg;
    QVERIFY(expectedPreBoil_l < preBoilSize_l);
@@ -5487,7 +5609,7 @@ void RecipeCalcTests::testTopUpWaterGravities() {
    // lose 1/11 of the sugar.
    //
    recipe->nonOptBoil()->setPreBoilSize_l(14.0);
-   recipe->setTopUpFv_l(10.0);
+   recipe->setTopUpPreFermentation_l(10.0);
    qDebug() <<
       Q_FUNC_INFO << "Partial boil: pre-boil" << recipe->boilGrav() << ", end of boil" << recipe->endOfBoilGravity_sg() <<
       ", OG" << recipe->og();
@@ -5532,7 +5654,7 @@ void RecipeCalcTests::testTopUpWaterGravities() {
    //
    // Top-up water that makes no sense gets ignored, rather than giving infinite or negative gravities
    //
-   recipe->setTopUpFv_l(batchSize_l);
+   recipe->setTopUpPreFermentation_l(batchSize_l);
    QVERIFY(fuzzyComp(recipe->og(), wortSg(extract_kg, 21.0), tolerance_sg));
    QVERIFY(fuzzyComp(recipe->endOfBoilGravity_sg(), recipe->og(), tolerance_sg));
 
@@ -5544,16 +5666,16 @@ void RecipeCalcTests::testTopUpWaterGravities() {
    double constexpr grain_kg = 3.0;
    auto grainRecipe = makeRecipe("Top-up gravities test grain recipe", 14.0);
    addFermentable(*grainRecipe, *this->pimpl->m_twoRow, grain_kg, RecipeAddition::Stage::Mash);
-   QVERIFY(!grainRecipe->gravityBeforeKettleTopUp_sg());
+   QVERIFY(!grainRecipe->gravityBeforePreBoilTopUp_sg());
    grainRecipe->nonOptMash();
-   grainRecipe->setTopUpFv_l(10.0);
-   QVERIFY(!grainRecipe->gravityBeforeKettleTopUp_sg());
-   grainRecipe->setTopUpKettle_l(4.0);
+   grainRecipe->setTopUpPreFermentation_l(10.0);
+   QVERIFY(!grainRecipe->gravityBeforePreBoilTopUp_sg());
+   grainRecipe->setTopUpPreBoil_l(4.0);
    double const intoFermenter_kg = grainRecipe->sugarTotals().sugarsFromStarch_all_kg * 0.70;
    double const inKettle_kg      = intoFermenter_kg * 11.0 / 10.0;
    QVERIFY(intoFermenter_kg > 1.0);
-   QVERIFY(grainRecipe->gravityBeforeKettleTopUp_sg());
-   QVERIFY(fuzzyComp(*grainRecipe->gravityBeforeKettleTopUp_sg(), wortSg(inKettle_kg     , 10.0), tolerance_sg));
+   QVERIFY(grainRecipe->gravityBeforePreBoilTopUp_sg());
+   QVERIFY(fuzzyComp(*grainRecipe->gravityBeforePreBoilTopUp_sg(), wortSg(inKettle_kg     , 10.0), tolerance_sg));
    QVERIFY(fuzzyComp(grainRecipe->boilGrav()                    , wortSg(inKettle_kg     , 14.0), tolerance_sg));
    QVERIFY(fuzzyComp(grainRecipe->endOfBoilGravity_sg()         , wortSg(inKettle_kg     , 11.0), tolerance_sg));
    QVERIFY(fuzzyComp(grainRecipe->og()                          , wortSg(intoFermenter_kg, 20.0), tolerance_sg));
@@ -5585,15 +5707,15 @@ void RecipeCalcTests::testTopUpWaterIbus() {
    ObjectStoreWrapper::insert(extract);
 
    this->pimpl->ensureFixturesStored();
-   auto makeRecipe = [&](QString const & name, double const topUpFv_l) {
+   auto makeRecipe = [&](QString const & name, double const topUpPreFermentation_l) {
       auto recipe = std::make_shared<Recipe>(name);
       ObjectStoreWrapper::insert(recipe);
-      recipe->setBatchSize_l(kettle_l + topUpFv_l);
+      recipe->setBatchSize_l(kettle_l + topUpPreFermentation_l);
       recipe->setEquipment(equipment);
       auto boil = recipe->nonOptBoil();
       boil->setBoilTime_mins(60.0);
       boil->setPreBoilSize_l(kettle_l);
-      recipe->setTopUpFv_l(topUpFv_l);
+      recipe->setTopUpPreFermentation_l(topUpPreFermentation_l);
       auto fermentableAddition = std::make_shared<RecipeAdditionFermentable>(name);
       fermentableAddition->setFermentable(extract.get());
       fermentableAddition->setStage(RecipeAddition::Stage::Mash);

@@ -96,7 +96,7 @@
              <item row="0" column="1">
               <widget class="SmartLineEdit" name="lineEdit_measuredPreBoilGravity">
                <property name="toolTip">
-                <string>Preboil gravity</string>
+                <string>Gravity of the wort in the kettle before the boil (after adding any top-up water)</string>
                </property>
                <property name="alignment">
                 <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
@@ -122,11 +122,37 @@
              <item row="1" column="1">
               <widget class="SmartLineEdit" name="lineEdit_measuredPreBoilVolume">
                <property name="toolTip">
-                <string>Volume of wort collected</string>
+                <string>Volume of wort in the kettle before the boil (including any top-up water)</string>
                </property>
               </widget>
              </item>
              <item row="2" column="0">
+              <widget class="SmartLabel" name="label_measuredTopUpPreBoil">
+               <property name="contextMenuPolicy">
+                <enum>Qt::CustomContextMenu</enum>
+               </property>
+               <property name="text">
+                <string>Pre-boil top-up water</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+               <property name="buddy">
+                <cstring>lineEdit_measuredTopUpPreBoil</cstring>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="1">
+              <widget class="SmartLineEdit" name="lineEdit_measuredTopUpPreBoil">
+               <property name="toolTip">
+                <string>Water added after the mash and before the boil</string>
+               </property>
+              </widget>
+             </item>
+             <item row="3" column="0">
               <widget class="SmartLabel" name="label_measuredStrikeTemp">
                <property name="contextMenuPolicy">
                 <enum>Qt::CustomContextMenu</enum>
@@ -142,14 +168,14 @@
                </property>
               </widget>
              </item>
-             <item row="2" column="1">
+             <item row="3" column="1">
               <widget class="SmartLineEdit" name="lineEdit_measuredStrikeTemp">
                <property name="toolTip">
                 <string>Temperature of strike water before dough in</string>
                </property>
               </widget>
              </item>
-             <item row="3" column="0">
+             <item row="4" column="0">
               <widget class="SmartLabel" name="label_measuredMashFinalTemp">
                <property name="contextMenuPolicy">
                 <enum>Qt::CustomContextMenu</enum>
@@ -165,7 +191,7 @@
                </property>
               </widget>
              </item>
-             <item row="3" column="1">
+             <item row="4" column="1">
               <widget class="SmartLineEdit" name="lineEdit_measuredMashFinalTemp">
                <property name="toolTip">
                 <string>Temperature of mash before mash out</string>
@@ -206,7 +232,7 @@
              <item row="0" column="1">
               <widget class="SmartLineEdit" name="lineEdit_measuredOriginalGravity">
                <property name="toolTip">
-                <string>Post boil gravity</string>
+                <string>Gravity of the wort in the fermenter (after adding any top-up water)</string>
                </property>
               </widget>
              </item>
@@ -235,17 +261,43 @@
              <item row="1" column="1">
               <widget class="SmartLineEdit" name="lineEdit_measuredPostBoilVolume">
                <property name="toolTip">
-                <string>Volume of wort in BK after boil</string>
+                <string>Volume of wort in the kettle after the boil</string>
                </property>
               </widget>
              </item>
              <item row="2" column="0">
+              <widget class="SmartLabel" name="label_measuredTopUpPreFermentation">
+               <property name="contextMenuPolicy">
+                <enum>Qt::CustomContextMenu</enum>
+               </property>
+               <property name="text">
+                <string>Pre-fermentation top-up water</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+               <property name="buddy">
+                <cstring>lineEdit_measuredTopUpPreFermentation</cstring>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="1">
+              <widget class="SmartLineEdit" name="lineEdit_measuredTopUpPreFermentation">
+               <property name="toolTip">
+                <string>Water added after the boil and before fermentation</string>
+               </property>
+              </widget>
+             </item>
+             <item row="3" column="0">
               <widget class="SmartLabel" name="label_measuredVolumeIntoFermentor">
                <property name="contextMenuPolicy">
                 <enum>Qt::CustomContextMenu</enum>
                </property>
                <property name="toolTip">
-                <string>Volume of wort transferred to fermenter</string>
+                <string>Volume of wort in the fermenter (including any top-up water)</string>
                </property>
                <property name="text">
                 <string>Volume into fermenter</string>
@@ -261,11 +313,11 @@
                </property>
               </widget>
              </item>
-             <item row="2" column="1">
+             <item row="3" column="1">
               <widget class="SmartLineEdit" name="lineEdit_measuredVolumeIntoFermentor">
               </widget>
              </item>
-             <item row="3" column="0">
+             <item row="4" column="0">
               <widget class="SmartLabel" name="label_measuredPitchTemp">
                <property name="contextMenuPolicy">
                 <enum>Qt::CustomContextMenu</enum>
@@ -284,14 +336,14 @@
                </property>
               </widget>
              </item>
-             <item row="3" column="1">
+             <item row="4" column="1">
               <widget class="SmartLineEdit" name="lineEdit_measuredPitchTemp">
                <property name="toolTip">
                 <string>Temperature of wort when yeast is pitched</string>
                </property>
               </widget>
              </item>
-             <item row="4" column="0">
+             <item row="5" column="0">
               <widget class="QLabel" name="label_measuredWortClarity">
                <property name="toolTip">
                 <string>How clear the wort was when it went into the fermenter</string>
@@ -310,7 +362,7 @@
                </property>
               </widget>
              </item>
-             <item row="4" column="1">
+             <item row="5" column="1">
               <widget class="BtComboBoxEnum" name="comboBox_measuredWortClarity">
                <property name="toolTip">
                 <string>How clear the wort was, judged by eye, when it went into the fermenter</string>

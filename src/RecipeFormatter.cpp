@@ -400,13 +400,13 @@ public:
          ret.append({name, Measurement::displayAmount(Measurement::Amount{quantity, unit}, precision)});
          return;
       };
-      // NB: Recipe::kettleTopUp_l, rather than Recipe::topUpKettle_l, as we also want to say how much water is needed in an
-      //     extract recipe.
-      if (double const kettleTopUp_l = this->rec->kettleTopUp_l(); kettleTopUp_l > 0.0) {
-         append(Recipe::localisedName_topUpKettle_l(), kettleTopUp_l, Measurement::Units::liters, 1);
+      // NB: Recipe::effectiveTopUpPreBoil_l, rather than Recipe::topUpPreBoil_l, as we also want to say how
+      //     much water is needed in an extract recipe.
+      if (double const effectiveTopUpPreBoil_l = this->rec->effectiveTopUpPreBoil_l(); effectiveTopUpPreBoil_l > 0.0) {
+         append(Recipe::localisedName_topUpPreBoil_l(), effectiveTopUpPreBoil_l, Measurement::Units::liters, 1);
       }
-      if (double const topUpFv_l = this->rec->topUpFv_l().value_or(0.0); topUpFv_l > 0.0) {
-         append(Recipe::localisedName_topUpFv_l(), topUpFv_l, Measurement::Units::liters, 1);
+      if (double const topUpPreFermentation_l = this->rec->topUpPreFermentation_l().value_or(0.0); topUpPreFermentation_l > 0.0) {
+         append(Recipe::localisedName_topUpPreFermentation_l(), topUpPreFermentation_l, Measurement::Units::liters, 1);
          append(Recipe::localisedName_endOfBoilGravity_sg(),
                 this->rec->endOfBoilGravity_sg(),
                 Measurement::Units::specificGravity,
@@ -1084,6 +1084,19 @@ public:
                   .arg(Measurement::displayAmount(Measurement::Amount{note->measuredMashFinalTemp_c(),
                                                                       Measurement::Units::celsius}));
 
+         // Most brew logs don't have any top-up water, so we only show it if it's there
+         auto addTopUpRow = [&bnTable](QString const & name, std::optional<double> const topUp_l) {
+            if (topUp_l) {
+               bnTable +=
+                  QString("<tr><td class=\"left\">%1</td><td class=\"value\">%2</td><td></td><td></td></tr>").arg(
+                     name,
+                     Measurement::displayAmount(Measurement::Amount{*topUp_l, Measurement::Units::liters})
+                  );
+            }
+            return;
+         };
+         addTopUpRow(BrewLog::localisedName_measuredTopUpPreBoil_l(), note->measuredTopUpPreBoil_l());
+
          bnTable += QString("<tr><td class=\"left\">%1</td><td class=\"value\">%2%</td><td class=\"right\">%3</td><td class=\"value\">%4</td></tr>")
                   .arg(tr("Eff into BK"))
                   .arg(Measurement::displayQuantity(note->calculateEffIntoBK_pct(), 2))
@@ -1102,6 +1115,7 @@ public:
                   .arg(BrewLog::localisedName_measuredPostBoilVolume_l())
                   .arg(Measurement::displayAmount(Measurement::Amount{note->measuredPostBoilVolume_l(),
                                                                       Measurement::Units::liters}));
+         addTopUpRow(BrewLog::localisedName_measuredTopUpPreFermentation_l(), note->measuredTopUpPreFermentation_l());
          bnTable += QString("<tr><td class=\"left\">%1</td><td class=\"value\">%2</td><td class=\"right\">%3</td><td class=\"value\">%4</td></tr>")
                   .arg(BrewLog::localisedName_measuredVolumeIntoFv_l())
                   .arg(Measurement::displayAmount(Measurement::Amount{note->measuredVolumeIntoFv_l(),

@@ -107,8 +107,8 @@ AddPropertyName(primingSugarName       )
 AddPropertyName(roWaterMash_pct        )
 AddPropertyName(roWaterSparge_pct      )
 AddPropertyName(targetMashAcidity_pH   )
-AddPropertyName(topUpFv_l              )
-AddPropertyName(topUpKettle_l          )
+AddPropertyName(topUpPreFermentation_l )
+AddPropertyName(topUpPreBoil_l         )
 AddPropertyName(waterKeptInSync        )
 AddPropertyName(waterTreatedSeparately )
 AddPropertyName(style                  )
@@ -241,8 +241,8 @@ public:
    static QString localisedName_roWaterMash_pct        ();
    static QString localisedName_roWaterSparge_pct      ();
    static QString localisedName_targetMashAcidity_pH   ();
-   static QString localisedName_topUpFv_l              ();
-   static QString localisedName_topUpKettle_l          ();
+   static QString localisedName_topUpPreFermentation_l ();
+   static QString localisedName_topUpPreBoil_l         ();
    static QString localisedName_waterKeptInSync        ();
    static QString localisedName_waterTreatedSeparately ();
    static QString localisedName_style                  ();
@@ -488,7 +488,7 @@ public:
     *        We deliberately don't call this "post-boil gravity" because that could be misread as the gravity of what goes
     *        into the fermenter, which is OG.  The two are often the same.  (Losing some of the wort between the kettle and
     *        the fermenter doesn't change its gravity.)  But they differ if:
-    *           - water is added to the fermenter (\c topUpFv_l), in which case this is higher than OG; or
+    *           - water is added to the fermenter (\c topUpPreFermentation_l), in which case this is higher than OG; or
     *           - sugar is added after flameout, whether in the kettle or the fermenter, in which case this is lower than OG
     *             (unless there is also top-up water).
     *
@@ -601,23 +601,29 @@ public:
    // we put them when we write BeerXML.  (There is nowhere to put values from an EQUIPMENT that is not part of a
    // RECIPE, so we ignore those.)
    //
-   // Neither field is in BeerJSON.  In dotBeer, they are top_up_water/kettle and
-   // top_up_water/fermentation_vessel (added in 1.3.0).
+   // Neither field is in BeerJSON.  In dotBeer, they are top_up_pre_boil and top_up_pre_fermentation
+   // (added in 1.3.0).
+   //
+   // We name them after the stage at which the water is added, as that avoids the ambiguities of just using the vessel
+   // name.
    //
    /**
-    * \brief Volume of water added to the kettle, after the mash (if any) and before the boil.    ⮜⮜⮜ Optional ⮞⮞⮞
+    * \brief Volume of water added after the mash (if any) and before the boil.                  ⮜⮜⮜ Optional ⮞⮞⮞
     *
-    *        See \c kettleTopUp_l for what we use in calculations when this is not set.
+    *        It usually goes in the kettle, but could be added to the wort in, eg, the mash tun.  Either way, it is part
+    *        of the pre-boil volume.
+    *
+    *        See \c effectiveTopUpPreBoil_l for what we use in calculations when this is not set.
     */
-   Q_PROPERTY(std::optional<double> topUpKettle_l        READ topUpKettle_l        WRITE setTopUpKettle_l)
+   Q_PROPERTY(std::optional<double> topUpPreBoil_l       READ topUpPreBoil_l       WRITE setTopUpPreBoil_l)
    /**
-    * \brief Volume of water added to the wort after the boil, as (or after) it goes into the fermentation vessel, to
-    *        make up the batch size.  Eg this is how "partial boils" work, where the kettle is too small to boil the
-    *        whole batch.  Note that \c batchSize_l includes this water.                                ⮜⮜⮜ Optional ⮞⮞⮞
+    * \brief Volume of water added to the wort after the boil and before fermentation, usually in the fermentation
+    *        vessel, to make up the batch size.  Eg this is how "partial boils" work, where the kettle is too small
+    *        to boil the whole batch.  Note that \c batchSize_l includes this water.                    ⮜⮜⮜ Optional ⮞⮞⮞
     *
     *        If not set, there isn't any.
     */
-   Q_PROPERTY(std::optional<double> topUpFv_l            READ topUpFv_l            WRITE setTopUpFv_l)
+   Q_PROPERTY(std::optional<double> topUpPreFermentation_l READ topUpPreFermentation_l WRITE setTopUpPreFermentation_l)
    //! \brief percent of the mash water that is RO (reverse osmosis)
    Q_PROPERTY(double roWaterMash_pct       READ roWaterMash_pct       WRITE setRoWaterMash_pct)
    //! \brief percent of the sparge water that is RO (reverse osmosis)
@@ -836,8 +842,8 @@ public:
    double roWaterMash_pct  () const;
    double roWaterSparge_pct() const;
    std::optional<double> targetMashAcidity_pH() const;
-   std::optional<double> topUpKettle_l        () const;
-   std::optional<double> topUpFv_l            () const;
+   std::optional<double> topUpPreBoil_l        () const;
+   std::optional<double> topUpPreFermentation_l() const;
    bool waterKeptInSync() const;
    bool waterTreatedSeparately() const;
    bool fgCalcUsesMash() const;
@@ -856,9 +862,9 @@ public:
     *        the gravity after topping up.)
     *
     *        Returns \c std::nullopt if the question does not arise, ie if there is no mash, no grain in it, or no top-up
-    *        water (\c topUpKettle_l).
+    *        water (\c topUpPreBoil_l).
     */
-   std::optional<double> gravityBeforeKettleTopUp_sg() const;
+   std::optional<double> gravityBeforePreBoilTopUp_sg() const;
    double        IBU                     () const;
    Ibu::Formula  ibuFormula() const;
    /**
@@ -872,17 +878,17 @@ public:
    double        postMashAdditionVolume_l() const;
 
    /**
-    * \brief How much water gets added to the kettle before the boil.  This is \c topUpKettle_l if it is set.  Otherwise
-    *        it is 0, unless the recipe has neither grain nor any mash water (eg an all-extract recipe).  In that case,
+    * \brief How much water gets added after the mash (if any) and before the boil.  This is \c topUpPreBoil_l if
+    *        it is set.  Otherwise it is 0, unless the recipe has neither grain nor any mash water (eg an all-extract recipe).  In that case,
     *        all the water has to be added to the kettle, so we assume that enough is added to give the recipe's
     *        pre-boil volume.
     *
     *        (We treat 0 as not set because, without a mash, 0 would mean the recipe has no water, which is not useful!)
     */
-   double        kettleTopUp_l() const;
+   double        effectiveTopUpPreBoil_l() const;
    /**
     * \brief The volume of wort that needs to reach the boil kettle from the mash (ie after any lautering losses) to give
-    *        the target pre-boil volume, allowing for any kettle top-up and post-mash additions (see
+    *        the target pre-boil volume, allowing for any pre-boil top-up and post-mash additions (see
     *        \c postMashAdditionVolume_l).
     */
    double        targetCollectedWortVol_l() const;
@@ -940,7 +946,7 @@ public:
    /**
     * \brief The pre-boil volume to use for this recipe with \c equipment (which need not yet be ours) -- eg when the
     *        user sets the recipe's equipment, or scales the recipe.  This is \c Equipment::defaultPreBoilSize_l for
-    *        our boil time and fermentation vessel top-up (\c topUpFv_l), plus what the kettle hops absorb
+    *        our boil time and pre-fermentation top-up (\c topUpPreFermentation_l), plus what the kettle hops absorb
     *        (\c kettleHopAbsorption_l).
     *
     * \param batchSize_l If supplied, the pre-boil size is for this batch size rather than the equipment's default batch
@@ -1149,8 +1155,8 @@ public:
    void setRoWaterMash_pct  (double const val);
    void setRoWaterSparge_pct(double const val);
    void setTargetMashAcidity_pH(std::optional<double> const val);
-   void setTopUpKettle_l       (std::optional<double> const val);
-   void setTopUpFv_l           (std::optional<double> const val);
+   void setTopUpPreBoil_l        (std::optional<double> const val);
+   void setTopUpPreFermentation_l(std::optional<double> const val);
    void setWaterKeptInSync(bool const val);
    void setWaterTreatedSeparately(bool const val);
    void setFgCalcUsesMash(bool const val);
@@ -1465,8 +1471,8 @@ private:
    double m_roWaterMash_pct     = 0.0;
    double m_roWaterSparge_pct   = 0.0;
    std::optional<double> m_targetMashAcidity_pH = std::nullopt;
-   std::optional<double> m_topUpKettle_l        = std::nullopt;
-   std::optional<double> m_topUpFv_l            = std::nullopt;
+   std::optional<double> m_topUpPreBoil_l         = std::nullopt;
+   std::optional<double> m_topUpPreFermentation_l = std::nullopt;
    bool m_waterKeptInSync       = false;
    bool m_waterTreatedSeparately = false;
    bool m_fgCalcUsesMash        = false;

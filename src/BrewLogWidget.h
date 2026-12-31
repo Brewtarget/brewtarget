@@ -61,11 +61,13 @@ public slots:
    void updateName();
    void updateMeasuredPreBoilGravity_sg();
    void updateMeasuredPreBoilVolume_l();
+   void updateMeasuredTopUpPreBoil_l();
    void updateMeasuredStrikeTemp_c();
    void updateMeasuredMashFinalTemp_c();
 
    void updateOG();
    void updateMeasuredPostBoilVolume_l();
+   void updateMeasuredTopUpPreFermentation_l();
    void updateVolumeIntoFermentor_l();
    void updatePitchTemp_c();
    void updateMeasuredWortClarity();

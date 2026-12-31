@@ -24,7 +24,7 @@ de l'équipement multipliée par le poids de grain empâté).
 
 |Volume pré-ébullition
 |Le moût issu de l'empâtage, moins les *Pertes de la cuve matière (non récupérées)* et les *Pertes de la cuve de
-filtration (non récupérées)*, plus l'éventuelle *Eau d'appoint en chaudière* de la recette, plus le volume des
+filtration (non récupérées)*, plus l'éventuelle *Eau d'appoint pré-ébullition* de la recette, plus le volume des
 sucres ou extraits ajoutés à l'empâtage.  Pour une recette sans empâtage, si vous laissez l'eau d'appoint vide, elle est
 supposée suffisante pour atteindre le volume pré-ébullition de la recette.
 
@@ -32,7 +32,7 @@ supposée suffisante pour atteindre le volume pré-ébullition de la recette.
 |Le volume pré-ébullition, moins le *Taux d'évaporation par heure* multiplié par la durée d'ébullition.
 
 |Dans le fermenteur
-|Le volume post-ébullition, plus l'éventuelle *Eau d'appoint en fermenteur* de la recette, moins les *Pertes chaudière vers
+|Le volume post-ébullition, plus l'éventuelle *Eau d'appoint pré-fermentation* de la recette, moins les *Pertes chaudière vers
 fermenteur* et le moût absorbé par les houblons dans la chaudière.
 
 |Conditionné
@@ -83,9 +83,9 @@ fermenteur, car une partie est perdue avec le moût qui reste au fond.
 Ajouter de l'eau dilue le moût : la même quantité de sucre occupe un plus grand volume.  Si vous ajoutez de l'eau
 d'appoint, la densité mesurée dépend donc du moment de la mesure :
 
-* Avant l'ajout de l'*Eau d'appoint en chaudière*, la densité est plus élevée que la *Densité pré-ébullition*, qui
+* Avant l'ajout de l'*Eau d'appoint pré-ébullition*, la densité est plus élevée que la *Densité pré-ébullition*, qui
   s'entend après cet ajout.  Les instructions de brassage donnent les deux.
-* Si vous ajoutez de l'*Eau d'appoint en fermenteur*, la densité en fin d'ébullition est plus élevée que la DI, qui
+* Si vous ajoutez de l'*Eau d'appoint pré-fermentation*, la densité en fin d'ébullition est plus élevée que la DI, qui
   s'entend après cet ajout.  Dans ce cas, l'onglet Recette affiche aussi la *Densité en fin d'ébullition*.
 
 Supposons par exemple que vous fassiez réduire 13 litres de moût à 10 litres, puis que vous ajoutiez 10 litres d'eau pour

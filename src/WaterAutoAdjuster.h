@@ -136,7 +136,7 @@ class Recipe;
  *                \c Step::startAcidity_pH of the sparge step rather than add a new field, and a model of the
  *                alkalinity of the sparge water (base water diluted with \c Recipe::roWaterSparge_pct of RO, plus any
  *                salts).
- *              - Treat kettle top-up water (\c Recipe::kettleTopUp_l) as another lot of water, both for dilution
+ *              - Treat pre-boil top-up water (\c Recipe::effectiveTopUpPreBoil_l) as another lot of water, both for dilution
  *                and for additions to it.  At the moment it is ignored in both modes.
  */
 class WaterAutoAdjuster {

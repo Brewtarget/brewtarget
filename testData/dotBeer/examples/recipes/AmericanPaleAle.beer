@@ -476,10 +476,8 @@
         "ro_water_mash": { "unit": "%", "value": 50.0 },
         "ro_water_sparge": { "unit": "%", "value": 50.0 },
         "target_mash_pH": { "unit": "pH", "value": 5.35 },
-        "top_up_water": {
-          "kettle": { "unit": "l", "value": 0 },
-          "fermentation_vessel": { "unit": "l", "value": 0 }
-        },
+        "top_up_pre_boil": { "unit": "l", "value": 0 },
+        "top_up_pre_fermentation": { "unit": "l", "value": 0 },
         "mash_id": "mash_single_infusion",
         "boil_id": "boil_60_whirlpool",
         "fermentation_id": "ferm_ale_two_stage",

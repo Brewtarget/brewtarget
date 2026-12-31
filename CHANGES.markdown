@@ -66,14 +66,15 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
 * If a BeerXML file can't be imported, the message now says what's wrong and on which line
 * When a recipe with yeast measured in packets is exported to BeerXML, the amount is converted to mass or volume if the
   yeast has a packet size.  (BeerXML has no way to say "2 packets", so other programs would read it as 2 liters.)
-* Top-up water (added to the kettle before the boil, or to the fermenter after it) is now part of the recipe rather than
+* Top-up water (pre-boil and pre-fermentation) is now part of the recipe rather than
   the equipment, as the right amount depends on the recipe.  For recipes you already have, the amounts are copied from
-  their equipment when you upgrade.  In a recipe with no mash, if you leave the kettle top-up blank, we assume you add
+  their equipment when you upgrade.  In a recipe with no mash, if you leave the pre-boil top-up blank, we assume you add
   enough water to reach the pre-boil volume.  BeerXML files are still read and written with top-up water as part of the
   equipment, but it is ignored on equipment that is not part of a recipe
 * When top-up water is added to the fermenter, the Recipe tab now shows the gravity at the end of the boil as well as the
   OG, as the wort is stronger before it is diluted.  The brew day instructions also give this, and the gravity before
-  kettle top-up water is added.  Top-up water is now on the recipe printout.
+  pre-boil top-up water is added.  Top-up water is now on the recipe printout.  You can also record in the brew
+  log how much top-up water you actually added.
   [1232](https://github.com/Brewtarget/brewtarget/issues/1232)
 * The boiling point of water is now a setting (on the Formulas tab of the options), instead of having to be set on each
   equipment profile, as it depends on where you are rather than what equipment you have.  If you had changed it on your
@@ -142,6 +143,10 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
       than before
 * Gravity, color and IBUs did not properly allow for top-up water in the fermenter.  In particular, with SMPH, IBUs were not
   diluted at all; and, with Garetz and Daniels, the wort in the kettle was assumed to be weaker than it is
+* The projected OG in a brew log did not allow for top-up water in the fermenter, so was far too high for a partial boil.
+  Existing brew logs are corrected
+* In a brew log, the efficiency into the boil kettle could be shown as too high (ie in red) even if everything had gone to
+  plan, because it was compared with the efficiency into the fermenter
 * The brew day instructions did not include the volume of extract and sugar when saying how much wort there should be at the
   end of the boil and in the fermenter
 * The efficiency into the boil kettle in a brew log was calculated as a percentage of what the recipe expected, so was

@@ -178,7 +178,7 @@ namespace {
       "Hop::alphaMax_pct", "Hop::alphaMin_pct", "Hop::betaMax_pct", "Hop::betaMin_pct",
       "Misc::waterAgentPercentAcid", "Misc::waterAgentType",
       "Recipe::ageTemp_c", "Recipe::age_days", "Recipe::roWaterMash_pct", "Recipe::roWaterSparge_pct",
-      "Recipe::targetMashAcidity_pH", "Recipe::topUpFv_l", "Recipe::topUpKettle_l", "Recipe::waterTreatedSeparately",
+      "Recipe::targetMashAcidity_pH", "Recipe::topUpPreFermentation_l", "Recipe::topUpPreBoil_l", "Recipe::waterTreatedSeparately",
       "Recipe::wortClarity",
       "Water::alkalinityAsHCO3", "Water::alkalinity_ppm",
       "Yeast::packetSizeQuantity",

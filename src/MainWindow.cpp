@@ -1413,8 +1413,8 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), pimpl{std::make_u
    SMART_FIELD_INIT(MainWindow, label_packagedVolume   , value_packagedVolume   , Recipe, PropertyNames::Recipe::packagedVolume_l    , 2);
    SMART_FIELD_INIT(MainWindow, label_targetBoilSize   , value_preBoilSize      , Boil  , PropertyNames::Boil::preBoilSize_l         , 2);
    SMART_FIELD_INIT(MainWindow, label_efficiency       , lineEdit_efficiency    , Recipe, PropertyNames::Recipe::efficiency_pct      , 1);
-   SMART_FIELD_INIT(MainWindow, label_topUpFv          , lineEdit_topUpFv       , Recipe, PropertyNames::Recipe::topUpFv_l           , 2);
-   SMART_FIELD_INIT(MainWindow, label_topUpKettle      , lineEdit_topUpKettle   , Recipe, PropertyNames::Recipe::topUpKettle_l       , 2);
+   SMART_FIELD_INIT(MainWindow, label_topUpPreFermentation, lineEdit_topUpPreFermentation, Recipe, PropertyNames::Recipe::topUpPreFermentation_l, 2);
+   SMART_FIELD_INIT(MainWindow, label_topUpPreBoil        , lineEdit_topUpPreBoil        , Recipe, PropertyNames::Recipe::topUpPreBoil_l        , 2);
    SMART_FIELD_INIT(MainWindow, label_boilTime         , value_boilTime         , Boil  , PropertyNames::Boil::boilTime_mins         , 0);
    SMART_FIELD_INIT(MainWindow, label_boilSg           , value_boilSg           , Recipe, PropertyNames::Recipe::boilGrav            , 3);
    SMART_FIELD_INIT(MainWindow, label_endOfBoilSg      , value_endOfBoilSg      , Recipe, PropertyNames::Recipe::endOfBoilGravity_sg , 3);
@@ -2025,8 +2025,8 @@ void MainWindow::setupTextEdit() {
    connect(this->lineEdit_name      , &QLineEdit::editingFinished,  this, &MainWindow::updateRecipeName);
    connect(this->lineEdit_batchSize , &SmartLineEdit::textModified, this, &MainWindow::updateRecipeBatchSize);
    connect(this->lineEdit_efficiency, &SmartLineEdit::textModified, this, &MainWindow::updateRecipeEfficiency);
-   connect(this->lineEdit_topUpFv    , &SmartLineEdit::textModified, this, &MainWindow::updateRecipeTopUpFv);
-   connect(this->lineEdit_topUpKettle, &SmartLineEdit::textModified, this, &MainWindow::updateRecipeTopUpKettle);
+   connect(this->lineEdit_topUpPreFermentation, &SmartLineEdit::textModified, this, &MainWindow::updateRecipeTopUpPreFermentation);
+   connect(this->lineEdit_topUpPreBoil        , &SmartLineEdit::textModified, this, &MainWindow::updateRecipeTopUpPreBoil);
    return;
 }
 
@@ -2216,8 +2216,8 @@ void MainWindow::lockRecipe(int const state) {
    qWidget_equipmentBox->setEnabled(enabled);
    lineEdit_batchSize->setEnabled(enabled);
    lineEdit_efficiency->setEnabled(enabled);
-   lineEdit_topUpFv->setEnabled(enabled);
-   lineEdit_topUpKettle->setEnabled(enabled);
+   lineEdit_topUpPreFermentation->setEnabled(enabled);
+   lineEdit_topUpPreBoil->setEnabled(enabled);
    checkBox_fgCalcUsesMash->setEnabled(enabled);
 
    // Locking (or unlocking) a recipe changes whether it can be deleted, so the Delete control may need to change too.
@@ -2305,8 +2305,8 @@ void MainWindow::showChanges(QMetaProperty* prop) {
    this->lineEdit_name      ->setText    (this->pimpl->m_recipeObs->name          ());
    this->lineEdit_batchSize ->setQuantity(this->pimpl->m_recipeObs->batchSize_l   ());
    this->lineEdit_efficiency->setQuantity(this->pimpl->m_recipeObs->efficiency_pct());
-   this->lineEdit_topUpFv    ->setQuantity(this->pimpl->m_recipeObs->topUpFv_l    ());
-   this->lineEdit_topUpKettle->setQuantity(this->pimpl->m_recipeObs->topUpKettle_l());
+   this->lineEdit_topUpPreFermentation->setQuantity(this->pimpl->m_recipeObs->topUpPreFermentation_l());
+   this->lineEdit_topUpPreBoil        ->setQuantity(this->pimpl->m_recipeObs->topUpPreBoil_l        ());
    // TODO: One day we'll want to do some work to properly handle no-boil recipes....
    std::optional<double> const boilSize = this->pimpl->m_recipeObs->boil() ? this->pimpl->m_recipeObs->boil()->preBoilSize_l() : std::nullopt;
    this->value_preBoilSize->setQuantity(boilSize);
@@ -2318,8 +2318,8 @@ void MainWindow::showChanges(QMetaProperty* prop) {
    this->lineEdit_name      ->setCursorPosition(0);
    this->lineEdit_batchSize ->setCursorPosition(0);
    this->lineEdit_efficiency->setCursorPosition(0);
-   this->lineEdit_topUpFv    ->setCursorPosition(0);
-   this->lineEdit_topUpKettle->setCursorPosition(0);
+   this->lineEdit_topUpPreFermentation->setCursorPosition(0);
+   this->lineEdit_topUpPreBoil        ->setCursorPosition(0);
    this->checkBox_fgCalcUsesMash->setChecked(this->pimpl->m_recipeObs->fgCalcUsesMash());
 /*
    lineEdit_calcBatchSize->setText(this->pimpl->m_recipeObs);
@@ -2843,25 +2843,25 @@ void MainWindow::updateRecipeEfficiency() {
    return;
 }
 
-void MainWindow::updateRecipeTopUpFv() {
+void MainWindow::updateRecipeTopUpPreFermentation() {
    if (!this->pimpl->m_recipeObs) {
       return;
    }
    Undoable::doOrRedoUpdate(*this->pimpl->m_recipeObs,
-                            TYPE_INFO(Recipe, topUpFv_l),
-                            lineEdit_topUpFv->getOptCanonicalQty(),
-                            tr("Change Fermenter Top-Up"));
+                            TYPE_INFO(Recipe, topUpPreFermentation_l),
+                            lineEdit_topUpPreFermentation->getOptCanonicalQty(),
+                            tr("Change Pre-Fermentation Top-Up"));
    return;
 }
 
-void MainWindow::updateRecipeTopUpKettle() {
+void MainWindow::updateRecipeTopUpPreBoil() {
    if (!this->pimpl->m_recipeObs) {
       return;
    }
    Undoable::doOrRedoUpdate(*this->pimpl->m_recipeObs,
-                            TYPE_INFO(Recipe, topUpKettle_l),
-                            lineEdit_topUpKettle->getOptCanonicalQty(),
-                            tr("Change Kettle Top-Up"));
+                            TYPE_INFO(Recipe, topUpPreBoil_l),
+                            lineEdit_topUpPreBoil->getOptCanonicalQty(),
+                            tr("Change Pre-Boil Top-Up"));
    return;
 }
 

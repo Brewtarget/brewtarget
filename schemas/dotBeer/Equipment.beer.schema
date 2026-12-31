@@ -17,8 +17,8 @@
   "description": "Groups together all the vessels in a set of brewing equipment.  There is an entry for each \"role\" a vessel can play (hot liquor tank, mash tun, lauter tun, boil kettle, fermentation vessel, aging vessel, packaging vessel).  Only the boil kettle is required.  If a role is absent, it is not played by a separate vessel: there is no transfer to or from such a vessel, and so no loss, and the role (if it happens at all) is played by a neighbouring vessel, as set out in the description of each role.  In particular, if there is no mash tun, the mash happens in the boil kettle, as in single-vessel set-ups such as all-in-one systems (eg Grainfather, BrewZilla) and brew-in-a-bag.\n\nThe properties of the mash that relate to the equipment as a whole, rather than to a particular vessel (`grain_absorption_rate` and `foundation_volume`), are at the top level, so that they are in the same place whether the mash happens in a separate mash tun or in the kettle.  Likewise `hop_absorption_rate`, which applies to hops wherever they are left behind (the kettle or the vessel used for dry hopping).",
   "properties": {
     //
-    // NB: BeerJSON has a list of `equipment_items`, each with a `form` saying what it is (eg "Mash Tun"), whereas we have
-    // a field for each vessel.  BeerJSON's `maximum_volume` and `specific_heat` are our `max_volume` and
+    // NB: BeerJSON has a list of `equipment_items`, each with a `form` saying what it is (eg "Mash Tun"), whereas we
+    // have a field for each vessel.  BeerJSON's `maximum_volume` and `specific_heat` are our `max_volume` and
     // `specific_heat_capacity`, and the free text `type` of a BeerJSON equipment item is our `vessel_type`.
     //
     // We put the `"unevaluatedProperties": false` property on the individual fields rather than their types because,
@@ -117,13 +117,14 @@
     //
     // As in BeerXML (where it is HOP_UTILIZATION), this can be more than 100%.  It is not in BeerJSON.
     //
-    // It is here, rather than on Recipe, because it is about how the results of a particular set of equipment differ from
-    // what the IBU formula predicts.  So, someone brewing another person's recipe needs to use their own value for this.
+    // It is here, rather than on Recipe, because it is about how the results of a particular set of equipment differ
+    // from what the IBU formula predicts.  So, someone brewing another person's recipe needs to use their own value for
+    // this.
     //
-    // Note that some other things that BeerXML has on EQUIPMENT are not here.  TOP_UP_KETTLE and TOP_UP_WATER are in
-    // `top_up_water` on Recipe.  BOILING_POINT (an extension tag from older versions of Brewken and Brewtarget) is not in
-    // dotBeer, because the temperature at which water boils depends on where the brewer is, rather than on their equipment
-    // or the recipe, so there is no point putting it in a file.
+    // Note that some other things that BeerXML has on EQUIPMENT are not here.  TOP_UP_KETTLE and TOP_UP_WATER are
+    // `top_up_pre_boil` and `top_up_pre_fermentation` on Recipe.  BOILING_POINT (an extension tag from older versions
+    // of Brewken and Brewtarget) is not in dotBeer, because the temperature at which water boils depends on where the
+    // brewer is, rather than on their equipment or the recipe, so there is no point putting it in a file.
     //
     "hop_utilization": {
       "x-since": "1.3.0",

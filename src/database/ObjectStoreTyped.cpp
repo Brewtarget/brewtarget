@@ -599,8 +599,8 @@ namespace {
          {ObjectStore::FieldType::Double, {"ro_water_mash_pct"       }, PropertyNames::Recipe::roWaterMash_pct                },
          {ObjectStore::FieldType::Double, {"ro_water_sparge_pct"     }, PropertyNames::Recipe::roWaterSparge_pct              },
          {ObjectStore::FieldType::Double, {"target_mash_ph"          }, PropertyNames::Recipe::targetMashAcidity_pH           },
-         {ObjectStore::FieldType::Double, {"top_up_kettle_l"         }, PropertyNames::Recipe::topUpKettle_l                  },
-         {ObjectStore::FieldType::Double, {"top_up_fv_l"             }, PropertyNames::Recipe::topUpFv_l                      },
+         {ObjectStore::FieldType::Double, {"top_up_pre_boil_l"       }, PropertyNames::Recipe::topUpPreBoil_l                 },
+         {ObjectStore::FieldType::Double, {"top_up_pre_fermentation_l"}, PropertyNames::Recipe::topUpPreFermentation_l         },
          {ObjectStore::FieldType::Bool  , {"water_kept_in_sync"      }, PropertyNames::Recipe::waterKeptInSync                },
          {ObjectStore::FieldType::Bool  , {"water_treated_separately"}, PropertyNames::Recipe::waterTreatedSeparately         },
          {ObjectStore::FieldType::Bool  , {"fg_calc_uses_mash"       }, PropertyNames::Recipe::fgCalcUsesMash                 },
@@ -735,6 +735,10 @@ namespace {
          {ObjectStore::FieldType::Double, {"computed_efficiency_pct"         }, PropertyNames::BrewLog::computedEfficiency_pct       },
          {ObjectStore::FieldType::Double, {"computed_pre_boil_efficiency_pct"}, PropertyNames::BrewLog::computedPreBoilEfficiency_pct},
          {ObjectStore::FieldType::Double, {"expected_boil_off_l"             }, PropertyNames::BrewLog::expectedBoilOff_l            },
+         {ObjectStore::FieldType::Double, {"expected_top_up_pre_boil_l"      }, PropertyNames::BrewLog::expectedTopUpPreBoil_l       },
+         {ObjectStore::FieldType::Double, {"measured_top_up_pre_boil_l"      }, PropertyNames::BrewLog::measuredTopUpPreBoil_l       },
+         {ObjectStore::FieldType::Double, {"expected_top_up_pre_fermentation_l"}, PropertyNames::BrewLog::expectedTopUpPreFermentation_l},
+         {ObjectStore::FieldType::Double, {"measured_top_up_pre_fermentation_l"}, PropertyNames::BrewLog::measuredTopUpPreFermentation_l},
       },
       {&NAMED_ENTITY_COMMON_FIELDS}
    };
@@ -1116,6 +1120,7 @@ bool InitialiseAllObjectStores(QString & errorMessage) {
 
    BrewLog::calculateMissingPreBoilEfficiencies();
    BrewLog::calculateMissingExpectedAbvs();
+   BrewLog::calculateMissingForecastOgs();
 
    return true;
 }

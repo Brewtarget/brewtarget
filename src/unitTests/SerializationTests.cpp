@@ -3655,12 +3655,12 @@ void SerializationTests::testBeerXmlTopUpWater() {
    auto const recipeB = recipeNamed("BeerXML Top-Up Test B");
    auto const recipeC = recipeNamed("BeerXML Top-Up Test C");
    QVERIFY(recipeA && recipeB && recipeC);
-   QCOMPARE(recipeA->topUpKettle_l().value_or(-1.0), 12.5 );
-   QCOMPARE(recipeA->topUpFv_l    ().value_or(-1.0),  7.25);
-   QCOMPARE(recipeB->topUpKettle_l().value_or(-1.0), 15.0 );
-   QVERIFY(!recipeB->topUpFv_l    ());
-   QVERIFY(!recipeC->topUpKettle_l());
-   QVERIFY(!recipeC->topUpFv_l    ());
+   QCOMPARE(recipeA->topUpPreBoil_l().value_or(-1.0), 12.5 );
+   QCOMPARE(recipeA->topUpPreFermentation_l().value_or(-1.0),  7.25);
+   QCOMPARE(recipeB->topUpPreBoil_l().value_or(-1.0), 15.0 );
+   QVERIFY(!recipeB->topUpPreFermentation_l());
+   QVERIFY(!recipeC->topUpPreBoil_l());
+   QVERIFY(!recipeC->topUpPreFermentation_l());
 
    // Since they no longer differ, there should only be one copy of the equipment
    QCOMPARE(ObjectStoreWrapper::findAllMatching<Equipment>(
@@ -3723,6 +3723,38 @@ void SerializationTests::testBeerXmlTopUpWater() {
       "</EQUIPMENTS>\n"
    ));
    QVERIFY(equipmentNamed("BeerXML Top-Up Test Free-Standing"));
+
+   //
+   // Brew logs have their own top-up water fields.  We change the name of the recipe in the file, so that it doesn't get
+   // ignored as a duplicate when we read it in.
+   //
+   auto const brewLog = makeBrewLog(*recipeA, "BeerXML Top-Up Test Batch");
+   brewLog->setMeasuredTopUpPreBoil_l(13.5);
+   brewLog->setMeasuredTopUpPreFermentation_l(std::nullopt);
+   {
+      QFile outFile{exportFilePath};
+      QVERIFY(outFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+      BeerXML::getInstance().createXmlFile(outFile);
+      BeerXML::getInstance().toXml("", QList<Recipe const *>{recipeA.get()}, outFile);
+   }
+   QString brewLogXml = readFile(exportFilePath);
+   brewLogXml.replace("BeerXML Top-Up Test A", "BeerXML Top-Up Test D");
+   {
+      QString message;
+      QTextStream messageStream{&message};
+      QVERIFY2(BeerXML::getInstance().importFromXML("",
+                                                    writeTempFile("topUpWaterBrewLog.xml", brewLogXml),
+                                                    messageStream),
+               qPrintable(message));
+   }
+   auto const recipeD = recipeNamed("BeerXML Top-Up Test D");
+   QVERIFY(recipeD);
+   QCOMPARE(recipeD->brewLogs().size(), 1);
+   auto const readBrewLog = recipeD->brewLogs().first();
+   QCOMPARE(readBrewLog->expectedTopUpPreBoil_l().value_or(-1.0), 12.5 );
+   QCOMPARE(readBrewLog->measuredTopUpPreBoil_l().value_or(-1.0), 13.5 );
+   QCOMPARE(readBrewLog->expectedTopUpPreFermentation_l().value_or(-1.0),  7.25);
+   QVERIFY(!readBrewLog->measuredTopUpPreFermentation_l());
    return;
 }
 

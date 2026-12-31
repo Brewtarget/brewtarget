@@ -2243,6 +2243,7 @@ test('Test brew-ready beers'                 , testRunner, args : ['RecipeCalcTe
 test('Test yeast packet stock'               , testRunner, args : ['RecipeCalcTests', 'testYeastPacketStock'                 ], suite : 'recipe')
 test('Test mash water volumes'               , testRunner, args : ['RecipeCalcTests', 'testMashWaterVolumes'                 ], suite : 'recipe')
 test('Test brew log volumes'                 , testRunner, args : ['RecipeCalcTests', 'testBrewLogVolumes'                   ], suite : 'recipe')
+test('Test brew log top-up water'            , testRunner, args : ['RecipeCalcTests', 'testBrewLogTopUpWater'                ], suite : 'recipe')
 test('Test pre-boil efficiency'              , testRunner, args : ['RecipeCalcTests', 'testPreBoilEfficiency'                ], suite : 'recipe')
 test('Test brew log ABV'                     , testRunner, args : ['RecipeCalcTests', 'testBrewLogAbv'                       ], suite : 'recipe')
 test('Test kettle hop absorption'            , testRunner, args : ['RecipeCalcTests', 'testKettleHopAbsorption'              ], suite : 'recipe')
