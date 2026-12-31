@@ -51,23 +51,17 @@ public:
    virtual void setRawText(QString const & text) override;
 
    /**
-    * \brief Set the lower limit of the "good" range.  NB: If we are displaying a \c PhysicalQuantity then num must be
-    *        in canonical units.
-    */
-   void setLowLim(double num);
-
-   /**
-    * \brief Set the upper limit of the "good" range.  NB: If we are displaying a \c PhysicalQuantity then num must be
-    *        in canonical units.
-    */
-   void setHighLim(double num);
-
-   /**
     * \brief Always use a constant color. Use a constantColor of NONE to unset
     */
    void setConstantColor(ColorType c);
 
-   //! \brief Convenience method to set high and low limits in one call
+   /**
+    * \brief Set the lower and upper limits of the "good" range.  NB: If we are displaying a \c PhysicalQuantity then these
+    *        must be in canonical units.
+    *
+    *        We deliberately don't have separate functions to set each limit.  Since the lower limit has to be less than the
+    *        upper one, whether a new value for one is valid would depend on whether the other had been updated yet.
+    */
    void setLimits(double low, double high);
 
    //! \brief Methods to set the low, good and high messages

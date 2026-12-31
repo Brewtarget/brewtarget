@@ -21,15 +21,21 @@ the recipe assumed.  It tells you how to correct things so that you still hit th
 image::screenshots/gravityCorrectionTool.png["The Gravity Correction Tool",pdfwidth=75%]
 
 The *Target OG* comes from the current recipe.  Enter the gravity you measured before the boil, and the volume of wort
-you have.  If you measured with a hydrometer, and the wort wasn't at the temperature the hydrometer is calibrated for,
-enter both temperatures and the reading is corrected.  (Readings in Plato or Brix are used as they are.)
+you have, both after adding any pre-boil top-up water.  If you measured with a hydrometer, and the wort wasn't at the
+temperature the hydrometer is calibrated for, enter both temperatures and the reading is corrected.  (Readings in Plato
+or Brix are used as they are.)
 
-*Predicted OG* is what you will get if you carry on as planned.  Below it are the remedies:
+*Pre-fermentation top-up water* comes from the recipe, but you can change it if you now plan to add a different amount.
 
-* if the gravity is too high, how much water to add to the boil;
-* if it is too low, how much more water to boil off, or how much sugar or dry malt extract to add.
+*Predicted OG* is what you will get if you carry on as planned.  This allows for the wort left behind in the kettle, and
+for any extract or sugar that the recipe adds later on.  Below it are the remedies:
 
-Either way, it also shows what your final batch size will be.  The tool assumes you won't add any water after the boil.
+* if the gravity is too high, how much water to add to the boil, or how much to add before fermentation;
+* if it is too low, how much more water to boil off, or how much sugar or dry malt extract to add.  If you were planning
+  to add water before fermentation, it also tells you if adding less of it would be enough.
+
+These are alternatives, so choose one.  For each, it shows what your final batch size will be.  A remedy that could not
+reach the target OG by itself is not shown.
 
 === Pitch Rate Calculator
 

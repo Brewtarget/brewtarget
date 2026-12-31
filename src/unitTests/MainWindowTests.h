@@ -46,6 +46,11 @@ private slots:
     */
    void testMenuLetters_data();
    void testMenuLetters();
+
+   /**
+    * \brief Check that results in the brew log are shown in the right color for how they compare with what was expected
+    */
+   void testBrewLogColors();
 };
 
 #endif

@@ -36,9 +36,11 @@
 #include <QXmlStreamReader>
 #include <QtTest/QtTest>
 
+#include "BrewLogWidget.h"
 #include "config.h"
 #include "Localization.h"
 #include "MainWindow.h"
+#include "model/BrewLog.h"
 #include "unitTests/TestRegistry.h"
 
 REGISTER_TEST_CLASS(MainWindowTests)
@@ -314,5 +316,53 @@ void MainWindowTests::testMenuLetters() {
 
    QVERIFY2(problems.isEmpty(), qPrintable(problems.join("; ")));
    QCOMPARE(shortcuts, shortcutsInEnglish);
+   return;
+}
+
+void MainWindowTests::testBrewLogColors() {
+   BrewLog brewLog{"Color test"};
+   brewLog.setExpectedOriginalGravity_sg  (1.046);
+   brewLog.setExpectedAlcoholByVolume_pct (4.6  );
+   brewLog.setComputedAlcoholByVolume_pct (4.6  );
+   brewLog.setExpectedEfficiency_pct      (70.0 );
+   brewLog.setComputedEfficiency_pct      (60.0 );
+   brewLog.setForecastOriginalGravity_sg  (1.040);
+
+   BrewLogWidget widget;
+   QString const low  = BrewLogWidget::tr("Lower than expected." );
+   QString const good = BrewLogWidget::tr("As expected."         );
+   QString const high = BrewLogWidget::tr("Higher than expected.");
+
+   //
+   // It's important to check for "too low" on the very first brew log shown, as we used to say this was OK.  Similarly, we
+   // used to compare the forecast OG with itself, and so always say it was OK.
+   //
+   widget.setBrewLog(&brewLog);
+   QCOMPARE(widget.lcdnumber_computedEfficiency     ->toolTip(), low );
+   QCOMPARE(widget.lcdnumber_forecastOriginalGravity->toolTip(), low );
+   QCOMPARE(widget.lcdnumber_expectedOriginalGravity->toolTip(), good);
+   QCOMPARE(widget.lcdnumber_computedAlcoholByVolume->toolTip(), good);
+
+   // The color should change as soon as the result does
+   brewLog.setComputedEfficiency_pct    (71.0 );
+   brewLog.setForecastOriginalGravity_sg(1.047);
+   widget.showChanges();
+   QCOMPARE(widget.lcdnumber_computedEfficiency     ->toolTip(), good);
+   QCOMPARE(widget.lcdnumber_forecastOriginalGravity->toolTip(), good);
+
+   brewLog.setComputedEfficiency_pct    (80.0 );
+   brewLog.setForecastOriginalGravity_sg(1.049);
+   widget.showChanges();
+   QCOMPARE(widget.lcdnumber_computedEfficiency     ->toolTip(), high);
+   QCOMPARE(widget.lcdnumber_forecastOriginalGravity->toolTip(), high);
+   QString const highStyle = widget.lcdnumber_computedEfficiency->styleSheet();
+
+   // No result yet is not the same as a low result
+   brewLog.setComputedEfficiency_pct(0.0);
+   widget.showChanges();
+   QCOMPARE(widget.lcdnumber_computedEfficiency->toolTip(), QString{});
+   QVERIFY(widget.lcdnumber_computedEfficiency->styleSheet() != highStyle);
+
+   widget.setBrewLog(nullptr);
    return;
 }

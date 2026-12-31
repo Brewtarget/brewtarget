@@ -95,6 +95,9 @@ public slots:
    void updateForecastOg();
 
 private:
+   //! \brief Set the tool tips that say how a result compares with what was expected
+   void setResultMessages();
+
    BrewLog * m_brewLog = nullptr;
 };
 

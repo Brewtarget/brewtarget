@@ -881,6 +881,7 @@ commonSourceFiles = files([
    'src/calculations/ColorMethods.cpp',
    'src/calculations/IbuMethods.cpp',
    'src/calculations/MashFermentability.cpp',
+   'src/calculations/OgCorrection.cpp',
    'src/calculations/Priming.cpp',
    'src/calculations/RefractometerMethods.cpp',
    'src/catalogs/BoilCatalog.cpp',
@@ -2220,6 +2221,7 @@ test('Test units for fields'                 , testRunner, args : ['PersistentSe
 test('Test settings in other locales'        , testRunner, args : ['PersistentSettingsTests', 'testNumbersInOtherLocales'    ], suite : 'settings')
 test('Test main window shortcuts'            , testRunner, args : ['MainWindowTests', 'testShortcuts'                        ], suite : 'ui')
 test('Test main window menu letters'         , testRunner, args : ['MainWindowTests', 'testMenuLetters'                      ], suite : 'ui')
+test('Test colors in brew log'               , testRunner, args : ['MainWindowTests', 'testBrewLogColors'                  ], suite : 'ui')
 test('Test option combo boxes show settings' , testRunner, args : ['OptionDialogTests', 'testComboBoxesShowSettings'         ], suite : 'settings')
 test('Test option combo box choices'         , testRunner, args : ['OptionDialogTests', 'testComboBoxChoices'                ], suite : 'settings')
 test('Test option dialog language'           , testRunner, args : ['OptionDialogTests', 'testLanguage'                       ], suite : 'settings')
@@ -2273,6 +2275,8 @@ test('Test ingredient totals'                , testRunner, args : ['RecipeCalcTe
 test('Test decimal taste rating'             , testRunner, args : ['RecipeExtrasWidgetTests', 'testDecimalTasteRating'       ], suite : 'recipe')
 test('Test mash infusion tool'               , testRunner, args : ['ToolTests', 'testMashInfusion'                           ], suite : 'recipe')
 test('Test alcohol tool at zero Celsius'     , testRunner, args : ['ToolTests', 'testAlcoholToolZeroCelsius'                 ], suite : 'recipe')
+test('Test OG correction calculations'       , testRunner, args : ['ToolTests', 'testOgCorrection'                           ], suite : 'recipe')
+test('Test OG correction for recipes'        , testRunner, args : ['RecipeCalcTests', 'testOgCorrectionForRecipe'            ], suite : 'recipe')
 # A couple of the serialization and BeerXML tests process everything in the default content, so might take a while on a slow machine
 test('Test dotBeer imported recipe calcs'       , testRunner, args : ['SerializationTests', 'testDotBeerImportedRecipeCalcs'      ], suite : 'serialization')
 test('Test dotBeer addition step correction'    , testRunner, args : ['SerializationTests', 'testDotBeerAdditionStepCorrection'   ], suite : 'serialization')

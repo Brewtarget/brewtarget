@@ -1332,6 +1332,19 @@ public:
    Sugars sugarTotals() const;
 
    /**
+    * \brief The part of the sugar (as sucrose equivalent) counted in OG that is not yet in the wort when we measure the
+    *        pre-boil gravity.  Eg, for extract added near the end of the boil.
+    */
+   struct LateSugars {
+      //! \brief Added to the kettle during or after the boil.  Some of this will be lost with the wort left in the kettle.
+      double inKettle_kg    = 0.0;
+      //! \brief Added in the fermenter
+      double inFermenter_kg = 0.0;
+   };
+
+   LateSugars lateSugars() const;
+
+   /**
     * \brief The most sugar there could be in the kettle at the start of the boil, ie if the efficiency were 100%.  This
     *        does not include any fermentables added later (eg extract added near the end of the boil).
     */

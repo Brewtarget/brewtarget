@@ -44,6 +44,7 @@
 #include "config.h"
 #include "database/ObjectStoreWrapper.h"
 #include "calculations/Algorithms.h"
+#include "calculations/OgCorrection.h"
 #include "calculations/IbuMethods.h"
 #include "measurement/Measurement.h"
 #include "measurement/PhysicalConstants.h"
@@ -6022,5 +6023,91 @@ void RecipeCalcTests::testIngredientTotals() {
    addHop(Stage::Boil, 0.005, Measurement::PhysicalQuantity::Volume);
    QCOMPARE(RecipeUtils::describeHopTotals(*recipe),
             QString("%1 (%2 dry hop) + %3").arg(grams(120.0), grams(50.0), milliliters(5.0)));
+   return;
+}
+
+void RecipeCalcTests::testOgCorrectionForRecipe() {
+   // We want to change the recipe without that creating a new version of it
+   RecipeUtils::SuspendRecipeVersioning suspendRecipeVersioning;
+
+   auto equipment = std::make_shared<Equipment>("OG correction test equipment");
+   equipment->setFvBatchSize_l(20.0);
+   equipment->setKettleEvaporationPerHour_l(3.0);
+   equipment->setKettleTrubChillerLoss_l(1.0);
+   ObjectStoreWrapper::insert(equipment);
+
+   auto grain = std::make_shared<Fermentable>("OG correction test grain");
+   grain->setType(Fermentable::Type::Grain);
+   grain->setFineGrindYield_pct(80.0);
+   ObjectStoreWrapper::insert(grain);
+
+   auto extract = std::make_shared<Fermentable>("OG correction test extract");
+   extract->setType(Fermentable::Type::Dry_Extract);
+   extract->setFineGrindYield_pct(97.0);
+   ObjectStoreWrapper::insert(extract);
+
+   auto recipe = std::make_shared<Recipe>("OG correction test recipe");
+   ObjectStoreWrapper::insert(recipe);
+   recipe->setBatchSize_l(20.0);
+   recipe->setEfficiency_pct(70.0);
+   recipe->setEquipment(equipment);
+   recipe->nonOptBoil()->setBoilTime_mins(60.0);
+   recipe->nonOptBoil()->setPreBoilSize_l(24.0);
+
+   auto addFermentable = [&](Fermentable & fermentable,
+                             double const quantity_kg,
+                             RecipeAddition::Stage const stage,
+                             std::optional<double> const addAtTime_mins = std::nullopt) {
+      auto addition = std::make_shared<RecipeAdditionFermentable>(fermentable.name());
+      addition->setFermentable(&fermentable);
+      addition->setStage(stage);
+      addition->setQuantity(quantity_kg);
+      addition->setMeasure(Measurement::PhysicalQuantity::Mass);
+      if (addAtTime_mins) {
+         addition->setAddAtTime_mins(addAtTime_mins);
+      }
+      recipe->addAddition(addition);
+      return;
+   };
+   auto matchesRecipe = [&]() {
+      auto const prediction = OgCorrection::predict(
+         OgCorrection::inputsForRecipe(*recipe,
+                                       recipe->boilGrav(),
+                                       recipe->nonOptBoil()->preBoilSize_l().value_or(0.0),
+                                       recipe->topUpPreFermentation_l().value_or(0.0))
+      );
+      qDebug() <<
+         Q_FUNC_INFO << "Recipe OG:" << recipe->og() << ", predicted:" << (prediction ? prediction->og_sg : 0.0) <<
+         ", late sugar in kettle:" << recipe->lateSugars().inKettle_kg << "kg";
+      return prediction &&
+             fuzzyComp(prediction->og_sg              , recipe->og()                 , 0.0001) &&
+             fuzzyComp(prediction->endOfBoilGravity_sg, recipe->endOfBoilGravity_sg(), 0.0001) &&
+             fuzzyComp(prediction->batchSize_l        , recipe->batchSize_l()        , 0.0001);
+   };
+
+   // All grain
+   addFermentable(*grain, 4.0, RecipeAddition::Stage::Mash);
+   QCOMPARE(recipe->lateSugars().inFermenter_kg, 0.0);
+   QVERIFY(recipe->lateSugars().inKettle_kg < 0.000001);
+   QVERIFY(matchesRecipe());
+
+   // Partial boil
+   recipe->nonOptBoil()->setPreBoilSize_l(14.0);
+   recipe->setTopUpPreFermentation_l(10.0);
+   QVERIFY(matchesRecipe());
+
+   // Extract 10 minutes before the end of the boil, which won't be in the pre-boil gravity
+   double const ogBefore = recipe->og();
+   double const boilGravBefore = recipe->boilGrav();
+   addFermentable(*extract, 0.5, RecipeAddition::Stage::Boil, 10.0);
+   qDebug() << Q_FUNC_INFO << "OG" << ogBefore << "->" << recipe->og() << ", boil" << boilGravBefore << "->" << recipe->boilGrav();
+   QVERIFY(recipe->og() > ogBefore + 0.005);
+   QVERIFY(fuzzyComp(recipe->lateSugars().inKettle_kg, 0.485, 0.001));
+   QVERIFY(matchesRecipe());
+
+   // Extract in the fermenter
+   addFermentable(*extract, 0.5, RecipeAddition::Stage::Fermentation);
+   QVERIFY(fuzzyComp(recipe->lateSugars().inFermenter_kg, 0.485, 0.001));
+   QVERIFY(matchesRecipe());
    return;
 }

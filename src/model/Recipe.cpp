@@ -4052,6 +4052,25 @@ double Recipe::maxPreBoilSugar_kg() const {
    return this->pimpl->kettleSugars().maxAtStartOfBoil_kg;
 }
 
+Recipe::LateSugars Recipe::lateSugars() const {
+   //
+   // To make sure we are consistent with how OG is calculated, we start with the total that goes into the kettle, and take
+   // off what is there before the boil.  As in Recipe::impl::kettleSugars, for sugar from starch, we have to add back what
+   // will be left in the kettle, because our efficiency is for what gets into the fermenter.
+   //
+   auto const sugars = this->sugarTotals();
+   double const inFermenter_kg = sugars.existingSugarsAddedInFermenter_all_kg;
+   double const efficiencyIntoKettle =
+      (this->efficiency_pct() / 100.0) / this->pimpl->kettleToFermenter().transferredFraction;
+   double const totalInKettle_kg =
+      sugars.sugarsFromStarch_all_kg * efficiencyIntoKettle + sugars.existingSugars_all_kg - inFermenter_kg;
+   return LateSugars{
+      // Using std::max here just protects us against rounding errors
+      .inKettle_kg    = std::max(0.0, totalInKettle_kg - this->pimpl->kettleSugars().atStartOfBoil_kg),
+      .inFermenter_kg = inFermenter_kg
+   };
+}
+
 Recipe::Sugars Recipe::sugarTotals() const {
    Recipe::Sugars ret;
 

@@ -145,6 +145,13 @@ Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that i
   diluted at all; and, with Garetz and Daniels, the wort in the kettle was assumed to be weaker than it is
 * The projected OG in a brew log did not allow for top-up water in the fermenter, so was far too high for a partial boil.
   Existing brew logs are corrected
+* The gravity correction tool assumed no water was added after the boil.  It now allows for this (and can suggest changing
+  how much), as well as for wort left behind in the kettle, and for extract or sugar the recipe adds later on.  The amount
+  of sugar it said to add was too low: about 17% for the same volume, though this was partly hidden by using the pre-boil
+  volume instead of the final one.  It now gives separate amounts for sugar and dry malt extract
+* In a brew log, results that were lower than expected were often shown in green instead of blue, and the projected OG was
+  always green.  Results are now compared with what the recipe expected and, for gravities, the 5% margin applies to
+  the gravity points rather than the whole number
 * In a brew log, the efficiency into the boil kettle could be shown as too high (ie in red) even if everything had gone to
   plan, because it was compared with the efficiency into the fermenter
 * The brew day instructions did not include the volume of extract and sugar when saying how much wort there should be at the

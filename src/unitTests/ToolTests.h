@@ -40,6 +40,12 @@ private slots:
 
    //! \brief 0°C is a valid temperature in \c AlcoholTool, and not the same as leaving the field blank
    void testAlcoholToolZeroCelsius();
+
+   /**
+    * \brief Calculations behind \c OgCorrectionTool: what OG we predict from pre-boil measurements, and that each of the
+    *        remedies we suggest actually gives the target OG
+    */
+   void testOgCorrection();
 };
 
 #endif

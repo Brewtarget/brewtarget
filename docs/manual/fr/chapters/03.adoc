@@ -22,18 +22,23 @@ quand même la DI de la recette.
 image::screenshots/gravityCorrectionTool.png["L'outil de correction de densité",pdfwidth=75%]
 
 La *DI cible* vient de la recette en cours.  Saisissez la densité mesurée avant l'ébullition et le volume de moût dont
-vous disposez.  Si vous avez mesuré avec un densimètre et que le moût n'était pas à la température d'étalonnage du
-densimètre, saisissez les deux températures, et la lecture est corrigée.  (Les lectures en degrés Plato ou Brix sont
-utilisées telles quelles.)
+vous disposez, tous deux après l'ajout de l'éventuelle eau d'appoint pré-ébullition.  Si vous avez mesuré avec un
+densimètre et que le moût n'était pas à la température d'étalonnage du densimètre, saisissez les deux températures, et
+la lecture est corrigée.  (Les lectures en degrés Plato ou Brix sont utilisées telles quelles.)
 
-La *DI prévue* est ce que vous obtiendrez si vous continuez comme prévu.  En dessous figurent les solutions :
+L'*Eau d'appoint pré-fermentation* vient de la recette, mais vous pouvez la modifier si vous comptez désormais en ajouter
+une quantité différente.
 
-* si la densité est trop élevée, la quantité d'eau à ajouter à l'ébullition ;
+La *DI prévue* est ce que vous obtiendrez si vous continuez comme prévu.  Elle tient compte du moût qui reste dans la
+chaudière, et de l'extrait ou du sucre que la recette ajoute plus tard.  En dessous figurent les solutions :
+
+* si la densité est trop élevée, la quantité d'eau à ajouter à l'ébullition, ou avant la fermentation ;
 * si elle est trop basse, la quantité d'eau supplémentaire à évaporer, ou la quantité de sucre ou d'extrait de malt sec
-  à ajouter.
+  à ajouter.  Si vous comptiez ajouter de l'eau avant la fermentation, l'outil indique aussi s'il suffirait d'en ajouter
+  moins.
 
-Dans les deux cas, l'outil indique aussi le volume final du brassin.  Il suppose que vous n'ajouterez pas d'eau après
-l'ébullition.
+Ce sont des alternatives : choisissez-en une.  Pour chacune, l'outil indique le volume final du brassin.
+Une solution qui ne suffirait pas à elle seule pour atteindre la DI cible n'est pas affichée.
 
 === Calculateur d'ensemencement
 

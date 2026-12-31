@@ -312,8 +312,7 @@ RecipeWaterWidget::RecipeWaterWidget(QWidget* parent) :
    }
    this->pimpl->setDefaultDigitMessages();
    // we can be a bit more specific with pH
-   this->btDigit_ph->setLowLim(5.0);
-   this->btDigit_ph->setHighLim(5.5);
+   this->btDigit_ph->setLimits(5.0, 5.5);
    this->btDigit_ph->setQuantity(7.0);
 
    // Enabled once we have a recipe -- see setRecipe
@@ -558,11 +557,9 @@ void RecipeWaterWidget::newTotals() {
    // If there's a target mash pH, we show whether we're close to it, otherwise we use the range most brewers aim for
    std::optional<double> const target_pH = this->pimpl->m_rec->targetMashAcidity_pH();
    if (target_pH) {
-      this->btDigit_ph->setLowLim (*target_pH - 0.1);
-      this->btDigit_ph->setHighLim(*target_pH + 0.1);
+      this->btDigit_ph->setLimits(*target_pH - 0.1, *target_pH + 0.1);
    } else {
-      this->btDigit_ph->setLowLim (5.2);
-      this->btDigit_ph->setHighLim(5.6);
+      this->btDigit_ph->setLimits(5.2, 5.6);
    }
    this->btDigit_ph->setQuantity(prediction->mash_pH.value_or(0.0));
 

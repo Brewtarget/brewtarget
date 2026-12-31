@@ -79,6 +79,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/calculations/ColorMethods.cpp
     ${repoDir}/src/calculations/IbuMethods.cpp
     ${repoDir}/src/calculations/MashFermentability.cpp
+    ${repoDir}/src/calculations/OgCorrection.cpp
     ${repoDir}/src/calculations/Priming.cpp
     ${repoDir}/src/calculations/RefractometerMethods.cpp
     ${repoDir}/src/catalogs/BoilCatalog.cpp
