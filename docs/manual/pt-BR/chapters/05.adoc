@@ -68,7 +68,7 @@ como 0 para lactose, e cerca de 10 para maltodextrina.  A parcela não fermentá
 *% de Ácido Lático (em peso)* (na aba *Extras*)::
 Para malte acidificado.  A aba Água conta o ácido que ele traz ao calcular o pH da mostura.
 
-Os outros campos são para a sua informação.  Em particular, *Grupo de Grãos*, *Máx. no Lote* e *Mosturação
+Os outros campos são para a sua informação.  Em particular, *Grupo de Grãos*, *Máx. no Lote* e *Mostura
 Recomendada* não afetam os cálculos, e o fato de um fermentável ser mosturado, infundido ou acrescentado depois da
 fervura depende da etapa em que você o acrescenta na receita.
 

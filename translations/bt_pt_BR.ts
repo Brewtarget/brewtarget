@@ -5302,15 +5302,15 @@ Se precisar de ajuda, abra um chamado em %1</translation>
     </message>
     <message>
         <source>Change Fermenter Top-Up</source>
-        <translation>Alterar reposição do fermentador</translation>
+        <translation>Alterar complemento do fermentador</translation>
     </message>
     <message>
         <source>Change Kettle Top-Up</source>
-        <translation>Alterar reposição da panela</translation>
+        <translation>Alterar complemento da panela</translation>
     </message>
     <message>
         <source>Calculated volume into fermenter: from mash water, top-up water, boil-off and kettle losses.</source>
-        <translation>Volume calculado no fermentador: a partir da água da mostura, da água de reposição, da evaporação da fervura e das perdas da panela.</translation>
+        <translation>Volume calculado no fermentador: a partir da água da mostura, da água de complemento, da evaporação da fervura e das perdas da panela.</translation>
     </message>
     <message>
         <source>⚠ Less than the stated target for the recipe.</source>
@@ -5322,11 +5322,11 @@ Se precisar de ajuda, abra um chamado em %1</translation>
     </message>
     <message>
         <source>Check pre-boil volume, top-up water and mash water.  (Auto-Adjust in Mash Editor sets mash water to give pre-boil volume.)</source>
-        <translation>Confira o volume de pré-fervura, a água de reposição e a água da mostura.  (O Ajuste Automático no Editor de Mostura define a água da mostura para atingir o volume de pré-fervura.)</translation>
+        <translation>Confira o volume de pré-fervura, a água de complemento e a água da mostura.  (O Ajuste Automático no Editor de Mostura define a água da mostura para atingir o volume de pré-fervura.)</translation>
     </message>
     <message>
         <source>Check pre-boil volume and top-up water.</source>
-        <translation>Confira o volume de pré-fervura e a água de reposição.</translation>
+        <translation>Confira o volume de pré-fervura e a água de complemento.</translation>
     </message>
     <message>
         <source>%1 at %2</source>
@@ -8609,7 +8609,7 @@ If you want to use the data that is already there, try again and say No to trans
     </message>
     <message>
         <source>First wort hopping</source>
-        <translation>Primeira adição de lúpulo</translation>
+        <translation>Lupulagem de primeiro mosto</translation>
     </message>
     <message>
         <source>You should now have %1 wort.</source>
@@ -9226,11 +9226,11 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>Fermenter Top-Up Water</source>
-        <translation>Água de reposição do fermentador</translation>
+        <translation>Água de complemento do fermentador</translation>
     </message>
     <message>
         <source>Kettle Top-Up Water</source>
-        <translation>Água adicionada à panela</translation>
+        <translation>Água de complemento da panela</translation>
     </message>
     <message>
         <source>Total Fermentables</source>
@@ -15514,7 +15514,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>Fermenter top-up water</source>
-        <translation>Água de reposição do fermentador</translation>
+        <translation>Água de complemento do fermentador</translation>
     </message>
     <message>
         <source>Water added to the fermenter after the boil to make up the batch size.  Leave blank if there is none</source>
@@ -15522,11 +15522,11 @@ Opcionais</translation>
     </message>
     <message>
         <source>Kettle top-up water</source>
-        <translation>Água adicionada à panela</translation>
+        <translation>Água de complemento da panela</translation>
     </message>
     <message>
         <source>Water added to the kettle before the boil.  Leave blank if there is none (or, for a recipe without a mash, to add enough to give the pre-boil volume)</source>
-        <translation>Água adicionada à panela antes da fervura.  Deixe em branco se não houver (ou, em uma receita sem mostura, para acrescentar o suficiente até o volume de pré-fervura)</translation>
+        <translation>Água de complemento da panela antes da fervura.  Deixe em branco se não houver (ou, em uma receita sem mostura, para acrescentar o suficiente até o volume de pré-fervura)</translation>
     </message>
     <message>
         <source>Volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
