@@ -83,29 +83,29 @@ Egin klik eskuineko botoiarekin unitateak aukeratzeko.</translation>
     <message>
         <source>line %1, %2: %3</source>
         <extracomment>%1 is a line number. %2 and %3 are the names of XML tags.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1. lerroa, %2: %3</translation>
     </message>
     <message>
         <source>line %1, %2 “%3”: %4</source>
         <extracomment>%1 is a line number. %2 and %4 are the names of XML tags. %3 is, eg, the name of a hop.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1. lerroa, %2 “%3”: %4</translation>
     </message>
     <message>
         <source>Some values in the file do not look right, so have been changed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fitxategiko balio batzuek ez dute zuzenak ematen; beraz, aldatu egin dira</translation>
     </message>
     <message>
         <source>Some values in the file are not valid, so have been ignored</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fitxategiko balio batzuk ez dira baliozkoak; beraz, ez ikusi egin zaie</translation>
     </message>
     <message>
         <source>Unnamed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Izengabea</translation>
     </message>
     <message>
         <source>%1 packet(s)</source>
         <extracomment>Eg &quot;1 → 1 packet(s)&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 pakete</translation>
     </message>
 </context>
 <context>
@@ -302,15 +302,15 @@ Egin klik eskuineko botoiarekin unitateak aukeratzeko.</translation>
     </message>
     <message>
         <source>Total Grain Bill</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aleak guztira</translation>
     </message>
     <message>
         <source>Grain in Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aleak maserazioan</translation>
     </message>
     <message>
         <source>Total Hops</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lupuluak guztira</translation>
     </message>
     <message>
         <source>Total Mash Water</source>
@@ -639,50 +639,50 @@ Egin klik eskuineko botoiarekin unitateak aukeratzeko.</translation>
     </message>
     <message>
         <source>Planned ABV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Planifikatutako ABV</translation>
     </message>
     <message>
         <source>Projected Top-Up Water (Pre-Fermentation)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aurreikusitako osatze-ura (hartziduraren aurretik)</translation>
     </message>
     <message>
         <source>Projected Top-Up Water (Pre-Boil)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aurreikusitako osatze-ura (irakin aurretik)</translation>
     </message>
     <message>
         <source>Top-Up Water (Pre-Fermentation)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Osatze-ura (hartziduraren aurretik)</translation>
     </message>
     <message>
         <source>Top-Up Water (Pre-Boil)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Osatze-ura (irakin aurretik)</translation>
     </message>
     <message>
         <source>Grain to Kettle Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aleetatik galdararako eraginkortasuna</translation>
     </message>
     <message>
         <source>Projected Brewhouse Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aurreikusitako ekoizpen-eraginkortasuna</translation>
     </message>
     <message>
         <source>This is an all-extract or predominantly-extract brew, so brewhouse efficiency isn&apos;t a meaningful measure.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Prestaketa hau erauzkinez egina da osorik edo nagusiki; beraz, ekoizpen-eraginkortasuna ez da neurri esanguratsua.</translation>
     </message>
 </context>
 <context>
     <name>BrewLogWidget</name>
     <message>
         <source>Lower than expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Espero baino baxuagoa.</translation>
     </message>
     <message>
         <source>As expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Espero bezala.</translation>
     </message>
     <message>
         <source>Higher than expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Espero baino altuagoa.</translation>
     </message>
     <message>
         <source>N/A</source>
@@ -693,31 +693,31 @@ Egin klik eskuineko botoiarekin unitateak aukeratzeko.</translation>
     <name>BrewReadyBeersTableModel</name>
     <message>
         <source>Can&apos;t tell</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezin da zehaztu</translation>
     </message>
     <message>
         <source>Missing ingredients</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Osagaiak falta dira</translation>
     </message>
     <message>
         <source>Uses stock past best before date: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lehentasunezko kontsumo-data igarotako stocka erabiltzen du: %1</translation>
     </message>
     <message>
         <source>Waiting for orders: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eskaeren zain: %1</translation>
     </message>
     <message>
         <source>Stock measured differently from recipe: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Errezetan ez bezala neurtutako stocka: %1</translation>
     </message>
     <message>
         <source>%1: buy %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1: erosi %2</translation>
     </message>
     <message>
         <source>Some of the stock needed is past its best before date.  If you don&apos;t want to use it, you can mark it as disposed of in the inventory.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Behar den stockaren zati batek lehentasunezko kontsumo-data igarota du.  Erabili nahi ez baduzu, inbentarioan botata gisa marka dezakezu.</translation>
     </message>
     <message>
         <source>Recipe</source>
@@ -729,7 +729,7 @@ Egin klik eskuineko botoiarekin unitateak aukeratzeko.</translation>
     </message>
     <message>
         <source>Missing Ingredients</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Falta diren osagaiak</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -743,12 +743,12 @@ Egin klik eskuineko botoiarekin unitateak aukeratzeko.</translation>
     <message>
         <source>When orders arrive</source>
         <extracomment>Answer to &quot;Brew-Ready?&quot; when there will be enough of everything in stock once orders arrive</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eskaerak iristean</translation>
     </message>
     <message>
         <source>?</source>
         <extracomment>Answer to &quot;Brew-Ready?&quot; when we can&apos;t tell if there&apos;s enough because stock is measured differently</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">?</translation>
     </message>
     <message>
         <source>No</source>
@@ -757,36 +757,36 @@ Egin klik eskuineko botoiarekin unitateak aukeratzeko.</translation>
     </message>
     <message>
         <source>Brew-ready</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Prestatzeko moduan</translation>
     </message>
     <message>
         <source>Brew-ready once orders arrive</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Prestatzeko moduan eskaerak iristean</translation>
     </message>
     <message>
         <source>There is enough of every ingredient in stock.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Osagai guztietatik nahikoa dago stockean.</translation>
     </message>
     <message>
         <source>There will be enough of every ingredient in stock once the orders you have placed arrive.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Egindako eskaerak iristen direnean, osagai guztietatik nahikoa egongo da stockean.</translation>
     </message>
     <message>
         <source>Can&apos;t tell, because stock of some ingredients is measured differently from the recipe (eg by volume rather than by weight).  See Notes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezin da zehaztu, osagai batzuen stocka errezetan ez bezala neurtuta dagoelako (adib. bolumenez, eta ez pisuz).  Ikus Oharrak.</translation>
     </message>
     <message>
         <source>Some ingredients need to be bought.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Osagai batzuk erosi egin behar dira.</translation>
     </message>
     <message>
         <source>Brew-Ready?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Prestatzeko moduan?</translation>
     </message>
     <message>
         <source># Missing</source>
         <extracomment>Column heading for the number of ingredients missing. &quot;#&quot; is short for &quot;Number&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Falta direnen kopurua</translation>
     </message>
 </context>
 <context>
@@ -1117,28 +1117,31 @@ Egin klik eskuineko botoiarekin unitateak aukeratzeko.</translation>
     </message>
     <message>
         <source>Cannot merge locked records</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezin dira blokeatutako erregistroak bateratu</translation>
     </message>
     <message>
         <source>Merging deletes all but one of the selected records, and locked records cannot be deleted.  So, no more than one of the records can be locked.
 
 The following are locked:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bateratzean, hautatutako erregistro guztiak ezabatzen dira bat izan ezik, eta blokeatutako erregistroak ezin dira ezabatu.  Beraz, gehienez ere erregistro bat egon daiteke blokeatuta.
+
+Hauek daude blokeatuta:
+%1</translation>
     </message>
     <message>
         <source>Unsaved changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gorde gabeko aldaketak</translation>
     </message>
     <message>
         <source>You have unsaved changes to &quot;%1&quot; in another window.  Please save or cancel them before merging.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gorde gabeko aldaketak dituzu beste leiho batean: &quot;%1&quot;.  Gorde edo utzi bertan behera bateratu aurretik.</translation>
     </message>
     <message numerus="yes">
         <source>The %n selected %1 records are identical.  Merge into one record?  NB: This cannot be undone, and will clear the undo history.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Hautatutako %1 erregistro %n berdina da.  Erregistro bakarrean bateratu?  Oharra: Hau ezin da desegin, eta desegite-historia garbituko du.</numerusform>
+            <numerusform>Hautatutako %n %1 erregistroak berdinak dira.  Erregistro bakarrean bateratu?  Oharra: Hau ezin da desegin, eta desegite-historia garbituko du.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -2532,7 +2535,12 @@ Please:
    1. Close %1
    2. Fix the problem with the database (eg the disk might be full, or the database server might not be reachable)
    3. Restart %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 programak ezin izan du zerbait gorde bere datu-basean.  Horrek esan nahi du pantailan ikusten duzuna agian ez datorrela bat datu-basean gordetakoarekin, eta hemendik aurrera egindako aldaketak agian ez direla gordeko.
+
+Egin hau:
+   1. Itxi %1
+   2. Konpondu datu-basearen arazoa (adib. diskoa beteta egon daiteke, edo datu-basearen zerbitzaria ezin atzituta)
+   3. Berrabiarazi %1</translation>
     </message>
     <message>
         <source>Database Failure</source>
@@ -2540,13 +2548,15 @@ Please:
     </message>
     <message>
         <source>Log file may contain more details.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Egunkari-fitxategiak xehetasun gehiago izan ditzake.</translation>
     </message>
     <message>
         <source>Connected to database &quot;%1&quot; OK, but user &quot;%2&quot; does not have permission to create tables in it.
 
 The simplest way to fix this is usually to make &quot;%2&quot; the owner of the database.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&quot;%1&quot; datu-basera ongi konektatu da, baina &quot;%2&quot; erabiltzaileak ez du bertan taulak sortzeko baimenik.
+
+Normalean, konponbiderik errazena &quot;%2&quot; datu-basearen jabe egitea da.</translation>
     </message>
 </context>
 <context>
@@ -3716,7 +3726,7 @@ Balioa libera eta galoi bakoitzeko puntutan (PPG) baduzu, zatitu 1000z eta gehit
     </message>
     <message>
         <source>original gravity (before any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">hasierako dentsitatea (osatze-urik gehitu aurretik)</translation>
     </message>
 </context>
 <context>
@@ -3761,7 +3771,7 @@ Balioa libera eta galoi bakoitzeko puntutan (PPG) baduzu, zatitu 1000z eta gehit
     <name>IndicateAlwaysOnHand</name>
     <message>
         <source>Assumed always on-hand (ie ignore inventory)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beti eskura dagoela jotzen da (hau da, ez ikusi egin inbentarioari)</translation>
     </message>
 </context>
 <context>
@@ -3787,7 +3797,7 @@ Balioa libera eta galoi bakoitzeko puntutan (PPG) baduzu, zatitu 1000z eta gehit
     </message>
     <message>
         <source>Assume Always On Hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jo beti eskura dagoela</translation>
     </message>
 </context>
 <context>
@@ -4220,63 +4230,63 @@ Laguntza behar baduzu, ireki arazo-txosten bat hemen: %1</translation>
     </message>
     <message>
         <source>Calculated volume into fermenter: from mash water, top-up water, boil-off and kettle losses.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hartzitzailerako kalkulatutako bolumena: maserazio-uretik, osatze-uretik, lurrunketatik eta galdarako galeretatik.</translation>
     </message>
     <message>
         <source>⚠ Less than the stated target for the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">⚠ Errezetarako adierazitako helburua baino gutxiago.</translation>
     </message>
     <message>
         <source>⚠ More than the stated target for the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">⚠ Errezetarako adierazitako helburua baino gehiago.</translation>
     </message>
     <message>
         <source>Check pre-boil volume, top-up water and mash water.  (Auto-Adjust in Mash Editor sets mash water to give pre-boil volume.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Egiaztatu irakite aurreko bolumena, osatze-ura eta maserazio-ura.  (Maserazio-editoreko Doikuntza automatikoak irakite aurreko bolumena lortzeko moduan ezartzen du maserazio-ura.)</translation>
     </message>
     <message>
         <source>Check pre-boil volume and top-up water.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Egiaztatu irakite aurreko bolumena eta osatze-ura.</translation>
     </message>
     <message>
         <source>%1 at %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1, %2</translation>
     </message>
     <message>
         <source>Strike water: %1 (suggested: %2)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Infusio-ura: %1 (gomendatua: %2)</translation>
     </message>
     <message>
         <source>Strike water: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Infusio-ura: %1</translation>
     </message>
     <message>
         <source>Suggested strike water: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gomendatutako infusio-ura: %1</translation>
     </message>
     <message>
         <source>The water for the first step of the mash.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Maserazioaren lehen urratserako ura.</translation>
     </message>
     <message>
         <source>The suggestion is based on the grain, equipment and mash thickness.  To use it, click Auto-Adjust in the Mash Editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gomendioa aleetan, ekipamenduan eta maserazioaren lodieran oinarritzen da.  Erabiltzeko, egin klik maserazio-editoreko Doikuntza automatikoa aukeran.</translation>
     </message>
     <message>
         <source>Total: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Guztira: %1</translation>
     </message>
     <message>
         <source>Change Pre-Fermentation Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aldatu hartzidura aurreko osatze-ura</translation>
     </message>
     <message>
         <source>Change Pre-Boil Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aldatu irakite aurreko osatze-ura</translation>
     </message>
     <message>
         <source>Change Brewhouse Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aldatu ekoizpen-eraginkortasuna</translation>
     </message>
 </context>
 <context>
@@ -4766,63 +4776,64 @@ Maserazio honen kopia bat egin nahi duzu errezeta horrentzat, beste ezeri eragin
     <name>MergeDialog</name>
     <message>
         <source>Merged</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bateratua</translation>
     </message>
     <message numerus="yes">
         <source>Will be used in %n recipe(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n errezetatan erabiliko da</numerusform>
+            <numerusform>%n errezetatan erabiliko da</numerusform>
         </translation>
     </message>
     <message>
         <source>
 Double-click to edit text fields</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">
+Egin klik bikoitza testu-eremuak editatzeko</translation>
     </message>
     <message>
         <source>I am sure I want to do this</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ziur nago hau egin nahi dudala</translation>
     </message>
     <message>
         <source>%1 of %2 fields differ between the two %3 records below.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%2 eremutik %1 desberdinak dira beheko bi %3 erregistroen artean.</translation>
     </message>
     <message>
         <source>%1 of %2 fields differ between the %3 %4 records below.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%2 eremutik %1 desberdinak dira beheko %3 %4 erregistroen artean.</translation>
     </message>
     <message>
         <source>In each row, choose which value to use.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Errenkada bakoitzean, aukeratu zein balio erabili.</translation>
     </message>
     <message>
         <source>As the first record is locked, its values will be used.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lehen erregistroa blokeatuta dagoenez, haren balioak erabiliko dira.</translation>
     </message>
     <message>
         <source>NB: &lt;b&gt;Once done, this merge cannot be undone&lt;/b&gt;, and nor can any prior changes.  Please make sure you have a backup of your database first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Oharra: &lt;b&gt;Behin eginda, bateratze hau ezin da desegin&lt;/b&gt;, ezta aurreko aldaketak ere.  Lehenik, ziurtatu datu-basearen babeskopia bat duzula.</translation>
     </message>
     <message>
         <source>Choose All</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aukeratu guztiak</translation>
     </message>
     <message>
         <source>Use Both</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Erabili biak</translation>
     </message>
     <message>
         <source>Use All</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Erabili guztiak</translation>
     </message>
     <message>
         <source>Join together the text from all the records</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elkartu erregistro guztietako testua</translation>
     </message>
     <message>
         <source>Merge</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bateratu</translation>
     </message>
 </context>
 <context>
@@ -5128,7 +5139,7 @@ Double-click to edit text fields</source>
     </message>
     <message>
         <source>With this volume, there would not be any wort left to go into the fermenter after the boil.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bolumen honekin, irakin ondoren ez litzateke mostorik geratuko hartzitzailera pasatzeko.</translation>
     </message>
 </context>
 <context>
@@ -5247,11 +5258,11 @@ Double-click to edit text fields</source>
     </message>
     <message>
         <source>The boiling point of water should be between %1 and %2, so has not been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Uraren irakite-puntuak %1 eta %2 artean egon behar du; beraz, ez da aldatu.</translation>
     </message>
     <message>
         <source>Please test the database connection before saving, or click Cancel to discard your changes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Probatu datu-basearen konexioa gorde aurretik, edo egin klik Utzi botoian aldaketak baztertzeko.</translation>
     </message>
     <message>
         <source>Data transfer failed.
@@ -5261,7 +5272,13 @@ Double-click to edit text fields</source>
 %2 will carry on using your current database, and your settings have not been changed.  You can either fix the problem and try again, or click Cancel.
 
 There may be more details in the log file, in %3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Datuen transferentziak huts egin du.
+
+%1
+
+%2 programak uneko datu-basea erabiltzen jarraituko du, eta zure ezarpenak ez dira aldatu.  Arazoa konpondu eta berriro saia zaitezke, edo egin klik Utzi botoian.
+
+Xehetasun gehiago egon daitezke egunkari-fitxategian, hemen: %3</translation>
     </message>
     <message>
         <source>No Database</source>
@@ -5335,8 +5352,8 @@ There may be more details in the log file, in %3</source>
     <message numerus="yes">
         <source>With %1, that is %n packet(s).</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%1 erabiliz, pakete %n da.</numerusform>
+            <numerusform>%1 erabiliz, %n pakete dira.</numerusform>
         </translation>
     </message>
 </context>
@@ -6777,40 +6794,44 @@ Programatik irtengo da orain.</translation>
         <source>There is already a database in %1.
 
 If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please move or rename that file first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dagoeneko badago datu-base bat hemen: %1.
+
+Hor dauden datuak erabili nahi badituzu, saiatu berriro eta erantzun Ez datuak transferitzeari.  Bestela, mugitu edo berrizendatu fitxategi hori lehenik.</translation>
     </message>
     <message>
         <source>Database &quot;%1&quot; already contains %2 tables (perhaps from an earlier attempt to transfer your data).
 
 If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please use an empty database.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&quot;%1&quot; datu-baseak dagoeneko %2 taula ditu (agian datuak transferitzeko aurreko saiakera batetik).
+
+Hor dauden datuak erabili nahi badituzu, saiatu berriro eta erantzun Ez datuak transferitzeari.  Bestela, erabili datu-base huts bat.</translation>
     </message>
     <message>
         <source>Could not open file %1 for reading: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezin izan da %1 fitxategia irakurtzeko ireki: %2</translation>
     </message>
     <message>
         <source>This is not a BeerXML file.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hau ez da BeerXML fitxategi bat.</translation>
     </message>
     <message>
         <source>The value %1 for &quot;%2&quot; in %3 cannot be read in.  It should be a whole number between %4 and %5.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezin da %1 balioa irakurri &quot;%2&quot; eremurako (%3).  %4 eta %5 arteko zenbaki osoa izan behar du.</translation>
     </message>
     <message numerus="yes">
         <source>and %n more error(s) (see log file)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>eta beste errore %n (ikus egunkari-fitxategia)</numerusform>
+            <numerusform>eta beste %n errore (ikus egunkari-fitxategia)</numerusform>
         </translation>
     </message>
     <message>
         <source>Flag</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Boolearra</translation>
     </message>
     <message>
         <source>Burch&apos;s approximation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Burchen hurbilketa</translation>
     </message>
 </context>
 <context>
@@ -7438,35 +7459,35 @@ Kontuan hartu %1 inguru galduko direla hartzitzailetik ontziratzera bitartean (h
     </message>
     <message>
         <source>Total Fermentables</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hartzigarriak guztira</translation>
     </message>
     <message>
         <source>At the end of the boil, you should have %1 wort, with a gravity of %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Irakitearen amaieran, %1 most izan beharko zenuke, %2 dentsitatearekin.</translation>
     </message>
     <message>
         <source>You should now have %1 wort, with a gravity of %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Orain %1 most izan beharko zenuke, %2 dentsitatearekin.</translation>
     </message>
     <message>
         <source> (This will be %1 once extract and/or sugar is added.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"> (%1 izango da erauzkina eta/edo azukrea gehitu ondoren.)</translation>
     </message>
     <message>
         <source>End-of-Boil Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Irakite amaierako dentsitatea</translation>
     </message>
     <message>
         <source>Percentage reverse-osmosis water in top-up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alderantzizko osmosiko uraren ehunekoa osatze-uretan</translation>
     </message>
     <message>
         <source>Pre-Fermentation Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hartzidura aurreko osatze-ura</translation>
     </message>
     <message>
         <source>Pre-Boil Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Irakite aurreko osatze-ura</translation>
     </message>
     <message>
         <source>Brewhouse Efficiency</source>
@@ -7474,7 +7495,7 @@ Kontuan hartu %1 inguru galduko direla hartzitzailetik ontziratzera bitartean (h
     </message>
     <message>
         <source>The percentage of the grain&apos;s potential sugar that ends up in the fermenter.  This allows for everything lost on the way there (eg in the mash tun and the kettle).  Extract, sugar, honey, etc are not included.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aleen azukre potentzialetik hartzitzailera iristen den ehunekoa.  Bidean galtzen den guztia hartzen du kontuan (adib. maserazio-ontzian eta galdaran).  Erauzkina, azukrea, eztia eta abar ez dira sartzen.</translation>
     </message>
 </context>
 <context>
@@ -8021,23 +8042,23 @@ Kontuan hartu %1 inguru galduko direla hartzitzailetik ontziratzera bitartean (h
     </message>
     <message>
         <source>Grain in mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aleak maserazioan</translation>
     </message>
     <message>
         <source>Total:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Guztira:</translation>
     </message>
     <message>
         <source>Grain in mash:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aleak maserazioan:</translation>
     </message>
     <message>
         <source>Total water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ura guztira</translation>
     </message>
     <message>
         <source>Total water:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ura guztira:</translation>
     </message>
 </context>
 <context>
@@ -8108,43 +8129,43 @@ Kontuan hartu %1 inguru galduko direla hartzitzailetik ontziratzera bitartean (h
     <message numerus="yes">
         <source>%n recipe(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>errezeta %n</numerusform>
+            <numerusform>%n errezeta</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n snapshot(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>argazki %n</numerusform>
+            <numerusform>%n argazki</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n brew log(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>prestaketa-erregistro %n</numerusform>
+            <numerusform>%n prestaketa-erregistro</numerusform>
         </translation>
     </message>
     <message>
         <source>%1 and %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 eta %2</translation>
     </message>
     <message>
         <source>%1, %2 and %3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1, %2 eta %3</translation>
     </message>
     <message>
         <source>Deleting this recipe also deletes %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Errezeta hau ezabatzean, hau ere ezabatuko da: %1.</translation>
     </message>
     <message>
         <source>Deleting this folder also deletes %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Karpeta hau ezabatzean, hau ere ezabatuko da: %1.</translation>
     </message>
     <message>
         <source>%1 (%2 dry hop)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 (horietatik %2 lupulizazio lehorrerako)</translation>
     </message>
 </context>
 <context>
@@ -8276,11 +8297,11 @@ Kontuan hartu %1 inguru galduko direla hartzitzailetik ontziratzera bitartean (h
     </message>
     <message>
         <source>The recipe will be scaled to match the batch size of the selected equipment and the new brewhouse efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Errezeta hautatutako ekipamenduaren sortaren tamainara eta ekoizpen-eraginkortasun berrira eskalatuko da</translation>
     </message>
     <message>
         <source>New Brewhouse Efficiency (%)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ekoizpen-eraginkortasun berria (%)</translation>
     </message>
 </context>
 <context>
@@ -8295,7 +8316,7 @@ Kontuan hartu %1 inguru galduko direla hartzitzailetik ontziratzera bitartean (h
     </message>
     <message>
         <source>This wizard will help you scale a recipe to another batch size and/or brewhouse efficiency.  Select the equipment that has the new batch size, enter the new brewhouse efficiency, and the wizard will scale the recipe ingredients automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Morroi honek errezeta bat beste sorta-tamaina eta/edo ekoizpen-eraginkortasun batera eskalatzen lagunduko dizu.  Hautatu sortaren tamaina berria duen ekipamendua, idatzi ekoizpen-eraginkortasun berria, eta morroiak errezetaren osagaiak automatikoki eskalatuko ditu.</translation>
     </message>
 </context>
 <context>
@@ -8326,7 +8347,7 @@ Kontuan hartu %1 inguru galduko direla hartzitzailetik ontziratzera bitartean (h
     </message>
     <message>
         <source>Brewhouse efficiency needs to be more than 0% and no more than 100%.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ekoizpen-eraginkortasunak % 0 baino handiagoa eta gehienez % 100 izan behar du.</translation>
     </message>
 </context>
 <context>
@@ -8502,19 +8523,19 @@ Kontuan hartu %1 inguru galduko direla hartzitzailetik ontziratzera bitartean (h
     </message>
     <message>
         <source>Includes stock of %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Stock hau barne hartzen du: %1</translation>
     </message>
     <message>
         <source>Always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beti eskura</translation>
     </message>
     <message>
         <source>This ingredient is set to &quot;Assume always on hand&quot;, so we don&apos;t track stock of it and assume you always have enough.  You can change this in the ingredient editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Osagai honek &quot;Jo beti eskura dagoela&quot; ezarrita dauka; beraz, ez dugu haren stocka kontrolatzen eta beti nahikoa duzula jotzen dugu.  Osagaiaren editorean alda dezakezu.</translation>
     </message>
     <message>
         <source>Matching ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Osagaiak izenaren arabera parekatzen</translation>
     </message>
 </context>
 <context>
@@ -9154,26 +9175,26 @@ Kontuan hartu %1 inguru galduko direla hartzitzailetik ontziratzera bitartean (h
     </message>
     <message>
         <source>Locked: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Blokeatuta: %1</translation>
     </message>
     <message>
         <source>Used in recipes: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Errezetetan erabilita: %1</translation>
     </message>
     <message>
         <source>Cannot delete this folder, as the following cannot be deleted:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezin da karpeta hau ezabatu, hauek ezin direlako ezabatu:</translation>
     </message>
     <message numerus="yes">
         <source>%1 and %n other(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%1 eta beste %n</numerusform>
+            <numerusform>%1 eta beste %n</numerusform>
         </translation>
     </message>
     <message>
         <source>Cannot delete folder</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezin da karpeta ezabatu</translation>
     </message>
 </context>
 <context>
@@ -9487,11 +9508,11 @@ Kontuan hartu %1 inguru galduko direla hartzitzailetik ontziratzera bitartean (h
     </message>
     <message>
         <source>The recipe has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor) or, if there isn&apos;t one, set the pre-boil volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Errezetak ez du urik; beraz, ez dago gatzik gehitzeko lekurik.  Konfiguratu maserazioa lehenik (adib. maserazio-editoreko Doikuntza automatikoarekin) edo, maseraziorik ez badago, ezarri irakite aurreko bolumena.</translation>
     </message>
     <message>
         <source>There is no mash, so the salts go in the kettle.  Any minerals already in malt extract are not included, as manufacturers don&apos;t usually say what they are.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ez dago maseraziorik; beraz, gatzak galdaran gehitzen dira.  Malta-erauzkinean dagoeneko dauden mineralak ez dira sartzen, fabrikatzaileek normalean ez baitute esaten zein diren.</translation>
     </message>
 </context>
 <context>
@@ -9783,11 +9804,11 @@ Kontuan hartu %1 inguru galduko direla hartzitzailetik ontziratzera bitartean (h
     </message>
     <message>
         <source>Wheat</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Garia</translation>
     </message>
     <message>
         <source>Cells Per Packet (Billions)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zelulak paketeko (mila milioiak)</translation>
     </message>
 </context>
 <context>
@@ -10223,78 +10244,78 @@ Kontuan hartu %1 inguru galduko direla hartzitzailetik ontziratzera bitartean (h
     </message>
     <message>
         <source>Gravity of the wort in the kettle before the boil (after adding any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Galdarako mostoaren dentsitatea irakin aurretik (osatze-ura gehitu ondoren, halakorik badago)</translation>
     </message>
     <message>
         <source>Volume of wort in the kettle before the boil (including any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Galdarako mostoaren bolumena irakin aurretik (osatze-ura barne, halakorik badago)</translation>
     </message>
     <message>
         <source>Pre-boil top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Irakite aurreko osatze-ura</translation>
     </message>
     <message>
         <source>Water added after the mash and before the boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Maserazioaren ondoren eta irakin aurretik gehitutako ura</translation>
     </message>
     <message>
         <source>Gravity of the wort in the fermenter (after adding any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hartzitzaileko mostoaren dentsitatea (osatze-ura gehitu ondoren, halakorik badago)</translation>
     </message>
     <message>
         <source>Volume of wort in the kettle after the boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Galdarako mostoaren bolumena irakin ondoren</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hartzidura aurreko osatze-ura</translation>
     </message>
     <message>
         <source>Water added after the boil and before fermentation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Irakin ondoren eta hartziduraren aurretik gehitutako ura</translation>
     </message>
     <message>
         <source>Volume of wort in the fermenter (including any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hartzitzaileko mostoaren bolumena (osatze-ura barne, halakorik badago)</translation>
     </message>
     <message>
         <source>Expected ABV, based on recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Errezetaren arabera espero den ABV</translation>
     </message>
     <message>
         <source>Recipe ABV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Errezetaren ABV</translation>
     </message>
     <message>
         <source>Projected ABV, based on measured OG and the attenuation expected from the recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aurreikusitako ABV, neurtutako OGan eta errezetatik espero den atenuazioan oinarrituta</translation>
     </message>
 </context>
 <context>
     <name>brewReadyBeersWindow</name>
     <message>
         <source>Brew-Ready Beers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Prestatzeko moduan dauden garagardoak</translation>
     </message>
     <message>
         <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zenbatu izen bereko beste osagaien stocka (adib. &quot;Cascade (2)&quot; stocka &quot;Cascade&quot; gisa zenbatzen da).  Erabilgarria da fitxategietatik inportatutako errezetek osagaien kopia propioak erabiltzen dituztenean.</translation>
     </message>
     <message>
         <source>Match ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Parekatu osagaiak izenaren arabera</translation>
     </message>
     <message>
         <source>Double-click a recipe to open it on its Stock Check tab.  To have an ingredient always treated as in stock, tick &quot;Assume always on hand&quot; in its editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Egin klik bikoitza errezeta batean Stockaren egiaztapena fitxan irekitzeko.  Osagai bat beti stockean dagoela jotzeko, markatu &quot;Jo beti eskura dagoela&quot; haren editorean.</translation>
     </message>
     <message>
         <source>Brew-Ready = recipes that can be brewed with stock on hand.  Other recipes show how many ingredients are missing.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Prestatzeko moduan = eskura dagoen stockarekin presta daitezkeen errezetak.  Gainerako errezetetan, zenbat osagai falta diren erakusten da.</translation>
     </message>
     <message>
         <source>Double-click a recipe to open it on its Stock Check tab.  Click a column heading to sort by that column.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Egin klik bikoitza errezeta batean Stockaren egiaztapena fitxan irekitzeko.  Egin klik zutabe-goiburu batean zutabe horren arabera ordenatzeko.</translation>
     </message>
 </context>
 <context>
@@ -10679,7 +10700,7 @@ fitxak</translation>
     </message>
     <message>
         <source>How much bitterness you get from hops with this equipment, as a percentage of what the IBU formula predicts.  This should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.  You can also use it to fine-tune the calculated IBUs if you know (eg from lab measurements) that they are too high or too low for your brewery.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ekipamendu honekin lupuluetatik zenbat mingostasun lortzen duzun, IBU formulak aurreikusten duenaren ehuneko gisa.  % 100 izan behar du 20 galoi baino gutxiagoko sortetan, baina handiagoa izan daiteke (% 200 edo gehiago) sorta oso handietarako ekipamenduan.  Kalkulatutako IBUak fintzeko ere erabil dezakezu, badakizunean (adib. laborategiko neurketen bidez) altuegiak edo baxuegiak direla zure garagardotegirako.</translation>
     </message>
 </context>
 <context>
@@ -10982,11 +11003,11 @@ fitxak</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jo beti eskura dagoela</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Markatu osagai honetatik beti nahikoa baduzu, haren stocka kontrolatu beharrik izan ez dezazun (adib. beti ugari dituzun uretarako gatzak).  Orduan, Stockaren egiaztapena fitxak eta &quot;Prestatzeko moduan dauden garagardoak&quot; leihoak ez dute inoiz esango erosi behar duzunik.</translation>
     </message>
 </context>
 <context>
@@ -11419,11 +11440,11 @@ fitxak</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jo beti eskura dagoela</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Markatu osagai honetatik beti nahikoa baduzu, haren stocka kontrolatu beharrik izan ez dezazun (adib. beti ugari dituzun uretarako gatzak).  Orduan, Stockaren egiaztapena fitxak eta &quot;Prestatzeko moduan dauden garagardoak&quot; leihoak ez dute inoiz esango erosi behar duzunik.</translation>
     </message>
 </context>
 <context>
@@ -12064,80 +12085,81 @@ fitxak</translation>
     </message>
     <message>
         <source>Into fermenter:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hartzitzailera:</translation>
     </message>
     <message>
         <source>The beer you can expect to package: the target volume, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ontziratzea espero dezakezun garagardoa: helburuko bolumena, ken hartzitzailean geratzen dena (lupulizazio lehorreko lupuluekin geratzen dena barne) eta heltze- edo ontziratze-ontzietan geratzen dena</translation>
     </message>
     <message>
         <source>Into bottles/kegs:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Botiletara/upeletara:</translation>
     </message>
     <message>
         <source>Volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hartzitzailean nahi duzun bolumena.  OG, IBU eta kolorea horretatik kalkulatzen dira</translation>
     </message>
     <message>
         <source>How much beer you can expect to package.
 (Target volume minus what&apos;s left in the fermenter and in any aging/packaging vessels.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zenbat garagardo ontziratzea espero dezakezun.
+(Helburuko bolumena, ken hartzitzailean eta heltze-/ontziratze-ontzietan geratzen dena.)</translation>
     </message>
     <message>
         <source>Brew-Ready Beers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Prestatzeko moduan dauden garagardoak</translation>
     </message>
     <message>
         <source>Brew-Ready Beers: recipes for the ingredients you have on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Prestatzeko moduan dauden garagardoak: eskura dituzun osagaietarako errezetak</translation>
     </message>
     <message>
         <source>Total Grain Bill</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aleak guztira</translation>
     </message>
     <message>
         <source>Total weight of everything on the Fermentables tab below, including any sugars and extracts</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beheko Hartzigarriak fitxan dagoen guztiaren pisu osoa, azukreak eta erauzkinak barne</translation>
     </message>
     <message>
         <source>Grain in Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aleak maserazioan</translation>
     </message>
     <message>
         <source>Weight of grain in the mash, including flaked cereals, rice hulls, etc, but not sugars and extracts.  This is what the mash water is worked out from</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Maserazioko aleen pisua, zereal-malutak, arroz-azalak eta abar barne, baina azukreak eta erauzkinak kanpo.  Maserazio-ura horretatik kalkulatzen da</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hartzidura aurreko osatze-ura</translation>
     </message>
     <message>
         <source>Water added between boil and fermentation to make up the batch size.  Blank means none.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Irakitearen eta hartziduraren artean gehitutako ura, sortaren tamaina osatzeko.  Hutsik uzteak esan nahi du ez dagoela.</translation>
     </message>
     <message>
         <source>Pre-boil top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Irakite aurreko osatze-ura</translation>
     </message>
     <message>
         <source>Water added between mash (if any) and boil.  Blank means none (or enough to give the pre-boil volume for a recipe without a mash).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Maserazioaren (halakorik badago) eta irakitearen artean gehitutako ura.  Hutsik uzteak esan nahi du ez dagoela (edo, maseraziorik gabeko errezeta batean, irakite aurreko bolumena lortzeko adina).</translation>
     </message>
     <message>
         <source>Pre-Boil SG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Irakite aurreko SG</translation>
     </message>
     <message>
         <source>End-of-Boil SG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Irakite amaierako SG</translation>
     </message>
     <message>
         <source>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Galdarako mostoaren dentsitatea irakitearen amaieran.  Ez da OGaren berdina, geroago gehitutako uragatik eta/edo azukreagatik</translation>
     </message>
     <message>
         <source>Brewhouse Efficienc&amp;y</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Ekoizpen-eraginkortasuna</translation>
     </message>
 </context>
 <context>
@@ -12311,7 +12333,7 @@ fitxak</translation>
     </message>
     <message>
         <source>This is an old setting that still works, but might be retired in a future version of the software.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezarpen zahar honek oraindik funtzionatzen du, baina softwarearen etorkizuneko bertsio batean ken liteke.</translation>
     </message>
 </context>
 <context>
@@ -12533,11 +12555,11 @@ fitxak</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jo beti eskura dagoela</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Markatu osagai honetatik beti nahikoa baduzu, haren stocka kontrolatu beharrik izan ez dezazun (adib. beti ugari dituzun uretarako gatzak).  Orduan, Stockaren egiaztapena fitxak eta &quot;Prestatzeko moduan dauden garagardoak&quot; leihoak ez dute inoiz esango erosi behar duzunik.</translation>
     </message>
 </context>
 <context>
@@ -12652,63 +12674,63 @@ fitxak</translation>
     </message>
     <message>
         <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aurreikusitako eraginkortasuna gainditzen edo lortzen ez baduzu, tresna honek OG zuzentzen lagunduko dizu.</translation>
     </message>
     <message>
         <source>Take the gravity and volume after adding any pre-boil top-up water, and after stirring it in well.  The tool allows for what the boil evaporates, for wort left behind in the kettle, and for any extract or sugar in the recipe that you have not added yet.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Neurtu dentsitatea eta bolumena irakite aurreko osatze-ura (halakorik badago) gehitu eta ondo nahasi ondoren.  Tresnak kontuan hartzen ditu irakitean lurruntzen dena, galdaran geratzen den mostoa eta oraindik gehitu ez duzun errezetako erauzkina edo azukrea.</translation>
     </message>
     <message>
         <source>Measured pre-boil volume (including any pre-boil top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Neurtutako irakite aurreko bolumena (irakite aurreko osatze-ura barne, halakorik badago)</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hartzidura aurreko osatze-ura</translation>
     </message>
     <message>
         <source>Water you are planning to add after the boil and before fermentation.  From current recipe, but you can change it here</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Irakin ondoren eta hartziduraren aurretik gehitzeko asmoa duzun ura.  Uneko errezetatik hartua, baina hemen alda dezakezu</translation>
     </message>
     <message>
         <source>End-of-Boil Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Irakite amaierako dentsitatea</translation>
     </message>
     <message>
         <source>What the gravity in the kettle should be at the end of the boil, before adding the pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Galdarako dentsitateak zenbatekoa izan behar lukeen irakitearen amaieran, hartzidura aurreko osatze-ura gehitu aurretik</translation>
     </message>
     <message>
         <source>Estimated amount of wort in the fermenter after correction</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zuzenketaren ondoren hartzitzailean egongo den mosto-kantitate estimatua</translation>
     </message>
     <message>
         <source>Remedy: Change Pre-Fermentation Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Konponbidea: aldatu hartzidura aurreko osatze-ura</translation>
     </message>
     <message>
         <source>Total to Add</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Guztira gehitu beharrekoa</translation>
     </message>
     <message>
         <source>Amount of water to add before fermentation, instead of what you had planned</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hartziduraren aurretik gehitu beharreko ur-kantitatea, aurreikusitakoaren ordez</translation>
     </message>
     <message>
         <source>Amount of Sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Azukre-kantitatea</translation>
     </message>
     <message>
         <source>Amount of table sugar (sucrose) to add to the boil, if not using DME</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Irakitean gehitu beharreko mahaiko azukrearen (sakarosa) kantitatea, erauzkin lehorrik erabiltzen ez baduzu</translation>
     </message>
     <message>
         <source>OR Amount of DME</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">EDO erauzkin lehorraren kantitatea</translation>
     </message>
     <message>
         <source>Amount of dry malt extract to add to the boil, if not using sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Irakitean gehitu beharreko malta-erauzkin lehorraren kantitatea, azukrerik erabiltzen ez baduzu</translation>
     </message>
 </context>
 <context>
@@ -13003,7 +13025,7 @@ mIBU eta SMPH soilik ematen dituzte IBUak sua itzali ondoren gehitutako lupuluet
     </message>
     <message>
         <source>Location</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kokalekua</translation>
     </message>
     <message>
         <source>Boiling Point of Water</source>
@@ -13011,7 +13033,7 @@ mIBU eta SMPH soilik ematen dituzte IBUak sua itzali ondoren gehitutako lupuluet
     </message>
     <message>
         <source>The temperature at which water boils where you brew.  This is 100°C (212°F) at sea level, but is about 1°C (1.8°F) lower for every 300 m (1,000 ft) above that.  It limits how hot your mash water can be, and, in the SMPH formula, affects how much bitterness you get from hops in the boil.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Garagardoa egiten duzun lekuan urak irakiten duen tenperatura.  Itsas mailan 100°C (212°F) da, baina 1°C (1,8°F) inguru jaisten da hortik gorako 300 m (1.000 oin) bakoitzeko.  Maserazio-ura zenbat berotu daitekeen mugatzen du eta, SMPH formulan, irakitean lupuluetatik lortzen duzun mingostasunari eragiten dio.</translation>
     </message>
     <message>
         <source>&lt;qt&gt;
@@ -13021,7 +13043,13 @@ mIBU eta SMPH soilik ematen dituzte IBUak sua itzali ondoren gehitutako lupuluet
   &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
   provide a translation&lt;/a&gt; so that your friends can use Brewken!
 &lt;/qt&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&lt;qt&gt;
+   &lt;b&gt;Beste hizkuntza bat badakizu?&lt;/b&gt;
+   &lt;br&gt;&lt;br&gt;
+   Edo itzulpen bat hobetu nahi duzu? Lagun iezaguzu eta
+  &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
+  egin itzulpen bat&lt;/a&gt; zure lagunek Brewken erabil dezaten!
+&lt;/qt&gt;</translation>
     </message>
     <message>
         <source>How bitterness (IBUs) is estimated from the recipe&apos;s hop additions.
@@ -13035,7 +13063,17 @@ mIBU eta SMPH soilik ematen dituzte IBUak sua itzali ondoren gehitutako lupuluet
  • Mosher: separate utilization tables for whole hops and pellets, based on boil time and wort gravity.
  • Burch: 5% below 15 minutes, 10% from 15 to below 45 minutes, then a jump to 29% at 45 minutes; 5% for dry hops.
 Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels, SMPH and Mosher, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mingostasuna (IBUak) errezetaren lupulu-gehiketetatik nola estimatzen den.
+ • Tinseth: gehien erabiltzen den formula.  Irakite-denbora eta mostoaren dentsitatea kontuan hartzen ditu.
+ • Rager: zaharragoa; oro har Tinsethek baino IBU gehiago ematen ditu.
+ • Noonan: Greg Noonanen &quot;New Brewing Lager Beer&quot; liburutik.
+ • Garetz: Mark Garetzen &quot;Using Hops&quot; liburutik.  Oro har IBU gutxiago, bat ere ez 10 minutuko edo gutxiagoko irakitean, eta lupulu-dosi altuak kontuan hartzen ditu.
+ • Daniels: Ray Danielsen &quot;Designing Great Beers&quot; liburutik.  Zifra bereiziak pelletetarako eta lupulu osoetarako.
+ • mIBU: John-Paul Hosomek Tinseth-i egindako hedapena, sua itzali ondoren most beroan dauden lupuluen mingostasuna gehitzen duena.
+ • SMPH: Hosomen eredu xehatua, alfa azido oxidatuak, polifenolak, lupulu-dosia, mostoaren pH-a eta legamiaren flokulazioa ere kontuan hartzen dituena.
+ • Mosher: aprobetxamendu-taula bereiziak lupulu osoetarako eta pelletetarako, irakite-denboraren eta mostoaren dentsitatearen arabera.
+ • Burch: % 5 15 minututik behera, % 10 15 minututik 45 minutu baino gutxiagora, eta gero jauzia % 29ra 45 minututan; % 5 lupulizazio lehorrerako.
+mIBU eta SMPH soilik ematen dituzte IBUak zurrunbiloko eta hop stand-eko gehikuntzetarako, irakite-profilaren irakite osteko urratsak erabiliz.  Garetz, Daniels, SMPH eta Mosher ez diren formuletan, pelletek lupulu osoek baino % 10 IBU gehiago ematen dituztela suposatzen da (tapoiek % 2).</translation>
     </message>
     <message>
         <source>Brewhouse Efficiency</source>
@@ -13043,7 +13081,7 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Default brewhouse efficiency to set on new recipes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Errezeta berrietan ezarri beharreko ekoizpen-eraginkortasun lehenetsia</translation>
     </message>
 </context>
 <context>
@@ -13574,15 +13612,15 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>% RO in Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">RO % osatze-uretan</translation>
     </message>
     <message>
         <source>How much of the top-up water (pre-boil and pre-fermentation) is reverse osmosis water.  The rest is the base profile.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Osatze-uraren (irakite aurrekoa eta hartzidura aurrekoa) zein zati den alderantzizko osmosiko ura.  Gainerakoa oinarrizko profila da.</translation>
     </message>
     <message>
         <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.  Top-up water is assumed not to be treated before it is added.  In a recipe without a mash, water agents go in the kettle.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gatzak eta azidoa garagardogintzako urari gehitzeko modua. Prestaketaren hasieran ur guztia (maseraziokoa eta ikuzketakoa) batera tratatzen baduzu, ur-gehigarri bakoitza ur guztiari gehitzen zaio. Maserazio- eta ikuzketa-ura bereizita tratatzen badituzu, ur-gehigarri bakoitza bere gehiketak dioen tokira doa: Maserazioa urratsik gabe (edo ikuzketa-urratsa ez den urrats batekin) maserazio-ura da, Maserazioa ikuzketa-urrats batekin ikuzketa-ura da, eta Irakitea galdara da. Amaierako ur-profila bera da bi kasuetan, baina maserazio-urean dagoenak soilik eragiten dio maserazioaren pH-ari. Ura bereizita tratatzean, Doikuntza automatikoak maserazio- eta ikuzketa-uraren artean banatzen du gatz bakoitza, bakoitzetik dagoen kantitatearen arabera. Osatze-ura gehitu aurretik ez dela tratatzen suposatzen da. Maseraziorik gabeko errezeta batean, ur-gehigarriak galdaran gehitzen dira.</translation>
     </message>
 </context>
 <context>
@@ -13724,11 +13762,11 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zenbatu izen bereko beste osagaien stocka (adib. &quot;Cascade (2)&quot; stocka &quot;Cascade&quot; gisa zenbatzen da).  Erabilgarria da fitxategietatik inportatutako errezetek osagaien kopia propioak erabiltzen dituztenean.</translation>
     </message>
     <message>
         <source>Match ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Parekatu osagaiak izenaren arabera</translation>
     </message>
 </context>
 <context>
@@ -14487,19 +14525,19 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jo beti eskura dagoela</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Markatu osagai honetatik beti nahikoa baduzu, haren stocka kontrolatu beharrik izan ez dezazun (adib. beti ugari dituzun uretarako gatzak).  Orduan, Stockaren egiaztapena fitxak eta &quot;Prestatzeko moduan dauden garagardoak&quot; leihoak ez dute inoiz esango erosi behar duzunik.</translation>
     </message>
     <message>
         <source>Cells Per Packet (Billions)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zelulak paketeko (mila milioiak)</translation>
     </message>
     <message>
         <source>How many billion viable cells the producer says are in one packet.  If they only say how many there are per gram or per milliliter, multiply that by the packet size.  The pitch rate calculator uses this to work out how many packets you need.  Leave blank if not known.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ekoizlearen arabera, pakete batean zenbat mila milioi zelula bideragarri dauden.  Gramoko edo mililitroko kopurua bakarrik ematen badu, biderkatu paketearen tamainarekin.  Inokulazio-tasaren kalkulagailuak behar dituzun paketeak kalkulatzeko erabiltzen du.  Utzi hutsik ezezaguna bada.</translation>
     </message>
 </context>
 </TS>

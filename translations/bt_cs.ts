@@ -106,29 +106,29 @@ Kliknutím pravým tlačítkem zvolíte jednotky.</translation>
     <message>
         <source>line %1, %2: %3</source>
         <extracomment>%1 is a line number. %2 and %3 are the names of XML tags.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">řádek %1, %2: %3</translation>
     </message>
     <message>
         <source>line %1, %2 “%3”: %4</source>
         <extracomment>%1 is a line number. %2 and %4 are the names of XML tags. %3 is, eg, the name of a hop.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">řádek %1, %2 „%3“: %4</translation>
     </message>
     <message>
         <source>Some values in the file do not look right, so have been changed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Některé hodnoty v souboru nevypadají správně, a proto byly změněny</translation>
     </message>
     <message>
         <source>Some values in the file are not valid, so have been ignored</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Některé hodnoty v souboru nejsou platné, a proto byly ignorovány</translation>
     </message>
     <message>
         <source>Unnamed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nepojmenováno</translation>
     </message>
     <message>
         <source>%1 packet(s)</source>
         <extracomment>Eg &quot;1 → 1 packet(s)&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 balíčků</translation>
     </message>
 </context>
 <context>
@@ -343,15 +343,15 @@ Kliknutím pravým tlačítkem zvolíte jednotky.</translation>
     </message>
     <message>
         <source>Total Grain Bill</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Celkové sypání</translation>
     </message>
     <message>
         <source>Grain in Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Slad ve rmutu</translation>
     </message>
     <message>
         <source>Total Hops</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Chmel celkem</translation>
     </message>
     <message>
         <source>Total Mash Water</source>
@@ -724,50 +724,50 @@ Kliknutím pravým tlačítkem zvolíte jednotky.</translation>
     </message>
     <message>
         <source>Planned ABV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Plánovaný obsah alkoholu</translation>
     </message>
     <message>
         <source>Projected Top-Up Water (Pre-Fermentation)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Předpokládaná voda na doplnění (před kvašením)</translation>
     </message>
     <message>
         <source>Projected Top-Up Water (Pre-Boil)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Předpokládaná voda na doplnění (před chmelovarem)</translation>
     </message>
     <message>
         <source>Top-Up Water (Pre-Fermentation)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voda na doplnění (před kvašením)</translation>
     </message>
     <message>
         <source>Top-Up Water (Pre-Boil)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voda na doplnění (před chmelovarem)</translation>
     </message>
     <message>
         <source>Grain to Kettle Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Výtěžnost ze sladu do mladinové pánve</translation>
     </message>
     <message>
         <source>Projected Brewhouse Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Předpokládaná varní výtěžnost</translation>
     </message>
     <message>
         <source>This is an all-extract or predominantly-extract brew, so brewhouse efficiency isn&apos;t a meaningful measure.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tato várka je zcela nebo převážně z výtažku, takže varní výtěžnost není smysluplným ukazatelem.</translation>
     </message>
 </context>
 <context>
     <name>BrewLogWidget</name>
     <message>
         <source>Lower than expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nižší, než se očekávalo.</translation>
     </message>
     <message>
         <source>As expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Podle očekávání.</translation>
     </message>
     <message>
         <source>Higher than expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vyšší, než se očekávalo.</translation>
     </message>
     <message>
         <source>N/A</source>
@@ -805,31 +805,31 @@ Kliknutím pravým tlačítkem zvolíte jednotky.</translation>
     <name>BrewReadyBeersTableModel</name>
     <message>
         <source>Can&apos;t tell</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nelze určit</translation>
     </message>
     <message>
         <source>Missing ingredients</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Chybějící přísady</translation>
     </message>
     <message>
         <source>Uses stock past best before date: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Používá zásoby po datu minimální trvanlivosti: %1</translation>
     </message>
     <message>
         <source>Waiting for orders: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Čeká na objednávky: %1</translation>
     </message>
     <message>
         <source>Stock measured differently from recipe: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zásoby měřené jinak než v receptu: %1</translation>
     </message>
     <message>
         <source>%1: buy %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1: koupit %2</translation>
     </message>
     <message>
         <source>Some of the stock needed is past its best before date.  If you don&apos;t want to use it, you can mark it as disposed of in the inventory.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Část potřebných zásob je po datu minimální trvanlivosti.  Pokud je nechcete použít, můžete je ve skladu označit jako zlikvidované.</translation>
     </message>
     <message>
         <source>Recipe</source>
@@ -841,7 +841,7 @@ Kliknutím pravým tlačítkem zvolíte jednotky.</translation>
     </message>
     <message>
         <source>Missing Ingredients</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Chybějící přísady</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -855,12 +855,12 @@ Kliknutím pravým tlačítkem zvolíte jednotky.</translation>
     <message>
         <source>When orders arrive</source>
         <extracomment>Answer to &quot;Brew-Ready?&quot; when there will be enough of everything in stock once orders arrive</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Po doručení objednávek</translation>
     </message>
     <message>
         <source>?</source>
         <extracomment>Answer to &quot;Brew-Ready?&quot; when we can&apos;t tell if there&apos;s enough because stock is measured differently</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">?</translation>
     </message>
     <message>
         <source>No</source>
@@ -869,36 +869,36 @@ Kliknutím pravým tlačítkem zvolíte jednotky.</translation>
     </message>
     <message>
         <source>Brew-ready</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Připraveno k vaření</translation>
     </message>
     <message>
         <source>Brew-ready once orders arrive</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Připraveno k vaření po doručení objednávek</translation>
     </message>
     <message>
         <source>There is enough of every ingredient in stock.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Všech přísad je v zásobě dost.</translation>
     </message>
     <message>
         <source>There will be enough of every ingredient in stock once the orders you have placed arrive.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Po doručení zadaných objednávek bude všech přísad v zásobě dost.</translation>
     </message>
     <message>
         <source>Can&apos;t tell, because stock of some ingredients is measured differently from the recipe (eg by volume rather than by weight).  See Notes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nelze určit, protože zásoby některých přísad se měří jinak než v receptu (např. objemem místo hmotnosti).  Viz Poznámky.</translation>
     </message>
     <message>
         <source>Some ingredients need to be bought.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Některé přísady je třeba koupit.</translation>
     </message>
     <message>
         <source>Brew-Ready?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Připraveno k vaření?</translation>
     </message>
     <message>
         <source># Missing</source>
         <extracomment>Column heading for the number of ingredients missing. &quot;#&quot; is short for &quot;Number&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Počet chybějících</translation>
     </message>
 </context>
 <context>
@@ -1458,29 +1458,32 @@ Kliknutím pravým tlačítkem zvolíte jednotky.</translation>
     </message>
     <message>
         <source>Cannot merge locked records</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zamčené záznamy nelze sloučit</translation>
     </message>
     <message>
         <source>Merging deletes all but one of the selected records, and locked records cannot be deleted.  So, no more than one of the records can be locked.
 
 The following are locked:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Při sloučení se smažou všechny vybrané záznamy kromě jednoho a zamčené záznamy smazat nelze.  Zamčený proto může být nanejvýš jeden z nich.
+
+Zamčené jsou tyto:
+%1</translation>
     </message>
     <message>
         <source>Unsaved changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Neuložené změny</translation>
     </message>
     <message>
         <source>You have unsaved changes to &quot;%1&quot; in another window.  Please save or cancel them before merging.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">V jiném okně máte neuložené změny položky „%1“.  Před sloučením je uložte nebo zrušte.</translation>
     </message>
     <message numerus="yes">
         <source>The %n selected %1 records are identical.  Merge into one record?  NB: This cannot be undone, and will clear the undo history.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Vybraný záznam typu %1 (%n) je totožný.  Sloučit do jednoho záznamu?  Pozn.: Tuto akci nelze vrátit zpět a vymaže historii kroků zpět.</numerusform>
+            <numerusform>Vybrané %n záznamy typu %1 jsou totožné.  Sloučit je do jednoho záznamu?  Pozn.: Tuto akci nelze vrátit zpět a vymaže historii kroků zpět.</numerusform>
+            <numerusform>Vybraných %n záznamů typu %1 je totožných.  Sloučit je do jednoho záznamu?  Pozn.: Tuto akci nelze vrátit zpět a vymaže historii kroků zpět.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -2918,7 +2921,12 @@ Please:
    1. Close %1
    2. Fix the problem with the database (eg the disk might be full, or the database server might not be reachable)
    3. Restart %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Programu %1 se nepodařilo něco uložit do databáze.  To znamená, že údaje na obrazovce nemusí odpovídat tomu, co je uloženo v databázi, a další vaše změny se nemusí uložit.
+
+Postupujte takto:
+   1. Zavřete %1
+   2. Odstraňte problém s databází (např. může být plný disk nebo nedostupný databázový server)
+   3. Spusťte %1 znovu</translation>
     </message>
     <message>
         <source>Database Failure</source>
@@ -2926,13 +2934,15 @@ Please:
     </message>
     <message>
         <source>Log file may contain more details.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Více podrobností může být v souboru protokolu.</translation>
     </message>
     <message>
         <source>Connected to database &quot;%1&quot; OK, but user &quot;%2&quot; does not have permission to create tables in it.
 
 The simplest way to fix this is usually to make &quot;%2&quot; the owner of the database.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Připojení k databázi „%1“ je v pořádku, ale uživatel „%2“ v ní nemá oprávnění vytvářet tabulky.
+
+Nejjednodušším řešením obvykle je nastavit uživatele „%2“ jako vlastníka databáze.</translation>
     </message>
 </context>
 <context>
@@ -4693,7 +4703,7 @@ Pokud máte údaj v bodech na libru na galon (PPG), vydělte ho 1000 a přičtě
     </message>
     <message>
         <source>original gravity (before any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">počáteční hustota (před přidáním vody na doplnění)</translation>
     </message>
 </context>
 <context>
@@ -4746,7 +4756,7 @@ Pokud máte údaj v bodech na libru na galon (PPG), vydělte ho 1000 a přičtě
     <name>IndicateAlwaysOnHand</name>
     <message>
         <source>Assumed always on-hand (ie ignore inventory)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Předpokládá se, že je vždy k dispozici (tj. ignorovat sklad)</translation>
     </message>
 </context>
 <context>
@@ -4780,7 +4790,7 @@ Pokud máte údaj v bodech na libru na galon (PPG), vydělte ho 1000 a přičtě
     </message>
     <message>
         <source>Assume Always On Hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Považovat za vždy dostupné</translation>
     </message>
 </context>
 <context>
@@ -5360,63 +5370,63 @@ Pokud potřebujete pomoc, založte prosím issue na %1</translation>
     </message>
     <message>
         <source>Calculated volume into fermenter: from mash water, top-up water, boil-off and kettle losses.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vypočtený objem do kvasné nádoby: z vody na rmutování, vody na doplnění, odparu a ztrát v mladinové pánvi.</translation>
     </message>
     <message>
         <source>⚠ Less than the stated target for the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">⚠ Méně než stanovený cíl receptu.</translation>
     </message>
     <message>
         <source>⚠ More than the stated target for the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">⚠ Více než stanovený cíl receptu.</translation>
     </message>
     <message>
         <source>Check pre-boil volume, top-up water and mash water.  (Auto-Adjust in Mash Editor sets mash water to give pre-boil volume.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zkontrolujte objem před chmelovarem, vodu na doplnění a vodu na rmutování.  (Funkce Automaticky upravit v editoru rmutů nastaví vodu na rmutování tak, aby vyšel objem před chmelovarem.)</translation>
     </message>
     <message>
         <source>Check pre-boil volume and top-up water.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zkontrolujte objem před chmelovarem a vodu na doplnění.</translation>
     </message>
     <message>
         <source>%1 at %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 při %2</translation>
     </message>
     <message>
         <source>Strike water: %1 (suggested: %2)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nálev: %1 (doporučeno: %2)</translation>
     </message>
     <message>
         <source>Strike water: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nálev: %1</translation>
     </message>
     <message>
         <source>Suggested strike water: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Doporučený nálev: %1</translation>
     </message>
     <message>
         <source>The water for the first step of the mash.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voda pro první krok rmutování.</translation>
     </message>
     <message>
         <source>The suggestion is based on the grain, equipment and mash thickness.  To use it, click Auto-Adjust in the Mash Editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Doporučení vychází ze sladu, vybavení a poměru vody ke sladu.  Chcete-li je použít, klikněte v editoru rmutů na Automaticky upravit.</translation>
     </message>
     <message>
         <source>Total: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Celkem: %1</translation>
     </message>
     <message>
         <source>Change Pre-Fermentation Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Změnit doplnění před kvašením</translation>
     </message>
     <message>
         <source>Change Pre-Boil Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Změnit doplnění před chmelovarem</translation>
     </message>
     <message>
         <source>Change Brewhouse Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Změnit varní výtěžnost</translation>
     </message>
 </context>
 <context>
@@ -6063,64 +6073,65 @@ Chcete vytvořit kopii tohoto rmutu pro tento recept, abyste to mohli udělat, a
     <name>MergeDialog</name>
     <message>
         <source>Merged</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sloučeno</translation>
     </message>
     <message numerus="yes">
         <source>Will be used in %n recipe(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Bude použito v %n receptu</numerusform>
+            <numerusform>Bude použito v %n receptech</numerusform>
+            <numerusform>Bude použito v %n receptech</numerusform>
         </translation>
     </message>
     <message>
         <source>
 Double-click to edit text fields</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">
+Textová pole upravíte dvojklikem</translation>
     </message>
     <message>
         <source>I am sure I want to do this</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Opravdu to chci provést</translation>
     </message>
     <message>
         <source>%1 of %2 fields differ between the two %3 records below.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Počet rozdílných polí mezi dvěma níže uvedenými záznamy typu %3: %1 z %2.</translation>
     </message>
     <message>
         <source>%1 of %2 fields differ between the %3 %4 records below.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Počet rozdílných polí mezi níže uvedenými záznamy typu %4 (celkem %3): %1 z %2.</translation>
     </message>
     <message>
         <source>In each row, choose which value to use.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">V každém řádku vyberte, která hodnota se má použít.</translation>
     </message>
     <message>
         <source>As the first record is locked, its values will be used.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Protože je první záznam zamčený, použijí se jeho hodnoty.</translation>
     </message>
     <message>
         <source>NB: &lt;b&gt;Once done, this merge cannot be undone&lt;/b&gt;, and nor can any prior changes.  Please make sure you have a backup of your database first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pozn.: &lt;b&gt;Provedené sloučení nelze vrátit zpět&lt;/b&gt;, a to ani žádné předchozí změny.  Nejprve se ujistěte, že máte zálohu databáze.</translation>
     </message>
     <message>
         <source>Choose All</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vybrat vše</translation>
     </message>
     <message>
         <source>Use Both</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Použít obojí</translation>
     </message>
     <message>
         <source>Use All</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Použít vše</translation>
     </message>
     <message>
         <source>Join together the text from all the records</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Spojit text ze všech záznamů</translation>
     </message>
     <message>
         <source>Merge</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sloučit</translation>
     </message>
 </context>
 <context>
@@ -6606,7 +6617,7 @@ Double-click to edit text fields</source>
     </message>
     <message>
         <source>With this volume, there would not be any wort left to go into the fermenter after the boil.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Při tomto objemu by po chmelovaru nezbyla žádná mladina do kvasné nádoby.</translation>
     </message>
 </context>
 <context>
@@ -6832,11 +6843,11 @@ Double-click to edit text fields</source>
     </message>
     <message>
         <source>The boiling point of water should be between %1 and %2, so has not been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bod varu vody by měl být mezi %1 a %2, a proto nebyl změněn.</translation>
     </message>
     <message>
         <source>Please test the database connection before saving, or click Cancel to discard your changes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Před uložením otestujte připojení k databázi, nebo změny zahoďte kliknutím na Zrušit.</translation>
     </message>
     <message>
         <source>Data transfer failed.
@@ -6846,7 +6857,13 @@ Double-click to edit text fields</source>
 %2 will carry on using your current database, and your settings have not been changed.  You can either fix the problem and try again, or click Cancel.
 
 There may be more details in the log file, in %3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Přenos dat se nezdařil.
+
+%1
+
+%2 bude nadále používat vaši současnou databázi a vaše nastavení se nezměnilo.  Můžete buď problém odstranit a zkusit to znovu, nebo kliknout na Zrušit.
+
+Více podrobností může být v souboru protokolu v %3</translation>
     </message>
     <message>
         <source>No Database</source>
@@ -6931,9 +6948,9 @@ There may be more details in the log file, in %3</source>
     <message numerus="yes">
         <source>With %1, that is %n packet(s).</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Při použití %1 je to %n balíček.</numerusform>
+            <numerusform>Při použití %1 jsou to %n balíčky.</numerusform>
+            <numerusform>Při použití %1 je to %n balíčků.</numerusform>
         </translation>
     </message>
 </context>
@@ -8583,41 +8600,45 @@ Program se nyní ukončí.</translation>
         <source>There is already a database in %1.
 
 If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please move or rename that file first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">V %1 již databáze existuje.
+
+Pokud chcete použít data, která tam již jsou, zkuste to znovu a na přenos dat odpovězte Ne.  Jinak tento soubor nejprve přesuňte nebo přejmenujte.</translation>
     </message>
     <message>
         <source>Database &quot;%1&quot; already contains %2 tables (perhaps from an earlier attempt to transfer your data).
 
 If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please use an empty database.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Databáze „%1“ již obsahuje tabulky (počet: %2), možná z dřívějšího pokusu o přenos dat.
+
+Pokud chcete použít data, která tam již jsou, zkuste to znovu a na přenos dat odpovězte Ne.  Jinak použijte prázdnou databázi.</translation>
     </message>
     <message>
         <source>Could not open file %1 for reading: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nelze otevřít soubor %1 pro čtení: %2</translation>
     </message>
     <message>
         <source>This is not a BeerXML file.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Toto není soubor BeerXML.</translation>
     </message>
     <message>
         <source>The value %1 for &quot;%2&quot; in %3 cannot be read in.  It should be a whole number between %4 and %5.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hodnotu %1 pro „%2“ v %3 nelze načíst.  Musí to být celé číslo od %4 do %5.</translation>
     </message>
     <message numerus="yes">
         <source>and %n more error(s) (see log file)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>a %n další chyba (viz soubor protokolu)</numerusform>
+            <numerusform>a %n další chyby (viz soubor protokolu)</numerusform>
+            <numerusform>a %n dalších chyb (viz soubor protokolu)</numerusform>
         </translation>
     </message>
     <message>
         <source>Flag</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Logická hodnota</translation>
     </message>
     <message>
         <source>Burch&apos;s approximation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Burchův odhad</translation>
     </message>
 </context>
 <context>
@@ -9342,35 +9363,35 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>Total Fermentables</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Suroviny celkem</translation>
     </message>
     <message>
         <source>At the end of the boil, you should have %1 wort, with a gravity of %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Na konci chmelovaru byste měli mít %1 mladiny o hustotě %2.</translation>
     </message>
     <message>
         <source>You should now have %1 wort, with a gravity of %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nyní byste měli mít %1 mladiny o hustotě %2.</translation>
     </message>
     <message>
         <source> (This will be %1 once extract and/or sugar is added.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"> (Po přidání výtažku a/nebo cukru bude %1.)</translation>
     </message>
     <message>
         <source>End-of-Boil Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hustota na konci chmelovaru</translation>
     </message>
     <message>
         <source>Percentage reverse-osmosis water in top-up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Procento vody z reverzní osmózy ve vodě na doplnění</translation>
     </message>
     <message>
         <source>Pre-Fermentation Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voda na doplnění před kvašením</translation>
     </message>
     <message>
         <source>Pre-Boil Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voda na doplnění před chmelovarem</translation>
     </message>
     <message>
         <source>Brewhouse Efficiency</source>
@@ -9378,7 +9399,7 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>The percentage of the grain&apos;s potential sugar that ends up in the fermenter.  This allows for everything lost on the way there (eg in the mash tun and the kettle).  Extract, sugar, honey, etc are not included.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Procento potenciálního cukru ze sladu, které se dostane do kvasné nádoby.  Zahrnuje všechny ztráty po cestě (např. ve rmutovací kádi a mladinové pánvi).  Výtažek, cukr, med atd. se nezapočítávají.</translation>
     </message>
 </context>
 <context>
@@ -10168,23 +10189,23 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>Grain in mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Slad ve rmutu</translation>
     </message>
     <message>
         <source>Total:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Celkem:</translation>
     </message>
     <message>
         <source>Grain in mash:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Slad ve rmutu:</translation>
     </message>
     <message>
         <source>Total water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voda celkem</translation>
     </message>
     <message>
         <source>Total water:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voda celkem:</translation>
     </message>
 </context>
 <context>
@@ -10296,46 +10317,46 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     <message numerus="yes">
         <source>%n recipe(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n recept</numerusform>
+            <numerusform>%n recepty</numerusform>
+            <numerusform>%n receptů</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n snapshot(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n snímek</numerusform>
+            <numerusform>%n snímky</numerusform>
+            <numerusform>%n snímků</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n brew log(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n varní záznam</numerusform>
+            <numerusform>%n varní záznamy</numerusform>
+            <numerusform>%n varních záznamů</numerusform>
         </translation>
     </message>
     <message>
         <source>%1 and %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 a %2</translation>
     </message>
     <message>
         <source>%1, %2 and %3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1, %2 a %3</translation>
     </message>
     <message>
         <source>Deleting this recipe also deletes %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Smazáním tohoto receptu se smaže také: %1.</translation>
     </message>
     <message>
         <source>Deleting this folder also deletes %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Smazáním tohoto adresáře se smaže také: %1.</translation>
     </message>
     <message>
         <source>%1 (%2 dry hop)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 (z toho %2 za studena)</translation>
     </message>
 </context>
 <context>
@@ -10514,11 +10535,11 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>The recipe will be scaled to match the batch size of the selected equipment and the new brewhouse efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Recept se přepočítá na objem várky vybraného vybavení a novou varní výtěžnost</translation>
     </message>
     <message>
         <source>New Brewhouse Efficiency (%)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nová varní výtěžnost (%)</translation>
     </message>
 </context>
 <context>
@@ -10533,7 +10554,7 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>This wizard will help you scale a recipe to another batch size and/or brewhouse efficiency.  Select the equipment that has the new batch size, enter the new brewhouse efficiency, and the wizard will scale the recipe ingredients automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tento průvodce vám pomůže přepočítat recept na jiný objem várky a/nebo varní výtěžnost.  Vyberte vybavení s novým objemem várky, zadejte novou varní výtěžnost a průvodce automaticky přepočítá přísady receptu.</translation>
     </message>
 </context>
 <context>
@@ -10564,7 +10585,7 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>Brewhouse efficiency needs to be more than 0% and no more than 100%.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Varní výtěžnost musí být větší než 0% a nejvýše 100%.</translation>
     </message>
 </context>
 <context>
@@ -10742,19 +10763,19 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>Includes stock of %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zahrnuje zásoby: %1</translation>
     </message>
     <message>
         <source>Always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vždy dostupné</translation>
     </message>
     <message>
         <source>This ingredient is set to &quot;Assume always on hand&quot;, so we don&apos;t track stock of it and assume you always have enough.  You can change this in the ingredient editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tato přísada je nastavena na „Považovat za vždy dostupné“, takže její zásoby nesledujeme a předpokládáme, že jí máte vždy dost.  Můžete to změnit v editoru přísady.</translation>
     </message>
     <message>
         <source>Matching ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Přísady se párují podle názvu</translation>
     </message>
 </context>
 <context>
@@ -11569,27 +11590,27 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>Locked: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zamčené: %1</translation>
     </message>
     <message>
         <source>Used in recipes: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Použité v receptech: %1</translation>
     </message>
     <message>
         <source>Cannot delete this folder, as the following cannot be deleted:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tento adresář nelze smazat, protože nelze smazat následující:</translation>
     </message>
     <message numerus="yes">
         <source>%1 and %n other(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%1 a %n další</numerusform>
+            <numerusform>%1 a %n další</numerusform>
+            <numerusform>%1 a %n dalších</numerusform>
         </translation>
     </message>
     <message>
         <source>Cannot delete folder</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Adresář nelze smazat</translation>
     </message>
 </context>
 <context>
@@ -11953,11 +11974,11 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>The recipe has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor) or, if there isn&apos;t one, set the pre-boil volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Recept neobsahuje žádnou vodu, takže není k čemu přidat soli.  Nejprve nastavte rmut (např. funkcí Automaticky upravit v editoru rmutů), nebo pokud v receptu není, nastavte objem před chmelovarem.</translation>
     </message>
     <message>
         <source>There is no mash, so the salts go in the kettle.  Any minerals already in malt extract are not included, as manufacturers don&apos;t usually say what they are.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Recept neobsahuje rmut, takže se soli přidávají do mladinové pánve.  Minerály, které jsou již ve sladovém výtažku, se nezapočítávají, protože výrobci obvykle neuvádějí, které to jsou.</translation>
     </message>
 </context>
 <context>
@@ -12309,7 +12330,7 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>Cells Per Packet (Billions)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Buněk v balíčku (miliardy)</translation>
     </message>
 </context>
 <context>
@@ -12967,51 +12988,51 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>Gravity of the wort in the kettle before the boil (after adding any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hustota sladiny v mladinové pánvi před chmelovarem (po přidání případné vody na doplnění)</translation>
     </message>
     <message>
         <source>Volume of wort in the kettle before the boil (including any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Objem sladiny v mladinové pánvi před chmelovarem (včetně případné vody na doplnění)</translation>
     </message>
     <message>
         <source>Pre-boil top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voda na doplnění před chmelovarem</translation>
     </message>
     <message>
         <source>Water added after the mash and before the boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voda přidaná po rmutování a před chmelovarem</translation>
     </message>
     <message>
         <source>Gravity of the wort in the fermenter (after adding any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hustota mladiny v kvasné nádobě (po přidání případné vody na doplnění)</translation>
     </message>
     <message>
         <source>Volume of wort in the kettle after the boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Objem mladiny v mladinové pánvi po chmelovaru</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voda na doplnění před kvašením</translation>
     </message>
     <message>
         <source>Water added after the boil and before fermentation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voda přidaná po chmelovaru a před kvašením</translation>
     </message>
     <message>
         <source>Volume of wort in the fermenter (including any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Objem mladiny v kvasné nádobě (včetně případné vody na doplnění)</translation>
     </message>
     <message>
         <source>Expected ABV, based on recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Očekávaný obsah alkoholu podle receptu</translation>
     </message>
     <message>
         <source>Recipe ABV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Obsah alkoholu podle receptu</translation>
     </message>
     <message>
         <source>Projected ABV, based on measured OG and the attenuation expected from the recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Předpokládaný obsah alkoholu podle naměřené počáteční hustoty a prokvašení očekávaného v receptu</translation>
     </message>
 </context>
 <context>
@@ -13149,27 +13170,27 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     <name>brewReadyBeersWindow</name>
     <message>
         <source>Brew-Ready Beers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Piva připravená k vaření</translation>
     </message>
     <message>
         <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Započítat zásoby jiných přísad se stejným názvem (např. zásoby „Cascade (2)“ se počítají jako „Cascade“).  Hodí se to, když recepty importované ze souborů používají vlastní kopie přísad.</translation>
     </message>
     <message>
         <source>Match ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Párovat přísady podle názvu</translation>
     </message>
     <message>
         <source>Double-click a recipe to open it on its Stock Check tab.  To have an ingredient always treated as in stock, tick &quot;Assume always on hand&quot; in its editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dvojklikem na recept jej otevřete na kartě Kontrola zásob.  Má-li se přísada vždy považovat za skladem dostupnou, zaškrtněte v jejím editoru „Považovat za vždy dostupné“.</translation>
     </message>
     <message>
         <source>Brew-Ready = recipes that can be brewed with stock on hand.  Other recipes show how many ingredients are missing.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Připraveno k vaření = recepty, které lze uvařit ze zásob.  U ostatních receptů je uvedeno, kolik přísad chybí.</translation>
     </message>
     <message>
         <source>Double-click a recipe to open it on its Stock Check tab.  Click a column heading to sort by that column.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dvojklikem na recept jej otevřete na kartě Kontrola zásob.  Kliknutím na záhlaví sloupce podle něj seznam seřadíte.</translation>
     </message>
 </context>
 <context>
@@ -13609,7 +13630,7 @@ nádob</translation>
     </message>
     <message>
         <source>How much bitterness you get from hops with this equipment, as a percentage of what the IBU formula predicts.  This should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.  You can also use it to fine-tune the calculated IBUs if you know (eg from lab measurements) that they are too high or too low for your brewery.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kolik hořkosti získáte z chmele s tímto vybavením, v procentech hodnoty, kterou předpovídá vzorec IBU.  Pro várky menší než 20 galonů by to mělo být 100%, ale u vybavení pro velmi velké várky to může být více (200% nebo více).  Můžete tím také doladit vypočtené IBU, pokud víte (např. z laboratorních měření), že jsou pro váš pivovar příliš vysoké nebo nízké.</translation>
     </message>
 </context>
 <context>
@@ -13986,11 +14007,11 @@ nádob</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Považovat za vždy dostupné</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zaškrtněte, pokud máte této přísady vždy dost, a není tedy třeba sledovat její zásoby (např. soli do vody, kterých máte vždy dostatek).  Karta Kontrola zásob a okno „Piva připravená k vaření“ pak nikdy neuvedou, že ji potřebujete koupit.</translation>
     </message>
 </context>
 <context>
@@ -14571,11 +14592,11 @@ nádob</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Považovat za vždy dostupné</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zaškrtněte, pokud máte této přísady vždy dost, a není tedy třeba sledovat její zásoby (např. soli do vody, kterých máte vždy dostatek).  Karta Kontrola zásob a okno „Piva připravená k vaření“ pak nikdy neuvedou, že ji potřebujete koupit.</translation>
     </message>
 </context>
 <context>
@@ -15678,15 +15699,15 @@ nádob</translation>
     </message>
     <message>
         <source>Into fermenter:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Do kvasné nádoby:</translation>
     </message>
     <message>
         <source>The beer you can expect to package: the target volume, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pivo, které můžete očekávat ke stočení: cílový objem po odečtení toho, co zůstane v kvasné nádobě (včetně piva v chmelu ze studeného chmelení) a v případné nádobě na zrání nebo na stáčení</translation>
     </message>
     <message>
         <source>Into bottles/kegs:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Do lahví/sudů:</translation>
     </message>
     <message>
         <source>Kettle top-up water</source>
@@ -15694,64 +15715,65 @@ nádob</translation>
     </message>
     <message>
         <source>Volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Objem, který chcete mít v kvasné nádobě.  Z něj se počítá počáteční hustota, IBU a barva</translation>
     </message>
     <message>
         <source>How much beer you can expect to package.
 (Target volume minus what&apos;s left in the fermenter and in any aging/packaging vessels.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kolik piva můžete očekávat ke stočení.
+(Cílový objem po odečtení toho, co zůstane v kvasné nádobě a v případných nádobách na zrání či stáčení.)</translation>
     </message>
     <message>
         <source>Brew-Ready Beers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Piva připravená k vaření</translation>
     </message>
     <message>
         <source>Brew-Ready Beers: recipes for the ingredients you have on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Piva připravená k vaření: recepty pro přísady, které máte k dispozici</translation>
     </message>
     <message>
         <source>Total Grain Bill</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Celkové sypání</translation>
     </message>
     <message>
         <source>Total weight of everything on the Fermentables tab below, including any sugars and extracts</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Celková hmotnost všeho na kartě Suroviny níže, včetně cukrů a výtažků</translation>
     </message>
     <message>
         <source>Grain in Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Slad ve rmutu</translation>
     </message>
     <message>
         <source>Weight of grain in the mash, including flaked cereals, rice hulls, etc, but not sugars and extracts.  This is what the mash water is worked out from</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hmotnost sladu ve rmutu, včetně obilných vloček, rýžových slupek atd., ale bez cukrů a výtažků.  Z ní se počítá voda na rmutování</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voda na doplnění před kvašením</translation>
     </message>
     <message>
         <source>Water added between boil and fermentation to make up the batch size.  Blank means none.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voda přidaná mezi chmelovarem a kvašením k dosažení objemu várky.  Prázdné pole znamená žádnou.</translation>
     </message>
     <message>
         <source>Pre-boil top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voda na doplnění před chmelovarem</translation>
     </message>
     <message>
         <source>Water added between mash (if any) and boil.  Blank means none (or enough to give the pre-boil volume for a recipe without a mash).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voda přidaná mezi rmutováním (pokud probíhá) a chmelovarem.  Prázdné pole znamená žádnou (nebo u receptu bez rmutování tolik, aby vyšel objem před chmelovarem).</translation>
     </message>
     <message>
         <source>Pre-Boil SG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SG před chmelovarem</translation>
     </message>
     <message>
         <source>End-of-Boil SG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SG na konci chmelovaru</translation>
     </message>
     <message>
         <source>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hustota mladiny v mladinové pánvi na konci chmelovaru.  Kvůli později přidané vodě a/nebo cukru se liší od počáteční hustoty</translation>
     </message>
 </context>
 <context>
@@ -16009,7 +16031,7 @@ nádob</translation>
     </message>
     <message>
         <source>This is an old setting that still works, but might be retired in a future version of the software.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jde o staré nastavení, které stále funguje, ale v budoucí verzi softwaru může být odstraněno.</translation>
     </message>
 </context>
 <context>
@@ -16362,11 +16384,11 @@ nádob</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Považovat za vždy dostupné</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zaškrtněte, pokud máte této přísady vždy dost, a není tedy třeba sledovat její zásoby (např. soli do vody, kterých máte vždy dostatek).  Karta Kontrola zásob a okno „Piva připravená k vaření“ pak nikdy neuvedou, že ji potřebujete koupit.</translation>
     </message>
 </context>
 <context>
@@ -16683,63 +16705,63 @@ nádob</translation>
     </message>
     <message>
         <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pokud překročíte nebo nedosáhnete očekávané výtěžnosti, pomůže vám tento nástroj opravit počáteční hustotu.</translation>
     </message>
     <message>
         <source>Take the gravity and volume after adding any pre-boil top-up water, and after stirring it in well.  The tool allows for what the boil evaporates, for wort left behind in the kettle, and for any extract or sugar in the recipe that you have not added yet.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hustotu a objem změřte po přidání a důkladném promíchání případné vody na doplnění před chmelovarem.  Nástroj počítá s odparem během chmelovaru, s mladinou, která zůstane v mladinové pánvi, i s výtažkem nebo cukrem z receptu, který jste ještě nepřidali.</translation>
     </message>
     <message>
         <source>Measured pre-boil volume (including any pre-boil top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Naměřený objem před chmelovarem (včetně případné vody na doplnění před chmelovarem)</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voda na doplnění před kvašením</translation>
     </message>
     <message>
         <source>Water you are planning to add after the boil and before fermentation.  From current recipe, but you can change it here</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Voda, kterou plánujete přidat po chmelovaru a před kvašením.  Převzato z aktuálního receptu, ale zde ji můžete změnit</translation>
     </message>
     <message>
         <source>End-of-Boil Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hustota na konci chmelovaru</translation>
     </message>
     <message>
         <source>What the gravity in the kettle should be at the end of the boil, before adding the pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jaká by měla být hustota v mladinové pánvi na konci chmelovaru, před přidáním vody na doplnění před kvašením</translation>
     </message>
     <message>
         <source>Estimated amount of wort in the fermenter after correction</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Odhadované množství mladiny v kvasné nádobě po opravě</translation>
     </message>
     <message>
         <source>Remedy: Change Pre-Fermentation Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Náprava: Změnit vodu na doplnění před kvašením</translation>
     </message>
     <message>
         <source>Total to Add</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Celkem přidat</translation>
     </message>
     <message>
         <source>Amount of water to add before fermentation, instead of what you had planned</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Množství vody, které se má přidat před kvašením místo plánovaného množství</translation>
     </message>
     <message>
         <source>Amount of Sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Množství cukru</translation>
     </message>
     <message>
         <source>Amount of table sugar (sucrose) to add to the boil, if not using DME</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Množství stolního cukru (sacharózy), které se má přidat do chmelovaru, pokud nepoužijete sušený výtažek</translation>
     </message>
     <message>
         <source>OR Amount of DME</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">NEBO množství sušeného výtažku</translation>
     </message>
     <message>
         <source>Amount of dry malt extract to add to the boil, if not using sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Množství sušeného sladového výtažku, které se má přidat do chmelovaru, pokud nepoužijete cukr</translation>
     </message>
 </context>
 <context>
@@ -17150,7 +17172,7 @@ Pouze mIBU a SMPH dávají IBU pro chmel přidaný po vypnutí plamene (např. w
     </message>
     <message>
         <source>Location</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Umístění</translation>
     </message>
     <message>
         <source>Boiling Point of Water</source>
@@ -17158,7 +17180,7 @@ Pouze mIBU a SMPH dávají IBU pro chmel přidaný po vypnutí plamene (např. w
     </message>
     <message>
         <source>The temperature at which water boils where you brew.  This is 100°C (212°F) at sea level, but is about 1°C (1.8°F) lower for every 300 m (1,000 ft) above that.  It limits how hot your mash water can be, and, in the SMPH formula, affects how much bitterness you get from hops in the boil.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Teplota, při které vře voda v místě, kde vaříte.  U hladiny moře je to 100°C (212°F), ale na každých 300 m (1 000 stop) nad ní klesá asi o 1°C (1,8°F).  Omezuje, jak horká může být voda na rmutování, a ve vzorci SMPH ovlivňuje, kolik hořkosti získáte z chmele při chmelovaru.</translation>
     </message>
     <message>
         <source>&lt;qt&gt;
@@ -17168,7 +17190,13 @@ Pouze mIBU a SMPH dávají IBU pro chmel přidaný po vypnutí plamene (např. w
   &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
   provide a translation&lt;/a&gt; so that your friends can use Brewken!
 &lt;/qt&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&lt;qt&gt;
+   &lt;b&gt;Umíte jiný jazyk?&lt;/b&gt;
+   &lt;br&gt;&lt;br&gt;
+   Nebo byste chtěli vylepšit překlad? Pomozte nám a
+  &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
+  přispějte překladem&lt;/a&gt;, aby mohli Brewken používat i vaši přátelé!
+&lt;/qt&gt;</translation>
     </message>
     <message>
         <source>How bitterness (IBUs) is estimated from the recipe&apos;s hop additions.
@@ -17182,7 +17210,17 @@ Pouze mIBU a SMPH dávají IBU pro chmel přidaný po vypnutí plamene (např. w
  • Mosher: separate utilization tables for whole hops and pellets, based on boil time and wort gravity.
  • Burch: 5% below 15 minutes, 10% from 15 to below 45 minutes, then a jump to 29% at 45 minutes; 5% for dry hops.
 Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels, SMPH and Mosher, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jak se odhaduje hořkost (IBU) z přídavků chmele v receptu.
+ • Tinseth: nejpoužívanější vzorec.  Zohledňuje délku chmelovaru a hustotu mladiny.
+ • Rager: starší; obecně dává vyšší IBU než Tinseth.
+ • Noonan: z knihy Grega Noonana „New Brewing Lager Beer“.
+ • Garetz: z knihy Marka Garetze „Using Hops“.  Obecně nižší IBU, žádné při chmelovaru 10 minut nebo kratším, a zohledňuje vysoké dávky chmele.
+ • Daniels: z knihy Raye Danielse „Designing Great Beers“.  Samostatné hodnoty pro granule a hlávkový chmel.
+ • mIBU: rozšíření Tinsethova vzorce od Johna-Paula Hosoma, které přidává hořkost z chmele v horké mladině po vypnutí plamene.
+ • SMPH: Hosomův podrobný model, který zohledňuje také oxidované alfa kyseliny, polyfenoly, dávku chmele, pH mladiny a flokulaci kvasnic.
+ • Mosher: samostatné tabulky využití pro hlávkový chmel a granule, podle doby chmelovaru a hustoty mladiny.
+ • Burch: 5% do 15 minut, 10% od 15 do 45 minut a poté skok na 29% od 45 minut; 5% pro chmelení za studena.
+Pouze mIBU a SMPH dávají IBU pro přídavky do whirlpoolu a pro hop stand, a to s využitím kroků po chmelovaru v profilu chmelovaru.  U jiných vzorců než Garetz, Daniels, SMPH a Mosher se předpokládá, že granule dávají o 10% více IBU než hlávkový chmel (lisovaný 2%).</translation>
     </message>
     <message>
         <source>Brewhouse Efficiency</source>
@@ -17190,7 +17228,7 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Default brewhouse efficiency to set on new recipes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Výchozí varní výtěžnost pro nové recepty</translation>
     </message>
 </context>
 <context>
@@ -17765,15 +17803,15 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>% RO in Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">% RO vody v doplnění</translation>
     </message>
     <message>
         <source>How much of the top-up water (pre-boil and pre-fermentation) is reverse osmosis water.  The rest is the base profile.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jaká část vody na doplnění (před chmelovarem a před kvašením) pochází z reverzní osmózy.  Zbytek odpovídá výchozímu profilu.</translation>
     </message>
     <message>
         <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.  Top-up water is assumed not to be treated before it is added.  In a recipe without a mash, water agents go in the kettle.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jak přidáváte soli a kyselinu do varní vody. Pokud upravujete veškerou vodu (na rmutování i vyslazování) společně na začátku vaření, přidá se každý přípravek na úpravu vody do celého objemu. Pokud upravujete vodu na rmutování a vyslazování zvlášť, přidá se každý přípravek tam, kam určuje jeho přídavek: Rmutování bez kroku (nebo s krokem, který není vyslazovací) znamená vodu na rmutování, Rmutování s vyslazovacím krokem znamená vyslazovací vodu a Chmelovar znamená mladinovou pánev. Výsledný profil vody je v obou případech stejný, ale pH rmutu ovlivňuje pouze to, co je ve vodě na rmutování. Při oddělené úpravě vody rozdělí funkce Automaticky upravit každou sůl mezi vodu na rmutování a vyslazovací vodu podle jejich množství. Předpokládá se, že voda na doplnění se před přidáním neupravuje. U receptu bez rmutování se přípravky na úpravu vody přidávají do mladinové pánve.</translation>
     </message>
 </context>
 <context>
@@ -17950,11 +17988,11 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Započítat zásoby jiných přísad se stejným názvem (např. zásoby „Cascade (2)“ se počítají jako „Cascade“).  Hodí se to, když recepty importované ze souborů používají vlastní kopie přísad.</translation>
     </message>
     <message>
         <source>Match ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Párovat přísady podle názvu</translation>
     </message>
 </context>
 <context>
@@ -19110,19 +19148,19 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Považovat za vždy dostupné</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zaškrtněte, pokud máte této přísady vždy dost, a není tedy třeba sledovat její zásoby (např. soli do vody, kterých máte vždy dostatek).  Karta Kontrola zásob a okno „Piva připravená k vaření“ pak nikdy neuvedou, že ji potřebujete koupit.</translation>
     </message>
     <message>
         <source>Cells Per Packet (Billions)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Buněk v balíčku (miliardy)</translation>
     </message>
     <message>
         <source>How many billion viable cells the producer says are in one packet.  If they only say how many there are per gram or per milliliter, multiply that by the packet size.  The pitch rate calculator uses this to work out how many packets you need.  Leave blank if not known.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kolik miliard životaschopných buněk je podle výrobce v jednom balíčku.  Pokud je uveden pouze počet na gram nebo mililitr, vynásobte jej velikostí balíčku.  Výpočet rozkvašení kvasnic z toho určí, kolik balíčků potřebujete.  Pokud údaj neznáte, nechte pole prázdné.</translation>
     </message>
 </context>
 </TS>

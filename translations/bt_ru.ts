@@ -98,29 +98,29 @@ Right-click to choose units.</source>
     <message>
         <source>line %1, %2: %3</source>
         <extracomment>%1 is a line number. %2 and %3 are the names of XML tags.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">строка %1, %2: %3</translation>
     </message>
     <message>
         <source>line %1, %2 “%3”: %4</source>
         <extracomment>%1 is a line number. %2 and %4 are the names of XML tags. %3 is, eg, the name of a hop.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">строка %1, %2 «%3»: %4</translation>
     </message>
     <message>
         <source>Some values in the file do not look right, so have been changed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Некоторые значения в файле выглядят неверными, поэтому были изменены</translation>
     </message>
     <message>
         <source>Some values in the file are not valid, so have been ignored</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Некоторые значения в файле недопустимы, поэтому были проигнорированы</translation>
     </message>
     <message>
         <source>Unnamed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Без названия</translation>
     </message>
     <message>
         <source>%1 packet(s)</source>
         <extracomment>Eg &quot;1 → 1 packet(s)&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 пакетик(ов)</translation>
     </message>
 </context>
 <context>
@@ -321,15 +321,15 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Total Grain Bill</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Вся засыпь</translation>
     </message>
     <message>
         <source>Grain in Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Зерно в заторе</translation>
     </message>
     <message>
         <source>Total Hops</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Всего хмеля</translation>
     </message>
     <message>
         <source>Total Mash Water</source>
@@ -702,50 +702,50 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Planned ABV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Плановый ABV</translation>
     </message>
     <message>
         <source>Projected Top-Up Water (Pre-Fermentation)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Расчётная вода для доливки (до брожения)</translation>
     </message>
     <message>
         <source>Projected Top-Up Water (Pre-Boil)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Расчётная вода для доливки (до кипячения)</translation>
     </message>
     <message>
         <source>Top-Up Water (Pre-Fermentation)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Вода для доливки (до брожения)</translation>
     </message>
     <message>
         <source>Top-Up Water (Pre-Boil)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Вода для доливки (до кипячения)</translation>
     </message>
     <message>
         <source>Grain to Kettle Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Эффективность от зерна до котла</translation>
     </message>
     <message>
         <source>Projected Brewhouse Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Расчётная эффективность варочного цеха</translation>
     </message>
     <message>
         <source>This is an all-extract or predominantly-extract brew, so brewhouse efficiency isn&apos;t a meaningful measure.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Это варка полностью или преимущественно на экстракте, поэтому эффективность варочного цеха не является показательной величиной.</translation>
     </message>
 </context>
 <context>
     <name>BrewLogWidget</name>
     <message>
         <source>Lower than expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ниже ожидаемого.</translation>
     </message>
     <message>
         <source>As expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Как ожидалось.</translation>
     </message>
     <message>
         <source>Higher than expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Выше ожидаемого.</translation>
     </message>
     <message>
         <source>N/A</source>
@@ -767,31 +767,31 @@ Right-click to choose units.</source>
     <name>BrewReadyBeersTableModel</name>
     <message>
         <source>Can&apos;t tell</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Невозможно определить</translation>
     </message>
     <message>
         <source>Missing ingredients</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Не хватает ингредиентов</translation>
     </message>
     <message>
         <source>Uses stock past best before date: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Используется запас с истёкшим сроком годности: %1</translation>
     </message>
     <message>
         <source>Waiting for orders: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ожидаются заказы: %1</translation>
     </message>
     <message>
         <source>Stock measured differently from recipe: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Запас измеряется не так, как в рецепте: %1</translation>
     </message>
     <message>
         <source>%1: buy %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1: купить %2</translation>
     </message>
     <message>
         <source>Some of the stock needed is past its best before date.  If you don&apos;t want to use it, you can mark it as disposed of in the inventory.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">У части нужного запаса истёк срок годности.  Если вы не хотите её использовать, отметьте её в запасах как утилизированную.</translation>
     </message>
     <message>
         <source>Recipe</source>
@@ -799,15 +799,15 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Style</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Стиль</translation>
     </message>
     <message>
         <source>Missing Ingredients</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Недостающие ингредиенты</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Примечания</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -817,12 +817,12 @@ Right-click to choose units.</source>
     <message>
         <source>When orders arrive</source>
         <extracomment>Answer to &quot;Brew-Ready?&quot; when there will be enough of everything in stock once orders arrive</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Когда прибудут заказы</translation>
     </message>
     <message>
         <source>?</source>
         <extracomment>Answer to &quot;Brew-Ready?&quot; when we can&apos;t tell if there&apos;s enough because stock is measured differently</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">?</translation>
     </message>
     <message>
         <source>No</source>
@@ -831,36 +831,36 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Brew-ready</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Можно варить</translation>
     </message>
     <message>
         <source>Brew-ready once orders arrive</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Можно варить, когда прибудут заказы</translation>
     </message>
     <message>
         <source>There is enough of every ingredient in stock.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">В запасе достаточно каждого ингредиента.</translation>
     </message>
     <message>
         <source>There will be enough of every ingredient in stock once the orders you have placed arrive.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Когда прибудут сделанные вами заказы, в запасе будет достаточно каждого ингредиента.</translation>
     </message>
     <message>
         <source>Can&apos;t tell, because stock of some ingredients is measured differently from the recipe (eg by volume rather than by weight).  See Notes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Невозможно определить, так как запас некоторых ингредиентов измеряется не так, как в рецепте (например, по объёму, а не по весу).  См. «Примечания».</translation>
     </message>
     <message>
         <source>Some ingredients need to be bought.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Некоторые ингредиенты нужно купить.</translation>
     </message>
     <message>
         <source>Brew-Ready?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Можно варить?</translation>
     </message>
     <message>
         <source># Missing</source>
         <extracomment>Column heading for the number of ingredients missing. &quot;#&quot; is short for &quot;Number&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Не хватает, шт.</translation>
     </message>
 </context>
 <context>
@@ -1499,29 +1499,32 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Cannot merge locked records</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Невозможно объединить заблокированные записи</translation>
     </message>
     <message>
         <source>Merging deletes all but one of the selected records, and locked records cannot be deleted.  So, no more than one of the records can be locked.
 
 The following are locked:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">При объединении удаляются все выбранные записи, кроме одной, а заблокированные записи удалить нельзя.  Поэтому заблокированной может быть не более чем одна из записей.
+
+Заблокированы следующие:
+%1</translation>
     </message>
     <message>
         <source>Unsaved changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Несохранённые изменения</translation>
     </message>
     <message>
         <source>You have unsaved changes to &quot;%1&quot; in another window.  Please save or cancel them before merging.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">В другом окне есть несохранённые изменения в «%1».  Сохраните или отмените их перед объединением.</translation>
     </message>
     <message numerus="yes">
         <source>The %n selected %1 records are identical.  Merge into one record?  NB: This cannot be undone, and will clear the undo history.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n выбранная запись типа %1 идентична.  Объединить в одну запись?  Внимание: это действие нельзя отменить, и оно очистит историю отмены.</numerusform>
+            <numerusform>%n выбранные записи типа %1 идентичны.  Объединить их в одну запись?  Внимание: это действие нельзя отменить, и оно очистит историю отмены.</numerusform>
+            <numerusform>%n выбранных записей типа %1 идентичны.  Объединить их в одну запись?  Внимание: это действие нельзя отменить, и оно очистит историю отмены.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -2959,7 +2962,12 @@ Please:
    1. Close %1
    2. Fix the problem with the database (eg the disk might be full, or the database server might not be reachable)
    3. Restart %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Программе %1 не удалось сохранить что-то в базе данных.  Это значит, что изображение на экране может не совпадать с содержимым базы данных, а дальнейшие изменения могут не сохраниться.
+
+Сделайте следующее:
+   1. Закройте %1
+   2. Устраните проблему с базой данных (например, диск может быть заполнен или сервер базы данных недоступен)
+   3. Перезапустите %1</translation>
     </message>
     <message>
         <source>Database Failure</source>
@@ -2967,13 +2975,15 @@ Please:
     </message>
     <message>
         <source>Log file may contain more details.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Подробности могут быть в файле журнала.</translation>
     </message>
     <message>
         <source>Connected to database &quot;%1&quot; OK, but user &quot;%2&quot; does not have permission to create tables in it.
 
 The simplest way to fix this is usually to make &quot;%2&quot; the owner of the database.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Подключение к базе данных «%1» выполнено, но у пользователя «%2» нет прав на создание в ней таблиц.
+
+Проще всего это исправить, сделав «%2» владельцем базы данных.</translation>
     </message>
 </context>
 <context>
@@ -4692,7 +4702,7 @@ If you have a figure in points per pound per gallon (PPG), divide it by 1000 and
     </message>
     <message>
         <source>original gravity (before any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">начальная плотность (до доливки воды)</translation>
     </message>
 </context>
 <context>
@@ -4745,7 +4755,7 @@ If you have a figure in points per pound per gallon (PPG), divide it by 1000 and
     <name>IndicateAlwaysOnHand</name>
     <message>
         <source>Assumed always on-hand (ie ignore inventory)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Считается, что всегда есть (т. е. запасы не учитываются)</translation>
     </message>
 </context>
 <context>
@@ -4779,7 +4789,7 @@ If you have a figure in points per pound per gallon (PPG), divide it by 1000 and
     </message>
     <message>
         <source>Assume Always On Hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Считать, что всегда есть</translation>
     </message>
 </context>
 <context>
@@ -5362,63 +5372,63 @@ If you need help, please open an issue at %1</source>
     </message>
     <message>
         <source>Calculated volume into fermenter: from mash water, top-up water, boil-off and kettle losses.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Вычисленный объём в ферментер: с учётом воды для затирания, воды для доливки, выкипания и потерь в котле.</translation>
     </message>
     <message>
         <source>⚠ Less than the stated target for the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">⚠ Меньше заданной цели рецепта.</translation>
     </message>
     <message>
         <source>⚠ More than the stated target for the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">⚠ Больше заданной цели рецепта.</translation>
     </message>
     <message>
         <source>Check pre-boil volume, top-up water and mash water.  (Auto-Adjust in Mash Editor sets mash water to give pre-boil volume.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Проверьте объём до кипячения, воду для доливки и воду для затирания.  (Автоподбор в редакторе затирания подбирает воду для затирания так, чтобы получить объём до кипячения.)</translation>
     </message>
     <message>
         <source>Check pre-boil volume and top-up water.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Проверьте объём до кипячения и воду для доливки.</translation>
     </message>
     <message>
         <source>%1 at %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 при %2</translation>
     </message>
     <message>
         <source>Strike water: %1 (suggested: %2)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Вода для засыпи: %1 (рекомендуется: %2)</translation>
     </message>
     <message>
         <source>Strike water: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Вода для засыпи: %1</translation>
     </message>
     <message>
         <source>Suggested strike water: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Рекомендуемая вода для засыпи: %1</translation>
     </message>
     <message>
         <source>The water for the first step of the mash.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Вода для первого этапа затирания.</translation>
     </message>
     <message>
         <source>The suggestion is based on the grain, equipment and mash thickness.  To use it, click Auto-Adjust in the Mash Editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Рекомендация учитывает зерно, оборудование и гидромодуль.  Чтобы применить её, нажмите «Автоподбор» в редакторе затирания.</translation>
     </message>
     <message>
         <source>Total: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Всего: %1</translation>
     </message>
     <message>
         <source>Change Pre-Fermentation Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Изменить доливку до брожения</translation>
     </message>
     <message>
         <source>Change Pre-Boil Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Изменить доливку до кипячения</translation>
     </message>
     <message>
         <source>Change Brewhouse Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Изменить эффективность варочного цеха</translation>
     </message>
 </context>
 <context>
@@ -6050,64 +6060,65 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     <name>MergeDialog</name>
     <message>
         <source>Merged</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Объединённая</translation>
     </message>
     <message numerus="yes">
         <source>Will be used in %n recipe(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Будет использоваться в %n рецепте</numerusform>
+            <numerusform>Будет использоваться в %n рецептах</numerusform>
+            <numerusform>Будет использоваться в %n рецептах</numerusform>
         </translation>
     </message>
     <message>
         <source>
 Double-click to edit text fields</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">
+Дважды щёлкните, чтобы изменить текстовые поля</translation>
     </message>
     <message>
         <source>I am sure I want to do this</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Я уверен, что хочу это сделать</translation>
     </message>
     <message>
         <source>%1 of %2 fields differ between the two %3 records below.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Различается полей: %1 из %2 (две записи типа %3 ниже).</translation>
     </message>
     <message>
         <source>%1 of %2 fields differ between the %3 %4 records below.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Различается полей: %1 из %2 (записи типа %4 ниже, всего %3).</translation>
     </message>
     <message>
         <source>In each row, choose which value to use.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">В каждой строке выберите, какое значение использовать.</translation>
     </message>
     <message>
         <source>As the first record is locked, its values will be used.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Так как первая запись заблокирована, будут использованы её значения.</translation>
     </message>
     <message>
         <source>NB: &lt;b&gt;Once done, this merge cannot be undone&lt;/b&gt;, and nor can any prior changes.  Please make sure you have a backup of your database first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Внимание: &lt;b&gt;выполненное объединение нельзя отменить&lt;/b&gt;, как и все предыдущие изменения.  Сначала убедитесь, что у вас есть резервная копия базы данных.</translation>
     </message>
     <message>
         <source>Choose All</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Выбрать все</translation>
     </message>
     <message>
         <source>Use Both</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Использовать оба</translation>
     </message>
     <message>
         <source>Use All</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Использовать все</translation>
     </message>
     <message>
         <source>Join together the text from all the records</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Соединить текст из всех записей</translation>
     </message>
     <message>
         <source>Merge</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Объединить</translation>
     </message>
 </context>
 <context>
@@ -6574,7 +6585,7 @@ Double-click to edit text fields</source>
     </message>
     <message>
         <source>With this volume, there would not be any wort left to go into the fermenter after the boil.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">При таком объёме после кипячения не останется сусла для ферментера.</translation>
     </message>
 </context>
 <context>
@@ -6812,11 +6823,11 @@ Double-click to edit text fields</source>
     </message>
     <message>
         <source>The boiling point of water should be between %1 and %2, so has not been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Точка кипения воды должна быть от %1 до %2, поэтому она не была изменена.</translation>
     </message>
     <message>
         <source>Please test the database connection before saving, or click Cancel to discard your changes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Проверьте подключение к базе данных перед сохранением или нажмите «Отменить», чтобы отказаться от изменений.</translation>
     </message>
     <message>
         <source>Data transfer failed.
@@ -6826,7 +6837,13 @@ Double-click to edit text fields</source>
 %2 will carry on using your current database, and your settings have not been changed.  You can either fix the problem and try again, or click Cancel.
 
 There may be more details in the log file, in %3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Не удалось перенести данные.
+
+%1
+
+%2 продолжит использовать текущую базу данных, а настройки не изменились.  Можно устранить проблему и повторить попытку или нажать «Отменить».
+
+Подробности могут быть в файле журнала в %3</translation>
     </message>
     <message>
         <source>No Database</source>
@@ -6911,9 +6928,9 @@ There may be more details in the log file, in %3</source>
     <message numerus="yes">
         <source>With %1, that is %n packet(s).</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Для %1 это %n пакетик.</numerusform>
+            <numerusform>Для %1 это %n пакетика.</numerusform>
+            <numerusform>Для %1 это %n пакетиков.</numerusform>
         </translation>
     </message>
 </context>
@@ -8567,41 +8584,45 @@ Program will now exit.</source>
         <source>There is already a database in %1.
 
 If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please move or rename that file first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">В %1 уже есть база данных.
+
+Если вы хотите использовать данные, которые там уже есть, повторите попытку и ответьте «Нет» на вопрос о переносе данных.  В противном случае сначала переместите или переименуйте этот файл.</translation>
     </message>
     <message>
         <source>Database &quot;%1&quot; already contains %2 tables (perhaps from an earlier attempt to transfer your data).
 
 If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please use an empty database.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">База данных «%1» уже содержит таблицы (%2), возможно, от предыдущей попытки переноса данных.
+
+Если вы хотите использовать данные, которые там уже есть, повторите попытку и ответьте «Нет» на вопрос о переносе данных.  В противном случае используйте пустую базу данных.</translation>
     </message>
     <message>
         <source>Could not open file %1 for reading: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Не удалось открыть файл %1 для чтения: %2</translation>
     </message>
     <message>
         <source>This is not a BeerXML file.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Это не файл BeerXML.</translation>
     </message>
     <message>
         <source>The value %1 for &quot;%2&quot; in %3 cannot be read in.  It should be a whole number between %4 and %5.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Не удаётся прочитать значение %1 для «%2» в %3.  Это должно быть целое число от %4 до %5.</translation>
     </message>
     <message numerus="yes">
         <source>and %n more error(s) (see log file)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>и ещё %n ошибка (см. файл журнала)</numerusform>
+            <numerusform>и ещё %n ошибки (см. файл журнала)</numerusform>
+            <numerusform>и ещё %n ошибок (см. файл журнала)</numerusform>
         </translation>
     </message>
     <message>
         <source>Flag</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Логическое значение</translation>
     </message>
     <message>
         <source>Burch&apos;s approximation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Аппроксимация Бёрча</translation>
     </message>
 </context>
 <context>
@@ -9318,35 +9339,35 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Total Fermentables</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Всего сбраживаемых</translation>
     </message>
     <message>
         <source>At the end of the boil, you should have %1 wort, with a gravity of %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">В конце кипячения должно получиться %1 сусла с плотностью %2.</translation>
     </message>
     <message>
         <source>You should now have %1 wort, with a gravity of %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Сейчас должно быть %1 сусла с плотностью %2.</translation>
     </message>
     <message>
         <source> (This will be %1 once extract and/or sugar is added.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"> (После добавления экстракта и/или сахара она составит %1.)</translation>
     </message>
     <message>
         <source>End-of-Boil Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Плотность в конце кипячения</translation>
     </message>
     <message>
         <source>Percentage reverse-osmosis water in top-up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Доля воды обратного осмоса в доливке, %</translation>
     </message>
     <message>
         <source>Pre-Fermentation Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Вода для доливки до брожения</translation>
     </message>
     <message>
         <source>Pre-Boil Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Вода для доливки до кипячения</translation>
     </message>
     <message>
         <source>Brewhouse Efficiency</source>
@@ -9354,7 +9375,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>The percentage of the grain&apos;s potential sugar that ends up in the fermenter.  This allows for everything lost on the way there (eg in the mash tun and the kettle).  Extract, sugar, honey, etc are not included.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Процент потенциального сахара зерна, который попадает в ферментер.  Учитывает все потери по пути (например, в заторном чане и котле).  Экстракт, сахар, мёд и т. п. не включаются.</translation>
     </message>
 </context>
 <context>
@@ -10146,23 +10167,23 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Grain in mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Зерно в заторе</translation>
     </message>
     <message>
         <source>Total:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Всего:</translation>
     </message>
     <message>
         <source>Grain in mash:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Зерно в заторе:</translation>
     </message>
     <message>
         <source>Total water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Всего воды</translation>
     </message>
     <message>
         <source>Total water:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Всего воды:</translation>
     </message>
 </context>
 <context>
@@ -10267,46 +10288,46 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message numerus="yes">
         <source>%n recipe(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n рецепт</numerusform>
+            <numerusform>%n рецепта</numerusform>
+            <numerusform>%n рецептов</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n snapshot(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n снимок</numerusform>
+            <numerusform>%n снимка</numerusform>
+            <numerusform>%n снимков</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n brew log(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n журнал варки</numerusform>
+            <numerusform>%n журнала варки</numerusform>
+            <numerusform>%n журналов варки</numerusform>
         </translation>
     </message>
     <message>
         <source>%1 and %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 и %2</translation>
     </message>
     <message>
         <source>%1, %2 and %3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1, %2 и %3</translation>
     </message>
     <message>
         <source>Deleting this recipe also deletes %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Вместе с этим рецептом также удаляется: %1.</translation>
     </message>
     <message>
         <source>Deleting this folder also deletes %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Вместе с этой папкой также удаляется: %1.</translation>
     </message>
     <message>
         <source>%1 (%2 dry hop)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 (из них %2 на сухое охмеление)</translation>
     </message>
 </context>
 <context>
@@ -10480,11 +10501,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>The recipe will be scaled to match the batch size of the selected equipment and the new brewhouse efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Рецепт будет масштабирован под размер партии выбранного оборудования и новую эффективность варочного цеха</translation>
     </message>
     <message>
         <source>New Brewhouse Efficiency (%)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Новая эффективность варочного цеха (%)</translation>
     </message>
 </context>
 <context>
@@ -10499,7 +10520,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>This wizard will help you scale a recipe to another batch size and/or brewhouse efficiency.  Select the equipment that has the new batch size, enter the new brewhouse efficiency, and the wizard will scale the recipe ingredients automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Этот мастер поможет масштабировать рецепт под другой размер партии и/или эффективность варочного цеха.  Выберите оборудование с новым размером партии, введите новую эффективность варочного цеха, и мастер автоматически пересчитает ингредиенты рецепта.</translation>
     </message>
 </context>
 <context>
@@ -10530,7 +10551,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Brewhouse efficiency needs to be more than 0% and no more than 100%.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Эффективность варочного цеха должна быть больше 0% и не больше 100%.</translation>
     </message>
 </context>
 <context>
@@ -10715,19 +10736,19 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Includes stock of %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Включает запас: %1</translation>
     </message>
     <message>
         <source>Always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Всегда есть</translation>
     </message>
     <message>
         <source>This ingredient is set to &quot;Assume always on hand&quot;, so we don&apos;t track stock of it and assume you always have enough.  You can change this in the ingredient editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Для этого ингредиента задано «Считать, что всегда есть», поэтому его запас не отслеживается и считается, что его всегда достаточно.  Это можно изменить в редакторе ингредиента.</translation>
     </message>
     <message>
         <source>Matching ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ингредиенты сопоставляются по названию</translation>
     </message>
 </context>
 <context>
@@ -11558,27 +11579,27 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Locked: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Заблокированы: %1</translation>
     </message>
     <message>
         <source>Used in recipes: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Используются в рецептах: %1</translation>
     </message>
     <message>
         <source>Cannot delete this folder, as the following cannot be deleted:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Невозможно удалить эту папку, так как нельзя удалить следующее:</translation>
     </message>
     <message numerus="yes">
         <source>%1 and %n other(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%1 и ещё %n</numerusform>
+            <numerusform>%1 и ещё %n</numerusform>
+            <numerusform>%1 и ещё %n</numerusform>
         </translation>
     </message>
     <message>
         <source>Cannot delete folder</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Невозможно удалить папку</translation>
     </message>
 </context>
 <context>
@@ -11934,11 +11955,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>The recipe has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor) or, if there isn&apos;t one, set the pre-boil volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">В рецепте нет воды, поэтому некуда добавлять соли.  Сначала настройте затирание (например, с помощью автоподбора в редакторе затирания) или, если его нет, задайте объём до кипячения.</translation>
     </message>
     <message>
         <source>There is no mash, so the salts go in the kettle.  Any minerals already in malt extract are not included, as manufacturers don&apos;t usually say what they are.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Затирания нет, поэтому соли добавляются в котёл.  Минералы, уже содержащиеся в солодовом экстракте, не учитываются, так как производители обычно не указывают их состав.</translation>
     </message>
 </context>
 <context>
@@ -12282,11 +12303,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Wheat</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Пшеничные</translation>
     </message>
     <message>
         <source>Cells Per Packet (Billions)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Клеток в пакетике (миллиарды)</translation>
     </message>
 </context>
 <context>
@@ -12944,51 +12965,51 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Gravity of the wort in the kettle before the boil (after adding any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Плотность сусла в котле до кипячения (после доливки воды, если она есть)</translation>
     </message>
     <message>
         <source>Volume of wort in the kettle before the boil (including any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Объём сусла в котле до кипячения (включая воду для доливки, если она есть)</translation>
     </message>
     <message>
         <source>Pre-boil top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Вода для доливки до кипячения</translation>
     </message>
     <message>
         <source>Water added after the mash and before the boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Вода, добавляемая после затирания и до кипячения</translation>
     </message>
     <message>
         <source>Gravity of the wort in the fermenter (after adding any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Плотность сусла в ферментере (после доливки воды, если она есть)</translation>
     </message>
     <message>
         <source>Volume of wort in the kettle after the boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Объём сусла в котле после кипячения</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Вода для доливки до брожения</translation>
     </message>
     <message>
         <source>Water added after the boil and before fermentation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Вода, добавляемая после кипячения и до брожения</translation>
     </message>
     <message>
         <source>Volume of wort in the fermenter (including any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Объём сусла в ферментере (включая воду для доливки, если она есть)</translation>
     </message>
     <message>
         <source>Expected ABV, based on recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ожидаемый ABV по рецепту</translation>
     </message>
     <message>
         <source>Recipe ABV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ABV рецепта</translation>
     </message>
     <message>
         <source>Projected ABV, based on measured OG and the attenuation expected from the recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Расчётный ABV по измеренной OG и ожидаемой по рецепту степени сбраживания</translation>
     </message>
 </context>
 <context>
@@ -13126,27 +13147,27 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>brewReadyBeersWindow</name>
     <message>
         <source>Brew-Ready Beers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Пиво, которое можно сварить</translation>
     </message>
     <message>
         <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Учитывать запас других ингредиентов с тем же названием (например, запас «Cascade (2)» засчитывается как «Cascade»).  Это полезно, когда импортированные из файлов рецепты используют собственные копии ингредиентов.</translation>
     </message>
     <message>
         <source>Match ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Сопоставлять ингредиенты по названию</translation>
     </message>
     <message>
         <source>Double-click a recipe to open it on its Stock Check tab.  To have an ingredient always treated as in stock, tick &quot;Assume always on hand&quot; in its editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Дважды щёлкните рецепт, чтобы открыть его на вкладке «Проверка запасов».  Чтобы ингредиент всегда считался имеющимся в запасе, отметьте «Считать, что всегда есть» в его редакторе.</translation>
     </message>
     <message>
         <source>Brew-Ready = recipes that can be brewed with stock on hand.  Other recipes show how many ingredients are missing.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Можно варить = рецепты, которые можно сварить из имеющегося запаса.  Для остальных рецептов показано, скольких ингредиентов не хватает.</translation>
     </message>
     <message>
         <source>Double-click a recipe to open it on its Stock Check tab.  Click a column heading to sort by that column.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Дважды щёлкните рецепт, чтобы открыть его на вкладке «Проверка запасов».  Щёлкните заголовок столбца, чтобы отсортировать по нему.</translation>
     </message>
 </context>
 <context>
@@ -13586,7 +13607,7 @@ Tabs</source>
     </message>
     <message>
         <source>How much bitterness you get from hops with this equipment, as a percentage of what the IBU formula predicts.  This should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.  You can also use it to fine-tune the calculated IBUs if you know (eg from lab measurements) that they are too high or too low for your brewery.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Сколько горечи вы получаете из хмеля на этом оборудовании, в процентах от значения, предсказанного формулой IBU.  Для партий менее 20 галлонов должно быть 100%, но для оборудования для очень больших партий может быть выше (200% и более).  Также можно использовать это значение для точной подстройки вычисленных IBU, если вы знаете (например, из лабораторных измерений), что для вашей пивоварни они слишком высокие или слишком низкие.</translation>
     </message>
 </context>
 <context>
@@ -13961,11 +13982,11 @@ Tabs</source>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Считать, что всегда есть</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Отметьте, если этого ингредиента у вас всегда достаточно и отслеживать его запас не нужно (например, соли для воды, которых всегда много).  Тогда вкладка «Проверка запасов» и окно «Пиво, которое можно сварить» никогда не покажут, что его нужно купить.</translation>
     </message>
 </context>
 <context>
@@ -14546,11 +14567,11 @@ Tabs</source>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Считать, что всегда есть</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Отметьте, если этого ингредиента у вас всегда достаточно и отслеживать его запас не нужно (например, соли для воды, которых всегда много).  Тогда вкладка «Проверка запасов» и окно «Пиво, которое можно сварить» никогда не покажут, что его нужно купить.</translation>
     </message>
 </context>
 <context>
@@ -15589,15 +15610,15 @@ Tabs</source>
     </message>
     <message>
         <source>Into fermenter:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">В ферментер:</translation>
     </message>
     <message>
         <source>The beer you can expect to package: the target volume, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Сколько пива можно ожидать при розливе: целевой объём за вычетом остатка в ферментере (в том числе с сухим хмелем) и в ёмкостях для созревания и розлива</translation>
     </message>
     <message>
         <source>Into bottles/kegs:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">В бутылки/кеги:</translation>
     </message>
     <message>
         <source>Kettle top-up water</source>
@@ -15605,68 +15626,69 @@ Tabs</source>
     </message>
     <message>
         <source>Volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Объём, который вы хотите получить в ферментере.  По нему вычисляются OG, IBU и цвет</translation>
     </message>
     <message>
         <source>How much beer you can expect to package.
 (Target volume minus what&apos;s left in the fermenter and in any aging/packaging vessels.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Сколько пива можно ожидать при розливе.
+(Целевой объём за вычетом остатка в ферментере и в ёмкостях для созревания и розлива.)</translation>
     </message>
     <message>
         <source>Brew-Ready Beers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Пиво, которое можно сварить</translation>
     </message>
     <message>
         <source>Brew-Ready Beers: recipes for the ingredients you have on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Пиво, которое можно сварить: рецепты для имеющихся у вас ингредиентов</translation>
     </message>
     <message>
         <source>Total Grain Bill</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Вся засыпь</translation>
     </message>
     <message>
         <source>Total weight of everything on the Fermentables tab below, including any sugars and extracts</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Общий вес всего на вкладке «Сбраживаемые» ниже, включая сахар и экстракты</translation>
     </message>
     <message>
         <source>Grain in Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Зерно в заторе</translation>
     </message>
     <message>
         <source>Weight of grain in the mash, including flaked cereals, rice hulls, etc, but not sugars and extracts.  This is what the mash water is worked out from</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Вес зерна в заторе, включая хлопья, рисовую шелуху и т. п., но без сахара и экстрактов.  По нему вычисляется вода для затирания</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Вода для доливки до брожения</translation>
     </message>
     <message>
         <source>Water added between boil and fermentation to make up the batch size.  Blank means none.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Вода, добавляемая между кипячением и брожением, чтобы получить размер партии.  Пустое поле означает, что её нет.</translation>
     </message>
     <message>
         <source>Pre-boil top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Вода для доливки до кипячения</translation>
     </message>
     <message>
         <source>Water added between mash (if any) and boil.  Blank means none (or enough to give the pre-boil volume for a recipe without a mash).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Вода, добавляемая между затиранием (если оно есть) и кипячением.  Пустое поле означает, что её нет (или, для рецепта без затирания, столько, чтобы получить объём до кипячения).</translation>
     </message>
     <message>
         <source>Pre-Boil SG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SG до кипячения</translation>
     </message>
     <message>
         <source>End-of-Boil SG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SG в конце кипячения</translation>
     </message>
     <message>
         <source>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Плотность сусла в котле в конце кипячения.  Отличается от OG из-за воды и/или сахара, добавляемых позже</translation>
     </message>
     <message>
         <source>Brewhouse Efficienc&amp;y</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Эффективность варочного цеха</translation>
     </message>
 </context>
 <context>
@@ -15924,7 +15946,7 @@ Tabs</source>
     </message>
     <message>
         <source>This is an old setting that still works, but might be retired in a future version of the software.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Это старая настройка, которая всё ещё работает, но может быть удалена в будущей версии программы.</translation>
     </message>
 </context>
 <context>
@@ -16273,11 +16295,11 @@ Tabs</source>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Считать, что всегда есть</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Отметьте, если этого ингредиента у вас всегда достаточно и отслеживать его запас не нужно (например, соли для воды, которых всегда много).  Тогда вкладка «Проверка запасов» и окно «Пиво, которое можно сварить» никогда не покажут, что его нужно купить.</translation>
     </message>
 </context>
 <context>
@@ -16590,63 +16612,63 @@ Tabs</source>
     </message>
     <message>
         <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Если фактическая эффективность оказалась выше или ниже ожидаемой, этот инструмент поможет скорректировать OG.</translation>
     </message>
     <message>
         <source>Take the gravity and volume after adding any pre-boil top-up water, and after stirring it in well.  The tool allows for what the boil evaporates, for wort left behind in the kettle, and for any extract or sugar in the recipe that you have not added yet.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Измерьте плотность и объём после доливки воды до кипячения (если она есть) и тщательного перемешивания.  Инструмент учитывает выкипание, сусло, остающееся в котле, а также экстракт или сахар из рецепта, который вы ещё не добавили.</translation>
     </message>
     <message>
         <source>Measured pre-boil volume (including any pre-boil top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Измеренный объём до кипячения (включая воду для доливки до кипячения, если она есть)</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Вода для доливки до брожения</translation>
     </message>
     <message>
         <source>Water you are planning to add after the boil and before fermentation.  From current recipe, but you can change it here</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Вода, которую вы планируете добавить после кипячения и до брожения.  Берётся из текущего рецепта, но здесь её можно изменить</translation>
     </message>
     <message>
         <source>End-of-Boil Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Плотность в конце кипячения</translation>
     </message>
     <message>
         <source>What the gravity in the kettle should be at the end of the boil, before adding the pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Какой должна быть плотность в котле в конце кипячения, до добавления воды для доливки до брожения</translation>
     </message>
     <message>
         <source>Estimated amount of wort in the fermenter after correction</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Оценка количества сусла в ферментере после корректировки</translation>
     </message>
     <message>
         <source>Remedy: Change Pre-Fermentation Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Решение: изменить воду для доливки до брожения</translation>
     </message>
     <message>
         <source>Total to Add</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Всего добавить</translation>
     </message>
     <message>
         <source>Amount of water to add before fermentation, instead of what you had planned</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Сколько воды добавить до брожения вместо запланированного</translation>
     </message>
     <message>
         <source>Amount of Sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Количество сахара</translation>
     </message>
     <message>
         <source>Amount of table sugar (sucrose) to add to the boil, if not using DME</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Сколько обычного сахара (сахарозы) добавить при кипячении, если не используется сухой экстракт (DME)</translation>
     </message>
     <message>
         <source>OR Amount of DME</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ИЛИ количество DME</translation>
     </message>
     <message>
         <source>Amount of dry malt extract to add to the boil, if not using sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Сколько сухого солодового экстракта (DME) добавить при кипячении, если не используется сахар</translation>
     </message>
 </context>
 <context>
@@ -17049,7 +17071,7 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Location</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Местоположение</translation>
     </message>
     <message>
         <source>Boiling Point of Water</source>
@@ -17057,7 +17079,7 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>The temperature at which water boils where you brew.  This is 100°C (212°F) at sea level, but is about 1°C (1.8°F) lower for every 300 m (1,000 ft) above that.  It limits how hot your mash water can be, and, in the SMPH formula, affects how much bitterness you get from hops in the boil.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Температура, при которой кипит вода там, где вы варите пиво.  На уровне моря это 100°C (212°F), но на каждые 300 м (1000 футов) высоты она примерно на 1°C (1,8°F) ниже.  Она ограничивает максимальную температуру воды для затирания, а в формуле SMPH влияет на то, сколько горечи даёт хмель при кипячении.</translation>
     </message>
     <message>
         <source>&lt;qt&gt;
@@ -17067,7 +17089,13 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
   &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
   provide a translation&lt;/a&gt; so that your friends can use Brewken!
 &lt;/qt&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&lt;qt&gt;
+   &lt;b&gt;Знаете другой язык?&lt;/b&gt;
+   &lt;br&gt;&lt;br&gt;
+   Или хотите улучшить перевод? Помогите нам и
+  &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
+  сделайте перевод&lt;/a&gt;, чтобы ваши друзья тоже могли пользоваться Brewken!
+&lt;/qt&gt;</translation>
     </message>
     <message>
         <source>How bitterness (IBUs) is estimated from the recipe&apos;s hop additions.
@@ -17081,7 +17109,17 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
  • Mosher: separate utilization tables for whole hops and pellets, based on boil time and wort gravity.
  • Burch: 5% below 15 minutes, 10% from 15 to below 45 minutes, then a jump to 29% at 45 minutes; 5% for dry hops.
 Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels, SMPH and Mosher, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Как горечь (IBU) оценивается по добавлениям хмеля в рецепте.
+ • Tinseth: самая распространённая формула.  Учитывает время кипячения и плотность сусла.
+ • Rager: более старая; обычно даёт больше IBU, чем Tinseth.
+ • Noonan: из книги Грега Нунана &quot;New Brewing Lager Beer&quot;.
+ • Garetz: из книги Марка Гареца &quot;Using Hops&quot;.  Обычно меньше IBU, ноль при кипячении 10 минут и меньше, учитывает высокие нормы охмеления.
+ • Daniels: из книги Рэя Дэниелса &quot;Designing Great Beers&quot;.  Отдельные значения для гранул и шишек.
+ • mIBU: расширение Tinseth от Джона-Пола Хосома, добавляющее горечь от хмеля в горячем сусле после выключения нагрева.
+ • SMPH: подробная модель Хосома, которая также учитывает окисленные альфа-кислоты, полифенолы, норму охмеления, pH сусла и флоккуляцию дрожжей.
+ • Mosher: отдельные таблицы использования для шишек и гранул, по времени кипячения и плотности сусла.
+ • Burch: 5% менее 15 минут, 10% от 15 до 45 минут, затем скачок до 29% с 45 минут; 5% для сухого охмеления.
+Только mIBU и SMPH дают IBU для внесений в вирпул и при выдержке хмеля (hop stand), используя этапы после кипячения из профиля кипячения.  Для формул, кроме Garetz, Daniels, SMPH и Mosher, считается, что гранулы дают на 10% больше IBU, чем шишки (прессованный хмель — на 2%).</translation>
     </message>
     <message>
         <source>Brewhouse Efficiency</source>
@@ -17089,7 +17127,7 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Default brewhouse efficiency to set on new recipes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Эффективность варочного цеха по умолчанию для новых рецептов</translation>
     </message>
 </context>
 <context>
@@ -17664,15 +17702,15 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>% RO in Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">% RO в доливке</translation>
     </message>
     <message>
         <source>How much of the top-up water (pre-boil and pre-fermentation) is reverse osmosis water.  The rest is the base profile.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Какую часть воды для доливки (до кипячения и до брожения) составляет вода обратного осмоса.  Остальное соответствует исходному профилю.</translation>
     </message>
     <message>
         <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.  Top-up water is assumed not to be treated before it is added.  In a recipe without a mash, water agents go in the kettle.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Как вы добавляете соли и кислоту в воду для варки. Если вся вода (для затирания и промывки) обрабатывается вместе в начале варки, каждая добавка распределяется по всей воде. Если вода для затирания и промывки обрабатывается отдельно, каждая добавка попадает туда, куда указано: «Затирание» без этапа (или с этапом, который не является промывкой) — вода для затирания, «Затирание» с этапом промывки — вода для промывки, а «Кипячение» — котёл. Итоговый профиль воды в обоих случаях одинаков, но на pH затора влияет только то, что есть в воде для затирания. При раздельной обработке автоподбор делит каждую соль между водой для затирания и промывки пропорционально их объёмам. Считается, что вода для доливки не обрабатывается перед добавлением. В рецепте без затирания добавки для воды вносятся в котёл.</translation>
     </message>
 </context>
 <context>
@@ -17841,11 +17879,11 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Учитывать запас других ингредиентов с тем же названием (например, запас «Cascade (2)» засчитывается как «Cascade»).  Это полезно, когда импортированные из файлов рецепты используют собственные копии ингредиентов.</translation>
     </message>
     <message>
         <source>Match ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Сопоставлять ингредиенты по названию</translation>
     </message>
 </context>
 <context>
@@ -18953,19 +18991,19 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Считать, что всегда есть</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Отметьте, если этого ингредиента у вас всегда достаточно и отслеживать его запас не нужно (например, соли для воды, которых всегда много).  Тогда вкладка «Проверка запасов» и окно «Пиво, которое можно сварить» никогда не покажут, что его нужно купить.</translation>
     </message>
     <message>
         <source>Cells Per Packet (Billions)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Клеток в пакетике (миллиарды)</translation>
     </message>
     <message>
         <source>How many billion viable cells the producer says are in one packet.  If they only say how many there are per gram or per milliliter, multiply that by the packet size.  The pitch rate calculator uses this to work out how many packets you need.  Leave blank if not known.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Сколько миллиардов жизнеспособных клеток в одном пакетике по данным производителя.  Если указано только количество на грамм или миллилитр, умножьте его на размер пакетика.  Калькулятор нормы задачи дрожжей использует это, чтобы определить, сколько пакетиков нужно.  Оставьте пустым, если неизвестно.</translation>
     </message>
 </context>
 </TS>

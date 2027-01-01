@@ -83,29 +83,29 @@ Ar labo peles pogu varat izvēlēties mērvienības.</translation>
     <message>
         <source>line %1, %2: %3</source>
         <extracomment>%1 is a line number. %2 and %3 are the names of XML tags.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1. rinda, %2: %3</translation>
     </message>
     <message>
         <source>line %1, %2 “%3”: %4</source>
         <extracomment>%1 is a line number. %2 and %4 are the names of XML tags. %3 is, eg, the name of a hop.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1. rinda, %2 &quot;%3&quot;: %4</translation>
     </message>
     <message>
         <source>Some values in the file do not look right, so have been changed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dažas vērtības failā neizskatās pareizas, tāpēc tās ir mainītas</translation>
     </message>
     <message>
         <source>Some values in the file are not valid, so have been ignored</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dažas vērtības failā nav derīgas, tāpēc tās ir ignorētas</translation>
     </message>
     <message>
         <source>Unnamed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bez nosaukuma</translation>
     </message>
     <message>
         <source>%1 packet(s)</source>
         <extracomment>Eg &quot;1 → 1 packet(s)&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 pac.</translation>
     </message>
 </context>
 <context>
@@ -316,15 +316,15 @@ Ar labo peles pogu varat izvēlēties mērvienības.</translation>
     </message>
     <message>
         <source>Total Grain Bill</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Graudi kopā</translation>
     </message>
     <message>
         <source>Grain in Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Graudi iejavā</translation>
     </message>
     <message>
         <source>Total Hops</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Apiņi kopā</translation>
     </message>
     <message>
         <source>Total Mash Water</source>
@@ -633,50 +633,50 @@ Ar labo peles pogu varat izvēlēties mērvienības.</translation>
     </message>
     <message>
         <source>Planned ABV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Plānotais ABV</translation>
     </message>
     <message>
         <source>Projected Top-Up Water (Pre-Fermentation)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Prognozētais papildināšanas ūdens (pirms raudzēšanas)</translation>
     </message>
     <message>
         <source>Projected Top-Up Water (Pre-Boil)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Prognozētais papildināšanas ūdens (pirms vārīšanas)</translation>
     </message>
     <message>
         <source>Top-Up Water (Pre-Fermentation)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Papildināšanas ūdens (pirms raudzēšanas)</translation>
     </message>
     <message>
         <source>Top-Up Water (Pre-Boil)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Papildināšanas ūdens (pirms vārīšanas)</translation>
     </message>
     <message>
         <source>Grain to Kettle Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Efektivitāte no graudiem līdz katlam</translation>
     </message>
     <message>
         <source>Projected Brewhouse Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Prognozētā brūvētavas efektivitāte</translation>
     </message>
     <message>
         <source>This is an all-extract or predominantly-extract brew, so brewhouse efficiency isn&apos;t a meaningful measure.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Šis brūvējums ir pilnībā vai galvenokārt no ekstrakta, tāpēc brūvētavas efektivitāte nav jēgpilns rādītājs.</translation>
     </message>
 </context>
 <context>
     <name>BrewLogWidget</name>
     <message>
         <source>Lower than expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zemāk, nekā paredzēts.</translation>
     </message>
     <message>
         <source>As expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kā paredzēts.</translation>
     </message>
     <message>
         <source>Higher than expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Augstāk, nekā paredzēts.</translation>
     </message>
     <message>
         <source>N/A</source>
@@ -698,31 +698,31 @@ Ar labo peles pogu varat izvēlēties mērvienības.</translation>
     <name>BrewReadyBeersTableModel</name>
     <message>
         <source>Can&apos;t tell</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nevar noteikt</translation>
     </message>
     <message>
         <source>Missing ingredients</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Trūkst sastāvdaļu</translation>
     </message>
     <message>
         <source>Uses stock past best before date: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Izmanto krājumus ar beigušos derīguma termiņu: %1</translation>
     </message>
     <message>
         <source>Waiting for orders: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gaida pasūtījumus: %1</translation>
     </message>
     <message>
         <source>Stock measured differently from recipe: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Krājumi tiek mērīti citādi nekā receptē: %1</translation>
     </message>
     <message>
         <source>%1: buy %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1: jāpērk %2</translation>
     </message>
     <message>
         <source>Some of the stock needed is past its best before date.  If you don&apos;t want to use it, you can mark it as disposed of in the inventory.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Daļai vajadzīgo krājumu ir beidzies derīguma termiņš. Ja nevēlaties tos izmantot, varat tos krājumos atzīmēt kā izmestus.</translation>
     </message>
     <message>
         <source>Recipe</source>
@@ -734,7 +734,7 @@ Ar labo peles pogu varat izvēlēties mērvienības.</translation>
     </message>
     <message>
         <source>Missing Ingredients</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Trūkstošās sastāvdaļas</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -748,12 +748,12 @@ Ar labo peles pogu varat izvēlēties mērvienības.</translation>
     <message>
         <source>When orders arrive</source>
         <extracomment>Answer to &quot;Brew-Ready?&quot; when there will be enough of everything in stock once orders arrive</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kad pienāks pasūtījumi</translation>
     </message>
     <message>
         <source>?</source>
         <extracomment>Answer to &quot;Brew-Ready?&quot; when we can&apos;t tell if there&apos;s enough because stock is measured differently</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">?</translation>
     </message>
     <message>
         <source>No</source>
@@ -762,36 +762,36 @@ Ar labo peles pogu varat izvēlēties mērvienības.</translation>
     </message>
     <message>
         <source>Brew-ready</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Var brūvēt</translation>
     </message>
     <message>
         <source>Brew-ready once orders arrive</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Var brūvēt, kad pienāks pasūtījumi</translation>
     </message>
     <message>
         <source>There is enough of every ingredient in stock.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Krājumos ir pietiekami daudz visu sastāvdaļu.</translation>
     </message>
     <message>
         <source>There will be enough of every ingredient in stock once the orders you have placed arrive.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kad pienāks jūsu veiktie pasūtījumi, krājumos būs pietiekami daudz visu sastāvdaļu.</translation>
     </message>
     <message>
         <source>Can&apos;t tell, because stock of some ingredients is measured differently from the recipe (eg by volume rather than by weight).  See Notes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nevar noteikt, jo dažu sastāvdaļu krājumi tiek mērīti citādi nekā receptē (piem., pēc tilpuma, nevis svara). Skatiet Piezīmes.</translation>
     </message>
     <message>
         <source>Some ingredients need to be bought.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dažas sastāvdaļas ir jāpērk.</translation>
     </message>
     <message>
         <source>Brew-Ready?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Var brūvēt?</translation>
     </message>
     <message>
         <source># Missing</source>
         <extracomment>Column heading for the number of ingredients missing. &quot;#&quot; is short for &quot;Number&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Trūkst (skaits)</translation>
     </message>
 </context>
 <context>
@@ -1240,29 +1240,32 @@ Ar labo peles pogu varat izvēlēties mērvienības.</translation>
     </message>
     <message>
         <source>Cannot merge locked records</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nevar apvienot bloķētus ierakstus</translation>
     </message>
     <message>
         <source>Merging deletes all but one of the selected records, and locked records cannot be deleted.  So, no more than one of the records can be locked.
 
 The following are locked:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Apvienojot tiek dzēsti visi atlasītie ieraksti, izņemot vienu, un bloķētus ierakstus nevar dzēst. Tāpēc bloķēts drīkst būt ne vairāk kā viens no ierakstiem.
+
+Bloķēti ir šie:
+%1</translation>
     </message>
     <message>
         <source>Unsaved changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nesaglabātas izmaiņas</translation>
     </message>
     <message>
         <source>You have unsaved changes to &quot;%1&quot; in another window.  Please save or cancel them before merging.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Citā logā ir nesaglabātas izmaiņas: &quot;%1&quot;. Pirms apvienošanas saglabājiet vai atceliet tās.</translation>
     </message>
     <message numerus="yes">
         <source>The %n selected %1 records are identical.  Merge into one record?  NB: This cannot be undone, and will clear the undo history.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n atlasītais ieraksts (%1) ir identisks. Vai apvienot vienā ierakstā? Ņemiet vērā: to nevar atsaukt, un tiks notīrīta atsaukšanas vēsture.</numerusform>
+            <numerusform>%n atlasītie ieraksti (%1) ir identiski. Vai apvienot tos vienā ierakstā? Ņemiet vērā: to nevar atsaukt, un tiks notīrīta atsaukšanas vēsture.</numerusform>
+            <numerusform>%n atlasīto ierakstu (%1) ir identiski. Vai apvienot tos vienā ierakstā? Ņemiet vērā: to nevar atsaukt, un tiks notīrīta atsaukšanas vēsture.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -2649,7 +2652,12 @@ Please:
    1. Close %1
    2. Fix the problem with the database (eg the disk might be full, or the database server might not be reachable)
    3. Restart %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 nevarēja kaut ko saglabāt savā datubāzē. Tas nozīmē, ka ekrānā redzamais var neatbilst datubāzē saglabātajam un turpmākās izmaiņas var netikt saglabātas.
+
+Lūdzu:
+   1. Aizveriet %1
+   2. Novērsiet datubāzes problēmu (piem., disks var būt pilns vai datubāzes serveris nav sasniedzams)
+   3. Restartējiet %1</translation>
     </message>
     <message>
         <source>Database Failure</source>
@@ -2657,13 +2665,15 @@ Please:
     </message>
     <message>
         <source>Log file may contain more details.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Žurnālfailā var būt sīkāka informācija.</translation>
     </message>
     <message>
         <source>Connected to database &quot;%1&quot; OK, but user &quot;%2&quot; does not have permission to create tables in it.
 
 The simplest way to fix this is usually to make &quot;%2&quot; the owner of the database.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Savienojums ar datubāzi &quot;%1&quot; ir izveidots, bet lietotājam &quot;%2&quot; nav atļaujas veidot tajā tabulas.
+
+Vienkāršākais risinājums parasti ir padarīt &quot;%2&quot; par datubāzes īpašnieku.</translation>
     </message>
 </context>
 <context>
@@ -3914,7 +3924,7 @@ Ja vērtība ir norādīta punktos uz mārciņu galonā (PPG), daliet to ar 1000
     </message>
     <message>
         <source>original gravity (before any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">sākotnējais blīvums (pirms papildināšanas ūdens pievienošanas)</translation>
     </message>
 </context>
 <context>
@@ -3958,7 +3968,7 @@ Ja vērtība ir norādīta punktos uz mārciņu galonā (PPG), daliet to ar 1000
     <name>IndicateAlwaysOnHand</name>
     <message>
         <source>Assumed always on-hand (ie ignore inventory)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pieņemts, ka vienmēr ir pieejams (t. i., ignorēt krājumus)</translation>
     </message>
 </context>
 <context>
@@ -3984,7 +3994,7 @@ Ja vērtība ir norādīta punktos uz mārciņu galonā (PPG), daliet to ar 1000
     </message>
     <message>
         <source>Assume Always On Hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pieņemt, ka vienmēr ir pieejams</translation>
     </message>
 </context>
 <context>
@@ -4417,63 +4427,63 @@ Ja nepieciešama palīdzība, izveidojiet pieteikumu šeit: %1</translation>
     </message>
     <message>
         <source>Calculated volume into fermenter: from mash water, top-up water, boil-off and kettle losses.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aprēķinātais tilpums raudzēšanas traukā: no iejavošanas ūdens, papildināšanas ūdens, iztvaikošanas un zudumiem katlā.</translation>
     </message>
     <message>
         <source>⚠ Less than the stated target for the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">⚠ Mazāk par receptē norādīto mērķi.</translation>
     </message>
     <message>
         <source>⚠ More than the stated target for the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">⚠ Vairāk par receptē norādīto mērķi.</translation>
     </message>
     <message>
         <source>Check pre-boil volume, top-up water and mash water.  (Auto-Adjust in Mash Editor sets mash water to give pre-boil volume.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pārbaudiet apjomu pirms vārīšanas, papildināšanas ūdeni un iejavošanas ūdeni. (&quot;Automātiski pielāgot&quot; iejavošanas redaktorā iestata iejavošanas ūdeni tā, lai iegūtu apjomu pirms vārīšanas.)</translation>
     </message>
     <message>
         <source>Check pre-boil volume and top-up water.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pārbaudiet apjomu pirms vārīšanas un papildināšanas ūdeni.</translation>
     </message>
     <message>
         <source>%1 at %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 pie %2</translation>
     </message>
     <message>
         <source>Strike water: %1 (suggested: %2)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sākotnējais iejavošanas ūdens: %1 (ieteicams: %2)</translation>
     </message>
     <message>
         <source>Strike water: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sākotnējais iejavošanas ūdens: %1</translation>
     </message>
     <message>
         <source>Suggested strike water: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ieteicamais sākotnējais iejavošanas ūdens: %1</translation>
     </message>
     <message>
         <source>The water for the first step of the mash.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ūdens iejavošanas pirmajam solim.</translation>
     </message>
     <message>
         <source>The suggestion is based on the grain, equipment and mash thickness.  To use it, click Auto-Adjust in the Mash Editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ieteikums ir balstīts uz graudiem, iekārtām un iejavas biezumu. Lai to izmantotu, iejavošanas redaktorā noklikšķiniet uz &quot;Automātiski pielāgot&quot;.</translation>
     </message>
     <message>
         <source>Total: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kopā: %1</translation>
     </message>
     <message>
         <source>Change Pre-Fermentation Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mainīt papildināšanu pirms raudzēšanas</translation>
     </message>
     <message>
         <source>Change Pre-Boil Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mainīt papildināšanu pirms vārīšanas</translation>
     </message>
     <message>
         <source>Change Brewhouse Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mainīt brūvētavas efektivitāti</translation>
     </message>
 </context>
 <context>
@@ -4970,64 +4980,65 @@ Vai vēlaties šai receptei izveidot iejavošanas kopiju, lai to varētu izdarī
     <name>MergeDialog</name>
     <message>
         <source>Merged</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Apvienots</translation>
     </message>
     <message numerus="yes">
         <source>Will be used in %n recipe(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Tiks izmantots %n receptē</numerusform>
+            <numerusform>Tiks izmantots %n receptēs</numerusform>
+            <numerusform>Tiks izmantots %n receptēs</numerusform>
         </translation>
     </message>
     <message>
         <source>
 Double-click to edit text fields</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">
+Veiciet dubultklikšķi, lai rediģētu teksta laukus</translation>
     </message>
     <message>
         <source>I am sure I want to do this</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Esmu pārliecināts, ka vēlos to darīt</translation>
     </message>
     <message>
         <source>%1 of %2 fields differ between the two %3 records below.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Atšķiras %1 no %2 laukiem divos tālāk redzamajos ierakstos (%3).</translation>
     </message>
     <message>
         <source>%1 of %2 fields differ between the %3 %4 records below.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Atšķiras %1 no %2 laukiem tālāk redzamajos %3 ierakstos (%4).</translation>
     </message>
     <message>
         <source>In each row, choose which value to use.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Katrā rindā izvēlieties, kuru vērtību izmantot.</translation>
     </message>
     <message>
         <source>As the first record is locked, its values will be used.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tā kā pirmais ieraksts ir bloķēts, tiks izmantotas tā vērtības.</translation>
     </message>
     <message>
         <source>NB: &lt;b&gt;Once done, this merge cannot be undone&lt;/b&gt;, and nor can any prior changes.  Please make sure you have a backup of your database first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ņemiet vērā: &lt;b&gt;pabeigtu apvienošanu nevar atsaukt&lt;/b&gt;, un nevar atsaukt arī nevienu iepriekšēju izmaiņu. Vispirms pārliecinieties, ka jums ir datubāzes rezerves kopija.</translation>
     </message>
     <message>
         <source>Choose All</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Izvēlēties visus</translation>
     </message>
     <message>
         <source>Use Both</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Izmantot abus</translation>
     </message>
     <message>
         <source>Use All</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Izmantot visus</translation>
     </message>
     <message>
         <source>Join together the text from all the records</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Savienot visu ierakstu tekstu</translation>
     </message>
     <message>
         <source>Merge</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Apvienot</translation>
     </message>
 </context>
 <context>
@@ -5327,7 +5338,7 @@ Double-click to edit text fields</source>
     </message>
     <message>
         <source>With this volume, there would not be any wort left to go into the fermenter after the boil.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ar šādu tilpumu pēc vārīšanas nepaliktu misas, ko liet raudzēšanas traukā.</translation>
     </message>
 </context>
 <context>
@@ -5454,11 +5465,11 @@ Double-click to edit text fields</source>
     </message>
     <message>
         <source>The boiling point of water should be between %1 and %2, so has not been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ūdens vārīšanās temperatūrai jābūt no %1 līdz %2, tāpēc tā nav mainīta.</translation>
     </message>
     <message>
         <source>Please test the database connection before saving, or click Cancel to discard your changes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pirms saglabāšanas pārbaudiet datubāzes savienojumu vai noklikšķiniet uz &quot;Atcelt&quot;, lai atmestu izmaiņas.</translation>
     </message>
     <message>
         <source>Data transfer failed.
@@ -5468,7 +5479,13 @@ Double-click to edit text fields</source>
 %2 will carry on using your current database, and your settings have not been changed.  You can either fix the problem and try again, or click Cancel.
 
 There may be more details in the log file, in %3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Datu pārsūtīšana neizdevās.
+
+%1
+
+%2 turpinās izmantot pašreizējo datubāzi, un jūsu iestatījumi nav mainīti. Varat novērst problēmu un mēģināt vēlreiz vai noklikšķināt uz &quot;Atcelt&quot;.
+
+Sīkāka informācija var būt žurnālfailā: %3</translation>
     </message>
     <message>
         <source>No Database</source>
@@ -5545,9 +5562,9 @@ There may be more details in the log file, in %3</source>
     <message numerus="yes">
         <source>With %1, that is %n packet(s).</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Izmantojot %1, tā ir %n paciņa.</numerusform>
+            <numerusform>Izmantojot %1, tās ir %n paciņas.</numerusform>
+            <numerusform>Izmantojot %1, tās ir %n paciņu.</numerusform>
         </translation>
     </message>
 </context>
@@ -6953,41 +6970,45 @@ Programma tagad tiks aizvērta.</translation>
         <source>There is already a database in %1.
 
 If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please move or rename that file first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Šeit jau ir datubāze: %1.
+
+Ja vēlaties izmantot tur jau esošos datus, mēģiniet vēlreiz un uz jautājumu par datu pārsūtīšanu atbildiet &quot;Nē&quot;. Pretējā gadījumā vispirms pārvietojiet vai pārdēvējiet šo failu.</translation>
     </message>
     <message>
         <source>Database &quot;%1&quot; already contains %2 tables (perhaps from an earlier attempt to transfer your data).
 
 If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please use an empty database.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Datubāzē &quot;%1&quot; jau ir tabulas (skaits: %2), iespējams, no iepriekšēja datu pārsūtīšanas mēģinājuma.
+
+Ja vēlaties izmantot tur jau esošos datus, mēģiniet vēlreiz un uz jautājumu par datu pārsūtīšanu atbildiet &quot;Nē&quot;. Pretējā gadījumā izmantojiet tukšu datubāzi.</translation>
     </message>
     <message>
         <source>Could not open file %1 for reading: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nevarēja atvērt failu %1 lasīšanai: %2</translation>
     </message>
     <message>
         <source>This is not a BeerXML file.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Šis nav BeerXML fails.</translation>
     </message>
     <message>
         <source>The value %1 for &quot;%2&quot; in %3 cannot be read in.  It should be a whole number between %4 and %5.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nevar nolasīt vērtību %1 laukam &quot;%2&quot; (%3). Tam jābūt veselam skaitlim no %4 līdz %5.</translation>
     </message>
     <message numerus="yes">
         <source>and %n more error(s) (see log file)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>un vēl %n kļūda (skatiet žurnālfailu)</numerusform>
+            <numerusform>un vēl %n kļūdas (skatiet žurnālfailu)</numerusform>
+            <numerusform>un vēl %n kļūdu (skatiet žurnālfailu)</numerusform>
         </translation>
     </message>
     <message>
         <source>Flag</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Loģiskā vērtība</translation>
     </message>
     <message>
         <source>Burch&apos;s approximation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bērča (Burch) tuvinājums</translation>
     </message>
 </context>
 <context>
@@ -7608,35 +7629,35 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Total Fermentables</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Raudzējamās vielas kopā</translation>
     </message>
     <message>
         <source>At the end of the boil, you should have %1 wort, with a gravity of %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vārīšanas beigās jums vajadzētu būt %1 misas ar blīvumu %2.</translation>
     </message>
     <message>
         <source>You should now have %1 wort, with a gravity of %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tagad jums vajadzētu būt %1 misas ar blīvumu %2.</translation>
     </message>
     <message>
         <source> (This will be %1 once extract and/or sugar is added.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"> (Tas būs %1, kad būs pievienots ekstrakts un/vai cukurs.)</translation>
     </message>
     <message>
         <source>End-of-Boil Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Blīvums vārīšanas beigās</translation>
     </message>
     <message>
         <source>Percentage reverse-osmosis water in top-up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Reversās osmozes ūdens procents papildināšanā</translation>
     </message>
     <message>
         <source>Pre-Fermentation Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Papildināšanas ūdens pirms raudzēšanas</translation>
     </message>
     <message>
         <source>Pre-Boil Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Papildināšanas ūdens pirms vārīšanas</translation>
     </message>
     <message>
         <source>Brewhouse Efficiency</source>
@@ -7644,7 +7665,7 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>The percentage of the grain&apos;s potential sugar that ends up in the fermenter.  This allows for everything lost on the way there (eg in the mash tun and the kettle).  Extract, sugar, honey, etc are not included.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Procentuālā daļa no graudu potenciālā cukura, kas nonāk raudzēšanas traukā. Tajā ņemti vērā visi zudumi pa ceļam (piem., iejavošanas traukā un katlā). Ekstrakts, cukurs, medus u. c. nav iekļauti.</translation>
     </message>
 </context>
 <context>
@@ -8234,23 +8255,23 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Grain in mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Graudi iejavā</translation>
     </message>
     <message>
         <source>Total:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kopā:</translation>
     </message>
     <message>
         <source>Grain in mash:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Graudi iejavā:</translation>
     </message>
     <message>
         <source>Total water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ūdens kopā</translation>
     </message>
     <message>
         <source>Total water:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ūdens kopā:</translation>
     </message>
 </context>
 <context>
@@ -8351,46 +8372,46 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     <message numerus="yes">
         <source>%n recipe(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n recepte</numerusform>
+            <numerusform>%n receptes</numerusform>
+            <numerusform>%n recepšu</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n snapshot(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n momentuzņēmums</numerusform>
+            <numerusform>%n momentuzņēmumi</numerusform>
+            <numerusform>%n momentuzņēmumu</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n brew log(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n brūvēšanas žurnāls</numerusform>
+            <numerusform>%n brūvēšanas žurnāli</numerusform>
+            <numerusform>%n brūvēšanas žurnālu</numerusform>
         </translation>
     </message>
     <message>
         <source>%1 and %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 un %2</translation>
     </message>
     <message>
         <source>%1, %2 and %3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1, %2 un %3</translation>
     </message>
     <message>
         <source>Deleting this recipe also deletes %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dzēšot šo recepti, tiks dzēsts arī: %1.</translation>
     </message>
     <message>
         <source>Deleting this folder also deletes %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dzēšot šo mapi, tiks dzēsts arī: %1.</translation>
     </message>
     <message>
         <source>%1 (%2 dry hop)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 (t. sk. %2 sausajai apiņošanai)</translation>
     </message>
 </context>
 <context>
@@ -8537,11 +8558,11 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>The recipe will be scaled to match the batch size of the selected equipment and the new brewhouse efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Recepte tiks mērogota atbilstoši atlasīto iekārtu partijas apjomam un jaunajai brūvētavas efektivitātei</translation>
     </message>
     <message>
         <source>New Brewhouse Efficiency (%)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jaunā brūvētavas efektivitāte (%)</translation>
     </message>
 </context>
 <context>
@@ -8556,7 +8577,7 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>This wizard will help you scale a recipe to another batch size and/or brewhouse efficiency.  Select the equipment that has the new batch size, enter the new brewhouse efficiency, and the wizard will scale the recipe ingredients automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Šis vednis palīdzēs mērogot recepti citam partijas apjomam un/vai brūvētavas efektivitātei. Izvēlieties iekārtas ar jauno partijas apjomu, ievadiet jauno brūvētavas efektivitāti, un vednis automātiski mērogos receptes sastāvdaļas.</translation>
     </message>
 </context>
 <context>
@@ -8583,7 +8604,7 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Brewhouse efficiency needs to be more than 0% and no more than 100%.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Brūvētavas efektivitātei jābūt lielākai par 0% un ne lielākai par 100%.</translation>
     </message>
 </context>
 <context>
@@ -8761,19 +8782,19 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Includes stock of %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ietver krājumus: %1</translation>
     </message>
     <message>
         <source>Always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vienmēr pieejams</translation>
     </message>
     <message>
         <source>This ingredient is set to &quot;Assume always on hand&quot;, so we don&apos;t track stock of it and assume you always have enough.  You can change this in the ingredient editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Šai sastāvdaļai ir iestatīts &quot;Pieņemt, ka vienmēr ir pieejams&quot;, tāpēc tās krājumi netiek uzskaitīti un tiek pieņemts, ka jums tās vienmēr pietiek. To var mainīt sastāvdaļas redaktorā.</translation>
     </message>
     <message>
         <source>Matching ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sastāvdaļas tiek saskaņotas pēc nosaukuma</translation>
     </message>
 </context>
 <context>
@@ -9477,27 +9498,27 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Locked: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bloķēti: %1</translation>
     </message>
     <message>
         <source>Used in recipes: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Izmantoti receptēs: %1</translation>
     </message>
     <message>
         <source>Cannot delete this folder, as the following cannot be deleted:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Šo mapi nevar dzēst, jo nevar dzēst šo:</translation>
     </message>
     <message numerus="yes">
         <source>%1 and %n other(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%1 un vēl %n</numerusform>
+            <numerusform>%1 un vēl %n</numerusform>
+            <numerusform>%1 un vēl %n</numerusform>
         </translation>
     </message>
     <message>
         <source>Cannot delete folder</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mapi nevar dzēst</translation>
     </message>
 </context>
 <context>
@@ -9822,11 +9843,11 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>The recipe has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor) or, if there isn&apos;t one, set the pre-boil volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Receptē nav ūdens, tāpēc nav kam pievienot sāļus. Vispirms iestatiet iejavošanu (piem., ar &quot;Automātiski pielāgot&quot; iejavošanas redaktorā) vai, ja tās nav, iestatiet apjomu pirms vārīšanas.</translation>
     </message>
     <message>
         <source>There is no mash, so the salts go in the kettle.  Any minerals already in malt extract are not included, as manufacturers don&apos;t usually say what they are.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Iejavošanas nav, tāpēc sāļi tiek pievienoti katlā. Minerālvielas, kas jau ir iesala ekstraktā, nav iekļautas, jo ražotāji parasti nenorāda, kādas tās ir.</translation>
     </message>
 </context>
 <context>
@@ -10130,11 +10151,11 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Wheat</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kvieši</translation>
     </message>
     <message>
         <source>Cells Per Packet (Billions)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Šūnas paciņā (miljardi)</translation>
     </message>
 </context>
 <context>
@@ -10589,51 +10610,51 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Gravity of the wort in the kettle before the boil (after adding any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Misas blīvums katlā pirms vārīšanas (pēc papildināšanas ūdens pievienošanas, ja tāds ir)</translation>
     </message>
     <message>
         <source>Volume of wort in the kettle before the boil (including any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Misas tilpums katlā pirms vārīšanas (ieskaitot papildināšanas ūdeni, ja tāds ir)</translation>
     </message>
     <message>
         <source>Pre-boil top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Papildināšanas ūdens pirms vārīšanas</translation>
     </message>
     <message>
         <source>Water added after the mash and before the boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ūdens, ko pievieno pēc iejavošanas un pirms vārīšanas</translation>
     </message>
     <message>
         <source>Gravity of the wort in the fermenter (after adding any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Misas blīvums raudzēšanas traukā (pēc papildināšanas ūdens pievienošanas, ja tāds ir)</translation>
     </message>
     <message>
         <source>Volume of wort in the kettle after the boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Misas tilpums katlā pēc vārīšanas</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Papildināšanas ūdens pirms raudzēšanas</translation>
     </message>
     <message>
         <source>Water added after the boil and before fermentation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ūdens, ko pievieno pēc vārīšanas un pirms raudzēšanas</translation>
     </message>
     <message>
         <source>Volume of wort in the fermenter (including any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Misas tilpums raudzēšanas traukā (ieskaitot papildināšanas ūdeni, ja tāds ir)</translation>
     </message>
     <message>
         <source>Expected ABV, based on recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sagaidāmais ABV pēc receptes</translation>
     </message>
     <message>
         <source>Recipe ABV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Receptes ABV</translation>
     </message>
     <message>
         <source>Projected ABV, based on measured OG and the attenuation expected from the recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Prognozētais ABV, pamatojoties uz izmērīto OG un receptē sagaidāmo izrūgšanas pakāpi</translation>
     </message>
 </context>
 <context>
@@ -10647,27 +10668,27 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     <name>brewReadyBeersWindow</name>
     <message>
         <source>Brew-Ready Beers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alus, ko var brūvēt</translation>
     </message>
     <message>
         <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ieskaitīt citu sastāvdaļu krājumus ar tādu pašu nosaukumu (piem., &quot;Cascade (2)&quot; krājumi tiek ieskaitīti kā &quot;Cascade&quot;). Tas ir noderīgi, ja no failiem importētās receptēs tiek izmantotas savas sastāvdaļu kopijas.</translation>
     </message>
     <message>
         <source>Match ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Saskaņot sastāvdaļas pēc nosaukuma</translation>
     </message>
     <message>
         <source>Double-click a recipe to open it on its Stock Check tab.  To have an ingredient always treated as in stock, tick &quot;Assume always on hand&quot; in its editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Veiciet dubultklikšķi uz receptes, lai to atvērtu cilnē &quot;Krājumu pārbaude&quot;. Lai sastāvdaļa vienmēr tiktu uzskatīta par pieejamu krājumos, tās redaktorā atzīmējiet &quot;Pieņemt, ka vienmēr ir pieejams&quot;.</translation>
     </message>
     <message>
         <source>Brew-Ready = recipes that can be brewed with stock on hand.  Other recipes show how many ingredients are missing.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Var brūvēt = receptes, ko var izbrūvēt no esošajiem krājumiem. Pārējām receptēm ir norādīts trūkstošo sastāvdaļu skaits.</translation>
     </message>
     <message>
         <source>Double-click a recipe to open it on its Stock Check tab.  Click a column heading to sort by that column.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Veiciet dubultklikšķi uz receptes, lai to atvērtu cilnē &quot;Krājumu pārbaude&quot;. Noklikšķiniet uz kolonnas virsraksta, lai kārtotu pēc šīs kolonnas.</translation>
     </message>
 </context>
 <context>
@@ -11052,7 +11073,7 @@ cilnes</translation>
     </message>
     <message>
         <source>How much bitterness you get from hops with this equipment, as a percentage of what the IBU formula predicts.  This should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.  You can also use it to fine-tune the calculated IBUs if you know (eg from lab measurements) that they are too high or too low for your brewery.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cik daudz rūgtuma ar šīm iekārtām iegūstat no apiņiem, procentos no IBU formulas prognozētā. Partijām, kas mazākas par 20 galoniem, šai vērtībai jābūt 100%, bet ļoti lielu partiju iekārtām tā var būt lielāka (200% vai vairāk). To var izmantot arī aprēķinātā IBU precizēšanai, ja zināt (piem., no laboratorijas mērījumiem), ka jūsu brūvētavai tas ir pārāk augsts vai pārāk zems.</translation>
     </message>
 </context>
 <context>
@@ -11323,11 +11344,11 @@ cilnes</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pieņemt, ka vienmēr ir pieejams</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Atzīmējiet, ja jums vienmēr ir pietiekami daudz šīs sastāvdaļas, tāpēc tās krājumi nav jāuzskaita (piem., ūdens sāļi, kuru jums vienmēr ir gana). Tad cilnē &quot;Krājumu pārbaude&quot; un logā &quot;Alus, ko var brūvēt&quot; nekad nebūs norādīts, ka tā jāpērk.</translation>
     </message>
 </context>
 <context>
@@ -11768,11 +11789,11 @@ cilnes</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pieņemt, ka vienmēr ir pieejams</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Atzīmējiet, ja jums vienmēr ir pietiekami daudz šīs sastāvdaļas, tāpēc tās krājumi nav jāuzskaita (piem., ūdens sāļi, kuru jums vienmēr ir gana). Tad cilnē &quot;Krājumu pārbaude&quot; un logā &quot;Alus, ko var brūvēt&quot; nekad nebūs norādīts, ka tā jāpērk.</translation>
     </message>
 </context>
 <context>
@@ -12481,80 +12502,81 @@ cilnes</translation>
     </message>
     <message>
         <source>Into fermenter:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Raudzēšanas traukā:</translation>
     </message>
     <message>
         <source>The beer you can expect to package: the target volume, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alus daudzums, ko varat iepildīt: mērķa tilpums, atskaitot to, kas paliek raudzēšanas traukā (arī sausās apiņošanas apiņos) un nogatavināšanas vai iepildīšanas traukā</translation>
     </message>
     <message>
         <source>Into bottles/kegs:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pudelēs/kegos:</translation>
     </message>
     <message>
         <source>Volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tilpums, ko vēlaties iegūt raudzēšanas traukā. No tā tiek aprēķināts OG, IBU un krāsa</translation>
     </message>
     <message>
         <source>How much beer you can expect to package.
 (Target volume minus what&apos;s left in the fermenter and in any aging/packaging vessels.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cik daudz alus varat iepildīt.
+(Mērķa tilpums, atskaitot to, kas paliek raudzēšanas traukā un nogatavināšanas/iepildīšanas traukos.)</translation>
     </message>
     <message>
         <source>Brew-Ready Beers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alus, ko var brūvēt</translation>
     </message>
     <message>
         <source>Brew-Ready Beers: recipes for the ingredients you have on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alus, ko var brūvēt: receptes jums pieejamajām sastāvdaļām</translation>
     </message>
     <message>
         <source>Total Grain Bill</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Graudi kopā</translation>
     </message>
     <message>
         <source>Total weight of everything on the Fermentables tab below, including any sugars and extracts</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kopējais svars visam, kas ir tālāk redzamajā cilnē &quot;Raudzējamās vielas&quot;, ieskaitot cukurus un ekstraktus</translation>
     </message>
     <message>
         <source>Grain in Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Graudi iejavā</translation>
     </message>
     <message>
         <source>Weight of grain in the mash, including flaked cereals, rice hulls, etc, but not sugars and extracts.  This is what the mash water is worked out from</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Iejavā esošo graudu svars, ieskaitot graudaugu pārslas, rīsu sēnalas u. c., bet neskaitot cukurus un ekstraktus. No tā tiek aprēķināts iejavošanas ūdens</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Papildināšanas ūdens pirms raudzēšanas</translation>
     </message>
     <message>
         <source>Water added between boil and fermentation to make up the batch size.  Blank means none.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ūdens, ko pievieno starp vārīšanu un raudzēšanu, lai iegūtu partijas apjomu. Tukšs lauks nozīmē, ka tā nav.</translation>
     </message>
     <message>
         <source>Pre-boil top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Papildināšanas ūdens pirms vārīšanas</translation>
     </message>
     <message>
         <source>Water added between mash (if any) and boil.  Blank means none (or enough to give the pre-boil volume for a recipe without a mash).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ūdens, ko pievieno starp iejavošanu (ja tāda ir) un vārīšanu. Tukšs lauks nozīmē, ka tā nav (vai, receptē bez iejavošanas, tik, lai iegūtu apjomu pirms vārīšanas).</translation>
     </message>
     <message>
         <source>Pre-Boil SG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SG pirms vārīšanas</translation>
     </message>
     <message>
         <source>End-of-Boil SG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SG vārīšanas beigās</translation>
     </message>
     <message>
         <source>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Misas blīvums katlā vārīšanas beigās. Tas atšķiras no OG vēlāk pievienotā ūdens un/vai cukura dēļ</translation>
     </message>
     <message>
         <source>Brewhouse Efficienc&amp;y</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Brūvētavas efektivitāte</translation>
     </message>
 </context>
 <context>
@@ -12716,7 +12738,7 @@ cilnes</translation>
     </message>
     <message>
         <source>This is an old setting that still works, but might be retired in a future version of the software.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Šis ir vecs iestatījums, kas joprojām darbojas, bet kādā no nākamajām programmas versijām var tikt noņemts.</translation>
     </message>
 </context>
 <context>
@@ -12946,11 +12968,11 @@ cilnes</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pieņemt, ka vienmēr ir pieejams</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Atzīmējiet, ja jums vienmēr ir pietiekami daudz šīs sastāvdaļas, tāpēc tās krājumi nav jāuzskaita (piem., ūdens sāļi, kuru jums vienmēr ir gana). Tad cilnē &quot;Krājumu pārbaude&quot; un logā &quot;Alus, ko var brūvēt&quot; nekad nebūs norādīts, ka tā jāpērk.</translation>
     </message>
 </context>
 <context>
@@ -13072,63 +13094,63 @@ cilnes</translation>
     </message>
     <message>
         <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ja faktiskā efektivitāte ir lielāka vai mazāka par paredzēto, šis rīks palīdz koriģēt OG.</translation>
     </message>
     <message>
         <source>Take the gravity and volume after adding any pre-boil top-up water, and after stirring it in well.  The tool allows for what the boil evaporates, for wort left behind in the kettle, and for any extract or sugar in the recipe that you have not added yet.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Izmēriet blīvumu un tilpumu pēc tam, kad ir pievienots un labi iemaisīts papildināšanas ūdens pirms vārīšanas (ja tāds ir). Rīks ņem vērā iztvaikošanu vārīšanas laikā, katlā palikušo misu un receptes ekstraktu vai cukuru, kas vēl nav pievienots.</translation>
     </message>
     <message>
         <source>Measured pre-boil volume (including any pre-boil top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Izmērītais apjoms pirms vārīšanas (ieskaitot papildināšanas ūdeni pirms vārīšanas, ja tāds ir)</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Papildināšanas ūdens pirms raudzēšanas</translation>
     </message>
     <message>
         <source>Water you are planning to add after the boil and before fermentation.  From current recipe, but you can change it here</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ūdens, ko plānojat pievienot pēc vārīšanas un pirms raudzēšanas. Ņemts no pašreizējās receptes, bet šeit to var mainīt</translation>
     </message>
     <message>
         <source>End-of-Boil Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Blīvums vārīšanas beigās</translation>
     </message>
     <message>
         <source>What the gravity in the kettle should be at the end of the boil, before adding the pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kādam jābūt blīvumam katlā vārīšanas beigās, pirms pievieno papildināšanas ūdeni pirms raudzēšanas</translation>
     </message>
     <message>
         <source>Estimated amount of wort in the fermenter after correction</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aptuvenais misas daudzums raudzēšanas traukā pēc korekcijas</translation>
     </message>
     <message>
         <source>Remedy: Change Pre-Fermentation Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Risinājums: mainīt papildināšanas ūdeni pirms raudzēšanas</translation>
     </message>
     <message>
         <source>Total to Add</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kopā jāpievieno</translation>
     </message>
     <message>
         <source>Amount of water to add before fermentation, instead of what you had planned</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ūdens daudzums, kas jāpievieno pirms raudzēšanas plānotā daudzuma vietā</translation>
     </message>
     <message>
         <source>Amount of Sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cukura daudzums</translation>
     </message>
     <message>
         <source>Amount of table sugar (sucrose) to add to the boil, if not using DME</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Galda cukura (saharozes) daudzums, kas jāpievieno vārīšanas laikā, ja neizmantojat sauso ekstraktu (DME)</translation>
     </message>
     <message>
         <source>OR Amount of DME</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">VAI DME daudzums</translation>
     </message>
     <message>
         <source>Amount of dry malt extract to add to the boil, if not using sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sausā iesala ekstrakta (DME) daudzums, kas jāpievieno vārīšanas laikā, ja neizmantojat cukuru</translation>
     </message>
 </context>
 <context>
@@ -13435,7 +13457,7 @@ Tikai mIBU un SMPH dod IBU apiņiem, kas pievienoti pēc karsēšanas izslēgša
     </message>
     <message>
         <source>Location</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Atrašanās vieta</translation>
     </message>
     <message>
         <source>Boiling Point of Water</source>
@@ -13443,7 +13465,7 @@ Tikai mIBU un SMPH dod IBU apiņiem, kas pievienoti pēc karsēšanas izslēgša
     </message>
     <message>
         <source>The temperature at which water boils where you brew.  This is 100°C (212°F) at sea level, but is about 1°C (1.8°F) lower for every 300 m (1,000 ft) above that.  It limits how hot your mash water can be, and, in the SMPH formula, affects how much bitterness you get from hops in the boil.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Temperatūra, kurā ūdens vārās vietā, kur brūvējat. Jūras līmenī tā ir 100°C (212°F), bet uz katriem 300 m (1000 pēdām) virs tā samazinās par aptuveni 1°C (1,8°F). Tā ierobežo, cik karsts var būt iejavošanas ūdens, un SMPH formulā ietekmē to, cik daudz rūgtuma iegūstat no apiņiem vārīšanas laikā.</translation>
     </message>
     <message>
         <source>&lt;qt&gt;
@@ -13453,7 +13475,13 @@ Tikai mIBU un SMPH dod IBU apiņiem, kas pievienoti pēc karsēšanas izslēgša
   &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
   provide a translation&lt;/a&gt; so that your friends can use Brewken!
 &lt;/qt&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&lt;qt&gt;
+   &lt;b&gt;Vai protat vēl kādu valodu?&lt;/b&gt;
+   &lt;br&gt;&lt;br&gt;
+   Vai varbūt vēlaties uzlabot kādu tulkojumu? Palīdziet mums un
+  &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
+  iesniedziet tulkojumu&lt;/a&gt;, lai arī jūsu draugi varētu izmantot Brewken!
+&lt;/qt&gt;</translation>
     </message>
     <message>
         <source>How bitterness (IBUs) is estimated from the recipe&apos;s hop additions.
@@ -13467,7 +13495,17 @@ Tikai mIBU un SMPH dod IBU apiņiem, kas pievienoti pēc karsēšanas izslēgša
  • Mosher: separate utilization tables for whole hops and pellets, based on boil time and wort gravity.
  • Burch: 5% below 15 minutes, 10% from 15 to below 45 minutes, then a jump to 29% at 45 minutes; 5% for dry hops.
 Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels, SMPH and Mosher, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kā tiek novērtēts rūgtums (IBU) no receptes apiņu pievienojumiem.
+ • Tinseth: visplašāk izmantotā formula. Ņem vērā vārīšanas laiku un misas blīvumu.
+ • Rager: vecāka; parasti dod lielāku IBU nekā Tinseth.
+ • Noonan: no Greg Noonan grāmatas &quot;New Brewing Lager Beer&quot;.
+ • Garetz: no Mark Garetz grāmatas &quot;Using Hops&quot;. Parasti dod mazāku IBU, vārot 10 minūtes vai mazāk, nedod neko, un ņem vērā lielas apiņu devas.
+ • Daniels: no Ray Daniels grāmatas &quot;Designing Great Beers&quot;. Atsevišķi skaitļi granulām un veseliem apiņiem.
+ • mIBU: John-Paul Hosom izstrādāts Tinseth paplašinājums, kas pievieno rūgtumu no apiņiem karstā misā pēc karsēšanas izslēgšanas.
+ • SMPH: Hosom detalizētais modelis, kas ņem vērā arī oksidētās alfa skābes, polifenolus, apiņu devu, misas pH un rauga flokulāciju.
+ • Mosher: atsevišķas izmantošanas tabulas veseliem apiņiem un granulām, balstoties uz vārīšanas laiku un misas blīvumu.
+ • Burch: 5% līdz 15 minūtēm, 10% no 15 līdz 45 minūtēm, tad lēciens līdz 29% no 45 minūtēm; 5% sausajai apiņošanai.
+Tikai mIBU un SMPH dod IBU whirlpool un hop stand piedevām, izmantojot vārīšanas profila pēcvārīšanas soļus. Visās formulās, izņemot Garetz, Daniels, SMPH un Mosher, tiek pieņemts, ka granulas dod par 10% lielāku IBU nekā veseli apiņi (presēti čiekuri - par 2%).</translation>
     </message>
     <message>
         <source>Brewhouse Efficiency</source>
@@ -13475,7 +13513,7 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Default brewhouse efficiency to set on new recipes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Noklusējuma brūvētavas efektivitāte jaunām receptēm</translation>
     </message>
 </context>
 <context>
@@ -13986,15 +14024,15 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>% RO in Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">% RO papildināšanā</translation>
     </message>
     <message>
         <source>How much of the top-up water (pre-boil and pre-fermentation) is reverse osmosis water.  The rest is the base profile.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cik liela daļa no papildināšanas ūdens (pirms vārīšanas un pirms raudzēšanas) ir reversās osmozes ūdens. Pārējais ir bāzes profils.</translation>
     </message>
     <message>
         <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.  Top-up water is assumed not to be treated before it is added.  In a recipe without a mash, water agents go in the kettle.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kā pievienojat sāļus un skābi brūvēšanas ūdenim. Ja brūvēšanas sākumā apstrādājat visu ūdeni (iejavošanas un skalošanas) kopā, katrs ūdens apstrādes līdzeklis nonāk visā ūdenī. Ja iejavošanas un skalošanas ūdeni apstrādājat atsevišķi, katrs līdzeklis nonāk tur, kur norādīts tā pievienojumā: &quot;Iejavošana&quot; bez soļa (vai ar soli, kas nav skalošanas solis) ir iejavošanas ūdens, &quot;Iejavošana&quot; ar skalošanas soli ir skalošanas ūdens, bet &quot;Vārīšana&quot; ir katls. Galīgais ūdens profils abos gadījumos ir vienāds, bet iejavas pH ietekmē tikai tas, kas ir iejavošanas ūdenī. Ja ūdens tiek apstrādāts atsevišķi, automātiskā pielāgošana sadala katru sāli starp iejavošanas un skalošanas ūdeni proporcionāli to daudzumam. Tiek pieņemts, ka papildināšanas ūdens pirms pievienošanas netiek apstrādāts. Receptē bez iejavošanas ūdens apstrādes līdzekļi tiek pievienoti katlā.</translation>
     </message>
 </context>
 <context>
@@ -14123,11 +14161,11 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ieskaitīt citu sastāvdaļu krājumus ar tādu pašu nosaukumu (piem., &quot;Cascade (2)&quot; krājumi tiek ieskaitīti kā &quot;Cascade&quot;). Tas ir noderīgi, ja no failiem importētās receptēs tiek izmantotas savas sastāvdaļu kopijas.</translation>
     </message>
     <message>
         <source>Match ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Saskaņot sastāvdaļas pēc nosaukuma</translation>
     </message>
 </context>
 <context>
@@ -14947,19 +14985,19 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pieņemt, ka vienmēr ir pieejams</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Atzīmējiet, ja jums vienmēr ir pietiekami daudz šīs sastāvdaļas, tāpēc tās krājumi nav jāuzskaita (piem., ūdens sāļi, kuru jums vienmēr ir gana). Tad cilnē &quot;Krājumu pārbaude&quot; un logā &quot;Alus, ko var brūvēt&quot; nekad nebūs norādīts, ka tā jāpērk.</translation>
     </message>
     <message>
         <source>Cells Per Packet (Billions)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Šūnas paciņā (miljardi)</translation>
     </message>
     <message>
         <source>How many billion viable cells the producer says are in one packet.  If they only say how many there are per gram or per milliliter, multiply that by the packet size.  The pitch rate calculator uses this to work out how many packets you need.  Leave blank if not known.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cik miljardu dzīvotspējīgu šūnu saskaņā ar ražotāja datiem ir vienā paciņā. Ja norādīts tikai skaits uz gramu vai mililitru, reiziniet to ar paciņas lielumu. Rauga devas kalkulators to izmanto, lai noteiktu, cik paciņu vajag. Ja nav zināms, atstājiet tukšu.</translation>
     </message>
 </context>
 </TS>

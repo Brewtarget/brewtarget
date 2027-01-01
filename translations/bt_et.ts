@@ -83,29 +83,29 @@ Paremklõps võimaldab valida ühikud.</translation>
     <message>
         <source>line %1, %2: %3</source>
         <extracomment>%1 is a line number. %2 and %3 are the names of XML tags.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">rida %1, %2: %3</translation>
     </message>
     <message>
         <source>line %1, %2 “%3”: %4</source>
         <extracomment>%1 is a line number. %2 and %4 are the names of XML tags. %3 is, eg, the name of a hop.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">rida %1, %2 „%3“: %4</translation>
     </message>
     <message>
         <source>Some values in the file do not look right, so have been changed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mõned väärtused failis ei tundu õiged ja on seetõttu muudetud</translation>
     </message>
     <message>
         <source>Some values in the file are not valid, so have been ignored</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mõned väärtused failis ei sobi ja on seetõttu eiratud</translation>
     </message>
     <message>
         <source>Unnamed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nimetu</translation>
     </message>
     <message>
         <source>%1 packet(s)</source>
         <extracomment>Eg &quot;1 → 1 packet(s)&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 pakk(i)</translation>
     </message>
 </context>
 <context>
@@ -302,15 +302,15 @@ Paremklõps võimaldab valida ühikud.</translation>
     </message>
     <message>
         <source>Total Grain Bill</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Teravili kokku</translation>
     </message>
     <message>
         <source>Grain in Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Linnaseid mäskis</translation>
     </message>
     <message>
         <source>Total Hops</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Humal kokku</translation>
     </message>
     <message>
         <source>Total Mash Water</source>
@@ -631,50 +631,50 @@ Paremklõps võimaldab valida ühikud.</translation>
     </message>
     <message>
         <source>Planned ABV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Planeeritud ABV</translation>
     </message>
     <message>
         <source>Projected Top-Up Water (Pre-Fermentation)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Prognoositud lisavesi (enne käärimist)</translation>
     </message>
     <message>
         <source>Projected Top-Up Water (Pre-Boil)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Prognoositud lisavesi (enne keetmist)</translation>
     </message>
     <message>
         <source>Top-Up Water (Pre-Fermentation)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lisavesi (enne käärimist)</translation>
     </message>
     <message>
         <source>Top-Up Water (Pre-Boil)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lisavesi (enne keetmist)</translation>
     </message>
     <message>
         <source>Grain to Kettle Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Efektiivsus linnastest keedupotini</translation>
     </message>
     <message>
         <source>Projected Brewhouse Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Prognoositud pruulikoja efektiivsus</translation>
     </message>
     <message>
         <source>This is an all-extract or predominantly-extract brew, so brewhouse efficiency isn&apos;t a meaningful measure.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">See pruul on täielikult või valdavalt ekstraktist, seega pole pruulikoja efektiivsus sisukas näitaja.</translation>
     </message>
 </context>
 <context>
     <name>BrewLogWidget</name>
     <message>
         <source>Lower than expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Oodatust madalam.</translation>
     </message>
     <message>
         <source>As expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ootuspärane.</translation>
     </message>
     <message>
         <source>Higher than expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Oodatust kõrgem.</translation>
     </message>
     <message>
         <source>N/A</source>
@@ -692,31 +692,31 @@ Paremklõps võimaldab valida ühikud.</translation>
     <name>BrewReadyBeersTableModel</name>
     <message>
         <source>Can&apos;t tell</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ei saa määrata</translation>
     </message>
     <message>
         <source>Missing ingredients</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Puuduvad koostisosad</translation>
     </message>
     <message>
         <source>Uses stock past best before date: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kasutab laovaru, mis on üle parim-enne-kuupäeva: %1</translation>
     </message>
     <message>
         <source>Waiting for orders: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ootab tellimusi: %1</translation>
     </message>
     <message>
         <source>Stock measured differently from recipe: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Laovaru on mõõdetud retseptist erinevalt: %1</translation>
     </message>
     <message>
         <source>%1: buy %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1: osta %2</translation>
     </message>
     <message>
         <source>Some of the stock needed is past its best before date.  If you don&apos;t want to use it, you can mark it as disposed of in the inventory.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Osa vajalikust laovarust on üle parim-enne-kuupäeva. Kui te ei soovi seda kasutada, võite selle laoseisus ära visatuks märkida.</translation>
     </message>
     <message>
         <source>Recipe</source>
@@ -728,7 +728,7 @@ Paremklõps võimaldab valida ühikud.</translation>
     </message>
     <message>
         <source>Missing Ingredients</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Puuduvad koostisosad</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -742,12 +742,12 @@ Paremklõps võimaldab valida ühikud.</translation>
     <message>
         <source>When orders arrive</source>
         <extracomment>Answer to &quot;Brew-Ready?&quot; when there will be enough of everything in stock once orders arrive</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kui tellimused saabuvad</translation>
     </message>
     <message>
         <source>?</source>
         <extracomment>Answer to &quot;Brew-Ready?&quot; when we can&apos;t tell if there&apos;s enough because stock is measured differently</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">?</translation>
     </message>
     <message>
         <source>No</source>
@@ -756,36 +756,36 @@ Paremklõps võimaldab valida ühikud.</translation>
     </message>
     <message>
         <source>Brew-ready</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pruulimisvalmis</translation>
     </message>
     <message>
         <source>Brew-ready once orders arrive</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pruulimisvalmis, kui tellimused saabuvad</translation>
     </message>
     <message>
         <source>There is enough of every ingredient in stock.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Laos on kõiki koostisosi piisavalt.</translation>
     </message>
     <message>
         <source>There will be enough of every ingredient in stock once the orders you have placed arrive.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kui teie esitatud tellimused saabuvad, on laos kõiki koostisosi piisavalt.</translation>
     </message>
     <message>
         <source>Can&apos;t tell, because stock of some ingredients is measured differently from the recipe (eg by volume rather than by weight).  See Notes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ei saa määrata, sest mõne koostisosa laovaru on mõõdetud retseptist erinevalt (nt mahu, mitte kaalu järgi). Vt Märkmed.</translation>
     </message>
     <message>
         <source>Some ingredients need to be bought.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mõned koostisosad tuleb osta.</translation>
     </message>
     <message>
         <source>Brew-Ready?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pruulimisvalmis?</translation>
     </message>
     <message>
         <source># Missing</source>
         <extracomment>Column heading for the number of ingredients missing. &quot;#&quot; is short for &quot;Number&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Puudu (arv)</translation>
     </message>
 </context>
 <context>
@@ -1116,28 +1116,31 @@ Paremklõps võimaldab valida ühikud.</translation>
     </message>
     <message>
         <source>Cannot merge locked records</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lukus kirjeid ei saa ühendada</translation>
     </message>
     <message>
         <source>Merging deletes all but one of the selected records, and locked records cannot be deleted.  So, no more than one of the records can be locked.
 
 The following are locked:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ühendamisel kustutatakse kõik valitud kirjed peale ühe ja lukus kirjeid ei saa kustutada. Seega võib lukus olla ülimalt üks kirjetest.
+
+Lukus on järgmised:
+%1</translation>
     </message>
     <message>
         <source>Unsaved changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Salvestamata muudatused</translation>
     </message>
     <message>
         <source>You have unsaved changes to &quot;%1&quot; in another window.  Please save or cancel them before merging.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Teil on teises aknas kirjes „%1“ salvestamata muudatusi. Salvestage need või loobuge neist enne ühendamist.</translation>
     </message>
     <message numerus="yes">
         <source>The %n selected %1 records are identical.  Merge into one record?  NB: This cannot be undone, and will clear the undo history.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Valitud %n kirje (%1) on identne. Kas ühendada üheks kirjeks? NB! Seda ei saa tagasi võtta ja see tühjendab tagasivõtmise ajaloo.</numerusform>
+            <numerusform>Valitud %n kirjet (%1) on identsed. Kas ühendada need üheks kirjeks? NB! Seda ei saa tagasi võtta ja see tühjendab tagasivõtmise ajaloo.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -2531,7 +2534,12 @@ Please:
    1. Close %1
    2. Fix the problem with the database (eg the disk might be full, or the database server might not be reachable)
    3. Restart %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ei saanud midagi oma andmebaasi salvestada. See tähendab, et ekraanil nähtav ei pruugi vastata andmebaasi sisule ja edasised muudatused ei pruugi salvestuda.
+
+Toimige järgmiselt:
+   1. Sulgege %1
+   2. Lahendage andmebaasi probleem (nt ketas võib olla täis või andmebaasiserver kättesaamatu)
+   3. Taaskäivitage %1</translation>
     </message>
     <message>
         <source>Database Failure</source>
@@ -2539,13 +2547,15 @@ Please:
     </message>
     <message>
         <source>Log file may contain more details.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Logifailis võib olla rohkem üksikasju.</translation>
     </message>
     <message>
         <source>Connected to database &quot;%1&quot; OK, but user &quot;%2&quot; does not have permission to create tables in it.
 
 The simplest way to fix this is usually to make &quot;%2&quot; the owner of the database.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ühendus andmebaasiga „%1“ õnnestus, kuid kasutajal „%2“ pole õigust selles tabeleid luua.
+
+Tavaliselt on lihtsaim lahendus määrata „%2“ andmebaasi omanikuks.</translation>
     </message>
 </context>
 <context>
@@ -3715,7 +3725,7 @@ Kui teil on väärtus tihedusühikutes naela ja galloni kohta (PPG), jagage see 
     </message>
     <message>
         <source>original gravity (before any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">algtihedus (enne lisavee lisamist)</translation>
     </message>
 </context>
 <context>
@@ -3760,7 +3770,7 @@ Kui teil on väärtus tihedusühikutes naela ja galloni kohta (PPG), jagage see 
     <name>IndicateAlwaysOnHand</name>
     <message>
         <source>Assumed always on-hand (ie ignore inventory)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eeldatavasti alati olemas (st laoseisu eiratakse)</translation>
     </message>
 </context>
 <context>
@@ -3786,7 +3796,7 @@ Kui teil on väärtus tihedusühikutes naela ja galloni kohta (PPG), jagage see 
     </message>
     <message>
         <source>Assume Always On Hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eelda, et on alati olemas</translation>
     </message>
 </context>
 <context>
@@ -4219,63 +4229,63 @@ Kui vajate abi, looge palun teema aadressil %1</translation>
     </message>
     <message>
         <source>Calculated volume into fermenter: from mash water, top-up water, boil-off and kettle losses.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Arvutatud kogus käärimisanumasse: mäskivee, lisavee, aurustumise ja keedupoti kadude põhjal.</translation>
     </message>
     <message>
         <source>⚠ Less than the stated target for the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">⚠ Väiksem kui retseptis määratud siht.</translation>
     </message>
     <message>
         <source>⚠ More than the stated target for the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">⚠ Suurem kui retseptis määratud siht.</translation>
     </message>
     <message>
         <source>Check pre-boil volume, top-up water and mash water.  (Auto-Adjust in Mash Editor sets mash water to give pre-boil volume.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kontrollige keedueelset kogust, lisavett ja mäskivett. (Mäskiredaktori „Korrigeeri automaatselt“ määrab mäskivee nii, et saadakse keedueelne kogus.)</translation>
     </message>
     <message>
         <source>Check pre-boil volume and top-up water.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kontrollige keedueelset kogust ja lisavett.</translation>
     </message>
     <message>
         <source>%1 at %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1, %2</translation>
     </message>
     <message>
         <source>Strike water: %1 (suggested: %2)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Esimene mäskivesi: %1 (soovituslik: %2)</translation>
     </message>
     <message>
         <source>Strike water: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Esimene mäskivesi: %1</translation>
     </message>
     <message>
         <source>Suggested strike water: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Soovituslik esimene mäskivesi: %1</translation>
     </message>
     <message>
         <source>The water for the first step of the mash.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vesi mäskimise esimese sammu jaoks.</translation>
     </message>
     <message>
         <source>The suggestion is based on the grain, equipment and mash thickness.  To use it, click Auto-Adjust in the Mash Editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Soovitus põhineb linnastel, varustusel ja mäski paksusel. Selle kasutamiseks klõpsake mäskiredaktoris „Korrigeeri automaatselt“.</translation>
     </message>
     <message>
         <source>Total: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kokku: %1</translation>
     </message>
     <message>
         <source>Change Pre-Fermentation Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Muuda lisavett enne käärimist</translation>
     </message>
     <message>
         <source>Change Pre-Boil Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Muuda lisavett enne keetmist</translation>
     </message>
     <message>
         <source>Change Brewhouse Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Muuda pruulikoja efektiivsust</translation>
     </message>
 </context>
 <context>
@@ -4765,63 +4775,64 @@ Kas soovite teha sellest mäskist selle retsepti jaoks koopia, et saaksite seda 
     <name>MergeDialog</name>
     <message>
         <source>Merged</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ühendatud</translation>
     </message>
     <message numerus="yes">
         <source>Will be used in %n recipe(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Kasutatakse %n retseptis</numerusform>
+            <numerusform>Kasutatakse %n retseptis</numerusform>
         </translation>
     </message>
     <message>
         <source>
 Double-click to edit text fields</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">
+Tekstiväljade muutmiseks topeltklõpsake</translation>
     </message>
     <message>
         <source>I am sure I want to do this</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Olen kindel, et soovin seda teha</translation>
     </message>
     <message>
         <source>%1 of %2 fields differ between the two %3 records below.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 välja %2-st erineb kahe allpool oleva kirje vahel (%3).</translation>
     </message>
     <message>
         <source>%1 of %2 fields differ between the %3 %4 records below.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 välja %2-st erineb allpool oleva %3 kirje vahel (%4).</translation>
     </message>
     <message>
         <source>In each row, choose which value to use.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Valige igal real, millist väärtust kasutada.</translation>
     </message>
     <message>
         <source>As the first record is locked, its values will be used.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kuna esimene kirje on lukus, kasutatakse selle väärtusi.</translation>
     </message>
     <message>
         <source>NB: &lt;b&gt;Once done, this merge cannot be undone&lt;/b&gt;, and nor can any prior changes.  Please make sure you have a backup of your database first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">NB! &lt;b&gt;Tehtud ühendamist ei saa tagasi võtta&lt;/b&gt;, samuti mitte ühtegi varasemat muudatust. Veenduge esmalt, et teil on andmebaasist varukoopia.</translation>
     </message>
     <message>
         <source>Choose All</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vali kõik</translation>
     </message>
     <message>
         <source>Use Both</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kasuta mõlemat</translation>
     </message>
     <message>
         <source>Use All</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kasuta kõiki</translation>
     </message>
     <message>
         <source>Join together the text from all the records</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Liida kõigi kirjete tekst kokku</translation>
     </message>
     <message>
         <source>Merge</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ühenda</translation>
     </message>
 </context>
 <context>
@@ -5127,7 +5138,7 @@ Double-click to edit text fields</source>
     </message>
     <message>
         <source>With this volume, there would not be any wort left to go into the fermenter after the boil.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Selle koguse korral ei jääks pärast keetmist käärimisanuma jaoks virret üle.</translation>
     </message>
 </context>
 <context>
@@ -5246,11 +5257,11 @@ Double-click to edit text fields</source>
     </message>
     <message>
         <source>The boiling point of water should be between %1 and %2, so has not been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vee keemistemperatuur peab olema vahemikus %1 kuni %2, seega seda ei muudetud.</translation>
     </message>
     <message>
         <source>Please test the database connection before saving, or click Cancel to discard your changes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Testige enne salvestamist andmebaasiühendust või klõpsake muudatustest loobumiseks „Loobu“.</translation>
     </message>
     <message>
         <source>Data transfer failed.
@@ -5260,7 +5271,13 @@ Double-click to edit text fields</source>
 %2 will carry on using your current database, and your settings have not been changed.  You can either fix the problem and try again, or click Cancel.
 
 There may be more details in the log file, in %3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Andmete ülekandmine ebaõnnestus.
+
+%1
+
+%2 kasutab edasi praegust andmebaasi ja teie sätteid pole muudetud. Võite probleemi lahendada ja uuesti proovida või klõpsata „Loobu“.
+
+Rohkem üksikasju võib olla logifailis: %3</translation>
     </message>
     <message>
         <source>No Database</source>
@@ -5334,8 +5351,8 @@ There may be more details in the log file, in %3</source>
     <message numerus="yes">
         <source>With %1, that is %n packet(s).</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%1: see on %n pakk.</numerusform>
+            <numerusform>%1: see on %n pakki.</numerusform>
         </translation>
     </message>
 </context>
@@ -6768,40 +6785,44 @@ Programm suletakse nüüd.</translation>
         <source>There is already a database in %1.
 
 If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please move or rename that file first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Asukohas %1 on juba andmebaas.
+
+Kui soovite kasutada seal juba olevaid andmeid, proovige uuesti ja vastake andmete ülekandmise küsimusele „Ei“. Muul juhul teisaldage see fail või nimetage see esmalt ümber.</translation>
     </message>
     <message>
         <source>Database &quot;%1&quot; already contains %2 tables (perhaps from an earlier attempt to transfer your data).
 
 If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please use an empty database.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Andmebaasis „%1“ on juba %2 tabelit (võib-olla varasemast andmete ülekandmise katsest).
+
+Kui soovite kasutada seal juba olevaid andmeid, proovige uuesti ja vastake andmete ülekandmise küsimusele „Ei“. Muul juhul kasutage tühja andmebaasi.</translation>
     </message>
     <message>
         <source>Could not open file %1 for reading: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Faili %1 ei õnnestunud lugemiseks avada: %2</translation>
     </message>
     <message>
         <source>This is not a BeerXML file.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">See pole BeerXML-fail.</translation>
     </message>
     <message>
         <source>The value %1 for &quot;%2&quot; in %3 cannot be read in.  It should be a whole number between %4 and %5.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Väärtust %1 väljal „%2“ (%3) ei saa sisse lugeda. See peab olema täisarv vahemikus %4 kuni %5.</translation>
     </message>
     <message numerus="yes">
         <source>and %n more error(s) (see log file)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>ja veel %n viga (vt logifaili)</numerusform>
+            <numerusform>ja veel %n viga (vt logifaili)</numerusform>
         </translation>
     </message>
     <message>
         <source>Flag</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tõeväärtus</translation>
     </message>
     <message>
         <source>Burch&apos;s approximation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Burchi lähendus</translation>
     </message>
 </context>
 <context>
@@ -7413,35 +7434,35 @@ Arvestage, et käärimisanuma ja villimise vahel läheb kaduma umbes %1 (see, mi
     </message>
     <message>
         <source>Total Fermentables</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kääritatavad kokku</translation>
     </message>
     <message>
         <source>At the end of the boil, you should have %1 wort, with a gravity of %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Keetmise lõpus peaks virret olema %1 tihedusega %2.</translation>
     </message>
     <message>
         <source>You should now have %1 wort, with a gravity of %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Virret peaks nüüd olema %1 tihedusega %2.</translation>
     </message>
     <message>
         <source> (This will be %1 once extract and/or sugar is added.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"> (Pärast ekstrakti ja/või suhkru lisamist on see %1.)</translation>
     </message>
     <message>
         <source>End-of-Boil Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tihedus keetmise lõpus</translation>
     </message>
     <message>
         <source>Percentage reverse-osmosis water in top-up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pöördosmoosivee osakaal lisavees (%)</translation>
     </message>
     <message>
         <source>Pre-Fermentation Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lisavesi enne käärimist</translation>
     </message>
     <message>
         <source>Pre-Boil Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lisavesi enne keetmist</translation>
     </message>
     <message>
         <source>Brewhouse Efficiency</source>
@@ -7449,7 +7470,7 @@ Arvestage, et käärimisanuma ja villimise vahel läheb kaduma umbes %1 (see, mi
     </message>
     <message>
         <source>The percentage of the grain&apos;s potential sugar that ends up in the fermenter.  This allows for everything lost on the way there (eg in the mash tun and the kettle).  Extract, sugar, honey, etc are not included.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Linnaste potentsiaalse suhkru osakaal protsentides, mis jõuab käärimisanumasse. See arvestab kõiki vahepealseid kadusid (nt mäskimisnõus ja keedupotis). Ekstrakti, suhkrut, mett jms ei arvestata.</translation>
     </message>
 </context>
 <context>
@@ -7984,23 +8005,23 @@ Arvestage, et käärimisanuma ja villimise vahel läheb kaduma umbes %1 (see, mi
     </message>
     <message>
         <source>Grain in mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Linnaseid mäskis</translation>
     </message>
     <message>
         <source>Total:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kokku:</translation>
     </message>
     <message>
         <source>Grain in mash:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Linnaseid mäskis:</translation>
     </message>
     <message>
         <source>Total water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vesi kokku</translation>
     </message>
     <message>
         <source>Total water:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vesi kokku:</translation>
     </message>
 </context>
 <context>
@@ -8071,43 +8092,43 @@ Arvestage, et käärimisanuma ja villimise vahel läheb kaduma umbes %1 (see, mi
     <message numerus="yes">
         <source>%n recipe(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n retsept</numerusform>
+            <numerusform>%n retsepti</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n snapshot(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n hetktõmmis</numerusform>
+            <numerusform>%n hetktõmmist</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n brew log(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n pruulimispäevik</numerusform>
+            <numerusform>%n pruulimispäevikut</numerusform>
         </translation>
     </message>
     <message>
         <source>%1 and %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ja %2</translation>
     </message>
     <message>
         <source>%1, %2 and %3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1, %2 ja %3</translation>
     </message>
     <message>
         <source>Deleting this recipe also deletes %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Selle retsepti kustutamisel kustutatakse ka: %1.</translation>
     </message>
     <message>
         <source>Deleting this folder also deletes %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Selle kausta kustutamisel kustutatakse ka: %1.</translation>
     </message>
     <message>
         <source>%1 (%2 dry hop)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 (sh %2 kuivhumalat)</translation>
     </message>
 </context>
 <context>
@@ -8231,11 +8252,11 @@ Arvestage, et käärimisanuma ja villimise vahel läheb kaduma umbes %1 (see, mi
     </message>
     <message>
         <source>The recipe will be scaled to match the batch size of the selected equipment and the new brewhouse efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Retsept skaleeritakse valitud varustuse partii suuruse ja uue pruulikoja efektiivsuse järgi</translation>
     </message>
     <message>
         <source>New Brewhouse Efficiency (%)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Uus pruulikoja efektiivsus (%)</translation>
     </message>
 </context>
 <context>
@@ -8250,7 +8271,7 @@ Arvestage, et käärimisanuma ja villimise vahel läheb kaduma umbes %1 (see, mi
     </message>
     <message>
         <source>This wizard will help you scale a recipe to another batch size and/or brewhouse efficiency.  Select the equipment that has the new batch size, enter the new brewhouse efficiency, and the wizard will scale the recipe ingredients automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">See viisard aitab skaleerida retsepti teisele partii suurusele ja/või pruulikoja efektiivsusele. Valige varustus, millel on uus partii suurus, sisestage uus pruulikoja efektiivsus ning viisard skaleerib retsepti koostisosad automaatselt.</translation>
     </message>
 </context>
 <context>
@@ -8277,7 +8298,7 @@ Arvestage, et käärimisanuma ja villimise vahel läheb kaduma umbes %1 (see, mi
     </message>
     <message>
         <source>Brewhouse efficiency needs to be more than 0% and no more than 100%.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pruulikoja efektiivsus peab olema suurem kui 0% ja mitte üle 100%.</translation>
     </message>
 </context>
 <context>
@@ -8453,19 +8474,19 @@ Arvestage, et käärimisanuma ja villimise vahel läheb kaduma umbes %1 (see, mi
     </message>
     <message>
         <source>Includes stock of %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sisaldab laovaru: %1</translation>
     </message>
     <message>
         <source>Always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alati olemas</translation>
     </message>
     <message>
         <source>This ingredient is set to &quot;Assume always on hand&quot;, so we don&apos;t track stock of it and assume you always have enough.  You can change this in the ingredient editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Selle koostisosa jaoks on määratud „Eelda, et on alati olemas“, seega selle laovaru ei jälgita ja eeldatakse, et seda on alati piisavalt. Seda saab muuta koostisosa redaktoris.</translation>
     </message>
     <message>
         <source>Matching ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Koostisosad sobitatakse nime järgi</translation>
     </message>
 </context>
 <context>
@@ -9101,26 +9122,26 @@ Arvestage, et käärimisanuma ja villimise vahel läheb kaduma umbes %1 (see, mi
     </message>
     <message>
         <source>Locked: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lukus: %1</translation>
     </message>
     <message>
         <source>Used in recipes: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kasutusel retseptides: %1</translation>
     </message>
     <message>
         <source>Cannot delete this folder, as the following cannot be deleted:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Seda kausta ei saa kustutada, kuna järgmist ei saa kustutada:</translation>
     </message>
     <message numerus="yes">
         <source>%1 and %n other(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%1 ja veel %n</numerusform>
+            <numerusform>%1 ja veel %n</numerusform>
         </translation>
     </message>
     <message>
         <source>Cannot delete folder</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kausta ei saa kustutada</translation>
     </message>
 </context>
 <context>
@@ -9427,11 +9448,11 @@ Arvestage, et käärimisanuma ja villimise vahel läheb kaduma umbes %1 (see, mi
     </message>
     <message>
         <source>The recipe has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor) or, if there isn&apos;t one, set the pre-boil volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Retseptis pole vett, seega pole soolasid millelegi lisada. Seadistage esmalt mäsk (nt mäskiredaktori nupuga „Korrigeeri automaatselt“) või kui seda pole, määrake keedueelne kogus.</translation>
     </message>
     <message>
         <source>There is no mash, so the salts go in the kettle.  Any minerals already in malt extract are not included, as manufacturers don&apos;t usually say what they are.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mäskimist pole, seega lähevad soolad keedupotti. Linnaseekstraktis juba leiduvaid mineraale ei arvestata, kuna tootjad ei avalda tavaliselt, mis need on.</translation>
     </message>
 </context>
 <context>
@@ -9723,11 +9744,11 @@ Arvestage, et käärimisanuma ja villimise vahel läheb kaduma umbes %1 (see, mi
     </message>
     <message>
         <source>Wheat</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nisu</translation>
     </message>
     <message>
         <source>Cells Per Packet (Billions)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Rakke pakis (miljardites)</translation>
     </message>
 </context>
 <context>
@@ -10159,78 +10180,78 @@ Arvestage, et käärimisanuma ja villimise vahel läheb kaduma umbes %1 (see, mi
     </message>
     <message>
         <source>Gravity of the wort in the kettle before the boil (after adding any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Virde tihedus keedupotis enne keetmist (pärast võimaliku lisavee lisamist)</translation>
     </message>
     <message>
         <source>Volume of wort in the kettle before the boil (including any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Virde kogus keedupotis enne keetmist (koos võimaliku lisaveega)</translation>
     </message>
     <message>
         <source>Pre-boil top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lisavesi enne keetmist</translation>
     </message>
     <message>
         <source>Water added after the mash and before the boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vesi, mis lisatakse pärast mäskimist ja enne keetmist</translation>
     </message>
     <message>
         <source>Gravity of the wort in the fermenter (after adding any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Virde tihedus käärimisanumas (pärast võimaliku lisavee lisamist)</translation>
     </message>
     <message>
         <source>Volume of wort in the kettle after the boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Virde kogus keedupotis pärast keetmist</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lisavesi enne käärimist</translation>
     </message>
     <message>
         <source>Water added after the boil and before fermentation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vesi, mis lisatakse pärast keetmist ja enne käärimist</translation>
     </message>
     <message>
         <source>Volume of wort in the fermenter (including any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Virde kogus käärimisanumas (koos võimaliku lisaveega)</translation>
     </message>
     <message>
         <source>Expected ABV, based on recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eeldatav ABV retsepti põhjal</translation>
     </message>
     <message>
         <source>Recipe ABV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Retsepti ABV</translation>
     </message>
     <message>
         <source>Projected ABV, based on measured OG and the attenuation expected from the recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Prognoositud ABV mõõdetud OG ja retseptis eeldatud kääritusastme põhjal</translation>
     </message>
 </context>
 <context>
     <name>brewReadyBeersWindow</name>
     <message>
         <source>Brew-Ready Beers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pruulimisvalmis õlled</translation>
     </message>
     <message>
         <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Arvesta teiste samanimeliste koostisosade laovaru (nt „Cascade (2)“ laovaru läheb arvesse kui „Cascade“). See on kasulik, kui failidest imporditud retseptid kasutavad koostisosadest oma koopiaid.</translation>
     </message>
     <message>
         <source>Match ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sobita koostisosad nime järgi</translation>
     </message>
     <message>
         <source>Double-click a recipe to open it on its Stock Check tab.  To have an ingredient always treated as in stock, tick &quot;Assume always on hand&quot; in its editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Retsepti avamiseks vahekaardil „Laovaru kontroll“ topeltklõpsake seda. Et koostisosa loetaks alati laos olevaks, märkige selle redaktoris „Eelda, et on alati olemas“.</translation>
     </message>
     <message>
         <source>Brew-Ready = recipes that can be brewed with stock on hand.  Other recipes show how many ingredients are missing.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pruulimisvalmis = retseptid, mida saab olemasolevast laovarust pruulida. Teiste retseptide puhul näidatakse, mitu koostisosa puudub.</translation>
     </message>
     <message>
         <source>Double-click a recipe to open it on its Stock Check tab.  Click a column heading to sort by that column.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Retsepti avamiseks vahekaardil „Laovaru kontroll“ topeltklõpsake seda. Veeru järgi sortimiseks klõpsake veeru päist.</translation>
     </message>
 </context>
 <context>
@@ -10611,7 +10632,7 @@ vahekaardid</translation>
     </message>
     <message>
         <source>How much bitterness you get from hops with this equipment, as a percentage of what the IBU formula predicts.  This should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.  You can also use it to fine-tune the calculated IBUs if you know (eg from lab measurements) that they are too high or too low for your brewery.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kui palju mõrudust te selle varustusega humalatest saate, protsentides IBU valemiga ennustatust. Alla 20-gallonilistel partiidel peaks see olema 100%, kuid väga suurte partiide varustusel võib see olla suurem (200% või enam). Selle abil saab ka arvutatud IBU-sid täpsustada, kui teate (nt labori mõõtmistest), et need on teie pruulikoja jaoks liiga suured või väikesed.</translation>
     </message>
 </context>
 <context>
@@ -10874,11 +10895,11 @@ vahekaardid</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eelda, et on alati olemas</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Märkige, kui teil on seda koostisosa alati piisavalt ja selle laovaru pole vaja jälgida (nt veesoolad, mida teil on alati küllaga). Siis ei näita vahekaart „Laovaru kontroll“ ega aken „Pruulimisvalmis õlled“ kunagi, et seda on vaja osta.</translation>
     </message>
 </context>
 <context>
@@ -11307,11 +11328,11 @@ vahekaardid</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eelda, et on alati olemas</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Märkige, kui teil on seda koostisosa alati piisavalt ja selle laovaru pole vaja jälgida (nt veesoolad, mida teil on alati küllaga). Siis ei näita vahekaart „Laovaru kontroll“ ega aken „Pruulimisvalmis õlled“ kunagi, et seda on vaja osta.</translation>
     </message>
 </context>
 <context>
@@ -11940,80 +11961,81 @@ vahekaardid</translation>
     </message>
     <message>
         <source>Into fermenter:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Käärimisanumasse:</translation>
     </message>
     <message>
         <source>The beer you can expect to package: the target volume, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Õlu, mille võite eeldatavasti villida: sihtkogus, millest on lahutatud see, mis jääb käärimisanumasse (sealhulgas kuivhumalatesse) ning laagerdus- või villimisanumasse</translation>
     </message>
     <message>
         <source>Into bottles/kegs:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pudelitesse/vaatidesse:</translation>
     </message>
     <message>
         <source>Volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kogus, mida soovite käärimisanumas. Selle põhjal arvutatakse OG, IBU ja värvus</translation>
     </message>
     <message>
         <source>How much beer you can expect to package.
 (Target volume minus what&apos;s left in the fermenter and in any aging/packaging vessels.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kui palju õlut võite eeldatavasti villida.
+(Sihtkogus, millest on lahutatud see, mis jääb käärimisanumasse ning laagerdus-/villimisanumatesse.)</translation>
     </message>
     <message>
         <source>Brew-Ready Beers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pruulimisvalmis õlled</translation>
     </message>
     <message>
         <source>Brew-Ready Beers: recipes for the ingredients you have on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pruulimisvalmis õlled: retseptid teil olemasolevate koostisosade jaoks</translation>
     </message>
     <message>
         <source>Total Grain Bill</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Teravili kokku</translation>
     </message>
     <message>
         <source>Total weight of everything on the Fermentables tab below, including any sugars and extracts</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kogu allpool vahekaardil „Kääritatavad“ oleva kaal, sh suhkrud ja ekstraktid</translation>
     </message>
     <message>
         <source>Grain in Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Linnaseid mäskis</translation>
     </message>
     <message>
         <source>Weight of grain in the mash, including flaked cereals, rice hulls, etc, but not sugars and extracts.  This is what the mash water is worked out from</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mäskis olevate linnaste kaal, sh teraviljahelbed, riisikestad jms, kuid mitte suhkrud ega ekstraktid. Selle põhjal arvutatakse mäskivesi</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lisavesi enne käärimist</translation>
     </message>
     <message>
         <source>Water added between boil and fermentation to make up the batch size.  Blank means none.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vesi, mis lisatakse keetmise ja käärimise vahel partii suuruse saavutamiseks. Tühi tähendab, et vett ei lisata.</translation>
     </message>
     <message>
         <source>Pre-boil top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lisavesi enne keetmist</translation>
     </message>
     <message>
         <source>Water added between mash (if any) and boil.  Blank means none (or enough to give the pre-boil volume for a recipe without a mash).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vesi, mis lisatakse mäskimise (kui see on) ja keetmise vahel. Tühi tähendab, et vett ei lisata (või mäskimiseta retsepti puhul lisatakse nii palju, et saada keedueelne kogus).</translation>
     </message>
     <message>
         <source>Pre-Boil SG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SG enne keetmist</translation>
     </message>
     <message>
         <source>End-of-Boil SG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SG keetmise lõpus</translation>
     </message>
     <message>
         <source>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Virde tihedus keedupotis keetmise lõpus. See erineb OG-st hiljem lisatava vee ja/või suhkru tõttu</translation>
     </message>
     <message>
         <source>Brewhouse Efficienc&amp;y</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Pruulikoja efektiivsus</translation>
     </message>
 </context>
 <context>
@@ -12167,7 +12189,7 @@ vahekaardid</translation>
     </message>
     <message>
         <source>This is an old setting that still works, but might be retired in a future version of the software.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">See on vana säte, mis veel töötab, kuid võidakse tarkvara mõnes tulevases versioonis eemaldada.</translation>
     </message>
 </context>
 <context>
@@ -12385,11 +12407,11 @@ vahekaardid</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eelda, et on alati olemas</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Märkige, kui teil on seda koostisosa alati piisavalt ja selle laovaru pole vaja jälgida (nt veesoolad, mida teil on alati küllaga). Siis ei näita vahekaart „Laovaru kontroll“ ega aken „Pruulimisvalmis õlled“ kunagi, et seda on vaja osta.</translation>
     </message>
 </context>
 <context>
@@ -12500,63 +12522,63 @@ vahekaardid</translation>
     </message>
     <message>
         <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kui tegelik efektiivsus on eeldatust suurem või väiksem, aitab see tööriist OG-d korrigeerida.</translation>
     </message>
     <message>
         <source>Take the gravity and volume after adding any pre-boil top-up water, and after stirring it in well.  The tool allows for what the boil evaporates, for wort left behind in the kettle, and for any extract or sugar in the recipe that you have not added yet.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mõõtke tihedus ja kogus pärast seda, kui olete võimaliku keedueelse lisavee lisanud ja korralikult seganud. Tööriist arvestab keetmisel aurustuvat, keedupotti jäävat virret ning retseptis olevat ekstrakti või suhkrut, mida te pole veel lisanud.</translation>
     </message>
     <message>
         <source>Measured pre-boil volume (including any pre-boil top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mõõdetud keedueelne kogus (koos võimaliku keedueelse lisaveega)</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lisavesi enne käärimist</translation>
     </message>
     <message>
         <source>Water you are planning to add after the boil and before fermentation.  From current recipe, but you can change it here</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vesi, mille kavatsete lisada pärast keetmist ja enne käärimist. Võetud praegusest retseptist, kuid siin saab seda muuta</translation>
     </message>
     <message>
         <source>End-of-Boil Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tihedus keetmise lõpus</translation>
     </message>
     <message>
         <source>What the gravity in the kettle should be at the end of the boil, before adding the pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Milline peaks olema tihedus keedupotis keetmise lõpus, enne käärimiseelse lisavee lisamist</translation>
     </message>
     <message>
         <source>Estimated amount of wort in the fermenter after correction</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hinnanguline virde kogus käärimisanumas pärast korrigeerimist</translation>
     </message>
     <message>
         <source>Remedy: Change Pre-Fermentation Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lahendus: muutke käärimiseelset lisavett</translation>
     </message>
     <message>
         <source>Total to Add</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lisada kokku</translation>
     </message>
     <message>
         <source>Amount of water to add before fermentation, instead of what you had planned</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vee kogus, mis tuleb enne käärimist lisada kavandatud koguse asemel</translation>
     </message>
     <message>
         <source>Amount of Sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Suhkru kogus</translation>
     </message>
     <message>
         <source>Amount of table sugar (sucrose) to add to the boil, if not using DME</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Keetmisel lisatava lauasuhkru (sahharoosi) kogus, kui te ei kasuta kuivekstrakti (DME)</translation>
     </message>
     <message>
         <source>OR Amount of DME</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">VÕI DME kogus</translation>
     </message>
     <message>
         <source>Amount of dry malt extract to add to the boil, if not using sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Keetmisel lisatava kuiva linnaseekstrakti (DME) kogus, kui te ei kasuta suhkrut</translation>
     </message>
 </context>
 <context>
@@ -12851,7 +12873,7 @@ Ainult mIBU ja SMPH annavad IBU-sid pärast kuumutuse lõppu lisatud humalatele 
     </message>
     <message>
         <source>Location</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Asukoht</translation>
     </message>
     <message>
         <source>Boiling Point of Water</source>
@@ -12859,7 +12881,7 @@ Ainult mIBU ja SMPH annavad IBU-sid pärast kuumutuse lõppu lisatud humalatele 
     </message>
     <message>
         <source>The temperature at which water boils where you brew.  This is 100°C (212°F) at sea level, but is about 1°C (1.8°F) lower for every 300 m (1,000 ft) above that.  It limits how hot your mash water can be, and, in the SMPH formula, affects how much bitterness you get from hops in the boil.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Temperatuur, mille juures vesi teie pruulimiskohas keeb. Merepinnal on see 100°C (212°F), kuid iga 300 m (1000 jala) kohta sellest kõrgemal umbes 1°C (1,8°F) madalam. See piirab, kui kuum mäskivesi olla saab, ja mõjutab SMPH valemis seda, kui palju mõrudust te keetmisel humalatest saate.</translation>
     </message>
     <message>
         <source>&lt;qt&gt;
@@ -12869,7 +12891,13 @@ Ainult mIBU ja SMPH annavad IBU-sid pärast kuumutuse lõppu lisatud humalatele 
   &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
   provide a translation&lt;/a&gt; so that your friends can use Brewken!
 &lt;/qt&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&lt;qt&gt;
+   &lt;b&gt;Kas oskate mõnda teist keelt?&lt;/b&gt;
+   &lt;br&gt;&lt;br&gt;
+   Või soovite mõnda tõlget parandada? Aidake meid ja
+  &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
+  tehke tõlge&lt;/a&gt;, et ka teie sõbrad saaksid Brewkenit kasutada!
+&lt;/qt&gt;</translation>
     </message>
     <message>
         <source>How bitterness (IBUs) is estimated from the recipe&apos;s hop additions.
@@ -12883,7 +12911,17 @@ Ainult mIBU ja SMPH annavad IBU-sid pärast kuumutuse lõppu lisatud humalatele 
  • Mosher: separate utilization tables for whole hops and pellets, based on boil time and wort gravity.
  • Burch: 5% below 15 minutes, 10% from 15 to below 45 minutes, then a jump to 29% at 45 minutes; 5% for dry hops.
 Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels, SMPH and Mosher, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kuidas retsepti humala lisamiste põhjal hinnatakse kibedust (IBU).
+ • Tinseth: kõige levinum valem. Arvestab keeduaega ja virde tihedust.
+ • Rager: vanem; annab üldiselt suurema IBU kui Tinseth.
+ • Noonan: Greg Noonani raamatust &quot;New Brewing Lager Beer&quot;.
+ • Garetz: Mark Garetzi raamatust &quot;Using Hops&quot;. Üldiselt väiksem IBU, kuni 10-minutilisel keetmisel null; arvestab suuri humalakoguseid.
+ • Daniels: Ray Danielsi raamatust &quot;Designing Great Beers&quot;. Graanulitele ja käbidele eraldi väärtused.
+ • mIBU: John-Paul Hosomi laiendus Tinsethi valemile, mis lisab kibeduse, mida humalad annavad kuumas virdes pärast kuumutuse lõppu.
+ • SMPH: Hosomi üksikasjalik mudel, mis arvestab ka oksüdeerunud alfahappeid, polüfenoole, humala kogust, virde pH-d ja pärmi flokulatsiooni.
+ • Mosher: eraldi kasutusastme tabelid käbide ja graanulite jaoks, keetmisaja ja virde tiheduse põhjal.
+ • Burch: alla 15 minuti 5%, 15 kuni alla 45 minuti 10%, seejärel 45 minuti juures hüpe 29%-le; kuivhumaldamisel 5%.
+Ainult mIBU ja SMPH annavad IBU-sid whirlpooli ja hop standi lisanditele, kasutades keetmisprofiili keedujärgseid samme. Teistes valemites peale Garetzi, Danielsi, SMPH ja Mosheri eeldatakse, et graanulid annavad 10% rohkem IBU-sid kui käbid (presshumal 2%).</translation>
     </message>
     <message>
         <source>Brewhouse Efficiency</source>
@@ -12891,7 +12929,7 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Default brewhouse efficiency to set on new recipes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Uutele retseptidele määratav vaikimisi pruulikoja efektiivsus</translation>
     </message>
 </context>
 <context>
@@ -13402,15 +13440,15 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>% RO in Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pöördosmoosivesi lisavees (%)</translation>
     </message>
     <message>
         <source>How much of the top-up water (pre-boil and pre-fermentation) is reverse osmosis water.  The rest is the base profile.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kui suur osa lisaveest (enne keetmist ja enne käärimist) on pöördosmoosivesi. Ülejäänu on lähteprofiil.</translation>
     </message>
     <message>
         <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.  Top-up water is assumed not to be treated before it is added.  In a recipe without a mash, water agents go in the kettle.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kuidas te soolasid ja hapet pruulimisveele lisate. Kui töötlete kogu vett (mäski- ja loputusvett) pruulimise alguses koos, läheb iga veetöötlusaine kogu vette. Kui töötlete mäski- ja loputusvett eraldi, läheb iga veetöötlusaine sinna, mida näitab selle lisamine: mäsk ilma sammuta (või sammuga, mis pole loputussamm) on mäskivesi, mäsk loputussammuga on loputusvesi ja keetmine on keedupott. Lõplik veeprofiil on mõlemal juhul sama, kuid mäski pH-d mõjutab ainult see, mis on mäskivees. Vee eraldi töötlemisel jagab automaatne korrigeerimine iga soola mäski- ja loputusvee vahel nende koguste järgi. Eeldatakse, et lisavett enne lisamist ei töödelda. Mäskimiseta retseptis lähevad veetöötlusained keedupotti.</translation>
     </message>
 </context>
 <context>
@@ -13524,11 +13562,11 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Arvesta teiste samanimeliste koostisosade laovaru (nt „Cascade (2)“ laovaru läheb arvesse kui „Cascade“). See on kasulik, kui failidest imporditud retseptid kasutavad koostisosadest oma koopiaid.</translation>
     </message>
     <message>
         <source>Match ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sobita koostisosad nime järgi</translation>
     </message>
 </context>
 <context>
@@ -14251,19 +14289,19 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eelda, et on alati olemas</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Märkige, kui teil on seda koostisosa alati piisavalt ja selle laovaru pole vaja jälgida (nt veesoolad, mida teil on alati küllaga). Siis ei näita vahekaart „Laovaru kontroll“ ega aken „Pruulimisvalmis õlled“ kunagi, et seda on vaja osta.</translation>
     </message>
     <message>
         <source>Cells Per Packet (Billions)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Rakke pakis (miljardites)</translation>
     </message>
     <message>
         <source>How many billion viable cells the producer says are in one packet.  If they only say how many there are per gram or per milliliter, multiply that by the packet size.  The pitch rate calculator uses this to work out how many packets you need.  Leave blank if not known.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mitu miljardit elujõulist rakku on tootja andmetel ühes pakis. Kui on antud ainult arv grammi või milliliitri kohta, korrutage see paki suurusega. Pärmi lisamismäära kalkulaator arvutab selle põhjal, mitut pakki on vaja. Kui see pole teada, jätke tühjaks.</translation>
     </message>
 </context>
 </TS>

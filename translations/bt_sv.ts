@@ -106,29 +106,29 @@ Högerklicka för att välja enhet.</translation>
     <message>
         <source>line %1, %2: %3</source>
         <extracomment>%1 is a line number. %2 and %3 are the names of XML tags.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">rad %1, %2: %3</translation>
     </message>
     <message>
         <source>line %1, %2 “%3”: %4</source>
         <extracomment>%1 is a line number. %2 and %4 are the names of XML tags. %3 is, eg, the name of a hop.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">rad %1, %2 ”%3”: %4</translation>
     </message>
     <message>
         <source>Some values in the file do not look right, so have been changed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vissa värden i filen verkar inte stämma och har därför ändrats</translation>
     </message>
     <message>
         <source>Some values in the file are not valid, so have been ignored</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vissa värden i filen är ogiltiga och har därför ignorerats</translation>
     </message>
     <message>
         <source>Unnamed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Utan namn</translation>
     </message>
     <message>
         <source>%1 packet(s)</source>
         <extracomment>Eg &quot;1 → 1 packet(s)&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 förpackning(ar)</translation>
     </message>
 </context>
 <context>
@@ -347,15 +347,15 @@ Högerklicka för att välja enhet.</translation>
     </message>
     <message>
         <source>Total Grain Bill</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Total mängd spannmål</translation>
     </message>
     <message>
         <source>Grain in Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Spannmål i mäsken</translation>
     </message>
     <message>
         <source>Total Hops</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Total mängd humle</translation>
     </message>
     <message>
         <source>Total Mash Water</source>
@@ -736,50 +736,50 @@ Högerklicka för att välja enhet.</translation>
     </message>
     <message>
         <source>Planned ABV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Planerad alkoholhalt (ABV)</translation>
     </message>
     <message>
         <source>Projected Top-Up Water (Pre-Fermentation)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beräknat påfyllningsvatten (före jäsning)</translation>
     </message>
     <message>
         <source>Projected Top-Up Water (Pre-Boil)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beräknat påfyllningsvatten (före kok)</translation>
     </message>
     <message>
         <source>Top-Up Water (Pre-Fermentation)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Påfyllningsvatten (före jäsning)</translation>
     </message>
     <message>
         <source>Top-Up Water (Pre-Boil)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Påfyllningsvatten (före kok)</translation>
     </message>
     <message>
         <source>Grain to Kettle Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Utbyte från spannmål till kokkärl</translation>
     </message>
     <message>
         <source>Projected Brewhouse Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beräknat brygghusutbyte</translation>
     </message>
     <message>
         <source>This is an all-extract or predominantly-extract brew, so brewhouse efficiency isn&apos;t a meaningful measure.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Det här är en brygd med enbart eller huvudsakligen extrakt, så brygghusutbytet är inget meningsfullt mått.</translation>
     </message>
 </context>
 <context>
     <name>BrewLogWidget</name>
     <message>
         <source>Lower than expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lägre än väntat.</translation>
     </message>
     <message>
         <source>As expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Som väntat.</translation>
     </message>
     <message>
         <source>Higher than expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Högre än väntat.</translation>
     </message>
     <message>
         <source>N/A</source>
@@ -829,31 +829,31 @@ Högerklicka för att välja enhet.</translation>
     <name>BrewReadyBeersTableModel</name>
     <message>
         <source>Can&apos;t tell</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Går inte att avgöra</translation>
     </message>
     <message>
         <source>Missing ingredients</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ingredienser saknas</translation>
     </message>
     <message>
         <source>Uses stock past best before date: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Använder lager som har passerat bäst före-datum: %1</translation>
     </message>
     <message>
         <source>Waiting for orders: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Väntar på beställningar: %1</translation>
     </message>
     <message>
         <source>Stock measured differently from recipe: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lager som mäts på annat sätt än i receptet: %1</translation>
     </message>
     <message>
         <source>%1: buy %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1: köp %2</translation>
     </message>
     <message>
         <source>Some of the stock needed is past its best before date.  If you don&apos;t want to use it, you can mark it as disposed of in the inventory.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">En del av det lager som behövs har passerat bäst före-datum. Om du inte vill använda det kan du markera det som kasserat i lagret.</translation>
     </message>
     <message>
         <source>Recipe</source>
@@ -861,11 +861,11 @@ Högerklicka för att välja enhet.</translation>
     </message>
     <message>
         <source>Style</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ölstil</translation>
     </message>
     <message>
         <source>Missing Ingredients</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ingredienser som saknas</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -879,12 +879,12 @@ Högerklicka för att välja enhet.</translation>
     <message>
         <source>When orders arrive</source>
         <extracomment>Answer to &quot;Brew-Ready?&quot; when there will be enough of everything in stock once orders arrive</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">När beställningar kommer</translation>
     </message>
     <message>
         <source>?</source>
         <extracomment>Answer to &quot;Brew-Ready?&quot; when we can&apos;t tell if there&apos;s enough because stock is measured differently</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">?</translation>
     </message>
     <message>
         <source>No</source>
@@ -893,36 +893,36 @@ Högerklicka för att välja enhet.</translation>
     </message>
     <message>
         <source>Brew-ready</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Klart att brygga</translation>
     </message>
     <message>
         <source>Brew-ready once orders arrive</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Klart att brygga när beställningar kommer</translation>
     </message>
     <message>
         <source>There is enough of every ingredient in stock.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Det finns tillräckligt av alla ingredienser i lager.</translation>
     </message>
     <message>
         <source>There will be enough of every ingredient in stock once the orders you have placed arrive.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Det kommer att finnas tillräckligt av alla ingredienser i lager när dina beställningar kommer.</translation>
     </message>
     <message>
         <source>Can&apos;t tell, because stock of some ingredients is measured differently from the recipe (eg by volume rather than by weight).  See Notes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Går inte att avgöra eftersom lagret av vissa ingredienser mäts på annat sätt än i receptet (t.ex. i volym i stället för vikt). Se Anteckningar.</translation>
     </message>
     <message>
         <source>Some ingredients need to be bought.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vissa ingredienser behöver köpas.</translation>
     </message>
     <message>
         <source>Brew-Ready?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Klart att brygga?</translation>
     </message>
     <message>
         <source># Missing</source>
         <extracomment>Column heading for the number of ingredients missing. &quot;#&quot; is short for &quot;Number&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Antal som saknas</translation>
     </message>
 </context>
 <context>
@@ -1566,28 +1566,31 @@ Högerklicka för att välja enhet.</translation>
     </message>
     <message>
         <source>Cannot merge locked records</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Låsta poster kan inte slås samman</translation>
     </message>
     <message>
         <source>Merging deletes all but one of the selected records, and locked records cannot be deleted.  So, no more than one of the records can be locked.
 
 The following are locked:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">När poster slås samman tas alla markerade poster utom en bort, och låsta poster kan inte tas bort. Därför får högst en av posterna vara låst.
+
+Följande är låsta:
+%1</translation>
     </message>
     <message>
         <source>Unsaved changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Osparade ändringar</translation>
     </message>
     <message>
         <source>You have unsaved changes to &quot;%1&quot; in another window.  Please save or cancel them before merging.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Du har osparade ändringar i ”%1” i ett annat fönster. Spara eller avbryt dem innan du slår samman.</translation>
     </message>
     <message numerus="yes">
         <source>The %n selected %1 records are identical.  Merge into one record?  NB: This cannot be undone, and will clear the undo history.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Den markerade posten (%n) av typen %1 är identisk. Vill du slå samman till en post? Obs! Det går inte att ångra och ångra-historiken rensas.</numerusform>
+            <numerusform>De %n markerade posterna av typen %1 är identiska. Vill du slå samman dem till en post? Obs! Det går inte att ångra och ångra-historiken rensas.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -3024,7 +3027,12 @@ Please:
    1. Close %1
    2. Fix the problem with the database (eg the disk might be full, or the database server might not be reachable)
    3. Restart %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 kunde inte spara något i sin databas. Det innebär att det du ser på skärmen kanske inte stämmer med det som finns i databasen och att ytterligare ändringar kanske inte sparas.
+
+Gör så här:
+   1. Stäng %1
+   2. Åtgärda problemet med databasen (t.ex. kan disken vara full eller databasservern inte gå att nå)
+   3. Starta om %1</translation>
     </message>
     <message>
         <source>Database Failure</source>
@@ -3032,13 +3040,15 @@ Please:
     </message>
     <message>
         <source>Log file may contain more details.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Loggfilen kan innehålla mer information.</translation>
     </message>
     <message>
         <source>Connected to database &quot;%1&quot; OK, but user &quot;%2&quot; does not have permission to create tables in it.
 
 The simplest way to fix this is usually to make &quot;%2&quot; the owner of the database.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Anslutningen till databasen ”%1” fungerar, men användaren ”%2” har inte behörighet att skapa tabeller i den.
+
+Det enklaste sättet att lösa detta är oftast att göra ”%2” till ägare av databasen.</translation>
     </message>
 </context>
 <context>
@@ -4835,7 +4845,7 @@ Om du har ett värde i poäng per pound per gallon (PPG) delar du det med 1000 o
     </message>
     <message>
         <source>original gravity (before any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">startdensitet (före eventuellt påfyllningsvatten)</translation>
     </message>
 </context>
 <context>
@@ -4887,7 +4897,7 @@ Om du har ett värde i poäng per pound per gallon (PPG) delar du det med 1000 o
     <name>IndicateAlwaysOnHand</name>
     <message>
         <source>Assumed always on-hand (ie ignore inventory)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Antas alltid finnas hemma (dvs. ignorera lagret)</translation>
     </message>
 </context>
 <context>
@@ -4921,7 +4931,7 @@ Om du har ett värde i poäng per pound per gallon (PPG) delar du det med 1000 o
     </message>
     <message>
         <source>Assume Always On Hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Anta att den alltid finns hemma</translation>
     </message>
 </context>
 <context>
@@ -5495,63 +5505,63 @@ Skapa ett ärende på %1 om du behöver hjälp.</translation>
     </message>
     <message>
         <source>Calculated volume into fermenter: from mash water, top-up water, boil-off and kettle losses.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beräknad volym till jäskärlet: från mäskvatten, påfyllningsvatten, avdunstning och förluster i kokkärlet.</translation>
     </message>
     <message>
         <source>⚠ Less than the stated target for the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">⚠ Mindre än receptets angivna mål.</translation>
     </message>
     <message>
         <source>⚠ More than the stated target for the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">⚠ Mer än receptets angivna mål.</translation>
     </message>
     <message>
         <source>Check pre-boil volume, top-up water and mash water.  (Auto-Adjust in Mash Editor sets mash water to give pre-boil volume.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kontrollera volymen före kok, påfyllningsvattnet och mäskvattnet. (Autojustera i mäskredigeraren anpassar mäskvattnet så att volymen före kok uppnås.)</translation>
     </message>
     <message>
         <source>Check pre-boil volume and top-up water.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kontrollera volymen före kok och påfyllningsvattnet.</translation>
     </message>
     <message>
         <source>%1 at %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 vid %2</translation>
     </message>
     <message>
         <source>Strike water: %1 (suggested: %2)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Inmäskningsvatten: %1 (förslag: %2)</translation>
     </message>
     <message>
         <source>Strike water: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Inmäskningsvatten: %1</translation>
     </message>
     <message>
         <source>Suggested strike water: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Föreslaget inmäskningsvatten: %1</translation>
     </message>
     <message>
         <source>The water for the first step of the mash.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vattnet till mäskningens första steg.</translation>
     </message>
     <message>
         <source>The suggestion is based on the grain, equipment and mash thickness.  To use it, click Auto-Adjust in the Mash Editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Förslaget bygger på spannmålen, utrustningen och mäsktjockleken. Klicka på Autojustera i mäskredigeraren för att använda det.</translation>
     </message>
     <message>
         <source>Total: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Totalt: %1</translation>
     </message>
     <message>
         <source>Change Pre-Fermentation Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ändra påfyllning före jäsning</translation>
     </message>
     <message>
         <source>Change Pre-Boil Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ändra påfyllning före kok</translation>
     </message>
     <message>
         <source>Change Brewhouse Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ändra brygghusutbyte</translation>
     </message>
 </context>
 <context>
@@ -5638,7 +5648,7 @@ Skapa ett ärende på %1 om du behöver hjälp.</translation>
     </message>
     <message>
         <source>Sparge pH</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pH vid lakning</translation>
     </message>
 </context>
 <context>
@@ -6217,63 +6227,64 @@ Vill du göra en kopia av mäskprofilen för det här receptet så att du kan ju
     <name>MergeDialog</name>
     <message>
         <source>Merged</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sammanslagen</translation>
     </message>
     <message numerus="yes">
         <source>Will be used in %n recipe(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Kommer att användas i %n recept</numerusform>
+            <numerusform>Kommer att användas i %n recept</numerusform>
         </translation>
     </message>
     <message>
         <source>
 Double-click to edit text fields</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">
+Dubbelklicka för att redigera textfält</translation>
     </message>
     <message>
         <source>I am sure I want to do this</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jag är säker på att jag vill göra det här</translation>
     </message>
     <message>
         <source>%1 of %2 fields differ between the two %3 records below.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 av %2 fält skiljer sig mellan de två posterna av typen %3 nedan.</translation>
     </message>
     <message>
         <source>%1 of %2 fields differ between the %3 %4 records below.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 av %2 fält skiljer sig mellan de %3 posterna av typen %4 nedan.</translation>
     </message>
     <message>
         <source>In each row, choose which value to use.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Välj vilket värde som ska användas på varje rad.</translation>
     </message>
     <message>
         <source>As the first record is locked, its values will be used.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eftersom den första posten är låst används dess värden.</translation>
     </message>
     <message>
         <source>NB: &lt;b&gt;Once done, this merge cannot be undone&lt;/b&gt;, and nor can any prior changes.  Please make sure you have a backup of your database first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Obs! &lt;b&gt;En genomförd sammanslagning kan inte ångras&lt;/b&gt;, och inte heller några tidigare ändringar. Se först till att du har en säkerhetskopia av databasen.</translation>
     </message>
     <message>
         <source>Choose All</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Välj alla</translation>
     </message>
     <message>
         <source>Use Both</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Använd båda</translation>
     </message>
     <message>
         <source>Use All</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Använd alla</translation>
     </message>
     <message>
         <source>Join together the text from all the records</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Foga ihop texten från alla poster</translation>
     </message>
     <message>
         <source>Merge</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Slå samman</translation>
     </message>
 </context>
 <context>
@@ -6767,7 +6778,7 @@ Double-click to edit text fields</source>
     </message>
     <message>
         <source>With this volume, there would not be any wort left to go into the fermenter after the boil.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Med den här volymen skulle det inte finnas någon vört kvar till jäskärlet efter koket.</translation>
     </message>
 </context>
 <context>
@@ -7058,11 +7069,11 @@ Double-click to edit text fields</source>
     </message>
     <message>
         <source>The boiling point of water should be between %1 and %2, so has not been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vattnets kokpunkt ska ligga mellan %1 och %2 och har därför inte ändrats.</translation>
     </message>
     <message>
         <source>Please test the database connection before saving, or click Cancel to discard your changes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Testa databasanslutningen innan du sparar, eller klicka på Avbryt för att förkasta ändringarna.</translation>
     </message>
     <message>
         <source>Data transfer failed.
@@ -7072,7 +7083,13 @@ Double-click to edit text fields</source>
 %2 will carry on using your current database, and your settings have not been changed.  You can either fix the problem and try again, or click Cancel.
 
 There may be more details in the log file, in %3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dataöverföringen misslyckades.
+
+%1
+
+%2 fortsätter att använda din nuvarande databas och dina inställningar har inte ändrats. Du kan antingen åtgärda problemet och försöka igen eller klicka på Avbryt.
+
+Det kan finnas mer information i loggfilen, i %3</translation>
     </message>
     <message>
         <source>No Database</source>
@@ -7154,8 +7171,8 @@ There may be more details in the log file, in %3</source>
     <message numerus="yes">
         <source>With %1, that is %n packet(s).</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Med %1 motsvarar det %n förpackning.</numerusform>
+            <numerusform>Med %1 motsvarar det %n förpackningar.</numerusform>
         </translation>
     </message>
 </context>
@@ -8768,40 +8785,44 @@ Programmet avslutas nu.</translation>
         <source>There is already a database in %1.
 
 If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please move or rename that file first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Det finns redan en databas i %1.
+
+Om du vill använda de data som redan finns där försöker du igen och svarar Nej på frågan om att överföra dina data. Annars måste du först flytta eller byta namn på filen.</translation>
     </message>
     <message>
         <source>Database &quot;%1&quot; already contains %2 tables (perhaps from an earlier attempt to transfer your data).
 
 If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please use an empty database.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Databasen ”%1” innehåller redan %2 tabeller (kanske från ett tidigare försök att överföra dina data).
+
+Om du vill använda de data som redan finns där försöker du igen och svarar Nej på frågan om att överföra dina data. Annars måste du använda en tom databas.</translation>
     </message>
     <message>
         <source>Could not open file %1 for reading: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kunde inte öppna filen %1 för läsning: %2</translation>
     </message>
     <message>
         <source>This is not a BeerXML file.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Det här är inte en BeerXML-fil.</translation>
     </message>
     <message>
         <source>The value %1 for &quot;%2&quot; in %3 cannot be read in.  It should be a whole number between %4 and %5.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Värdet %1 för ”%2” i %3 kan inte läsas in. Det ska vara ett heltal mellan %4 och %5.</translation>
     </message>
     <message numerus="yes">
         <source>and %n more error(s) (see log file)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>och %n fel till (se loggfilen)</numerusform>
+            <numerusform>och %n fel till (se loggfilen)</numerusform>
         </translation>
     </message>
     <message>
         <source>Flag</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Boolesk</translation>
     </message>
     <message>
         <source>Burch&apos;s approximation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Burchs metod</translation>
     </message>
 </context>
 <context>
@@ -9525,35 +9546,35 @@ Räkna med en förlust på cirka %1 från jäsning till tappning. Det är det so
     </message>
     <message>
         <source>Total Fermentables</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Total mängd jäsbara råvaror</translation>
     </message>
     <message>
         <source>At the end of the boil, you should have %1 wort, with a gravity of %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">När koket är klart bör du ha %1 vört med densiteten %2.</translation>
     </message>
     <message>
         <source>You should now have %1 wort, with a gravity of %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Du bör nu ha %1 vört med densiteten %2.</translation>
     </message>
     <message>
         <source> (This will be %1 once extract and/or sugar is added.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"> (Den blir %1 när extrakt och/eller socker har tillsatts.)</translation>
     </message>
     <message>
         <source>End-of-Boil Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Densitet vid kokets slut</translation>
     </message>
     <message>
         <source>Percentage reverse-osmosis water in top-up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Andel påfyllningsvatten renat med omvänd osmos</translation>
     </message>
     <message>
         <source>Pre-Fermentation Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Påfyllningsvatten före jäsning</translation>
     </message>
     <message>
         <source>Pre-Boil Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Påfyllningsvatten före kok</translation>
     </message>
     <message>
         <source>Brewhouse Efficiency</source>
@@ -9561,7 +9582,7 @@ Räkna med en förlust på cirka %1 från jäsning till tappning. Det är det so
     </message>
     <message>
         <source>The percentage of the grain&apos;s potential sugar that ends up in the fermenter.  This allows for everything lost on the way there (eg in the mash tun and the kettle).  Extract, sugar, honey, etc are not included.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Den andel av spannmålens potentiella socker som hamnar i jäskärlet. Här räknas allt som går förlorat på vägen dit (t.ex. i mäskkärlet och kokkärlet). Extrakt, socker, honung osv. ingår inte.</translation>
     </message>
 </context>
 <context>
@@ -10367,23 +10388,23 @@ Räkna med en förlust på cirka %1 från jäsning till tappning. Det är det so
     </message>
     <message>
         <source>Grain in mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Spannmål i mäsken</translation>
     </message>
     <message>
         <source>Total:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Totalt:</translation>
     </message>
     <message>
         <source>Grain in mash:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Spannmål i mäsken:</translation>
     </message>
     <message>
         <source>Total water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Total mängd vatten</translation>
     </message>
     <message>
         <source>Total water:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Total mängd vatten:</translation>
     </message>
 </context>
 <context>
@@ -10491,43 +10512,43 @@ Räkna med en förlust på cirka %1 från jäsning till tappning. Det är det so
     <message numerus="yes">
         <source>%n recipe(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n recept</numerusform>
+            <numerusform>%n recept</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n snapshot(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n ögonblicksbild</numerusform>
+            <numerusform>%n ögonblicksbilder</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n brew log(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n bryggdagbok</numerusform>
+            <numerusform>%n bryggdagböcker</numerusform>
         </translation>
     </message>
     <message>
         <source>%1 and %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 och %2</translation>
     </message>
     <message>
         <source>%1, %2 and %3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1, %2 och %3</translation>
     </message>
     <message>
         <source>Deleting this recipe also deletes %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">När receptet tas bort försvinner även %1.</translation>
     </message>
     <message>
         <source>Deleting this folder also deletes %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">När mappen tas bort försvinner även %1.</translation>
     </message>
     <message>
         <source>%1 (%2 dry hop)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 (varav %2 torrhumle)</translation>
     </message>
 </context>
 <context>
@@ -10693,11 +10714,11 @@ Räkna med en förlust på cirka %1 från jäsning till tappning. Det är det so
     </message>
     <message>
         <source>The recipe will be scaled to match the batch size of the selected equipment and the new brewhouse efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Receptet räknas om till den valda utrustningens satsstorlek och det nya brygghusutbytet</translation>
     </message>
     <message>
         <source>New Brewhouse Efficiency (%)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nytt brygghusutbyte (%)</translation>
     </message>
 </context>
 <context>
@@ -10716,7 +10737,7 @@ Räkna med en förlust på cirka %1 från jäsning till tappning. Det är det so
     </message>
     <message>
         <source>This wizard will help you scale a recipe to another batch size and/or brewhouse efficiency.  Select the equipment that has the new batch size, enter the new brewhouse efficiency, and the wizard will scale the recipe ingredients automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Guiden hjälper dig att anpassa ett recept till en annan satsstorlek och/eller ett annat brygghusutbyte. Välj den utrustning som har den nya satsstorleken och ange det nya brygghusutbytet, så räknar guiden automatiskt om receptets ingredienser.</translation>
     </message>
 </context>
 <context>
@@ -10747,7 +10768,7 @@ Räkna med en förlust på cirka %1 från jäsning till tappning. Det är det so
     </message>
     <message>
         <source>Brewhouse efficiency needs to be more than 0% and no more than 100%.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Brygghusutbytet måste vara högre än 0 % och högst 100 %.</translation>
     </message>
 </context>
 <context>
@@ -10930,19 +10951,19 @@ Räkna med en förlust på cirka %1 från jäsning till tappning. Det är det so
     </message>
     <message>
         <source>Includes stock of %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Inklusive lager av %1</translation>
     </message>
     <message>
         <source>Always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Finns alltid hemma</translation>
     </message>
     <message>
         <source>This ingredient is set to &quot;Assume always on hand&quot;, so we don&apos;t track stock of it and assume you always have enough.  You can change this in the ingredient editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Den här ingrediensen är inställd på ”Anta att den alltid finns hemma”, så lagret av den följs inte och du antas alltid ha tillräckligt. Du kan ändra detta när du redigerar ingrediensen.</translation>
     </message>
     <message>
         <source>Matching ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ingredienser matchas efter namn</translation>
     </message>
 </context>
 <context>
@@ -11756,26 +11777,26 @@ Räkna med en förlust på cirka %1 från jäsning till tappning. Det är det so
     </message>
     <message>
         <source>Locked: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Låsta: %1</translation>
     </message>
     <message>
         <source>Used in recipes: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Används i recept: %1</translation>
     </message>
     <message>
         <source>Cannot delete this folder, as the following cannot be deleted:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mappen kan inte tas bort eftersom följande inte kan tas bort:</translation>
     </message>
     <message numerus="yes">
         <source>%1 and %n other(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%1 och %n till</numerusform>
+            <numerusform>%1 och %n till</numerusform>
         </translation>
     </message>
     <message>
         <source>Cannot delete folder</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mappen kan inte tas bort</translation>
     </message>
 </context>
 <context>
@@ -12133,11 +12154,11 @@ Räkna med en förlust på cirka %1 från jäsning till tappning. Det är det so
     </message>
     <message>
         <source>The recipe has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor) or, if there isn&apos;t one, set the pre-boil volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Receptet innehåller inget vatten att tillsätta salter i. Ställ först in mäsken (t.ex. med Autojustera i mäskredigeraren) eller, om det inte finns någon, ange volymen före kok.</translation>
     </message>
     <message>
         <source>There is no mash, so the salts go in the kettle.  Any minerals already in malt extract are not included, as manufacturers don&apos;t usually say what they are.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Det finns ingen mäsk, så salterna tillsätts i kokkärlet. Mineraler som redan finns i maltextrakt räknas inte med, eftersom tillverkarna sällan anger vilka de är.</translation>
     </message>
 </context>
 <context>
@@ -12488,7 +12509,7 @@ Räkna med en förlust på cirka %1 från jäsning till tappning. Det är det so
     </message>
     <message>
         <source>Cells Per Packet (Billions)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Celler per förpackning (miljarder)</translation>
     </message>
 </context>
 <context>
@@ -13149,51 +13170,51 @@ Räkna med en förlust på cirka %1 från jäsning till tappning. Det är det so
     </message>
     <message>
         <source>Gravity of the wort in the kettle before the boil (after adding any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vörtens densitet i kokkärlet före koket (efter eventuellt påfyllningsvatten)</translation>
     </message>
     <message>
         <source>Volume of wort in the kettle before the boil (including any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vörtvolym i kokkärlet före koket (inklusive eventuellt påfyllningsvatten)</translation>
     </message>
     <message>
         <source>Pre-boil top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Påfyllningsvatten före kok</translation>
     </message>
     <message>
         <source>Water added after the mash and before the boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vatten som tillsätts efter mäskningen och före koket</translation>
     </message>
     <message>
         <source>Gravity of the wort in the fermenter (after adding any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vörtens densitet i jäskärlet (efter eventuellt påfyllningsvatten)</translation>
     </message>
     <message>
         <source>Volume of wort in the kettle after the boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vörtvolym i kokkärlet efter koket</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Påfyllningsvatten före jäsning</translation>
     </message>
     <message>
         <source>Water added after the boil and before fermentation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vatten som tillsätts efter koket och före jäsningen</translation>
     </message>
     <message>
         <source>Volume of wort in the fermenter (including any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vörtvolym i jäskärlet (inklusive eventuellt påfyllningsvatten)</translation>
     </message>
     <message>
         <source>Expected ABV, based on recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Förväntad alkoholhalt (ABV) enligt receptet</translation>
     </message>
     <message>
         <source>Recipe ABV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Receptets alkoholhalt (ABV)</translation>
     </message>
     <message>
         <source>Projected ABV, based on measured OG and the attenuation expected from the recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beräknad alkoholhalt (ABV) utifrån uppmätt OG och den förjäsningsgrad som väntas enligt receptet</translation>
     </message>
 </context>
 <context>
@@ -13339,27 +13360,27 @@ Räkna med en förlust på cirka %1 från jäsning till tappning. Det är det so
     <name>brewReadyBeersWindow</name>
     <message>
         <source>Brew-Ready Beers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Öl klara att brygga</translation>
     </message>
     <message>
         <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Räkna med lager av andra ingredienser med samma namn (t.ex. räknas lager av ”Cascade (2)” som ”Cascade”). Det är användbart när recept som importerats från filer har egna kopior av ingredienserna.</translation>
     </message>
     <message>
         <source>Match ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Matcha ingredienser efter namn</translation>
     </message>
     <message>
         <source>Double-click a recipe to open it on its Stock Check tab.  To have an ingredient always treated as in stock, tick &quot;Assume always on hand&quot; in its editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dubbelklicka på ett recept för att öppna det på fliken Lagerkontroll. Markera ”Anta att den alltid finns hemma” när du redigerar en ingrediens om den alltid ska räknas som i lager.</translation>
     </message>
     <message>
         <source>Brew-Ready = recipes that can be brewed with stock on hand.  Other recipes show how many ingredients are missing.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Klart att brygga = recept som kan bryggas med det som finns i lager. För övriga recept visas hur många ingredienser som saknas.</translation>
     </message>
     <message>
         <source>Double-click a recipe to open it on its Stock Check tab.  Click a column heading to sort by that column.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dubbelklicka på ett recept för att öppna det på fliken Lagerkontroll. Klicka på en kolumnrubrik för att sortera efter den kolumnen.</translation>
     </message>
 </context>
 <context>
@@ -13803,7 +13824,7 @@ valfria kärl</translation>
     </message>
     <message>
         <source>How much bitterness you get from hops with this equipment, as a percentage of what the IBU formula predicts.  This should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.  You can also use it to fine-tune the calculated IBUs if you know (eg from lab measurements) that they are too high or too low for your brewery.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hur mycket beska du får ut av humlen med den här utrustningen, i procent av vad IBU-formeln förutsäger. Värdet bör vara 100 % för satser under 20 gallon men kan vara högre (200 % eller mer) för utrustning avsedd för mycket stora satser. Du kan också använda det för att finjustera de beräknade IBU-värdena om du vet (t.ex. från laboratoriemätningar) att de är för höga eller för låga för ditt bryggeri.</translation>
     </message>
 </context>
 <context>
@@ -14186,11 +14207,11 @@ valfria kärl</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Anta att den alltid finns hemma</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Markera om du alltid har tillräckligt av ingrediensen hemma, så att lagret inte behöver följas (t.ex. vattensalter som du alltid har gott om). Fliken Lagerkontroll och fönstret ”Öl klara att brygga” kommer då aldrig att säga att du behöver köpa den.</translation>
     </message>
 </context>
 <context>
@@ -14775,11 +14796,11 @@ valfria kärl</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Anta att den alltid finns hemma</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Markera om du alltid har tillräckligt av ingrediensen hemma, så att lagret inte behöver följas (t.ex. vattensalter som du alltid har gott om). Fliken Lagerkontroll och fönstret ”Öl klara att brygga” kommer då aldrig att säga att du behöver köpa den.</translation>
     </message>
 </context>
 <context>
@@ -15882,15 +15903,15 @@ valfria kärl</translation>
     </message>
     <message>
         <source>Into fermenter:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Till jäskärlet:</translation>
     </message>
     <message>
         <source>The beer you can expect to package: the target volume, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Så mycket öl kan du räkna med att tappa: målvolymen minus det som blir kvar i jäskärlet (även i humlen vid torrhumling) och i eventuella lagrings- eller tappningskärl</translation>
     </message>
     <message>
         <source>Into bottles/kegs:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Till flaskor/fat:</translation>
     </message>
     <message>
         <source>Kettle top-up water</source>
@@ -15898,68 +15919,69 @@ valfria kärl</translation>
     </message>
     <message>
         <source>Volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Den volym du vill ha i jäskärlet. OG, IBU och färg beräknas utifrån den</translation>
     </message>
     <message>
         <source>How much beer you can expect to package.
 (Target volume minus what&apos;s left in the fermenter and in any aging/packaging vessels.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hur mycket öl du kan räkna med att tappa.
+(Målvolymen minus det som blir kvar i jäskärlet och i eventuella lagrings-/tappningskärl.)</translation>
     </message>
     <message>
         <source>Brew-Ready Beers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Öl klara att brygga</translation>
     </message>
     <message>
         <source>Brew-Ready Beers: recipes for the ingredients you have on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Öl klara att brygga: recept för de ingredienser du har hemma</translation>
     </message>
     <message>
         <source>Total Grain Bill</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Total mängd spannmål</translation>
     </message>
     <message>
         <source>Total weight of everything on the Fermentables tab below, including any sugars and extracts</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Totalvikt för allt på fliken Jäsbara råvaror nedan, inklusive socker och extrakt</translation>
     </message>
     <message>
         <source>Grain in Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Spannmål i mäsken</translation>
     </message>
     <message>
         <source>Weight of grain in the mash, including flaked cereals, rice hulls, etc, but not sugars and extracts.  This is what the mash water is worked out from</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vikt för spannmålen i mäsken, inklusive flingor, risskal osv., men inte socker och extrakt. Mäskvattnet beräknas utifrån den</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Påfyllningsvatten före jäsning</translation>
     </message>
     <message>
         <source>Water added between boil and fermentation to make up the batch size.  Blank means none.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vatten som tillsätts mellan kok och jäsning för att nå satsstorleken. Tomt betyder inget.</translation>
     </message>
     <message>
         <source>Pre-boil top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Påfyllningsvatten före kok</translation>
     </message>
     <message>
         <source>Water added between mash (if any) and boil.  Blank means none (or enough to give the pre-boil volume for a recipe without a mash).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vatten som tillsätts mellan mäskning (om sådan görs) och kok. Tomt betyder inget (eller så mycket som krävs för att nå volymen före kok i ett recept utan mäskning).</translation>
     </message>
     <message>
         <source>Pre-Boil SG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SG före kok</translation>
     </message>
     <message>
         <source>End-of-Boil SG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SG vid kokets slut</translation>
     </message>
     <message>
         <source>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vörtens densitet i kokkärlet när koket är klart. Den skiljer sig från OG på grund av vatten och/eller socker som tillsätts senare</translation>
     </message>
     <message>
         <source>Brewhouse Efficienc&amp;y</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Brygghusutbyte</translation>
     </message>
 </context>
 <context>
@@ -16217,7 +16239,7 @@ valfria kärl</translation>
     </message>
     <message>
         <source>This is an old setting that still works, but might be retired in a future version of the software.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Det här är en äldre inställning som fortfarande fungerar men som kan tas bort i en framtida version av programmet.</translation>
     </message>
 </context>
 <context>
@@ -16586,11 +16608,11 @@ valfria kärl</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Anta att den alltid finns hemma</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Markera om du alltid har tillräckligt av ingrediensen hemma, så att lagret inte behöver följas (t.ex. vattensalter som du alltid har gott om). Fliken Lagerkontroll och fönstret ”Öl klara att brygga” kommer då aldrig att säga att du behöver köpa den.</translation>
     </message>
 </context>
 <context>
@@ -16903,63 +16925,63 @@ valfria kärl</translation>
     </message>
     <message>
         <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Om utbytet blir högre eller lägre än väntat hjälper verktyget dig att korrigera startdensiteten (OG).</translation>
     </message>
     <message>
         <source>Take the gravity and volume after adding any pre-boil top-up water, and after stirring it in well.  The tool allows for what the boil evaporates, for wort left behind in the kettle, and for any extract or sugar in the recipe that you have not added yet.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mät densiteten och volymen efter att du har tillsatt eventuellt påfyllningsvatten före kok och rört om ordentligt. Verktyget tar hänsyn till det som avdunstar under koket, till vört som blir kvar i kokkärlet och till extrakt eller socker i receptet som du ännu inte har tillsatt.</translation>
     </message>
     <message>
         <source>Measured pre-boil volume (including any pre-boil top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Uppmätt volym före kok (inklusive eventuellt påfyllningsvatten före kok)</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Påfyllningsvatten före jäsning</translation>
     </message>
     <message>
         <source>Water you are planning to add after the boil and before fermentation.  From current recipe, but you can change it here</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vatten som du tänker tillsätta efter koket och före jäsningen. Hämtas från det aktuella receptet, men du kan ändra det här</translation>
     </message>
     <message>
         <source>End-of-Boil Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Densitet vid kokets slut</translation>
     </message>
     <message>
         <source>What the gravity in the kettle should be at the end of the boil, before adding the pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Den densitet som bör uppnås i kokkärlet vid kokets slut, innan påfyllningsvattnet före jäsning tillsätts</translation>
     </message>
     <message>
         <source>Estimated amount of wort in the fermenter after correction</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Uppskattad mängd vört i jäskärlet efter korrigering</translation>
     </message>
     <message>
         <source>Remedy: Change Pre-Fermentation Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Åtgärd: Ändra påfyllningsvattnet före jäsning</translation>
     </message>
     <message>
         <source>Total to Add</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Totalt att tillsätta</translation>
     </message>
     <message>
         <source>Amount of water to add before fermentation, instead of what you had planned</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mängd vatten att tillsätta före jäsningen i stället för den planerade mängden</translation>
     </message>
     <message>
         <source>Amount of Sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mängd socker</translation>
     </message>
     <message>
         <source>Amount of table sugar (sucrose) to add to the boil, if not using DME</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mängd strösocker (sackaros) att tillsätta i koket, om du inte använder torrt maltextrakt (DME)</translation>
     </message>
     <message>
         <source>OR Amount of DME</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ELLER mängd DME</translation>
     </message>
     <message>
         <source>Amount of dry malt extract to add to the boil, if not using sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mängd torrt maltextrakt (DME) att tillsätta i koket, om du inte använder socker</translation>
     </message>
 </context>
 <context>
@@ -17294,7 +17316,7 @@ Endast mIBU och SMPH beräknar beska från humle som tillsätts efter koket (t.e
     </message>
     <message>
         <source>Location</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Plats</translation>
     </message>
     <message>
         <source>Boiling Point of Water</source>
@@ -17302,7 +17324,7 @@ Endast mIBU och SMPH beräknar beska från humle som tillsätts efter koket (t.e
     </message>
     <message>
         <source>The temperature at which water boils where you brew.  This is 100°C (212°F) at sea level, but is about 1°C (1.8°F) lower for every 300 m (1,000 ft) above that.  It limits how hot your mash water can be, and, in the SMPH formula, affects how much bitterness you get from hops in the boil.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Den temperatur där vatten kokar på platsen där du brygger. Den är 100 °C (212 °F) vid havsnivån men sjunker med ungefär 1 °C (1,8 °F) för varje 300 m (1 000 fot) uppåt. Den begränsar hur varmt mäskvattnet kan vara och påverkar i SMPH-formeln hur mycket beska du får från humlen under koket.</translation>
     </message>
     <message>
         <source>&lt;qt&gt;
@@ -17312,7 +17334,13 @@ Endast mIBU och SMPH beräknar beska från humle som tillsätts efter koket (t.e
   &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
   provide a translation&lt;/a&gt; so that your friends can use Brewken!
 &lt;/qt&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&lt;qt&gt;
+   &lt;b&gt;Kan du ett annat språk?&lt;/b&gt;
+   &lt;br&gt;&lt;br&gt;
+   Eller vill du förbättra en översättning? Hjälp oss och
+  &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
+  bidra med en översättning&lt;/a&gt; så att dina vänner kan använda Brewken!
+&lt;/qt&gt;</translation>
     </message>
     <message>
         <source>How bitterness (IBUs) is estimated from the recipe&apos;s hop additions.
@@ -17326,7 +17354,17 @@ Endast mIBU och SMPH beräknar beska från humle som tillsätts efter koket (t.e
  • Mosher: separate utilization tables for whole hops and pellets, based on boil time and wort gravity.
  • Burch: 5% below 15 minutes, 10% from 15 to below 45 minutes, then a jump to 29% at 45 minutes; 5% for dry hops.
 Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels, SMPH and Mosher, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Så beräknas beskan (IBU) utifrån receptets humlegivor.
+ • Tinseth är den vanligaste formeln. Den tar hänsyn till koktiden och vörtens densitet.
+ • Rager är en äldre formel som i regel ger högre IBU-värden än Tinseth.
+ • Noonan kommer från Greg Noonans ”New Brewing Lager Beer”.
+ • Garetz kommer från Mark Garetz ”Using Hops”. Formeln tar hänsyn till stora humlegivor och ger i regel lägre IBU-värden. Vid högst 10 minuters kok räknar den inte med någon beska.
+ • Daniels kommer från Ray Daniels ”Designing Great Beers”. Formeln använder olika värden för pellets och hela humlekottar.
+ • mIBU är John-Paul Hosoms vidareutveckling av Tinseth och räknar även med beska från humle i varm vört efter koket.
+ • SMPH är Hosoms detaljerade modell som även tar hänsyn till oxiderade alfasyror, polyfenoler, humlemängd, vörtens pH och jästens flockulering.
+ • Mosher använder separata utnyttjandetabeller för hela kottar och pellets, baserade på koktid och vörtens densitet.
+ • Burch ger 5 % under 15 minuter, 10 % från 15 till under 45 minuter och därefter ett hopp till 29 % vid 45 minuter; 5 % för torrhumling.
+Endast mIBU och SMPH beräknar IBU för humlegivor vid whirlpool och hop stand. Då används stegen efter koket i kokprofilen. Alla formler utom Garetz, Daniels, SMPH och Mosher utgår från att pellets ger 10 % högre IBU-värde än hela humlekottar och att puckar ger 2 % högre värde.</translation>
     </message>
     <message>
         <source>Brewhouse Efficiency</source>
@@ -17334,7 +17372,7 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Default brewhouse efficiency to set on new recipes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Förvalt brygghusutbyte för nya recept</translation>
     </message>
 </context>
 <context>
@@ -17909,15 +17947,15 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>% RO in Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">RO i påfyllning (%)</translation>
     </message>
     <message>
         <source>How much of the top-up water (pre-boil and pre-fermentation) is reverse osmosis water.  The rest is the base profile.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hur stor del av påfyllningsvattnet (före kok och före jäsning) som är renat med omvänd osmos. Resten är basprofilen.</translation>
     </message>
     <message>
         <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.  Top-up water is assumed not to be treated before it is added.  In a recipe without a mash, water agents go in the kettle.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Så här tillsätter du salter och syra i bryggvattnet. Om du behandlar allt vatten (mäskvatten och lakvatten) tillsammans vid bryggstart tillsätts varje medel i hela vattenmängden. Om du behandlar mäskvatten och lakvatten separat avgör inställningen för varje giva var medlet tillsätts. ”Mäskning” utan angivet steg eller med ett annat steg än ett laksteg avser mäskvattnet. ”Mäskning” med ett laksteg avser lakvattnet och ”Kok” avser kokkärlet. Vattnets slutprofil blir densamma i båda fallen, men bara det som tillsätts i mäskvattnet påverkar mäskens pH. Vid separat behandling fördelar Autojustera varje salt mellan mäskvattnet och lakvattnet i proportion till vattenmängderna. Påfyllningsvatten antas inte behandlas innan det tillsätts. I ett recept utan mäskning tillsätts vattentillsatserna i kokkärlet.</translation>
     </message>
 </context>
 <context>
@@ -18090,11 +18128,11 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Räkna med lager av andra ingredienser med samma namn (t.ex. räknas lager av ”Cascade (2)” som ”Cascade”). Det är användbart när recept som importerats från filer har egna kopior av ingredienserna.</translation>
     </message>
     <message>
         <source>Match ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Matcha ingredienser efter namn</translation>
     </message>
 </context>
 <context>
@@ -19250,19 +19288,19 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Anta att den alltid finns hemma</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Markera om du alltid har tillräckligt av ingrediensen hemma, så att lagret inte behöver följas (t.ex. vattensalter som du alltid har gott om). Fliken Lagerkontroll och fönstret ”Öl klara att brygga” kommer då aldrig att säga att du behöver köpa den.</translation>
     </message>
     <message>
         <source>Cells Per Packet (Billions)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Celler per förpackning (miljarder)</translation>
     </message>
     <message>
         <source>How many billion viable cells the producer says are in one packet.  If they only say how many there are per gram or per milliliter, multiply that by the packet size.  The pitch rate calculator uses this to work out how many packets you need.  Leave blank if not known.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hur många miljarder livsdugliga celler det finns i en förpackning enligt tillverkaren. Om bara antalet per gram eller milliliter anges multiplicerar du det med förpackningens storlek. Verktyget Beräkna jästgiva använder värdet för att räkna ut hur många förpackningar du behöver. Lämna tomt om det är okänt.</translation>
     </message>
 </context>
 </TS>

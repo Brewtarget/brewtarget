@@ -17431,7 +17431,7 @@ Solo mIBU y SMPH dan IBU para las adiciones en whirlpool y hop stand, usando los
     <name>primingDialog</name>
     <message>
         <source>Priming Calculator</source>
-        <translation>Calculadora para Botellar</translation>
+        <translation type="unfinished">Calculadora para Embotellar</translation>
     </message>
     <message>
         <source>Input</source>
@@ -18520,7 +18520,7 @@ Solo mIBU y SMPH dan IBU para las adiciones en whirlpool y hop stand, usando los
     </message>
     <message>
         <source>Strike Water Temperature</source>
-        <translation>Golpe de temperatura del agua</translation>
+        <translation type="unfinished">Temperatura del agua de empaste</translation>
     </message>
     <message>
         <source>Volume to add</source>

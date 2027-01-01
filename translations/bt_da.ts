@@ -87,29 +87,29 @@ Højreklik for at vælge enheder.</translation>
     <message>
         <source>line %1, %2: %3</source>
         <extracomment>%1 is a line number. %2 and %3 are the names of XML tags.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">linje %1, %2: %3</translation>
     </message>
     <message>
         <source>line %1, %2 “%3”: %4</source>
         <extracomment>%1 is a line number. %2 and %4 are the names of XML tags. %3 is, eg, the name of a hop.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">linje %1, %2 “%3”: %4</translation>
     </message>
     <message>
         <source>Some values in the file do not look right, so have been changed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nogle værdier i filen ser ikke rigtige ud og er derfor blevet ændret</translation>
     </message>
     <message>
         <source>Some values in the file are not valid, so have been ignored</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nogle værdier i filen er ikke gyldige og er derfor blevet ignoreret</translation>
     </message>
     <message>
         <source>Unnamed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Unavngivet</translation>
     </message>
     <message>
         <source>%1 packet(s)</source>
         <extracomment>Eg &quot;1 → 1 packet(s)&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 pakke(r)</translation>
     </message>
 </context>
 <context>
@@ -356,15 +356,15 @@ Højreklik for at vælge enheder.</translation>
     </message>
     <message>
         <source>Total Grain Bill</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Samlet kornmængde</translation>
     </message>
     <message>
         <source>Grain in Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Malt i mæskning</translation>
     </message>
     <message>
         <source>Total Hops</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Humle i alt</translation>
     </message>
     <message>
         <source>Total Mash Water</source>
@@ -745,50 +745,50 @@ Højreklik for at vælge enheder.</translation>
     </message>
     <message>
         <source>Planned ABV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tilsigtet alkoholvolumenprocent (ABV)</translation>
     </message>
     <message>
         <source>Projected Top-Up Water (Pre-Fermentation)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Planlagt opfyldningsvand (før gæring)</translation>
     </message>
     <message>
         <source>Projected Top-Up Water (Pre-Boil)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Planlagt opfyldningsvand (før kogning)</translation>
     </message>
     <message>
         <source>Top-Up Water (Pre-Fermentation)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Opfyldningsvand (før gæring)</translation>
     </message>
     <message>
         <source>Top-Up Water (Pre-Boil)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Opfyldningsvand (før kogning)</translation>
     </message>
     <message>
         <source>Grain to Kettle Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Effektivitet fra malt til kogekar</translation>
     </message>
     <message>
         <source>Projected Brewhouse Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Planlagt bryghuseffektivitet</translation>
     </message>
     <message>
         <source>This is an all-extract or predominantly-extract brew, so brewhouse efficiency isn&apos;t a meaningful measure.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dette er et bryg udelukkende eller overvejende med ekstrakt, så bryghuseffektivitet er ikke et meningsfuldt mål.</translation>
     </message>
 </context>
 <context>
     <name>BrewLogWidget</name>
     <message>
         <source>Lower than expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lavere end forventet.</translation>
     </message>
     <message>
         <source>As expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Som forventet.</translation>
     </message>
     <message>
         <source>Higher than expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Højere end forventet.</translation>
     </message>
     <message>
         <source>N/A</source>
@@ -822,31 +822,31 @@ Højreklik for at vælge enheder.</translation>
     <name>BrewReadyBeersTableModel</name>
     <message>
         <source>Can&apos;t tell</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kan ikke afgøres</translation>
     </message>
     <message>
         <source>Missing ingredients</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Manglende ingredienser</translation>
     </message>
     <message>
         <source>Uses stock past best before date: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bruger lager, der har overskredet bedst før-datoen: %1</translation>
     </message>
     <message>
         <source>Waiting for orders: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Venter på bestillinger: %1</translation>
     </message>
     <message>
         <source>Stock measured differently from recipe: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lager målt på en anden måde end i opskriften: %1</translation>
     </message>
     <message>
         <source>%1: buy %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1: køb %2</translation>
     </message>
     <message>
         <source>Some of the stock needed is past its best before date.  If you don&apos;t want to use it, you can mark it as disposed of in the inventory.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Noget af det nødvendige lager har overskredet bedst før-datoen.  Hvis du ikke vil bruge det, kan du markere det som kasseret i lageret.</translation>
     </message>
     <message>
         <source>Recipe</source>
@@ -854,30 +854,30 @@ Højreklik for at vælge enheder.</translation>
     </message>
     <message>
         <source>Style</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Stilart</translation>
     </message>
     <message>
         <source>Missing Ingredients</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Manglende ingredienser</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Notater</translation>
     </message>
     <message>
         <source>Yes</source>
         <extracomment>Answer to &quot;Brew-Ready?&quot; when there is enough of everything in stock</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ja</translation>
     </message>
     <message>
         <source>When orders arrive</source>
         <extracomment>Answer to &quot;Brew-Ready?&quot; when there will be enough of everything in stock once orders arrive</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Når bestillinger ankommer</translation>
     </message>
     <message>
         <source>?</source>
         <extracomment>Answer to &quot;Brew-Ready?&quot; when we can&apos;t tell if there&apos;s enough because stock is measured differently</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">?</translation>
     </message>
     <message>
         <source>No</source>
@@ -886,36 +886,36 @@ Højreklik for at vælge enheder.</translation>
     </message>
     <message>
         <source>Brew-ready</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Klar til brygning</translation>
     </message>
     <message>
         <source>Brew-ready once orders arrive</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Klar til brygning, når bestillinger ankommer</translation>
     </message>
     <message>
         <source>There is enough of every ingredient in stock.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Der er nok af alle ingredienser på lager.</translation>
     </message>
     <message>
         <source>There will be enough of every ingredient in stock once the orders you have placed arrive.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Der er nok af alle ingredienser på lager, når de bestillinger, du har afgivet, ankommer.</translation>
     </message>
     <message>
         <source>Can&apos;t tell, because stock of some ingredients is measured differently from the recipe (eg by volume rather than by weight).  See Notes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kan ikke afgøres, fordi lageret af nogle ingredienser er målt på en anden måde end i opskriften (fx efter volumen i stedet for masse).  Se Notater.</translation>
     </message>
     <message>
         <source>Some ingredients need to be bought.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nogle ingredienser skal købes.</translation>
     </message>
     <message>
         <source>Brew-Ready?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Klar til brygning?</translation>
     </message>
     <message>
         <source># Missing</source>
         <extracomment>Column heading for the number of ingredients missing. &quot;#&quot; is short for &quot;Number&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Antal mangler</translation>
     </message>
 </context>
 <context>
@@ -1468,28 +1468,31 @@ Højreklik for at vælge enheder.</translation>
     </message>
     <message>
         <source>Cannot merge locked records</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kan ikke kombinere låste poster</translation>
     </message>
     <message>
         <source>Merging deletes all but one of the selected records, and locked records cannot be deleted.  So, no more than one of the records can be locked.
 
 The following are locked:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Når poster kombineres, slettes alle de valgte poster undtagen én, og låste poster kan ikke slettes.  Derfor må højst én af posterne være låst.
+
+Følgende er låst:
+%1</translation>
     </message>
     <message>
         <source>Unsaved changes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ændringer, der ikke er gemt</translation>
     </message>
     <message>
         <source>You have unsaved changes to &quot;%1&quot; in another window.  Please save or cancel them before merging.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Du har ændringer i &quot;%1&quot; i et andet vindue, der ikke er gemt.  Gem eller annuller dem, før du kombinerer.</translation>
     </message>
     <message numerus="yes">
         <source>The %n selected %1 records are identical.  Merge into one record?  NB: This cannot be undone, and will clear the undo history.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Den valgte %1-post (%n) er identisk.  Kombiner til én post?  NB: Dette kan ikke fortrydes og rydder fortryd-historikken.</numerusform>
+            <numerusform>De %n valgte %1-poster er identiske.  Kombiner dem til én post?  NB: Dette kan ikke fortrydes og rydder fortryd-historikken.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -2942,7 +2945,12 @@ Please:
    1. Close %1
    2. Fix the problem with the database (eg the disk might be full, or the database server might not be reachable)
    3. Restart %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 kunne ikke gemme noget i sin database.  Det betyder, at det, du ser på skærmen, måske ikke svarer til det, der er gemt i databasen, og at yderligere ændringer måske ikke bliver gemt.
+
+Gør følgende:
+   1. Luk %1
+   2. Løs problemet med databasen (fx kan disken være fuld, eller databaseserveren kan være utilgængelig)
+   3. Genstart %1</translation>
     </message>
     <message>
         <source>Database Failure</source>
@@ -2950,13 +2958,15 @@ Please:
     </message>
     <message>
         <source>Log file may contain more details.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Logfilen indeholder måske flere oplysninger.</translation>
     </message>
     <message>
         <source>Connected to database &quot;%1&quot; OK, but user &quot;%2&quot; does not have permission to create tables in it.
 
 The simplest way to fix this is usually to make &quot;%2&quot; the owner of the database.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Forbindelsen til databasen &quot;%1&quot; er i orden, men brugeren &quot;%2&quot; har ikke tilladelse til at oprette tabeller i den.
+
+Den enkleste løsning er som regel at gøre &quot;%2&quot; til ejer af databasen.</translation>
     </message>
 </context>
 <context>
@@ -4509,7 +4519,7 @@ Hvis du har et tal i point pr. pund pr. gallon (PPG), skal du dividere det med 1
     </message>
     <message>
         <source>original gravity (before any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">startmassefylde (før eventuelt opfyldningsvand)</translation>
     </message>
 </context>
 <context>
@@ -4554,7 +4564,7 @@ Hvis du har et tal i point pr. pund pr. gallon (PPG), skal du dividere det med 1
     <name>IndicateAlwaysOnHand</name>
     <message>
         <source>Assumed always on-hand (ie ignore inventory)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Antages altid at være på lager (dvs. ignorer lageret)</translation>
     </message>
 </context>
 <context>
@@ -4580,7 +4590,7 @@ Hvis du har et tal i point pr. pund pr. gallon (PPG), skal du dividere det med 1
     </message>
     <message>
         <source>Assume Always On Hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Antag altid på lager</translation>
     </message>
 </context>
 <context>
@@ -5198,63 +5208,63 @@ Hvis du har brug for hjælp, bedes du åbne en sag (issue) på %1</translation>
     </message>
     <message>
         <source>Calculated volume into fermenter: from mash water, top-up water, boil-off and kettle losses.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beregnet volumen til gæringsbeholder: ud fra mæskevand, opfyldningsvand, fordampning og tab i kogekarret.</translation>
     </message>
     <message>
         <source>⚠ Less than the stated target for the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">⚠ Mindre end opskriftens angivne mål.</translation>
     </message>
     <message>
         <source>⚠ More than the stated target for the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">⚠ Mere end opskriftens angivne mål.</translation>
     </message>
     <message>
         <source>Check pre-boil volume, top-up water and mash water.  (Auto-Adjust in Mash Editor sets mash water to give pre-boil volume.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kontrollér volumen før kogning, opfyldningsvand og mæskevand.  (Autojuster i mæskeeditoren indstiller mæskevandet, så volumen før kogning opnås.)</translation>
     </message>
     <message>
         <source>Check pre-boil volume and top-up water.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kontrollér volumen før kogning og opfyldningsvand.</translation>
     </message>
     <message>
         <source>%1 at %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ved %2</translation>
     </message>
     <message>
         <source>Strike water: %1 (suggested: %2)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Indmæskningsvand: %1 (forslag: %2)</translation>
     </message>
     <message>
         <source>Strike water: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Indmæskningsvand: %1</translation>
     </message>
     <message>
         <source>Suggested strike water: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Foreslået indmæskningsvand: %1</translation>
     </message>
     <message>
         <source>The water for the first step of the mash.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vandet til det første trin i mæskningen.</translation>
     </message>
     <message>
         <source>The suggestion is based on the grain, equipment and mash thickness.  To use it, click Auto-Adjust in the Mash Editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Forslaget er baseret på malten, udstyret og mæsketykkelsen.  Klik på Autojuster i mæskeeditoren for at bruge det.</translation>
     </message>
     <message>
         <source>Total: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Total: %1</translation>
     </message>
     <message>
         <source>Change Pre-Fermentation Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ændr opfyldning før gæring</translation>
     </message>
     <message>
         <source>Change Pre-Boil Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ændr opfyldning før kogning</translation>
     </message>
     <message>
         <source>Change Brewhouse Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ændr bryghuseffektivitet</translation>
     </message>
 </context>
 <context>
@@ -5921,63 +5931,64 @@ Vil du lave en kopi af denne mæskning til den opskrift, så du kan gøre dette 
     <name>MergeDialog</name>
     <message>
         <source>Merged</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kombineret</translation>
     </message>
     <message numerus="yes">
         <source>Will be used in %n recipe(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Vil blive brugt i %n opskrift</numerusform>
+            <numerusform>Vil blive brugt i %n opskrifter</numerusform>
         </translation>
     </message>
     <message>
         <source>
 Double-click to edit text fields</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">
+Dobbeltklik for at redigere tekstfelter</translation>
     </message>
     <message>
         <source>I am sure I want to do this</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jeg er sikker på, at jeg vil gøre dette</translation>
     </message>
     <message>
         <source>%1 of %2 fields differ between the two %3 records below.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 af %2 felter er forskellige i de to %3-poster nedenfor.</translation>
     </message>
     <message>
         <source>%1 of %2 fields differ between the %3 %4 records below.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 af %2 felter er forskellige i de %3 %4-poster nedenfor.</translation>
     </message>
     <message>
         <source>In each row, choose which value to use.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vælg i hver række, hvilken værdi der skal bruges.</translation>
     </message>
     <message>
         <source>As the first record is locked, its values will be used.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Da den første post er låst, bruges dens værdier.</translation>
     </message>
     <message>
         <source>NB: &lt;b&gt;Once done, this merge cannot be undone&lt;/b&gt;, and nor can any prior changes.  Please make sure you have a backup of your database first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">NB: &lt;b&gt;Når posterne er kombineret, kan det ikke fortrydes&lt;/b&gt;, og det kan tidligere ændringer heller ikke.  Sørg først for, at du har en sikkerhedskopi af din database.</translation>
     </message>
     <message>
         <source>Choose All</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vælg alle</translation>
     </message>
     <message>
         <source>Use Both</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Brug begge</translation>
     </message>
     <message>
         <source>Use All</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Brug alle</translation>
     </message>
     <message>
         <source>Join together the text from all the records</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sæt teksten fra alle posterne sammen</translation>
     </message>
     <message>
         <source>Merge</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kombiner</translation>
     </message>
 </context>
 <context>
@@ -6472,7 +6483,7 @@ Double-click to edit text fields</source>
     </message>
     <message>
         <source>With this volume, there would not be any wort left to go into the fermenter after the boil.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Med denne volumen ville der ikke være nogen urt tilbage til gæringsbeholderen efter kogningen.</translation>
     </message>
 </context>
 <context>
@@ -6759,11 +6770,11 @@ Double-click to edit text fields</source>
     </message>
     <message>
         <source>The boiling point of water should be between %1 and %2, so has not been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vands kogepunkt skal ligge mellem %1 og %2 og er derfor ikke ændret.</translation>
     </message>
     <message>
         <source>Please test the database connection before saving, or click Cancel to discard your changes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Test databaseforbindelsen, før du gemmer, eller klik på Annuller for at kassere dine ændringer.</translation>
     </message>
     <message>
         <source>Data transfer failed.
@@ -6773,7 +6784,13 @@ Double-click to edit text fields</source>
 %2 will carry on using your current database, and your settings have not been changed.  You can either fix the problem and try again, or click Cancel.
 
 There may be more details in the log file, in %3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dataoverførslen mislykkedes.
+
+%1
+
+%2 bliver ved med at bruge din nuværende database, og dine indstillinger er ikke ændret.  Du kan enten løse problemet og prøve igen eller klikke på Annuller.
+
+Der er måske flere oplysninger i logfilen, i %3</translation>
     </message>
     <message>
         <source>No Database</source>
@@ -6851,8 +6868,8 @@ There may be more details in the log file, in %3</source>
     <message numerus="yes">
         <source>With %1, that is %n packet(s).</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Med %1 er det %n pakke.</numerusform>
+            <numerusform>Med %1 er det %n pakker.</numerusform>
         </translation>
     </message>
 </context>
@@ -8403,40 +8420,44 @@ Logfil indeholder evt. flere detaljer.</translation>
         <source>There is already a database in %1.
 
 If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please move or rename that file first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Der er allerede en database i %1.
+
+Hvis du vil bruge de data, der allerede er der, så prøv igen, og svar Nej til at overføre dine data.  Ellers skal du først flytte eller omdøbe filen.</translation>
     </message>
     <message>
         <source>Database &quot;%1&quot; already contains %2 tables (perhaps from an earlier attempt to transfer your data).
 
 If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please use an empty database.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Databasen &quot;%1&quot; indeholder allerede %2 tabeller (måske fra et tidligere forsøg på at overføre dine data).
+
+Hvis du vil bruge de data, der allerede er der, så prøv igen, og svar Nej til at overføre dine data.  Ellers skal du bruge en tom database.</translation>
     </message>
     <message>
         <source>Could not open file %1 for reading: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kunne ikke åbne filen %1 til læsning: %2</translation>
     </message>
     <message>
         <source>This is not a BeerXML file.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dette er ikke en BeerXML-fil.</translation>
     </message>
     <message>
         <source>The value %1 for &quot;%2&quot; in %3 cannot be read in.  It should be a whole number between %4 and %5.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Værdien %1 for &quot;%2&quot; i %3 kan ikke læses ind.  Den skal være et heltal mellem %4 og %5.</translation>
     </message>
     <message numerus="yes">
         <source>and %n more error(s) (see log file)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>og %n fejl mere (se logfilen)</numerusform>
+            <numerusform>og %n fejl mere (se logfilen)</numerusform>
         </translation>
     </message>
     <message>
         <source>Flag</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Boolesk</translation>
     </message>
     <message>
         <source>Burch&apos;s approximation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Burchs approksimation</translation>
     </message>
 </context>
 <context>
@@ -9181,35 +9202,35 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Total Fermentables</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gærbare ingredienser i alt</translation>
     </message>
     <message>
         <source>At the end of the boil, you should have %1 wort, with a gravity of %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ved kogningens slutning bør du have %1 urt med en massefylde på %2.</translation>
     </message>
     <message>
         <source>You should now have %1 wort, with a gravity of %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Du bør nu have %1 urt med en massefylde på %2.</translation>
     </message>
     <message>
         <source> (This will be %1 once extract and/or sugar is added.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"> (Den bliver %1, når ekstrakt og/eller sukker er tilsat.)</translation>
     </message>
     <message>
         <source>End-of-Boil Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Massefylde ved kogningens slutning</translation>
     </message>
     <message>
         <source>Percentage reverse-osmosis water in top-up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Procentdel omvendt osmose-vand i opfyldning</translation>
     </message>
     <message>
         <source>Pre-Fermentation Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Opfyldningsvand før gæring</translation>
     </message>
     <message>
         <source>Pre-Boil Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Opfyldningsvand før kogning</translation>
     </message>
     <message>
         <source>Brewhouse Efficiency</source>
@@ -9217,7 +9238,7 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>The percentage of the grain&apos;s potential sugar that ends up in the fermenter.  This allows for everything lost on the way there (eg in the mash tun and the kettle).  Extract, sugar, honey, etc are not included.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Den procentdel af maltens potentielle sukker, der ender i gæringsbeholderen.  Der er taget højde for alt, hvad der går tabt undervejs (fx i mæskekarret og kogekarret).  Ekstrakt, sukker, honning osv. er ikke medregnet.</translation>
     </message>
 </context>
 <context>
@@ -9869,7 +9890,7 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Yes</source>
-        <translation>JaJa</translation>
+        <translation type="unfinished">Ja</translation>
     </message>
     <message>
         <source>No</source>
@@ -10109,23 +10130,23 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Grain in mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Malt i mæskning</translation>
     </message>
     <message>
         <source>Total:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Total:</translation>
     </message>
     <message>
         <source>Grain in mash:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Malt i mæskning:</translation>
     </message>
     <message>
         <source>Total water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vand i alt</translation>
     </message>
     <message>
         <source>Total water:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vand i alt:</translation>
     </message>
 </context>
 <context>
@@ -10258,43 +10279,43 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     <message numerus="yes">
         <source>%n recipe(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n opskrift</numerusform>
+            <numerusform>%n opskrifter</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n snapshot(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n øjebliksbillede</numerusform>
+            <numerusform>%n øjebliksbilleder</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n brew log(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n bryglog</numerusform>
+            <numerusform>%n bryglogge</numerusform>
         </translation>
     </message>
     <message>
         <source>%1 and %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 og %2</translation>
     </message>
     <message>
         <source>%1, %2 and %3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1, %2 og %3</translation>
     </message>
     <message>
         <source>Deleting this recipe also deletes %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Når denne opskrift slettes, slettes også %1.</translation>
     </message>
     <message>
         <source>Deleting this folder also deletes %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Når denne mappe slettes, slettes også %1.</translation>
     </message>
     <message>
         <source>%1 (%2 dry hop)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 (heraf %2 tørhumle)</translation>
     </message>
 </context>
 <context>
@@ -10496,11 +10517,11 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>The recipe will be scaled to match the batch size of the selected equipment and the new brewhouse efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Opskriften skaleres til det valgte udstyrs batchstørrelse og den nye bryghuseffektivitet</translation>
     </message>
     <message>
         <source>New Brewhouse Efficiency (%)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ny bryghuseffektivitet (%)</translation>
     </message>
 </context>
 <context>
@@ -10519,7 +10540,7 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>This wizard will help you scale a recipe to another batch size and/or brewhouse efficiency.  Select the equipment that has the new batch size, enter the new brewhouse efficiency, and the wizard will scale the recipe ingredients automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Denne guide hjælper dig med at skalere en opskrift til en anden batchstørrelse og/eller bryghuseffektivitet.  Vælg det udstyr, der har den nye batchstørrelse, og angiv den nye bryghuseffektivitet, så skalerer guiden opskriftens ingredienser automatisk.</translation>
     </message>
 </context>
 <context>
@@ -10550,7 +10571,7 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Brewhouse efficiency needs to be more than 0% and no more than 100%.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bryghuseffektiviteten skal være over 0% og højst 100%.</translation>
     </message>
 </context>
 <context>
@@ -10733,19 +10754,19 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Includes stock of %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Omfatter lager af %1</translation>
     </message>
     <message>
         <source>Always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Altid på lager</translation>
     </message>
     <message>
         <source>This ingredient is set to &quot;Assume always on hand&quot;, so we don&apos;t track stock of it and assume you always have enough.  You can change this in the ingredient editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Denne ingrediens er sat til &quot;Antag altid på lager&quot;, så vi holder ikke øje med lageret af den og antager, at du altid har nok.  Du kan ændre det, når du redigerer ingrediensen.</translation>
     </message>
     <message>
         <source>Matching ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ingredienser matches efter navn</translation>
     </message>
 </context>
 <context>
@@ -10919,7 +10940,7 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Disposed</source>
-        <translation>Forsvundet</translation>
+        <translation type="unfinished">Kasseret</translation>
     </message>
     <message>
         <source>Stock Use</source>
@@ -11556,26 +11577,26 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Locked: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Låst: %1</translation>
     </message>
     <message>
         <source>Used in recipes: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bruges i opskrifter: %1</translation>
     </message>
     <message>
         <source>Cannot delete this folder, as the following cannot be deleted:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Denne mappe kan ikke slettes, da følgende ikke kan slettes:</translation>
     </message>
     <message numerus="yes">
         <source>%1 and %n other(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%1 og %n mere</numerusform>
+            <numerusform>%1 og %n flere</numerusform>
         </translation>
     </message>
     <message>
         <source>Cannot delete folder</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mappen kan ikke slettes</translation>
     </message>
 </context>
 <context>
@@ -12042,11 +12063,11 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>The recipe has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor) or, if there isn&apos;t one, set the pre-boil volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Opskriften har intet vand, så der er intet at tilsætte salte til.  Opsæt mæskningen først (fx med Autojuster i mæskeeditoren), eller angiv volumen før kogning, hvis der ikke er nogen mæskning.</translation>
     </message>
     <message>
         <source>There is no mash, so the salts go in the kettle.  Any minerals already in malt extract are not included, as manufacturers don&apos;t usually say what they are.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Der er ingen mæskning, så saltene tilsættes i kogekarret.  Mineraler, der allerede findes i maltekstrakt, er ikke medregnet, da producenterne sjældent oplyser, hvilke der er tale om.</translation>
     </message>
 </context>
 <context>
@@ -12475,11 +12496,11 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Wheat</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hvede</translation>
     </message>
     <message>
         <source>Cells Per Packet (Billions)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Celler pr. pakke (milliarder)</translation>
     </message>
 </context>
 <context>
@@ -12994,51 +13015,51 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Gravity of the wort in the kettle before the boil (after adding any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Urtens massefylde i kogekarret før kogning (efter tilsætning af eventuelt opfyldningsvand)</translation>
     </message>
     <message>
         <source>Volume of wort in the kettle before the boil (including any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Volumen af urt i kogekar før kogning (inklusive eventuelt opfyldningsvand)</translation>
     </message>
     <message>
         <source>Pre-boil top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Opfyldningsvand før kogning</translation>
     </message>
     <message>
         <source>Water added after the mash and before the boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vand, der tilsættes efter mæskning og før kogning</translation>
     </message>
     <message>
         <source>Gravity of the wort in the fermenter (after adding any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Urtens massefylde i gæringsbeholderen (efter tilsætning af eventuelt opfyldningsvand)</translation>
     </message>
     <message>
         <source>Volume of wort in the kettle after the boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Volumen af urt i kogekar efter kogning</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Opfyldningsvand før gæring</translation>
     </message>
     <message>
         <source>Water added after the boil and before fermentation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vand, der tilsættes efter kogning og før gæring</translation>
     </message>
     <message>
         <source>Volume of wort in the fermenter (including any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Volumen af urt i gæringsbeholderen (inklusive eventuelt opfyldningsvand)</translation>
     </message>
     <message>
         <source>Expected ABV, based on recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Forventet alkoholvolumenprocent (ABV) ifølge opskriften</translation>
     </message>
     <message>
         <source>Recipe ABV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Opskriftens alkoholvolumenprocent (ABV)</translation>
     </message>
     <message>
         <source>Projected ABV, based on measured OG and the attenuation expected from the recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Planlagt alkoholvolumenprocent (ABV) baseret på målt OG og den forgæringsgrad, der forventes ifølge opskriften</translation>
     </message>
 </context>
 <context>
@@ -13200,27 +13221,27 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     <name>brewReadyBeersWindow</name>
     <message>
         <source>Brew-Ready Beers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Øl klar til brygning</translation>
     </message>
     <message>
         <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Medregn lager af andre ingredienser med samme navn (fx tæller lager af &quot;Cascade (2)&quot; med som &quot;Cascade&quot;).  Det er nyttigt, når opskrifter importeret fra filer bruger deres egne kopier af ingredienserne.</translation>
     </message>
     <message>
         <source>Match ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Match ingredienser efter navn</translation>
     </message>
     <message>
         <source>Double-click a recipe to open it on its Stock Check tab.  To have an ingredient always treated as in stock, tick &quot;Assume always on hand&quot; in its editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dobbeltklik på en opskrift for at åbne den på fanen Lagertjek.  Hvis en ingrediens altid skal regnes for at være på lager, så sæt flueben ved &quot;Antag altid på lager&quot;, når du redigerer den.</translation>
     </message>
     <message>
         <source>Brew-Ready = recipes that can be brewed with stock on hand.  Other recipes show how many ingredients are missing.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Klar til brygning = opskrifter, der kan brygges med det, der er på lager.  For andre opskrifter vises, hvor mange ingredienser der mangler.</translation>
     </message>
     <message>
         <source>Double-click a recipe to open it on its Stock Check tab.  Click a column heading to sort by that column.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dobbeltklik på en opskrift for at åbne den på fanen Lagertjek.  Klik på en kolonneoverskrift for at sortere efter den kolonne.</translation>
     </message>
 </context>
 <context>
@@ -13676,7 +13697,7 @@ faner</translation>
     </message>
     <message>
         <source>How much bitterness you get from hops with this equipment, as a percentage of what the IBU formula predicts.  This should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.  You can also use it to fine-tune the calculated IBUs if you know (eg from lab measurements) that they are too high or too low for your brewery.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hvor meget bitterhed du får ud af humlen med dette udstyr, i procent af det, IBU-formlen forudsiger.  Det bør være 100% for batcher under 20 gallons, men kan være højere (200% eller mere) for udstyr til meget store batcher.  Du kan også bruge det til at finjustere de beregnede IBU, hvis du ved (fx fra laboratoriemålinger), at de er for høje eller for lave for dit bryggeri.</translation>
     </message>
 </context>
 <context>
@@ -14023,11 +14044,11 @@ faner</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Antag altid på lager</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sæt flueben, hvis du altid har nok af denne ingrediens, så der ikke er behov for at holde øje med lageret af den (fx vandsalte, du altid har rigeligt af).  Fanen Lagertjek og vinduet &quot;Øl klar til brygning&quot; vil så aldrig sige, at du skal købe den.</translation>
     </message>
 </context>
 <context>
@@ -14544,11 +14565,11 @@ faner</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Antag altid på lager</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sæt flueben, hvis du altid har nok af denne ingrediens, så der ikke er behov for at holde øje med lageret af den (fx vandsalte, du altid har rigeligt af).  Fanen Lagertjek og vinduet &quot;Øl klar til brygning&quot; vil så aldrig sige, at du skal købe den.</translation>
     </message>
 </context>
 <context>
@@ -15323,7 +15344,7 @@ faner</translation>
     </message>
     <message>
         <source>&amp;Pitch Rate Calculator</source>
-        <translation>&amp;Forgæringshastighed beregner</translation>
+        <translation type="unfinished">&amp;Gærmængdeberegner</translation>
     </message>
     <message>
         <source>&amp;Backup</source>
@@ -15791,80 +15812,81 @@ faner</translation>
     </message>
     <message>
         <source>Into fermenter:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Til gæringsbeholder:</translation>
     </message>
     <message>
         <source>The beer you can expect to package: the target volume, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Den øl, du kan forvente at aftappe: målvolumen minus det, der bliver tilbage i gæringsbeholderen (herunder i tørhumle) og i en eventuel lagrings- eller aftapningsbeholder</translation>
     </message>
     <message>
         <source>Into bottles/kegs:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Til flasker/fustager:</translation>
     </message>
     <message>
         <source>Volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Den volumen, du ønsker i gæringsbeholderen.  OG, IBU og farve beregnes ud fra den</translation>
     </message>
     <message>
         <source>How much beer you can expect to package.
 (Target volume minus what&apos;s left in the fermenter and in any aging/packaging vessels.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hvor meget øl du kan forvente at aftappe.
+(Målvolumen minus det, der bliver tilbage i gæringsbeholderen og i eventuelle lagrings-/aftapningsbeholdere.)</translation>
     </message>
     <message>
         <source>Brew-Ready Beers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Øl klar til brygning</translation>
     </message>
     <message>
         <source>Brew-Ready Beers: recipes for the ingredients you have on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Øl klar til brygning: opskrifter til de ingredienser, du har på lager</translation>
     </message>
     <message>
         <source>Total Grain Bill</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Samlet kornmængde</translation>
     </message>
     <message>
         <source>Total weight of everything on the Fermentables tab below, including any sugars and extracts</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Samlet vægt af alt på fanen Gærbare ingredienser nedenfor, inklusive sukker og ekstrakter</translation>
     </message>
     <message>
         <source>Grain in Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Malt i mæskning</translation>
     </message>
     <message>
         <source>Weight of grain in the mash, including flaked cereals, rice hulls, etc, but not sugars and extracts.  This is what the mash water is worked out from</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vægten af malt i mæskningen, inklusive kornflager, risskaller osv., men ikke sukker og ekstrakter.  Mæskevandet beregnes ud fra den</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Opfyldningsvand før gæring</translation>
     </message>
     <message>
         <source>Water added between boil and fermentation to make up the batch size.  Blank means none.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vand, der tilsættes mellem kogning og gæring for at nå batchstørrelsen.  Tom betyder intet.</translation>
     </message>
     <message>
         <source>Pre-boil top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Opfyldningsvand før kogning</translation>
     </message>
     <message>
         <source>Water added between mash (if any) and boil.  Blank means none (or enough to give the pre-boil volume for a recipe without a mash).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vand, der tilsættes mellem mæskning (hvis der er en) og kogning.  Tom betyder intet (eller nok til at nå volumen før kogning i en opskrift uden mæskning).</translation>
     </message>
     <message>
         <source>Pre-Boil SG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SG før kogning</translation>
     </message>
     <message>
         <source>End-of-Boil SG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SG ved kogningens slutning</translation>
     </message>
     <message>
         <source>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Urtens massefylde i kogekarret ved kogningens slutning.  Den er ikke den samme som OG på grund af vand og/eller sukker, der tilsættes senere</translation>
     </message>
     <message>
         <source>Brewhouse Efficienc&amp;y</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Bryghuseffektivitet</translation>
     </message>
 </context>
 <context>
@@ -16134,7 +16156,7 @@ faner</translation>
     </message>
     <message>
         <source>This is an old setting that still works, but might be retired in a future version of the software.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dette er en gammel indstilling, som stadig fungerer, men som måske fjernes i en fremtidig version af programmet.</translation>
     </message>
 </context>
 <context>
@@ -16423,11 +16445,11 @@ faner</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Antag altid på lager</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sæt flueben, hvis du altid har nok af denne ingrediens, så der ikke er behov for at holde øje med lageret af den (fx vandsalte, du altid har rigeligt af).  Fanen Lagertjek og vinduet &quot;Øl klar til brygning&quot; vil så aldrig sige, at du skal købe den.</translation>
     </message>
 </context>
 <context>
@@ -16740,63 +16762,63 @@ faner</translation>
     </message>
     <message>
         <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hvis du rammer over eller under den forventede effektivitet, hjælper dette værktøj dig med at korrigere OG.</translation>
     </message>
     <message>
         <source>Take the gravity and volume after adding any pre-boil top-up water, and after stirring it in well.  The tool allows for what the boil evaporates, for wort left behind in the kettle, and for any extract or sugar in the recipe that you have not added yet.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mål massefylde og volumen, efter at du har tilsat eventuelt opfyldningsvand før kogning og rørt det godt rundt.  Værktøjet tager højde for fordampningen under kogningen, for urt, der bliver tilbage i kogekarret, og for ekstrakt eller sukker i opskriften, som du endnu ikke har tilsat.</translation>
     </message>
     <message>
         <source>Measured pre-boil volume (including any pre-boil top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Målt volumen før kogning (inklusive eventuelt opfyldningsvand før kogning)</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Opfyldningsvand før gæring</translation>
     </message>
     <message>
         <source>Water you are planning to add after the boil and before fermentation.  From current recipe, but you can change it here</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vand, du planlægger at tilsætte efter kogning og før gæring.  Hentet fra den aktuelle opskrift, men du kan ændre det her</translation>
     </message>
     <message>
         <source>End-of-Boil Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Massefylde ved kogningens slutning</translation>
     </message>
     <message>
         <source>What the gravity in the kettle should be at the end of the boil, before adding the pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Den massefylde, der bør være i kogekarret ved kogningens slutning, før opfyldningsvandet før gæring tilsættes</translation>
     </message>
     <message>
         <source>Estimated amount of wort in the fermenter after correction</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Anslået mængde urt i gæringsbeholderen efter korrektion</translation>
     </message>
     <message>
         <source>Remedy: Change Pre-Fermentation Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Løsning: Ændr opfyldningsvandet før gæring</translation>
     </message>
     <message>
         <source>Total to Add</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tilsættes i alt</translation>
     </message>
     <message>
         <source>Amount of water to add before fermentation, instead of what you had planned</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mængde vand, der skal tilsættes før gæring i stedet for det, du havde planlagt</translation>
     </message>
     <message>
         <source>Amount of Sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mængde sukker</translation>
     </message>
     <message>
         <source>Amount of table sugar (sucrose) to add to the boil, if not using DME</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mængde almindeligt sukker (sakkarose), der skal tilsættes under kogningen, hvis du ikke bruger tørret maltekstrakt (DME)</translation>
     </message>
     <message>
         <source>OR Amount of DME</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ELLER mængde DME</translation>
     </message>
     <message>
         <source>Amount of dry malt extract to add to the boil, if not using sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mængde tørret maltekstrakt (DME), der skal tilsættes under kogningen, hvis du ikke bruger sukker</translation>
     </message>
 </context>
 <context>
@@ -17135,7 +17157,7 @@ Kun mIBU og SMPH giver IBU for humle tilsat efter slukning af varmen (fx whirlpo
     </message>
     <message>
         <source>Location</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sted</translation>
     </message>
     <message>
         <source>Boiling Point of Water</source>
@@ -17143,7 +17165,7 @@ Kun mIBU og SMPH giver IBU for humle tilsat efter slukning af varmen (fx whirlpo
     </message>
     <message>
         <source>The temperature at which water boils where you brew.  This is 100°C (212°F) at sea level, but is about 1°C (1.8°F) lower for every 300 m (1,000 ft) above that.  It limits how hot your mash water can be, and, in the SMPH formula, affects how much bitterness you get from hops in the boil.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Den temperatur, hvor vand koger dér, hvor du brygger.  Den er 100°C (212°F) ved havoverfladen, men falder med ca. 1°C (1,8°F) for hver 300 m (1.000 fod) derover.  Den begrænser, hvor varmt dit mæskevand kan være, og påvirker i SMPH-formlen, hvor meget bitterhed du får fra humlen under kogningen.</translation>
     </message>
     <message>
         <source>&lt;qt&gt;
@@ -17153,7 +17175,13 @@ Kun mIBU og SMPH giver IBU for humle tilsat efter slukning af varmen (fx whirlpo
   &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
   provide a translation&lt;/a&gt; so that your friends can use Brewken!
 &lt;/qt&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&lt;qt&gt;
+   &lt;b&gt;Kan du et andet sprog?&lt;/b&gt;
+   &lt;br&gt;&lt;br&gt;
+   Eller vil du forbedre en oversættelse? Hjælp os og
+  &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
+  lav en oversættelse&lt;/a&gt;, så dine venner kan bruge Brewken!
+&lt;/qt&gt;</translation>
     </message>
     <message>
         <source>How bitterness (IBUs) is estimated from the recipe&apos;s hop additions.
@@ -17167,7 +17195,17 @@ Kun mIBU og SMPH giver IBU for humle tilsat efter slukning af varmen (fx whirlpo
  • Mosher: separate utilization tables for whole hops and pellets, based on boil time and wort gravity.
  • Burch: 5% below 15 minutes, 10% from 15 to below 45 minutes, then a jump to 29% at 45 minutes; 5% for dry hops.
 Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels, SMPH and Mosher, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hvordan bitterhed (IBU) skønnes ud fra opskriftens humletilsætninger.
+ • Tinseth: den mest udbredte formel.  Tager højde for kogetid og urtens massefylde.
+ • Rager: ældre; giver generelt højere IBU end Tinseth.
+ • Noonan: fra Greg Noonans &quot;New Brewing Lager Beer&quot;.
+ • Garetz: fra Mark Garetz&apos; &quot;Using Hops&quot;.  Generelt lavere IBU, ingen ved 10 minutters kogning eller mindre, og tager højde for store humlemængder.
+ • Daniels: fra Ray Daniels&apos; &quot;Designing Great Beers&quot;.  Separate tal for piller og hel humle.
+ • mIBU: John-Paul Hosoms udvidelse af Tinseth, som tilføjer bitterhed fra humle i varm urt efter slukning af varmen.
+ • SMPH: Hosoms detaljerede model, som også tager højde for oxiderede alfasyrer, polyphenoler, humlemængde, urtens pH og gærens flokkulering.
+ • Mosher: separate udnyttelsestabeller for hel humle og piller, baseret på kogetid og urtens massefylde.
+ • Burch: 5% under 15 minutter, 10% fra 15 til under 45 minutter og derefter et spring til 29% ved 45 minutter; 5% for tørhumle.
+Kun mIBU og SMPH giver IBU for whirlpool- og hop stand-tilsætninger ved hjælp af kogeprofilens efterkogningstrin.  For andre formler end Garetz, Daniels, SMPH og Mosher antages piller at give 10% mere IBU end hel humle (propper 2%).</translation>
     </message>
     <message>
         <source>Brewhouse Efficiency</source>
@@ -17175,14 +17213,14 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Default brewhouse efficiency to set on new recipes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Standardbryghuseffektivitet til nye opskrifter</translation>
     </message>
 </context>
 <context>
     <name>pitchDialog</name>
     <message>
         <source>Pitch Rate Calculator</source>
-        <translation>Forgæringshastighed beregner</translation>
+        <translation type="unfinished">Gærmængdeberegner</translation>
     </message>
     <message>
         <source>Input</source>
@@ -17722,15 +17760,15 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>% RO in Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">% omvendt osmose i opfyldning</translation>
     </message>
     <message>
         <source>How much of the top-up water (pre-boil and pre-fermentation) is reverse osmosis water.  The rest is the base profile.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hvor meget af opfyldningsvandet (før kogning og før gæring) der er omvendt osmose-vand.  Resten er basisprofilen.</translation>
     </message>
     <message>
         <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.  Top-up water is assumed not to be treated before it is added.  In a recipe without a mash, water agents go in the kettle.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hvordan du tilsætter salte og syre til dit bryggevand.  Hvis du behandler alt vandet (til mæskning og spargning) samlet ved bryggets start, går hver vandtilsætning i det hele.  Hvis du behandler mæske- og spargningsvandet separat, tilsættes hver vandtilsætning dér, hvor den er angivet: Mæskning uden trin (eller med et trin, der ikke er et spargningstrin) er mæskevandet, Mæskning med et spargningstrin er spargningsvandet, og Kogning er kogekarret.  Den endelige vandprofil er den samme i begge tilfælde, men kun det, der er i mæskevandet, påvirker mæskens pH.  Når vandet behandles separat, fordeler Autojuster hvert salt mellem mæske- og spargningsvandet efter, hvor meget der er af hver.  Opfyldningsvand antages ikke at blive behandlet, før det tilsættes.  I en opskrift uden mæskning kommer vandtilsætningerne i kogekarret.</translation>
     </message>
 </context>
 <context>
@@ -17915,11 +17953,11 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Medregn lager af andre ingredienser med samme navn (fx tæller lager af &quot;Cascade (2)&quot; med som &quot;Cascade&quot;).  Det er nyttigt, når opskrifter importeret fra filer bruger deres egne kopier af ingredienserne.</translation>
     </message>
     <message>
         <source>Match ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Match ingredienser efter navn</translation>
     </message>
 </context>
 <context>
@@ -19321,19 +19359,19 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Antag altid på lager</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sæt flueben, hvis du altid har nok af denne ingrediens, så der ikke er behov for at holde øje med lageret af den (fx vandsalte, du altid har rigeligt af).  Fanen Lagertjek og vinduet &quot;Øl klar til brygning&quot; vil så aldrig sige, at du skal købe den.</translation>
     </message>
     <message>
         <source>Cells Per Packet (Billions)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Celler pr. pakke (milliarder)</translation>
     </message>
     <message>
         <source>How many billion viable cells the producer says are in one packet.  If they only say how many there are per gram or per milliliter, multiply that by the packet size.  The pitch rate calculator uses this to work out how many packets you need.  Leave blank if not known.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hvor mange milliarder levedygtige celler der ifølge producenten er i én pakke.  Hvis der kun er oplyst et antal pr. gram eller milliliter, skal du gange det med pakkestørrelsen.  Gærmængdeberegneren bruger dette til at finde ud af, hvor mange pakker du skal bruge.  Lad feltet være tomt, hvis det ikke vides.</translation>
     </message>
 </context>
 </TS>
