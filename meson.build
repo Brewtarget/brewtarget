@@ -1952,7 +1952,7 @@ endif
 #
 # There is one manual per language, each in its own directory (docs/manual/en, docs/manual/fr, docs/manual/pt-BR, etc),
 # giving manual-en.pdf, manual-fr.pdf, manual-pt-BR.pdf, etc.  About > Manual opens the one for the current language if
-# there is one, otherwise the English one.
+# there is one, otherwise the English one.  Portuguese (Portugal) currently uses the Brazilian Portuguese manual.
 #
 # The attributes we pass in on the command line override the defaults at the top of each language's book.adoc.
 #

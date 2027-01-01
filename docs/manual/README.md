@@ -21,7 +21,8 @@ docs/manual/
   pt-BR/              Brazilian Portuguese translation
 ```
 
-A European Portuguese manual would live in `pt-PT/`, with the same layout.
+A European Portuguese manual would live in `pt-PT/`, with the same layout.  Until that exists, About > Manual opens
+the Brazilian Portuguese manual for Portuguese (Portugal).
 
 Write `{app-name}` rather than "Brewken" or "Brewtarget" in the text, so that the same source works for both.  The
 other attributes you can use are `{app-version}` and `{app-github-url}`.  Defaults are set at the top of

@@ -8532,11 +8532,11 @@ If you want to use the data that is already there, try again and say No to trans
     </message>
     <message>
         <source>Heat mash to %1.</source>
-        <translation>Aquecer o mosto para %1.</translation>
+        <translation>Aquecer a mostura até %1.</translation>
     </message>
     <message>
         <source>Bring %1 of the mash to a boil and return to the mash tun to bring it to %2.</source>
-        <translation>Trazer %1 do mosto para ferver e voltar para a panela de mosto para trazê-lo para %2.</translation>
+        <translation>Ferver %1 da mostura e devolver à tina de mostura para levá-la a %2.</translation>
     </message>
     <message>
         <source> Hold for %1.</source>
@@ -17091,7 +17091,7 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Amount of beer to prime</source>
-        <translation>Quantidade de cerveja para preparar</translation>
+        <translation>Quantidade de cerveja para o priming</translation>
     </message>
     <message>
         <source>Beer Temperature</source>
@@ -17123,7 +17123,7 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Dry Malt Extract</source>
-        <translation>Extrair Malte Seco</translation>
+        <translation>Extrato de Malte Seco</translation>
     </message>
     <message>
         <source>Output</source>
@@ -17131,11 +17131,11 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Prime with</source>
-        <translation>Escorvar com</translation>
+        <translation>Fazer priming com</translation>
     </message>
     <message>
         <source>How much priming ingredient to use</source>
-        <translation>Quanto ingrediente escorvado para usar</translation>
+        <translation>Quantidade de ingrediente a usar no priming</translation>
     </message>
     <message>
         <source>Calculate</source>
