@@ -17,7 +17,7 @@ docs/manual/
     chapters/         One file per chapter
     assets/           Screenshots and other images
     license.adoc      Text of the GFDL
-  fr/                 French translation (incomplete, and from an older version of the manual -- not currently built)
+  fr/                 French translation, with the same structure
 ```
 
 Write `{app-name}` rather than "Brewken" or "Brewtarget" in the text, so that the same source works for both.  The

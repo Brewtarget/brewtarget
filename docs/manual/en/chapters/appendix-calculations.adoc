@@ -167,6 +167,12 @@ converts the MCU to SRM using the formula chosen on the *Formulas* tab of the op
 
 To convert between units, EBC = SRM × 1.97, and SRM = 1.3546 × °L − 0.76.
 
+The colours on the colour bar and in the glass on the Recipe tab come from A.J. deLange's model, which was also the basis
+of the BJCP colour guide.  This works out, from the SRM, how much light of each wavelength gets through the beer, and from
+that the colour you would see in daylight.  The more beer the light goes through, the darker it looks, which is why the
+width of the glass matters.  Even so, colours vary from one screen to another, so go by the figure rather than by how it
+looks.
+
 === Bitterness
 
 For each hop addition, the IBUs are, broadly, the concentration of alpha acids that the hops add to the beer, times the
@@ -267,8 +273,16 @@ take them away, the target can rarely be matched exactly.  "Closest" means the s
 measured as a percentage of the target for each ion, so that being 10 ppm out on magnesium counts for more than being
 10 ppm out on sulphate.  Amounts too small to weigh out are dropped.
 
-The salts are assumed to go into all the mash and sparge water, and the *% RO* figures dilute the base water with
-reverse osmosis water before anything is added.
+The *% RO* figures dilute the base water with reverse osmosis water before anything is added.
+
+Where the salts go depends on the *Water Agents* drop-down on the Water tab:
+
+* If you treat all the water together, the salts go into all the mash and sparge water.
+* If you treat the mash and sparge water separately, Auto-Adjust shares each salt between the two, according to how much
+  water there is in each.  (A water agent added at a sparge step goes into the sparge water.  One added at any other mash step,
+  or at the mash stage with no step, goes into the mash water.)
+
+The final water profile is the same either way, but only what is in the mash water affects the mash pH.
 
 Top-up water, whether added before the boil or before fermentation, is assumed not to be treated.  As the target is for
 all the water together, this means that the salts have to be more concentrated in the mash and sparge water, which is

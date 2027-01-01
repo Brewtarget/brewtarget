@@ -7,22 +7,35 @@ until you click btn:[OK]; btn:[Cancel] throws your changes away.
 
 image::screenshots/optionsUnits.png["The Units & Precision tab of the options",pdfwidth=60%]
 
-There is one row for each kind of quantity -- weight, volume, temperature, colour, density and so on.  For each, you
-choose:
+*Units* sets everything to Metric or US Customary in one go: weight, volume, temperature and so on.  It doesn't change
+how colour and density are shown, as choosing between, eg, SRM and EBC, or SG and Plato, isn't a question of metric or US
+measures.
 
-* the *Units*, ie which system of measurement to show amounts in -- eg Metric, British Imperial or US Customary for
-  volume; SRM, EBC or Lovibond for colour; SG, Plato or Brix for density.  Where there is only one system (eg for
-  time), the box is greyed out.
-* the number of *Decimal places* to show.  *Default* leaves it to {app-name}, which uses a number suited to each
-  field, so it can vary from one field to another.
+*Decimal places* is the number of decimal places to show for everything.  *Default* leaves it to {app-name}, which uses a
+number suited to each field, so it can vary from one field to another.
 
-These apply everywhere, unless you have chosen something different for a particular field by right-clicking its label
-(see *Units and Precision* in Chapter 2).  The choice for a field wins over the choice here.
+*Date* sets the order of day, month and year when dates are shown as numbers.
+
+These choices apply everywhere, unless you have chosen something different for a particular field by right-clicking its
+label (see *Units and Precision* in Chapter 2).  The choice for a field wins over the choice here.
 
 Changing units only changes how amounts are shown.  {app-name} stores everything in one set of units internally, so you
 can switch back and forth as often as you like without anything being rounded or converted for real.
 
-The last row, *Date*, sets the order of day, month and year when dates are shown as numbers.
+==== Advanced Mode
+
+For more control, eg if you want British Imperial units, or to measure malt in pounds but water in litres, turn on
+*Advanced Mode*.  There is then one row for each kind of quantity -- weight, volume, temperature, colour, density and so
+on.  For each, you choose:
+
+* the *Units*, ie which system of measurement to show amounts in -- eg Metric, British Imperial or US Customary for
+  volume; SRM, EBC or Lovibond for colour; SG, Plato or Brix for density.  Where there is only one system (eg for
+  time), the box is greyed out.
+* the number of *Decimal places* to show.
+
+The two modes are different ways of looking at the same settings, so switching between them doesn't change anything.  If
+you turn off Advanced Mode when your choices aren't all Metric or all US Customary, *Units* says "Mixed".  They stay as
+they are unless you choose something else there.  The same goes for *Decimal places*.
 
 === Formulas
 
