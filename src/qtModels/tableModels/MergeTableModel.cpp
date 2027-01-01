@@ -21,28 +21,6 @@
 
 #include "model/NamedEntity.h"
 
-namespace {
-   /**
-    * \brief Notes etc can be very long, so we only show the start of them in the table.  (The full text is shown below
-    *        the table when a cell is selected.)
-    */
-   QString abbreviate(QString const & text) {
-      // It's OK for this to be a bit arbitrary.  We do want to be able to show the steps of most mashes in full.
-      qsizetype constexpr maxLines  =   8;
-      qsizetype constexpr maxLength = 200;
-      QStringList const lines = text.trimmed().split("\n");
-      QString result = lines.mid(0, maxLines).join("\n");
-      bool const tooLong = result.size() > maxLength && lines.size() == 1;
-      if (tooLong) {
-         result.truncate(maxLength);
-      }
-      if (tooLong || lines.size() > maxLines) {
-         result = result.trimmed() + "…";
-      }
-      return result;
-   }
-}
-
 MergeTableModel::MergeTableModel(QStringList const & itemHeadings,
                                  QString const & resultHeading,
                                  QList<NamedEntityMerge::Field> const & fields,
@@ -125,10 +103,14 @@ QStringList MergeTableModel::distinctTexts(int const row) const {
    return texts;
 }
 
+bool MergeTableModel::isName(int const row) const {
+   return *this->m_rows.at(row).field.propertyName == PropertyNames::NamedEntity::name;
+}
+
 bool MergeTableModel::canCombineTexts(int const row) const {
    // There's no point doing this for the name, as the result would never be sensible
    return this->canSetResultText(row) &&
-          *this->m_rows.at(row).field.propertyName != PropertyNames::NamedEntity::name &&
+          !this->isName(row) &&
           this->distinctTexts(row).size() > 1;
 }
 
@@ -194,7 +176,17 @@ QVariant MergeTableModel::data(QModelIndex const & index, int role) const {
    Row const & row = this->m_rows.at(index.row());
    switch (role) {
       case Qt::DisplayRole:
-         return abbreviate(this->fullText(index));
+         // Leading and trailing blank lines would just waste space
+         return this->fullText(index).trimmed();
+
+      case Qt::EditRole:
+         return this->fullText(index);
+
+      case MergeTableModel::IsEditedRole:
+         return isResult && row.text.has_value();
+
+      case MergeTableModel::IsOneLineRole:
+         return this->isName(index.row());
 
       case Qt::CheckStateRole:
          if (!isResult) {
@@ -219,7 +211,12 @@ QVariant MergeTableModel::data(QModelIndex const & index, int role) const {
    return QVariant{};
 }
 
-bool MergeTableModel::setData(QModelIndex const & index, [[maybe_unused]] QVariant const & value, int role) {
+bool MergeTableModel::setData(QModelIndex const & index, QVariant const & value, int role) {
+   if (role == Qt::EditRole && index.flags().testFlag(Qt::ItemIsEditable)) {
+      this->setResultText(index.row(), value.toString());
+      return true;
+   }
+
    //
    // Whatever the new check state is supposed to be, we choose the item.  This is because, as with any radio buttons,
    // the way to un-choose one is to choose another.
@@ -252,6 +249,9 @@ Qt::ItemFlags MergeTableModel::flags(QModelIndex const & index) const {
    if (this->m_canChoose && index.column() < this->resultColumn()) {
       // This is what makes the space bar work
       flags |= Qt::ItemIsUserCheckable;
+   }
+   if (index.column() == this->resultColumn() && this->canSetResultText(index.row())) {
+      flags |= Qt::ItemIsEditable;
    }
    return flags;
 }

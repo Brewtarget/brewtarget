@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96">
+  <!--Simplified version of iconMerge.svg for use at small sizes (16-24 pixels)-->
+  <path fill="#4e8a24" d="M6 6h18v10q0 16 23 24v50L18 60h17v-6Q6 41 6 16z"/>
+  <path fill="#f29a00" d="M90 6H72v10q0 16-23 24v50l29-30H61v-6q29-13 29-38z"/>
+</svg>

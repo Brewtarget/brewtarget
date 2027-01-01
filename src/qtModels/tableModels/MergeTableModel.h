@@ -41,6 +41,14 @@ class MergeTableModel : public QAbstractTableModel {
    Q_OBJECT
 
 public:
+   //! \brief Extra roles for \c data
+   enum Role {
+      //! \c bool: whether the cell is a result where the user has typed in some text or combined the text of the items
+      IsEditedRole  = Qt::UserRole,
+      //! \c bool: whether the text has to be all on one line
+      IsOneLineRole,
+   };
+
    /**
     * \param itemHeadings  What to put at the top of the column for each item
     * \param resultHeading What to put at the top of the Result column
@@ -79,7 +87,7 @@ public:
    //! \brief Set the result to be the text from all the items (except blanks and repetitions) one after the other
    void combineTexts(int const row);
 
-   //! \brief The full text for a cell.  (What we show in the table is abbreviated if it's long.)
+   //! \brief The exact text for a cell.  (We trim it for display.)
    QString fullText(QModelIndex const & index) const;
 
    //! \brief What to pass to \c NamedEntityMerge::merge
@@ -104,6 +112,7 @@ private:
    };
 
    void rowChanged(int const row);
+   bool isName(int const row) const;
    //! \brief All the different non-blank values in a row
    QStringList distinctTexts(int const row) const;
 

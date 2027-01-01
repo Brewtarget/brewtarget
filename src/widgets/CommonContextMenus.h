@@ -24,6 +24,7 @@
 #include <QAction>
 #include <QCoreApplication>
 #include <QDialog>
+#include <QIcon>
 #include <QInputDialog>
 #include <QMenu>
 #include <QMessageBox>
@@ -162,6 +163,8 @@ struct CommonContextMenus {
       if constexpr (!std::disjunction_v<std::is_same<NE, Recipe>, std::is_base_of<StockPurchase, NE>>) {
          this->m_menu_primary.addSeparator();
          this->addAndConnect(this->m_menu_primary, this->m_action_merge, &Derived::mergeSelected);
+         // Qt will grey out the icon for us when the action is disabled
+         this->m_action_merge.setIcon(QIcon{QStringLiteral(":/images/smallMerge.svg")});
       }
 
       this->m_menu_primary.addSeparator();
@@ -718,6 +721,7 @@ public:
                canChoose = !selectedItems.first()->locked();
             }
             auto const chosen = MergeDialog::ask({.title             = title,
+                                                  .typeName          = NE::localisedName(),
                                                   .itemHeadings      = itemHeadings,
                                                   .fields            = fields,
                                                   .numFieldsCompared = NamedEntityMerge::numFieldsCompared<NE>(),

@@ -23,6 +23,7 @@
 #include <QCheckBox>
 #include <QHeaderView>
 #include <QLabel>
+#include <QLineEdit>
 #include <QPlainTextEdit>
 #include <QPushButton>
 #include <QScopeGuard>
@@ -613,6 +614,19 @@ void MergeTests::testTableModel() {
       QCOMPARE(model.data(model.index(3, column), Qt::CheckStateRole).toInt(), static_cast<int>(Qt::Unchecked));
    }
    QCOMPARE(model.choices().last().text.value_or("NOT SET"), QString{"Edited"});
+   auto const isEdited = [&model](int const row) {
+      return model.index(row, model.resultColumn()).data(MergeTableModel::IsEditedRole).toBool();
+   };
+   QVERIFY( isEdited(3));
+   QVERIFY(!isEdited(1));
+   // Editing it back to the same as one of the items is the same as choosing that item
+   QVERIFY(model.setData(model.index(3, model.resultColumn()), "N3", Qt::EditRole));
+   QVERIFY(!isEdited(3));
+   QCOMPARE(model.data(model.index(3, 2), Qt::CheckStateRole).toInt(), static_cast<int>(Qt::Checked));
+   // Can't edit the items themselves, or a result that isn't text
+   QVERIFY(!model.setData(model.index(3, 0), "Edited", Qt::EditRole));
+   QVERIFY(!model.setData(model.index(1, model.resultColumn()), "9", Qt::EditRole));
+   QCOMPARE(results(model), (QStringList{"A", "4", "7", "N3"}));
    // If the user clears a field, that's different from not having edited it
    model.chooseAll(0);
    QCOMPARE(model.choices().size(), 0);
@@ -638,6 +652,7 @@ void MergeTests::testTableModel() {
    lockedModel.chooseAll(1);
    lockedModel.setResultText(3, "Edited");
    QVERIFY(!lockedModel.canCombineTexts(3));
+   QVERIFY(!lockedModel.flags(lockedModel.index(3, lockedModel.resultColumn())).testFlag(Qt::ItemIsEditable));
    QCOMPARE(results(lockedModel), (QStringList{"A (1)", "3", "6", "N1\n."}));
    QCOMPARE(lockedModel.choices().size(), 0);
    return;
@@ -648,14 +663,17 @@ void MergeTests::testDialog() {
    auto second = makeAndStore<Hop>("Test Merge Dialog (1)");
    first ->setAlpha_pct(5.0);
    second->setAlpha_pct(6.0);
-   first ->setNotes("Notes 1");
+   // Check that editing doesn't change the line endings if the user didn't change anything
+   first ->setNotes("Notes\r\n1");
    second->setNotes("Notes 2");
    QList<std::shared_ptr<Hop>> const hops{first, second};
    auto const fields = NamedEntityMerge::fieldsThatDiffer(hops);
    int const alphaRow = static_cast<int>(propertyNames(fields).indexOf(*PropertyNames::Hop::alpha_pct));
+   int const nameRow  = static_cast<int>(propertyNames(fields).indexOf(*PropertyNames::NamedEntity::name));
    int const notesRow = static_cast<int>(propertyNames(fields).indexOf(*PropertyNames::Hop::notes    ));
 
    MergeDialog::Info info{.title             = "Test",
+                          .typeName          = "Test Type",
                           .itemHeadings      = {"First\n#1", "Second\n#2"},
                           .fields            = fields,
                           .numFieldsCompared = 99,
@@ -664,12 +682,14 @@ void MergeTests::testDialog() {
    dialog.show();
    auto const labels = dialog.findChildren<QLabel *>();
    QVERIFY(std::ranges::any_of(labels, [&](QLabel const * label) {
-      return label->text().contains(MergeDialog::tr("%1 of %2 fields differ.").arg(fields.size()).arg(99));
+      return label->text().contains(
+         MergeDialog::tr("%1 of %2 fields differ between the two %3 records below.").arg(fields.size()).arg(99).arg(
+            "Test Type"
+         )
+      );
    }));
-   auto * tableView = dialog.findChild<QTableView     *>();
-   auto * textEdit  = dialog.findChild<QPlainTextEdit *>();
+   auto * tableView = dialog.findChild<QTableView *>();
    QVERIFY(tableView);
-   QVERIFY(textEdit);
    auto const model = tableView->model();
    int const resultColumn = model->columnCount() - 1;
 
@@ -679,7 +699,6 @@ void MergeTests::testDialog() {
    QTest::mouseClick(tableView->viewport(), Qt::LeftButton, {}, tableView->visualRect(alphaIndex).center());
    QCOMPARE(dialog.choices().size(), 1);
    QCOMPARE(dialog.choices().first().item, 1);
-   QVERIFY(textEdit->isReadOnly());
 
    // Use the keyboard
    tableView->setCurrentIndex(model->index(alphaRow, 0));
@@ -690,18 +709,86 @@ void MergeTests::testDialog() {
    QTest::keyClick(tableView, Qt::Key_Return);
    QVERIFY(dialog.isVisible());
 
-   // Edit the notes
-   tableView->setCurrentIndex(model->index(notesRow, resultColumn));
-   QVERIFY(!textEdit->isReadOnly());
-   QCOMPARE(textEdit->toPlainText(), QString{"Notes 1"});
-   textEdit->moveCursor(QTextCursor::End);
-   QTest::keyClicks(textEdit, " and more");
-   QCOMPARE(model->index(notesRow, resultColumn).data().toString(), QString{"Notes 1 and more"});
+   //
+   // Edit the notes in the table.  We do this the same way the user would, except that, each time, we have to find the
+   // editor that the table created.
+   //
+   QModelIndex const notesIndex = model->index(notesRow, resultColumn);
+   auto const doubleClick = [tableView](QModelIndex const & index) {
+      tableView->scrollTo(index);
+      QPoint const position = tableView->visualRect(index).center();
+      // A real double click starts with an ordinary one
+      QTest::mouseClick (tableView->viewport(), Qt::LeftButton, {}, position);
+      QTest::mouseDClick(tableView->viewport(), Qt::LeftButton, {}, position);
+   };
+   auto const findEditor = [tableView]<class EditorType>(EditorType const *) -> EditorType * {
+      // There might also be a previous editor that Qt hasn't got around to deleting yet
+      for (auto * editor : tableView->viewport()->findChildren<EditorType *>()) {
+         if (editor->isVisible()) {
+            return editor;
+         }
+      }
+      return nullptr;
+   };
+   QPlainTextEdit const * const multiLine = nullptr;
+   QLineEdit      const * const oneLine   = nullptr;
+   auto const isEdited = [&notesIndex]() { return notesIndex.data(MergeTableModel::IsEditedRole).toBool(); };
 
-   // Looking at another cell should not change anything
-   tableView->setCurrentIndex(model->index(notesRow, 1));
-   QCOMPARE(textEdit->toPlainText(), QString{"Notes 2"});
-   QVERIFY(textEdit->isReadOnly());
+   // Only the result can be edited, and only if it's text
+   doubleClick(model->index(notesRow, 0));
+   QVERIFY(!findEditor(multiLine));
+   doubleClick(model->index(alphaRow, resultColumn));
+   QVERIFY(!findEditor(multiLine));
+   QVERIFY(!findEditor(oneLine));
+   doubleClick(model->index(nameRow, resultColumn));
+   QVERIFY(findEditor(oneLine));
+   QTest::keyClick(findEditor(oneLine), Qt::Key_Escape);
+   QVERIFY(!findEditor(oneLine));
+   QVERIFY(dialog.isVisible());
+
+   // Opening and closing the editor without changing anything should have no effect
+   doubleClick(notesIndex);
+   QVERIFY(findEditor(multiLine));
+   QTest::keyClick(findEditor(multiLine), Qt::Key_Tab);
+   QVERIFY(!findEditor(multiLine));
+   QVERIFY(!isEdited());
+   QCOMPARE(notesIndex.data(Qt::EditRole).toString(), QString{"Notes\r\n1"});
+   QCOMPARE(dialog.choices().size(), 0);
+
+   // Pressing Enter should give a new line rather than close the editor
+   doubleClick(notesIndex);
+   auto * textEdit = findEditor(multiLine);
+   QVERIFY(textEdit);
+   textEdit->selectAll();
+   QTest::keyClicks(textEdit, "Notes 1");
+   QTest::keyClick (textEdit, Qt::Key_Return);
+   QTest::keyClicks(textEdit, "and more");
+   QVERIFY(textEdit->isVisible());
+   QTest::keyClick(textEdit, Qt::Key_Tab);
+   QCOMPARE(notesIndex.data().toString(), QString{"Notes 1\nand more"});
+   QVERIFY(isEdited());
+   QCOMPARE(model->index(notesRow, 0).data(Qt::CheckStateRole).toInt(), static_cast<int>(Qt::Unchecked));
+   QCOMPARE(model->index(notesRow, 1).data(Qt::CheckStateRole).toInt(), static_cast<int>(Qt::Unchecked));
+
+   // Cancelling an edit should not cancel the dialog
+   doubleClick(notesIndex);
+   textEdit = findEditor(multiLine);
+   QVERIFY(textEdit);
+   QTest::keyClicks(textEdit, "Oops");
+   QTest::keyClick(textEdit, Qt::Key_Escape);
+   QVERIFY(dialog.isVisible());
+   QCOMPARE(notesIndex.data().toString(), QString{"Notes 1\nand more"});
+
+   //
+   // "Use Both" should be there for the notes but not for the name or for numbers, and should be in the right row
+   //
+   auto const rowButtons = tableView->verticalHeader()->viewport()->findChildren<QPushButton *>();
+   QCOMPARE(rowButtons.size(), 1);
+   QCOMPARE(rowButtons.first()->text(), MergeDialog::tr("Use Both"));
+   QCOMPARE(tableView->verticalHeader()->logicalIndexAt(rowButtons.first()->geometry().center()), notesRow);
+   QTest::mouseClick(rowButtons.first(), Qt::LeftButton);
+   QCOMPARE(notesIndex.data().toString(), QString{"Notes\r\n1\n\nNotes 2"});
+   QVERIFY(isEdited());
 
    //
    // "Choose All" should be there for the items but not the result, and should be in the right column
@@ -723,7 +810,7 @@ void MergeTests::testDialog() {
    QCOMPARE(dialog.choices().size(), fields.size());
    QTest::mouseClick(chooseAllButtons.at(0), Qt::LeftButton);
    QCOMPARE(dialog.choices().size(), 0);
-   dynamic_cast<MergeTableModel &>(*model).setResultText(notesRow, "Notes 1 and more");
+   dynamic_cast<MergeTableModel &>(*model).setResultText(notesRow, "Notes 1\nand more");
    QCOMPARE(dialog.choices().size(), choicesBefore);
 
    // The user has to tick the box before they can click Merge
@@ -741,6 +828,13 @@ void MergeTests::testDialog() {
    confirm->click();
    QVERIFY(!(*mergeButton)->isEnabled());
    confirm->click();
+   // If the user is part way through editing something when they click Merge, we should use what they've typed so far.
+   // (QAbstractButton::click() doesn't change the focus, which makes this the same as what happens on a Mac.)
+   doubleClick(notesIndex);
+   textEdit = findEditor(multiLine);
+   QVERIFY(textEdit);
+   textEdit->moveCursor(QTextCursor::End);
+   QTest::keyClicks(textEdit, " still");
    (*mergeButton)->click();
    QCOMPARE(dialog.result(), static_cast<int>(QDialog::Accepted));
 
@@ -766,15 +860,20 @@ void MergeTests::testDialog() {
    wideView->horizontalHeader()->resizeSection(1, 400);
    checkButtonPositions(*wideView);
 
+   // "Both" and "two" would be wrong here
+   QCOMPARE(wideView->verticalHeader()->viewport()->findChildren<QPushButton *>().first()->text(),
+            MergeDialog::tr("Use All"));
+
    // If one of the items is locked, there is nothing to choose
    info.canChoose = false;
    MergeDialog lockedDialog{info};
    QCOMPARE(chooseAllButtonsFor(*lockedDialog.findChild<QTableView *>()).size(), 0);
+   QCOMPARE(lockedDialog.findChild<QTableView *>()->verticalHeader()->findChildren<QPushButton *>().size(), 0);
 
    auto const choices = dialog.choices();
    QCOMPARE(choices.size(), 1);
    QVERIFY(NamedEntityMerge::merge(hops, choices));
-   QCOMPARE(first->notes(), QString{"Notes 1 and more"});
+   QCOMPARE(first->notes(), QString{"Notes 1\nand more still"});
    QCOMPARE(first->alpha_pct(), 5.0);
    return;
 }

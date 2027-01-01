@@ -20,11 +20,8 @@
 #include <optional>
 
 #include <QDialog>
-#include <QLabel>
 #include <QList>
 #include <QModelIndex>
-#include <QPlainTextEdit>
-#include <QPushButton>
 #include <QString>
 #include <QStringList>
 #include <QTableView>
@@ -32,12 +29,14 @@
 #include "utils/NamedEntityMerge.h"
 
 class MergeTableModel;
+class MergeTableDelegate;
 class QCheckBox;
 class QKeyEvent;
 
 /**
  * \brief Shown when the user wants to merge two or more items (eg several \c Hop records) that are not all the same.  For
- *        each field that differs, the user can choose which value to use and, if it's a text field, can edit the result.
+ *        each field that differs, the user can choose which value to use and, if it's a text field, can edit the result
+ *        in the last column of the table.
  *
  *        This class does not know what type of thing is being merged.  See \c CommonContextMenus::mergeItems for the code
  *        that calls us and then does the merge.
@@ -52,6 +51,9 @@ public:
    //! \brief What we need to know about the items being merged
    struct Info {
       QString title;
+
+      //! What type of thing is being merged, eg "Hop".  See \c NamedEntity::localisedName
+      QString typeName;
 
       //! What to put at the top of the column for each item.  Can be more than one line.  The first should be the name.
       QStringList itemHeadings;
@@ -75,32 +77,27 @@ public:
 
    /**
     * \brief Show the dialog and return what the user chose (ie what to pass to \c NamedEntityMerge::merge), or
-    *        \c std::nullopt if they cancelled
+    *        \c std::nullopt if they cancelled.
     */
    static std::optional<QList<NamedEntityMerge::Choice>> ask(Info const & info, QWidget * parent);
 
    //! \brief What the user chose.  Only meaningful if the user clicked Merge.
    QList<NamedEntityMerge::Choice> choices() const;
 
+   //! Override \c QDialog::accept so that, if the user is part way through editing some text, we don't lose it
+   void accept() override;
+
 protected:
    //! Override \c QDialog::keyPressEvent so that pressing Enter in the table does not close the dialog
    void keyPressEvent(QKeyEvent * event) override;
 
 private:
-   //! Show the full text of the current cell below the table
-   void showCurrentCell();
-   //! User has edited the text below the table
-   void textEdited();
    void cellClicked(QModelIndex const & index);
 
-   MergeTableModel * m_model;
-   QTableView      * m_tableView;
-   QLabel          * m_label_currentCell;
-   QPlainTextEdit  * m_textEdit_currentCell;
-   QPushButton     * m_button_combine;
-   QCheckBox       * m_checkBox_confirm;
-   //! Set while we are updating \c m_textEdit_currentCell, so that we don't treat that as an edit by the user
-   bool m_updatingText = false;
+   MergeTableModel    * m_model;
+   QTableView         * m_tableView;
+   MergeTableDelegate * m_delegate;
+   QCheckBox          * m_checkBox_confirm;
 };
 
 #endif
