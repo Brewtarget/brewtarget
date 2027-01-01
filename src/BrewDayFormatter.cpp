@@ -77,15 +77,15 @@ QString BrewDayFormatter::buildTitleHtml(bool includeImage) {
    body += QString("<td class=\"value\">%1</td></tr>")
            .arg(QDate::currentDate().toString());
 
-   // second row:  boil time and efficiency.
+   // second row:  boil time and brewhouse efficiency.
    body += QString("<tr><td class=\"left\">%1</td><td class=\"value\">%2</td><td class=\"right\">%3</td><td class=\"value\">%4</td></tr>")
            .arg(tr("Boil Time"))
            .arg(
               recObs->boil() ? Measurement::displayAmount(Measurement::Amount{valueOr(recObs->boil()->boilTime_mins(), Boil::default_boilTime_mins),
                                                                               Measurement::Units::minutes}) : tr("unknown")
            )
-           .arg(tr("Efficiency"))
-           .arg(Measurement::displayQuantity(recObs->efficiency_pct(), 0));
+           .arg(Recipe::localisedName_brewhouseEfficiency_pct())
+           .arg(Measurement::displayQuantity(recObs->brewhouseEfficiency_pct(), 0, NonPhysicalQuantity::Percentage));
 
    // third row: pre-Boil Volume and Preboil Gravity
    body += QString("<tr><td class=\"left\">%1</td><td class=\"value\">%2</td><td class=\"right\">%3</td><td class=\"value\">%4</td></tr>")
@@ -156,14 +156,14 @@ QList<QStringList> BrewDayFormatter::buildTitleList() {
    ret.append(row);
    row.clear();
 
-   // second row:  boil time and efficiency.
+   // second row:  boil time and brewhouse efficiency.
    row.append(tr("Boil Time"));
    row.append(
       recObs->boil() ? Measurement::displayAmount(Measurement::Amount{valueOr(recObs->boil()->boilTime_mins(), Boil::default_boilTime_mins),
                                                                       Measurement::Units::minutes}) : tr("unknown")
    );
-   row.append(tr("Efficiency"));
-   row.append(Measurement::displayQuantity(recObs->efficiency_pct(), 0));
+   row.append(Recipe::localisedName_brewhouseEfficiency_pct());
+   row.append(Measurement::displayQuantity(recObs->brewhouseEfficiency_pct(), 0, NonPhysicalQuantity::Percentage));
    ret.append(row);
    row.clear();
 

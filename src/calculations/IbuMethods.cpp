@@ -42,6 +42,7 @@
 #include "measurement/PhysicalConstants.h"
 #include "measurement/Unit.h"
 #include "model/Fermentation.h"
+#include "utils/FuzzyCompare.h"
 
 namespace {
    //! Add this to a Celsius temperature to get Kelvin
@@ -329,8 +330,13 @@ namespace {
       double const concentrationFactor =
          (parms.preBoilVolume_liters && *parms.preBoilVolume_liters > 0.0) ?
          finalVolume_liters / *parms.preBoilVolume_liters : 1.0;
-      double const originalGravity_sg = parms.originalGravity_sg.value_or(parms.wortGravity_sg);
-      double const boilGravity_sg = (concentrationFactor * (originalGravity_sg - 1.0)) + 1.0;
+      //
+      // For a partial boil (ie where water is added after the boil), Garetz would use a "final volume" that includes the
+      // added water and the actual OG.  This is the same as, and we find it clearer to say, volume and gravity before the
+      // water is added.
+      //
+      double const undilutedOg_sg = parms.undilutedOg_sg.value_or(parms.wortGravity_sg);
+      double const boilGravity_sg = (concentrationFactor * (undilutedOg_sg - 1.0)) + 1.0;
       double const gravityFactor = ragerGravityCorrection(boilGravity_sg);
       double const temperatureFactor = 1.0;
       double const combinedAdjustments = gravityFactor * parms.hoppingRateFactor * temperatureFactor;
@@ -775,11 +781,12 @@ namespace {
    Ibu::Breakdown smph(IbuMethods::IbuCalculationParms const & parms) {
       //
       // Per [17], concentrations are relative to the post-boil volume of wort in the kettle (since any losses after the
-      // end of the boil don't change concentrations).
+      // end of the boil don't change concentrations).  If water is added in the fermenter, that does change concentrations,
+      // so we allow for it at the end.
       //
       double const volume_liters = parms.kettleVolumeAtFlameout_liters.value_or(parms.postBoilVolume_liters);
       double const ppmPerGramOfHops = 1000.0 / volume_liters;
-      double const originalGravity_sg = parms.originalGravity_sg.value_or(parms.wortGravity_sg);
+      double const undilutedOg_sg = parms.undilutedOg_sg.value_or(parms.wortGravity_sg);
       double const postBoilPh = parms.postBoilPh.value_or(Smph::defaultPostBoilPh);
 
       double const alphaAcids_ppm = Smph::hopFreshnessFactor * parms.AArating * parms.hops_grams * ppmPerGramOfHops; // [17]
@@ -840,7 +847,7 @@ namespace {
       //
       // Loss factors.  Note that the gravity loss factor depends on how long the hops were in hot wort.
       //
-      double const lossFactorGravity       = Smph::lossFactorGravity(originalGravity_sg, effectiveSteepTime_minutes);
+      double const lossFactorGravity       = Smph::lossFactorGravity(undilutedOg_sg, effectiveSteepTime_minutes);
       double const lossFactorFlocculation  = Smph::lossFactorFlocculation(parms.yeastFlocculation);
       double const lossFactorAge           = Smph::lossFactorAge(Smph::beerAge_weeks);
       double const lossFactorWortClarity   = Smph::lossFactorWortClarity(parms.wortClarity);
@@ -903,6 +910,7 @@ namespace {
                                                 oBABeer_ppm    * Smph::scaleOBA +
                                                 ppHopsBeer_ppm * Smph::scalePPHops)
       };
+      result *= 1.0 / parms.dilutionAfterBoil;
       qDebug() <<
          Q_FUNC_INFO << "alphaAcids_ppm:" << alphaAcids_ppm << "; lossFactorHoppingRate:" << lossFactorHoppingRate <<
          "; iaaAtFlameout_ppm:" << iaaAtFlameout_ppm << "; iaa_ppm:" << iaa_ppm << "; effectiveSteepTime_minutes:" <<
@@ -1061,12 +1069,12 @@ namespace {
       // 30 minutes or more.
       //
       InputRange{
-         .input   = QT_TRANSLATE_NOOP("IbuMethods", "original gravity"),
+         .input   = QT_TRANSLATE_NOOP("IbuMethods", "original gravity (before any top-up water)"),
          .valueOf = [](IbuMethods::IbuCalculationParms const & parms) -> std::optional<double> {
             if (parms.postBoilAddition || parms.timeInBoil_minutes < 30.0) {
                return std::nullopt;
             }
-            return parms.originalGravity_sg;
+            return parms.undilutedOg_sg;
          },
          .min     = 1.030,
          .max     = 1.075,
@@ -1366,6 +1374,17 @@ QList<IbuMethods::RangeProblem> IbuMethods::checkInputRanges(IbuMethods::IbuCalc
       check(ordinaryWortPh, RangeProblem::Kind::NotModelled);
    }
    return problems;
+}
+
+bool IbuMethods::RangeProblem::operator==(IbuMethods::RangeProblem const & other) const {
+   return this->kind    == other.kind                     &&
+          this->formula == other.formula                  &&
+          this->input   == other.input                    &&
+          Utils::FuzzyCompare(this->value, other.value)   &&
+          Utils::FuzzyCompare(this->min  , other.min  )   &&
+          Utils::FuzzyCompare(this->max  , other.max  )   &&
+          this->unit    == other.unit                     &&
+          this->source  == other.source;
 }
 
 QString IbuMethods::RangeProblem::description() const {

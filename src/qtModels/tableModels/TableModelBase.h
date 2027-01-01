@@ -31,16 +31,19 @@
 #include "database/ObjectStoreWrapper.h"
 #include "undoRedo/Undoable.h"
 #include "measurement/Measurement.h"
+#include "model/Ingredient.h"
 #include "model/IngredientAmount.h"
 #include "model/StockPurchase.h"
 #include "model/Recipe.h"
 #include "qtModels/tableModels/BtTableModel.h"
 #include "undoRedo/UndoableAddOrRemove.h"
+#include "uiUtils/IndicateAlwaysOnHand.h"
 #include "utils/ColumnOwnerTraits.h"
 #include "utils/CuriouslyRecurringTemplateBase.h"
 #include "utils/MetaTypes.h"
 #include "utils/PropertyHelper.h"
 #include "utils/TypeTraits.h"
+#include "widgets/TrailingIconDelegate.h"
 
 // TODO: We would like to change "Add to Recipe" to "Set for Recipe" for things where the recipe only has one of them, eg Style or Equipment
 
@@ -768,6 +771,25 @@ protected:
 
    //! \brief Default implementation for Derived::data
    QVariant doDataDefault(QModelIndex const & index, int role) const {
+      //
+      // For ingredients (Fermentable, Hop, etc), show an icon after the name if the ingredient is set to "assume always
+      // on hand", and explain it in the tooltip.
+      //
+      if constexpr (std::is_base_of_v<Ingredient, NE> && HasMemberName<ColumnIndex>) {
+         if ((role == TrailingIcon::role || role == Qt::ToolTipRole) &&
+             index.column() == static_cast<int>(ColumnIndex::Name)) {
+            if (!this->indexOk(index)) {
+               return QVariant();
+            }
+            std::shared_ptr<NE> const row = this->getRow(index.row());
+            if (!row || !row->assumeAlwaysOnHand()) {
+               return QVariant();
+            }
+            return (role == TrailingIcon::role) ? IndicateAlwaysOnHand::trailingIcon(*row) :
+                                                  QVariant{IndicateAlwaysOnHand::toolTip()};
+         }
+      }
+
       if (!this->indexAndRoleOk(index, role)) {
          return QVariant();
       }

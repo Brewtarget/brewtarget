@@ -760,6 +760,70 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
                     {recipeIds.at(0), recipeIds.at(0), recipeIds.at(0), recipeIds.at(0)}));
 
    //
+   // Brew logs should get expected top-up water from the recipe.  Where there is some in the fermenter, the forecast OG gets
+   // reset, but only if we have what we need to calculate it.  Per above, recipe 0 has top-up water in kettle and fermenter,
+   // and recipe 1 only in kettle.
+   //
+   QVERIFY(runQuery(connection,
+                    "INSERT INTO brew_log (name, recipe_id, forecast_original_gravity_sg, "
+                                          "measured_pre_boil_gravity_sg, measured_pre_boil_volume_l) "
+                    "VALUES ('Top-up test 0', ?, 1.093, 1.070, 14), ('Top-up test 1', ?, 1.094, 0, 14), "
+                           "('Top-up test 2', ?, 1.055, 1.045, 25)",
+                    {recipeIds.at(0), recipeIds.at(0), recipeIds.at(1)}));
+   // Forecast OG also gets reset if there's a fermentable added after the start of the boil, even with no top-up water
+   QVERIFY(runQuery(connection,
+                    "INSERT INTO brew_log (name, recipe_id, forecast_original_gravity_sg, "
+                                          "measured_pre_boil_gravity_sg, measured_pre_boil_volume_l) "
+                    "VALUES ('Late sugar test', ?, 1.055, 1.045, 25)",
+                    {recipeIds.at(3)}));
+   QVERIFY(runQuery(connection, "UPDATE fermentable_in_recipe SET stage = 'add_to_mash'"));
+   QVERIFY(runQuery(connection,
+                    "UPDATE fermentable_in_recipe SET recipe_id = ?, stage = 'add_to_boil' "
+                    "WHERE id = (SELECT MIN(id) FROM fermentable_in_recipe)",
+                    {recipeIds.at(3)}));
+
+   //
+   // Brewhouse efficiency on brew logs gets reset if the recipe has any extract, sugar, etc,
+   // but only if we have what we need to calculate it.
+   //
+   struct BrewLogEfficiencyTest {
+      QString name;
+      QString fermentableType;
+      QString stage;
+      double  measuredOg;
+      double  volumeIntoFv_l;
+      bool    shouldBeReset;
+   };
+   QList<BrewLogEfficiencyTest> const brewLogEfficiencyTests{
+      {"Brew log efficiency: grain"      , "grain"      , "add_to_mash"        , 1.050, 20.0, false},
+      {"Brew log efficiency: extract"    , "dry extract", "add_to_boil"        , 1.050, 20.0, true },
+      {"Brew log efficiency: honey"      , "honey"      , "add_to_fermentation", 1.050, 20.0, true },
+      {"Brew log efficiency: priming"    , "sugar"      , "add_to_package"     , 1.050, 20.0, true },
+      {"Brew log efficiency: no gravity" , "extract"    , "add_to_boil"        , 0.0  , 20.0, false},
+      {"Brew log efficiency: no volume"  , "extract"    , "add_to_boil"        , 1.050,  0.0, false},
+   };
+   for (auto const & test : brewLogEfficiencyTests) {
+      QVERIFY(runQuery(connection, "INSERT INTO recipe (name, deleted) VALUES (?, ?)", {test.name, false}));
+      QVERIFY(runQuery(connection,
+                       "INSERT INTO fermentable (name, ftype, deleted) VALUES (?, ?, ?)",
+                       {test.name, test.fermentableType, false}));
+      QVERIFY(runQuery(connection,
+                       "INSERT INTO fermentable_in_recipe (recipe_id, fermentable_id, stage, quantity, unit) "
+                       "VALUES ((SELECT id FROM recipe WHERE name = ?), (SELECT id FROM fermentable WHERE name = ?), ?, 1.0, "
+                               "'kilograms')",
+                       {test.name, test.name, test.stage}));
+      QVERIFY(runQuery(connection,
+                       "INSERT INTO brew_log (name, recipe_id, computed_efficiency_pct, measured_original_gravity_sg, "
+                                             "measured_volume_into_fv_l) "
+                       "VALUES (?, (SELECT id FROM recipe WHERE name = ?), 79.5, ?, ?)",
+                       {test.name, test.name, test.measuredOg, test.volumeIntoFv_l}));
+   }
+
+   // Percentage of reverse osmosis water in the top-up water starts off the same as in the mash
+   QVERIFY(runQuery(connection, "UPDATE recipe SET ro_water_mash_pct = NULL"));
+   QVERIFY(runQuery(connection, "UPDATE recipe SET ro_water_mash_pct = 40 WHERE id = ?", {recipeIds.at(0)}));
+
+   //
    // Styles, a yeast and a fermentable with accented characters damaged in the same way as in some releases' default
    // content (see repairDefaultContentAccents in DatabaseSchemaHelper.cpp)
    //
@@ -936,6 +1000,101 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    }
 
    //
+   // Efficiency on recipes gets converted from what was, in effect, efficiency into the kettle to brewhouse efficiency (see
+   // convertRecipeEfficiencies in DatabaseSchemaHelper.cpp).  This depends on the losses between kettle and fermenter.
+   //
+   struct EfficiencyTest {
+      QString name;
+      QString equipmentName;      // Empty means no equipment
+      double  batchSize_l;
+      double  efficiency_pct;
+      double  kettleLoss_l;       // Including hops
+      bool    locked  = false;
+      bool    deleted = false;
+   };
+   QString const lossesNoHopAbsorption {"Efficiency test equipment"};
+   QString const lossesHopAbsorption   {"Efficiency test equipment with hop absorption"};
+   QString const noLosses              {"Efficiency test equipment with no losses"};
+   for (QString const & name : {lossesNoHopAbsorption, lossesHopAbsorption, noLosses}) {
+      QVERIFY(runQuery(connection,
+                       "INSERT INTO equipment (name, deleted, fv_batch_size_l, kettle_trub_chiller_loss_l, boiling_point) "
+                       "VALUES (?, ?, 25, ?, 100)",
+                       {name, false, name == noLosses ? 0.0 : 2.0}));
+   }
+   QList<EfficiencyTest> const efficiencyTests{
+      {.name = "Efficiency test: simple"        , .equipmentName = lossesNoHopAbsorption, .batchSize_l = 25.0,
+       .efficiency_pct = 70.0, .kettleLoss_l = 2.0},
+      {.name = "Efficiency test: small batch"   , .equipmentName = lossesNoHopAbsorption, .batchSize_l = 10.0,
+       .efficiency_pct = 82.5, .kettleLoss_l = 2.0},
+      {.name = "Efficiency test: locked"        , .equipmentName = lossesNoHopAbsorption, .batchSize_l = 25.0,
+       .efficiency_pct = 70.0, .kettleLoss_l = 2.0, .locked = true},
+      {.name = "Efficiency test: deleted"       , .equipmentName = lossesNoHopAbsorption, .batchSize_l = 25.0,
+       .efficiency_pct = 70.0, .kettleLoss_l = 2.0, .deleted = true},
+      // See below for the hops: 100 g pellets (hop form not set) at 7 L/kg and 40 g leaf at 5 L/kg
+      {.name = "Efficiency test: hops"          , .equipmentName = lossesHopAbsorption  , .batchSize_l = 25.0,
+       .efficiency_pct = 70.0, .kettleLoss_l = 2.0 + 0.7 + 0.2},
+      {.name = "Efficiency test: no losses"     , .equipmentName = noLosses             , .batchSize_l = 25.0,
+       .efficiency_pct = 70.0, .kettleLoss_l = 0.0},
+      {.name = "Efficiency test: no equipment"  , .equipmentName = ""                   , .batchSize_l = 25.0,
+       .efficiency_pct = 70.0, .kettleLoss_l = 0.0},
+      {.name = "Efficiency test: no batch size" , .equipmentName = lossesNoHopAbsorption, .batchSize_l =  0.0,
+       .efficiency_pct = 70.0, .kettleLoss_l = 0.0},
+   };
+   for (auto const & test : efficiencyTests) {
+      QVERIFY(runQuery(connection,
+                       "INSERT INTO recipe (name, deleted, locked, batch_size, efficiency, equipment_id) "
+                       "VALUES (?, ?, ?, ?, ?, (SELECT id FROM equipment WHERE name = ?))",
+                       {test.name, test.deleted, test.locked, test.batchSize_l, test.efficiency_pct, test.equipmentName}));
+   }
+   QVERIFY(runQuery(connection,
+                    "INSERT INTO hop (name, deleted, form) "
+                    "VALUES ('Efficiency test pellets', ?, NULL), ('Efficiency test leaf', ?, 'leaf')",
+                    {false, false}));
+   auto addEfficiencyTestHop = [&](QString const & recipeName,
+                                   QString const & hopName,
+                                   double const quantity_kg,
+                                   QString const & stage,
+                                   bool const deleted = false) {
+      return runQuery(connection,
+                      "INSERT INTO hop_in_recipe (name, deleted, recipe_id, hop_id, quantity, unit, stage) "
+                      "VALUES ('Efficiency test hop', ?, (SELECT id FROM recipe WHERE name = ?), "
+                              "(SELECT id FROM hop WHERE name = ?), ?, 'kilograms', ?)",
+                      {deleted, recipeName, hopName, quantity_kg, stage});
+   };
+   // For equipment without hop absorption, hops should make no difference
+   for (QString const & recipeName : {QString{"Efficiency test: hops"}, QString{"Efficiency test: simple"}}) {
+      QVERIFY(addEfficiencyTestHop(recipeName, "Efficiency test pellets", 0.06, "add_to_boil"));
+      QVERIFY(addEfficiencyTestHop(recipeName, "Efficiency test pellets", 0.04, "add_to_boil"));
+      QVERIFY(addEfficiencyTestHop(recipeName, "Efficiency test leaf"   , 0.04, "add_to_boil"));
+      // These should be ignored
+      QVERIFY(addEfficiencyTestHop(recipeName, "Efficiency test pellets", 0.20, "add_to_fermentation"));
+      QVERIFY(addEfficiencyTestHop(recipeName, "Efficiency test pellets", 0.30, "add_to_boil", true));
+   }
+   //
+   // Similarly for the default efficiency.  This is based on the equipment used by the most recipes, not counting the ones we
+   // supplied.  So make sure there are plenty of recipes for the equipment we expect to be used, and even more supplied ones
+   // for something else.
+   //
+   static BtStringConst const oldDefaultEfficiency{"defaultEfficiency_pct"};
+   auto const resetDefaultEfficiency = qScopeGuard([]() {
+      PersistentSettings::remove_ck(oldDefaultEfficiency);
+      PersistentSettings::remove_ck(PersistentSettings::Names::defaultBrewhouseEfficiency_pct);
+      return;
+   });
+   PersistentSettings::remove_ck(PersistentSettings::Names::defaultBrewhouseEfficiency_pct);
+   PersistentSettings::remove_ck(PersistentSettings::Names::defaultEquipmentKey);
+   PersistentSettings::insert_ck(oldDefaultEfficiency, 75.0);
+   for (int ii = 0; ii < 100; ++ii) {
+      bool const supplied = ii >= 40;
+      QVERIFY(runQuery(connection,
+                       "INSERT INTO recipe (name, deleted, equipment_id) "
+                       "VALUES (?, ?, (SELECT id FROM equipment WHERE name = ?))",
+                       {QString{supplied ? "Betty Blonde (%1)" : "Default efficiency test %1"}.arg(ii),
+                        false,
+                        supplied ? noLosses : lossesNoHopAbsorption}));
+   }
+
+   //
    // A hop and a style that are missing details we should fill in -- see DefaultContentLoader::fillInMissingDetails (which has
    // its own test in testFillInMissingDetails, so here we just need to know that it gets called)
    //
@@ -969,8 +1128,8 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
                                          connection));
    QVERIFY(runQuery(connection,
                     "UPDATE equipment SET hop_absorption_pellet_lkg = NULL, hop_absorption_leaf_lkg = NULL "
-                    "WHERE name = ?",
-                    {hopAbsorption}));
+                    "WHERE name IN (?, ?)",
+                    {hopAbsorption, lossesHopAbsorption}));
    QVERIFY(DatabaseSchemaHelper::migrate(Database::instance(Database::DbType::SQLite),
                                          firstSchemaVersionWithHopAbsorption,
                                          DatabaseSchemaHelper::latestVersion,
@@ -1029,7 +1188,7 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    //
    auto describe = [&](QString const & recipeName) {
       QSqlQuery query{connection};
-      query.prepare("SELECT top_up_kettle_l, pre_boil_size_l FROM recipe INNER JOIN boil ON boil.id = recipe.boil_id "
+      query.prepare("SELECT top_up_pre_boil_l, pre_boil_size_l FROM recipe INNER JOIN boil ON boil.id = recipe.boil_id "
                     "WHERE recipe.name = ?");
       query.addBindValue(recipeName);
       if (!query.exec() || !query.next()) {
@@ -1133,15 +1292,59 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
       query.addBindValue(recipeIds.at(index));
       return (query.exec() && query.next()) ? query.value(0) : QVariant{"Error reading top-up"};
    };
-   QVERIFY(isValue(recipeTopUp("top_up_kettle_l", 0), 12.5));
-   QVERIFY(isValue(recipeTopUp("top_up_fv_l"    , 0),  7.5));
+   QVERIFY(isValue(recipeTopUp("top_up_pre_boil_l", 0), 12.5));
+   QVERIFY(isValue(recipeTopUp("top_up_pre_fermentation_l", 0),  7.5));
    for (int const ii : {1, 2}) {
-      QVERIFY(isValue(recipeTopUp("top_up_kettle_l", ii), 3.0));
-      QVERIFY(isUnset(recipeTopUp("top_up_fv_l"    , ii)));
+      QVERIFY(isValue(recipeTopUp("top_up_pre_boil_l", ii), 3.0));
+      QVERIFY(isUnset(recipeTopUp("top_up_pre_fermentation_l", ii)));
    }
-   QVERIFY(isUnset(recipeTopUp("top_up_kettle_l", 3)));
-   QVERIFY(isUnset(recipeTopUp("top_up_fv_l"    , 3)));
+   QVERIFY(isUnset(recipeTopUp("top_up_pre_boil_l", 3)));
+   QVERIFY(isUnset(recipeTopUp("top_up_pre_fermentation_l", 3)));
+   QVERIFY(isValue(recipeTopUp("ro_water_top_up_pct", 0), 40.0));
+   QVERIFY(isValue(recipeTopUp("ro_water_top_up_pct", 1),  0.0));
+   {
+      QSqlQuery query{connection};
+      QVERIFY(query.exec("SELECT forecast_original_gravity_sg FROM brew_log WHERE name = 'Late sugar test'"));
+      QVERIFY(query.next());
+      QVERIFY(isValue(query.value(0), 0.0));
+   }
    QCOMPARE(PersistentSettings::value_ck(PersistentSettings::Names::boilingPoint_c).toDouble(), 95.5);
+   {
+      QSqlQuery query{connection};
+      QVERIFY(query.exec("SELECT forecast_original_gravity_sg, expected_top_up_pre_boil_l, expected_top_up_pre_fermentation_l, "
+                                "measured_top_up_pre_boil_l, measured_top_up_pre_fermentation_l "
+                         "FROM brew_log WHERE name LIKE 'Top-up test%' ORDER BY name"));
+      for (double const expectedForecast : {0.0, 1.094, 1.055}) {
+         bool const isRecipe0 = expectedForecast != 1.055;
+         QVERIFY(query.next());
+         QVERIFY2(isValue(query.value(0), expectedForecast), "Wrong forecast OG after upgrade");
+         QVERIFY(isValue(query.value(1), isRecipe0 ? 12.5 : 3.0));
+         QVERIFY(isRecipe0 ? isValue(query.value(2), 7.5) : isUnset(query.value(2)));
+         QVERIFY2(isUnset(query.value(3)) && isUnset(query.value(4)), "Measured top-up water should be 'not recorded'");
+      }
+   }
+
+   //
+   // Check efficiencies.  Potential extract × efficiency ÷ volume should be the same as before, where volume used to be
+   // batch size plus kettle losses, and is now just batch size.
+   //
+   for (auto const & test : efficiencyTests) {
+      QSqlQuery query{connection};
+      query.prepare("SELECT brewhouse_efficiency_pct FROM recipe WHERE name = ?");
+      query.addBindValue(test.name);
+      QVERIFY(query.exec());
+      QVERIFY(query.next());
+      double const newEfficiency_pct = query.value(0).toDouble();
+      double const expected_pct =
+         test.kettleLoss_l > 0.0 ? test.efficiency_pct * test.batchSize_l / (test.batchSize_l + test.kettleLoss_l) :
+                                   test.efficiency_pct;
+      QVERIFY2(std::abs(newEfficiency_pct - expected_pct) < 0.000001,
+               qPrintable(QString{"%1: efficiency is %2 but should be %3"}.arg(test.name)
+                                                                          .arg(newEfficiency_pct)
+                                                                          .arg(expected_pct)));
+   }
+   // 75% × 25 L ÷ 27 L, rounded to one decimal place
+   QCOMPARE(PersistentSettings::value_ck(PersistentSettings::Names::defaultBrewhouseEfficiency_pct).toDouble(), 69.4);
 
    //
    // Check sparge temperature and pH
@@ -1210,11 +1413,18 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    QVERIFY2(isValue(attenuationQuery.value(0),  0.0), "Negative attenuation not removed");
    QVERIFY2(isValue(attenuationQuery.value(1), 75.5), "Attenuation changed");
    QSqlQuery preBoilEfficiencyQuery{connection};
-   QVERIFY(preBoilEfficiencyQuery.exec("SELECT computed_pre_boil_efficiency_pct FROM brew_log "
-                                       "WHERE computed_pre_boil_efficiency_pct IS NOT NULL ORDER BY id"));
+   QVERIFY(preBoilEfficiencyQuery.exec("SELECT computed_grain_to_kettle_efficiency_pct FROM brew_log "
+                                       "WHERE computed_grain_to_kettle_efficiency_pct IS NOT NULL ORDER BY id"));
    for (double const expected : {0.0, 102.5, 103.5}) {
       QVERIFY(preBoilEfficiencyQuery.next());
       QVERIFY2(isValue(preBoilEfficiencyQuery.value(0), expected), "Wrong efficiency into boil kettle after upgrade");
+   }
+   for (auto const & test : brewLogEfficiencyTests) {
+      QSqlQuery brewhouseEfficiencyQuery{connection};
+      brewhouseEfficiencyQuery.prepare("SELECT computed_brewhouse_efficiency_pct FROM brew_log WHERE name = ?");
+      brewhouseEfficiencyQuery.addBindValue(test.name);
+      QVERIFY(brewhouseEfficiencyQuery.exec() && brewhouseEfficiencyQuery.next());
+      QVERIFY2(isValue(brewhouseEfficiencyQuery.value(0), test.shouldBeReset ? 0.0 : 79.5), qPrintable(test.name));
    }
    QSqlQuery expectedAbvQuery{connection};
    QVERIFY(expectedAbvQuery.exec("SELECT expected_alcohol_by_volume_pct FROM brew_log "
@@ -1311,9 +1521,10 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
       "SELECT COUNT(*) FROM equipment "
       "WHERE (hop_absorption_pellet_lkg IS NULL OR hop_absorption_pellet_lkg <> 0 "
              "OR hop_absorption_leaf_lkg IS NULL OR hop_absorption_leaf_lkg <> 0) "
-      "AND name <> ?"
+      "AND name NOT IN (?, ?)"
    );
    hopAbsorptionCheck.addBindValue(hopAbsorption);
+   hopAbsorptionCheck.addBindValue(lossesHopAbsorption);
    QVERIFY(hopAbsorptionCheck.exec());
    QVERIFY(hopAbsorptionCheck.next());
    QVERIFY2(hopAbsorptionCheck.value(0).toInt() == 0, "Upgraded equipment should have zero hop absorption rates");
@@ -1326,11 +1537,12 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    QSqlQuery packetSizeCheck{connection};
    QVERIFY(packetSizeCheck.exec(
       "SELECT COUNT(*) FROM yeast "
-      "WHERE packet_size_quantity IS NOT NULL OR packet_size_unit IS NULL OR packet_size_unit <> 'kilograms'"
+      "WHERE packet_size_quantity IS NOT NULL OR packet_size_unit IS NULL OR packet_size_unit <> 'kilograms' "
+      "OR cells_per_packet_billions IS NOT NULL"
    ));
    QVERIFY(packetSizeCheck.next());
    QVERIFY2(packetSizeCheck.value(0).toInt() == 0,
-            "Upgraded yeasts should have no packet size and a packet size unit of kilograms");
+            "Upgraded yeasts should have no packet size or cells per packet, and a packet size unit of kilograms");
 
    //
    // The yeasts that were of type 'Wheat' in the old database should be 'wheat' again, and other yeasts should not have

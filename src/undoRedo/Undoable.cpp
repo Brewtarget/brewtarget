@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * undoRedo/Undoable.cpp is part of Brewtarget, and is copyright the following authors 2020-2026:
+ * undoRedo/Undoable.cpp is part of Brewtarget, and is copyright the following authors 2020-2027:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -22,6 +22,12 @@ QUndoStack & Undoable::getStack() {
    // Meyers singleton
    static QUndoStack undoStack;
    return undoStack;
+}
+
+void Undoable::clearStack() {
+   Undoable::getStack().clear();
+   MainWindow::instance().setUndoRedoEnable();
+   return;
 }
 
 void Undoable::doOrRedoUpdate(QUndoCommand * update) {

@@ -12,278 +12,84 @@ happens, so I'm now setting it to a slightly arbitrary time early in the morning
 * We'll list other new features here...
 
 ## v5.5.0
-Bug fixes and new features.
-Swedish translations have been updated by Jonatan Nyberg.
-Also drop `Drop Fermentable::ibuGalPerLb` which is a rather obscure field that is more confusing than helpful.
+New screens showing which recipes you can brew with the ingredients you have in stock.  Better importing of BeerXML files.  Various corrections to calculations, and lots of other bug fixes.  Swedish translations have been updated by Jonatan Nyberg.
+
+NOTE: When you upgrade, some figures on your existing recipes will change.  In particular, the efficiency on many of them will be lower, though OG, FG and ABV will usually stay the same.  See the first few items under Bug Fixes for details.
 
 ### New Features
-* The user manual is now available in Brazilian Portuguese, as well as English and French
-  [1257](https://github.com/Brewtarget/brewtarget/issues/1257)
-* Brazilian Portuguese and European Portuguese are now separate interface languages.  If your computer uses Portuguese
-  in Brazil, or a bare Portuguese setting, the program uses Portuguese (Brazil).  Portugal and the other
-  Portuguese-speaking countries use Portuguese (Portugal)
-* Color bar now shows beer glass below, and is adjustable for glass width. [1175](https://github.com/Brewtarget/brewtarget/issues/1175)
-* Plain number fields (eg taste rating, total hop oil) no longer show unnecessary trailing zeroes, and you can choose
-  the maximum number of decimal places by right-clicking the field label (or column heading)
-* New "Past Brews" sub-menu on the Recipe menu lists all the brew logs for the current recipe
-* "Brew It!" on the toolbar and Recipe menu now always brews the recipe shown in the main window.  It also now asks for
-  confirmation if the recipe is a snapshot rather than the latest version
-* Opening a brew log now always switches to the recipe (or recipe snapshot) that was brewed
-* Refractometer tool now applies a wort correction factor, which it can measure from a hydrometer reading, and offers a
-  choice of Novotný and Terrill formulas for correcting readings during fermentation
-  [1228](https://github.com/Brewtarget/brewtarget/issues/1228)
-* Priming calculator can now prime with speise (unfermented wort) or krausen, takes its starting values from the current
-  recipe, and uses more accurate formulas for residual CO₂ and dry malt extract
-  [1229](https://github.com/Brewtarget/brewtarget/issues/1229)
-* Yeasts now have an optional packet size (eg 11.5 g for a dry yeast sachet), saying what "1 packet" means when an
-  amount of that yeast is measured in packets [731](https://github.com/Brewtarget/brewtarget/issues/731)
-* Where a yeast has a packet size, the stock check and "Brew It!" convert between packets and mass or volume, so, eg,
-  yeast bought by the gram can be used for a recipe that measures it in packets
-* Stock purchases, and what was done with the stock, are now read from and written to dotBeer files.  To export
-  particular stock purchases, right-click them in the inventory window and choose Export
-* The File menu's "Export to File" is now three items: "Export Current Recipe to File" (which is what "Export to File"
-  used to do), "Export Selected to File" (what's selected in the tree on the left) and "Export Everything to File" (the
-  whole database, including stock purchases if exporting to dotBeer)
-* Where a yeast's stock is measured in packets, "Brew It!" now takes whole packets (eg 2 packets for a recipe needing
-  1.5), and the stock check rounds the number of packets to buy up to a whole number
-* The recipe printout and brew day instructions show yeast amounts with their equivalent in packets, or in mass or
-  volume, when the yeast has a packet size -- eg "2 packets (23 g)" or "23 g (2 packets = 25 g)"
-* The pitch rate calculator now uses the current recipe's yeast: it shows how many of the yeast's packets are needed,
-  uses the cell count from the recipe for liquid yeast, and compares what the recipe pitches with what is needed
-* The stock purchase editor now requires a date ordered or a date received (or both).  Existing purchases with neither
-  date are given today's date (as the date received if anything was received, otherwise as the date ordered)
-* A stock purchase with nothing yet received (and no date received) now counts as "on order": it is shown as such in
-  the stock check, and is not counted as stock on hand.  When you set the date received on such a purchase, the amount
-  received is filled in from the amount ordered
-* Better support for kettle souring [368](https://github.com/Brewtarget/brewtarget/issues/368): a "Souring Wort" mash
-  step can now come after the sparge (including when the mash is worked out automatically), souring steps are no longer
-  counted in the mash's total time, and the brewing instructions now say what to do for a souring step, including the
-  target pH if set, and the souring culture if it's in the recipe (as a yeast added at the souring step).  A souring
-  culture added in the mash or boil no longer affects the final gravity, and, with SMPH, a kettle souring step's end
-  pH is used to estimate the post-boil pH if no boil step has one
-* Warning symbol on the IBU label when the recipe is outside the conditions the chosen IBU formula was designed
-  for (eg wort pH outside the range of the data SMPH is based on, or a kettle sour with a formula that ignores pH)
-* Many more BeerXML files from other programs can now be imported.  Missing or empty fields, unusual spellings (eg
-  "Whirlpool" for when to add a hop), wrong character encodings and various other errors no longer stop a file from being
-  read.  Where a value is clearly in the wrong units (eg a specific gravity of 13, a mash temperature of 152, or an
-  efficiency of 0.75), it is corrected in the same way as if you had typed it.  After the import, you are shown what was
-  changed or ignored, so that you can check it
-* If a BeerXML file can't be imported, the message now says what's wrong and on which line
-* When a recipe with yeast measured in packets is exported to BeerXML, the amount is converted to mass or volume if the
-  yeast has a packet size.  (BeerXML has no way to say "2 packets", so other programs would read it as 2 liters.)
-* Top-up water (added to the kettle before the boil, or to the fermenter after it) is now part of the recipe rather than
-  the equipment, as the right amount depends on the recipe.  For recipes you already have, the amounts are copied from
-  their equipment when you upgrade.  In a recipe with no mash, if you leave the kettle top-up blank, we assume you add
-  enough water to reach the pre-boil volume.  BeerXML files are still read and written with top-up water as part of the
-  equipment, but it is ignored on equipment that is not part of a recipe
-* The boiling point of water is now a setting (on the Formulas tab of the options), instead of having to be set on each
-  equipment profile, as it depends on where you are rather than what equipment you have.  If you had changed it on your
-  equipment, the value is copied when you upgrade
-* Sparge temperature and sparge pH are no longer on the Legacy tab of the Mash Editor, as you can set them on the sparge
-  step itself.  When you upgrade, they are copied to any sparge steps that are missing them.  When Auto-Adjust replaces
-  sparge steps (eg because you changed from batch sparge to fly sparge), it now keeps their temperature
-* Fermentables no longer have a supplier as well as a producer.  When you upgrade, the supplier becomes the producer,
-  unless there already is one.  (If you want to record where you bought something, put it on the stock purchase.)  In
-  BeerXML files, the producer is written as the supplier as well, as that's where other programs expect to find it
-* Recipe tab: clearer labels under Batch Size.  "Target" and "Calculated" are now marked as volumes into the fermenter,
-  and "Packaged" is now "Into bottles/kegs".  The tooltips say more about how the three relate to each other, and there
-  is a warning symbol on the Calculated label when it is more than 5% away from the target
-* Wheat is once again a type of yeast (for Hefeweizen, Witbier, etc), as it was in older versions.  Yeasts whose type was
-  changed from Wheat to Other when you previously upgraded, or when they were read in from a BeerXML file, are changed back
-  when you upgrade.  The wheat yeasts that come with the software now have this type, but any you already have as Ale are
-  not changed [1170](https://github.com/Brewtarget/brewtarget/issues/1170)
-
-* Mosher and Burch IBU formulas.  Mosher uses separate tables for whole hops and pellets, and Burch also estimates
-  bitterness from dry hops added during fermentation or packaging [1213](https://github.com/Brewtarget/brewtarget/issues/1213)
-* The Recipe tab now shows the total grain bill and how much of it is in the mash, and the Hops tab shows the total amount
-  of hops, including how much is dry hops.  The totals, including for mash water, are also on the recipe printout and the
-  brew day instructions [917](https://github.com/Brewtarget/brewtarget/discussions/917)
-* The Mash tab now shows the strike water.  If it is missing, or doesn't suit the recipe (eg because the mash was set up for
-  a different one), we suggest an amount and temperature [917](https://github.com/Brewtarget/brewtarget/discussions/917)
+* **Brew-Ready Beers:** new window (on the Tools menu) listing which of your recipes you can brew with the ingredients you have in stock, and how many ingredients are missing for the others.
+* **Stock Check:** new tab on the recipe, showing how much of each ingredient you have in stock and how much you would need to buy to brew one or more batches.  It can be printed with the recipe.
+* **Assume always on hand:** tick this on an ingredient (eg water treatment salts) if you always have plenty, and don't want to track stock of it.
+* **Stock purchases:**
+  * Something you've ordered but not yet received is now shown as "on order", rather than being counted as stock.
+  * You can now export stock purchases to, and import them from, dotBeer files.
+* **Yeast packet size:** you can now say how much yeast is in a packet (eg 11.5 g), so that stock and recipes can use different measures (eg packets and grams) for the same yeast.  Amounts in printouts, brew day instructions and the pitch rate calculator are shown in packets too. [731](https://github.com/Brewtarget/brewtarget/issues/731)
+* **Pitch rate calculator:** you can now say how many cells are in a packet of yeast, and the calculator will tell you how many packets your recipe needs.  If you don't, it now assumes dry yeast has 10 billion viable cells per gram, in line with what producers say, instead of 20 billion.  So it will suggest twice as much dry yeast as before.  New liquid yeast now counts as 100% viable, instead of 97%.
+* **BeerXML import:** many more files from other programs can now be read in.  Common mistakes are corrected, and you are shown what was changed or ignored so you can check it.  If a file still can't be read, the message says what's wrong and on which line.
+* **Exporting:** the File menu now has separate items for exporting the current recipe, whatever is selected in the tree, and everything in the database.
+* **Top-up water** is now part of the recipe rather than the equipment, and is taken into account on the Water tab.  You can record in the brew log how much you actually added. [1232](https://github.com/Brewtarget/brewtarget/issues/1232)
+* **Beer color:** more accurate color, now shown in a glass whose width you can adjust. [1175](https://github.com/Brewtarget/brewtarget/issues/1175)
+* **Bitterness:** new Mosher and Burch IBU formulas.  There is also a warning symbol on the IBU label if the formula you've chosen isn't suited to the recipe (eg because of the pH). [1213](https://github.com/Brewtarget/brewtarget/issues/1213)
+* **Kettle souring:** a "Souring Wort" mash step can now come after the sparge, and is properly covered in the brew day instructions. [368](https://github.com/Brewtarget/brewtarget/issues/368)
+* **Totals and strike water:** the total amounts of grain and hops, and the strike water, are now shown on the recipe's tabs.  Totals are also on the printout and brew day instructions. [917](https://github.com/Brewtarget/brewtarget/discussions/917)
+* **Refractometer tool:** now has a wort correction factor and a choice of formulas. [1228](https://github.com/Brewtarget/brewtarget/issues/1228)
+* **Priming calculator:** can now prime with speise or krausen, and is more accurate. [1229](https://github.com/Brewtarget/brewtarget/issues/1229)
+* **Typing in amounts:** many more ways of writing amounts are recognised, eg "10 grams", "1 lb 4 oz", "1 1/2 lb" and "1h30".  You can use either "." or "," as the decimal separator (except where it would be a thousands separator in your country).
+  * If the units aren't recognised, the amount is no longer accepted.  Previously the units were ignored, so "10 grams" could be treated as 10 kg.
+  * "gal", "pt", "fl oz", etc now mean US measures unless your settings are for Imperial.  Previously, if you used metric, they usually meant Imperial.
+* **Units & Precision options:** now has a simple mode, where you set everything to Metric or US Customary in one go, as well as the detailed choices in advanced mode.
+* **Merge selected:** when you merge duplicate ingredients, styles, etc, you can now choose which value to keep for each thing that differs (eg numbers from one and notes from another), and merge more than two at once.  Locked items are no longer deleted. [1260](https://github.com/Brewtarget/brewtarget/issues/1260)
+* **Creating a recipe:** you can now choose its mash, boil and fermentation when you name it.
+* **Past Brews:** new sub-menu on the Recipe menu, listing all the brew logs for the current recipe.
+* **Wheat** is once again a type of yeast, as it was in older versions. [1170](https://github.com/Brewtarget/brewtarget/issues/1170)
+* **Fields that have moved** (what you had before is copied when you upgrade):
+  * The boiling point of water is now on the Formulas tab of the options, as it depends on where you are, not on your equipment.
+  * Sparge temperature and pH are now only on the sparge step, not on the mash as well.
+  * Fermentables have a producer, but no longer a supplier.  If you want to record where you bought something, put it on the stock purchase.
+  * We've dropped the "Bitterness of pre-hopped extracts" field, as it was more confusing than helpful.
+* **Brazilian Portuguese manual:** the user manual is now available in Brazilian Portuguese, as well as English and French. [1257](https://github.com/Brewtarget/brewtarget/issues/1257)
+* **Portuguese languages:** Brazilian Portuguese and European Portuguese are now separate interface languages.  If your computer uses Portuguese in Brazil, or a bare Portuguese setting, the program uses Portuguese (Brazil).  Portugal and the other Portuguese-speaking countries use Portuguese (Portugal).
 
 ### Bug Fixes
-* Prices in currencies that don't have 2 decimal places (eg Japanese yen, which has none, or Kuwaiti dinar, which has 3)
-  were stored and shown wrongly.  Existing prices in these currencies are corrected when you upgrade.  Also corrected
-  the currency codes for Sierra Leonean leone (SLE) and Zimbabwe Gold (ZWG), and added the Venezuelan digital bolívar
-* Recipe taste rating - UI does not allow decimals [1186](https://github.com/Brewtarget/brewtarget/issues/1186)
-* Creating new stock purchase - initial prompt for name is disconcerting [1207](https://github.com/Brewtarget/brewtarget/issues/1207)
-* Recipe::tasteRating should be an optional field [1222](https://github.com/Brewtarget/brewtarget/issues/1222)
-* Errors transferring data from SQLite to PostgreSQL are not reported in the UI
-  [1127](https://github.com/Brewtarget/brewtarget/issues/1127).  If there is a problem transferring your data to a new
-  database, you are now told what it is, nothing is left behind in the new database, and your settings are not changed,
-  so you can fix the problem and try again
-* Transferring data to PostgreSQL no longer needs any special permissions beyond being able to create tables, and "Test
-  Connection" now checks for this
-* Upgrading an existing PostgreSQL database no longer needs special permissions either.  Also fixed some errors that
-  meant a PostgreSQL database from before version 4 of the software could not be upgraded at all
-* When upgrading an old database (from version 2.x of the software), extracts and sugars in recipes were added to the
-  mash instead of the boil, and misc ingredients measured by weight were changed to being measured by volume
-* The link from one recipe snapshot to the one before it was sometimes not saved, so, if a recipe had more than one
-  snapshot, the older ones were no longer connected to it the next time you ran the program
-* Priming sugar (ie a fermentable added at packaging) was counted towards the OG and FG of the recipe, and towards the
-  brewhouse efficiency of a brew log
-* Yeasts you added to a recipe were missing from the brewing instructions and were, by default, shown as being added in
-  the mash.  They are now added in fermentation by default, and yeasts in your existing recipes are moved from mash to
-  fermentation, except for bacteria and mixed cultures (which could be for souring)
-* A brew log no longer has a negative attenuation if the measured FG is higher than the measured OG.  If you exported
-  such a brew log to a dotBeer file, the file could not be read back in
-* The efficiency into the boil kettle in a brew log was calculated as a percentage of what the recipe expected, so was
-  100% if everything went to plan.  As in versions before 5.2.0, it is now a percentage of all the sugar available from
-  the fermentables, so you can compare it with the brewhouse efficiency.  Existing brew logs are corrected
-* The ABV a brew log took from the recipe was overwritten as soon as you entered a measured OG (or printed the recipe).
-  A brew log now shows both "Recipe ABV", which doesn't change, and "Projected ABV", which is based on the measured OG.
-  The projected ABV now also allows for the mash profile (if the recipe does) and for unfermentable sugars such as
-  lactose.  Existing brew logs are corrected
-* A dotBeer file containing a brew log with an efficiency over 100% (eg because of an error in measuring the gravity or
-  volume) can now be read back in
-* Transferring data to a new database no longer results in being asked to add all the default ingredients etc again
-* Noonan IBU formula gave wrong results for boil times over 60 minutes (eg nearly three times too many IBUs at 80
-  minutes, and negative IBUs above about 92 minutes), and was missing one of Noonan's gravity bands.  It now uses
-  Noonan's tables, as given by Michael Hall
-* Water agents added after the brewing water is treated (eg salts in the kettle, acid in the fermenter, or acid during
-  kettle souring) were counted towards the mash pH, and could be changed by the water Auto-Adjust, if the mash and
-  sparge water were treated together.  They now count towards the final water profile only, and are left alone.  (This
-  changes the predicted mash pH of recipes with such additions, eg BeerXML recipes with salts marked for the boil.)
-* Every fermentable now has to have at least one of fine grind yield, coarse grind yield and potential yield (which can
-  be 0, eg for rice hulls).  These fields are now on the first tab of the fermentable editor.  If a fermentable in a
-  BeerXML or BeerJSON file has no yield, its yield is set to 0, and you are told about it if this looks like it might be
-  wrong.  Existing fermentables with no yield are given a yield of 0, which does not change any recipes
-  [1164](https://github.com/Brewtarget/brewtarget/issues/1164)
-* The fermentable editor no longer accepts yields that cannot be right (eg a fine grind yield over 100%, or a potential
-  yield of 37 instead of 1.037)
-* Entering something that isn't a number in an optional field that has units (eg potential yield) now leaves the field
-  blank instead of setting it to 0
-* When you type an amount:
-    - Many more ways of writing units are recognised, eg "10 grams", "2 lbs", "50 cl", "8 fl oz", "2 h", "12 °P",
-      "10 °L"
-    - If the units are not recognised (or are the wrong sort, eg litres for a mass), the amount is no longer accepted.
-      Previously, the units were ignored, so, eg, "10 grams" was treated as 10 kg in a field showing kilograms
-    - Amounts such as "1 lb 4 oz", "1h30" and "1 1/2 lb" now work.  Previously, everything after the first number and
-      unit was ignored
-    - You can use either "." or "," as the decimal separator, except where it would be a thousands separator in your
-      country (eg "1,500" is still 1500 in the USA).  This is also true for prices
-    - Minus signs are no longer ignored, so you can enter temperatures below zero.  Negative amounts are not accepted
-      for things that cannot be negative
-    - More typing shortcuts are recognised and corrected: 18 or 1018 for a specific gravity of 1.018, 52 for a pH of
-      5.2, 0.75 for an efficiency, yield or attenuation of 75%, and 500 for a specific heat capacity of 500 J/kg·K in a
-      field showing c/g·C.  This also works in tables now, not just in editors.  A number that is far too big for a
-      gravity or pH, and that we can't make sense of, is no longer accepted
-    - If you use metric units, "5 gal" now means US gallons.  Previously it meant Imperial gallons in most places, but
-      US gallons in the unit converter.  Similarly for pints, fluid ounces, etc.  If your settings are for Imperial
-      volumes then it means Imperial gallons, as before
-* The unit converter can now convert between two units that are both different from your settings, eg from gallons to
-  fluid ounces if you normally use litres
-* The names of units, such as "days", are now shown in your language, and you can type them in either your language or
-  English
-* Corrected many old translations, including ones that stopped keyboard shortcuts such as Ctrl+Q from working in Chinese
-  and Danish, and nouns losing their capital letters in some messages in German.  Also corrected currency names in
-  Italian and Estonian, many of which were shown against the wrong currency.
-* Carbonation by mass is now correctly labelled as g/L instead of mg/L (the amounts themselves were already in g/L)
-* Souring mash steps are now exported to BeerXML as "Temperature" steps rather than "Decoction" (which means boiling
-  part of the mash).  BeerXML has no way to record souring or pH, so use dotBeer or BeerJSON to keep these
-* If something can't be saved to the database (eg because the disk is full), you now get a message about it.  And, if
-  this happens after loading new default content, moving the new recipes to the right folder is tried again the next
-  time you run the program [1244](https://github.com/Brewtarget/brewtarget/issues/1244)
-* If there is a problem part-way through importing a file, nothing is now imported from it.  Previously, for dotBeer and
-  BeerJSON files, everything before the item with the problem would be imported
-* If a whole number in a dotBeer or BeerJSON file is far too big (eg a yeast's maximum number of reuses is 5 billion),
-  you now get a message saying which field is wrong.  Previously, it could be imported as a completely different number,
-  or make the program crash
-* When importing a recipe, its boil or fermentation could be mistaken for an existing one with the same name, even if its
-  times or temperatures were different, so the recipe ended up with the wrong boil time or fermentation temperature.
-  Also, a recipe that differed from an existing one only in its fermentation was not imported
-* Liquid yeast, and other ingredients measured by volume, in a BeerXML file from another program were imported as though
-  they were measured by weight (eg 125 ml of yeast became 125 g)
-* If a BeerXML file had a field we didn't recognise, then any errors after it (in the same recipe, hop, etc) were not
-  noticed.  Eg, an alpha acid of "banana" was imported as 0
-* BeerXML files we write are now valid in some cases where they weren't before: recipes with no miscellaneous ingredients,
-  miscellaneous ingredients without a time, mash steps without a time or temperature
-* The names of folders with characters not used in western European languages were lost when exporting to BeerXML
-* Details that BeerXML only allows to be written as a comment (eg that a yeast is Kveik) are now read back in
-* Numbers in dotBeer and BeerJSON files were rounded to 6 significant figures, so re-importing something you had
-  exported could give you duplicates of, eg, equipment
-* Importing a recipe you already had sometimes gave you a duplicate, if it had additions at the same time that were
-  measured in different ways (eg calcium chloride by weight and lactic acid by volume), or if you originally got it from a
-  different type of file (eg BeerXML instead of dotBeer).  Mashes and equipment created in the program could also be
-  duplicated if exported to a dotBeer file and then re-imported
-* Some things were lost when exporting to dotBeer: hop utilization (equipment); top-up water and aging details
-  (recipe); alkalinity (water); and projected OG (brew log).  This also meant that you could get duplicates if you
-  re-imported the file
-* Corrected some of the recipes that come with the software.  The recipes from the Canadian Homebrewers Association had no
-  sparge steps, so did not have enough water.  The "Bt: ... - Extract" recipes had the wrong addition times for all
-  their hops, which, in some cases, more than doubled the IBUs, and not enough top-up water.  Two all-grain recipes with
-  a lot of hops did not allow for the wort lost with them.  If you already have these recipes, they are corrected when
-  you upgrade, except where you have locked the recipe, or changed the batch size or the things that need correcting
-* A dotBeer file from exporting everything could not be read back in, because of mistakes in the default content: 103%
-  farnesene for Marynka hops, and missing decimal points in the gravities for the IPA Argenta style.  Also corrected the
-  maximum temperature for Spooky Saison yeast, which was 0°F.  All of these are corrected when you upgrade
-* A BeerJSON file could not be read back in if it was exported with a mash or fermentation that had no steps
-* When importing a recipe from BeerXML, the starting temperature and step names of its boil could come from a different
-  recipe, if you had any recipes without a boil
-* Accented characters were shown wrongly in some of the default styles, yeasts and fermentables, eg "Kï¿½lsch" instead of
-  "Kölsch".  Existing records are corrected when you upgrade
-* Exporting to BeerXML lost any characters not in the ISO-8859-1 character set, eg the first letter of "Žatec" or the
-  star in the "New ⭐" folder
-* Many Danish translations that had been lost in an earlier release have been restored
-* Amounts in fluid ounces per ounce or gallons per ounce (eg for mash thickness, or grain or hop absorption) were
-  converted wrongly: floz/oz by a factor of 64 and gal/oz by a factor of 256.  Also, in US units, these amounts were
-  nearly always shown in floz/oz, instead of, eg, qt/lb for mash thickness
-  [1248](https://github.com/Brewtarget/brewtarget/pull/1248).  **NB:** We can't tell which existing values are wrong, so
-  please check any that you entered in floz/oz or gal/oz, or that came from a BeerJSON or dotBeer file using these units
-* A dotBeer file containing a wheat yeast could not be read in
-* Yeasts of type Other (eg for cider or mead) were exported to BeerXML as wheat yeasts
-* Many of the hops that come with the software were missing their notes, and the BJCP 2021 styles were missing their
-  numbers (eg 21A for American IPA).  If you already have these hops and styles, what's missing is filled in when you
-  upgrade.  Anything you have entered or changed yourself is left alone
-* The "Bt: ... - Extract" recipes that come with the software had mashes with no steps.  Now they have no mash.  (If you
-  already have these recipes, their mashes are not changed.)
-* If a recipe has no mash, but has some grain (to be steeped) and water to add to the kettle, then the calculated volumes
-  now allow for the water that the grain absorbs
-* Flaked cereals, rice hulls and other fermentables of type "Other Adjunct" in the mash were not counted as grain when
-  working out how much water the mash needs, how thick it is, and how much wort you get from it.  If you have recipes that
-  use these, their calculated volumes will be lower than before, and you might need to click Auto-Adjust in the mash editor
-* If you chose which units to use for an individual field (eg quarts for batch size) and subsequently changed the default
-  units (eg from US to metric), the software could crash.  Your choice is now ignored if it doesn't match the default units
-* The mash hop and first wort hop adjustments in the Options dialog could be misread in some countries, including Germany,
-  Italy, the Netherlands, Denmark, Portugal and Brazil.  Eg, with a mash hop adjustment of 12.5%, IBUs from mash hops were
-  1,000 times too high.  If you live in one of these countries and changed these adjustments, please check they are correct
-* Malts with no diastatic power (eg crystal and roasted malts) were shown as having -16 WK if you use Windisch-Kolbach
-  units, and 0 WK in a file was imported as 4.6 Lintner.  We now convert values below 20 Lintner (54 WK) in a way that
-  can't give negative numbers.  Higher values are not affected
-* Removed the "Deleting a recipe" option from the Recipe Snapshots tab of the Options dialog, as it had no effect.  When
-  you delete a recipe, its snapshots, and all their brew logs, always go too.  We now warn you about this before you
-  confirm the deletion, and tell you how many there are.  We do the same if you delete a folder of recipes
-* Deleting a folder deleted everything in it, including things that cannot be deleted on their own, ie locked items (eg
-  the example mash profiles) and ingredients, styles etc that are used in recipes.  Such a folder is now left alone, and
-  you are told what is in the way
-* If your computer uses a language for which we don't have translations, clicking OK in the Options dialog changed the
-  language to Basque
-* The Delete button, menu item, key and context menu item are now greyed out when what is selected cannot be deleted,
-  rather than letting you click Delete and then telling you we're not going to do it.  (This is for locked items, eg
-  the example mash profiles, and for ingredients, styles etc that are used in recipes.  Delete stays available on a
-  folder that holds such things, because it is the contents rather than the folder that are in the way, and we need to
-  say so)
-* Clashing and mistranslated keyboard shortcuts in the main window
-  [1246](https://github.com/Brewtarget/brewtarget/issues/1246):
-    - The shortcut for the Yeasts window is now Ctrl+Shift+Y instead of Ctrl+Y, which stopped Redo from working on Windows
-    - Shortcuts are now the same in all languages.  Previously, some translations changed them to ones that usually mean
-      something else (eg, in Catalan, Ctrl+S closed the program).  This means some shortcuts have changed if you use the
-      software in Catalan, Danish, Polish or Spanish
-    - Where two items on the same menu had the same underlined letter, one of them now has a different letter.  This
-      affected the View menu in English, and various menus in most other languages
-    - Similarly, the underlined letters of Name, Style, Equipment and Efficiency on the Recipe tab no longer clash with
-      those on the menu bar, which they did in most languages other than English
-    - Pressing Alt and the underlined letter for Style or Equipment (Alt+S and Alt+Q in English) did nothing.  Now it
-      takes you to the field, as it already did for Name and Efficiency
-    - The underlined letters for the Tools menu in Chinese, Hops in Catalan and the strike water calculator in
-      Portuguese were ones that could not be typed, so have been changed
-    - Corrected some menu items in Chinese, including several where the ampersand that marks the underlined letter had
-      been translated as "and"
-    - Added underlined letters to menu items that did not have them in Catalan, Danish, German, Greek, Hungarian and
-      Italian
+* **Efficiency:** various corrections to how efficiency is defined and calculated.  We now consistently use brewhouse efficiency, ie the percentage of the grain's potential sugar that ends up in the fermenter.  Previously, a recipe's efficiency was sometimes treated as being into the kettle, and extract and sugar were counted in brew logs but not in recipes.
+  * When you upgrade, the efficiency on each recipe whose equipment has kettle losses is lowered to allow for this, eg from 70% to 64.8% for 25 L with 2 L of losses.  This is so that OG, FG and ABV stay the same: your recipes haven't changed, just the way we show the efficiency.  The same goes for the default efficiency for new recipes, and the recipes we supply.  Existing brew logs still show the efficiency that was expected at the time.
+  * Extract and sugar don't depend on efficiency.  So, if you have kettle losses, recipes that use them will have a higher OG than before, as we were deducting the losses twice.
+  * If you copied a recipe's efficiency from the brewhouse efficiency in a brew log, and the recipe doesn't use extract or sugar, it was right before and you should set it back to that figure.  (The recipe's OG was too low, and this will correct it.)
+  * In brew logs, brewhouse efficiency will be lower than before if the recipe uses extract or sugar.  It isn't shown if most of the sugar comes from these, as it isn't then a meaningful measure.  To keep things simple, brew logs no longer show the efficiency into the kettle.  "Projected OG" tells you how well the mash went.
+  * If you import a recipe that was exported by an older version, its efficiency is not changed, so its OG will be higher than before.
+* **Mash volumes:** flaked cereals, rice hulls and similar adjuncts are now counted as grain in the mash.  Recipes that use them will have lower calculated volumes than before, so you might need to click Auto-Adjust in the mash editor.
+  * If your equipment doesn't say how much water the grain absorbs, we now assume 1.04 L/kg (0.5 qt/lb), rather than 1.09 L/kg.
+* **Top-up water:** gravity, color and IBUs now properly allow for water added to the fermenter.
+* **Priming sugar** no longer counts towards the OG and FG of a recipe.
+* **Mash pH:** salts and acids added later than the mash (eg in the kettle) no longer count towards the mash pH.
+* **IBUs:** the Noonan formula gave wrong results for boil times over 60 minutes.
+* **Mash hop and first wort hop adjustments** could be misread in some countries, including Germany, Italy, the Netherlands, Denmark, Portugal and Brazil, making IBUs far too high.  If you live in one of these countries and changed these adjustments (on the Formulas tab of the options), please check they are correct.
+* **Fluid ounces per ounce and gallons per ounce** (eg for mash thickness, or grain or hop absorption) were converted wrongly.  We can't tell which existing values are wrong, so please check any that you entered in these units, or that came from a BeerJSON or dotBeer file using them. [1248](https://github.com/Brewtarget/brewtarget/pull/1248)
+* **Brew logs:** various corrections, including to projected OG, ABV, and which results are shown as higher or lower than expected.  Existing brew logs are corrected where possible.
+* **Gravity correction tool:** the amount of sugar it said to add was too low.  It now also allows for top-up water, and for extract or sugar added later in the boil.
+* **Yeast** is now added in fermentation by default, rather than in the mash, and is no longer missing from the brew day instructions.  Existing recipes are corrected, except for bacteria and mixed cultures (which could be for souring).
+* **Supplied recipes, ingredients and styles:** corrected mistakes in several recipes (eg not enough water, or wrong hop addition times), filled in missing details for hops and styles, and fixed wrongly-shown accented characters.  If you already have these, they are corrected when you upgrade, but anything you have changed yourself is left alone.
+* **Fermentable yields:** every fermentable now has to have a yield (which can be 0, eg for rice hulls), and yields that can't be right are no longer accepted. [1164](https://github.com/Brewtarget/brewtarget/issues/1164)
+* **Reading and writing files:** various fixes to reading and writing BeerXML, BeerJSON and dotBeer files, to improve robustness and handling of edge cases.
+  * Re-importing something you already have is now much less likely to give you a duplicate.
+  * If there's a problem part-way through importing a file, nothing is imported from it.
+  * Liquid yeast in BeerXML files from other programs was read in as a weight (eg 125 ml became 125 g), and an imported recipe could be given the boil or fermentation of another one with the same name.  You might want to check recipes you imported with an earlier version.
+* **Deleting:** we now warn you if deleting a recipe or folder will also delete snapshots and brew logs.  A folder can no longer be deleted if it contains something that is locked, or an ingredient, style, etc that is used in a recipe.
+* **Merging water profiles** could change the wrong one in a recipe.  If you have merged any, please check the base and target water of the recipes that used them.
+* **Recipe snapshots:** older snapshots could lose their connection to the recipe when you restarted the program.
+* **Keyboard shortcuts:** corrected ones that clashed or were mistranslated. [1246](https://github.com/Brewtarget/brewtarget/issues/1246)
+  * The shortcut for the Yeasts window is now Ctrl+Shift+Y, as Ctrl+Y is Redo on Windows.
+  * Shortcuts are now the same in all languages, so some have changed in Catalan, Danish, Polish and Spanish.
+* **Translations:** corrected many old translations, and restored Danish ones that had been lost.  Units, such as "days", are now shown in your language.
+* **Prices** in currencies that don't have 2 decimal places (eg Japanese yen or Kuwaiti dinar) were wrong.  Existing prices are corrected.
+* **Taste rating** on a recipe can now have decimals, or be left blank. [1186](https://github.com/Brewtarget/brewtarget/issues/1186) [1222](https://github.com/Brewtarget/brewtarget/issues/1222)
+* **Creating new items:** ingredients, stock purchases, etc now open directly in the editor, rather than asking you for a name first. [1207](https://github.com/Brewtarget/brewtarget/issues/1207)
+* **PostgreSQL:** transferring and upgrading data is more reliable, no longer needs special permissions, and tells you if something goes wrong. [1127](https://github.com/Brewtarget/brewtarget/issues/1127)
+* **Problems saving data** (eg because the disk is full) now give you an error message. [1244](https://github.com/Brewtarget/brewtarget/issues/1244)
+* Various other minor fixes.
 
 ### Release Timestamp
-Wed, 23 Dec 2026 05:05:00 +0100
+Thu, 31 Dec 2026 05:05:00 +0100
 
 ## v5.4.1
 Bug fix release

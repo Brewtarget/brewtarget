@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * editors/MashEditor.cpp is part of Brewtarget, and is copyright the following authors 2009-2026:
+ * editors/MashEditor.cpp is part of Brewtarget, and is copyright the following authors 2009-2027:
  *   • Brian Rower <brian.rower@gmail.com>
  *   • Kregg Kemper <gigatropolis@yahoo.com>
  *   • Matt Young <mfsy@yahoo.com>
@@ -392,6 +392,10 @@ void MashEditor::keptInSyncToggled(bool const checked) {
 }
 
 void MashEditor::undoStackChanged() {
+   if (Undoable::getStack().count() == 0) {
+      // Stack was cleared (see Undoable::clearStack), so our last auto-adjust can't be undone, but hasn't been undone
+      this->m_autoAdjustUndoIndex = -1;
+   }
    // If our last auto-adjust has been undone, the message about it no longer applies
    if (this->m_autoAdjustUndoIndex >= 0 && Undoable::getStack().index() < this->m_autoAdjustUndoIndex) {
       this->showAutoAdjustMessage(tr("Auto-Adjust undone."));

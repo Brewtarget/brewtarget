@@ -1,12 +1,12 @@
 /*======================================================================================================================
- * unitTests/MainWindowTests.h is part of Brewken, and is copyright the following authors 2026:
+ * unitTests/MainWindowTests.h is part of Brewtarget, and is copyright the following authors 2026-2027:
  *   • Matt Young <mfsy@yahoo.com>
  *
- * Brewken is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
+ * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
  * version.
  *
- * Brewken is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+ * Brewtarget is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
  * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more
  * details.
  *
@@ -46,6 +46,29 @@ private slots:
     */
    void testMenuLetters_data();
    void testMenuLetters();
+
+   /**
+    * \brief Check that results in the brew log are shown in the right color for how they compare with what was expected
+    */
+   void testBrewLogColors();
+
+   /**
+    * \brief Check that the pitch rate calculator works out the right number of packets for the recipe's yeast, and, in
+    *        particular, that it doesn't mix up \c Yeast::cellsPerPacket_billions (viable cells in one new packet) with
+    *        \c RecipeAdditionYeast::cellCountBillions (total viable cells pitched)
+    */
+   void testPitchRateCalculator();
+
+   /**
+    * \brief Check that, when we merge items, any editors showing them do something sensible, and it's no longer possible to
+    *        undo earlier changes.  (See \c MergeTests for tests of the merge itself.)
+    */
+   void testMergeWithEditors();
+
+   /**
+    * \brief Check that the water tab is updated if its recipe starts using a different water (eg because of a merge)
+    */
+   void testMergeOnWaterTab();
 };
 
 #endif

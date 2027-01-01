@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * undoRedo/Undoable.h is part of Brewtarget, and is copyright the following authors 2020-2025:
+ * undoRedo/Undoable.h is part of Brewtarget, and is copyright the following authors 2020-2027:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -32,6 +32,15 @@ namespace Undoable {
     * \brief Returns the main undo-redo stack for the program
     */
    QUndoStack & getStack();
+
+   /**
+    * \brief Forget everything that could be undone or redone.  This is for when we have done something that can't itself
+    *        be undone, and that would stop undo and redo of earlier changes from working properly.
+    *
+    *        NB: \c QUndoStack emits \c indexChanged for this.  Anything that connects to that signal can tell it's because
+    *            the stack was cleared (rather than because something was undone) by checking for \c count() being 0.
+    */
+   void clearStack();
 
    /**
     * \brief Doing updates via this function makes them undoable (and redoable).  This is the most generic version

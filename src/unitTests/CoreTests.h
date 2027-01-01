@@ -61,6 +61,12 @@ private slots:
 
    //! \brief Check \c ColorMethods::srmToDisplayColor against published reference values for deLange's model
    void testSrmToDisplayColor();
+
+   /**
+    * \brief Setters on model classes should ignore differences that are just rounding errors, but not, eg, a change to
+    *        the spaces in a string
+    */
+   void testSettersIgnoreRoundingErrors();
 };
 
 #endif

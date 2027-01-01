@@ -45,8 +45,8 @@ public:
       if (!this->XmlNamedEntityRecord<Equipment>::load(document, rootNodeOfRecord, userMessage)) {
          return false;
       }
-      this->m_topUpKettle_l = this->readPositiveDouble(document, rootNodeOfRecord, "TOP_UP_KETTLE");
-      this->m_topUpWater_l  = this->readPositiveDouble(document, rootNodeOfRecord, "TOP_UP_WATER" );
+      this->m_topUpPreBoil_l         = this->readPositiveDouble(document, rootNodeOfRecord, "TOP_UP_KETTLE");
+      this->m_topUpPreFermentation_l = this->readPositiveDouble(document, rootNodeOfRecord, "TOP_UP_WATER" );
       return true;
    }
 
@@ -54,11 +54,11 @@ public:
                                                                    std::shared_ptr<NamedEntity> const containingEntity,
                                                                    QTextStream & userMessage,
                                                                    ImportRecordCount & stats) override {
-      if (!containingEntity && (this->m_topUpKettle_l || this->m_topUpWater_l)) {
+      if (!containingEntity && (this->m_topUpPreBoil_l || this->m_topUpPreFermentation_l)) {
          // NB: We read in zero as "not set", so writing out zero here is OK
          qInfo() <<
-            Q_FUNC_INFO << "Ignoring TOP_UP_KETTLE (" << this->m_topUpKettle_l.value_or(0.0) << ") and TOP_UP_WATER (" <<
-            this->m_topUpWater_l.value_or(0.0) << ") on EQUIPMENT" <<
+            Q_FUNC_INFO << "Ignoring TOP_UP_KETTLE (" << this->m_topUpPreBoil_l.value_or(0.0) << ") and TOP_UP_WATER (" <<
+            this->m_topUpPreFermentation_l.value_or(0.0) << ") on EQUIPMENT" <<
             this->m_namedParameterBundle.val<QString>(PropertyNames::NamedEntity::name, QString{}) << "as it is not part "
             "of a RECIPE, which is where we store them";
       }
@@ -69,8 +69,8 @@ public:
    }
 
 private:
-   std::optional<double> m_topUpKettle_l = std::nullopt;
-   std::optional<double> m_topUpWater_l  = std::nullopt;
+   std::optional<double> m_topUpPreBoil_l         = std::nullopt;
+   std::optional<double> m_topUpPreFermentation_l = std::nullopt;
 };
 
 #endif

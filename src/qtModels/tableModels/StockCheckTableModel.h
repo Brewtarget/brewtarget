@@ -17,11 +17,11 @@
 #define QTMODELS_TABLEMODELS_STOCKCHECKTABLEMODEL_H
 #pragma once
 
+#include <memory>
 #include <optional>
 
 #include <QAbstractTableModel>
 #include <QList>
-#include <QPointer>
 #include <QString>
 #include <QStringList>
 
@@ -76,8 +76,13 @@ public:
    explicit StockCheckTableModel(QObject * parent = nullptr);
    ~StockCheckTableModel() override;
 
-   //! \brief Set the recipe to check.  Does not call \c refresh().
-   void setRecipe(Recipe const * recipe);
+   /**
+    * \brief Set the recipe to check.  Does not call \c refresh().
+    *
+    *        Note that we only hold a weak pointer to the recipe, so the caller needs to ensure it stays in existence.
+    *        (Normally the \c ObjectStore does this.)
+    */
+   void setRecipe(std::shared_ptr<Recipe const> const recipe);
 
    //! \brief Set how many batches of the recipe we want to brew.  Does not call \c refresh().
    void setBatchMultiplier(double const batchMultiplier);
@@ -91,7 +96,7 @@ public:
    //! \brief Recalculate everything
    void refresh();
 
-   //! \brief Whether there is a recipe set
+   //! \brief Whether there is a recipe set (and it still exists)
    bool hasRecipe() const;
 
    //! \brief Number of ingredients in the recipe (regardless of whether they are currently shown)
@@ -179,10 +184,10 @@ private:
    //! \brief Display \c amount using the user's settings, if any, for \c column
    static QString displayAmount(Measurement::Amount const & amount, Column const column);
 
-   QPointer<Recipe const> m_recipe;
-   double                 m_batchMultiplier    = 1.0;
-   bool                   m_onlyShowItemsToBuy = false;
-   StockMatching          m_stockMatching      = StockMatching::ByName;
+   std::weak_ptr<Recipe const> m_recipe;
+   double                      m_batchMultiplier    = 1.0;
+   bool                        m_onlyShowItemsToBuy = false;
+   StockMatching               m_stockMatching      = StockMatching::ByName;
 
    //! All the rows, including any we are hiding
    QList<Row> m_allRows;

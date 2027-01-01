@@ -20,6 +20,7 @@
 #include <QSignalBlocker>
 
 #include "database/ObjectStoreTyped.h"
+#include "database/ObjectStoreWrapper.h"
 #include "model/Fermentable.h"
 #include "model/Hop.h"
 #include "model/Misc.h"
@@ -40,7 +41,7 @@
 
 StockCheckWidget::StockCheckWidget(QWidget * parent) :
    QWidget{parent},
-   m_recipeObs{nullptr},
+   m_recipe{},
    m_model{new StockCheckTableModel{this}},
    m_refreshTimer{} {
    this->setupUi(this);
@@ -109,17 +110,18 @@ void StockCheckWidget::connectStockSignals() {
 }
 
 void StockCheckWidget::setRecipe(Recipe * recipe) {
-   if (this->m_recipeObs) {
-      disconnect(this->m_recipeObs, nullptr, this, nullptr);
+   if (std::shared_ptr<Recipe> const oldRecipe = this->m_recipe.lock()) {
+      disconnect(oldRecipe.get(), nullptr, this, nullptr);
    }
 
-   this->m_recipeObs = recipe;
-   if (this->m_recipeObs) {
+   std::shared_ptr<Recipe> const newRecipe = recipe ? ObjectStoreWrapper::getShared(*recipe) : nullptr;
+   this->m_recipe = newRecipe;
+   if (newRecipe) {
       //
       // Adding, removing or changing a recipe addition results in the Recipe emitting a changed signal (see
       // OwnedSet::acceptItemChange), so this is enough to catch all the changes to the recipe we care about.
       //
-      connect(this->m_recipeObs, &NamedEntity::changed, this, &StockCheckWidget::scheduleRefresh);
+      connect(newRecipe.get(), &NamedEntity::changed, this, &StockCheckWidget::scheduleRefresh);
    }
 
    //
@@ -131,7 +133,7 @@ void StockCheckWidget::setRecipe(Recipe * recipe) {
       this->doubleSpinBox_batchMultiplier->setValue(1.0);
    }
    this->m_model->setBatchMultiplier(1.0);
-   this->m_model->setRecipe(recipe);
+   this->m_model->setRecipe(newRecipe);
    this->scheduleRefresh();
    return;
 }

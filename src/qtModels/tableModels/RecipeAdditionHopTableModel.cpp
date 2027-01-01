@@ -29,9 +29,11 @@
 #include <QHeaderView>
 #include <QModelIndex>
 #include <QString>
+#include <QtNumeric>
 #include <QVariant>
 #include <QWidget>
 
+#include "calculations/Algorithms.h"
 #include "calculations/IbuMethods.h"
 #include "measurement/Measurement.h"
 #include "measurement/Unit.h"
@@ -126,7 +128,8 @@ QVariant RecipeAdditionHopTableModel::headerData(int const section,
             ).arg(
                breakdown.postBoil_ibus, 0, 'f', 1
             );
-            if (breakdown.nonIaa_ibus != 0.0) {
+            // We only show this if it won't be displayed as "0.0"
+            if (!qFuzzyIsNull(Algorithms::round(breakdown.nonIaa_ibus, 1))) {
                toolTip += tr("\n%L1 IBU from other bittering compounds (mostly oxidized alpha acids)").arg(
                   breakdown.nonIaa_ibus, 0, 'f', 1
                );

@@ -18,6 +18,8 @@
 #define TOOLS_OGCORRECTIONTOOL_H
 #pragma once
 
+#include <optional>
+
 #include <QDialog>
 
 #include "ui_ogCorrectionTool.h"
@@ -26,8 +28,9 @@ class Recipe;
 
 /*!
  * \brief The Original Gravity Correction Tool helps you correct your OG on brew day, as follows:
- *           - If your gravity is too high you can add water to the boil.
- *           - If it is too low you can either add DME/sugar or boil for longer.
+ *           - If your gravity is too high you can add water, either to the boil or just before fermentation.
+ *           - If it is too low you can add DME/sugar, boil for longer, or, if you were planning to add water before
+ *             fermentation, add less of it.
  *
  *        Of course, if things have gone wrong, then correcting the gravity won't guarantee to get you the taste you
  *        were aiming for, but it might help.
@@ -54,7 +57,16 @@ private:
    //! Set the text that depends on \c m_outcome
    void showOutcomeTexts();
 
+   /**
+    * \brief Update the pre-fermentation top-up water from the recipe, but only if it has changed there.  (Otherwise we leave
+    *        it alone, because the user might have changed it here.)
+    */
+   void updatePlannedTopUp();
+
    Recipe * m_recObs = nullptr;
+
+   //! \brief The last value we got from the recipe for pre-fermentation top-up water
+   std::optional<double> m_plannedTopUp_l = std::nullopt;
 
    /**
     * \brief What the last calculation found, so that we can redo the text that depends on it if the user changes

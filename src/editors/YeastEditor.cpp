@@ -59,6 +59,7 @@ YeastEditor::YeastEditor(QWidget * parent, QString const editorName) :
          EDITOR_FIELD_NORM(Yeast, label_packetSize    , lineEdit_packetSize       , Yeast::packetSize, 1         ),
          EDITOR_FIELD_COPQ_RESTRICTED(Yeast, label_packetSizeType, comboBox_packetSizeType, Yeast::packetSize,
                                       Yeast::validPacketSizeMeasures, {lineEdit_packetSize}, WhenToWriteField::Never),
+         EDITOR_FIELD_NORM(Yeast, label_cellsPerPacket_billions, lineEdit_cellsPerPacket_billions, Yeast::cellsPerPacket_billions, 1),
          EDITOR_FIELD_NORM(Yeast, label_minTemperature, lineEdit_minTemperature   , Yeast::minTemperature_c, 1   ),
          EDITOR_FIELD_NORM(Yeast, label_maxTemperature, lineEdit_maxTemperature   , Yeast::maxTemperature_c, 1   ),
          EDITOR_FIELD_NORM(Yeast, label_maxReuse      , lineEdit_maxReuse         , Yeast::maxReuse              ),

@@ -737,13 +737,13 @@ public:
     *        and evaporation rate.  Used when we don't have \c kettleBoilSize_l from the source (eg when reading
     *        dotBeer or BeerJSON, neither of which has a default pre-boil volume).
     *
-    *        Pre-boil = batch size + kettle loss (trub/chiller) - fermentation vessel top-up water + evaporation over
-    *        the boil.  (Kettle top-up water is part of the pre-boil volume, so does not change it.)
+    *        Pre-boil = batch size + kettle loss (trub/chiller) - pre-fermentation top-up water + evaporation over
+    *        the boil.  (Pre-boil top-up water is part of the pre-boil volume, so does not change it.)
     *
     * \param boilTime_mins Defaults to an hour, which is what we use when we don't have a recipe to go on.
-    * \param topUpFv_l     See \c Recipe::topUpFv_l
+    * \param topUpPreFermentation_l     See \c Recipe::topUpPreFermentation_l
     */
-   double calculatedPreBoilSize_l(double const boilTime_mins = 60.0, double const topUpFv_l = 0.0) const;
+   double calculatedPreBoilSize_l(double const boilTime_mins = 60.0, double const topUpPreFermentation_l = 0.0) const;
 
    /**
     * \brief The pre-boil volume to use for a recipe with this equipment and the given boil time (eg when the user
@@ -751,11 +751,11 @@ public:
     *
     *        If \c kettleBoilSize_l is what \c calculatedPreBoilSize_l gives for a 60 minute boil (which it will be if
     *        we calculated it, eg on reading dotBeer or BeerJSON), then we recalculate it for \c boilTime_mins and
-    *        \c topUpFv_l.
+    *        \c topUpPreFermentation_l.
     *        Otherwise, \c kettleBoilSize_l was set by the user (or read from BeerXML), and we don't know what boil time
     *        it was meant for, so we return it unchanged.
     */
-   double defaultPreBoilSize_l(double const boilTime_mins, double const topUpFv_l = 0.0) const;
+   double defaultPreBoilSize_l(double const boilTime_mins, double const topUpPreFermentation_l = 0.0) const;
 
    /**
     * \brief The hop absorption rate (in liters per kilogram, ie ml/g) to use for hops of the given form, as in dotBeer:

@@ -228,7 +228,7 @@ Ar labo peles pogu varat izvēlēties mērvienības.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Efektivitāte</translation>
+        <translation type="obsolete">Efektivitāte</translation>
     </message>
     <message>
         <source>Boil Volume</source>
@@ -347,7 +347,7 @@ Ar labo peles pogu varat izvēlēties mērvienības.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Efektivitāte</translation>
+        <translation type="obsolete">Efektivitāte</translation>
     </message>
     <message>
         <source>Boil Volume</source>
@@ -517,7 +517,7 @@ Ar labo peles pogu varat izvēlēties mērvienības.</translation>
     </message>
     <message>
         <source>Efficiency Into Boil Kettle</source>
-        <translation type="unfinished">Efektivitāte līdz vārīšanas katlam</translation>
+        <translation type="obsolete">Efektivitāte līdz vārīšanas katlam</translation>
     </message>
     <message>
         <source>Ferment Date</source>
@@ -553,7 +553,7 @@ Ar labo peles pogu varat izvēlēties mērvienības.</translation>
     </message>
     <message>
         <source>Projected Efficiency</source>
-        <translation type="unfinished">Prognozētā efektivitāte</translation>
+        <translation type="obsolete">Prognozētā efektivitāte</translation>
     </message>
     <message>
         <source>Projected Fermentation Points</source>
@@ -630,6 +630,57 @@ Ar labo peles pogu varat izvēlēties mērvienības.</translation>
     <message>
         <source>Wort Clarity</source>
         <translation type="unfinished">Misas dzidrums</translation>
+    </message>
+    <message>
+        <source>Planned ABV</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected Top-Up Water (Pre-Fermentation)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected Top-Up Water (Pre-Boil)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Top-Up Water (Pre-Fermentation)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Top-Up Water (Pre-Boil)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Grain to Kettle Efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected Brewhouse Efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This is an all-extract or predominantly-extract brew, so brewhouse efficiency isn&apos;t a meaningful measure.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>BrewLogWidget</name>
+    <message>
+        <source>Lower than expected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>As expected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Higher than expected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>N/A</source>
+        <translation type="unfinished">Nav</translation>
     </message>
 </context>
 <context>
@@ -1186,6 +1237,17 @@ Ar labo peles pogu varat izvēlēties mērvienības.</translation>
     <message>
         <source>Export (to dotBeer)</source>
         <translation type="unfinished">Eksportēt (dotBeer formātā)</translation>
+    </message>
+    <message>
+        <source>Cannot merge locked records</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Merging deletes all but one of the selected records, and locked records cannot be deleted.  So, no more than one of the records can be locked.
+
+The following are locked:
+%1</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -3824,7 +3886,11 @@ Ja vērtība ir norādīta punktos uz mārciņu galonā (PPG), daliet to ar 1000
     </message>
     <message>
         <source>original gravity</source>
-        <translation type="unfinished">sākotnējais blīvums</translation>
+        <translation type="obsolete">sākotnējais blīvums</translation>
+    </message>
+    <message>
+        <source>original gravity (before any top-up water)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -3862,6 +3928,13 @@ Ja vērtība ir norādīta punktos uz mārciņu galonā (PPG), daliet to ar 1000
             <numerusform>un vēl %n (skatiet žurnālfailu)</numerusform>
             <numerusform>un vēl %n (skatiet žurnālfailu)</numerusform>
         </translation>
+    </message>
+</context>
+<context>
+    <name>IndicateAlwaysOnHand</name>
+    <message>
+        <source>Assumed always on-hand (ie ignore inventory)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4068,7 +4141,7 @@ Ja vērtība ir norādīta punktos uz mārciņu galonā (PPG), daliet to ar 1000
     </message>
     <message>
         <source>Change Recipe Efficiency</source>
-        <translation type="unfinished">Mainīt receptes efektivitāti</translation>
+        <translation type="obsolete">Mainīt receptes efektivitāti</translation>
     </message>
     <message>
         <source>Undo %1</source>
@@ -4319,14 +4392,6 @@ Ja nepieciešama palīdzība, izveidojiet pieteikumu šeit: %1</translation>
         <translation type="unfinished">Aprēķinātais</translation>
     </message>
     <message>
-        <source>Change Fermenter Top-Up</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Change Kettle Top-Up</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Calculated volume into fermenter: from mash water, top-up water, boil-off and kettle losses.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4372,6 +4437,18 @@ Ja nepieciešama palīdzība, izveidojiet pieteikumu šeit: %1</translation>
     </message>
     <message>
         <source>Total: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Pre-Fermentation Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Pre-Boil Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Brewhouse Efficiency</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -5160,6 +5237,10 @@ Vai vēlaties šai receptei izveidot iejavošanas kopiju, lai to varētu izdarī
         <source>Recipe &quot;%1&quot; has no fermentables, so there is no OG to correct to.</source>
         <translation type="unfinished">Receptei &quot;%1&quot; nav raudzējamo vielu, tāpēc nav OG, uz kuru koriģēt.</translation>
     </message>
+    <message>
+        <source>With this volume, there would not be any wort left to go into the fermenter after the boil.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>OptionDialog</name>
@@ -5371,6 +5452,14 @@ There may be more details in the log file, in %3</source>
             <numerusform>(Receptē ir %n rauga pievienojums. Šeit tiek izmantots pirmais.)</numerusform>
             <numerusform>(Receptē ir %n rauga pievienojumi. Šeit tiek izmantots pirmais.)</numerusform>
             <numerusform>(Receptē ir %n rauga pievienojumu. Šeit tiek izmantots pirmais.)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>With %1, that is %n packet(s).</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
 </context>
@@ -6873,7 +6962,7 @@ If you want to use the data that is already there, try again and say No to trans
     </message>
     <message>
         <source>You should have %1 wort post-boil.</source>
-        <translation type="unfinished">Pēc vārīšanas jums vajadzētu būt %1 misas.</translation>
+        <translation type="obsolete">Pēc vārīšanas jums vajadzētu būt %1 misas.</translation>
     </message>
     <message>
         <source>
@@ -7119,7 +7208,7 @@ Beigu tilpums primārajā raudzēšanas traukā ir %1.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Efektivitāte</translation>
+        <translation type="obsolete">Efektivitāte</translation>
     </message>
     <message>
         <source>Equipment</source>
@@ -7430,15 +7519,43 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
         <translation type="unfinished">Brīdinājums par IBU diapazonu</translation>
     </message>
     <message>
-        <source>Fermenter Top-Up Water</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Kettle Top-Up Water</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Total Fermentables</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>At the end of the boil, you should have %1 wort, with a gravity of %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>You should now have %1 wort, with a gravity of %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> (This will be %1 once extract and/or sugar is added.)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End-of-Boil Gravity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Percentage reverse-osmosis water in top-up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-Fermentation Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-Boil Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brewhouse Efficiency</source>
+        <translation type="unfinished">Brūvētavas efektivitāte</translation>
+    </message>
+    <message>
+        <source>The percentage of the grain&apos;s potential sugar that ends up in the fermenter.  This allows for everything lost on the way there (eg in the mash tun and the kettle).  Extract, sugar, honey, etc are not included.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7821,7 +7938,7 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Efektivitāte</translation>
+        <translation type="obsolete">Efektivitāte</translation>
     </message>
     <message>
         <source>OG</source>
@@ -7953,7 +8070,7 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Eff into BK</source>
-        <translation type="unfinished">Efekt. līdz katlam</translation>
+        <translation type="obsolete">Efekt. līdz katlam</translation>
     </message>
     <message>
         <source>Projected OG</source>
@@ -7965,7 +8082,7 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Brewhouse Eff</source>
-        <translation type="unfinished">Brūvētavas efekt.</translation>
+        <translation type="obsolete">Brūvētavas efekt.</translation>
     </message>
     <message>
         <source>Projected ABV</source>
@@ -8320,7 +8437,7 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>The recipe will be scaled to match the batch size and efficiency of the selected equipment</source>
-        <translation type="unfinished">Recepte tiks mērogota atbilstoši izvēlēto iekārtu partijas apjomam un efektivitātei</translation>
+        <translation type="obsolete">Recepte tiks mērogota atbilstoši izvēlēto iekārtu partijas apjomam un efektivitātei</translation>
     </message>
     <message>
         <source>New Equipment</source>
@@ -8328,7 +8445,15 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>New Efficiency (%)</source>
-        <translation type="unfinished">Jaunā efektivitāte (%)</translation>
+        <translation type="obsolete">Jaunā efektivitāte (%)</translation>
+    </message>
+    <message>
+        <source>The recipe will be scaled to match the batch size of the selected equipment and the new brewhouse efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New Brewhouse Efficiency (%)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -8339,7 +8464,11 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>This wizard will help you scale a recipe to another size or efficiency.  Select another equipment with the new batch size and/or efficiency and the wizard will scale the recipe ingredients automatically.</source>
-        <translation type="unfinished">Šis vednis palīdzēs mērogot recepti citam apjomam vai efektivitātei. Izvēlieties citas iekārtas ar jauno partijas apjomu un/vai efektivitāti, un vednis automātiski mērogos receptes sastāvdaļas.</translation>
+        <translation type="obsolete">Šis vednis palīdzēs mērogot recepti citam apjomam vai efektivitātei. Izvēlieties citas iekārtas ar jauno partijas apjomu un/vai efektivitāti, un vednis automātiski mērogos receptes sastāvdaļas.</translation>
+    </message>
+    <message>
+        <source>This wizard will help you scale a recipe to another batch size and/or brewhouse efficiency.  Select the equipment that has the new batch size, enter the new brewhouse efficiency, and the wizard will scale the recipe ingredients automatically.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -8359,6 +8488,14 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     <message>
         <source>The amounts of water in the mash have not been changed, so you will probably need to use Auto-Adjust in the mash editor to work out new ones.</source>
         <translation type="unfinished">Ūdens daudzumi iejavošanā nav mainīti, tāpēc, visticamāk, iejavošanas redaktorā būs jāizmanto automātiskā pielāgošana, lai aprēķinātu jaunus.</translation>
+    </message>
+    <message>
+        <source>Scale Recipe</source>
+        <translation type="unfinished">Mērogot recepti</translation>
+    </message>
+    <message>
+        <source>Brewhouse efficiency needs to be more than 0% and no more than 100%.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -9509,7 +9646,7 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     <name>WaterAutoAdjuster</name>
     <message>
         <source>The recipe&apos;s mash has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor).</source>
-        <translation type="unfinished">Receptes iejavošanā nav ūdens, tāpēc nav kam pievienot sāļus. Vispirms iestatiet iejavošanu (piem., ar automātisko pielāgošanu iejavošanas redaktorā).</translation>
+        <translation type="obsolete">Receptes iejavošanā nav ūdens, tāpēc nav kam pievienot sāļus. Vispirms iestatiet iejavošanu (piem., ar automātisko pielāgošanu iejavošanas redaktorā).</translation>
     </message>
     <message>
         <source>There is nothing to adjust: none of the water agents can be used to match the target profile (chalk and pickling lime are left alone), and no acid is being adjusted for mash pH.</source>
@@ -9594,6 +9731,14 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     <message>
         <source>Add water agents</source>
         <translation type="unfinished">Pievienot ūdens apstrādes līdzekļus</translation>
+    </message>
+    <message>
+        <source>The recipe has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor) or, if there isn&apos;t one, set the pre-boil volume.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>There is no mash, so the salts go in the kettle.  Any minerals already in malt extract are not included, as manufacturers don&apos;t usually say what they are.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -9899,6 +10044,10 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
         <source>Wheat</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Cells Per Packet (Billions)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>YeastDialog</name>
@@ -10188,7 +10337,7 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Preboil gravity</source>
-        <translation type="unfinished">Blīvums pirms vārīšanas</translation>
+        <translation type="obsolete">Blīvums pirms vārīšanas</translation>
     </message>
     <message>
         <source>Volume</source>
@@ -10196,7 +10345,7 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Volume of wort collected</source>
-        <translation type="unfinished">Savāktās misas tilpums</translation>
+        <translation type="obsolete">Savāktās misas tilpums</translation>
     </message>
     <message>
         <source>Strike Temp</source>
@@ -10224,7 +10373,7 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Post boil gravity</source>
-        <translation type="unfinished">Blīvums pēc vārīšanas</translation>
+        <translation type="obsolete">Blīvums pēc vārīšanas</translation>
     </message>
     <message>
         <source>Postboil Volume</source>
@@ -10232,11 +10381,11 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Volume of wort in BK after boil</source>
-        <translation type="unfinished">Misas tilpums katlā pēc vārīšanas</translation>
+        <translation type="obsolete">Misas tilpums katlā pēc vārīšanas</translation>
     </message>
     <message>
         <source>Volume of wort transferred to fermenter</source>
-        <translation type="unfinished">Raudzēšanas traukā pārlietās misas tilpums</translation>
+        <translation type="obsolete">Raudzēšanas traukā pārlietās misas tilpums</translation>
     </message>
     <message>
         <source>Volume into fermenter</source>
@@ -10264,11 +10413,11 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Percent efficiency into boil kettle</source>
-        <translation type="unfinished">Efektivitāte procentos līdz vārīšanas katlam</translation>
+        <translation type="obsolete">Efektivitāte procentos līdz vārīšanas katlam</translation>
     </message>
     <message>
         <source>Efficiency into boil kettle</source>
-        <translation type="unfinished">Efektivitāte līdz vārīšanas katlam</translation>
+        <translation type="obsolete">Efektivitāte līdz vārīšanas katlam</translation>
     </message>
     <message>
         <source>Projected OG</source>
@@ -10280,7 +10429,7 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Expected ABV based on recipe OG</source>
-        <translation type="unfinished">Sagaidāmais ABV, pamatojoties uz receptes OG</translation>
+        <translation type="obsolete">Sagaidāmais ABV, pamatojoties uz receptes OG</translation>
     </message>
     <message>
         <source>Projected ABV</source>
@@ -10349,6 +10498,54 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     <message>
         <source>How clear the wort was, judged by eye, when it went into the fermenter</source>
         <translation type="unfinished">Cik dzidra, vērtējot ar aci, bija misa, kad tā nonāca raudzēšanas traukā</translation>
+    </message>
+    <message>
+        <source>Gravity of the wort in the kettle before the boil (after adding any top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume of wort in the kettle before the boil (including any top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-boil top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added after the mash and before the boil</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gravity of the wort in the fermenter (after adding any top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume of wort in the kettle after the boil</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-fermentation top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added after the boil and before fermentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume of wort in the fermenter (including any top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Expected ABV, based on recipe</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Recipe ABV</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected ABV, based on measured OG and the attenuation expected from the recipe</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -11652,7 +11849,7 @@ cilnes</translation>
     </message>
     <message>
         <source>The extraction efficiency you expect</source>
-        <translation type="unfinished">Paredzamā ekstrakcijas efektivitāte</translation>
+        <translation type="obsolete">Paredzamā ekstrakcijas efektivitāte</translation>
     </message>
     <message>
         <source>Target batch size</source>
@@ -11668,7 +11865,7 @@ cilnes</translation>
     </message>
     <message>
         <source>Boil SG</source>
-        <translation type="unfinished">Vārīšanas SG</translation>
+        <translation type="obsolete">Vārīšanas SG</translation>
     </message>
     <message>
         <source>FG</source>
@@ -12088,7 +12285,7 @@ cilnes</translation>
     </message>
     <message>
         <source>Efficienc&amp;y</source>
-        <translation type="unfinished">Efekti&amp;vitāte</translation>
+        <translation type="obsolete">Efekti&amp;vitāte</translation>
     </message>
     <message>
         <source>Target</source>
@@ -12207,22 +12404,6 @@ cilnes</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Fermenter top-up water</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Water added to the fermenter after the boil to make up the batch size.  Leave blank if there is none</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Kettle top-up water</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Water added to the kettle before the boil.  Leave blank if there is none (or, for a recipe without a mash, to add enough to give the pre-boil volume)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12253,6 +12434,38 @@ cilnes</translation>
     </message>
     <message>
         <source>Weight of grain in the mash, including flaked cereals, rice hulls, etc, but not sugars and extracts.  This is what the mash water is worked out from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-fermentation top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added between boil and fermentation to make up the batch size.  Blank means none.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-boil top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added between mash (if any) and boil.  Blank means none (or enough to give the pre-boil volume for a recipe without a mash).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-Boil SG</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End-of-Boil SG</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brewhouse Efficienc&amp;y</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -12703,7 +12916,7 @@ cilnes</translation>
     </message>
     <message>
         <source>Measured pre-boil volume</source>
-        <translation type="unfinished">Izmērītais tilpums pirms vārīšanas</translation>
+        <translation type="obsolete">Izmērītais tilpums pirms vārīšanas</translation>
     </message>
     <message>
         <source>Final Batch Size</source>
@@ -12711,15 +12924,15 @@ cilnes</translation>
     </message>
     <message>
         <source>Estimated batch size after correction</source>
-        <translation type="unfinished">Aptuvenais partijas apjoms pēc korekcijas</translation>
+        <translation type="obsolete">Aptuvenais partijas apjoms pēc korekcijas</translation>
     </message>
     <message>
         <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG in the boil.</source>
-        <translation type="unfinished">Ja faktiskā efektivitāte ir lielāka vai mazāka par paredzēto, šis rīks palīdz koriģēt OG vārīšanas laikā.</translation>
+        <translation type="obsolete">Ja faktiskā efektivitāte ir lielāka vai mazāka par paredzēto, šis rīks palīdz koriģēt OG vārīšanas laikā.</translation>
     </message>
     <message>
         <source>NB: this tool makes the assumption that you are not going to add any water post boil.</source>
-        <translation type="unfinished">NB! Šis rīks pieņem, ka pēc vārīšanas ūdens netiks pievienots.</translation>
+        <translation type="obsolete">NB! Šis rīks pieņem, ka pēc vārīšanas ūdens netiks pievienots.</translation>
     </message>
     <message>
         <source>From current recipe</source>
@@ -12763,11 +12976,71 @@ cilnes</translation>
     </message>
     <message>
         <source>Amount To Add</source>
-        <translation type="unfinished">Pievienojamais daudzums</translation>
+        <translation type="obsolete">Pievienojamais daudzums</translation>
     </message>
     <message>
         <source>Amount of Sugar or DME to add to the boil</source>
-        <translation type="unfinished">Vārīšanai pievienojamais cukura vai DME daudzums</translation>
+        <translation type="obsolete">Vārīšanai pievienojamais cukura vai DME daudzums</translation>
+    </message>
+    <message>
+        <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Take the gravity and volume after adding any pre-boil top-up water, and after stirring it in well.  The tool allows for what the boil evaporates, for wort left behind in the kettle, and for any extract or sugar in the recipe that you have not added yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Measured pre-boil volume (including any pre-boil top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-fermentation top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water you are planning to add after the boil and before fermentation.  From current recipe, but you can change it here</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End-of-Boil Gravity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What the gravity in the kettle should be at the end of the boil, before adding the pre-fermentation top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Estimated amount of wort in the fermenter after correction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remedy: Change Pre-Fermentation Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total to Add</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount of water to add before fermentation, instead of what you had planned</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount of Sugar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount of table sugar (sucrose) to add to the boil, if not using DME</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OR Amount of DME</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount of dry malt extract to add to the boil, if not using sugar</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -13010,11 +13283,11 @@ cilnes</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Efektivitāte</translation>
+        <translation type="obsolete">Efektivitāte</translation>
     </message>
     <message>
         <source>Default efficiency to set on new recipes</source>
-        <translation type="unfinished">Noklusējuma efektivitāte jaunām receptēm</translation>
+        <translation type="obsolete">Noklusējuma efektivitāte jaunām receptēm</translation>
     </message>
     <message>
         <source>Boil Time</source>
@@ -13106,6 +13379,14 @@ Tikai mIBU un SMPH dod IBU apiņiem, kas pievienoti pēc karsēšanas izslēgša
  • Mosher: separate utilization tables for whole hops and pellets, based on boil time and wort gravity.
  • Burch: 5% below 15 minutes, 10% from 15 to below 45 minutes, then a jump to 29% at 45 minutes; 5% for dry hops.
 Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels, SMPH and Mosher, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brewhouse Efficiency</source>
+        <translation type="unfinished">Brūvētavas efektivitāte</translation>
+    </message>
+    <message>
+        <source>Default brewhouse efficiency to set on new recipes</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -13605,7 +13886,7 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.</source>
-        <translation type="unfinished">Kā pievienojat sāļus un skābi brūvēšanas ūdenim. Ja brūvēšanas sākumā apstrādājat visu ūdeni (iejavošanas un skalošanas) kopā, katrs ūdens apstrādes līdzeklis nonāk visā ūdenī. Ja iejavošanas un skalošanas ūdeni apstrādājat atsevišķi, katrs līdzeklis nonāk tur, kur norādīts tā pievienojumā: &quot;Iejavošana&quot; bez soļa (vai ar soli, kas nav skalošanas solis) ir iejavošanas ūdens, &quot;Iejavošana&quot; ar skalošanas soli ir skalošanas ūdens, bet &quot;Vārīšana&quot; ir katls. Galīgais ūdens profils abos gadījumos ir vienāds, bet iejavas pH ietekmē tikai tas, kas ir iejavošanas ūdenī. Ja ūdens tiek apstrādāts atsevišķi, automātiskā pielāgošana sadala katru sāli starp iejavošanas un skalošanas ūdeni proporcionāli to daudzumam.</translation>
+        <translation type="obsolete">Kā pievienojat sāļus un skābi brūvēšanas ūdenim. Ja brūvēšanas sākumā apstrādājat visu ūdeni (iejavošanas un skalošanas) kopā, katrs ūdens apstrādes līdzeklis nonāk visā ūdenī. Ja iejavošanas un skalošanas ūdeni apstrādājat atsevišķi, katrs līdzeklis nonāk tur, kur norādīts tā pievienojumā: &quot;Iejavošana&quot; bez soļa (vai ar soli, kas nav skalošanas solis) ir iejavošanas ūdens, &quot;Iejavošana&quot; ar skalošanas soli ir skalošanas ūdens, bet &quot;Vārīšana&quot; ir katls. Galīgais ūdens profils abos gadījumos ir vienāds, bet iejavas pH ietekmē tikai tas, kas ir iejavošanas ūdenī. Ja ūdens tiek apstrādāts atsevišķi, automātiskā pielāgošana sadala katru sāli starp iejavošanas un skalošanas ūdeni proporcionāli to daudzumam.</translation>
     </message>
     <message>
         <source>Treat all water together at start of brew</source>
@@ -13614,6 +13895,18 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     <message>
         <source>Treat mash and sparge water separately</source>
         <translation type="unfinished">Iejavošanas un skalošanas ūdeni apstrādāt atsevišķi</translation>
+    </message>
+    <message>
+        <source>% RO in Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How much of the top-up water (pre-boil and pre-fermentation) is reverse osmosis water.  The rest is the base profile.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.  Top-up water is assumed not to be treated before it is added.  In a recipe without a mash, water agents go in the kettle.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -14570,6 +14863,14 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cells Per Packet (Billions)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How many billion viable cells the producer says are in one packet.  If they only say how many there are per gram or per milliliter, multiply that by the packet size.  The pitch rate calculator uses this to work out how many packets you need.  Leave blank if not known.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

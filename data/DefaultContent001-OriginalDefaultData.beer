@@ -21754,7 +21754,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 60
           }
         },
         "style_id": "Style_2",
@@ -21939,15 +21939,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 0
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 0
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "mash_id": "Mash_1",
@@ -22011,7 +22009,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 65
           }
         },
         "style_id": "Style_2",
@@ -22196,15 +22194,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 21.37
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 21.37
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "original_gravity": {
@@ -22267,7 +22263,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 61.9
           }
         },
         "style_id": "Style_4",
@@ -22424,15 +22420,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 0
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 0
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "mash_id": "Mash_3",
@@ -22496,7 +22490,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 67.3
           }
         },
         "style_id": "Style_4",
@@ -22653,15 +22647,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 22.87
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 22.87
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "original_gravity": {
@@ -22724,7 +22716,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 62.7
           }
         },
         "style_id": "Style_5",
@@ -22882,15 +22874,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 0
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 0
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "mash_id": "Mash_5",
@@ -22954,7 +22944,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 68.3
           }
         },
         "style_id": "Style_5",
@@ -23126,15 +23116,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 22.89
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 22.89
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "original_gravity": {
@@ -23197,7 +23185,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 63.1
           }
         },
         "style_id": "Style_10",
@@ -23309,15 +23297,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 0
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 0
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "mash_id": "Mash_7",
@@ -23381,7 +23367,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 68.7
           }
         },
         "style_id": "Style_10",
@@ -23493,15 +23479,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 21.94
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 21.94
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "original_gravity": {
@@ -23564,7 +23548,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 63.9
           }
         },
         "style_id": "Style_17",
@@ -23648,15 +23632,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 0
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 0
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "mash_id": "Mash_9",
@@ -23720,7 +23702,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 69.5
           }
         },
         "style_id": "Style_17",
@@ -23804,15 +23786,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 22.66
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 22.66
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "original_gravity": {
@@ -23875,7 +23855,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 63.5
           }
         },
         "style_id": "Style_19",
@@ -23959,15 +23939,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 0
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 0
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "mash_id": "Mash_11",
@@ -24032,7 +24010,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 69.2
           }
         },
         "style_id": "Style_19",
@@ -24116,15 +24094,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 22.54
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 22.54
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "original_gravity": {
@@ -24187,7 +24163,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 62.2
           }
         },
         "style_id": "Style_23",
@@ -24343,15 +24319,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 0
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 0
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "mash_id": "Mash_13",
@@ -24416,7 +24390,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 67.7
           }
         },
         "style_id": "Style_23",
@@ -24572,15 +24546,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 23.49
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 23.49
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "original_gravity": {
@@ -24643,7 +24615,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 62.3
           }
         },
         "style_id": "Style_42",
@@ -24756,15 +24728,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 0
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 0
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "mash_id": "Mash_15",
@@ -24829,7 +24799,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 67.8
           }
         },
         "style_id": "Style_42",
@@ -24942,15 +24912,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 22.92
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 22.92
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "original_gravity": {
@@ -25013,7 +24981,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 63.2
           }
         },
         "style_id": "Style_62",
@@ -25154,15 +25122,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 0
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 0
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "mash_id": "Mash_17",
@@ -25226,7 +25192,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 68.9
           }
         },
         "style_id": "Style_62",
@@ -25367,15 +25333,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 23.55
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 23.55
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "original_gravity": {
@@ -25438,7 +25402,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 63.1
           }
         },
         "style_id": "Style_64",
@@ -25578,15 +25542,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 0
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 0
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "mash_id": "Mash_19",
@@ -25650,7 +25612,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 68.7
           }
         },
         "style_id": "Style_64",
@@ -25790,15 +25752,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 24.13
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 24.13
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "original_gravity": {
@@ -25861,7 +25821,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 62.9
           }
         },
         "style_id": "Style_26",
@@ -26016,15 +25976,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 0
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 0
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "mash_id": "Mash_21",
@@ -26088,7 +26046,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 62.3
           }
         },
         "style_id": "Style_73",
@@ -26244,15 +26202,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 0
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 0
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "mash_id": "Mash_22",
@@ -26316,7 +26272,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 67.7
           }
         },
         "style_id": "Style_73",
@@ -26472,15 +26428,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 23.5
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 23.5
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "original_gravity": {
@@ -26543,7 +26497,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 62.7
           }
         },
         "style_id": "Style_76",
@@ -26670,15 +26624,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 0
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 0
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "mash_id": "Mash_24",
@@ -26742,7 +26694,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 68.2
           }
         },
         "style_id": "Style_76",
@@ -26883,15 +26835,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 22.11
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 22.11
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "original_gravity": {
@@ -26954,7 +26904,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 63.7
           }
         },
         "style_id": "Style_79",
@@ -27094,15 +27044,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 0
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 0
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "mash_id": "Mash_26",
@@ -27166,7 +27114,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 69.5
           }
         },
         "style_id": "Style_79",
@@ -27306,15 +27254,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 23.56
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 23.56
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "original_gravity": {
@@ -27377,7 +27323,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 63.6
           }
         },
         "style_id": "Style_95",
@@ -27461,15 +27407,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 0
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 0
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "mash_id": "Mash_28",
@@ -27533,7 +27477,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 70
+            "value": 69.3
           }
         },
         "style_id": "Style_95",
@@ -27603,15 +27547,13 @@
           "unit": "%",
           "value": 0
         },
-        "top_up_water": {
-          "kettle": {
-            "unit": "l",
-            "value": 22.14
-          },
-          "fermentation_vessel": {
-            "unit": "l",
-            "value": 0
-          }
+        "top_up_pre_boil": {
+          "unit": "l",
+          "value": 22.14
+        },
+        "top_up_pre_fermentation": {
+          "unit": "l",
+          "value": 0
         },
         "water_treated_separately": false,
         "original_gravity": {

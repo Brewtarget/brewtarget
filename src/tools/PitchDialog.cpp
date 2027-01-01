@@ -40,10 +40,37 @@
 #endif
 
 namespace {
-   //! Number of cells we assume are in a vial or pack of liquid yeast, unless the recipe's yeast addition says otherwise
-   constexpr double defaultCellsPerPack_billions = 100.0;
-   //! Number of cells per gram of dry yeast
-   constexpr double dryCellsPerGram = 20e9;
+   //! Number of viable cells we assume are in a new vial or pack of liquid yeast, if the yeast doesn't say
+   constexpr double defaultCellsPerLiquidPack_billions = 100.0;
+
+   /**
+    * \brief Number of viable cells we assume are in each gram of dry yeast, if the yeast doesn't say.
+    *
+    *        This varies between strains and producers.  Eg:
+    *           - Fermentis says at least 10 billion for SafAle US-05: https://fermentis.com/en/product/safale-us-05
+    *           - Lallemand says at least 5 billion for LalBrew BRY-97:
+    *             https://www.lallemandbrewing.com/docs/products/tds/TDS_LALBREW_PREM_BRY97_ENGLISH_DIGITAL.pdf
+    *           - Van Den Berg & Van Landschoot (2003), as quoted at
+    *             https://www.brewersfriend.com/yeast-pitch-rate-and-starter-calculator/, measured 8 to 18 billion for six
+    *             different strains.
+    *        The Brewer's Friend page also uses 10 billion as its default.  It notes that there doesn't seem to be any
+    *        study to support the figure of 20 billion that is often quoted (and that we used prior to v5.5.0).
+    */
+   constexpr double defaultDryCellsPerGram = 10e9;
+
+   //! \return \c true if the optional value is set and is more than zero
+   bool isPositive(std::optional<double> const & val) {
+      return val && *val > 0.0;
+   }
+
+   //! \return Weight of a packet in grams, or \c std::nullopt if it isn't known or if the packet is measured by volume
+   std::optional<double> packetWeight_g(std::optional<Measurement::Amount> const & packetSize) {
+      if (!packetSize || packetSize->unit->getPhysicalQuantity() != Measurement::PhysicalQuantity::Mass) {
+         return std::nullopt;
+      }
+      double const weight_g = packetSize->toCanonical().quantity * 1000.0;
+      return weight_g > 0.0 ? std::optional{weight_g} : std::nullopt;
+   }
 }
 
 PitchDialog::PitchDialog(QWidget* parent) : QDialog(parent) {
@@ -57,7 +84,7 @@ PitchDialog::PitchDialog(QWidget* parent) : QDialog(parent) {
    SMART_FIELD_INIT_FS(PitchDialog, label_vol       , lineEdit_vol       , double, Measurement::PhysicalQuantity::Volume          ); // Input: Wort Volume
    SMART_FIELD_INIT_FS(PitchDialog, label_og        , lineEdit_OG        , double, Measurement::PhysicalQuantity::Gravity         ); // Input: OG
    SMART_FIELD_INIT_FS(PitchDialog, label_cells     , lineEdit_cells     , double,           NonPhysicalQuantity::Dimensionless, 1); // Output: Billions of Yeast Cells Required
-   SMART_FIELD_INIT_FS(PitchDialog, label_vials     , lineEdit_vials     , double,           NonPhysicalQuantity::Dimensionless, 0); // Output: # Vials/Smack Packs w/o Starter
+   SMART_FIELD_INIT_FS(PitchDialog, label_vials     , lineEdit_vials     , double,           NonPhysicalQuantity::Dimensionless, 1); // Output: # Vials/Smack Packs w/o Starter
    SMART_FIELD_INIT_FS(PitchDialog, label_yeast     , lineEdit_yeast     , double, Measurement::PhysicalQuantity::Mass            ); // Output: Dry Yeast
    SMART_FIELD_INIT_FS(PitchDialog, label_starterVol, lineEdit_starterVol, double, Measurement::PhysicalQuantity::Volume          ); // Output: Starter Volume
 
@@ -110,21 +137,31 @@ void PitchDialog::setRecipeYeast(RecipeAdditionYeast const * firstYeastAddition,
    }
    Yeast const & yeast = *firstYeastAddition->yeast();
    this->m_recipeYeast = RecipeYeastInfo{
-      .yeastName         = yeast.name(),
-      .isDry             = yeast.form() == Yeast::Form::Dry,
-      .isLiquid          = yeast.form() == Yeast::Form::Liquid,
-      .packetSize        = yeast.packetSize(),
-      .cellCountBillions = firstYeastAddition->cellCountBillions(),
-      .amount            = firstYeastAddition->amount().toCanonical(),
-      .amountText        = yeast.displayAmount(firstYeastAddition->amount()),
-      .numYeastAdditions = numYeastAdditions,
+      .yeastName               = yeast.name(),
+      .isDry                   = yeast.form() == Yeast::Form::Dry,
+      .isLiquid                = yeast.form() == Yeast::Form::Liquid,
+      .packetSize              = yeast.packetSize(),
+      .cellsPerPacket_billions = yeast.cellsPerPacket_billions(),
+      .cellCountBillions       = firstYeastAddition->cellCountBillions(),
+      .amount                  = firstYeastAddition->amount().toCanonical(),
+      .amountText              = yeast.displayAmount(firstYeastAddition->amount()),
+      .numYeastAdditions       = numYeastAdditions,
    };
    return;
 }
 
+double PitchDialog::getDryCellsPerGram() const {
+   if (this->m_recipeYeast && this->m_recipeYeast->isDry && isPositive(this->m_recipeYeast->cellsPerPacket_billions)) {
+      if (auto const weight_g = packetWeight_g(this->m_recipeYeast->packetSize); weight_g) {
+         return *this->m_recipeYeast->cellsPerPacket_billions * 1e9 / *weight_g;
+      }
+   }
+   return defaultDryCellsPerGram;
+}
+
 void PitchDialog::showRecipeYeast(double const cellsNeeded,
-                                  double const viableCellsPerPack,
-                                  double const dryGramsNeeded) {
+                                  double const viableCellsPerLiquidPack,
+                                  double const dryCellsPerGram) {
    if (!this->m_recipeYeast) {
       this->label_recipeYeast->setVisible(false);
       return;
@@ -133,56 +170,58 @@ void PitchDialog::showRecipeYeast(double const cellsNeeded,
    QStringList lines;
 
    //
-   // How many of this yeast's packets we need (rounded up, as you can't sensibly pitch part of a packet)
+   // How many viable cells are in a packet of this yeast, if we know, or can make a reasonable assumption.
    //
-   if (info.isDry && info.packetSize &&
-       info.packetSize->unit->getPhysicalQuantity() == Measurement::PhysicalQuantity::Mass &&
-       info.packetSize->toCanonical().quantity > 0.0) {
-      double const packetSize_g = info.packetSize->toCanonical().quantity * 1000.0;
-      int const numPackets = IngredientAmountUtils::countForQuantity(dryGramsNeeded / packetSize_g);
-      lines.append(
-         tr("With %1, that is %n packet(s) (%2).", "", numPackets).arg(
-            info.yeastName,
-            Measurement::displayAmount(Measurement::Amount{numPackets * packetSize_g / 1000.0,
-                                                           Measurement::Units::kilograms})
-         )
-      );
-   } else if (info.isLiquid && viableCellsPerPack > 0.0) {
-      int const numPacks = IngredientAmountUtils::countForQuantity(cellsNeeded / viableCellsPerPack);
-      lines.append(tr("With %1, that is %n pack(s) without a starter.", "", numPacks).arg(info.yeastName));
+   // For liquid yeast, the caller has already allowed for viability.  We don't do so for dry yeast, as the viability on
+   // the dialog is about liquid yeast, which loses viability much faster than dry yeast does.
+   //
+   std::optional<double> const weight_g = packetWeight_g(info.packetSize);
+   std::optional<double> viableCellsPerPacket = std::nullopt;
+   if (info.isLiquid) {
+      viableCellsPerPacket = viableCellsPerLiquidPack;
+   } else if (info.isDry && isPositive(info.cellsPerPacket_billions)) {
+      viableCellsPerPacket = *info.cellsPerPacket_billions * 1e9;
+   } else if (info.isDry && weight_g) {
+      viableCellsPerPacket = *weight_g * dryCellsPerGram;
    }
 
    //
-   // What the recipe currently pitches, if we can work out how many cells that is
+   // How many of this yeast's packets we need (rounded up, as you can't sensibly pitch part of a packet)
+   //
+   if (isPositive(viableCellsPerPacket)) {
+      int const numPackets = IngredientAmountUtils::countForQuantity(cellsNeeded / *viableCellsPerPacket);
+      if (info.isLiquid) {
+         lines.append(tr("With %1, that is %n pack(s) without a starter.", "", numPackets).arg(info.yeastName));
+      } else if (weight_g) {
+         lines.append(
+            tr("With %1, that is %n packet(s) (%2).", "", numPackets).arg(
+               info.yeastName,
+               Measurement::displayAmount(Measurement::Amount{numPackets * *weight_g / 1000.0,
+                                                              Measurement::Units::kilograms})
+            )
+         );
+      } else {
+         lines.append(tr("With %1, that is %n packet(s).", "", numPackets).arg(info.yeastName));
+      }
+   }
+
+   //
+   // What the recipe currently pitches, if we can work out how many cells that is.  If the recipe itself says how many
+   // viable cells it pitches (eg from a starter), then we don't need to work it out, or to allow for viability.
    //
    std::optional<double> recipeCells = std::nullopt;
    Measurement::PhysicalQuantity const recipePhysicalQuantity = info.amount.unit->getPhysicalQuantity();
-   std::optional<Measurement::PhysicalQuantity> const packetPhysicalQuantity =
-      info.packetSize ? std::optional{info.packetSize->unit->getPhysicalQuantity()} : std::nullopt;
-   double const packetSizeCanonical = info.packetSize ? info.packetSize->toCanonical().quantity : 0.0;
-   if (info.isDry) {
-      std::optional<double> grams = std::nullopt;
-      if (recipePhysicalQuantity == Measurement::PhysicalQuantity::Mass) {
-         grams = info.amount.quantity * 1000.0;
-      } else if (recipePhysicalQuantity == Measurement::PhysicalQuantity::Count &&
-                 packetPhysicalQuantity == Measurement::PhysicalQuantity::Mass) {
-         grams = info.amount.quantity * packetSizeCanonical * 1000.0;
+   if (isPositive(info.cellCountBillions)) {
+      recipeCells = *info.cellCountBillions * 1e9;
+   } else if (recipePhysicalQuantity == Measurement::PhysicalQuantity::Count) {
+      if (viableCellsPerPacket) {
+         recipeCells = info.amount.quantity * *viableCellsPerPacket;
       }
-      if (grams) {
-         recipeCells = *grams * dryCellsPerGram;
-      }
-   } else if (info.isLiquid) {
-      std::optional<double> numPacks = std::nullopt;
-      if (recipePhysicalQuantity == Measurement::PhysicalQuantity::Count) {
-         numPacks = info.amount.quantity;
-      } else if (recipePhysicalQuantity == Measurement::PhysicalQuantity::Volume &&
-                 packetPhysicalQuantity == Measurement::PhysicalQuantity::Volume &&
-                 packetSizeCanonical > 0.0) {
-         numPacks = info.amount.quantity / packetSizeCanonical;
-      }
-      if (numPacks) {
-         recipeCells = *numPacks * viableCellsPerPack;
-      }
+   } else if (info.isDry && recipePhysicalQuantity == Measurement::PhysicalQuantity::Mass) {
+      recipeCells = info.amount.quantity * 1000.0 * dryCellsPerGram;
+   } else if (info.isLiquid && info.packetSize && info.packetSize->quantity > 0.0 &&
+              info.packetSize->unit->getPhysicalQuantity() == recipePhysicalQuantity) {
+      recipeCells = info.amount.quantity / info.packetSize->toCanonical().quantity * viableCellsPerLiquidPack;
    }
    if (recipeCells && cellsNeeded > 0.0) {
       lines.append(
@@ -224,15 +263,16 @@ void PitchDialog::calculate() {
 
    double cells = (rate_MpermLP * 1e6) * (vol_l * 1e3) * plato;
    //
-   // We assume ~100 billion cells per vial/pack, unless the recipe's (liquid) yeast addition says otherwise, and then
-   // take viability into account.
+   // For liquid yeast, we use the number of cells per vial/pack for the recipe's yeast, if we know it, or a typical figure
+   // if not.  This is the number of viable cells in a new pack, so we need to take viability into account.
    //
-   double cellsPerPack_billions = defaultCellsPerPack_billions;
-   if (this->m_recipeYeast && this->m_recipeYeast->isLiquid && this->m_recipeYeast->cellCountBillions &&
-       *this->m_recipeYeast->cellCountBillions > 0.0) {
-      cellsPerPack_billions = *this->m_recipeYeast->cellCountBillions;
+   double cellsPerPack_billions = defaultCellsPerLiquidPack_billions;
+   if (this->m_recipeYeast && this->m_recipeYeast->isLiquid &&
+       isPositive(this->m_recipeYeast->cellsPerPacket_billions)) {
+      cellsPerPack_billions = *this->m_recipeYeast->cellsPerPacket_billions;
    }
    double const viableCellsPerPack = cellsPerPack_billions * 1e9 * spinBox_Viability->value() / 100.0;
+   double const dryCellsPerGram = this->getDryCellsPerGram();
    double vials = viableCellsPerPack > 0.0 ? cells / viableCellsPerPack : 0.0;
    double dry_g = cells / dryCellsPerGram;
 
@@ -265,7 +305,7 @@ void PitchDialog::calculate() {
    this->lineEdit_yeast     ->setQuantity(dry_g/1000); //Needs to be converted into default unit (kg)
    this->lineEdit_vials     ->setQuantity(vials);
 
-   this->showRecipeYeast(cells, viableCellsPerPack, dry_g);
+   this->showRecipeYeast(cells, viableCellsPerPack, dryCellsPerGram);
    return;
 }
 
@@ -306,10 +346,14 @@ void PitchDialog::toggleViabilityFromDate(int state) {
  * Updates the current viability based on the date.
  */
 void PitchDialog::updateViabilityFromDate(QDate date) {
-   // Set the viability based on the number of days since the yeast
-   // production date.
+   //
+   // Set the viability based on the number of days since the yeast production date.  This is the percentage of the cells
+   // that were viable when the yeast was packaged (see Yeast::cellsPerPacket_billions) that still are, so it starts at
+   // 100%.  We assume that it then falls by 0.7% a day (about 21% a month).  This is the same calculation as at
+   // https://www.brewersfriend.com/yeast-pitch-rate-and-starter-calculator/.
+   //
    int daysDifference = date.daysTo(QDate::currentDate());
-   this->spinBox_Viability->setValue(97 - 0.7 * daysDifference);
+   this->spinBox_Viability->setValue(100 - 0.7 * daysDifference);
    return;
 }
 

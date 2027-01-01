@@ -1,5 +1,5 @@
 #----------------------------------------------------------------------------------------------------------------------
-# src/CMakeLists.txt is part of Brewtarget, and is copyright the following authors 2009-2026:
+# src/CMakeLists.txt is part of Brewtarget, and is copyright the following authors 2009-2027:
 #   • Aidan Roberts <aidanr67@gmail.com>
 #   • Daniel Moreno <danielm5@users.noreply.github.com>
 #   • Mark de Wever <koraq@xs4all.nl>
@@ -80,6 +80,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/calculations/ColorMethods.cpp
     ${repoDir}/src/calculations/IbuMethods.cpp
     ${repoDir}/src/calculations/MashFermentability.cpp
+    ${repoDir}/src/calculations/OgCorrection.cpp
     ${repoDir}/src/calculations/Priming.cpp
     ${repoDir}/src/calculations/RefractometerMethods.cpp
     ${repoDir}/src/catalogs/BoilCatalog.cpp
@@ -108,6 +109,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/editors/FermentationEditor.cpp
     ${repoDir}/src/editors/FermentationStepEditor.cpp
     ${repoDir}/src/editors/HopEditor.cpp
+    ${repoDir}/src/editors/ItemEditor.cpp
     ${repoDir}/src/editors/MashEditor.cpp
     ${repoDir}/src/editors/MashStepEditor.cpp
     ${repoDir}/src/editors/MiscEditor.cpp
@@ -197,6 +199,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/qtModels/tableModels/HopTableModel.cpp
     ${repoDir}/src/qtModels/tableModels/MashStepTableModel.cpp
     ${repoDir}/src/qtModels/tableModels/MashTableModel.cpp
+    ${repoDir}/src/qtModels/tableModels/MergeTableModel.cpp
     ${repoDir}/src/qtModels/tableModels/MiscTableModel.cpp
     ${repoDir}/src/qtModels/tableModels/RecipeAdditionFermentableTableModel.cpp
     ${repoDir}/src/qtModels/tableModels/RecipeAdditionHopTableModel.cpp
@@ -238,6 +241,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/tools/AlcoholTool.cpp
     ${repoDir}/src/tools/AncestorDialog.cpp
     ${repoDir}/src/tools/HydrometerTool.cpp
+    ${repoDir}/src/tools/MergeDialog.cpp
     ${repoDir}/src/tools/OgCorrectionTool.cpp
     ${repoDir}/src/tools/PitchDialog.cpp
     ${repoDir}/src/tools/PrimingDialog.cpp
@@ -258,6 +262,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/undoRedo/SimpleUndoableUpdate.cpp
     ${repoDir}/src/undoRedo/Undoable.cpp
     ${repoDir}/src/undoRedo/UndoableAutoAdjust.cpp
+    ${repoDir}/src/uiUtils/IndicateAlwaysOnHand.cpp
     ${repoDir}/src/utils/BtException.cpp
     ${repoDir}/src/utils/BtStringConst.cpp
     ${repoDir}/src/utils/BtStringStream.cpp
@@ -268,6 +273,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/utils/FuzzyCompare.cpp
     ${repoDir}/src/utils/ImportRecordCount.cpp
     ${repoDir}/src/utils/MetaTypes.cpp
+    ${repoDir}/src/utils/NamedEntityMerge.cpp
     ${repoDir}/src/utils/OStreamWriterForQFile.cpp
     ${repoDir}/src/utils/OptionalHelpers.cpp
     ${repoDir}/src/utils/PropertyHelper.cpp
@@ -304,6 +310,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/widgets/StockManagerIngredient.cpp
     ${repoDir}/src/widgets/TableViewKeys.cpp
     ${repoDir}/src/widgets/ToggleSwitch.cpp
+    ${repoDir}/src/widgets/TrailingIconDelegate.cpp
     ${repoDir}/src/widgets/UnitAndScalePopUpMenu.cpp
 )
 #
@@ -319,6 +326,7 @@ set(unitTestFiles_cpp
     ${repoDir}/src/unitTests/MashAutoAdjusterTests.cpp
     ${repoDir}/src/unitTests/MashFermentabilityTests.cpp
     ${repoDir}/src/unitTests/MeasurementTests.cpp
+    ${repoDir}/src/unitTests/MergeTests.cpp
     ${repoDir}/src/unitTests/ModelPropertyTests.cpp
     ${repoDir}/src/unitTests/OptionDialogTests.cpp
     ${repoDir}/src/unitTests/PersistentSettingsTests.cpp
@@ -329,5 +337,6 @@ set(unitTestFiles_cpp
     ${repoDir}/src/unitTests/TestData.cpp
     ${repoDir}/src/unitTests/TestEnvironment.cpp
     ${repoDir}/src/unitTests/TestMain.cpp
+    ${repoDir}/src/unitTests/ToolTests.cpp
     ${repoDir}/src/unitTests/WaterAutoAdjusterTests.cpp
 )

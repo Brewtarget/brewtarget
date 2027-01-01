@@ -56,7 +56,7 @@ class Recipe;
  *                                 + Σ over salts j of (grams of j × ppm of i per gram per liter of j) ÷ total liters
  *
  *        where "ppm of i per gram per liter of j" comes from \c Misc::concentrationPerGramPerLiter_massConcPpm and
- *        "total liters" is all the water (mash and sparge), as salts are added to all of it.
+ *        "total liters" is all the water that ends up in the beer (mash, sparge and top-up).
  *
  *        Since salts can only add ions, not remove them, the target can't, in general, be hit exactly.  (Eg gypsum
  *        adds both calcium and sulfate in a fixed ratio.)  So we find the non-negative amounts that minimise the sum
@@ -124,7 +124,8 @@ class Recipe;
  *            brewers often add to sparge water to stop tannin extraction.
  *          - When we calculate the salts, we split each one between the mash water and the sparge water in proportion
  *            to their volumes.  This gives the same concentration in both, which is why, for the calculated salts, the
- *            mash pH calculation can use their concentration over all the water.  Acid always goes in the mash water.
+ *            mash pH calculation can use their concentration over all the mash and sparge water.  Acid always goes in
+ *            the mash water.
  *
  *        TODO: In separate mode, we could do cleverer things:
  *              - Optimise the split of salts between mash, sparge and kettle, rather than splitting in proportion to
@@ -136,8 +137,22 @@ class Recipe;
  *                \c Step::startAcidity_pH of the sparge step rather than add a new field, and a model of the
  *                alkalinity of the sparge water (base water diluted with \c Recipe::roWaterSparge_pct of RO, plus any
  *                salts).
- *              - Treat kettle top-up water (\c Recipe::kettleTopUp_l) as another lot of water, both for dilution
- *                and for additions to it.  At the moment it is ignored in both modes.
+ *              - Put the salts for top-up water (see below) in the kettle, instead of in the mash and sparge water.
+ *
+ *        TOP-UP WATER
+ *        ------------
+ *
+ *        Top-up water, whether added before the boil (\c Recipe::effectiveTopUpPreBoil_l) or before fermentation
+ *        (\c Recipe::topUpPreFermentation_l), counts towards the final water profile, but not the mash pH.  It is the
+ *        base water diluted with \c Recipe::roWaterTopUp_pct of RO.
+ *
+ *        We assume that it is not treated before it is added.  So, to get to the target profile for all the water, the
+ *        salts we calculate have to be more concentrated in the mash and sparge water, and this is taken into account
+ *        for the mash pH.
+ *
+ *        In a recipe without a mash, all the water is top-up water, so the salts go in the kettle.  In this case, water
+ *        agents in the kettle are ones we can change, whereas in a recipe with a mash we leave them alone.  We ignore
+ *        any minerals in malt extract, as manufacturers don't usually say what they are.
  */
 class WaterAutoAdjuster {
    Q_DECLARE_TR_FUNCTIONS(WaterAutoAdjuster)
@@ -243,8 +258,13 @@ public:
 
    struct Inputs {
       //================================================== Salts ==================================================
-      //! All the water (mash and sparge) that the additions will be dissolved in -- see \c Mash::totalMashWater_l
+      //! All the water that ends up in the beer: mash, sparge (see \c Mash::totalMashWater_l) and top-up
       double totalWater_l = 0.0;
+      /**
+       * \brief How much of \c totalWater_l is top-up water.  The rest is mash and sparge water, which is what the salts
+       *        we calculate are added to.
+       */
+      double topUpWater_l = 0.0;
       //! The fraction (0 to 1) of \c totalWater_l that is base water (rather than RO / distilled water)
       double baseWaterFraction = 1.0;
       //! Ion concentrations in the base water.  Anything missing is taken as 0.
@@ -361,8 +381,8 @@ public:
    };
 
    /**
-    * \return The ion concentrations and mash pH for \c recipe as it currently is, or \c std::nullopt if there is no
-    *         water in the mash.
+    * \return The ion concentrations and mash pH for \c recipe as it currently is, or \c std::nullopt if we don't know
+    *         how much water there is, eg because there is grain but no water in the mash.
     */
    static std::optional<Prediction> predict(Recipe const & recipe);
 

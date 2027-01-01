@@ -21,7 +21,7 @@ no equipment, {app-name} assumes no losses.
 absorption* times the weight of grain in the mash).
 
 |Pre-boil volume
-|The wort from the mash, less the *Mash Tun Loss* and *Lauter Tun Loss*, plus the recipe's *Kettle top-up water* (if
+|The wort from the mash, less the *Mash Tun Loss* and *Lauter Tun Loss*, plus the recipe's *Pre-boil top-up water* (if
 any), plus the volume of any sugars or extracts added in the mash.  For a recipe with no mash, if you leave the top-up
 water blank, it is assumed to be enough to reach the recipe's pre-boil volume.
 
@@ -29,7 +29,7 @@ water blank, it is assumed to be enough to reach the recipe's pre-boil volume.
 |The pre-boil volume, less the *Evaporation rate per hour* times the boil time.
 
 |Into the fermenter
-|The post-boil volume, plus the recipe's *Fermenter top-up water* (if any), less the *Kettle to Fermentor Loss* and
+|The post-boil volume, plus the recipe's *Pre-fermentation top-up water* (if any), less the *Kettle to Fermentor Loss* and
 the wort absorbed by the hops in the kettle.
 
 |Packaged
@@ -47,23 +47,48 @@ from the recipe's pre-boil volume and works out how much water the mash needs to
 {app-name} works out how much sugar each fermentable adds:
 
 * The basic amount is the fermentable's weight times its yield (see *Fermentables* in Chapter 5), less its moisture.
-* For grains and other adjuncts, which have to be mashed, this is then multiplied by the recipe's *Efficiency*.  A
-  grain that is steeped rather than mashed is counted as giving 60% of what it would if mashed.
+* For grains and other adjuncts, which have to be mashed, this is then multiplied by the recipe's *Brewhouse
+  Efficiency*.  A  grain that is steeped rather than mashed is counted as giving 60% of what it would if mashed.
 * For sugars, extracts, fruit, juice and honey, the efficiency doesn't apply.  Instead, the amount is reduced in
   proportion to the wort lost between the kettle and the fermenter.
 * Anything added at packaging (ie priming sugar) isn't counted, as the OG and FG are both for the beer before it's
   packaged.  This means that the ABV doesn't include the small amount of extra alcohol you get from bottle conditioning.
 
-The efficiency is "brewhouse" efficiency: the share of the grain's potential extract that ends up in the fermenter.  It
-therefore already allows for the wort lost in the mash tun and the kettle.
+Brewhouse efficiency is the percentage of the grain's potential sugar that ends up in the fermenter.  It therefore already
+allows for the wort lost in the mash tun and the kettle.
+
+There are other measures of efficiency.  In particular, _mash efficiency_ usually means the percentage of the grain's
+potential sugar that gets into the kettle, so it's a bit higher than brewhouse efficiency.  Other people and programs
+don't always use the same names for the same things.  So, if you are given an efficiency, it's worth checking what it means.
+
+NOTE: Before version 5.5.0, the calculation treated a recipe's efficiency as being into the kettle rather than into
+the fermenter.  When you upgrade from an older version, the efficiencies of your recipes are lowered so that their OGs stay the same.
 
 {app-name} then works out the concentration of the sugar, in °Plato (the percentage of sugar by weight), when dissolved
-in the batch size plus the kettle losses, ie in all the wort at the end of the boil.  This uses the fact that one
+in the batch size (which includes any top-up water added to the fermenter).  This uses the fact that one
 kilogram of sucrose takes up about 0.63 litres in solution.  The concentration is then converted to specific gravity
 using the standard formula relating the two (strictly, for a solution of sucrose at 20°C).
 
-The pre-boil gravity on the Recipe tab is worked out the same way, for the sugar in the kettle at the start of the boil
-and the pre-boil volume.
+The *Pre-Boil SG* on the Recipe tab is worked out the same way, for the sugar in the kettle at the start of the boil and
+the pre-boil volume.  There is more sugar in the kettle than ends up in the fermenter, because some of it is lost with the
+wort that gets left behind.
+
+=== Gravity and Top-Up Water
+
+Adding water dilutes the wort: there is the same amount of sugar in a bigger volume.  So, if you add top-up water, the
+gravity you measure depends on when you measure it:
+
+* Before you add *Pre-boil top-up water*, the gravity is higher than the *Pre-Boil SG*, which is for after you add it.  The
+  brew day instructions give both.
+* If you add *Pre-fermentation top-up water*, the gravity at the end of the boil is higher than the OG, which is for after you add
+  it.  In this case, the Recipe tab also shows the *End-of-Boil SG*.
+
+For example, suppose you boil 13 litres of wort down to 10 litres, and then add 10 litres of water to get a 20 litre
+batch.  For an OG of 1.046, the gravity has to be about 1.093 at the end of the boil.
+
+The *End-of-Boil SG* is for the wort in the kettle when you turn off the heat.  It is also different from the OG if you
+add sugar, extract, fruit and so on after that.  When it is the same as the OG, it is not shown.  Leaving some of the wort
+behind in the kettle makes no difference, as this doesn't change the gravity of the rest.
 
 === Final Gravity
 
@@ -121,7 +146,8 @@ ABV = 76.08 × (OG - FG) / (1.775 - OG) × FG / 0.794
 MCU = Σ (weight of each fermentable in lb × its colour in °L) / volume in US gallons
 ....
 
-where the volume is the wort at the end of the boil (as for the OG).  MCUs are only a starting point, because colour
+where the volume is the wort at the end of the boil (plus, if you add top-up water to the fermenter, enough water to dilute
+it by the same amount).  MCUs are only a starting point, because colour
 does not add up in a straight line: a beer with twice as much crystal malt is not twice as dark.  So {app-name}
 converts the MCU to SRM using the formula chosen on the *Formulas* tab of the options:
 
@@ -198,7 +224,8 @@ hop form apply to both boiled hops and dry hops.
 
 For all of the formulas:
 
-* The concentration is the weight of alpha acids in the hops, divided by the recipe's batch size.
+* The concentration is the weight of alpha acids in the hops, divided by the recipe's batch size.  As this includes any
+  top-up water added to the fermenter, the IBUs are for the diluted wort.
 * The time is the time in the boil proper, not counting any post-boil steps (see *Boil Profiles* in Chapter 5).  Only
   mIBU and SMPH count bitterness from hops added to hot wort after the boil, based on how hot it is and for how long.
 * For formulas that don't have their own allowance for hop form, pellets get 10% more bitterness and plugs 2% more.
@@ -216,7 +243,7 @@ kinds of warning:
 
 * An input is outside the range of the experimental data the formula is based on, so the formula is extrapolating.
   Currently, this is only checked for SMPH, whose author has published the data behind it: the pH of the wort, and
-  the original gravity (for hops boiled for 30 minutes or more).
+  the original gravity, before any top-up water is added to the fermenter (for hops boiled for 30 minutes or more).
 * The formula doesn't take account of an input at all, but the recipe's value is well outside what is normal.
   Currently, this is the pH of the wort (eg for a kettle sour), for all the formulas except SMPH, including Mosher and
   Burch.  These formulas warn when the post-boil pH is below 5.0 or above 6.0.
@@ -233,19 +260,27 @@ The IBU/GU ratio on the Recipe tab is the IBUs divided by the OG points, eg 35 I
 
 ==== Salts
 
-Given a base water, a target water and the amounts of mash and sparge water, {app-name} looks for the amounts of salts
+Given a base water, a target water and the amounts of mash, sparge and top-up water, {app-name} looks for the amounts of salts
 that bring the six main ions (calcium, magnesium, sodium, chloride, sulphate and bicarbonate) closest to the target.
 As most salts add two ions in a fixed ratio (eg gypsum adds calcium and sulphate), and salts can only add ions, not
 take them away, the target can rarely be matched exactly.  "Closest" means the smallest total of the squared differences,
 measured as a percentage of the target for each ion, so that being 10 ppm out on magnesium counts for more than being
 10 ppm out on sulphate.  Amounts too small to weigh out are dropped.
 
-The salts are assumed to go into all the water, mash and sparge, and the *% RO* figures dilute the base water with
+The salts are assumed to go into all the mash and sparge water, and the *% RO* figures dilute the base water with
 reverse osmosis water before anything is added.
 
+Top-up water, whether added before the boil or before fermentation, is assumed not to be treated.  As the target is for
+all the water together, this means that the salts have to be more concentrated in the mash and sparge water, which is
+taken into account in the mash pH.  If you would rather add some of the salts to the kettle, put them on the recipe at the
+boil stage, and Auto-Adjust will work around them.
+
+If there is no mash, all the water is top-up water, and the salts go in the kettle.  Minerals already in malt extract are
+not counted, as manufacturers don't usually say what they are.
+
 Water agents you add at a later stage than the mash (eg salts in the kettle, or acid in the fermenter), or at a
-*Souring Wort* mash step, count towards the final water profile, but not towards the mash pH, and Auto-Adjust doesn't
-change them.
+*Souring Wort* mash step, count towards the final water profile, but not towards the mash pH, and, when there is a mash,
+Auto-Adjust doesn't change them.
 
 ==== Mash pH
 

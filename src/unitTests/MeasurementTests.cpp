@@ -140,23 +140,23 @@ namespace {
    public:
       InputCorrectionTestWidget() :
          QWidget{},
-         label_efficiency   {new SmartLabel   {this}},
-         lineEdit_efficiency{new SmartLineEdit{this}},
+         label_brewhouseEfficiency {new SmartLabel   {this}},
+         lineEdit_brewhouseEfficiency{new SmartLineEdit{this}},
          label_yield        {new SmartLabel   {this}},
          lineEdit_yield     {new SmartLineEdit{this}},
          label_gravity      {new SmartLabel   {this}},
          lineEdit_gravity   {new SmartLineEdit{this}},
          label_time         {new SmartLabel   {this}},
          lineEdit_time      {new SmartLineEdit{this}} {
-         SMART_FIELD_INIT(InputCorrectionTestWidget, label_efficiency, lineEdit_efficiency, Recipe     , PropertyNames::Recipe     ::efficiency_pct    , 1);
+         SMART_FIELD_INIT(InputCorrectionTestWidget, label_brewhouseEfficiency, lineEdit_brewhouseEfficiency, Recipe     , PropertyNames::Recipe     ::brewhouseEfficiency_pct, 1);
          SMART_FIELD_INIT(InputCorrectionTestWidget, label_yield     , lineEdit_yield     , Fermentable, PropertyNames::Fermentable::fineGrindYield_pct, 1);
          SMART_FIELD_INIT_FS(InputCorrectionTestWidget, label_gravity, lineEdit_gravity, double, Measurement::PhysicalQuantity::Gravity);
          SMART_FIELD_INIT_FS(InputCorrectionTestWidget, label_time   , lineEdit_time   , double, Measurement::PhysicalQuantity::Time   );
          return;
       }
 
-      SmartLabel    * label_efficiency;
-      SmartLineEdit * lineEdit_efficiency;
+      SmartLabel    * label_brewhouseEfficiency;
+      SmartLineEdit * lineEdit_brewhouseEfficiency;
       SmartLabel    * label_yield;
       SmartLineEdit * lineEdit_yield;
       SmartLabel    * label_gravity;
@@ -1343,7 +1343,7 @@ void MeasurementTests::testInputCorrection() {
    //
    // Percentages.  Same input for all of these, but only some should be corrected.
    //
-   TypeInfo const & efficiency   = Recipe     ::typeLookup.getType(PropertyNames::Recipe     ::efficiency_pct    );
+   TypeInfo const & efficiency   = Recipe     ::typeLookup.getType(PropertyNames::Recipe     ::brewhouseEfficiency_pct);
    TypeInfo const & yield        = Fermentable::typeLookup.getType(PropertyNames::Fermentable::fineGrindYield_pct);
    TypeInfo const & alphaAcid    = Hop        ::typeLookup.getType(PropertyNames::Hop        ::alpha_pct         );
    QCOMPARE(extractRawFromString("0,75", efficiency).value<double>(), 75.0);
@@ -1361,7 +1361,7 @@ void MeasurementTests::testInputCorrection() {
    // The above is what we use in tables.  Now check that we get the same thing when typing in an editor field.
    //
    InputCorrectionTestWidget widget;
-   SmartLineEdit & efficiencyField = *widget.lineEdit_efficiency;
+   SmartLineEdit & efficiencyField = *widget.lineEdit_brewhouseEfficiency;
    efficiencyField.setText("0,75");
    efficiencyField.onLineChanged();
    QCOMPARE(efficiencyField.getNonOptValue<double>(), 75.0);
@@ -2110,5 +2110,12 @@ void MeasurementTests::testCurrencyAmount() {
    //
    QCOMPARE(CurrencyInfo::getFromIsoAlphabeticCode("ZWG")->m_isoNumericCode, QString{"924"});
    QCOMPARE(CurrencyInfo::getFromIsoAlphabeticCode("SLE")->m_isoNumericCode, QString{"925"});
+
+   //
+   // Lower case codes should work, and codes that sort after everything in the table should not cause a problem
+   //
+   QCOMPARE((CurrencyAmount{QString{"jpy 1500"}}).m_currencyInfo->m_isoAlphabeticCode, QString{"JPY"});
+   QCOMPARE(CurrencyInfo::getFromIsoAlphabeticCode("eur")->m_isoAlphabeticCode, QString{"XXX"});
+   QCOMPARE(CurrencyInfo::getFromIsoAlphabeticCode("ZZZ")->m_isoAlphabeticCode, QString{"XXX"});
    return;
 }

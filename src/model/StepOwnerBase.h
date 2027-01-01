@@ -110,6 +110,7 @@ class StepOwnerBase : public CuriouslyRecurringTemplateBase<StepOwnerPhantom, De
    // This allows Derived to call our protected and private members
    friend Derived;
 
+public:
    static QString localisedName_numSteps() { return StepOwnerTranslations::tr("№ Steps"); }
    static QString localisedName_steps   () { return StepOwnerTranslations::tr("Steps"  ); }
 

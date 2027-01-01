@@ -231,6 +231,7 @@ public:
       m_ABV_pct              {other.pimpl->m_ABV_pct              },
       m_color_mcu            {other.pimpl->m_color_mcu            },
       m_boilGrav             {other.pimpl->m_boilGrav             },
+      m_endOfBoilGravity_sg  {other.pimpl->m_endOfBoilGravity_sg  },
       m_IBU                  {other.pimpl->m_IBU                  },
       m_ibuFormula           {other.pimpl->m_ibuFormula           },
       m_ibus                 {other.pimpl->m_ibus                 },
@@ -766,12 +767,15 @@ public:
          return;
       }
 
-      double wortInBoil_l = this->m_self.wortFromMash_l() - equipment->getLauteringDeadspaceLoss_l();
-      wortInBoil_l += this->m_self.kettleTopUp_l();
-
-      double wort_l = equipment->wortEndOfBoil_l(wortInBoil_l, boil->boilTime_mins());
-      QString str = tr("You should have %1 wort post-boil.")
-                  .arg(Measurement::displayAmount(Measurement::Amount{wort_l, Measurement::Units::liters}, 1));
+      //
+      // Use the volumes we already calculated, rather than work them out again here.  (We used to do the latter, but
+      // without allowing for the volume of any extract or sugar, so we'd give different figures from the recipe tab.)
+      //
+      QString str = tr("At the end of the boil, you should have %1 wort, with a gravity of %2.").arg(
+         Measurement::displayAmount(Measurement::Amount{this->m_self.postBoilVolume_l(), Measurement::Units::liters}, 1),
+         Measurement::displayAmount(Measurement::Amount{this->m_self.endOfBoilGravity_sg(),
+                                                        Measurement::Units::specificGravity}, 3)
+      );
       str += tr("\nYou anticipate losing %1 to trub and chiller loss.").arg(
          Measurement::displayAmount(Measurement::Amount{equipment->kettleTrubChillerLoss_l(),
                                                         Measurement::Units::liters}, 1)
@@ -781,23 +785,21 @@ public:
             Measurement::displayAmount(Measurement::Amount{hopAbsorption_l, Measurement::Units::liters}, 1)
          );
       }
-      wort_l -= this->m_self.kettleLoss_l();
-      double const topUpFv_l = this->m_self.topUpFv_l().value_or(0.0);
-      if (topUpFv_l > 0.0) {
+      double const topUpPreFermentation_l = this->m_self.topUpPreFermentation_l().value_or(0.0);
+      if (topUpPreFermentation_l > 0.0) {
          str += tr("\nAdd %1 top up water into primary.").arg(
             Measurement::displayAmount(
-               Measurement::Amount{topUpFv_l, Measurement::Units::liters}, 1
+               Measurement::Amount{topUpPreFermentation_l, Measurement::Units::liters}, 1
             )
          );
       }
-      wort_l += topUpFv_l;
       str += tr("\nThe final volume in the primary is %1.").arg(
-         Measurement::displayAmount(Measurement::Amount{wort_l, Measurement::Units::liters}, 1)
+         Measurement::displayAmount(Measurement::Amount{this->m_self.finalVolume_l(), Measurement::Units::liters}, 1)
       );
       if (double const laterLosses_l = this->lossesAfterFermenterFill_l();
           laterLosses_l > 0.0) {
          //
-         // NB: We give the losses rather than a volume to package, because wort_l is calculated from the mash water,
+         // NB: We give the losses rather than a volume to package, because finalVolume_l is calculated from the mash water,
          // whereas Recipe::packagedVolume_l (shown on the recipe tab) starts from the target batch size, and we don't
          // want to show two different "packaged" figures when the mash water doesn't give the target volumes.
          //
@@ -870,8 +872,8 @@ public:
    }
 
    void instructionsForTopOff(QVector<PreInstruction> & preInstructions) const {
-      double const kettleTopUp_l = this->m_self.kettleTopUp_l();
-      if (kettleTopUp_l <= 0.0) {
+      double const effectiveTopUpPreBoil_l = this->m_self.effectiveTopUpPreBoil_l();
+      if (effectiveTopUpPreBoil_l <= 0.0) {
          return;
       }
 
@@ -883,14 +885,27 @@ public:
       // recalcVolumeEstimates)
       QString str;
       if (wortInBoil_l > 0.0) {
-         str = tr("You should now have %1 wort.")
-               .arg(Measurement::displayAmount(Measurement::Amount{wortInBoil_l, Measurement::Units::liters}, 1));
+         QString const wort = Measurement::displayAmount(Measurement::Amount{wortInBoil_l, Measurement::Units::liters}, 1);
+         if (auto const gravity_sg = this->m_self.gravityBeforePreBoilTopUp_sg(); gravity_sg) {
+            str = tr("You should now have %1 wort, with a gravity of %2.").arg(
+               wort,
+               Measurement::displayAmount(Measurement::Amount{*gravity_sg, Measurement::Units::specificGravity}, 3)
+            );
+         } else {
+            str = tr("You should now have %1 wort.").arg(wort);
+         }
       }
 
-      wortInBoil_l += kettleTopUp_l;
+      wortInBoil_l += effectiveTopUpPreBoil_l;
       str += tr(" Add %1 water to the kettle, bringing pre-boil volume to %2.")
-                  .arg(Measurement::displayAmount(Measurement::Amount{kettleTopUp_l, Measurement::Units::liters}, 1))
+                  .arg(Measurement::displayAmount(Measurement::Amount{effectiveTopUpPreBoil_l, Measurement::Units::liters}, 1))
                   .arg(Measurement::displayAmount(Measurement::Amount{wortInBoil_l, Measurement::Units::liters}, 1));
+      // The figure we just gave does not include any extract or sugar, as that's yet to be added
+      if (double const extractVolume_l = this->m_self.postMashAdditionVolume_l(); extractVolume_l > 0.0) {
+         str += tr(" (This will be %1 once extract and/or sugar is added.)").arg(
+            Measurement::displayAmount(Measurement::Amount{wortInBoil_l + extractVolume_l, Measurement::Units::liters}, 1)
+         );
+      }
 
       preInstructions.push_back(
          PreInstruction(RecipeAddition::Stage::Boil,
@@ -904,11 +919,71 @@ public:
    }
 
    // Batch size without losses.
-   double batchSizeNoLosses_l() const {
-      // Note that kettleLoss_l is 0 if we have no equipment
-      double ret = this->m_self.batchSize_l() + this->m_self.kettleLoss_l();
+   /**
+    * \brief What happens to the wort between the end of the boil and the fermenter: some of it is left behind (see
+    *        \c Recipe::kettleLoss_l) and the rest might get diluted (see \c Recipe::topUpPreFermentation_l).
+    *
+    *        Everything here is worked out backwards from the target batch size.  This is because we want gravities, color
+    *        and so on to be for what the recipe is designed to give, whether or not there's currently the right amount of
+    *        water in the mash.
+    */
+   struct KettleToFermenter {
+      //! \brief Wort in the kettle at the end of the boil
+      double endOfBoil_l = 0.0;
+      //! \brief Wort that gets from the kettle to the fermenter (before any water is added there)
+      double transferred_l = 0.0;
+      //! \brief The proportion of the wort, and thus of the sugar in it, that gets from the kettle to the fermenter
+      double transferredFraction = 1.0;
+      //! \brief How many times bigger the volume in the fermenter is after topping up than before.  1.0 means no top-up.
+      double dilutionFactor = 1.0;
+   };
 
+   KettleToFermenter kettleToFermenter() const {
+      double const batchSize_l  = this->m_self.batchSize_l();
+      double const kettleLoss_l = this->m_self.kettleLoss_l(); // This is 0 if we have no equipment
+      double topUpPreFermentation_l = this->m_self.topUpPreFermentation_l().value_or(0.0);
+      if (topUpPreFermentation_l >= batchSize_l) {
+         // This would mean nothing comes from the kettle, so it must be a mistake (or the user is half-way through changing
+         // things).  There's no sensible answer, so the best we can do is ignore it.
+         topUpPreFermentation_l = 0.0;
+      }
+      KettleToFermenter ret;
+      ret.transferred_l = batchSize_l - topUpPreFermentation_l;
+      ret.endOfBoil_l   = ret.transferred_l + kettleLoss_l;
+      if (ret.transferred_l > 0.0) {
+         ret.transferredFraction = ret.transferred_l / ret.endOfBoil_l;
+         ret.dilutionFactor      = batchSize_l       / ret.transferred_l;
+      }
       return ret;
+   }
+
+   /**
+    * \brief The batch size we would have if no wort were lost between the kettle and the fermenter (and the extra wort
+    *        were diluted as much as the rest).  If there is no top-up water added to the fermenter, this is just the batch
+    *        size plus the kettle losses.
+    */
+   double batchSizeNoLosses_l() const {
+      auto const kettleToFermenter = this->kettleToFermenter();
+      return kettleToFermenter.endOfBoil_l * kettleToFermenter.dilutionFactor;
+   }
+
+   /**
+    * \brief How much, of a given amount of sugar that isn't from grain, ends up in the fermenter.  We lose some of what
+    *        goes in the kettle, but not what is added directly to the fermenter.
+    *
+    * \param existing_kg The total amount, including \c addedInFermenter_kg
+    * \param addedInFermenter_kg
+    */
+   double existingSugarsIntoFermenter_kg(double const existing_kg, double const addedInFermenter_kg) const {
+      return (existing_kg - addedInFermenter_kg) * this->kettleToFermenter().transferredFraction + addedInFermenter_kg;
+   }
+
+   /**
+    * \brief The proportion of the grain's potential sugar that gets into the kettle.  It's higher than the brewhouse
+    *        efficiency because the latter also allows for the wort that gets left behind in the kettle.
+    */
+   double grainToKettleEfficiency() const {
+      return (this->m_self.brewhouseEfficiency_pct() / 100.0) / this->kettleToFermenter().transferredFraction;
    }
 
    //============================================== Calculation Functions ==============================================
@@ -995,13 +1070,13 @@ public:
       //
       // Extract recipes usually don't have a mash, but can have some grain that gets steeped in the water in the kettle.
       // This grain still absorbs water, so we need to allow for that.  In this case, the figure we calculate here will be
-      // negative, because the water is in Recipe::kettleTopUp_l, which gets added on below.
+      // negative, because the water is in Recipe::effectiveTopUpPreBoil_l, which gets added on below.
       //
       // If there is grain, but neither a mash nor any water in the kettle, it's probably because the user hasn't yet set up
       // the mash, so there's nothing useful we can calculate.
       //
       auto const mash = this->m_self.mash();
-      if (mash || this->m_self.topUpKettle_l().value_or(0.0) > 0.0) {
+      if (mash || this->m_self.topUpPreBoil_l().value_or(0.0) > 0.0) {
          double const waterAdded_l = mash ? mash->totalMashWater_l() : 0.0;
          double const absorption_lKg{
             equipment ? equipment->grainAbsorption_LKg().value_or(Equipment::default_grainAbsorption_LKg) :
@@ -1020,7 +1095,7 @@ public:
          tmp = calculatedWortFromMash_l;
       }
 
-      tmp += this->m_self.kettleTopUp_l();
+      tmp += this->m_self.effectiveTopUpPreBoil_l();
 
       // Need to account for extract/sugar volume also.
       tmp += this->m_self.postMashAdditionVolume_l();
@@ -1050,7 +1125,7 @@ public:
       if (equipment) {
          calculatedFinalVolume_l =
             calculatedPostBoilVolume_l +
-            this->m_self.topUpFv_l().value_or(0.0) -
+            this->m_self.topUpPreFermentation_l().value_or(0.0) -
             this->m_self.kettleLoss_l();
       } else {
          //
@@ -1317,8 +1392,8 @@ public:
 
    /**
     * Emits changed(og), changed(fg).
-    * Depends on: m_wortFromMash_l, m_finalVolume_l and, if fgCalcUsesMash is set, the mash steps, m_grainsInMash_kg and
-    * the diastatic power of the fermentables in the mash
+    * Depends on: if fgCalcUsesMash is set, the mash steps, m_grainsInMash_kg and the diastatic power of the fermentables
+    * in the mash
     */
    void recalcOgFg() {
 
@@ -1339,60 +1414,50 @@ public:
 
       // Find out how much sugar we have.
       auto const sugars = this->m_self.sugarTotals();
-      double sugar_kg                  = sugars.sugarsFromStarch_all_kg;  // Mass of sugar that *is* affected by mash efficiency
-      double sugar_kg_ignoreEfficiency = sugars.existingSugars_all_kg;  // Mass of sugar that *is not* affected by mash efficiency
-      double nonFermentableSugars_kg   = sugars.existingSugars_nonFermentable_kg;  // Mass of sugar that is not fermentable (also counted in sugar_kg_ignoreEfficiency)
+      double const brewhouseEfficiency = this->m_self.brewhouseEfficiency_pct() / 100.0;
 
-      // Uncomment for diagnosing problems with calculations
-//      qDebug() <<
-//         Q_FUNC_INFO << "Recipe #" << this->m_self.key() << "(" << this->m_self.name() << ") "
-//         "sugar_kg: " << sugar_kg << ", sugar_kg_ignoreEfficiency: " << sugar_kg_ignoreEfficiency <<
-//         ", nonFermentableSugars_kg:" << nonFermentableSugars_kg;
-
-      // We might lose some sugar in the form of Trub/Chiller loss and lauter deadspace.
-      auto const equipment = this->m_self.equipment();
-      auto const boil      = this->m_self.boil();
-      if (equipment && boil) {
-         double const kettleWort_l = (this->m_wortFromMash_l - equipment->getLauteringDeadspaceLoss_l()) +
-                                     this->m_self.kettleTopUp_l();
-         double const postBoilWort_l = equipment->wortEndOfBoil_l(kettleWort_l, boil->boilTime_mins());
-         double ratio = (postBoilWort_l - this->m_self.kettleLoss_l()) / postBoilWort_l;
-         if (ratio > 1.0) { // Usually happens when we don't have a mash yet.
-            ratio = 1.0;
-         } else if (ratio < 0.0) {
-            ratio = 0.0;
-         } else if (std::isnan(ratio)) {
-            ratio = 1.0;
-         }
-         // Ignore this again since it should be included in efficiency.
-         //sugar_kg *= ratio;
-         sugar_kg_ignoreEfficiency *= ratio;
-         if (nonFermentableSugars_kg != 0.0) {
-            nonFermentableSugars_kg *= ratio;
-         }
-      }
-
-      // Total sugars after accounting for efficiency and mash losses. Implicitly includes non-fermentable sugars
-      sugar_kg = sugar_kg * this->m_self.efficiency_pct() / 100.0 + sugar_kg_ignoreEfficiency;
-      // Unfermentable extract from mashed ingredients is subject to efficiency in the same way as the rest of their
-      // extract.  (It will usually be zero, as Fermentable::fermentableFraction_pct is not normally set for malts.)
-      nonFermentableSugars_kg += sugars.sugarsFromStarch_nonFermentable_kg * this->m_self.efficiency_pct() / 100.0;
-      double plato = Algorithms::platoFromSugarMassAndWortVolume(sugar_kg, this->m_finalVolumeNoLosses_l);
+      //
+      // OG is the concentration of sugar in the fermenter, so what we need is how much sugar gets into the fermenter:
+      //
+      //    - For sugar that comes from starch in the mash, brewhouse efficiency already allows for everything that is lost
+      //      along the way, including between the kettle and the fermenter.
+      //    - Other sugar (from extract etc) in the kettle is not affected by efficiency, but we lose some of it with the
+      //      wort that doesn't make it from the kettle to the fermenter.
+      //    - Other sugar added in the fermenter is not affected by either.
+      //
+      // The volume it is dissolved in is then the batch size, including any top-up water.
+      //
+      // (We used to divide by the batch size plus the kettle losses.  For sugar from starch, this meant that the efficiency
+      // here was really the efficiency into the kettle, and so not the same thing as we calculate in the brew log.  For
+      // other sugar, it meant that we deducted the kettle losses twice.)
+      //
+      // Total sugars, including non-fermentable ones
+      double const sugar_kg = sugars.sugarsFromStarch_all_kg * brewhouseEfficiency +
+                              this->existingSugarsIntoFermenter_kg(sugars.existingSugars_all_kg,
+                                                                   sugars.existingSugarsAddedInFermenter_all_kg);
+      // The part of sugar_kg that is not fermentable.  (The part of this from mashed ingredients will usually be zero, as
+      // Fermentable::fermentableFraction_pct is not normally set for malts.)
+      double const nonFermentableSugars_kg =
+         sugars.sugarsFromStarch_nonFermentable_kg * brewhouseEfficiency +
+         this->existingSugarsIntoFermenter_kg(sugars.existingSugars_nonFermentable_kg,
+                                              sugars.existingSugarsAddedInFermenter_nonFermentable_kg);
+      double const batchSize_l = this->m_self.batchSize_l();
+      double plato = Algorithms::platoFromSugarMassAndWortVolume(sugar_kg, batchSize_l);
 
       double const calculatedOg = Algorithms::PlatoToSG_20C20C(plato);    // og from all sugars
       double tmp_pnts = (calculatedOg - 1) * 1000.0; // points from all sugars
 
       // Uncomment for diagnosing problems with calculations
 //      qDebug() <<
-//         Q_FUNC_INFO << "sugar_kg:" << sugar_kg << ", m_finalVolumeNoLosses_l:" << this->m_finalVolumeNoLosses_l <<
+//         Q_FUNC_INFO << "sugar_kg:" << sugar_kg << ", batchSize_l:" << batchSize_l <<
 //         ", plato:" << plato << ", calculatedOg:" << calculatedOg << ", tmp_pnts:" << tmp_pnts;
 
       double tmp_nonferm_pnts;
       if (nonFermentableSugars_kg != 0.0) {
          double ferm_kg = sugar_kg - nonFermentableSugars_kg;  // Mass of only fermentable sugars
-         plato = Algorithms::platoFromSugarMassAndWortVolume(ferm_kg, this->m_finalVolumeNoLosses_l);   // Plato from fermentable sugars
+         plato = Algorithms::platoFromSugarMassAndWortVolume(ferm_kg, batchSize_l);   // Plato from fermentable sugars
          this->m_og_fermentable = Algorithms::PlatoToSG_20C20C(plato);    // og from only fermentable sugars
-         plato = Algorithms::platoFromSugarMassAndWortVolume(nonFermentableSugars_kg, this->m_finalVolumeNoLosses_l);   // Plate from non-fermentable sugars
+         plato = Algorithms::platoFromSugarMassAndWortVolume(nonFermentableSugars_kg, batchSize_l);   // Plate from non-fermentable sugars
          tmp_nonferm_pnts = ((Algorithms::PlatoToSG_20C20C(plato)) - 1) * 1000.0; // og points from non-fermentable sugars
       } else {
          this->m_og_fermentable = calculatedOg;
@@ -1509,8 +1574,10 @@ public:
     *        for the pre-boil gravity (\c recalcBoilGrav) and for the gravity of the wort that each hop addition sees
     *        (\c kettleGravity_sg and \c averageKettleGravity_sg).
     *
-    *        Except where otherwise stated, amounts are after applying mash efficiency to sugars from starch, because
-    *        the efficiency refers to how much sugar we get into the fermenter.
+    *        Except where otherwise stated, amounts are after applying efficiency to sugars from starch.  Because
+    *        brewhouse efficiency refers to how much sugar we get into the fermenter, there is more than that in the
+    *        kettle. So we have to add back what will be left behind with the wort that is lost between the two -- see
+    *        \c grainToKettleEfficiency.
     */
    struct KettleSugars {
       /**
@@ -1520,9 +1587,22 @@ public:
       double atStartOfBoil_kg = 0.0;
 
       /**
-       * \brief What \c atStartOfBoil_kg would be with an efficiency of 100%
+       * \brief The part of \c atStartOfBoil_kg that is not from grain
        */
-      double maxAtStartOfBoil_kg = 0.0;
+      double existingAtStartOfBoil_kg = 0.0;
+
+      /**
+       * \brief What the rest of \c atStartOfBoil_kg (ie the part that is from grain) would be if we got all the
+       *        potential sugar out of the grain and into the kettle
+       */
+      double maxFromGrainAtStartOfBoil_kg = 0.0;
+
+      /**
+       * \brief The part of \c atStartOfBoil_kg that is in the wort when it comes out of the mash.  This excludes any extract
+       *        and sugar with the mash additions because we assume (see \c Recipe::postMashAdditionVolume_l) that these are
+       *        added afterwards.
+       */
+      double fromMash_kg = 0.0;
 
       struct InBoilAddition {
          double addedBeforeFlameOut_mins;
@@ -1562,7 +1642,7 @@ public:
       KettleSugars ret;
       auto const boil = this->m_self.boil();
       double const boilTime_mins = boil ? boil->boilTime_mins() : Boil::default_boilTime_mins;
-      double const efficiency = this->m_self.efficiency_pct() / 100.0;
+      double const grainToKettleEfficiency = this->grainToKettleEfficiency();
 
       for (auto const & fermentableAddition : this->m_self.fermentableAdditions()) {
          auto const stage = fermentableAddition->stage();
@@ -1571,8 +1651,9 @@ public:
          }
 
          auto const fermentable = fermentableAddition->fermentable();
+         bool   const isExistingSugar = fermentable && fermentable->isExistingSugar();
          double const maxSugar_kg = fermentableAddition->equivSucrose_kg();
-         double const sugar_kg = maxSugar_kg * ((fermentable && fermentable->isExistingSugar()) ? 1.0 : efficiency);
+         double const sugar_kg = maxSugar_kg * (isExistingSugar ? 1.0 : grainToKettleEfficiency);
 
          if (stage == RecipeAddition::Stage::Boil) {
             auto const timing = this->m_self.boilAdditionTiming(*fermentableAddition);
@@ -1594,11 +1675,37 @@ public:
             }
          }
 
-         ret.atStartOfBoil_kg    += sugar_kg;
-         ret.maxAtStartOfBoil_kg += maxSugar_kg;
+         ret.atStartOfBoil_kg += sugar_kg;
+         if (isExistingSugar) {
+            ret.existingAtStartOfBoil_kg     += sugar_kg;
+         } else {
+            ret.maxFromGrainAtStartOfBoil_kg += maxSugar_kg;
+         }
+         if (stage == RecipeAddition::Stage::Mash && fermentable && !fermentable->isExistingSugar()) {
+            ret.fromMash_kg += sugar_kg;
+         }
       }
 
       return ret;
+   }
+
+   /**
+    * \brief See comment on \c Recipe::endOfBoilGravity_sg.
+    *
+    *        Emits changed(endOfBoilGravity_sg).
+    */
+   void recalcEndOfBoilGravity_sg() {
+      double const calculatedEndOfBoilGravity_sg =
+         Algorithms::WortComposition::fromExtractAndVolume(this->kettleSugars().inKettle_kg(0.0),
+                                                           this->kettleToFermenter().endOfBoil_l).sg();
+      if (!qFuzzyCompare(calculatedEndOfBoilGravity_sg, this->m_endOfBoilGravity_sg)) {
+         this->m_endOfBoilGravity_sg = calculatedEndOfBoilGravity_sg;
+         if (!this->m_self.m_uninitializedCalcs) {
+            emit this->m_self.changed(this->m_self.metaProperty(*PropertyNames::Recipe::endOfBoilGravity_sg),
+                                      this->m_endOfBoilGravity_sg);
+         }
+      }
+      return;
    }
 
    /**
@@ -1648,6 +1755,9 @@ public:
       double fwhAdjust      = 1.0;
       double mashHopAdjust  = 0.0;
       double hopUtilization = 1.0;
+      //! We store this because working it out involves searching for the boil steps, and we need it hundreds of times in
+      //! \c averageKettleGravity_sg.
+      double boilTime_mins  = 0.0;
       /**
        * \brief For SMPH's alpha-acid solubility limit, for each boil addition, the volume of wort in the kettle when it
        *        is added and the concentration of alpha acids already dissolved in the kettle at that point.  See
@@ -1698,9 +1808,9 @@ public:
     *        NB: \c context.commonParms must already have its volume fields set.
     */
    double kettleGravity_sg(IbuContext const & context, double const minutesBeforeFlameout) const {
-      auto const boil = this->m_self.boil();
-      double const boilTime_mins = boil ? boil->boilTime_mins() : Boil::default_boilTime_mins;
-      double const volume_l = kettleVolume_l(context.commonParms, boilTime_mins, std::max(0.0, minutesBeforeFlameout));
+      double const volume_l = kettleVolume_l(context.commonParms,
+                                             context.boilTime_mins,
+                                             std::max(0.0, minutesBeforeFlameout));
       if (volume_l <= 0.0) {
          return 1.0;
       }
@@ -1758,6 +1868,7 @@ public:
       //      recipes.
       //
       double const boilTime_mins = boil ? boil->boilTime_mins() : Boil::default_boilTime_mins;
+      context.boilTime_mins = boilTime_mins;
 
       //
       // For hops in the boil proper, the time in hot wort after flameout is the length of the post-boil steps (if known).
@@ -1775,7 +1886,12 @@ public:
       parms.timeInBoil_minutes         = boilTime_mins; // But see ibuBreakdown()
       parms.coolTime_minutes           = profile.duration_mins;
       parms.postBoilTemperatureProfile = profile.segments;
-      parms.originalGravity_sg         = this->m_self.m_og;
+      //
+      // If water is added to the fermenter, what matters for the hops is the wort before it was diluted.  Without any such
+      // water, this is just OG.
+      //
+      parms.dilutionAfterBoil          = this->kettleToFermenter().dilutionFactor;
+      parms.undilutedOg_sg             = 1.0 + (this->m_self.m_og - 1.0) * parms.dilutionAfterBoil;
       if (this->m_postBoilVolume_l > 0.0) {
          parms.kettleVolumeAtFlameout_liters = this->m_postBoilVolume_l;
       }
@@ -1876,7 +1992,10 @@ public:
          double const concentrationFactor =
             (parms.preBoilVolume_liters && *parms.preBoilVolume_liters > 0.0) ?
             atFlameout_l / *parms.preBoilVolume_liters : 1.0;
-         parms.hoppingRateFactor = IbuMethods::garetzHoppingRateFactor(totalIbus, concentrationFactor);
+         // The total IBUs are for the finished beer, and the "final volume" in the concentration factor for the hopping rate
+         // factor has to match.  So we need to include any water added after the boil.
+         parms.hoppingRateFactor =
+            IbuMethods::garetzHoppingRateFactor(totalIbus, concentrationFactor * parms.dilutionAfterBoil);
          qDebug() <<
             Q_FUNC_INFO << "Total IBUs before hopping rate factor:" << totalIbus << ", concentration factor:" <<
             concentrationFactor << ", hopping rate factor:" << parms.hoppingRateFactor;
@@ -2158,11 +2277,19 @@ public:
    }
 
    /**
-    * \brief
+    * \brief Make sure we hear about changes to the ingredient (eg \c Hop) that a \c RecipeAddition refers to
     */
-   template<class RA> void connectSignalForAdditionIngredient(std::shared_ptr<RA> addition) {
-      typename RA::IngredientClass * ingredient = addition->ingredientRaw();
-      m_self.connect(ingredient, &NamedEntity::changed, &m_self, &Recipe::acceptChangeToContainedObject);
+   template<class RA> void connectSignalForAdditionIngredient(RA const & addition) {
+      typename RA::IngredientClass * ingredient = addition.ingredientRaw();
+      if (!ingredient) {
+         return;
+      }
+      // Two additions can have the same ingredient, and we only want to know once about each change to it
+      m_self.connect(ingredient,
+                     &NamedEntity::changed,
+                     &m_self,
+                     &Recipe::acceptChangeToContainedObject,
+                     Qt::UniqueConnection);
       return;
    }
 
@@ -2171,11 +2298,11 @@ public:
     */
    template<class OS> void connectSignalsForAllAdditionIngredients(OS const & additionsSet) {
       //
-      // It doesn't matter if we connect the same signal twice, so we don't bother checking whether we had the same
-      // ingredient already
+      // We don't need to check whether we had the same ingredient already, as connectSignalForAdditionIngredient won't
+      // connect the same signal twice
       //
       for (auto addition : additionsSet.items()) {
-         this->connectSignalForAdditionIngredient(addition);
+         this->connectSignalForAdditionIngredient(*addition);
       }
       return;
    }
@@ -2303,6 +2430,7 @@ public:
    double        m_ABV_pct              {0.0};
    double        m_color_mcu            {0.0};
    double        m_boilGrav             {0.0};
+   double        m_endOfBoilGravity_sg  {1.0};
    double        m_IBU                  {0.0};
    Ibu::Formula m_ibuFormula{IbuMethods::formula};
    QList<double> m_ibus                 {};
@@ -2400,7 +2528,8 @@ QString Recipe::localisedName_carbonationTemp_c      () { return tr("Carbonation
 QString Recipe::localisedName_carbonation_vols       () { return tr("Carbonation"            ); }
 QString Recipe::localisedName_color_srm              () { return tr("Color"                  ); }
 QString Recipe::localisedName_date                   () { return tr("Date Created"           ); }
-QString Recipe::localisedName_efficiency_pct         () { return tr("Efficiency"             ); }
+QString Recipe::localisedName_endOfBoilGravity_sg    () { return tr("End-of-Boil Gravity"    ); }
+QString Recipe::localisedName_brewhouseEfficiency_pct() { return tr("Brewhouse Efficiency"   ); }
 QString Recipe::localisedName_equipment              () { return tr("Equipment"              ); }
 QString Recipe::localisedName_equipmentId            () { return tr("Equipment ID"           ); }
 QString Recipe::localisedName_fermentableAdditions   () { return tr("Fermentable Additions"  ); }
@@ -2433,9 +2562,10 @@ QString Recipe::localisedName_primingSugarEquiv      () { return tr("Priming Sug
 QString Recipe::localisedName_primingSugarName       () { return tr("Priming Sugar Name"     ); }
 QString Recipe::localisedName_roWaterMash_pct        () { return tr("Percentage reverse-osmosis water in mash"  ); }
 QString Recipe::localisedName_roWaterSparge_pct      () { return tr("Percentage reverse-osmosis water in sparge"); }
+QString Recipe::localisedName_roWaterTopUp_pct       () { return tr("Percentage reverse-osmosis water in top-up"); }
 QString Recipe::localisedName_targetMashAcidity_pH   () { return tr("Target Mash pH"         ); }
-QString Recipe::localisedName_topUpFv_l              () { return tr("Fermenter Top-Up Water" ); }
-QString Recipe::localisedName_topUpKettle_l          () { return tr("Kettle Top-Up Water"    ); }
+QString Recipe::localisedName_topUpPreFermentation_l () { return tr("Pre-Fermentation Top-Up Water"); }
+QString Recipe::localisedName_topUpPreBoil_l         () { return tr("Pre-Boil Top-Up Water"        ); }
 QString Recipe::localisedName_waterKeptInSync        () { return tr("Keep Water in Sync"     ); }
 QString Recipe::localisedName_waterTreatedSeparately () { return tr("Treat Mash and Sparge Water Separately"); }
 QString Recipe::localisedName_fgCalcUsesMash         () { return tr("Use Mash Profile in FG Calculation"); }
@@ -2488,21 +2618,21 @@ bool Recipe::compareWith(NamedEntity const & other, QList<BtStringConst const *>
    return (
       AUTO_PROPERTY_COMPARE   (this, rhs, m_type          , PropertyNames::Recipe::type          , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE   (this, rhs, m_batchSize_l   , PropertyNames::Recipe::batchSize_l   , propertiesThatDiffer) &&
-      AUTO_PROPERTY_COMPARE   (this, rhs, m_efficiency_pct, PropertyNames::Recipe::efficiency_pct, propertiesThatDiffer) &&
+      AUTO_PROPERTY_COMPARE   (this, rhs, m_brewhouseEfficiency_pct, PropertyNames::Recipe::brewhouseEfficiency_pct, propertiesThatDiffer) &&
       // Not set means the same as 0 for both of the next two
       Utils::LogIfFalse(
-         *this, rhs, "m_topUpKettle_l",
+         *this, rhs, "m_topUpPreBoil_l",
          Utils::AutoPropertyCompare(
-            Utils::AutoCompare(this->m_topUpKettle_l.value_or(0.0), rhs.m_topUpKettle_l.value_or(0.0)),
-            PropertyNames::Recipe::topUpKettle_l,
+            Utils::AutoCompare(this->m_topUpPreBoil_l.value_or(0.0), rhs.m_topUpPreBoil_l.value_or(0.0)),
+            PropertyNames::Recipe::topUpPreBoil_l,
             propertiesThatDiffer
          )
       ) &&
       Utils::LogIfFalse(
-         *this, rhs, "m_topUpFv_l",
+         *this, rhs, "m_topUpPreFermentation_l",
          Utils::AutoPropertyCompare(
-            Utils::AutoCompare(this->m_topUpFv_l.value_or(0.0), rhs.m_topUpFv_l.value_or(0.0)),
-            PropertyNames::Recipe::topUpFv_l,
+            Utils::AutoCompare(this->m_topUpPreFermentation_l.value_or(0.0), rhs.m_topUpPreFermentation_l.value_or(0.0)),
+            PropertyNames::Recipe::topUpPreFermentation_l,
             propertiesThatDiffer
          )
       ) &&
@@ -2553,7 +2683,7 @@ TypeLookup const Recipe::typeLookup {
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, brewer             , m_brewer            ,           NonPhysicalQuantity::String        ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, assistantBrewer    , m_assistantBrewer        ,           NonPhysicalQuantity::String        ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, batchSize_l        , m_batchSize_l       , Measurement::PhysicalQuantity::Volume        ),
-      PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, efficiency_pct     , m_efficiency_pct    ,           NonPhysicalQuantity::Percentage, std::nullopt, nullptr, InputSanitiser::fractionToPercentage),
+      PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, brewhouseEfficiency_pct, m_brewhouseEfficiency_pct,           NonPhysicalQuantity::Percentage, std::nullopt, nullptr, InputSanitiser::fractionToPercentage),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, age_days           , m_age_days          ,           NonPhysicalQuantity::Dimensionless ), // See comment above for why Dimensionless, not Time
       PROPERTY_TYPE_LOOKUP_RD_MF(Recipe, age_mins           , age_mins            , Measurement::PhysicalQuantity::Time          ), // This is what we use to read and write dotBeer
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, ageTemp_c          , m_ageTemp_c         , Measurement::PhysicalQuantity::Temperature   ),
@@ -2582,6 +2712,7 @@ TypeLookup const Recipe::typeLookup {
       PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, numAncestors       , numAncestors        ,        NonPhysicalQuantity::CardinalNumber),
       PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, ABV_pct            , ABV_pct             ,           NonPhysicalQuantity::Percentage   ), // Calculated, not in DB
       PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, boilGrav           , boilGrav            , Measurement::PhysicalQuantity::Gravity      ), // Calculated, not in DB
+      PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, endOfBoilGravity_sg, endOfBoilGravity_sg , Measurement::PhysicalQuantity::Gravity      ), // Calculated, not in DB
       PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, calculatedPreBoilVolume_l, calculatedPreBoilVolume_l, Measurement::PhysicalQuantity::Volume), // Calculated, not in DB
       PROPERTY_TYPE_LOOKUP_NO_MV(Recipe, energyContent_kcalL, energyContent_kcalL , Measurement::PhysicalQuantity::EnergyPerVolume), // Calculated, not in DB
       // Only used for BeerJSON -- see comment in model/Recipe.h
@@ -2614,9 +2745,10 @@ TypeLookup const Recipe::typeLookup {
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, apparentAttenuation_pct, m_apparentAttenuation_pct,           NonPhysicalQuantity::Percentage, std::nullopt, nullptr, InputSanitiser::fractionToPercentage),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, roWaterMash_pct        , m_roWaterMash_pct  ,           NonPhysicalQuantity::Percentage        ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, roWaterSparge_pct      , m_roWaterSparge_pct,           NonPhysicalQuantity::Percentage        ),
+      PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, roWaterTopUp_pct       , m_roWaterTopUp_pct ,           NonPhysicalQuantity::Percentage        ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, targetMashAcidity_pH   , m_targetMashAcidity_pH, Measurement::PhysicalQuantity::Acidity      ),
-      PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, topUpKettle_l          , m_topUpKettle_l         , Measurement::PhysicalQuantity::Volume    ),
-      PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, topUpFv_l              , m_topUpFv_l             , Measurement::PhysicalQuantity::Volume    ),
+      PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, topUpPreBoil_l         , m_topUpPreBoil_l        , Measurement::PhysicalQuantity::Volume    ),
+      PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, topUpPreFermentation_l , m_topUpPreFermentation_l, Measurement::PhysicalQuantity::Volume    ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, waterKeptInSync        , m_waterKeptInSync  , BOOL_INFO_NO_YES                              ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, waterTreatedSeparately , m_waterTreatedSeparately, BOOL_INFO_NO_YES                         ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Recipe, fgCalcUsesMash         , m_fgCalcUsesMash   , BOOL_INFO_NO_YES                              ),
@@ -2655,7 +2787,7 @@ Recipe::Recipe(NamedParameterBundle const & namedParameterBundle) :
    SET_REGULAR_FROM_NPB (m_brewer                 , namedParameterBundle, PropertyNames::Recipe::brewer                 , ""),
    SET_REGULAR_FROM_NPB (m_assistantBrewer             , namedParameterBundle, PropertyNames::Recipe::assistantBrewer             , ""),
    SET_REGULAR_FROM_NPB (m_batchSize_l            , namedParameterBundle, PropertyNames::Recipe::batchSize_l            ),
-   SET_REGULAR_FROM_NPB (m_efficiency_pct         , namedParameterBundle, PropertyNames::Recipe::efficiency_pct         , Recipe::default_efficiency_pct),
+   SET_REGULAR_FROM_NPB (m_brewhouseEfficiency_pct, namedParameterBundle, PropertyNames::Recipe::brewhouseEfficiency_pct, Recipe::default_brewhouseEfficiency_pct),
    SET_REGULAR_FROM_NPB (m_age_days               , namedParameterBundle, PropertyNames::Recipe::age_days               , std::nullopt),
    SET_REGULAR_FROM_NPB (m_ageTemp_c              , namedParameterBundle, PropertyNames::Recipe::ageTemp_c              , std::nullopt),
    SET_REGULAR_FROM_NPB (m_date                   , namedParameterBundle, PropertyNames::Recipe::date                   ),
@@ -2680,9 +2812,10 @@ Recipe::Recipe(NamedParameterBundle const & namedParameterBundle) :
    SET_REGULAR_FROM_NPB (m_apparentAttenuation_pct, namedParameterBundle, PropertyNames::Recipe::apparentAttenuation_pct, std::nullopt),
    SET_REGULAR_FROM_NPB (m_roWaterMash_pct        , namedParameterBundle, PropertyNames::Recipe::roWaterMash_pct        , 0.0),
    SET_REGULAR_FROM_NPB (m_roWaterSparge_pct      , namedParameterBundle, PropertyNames::Recipe::roWaterSparge_pct      , 0.0),
+   SET_REGULAR_FROM_NPB (m_roWaterTopUp_pct       , namedParameterBundle, PropertyNames::Recipe::roWaterTopUp_pct       , 0.0),
    SET_REGULAR_FROM_NPB (m_targetMashAcidity_pH   , namedParameterBundle, PropertyNames::Recipe::targetMashAcidity_pH   , std::nullopt),
-   SET_REGULAR_FROM_NPB (m_topUpKettle_l          , namedParameterBundle, PropertyNames::Recipe::topUpKettle_l          , std::nullopt),
-   SET_REGULAR_FROM_NPB (m_topUpFv_l              , namedParameterBundle, PropertyNames::Recipe::topUpFv_l              , std::nullopt),
+   SET_REGULAR_FROM_NPB (m_topUpPreBoil_l         , namedParameterBundle, PropertyNames::Recipe::topUpPreBoil_l         , std::nullopt),
+   SET_REGULAR_FROM_NPB (m_topUpPreFermentation_l , namedParameterBundle, PropertyNames::Recipe::topUpPreFermentation_l , std::nullopt),
    SET_REGULAR_FROM_NPB (m_waterKeptInSync        , namedParameterBundle, PropertyNames::Recipe::waterKeptInSync        , false),
    SET_REGULAR_FROM_NPB (m_waterTreatedSeparately , namedParameterBundle, PropertyNames::Recipe::waterTreatedSeparately , false),
    // This will be in the bundle when we read from the database, but not when importing from a file (see comment on
@@ -2734,7 +2867,7 @@ Recipe::Recipe(Recipe const & other) :
    m_brewer                 {other.m_brewer            },
    m_assistantBrewer             {other.m_assistantBrewer        },
    m_batchSize_l            {other.m_batchSize_l       },
-   m_efficiency_pct         {other.m_efficiency_pct    },
+   m_brewhouseEfficiency_pct{other.m_brewhouseEfficiency_pct},
    m_age_days               {other.m_age_days          },
    m_ageTemp_c              {other.m_ageTemp_c         },
    m_date                   {QDate::currentDate()      }, // When you copy a recipe, you typically want the copy to have
@@ -2760,9 +2893,10 @@ Recipe::Recipe(Recipe const & other) :
    m_apparentAttenuation_pct{other.m_apparentAttenuation_pct},
    m_roWaterMash_pct        {other.m_roWaterMash_pct        },
    m_roWaterSparge_pct      {other.m_roWaterSparge_pct      },
+   m_roWaterTopUp_pct       {other.m_roWaterTopUp_pct       },
    m_targetMashAcidity_pH   {other.m_targetMashAcidity_pH   },
-   m_topUpKettle_l          {other.m_topUpKettle_l          },
-   m_topUpFv_l              {other.m_topUpFv_l              },
+   m_topUpPreBoil_l         {other.m_topUpPreBoil_l         },
+   m_topUpPreFermentation_l {other.m_topUpPreFermentation_l },
    m_waterKeptInSync        {other.m_waterKeptInSync        },
    m_waterTreatedSeparately {other.m_waterTreatedSeparately },
    m_fgCalcUsesMash         {other.m_fgCalcUsesMash         },
@@ -3166,7 +3300,7 @@ template<class RA> std::shared_ptr<RA> Recipe::addAddition(std::shared_ptr<RA> a
    // OwnedSet::add handles connection of signals from RecipeAdditionHop etc, but not from the Hop etc to which the
    // RecipeAddition refers, so we do that here.
    //
-   this->pimpl->connectSignalForAdditionIngredient(addition);
+   this->pimpl->connectSignalForAdditionIngredient(*addition);
 
    this->recalcIfNeeded(addition->ingredient()->metaObject()->className());
    return addition;
@@ -3348,9 +3482,9 @@ void Recipe::setBatchSize_l(double var) {
    this->scheduleMashAutoAdjust();
 }
 
-void Recipe::setEfficiency_pct(double val) {
-   SET_AND_NOTIFY(PropertyNames::Recipe::efficiency_pct,
-                      this->m_efficiency_pct,
+void Recipe::setBrewhouseEfficiency_pct(double val) {
+   SET_AND_NOTIFY(PropertyNames::Recipe::brewhouseEfficiency_pct,
+                      this->m_brewhouseEfficiency_pct,
                       this->enforceMinAndMax(val, "efficiency", 0.0, 100.0, 70.0));
 
    // If you change the efficency, you really should recalc. And I'm afraid it
@@ -3438,17 +3572,21 @@ void Recipe::setBeerAcidity_pH         (std::optional<double> const val) { SET_A
 void Recipe::setApparentAttenuation_pct(std::optional<double> const val) { SET_AND_NOTIFY(PropertyNames::Recipe::apparentAttenuation_pct, this->m_apparentAttenuation_pct, val); return; }
 void Recipe::setRoWaterMash_pct  (double const val) { SET_AND_NOTIFY(PropertyNames::Recipe::roWaterMash_pct  , this->m_roWaterMash_pct  , val); this->scheduleWaterAutoAdjust(); return; }
 void Recipe::setRoWaterSparge_pct(double const val) { SET_AND_NOTIFY(PropertyNames::Recipe::roWaterSparge_pct, this->m_roWaterSparge_pct, val); this->scheduleWaterAutoAdjust(); return; }
+void Recipe::setRoWaterTopUp_pct (double const val) { SET_AND_NOTIFY(PropertyNames::Recipe::roWaterTopUp_pct , this->m_roWaterTopUp_pct , val); this->scheduleWaterAutoAdjust(); return; }
 void Recipe::setTargetMashAcidity_pH(std::optional<double> const val) { SET_AND_NOTIFY(PropertyNames::Recipe::targetMashAcidity_pH, this->m_targetMashAcidity_pH, val); this->scheduleWaterAutoAdjust(); return; }
-void Recipe::setTopUpKettle_l(std::optional<double> const val) {
-   SET_AND_NOTIFY(PropertyNames::Recipe::topUpKettle_l, this->m_topUpKettle_l, this->enforceMin(val, "kettle top-up water"));
+void Recipe::setTopUpPreBoil_l(std::optional<double> const val) {
+   SET_AND_NOTIFY(PropertyNames::Recipe::topUpPreBoil_l, this->m_topUpPreBoil_l, this->enforceMin(val, "pre-boil top-up water"));
    // This affects all the volumes, and how much water needs to come from the mash
    this->recalcAll();
    this->scheduleMashAutoAdjust();
+   // It also dilutes the water agents
+   this->scheduleWaterAutoAdjust();
    return;
 }
-void Recipe::setTopUpFv_l(std::optional<double> const val) {
-   SET_AND_NOTIFY(PropertyNames::Recipe::topUpFv_l, this->m_topUpFv_l, this->enforceMin(val, "fermenter top-up water"));
+void Recipe::setTopUpPreFermentation_l(std::optional<double> const val) {
+   SET_AND_NOTIFY(PropertyNames::Recipe::topUpPreFermentation_l, this->m_topUpPreFermentation_l, this->enforceMin(val, "pre-fermentation top-up water"));
    this->recalcAll();
+   this->scheduleWaterAutoAdjust();
    return;
 }
 void Recipe::setWaterKeptInSync(bool const val) { SET_AND_NOTIFY(PropertyNames::Recipe::waterKeptInSync, this->m_waterKeptInSync, val); this->scheduleWaterAutoAdjust(); return; }
@@ -3664,6 +3802,7 @@ QString Recipe::ibuRangeWarning() const {
    return descriptions.join("\n\n");
 }
 double        Recipe::boilGrav         () const { return this->pimpl->getCalculated(this->pimpl->m_boilGrav        ); }
+double        Recipe::endOfBoilGravity_sg() const { return this->pimpl->getCalculated(this->pimpl->m_endOfBoilGravity_sg); }
 double        Recipe::energyContent_kcalL() const { return this->pimpl->getCalculated(this->pimpl->m_caloriesPerLiter); }
 double        Recipe::caloriesPerUsPint() const {
    return Measurement::Units::kilocaloriesPer16us_floz.fromCanonical(this->energyContent_kcalL());
@@ -3769,7 +3908,7 @@ QString                Recipe::tasteNotes       () const { return m_tasteNotes  
 QString                Recipe::primingSugarName () const { return m_primingSugarName ; }
 bool                   Recipe::forcedCarbonation() const { return m_forcedCarbonation; }
 double                 Recipe::batchSize_l      () const { return m_batchSize_l      ; }
-double                 Recipe::efficiency_pct   () const { return m_efficiency_pct   ; }
+double                 Recipe::brewhouseEfficiency_pct() const { return m_brewhouseEfficiency_pct; }
 std::optional<double>  Recipe::tasteRating      () const { return m_tasteRating      ; }
 std::optional<double>  Recipe::age_days         () const { return m_age_days         ; }
 std::optional<double>  Recipe::age_mins         () const {
@@ -3790,9 +3929,10 @@ std::optional<double> Recipe::apparentAttenuation_pct() const { return m_apparen
 
 double Recipe::roWaterMash_pct  () const { return m_roWaterMash_pct  ; }
 double Recipe::roWaterSparge_pct() const { return m_roWaterSparge_pct; }
+double Recipe::roWaterTopUp_pct () const { return m_roWaterTopUp_pct ; }
 std::optional<double> Recipe::targetMashAcidity_pH() const { return m_targetMashAcidity_pH; }
-std::optional<double> Recipe::topUpKettle_l       () const { return m_topUpKettle_l       ; }
-std::optional<double> Recipe::topUpFv_l           () const { return m_topUpFv_l           ; }
+std::optional<double> Recipe::topUpPreBoil_l        () const { return m_topUpPreBoil_l        ; }
+std::optional<double> Recipe::topUpPreFermentation_l() const { return m_topUpPreFermentation_l; }
 bool Recipe::waterKeptInSync() const { return m_waterKeptInSync; }
 bool Recipe::waterTreatedSeparately() const { return m_waterTreatedSeparately; }
 bool Recipe::fgCalcUsesMash () const { return m_fgCalcUsesMash ; }
@@ -3815,12 +3955,14 @@ void Recipe::recalcIfNeeded(QString classNameOfWhatWasAddedOrChanged) {
       this->scheduleMashAutoAdjust();
    }
    //
-   // The water agents depend on the grain bill (for mash pH), the amount of water in the mash, and the water profiles.
+   // The water agents depend on the grain bill (for mash pH), the amount of water in the mash, and the water profiles.  In a
+   // recipe without a mash, the amount of water depends on the pre-boil volume.
    // NB: Not on the water agents (ie RecipeAdditionMisc) themselves -- see comment in header for scheduleWaterAutoAdjust.
    //
    if (classNameOfWhatWasAddedOrChanged ==               Fermentable::staticMetaObject.className() ||
        classNameOfWhatWasAddedOrChanged == RecipeAdditionFermentable::staticMetaObject.className() ||
        classNameOfWhatWasAddedOrChanged ==                      Mash::staticMetaObject.className() ||
+       classNameOfWhatWasAddedOrChanged ==                      Boil::staticMetaObject.className() ||
        classNameOfWhatWasAddedOrChanged ==                     Water::staticMetaObject.className()) {
       this->scheduleWaterAutoAdjust();
    }
@@ -3938,6 +4080,7 @@ void Recipe::recalcAll() {
    this->pimpl->recalcOgFg();
    this->pimpl->recalcABV_pct();
    this->pimpl->recalcBoilGrav();
+   this->pimpl->recalcEndOfBoilGravity_sg();
    this->pimpl->recalcIBU();
    this->pimpl->recalcCalories();
 
@@ -3949,11 +4092,49 @@ void Recipe::recalcAll() {
    return;
 }
 
-// Other efficiency calculations need access to the maximum theoretical sugars
-// available. The only way I can see of doing that which doesn't suck is to
-// split that calculation out of recalcOgFg();
-double Recipe::maxPreBoilSugar_kg() const {
-   return this->pimpl->kettleSugars().maxAtStartOfBoil_kg;
+QString Recipe::explanationOfBrewhouseEfficiency() {
+   return tr("The percentage of the grain's potential sugar that ends up in the fermenter.  This allows for everything lost "
+             "on the way there (eg in the mash tun and the kettle).  Extract, sugar, honey, etc are not included.");
+}
+
+Recipe::PreBoilSugars Recipe::preBoilSugars() const {
+   auto const kettleSugars = this->pimpl->kettleSugars();
+   return PreBoilSugars{
+      .maxFromGrain_kg = kettleSugars.maxFromGrainAtStartOfBoil_kg,
+      .existing_kg     = kettleSugars.existingAtStartOfBoil_kg
+   };
+}
+
+bool Recipe::isPredominantlyExtract() const {
+   auto const sugars = this->sugarTotals();
+   return sugars.existingSugars_all_kg > sugars.sugarsFromStarch_all_kg;
+}
+
+double Recipe::existingSugarsIntoFermenter_kg() const {
+   auto const sugars = this->sugarTotals();
+   return this->pimpl->existingSugarsIntoFermenter_kg(sugars.existingSugars_all_kg,
+                                                      sugars.existingSugarsAddedInFermenter_all_kg);
+}
+
+double Recipe::kettleToFermenterFraction() const {
+   return this->pimpl->kettleToFermenter().transferredFraction;
+}
+
+Recipe::LateSugars Recipe::lateSugars() const {
+   //
+   // To make sure we are consistent with how OG is calculated, we start with the total that goes into the kettle, and take
+   // off what is there before the boil.
+   //
+   auto const sugars = this->sugarTotals();
+   double const inFermenter_kg = sugars.existingSugarsAddedInFermenter_all_kg;
+   double const totalInKettle_kg =
+      sugars.sugarsFromStarch_all_kg * this->pimpl->grainToKettleEfficiency() +
+      sugars.existingSugars_all_kg - inFermenter_kg;
+   return LateSugars{
+      // Using std::max here just protects us against rounding errors
+      .inKettle_kg    = std::max(0.0, totalInKettle_kg - this->pimpl->kettleSugars().atStartOfBoil_kg),
+      .inFermenter_kg = inFermenter_kg
+   };
 }
 
 Recipe::Sugars Recipe::sugarTotals() const {
@@ -3980,9 +4161,10 @@ Recipe::Sugars Recipe::sugarTotals() const {
       double const unfermentableShare = 1.0 - fermentable->fermentableFraction_pct().value_or(100.0) / 100.0;
 
       //
-      // Sugar that is already present (sugars, extracts, honey, fruit, juice) is not subject to mash efficiency.  Only
+      // Sugar that is already present (sugars, extracts, honey, fruit, juice) is not subject to brewhouse efficiency.
+      // Only
       // extract that has to be converted from starch in the mash is.  (Previously only Sugar, Extract and Dry_Extract
-      // were treated as existing sugar, so eg fruit or honey additions were wrongly scaled by mash efficiency.)
+      // were treated as existing sugar, so eg fruit or honey additions were wrongly scaled by efficiency.)
       //
       // (What is in the kettle when, which matters for the boil gravity and IBUs, is handled separately, in
       // Recipe::impl::kettleSugars().)
@@ -3990,6 +4172,11 @@ Recipe::Sugars Recipe::sugarTotals() const {
       if (fermentable->isExistingSugar()) {
          ret.existingSugars_all_kg += fermentableAddition->equivSucrose_kg();
          ret.existingSugars_nonFermentable_kg += fermentableAddition->equivSucrose_kg() * unfermentableShare;
+         if (fermentableAddition->stage() == RecipeAddition::Stage::Fermentation) {
+            ret.existingSugarsAddedInFermenter_all_kg += fermentableAddition->equivSucrose_kg();
+            ret.existingSugarsAddedInFermenter_nonFermentable_kg +=
+               fermentableAddition->equivSucrose_kg() * unfermentableShare;
+         }
       } else {
          ret.sugarsFromStarch_all_kg += fermentableAddition->equivSucrose_kg();
          ret.sugarsFromStarch_nonFermentable_kg += fermentableAddition->equivSucrose_kg() * unfermentableShare;
@@ -4360,6 +4547,17 @@ template<class Owned> void Recipe::acceptChange(QMetaProperty prop, QVariant val
    Owned * item = static_cast<Owned *>(sender);
    this->ownedSetFor<Owned>().acceptItemChange(*item, prop, val);
 
+   //
+   // If, say, a RecipeAdditionHop now refers to a different Hop (eg because two Hops were merged), then we need to know
+   // about changes to the new Hop.  (We don't know here what the old Hop was, so we stay connected to it.  The worst this
+   // can do is make us do a recalculation we didn't need.)
+   //
+   if constexpr (std::is_base_of_v<RecipeAddition, Owned>) {
+      if (prop.name() == PropertyNames::IngredientAmount::ingredientId) {
+         this->pimpl->connectSignalForAdditionIngredient(*item);
+      }
+   }
+
    QString signalSenderClassName = sender->metaObject()->className();
    this->recalcIfNeeded(signalSenderClassName);
    return;
@@ -4412,9 +4610,9 @@ double Recipe::postMashAdditionVolume_l() const {
    return postMashAdditionVolume_l;
 }
 
-double Recipe::kettleTopUp_l() const {
-   if (this->m_topUpKettle_l && *this->m_topUpKettle_l > 0.0) {
-      return *this->m_topUpKettle_l;
+double Recipe::effectiveTopUpPreBoil_l() const {
+   if (this->m_topUpPreBoil_l && *this->m_topUpPreBoil_l > 0.0) {
+      return *this->m_topUpPreBoil_l;
    }
 
    //
@@ -4429,6 +4627,14 @@ double Recipe::kettleTopUp_l() const {
    return std::max(0.0, this->pimpl->boilSizeInLitersOr(0.0) - this->postMashAdditionVolume_l());
 }
 
+std::optional<double> Recipe::gravityBeforePreBoilTopUp_sg() const {
+   double const wort_l = this->targetCollectedWortVol_l();
+   if (!this->mash() || this->topUpPreBoil_l().value_or(0.0) <= 0.0 || this->grainsInMash_kg() <= 0.0 || wort_l <= 0.0) {
+      return std::nullopt;
+   }
+   return Algorithms::WortComposition::fromExtractAndVolume(this->pimpl->kettleSugars().fromMash_kg, wort_l).sg();
+}
+
 double Recipe::targetCollectedWortVol_l() const {
 
    double const boilSize_liters = this->pimpl->boilSizeInLitersOr(0.0);
@@ -4437,10 +4643,10 @@ double Recipe::targetCollectedWortVol_l() const {
    double const postMashAdditionVolume_l = this->postMashAdditionVolume_l();
 
    //
-   // NB: We don't use kettleTopUp_l() here because, if there's no water in the mash yet, that can assume all the water
-   // gets added to the kettle, whereas we are trying to work out how much needs to go in the mash.
+   // NB: We don't use effectiveTopUpPreBoil_l() here because, if there's no water in the mash yet, that can assume all
+   // the water gets added to the kettle, whereas we are trying to work out how much needs to go in the mash.
    //
-   double const topUpKettle_l = this->topUpKettle_l().value_or(0.0);
+   double const topUpPreBoil_l = this->topUpPreBoil_l().value_or(0.0);
 
    //
    // NOTE: We used to subtract Equipment::getLauteringDeadspaceLoss_l() here.  But this is the wrong way round: wort
@@ -4449,11 +4655,11 @@ double Recipe::targetCollectedWortVol_l() const {
    // allowed for.  Thus the pre-boil volume came out short by the amount of the loss.)  Now, this function is about
    // what reaches the kettle, and targetTotalMashVol_l adds on the losses.
    //
-   double const returnValue = boilSize_liters - topUpKettle_l - postMashAdditionVolume_l;
+   double const returnValue = boilSize_liters - topUpPreBoil_l - postMashAdditionVolume_l;
 
    qDebug() <<
       Q_FUNC_INFO << "boilSize_liters:" << boilSize_liters << ", postMashAdditionVolume_l:" <<
-      postMashAdditionVolume_l << ", topUpKettle_l:" << topUpKettle_l << ", returnValue:" << returnValue;
+      postMashAdditionVolume_l << ", topUpPreBoil_l:" << topUpPreBoil_l << ", returnValue:" << returnValue;
 
    if (returnValue < 0.0) {
       //
@@ -4529,7 +4735,7 @@ double Recipe::defaultPreBoilSize_l(Equipment const & equipment, std::optional<d
    auto const boil = this->boil();
    double const boilTime_mins = boil ? boil->boilTime_mins() : Boil::default_boilTime_mins;
    double preBoilSize_l =
-      equipment.defaultPreBoilSize_l(boilTime_mins, this->topUpFv_l().value_or(0.0)) +
+      equipment.defaultPreBoilSize_l(boilTime_mins, this->topUpPreFermentation_l().value_or(0.0)) +
       this->kettleHopAbsorption_l(&equipment);
    if (batchSize_l) {
       preBoilSize_l += *batchSize_l - equipment.fvBatchSize_l();
@@ -4600,7 +4806,7 @@ void Recipe::updatePreBoilSizeForKettleHops() {
    // before we moved the pre-boil size with it.)
    //
    double const equipmentDefault_l =
-      equipment->defaultPreBoilSize_l(boil->boilTime_mins(), this->topUpFv_l().value_or(0.0));
+      equipment->defaultPreBoilSize_l(boil->boilTime_mins(), this->topUpPreFermentation_l().value_or(0.0));
    double const batchSizeAdjustment_l = this->batchSize_l() - equipment->fvBatchSize_l();
    double const currentPreBoil_l   = *boil->preBoilSize_l();
    std::optional<double> calculatedBase_l;

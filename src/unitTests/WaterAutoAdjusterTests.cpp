@@ -19,6 +19,7 @@
 #include <QDir>
 #include <QTextStream>
 #include <QtTest/QtTest>
+#include <QUndoCommand>
 #include <QUndoStack>
 
 #include "WaterAutoAdjuster.h"
@@ -26,6 +27,7 @@
 #include "database/ObjectStoreWrapper.h"
 #include "measurement/PhysicalConstants.h"
 #include "measurement/Unit.h"
+#include "model/Boil.h"
 #include "model/Fermentable.h"
 #include "model/Mash.h"
 #include "model/MashStep.h"
@@ -916,6 +918,197 @@ void WaterAutoAdjusterTests::testLaterStageWaterAgents() {
    QCOMPARE(kettleCacl2->stage(), RecipeAddition::Stage::Boil);
    QVERIFY(mashGypsum->amount().quantity > 0.001);
    QCOMPARE(recipe->miscAdditions().size(), 2);
+   return;
+}
+
+void WaterAutoAdjusterTests::testTopUpWater() {
+   //
+   // As in testMashPhTreatedSeparately, 3 g of calcium chloride flake in 30 L of mash and sparge water is 27.2626 ppm
+   // calcium, which lowers the mash pH by 0.023322.  If we then add 10 L of top-up water, there's only 3/4 of the calcium
+   // in the final water, but the mash is just the same.
+   //
+   for (bool const treatedSeparately : {false, true}) {
+      WaterAutoAdjuster::Inputs inputs = simpleMash();
+      inputs.treatedSeparately = treatedSeparately;
+      inputs.totalWater_l = 40.0;
+      inputs.topUpWater_l = 10.0;
+      QMap<Salt, double> const amounts_g{{Salt::CalciumChloride_Dihydrate, 3.0}};
+      QVERIFY(fuzzyComp(WaterAutoAdjuster::predict(inputs, amounts_g)[Ion::Calcium], 27.2626 * 0.75, 0.0001));
+      QVERIFY(fuzzyComp(*WaterAutoAdjuster::mashPh(inputs, amounts_g, 0.0), 5.495 - 0.023322, phTolerance));
+   }
+
+   //
+   // Same thing, but from a recipe
+   //
+   auto cacl2 = std::make_shared<Misc>("Top-up test CaCl2 flake");
+   cacl2->setType(Misc::Type::WaterAgent);
+   cacl2->setWaterAgentType(Salt::CalciumChloride_Dihydrate);
+   ObjectStoreWrapper::insert(cacl2);
+   auto twoRow = UnitTests::makeFermentable_TwoRow();
+   ObjectStoreWrapper::insert(twoRow);
+   auto recipe = std::make_shared<Recipe>("Top-up test recipe");
+   ObjectStoreWrapper::insert(recipe);
+   recipe->setBatchSize_l(33.0);
+   auto grain = std::make_shared<RecipeAdditionFermentable>("Top-up test grain");
+   grain->setFermentable(twoRow.get());
+   grain->setStage(RecipeAddition::Stage::Mash);
+   grain->setQuantity(5.0);
+   grain->setMeasure(Measurement::PhysicalQuantity::Mass);
+   recipe->addAddition(grain);
+
+   // Grain but no mash water: we don't know how much water there will be, so there's nothing to show
+   recipe->setTopUpPreFermentation_l(8.0);
+   QVERIFY(!WaterAutoAdjuster::predict(*recipe));
+
+   auto mash = std::make_shared<Mash>("Top-up test mash");
+   ObjectStoreWrapper::insert(mash);
+   for (auto const & [name, type, temp_c] : {std::tuple{"Strike", MashStep::Type::Infusion , 66.0},
+                                             std::tuple{"Sparge", MashStep::Type::FlySparge, 76.0}}) {
+      auto step = std::make_shared<MashStep>(name);
+      step->setType(type);
+      step->setStartTemp_c(temp_c);
+      step->setStepTime_mins(30.0);
+      step->setAmount_l(15.0);
+      mash->add(step);
+   }
+   recipe->setMash(mash);
+   auto base = std::make_shared<Water>("Top-up test base");
+   for (auto const ion : WaterAutoAdjuster::ions) {
+      base->setIonConcentration_ppm(ion, 0.0);
+   }
+   base->setIonConcentration_ppm(Ion::Sulfate, 80.0);
+   ObjectStoreWrapper::insert(base);
+   recipe->setWaterBase(base);
+   auto salt = std::make_shared<RecipeAdditionMisc>(*recipe, *cacl2);
+   salt->setStage(RecipeAddition::Stage::Mash);
+   salt->setAmount(Measurement::Amount{0.003, Measurement::Units::kilograms});
+   salt = recipe->addAddition(salt);
+
+   recipe->setTopUpPreBoil_l(std::nullopt);
+   recipe->setTopUpPreFermentation_l(std::nullopt);
+   auto const noTopUp = WaterAutoAdjuster::predict(*recipe);
+   QVERIFY(noTopUp && noTopUp->mash_pH);
+   QVERIFY(fuzzyComp(noTopUp->ions_ppm.value(Ion::Calcium), 27.2626, 0.0001));
+   QVERIFY(fuzzyComp(noTopUp->ions_ppm.value(Ion::Sulfate), 80.0   , 0.0001));
+
+   // 2 L before the boil and 8 L before fermentation
+   recipe->setTopUpPreBoil_l(2.0);
+   recipe->setTopUpPreFermentation_l(8.0);
+   auto topUp = WaterAutoAdjuster::predict(*recipe);
+   QVERIFY(topUp && topUp->mash_pH);
+   QVERIFY(fuzzyComp(topUp->ions_ppm.value(Ion::Calcium), 27.2626 * 0.75, 0.0001));
+   QVERIFY(fuzzyComp(topUp->ions_ppm.value(Ion::Sulfate), 80.0          , 0.0001));
+   QVERIFY(fuzzyComp(*topUp->mash_pH, *noTopUp->mash_pH, 0.0001));
+
+   // Half RO in the top-up water means 1/8 less of what's in the base water overall
+   recipe->setRoWaterTopUp_pct(50.0);
+   topUp = WaterAutoAdjuster::predict(*recipe);
+   QVERIFY(fuzzyComp(topUp->ions_ppm.value(Ion::Calcium), 27.2626 * 0.75, 0.0001));
+   QVERIFY(fuzzyComp(topUp->ions_ppm.value(Ion::Sulfate), 70.0          , 0.0001));
+   QVERIFY(fuzzyComp(*topUp->mash_pH, *noTopUp->mash_pH, 0.0001));
+
+   //
+   // Auto-Adjust has to allow for the dilution, so needs 4 g to get the final water to 3 g in 30 L.  When mash and sparge
+   // water are treated separately, there should be half in each.
+   //
+   auto target = std::make_shared<Water>("Top-up test target");
+   for (auto const ion : WaterAutoAdjuster::ions) {
+      target->setIonConcentration_ppm(ion, 0.0);
+   }
+   target->setIonConcentration_ppm(Ion::Calcium , 27.2626);
+   target->setIonConcentration_ppm(Ion::Chloride, 48.2284);
+   target->setIonConcentration_ppm(Ion::Sulfate , 70.0   );
+   ObjectStoreWrapper::insert(target);
+   recipe->setWaterTarget(target);
+   for (bool const treatedSeparately : {false, true}) {
+      recipe->setWaterTreatedSeparately(treatedSeparately);
+      QUndoCommand changes;
+      auto const preparation = WaterAutoAdjuster::prepare(*recipe, changes);
+      QVERIFY2(preparation.ok(), qPrintable(preparation.result.error));
+      QVERIFY(fuzzyComp(preparation.result.amounts_g.value(Salt::CalciumChloride_Dihydrate), 4.0, amountTolerance_g));
+      changes.redo();
+      QVERIFY(fuzzyComp(salt->amount().quantity, treatedSeparately ? 0.002 : 0.004, 0.00001));
+      QCOMPARE(recipe->miscAdditions().size(), treatedSeparately ? 2 : 1);
+      auto const adjusted = WaterAutoAdjuster::predict(*recipe);
+      QVERIFY(fuzzyComp(adjusted->ions_ppm.value(Ion::Calcium), 27.2626, 0.1));
+      // What we show should be the same as what Auto-Adjust worked out
+      QVERIFY(fuzzyComp(*adjusted->mash_pH, *preparation.result.predictedMash_pH, 0.001));
+   }
+   return;
+}
+
+void WaterAutoAdjusterTests::testNoMash() {
+   auto cacl2 = std::make_shared<Misc>("No mash test CaCl2 flake");
+   cacl2->setType(Misc::Type::WaterAgent);
+   cacl2->setWaterAgentType(Salt::CalciumChloride_Dihydrate);
+   ObjectStoreWrapper::insert(cacl2);
+   auto extract = std::make_shared<Fermentable>("No mash test extract");
+   extract->setType(Fermentable::Type::Dry_Extract);
+   extract->setFineGrindYield_pct(97.0);
+   ObjectStoreWrapper::insert(extract);
+
+   auto recipe = std::make_shared<Recipe>("No mash test recipe");
+   ObjectStoreWrapper::insert(recipe);
+   recipe->setBatchSize_l(20.0);
+   recipe->nonOptBoil()->setBoilTime_mins(45.0);
+   recipe->nonOptBoil()->setPreBoilSize_l(12.0);
+   auto addition = std::make_shared<RecipeAdditionFermentable>("No mash test extract");
+   addition->setFermentable(extract.get());
+   // This is the default stage, and means "before the boil" when there is no mash
+   addition->setStage(RecipeAddition::Stage::Mash);
+   addition->setQuantity(2.5);
+   addition->setMeasure(Measurement::PhysicalQuantity::Mass);
+   recipe->addAddition(addition);
+   recipe->setTopUpPreFermentation_l(10.0);
+
+   auto target = std::make_shared<Water>("No mash test target");
+   for (auto const ion : WaterAutoAdjuster::ions) {
+      target->setIonConcentration_ppm(ion, 0.0);
+   }
+   target->setIonConcentration_ppm(Ion::Calcium , 54.5252);
+   target->setIonConcentration_ppm(Ion::Chloride, 96.4568);
+   ObjectStoreWrapper::insert(target);
+   recipe->setWaterTarget(target);
+
+   // We didn't say how much water to add before the boil, so it's worked out from the pre-boil volume
+   double const water_l = recipe->effectiveTopUpPreBoil_l() + 10.0;
+   QVERIFY(water_l > 18.0);
+   QVERIFY(water_l < 22.0);
+
+   auto const before = WaterAutoAdjuster::predict(*recipe);
+   QVERIFY(before.has_value());
+   QVERIFY(!before->mash_pH);
+   QCOMPARE(before->ions_ppm.value(Ion::Calcium), 0.0);
+
+   // A target mash pH doesn't mean anything here, so should be ignored rather than have acid added
+   recipe->setTargetMashAcidity_pH(5.4);
+
+   auto adjust = [&]() {
+      QUndoCommand changes;
+      auto const preparation = WaterAutoAdjuster::prepare(*recipe, changes);
+      if (!preparation.ok()) {
+         qCritical() << Q_FUNC_INFO << preparation.result.error;
+         return false;
+      }
+      changes.redo();
+      auto const after = WaterAutoAdjuster::predict(*recipe);
+      return fuzzyComp(after->ions_ppm.value(Ion::Calcium ), 54.5252, 0.5) &&
+             fuzzyComp(after->ions_ppm.value(Ion::Chloride), 96.4568, 0.5);
+   };
+
+   // 1 g in 10 L is 27.2626 ppm calcium, so we need 2 g per 10 L.  It should go in at the start of the boil.
+   QVERIFY(adjust());
+   QCOMPARE(recipe->miscAdditions().size(), 1);
+   auto const salt = recipe->miscAdditions().first();
+   QCOMPARE(salt->stage(), RecipeAddition::Stage::Boil);
+   QCOMPARE(salt->addAtTime_mins().value_or(-1.0), 45.0);
+   QVERIFY(fuzzyComp(salt->amount().quantity * 1000.0, water_l * 0.2, 0.02));
+
+   // If we change the amount of water and adjust again, it should change the existing addition
+   recipe->setTopUpPreFermentation_l(5.0);
+   QVERIFY(adjust());
+   QCOMPARE(recipe->miscAdditions().size(), 1);
+   QVERIFY(fuzzyComp(salt->amount().quantity * 1000.0, (water_l - 5.0) * 0.2, 0.02));
    return;
 }
 

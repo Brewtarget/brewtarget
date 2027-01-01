@@ -1,5 +1,5 @@
 /*======================================================================================================================
- * widgets/RecipeWaterWidget.h is part of Brewtarget, and is copyright the following authors 2009-2026:
+ * widgets/RecipeWaterWidget.h is part of Brewtarget, and is copyright the following authors 2009-2027:
  *   • Matt Young <mfsy@yahoo.com>
  *   • Maxime Lavigne <duguigne@gmail.com>
  *   • Mik Firestone <mikfire@gmail.com>
@@ -27,6 +27,11 @@
 
 #include "ui_recipeWaterWidget.h"
 
+class FermentableCatalog;
+class FermentableEditor;
+class MiscCatalog;
+class MiscEditor;
+
 /*!
  * \class RecipeWaterWidget
  *
@@ -41,10 +46,18 @@ public:
    ~RecipeWaterWidget() override;
 
    /**
-    * Certain parts of initialisation need to wait until \c MainWindow is constructed, so \c MainWindow calls this
-    * function when it is ready.
+    * Certain parts of initialisation need to wait until \c MainWindow has created its other windows, so \c MainWindow
+    * calls this function when it is ready.
+    *
+    * \param miscEditor         For editing a water agent
+    * \param miscCatalog        For adding a water agent
+    * \param fermentableEditor  For editing an acid malt
+    * \param fermentableCatalog For adding an acid malt
     */
-   void init();
+   void init(MiscEditor         & miscEditor,
+             MiscCatalog        & miscCatalog,
+             FermentableEditor  & fermentableEditor,
+             FermentableCatalog & fermentableCatalog);
 
    void setRecipe(Recipe * rec);
 
@@ -63,6 +76,7 @@ public slots:
    void removeSelectedAcidMalts();
    void updateRoWaterMash_pct(int val);
    void updateRoWaterSparge_pct(int val);
+   void updateRoWaterTopUp_pct(int val);
 
    /**
     * \brief Called when the user chooses whether the mash and sparge water are treated together or separately (see

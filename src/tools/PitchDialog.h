@@ -52,8 +52,8 @@ public:
 
    /**
     * \brief Tell the dialog about the yeast in the current recipe, so it can show how many of the yeast's packets are
-    *        needed (if it has a packet size), use the addition's cell count (if set) for liquid yeast, and compare what
-    *        the recipe pitches with what is needed.
+    *        needed (using \c Yeast::cellsPerPacket_billions, if set), and compare what the recipe pitches with what is
+    *        needed.
     *
     * \param firstYeastAddition The recipe's first yeast addition, or \c nullptr if there is no recipe or it has no yeast
     * \param numYeastAdditions  How many yeast additions the recipe has in total (as we only use the first)
@@ -82,6 +82,9 @@ private:
       bool isDry;
       bool isLiquid;
       std::optional<Measurement::Amount> packetSize;
+      //! Viable cells in one packet as supplied -- see \c Yeast::cellsPerPacket_billions
+      std::optional<double> cellsPerPacket_billions;
+      //! Total viable cells the recipe pitches -- see \c RecipeAdditionYeast::cellCountBillions
       std::optional<double> cellCountBillions;
       //! The amount the recipe pitches, in canonical units
       Measurement::Amount amount;
@@ -91,8 +94,14 @@ private:
    };
    std::optional<RecipeYeastInfo> m_recipeYeast = std::nullopt;
 
+   /**
+    * \brief Number of cells per gram for dry yeast.  If the recipe uses a dry yeast for which we know both the size of a
+    *        packet and the number of cells in it, then this is for that yeast.  Otherwise it's a typical figure.
+    */
+   double getDryCellsPerGram() const;
+
    //! \brief Called from \c calculate to update \c label_recipeYeast
-   void showRecipeYeast(double const cellsNeeded, double const viableCellsPerPack, double const dryGramsNeeded);
+   void showRecipeYeast(double const cellsNeeded, double const viableCellsPerLiquidPack, double const dryCellsPerGram);
 
 protected:
    /**

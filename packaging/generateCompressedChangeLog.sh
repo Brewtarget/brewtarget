@@ -100,6 +100,9 @@ cat "${CONFIG_CHANGE_LOG_UNCOMPRESSED}" |
    sed "s/^### /  * /" |
    # Change any lines that don't start with space OR a ÷ character to be bullets
    sed "s/^\\([^ ÷]\\)/  * \\1/" |
+   # Where there are two or more spaces in the middle of a line (eg after a full stop), change them to one.  Otherwise,
+   # if fold splits a line there, the new line starts with a space, and awk, below, thinks it's not a continuation.
+   sed "s/\\([^ ]\\)   */\\1 /g" |
    # Split any long lines.  Make the width less than 80 so we've got a margin go insert spaces at the start of
    # bullet continuation lines.
    fold -s --width=72 |

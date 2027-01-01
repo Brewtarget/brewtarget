@@ -1072,10 +1072,14 @@
          <xs:element name="PROJECTED_OG" type="SpecificGravity" minOccurs="0" maxOccurs="1"/>
          <xs:element name="PROJECTED_POINTS" type="xs:decimal" minOccurs="0" maxOccurs="1"/>
          <xs:element name="PROJECTED_STRIKE_TEMP" type="TemperatureInCelsius" minOccurs="0" maxOccurs="1"/>
+         <xs:element name="PROJECTED_TOP_UP_PRE_BOIL" type="VolumeInLiters" minOccurs="0" maxOccurs="1"/>
+         <xs:element name="PROJECTED_TOP_UP_PRE_FERMENTATION" type="VolumeInLiters" minOccurs="0" maxOccurs="1"/>
          <xs:element name="PROJECTED_VOL_INTO_BK" type="VolumeInLiters" minOccurs="0" maxOccurs="1"/>
          <xs:element name="PROJECTED_VOL_INTO_FERM" type="VolumeInLiters" minOccurs="0" maxOccurs="1"/>
          <xs:element name="SG" type="SpecificGravity" minOccurs="0" maxOccurs="1"/>
          <xs:element name="STRIKE_TEMP" type="TemperatureInCelsius" minOccurs="0" maxOccurs="1"/>
+         <xs:element name="TOP_UP_PRE_BOIL" type="VolumeInLiters" minOccurs="0" maxOccurs="1"/>
+         <xs:element name="TOP_UP_PRE_FERMENTATION" type="VolumeInLiters" minOccurs="0" maxOccurs="1"/>
          <xs:element name="VOLUME_INTO_BK" type="VolumeInLiters" minOccurs="0" maxOccurs="1"/>
          <xs:element name="VOLUME_INTO_FERMENTER" type="VolumeInLiters" minOccurs="0" maxOccurs="1"/>
       </xs:all>

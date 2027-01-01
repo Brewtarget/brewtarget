@@ -20,10 +20,16 @@
  =====================================================================================================================*/
 #include "tools/OgCorrectionTool.h"
 
+#include <cmath>
+#include <limits>
+
 #include <QEvent>
+#include <QGroupBox>
+#include <QLabel>
 #include <QShowEvent>
 
 #include "calculations/Algorithms.h"
+#include "calculations/OgCorrection.h"
 #include "MainWindow.h"
 #include "measurement/Measurement.h"
 #include "measurement/Unit.h"
@@ -60,14 +66,21 @@ OgCorrectionTool::OgCorrectionTool(QWidget * parent) :
    SMART_FIELD_INIT_FS   (OgCorrectionTool, label_preBoilVolume   , lineEdit_preBoilVolume, double, Measurement::PhysicalQuantity::Volume        );
    SMART_FIELD_INIT_FS   (OgCorrectionTool, label_noActionOg      , value_noActionOg      , double, Measurement::PhysicalQuantity::Gravity    , 3);
    SMART_FIELD_INIT_FS   (OgCorrectionTool, label_changeBoilVolume, value_changeBoilVolume, double, Measurement::PhysicalQuantity::Volume        );
+   SMART_FIELD_INIT_FS   (OgCorrectionTool, label_endOfBoilGravity, value_endOfBoilGravity, double, Measurement::PhysicalQuantity::Gravity    , 3);
    SMART_FIELD_INIT_FS   (OgCorrectionTool, label_finalBatchSize  , value_finalBatchSize  , double, Measurement::PhysicalQuantity::Volume        );
-   SMART_FIELD_INIT_FS   (OgCorrectionTool, label_addSugarOrDme   , value_addSugarOrDme   , double, Measurement::PhysicalQuantity::Mass       , 1);
+   SMART_FIELD_INIT_FS   (OgCorrectionTool, label_topUpPreFermentation , lineEdit_topUpPreFermentation, double, Measurement::PhysicalQuantity::Volume);
+   SMART_FIELD_INIT_FS   (OgCorrectionTool, label_changeTopUp          , value_changeTopUp            , double, Measurement::PhysicalQuantity::Volume);
+   SMART_FIELD_INIT_FS   (OgCorrectionTool, label_changeTopUpBatchSize , value_changeTopUpBatchSize   , double, Measurement::PhysicalQuantity::Volume);
+   SMART_FIELD_INIT_FS   (OgCorrectionTool, label_addSugar             , value_addSugar               , double, Measurement::PhysicalQuantity::Mass  , 2);
+   SMART_FIELD_INIT_FS   (OgCorrectionTool, label_addDme               , value_addDme                 , double, Measurement::PhysicalQuantity::Mass  , 2);
+   SMART_FIELD_INIT_FS   (OgCorrectionTool, label_addSugarOrDmeBatchSize, value_addSugarOrDmeBatchSize, double, Measurement::PhysicalQuantity::Volume);
 
    // We recalculate whenever an input changes, so there is no need for a "Calculate" button
    connect(this->lineEdit_measuredSg   , &SmartLineEdit::textModified, this, &OgCorrectionTool::calculate);
    connect(this->lineEdit_measuredTemp , &SmartLineEdit::textModified, this, &OgCorrectionTool::calculate);
    connect(this->lineEdit_calTemp      , &SmartLineEdit::textModified, this, &OgCorrectionTool::calculate);
    connect(this->lineEdit_preBoilVolume, &SmartLineEdit::textModified, this, &OgCorrectionTool::calculate);
+   connect(this->lineEdit_topUpPreFermentation, &SmartLineEdit::textModified, this, &OgCorrectionTool::calculate);
    connect(&MainWindow::instance(), &MainWindow::newRecipeSelected, this, &OgCorrectionTool::newlySelectedRecipe);
 
    this->label_problem->setStyleSheet(style_red);
@@ -82,6 +95,10 @@ void OgCorrectionTool::setRecipe(Recipe * rec) {
    if (rec && rec != this->m_recObs) {
       this->m_recObs = rec;
       this->value_targetOg->setQuantity(this->m_recObs->og());
+      // If the user changed the top-up water, that was for the previous recipe
+      this->m_plannedTopUp_l = std::nullopt;
+      this->lineEdit_topUpPreFermentation->setRawText("");
+      this->updatePlannedTopUp();
       this->calculate();
    }
    return;
@@ -89,6 +106,7 @@ void OgCorrectionTool::setRecipe(Recipe * rec) {
 
 void OgCorrectionTool::showEvent(QShowEvent * event) {
    // The recipe may have changed since we last calculated (see comment in calculate())
+   this->updatePlannedTopUp();
    this->calculate();
    QDialog::showEvent(event);
    return;
@@ -99,7 +117,20 @@ void OgCorrectionTool::newlySelectedRecipe() {
    return;
 }
 
-// TODO: There are a LOT of assumptions and simplifications here. Need to change that.
+void OgCorrectionTool::updatePlannedTopUp() {
+   std::optional<double> const planned_l = this->m_recObs ? this->m_recObs->topUpPreFermentation_l() : std::nullopt;
+   if (planned_l != this->m_plannedTopUp_l) {
+      this->m_plannedTopUp_l = planned_l;
+      if (planned_l) {
+         this->lineEdit_topUpPreFermentation->setQuantity(*planned_l);
+      } else {
+         this->lineEdit_topUpPreFermentation->setRawText("");
+      }
+   }
+   return;
+}
+
+// See calculations/OgCorrection.h for the calculations themselves, and the assumptions behind them
 void OgCorrectionTool::calculate() {
 
    //
@@ -214,20 +245,29 @@ void OgCorrectionTool::calculate() {
    }
    this->lineEdit_preBoilVolume->setStyleSheet("");
 
-   double const evapRate_lHr = equipment->kettleEvaporationPerHour_l().value_or(Equipment::default_kettleEvaporationPerHour_l);
+   // For the top-up water, blank just means there isn't any
+   double topUpPreFermentation_l = 0.0;
+   if (!this->lineEdit_topUpPreFermentation->isBlank()) {
+      topUpPreFermentation_l = this->lineEdit_topUpPreFermentation->getNonOptCanonicalQty(&parsedOk);
+      if (!parsedOk || topUpPreFermentation_l < 0.0) {
+         this->lineEdit_topUpPreFermentation->setStyleSheet(style_redBorder);
+         return;
+      }
+   }
+   this->lineEdit_topUpPreFermentation->setStyleSheet("");
 
-   // What's in the kettle now
-   auto const preBoilWort = Algorithms::WortComposition::fromSgAndVolume(startGravityAt20C_sg, wort_l);
+   auto const inputs =
+      OgCorrection::inputsForRecipe(*this->m_recObs, startGravityAt20C_sg, wort_l, topUpPreFermentation_l);
+   auto const asPlanned = OgCorrection::predict(inputs);
+   if (!asPlanned) {
+      showProblem(tr("With this volume, there would not be any wort left to go into the fermenter after the boil."));
+      return;
+   }
 
-   // Calculate OG w/o correction: the boil evaporates water but leaves the extract
-   double const boilTime_mins = boil->boilTime_mins();
-   double finalVolume_l = equipment->wortEndOfBoil_l(wort_l, boilTime_mins);
-   auto const postBoilWort = preBoilWort.withWaterAdded(-boilTime_mins/60.0 * evapRate_lHr);
-
-   double const finalUncorrectedSg_20C = postBoilWort.sg();
+   double const finalUncorrectedSg_20C = asPlanned->og_sg;
    this->value_noActionOg       ->setQuantity(finalUncorrectedSg_20C);
 
-   double const targetOg = this->value_targetOg->getNonOptCanonicalQty();
+   double const targetOg = inputs.targetOg_sg;
 
    //
    // Although qFuzzyCompare helps a bit with comparisons, we also need to do our own rounding.  Eg if target = 1.0561
@@ -257,67 +297,64 @@ void OgCorrectionTool::calculate() {
    // This also sets the text in groupBox_changeBoilVolume below
    this->showOutcomeTexts();
 
+   auto setRemedyStyles = [](QGroupBox * groupBox, QWidget * separator) {
+      groupBox->setStyleSheet(style_orange);
+      groupBox->setVisible(true);
+      if (separator) {
+         separator->setVisible(true);
+      }
+      return;
+   };
+   auto showValue = [](QLabel * label, SmartValueDisplay * value, double const quantity, char const * const style) {
+      label->setStyleSheet(style);
+      value->setStyleSheet(style);
+      value->setQuantity(quantity);
+      return;
+   };
+   bool haveRemedy = false;
+
    //
    // A multipurpose solution is to change the boil size -- either add water if gravity is too high or boil the wort
    // down if gravity is too low.  We use the same widgets to display either case, but with a few tweaks.
    //
-   this->groupBox_changeBoilVolume->setStyleSheet(style_orange);
-   this->groupBox_changeBoilVolume->setVisible(true);
-   this->label_changeBoilVolume->setStyleSheet(style_green);
-   this->value_changeBoilVolume->setStyleSheet(style_green);
-   this->label_finalBatchSize->setStyleSheet(style_blue);
-   this->value_finalBatchSize->setStyleSheet(style_blue);
-
-   //
-   // Calculate volume to add to boil
-   //
-   // TODO: This assumes the post-boil gravity = OG, ie it does not account for post-boil water additions (top-up
-   //       water).
-   //
-   double const waterToAdd_l = postBoilWort.waterToAddForSg_l(targetOg);
-
-   // Calculate final batch size.
-   finalVolume_l += waterToAdd_l;
-
-   // Display output for changing the boil size
-   if (roundedPredictedOg > roundedTargetOg) {
-      this->value_changeBoilVolume->setQuantity(waterToAdd_l);
-   } else {
-      this->value_changeBoilVolume->setQuantity(-waterToAdd_l);
+   if (auto const remedy = OgCorrection::changeBoilVolume(inputs); remedy) {
+      setRemedyStyles(this->groupBox_changeBoilVolume, nullptr);
+      showValue(this->label_changeBoilVolume, this->value_changeBoilVolume, std::abs(remedy->amount)     , style_green);
+      showValue(this->label_finalBatchSize  , this->value_finalBatchSize  , remedy->prediction.batchSize_l, style_blue );
+      // If no water gets added afterwards, this is just the target OG, so there's no need to show it
+      bool const showEndOfBoil = topUpPreFermentation_l > 0.0;
+      this->label_endOfBoilGravity->setVisible(showEndOfBoil);
+      this->value_endOfBoilGravity->setVisible(showEndOfBoil);
+      if (showEndOfBoil) {
+         showValue(this->label_endOfBoilGravity,
+                   this->value_endOfBoilGravity,
+                   remedy->prediction.endOfBoilGravity_sg,
+                   style_blue);
+      }
+      haveRemedy = true;
    }
-   this->value_finalBatchSize->setQuantity(finalVolume_l);
+
+   //
+   // The easiest thing to change, if it's enough by itself, is the water that goes in after the boil
+   //
+   if (auto const remedy = OgCorrection::changeTopUpPreFermentation(inputs); remedy) {
+      setRemedyStyles(this->groupBox_changeTopUp, haveRemedy ? this->label_remediesSeparator1 : nullptr);
+      showValue(this->label_changeTopUp         , this->value_changeTopUp         , remedy->amount                , style_green);
+      showValue(this->label_changeTopUpBatchSize, this->value_changeTopUpBatchSize, remedy->prediction.batchSize_l, style_blue );
+      haveRemedy = true;
+   }
 
    //
    // If the predicted OG is too low, another remedy is to add DME or sugar
    //
-   if (roundedPredictedOg < roundedTargetOg) {
-      this->label_remediesSeparator->setVisible(true);
-      this->groupBox_addSugarOrDme->setStyleSheet(style_orange);
-      this->label_addSugarOrDme->setStyleSheet(style_green);
-      this->value_addSugarOrDme->setStyleSheet(style_green);
-      this->groupBox_addSugarOrDme->setVisible(true);
-
-      //
-      // If we measure specific gravity, the amount of sugar to add would be:
-      //
-      //    Sugar (grams)     = ΔGP × Volume (Liters) × 100 / 46
-      //    Sugar (kilograms) = ΔGP × Volume (Liters) × 0.1 / 46
-      //
-      // Where:
-      //
-      //    ΔGP = Difference in Gravity Points = (Target SG−Current SG)×1000
-      //          Example: Target 1.067 - Current 1.062 = 0.005 → 5 Gravity Points.
-      //
-      //    Volume = Current volume of the wort in Liters.
-      //
-      //    46 = The approximate gravity points contributed by 1 kg of sucrose (table sugar) per liter of water.
-      //
-      // The calculations are potentially slightly easier in °Plato, because 1°P represents 1 g of sugars in 100 g of
-      // wort, but in either case it's not a huge complexity.
-      //
-      double const gravityPointsDifference = (targetOg - finalUncorrectedSg_20C) * 1000;
-      double const sugarToAdd = gravityPointsDifference * wort_l * 0.1 / 46.0;
-      this->value_addSugarOrDme->setQuantity(sugarToAdd);
+   if (auto const remedy = OgCorrection::addSugar(inputs); remedy) {
+      setRemedyStyles(this->groupBox_addSugarOrDme, haveRemedy ? this->label_remediesSeparator2 : nullptr);
+      showValue(this->label_addSugar, this->value_addSugar, remedy->amount                                   , style_green);
+      showValue(this->label_addDme  , this->value_addDme  , remedy->amount / OgCorrection::dmeExtractFraction, style_green);
+      showValue(this->label_addSugarOrDmeBatchSize,
+                this->value_addSugarOrDmeBatchSize,
+                remedy->prediction.batchSize_l,
+                style_blue);
    }
 
    return;
@@ -353,7 +390,9 @@ void OgCorrectionTool::showOutcomeTexts() {
 void OgCorrectionTool::hideOutputs() const {
    this->m_outcome = Outcome::NotCalculated;
    this->groupBox_changeBoilVolume->setVisible(false);
-   this->label_remediesSeparator  ->setVisible(false);
+   this->label_remediesSeparator1 ->setVisible(false);
+   this->groupBox_changeTopUp     ->setVisible(false);
+   this->label_remediesSeparator2 ->setVisible(false);
    this->groupBox_addSugarOrDme   ->setVisible(false);
 
    this->value_noActionOg->setRawText("");

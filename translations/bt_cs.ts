@@ -255,7 +255,7 @@ Kliknutím pravým tlačítkem zvolíte jednotky.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Výtěžnost</translation>
+        <translation type="obsolete">Výtěžnost</translation>
     </message>
     <message>
         <source>Boil Volume</source>
@@ -374,7 +374,7 @@ Kliknutím pravým tlačítkem zvolíte jednotky.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation>Výtěžnost</translation>
+        <translation type="vanished">Výtěžnost</translation>
     </message>
     <message>
         <source>Boil Volume</source>
@@ -604,7 +604,7 @@ Kliknutím pravým tlačítkem zvolíte jednotky.</translation>
     </message>
     <message>
         <source>Efficiency Into Boil Kettle</source>
-        <translation type="unfinished">Výtěžnost do mladinové pánve</translation>
+        <translation type="obsolete">Výtěžnost do mladinové pánve</translation>
     </message>
     <message>
         <source>Ferment Date</source>
@@ -644,7 +644,7 @@ Kliknutím pravým tlačítkem zvolíte jednotky.</translation>
     </message>
     <message>
         <source>Projected Efficiency</source>
-        <translation type="unfinished">Předpokládaná výtěžnost</translation>
+        <translation type="obsolete">Předpokládaná výtěžnost</translation>
     </message>
     <message>
         <source>Projected Fermentation Points</source>
@@ -721,6 +721,57 @@ Kliknutím pravým tlačítkem zvolíte jednotky.</translation>
     <message>
         <source>Wort Clarity</source>
         <translation type="unfinished">Čirost mladiny</translation>
+    </message>
+    <message>
+        <source>Planned ABV</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected Top-Up Water (Pre-Fermentation)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected Top-Up Water (Pre-Boil)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Top-Up Water (Pre-Fermentation)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Top-Up Water (Pre-Boil)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Grain to Kettle Efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected Brewhouse Efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This is an all-extract or predominantly-extract brew, so brewhouse efficiency isn&apos;t a meaningful measure.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>BrewLogWidget</name>
+    <message>
+        <source>Lower than expected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>As expected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Higher than expected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>N/A</source>
+        <translation type="unfinished">Není známo</translation>
     </message>
 </context>
 <context>
@@ -1404,6 +1455,17 @@ Kliknutím pravým tlačítkem zvolíte jednotky.</translation>
     <message>
         <source>Export (to dotBeer)</source>
         <translation type="unfinished">Export (do dotBeer)</translation>
+    </message>
+    <message>
+        <source>Cannot merge locked records</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Merging deletes all but one of the selected records, and locked records cannot be deleted.  So, no more than one of the records can be locked.
+
+The following are locked:
+%1</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4603,7 +4665,11 @@ Pokud máte údaj v bodech na libru na galon (PPG), vydělte ho 1000 a přičtě
     </message>
     <message>
         <source>original gravity</source>
-        <translation type="unfinished">počáteční hustota</translation>
+        <translation type="obsolete">počáteční hustota</translation>
+    </message>
+    <message>
+        <source>original gravity (before any top-up water)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4650,6 +4716,13 @@ Pokud máte údaj v bodech na libru na galon (PPG), vydělte ho 1000 a přičtě
             <numerusform>a %n další (viz soubor protokolu)</numerusform>
             <numerusform>a %n dalších (viz soubor protokolu)</numerusform>
         </translation>
+    </message>
+</context>
+<context>
+    <name>IndicateAlwaysOnHand</name>
+    <message>
+        <source>Assumed always on-hand (ie ignore inventory)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5007,7 +5080,7 @@ Pokud máte údaj v bodech na libru na galon (PPG), vydělte ho 1000 a přičtě
     </message>
     <message>
         <source>Change Recipe Efficiency</source>
-        <translation type="unfinished">Změnit výtěžnost receptu</translation>
+        <translation type="obsolete">Změnit výtěžnost receptu</translation>
     </message>
     <message>
         <source>Undo %1</source>
@@ -5262,14 +5335,6 @@ Pokud potřebujete pomoc, založte prosím issue na %1</translation>
         <translation type="unfinished">Vypočteno</translation>
     </message>
     <message>
-        <source>Change Fermenter Top-Up</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Change Kettle Top-Up</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Calculated volume into fermenter: from mash water, top-up water, boil-off and kettle losses.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5315,6 +5380,18 @@ Pokud potřebujete pomoc, založte prosím issue na %1</translation>
     </message>
     <message>
         <source>Total: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Pre-Fermentation Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Pre-Boil Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Brewhouse Efficiency</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6439,6 +6516,10 @@ Chcete vytvořit kopii tohoto rmutu pro tento recept, abyste to mohli udělat, a
         <source>Recipe &quot;%1&quot; has no fermentables, so there is no OG to correct to.</source>
         <translation type="unfinished">Recept „%1“ neobsahuje žádné suroviny, takže nemá počáteční hustotu, na kterou by se dalo korigovat.</translation>
     </message>
+    <message>
+        <source>With this volume, there would not be any wort left to go into the fermenter after the boil.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>OldInventory</name>
@@ -6757,6 +6838,14 @@ There may be more details in the log file, in %3</source>
             <numerusform>(Recept má %n přídavek kvasnic. Použije se první z nich.)</numerusform>
             <numerusform>(Recept má %n přídavky kvasnic. Použije se první z nich.)</numerusform>
             <numerusform>(Recept má %n přídavků kvasnic. Použije se první z nich.)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>With %1, that is %n packet(s).</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
 </context>
@@ -8575,7 +8664,7 @@ If you want to use the data that is already there, try again and say No to trans
     </message>
     <message>
         <source>You should have %1 wort post-boil.</source>
-        <translation>Měli byste získat %1 převařené mladiny.</translation>
+        <translation type="vanished">Měli byste získat %1 převařené mladiny.</translation>
     </message>
     <message>
         <source>
@@ -8845,7 +8934,7 @@ Celkový objem pro hlavní kvašení je %1.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Výtěžnost</translation>
+        <translation type="obsolete">Výtěžnost</translation>
     </message>
     <message>
         <source>Equipment</source>
@@ -9164,15 +9253,43 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
         <translation type="unfinished">Varování o rozsahu IBU</translation>
     </message>
     <message>
-        <source>Fermenter Top-Up Water</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Kettle Top-Up Water</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Total Fermentables</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>At the end of the boil, you should have %1 wort, with a gravity of %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>You should now have %1 wort, with a gravity of %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> (This will be %1 once extract and/or sugar is added.)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End-of-Boil Gravity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Percentage reverse-osmosis water in top-up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-Fermentation Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-Boil Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brewhouse Efficiency</source>
+        <translation type="unfinished">Varní výtěžnost</translation>
+    </message>
+    <message>
+        <source>The percentage of the grain&apos;s potential sugar that ends up in the fermenter.  This allows for everything lost on the way there (eg in the mash tun and the kettle).  Extract, sugar, honey, etc are not included.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9703,7 +9820,7 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>Efficiency</source>
-        <translation>Výtěžnost</translation>
+        <translation type="vanished">Výtěžnost</translation>
     </message>
     <message>
         <source>OG</source>
@@ -9851,7 +9968,7 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>Eff into BK</source>
-        <translation>Výtěžnost varné nádoby</translation>
+        <translation type="vanished">Výtěžnost varné nádoby</translation>
     </message>
     <message>
         <source>Projected OG</source>
@@ -9871,7 +9988,7 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>Brewhouse Eff</source>
-        <translation>Varní výtěžnost pivovaru</translation>
+        <translation type="vanished">Varní výtěžnost pivovaru</translation>
     </message>
     <message>
         <source>Projected ABV</source>
@@ -10297,7 +10414,7 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>The recipe will be scaled to match the batch size and efficiency of the selected equipment</source>
-        <translation type="unfinished">Recept bude přepočítán podle objemu várky a výtěžnosti vybraného vybavení</translation>
+        <translation type="obsolete">Recept bude přepočítán podle objemu várky a výtěžnosti vybraného vybavení</translation>
     </message>
     <message>
         <source>New Equipment</source>
@@ -10305,7 +10422,15 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>New Efficiency (%)</source>
-        <translation type="unfinished">Nová výtěžnost (%)</translation>
+        <translation type="obsolete">Nová výtěžnost (%)</translation>
+    </message>
+    <message>
+        <source>The recipe will be scaled to match the batch size of the selected equipment and the new brewhouse efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New Brewhouse Efficiency (%)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10316,7 +10441,11 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>This wizard will help you scale a recipe to another size or efficiency.  Select another equipment with the new batch size and/or efficiency and the wizard will scale the recipe ingredients automatically.</source>
-        <translation type="unfinished">Tento průvodce vám pomůže přepočítat recept na jiný objem nebo výtěžnost.  Vyberte jiné vybavení s novým objemem várky a/nebo výtěžností a průvodce automaticky přepočítá přísady receptu.</translation>
+        <translation type="obsolete">Tento průvodce vám pomůže přepočítat recept na jiný objem nebo výtěžnost.  Vyberte jiné vybavení s novým objemem várky a/nebo výtěžností a průvodce automaticky přepočítá přísady receptu.</translation>
+    </message>
+    <message>
+        <source>This wizard will help you scale a recipe to another batch size and/or brewhouse efficiency.  Select the equipment that has the new batch size, enter the new brewhouse efficiency, and the wizard will scale the recipe ingredients automatically.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10340,6 +10469,14 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     <message>
         <source>The amounts of water in the mash have not been changed, so you will probably need to use Auto-Adjust in the mash editor to work out new ones.</source>
         <translation type="unfinished">Množství vody ve rmutu se nezměnila, takže bude pravděpodobně nutné vypočítat nová pomocí tlačítka Automaticky upravit v editoru rmutů.</translation>
+    </message>
+    <message>
+        <source>Scale Recipe</source>
+        <translation type="unfinished">Změnit objem receptu</translation>
+    </message>
+    <message>
+        <source>Brewhouse efficiency needs to be more than 0% and no more than 100%.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -11640,7 +11777,7 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     <name>WaterAutoAdjuster</name>
     <message>
         <source>The recipe&apos;s mash has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor).</source>
-        <translation type="unfinished">Rmut receptu neobsahuje žádnou vodu, takže není k čemu přidat soli.  Nejprve nastavte rmut (např. automatickou úpravou v editoru rmutů).</translation>
+        <translation type="obsolete">Rmut receptu neobsahuje žádnou vodu, takže není k čemu přidat soli.  Nejprve nastavte rmut (např. automatickou úpravou v editoru rmutů).</translation>
     </message>
     <message>
         <source>There is nothing to adjust: none of the water agents can be used to match the target profile (chalk and pickling lime are left alone), and no acid is being adjusted for mash pH.</source>
@@ -11725,6 +11862,14 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     <message>
         <source>Add water agents</source>
         <translation type="unfinished">Přidat přípravky na úpravu vody</translation>
+    </message>
+    <message>
+        <source>The recipe has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor) or, if there isn&apos;t one, set the pre-boil volume.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>There is no mash, so the salts go in the kettle.  Any minerals already in malt extract are not included, as manufacturers don&apos;t usually say what they are.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -12073,6 +12218,10 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     <message>
         <source>%1 (%2 = %3)</source>
         <translation type="unfinished">%1 (%2 = %3)</translation>
+    </message>
+    <message>
+        <source>Cells Per Packet (Billions)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -12566,7 +12715,7 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>Preboil gravity</source>
-        <translation type="unfinished">Hustota před chmelovarem</translation>
+        <translation type="obsolete">Hustota před chmelovarem</translation>
     </message>
     <message>
         <source>Volume</source>
@@ -12574,7 +12723,7 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>Volume of wort collected</source>
-        <translation type="unfinished">Objem získané mladiny</translation>
+        <translation type="obsolete">Objem získané mladiny</translation>
     </message>
     <message>
         <source>Strike Temp</source>
@@ -12602,7 +12751,7 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>Post boil gravity</source>
-        <translation type="unfinished">Hustota po chmelovaru</translation>
+        <translation type="obsolete">Hustota po chmelovaru</translation>
     </message>
     <message>
         <source>Postboil Volume</source>
@@ -12610,11 +12759,11 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>Volume of wort in BK after boil</source>
-        <translation type="unfinished">Objem mladiny v mladinové pánvi po chmelovaru</translation>
+        <translation type="obsolete">Objem mladiny v mladinové pánvi po chmelovaru</translation>
     </message>
     <message>
         <source>Volume of wort transferred to fermenter</source>
-        <translation type="unfinished">Objem mladiny převedené do kvasné nádoby</translation>
+        <translation type="obsolete">Objem mladiny převedené do kvasné nádoby</translation>
     </message>
     <message>
         <source>Volume into fermenter</source>
@@ -12642,11 +12791,11 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>Percent efficiency into boil kettle</source>
-        <translation type="unfinished">Procentuální výtěžnost do mladinové pánve</translation>
+        <translation type="obsolete">Procentuální výtěžnost do mladinové pánve</translation>
     </message>
     <message>
         <source>Efficiency into boil kettle</source>
-        <translation type="unfinished">Výtěžnost do mladinové pánve</translation>
+        <translation type="obsolete">Výtěžnost do mladinové pánve</translation>
     </message>
     <message>
         <source>Projected OG</source>
@@ -12658,7 +12807,7 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>Expected ABV based on recipe OG</source>
-        <translation type="unfinished">Očekávaný obsah alkoholu podle počáteční hustoty receptu</translation>
+        <translation type="obsolete">Očekávaný obsah alkoholu podle počáteční hustoty receptu</translation>
     </message>
     <message>
         <source>Projected ABV</source>
@@ -12727,6 +12876,54 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     <message>
         <source>How clear the wort was, judged by eye, when it went into the fermenter</source>
         <translation type="unfinished">Jak čirá byla mladina při převodu do kvasné nádoby (odhadem od oka)</translation>
+    </message>
+    <message>
+        <source>Gravity of the wort in the kettle before the boil (after adding any top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume of wort in the kettle before the boil (including any top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-boil top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added after the mash and before the boil</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gravity of the wort in the fermenter (after adding any top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume of wort in the kettle after the boil</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-fermentation top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added after the boil and before fermentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volume of wort in the fermenter (including any top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Expected ABV, based on recipe</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Recipe ABV</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected ABV, based on measured OG and the attenuation expected from the recipe</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -14665,7 +14862,7 @@ nádob</translation>
     </message>
     <message>
         <source>The extraction efficiency you expect</source>
-        <translation>Očekávaná varní výtěžnost</translation>
+        <translation type="vanished">Očekávaná varní výtěžnost</translation>
     </message>
     <message>
         <source>Style</source>
@@ -14697,7 +14894,7 @@ nádob</translation>
     </message>
     <message>
         <source>Boil SG</source>
-        <translation>Hustota před chmelovarem</translation>
+        <translation type="vanished">Hustota před chmelovarem</translation>
     </message>
     <message>
         <source>FG</source>
@@ -15280,8 +15477,8 @@ nádob</translation>
         <translation type="unfinished">Ú&amp;pravy</translation>
     </message>
     <message>
-        <source>Efficienc&amp;y</source>
-        <translation type="unfinished">&amp;Výtěžnost</translation>
+        <source>Brewhouse Efficienc&amp;y</source>
+        <translation type="unfinished">&amp;Varní výtěžnost</translation>
     </message>
     <message>
         <source>Target</source>
@@ -15404,20 +15601,8 @@ nádob</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Fermenter top-up water</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Water added to the fermenter after the boil to make up the batch size.  Leave blank if there is none</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Kettle top-up water</source>
-        <translation type="unfinished">Přilití vody před chmelovarem</translation>
-    </message>
-    <message>
-        <source>Water added to the kettle before the boil.  Leave blank if there is none (or, for a recipe without a mash, to add enough to give the pre-boil volume)</source>
-        <translation type="unfinished"></translation>
+        <translation type="obsolete">Přilití vody před chmelovarem</translation>
     </message>
     <message>
         <source>Volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
@@ -15450,6 +15635,34 @@ nádob</translation>
     </message>
     <message>
         <source>Weight of grain in the mash, including flaked cereals, rice hulls, etc, but not sugars and extracts.  This is what the mash water is worked out from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-fermentation top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added between boil and fermentation to make up the batch size.  Blank means none.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-boil top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water added between mash (if any) and boil.  Blank means none (or enough to give the pre-boil volume for a recipe without a mash).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-Boil SG</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End-of-Boil SG</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -16290,7 +16503,7 @@ nádob</translation>
     </message>
     <message>
         <source>Measured pre-boil volume</source>
-        <translation type="unfinished">Změřený objem před chmelovarem</translation>
+        <translation type="obsolete">Změřený objem před chmelovarem</translation>
     </message>
     <message>
         <source>Output</source>
@@ -16318,7 +16531,7 @@ nádob</translation>
     </message>
     <message>
         <source>Estimated batch size after correction</source>
-        <translation type="unfinished">Odhadovaný objem várky po korekci</translation>
+        <translation type="obsolete">Odhadovaný objem várky po korekci</translation>
     </message>
     <message>
         <source>Calculate</source>
@@ -16326,11 +16539,11 @@ nádob</translation>
     </message>
     <message>
         <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG in the boil.</source>
-        <translation type="unfinished">Pokud překročíte nebo nedosáhnete očekávané výtěžnosti, pomůže vám tento nástroj opravit počáteční hustotu během chmelovaru.</translation>
+        <translation type="obsolete">Pokud překročíte nebo nedosáhnete očekávané výtěžnosti, pomůže vám tento nástroj opravit počáteční hustotu během chmelovaru.</translation>
     </message>
     <message>
         <source>NB: this tool makes the assumption that you are not going to add any water post boil.</source>
-        <translation type="unfinished">Pozn.: tento nástroj předpokládá, že po chmelovaru nebudete přidávat žádnou vodu.</translation>
+        <translation type="obsolete">Pozn.: tento nástroj předpokládá, že po chmelovaru nebudete přidávat žádnou vodu.</translation>
     </message>
     <message>
         <source>From current recipe</source>
@@ -16374,11 +16587,71 @@ nádob</translation>
     </message>
     <message>
         <source>Amount To Add</source>
-        <translation type="unfinished">Množství k přidání</translation>
+        <translation type="obsolete">Množství k přidání</translation>
     </message>
     <message>
         <source>Amount of Sugar or DME to add to the boil</source>
-        <translation type="unfinished">Množství cukru nebo sušeného sladového výtažku k přidání do chmelovaru</translation>
+        <translation type="obsolete">Množství cukru nebo sušeného sladového výtažku k přidání do chmelovaru</translation>
+    </message>
+    <message>
+        <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Take the gravity and volume after adding any pre-boil top-up water, and after stirring it in well.  The tool allows for what the boil evaporates, for wort left behind in the kettle, and for any extract or sugar in the recipe that you have not added yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Measured pre-boil volume (including any pre-boil top-up water)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pre-fermentation top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Water you are planning to add after the boil and before fermentation.  From current recipe, but you can change it here</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End-of-Boil Gravity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What the gravity in the kettle should be at the end of the boil, before adding the pre-fermentation top-up water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Estimated amount of wort in the fermenter after correction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remedy: Change Pre-Fermentation Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total to Add</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount of water to add before fermentation, instead of what you had planned</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount of Sugar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount of table sugar (sucrose) to add to the boil, if not using DME</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OR Amount of DME</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount of dry malt extract to add to the boil, if not using sugar</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -16725,11 +16998,11 @@ nádob</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Výtěžnost</translation>
+        <translation type="obsolete">Výtěžnost</translation>
     </message>
     <message>
         <source>Default efficiency to set on new recipes</source>
-        <translation type="unfinished">Výchozí výtěžnost pro nové recepty</translation>
+        <translation type="obsolete">Výchozí výtěžnost pro nové recepty</translation>
     </message>
     <message>
         <source>Boil Time</source>
@@ -16821,6 +17094,14 @@ Pouze mIBU a SMPH dávají IBU pro chmel přidaný po vypnutí plamene (např. w
  • Mosher: separate utilization tables for whole hops and pellets, based on boil time and wort gravity.
  • Burch: 5% below 15 minutes, 10% from 15 to below 45 minutes, then a jump to 29% at 45 minutes; 5% for dry hops.
 Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels, SMPH and Mosher, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brewhouse Efficiency</source>
+        <translation type="unfinished">Varní výtěžnost</translation>
+    </message>
+    <message>
+        <source>Default brewhouse efficiency to set on new recipes</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -17384,7 +17665,7 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.</source>
-        <translation type="unfinished">Jak přidáváte soli a kyselinu do varní vody. Pokud upravujete veškerou vodu (na rmutování i vyslazování) společně na začátku vaření, přidá se každý přípravek na úpravu vody do celého objemu. Pokud upravujete vodu na rmutování a vyslazování zvlášť, přidá se každý přípravek tam, kam určuje jeho přídavek: Rmutování bez kroku (nebo s krokem, který není vyslazovací) znamená vodu na rmutování, Rmutování s vyslazovacím krokem znamená vyslazovací vodu a Chmelovar znamená mladinovou pánev. Výsledný profil vody je v obou případech stejný, ale pH rmutu ovlivňuje pouze to, co je ve vodě na rmutování. Při oddělené úpravě vody rozdělí funkce Automaticky upravit každou sůl mezi vodu na rmutování a vyslazovací vodu podle jejich množství.</translation>
+        <translation type="obsolete">Jak přidáváte soli a kyselinu do varní vody. Pokud upravujete veškerou vodu (na rmutování i vyslazování) společně na začátku vaření, přidá se každý přípravek na úpravu vody do celého objemu. Pokud upravujete vodu na rmutování a vyslazování zvlášť, přidá se každý přípravek tam, kam určuje jeho přídavek: Rmutování bez kroku (nebo s krokem, který není vyslazovací) znamená vodu na rmutování, Rmutování s vyslazovacím krokem znamená vyslazovací vodu a Chmelovar znamená mladinovou pánev. Výsledný profil vody je v obou případech stejný, ale pH rmutu ovlivňuje pouze to, co je ve vodě na rmutování. Při oddělené úpravě vody rozdělí funkce Automaticky upravit každou sůl mezi vodu na rmutování a vyslazovací vodu podle jejich množství.</translation>
     </message>
     <message>
         <source>Treat all water together at start of brew</source>
@@ -17393,6 +17674,18 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     <message>
         <source>Treat mash and sparge water separately</source>
         <translation type="unfinished">Upravovat vodu na rmutování a vyslazování zvlášť</translation>
+    </message>
+    <message>
+        <source>% RO in Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How much of the top-up water (pre-boil and pre-fermentation) is reverse osmosis water.  The rest is the base profile.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.  Top-up water is assumed not to be treated before it is added.  In a recipe without a mash, water agents go in the kettle.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -18733,6 +19026,14 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cells Per Packet (Billions)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How many billion viable cells the producer says are in one packet.  If they only say how many there are per gram or per milliliter, multiply that by the packet size.  The pitch rate calculator uses this to work out how many packets you need.  Leave blank if not known.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

@@ -459,6 +459,7 @@ namespace {
       {JsonRecordDefinition::FieldType::String                    , "producer"                   , PropertyNames::Yeast::laboratory               },
       {JsonRecordDefinition::FieldType::String                    , "product_id"                 , PropertyNames::Yeast::productId                },
       {JsonRecordDefinition::FieldType::OneOfMeasurementsWithUnits, "packet_size"                , PropertyNames::Yeast::packetSize               , &DOT_BEER_MASS_OR_VOLUME_UNIT_MAPPER}, // Added in dotBeer 1.3.0
+      {JsonRecordDefinition::FieldType::Double                    , "cells_per_packet_billions"  , PropertyNames::Yeast::cellsPerPacket_billions  },
       {JsonRecordDefinition::FieldType::MeasurementWithUnits      , "temperature_range/minimum"  , PropertyNames::Yeast::minTemperature_c         , &DOT_BEER_TEMPERATURE_UNIT_MAPPER},
       {JsonRecordDefinition::FieldType::MeasurementWithUnits      , "temperature_range/maximum"  , PropertyNames::Yeast::maxTemperature_c         , &DOT_BEER_TEMPERATURE_UNIT_MAPPER},
       {JsonRecordDefinition::FieldType::SingleUnitValue           , "alcohol_tolerance"          , PropertyNames::Yeast::alcoholTolerance_pct     , &DOT_BEER_PERCENT_UNIT           },
@@ -852,7 +853,7 @@ namespace {
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "expected_mash_final_temperature", PropertyNames::BrewLog::expectedMashFinalTemp_c      , &DOT_BEER_TEMPERATURE_UNIT_MAPPER},
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "measured_mash_final_temperature", PropertyNames::BrewLog::measuredMashFinalTemp_c      , &DOT_BEER_TEMPERATURE_UNIT_MAPPER},
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "expected_original_gravity"      , PropertyNames::BrewLog::expectedOriginalGravity_sg   , &DOT_BEER_DENSITY_UNIT_MAPPER    },
-         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "projected_original_gravity"     , PropertyNames::BrewLog::forecastOriginalGravity_sg   , &DOT_BEER_DENSITY_UNIT_MAPPER    }, // Added in dotBeer 1.3.0
+         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "forecast_original_gravity"      , PropertyNames::BrewLog::forecastOriginalGravity_sg   , &DOT_BEER_DENSITY_UNIT_MAPPER    }, // Added in dotBeer 1.3.0
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "measured_original_gravity"      , PropertyNames::BrewLog::measuredOriginalGravity_sg   , &DOT_BEER_DENSITY_UNIT_MAPPER    },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "measured_post_boil_volume"      , PropertyNames::BrewLog::measuredPostBoilVolume_l     , &DOT_BEER_VOLUME_UNIT_MAPPER     },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "expected_volume_into_fv"        , PropertyNames::BrewLog::expectedVolumeIntoFv_l       , &DOT_BEER_VOLUME_UNIT_MAPPER     },
@@ -866,10 +867,14 @@ namespace {
          {JsonRecordDefinition::FieldType::SingleUnitValue     , "computed_alcohol_by_volume"     , PropertyNames::BrewLog::computedAlcoholByVolume_pct  , &DOT_BEER_PERCENT_UNIT           },
          {JsonRecordDefinition::FieldType::SingleUnitValue     , "expected_attenuation"           , PropertyNames::BrewLog::expectedAttenuation_pct      , &DOT_BEER_PERCENT_UNIT           },
          {JsonRecordDefinition::FieldType::SingleUnitValue     , "computed_attenuation"           , PropertyNames::BrewLog::computedAttenuation_pct      , &DOT_BEER_PERCENT_UNIT           },
-         {JsonRecordDefinition::FieldType::SingleUnitValue     , "expected_efficiency"            , PropertyNames::BrewLog::expectedEfficiency_pct       , &DOT_BEER_PERCENT_UNIT           },
-         {JsonRecordDefinition::FieldType::SingleUnitValue     , "computed_efficiency"            , PropertyNames::BrewLog::computedEfficiency_pct       , &DOT_BEER_PERCENT_UNIT           },
-         {JsonRecordDefinition::FieldType::SingleUnitValue     , "computed_pre_boil_efficiency"   , PropertyNames::BrewLog::computedPreBoilEfficiency_pct, &DOT_BEER_PERCENT_UNIT           },
+         {JsonRecordDefinition::FieldType::SingleUnitValue     , "expected_efficiency"            , PropertyNames::BrewLog::expectedBrewhouseEfficiency_pct, &DOT_BEER_PERCENT_UNIT           },
+         {JsonRecordDefinition::FieldType::SingleUnitValue     , "computed_efficiency"            , PropertyNames::BrewLog::computedBrewhouseEfficiency_pct, &DOT_BEER_PERCENT_UNIT           },
+         {JsonRecordDefinition::FieldType::SingleUnitValue     , "computed_pre_boil_efficiency"   , PropertyNames::BrewLog::computedGrainToKettleEfficiency_pct, &DOT_BEER_PERCENT_UNIT           },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "expected_boil_off"              , PropertyNames::BrewLog::expectedBoilOff_l            , &DOT_BEER_VOLUME_UNIT_MAPPER     },
+         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "expected_top_up_pre_boil"        , PropertyNames::BrewLog::expectedTopUpPreBoil_l        , &DOT_BEER_VOLUME_UNIT_MAPPER}, // Added in dotBeer 1.3.0
+         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "expected_top_up_pre_fermentation", PropertyNames::BrewLog::expectedTopUpPreFermentation_l, &DOT_BEER_VOLUME_UNIT_MAPPER}, // Added in dotBeer 1.3.0
+         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "measured_top_up_pre_boil"        , PropertyNames::BrewLog::measuredTopUpPreBoil_l        , &DOT_BEER_VOLUME_UNIT_MAPPER}, // Added in dotBeer 1.3.0
+         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "measured_top_up_pre_fermentation", PropertyNames::BrewLog::measuredTopUpPreFermentation_l, &DOT_BEER_VOLUME_UNIT_MAPPER}, // Added in dotBeer 1.3.0
       }
    };
 
@@ -888,7 +893,7 @@ namespace {
          {JsonRecordDefinition::FieldType::String              , "coauthor"               , PropertyNames::Recipe::assistantBrewer  },
          {JsonRecordDefinition::FieldType::DateOrDateTimeLocal , "created"                , PropertyNames::Recipe::date             },
          {JsonRecordDefinition::FieldType::MeasurementWithUnits, "batch_size"             , PropertyNames::Recipe::batchSize_l      , &DOT_BEER_VOLUME_UNIT_MAPPER},
-         {JsonRecordDefinition::FieldType::SingleUnitValue     , "efficiency/brewhouse"   , PropertyNames::Recipe::efficiency_pct   , &DOT_BEER_PERCENT_UNIT      },
+         {JsonRecordDefinition::FieldType::SingleUnitValue     , "efficiency/brewhouse"   , PropertyNames::Recipe::brewhouseEfficiency_pct, &DOT_BEER_PERCENT_UNIT      },
          {JsonRecordDefinition::FieldType::LocalId             , "style_id"               , PropertyNames::Recipe::styleId          , &Style::staticMetaObject    },
          {JsonRecordDefinition::FieldType::LocalId             , "equipment_id"           , PropertyNames::Recipe::equipmentId      , &Equipment::staticMetaObject},
          {JsonRecordDefinition::FieldType::ListOfRecords       , "ingredients/"
@@ -908,12 +913,13 @@ namespace {
          {JsonRecordDefinition::FieldType::LocalId             , "water_target_id"        , PropertyNames::Recipe::waterTargetId    , &Water::staticMetaObject},
          {JsonRecordDefinition::FieldType::SingleUnitValue     , "ro_water_mash"          , PropertyNames::Recipe::roWaterMash_pct  , &DOT_BEER_PERCENT_UNIT      },
          {JsonRecordDefinition::FieldType::SingleUnitValue     , "ro_water_sparge"        , PropertyNames::Recipe::roWaterSparge_pct, &DOT_BEER_PERCENT_UNIT      },
+         {JsonRecordDefinition::FieldType::SingleUnitValue     , "ro_water_top_up"        , PropertyNames::Recipe::roWaterTopUp_pct , &DOT_BEER_PERCENT_UNIT      }, // Added in dotBeer 1.3.0
          // NB: Recipe::waterKeptInSync is deliberately not stored in dotBeer, in the same way as Mash::keptInSync
          // NB: Recipe::fgCalcUsesMash is also deliberately not stored in dotBeer, as it is a preference about how we
          //     calculate FG, not part of the recipe
          {JsonRecordDefinition::FieldType::SingleUnitValue     , "target_mash_pH"         , PropertyNames::Recipe::targetMashAcidity_pH, &DOT_BEER_ACIDITY_UNIT   },
-         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "top_up_water/kettle"             , PropertyNames::Recipe::topUpKettle_l, &DOT_BEER_VOLUME_UNIT_MAPPER}, // Added in dotBeer 1.3.0
-         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "top_up_water/fermentation_vessel", PropertyNames::Recipe::topUpFv_l    , &DOT_BEER_VOLUME_UNIT_MAPPER}, // Added in dotBeer 1.3.0
+         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "top_up_pre_boil"        , PropertyNames::Recipe::topUpPreBoil_l        , &DOT_BEER_VOLUME_UNIT_MAPPER}, // Added in dotBeer 1.3.0
+         {JsonRecordDefinition::FieldType::MeasurementWithUnits, "top_up_pre_fermentation", PropertyNames::Recipe::topUpPreFermentation_l, &DOT_BEER_VOLUME_UNIT_MAPPER}, // Added in dotBeer 1.3.0
          {JsonRecordDefinition::FieldType::Bool                , "water_treated_separately", PropertyNames::Recipe::waterTreatedSeparately}, // Added in dotBeer 1.2.0
          {JsonRecordDefinition::FieldType::LocalId             , "mash_id"                , PropertyNames::Recipe::mashId        , &Mash::staticMetaObject},
          {JsonRecordDefinition::FieldType::String              , "notes"                  , PropertyNames::Recipe::notes         },

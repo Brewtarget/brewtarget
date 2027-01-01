@@ -893,7 +893,7 @@ void BeerXmlTests::testImportFromOtherPrograms() {
    auto const recipe = findByName<Recipe>("Tolerance Ale");
    QVERIFY(recipe);
    QVERIFY(fuzzyComp(recipe->batchSize_l()   , 20.0, 0.001));
-   QVERIFY(fuzzyComp(recipe->efficiency_pct(), 75.0, 0.001));
+   QVERIFY(fuzzyComp(recipe->brewhouseEfficiency_pct(), 75.0, 0.001));
    QVERIFY(recipe->boil());
    QVERIFY(fuzzyComp(recipe->boil()->preBoilSize_l().value_or(0.0), 25.5, 0.001));
    QVERIFY(recipe->style());

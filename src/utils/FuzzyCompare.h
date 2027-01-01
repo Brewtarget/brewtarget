@@ -25,6 +25,8 @@ namespace Utils {
     *
     *        We want to be careful about implicit argument conversion, so we'll use the same trick as in
     *        EditorBase::setEditItem
+    *
+    * \return \c true if supplied values are close enough in value to be considered equal
     */
    bool FuzzyCompare(double lhs, double rhs);
 

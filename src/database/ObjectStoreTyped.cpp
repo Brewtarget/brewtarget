@@ -551,6 +551,7 @@ namespace {
          {ObjectStore::FieldType::Bool  , {"killer_neutral"              }, PropertyNames::Yeast::killerNeutral                   },
          {ObjectStore::FieldType::Double, {"packet_size_quantity"        }, PropertyNames::Yeast::packetSizeQuantity              },
          {ObjectStore::FieldType::Unit  , {"packet_size_unit"            }, PropertyNames::Yeast::packetSizeUnit                  , &Measurement::Units::unitStringMapping},
+         {ObjectStore::FieldType::Double, {"cells_per_packet_billions"   }, PropertyNames::Yeast::cellsPerPacket_billions         },
          {ObjectStore::FieldType::Bool  , {"assume_always_on_hand"       }, PropertyNames::Ingredient::assumeAlwaysOnHand         },
       },
       {&NAMED_ENTITY_COMMON_FIELDS}
@@ -572,7 +573,7 @@ namespace {
          {ObjectStore::FieldType::Double, {"carb_volume"             }, PropertyNames::Recipe::carbonation_vols               },
          {ObjectStore::FieldType::Double, {"carbonationtemp_c"       }, PropertyNames::Recipe::carbonationTemp_c              },
          {ObjectStore::FieldType::Date  , {"date"                    }, PropertyNames::Recipe::date                           },
-         {ObjectStore::FieldType::Double, {"efficiency"              }, PropertyNames::Recipe::efficiency_pct                 },
+         {ObjectStore::FieldType::Double, {"brewhouse_efficiency_pct"}, PropertyNames::Recipe::brewhouseEfficiency_pct        },
          {ObjectStore::FieldType::Int   , {"equipment_id"            }, PropertyNames::Recipe::equipmentId                    , &PRIMARY_TABLE<Equipment>},
          {ObjectStore::FieldType::Double, {"fg"                      }, PropertyNames::Recipe::fg                             },
          {ObjectStore::FieldType::Bool  , {"forced_carb"             }, PropertyNames::Recipe::forcedCarbonation              },
@@ -598,9 +599,10 @@ namespace {
          {ObjectStore::FieldType::Int   , {"water_target"            }, PropertyNames::Recipe::waterTargetId                  , &PRIMARY_TABLE<Water>},
          {ObjectStore::FieldType::Double, {"ro_water_mash_pct"       }, PropertyNames::Recipe::roWaterMash_pct                },
          {ObjectStore::FieldType::Double, {"ro_water_sparge_pct"     }, PropertyNames::Recipe::roWaterSparge_pct              },
+         {ObjectStore::FieldType::Double, {"ro_water_top_up_pct"     }, PropertyNames::Recipe::roWaterTopUp_pct               },
          {ObjectStore::FieldType::Double, {"target_mash_ph"          }, PropertyNames::Recipe::targetMashAcidity_pH           },
-         {ObjectStore::FieldType::Double, {"top_up_kettle_l"         }, PropertyNames::Recipe::topUpKettle_l                  },
-         {ObjectStore::FieldType::Double, {"top_up_fv_l"             }, PropertyNames::Recipe::topUpFv_l                      },
+         {ObjectStore::FieldType::Double, {"top_up_pre_boil_l"       }, PropertyNames::Recipe::topUpPreBoil_l                 },
+         {ObjectStore::FieldType::Double, {"top_up_pre_fermentation_l"}, PropertyNames::Recipe::topUpPreFermentation_l         },
          {ObjectStore::FieldType::Bool  , {"water_kept_in_sync"      }, PropertyNames::Recipe::waterKeptInSync                },
          {ObjectStore::FieldType::Bool  , {"water_treated_separately"}, PropertyNames::Recipe::waterTreatedSeparately         },
          {ObjectStore::FieldType::Bool  , {"fg_calc_uses_mash"       }, PropertyNames::Recipe::fgCalcUsesMash                 },
@@ -731,10 +733,14 @@ namespace {
          {ObjectStore::FieldType::Double, {"expected_attenuation_pct"        }, PropertyNames::BrewLog::expectedAttenuation_pct      },
          {ObjectStore::FieldType::Enum  , {"measured_wort_clarity"           }, PropertyNames::BrewLog::measuredWortClarity          , &Measurement::Qualitative::wortClarityStringMapping},
          {ObjectStore::FieldType::Double, {"computed_attenuation_pct"        }, PropertyNames::BrewLog::computedAttenuation_pct      },
-         {ObjectStore::FieldType::Double, {"expected_efficiency_pct"         }, PropertyNames::BrewLog::expectedEfficiency_pct       },
-         {ObjectStore::FieldType::Double, {"computed_efficiency_pct"         }, PropertyNames::BrewLog::computedEfficiency_pct       },
-         {ObjectStore::FieldType::Double, {"computed_pre_boil_efficiency_pct"}, PropertyNames::BrewLog::computedPreBoilEfficiency_pct},
+         {ObjectStore::FieldType::Double, {"expected_brewhouse_efficiency_pct"}, PropertyNames::BrewLog::expectedBrewhouseEfficiency_pct},
+         {ObjectStore::FieldType::Double, {"computed_brewhouse_efficiency_pct"}, PropertyNames::BrewLog::computedBrewhouseEfficiency_pct},
+         {ObjectStore::FieldType::Double, {"computed_grain_to_kettle_efficiency_pct"}, PropertyNames::BrewLog::computedGrainToKettleEfficiency_pct},
          {ObjectStore::FieldType::Double, {"expected_boil_off_l"             }, PropertyNames::BrewLog::expectedBoilOff_l            },
+         {ObjectStore::FieldType::Double, {"expected_top_up_pre_boil_l"      }, PropertyNames::BrewLog::expectedTopUpPreBoil_l       },
+         {ObjectStore::FieldType::Double, {"measured_top_up_pre_boil_l"      }, PropertyNames::BrewLog::measuredTopUpPreBoil_l       },
+         {ObjectStore::FieldType::Double, {"expected_top_up_pre_fermentation_l"}, PropertyNames::BrewLog::expectedTopUpPreFermentation_l},
+         {ObjectStore::FieldType::Double, {"measured_top_up_pre_fermentation_l"}, PropertyNames::BrewLog::measuredTopUpPreFermentation_l},
       },
       {&NAMED_ENTITY_COMMON_FIELDS}
    };
@@ -1114,8 +1120,9 @@ bool InitialiseAllObjectStores(QString & errorMessage) {
    postLoadInit(ObjectStoreTyped<Water                    >::getInstance());
    postLoadInit(ObjectStoreTyped<Yeast                    >::getInstance());
 
-   BrewLog::calculateMissingPreBoilEfficiencies();
+   BrewLog::calculateMissingEfficiencies();
    BrewLog::calculateMissingExpectedAbvs();
+   BrewLog::calculateMissingForecastOgs();
 
    return true;
 }

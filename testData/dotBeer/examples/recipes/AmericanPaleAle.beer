@@ -176,6 +176,8 @@
         "product_id": "US-05",
         // The recipe below adds 1 packet (ie `count` 1) of this culture, which this says is 11.5 g
         "packet_size": { "unit": "g", "value": 11.5 },
+        // Producer says at least 10 billion viable cells per gram
+        "cells_per_packet_billions": 115,
         "temperature_range": {
           "minimum": { "unit": "C", "value": 15.0 },
           "maximum": { "unit": "C", "value": 22.0 }
@@ -476,10 +478,8 @@
         "ro_water_mash": { "unit": "%", "value": 50.0 },
         "ro_water_sparge": { "unit": "%", "value": 50.0 },
         "target_mash_pH": { "unit": "pH", "value": 5.35 },
-        "top_up_water": {
-          "kettle": { "unit": "l", "value": 0 },
-          "fermentation_vessel": { "unit": "l", "value": 0 }
-        },
+        "top_up_pre_boil": { "unit": "l", "value": 0 },
+        "top_up_pre_fermentation": { "unit": "l", "value": 0 },
         "mash_id": "mash_single_infusion",
         "boil_id": "boil_60_whirlpool",
         "fermentation_id": "ferm_ale_two_stage",
@@ -573,7 +573,7 @@
               "culture_id": "culture_us05",
               "attenuation": { "unit": "%", "value": 78.0 },
               "times_cultured": 0,
-              "cell_count_billions": 66,
+              "cell_count_billions": 115,
               "schedule": { "stage": "add_to_fermentation", "step": 1 },
               "amount": { "unit": "g", "value": 11.5 }
             }
@@ -630,7 +630,7 @@
             "expected_mash_final_temperature": { "unit": "C", "value": 65.0 },
             "measured_mash_final_temperature": { "unit": "C", "value": 64.5 },
             "expected_original_gravity": { "unit": "sg", "value": 1.052 },
-            "projected_original_gravity": { "unit": "sg", "value": 1.0515 },
+            "forecast_original_gravity": { "unit": "sg", "value": 1.0515 },
             "measured_original_gravity": { "unit": "sg", "value": 1.051 },
             "measured_post_boil_volume": { "unit": "l", "value": 24.0 },
             "expected_volume_into_fv": { "unit": "l", "value": 21.0 },

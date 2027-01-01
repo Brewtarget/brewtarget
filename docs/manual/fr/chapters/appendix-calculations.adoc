@@ -24,7 +24,7 @@ de l'équipement multipliée par le poids de grain empâté).
 
 |Volume pré-ébullition
 |Le moût issu de l'empâtage, moins les *Pertes de la cuve matière (non récupérées)* et les *Pertes de la cuve de
-filtration (non récupérées)*, plus l'éventuelle *Eau d'appoint en chaudière* de la recette, plus le volume des
+filtration (non récupérées)*, plus l'éventuelle *Eau d'appoint pré-ébullition* de la recette, plus le volume des
 sucres ou extraits ajoutés à l'empâtage.  Pour une recette sans empâtage, si vous laissez l'eau d'appoint vide, elle est
 supposée suffisante pour atteindre le volume pré-ébullition de la recette.
 
@@ -32,7 +32,7 @@ supposée suffisante pour atteindre le volume pré-ébullition de la recette.
 |Le volume pré-ébullition, moins le *Taux d'évaporation par heure* multiplié par la durée d'ébullition.
 
 |Dans le fermenteur
-|Le volume post-ébullition, plus l'éventuelle *Eau d'appoint en fermenteur* de la recette, moins les *Pertes chaudière vers
+|Le volume post-ébullition, plus l'éventuelle *Eau d'appoint pré-fermentation* de la recette, moins les *Pertes chaudière vers
 fermenteur* et le moût absorbé par les houblons dans la chaudière.
 
 |Conditionné
@@ -53,25 +53,53 @@ l'obtenir.
 
 * La quantité de base est le poids du fermentescible multiplié par son rendement (voir *Fermentescibles* au
   chapitre 5), moins son humidité.
-* Pour les grains et les autres adjuvants, qui doivent être empâtés, elle est ensuite multipliée par l'*Efficacité* de
-  la recette.  Un grain infusé plutôt qu'empâté est compté comme donnant 60 % de ce qu'il donnerait s'il était empâté.
+* Pour les grains et les autres adjuvants, qui doivent être empâtés, elle est ensuite multipliée par l'*Efficacité
+  de l'installation* de la recette.  Un grain infusé plutôt qu'empâté est compté comme donnant
+  60 % de ce qu'il donnerait s'il était empâté.
 * Pour les sucres, extraits, fruits, jus et miel, l'efficacité ne s'applique pas.  La quantité est plutôt réduite en
   proportion du moût perdu entre la chaudière et le fermenteur.
 * Ce qui est ajouté au conditionnement (c'est-à-dire le sucre de refermentation) n'est pas compté, car la DI et la DF
   concernent toutes deux la bière avant son conditionnement.  L'ABV ne comprend donc pas le peu d'alcool supplémentaire
   apporté par la refermentation en bouteille.
 
-L'efficacité est l'efficacité « de l'installation » : la part de l'extrait potentiel du grain qui finit dans le
-fermenteur.  Elle tient donc déjà compte du moût perdu dans la cuve matière et dans la chaudière.
+L'efficacité de l'installation est le pourcentage du sucre potentiel du grain qui finit dans le fermenteur.  Elle tient
+donc déjà compte du moût perdu dans la cuve matière et dans la chaudière.
+
+Il existe d'autres mesures de l'efficacité.  En particulier, l'_efficacité de l'empâtage_ désigne en général le
+pourcentage du sucre potentiel du grain qui arrive dans la chaudière : elle est donc un peu plus élevée que l'efficacité
+de l'installation.  Les gens et les logiciels n'emploient pas toujours les mêmes noms pour les mêmes choses.  Si l'on vous
+donne une efficacité, mieux vaut donc vérifier ce qu'elle désigne.
+
+NOTE: Avant la version 5.5.0, le calcul traitait l'efficacité d'une recette comme si elle s'arrêtait à la chaudière, et non au
+fermenteur.  Quand vous passez d'une version antérieure à celle-ci, l'efficacité de vos recettes est abaissée pour que
+leur DI reste la même.
 
 {app-name} calcule ensuite la concentration du sucre, en degrés Plato (le pourcentage de sucre en poids), une fois
-dissous dans le volume du brassin plus les pertes de la chaudière, c'est-à-dire dans tout le moût présent en fin
-d'ébullition.  Le calcul s'appuie sur le fait qu'un kilogramme de saccharose occupe environ 0,63 litre en solution.  La
-concentration est ensuite convertie en densité avec la formule habituelle qui relie les deux (à strictement parler,
-pour une solution de saccharose à 20 °C).
+dissous dans le volume du brassin (qui comprend l'éventuelle eau d'appoint ajoutée dans le fermenteur).  Le calcul
+s'appuie sur le fait qu'un kilogramme de saccharose occupe environ 0,63 litre en solution.  La concentration est
+ensuite convertie en densité avec la formule habituelle qui relie les deux (à strictement parler, pour une solution de
+saccharose à 20 °C).
 
-La densité pré-ébullition de l'onglet Recette est calculée de la même façon, pour le sucre présent dans la chaudière au
-début de l'ébullition et le volume pré-ébullition.
+La *Densité pré-ébullition* de l'onglet Recette est calculée de la même façon, pour le sucre présent dans la chaudière au
+début de l'ébullition et le volume pré-ébullition.  Il y a plus de sucre dans la chaudière qu'il n'en arrive dans le
+fermenteur, car une partie est perdue avec le moût qui reste au fond.
+
+=== Densité et eau d'appoint
+
+Ajouter de l'eau dilue le moût : la même quantité de sucre occupe un plus grand volume.  Si vous ajoutez de l'eau
+d'appoint, la densité mesurée dépend donc du moment de la mesure :
+
+* Avant l'ajout de l'*Eau d'appoint pré-ébullition*, la densité est plus élevée que la *Densité pré-ébullition*, qui
+  s'entend après cet ajout.  Les instructions de brassage donnent les deux.
+* Si vous ajoutez de l'*Eau d'appoint pré-fermentation*, la densité en fin d'ébullition est plus élevée que la DI, qui
+  s'entend après cet ajout.  Dans ce cas, l'onglet Recette affiche aussi la *Densité en fin d'ébullition*.
+
+Supposons par exemple que vous fassiez réduire 13 litres de moût à 10 litres, puis que vous ajoutiez 10 litres d'eau pour
+obtenir un brassin de 20 litres.  Pour une DI de 1,046, la densité doit être d'environ 1,093 en fin d'ébullition.
+
+La *Densité en fin d'ébullition* est celle du moût dans la chaudière quand vous coupez le feu.  Elle diffère aussi de la
+DI si vous ajoutez ensuite du sucre, de l'extrait, des fruits, etc.  Quand elle est identique à la DI, elle n'est pas
+affichée.  Laisser une partie du moût dans la chaudière n'y change rien, car cela ne modifie pas la densité du reste.
 
 === Densité finale
 
@@ -133,7 +161,8 @@ ABV = 76,08 × (DI - DF) / (1,775 - DI) × DF / 0,794
 MCU = Σ (poids de chaque fermentescible en lb × sa couleur en °L) / volume en gallons US
 ....
 
-où le volume est celui du moût en fin d'ébullition (comme pour la DI).  Les MCU ne sont qu'un point de départ, car la
+où le volume est celui du moût en fin d'ébullition (plus, si vous ajoutez de l'eau d'appoint dans le fermenteur, assez d'eau
+pour le diluer d'autant).  Les MCU ne sont qu'un point de départ, car la
 couleur ne s'additionne pas de façon linéaire : une bière qui contient deux fois plus de malt crystal n'est pas deux
 fois plus foncée.  {app-name} convertit donc les MCU en SRM avec la formule choisie dans l'onglet *Formules* des
 options :
@@ -219,17 +248,25 @@ bière à 1,048 donnent 0,73.
 
 ==== Sels
 
-À partir d'une eau de base, d'une eau cible et des quantités d'eau d'empâtage et de rinçage, {app-name} cherche les
-quantités de sels qui rapprochent le plus les six principaux ions (calcium, magnésium, sodium, chlorure, sulfate et
+À partir d'une eau de base, d'une eau cible et des quantités d'eau d'empâtage, de rinçage et d'appoint, {app-name}
+cherche les quantités de sels qui rapprochent le plus les six principaux ions (calcium, magnésium, sodium, chlorure, sulfate et
 bicarbonate) de la cible.  Comme la plupart des sels apportent deux ions dans une proportion fixe (par exemple le gypse
 apporte du calcium et du sulfate), et que les sels ne peuvent qu'ajouter des ions, pas en retirer, la cible peut
 rarement être atteinte exactement.  « Le plus proche » veut dire la plus petite somme des carrés des écarts, mesurés en
 pourcentage de la cible pour chaque ion : être à 10 ppm de la cible pour le magnésium compte donc plus que l'être pour
 le sulfate.  Les quantités trop petites pour être pesées sont abandonnées.
 
-Les sels sont supposés aller dans toute l'eau, d'empâtage comme de rinçage, et les pourcentages d'eau osmosée
-(*% osmosée dans l'empâtage* et *% osmosée dans le rinçage*) diluent l'eau de base avec de l'eau osmosée avant tout
-ajout.
+Les sels sont supposés aller dans toute l'eau d'empâtage et de rinçage, et les pourcentages d'eau osmosée
+(*% osmosée dans l'empâtage*, *% osmosée dans le rinçage* et *% osmosée dans l'appoint*) diluent l'eau de base avec de
+l'eau osmosée avant tout ajout.
+
+L'eau d'appoint, qu'elle soit ajoutée avant l'ébullition ou avant la fermentation, est supposée ne pas être traitée.
+Comme la cible vaut pour l'ensemble de l'eau, les sels doivent donc être plus concentrés dans l'eau d'empâtage et de
+rinçage, ce dont le pH de l'empâtage tient compte.  Si vous préférez ajouter une partie des sels dans la chaudière,
+mettez-les dans la recette à l'étape de l'ébullition, et l'ajustement automatique en tiendra compte.
+
+S'il n'y a pas d'empâtage, toute l'eau est de l'eau d'appoint, et les sels vont dans la chaudière.  Les minéraux déjà
+présents dans l'extrait de malt ne sont pas comptés, car les fabricants n'indiquent généralement pas lesquels.
 
 ==== pH de l'empâtage
 

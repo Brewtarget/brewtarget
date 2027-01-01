@@ -30,6 +30,7 @@
 #include "model/MashStep.h"
 #include "model/Recipe.h"
 #include "model/RecipeUtils.h"
+#include "utils/FuzzyCompare.h"
 
 namespace {
    double constexpr cW = PhysicalConstants::waterSpecificHeat_calGC;
@@ -1069,17 +1070,18 @@ void MashAutoAdjuster::apply(QList<Step> const & steps, Mash & mash) {
       lastSourceIndex = step.sourceIndex;
       kept.insert(step.sourceIndex);
       MashStep & mashStep = *existingSteps.at(step.sourceIndex);
-      if (mashStep.amount_l() != step.amount_l) {
+      // These are calculated values, so we don't want rounding errors to make us think something changed
+      if (!Utils::FuzzyCompare(mashStep.amount_l(), step.amount_l)) {
          mashStep.setAmount_l(step.amount_l);
       }
-      if (mashStep.infuseTemp_c() != step.infuseTemp_c) {
+      if (!Utils::FuzzyCompare(mashStep.infuseTemp_c(), step.infuseTemp_c)) {
          mashStep.setInfuseTemp_c(step.infuseTemp_c);
       }
       // The calculation can change a sparge step's temperature if it didn't make sense
-      if (mashStep.startTemp_c() != step.startTemp_c) {
+      if (!Utils::FuzzyCompare(mashStep.startTemp_c(), step.startTemp_c)) {
          mashStep.setStartTemp_c(step.startTemp_c);
       }
-      if (mashStep.liquorToGristRatio_lKg() != step.liquorToGristRatio_lKg) {
+      if (!Utils::FuzzyCompare(mashStep.liquorToGristRatio_lKg(), step.liquorToGristRatio_lKg)) {
          mashStep.setLiquorToGristRatio_lKg(step.liquorToGristRatio_lKg);
       }
    }

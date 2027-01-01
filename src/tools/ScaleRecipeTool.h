@@ -19,6 +19,8 @@
 #define TOOLS_SCALERECIPETOOL_H
 #pragma once
 
+#include <memory>
+
 #include <QButtonGroup>
 #include <QEvent>
 #include <QFormLayout>
@@ -45,12 +47,23 @@ public:
    //! \brief Set the observed \c Recipe
    void setRecipe(Recipe* rec);
 
+   /**
+    * \brief Does the actual work of scaling a recipe (without any interaction with the user).
+    *
+    * \param recipe
+    * \param equipment The new equipment.  The recipe will be scaled to its batch size.
+    * \param newBrewhouseEfficiency_pct must be more than 0
+    */
+   static void scale(Recipe & recipe,
+                     std::shared_ptr<Equipment> equipment,
+                     double const newBrewhouseEfficiency_pct);
+
 public slots:
    void accept() override;
 
 private:
-   //! \brief Scale the observed recipe for the new \c equip
-   void scale(Equipment* equip, double newEff);
+   //! \brief Scale the observed recipe and tell the user what we did
+   void scaleObservedRecipe(Equipment* equip, double const newBrewhouseEfficiency_pct);
 
    Recipe * m_recObs;
 };
@@ -103,8 +116,8 @@ private:
    QFormLayout *         layout;
    QLabel *              m_equipLabel;
    BtComboBoxEquipment * m_equipComboBox;
-   QLabel *              m_efficiencyLabel;
-   QLineEdit *           m_efficiencyLineEdit;
+   QLabel *              m_brewhouseEfficiencyLabel;
+   QLineEdit *           m_brewhouseEfficiencyLineEdit;
 };
 
 #endif

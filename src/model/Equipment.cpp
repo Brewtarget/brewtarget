@@ -503,9 +503,9 @@ Equipment::Equipment(NamedParameterBundle const & namedParameterBundle) :
    //
    // If the default pre-boil volume we just calculated won't fit in the kettle, then either the brewer does "partial
    // boils" (ie boils a more concentrated wort and then makes up the batch size with water in the fermentation vessel
-   // -- see Recipe::topUpFv_l), or the default batch size is wrong (eg because it is a manufacturer's nominal figure
-   // that assumes a shorter boil or a lower boil-off rate).  We can't tell which but, either way, the brewer can't
-   // start the boil with more than fits in the kettle, so that's the most we use.  We don't adjust other volumes that
+   // -- see Recipe::topUpPreFermentation_l), or the default batch size is wrong (eg because it is a manufacturer's
+   // nominal figure that assumes a shorter boil or a lower boil-off rate).  We can't tell which but, either way, the
+   // brewer can't start the boil with more than fits in the kettle, so that's the most we use.  We don't adjust other volumes that
    // don't fit, as we don't know which figure is wrong, but we can at least log them.  (The equipment editor will also
    // warn the user about this if they edit the equipment.)
    //
@@ -822,10 +822,10 @@ std::optional<double> Equipment::mashVesselHeatCapacity_kcalC() const {
    return std::nullopt;
 }
 
-double Equipment::calculatedPreBoilSize_l(double const boilTime_mins, double const topUpFv_l) const {
+double Equipment::calculatedPreBoilSize_l(double const boilTime_mins, double const topUpPreFermentation_l) const {
    return this->m_fvBatchSize_l +
           this->m_kettleTrubChillerLoss_l -
-          topUpFv_l +
+          topUpPreFermentation_l +
           (boilTime_mins / 60.0) *
              this->m_kettleEvaporationPerHour_l.value_or(Equipment::default_kettleEvaporationPerHour_l);
 }
@@ -834,7 +834,7 @@ double Equipment::strikeWaterAllowance_l() const {
    return this->m_foundationVolume_l + this->effectiveMashTunLoss_l();
 }
 
-double Equipment::defaultPreBoilSize_l(double const boilTime_mins, double const topUpFv_l) const {
+double Equipment::defaultPreBoilSize_l(double const boilTime_mins, double const topUpPreFermentation_l) const {
    //
    // kettleBoilSize_l is a single figure, with no boil time attached.  If it is what we would calculate for a 60 minute
    // boil (eg because we calculated it when reading dotBeer or BeerJSON, neither of which has a default pre-boil
@@ -843,7 +843,7 @@ double Equipment::defaultPreBoilSize_l(double const boilTime_mins, double const 
    //
    static constexpr double tolerance_l = 0.01;
    if (std::abs(this->m_kettleBoilSize_l - this->calculatedPreBoilSize_l(60.0)) < tolerance_l) {
-      return this->calculatedPreBoilSize_l(boilTime_mins, topUpFv_l);
+      return this->calculatedPreBoilSize_l(boilTime_mins, topUpPreFermentation_l);
    }
    return this->m_kettleBoilSize_l;
 }

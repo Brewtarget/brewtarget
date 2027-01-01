@@ -211,7 +211,7 @@ private slots:
    void testBeerJsonHopAdditionTiming();
 
    /**
-    * \brief Check \c Yeast::packetSize (Brewtarget issue 731): canonical storage, comparison, counting the recipes that
+    * \brief Check \c Yeast::packetSize (Brewtarget issue 731) and \c Yeast::cellsPerPacket_billions: canonical storage, comparison, counting the recipes that
     *        measure the yeast in packets, round trip via dotBeer (\c packet_size, added in dotBeer 1.3.0), and that it
     *        is not written to BeerXML.
     */

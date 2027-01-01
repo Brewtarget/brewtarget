@@ -43240,7 +43240,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 72
+            "value": 61.5
           }
         },
         "style_id": "Style_216",
@@ -43699,7 +43699,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 72
+            "value": 59.4
           }
         },
         "style_id": "Style_215",
@@ -44059,7 +44059,7 @@
         "efficiency": {
           "brewhouse": {
             "unit": "%",
-            "value": 72
+            "value": 61.9
           }
         },
         "style_id": "Style_217",

@@ -37,15 +37,35 @@
 #endif
 
 namespace {
-   double constexpr lowLimitPct  = 0.95;
-   double constexpr highLimitPct = 1.05;
+   //! We say a result is as expected if it is within this proportion of what was expected
+   double constexpr tolerance = 0.05;
+
+   /**
+    * \brief Show a result, in a color that depends on how it compares with what was expected
+    *
+    * \param base What the value would be for "nothing", eg 1.0 for specific gravity.  The tolerance applies to what is
+    *             above this.  (Otherwise the acceptable range for an OG of 1.046 would be 0.994 to 1.098.)
+    */
+   void showResult(SmartDigitWidget & smartDigitWidget,
+                   double const value,
+                   double const expected,
+                   double const base = 0.0) {
+      smartDigitWidget.setQuantity(value);
+      if (value <= base || expected <= base) {
+         // Either we don't have a result yet, or there is nothing to compare it with
+         smartDigitWidget.setConstantColor(SmartDigitWidget::ColorType::Black);
+         return;
+      }
+      smartDigitWidget.setConstantColor(SmartDigitWidget::ColorType::None);
+      double const margin = tolerance * (expected - base);
+      smartDigitWidget.setLimits(expected - margin, expected + margin);
+      return;
+   }
 
    void updateSgField(SmartLabel const & smartLabel,
                       SmartDigitWidget & smartDigitWidget,
-                      double const sgValue) {
-      smartDigitWidget.setLowLim ( lowLimitPct * sgValue);
-      smartDigitWidget.setHighLim(highLimitPct * sgValue);
-
+                      double const sgValue,
+                      double const expectedSg) {
       Measurement::UnitSystem const & displayUnitSystem = smartLabel.getDisplayUnitSystem();
       int const precision{
          (displayUnitSystem == Measurement::UnitSystems::density_Plato ||
@@ -53,7 +73,7 @@ namespace {
       };
       // Set precision before setting amount as setPrecision does not update the display, whereas setQuantity does
       smartDigitWidget.setPrecision(precision);
-      smartDigitWidget.setQuantity(sgValue);
+      showResult(smartDigitWidget, sgValue, expectedSg, 1.0);
       return;
    }
 
@@ -73,12 +93,13 @@ BrewLogWidget::BrewLogWidget(QWidget *parent) : QWidget(parent) {
    SMART_FIELD_INIT(BrewLogWidget, label_measuredPostBoilVolume     , lineEdit_measuredPostBoilVolume     , BrewLog, PropertyNames::BrewLog::measuredPostBoilVolume_l     , 2);
    SMART_FIELD_INIT(BrewLogWidget, label_measuredPreBoilVolume      , lineEdit_measuredPreBoilVolume      , BrewLog, PropertyNames::BrewLog::measuredPreBoilVolume_l      , 2);
    SMART_FIELD_INIT(BrewLogWidget, label_measuredVolumeIntoFermentor, lineEdit_measuredVolumeIntoFermentor, BrewLog, PropertyNames::BrewLog::measuredVolumeIntoFv_l       , 2);
+   SMART_FIELD_INIT(BrewLogWidget, label_measuredTopUpPreFermentation, lineEdit_measuredTopUpPreFermentation, BrewLog, PropertyNames::BrewLog::measuredTopUpPreFermentation_l, 2);
+   SMART_FIELD_INIT(BrewLogWidget, label_measuredTopUpPreBoil       , lineEdit_measuredTopUpPreBoil       , BrewLog, PropertyNames::BrewLog::measuredTopUpPreBoil_l       , 2);
 //   SMART_FIELD_INIT(BrewLogWidget, label_fermentDate   , lineEdit_fermentDate  , BrewLog, PropertyNames::BrewLog::fermentDate     ); No specialisation for QDateTimeEdit
    SMART_FIELD_INIT(BrewLogWidget, label_expectedOriginalGravity    , lcdnumber_expectedOriginalGravity   , BrewLog, PropertyNames::BrewLog::expectedOriginalGravity_sg   );
    SMART_FIELD_INIT(BrewLogWidget, label_forecastOriginalGravity    , lcdnumber_forecastOriginalGravity   , BrewLog, PropertyNames::BrewLog::forecastOriginalGravity_sg   );
    // TODO: Add forecast here
-   SMART_FIELD_INIT(BrewLogWidget, label_computedPreBoilEfficiency  , lcdnumber_computedPreBoilEfficiency , BrewLog, PropertyNames::BrewLog::computedPreBoilEfficiency_pct, 2);
-   SMART_FIELD_INIT(BrewLogWidget, label_computedEfficiency         , lcdnumber_computedEfficiency        , BrewLog, PropertyNames::BrewLog::computedEfficiency_pct       , 2);
+   SMART_FIELD_INIT(BrewLogWidget, label_computedBrewhouseEfficiency , lcdnumber_computedBrewhouseEfficiency , BrewLog, PropertyNames::BrewLog::computedBrewhouseEfficiency_pct, 2);
    SMART_FIELD_INIT(BrewLogWidget, label_expectedAlcoholByVolume    , lcdnumber_expectedAlcoholByVolume   , BrewLog, PropertyNames::BrewLog::expectedAlcoholByVolume_pct  , 2);
    SMART_FIELD_INIT(BrewLogWidget, label_forecastAlcoholByVolume    , lcdnumber_forecastAlcoholByVolume   , BrewLog, PropertyNames::BrewLog::forecastAlcoholByVolume_pct  , 2);
    SMART_FIELD_INIT(BrewLogWidget, label_computedAlcoholByVolume    , lcdnumber_computedAlcoholByVolume   , BrewLog, PropertyNames::BrewLog::computedAlcoholByVolume_pct  , 2);
@@ -97,6 +118,8 @@ BrewLogWidget::BrewLogWidget(QWidget *parent) : QWidget(parent) {
    connect(this->lineEdit_measuredOriginalGravity    , &SmartLineEdit::textModified, this, &BrewLogWidget::updateOG                       );
    connect(this->lineEdit_measuredPostBoilVolume     , &SmartLineEdit::textModified, this, &BrewLogWidget::updateMeasuredPostBoilVolume_l );
    connect(this->lineEdit_measuredVolumeIntoFermentor, &SmartLineEdit::textModified, this, &BrewLogWidget::updateVolumeIntoFermentor_l    );
+   connect(this->lineEdit_measuredTopUpPreFermentation, &SmartLineEdit::textModified, this, &BrewLogWidget::updateMeasuredTopUpPreFermentation_l);
+   connect(this->lineEdit_measuredTopUpPreBoil       , &SmartLineEdit::textModified, this, &BrewLogWidget::updateMeasuredTopUpPreBoil_l        );
    connect(this->lineEdit_measuredPitchTemp          , &SmartLineEdit::textModified, this, &BrewLogWidget::updatePitchTemp_c              );
    // NB: activated() is only emitted when the user changes the selection, not when we call setValue() in showChanges()
    connect(this->comboBox_measuredWortClarity, QOverload<int>::of(&QComboBox::activated), this, &BrewLogWidget::updateMeasuredWortClarity);
@@ -109,6 +132,9 @@ BrewLogWidget::BrewLogWidget(QWidget *parent) : QWidget(parent) {
    // instead of how we would normally do this.
    connect(this->label_expectedOriginalGravity, &SmartLabel::changedUnitsOrPrecision, this, &BrewLogWidget::updateExpectedOg);
    connect(this->label_forecastOriginalGravity, &SmartLabel::changedUnitsOrPrecision, this, &BrewLogWidget::updateForecastOg);
+
+   this->setResultMessages();
+   this->label_computedBrewhouseEfficiency->setToolTip(Recipe::explanationOfBrewhouseEfficiency());
 
    // I think this might work
    this->updateDateFormat();
@@ -123,8 +149,19 @@ void BrewLogWidget::changeEvent(QEvent * event) {
    if (event->type() == QEvent::LanguageChange) {
       // Note that the date edit display formats are marked notr in the .ui file, so this won't reset them
       this->retranslateUi(this);
+      this->setResultMessages();
+      this->label_computedBrewhouseEfficiency->setToolTip(Recipe::explanationOfBrewhouseEfficiency());
+      this->updateBrewhouseEfficiency();
    }
    this->QWidget::changeEvent(event);
+   return;
+}
+
+void BrewLogWidget::setResultMessages() {
+   // The default messages are about whether something is in range for the style, which isn't what we are showing here
+   for (SmartDigitWidget * smartDigitWidget : this->findChildren<SmartDigitWidget *>()) {
+      smartDigitWidget->setMessages(tr("Lower than expected."), tr("As expected."), tr("Higher than expected."));
+   }
    return;
 }
 
@@ -139,6 +176,7 @@ void BrewLogWidget::updateDateFormat() {
 void BrewLogWidget::updateExpectedOg() {
    updateSgField(*this->label_expectedOriginalGravity,
                  *this->lcdnumber_expectedOriginalGravity,
+                 this->m_brewLog->expectedOriginalGravity_sg(),
                  this->m_brewLog->expectedOriginalGravity_sg());
    return;
 }
@@ -146,7 +184,25 @@ void BrewLogWidget::updateExpectedOg() {
 void BrewLogWidget::updateForecastOg() {
    updateSgField(*this->label_forecastOriginalGravity,
                  *this->lcdnumber_forecastOriginalGravity,
-                 this->m_brewLog->forecastOriginalGravity_sg());
+                 this->m_brewLog->forecastOriginalGravity_sg(),
+                 this->m_brewLog->expectedOriginalGravity_sg());
+   return;
+}
+
+void BrewLogWidget::updateBrewhouseEfficiency() {
+   if (!this->m_brewLog) {
+      return;
+   }
+   if (this->m_brewLog->isBrewhouseEfficiencyMeaningful()) {
+      showResult(*this->lcdnumber_computedBrewhouseEfficiency,
+                 this->m_brewLog->computedBrewhouseEfficiency_pct(),
+                 this->m_brewLog->expectedBrewhouseEfficiency_pct());
+   } else {
+      this->lcdnumber_computedBrewhouseEfficiency->setRawText(tr("N/A"));
+      this->lcdnumber_computedBrewhouseEfficiency->setConstantColor(SmartDigitWidget::ColorType::Black);
+      // This has to be last, as the functions above can clear the tooltip
+      this->lcdnumber_computedBrewhouseEfficiency->setToolTip(BrewLog::explanationOfNoBrewhouseEfficiency());
+   }
    return;
 }
 
@@ -160,34 +216,6 @@ void BrewLogWidget::setBrewLog(BrewLog* bNote) {
    this->m_brewLog = bNote;
    if (bNote) {
       connect(this->m_brewLog, &NamedEntity::changed, this, &BrewLogWidget::changed);
-
-      // Set the highs and the lows for the lcds
-      this->lcdnumber_computedPreBoilEfficiency->setLowLim (m_brewLog->expectedEfficiency_pct() * lowLimitPct);
-      this->lcdnumber_computedPreBoilEfficiency->setHighLim(m_brewLog->expectedEfficiency_pct() * highLimitPct);
-
-      this->lcdnumber_expectedOriginalGravity->setLowLim (m_brewLog->expectedOriginalGravity_sg() * lowLimitPct);
-      this->lcdnumber_expectedOriginalGravity->setHighLim(m_brewLog->expectedOriginalGravity_sg() * highLimitPct);
-
-      this->lcdnumber_forecastOriginalGravity->setLowLim (m_brewLog->forecastOriginalGravity_sg() * lowLimitPct);
-      this->lcdnumber_forecastOriginalGravity->setHighLim(m_brewLog->forecastOriginalGravity_sg() * highLimitPct);
-
-      this->lcdnumber_computedEfficiency->setLowLim (m_brewLog->expectedEfficiency_pct() * lowLimitPct);
-      this->lcdnumber_computedEfficiency->setHighLim(m_brewLog->expectedEfficiency_pct() * highLimitPct);
-
-      this->lcdnumber_expectedAlcoholByVolume->setLowLim (m_brewLog->expectedAlcoholByVolume_pct() * lowLimitPct);
-      this->lcdnumber_expectedAlcoholByVolume->setHighLim(m_brewLog->expectedAlcoholByVolume_pct() * highLimitPct);
-
-      this->lcdnumber_forecastAlcoholByVolume->setLowLim (m_brewLog->expectedAlcoholByVolume_pct() * lowLimitPct);
-      this->lcdnumber_forecastAlcoholByVolume->setHighLim(m_brewLog->expectedAlcoholByVolume_pct() * highLimitPct);
-
-      this->lcdnumber_computedAlcoholByVolume->setLowLim (m_brewLog->expectedAlcoholByVolume_pct() * lowLimitPct);
-      this->lcdnumber_computedAlcoholByVolume->setHighLim(m_brewLog->expectedAlcoholByVolume_pct() * highLimitPct);
-
-      this->lcdnumber_computedAttenuation->setLowLim (m_brewLog->expectedAttenuation_pct() * lowLimitPct);
-      this->lcdnumber_computedAttenuation->setHighLim(m_brewLog->expectedAttenuation_pct() * highLimitPct);
-
-      this->lcdnumber_expectedAttenuation->setLowLim (m_brewLog->expectedAttenuation_pct() * lowLimitPct);
-      this->lcdnumber_expectedAttenuation->setHighLim(m_brewLog->expectedAttenuation_pct() * highLimitPct);
 
       this->showChanges();
    }
@@ -207,6 +235,8 @@ void BrewLogWidget::updateMeasuredMashFinalTemp_c()           { if (this->m_brew
 void BrewLogWidget::updateOG()                                { if (this->m_brewLog) { this->m_brewLog->setMeasuredOriginalGravity_sg(this->lineEdit_measuredOriginalGravity    ->getNonOptCanonicalQty());                      } return; }
 void BrewLogWidget::updateMeasuredPostBoilVolume_l()          { if (this->m_brewLog) { this->m_brewLog->setMeasuredPostBoilVolume_l  (this->lineEdit_measuredPostBoilVolume     ->getNonOptCanonicalQty()); this->showChanges(); } return; }
 void BrewLogWidget::updateVolumeIntoFermentor_l()             { if (this->m_brewLog) { this->m_brewLog->setMeasuredVolumeIntoFv_l    (this->lineEdit_measuredVolumeIntoFermentor->getNonOptCanonicalQty()); this->showChanges(); } return; }
+void BrewLogWidget::updateMeasuredTopUpPreFermentation_l()    { if (this->m_brewLog) { this->m_brewLog->setMeasuredTopUpPreFermentation_l(this->lineEdit_measuredTopUpPreFermentation->getOptCanonicalQty()); } return; }
+void BrewLogWidget::updateMeasuredTopUpPreBoil_l()            { if (this->m_brewLog) { this->m_brewLog->setMeasuredTopUpPreBoil_l        (this->lineEdit_measuredTopUpPreBoil        ->getOptCanonicalQty()); } return; }
 void BrewLogWidget::updateMeasuredWortClarity()               { if (this->m_brewLog) { this->m_brewLog->setMeasuredWortClarity       (this->comboBox_measuredWortClarity->getOptValue<Measurement::Qualitative::WortClarity>());                    } return; }
 void BrewLogWidget::updatePitchTemp_c()                       { if (this->m_brewLog) { this->m_brewLog->setMeasuredPitchTemp_c       (this->lineEdit_measuredPitchTemp          ->getNonOptCanonicalQty()); this->showChanges(); } return; }
 void BrewLogWidget::updateFG()                                { if (this->m_brewLog) { this->m_brewLog->setMeasuredFinalGravity_sg   (this->lineEdit_measuredFinalGravity       ->getNonOptCanonicalQty()); this->showChanges(); } return; }
@@ -238,6 +268,8 @@ void BrewLogWidget::showChanges([[maybe_unused]] QString field) {
    this->lineEdit_measuredOriginalGravity    ->setQuantity (m_brewLog->measuredOriginalGravity_sg());
    this->lineEdit_measuredPostBoilVolume     ->setQuantity (m_brewLog->measuredPostBoilVolume_l  ());
    this->lineEdit_measuredVolumeIntoFermentor->setQuantity (m_brewLog->measuredVolumeIntoFv_l    ());
+   this->lineEdit_measuredTopUpPreFermentation->setQuantity (m_brewLog->measuredTopUpPreFermentation_l());
+   this->lineEdit_measuredTopUpPreBoil        ->setQuantity (m_brewLog->measuredTopUpPreBoil_l        ());
    this->lineEdit_measuredPitchTemp          ->setQuantity (m_brewLog->measuredPitchTemp_c       ());
    this->comboBox_measuredWortClarity        ->setValue    (m_brewLog->measuredWortClarity       ());
    this->lineEdit_measuredFinalGravity       ->setQuantity (m_brewLog->measuredFinalGravity_sg   ());
@@ -245,20 +277,21 @@ void BrewLogWidget::showChanges([[maybe_unused]] QString field) {
    this->dateEdit_fermentDate                ->setDate     (m_brewLog->fermentDate               ());
    this->btTextEdit_brewLogs                 ->setPlainText(m_brewLog->notes                     ());
 
-   // Now with the calculated stuff
-   this->lcdnumber_computedPreBoilEfficiency->setQuantity(m_brewLog->computedPreBoilEfficiency_pct());
-   this->lcdnumber_expectedOriginalGravity->setQuantity(m_brewLog->expectedOriginalGravity_sg());
-
-   // Need to think about these? Maybe use the bubbles?
+   //
+   // Now with the calculated stuff.  Where we are showing what was expected, it's always green, to show what the other
+   // values are being compared with.
+   //
    this->updateExpectedOg();
    this->updateForecastOg();
+   this->updateBrewhouseEfficiency();
 
-   this->lcdnumber_computedEfficiency->setQuantity(m_brewLog->computedEfficiency_pct());
-   this->lcdnumber_expectedAlcoholByVolume ->setQuantity(m_brewLog->expectedAlcoholByVolume_pct());
-   this->lcdnumber_forecastAlcoholByVolume ->setQuantity(m_brewLog->forecastAlcoholByVolume_pct());
-   this->lcdnumber_computedAlcoholByVolume ->setQuantity(m_brewLog->computedAlcoholByVolume_pct());
-   this->lcdnumber_computedAttenuation->setQuantity(m_brewLog->computedAttenuation_pct());
-   this->lcdnumber_expectedAttenuation->setQuantity(m_brewLog->expectedAttenuation_pct());
+   double const expectedAbv_pct         = this->m_brewLog->expectedAlcoholByVolume_pct();
+   double const expectedAttenuation_pct = this->m_brewLog->expectedAttenuation_pct();
+   showResult(*this->lcdnumber_expectedAlcoholByVolume, expectedAbv_pct                               , expectedAbv_pct        );
+   showResult(*this->lcdnumber_forecastAlcoholByVolume, this->m_brewLog->forecastAlcoholByVolume_pct(), expectedAbv_pct        );
+   showResult(*this->lcdnumber_computedAlcoholByVolume, this->m_brewLog->computedAlcoholByVolume_pct(), expectedAbv_pct        );
+   showResult(*this->lcdnumber_expectedAttenuation    , expectedAttenuation_pct                       , expectedAttenuation_pct);
+   showResult(*this->lcdnumber_computedAttenuation    , this->m_brewLog->computedAttenuation_pct()    , expectedAttenuation_pct);
    return;
 }
 

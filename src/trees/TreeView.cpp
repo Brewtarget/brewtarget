@@ -27,6 +27,7 @@
 
 #include "MainWindow.h"
 #include "trees/TreeModel.h"
+#include "widgets/TrailingIconDelegate.h"
 
 #ifdef MANUALLY_INCLUDE_MOC
    // Explicitly doing this include reduces potential problems with AUTOMOC when compiling with CMake
@@ -55,6 +56,9 @@ TreeView::TreeView(QWidget * parent) :
 
    this->setSelectionBehavior(QAbstractItemView::SelectRows);
    this->setSelectionMode(QAbstractItemView::ExtendedSelection);
+
+   // So we can show icons after names -- eg for ingredients that are set to "assume always on hand"
+   this->setItemDelegate(new TrailingIconDelegate{this});
 
    return;
 }

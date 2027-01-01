@@ -18,7 +18,7 @@
 #include <QtGlobal>
 
 bool Utils::FuzzyCompare(double lhs, double rhs) {
-   // Of course we should never compare doubles, but if they really are exactly the same (eg both are 0.0, which is not
+   // Of course, we should never compare doubles, but if they really are exactly the same (eg both are 0.0, which is not
    // that uncommon), we might as well short circuit everything below.
    if (lhs == rhs) {
       return true;
