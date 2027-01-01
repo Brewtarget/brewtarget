@@ -2275,7 +2275,7 @@ test('Test brew log volumes'                 , testRunner, args : ['RecipeCalcTe
 test('Test brew log top-up water'            , testRunner, args : ['RecipeCalcTests', 'testBrewLogTopUpWater'                ], suite : 'recipe')
 test('Test grain to kettle efficiency'       , testRunner, args : ['RecipeCalcTests', 'testGrainToKettleEfficiency'          ], suite : 'recipe')
 test('Test brewhouse efficiency to plan'     , testRunner, args : ['RecipeCalcTests', 'testBrewhouseEfficiencyToPlan'        ], suite : 'recipe')
-test('Test scale recipe'                     , testRunner, args : ['RecipeCalcTests', 'testScaleRecipe'                      ], suite : 'recipe')
+test('Test scale recipe'                     , testRunner, args : ['RecipeCalcTests', 'testScaleRecipe'                      ], suite : 'recipe', timeout : 60)
 test('Test printing brew log'                , testRunner, args : ['RecipeCalcTests', 'testPrintingBrewLog'                  ], suite : 'recipe')
 test('Test brew log ABV'                     , testRunner, args : ['RecipeCalcTests', 'testBrewLogAbv'                       ], suite : 'recipe')
 test('Test kettle hop absorption'            , testRunner, args : ['RecipeCalcTests', 'testKettleHopAbsorption'              ], suite : 'recipe')

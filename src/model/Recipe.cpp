@@ -1755,6 +1755,9 @@ public:
       double fwhAdjust      = 1.0;
       double mashHopAdjust  = 0.0;
       double hopUtilization = 1.0;
+      //! We store this because working it out involves searching for the boil steps, and we need it hundreds of times in
+      //! \c averageKettleGravity_sg.
+      double boilTime_mins  = 0.0;
       /**
        * \brief For SMPH's alpha-acid solubility limit, for each boil addition, the volume of wort in the kettle when it
        *        is added and the concentration of alpha acids already dissolved in the kettle at that point.  See
@@ -1805,9 +1808,9 @@ public:
     *        NB: \c context.commonParms must already have its volume fields set.
     */
    double kettleGravity_sg(IbuContext const & context, double const minutesBeforeFlameout) const {
-      auto const boil = this->m_self.boil();
-      double const boilTime_mins = boil ? boil->boilTime_mins() : Boil::default_boilTime_mins;
-      double const volume_l = kettleVolume_l(context.commonParms, boilTime_mins, std::max(0.0, minutesBeforeFlameout));
+      double const volume_l = kettleVolume_l(context.commonParms,
+                                             context.boilTime_mins,
+                                             std::max(0.0, minutesBeforeFlameout));
       if (volume_l <= 0.0) {
          return 1.0;
       }
@@ -1865,6 +1868,7 @@ public:
       //      recipes.
       //
       double const boilTime_mins = boil ? boil->boilTime_mins() : Boil::default_boilTime_mins;
+      context.boilTime_mins = boilTime_mins;
 
       //
       // For hops in the boil proper, the time in hot wort after flameout is the length of the post-boil steps (if known).
