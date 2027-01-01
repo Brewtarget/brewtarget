@@ -549,22 +549,22 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
        </item>
 
        <item row="7" column="0">
-        <widget class="SmartLabel" name="label_defaultEfficiency">
+        <widget class="SmartLabel" name="label_defaultBrewhouseEfficiency">
          <property name="contextMenuPolicy">
           <enum>Qt::CustomContextMenu</enum>
          </property>
          <property name="buddy">
-          <cstring>lineEdit_defaultEfficiency</cstring>
+          <cstring>lineEdit_defaultBrewhouseEfficiency</cstring>
          </property>
          <property name="text">
-          <string>Efficiency</string>
+          <string>Brewhouse Efficiency</string>
          </property>
         </widget>
        </item>
        <item row="7" column="1">
-        <widget class="SmartLineEdit" name="lineEdit_defaultEfficiency">
+        <widget class="SmartLineEdit" name="lineEdit_defaultBrewhouseEfficiency">
          <property name="toolTip">
-          <string>Default efficiency to set on new recipes</string>
+          <string>Default brewhouse efficiency to set on new recipes</string>
          </property>
         </widget>
        </item>

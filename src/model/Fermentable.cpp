@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * model/Fermentable.cpp is part of Brewtarget, and is copyright the following authors 2009-2026:
+ * model/Fermentable.cpp is part of Brewtarget, and is copyright the following authors 2009-2027:
  *   • Blair Bonnett <blair.bonnett@gmail.com>
  *   • Brian Rower <brian.rower@gmail.com>
  *   • Kregg Kemper <gigatropolis@yahoo.com>
@@ -196,14 +196,14 @@ TypeLookup const Fermentable::typeLookup {
       PROPERTY_TYPE_LOOKUP_NO_MV(Fermentable, color_srm             , color_srm               , Measurement::PhysicalQuantity::Color , DisplayInfo::Precision{1}),
 
       PROPERTY_TYPE_LOOKUP_ENTRY(Fermentable, origin                , m_origin                ,           NonPhysicalQuantity::String),
-      PROPERTY_TYPE_LOOKUP_ENTRY(Fermentable, notes                 , m_notes                 ),
+      PROPERTY_TYPE_LOOKUP_ENTRY(Fermentable, notes                 , m_notes                 ,           NonPhysicalQuantity::String        ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Fermentable, coarseFineDiff_pct    , m_coarseFineDiff_pct    ,           NonPhysicalQuantity::Percentage    ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Fermentable, moisture_pct          , m_moisture_pct          ,           NonPhysicalQuantity::Percentage    ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Fermentable, diastaticPower_lintner, m_diastaticPower_lintner, Measurement::PhysicalQuantity::DiastaticPower),
       PROPERTY_TYPE_LOOKUP_ENTRY(Fermentable, protein_pct           , m_protein_pct           ,           NonPhysicalQuantity::Percentage    ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Fermentable, maxInBatch_pct        , m_maxInBatch_pct        ,           NonPhysicalQuantity::Percentage    ),
-      PROPERTY_TYPE_LOOKUP_ENTRY(Fermentable, recommendMash         , m_recommendMash         ,           NonPhysicalQuantity::Bool          ),
-      // ⮜⮜⮜ All below_ENTRYd for BeerJSON support ⮞⮞⮞
+      PROPERTY_TYPE_LOOKUP_ENTRY(Fermentable, recommendMash         , m_recommendMash         , BOOL_INFO_NO_YES                             ),
+      // ⮜⮜⮜ All below_added for BeerJSON support ⮞⮞⮞
       PROPERTY_TYPE_LOOKUP_ENTRY(Fermentable, grainGroup            , m_grainGroup            , ENUM_INFO(Fermentable::grainGroup)           ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Fermentable, producer              , m_producer              ,           NonPhysicalQuantity::String        ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Fermentable, productId             , m_productId             ,           NonPhysicalQuantity::String        ),

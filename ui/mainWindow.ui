@@ -641,23 +641,20 @@
                     </item>
 
                     <item row="5" column="0" colspan="2">
-                     <widget class="SmartLabel" name="label_efficiency">
+                     <widget class="SmartLabel" name="label_brewhouseEfficiency">
                       <property name="contextMenuPolicy">
                        <enum>Qt::CustomContextMenu</enum>
                       </property>
                       <property name="text">
-                       <string>Efficienc&amp;y</string>
+                       <string>Brewhouse Efficienc&amp;y</string>
                       </property>
                       <property name="buddy">
-                       <cstring>lineEdit_efficiency</cstring>
+                       <cstring>lineEdit_brewhouseEfficiency</cstring>
                       </property>
                      </widget>
                     </item>
                     <item row="5" column="2">
-                     <widget class="SmartLineEdit" name="lineEdit_efficiency">
-                      <property name="toolTip">
-                       <string>The extraction efficiency you expect</string>
-                      </property>
+                     <widget class="SmartLineEdit" name="lineEdit_brewhouseEfficiency">
                      </widget>
                     </item>
                     <item row="5" column="3">
@@ -678,22 +675,22 @@
                      </spacer>
                     </item>
                     <item row="5" column="4">
-                     <widget class="SmartLabel" name="label_topUpFv">
+                     <widget class="SmartLabel" name="label_topUpPreFermentation">
                       <property name="contextMenuPolicy">
                        <enum>Qt::CustomContextMenu</enum>
                       </property>
                       <property name="text">
-                       <string>Fermenter top-up water</string>
+                       <string>Pre-fermentation top-up water</string>
                       </property>
                       <property name="buddy">
-                       <cstring>lineEdit_topUpFv</cstring>
+                       <cstring>lineEdit_topUpPreFermentation</cstring>
                       </property>
                      </widget>
                     </item>
                     <item row="5" column="5">
-                     <widget class="SmartLineEdit" name="lineEdit_topUpFv">
+                     <widget class="SmartLineEdit" name="lineEdit_topUpPreFermentation">
                       <property name="toolTip">
-                       <string>Water added to the fermenter after the boil to make up the batch size.  Leave blank if there is none</string>
+                       <string>Water added between boil and fermentation to make up the batch size.  Blank means none.</string>
                       </property>
                      </widget>
                     </item>
@@ -719,22 +716,22 @@
                      </widget>
                     </item>
                     <item row="6" column="4">
-                     <widget class="SmartLabel" name="label_topUpKettle">
+                     <widget class="SmartLabel" name="label_topUpPreBoil">
                       <property name="contextMenuPolicy">
                        <enum>Qt::CustomContextMenu</enum>
                       </property>
                       <property name="text">
-                       <string>Kettle top-up water</string>
+                       <string>Pre-boil top-up water</string>
                       </property>
                       <property name="buddy">
-                       <cstring>lineEdit_topUpKettle</cstring>
+                       <cstring>lineEdit_topUpPreBoil</cstring>
                       </property>
                      </widget>
                     </item>
                     <item row="6" column="5">
-                     <widget class="SmartLineEdit" name="lineEdit_topUpKettle">
+                     <widget class="SmartLineEdit" name="lineEdit_topUpPreBoil">
                       <property name="toolTip">
-                       <string>Water added to the kettle before the boil.  Leave blank if there is none (or, for a recipe without a mash, to add enough to give the pre-boil volume)</string>
+                       <string>Water added between mash (if any) and boil.  Blank means none (or enough to give the pre-boil volume for a recipe without a mash).</string>
                       </property>
                      </widget>
                     </item>
@@ -765,7 +762,7 @@
                        <enum>Qt::CustomContextMenu</enum>
                       </property>
                       <property name="text">
-                       <string>Boil SG</string>
+                       <string>Pre-Boil SG</string>
                       </property>
                       <property name="buddy">
                        <cstring>value_boilSg</cstring>
@@ -777,7 +774,29 @@
                      </widget>
                     </item>
 
-                    <item row="8" column="0" colspan="2">
+                    <!-- This row is only visible when the end-of-boil gravity is not the same as OG -->
+                    <item row="8" column="4">
+                     <widget class="SmartLabel" name="label_endOfBoilSg">
+                      <property name="contextMenuPolicy">
+                       <enum>Qt::CustomContextMenu</enum>
+                      </property>
+                      <property name="text">
+                       <string>End-of-Boil SG</string>
+                      </property>
+                      <property name="buddy">
+                       <cstring>value_endOfBoilSg</cstring>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="8" column="5">
+                     <widget class="SmartValueDisplay" name="value_endOfBoilSg">
+                      <property name="toolTip">
+                       <string>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</string>
+                      </property>
+                     </widget>
+                    </item>
+
+                    <item row="9" column="0" colspan="2">
                      <widget class="SmartLabel" name="label_totalFermentables">
                       <property name="contextMenuPolicy">
                        <enum>Qt::CustomContextMenu</enum>
@@ -790,14 +809,14 @@
                       </property>
                      </widget>
                     </item>
-                    <item row="8" column="2">
+                    <item row="9" column="2">
                      <widget class="SmartValueDisplay" name="value_totalFermentables">
                       <property name="toolTip">
                        <string>Total weight of everything on the Fermentables tab below, including any sugars and extracts</string>
                       </property>
                      </widget>
                     </item>
-                    <item row="8" column="4">
+                    <item row="9" column="4">
                      <widget class="SmartLabel" name="label_grainsInMash">
                       <property name="contextMenuPolicy">
                        <enum>Qt::CustomContextMenu</enum>
@@ -810,7 +829,7 @@
                       </property>
                      </widget>
                     </item>
-                    <item row="8" column="5">
+                    <item row="9" column="5">
                      <widget class="SmartValueDisplay" name="value_grainsInMash">
                       <property name="toolTip">
                        <string>Weight of grain in the mash, including flaked cereals, rice hulls, etc, but not sugars and extracts.  This is what the mash water is worked out from</string>
@@ -2550,9 +2569,9 @@
   <tabstop>pushButton_editEquipment</tabstop>
   <tabstop>lineEdit_batchSize</tabstop>
   <tabstop>value_preBoilSize</tabstop>
-  <tabstop>lineEdit_efficiency</tabstop>
-  <tabstop>lineEdit_topUpFv</tabstop>
-  <tabstop>lineEdit_topUpKettle</tabstop>
+  <tabstop>lineEdit_brewhouseEfficiency</tabstop>
+  <tabstop>lineEdit_topUpPreFermentation</tabstop>
+  <tabstop>lineEdit_topUpPreBoil</tabstop>
   <tabstop>value_boilTime</tabstop>
   <tabstop>scrollArea_tables</tabstop>
   <tabstop>tabWidget_ingredients</tabstop>

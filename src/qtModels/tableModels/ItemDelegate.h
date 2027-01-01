@@ -28,6 +28,7 @@
 #include "widgets/BtComboBoxBool.h"
 #include "widgets/BtComboBoxEnum.h"
 #include "widgets/BtOptionalDateEdit.h"
+#include "widgets/TrailingIconDelegate.h"
 #include "qtModels/tableModels/BtTableModel.h"
 
 /**
@@ -477,6 +478,10 @@ public:
       virtual void setModelData(QWidget *editor, QAbstractItemModel *model, const QModelIndex &index) const;                  \
       /** \brief Reimplemented from QStyledItemDelegate. */                                                                         \
       virtual void updateEditorGeometry(QWidget *editor, const QStyleOptionViewItem &option, const QModelIndex &index) const; \
+      /** \brief Reimplemented from QStyledItemDelegate to draw any TrailingIcon::role icon. */                                     \
+      virtual void paint(QPainter * painter, QStyleOptionViewItem const & option, QModelIndex const & index) const override;  \
+      /** \brief Reimplemented from QStyledItemDelegate to make room for any TrailingIcon::role icon. */                            \
+      virtual QSize sizeHint(QStyleOptionViewItem const & option, QModelIndex const & index) const override;                  \
 
 
 /**
@@ -511,6 +516,30 @@ public:
                                                    [[maybe_unused]] QModelIndex const & index) const { \
       editor->setGeometry(option.rect);                                                                \
       return;                                                                                          \
+   }                                                                                                   \
+   /* See widgets/TrailingIconDelegate.h for why we have the same code here as in TrailingIconDelegate */ \
+   void NeName##ItemDelegate::paint(QPainter * painter,                                                \
+                                    QStyleOptionViewItem const & option,                               \
+                                    QModelIndex const & index) const {                                 \
+      QIcon const icon = TrailingIcon::get(index);                                                     \
+      if (icon.isNull()) {                                                                             \
+         this->QStyledItemDelegate::paint(painter, option, index);                                     \
+         return;                                                                                       \
+      }                                                                                                \
+      QStyleOptionViewItem opt{option};                                                                \
+      this->initStyleOption(&opt, index);                                                              \
+      TrailingIcon::paint(painter, opt, icon);                                                         \
+      return;                                                                                          \
+   }                                                                                                   \
+   QSize NeName##ItemDelegate::sizeHint(QStyleOptionViewItem const & option,                           \
+                                        QModelIndex const & index) const {                             \
+      QSize const size = this->QStyledItemDelegate::sizeHint(option, index);                           \
+      if (TrailingIcon::get(index).isNull()) {                                                         \
+         return size;                                                                                  \
+      }                                                                                                \
+      QStyleOptionViewItem opt{option};                                                                \
+      this->initStyleOption(&opt, index);                                                              \
+      return TrailingIcon::sizeHint(size, opt);                                                        \
    }                                                                                                   \
 
 #endif

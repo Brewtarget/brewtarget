@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * utils/OptionalHelpers.h is part of Brewtarget, and is copyright the following authors 2022-2026:
+ * utils/OptionalHelpers.h is part of Brewtarget, and is copyright the following authors 2022-2027:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -69,7 +69,7 @@ namespace Optional {
 
    /**
     * \brief This version of \c removeOptionalWrapper handles all the different types internally.  Valid types are
-    *        \c double, \c int, \c unsigned \c int, \c bool.
+    *        \c double, \c int, \c unsigned \c int, \c bool, \c QDate, \c Measurement::Amount, and any enum.
     *
     * \param propertyValue the QVariant to be modified
     * \param typeInfo

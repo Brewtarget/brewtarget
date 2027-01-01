@@ -108,7 +108,7 @@ StockCheckTableModel::StockCheckTableModel(QObject * parent) : QAbstractTableMod
 
 StockCheckTableModel::~StockCheckTableModel() = default;
 
-void StockCheckTableModel::setRecipe(Recipe const * recipe) {
+void StockCheckTableModel::setRecipe(std::shared_ptr<Recipe const> const recipe) {
    this->m_recipe = recipe;
    return;
 }
@@ -138,8 +138,8 @@ void StockCheckTableModel::refresh() {
    this->m_allRows.clear();
    this->m_rows.clear();
 
-   if (this->m_recipe) {
-      QList<RecipeMultiple> const recipes{RecipeMultiple{this->m_recipe.data(), this->m_batchMultiplier}};
+   if (std::shared_ptr<Recipe const> const recipe = this->m_recipe.lock()) {
+      QList<RecipeMultiple> const recipes{RecipeMultiple{recipe.get(), this->m_batchMultiplier}};
       // One overview of the stock for all ingredient types
       StockOverview const stockOverview;
       auto addRows = [&]<class IngredientClass>(IngredientType const ingredientType) {
@@ -165,7 +165,7 @@ void StockCheckTableModel::refresh() {
 }
 
 bool StockCheckTableModel::hasRecipe() const {
-   return !this->m_recipe.isNull();
+   return !this->m_recipe.expired();
 }
 
 int StockCheckTableModel::numIngredients() const {

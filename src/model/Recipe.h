@@ -74,7 +74,8 @@ AddPropertyName(carbonationTemp_c      )
 AddPropertyName(carbonation_vols       )
 AddPropertyName(color_srm              )
 AddPropertyName(date                   )
-AddPropertyName(efficiency_pct         )
+AddPropertyName(brewhouseEfficiency_pct)
+AddPropertyName(endOfBoilGravity_sg    )
 AddPropertyName(equipment              )
 AddPropertyName(equipmentId            )
 AddPropertyName(fermentableAdditions   )
@@ -105,9 +106,10 @@ AddPropertyName(primingSugarEquiv      )
 AddPropertyName(primingSugarName       )
 AddPropertyName(roWaterMash_pct        )
 AddPropertyName(roWaterSparge_pct      )
+AddPropertyName(roWaterTopUp_pct       )
 AddPropertyName(targetMashAcidity_pH   )
-AddPropertyName(topUpFv_l              )
-AddPropertyName(topUpKettle_l          )
+AddPropertyName(topUpPreFermentation_l )
+AddPropertyName(topUpPreBoil_l         )
 AddPropertyName(waterKeptInSync        )
 AddPropertyName(waterTreatedSeparately )
 AddPropertyName(style                  )
@@ -207,7 +209,8 @@ public:
    static QString localisedName_carbonation_vols       ();
    static QString localisedName_color_srm              ();
    static QString localisedName_date                   ();
-   static QString localisedName_efficiency_pct         ();
+   static QString localisedName_brewhouseEfficiency_pct();
+   static QString localisedName_endOfBoilGravity_sg    ();
    static QString localisedName_equipment              ();
    static QString localisedName_equipmentId            ();
    static QString localisedName_fermentableAdditions   ();
@@ -238,9 +241,10 @@ public:
    static QString localisedName_primingSugarName       ();
    static QString localisedName_roWaterMash_pct        ();
    static QString localisedName_roWaterSparge_pct      ();
+   static QString localisedName_roWaterTopUp_pct       ();
    static QString localisedName_targetMashAcidity_pH   ();
-   static QString localisedName_topUpFv_l              ();
-   static QString localisedName_topUpKettle_l          ();
+   static QString localisedName_topUpPreFermentation_l ();
+   static QString localisedName_topUpPreBoil_l         ();
    static QString localisedName_waterKeptInSync        ();
    static QString localisedName_waterTreatedSeparately ();
    static QString localisedName_style                  ();
@@ -273,7 +277,7 @@ public:
     * \brief Some default values we use in calculations when no value is set
     */
    //! @{
-   static constexpr double default_efficiency_pct = 70.0; // See also PersistentSettings::Names::defaultEfficiency_pct
+   static constexpr double default_brewhouseEfficiency_pct = 70.0; // See also PersistentSettings::Names::defaultBrewhouseEfficiency_pct
    static constexpr double default_batchSize_l    = 18.93; // 5 gallons See also PersistentSettings::Names::defaultBatchSize_l
    //! @}
 
@@ -330,11 +334,28 @@ public:
     */
    Q_PROPERTY(double  batchSize_l        READ batchSize_l        WRITE setBatchSize_l      )
    /**
-    * \brief The overall (aka brewhouse) efficiency in percent.
+    * \brief Brewhouse efficiency is the percentage of the grain's potential sugar that ends up in the fermenter.
     *
-    *        Brewhouse efficiency counts all losses to the fermentor.
+    *        This is the definition to use throughout the code (and the UI and the manual), as there are lots of other
+    *        sorts of efficiency, and even brewhouse efficiency isn't always defined in the same way.  In particular:
+    *
+    *           - It covers everything that is lost along the way: starch that isn't converted, sugar left behind in the mash
+    *             tun, wort left behind in the kettle, and so on.  (Some people instead define brewhouse efficiency as
+    *             what gets into the kettle.  We call that "grain to kettle" efficiency.  It's also often called mash
+    *             efficiency.)
+    *           - "Grain" means everything whose sugar has to come from starch, ie for which \c Fermentable::isExistingSugar is
+    *             \c false.
+    *           - Extract, sugar, honey, fruit and so on (ie things for which \c Fermentable::isExistingSugar is \c true) do not
+    *             count, neither in what we could get nor in what we did get.  So, for an all-extract brew, brewhouse
+    *             efficiency is meaningless.  See also \c isPredominantlyExtract.
+    *
+    *        This is the same as "brewhouse" in the EfficiencyType of BeerJSON (and hence dotBeer), and EFFICIENCY in
+    *        the recipe record of BeerXML.
+    *
+    *        See \c BrewLog::computedBrewhouseEfficiency_pct for what the brewer actually achieved.  It's important that
+    *        the two are consistent, so that someone can take the figure from a brew log and use it in the recipe.
     */
-   Q_PROPERTY(double  efficiency_pct     READ efficiency_pct     WRITE setEfficiency_pct   )
+   Q_PROPERTY(double  brewhouseEfficiency_pct READ brewhouseEfficiency_pct WRITE setBrewhouseEfficiency_pct)
    //! \brief The assistant brewer.  This becomes "coauthor" in BeerJSON
    Q_PROPERTY(QString assistantBrewer         READ assistantBrewer         WRITE setAssistantBrewer       )
    //! \brief The notes.
@@ -480,6 +501,20 @@ public:
    Q_PROPERTY(double  color_srm           READ color_srm           STORED false)
    //! \brief The calculated gravity at the start of the boil.   TODO This should be renamed boilSg or boilGravity_sg or boilDensity_sg for consistency
    Q_PROPERTY(double  boilGrav            READ boilGrav            STORED false)
+   /**
+    * \brief The calculated gravity of the wort in the kettle at the end of the boil (ie at flameout).
+    *
+    *        We deliberately don't call this "post-boil gravity" because that could be misread as the gravity of what goes
+    *        into the fermenter, which is OG.  The two are often the same.  (Losing some of the wort between the kettle and
+    *        the fermenter doesn't change its gravity.)  But they differ if:
+    *           - water is added to the fermenter (\c topUpPreFermentation_l), in which case this is higher than OG; or
+    *           - sugar is added after flameout, whether in the kettle or the fermenter, in which case this is lower than OG
+    *             (unless there is also top-up water).
+    *
+    *        Like OG, this is what the recipe is designed to give -- ie it assumes there is the right amount of wort in the
+    *        kettle to give the target batch size.
+    */
+   Q_PROPERTY(double  endOfBoilGravity_sg READ endOfBoilGravity_sg STORED false)
    //! \brief The calculated IBUs.
    Q_PROPERTY(double  IBU                 READ IBU                 STORED false)
    //! \brief The formula used to calculate IBUs.
@@ -571,7 +606,6 @@ public:
    Q_PROPERTY(int                    waterBaseId    READ getWaterBaseId    WRITE setWaterBaseId    STORED false)
    Q_PROPERTY(std::shared_ptr<Water> waterTarget    READ waterTarget       WRITE setWaterTarget    STORED false)
    Q_PROPERTY(int                    waterTargetId  READ getWaterTargetId  WRITE setWaterTargetId  STORED false)
-   //! \brief percent of the mash water that is RO (reverse osmosis)
    //
    // Top-up water
    //
@@ -586,26 +620,38 @@ public:
    // we put them when we write BeerXML.  (There is nowhere to put values from an EQUIPMENT that is not part of a
    // RECIPE, so we ignore those.)
    //
-   // Neither field is in BeerJSON.  In dotBeer, they are top_up_water/kettle and
-   // top_up_water/fermentation_vessel (added in 1.3.0).
+   // Neither field is in BeerJSON.  In dotBeer, they are top_up_pre_boil and top_up_pre_fermentation
+   // (added in 1.3.0).
+   //
+   // We name them after the stage at which the water is added, as that avoids the ambiguities of just using the vessel
+   // name.
    //
    /**
-    * \brief Volume of water added to the kettle, after the mash (if any) and before the boil.    ⮜⮜⮜ Optional ⮞⮞⮞
+    * \brief Volume of water added after the mash (if any) and before the boil.                  ⮜⮜⮜ Optional ⮞⮞⮞
     *
-    *        See \c kettleTopUp_l for what we use in calculations when this is not set.
+    *        It usually goes in the kettle, but could be added to the wort in, eg, the mash tun.  Either way, it is part
+    *        of the pre-boil volume.
+    *
+    *        See \c effectiveTopUpPreBoil_l for what we use in calculations when this is not set.
     */
-   Q_PROPERTY(std::optional<double> topUpKettle_l        READ topUpKettle_l        WRITE setTopUpKettle_l)
+   Q_PROPERTY(std::optional<double> topUpPreBoil_l       READ topUpPreBoil_l       WRITE setTopUpPreBoil_l)
    /**
-    * \brief Volume of water added to the wort after the boil, as (or after) it goes into the fermentation vessel, to
-    *        make up the batch size.  Eg this is how "partial boils" work, where the kettle is too small to boil the
-    *        whole batch.  Note that \c batchSize_l includes this water.                                ⮜⮜⮜ Optional ⮞⮞⮞
+    * \brief Volume of water added to the wort after the boil and before fermentation, usually in the fermentation
+    *        vessel, to make up the batch size.  Eg this is how "partial boils" work, where the kettle is too small
+    *        to boil the whole batch.  Note that \c batchSize_l includes this water.                    ⮜⮜⮜ Optional ⮞⮞⮞
     *
     *        If not set, there isn't any.
     */
-   Q_PROPERTY(std::optional<double> topUpFv_l            READ topUpFv_l            WRITE setTopUpFv_l)
+   Q_PROPERTY(std::optional<double> topUpPreFermentation_l READ topUpPreFermentation_l WRITE setTopUpPreFermentation_l)
+   //! \brief percent of the mash water that is RO (reverse osmosis)
    Q_PROPERTY(double roWaterMash_pct       READ roWaterMash_pct       WRITE setRoWaterMash_pct)
    //! \brief percent of the sparge water that is RO (reverse osmosis)
    Q_PROPERTY(double roWaterSparge_pct     READ roWaterSparge_pct     WRITE setRoWaterSparge_pct)
+   /**
+    * \brief percent of the top-up water (both pre-boil and pre-fermentation) that is RO (reverse osmosis).  As with the
+    *        mash and sparge water, the rest is \c waterBase.
+    */
+   Q_PROPERTY(double roWaterTopUp_pct      READ roWaterTopUp_pct      WRITE setRoWaterTopUp_pct)
    /**
     * \brief The mash pH we are aiming for.  If set, the water "Auto-Adjust" (see \c WaterAutoAdjuster) works out how
     *        much acid to add to get it.  If not set, acids are left alone.
@@ -629,7 +675,7 @@ public:
     *        Either way, an addition's \c RecipeAddition::stage and \c RecipeAddition::step say where it goes:
     *                - any stage other than \c Stage::Mash (eg \c Stage::Boil for salts added to the kettle) = not in
     *                  the mash, so it counts towards the final water profile but not the mash pH, and the water
-    *                  "Auto-Adjust" leaves it alone;
+    *                  "Auto-Adjust" leaves it alone (unless there is no mash -- see below);
     *                - \c Stage::Mash with a step that is a souring wort (ie kettle souring) step = also not in the
     *                  mash, as the wort has been run off by then (whether or not the water is treated separately);
     *                - otherwise, if the water is treated together, \c Stage::Mash = all the water;
@@ -638,8 +684,14 @@ public:
     *                - otherwise, \c Stage::Mash with any other step, or no step = the mash water (ie the strike water
     *                  and any other infusions, as we don't distinguish between them).
     *
-    *        In all cases, the final water profile (what we compare with \c waterTarget) is that of all the water mixed
-    *        together.  What differs is the mash pH, which depends only on what is in the mash water.
+    *        Top-up water (\c effectiveTopUpPreBoil_l and \c topUpPreFermentation_l) is not part of "all the water" above, as
+    *        it isn't treated before it is added.  To put salts in it, add them to the kettle.
+    *
+    *        If the recipe doesn't have a mash, all its water is top-up water.  Water agents at \c Stage::Mash or
+    *        \c Stage::Boil then both go in the kettle, and the water "Auto-Adjust" can change them.
+    *
+    *        In all cases, the final water profile (what we compare with \c waterTarget) is that of all the water, including
+    *        top-up water, mixed together.  What differs is the mash pH, which depends only on what is in the mash water.
     *
     *        This is stored in dotBeer (as \c water_treated_separately) but is not part of BeerXML or BeerJSON.
     *
@@ -794,7 +846,7 @@ public:
    Type    type              () const;
    QString brewer            () const;
    double  batchSize_l       () const;
-   double  efficiency_pct    () const;
+   double  brewhouseEfficiency_pct() const;
    QString assistantBrewer        () const;
    QString notes             () const;
    QString tasteNotes        () const;
@@ -819,9 +871,10 @@ public:
 
    double roWaterMash_pct  () const;
    double roWaterSparge_pct() const;
+   double roWaterTopUp_pct () const;
    std::optional<double> targetMashAcidity_pH() const;
-   std::optional<double> topUpKettle_l        () const;
-   std::optional<double> topUpFv_l            () const;
+   std::optional<double> topUpPreBoil_l        () const;
+   std::optional<double> topUpPreFermentation_l() const;
    bool waterKeptInSync() const;
    bool waterTreatedSeparately() const;
    bool fgCalcUsesMash() const;
@@ -834,6 +887,15 @@ public:
    double        color_mcu               () const; // Calculated color in MCU (Malt Color Units) - used by color_srm().
    double        color_srm               () const;
    double        boilGrav                () const;
+   double        endOfBoilGravity_sg     () const;
+   /**
+    * \brief The calculated gravity of the wort from the mash before the kettle is topped up with water.  (\c boilGrav is
+    *        the gravity after topping up.)
+    *
+    *        Returns \c std::nullopt if the question does not arise, ie if there is no mash, no grain in it, or no top-up
+    *        water (\c topUpPreBoil_l).
+    */
+   std::optional<double> gravityBeforePreBoilTopUp_sg() const;
    double        IBU                     () const;
    Ibu::Formula  ibuFormula() const;
    /**
@@ -847,17 +909,17 @@ public:
    double        postMashAdditionVolume_l() const;
 
    /**
-    * \brief How much water gets added to the kettle before the boil.  This is \c topUpKettle_l if it is set.  Otherwise
-    *        it is 0, unless the recipe has neither grain nor any mash water (eg an all-extract recipe).  In that case,
+    * \brief How much water gets added after the mash (if any) and before the boil.  This is \c topUpPreBoil_l if
+    *        it is set.  Otherwise it is 0, unless the recipe has neither grain nor any mash water (eg an all-extract recipe).  In that case,
     *        all the water has to be added to the kettle, so we assume that enough is added to give the recipe's
     *        pre-boil volume.
     *
     *        (We treat 0 as not set because, without a mash, 0 would mean the recipe has no water, which is not useful!)
     */
-   double        kettleTopUp_l() const;
+   double        effectiveTopUpPreBoil_l() const;
    /**
     * \brief The volume of wort that needs to reach the boil kettle from the mash (ie after any lautering losses) to give
-    *        the target pre-boil volume, allowing for any kettle top-up and post-mash additions (see
+    *        the target pre-boil volume, allowing for any pre-boil top-up and post-mash additions (see
     *        \c postMashAdditionVolume_l).
     */
    double        targetCollectedWortVol_l() const;
@@ -915,7 +977,7 @@ public:
    /**
     * \brief The pre-boil volume to use for this recipe with \c equipment (which need not yet be ours) -- eg when the
     *        user sets the recipe's equipment, or scales the recipe.  This is \c Equipment::defaultPreBoilSize_l for
-    *        our boil time and fermentation vessel top-up (\c topUpFv_l), plus what the kettle hops absorb
+    *        our boil time and pre-fermentation top-up (\c topUpPreFermentation_l), plus what the kettle hops absorb
     *        (\c kettleHopAbsorption_l).
     *
     * \param batchSize_l If supplied, the pre-boil size is for this batch size rather than the equipment's default batch
@@ -1123,9 +1185,10 @@ public:
 
    void setRoWaterMash_pct  (double const val);
    void setRoWaterSparge_pct(double const val);
+   void setRoWaterTopUp_pct (double const val);
    void setTargetMashAcidity_pH(std::optional<double> const val);
-   void setTopUpKettle_l       (std::optional<double> const val);
-   void setTopUpFv_l           (std::optional<double> const val);
+   void setTopUpPreBoil_l        (std::optional<double> const val);
+   void setTopUpPreFermentation_l(std::optional<double> const val);
    void setWaterKeptInSync(bool const val);
    void setWaterTreatedSeparately(bool const val);
    void setFgCalcUsesMash(bool const val);
@@ -1252,7 +1315,7 @@ public:
    QList<QString> getInfusionWaterToHeat() const;
 
    /**
-    * This structure holds some intermediate values that are used for calculating brewhouse efficiency etc.
+    * This structure holds some intermediate values that are used for calculating OG, brewhouse efficiency, etc.
     *
     * It covers everything that goes into the fermenter, including anything added during fermentation, as we count that
     * towards OG.  However, it does \b not include anything added at packaging, ie priming sugar.  That is too late to
@@ -1261,7 +1324,7 @@ public:
     */
    struct Sugars {
       /**
-       * Mass of sugars present before the mash (and is therefore *not* affected by mash efficiency).
+       * Mass of sugars present before the mash (and is therefore *not* affected by \c brewhouseEfficiency_pct).
        *
        * This is Fermentable additions for which \c Fermentable::isExistingSugar() is true, ie of type:
        *    Fermentable::Type::Sugar
@@ -1278,13 +1341,22 @@ public:
        */
       double existingSugars_nonFermentable_kg = 0.0;
       /**
+       * The part of \c existingSugars_all_kg that is added in the fermenter, and so is not affected by losses between the
+       * kettle and the fermenter
+       */
+      double existingSugarsAddedInFermenter_all_kg = 0.0;
+      /**
+       * The part of \c existingSugarsAddedInFermenter_all_kg that yeast cannot ferment
+       */
+      double existingSugarsAddedInFermenter_nonFermentable_kg = 0.0;
+      /**
        * Total sugars from Fermentable additions whose extract has to come from starch converted in the mash (ie for
        * which \c Fermentable::isExistingSugar() is false: grains and "other" adjuncts)
        */
       double sugarsFromStarch_all_kg = 0.0;
       /**
        * The part of \c sugarsFromStarch_all_kg that yeast cannot ferment, per \c Fermentable::fermentableFraction_pct.
-       * NB: Like \c sugarsFromStarch_all_kg, this is \b before applying mash efficiency.
+       * NB: Like \c sugarsFromStarch_all_kg, this is \b before applying \c brewhouseEfficiency_pct.
        */
       double sugarsFromStarch_nonFermentable_kg = 0.0;
    };
@@ -1292,16 +1364,67 @@ public:
    Sugars sugarTotals() const;
 
    /**
-    * \brief The most sugar there could be in the kettle at the start of the boil, ie if the efficiency were 100%.  This
-    *        does not include any fermentables added later (eg extract added near the end of the boil).
+    * \brief The part of the sugar (as sucrose equivalent) counted in OG that is not yet in the wort when we measure the
+    *        pre-boil gravity.  Eg, for extract added near the end of the boil.
     */
-   double maxPreBoilSugar_kg() const;
+   struct LateSugars {
+      //! \brief Added to the kettle during or after the boil.  Some of this will be lost with the wort left in the kettle.
+      double inKettle_kg    = 0.0;
+      //! \brief Added in the fermenter
+      double inFermenter_kg = 0.0;
+   };
+
+   LateSugars lateSugars() const;
+
+   /**
+    * \brief What we show the user (eg in tooltips) to explain what \c brewhouseEfficiency_pct is.  This is here so that
+    *        the user gets the same explanation everywhere.
+    */
+   static QString explanationOfBrewhouseEfficiency();
+
+   /**
+    * \brief Returns \c true if most (or all) of the potential sugar in the recipe is from extract, sugar, honey, etc,
+    *        rather than from grain.
+    *
+    *        In this case, it isn't meaningful to work out the brewhouse efficiency from the measurements in a brew log.
+    *        With no grain at all, there is nothing to calculate.  With only a little grain, any inaccuracy in the
+    *        measurements makes a huge difference.  Eg, with 0.5 kg of grain in 20 liters, if a hydrometer reading is
+    *        out by one gravity point, the calculated efficiency is out by about 13 percentage points.
+    *
+    *        Note that this is about the ingredients, so doesn't depend on \c type, which is just what the user chose.
+    */
+   bool isPredominantlyExtract() const;
+
+   /**
+    * \brief How much of the extract, sugar, honey, etc (see \c Fermentable::isExistingSugar) should end up in the
+    *        fermenter, allowing for what gets left behind in the kettle.  Does not include sugar from grain.
+    */
+   double existingSugarsIntoFermenter_kg() const;
+
+   /**
+    * \brief The proportion of the wort in the kettle at the end of the boil that should make it into the fermenter.
+    *        (The same proportion applies to the sugar in it.)  This is 1.0 if there are no kettle losses.
+    */
+   double kettleToFermenterFraction() const;
+
+   /**
+    * \brief The sugar that is, or could be, in the kettle at the start of the boil.  This does not include any
+    *        fermentables added later (eg extract added near the end of the boil).
+    */
+   struct PreBoilSugars {
+      //! \brief The most sugar we could have from grain, ie if none were lost before the kettle
+      double maxFromGrain_kg = 0.0;
+      //! \brief Extract, sugar, honey, etc -- see \c Fermentable::isExistingSugar
+      double existing_kg     = 0.0;
+   };
+
+   PreBoilSugars preBoilSugars() const;
 
    // Setters that are not slots
    void setType              (Type    const   val);
    void setBrewer            (QString const & val);
    void setBatchSize_l       (double  const   val);
-   void setEfficiency_pct    (double  const   val);
+   void setBrewhouseEfficiency_pct(double  const   val);
    void setAssistantBrewer        (QString const & val);
    void setNotes             (QString const & val);
    void setTasteNotes        (QString const & val);
@@ -1403,8 +1526,8 @@ private:
    QString               m_assistantBrewer             = QString{"%1: free beer software"}.arg(CONFIG_APPLICATION_NAME_UC);
    double                m_batchSize_l            = 0.0;
    // NB: Where the user is creating a new recipe, MainWindow overrides this with the user's preferred default (see
-   //     PersistentSettings::Names::defaultEfficiency_pct).  Otherwise, 0% would mean no sugar from the grain.
-   double                m_efficiency_pct         = Recipe::default_efficiency_pct;
+   //     PersistentSettings::Names::defaultBrewhouseEfficiency_pct).  Otherwise, 0% would mean no sugar from the grain.
+   double                m_brewhouseEfficiency_pct = Recipe::default_brewhouseEfficiency_pct;
    std::optional<double> m_age_days               = std::nullopt;
    std::optional<double> m_ageTemp_c              = std::nullopt;
    std::optional<QDate>  m_date                   ;
@@ -1430,9 +1553,10 @@ private:
 
    double m_roWaterMash_pct     = 0.0;
    double m_roWaterSparge_pct   = 0.0;
+   double m_roWaterTopUp_pct    = 0.0;
    std::optional<double> m_targetMashAcidity_pH = std::nullopt;
-   std::optional<double> m_topUpKettle_l        = std::nullopt;
-   std::optional<double> m_topUpFv_l            = std::nullopt;
+   std::optional<double> m_topUpPreBoil_l         = std::nullopt;
+   std::optional<double> m_topUpPreFermentation_l = std::nullopt;
    bool m_waterKeptInSync       = false;
    bool m_waterTreatedSeparately = false;
    bool m_fgCalcUsesMash        = false;

@@ -75,9 +75,8 @@
     // pouches and 500 g bricks).  We assume a brewer is unlikely to use two different packet sizes of the same strain,
     // so a single packet size here is enough.  A brewer who does use two different sizes needs two Culture records.
     //
-    // Note that, for liquid cultures, what really matters is usually the number of cells rather than the volume, but
-    // producers don't always say how many cells are in a packet, the number declines as the culture ages, and it can be
-    // recorded in a recipe addition via `cell_count_billions`.  So, for now at least, we only record the size.
+    // Note that, for liquid cultures, what really matters is usually the number of cells rather than the volume.  See
+    // `cells_per_packet_billions` below.
     //
     "packet_size": {
       "x-since": "1.3.0",
@@ -90,6 +89,21 @@
           "$ref": "Measurement.beer.schema#/$defs/Mass"
         }
       ]
+    },
+    //
+    // Neither BeerJSON nor BeerXML has an equivalent of this field.  It is about the culture as sold.  By contrast, the
+    // number of cells pitched in a recipe (eg from several packets or from a starter) is `cell_count_billions` on the
+    // recipe addition.
+    //
+    // Some producers give this figure directly.  Others give the number of cells per milliliter or per gram, so it has to
+    // be multiplied by the packet size.  We store cells per packet, rather than cells per milliliter or per gram, so that
+    // it can be recorded even if the packet size isn't known, and so that there is only one way to record it.
+    //
+    "cells_per_packet_billions": {
+      "x-since": "1.3.0",
+      "description": "The number of viable cells, in billions, in one packet of the culture as supplied -- ie at the time it was packaged.  (If the producer only gives a minimum, use that.)  This number declines as the culture ages, so a program working out how many packets are needed should allow for the proportion of cells that are still alive.  Eg if a recipe needs 250 billion viable cells, and this field is 100, then that is 3 packets if the culture is fresh, but 4 if only 80% of the cells are still alive.  This field can be present without `packet_size` and vice versa.  If absent, the number of cells is not known.",
+      "type": "number",
+      "minimum": 0
     },
     "temperature_range": {
       "description": "The recommended temperature range of fermentation by the culture producer.",

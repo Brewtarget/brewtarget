@@ -324,7 +324,7 @@ public:
             .arg(Measurement::displayAmount(
                Measurement::Amount{rec->calculatedPreBoilVolume_l(), Measurement::Units::liters}
             ));
-      // Second row: Boil Time and Efficiency
+      // Second row: Boil Time and Brewhouse Efficiency
       body += QString("<tr>"
                      "<td align=\"left\" class=\"left\">%1</td>"
                      "<td class=\"value\">%2</td>")
@@ -335,8 +335,8 @@ public:
                                             }));
       body += QString("<td align=\"right\" class=\"right\">%1</td>"
                      "<td class=\"value\">%2</td></tr>")
-            .arg(tr("Efficiency"))
-            .arg(rec->efficiency_pct(), 0, 'f', 0);
+            .arg(Recipe::localisedName_brewhouseEfficiency_pct())
+            .arg(Measurement::displayQuantity(rec->brewhouseEfficiency_pct(), 0, NonPhysicalQuantity::Percentage));
 
       // Third row: OG and FG
       body += QString("<tr>"
@@ -377,15 +377,45 @@ public:
             .arg(displayMetricVolumes ? tr("Estimated calories (per 33 cl)") : tr("Estimated calories (per 12 oz)"))
             .arg(Measurement::displayQuantity(rec->caloriesPerServing_kcal(displayMetricVolumes), 0) );
 
+      // Most recipes don't have any of these, so there are only rows for the ones that apply
+      for (auto const & [name, value] : this->topUpWaterEntries()) {
+         body += QString("<tr>"
+                        "<td align=\"left\" class=\"left\">%1</td>"
+                        "<td class=\"value\">%2</td>"
+                        "<td></td><td></td></tr>").arg(name, value);
+      }
+
       body += "</table>";
 
       return header + body;
 
    }
 
-   QString buildStatTableTxt() {
-      int constexpr nbLines = 9;
+   /**
+    * \brief Names and values of things we only show when the recipe has top-up water.
+    */
+   QList<std::pair<QString, QString>> topUpWaterEntries() const {
+      QList<std::pair<QString, QString>> ret;
+      auto append = [&ret](QString const & name, double const quantity, Measurement::Unit const & unit, int const precision) {
+         ret.append({name, Measurement::displayAmount(Measurement::Amount{quantity, unit}, precision)});
+         return;
+      };
+      // NB: Recipe::effectiveTopUpPreBoil_l, rather than Recipe::topUpPreBoil_l, as we also want to say how
+      //     much water is needed in an extract recipe.
+      if (double const effectiveTopUpPreBoil_l = this->rec->effectiveTopUpPreBoil_l(); effectiveTopUpPreBoil_l > 0.0) {
+         append(Recipe::localisedName_topUpPreBoil_l(), effectiveTopUpPreBoil_l, Measurement::Units::liters, 1);
+      }
+      if (double const topUpPreFermentation_l = this->rec->topUpPreFermentation_l().value_or(0.0); topUpPreFermentation_l > 0.0) {
+         append(Recipe::localisedName_topUpPreFermentation_l(), topUpPreFermentation_l, Measurement::Units::liters, 1);
+         append(Recipe::localisedName_endOfBoilGravity_sg(),
+                this->rec->endOfBoilGravity_sg(),
+                Measurement::Units::specificGravity,
+                3);
+      }
+      return ret;
+   }
 
+   QString buildStatTableTxt() {
       if (this->rec == nullptr) {
          return "";
       }
@@ -405,8 +435,8 @@ public:
                                                            Measurement::Units::minutes})
          )
       );
-      entry.append(tr("Efficiency"));
-      value.append(QString("%1%").arg(rec->efficiency_pct(), 0, 'f', 0));
+      entry.append(Recipe::localisedName_brewhouseEfficiency_pct());
+      value.append(Measurement::displayQuantity(rec->brewhouseEfficiency_pct(), 0, NonPhysicalQuantity::Percentage));
       entry.append(tr("OG"));
       value.append(QString("%1").arg(Measurement::displayAmount(Measurement::Amount{rec->og(),
                                                                                     Measurement::Units::specificGravity}, 3)));
@@ -423,12 +453,16 @@ public:
       value.append(QString("%1 (%2)").arg(Measurement::displayAmount(Measurement::Amount{rec->color_srm(),
                                                                                          Measurement::Units::srm}, 1))
                                      .arg(ColorMethods::formulaName()));
+      for (auto const & [entryName, entryValue] : this->topUpWaterEntries()) {
+         entry.append(entryName);
+         value.append(entryValue);
+      }
 
       padAllToMaxLength(entry);
       padAllToMaxLength(value);
 
       QString ret = "";
-      for (int ii = 0; ii < nbLines; ++ii) {
+      for (int ii = 0; ii < entry.size(); ++ii) {
          ret += entry.at(ii) + value.at(ii) + "\n";
       }
 
@@ -1014,6 +1048,11 @@ public:
       return ret;
    }
 
+   /**
+    * NB: For the calculated values, we have to be careful to show the ones that are stored in the brew log, rather than
+    *     to call BrewLog::calculateOg() and so on.  This is because the latter update the brew log.  Printing a recipe
+    *     should not change its brew logs!
+    */
    QString buildBrewLogsHtml() {
       if (this->rec == nullptr) {
          return "";
@@ -1050,11 +1089,22 @@ public:
                   .arg(Measurement::displayAmount(Measurement::Amount{note->measuredMashFinalTemp_c(),
                                                                       Measurement::Units::celsius}));
 
-         bnTable += QString("<tr><td class=\"left\">%1</td><td class=\"value\">%2%</td><td class=\"right\">%3</td><td class=\"value\">%4</td></tr>")
-                  .arg(tr("Eff into BK"))
-                  .arg(Measurement::displayQuantity(note->calculateEffIntoBK_pct(), 2))
+         // Most brew logs don't have any top-up water, so we only show it if it's there
+         auto addTopUpRow = [&bnTable](QString const & name, std::optional<double> const topUp_l) {
+            if (topUp_l) {
+               bnTable +=
+                  QString("<tr><td class=\"left\">%1</td><td class=\"value\">%2</td><td></td><td></td></tr>").arg(
+                     name,
+                     Measurement::displayAmount(Measurement::Amount{*topUp_l, Measurement::Units::liters})
+                  );
+            }
+            return;
+         };
+         addTopUpRow(BrewLog::localisedName_measuredTopUpPreBoil_l(), note->measuredTopUpPreBoil_l());
+
+         bnTable += QString("<tr><td class=\"left\">%1</td><td class=\"value\">%2</td><td></td><td></td></tr>")
                   .arg(tr("Projected OG"))
-                  .arg(Measurement::displayAmount(Measurement::Amount{note->calculateOg(),
+                  .arg(Measurement::displayAmount(Measurement::Amount{note->forecastOriginalGravity_sg(),
                                                                       Measurement::Units::specificGravity}, 3));
          bnTable += "</table>";
 
@@ -1068,16 +1118,24 @@ public:
                   .arg(BrewLog::localisedName_measuredPostBoilVolume_l())
                   .arg(Measurement::displayAmount(Measurement::Amount{note->measuredPostBoilVolume_l(),
                                                                       Measurement::Units::liters}));
+         addTopUpRow(BrewLog::localisedName_measuredTopUpPreFermentation_l(), note->measuredTopUpPreFermentation_l());
          bnTable += QString("<tr><td class=\"left\">%1</td><td class=\"value\">%2</td><td class=\"right\">%3</td><td class=\"value\">%4</td></tr>")
                   .arg(BrewLog::localisedName_measuredVolumeIntoFv_l())
                   .arg(Measurement::displayAmount(Measurement::Amount{note->measuredVolumeIntoFv_l(),
                                                                       Measurement::Units::liters}))
-                  .arg(tr("Brewhouse Eff"))
-                  .arg(Measurement::displayQuantity(note->calculateBrewHouseEff_pct(), 2));
+                  .arg(BrewLog::localisedName_computedBrewhouseEfficiency_pct())
+                  .arg(note->isBrewhouseEfficiencyMeaningful() ?
+                       Measurement::displayQuantity(note->computedBrewhouseEfficiency_pct(),
+                                                    2,
+                                                    NonPhysicalQuantity::Percentage) :
+                       tr("N/A"));
          bnTable += QString("<tr><td class=\"left\">%1</td><td class=\"value\">%2%</td></tr>")
                   .arg(tr("Projected ABV"))
                   .arg(Measurement::displayQuantity(note->forecastAlcoholByVolume_pct(), 2));
          bnTable += "</table>";
+         if (!note->isBrewhouseEfficiencyMeaningful()) {
+            bnTable += QString("<p>%1</p>").arg(BrewLog::explanationOfNoBrewhouseEfficiency());
+         }
 
 
          // POSTFERMENT
@@ -1095,7 +1153,7 @@ public:
                   .arg(tr("Date"))
                   .arg(note->fermentDate_short())
                   .arg(tr("ABV"))
-                  .arg(Measurement::displayQuantity(note->calculateActualABV_pct(), 2));
+                  .arg(Measurement::displayQuantity(note->computedAlcoholByVolume_pct(), 2));
          bnTable += "</table>";
 
       }

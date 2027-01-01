@@ -1,5 +1,5 @@
 /*======================================================================================================================
- * widgets/RecipeWaterWidget.cpp is part of Brewtarget, and is copyright the following authors 2009-2026:
+ * widgets/RecipeWaterWidget.cpp is part of Brewtarget, and is copyright the following authors 2009-2027:
  *   • Mattias Måhl <mattias@kejsarsten.com>
  *   • Matt Young <mfsy@yahoo.com>
  *   • Maxime Lavigne <duguigne@gmail.com>
@@ -32,13 +32,14 @@
 #include <QUndoStack>
 #include <QVector>
 
-#include "MainWindow.h"
 #include "WaterAutoAdjuster.h"
 #include "calculations/ColorMethods.h"
 #include "calculations/Algorithms.h"
 #include "catalogs/FermentableCatalog.h"
 #include "catalogs/MiscCatalog.h"
 #include "database/ObjectStoreWrapper.h"
+#include "editors/FermentableEditor.h"
+#include "editors/MiscEditor.h"
 #include "editors/WaterEditor.h"
 #include "measurement/PhysicalConstants.h"
 #include "measurement/Unit.h"
@@ -261,6 +262,7 @@ public:
 
    double m_roWaterMash_pct        = 0.0;
    double m_roWaterSparge_pct      = 0.0;
+   double m_roWaterTopUp_pct       = 0.0;
 
    //! Position on the undo stack just after our last auto-adjust, so we know when it's been undone, or -1 if none
    int m_autoAdjustUndoIndex = -1;
@@ -312,8 +314,7 @@ RecipeWaterWidget::RecipeWaterWidget(QWidget* parent) :
    }
    this->pimpl->setDefaultDigitMessages();
    // we can be a bit more specific with pH
-   this->btDigit_ph->setLowLim(5.0);
-   this->btDigit_ph->setHighLim(5.5);
+   this->btDigit_ph->setLimits(5.0, 5.5);
    this->btDigit_ph->setQuantity(7.0);
 
    // Enabled once we have a recipe -- see setRecipe
@@ -335,13 +336,14 @@ RecipeWaterWidget::RecipeWaterWidget(QWidget* parent) :
 
 RecipeWaterWidget::~RecipeWaterWidget() = default;
 
-void RecipeWaterWidget::init() {
-   MainWindow const & mainWindow{MainWindow::instance()};
-
-   this->pimpl->m_miscAdditionsVeriTable.setup(this->tableView_waterAgents, &mainWindow.getEditor<Misc>());
+void RecipeWaterWidget::init(MiscEditor         & miscEditor,
+                             MiscCatalog        & miscCatalog,
+                             FermentableEditor  & fermentableEditor,
+                             FermentableCatalog & fermentableCatalog) {
+   this->pimpl->m_miscAdditionsVeriTable.setup(this->tableView_waterAgents, &miscEditor);
    this->pimpl->m_miscAdditionsVeriTable.setSortColumn(RecipeAdditionMiscTableModel::ColumnIndex::Name);
 
-   this->pimpl->m_fermentableAdditionsVeriTable.setup(this->tableView_acidMalts, &mainWindow.getEditor<Fermentable>());
+   this->pimpl->m_fermentableAdditionsVeriTable.setup(this->tableView_acidMalts, &fermentableEditor);
    this->pimpl->m_fermentableAdditionsVeriTable.setSortColumn(RecipeAdditionFermentableTableModel::ColumnIndex::Name);
 
    this->pimpl->m_miscAdditionsVeriTable.m_sortFilterProxyModel->setAdditionalFilter(
@@ -361,6 +363,7 @@ void RecipeWaterWidget::init() {
    connect(combo_waterTarget, QOverload<int>::of(&QComboBox::activated)  , this, &RecipeWaterWidget::updateTargetProfile);
    connect(spinBox_mashRO   , QOverload<int>::of(&QSpinBox::valueChanged), this, &RecipeWaterWidget::updateRoWaterMash_pct  );
    connect(spinBox_spargeRO , QOverload<int>::of(&QSpinBox::valueChanged), this, &RecipeWaterWidget::updateRoWaterSparge_pct);
+   connect(spinBox_topUpRO  , QOverload<int>::of(&QSpinBox::valueChanged), this, &RecipeWaterWidget::updateRoWaterTopUp_pct );
    // NB: We use activated rather than currentIndexChanged so we only get called when the user changes the selection
    connect(comboBox_waterTreatment, QOverload<int>::of(&QComboBox::activated), this, &RecipeWaterWidget::updateWaterTreatment);
 
@@ -373,6 +376,10 @@ void RecipeWaterWidget::init() {
    // undone, the message about it no longer applies.
    //
    connect(&Undoable::getStack(), &QUndoStack::indexChanged, this, [this](int const index) {
+      if (Undoable::getStack().count() == 0) {
+         // Stack was cleared (see Undoable::clearStack), so our last auto-adjust can't be undone, but hasn't been undone
+         this->pimpl->m_autoAdjustUndoIndex = -1;
+      }
       if (this->pimpl->m_autoAdjustUndoIndex >= 0 && index < this->pimpl->m_autoAdjustUndoIndex) {
          this->showAutoAdjustMessage(tr("Auto-Adjust undone."));
          this->pimpl->m_autoAdjustUndoIndex = -1;
@@ -388,16 +395,16 @@ void RecipeWaterWidget::init() {
            &RecipeAdditionMiscTableModel::newTotals,
            this,
            &RecipeWaterWidget::newTotals   );
-   connect(pushButton_addWaterAgent   , &QAbstractButton::clicked, &mainWindow.getCatalog<Misc>(), &QWidget::show  );
-   connect(pushButton_removeWaterAgent, &QAbstractButton::clicked, this                          , &RecipeWaterWidget::removeSelectedWaterAdjustments );
+   connect(pushButton_addWaterAgent   , &QAbstractButton::clicked, &miscCatalog, &QWidget::show  );
+   connect(pushButton_removeWaterAgent, &QAbstractButton::clicked, this        , &RecipeWaterWidget::removeSelectedWaterAdjustments );
 
 // ¥¥¥¥¥¥ TODO: Make this work!
 //   connect(this->pimpl->m_fermentableAdditionsVeriTable.m_tableModel.get(),
 //           &RecipeAdditionFermentableTableModel::newTotals,
 //           this,
 //           &RecipeWaterWidget::newTotals   );
-   connect(pushButton_addAcidMalt   , &QAbstractButton::clicked, &mainWindow.getCatalog<Fermentable>(), &QWidget::show  );
-   connect(pushButton_removeAcidMalt, &QAbstractButton::clicked, this                                 , &RecipeWaterWidget::removeSelectedAcidMalts );
+   connect(pushButton_addAcidMalt   , &QAbstractButton::clicked, &fermentableCatalog, &QWidget::show  );
+   connect(pushButton_removeAcidMalt, &QAbstractButton::clicked, this               , &RecipeWaterWidget::removeSelectedAcidMalts );
 
    return;
 }
@@ -444,6 +451,15 @@ void RecipeWaterWidget::updateRoWaterSparge_pct(int const val) {
    return;
 }
 
+void RecipeWaterWidget::updateRoWaterTopUp_pct(int const val) {
+   this->pimpl->m_roWaterTopUp_pct = val;
+   if (this->pimpl->m_rec) {
+      this->pimpl->m_rec->setRoWaterTopUp_pct(this->pimpl->m_roWaterTopUp_pct);
+   }
+   this->newTotals();
+   return;
+}
+
 void RecipeWaterWidget::updateWaterTreatment(int const index) {
    Recipe * const recipe = this->pimpl->m_rec;
    if (!recipe) {
@@ -477,14 +493,8 @@ void RecipeWaterWidget::setRecipe(Recipe * rec) {
    this->pimpl->m_autoAdjustUndoIndex = -1;
    this->refreshAutoAdjustControls();
 
-   auto const mash = this->pimpl->m_rec->mash();
    this->pimpl->       m_miscAdditionsVeriTable.m_tableModel->observeRecipe(this->pimpl->m_rec);
    this->pimpl->m_fermentableAdditionsVeriTable.m_tableModel->observeRecipe(this->pimpl->m_rec);
-
-   if (!mash || mash->mashSteps().size() == 0 ) {
-      qWarning() << QString("Cannot set water chemistry without a mash");
-      return;
-   }
 
    auto const waterBase   = this->pimpl->m_rec->waterBase();
    this->combo_waterBase->setItem(waterBase);
@@ -497,6 +507,8 @@ void RecipeWaterWidget::setRecipe(Recipe * rec) {
    spinBox_mashRO->setValue( QVariant(this->pimpl->m_roWaterMash_pct).toInt());
    this->pimpl->m_roWaterSparge_pct = this->pimpl->m_rec->roWaterSparge_pct();
    spinBox_spargeRO->setValue( QVariant(this->pimpl->m_roWaterSparge_pct).toInt());
+   this->pimpl->m_roWaterTopUp_pct = this->pimpl->m_rec->roWaterTopUp_pct();
+   spinBox_topUpRO->setValue( QVariant(this->pimpl->m_roWaterTopUp_pct).toInt());
 
    if (this->pimpl->m_base) {
       this->pimpl->m_editorForBase->setEditItem(this->pimpl->m_base);
@@ -543,14 +555,12 @@ void RecipeWaterWidget::newTotals() {
       return;
    }
 
-   std::optional<WaterAutoAdjuster::Prediction> const prediction = WaterAutoAdjuster::predict(*this->pimpl->m_rec);
-   if (!prediction) {
-      qDebug() << Q_FUNC_INFO << "Cannot set water chemistry without water in the mash";
-      return;
-   }
+   // If there isn't any water, we show zeros, rather than leave what was there before (possibly for another recipe)
+   WaterAutoAdjuster::Prediction const prediction =
+      WaterAutoAdjuster::predict(*this->pimpl->m_rec).value_or(WaterAutoAdjuster::Prediction{});
 
    for (auto const & [ion, digitWidget] : this->pimpl->m_waterIonDisplays) {
-      double const ionTotal_ppm = prediction->ions_ppm.value(ion, 0.0);
+      double const ionTotal_ppm = prediction.ions_ppm.value(ion, 0.0);
       digitWidget->setQuantity(ionTotal_ppm);
       this->pimpl->m_actual.setIonConcentration_ppm(ion, ionTotal_ppm);
    }
@@ -558,13 +568,11 @@ void RecipeWaterWidget::newTotals() {
    // If there's a target mash pH, we show whether we're close to it, otherwise we use the range most brewers aim for
    std::optional<double> const target_pH = this->pimpl->m_rec->targetMashAcidity_pH();
    if (target_pH) {
-      this->btDigit_ph->setLowLim (*target_pH - 0.1);
-      this->btDigit_ph->setHighLim(*target_pH + 0.1);
+      this->btDigit_ph->setLimits(*target_pH - 0.1, *target_pH + 0.1);
    } else {
-      this->btDigit_ph->setLowLim (5.2);
-      this->btDigit_ph->setHighLim(5.6);
+      this->btDigit_ph->setLimits(5.2, 5.6);
    }
-   this->btDigit_ph->setQuantity(prediction->mash_pH.value_or(0.0));
+   this->btDigit_ph->setQuantity(prediction.mash_pH.value_or(0.0));
 
    this->radarChart->replot();
    return;
@@ -576,6 +584,18 @@ void RecipeWaterWidget::recipeChanged(QMetaProperty prop, [[maybe_unused]] QVari
        propName == *PropertyNames::Recipe::waterTreatedSeparately ||
        propName == *PropertyNames::Recipe::targetMashAcidity_pH) {
       this->refreshAutoAdjustControls();
+   } else if (propName == *PropertyNames::Recipe::waterBaseId) {
+      //
+      // Usually, it was the user changing the drop-down here that made the recipe use a different water, but not always.
+      // Eg if the user merges two waters, all recipes using one of them will change to using the other.
+      //
+      auto const waterBase = this->pimpl->m_rec->waterBase();
+      this->combo_waterBase->setItem(waterBase);
+      this->pimpl->setWaterBase(waterBase);
+   } else if (propName == *PropertyNames::Recipe::waterTargetId) {
+      auto const waterTarget = this->pimpl->m_rec->waterTarget();
+      this->combo_waterTarget->setItem(waterTarget);
+      this->pimpl->setWaterTarget(waterTarget);
    }
    this->newTotals();
    return;

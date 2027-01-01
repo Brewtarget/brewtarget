@@ -47,18 +47,20 @@ QString BrewLog::localisedName                              () { return tr("Brew
 QString BrewLog::localisedName_brewDate                     () { return tr("Brew Date"                         ); }
 QString BrewLog::localisedName_computedAlcoholByVolume_pct  () { return tr("ABV"                               ); }
 QString BrewLog::localisedName_computedAttenuation_pct      () { return tr("Attenuation"                       ); }
-QString BrewLog::localisedName_computedEfficiency_pct       () { return tr("Brewhouse Efficiency"              ); }
-QString BrewLog::localisedName_computedPreBoilEfficiency_pct() { return tr("Efficiency Into Boil Kettle"       ); }
+QString BrewLog::localisedName_computedBrewhouseEfficiency_pct() { return tr("Brewhouse Efficiency"              ); }
+QString BrewLog::localisedName_computedGrainToKettleEfficiency_pct() { return tr("Grain to Kettle Efficiency"        ); }
 QString BrewLog::localisedName_expectedAlcoholByVolume_pct  () { return tr("Planned ABV"                       ); }
 QString BrewLog::localisedName_expectedAttenuation_pct      () { return tr("Projected Attenuation"             ); }
 QString BrewLog::localisedName_expectedBoilOff_l            () { return tr("Expected Boil-Off"                 ); }
-QString BrewLog::localisedName_expectedEfficiency_pct       () { return tr("Projected Efficiency"              ); }
+QString BrewLog::localisedName_expectedBrewhouseEfficiency_pct() { return tr("Projected Brewhouse Efficiency"    ); }
 QString BrewLog::localisedName_expectedFinalGravity_sg      () { return tr("Projected FG"                      ); }
 QString BrewLog::localisedName_expectedMashFinalTemp_c      () { return tr("Projected Mash Final Temperature"  ); }
 QString BrewLog::localisedName_expectedOriginalGravity_sg   () { return tr("Planned OG"                        ); }
 QString BrewLog::localisedName_expectedPreBoilGravity_sg    () { return tr("Expected pre-boil specific gravity"); }
 QString BrewLog::localisedName_expectedPreBoilVolume_l      () { return tr("Projected Volume Into Boil Kettle" ); }
 QString BrewLog::localisedName_expectedStrikeTemp_c         () { return tr("Projected Strike Temperature"      ); }
+QString BrewLog::localisedName_expectedTopUpPreFermentation_l() { return tr("Projected Top-Up Water (Pre-Fermentation)"); }
+QString BrewLog::localisedName_expectedTopUpPreBoil_l        () { return tr("Projected Top-Up Water (Pre-Boil)"        ); }
 QString BrewLog::localisedName_expectedVolumeIntoFv_l       () { return tr("Projected Volume Into Fermentation Vessel"); }
 QString BrewLog::localisedName_fermentDate                  () { return tr("Ferment Date"                      ); }
 QString BrewLog::localisedName_forecastAlcoholByVolume_pct  () { return tr("Projected ABV"                     ); }
@@ -72,6 +74,8 @@ QString BrewLog::localisedName_measuredPostBoilVolume_l     () { return tr("Post
 QString BrewLog::localisedName_measuredPreBoilGravity_sg    () { return tr("Measured pre-boil specific gravity"); }
 QString BrewLog::localisedName_measuredPreBoilVolume_l      () { return tr("Volume Into Boil Kettle"           ); }
 QString BrewLog::localisedName_measuredStrikeTemp_c         () { return tr("Strike Temperature"                ); }
+QString BrewLog::localisedName_measuredTopUpPreFermentation_l() { return tr("Top-Up Water (Pre-Fermentation)"   ); }
+QString BrewLog::localisedName_measuredTopUpPreBoil_l        () { return tr("Top-Up Water (Pre-Boil)"           ); }
 QString BrewLog::localisedName_measuredVolumeIntoFv_l       () { return tr("Volume Into Fermentation Vessel"   ); }
 QString BrewLog::localisedName_measuredWortClarity          () { return tr("Wort Clarity"                      ); }
 QString BrewLog::localisedName_notes                        () { return tr("Notes"                             ); }
@@ -104,17 +108,19 @@ TypeLookup const BrewLog::typeLookup {
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, brewDate                     , m_brewDate                     ,           NonPhysicalQuantity::Date       ),
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, computedAlcoholByVolume_pct  , m_computedAlcoholByVolume_pct  ,           NonPhysicalQuantity::Percentage ),
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, computedAttenuation_pct      , m_computedAttenuation_pct      ,           NonPhysicalQuantity::Percentage ),
-      PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, computedEfficiency_pct       , m_computedEfficiency_pct       ,           NonPhysicalQuantity::Percentage ),
-      PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, computedPreBoilEfficiency_pct, m_computedPreBoilEfficiency_pct,           NonPhysicalQuantity::Percentage ),
+      PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, computedBrewhouseEfficiency_pct, m_computedBrewhouseEfficiency_pct,           NonPhysicalQuantity::Percentage ),
+      PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, computedGrainToKettleEfficiency_pct, m_computedGrainToKettleEfficiency_pct,           NonPhysicalQuantity::Percentage ),
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, expectedAlcoholByVolume_pct  , m_expectedAlcoholByVolume_pct  ,           NonPhysicalQuantity::Percentage ),
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, expectedAttenuation_pct      , m_expectedAttenuation_pct      ,           NonPhysicalQuantity::Percentage ),
-      PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, expectedEfficiency_pct       , m_expectedEfficiency_pct       ,           NonPhysicalQuantity::Percentage ),
+      PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, expectedBrewhouseEfficiency_pct, m_expectedBrewhouseEfficiency_pct,           NonPhysicalQuantity::Percentage ),
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, expectedFinalGravity_sg      , m_expectedFinalGravity_sg      , Measurement::PhysicalQuantity::Gravity    ),
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, expectedMashFinalTemp_c      , m_expectedMashFinalTemp_c      , Measurement::PhysicalQuantity::Temperature),
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, expectedOriginalGravity_sg   , m_expectedOriginalGravity_sg   , Measurement::PhysicalQuantity::Gravity    ),
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, expectedPreBoilGravity_sg    , m_expectedPreBoilGravity_sg    , Measurement::PhysicalQuantity::Gravity    ),
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, expectedPreBoilVolume_l      , m_expectedPreBoilVolume_l      , Measurement::PhysicalQuantity::Volume     ),
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, expectedStrikeTemp_c         , m_expectedStrikeTemp_c         , Measurement::PhysicalQuantity::Temperature),
+      PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, expectedTopUpPreBoil_l       , m_expectedTopUpPreBoil_l       , Measurement::PhysicalQuantity::Volume     ),
+      PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, expectedTopUpPreFermentation_l, m_expectedTopUpPreFermentation_l, Measurement::PhysicalQuantity::Volume     ),
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, expectedVolumeIntoFv_l, m_expectedVolumeIntoFv_l, Measurement::PhysicalQuantity::Volume     ),
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, fermentDate                  , m_fermentDate                  ,           NonPhysicalQuantity::Date       ),
       PROPERTY_TYPE_LOOKUP_NO_MV(BrewLog, forecastAlcoholByVolume_pct  , forecastAlcoholByVolume_pct    ,           NonPhysicalQuantity::Percentage ), // Calculated, not in DB
@@ -128,6 +134,8 @@ TypeLookup const BrewLog::typeLookup {
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, measuredPreBoilGravity_sg    , m_measuredPreBoilGravity_sg    , Measurement::PhysicalQuantity::Gravity    ),
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, measuredPreBoilVolume_l      , m_measuredPreBoilVolume_l      , Measurement::PhysicalQuantity::Volume     ),
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, measuredStrikeTemp_c         , m_measuredStrikeTemp_c         , Measurement::PhysicalQuantity::Temperature),
+      PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, measuredTopUpPreBoil_l       , m_measuredTopUpPreBoil_l       , Measurement::PhysicalQuantity::Volume     ),
+      PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, measuredTopUpPreFermentation_l, m_measuredTopUpPreFermentation_l, Measurement::PhysicalQuantity::Volume     ),
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, measuredVolumeIntoFv_l, m_measuredVolumeIntoFv_l, Measurement::PhysicalQuantity::Volume     ),
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, measuredWortClarity   , m_measuredWortClarity   , ENUM_INFO(Measurement::Qualitative::wortClarity)            ),
       PROPERTY_TYPE_LOOKUP_ENTRY(BrewLog, notes                        , m_notes                        ,           NonPhysicalQuantity::String     ),
@@ -170,8 +178,8 @@ BrewLog::BrewLog(NamedParameterBundle const & namedParameterBundle) :
    SET_REGULAR_FROM_NPB (m_notes                        , namedParameterBundle, PropertyNames::BrewLog::notes                        ),
    SET_REGULAR_FROM_NPB (m_measuredPreBoilGravity_sg    , namedParameterBundle, PropertyNames::BrewLog::measuredPreBoilGravity_sg    ),
    SET_REGULAR_FROM_NPB (m_computedAlcoholByVolume_pct  , namedParameterBundle, PropertyNames::BrewLog::computedAlcoholByVolume_pct  ),
-   SET_REGULAR_FROM_NPB (m_computedPreBoilEfficiency_pct, namedParameterBundle, PropertyNames::BrewLog::computedPreBoilEfficiency_pct),
-   SET_REGULAR_FROM_NPB (m_computedEfficiency_pct       , namedParameterBundle, PropertyNames::BrewLog::computedEfficiency_pct       ),
+   SET_REGULAR_FROM_NPB (m_computedGrainToKettleEfficiency_pct, namedParameterBundle, PropertyNames::BrewLog::computedGrainToKettleEfficiency_pct),
+   SET_REGULAR_FROM_NPB (m_computedBrewhouseEfficiency_pct, namedParameterBundle, PropertyNames::BrewLog::computedBrewhouseEfficiency_pct),
    SET_REGULAR_FROM_NPB (m_measuredPreBoilVolume_l      , namedParameterBundle, PropertyNames::BrewLog::measuredPreBoilVolume_l      ),
    SET_REGULAR_FROM_NPB (m_measuredStrikeTemp_c         , namedParameterBundle, PropertyNames::BrewLog::measuredStrikeTemp_c         ),
    SET_REGULAR_FROM_NPB (m_measuredMashFinalTemp_c      , namedParameterBundle, PropertyNames::BrewLog::measuredMashFinalTemp_c      ),
@@ -191,10 +199,14 @@ BrewLog::BrewLog(NamedParameterBundle const & namedParameterBundle) :
    SET_REGULAR_FROM_NPB (m_forecastOriginalGravity_sg   , namedParameterBundle, PropertyNames::BrewLog::forecastOriginalGravity_sg   ),
    SET_REGULAR_FROM_NPB (m_expectedVolumeIntoFv_l, namedParameterBundle, PropertyNames::BrewLog::expectedVolumeIntoFv_l),
    SET_REGULAR_FROM_NPB (m_expectedFinalGravity_sg      , namedParameterBundle, PropertyNames::BrewLog::expectedFinalGravity_sg      ),
-   SET_REGULAR_FROM_NPB (m_expectedEfficiency_pct       , namedParameterBundle, PropertyNames::BrewLog::expectedEfficiency_pct       ),
+   SET_REGULAR_FROM_NPB (m_expectedBrewhouseEfficiency_pct, namedParameterBundle, PropertyNames::BrewLog::expectedBrewhouseEfficiency_pct),
    SET_REGULAR_FROM_NPB (m_expectedAlcoholByVolume_pct  , namedParameterBundle, PropertyNames::BrewLog::expectedAlcoholByVolume_pct  ),
    SET_REGULAR_FROM_NPB (m_expectedAttenuation_pct      , namedParameterBundle, PropertyNames::BrewLog::expectedAttenuation_pct      ),
-   SET_OPT_ENUM_FROM_NPB(m_measuredWortClarity          , Measurement::Qualitative::WortClarity, namedParameterBundle, PropertyNames::BrewLog::measuredWortClarity) {
+   SET_OPT_ENUM_FROM_NPB(m_measuredWortClarity          , Measurement::Qualitative::WortClarity, namedParameterBundle, PropertyNames::BrewLog::measuredWortClarity),
+   SET_REGULAR_FROM_NPB (m_expectedTopUpPreBoil_l       , namedParameterBundle, PropertyNames::BrewLog::expectedTopUpPreBoil_l       , std::nullopt),
+   SET_REGULAR_FROM_NPB (m_measuredTopUpPreBoil_l       , namedParameterBundle, PropertyNames::BrewLog::measuredTopUpPreBoil_l       , std::nullopt),
+   SET_REGULAR_FROM_NPB (m_expectedTopUpPreFermentation_l, namedParameterBundle, PropertyNames::BrewLog::expectedTopUpPreFermentation_l, std::nullopt),
+   SET_REGULAR_FROM_NPB (m_measuredTopUpPreFermentation_l, namedParameterBundle, PropertyNames::BrewLog::measuredTopUpPreFermentation_l, std::nullopt) {
 
    CONSTRUCTOR_END
    return;
@@ -207,8 +219,8 @@ BrewLog::BrewLog(BrewLog const & other) :
    m_notes                        {other.m_notes                        },
    m_measuredPreBoilGravity_sg    {other.m_measuredPreBoilGravity_sg    },
    m_computedAlcoholByVolume_pct  {other.m_computedAlcoholByVolume_pct  },
-   m_computedPreBoilEfficiency_pct{other.m_computedPreBoilEfficiency_pct},
-   m_computedEfficiency_pct       {other.m_computedEfficiency_pct       },
+   m_computedGrainToKettleEfficiency_pct{other.m_computedGrainToKettleEfficiency_pct},
+   m_computedBrewhouseEfficiency_pct{other.m_computedBrewhouseEfficiency_pct},
    m_measuredPreBoilVolume_l      {other.m_measuredPreBoilVolume_l      },
    m_measuredStrikeTemp_c         {other.m_measuredStrikeTemp_c         },
    m_measuredMashFinalTemp_c      {other.m_measuredMashFinalTemp_c      },
@@ -228,10 +240,14 @@ BrewLog::BrewLog(BrewLog const & other) :
    m_forecastOriginalGravity_sg   {other.m_forecastOriginalGravity_sg   },
    m_expectedVolumeIntoFv_l{other.m_expectedVolumeIntoFv_l},
    m_expectedFinalGravity_sg      {other.m_expectedFinalGravity_sg      },
-   m_expectedEfficiency_pct       {other.m_expectedEfficiency_pct       },
+   m_expectedBrewhouseEfficiency_pct{other.m_expectedBrewhouseEfficiency_pct},
    m_expectedAlcoholByVolume_pct  {other.m_expectedAlcoholByVolume_pct  },
    m_expectedAttenuation_pct      {other.m_expectedAttenuation_pct      },
-   m_measuredWortClarity          {other.m_measuredWortClarity          } {
+   m_measuredWortClarity          {other.m_measuredWortClarity          },
+   m_expectedTopUpPreBoil_l       {other.m_expectedTopUpPreBoil_l       },
+   m_measuredTopUpPreBoil_l       {other.m_measuredTopUpPreBoil_l       },
+   m_expectedTopUpPreFermentation_l {other.m_expectedTopUpPreFermentation_l},
+   m_measuredTopUpPreFermentation_l {other.m_measuredTopUpPreFermentation_l} {
 
    CONSTRUCTOR_END
    return;
@@ -277,6 +293,18 @@ void BrewLog::populateNote(Recipe * recipe) {
    this->setMeasuredFinalVolume_l  (recipe->packagedVolume_l());
    // As with other measured values, we start from what the recipe expects
    this->setMeasuredWortClarity(recipe->wortClarity());
+   //
+   // Same for top-up water.  NB: For pre-boil, this is Recipe::effectiveTopUpPreBoil_l, rather than
+   // Recipe::topUpPreBoil_l, because we want to include the water in a recipe without a mash.
+   //
+   std::optional<double> const topUpPreBoil_l =
+      recipe->effectiveTopUpPreBoil_l() > 0.0 ? std::optional<double>{recipe->effectiveTopUpPreBoil_l()} : std::nullopt;
+   std::optional<double> const topUpPreFermentation_l =
+      recipe->topUpPreFermentation_l().value_or(0.0) > 0.0 ? recipe->topUpPreFermentation_l() : std::nullopt;
+   this->setExpectedTopUpPreBoil_l(topUpPreBoil_l);
+   this->setMeasuredTopUpPreBoil_l(topUpPreBoil_l);
+   this->setExpectedTopUpPreFermentation_l(topUpPreFermentation_l);
+   this->setMeasuredTopUpPreFermentation_l(topUpPreFermentation_l);
 
    if (equip) {
       this->setExpectedBoilOff_l(
@@ -319,8 +347,8 @@ void BrewLog::populateNote(Recipe * recipe) {
    this->setMeasuredFinalGravity_sg( recipe->fg());
    this->setExpectedFinalGravity_sg( recipe->fg() );
 
-   this->setExpectedEfficiency_pct(recipe->efficiency_pct());
-   this->setComputedEfficiency_pct(recipe->efficiency_pct());
+   this->setExpectedBrewhouseEfficiency_pct(recipe->brewhouseEfficiency_pct());
+   this->setComputedBrewhouseEfficiency_pct(recipe->isPredominantlyExtract() ? 0.0 : recipe->brewhouseEfficiency_pct());
    this->setExpectedAlcoholByVolume_pct( recipe->ABV_pct());
 
    //
@@ -356,8 +384,8 @@ double  BrewLog::measuredPreBoilGravity_sg    () const { return this->m_measured
 double  BrewLog::computedAlcoholByVolume_pct  () const { return this->m_computedAlcoholByVolume_pct  ; }
 double  BrewLog::computedAttenuation_pct      () const { return this->m_computedAttenuation_pct      ; }
 double  BrewLog::measuredPreBoilVolume_l      () const { return this->m_measuredPreBoilVolume_l      ; }
-double  BrewLog::computedPreBoilEfficiency_pct() const { return this->m_computedPreBoilEfficiency_pct; }
-double  BrewLog::computedEfficiency_pct       () const { return this->m_computedEfficiency_pct       ; }
+double  BrewLog::computedGrainToKettleEfficiency_pct() const { return this->m_computedGrainToKettleEfficiency_pct; }
+double  BrewLog::computedBrewhouseEfficiency_pct() const { return this->m_computedBrewhouseEfficiency_pct; }
 double  BrewLog::measuredStrikeTemp_c         () const { return this->m_measuredStrikeTemp_c         ; }
 double  BrewLog::measuredMashFinalTemp_c      () const { return this->m_measuredMashFinalTemp_c      ; }
 double  BrewLog::measuredOriginalGravity_sg   () const { return this->m_measuredOriginalGravity_sg   ; }
@@ -376,10 +404,34 @@ double  BrewLog::expectedOriginalGravity_sg   () const { return this->m_expected
 double  BrewLog::forecastOriginalGravity_sg   () const { return this->m_forecastOriginalGravity_sg   ; }
 double  BrewLog::expectedVolumeIntoFv_l() const { return this->m_expectedVolumeIntoFv_l; }
 double  BrewLog::expectedFinalGravity_sg      () const { return this->m_expectedFinalGravity_sg      ; }
-double  BrewLog::expectedEfficiency_pct       () const { return this->m_expectedEfficiency_pct       ; }
+double  BrewLog::expectedBrewhouseEfficiency_pct() const { return this->m_expectedBrewhouseEfficiency_pct; }
 double  BrewLog::expectedAlcoholByVolume_pct  () const { return this->m_expectedAlcoholByVolume_pct  ; }
 double  BrewLog::expectedAttenuation_pct      () const { return this->m_expectedAttenuation_pct      ; }
 double  BrewLog::expectedBoilOff_l            () const { return this->m_expectedBoilOff_l            ; }
+std::optional<double> BrewLog::expectedTopUpPreBoil_l        () const { return this->m_expectedTopUpPreBoil_l        ; }
+std::optional<double> BrewLog::measuredTopUpPreBoil_l        () const { return this->m_measuredTopUpPreBoil_l        ; }
+std::optional<double> BrewLog::expectedTopUpPreFermentation_l() const { return this->m_expectedTopUpPreFermentation_l; }
+std::optional<double> BrewLog::measuredTopUpPreFermentation_l() const { return this->m_measuredTopUpPreFermentation_l; }
+
+double  BrewLog::expectedGrainToKettleEfficiency_pct() const {
+   // The proportion of the extract that gets from the kettle to the fermenter is the same as the proportion of the wort
+   double const endOfBoil_l   = this->m_expectedPreBoilVolume_l - this->m_expectedBoilOff_l;
+   double const transferred_l = this->m_expectedVolumeIntoFv_l - this->m_expectedTopUpPreFermentation_l.value_or(0.0);
+   if (transferred_l <= 0.0 || endOfBoil_l <= transferred_l) {
+      return this->m_expectedBrewhouseEfficiency_pct;
+   }
+   return this->m_expectedBrewhouseEfficiency_pct * endOfBoil_l / transferred_l;
+}
+
+bool BrewLog::isBrewhouseEfficiencyMeaningful() const {
+   // Unlike recipe(), owner() is OK to call if we don't have a recipe
+   auto const recipe = this->owner();
+   return !recipe || !recipe->isPredominantlyExtract();
+}
+
+QString BrewLog::explanationOfNoBrewhouseEfficiency() {
+   return tr("This is an all-extract or predominantly-extract brew, so brewhouse efficiency isn't a meaningful measure.");
+}
 
 double  BrewLog::forecastAlcoholByVolume_pct  () const {
    // As elsewhere, 0.0 means "not (yet) measured"
@@ -437,7 +489,7 @@ void BrewLog::setMeasuredPreBoilGravity_sg(double var) {
 
    // write the value to the DB if requested
    if (!this->loading) {
-      this->calculateEffIntoBK_pct();
+      this->calculateGrainToKettleEfficiency_pct();
       this->calculateOg();
    }
    return;
@@ -447,9 +499,9 @@ void BrewLog::setMeasuredPreBoilVolume_l(double var) {
    SET_AND_NOTIFY(PropertyNames::BrewLog::measuredPreBoilVolume_l, this->m_measuredPreBoilVolume_l, var);
 
    if (!this->loading) {
-      this->calculateEffIntoBK_pct();
+      this->calculateGrainToKettleEfficiency_pct();
       this->calculateOg();
-      this->calculateBrewHouseEff_pct();
+      this->calculateBrewhouseEfficiency_pct();
    }
    return;
 }
@@ -458,7 +510,7 @@ void BrewLog::setMeasuredOriginalGravity_sg(double var) {
    SET_AND_NOTIFY(PropertyNames::BrewLog::measuredOriginalGravity_sg, this->m_measuredOriginalGravity_sg, var);
 
    if (!this->loading) {
-      this->calculateBrewHouseEff_pct();
+      this->calculateBrewhouseEfficiency_pct();
       this->calculateActualABV_pct();
       this->calculateAttenuation_pct();
    }
@@ -469,7 +521,16 @@ void BrewLog::setMeasuredVolumeIntoFv_l(double var) {
    SET_AND_NOTIFY(PropertyNames::BrewLog::measuredVolumeIntoFv_l, this->m_measuredVolumeIntoFv_l, var);
 
    if (!this->loading) {
-      this->calculateBrewHouseEff_pct();
+      this->calculateBrewhouseEfficiency_pct();
+   }
+   return;
+}
+
+void BrewLog::setMeasuredTopUpPreFermentation_l(std::optional<double> const val) {
+   SET_AND_NOTIFY(PropertyNames::BrewLog::measuredTopUpPreFermentation_l, this->m_measuredTopUpPreFermentation_l, val);
+
+   if (!this->loading) {
+      this->calculateOg();
    }
    return;
 }
@@ -496,8 +557,11 @@ void BrewLog::setMeasuredFinalGravity_sg(double var) {
 
 void BrewLog::setComputedAlcoholByVolume_pct  (double const var) { SET_AND_NOTIFY(PropertyNames::BrewLog::computedAlcoholByVolume_pct  , this->m_computedAlcoholByVolume_pct  , var); }
 void BrewLog::setComputedAttenuation_pct      (double const var) { SET_AND_NOTIFY(PropertyNames::BrewLog::computedAttenuation_pct      , this->m_computedAttenuation_pct      , var); }
-void BrewLog::setComputedPreBoilEfficiency_pct(double const var) { SET_AND_NOTIFY(PropertyNames::BrewLog::computedPreBoilEfficiency_pct, this->m_computedPreBoilEfficiency_pct, var); }
-void BrewLog::setComputedEfficiency_pct       (double const var) { SET_AND_NOTIFY(PropertyNames::BrewLog::computedEfficiency_pct       , this->m_computedEfficiency_pct       , var); }
+void BrewLog::setComputedGrainToKettleEfficiency_pct(double const var) { SET_AND_NOTIFY(PropertyNames::BrewLog::computedGrainToKettleEfficiency_pct, this->m_computedGrainToKettleEfficiency_pct, var); }
+void BrewLog::setComputedBrewhouseEfficiency_pct(double const var) { SET_AND_NOTIFY(PropertyNames::BrewLog::computedBrewhouseEfficiency_pct, this->m_computedBrewhouseEfficiency_pct, var); }
+void BrewLog::setExpectedTopUpPreBoil_l        (std::optional<double> const val) { SET_AND_NOTIFY(PropertyNames::BrewLog::expectedTopUpPreBoil_l       , this->m_expectedTopUpPreBoil_l       , val); }
+void BrewLog::setMeasuredTopUpPreBoil_l        (std::optional<double> const val) { SET_AND_NOTIFY(PropertyNames::BrewLog::measuredTopUpPreBoil_l       , this->m_measuredTopUpPreBoil_l       , val); }
+void BrewLog::setExpectedTopUpPreFermentation_l(std::optional<double> const val) { SET_AND_NOTIFY(PropertyNames::BrewLog::expectedTopUpPreFermentation_l, this->m_expectedTopUpPreFermentation_l, val); }
 void BrewLog::setMeasuredStrikeTemp_c         (double const var) { SET_AND_NOTIFY(PropertyNames::BrewLog::measuredStrikeTemp_c         , this->m_measuredStrikeTemp_c         , var); }
 void BrewLog::setMeasuredMashFinalTemp_c      (double const var) { SET_AND_NOTIFY(PropertyNames::BrewLog::measuredMashFinalTemp_c      , this->m_measuredMashFinalTemp_c      , var); }
 void BrewLog::setMeasuredPostBoilVolume_l     (double const var) { SET_AND_NOTIFY(PropertyNames::BrewLog::measuredPostBoilVolume_l     , this->m_measuredPostBoilVolume_l     , var); }
@@ -511,45 +575,56 @@ void BrewLog::setExpectedOriginalGravity_sg   (double const var) { SET_AND_NOTIF
 void BrewLog::setForecastOriginalGravity_sg   (double const var) { SET_AND_NOTIFY(PropertyNames::BrewLog::forecastOriginalGravity_sg   , this->m_forecastOriginalGravity_sg   , var); }
 void BrewLog::setExpectedVolumeIntoFv_l(double const var) { SET_AND_NOTIFY(PropertyNames::BrewLog::expectedVolumeIntoFv_l, this->m_expectedVolumeIntoFv_l, var); }
 void BrewLog::setExpectedFinalGravity_sg      (double const var) { SET_AND_NOTIFY(PropertyNames::BrewLog::expectedFinalGravity_sg      , this->m_expectedFinalGravity_sg      , var); }
-void BrewLog::setExpectedEfficiency_pct       (double const var) { SET_AND_NOTIFY(PropertyNames::BrewLog::expectedEfficiency_pct       , this->m_expectedEfficiency_pct       , var); }
+void BrewLog::setExpectedBrewhouseEfficiency_pct(double const var) { SET_AND_NOTIFY(PropertyNames::BrewLog::expectedBrewhouseEfficiency_pct, this->m_expectedBrewhouseEfficiency_pct, var); }
 void BrewLog::setExpectedAlcoholByVolume_pct  (double const var) { SET_AND_NOTIFY(PropertyNames::BrewLog::expectedAlcoholByVolume_pct  , this->m_expectedAlcoholByVolume_pct  , var); }
 void BrewLog::setExpectedAttenuation_pct      (double const var) { SET_AND_NOTIFY(PropertyNames::BrewLog::expectedAttenuation_pct      , this->m_expectedAttenuation_pct      , var); }
 void BrewLog::setExpectedBoilOff_l            (double const var) { SET_AND_NOTIFY(PropertyNames::BrewLog::expectedBoilOff_l            , this->m_expectedBoilOff_l            , var); }
 
 // calculators -- these kind of act as both setters and getters.  Likely bad
 // form
-double BrewLog::calculateEffIntoBK_pct() {
+double BrewLog::calculateGrainToKettleEfficiency_pct() {
    //
-   // This is the same idea as brewhouse efficiency (see calculateBrewHouseEff_pct below), but for what gets into the
-   // kettle.  Ie, it is the percentage of the sugar that could theoretically be extracted from the fermentables that is
-   // actually in the wort at the start of the boil.  So, we don't count fermentables that are added later.
+   // This is the same idea as brewhouse efficiency (see calculateBrewhouseEfficiency_pct below), but for what gets into
+   // the kettle.  Ie, it is the percentage of the grain's potential sugar that is actually in the wort at the start of
+   // the boil.  So, we don't count fermentables that are added later.  And, if there is any extract, sugar, etc in the
+   // wort, we have to take that off to see what we got from the grain.
    //
    // (Between versions 5.2.0 and 5.4.0, we instead compared with the amount of sugar the recipe expected to be in the
    // kettle, so the result was 100% if everything went to plan.)
    //
    double efficiency_pct = 0.0;
    auto const recipe = this->recipe();
-   if (recipe && this->m_measuredPreBoilVolume_l > 0.0 && this->m_measuredPreBoilGravity_sg > 1.0) {
-      double const maxSugar_kg = recipe->maxPreBoilSugar_kg();
-      if (maxSugar_kg > 0.0) {
+   if (recipe && !recipe->isPredominantlyExtract() &&
+       this->m_measuredPreBoilVolume_l > 0.0 && this->m_measuredPreBoilGravity_sg > 1.0) {
+      Recipe::PreBoilSugars const preBoilSugars = recipe->preBoilSugars();
+      if (preBoilSugars.maxFromGrain_kg > 0.0) {
          double const actualSugar_kg =
             Algorithms::WortComposition::fromSgAndVolume(this->m_measuredPreBoilGravity_sg,
                                                          this->m_measuredPreBoilVolume_l).extract_kg;
-         efficiency_pct = 100.0 * actualSugar_kg / maxSugar_kg;
+         // If the gravity is so low that there's less sugar than we added as extract etc, a measurement must be wrong
+         double const actualFromGrain_kg = std::max(0.0, actualSugar_kg - preBoilSugars.existing_kg);
+         efficiency_pct = 100.0 * actualFromGrain_kg / preBoilSugars.maxFromGrain_kg;
       }
    }
    qDebug() <<
       Q_FUNC_INFO << "Measured pre-boil gravity:" << this->m_measuredPreBoilGravity_sg << ", volume:" <<
-      this->m_measuredPreBoilVolume_l << "L, so efficiency into boil kettle:" << efficiency_pct << "%";
+      this->m_measuredPreBoilVolume_l << "L, so grain to kettle efficiency:" << efficiency_pct << "%";
 
-   this->setComputedPreBoilEfficiency_pct(efficiency_pct);
+   this->setComputedGrainToKettleEfficiency_pct(efficiency_pct);
    return efficiency_pct;
 }
 
-void BrewLog::calculateMissingPreBoilEfficiencies() {
+void BrewLog::calculateMissingEfficiencies() {
    for (BrewLog * brewLog : ObjectStoreWrapper::getAllRaw<BrewLog>()) {
-      if (brewLog->m_computedPreBoilEfficiency_pct <= 0.0) {
-         brewLog->calculateEffIntoBK_pct();
+      if (!brewLog->owner()) {
+         // Without the recipe, there's nothing we can calculate
+         continue;
+      }
+      if (brewLog->m_computedGrainToKettleEfficiency_pct <= 0.0) {
+         brewLog->calculateGrainToKettleEfficiency_pct();
+      }
+      if (brewLog->m_computedBrewhouseEfficiency_pct <= 0.0) {
+         brewLog->calculateBrewhouseEfficiency_pct();
       }
    }
    return;
@@ -569,29 +644,77 @@ void BrewLog::calculateMissingExpectedAbvs() {
    return;
 }
 
+void BrewLog::calculateMissingForecastOgs() {
+   for (BrewLog * brewLog : ObjectStoreWrapper::getAllRaw<BrewLog>()) {
+      if (brewLog->m_forecastOriginalGravity_sg <= 0.0 &&
+          brewLog->m_measuredPreBoilGravity_sg  >  1.0 &&
+          brewLog->m_measuredPreBoilVolume_l    >  0.0) {
+         brewLog->calculateOg();
+      }
+   }
+   return;
+}
+
 // The idea is that based on the preboil gravity, estimate what the actual OG will be.
 double BrewLog::calculateOg() {
-   double const expectedVolume_l = m_expectedPreBoilVolume_l - m_expectedBoilOff_l;
-   if (expectedVolume_l <= 0.0) {
+   double const expectedEndOfBoil_l = this->m_expectedPreBoilVolume_l - this->m_expectedBoilOff_l;
+   if (expectedEndOfBoil_l <= 0.0) {
       return 0.0;
+   }
+   if (this->m_measuredPreBoilGravity_sg <= 1.0 || this->m_measuredPreBoilVolume_l <= 0.0) {
+      // As elsewhere, 0.0 means "not (yet) measured".  In this case, the best forecast is what the recipe says.
+      this->setForecastOriginalGravity_sg(this->m_expectedOriginalGravity_sg);
+      return this->m_expectedOriginalGravity_sg;
    }
    //
    // Boiling (or topping up) changes the amount of water but not the amount of extract.  So, to get from the measured
    // pre-boil volume to the expected post-boil volume, we take out (or add) the difference as water.  (We used to
    // assume that "gravity points × volume" stays constant, which is only an approximation.)
    //
-   double const calculatedOriginalGravity_sg =
-      Algorithms::WortComposition::fromSgAndVolume(this->m_measuredPreBoilGravity_sg, this->m_measuredPreBoilVolume_l)
-         .withWaterAdded(expectedVolume_l - this->m_measuredPreBoilVolume_l)
-         .sg();
+   // We also need to add any extract, sugar etc that the recipe adds after the pre-boil gravity is measured.  This doesn't
+   // change the volume, because the volumes in the recipe already allow for it.
+   //
+   auto const recipe = this->recipe();
+   Recipe::LateSugars const lateSugars = recipe ? recipe->lateSugars() : Recipe::LateSugars{};
+   double const extractAtEndOfBoil_kg =
+      Algorithms::WortComposition::fromSgAndVolume(this->m_measuredPreBoilGravity_sg,
+                                                   this->m_measuredPreBoilVolume_l).extract_kg + lateSugars.inKettle_kg;
+   double calculatedOriginalGravity_sg =
+      Algorithms::WortComposition::fromExtractAndVolume(extractAtEndOfBoil_kg, expectedEndOfBoil_l).sg();
+   //
+   // What we have now is the gravity at the end of the boil, which is unaffected by leaving some of the wort behind in the
+   // kettle.  If water and/or sugar is added in the fermenter, we need to allow for it being mixed with the wort that
+   // gets that far.
+   //
+   // The expected volume into the fermenter includes the expected top-up water, so we have to take that off to get the
+   // amount of wort.  As in Recipe, if that doesn't leave anything, the top-up water can't be right, so we ignore it.
+   //
+   double const expectedTopUpPreFermentation_l = this->m_expectedTopUpPreFermentation_l.value_or(0.0);
+   double const topUpPreFermentation_l         = this->m_measuredTopUpPreFermentation_l.value_or(expectedTopUpPreFermentation_l);
+   double const transferred_l                  = this->m_expectedVolumeIntoFv_l - expectedTopUpPreFermentation_l;
+   if (transferred_l > 0.0 && (topUpPreFermentation_l > 0.0 || lateSugars.inFermenter_kg > 0.0)) {
+      double const extractInFermenter_kg =
+         extractAtEndOfBoil_kg * transferred_l / expectedEndOfBoil_l + lateSugars.inFermenter_kg;
+      calculatedOriginalGravity_sg =
+         Algorithms::WortComposition::fromExtractAndVolume(extractInFermenter_kg,
+                                                           transferred_l + topUpPreFermentation_l).sg();
+   }
    this->setForecastOriginalGravity_sg(calculatedOriginalGravity_sg);
    return calculatedOriginalGravity_sg;
 }
 
-double BrewLog::calculateBrewHouseEff_pct() {
+double BrewLog::calculateBrewhouseEfficiency_pct() {
    //
-   // Brewhouse efficiency is the percentage of the sugar that could theoretically be extracted from the fermentables
-   // that actually ends up in the fermenter.
+   // See Recipe::brewhouseEfficiency_pct for the definition of brewhouse efficiency.
+   //
+   // It is only about sugar from grain, whereas the measured OG includes any extract, sugar, etc.  We know how much of
+   // that was added, but, as some of it gets left behind in the kettle, we have to take off the amount that the recipe
+   // expects to end up in the fermenter.  If everything goes to plan, we then get the same efficiency as is on the
+   // recipe.
+   //
+   // (Up to and including version 5.4.0, we instead compared the total amount of sugar in the fermenter with the total
+   // available from all fermentables.  So, when a recipe had some extract or sugar, the efficiency came out higher than
+   // what was on the recipe, even if everything went to plan.)
    //
    // We use the measured volume into the fermenter if we have it (which is why setMeasuredVolumeIntoFv_l calls this
    // function), and the expected one otherwise.
@@ -603,21 +726,23 @@ double BrewLog::calculateBrewHouseEff_pct() {
    auto const recipe = this->recipe();
    double const volumeIntoFv_l = this->m_measuredVolumeIntoFv_l > 0.0 ? this->m_measuredVolumeIntoFv_l :
                                                                          this->m_expectedVolumeIntoFv_l;
-   if (recipe && volumeIntoFv_l > 0.0 && this->m_measuredOriginalGravity_sg > 1.0) {
-      Recipe::Sugars const sugars = recipe->sugarTotals();
-      // The maximum possible is if all the starches are converted to sugar by the mash
-      double const allPossibleSugar_kg = sugars.existingSugars_all_kg + sugars.sugarsFromStarch_all_kg;
-      if (allPossibleSugar_kg > 0.0) {
+   if (recipe && !recipe->isPredominantlyExtract() &&
+       volumeIntoFv_l > 0.0 && this->m_measuredOriginalGravity_sg > 1.0) {
+      // The maximum possible is if all the starches are converted to sugar by the mash, and none of that is lost
+      double const maxFromGrain_kg = recipe->sugarTotals().sugarsFromStarch_all_kg;
+      if (maxFromGrain_kg > 0.0) {
          double const actualSugar_kg =
             Algorithms::WortComposition::fromSgAndVolume(this->m_measuredOriginalGravity_sg, volumeIntoFv_l).extract_kg;
-         efficiency_pct = 100.0 * actualSugar_kg / allPossibleSugar_kg;
+         // As above, a negative amount would mean that a measurement must be wrong
+         double const actualFromGrain_kg = std::max(0.0, actualSugar_kg - recipe->existingSugarsIntoFermenter_kg());
+         efficiency_pct = 100.0 * actualFromGrain_kg / maxFromGrain_kg;
       }
    }
    qDebug() <<
       Q_FUNC_INFO << "Measured OG:" << this->m_measuredOriginalGravity_sg << ", volume into FV:" << volumeIntoFv_l <<
       "L, so brewhouse efficiency:" << efficiency_pct << "%";
 
-   this->setComputedEfficiency_pct(efficiency_pct);
+   this->setComputedBrewhouseEfficiency_pct(efficiency_pct);
    return efficiency_pct;
 }
 

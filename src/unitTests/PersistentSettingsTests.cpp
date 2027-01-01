@@ -308,6 +308,25 @@ void PersistentSettingsTests::testMigrateUnitsForFields() {
    return;
 }
 
+void PersistentSettingsTests::testMigrateRenamedFields() {
+   Setting const oldName{"label_efficiency"         , "MainWindow", Extension::PRECISION};
+   Setting const newName{"label_brewhouseEfficiency", "MainWindow", Extension::PRECISION};
+   for (QString const decimalPlaces : {"", "3"}) {
+      CleanSettings cleanSettings;
+      cleanSettings.clear(oldName);
+      cleanSettings.clear(newName);
+
+      configVersion.write("2");
+      if (!decimalPlaces.isEmpty()) {
+         oldName.write(decimalPlaces);
+      }
+      PersistentSettingsMigrator::migrate();
+      QCOMPARE(oldName.read(), "[Not set]");
+      QCOMPARE(newName.read(), decimalPlaces.isEmpty() ? "[Not set]" : decimalPlaces);
+   }
+   return;
+}
+
 void PersistentSettingsTests::testMigrateOnlyOnce() {
    QString const latestVersion = QString::number(PersistentSettingsMigrator::latestVersion);
    {

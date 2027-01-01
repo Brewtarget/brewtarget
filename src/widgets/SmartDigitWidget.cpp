@@ -93,6 +93,7 @@ public:
       } else {
          if (this->m_constantColor && this->m_color == SmartDigitWidget::ColorType::Black) {
             style = this->m_styleSheet.arg(0, 6, 16, QChar('0'));
+            m_self.setToolTip("");
          } else {
             style = this->m_styleSheet.arg(this->m_rgbhigh, 6, 16, QChar('0'));
             m_self.setToolTip(this->m_high_msg);
@@ -134,25 +135,10 @@ void SmartDigitWidget::setRawText(QString const & text) {
    return;
 }
 
-void SmartDigitWidget::setLowLim(double num) {
-   if (num < this->pimpl->m_highLim) {
-      this->pimpl->m_lowLim = num;
-   }
-   this->pimpl->updateColors();
-   return;
-}
-
-void SmartDigitWidget::setHighLim(double num) {
-   if (num > this->pimpl->m_lowLim) {
-      this->pimpl->m_highLim = num;
-   }
-   this->pimpl->updateColors();
-   return;
-}
-
 void SmartDigitWidget::setConstantColor(ColorType c) {
    this->pimpl->m_constantColor = (c != SmartDigitWidget::ColorType::None);
    this->pimpl->m_color = c;
+   this->pimpl->updateColors();
    this->update(); // repaint.
    return;
 }

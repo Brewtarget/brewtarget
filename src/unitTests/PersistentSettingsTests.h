@@ -49,6 +49,7 @@ private slots:
    void testVolumePerMassScalesUpdate();
 
    //! \brief Verify that we only do each migration once, and that a new config file needs no special handling
+   void testMigrateRenamedFields();
    void testMigrateOnlyOnce();
 
    /**

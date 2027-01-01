@@ -42,6 +42,7 @@
 #include "model/Hop.h"
 #include "model/StockPurchaseFermentable.h"
 #include "model/StockUseIngredient.h"
+#include "uiUtils/IndicateAlwaysOnHand.h"
 #include "model/Misc.h"
 #include "model/Recipe.h"
 #include "model/Style.h"
@@ -63,6 +64,19 @@ namespace {
          return QString{"%1"}.arg(Measurement::displayAmount(Measurement::Amount{units.fromCanonical(*minutes), units}));
       }
       return "-";
+   }
+
+   /**
+    * \brief For an ingredient tooltip, a row explaining the "assume always on hand" icon, if the ingredient has that
+    *        setting, otherwise an empty string.
+    */
+   QString assumeAlwaysOnHandRow(Ingredient const & ingredient) {
+      if (!ingredient.assumeAlwaysOnHand()) {
+         return QString{};
+      }
+      return QString{"<tr><td class=\"left\" colspan=\"4\">%1</td></tr>"}.arg(
+         IndicateAlwaysOnHand::toolTip().toHtmlEscaped()
+      );
    }
 
    QString getHeader() {
@@ -622,6 +636,7 @@ template<> QString TreeItemNode<Fermentable>::getToolTip() const {
            .arg(Fermentable::tr("Extract Yield Dry Basis Fine Grind (DBFG)"))
            .arg(yield ? Measurement::displayQuantity(*yield, 3) : "?");
 
+   body += assumeAlwaysOnHandRow(*this->m_underlyingItem);
    body += "</table></body></html>";
 
    return header + body;
@@ -880,6 +895,7 @@ template<> QString TreeItemNode<Hop>::getToolTip() const {
             .arg(Hop::typeDisplayNames[*this->m_underlyingItem->type()]);
    }
    body += QString("</tr>");
+   body += assumeAlwaysOnHandRow(*this->m_underlyingItem);
    body += "</table></body></html>";
 
    return header + body;
@@ -899,6 +915,7 @@ template<> QString TreeItemNode<Misc>::getToolTip() const {
            .arg(Misc::tr("Type"))
            .arg(Misc::typeDisplayNames[this->m_underlyingItem->type()]);
 
+   body += assumeAlwaysOnHandRow(*this->m_underlyingItem);
    body += "</table></body></html>";
 
    return header + body;
@@ -937,6 +954,7 @@ template<> QString TreeItemNode<Yeast>::getToolTip() const {
            .arg(Yeast::tr("Flocculation"))
            .arg(Yeast::flocculationDisplayNames[this->m_underlyingItem->flocculation()]);
 
+   body += assumeAlwaysOnHandRow(*this->m_underlyingItem);
    body += "</table></body></html>";
 
    return header + body;

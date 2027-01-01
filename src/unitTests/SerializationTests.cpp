@@ -375,8 +375,8 @@ void SerializationTests::testBrewLogCalcs() {
    brewLog->setMeasuredOriginalGravity_sg(1.050);
    QVERIFY2(brewLog->computedAlcoholByVolume_pct() == 0.0, "ABV should be 0 until FG measured");
    QVERIFY2(brewLog->computedAttenuation_pct()     == 0.0, "Attenuation should be 0 until FG measured");
-   qInfo() << Q_FUNC_INFO << "Brewhouse efficiency" << brewLog->computedEfficiency_pct();
-   QVERIFY2(brewLog->computedEfficiency_pct() > 40.0 && brewLog->computedEfficiency_pct() < 100.0,
+   qInfo() << Q_FUNC_INFO << "Brewhouse efficiency" << brewLog->computedBrewhouseEfficiency_pct();
+   QVERIFY2(brewLog->computedBrewhouseEfficiency_pct() > 40.0 && brewLog->computedBrewhouseEfficiency_pct() < 100.0,
             "Wrong brewhouse efficiency");
 
    // Both
@@ -473,8 +473,8 @@ void SerializationTests::testDotBeerExport() {
       nanBrewLog->setComputedAlcoholByVolume_pct(std::numeric_limits<double>::quiet_NaN());
 
       // Calculated efficiencies can be more than 100%, eg if there was an error in measuring gravity or volume
-      nanBrewLog->setComputedEfficiency_pct(104.5);
-      nanBrewLog->setComputedPreBoilEfficiency_pct(103.5);
+      nanBrewLog->setComputedBrewhouseEfficiency_pct(104.5);
+      nanBrewLog->setComputedGrainToKettleEfficiency_pct(103.5);
 
       // Wort clarity (expected on the recipe, measured on the brew log) and krausen handling (on the fermentation) were
       // added in dotBeer 1.1.0
@@ -2619,6 +2619,7 @@ void SerializationTests::testYeastPacketSize() {
    auto liquidYeast = std::make_shared<Yeast>(liquidName);
    liquidYeast->setForm(Yeast::Form::Liquid);
    liquidYeast->setPacketSize(Measurement::Amount{125.0, Measurement::Units::milliliters});
+   liquidYeast->setCellsPerPacket_billions(187.5);
    auto unknownYeast = std::make_shared<Yeast>(unknownName);
    ObjectStoreWrapper::insert(dryYeast);
    ObjectStoreWrapper::insert(liquidYeast);
@@ -2640,6 +2641,8 @@ void SerializationTests::testYeastPacketSize() {
       QVERIFY2(!(otherPacketSize == *dryYeast), "Yeasts with different packet sizes treated as the same");
       otherPacketSize.setPacketSize(dryYeast->packetSize());
       QVERIFY2(otherPacketSize == *dryYeast, "Yeasts with the same packet size treated as different");
+      otherPacketSize.setCellsPerPacket_billions(115.0);
+      QVERIFY2(!(otherPacketSize == *dryYeast), "Yeasts with different cells per packet treated as the same");
    }
 
    //
@@ -2694,6 +2697,9 @@ void SerializationTests::testYeastPacketSize() {
       QVERIFY2(liquid->contains("packet_size"), "Packet size not written for liquid yeast");
       QVERIFY(liquid->at("packet_size").at("unit").as_string() == "l");
       QVERIFY(fuzzyComp(liquid->at("packet_size").at("value").to_number<double>(), 0.125, 0.000001));
+      QVERIFY2(!dry->contains("cells_per_packet_billions"), "Unset cells per packet written");
+      QVERIFY2(liquid->contains("cells_per_packet_billions"), "Cells per packet not written");
+      QVERIFY(fuzzyComp(liquid->at("cells_per_packet_billions").to_number<double>(), 187.5, 0.000001));
       auto const * const unknown = findExported(root, "cultures", unknownName);
       QVERIFY2(unknown, "Yeast with no packet size not exported");
       QVERIFY2(!unknown->contains("packet_size"), "Unset packet size written");
@@ -2709,6 +2715,8 @@ void SerializationTests::testYeastPacketSize() {
       QVERIFY(dryReread   ->packetSize() == dryYeast   ->packetSize());
       QVERIFY(liquidReread->packetSize() == liquidYeast->packetSize());
       QVERIFY(!unknownReread->packetSize());
+      QVERIFY(liquidReread->cellsPerPacket_billions() == liquidYeast->cellsPerPacket_billions());
+      QVERIFY(!dryReread->cellsPerPacket_billions());
    }
 
    //
@@ -3655,12 +3663,12 @@ void SerializationTests::testBeerXmlTopUpWater() {
    auto const recipeB = recipeNamed("BeerXML Top-Up Test B");
    auto const recipeC = recipeNamed("BeerXML Top-Up Test C");
    QVERIFY(recipeA && recipeB && recipeC);
-   QCOMPARE(recipeA->topUpKettle_l().value_or(-1.0), 12.5 );
-   QCOMPARE(recipeA->topUpFv_l    ().value_or(-1.0),  7.25);
-   QCOMPARE(recipeB->topUpKettle_l().value_or(-1.0), 15.0 );
-   QVERIFY(!recipeB->topUpFv_l    ());
-   QVERIFY(!recipeC->topUpKettle_l());
-   QVERIFY(!recipeC->topUpFv_l    ());
+   QCOMPARE(recipeA->topUpPreBoil_l().value_or(-1.0), 12.5 );
+   QCOMPARE(recipeA->topUpPreFermentation_l().value_or(-1.0),  7.25);
+   QCOMPARE(recipeB->topUpPreBoil_l().value_or(-1.0), 15.0 );
+   QVERIFY(!recipeB->topUpPreFermentation_l());
+   QVERIFY(!recipeC->topUpPreBoil_l());
+   QVERIFY(!recipeC->topUpPreFermentation_l());
 
    // Since they no longer differ, there should only be one copy of the equipment
    QCOMPARE(ObjectStoreWrapper::findAllMatching<Equipment>(
@@ -3723,6 +3731,38 @@ void SerializationTests::testBeerXmlTopUpWater() {
       "</EQUIPMENTS>\n"
    ));
    QVERIFY(equipmentNamed("BeerXML Top-Up Test Free-Standing"));
+
+   //
+   // Brew logs have their own top-up water fields.  We change the name of the recipe in the file, so that it doesn't get
+   // ignored as a duplicate when we read it in.
+   //
+   auto const brewLog = makeBrewLog(*recipeA, "BeerXML Top-Up Test Batch");
+   brewLog->setMeasuredTopUpPreBoil_l(13.5);
+   brewLog->setMeasuredTopUpPreFermentation_l(std::nullopt);
+   {
+      QFile outFile{exportFilePath};
+      QVERIFY(outFile.open(QIODevice::WriteOnly | QIODevice::Truncate));
+      BeerXML::getInstance().createXmlFile(outFile);
+      BeerXML::getInstance().toXml("", QList<Recipe const *>{recipeA.get()}, outFile);
+   }
+   QString brewLogXml = readFile(exportFilePath);
+   brewLogXml.replace("BeerXML Top-Up Test A", "BeerXML Top-Up Test D");
+   {
+      QString message;
+      QTextStream messageStream{&message};
+      QVERIFY2(BeerXML::getInstance().importFromXML("",
+                                                    writeTempFile("topUpWaterBrewLog.xml", brewLogXml),
+                                                    messageStream),
+               qPrintable(message));
+   }
+   auto const recipeD = recipeNamed("BeerXML Top-Up Test D");
+   QVERIFY(recipeD);
+   QCOMPARE(recipeD->brewLogs().size(), 1);
+   auto const readBrewLog = recipeD->brewLogs().first();
+   QCOMPARE(readBrewLog->expectedTopUpPreBoil_l().value_or(-1.0), 12.5 );
+   QCOMPARE(readBrewLog->measuredTopUpPreBoil_l().value_or(-1.0), 13.5 );
+   QCOMPARE(readBrewLog->expectedTopUpPreFermentation_l().value_or(-1.0),  7.25);
+   QVERIFY(!readBrewLog->measuredTopUpPreFermentation_l());
    return;
 }
 

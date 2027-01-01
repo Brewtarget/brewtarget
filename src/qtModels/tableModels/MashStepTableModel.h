@@ -36,6 +36,7 @@
 #include "qtModels/tableModels/EnumeratedItemTableModelBase.h"
 #include "qtModels/tableModels/ItemDelegate.h"
 #include "qtModels/tableModels/TableModelBase.h"
+#include "utils/FuzzyCompare.h"
 
 class Recipe;
 
@@ -170,7 +171,11 @@ private:
       std::optional<double> liquorToGristRatio_lKg = std::nullopt;
       //! Shown in the \c MashVolume column.  See \c MashAutoAdjuster::Step::mashVolume_l
       std::optional<double> mashVolume_l           = std::nullopt;
-      bool operator==(StepDerivedValues const & other) const = default;
+      //! Not defaulted, as we want fuzzy comparison.  NB: Needs to be updated if members are added to the struct.
+      bool operator==(StepDerivedValues const & other) const {
+         return Utils::FuzzyCompare(this->liquorToGristRatio_lKg, other.liquorToGristRatio_lKg) &&
+                Utils::FuzzyCompare(this->mashVolume_l          , other.mashVolume_l          );
+      }
    };
 
    /**
@@ -182,7 +187,13 @@ private:
       std::optional<double> mashVesselVolume_l    = std::nullopt;
       std::optional<double> collectedWort_l       = std::nullopt;
       std::optional<double> targetCollectedWort_l = std::nullopt;
-      bool operator==(Totals const & other) const = default;
+      //! Not defaulted, as we want fuzzy comparison.  NB: Needs to be updated if members are added to the struct.
+      bool operator==(Totals const & other) const {
+         return Utils::FuzzyCompare(this->maxMashVolume_l      , other.maxMashVolume_l      ) &&
+                Utils::FuzzyCompare(this->mashVesselVolume_l   , other.mashVesselVolume_l   ) &&
+                Utils::FuzzyCompare(this->collectedWort_l      , other.collectedWort_l      ) &&
+                Utils::FuzzyCompare(this->targetCollectedWort_l, other.targetCollectedWort_l);
+      }
    };
 
    struct StepProblems {

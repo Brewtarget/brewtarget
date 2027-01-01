@@ -103,8 +103,15 @@ public:
    Q_PROPERTY(std::optional<double>  attenuation_pct           READ attenuation_pct           WRITE setAttenuation_pct  )
    //! \brief The number of times recultured (moved from \c Yeast).       ⮜⮜⮜ Optional in BeerXML and BeerJSON ⮞⮞⮞
    Q_PROPERTY(std::optional<int>     timesCultured             READ timesCultured             WRITE setTimesCultured    )
-   //! \brief A more fundamental way of measuring how much yeast is being added.  ⮜⮜⮜ Optional in BeerJSON, not part of BeerXML ⮞⮞⮞
-   //!        NB: This is not necessarily an integer (eg 2.5 billion cells).  (In BeerJSON it is an integer; in dotBeer it is not.)
+   /**
+    * \brief A more fundamental way of measuring how much yeast is being added: the total number of viable cells pitched by
+    *        this addition, in billions, whether directly from packets or from a starter.  ⮜⮜⮜ Optional in BeerJSON, not part of BeerXML ⮞⮞⮞
+    *
+    *        NB: This is not the number of cells per packet, which is \c Yeast::cellsPerPacket_billions.
+    *
+    *        NB: This is not necessarily an integer (eg 2.5 billion cells).  (In BeerJSON it is an integer; in dotBeer it is
+    *        not.)
+    */
    Q_PROPERTY(std::optional<double>  cellCountBillions         READ cellCountBillions         WRITE setCellCountBillions)
 
    //! \brief Whether the yeast is added to secondary or primary.  ⮜⮜⮜ Optional in BeerXML, not part of BeerJSON ⮞⮞⮞

@@ -61,7 +61,7 @@ AddSettingName(dbUsername)
 AddSettingName(defaultBatchSize_l)
 AddSettingName(defaultPreBoilSize_l)
 AddSettingName(defaultBoilTime_mins)
-AddSettingName(defaultEfficiency_pct)
+AddSettingName(defaultBrewhouseEfficiency_pct)   // See convertDefaultEfficiency in DatabaseSchemaHelper.cpp
 AddSettingName(defaultEquipmentKey)
 AddSettingName(defaultFgCalcUsesMash)          // See Recipe::defaultFgCalcUsesMash
 AddSettingName(directory)                        // backups section

@@ -67,7 +67,7 @@
         // BeerJSON has additional efficiencies for "conversion", "lauter" and "mash", but we don't support these in
         // Brewken or Brewtarget.
         "brewhouse": {
-          "description": "The percentage of the available sugar that makes it from the fermentables into the fermenter.  This only applies to fermentables whose sugars have to be extracted (eg grain that is mashed or steeped).  The sugar in extracts and sugars is assumed to be fully available.  So, in an extract recipe with no grain, this value has no effect.",
+          "description": "The percentage of the grain's potential sugar that ends up in the fermenter.  This allows for everything lost on the way there (eg in the mash tun and the kettle).  It only applies to fermentables whose sugars have to be extracted (eg grain that is mashed or steeped).  The sugar in extracts, sugars, honey, fruit and juice is assumed to be fully available (though some of it will be lost with any wort left behind in the kettle).  So, in an extract recipe with no grain, this value has no effect.",
           "$ref": "Measurement.beer.schema#/$defs/PercentageSimple"
         }
       },
@@ -139,13 +139,18 @@
       "x-refers-to": "/DotBeer/waters",
       "$ref": "DotBeer.beer.schema#/$defs/LocalId"
     },
-    // Not in BeerJSON (nor is ro_water_sparge)
+    // Not in BeerJSON (nor are ro_water_sparge and ro_water_top_up)
     "ro_water_mash": {
       "description": "Percentage of the mash water that is reverse-osmosis (rather than the same profile as `water_base_id`).  If this field is not present, a value of 0.0 may be assumed.",
       "$ref": "Measurement.beer.schema#/$defs/PercentageSimple"
     },
     "ro_water_sparge": {
       "description": "Percentage of the sparge water that is reverse-osmosis (rather than the same profile as `water_base_id`).  If this field is not present, a value of 0.0 may be assumed.",
+      "$ref": "Measurement.beer.schema#/$defs/PercentageSimple"
+    },
+    "ro_water_top_up": {
+      "x-since": "1.3.0",
+      "description": "Percentage of the top-up water (both `top_up_pre_boil` and `top_up_pre_fermentation`) that is reverse-osmosis (rather than the same profile as `water_base_id`).  If this field is not present, a value of 0.0 may be assumed.",
       "$ref": "Measurement.beer.schema#/$defs/PercentageSimple"
     },
     // Not in BeerJSON
@@ -155,29 +160,27 @@
       "$ref": "Measurement.beer.schema#/$defs/Acidity"
     },
     //
-    // Not in BeerJSON.  In BeerXML, these are TOP_UP_KETTLE and TOP_UP_WATER on EQUIPMENT.  They are here, rather than on
-    // Equipment, because the amounts needed depend on the recipe.  Eg, in an extract recipe, they are most or all of the
-    // water, and depend on the volume of the extract.
     //
-    "top_up_water": {
+    // The next two fields are not in BeerJSON.  In BeerXML, they are, respectively, TOP_UP_KETTLE and TOP_UP_WATER on
+    // EQUIPMENT.  They are here, rather than on Equipment, because the amounts needed depend on the recipe.  Eg, in an
+    // extract recipe, they are most or all of the water, and depend on the volume of the extract.
+    //
+    // We name them after the stage at which the water is added, as that avoids the ambiguities of just using the vessel
+    // name.
+    //
+    "top_up_pre_boil": {
       "x-since": "1.3.0",
-      "type": "object",
-      "description": "Water added after the mash (if there is one).",
-      "properties": {
-        "kettle": {
-          "description": "Volume of water added to the kettle, after the mash (if any) and before the boil, to bring the wort up to the pre-boil volume (`pre_boil_size` in the boil procedure).  If absent, treat it as 0, unless the recipe does not have a mash.  In that case, all the water has to be added to the kettle, so assume enough is added to give the pre-boil volume.",
-          "$ref": "Measurement.beer.schema#/$defs/Volume"
-        },
-        "fermentation_vessel": {
-          "description": "Volume of water added to the wort after the boil, as (or after) it goes into the fermentation vessel, to make up the batch size.  Eg this is how a \"partial boil\" works, where the kettle is too small to boil the whole batch.  It is included in `batch_size`.  If absent, treat it as 0.",
-          "$ref": "Measurement.beer.schema#/$defs/Volume"
-        }
-      },
-      "unevaluatedProperties": false
+      "description": "Volume of water added after the mash (if any) and before the boil, usually in the kettle, to bring the wort up to the pre-boil volume (`pre_boil_size` in the boil procedure).  If absent, treat it as 0, unless the recipe does not have a mash.  In that case, all the water has to be added before the boil, so assume enough is added to give the pre-boil volume.",
+      "$ref": "Measurement.beer.schema#/$defs/Volume"
+    },
+    "top_up_pre_fermentation": {
+      "x-since": "1.3.0",
+      "description": "Volume of water added after the boil and before fermentation, usually in the fermentation vessel, to make up the batch size.  Eg this is how a \"partial boil\" works, where the kettle is too small to boil the whole batch.  It is included in `batch_size`.  If absent, treat it as 0.",
+      "$ref": "Measurement.beer.schema#/$defs/Volume"
     },
     // Not in BeerJSON
     "water_treated_separately": {
-      "description": "How water agents (ie misc additions of miscs whose `misc_type` is `water agent` -- brewing salts and acids) are added to the brewing water, which determines which water each such addition goes into.\n\nIf `false` (or absent), all the brewing water (mash and sparge) is treated together, eg in the hot liquor tank at the start of the brew day.  Each water agent addition then goes into all of the water, and its `schedule` should be `add_to_mash` with no `step`.  (Readers should treat any water agent addition with `stage` `add_to_mash` as going into all the water, whatever its `step`.)\n\nIf `true`, each lot of water is treated separately, and the `schedule` of each water agent addition says which water it goes into:<ul><li>`add_to_mash` with no `step`: the mash water (ie the strike water and any other infusions)</li><li>`add_to_mash` with a `step` that is not a sparge step (ie whose `type` is not `sparge`): also the mash water.  (Software need not distinguish between different infusions.)</li><li>`add_to_mash` with a `step` that is a sparge step: the sparge water.  (Software need not distinguish between different sparge steps, eg where a batch sparge is done in two halves.)</li><li>`add_to_boil`: the kettle, eg for salts that only affect flavor, or for treating top-up water.</li></ul>A brewer who adds the same salt to both mash and sparge water therefore has two additions of it.\n\nEither way, all the water ends up mixed together in the kettle, so the final water profile (which is what should be compared with `water_target_id`) does not depend on this field.  What does depend on it is the mash pH, as only water agents in the mash water affect it.  In particular, acid added to the sparge water (eg to stop tannin extraction) does not affect the mash pH.\n\nNB: An addition's `step` refers to its mash step by position (see `step` in AdditionSchedule), so software that lets the user reorder, insert or delete mash steps should update the `step` of any water agent additions accordingly.",
+      "description": "How water agents (ie misc additions of miscs whose `misc_type` is `water agent` -- brewing salts and acids) are added to the brewing water, which determines which water each such addition goes into.\n\nIf `false` (or absent), all the brewing water (mash and sparge) is treated together, eg in the hot liquor tank at the start of the brew day.  Each water agent addition then goes into all of the water, and its `schedule` should be `add_to_mash` with no `step`.  (Readers should treat any water agent addition with `stage` `add_to_mash` as going into all the water, whatever its `step`.)\n\nIf `true`, each lot of water is treated separately, and the `schedule` of each water agent addition says which water it goes into:<ul><li>`add_to_mash` with no `step`: the mash water (ie the strike water and any other infusions)</li><li>`add_to_mash` with a `step` that is not a sparge step (ie whose `type` is not `sparge`): also the mash water.  (Software need not distinguish between different infusions.)</li><li>`add_to_mash` with a `step` that is a sparge step: the sparge water.  (Software need not distinguish between different sparge steps, eg where a batch sparge is done in two halves.)</li><li>`add_to_boil`: the kettle, eg for salts that only affect flavor, or for treating top-up water.</li></ul>A brewer who adds the same salt to both mash and sparge water therefore has two additions of it.\n\nTop-up water (`top_up_pre_boil` and `top_up_pre_fermentation`) is not part of the water that is treated together or separately, but it does count towards the final water profile.  If the recipe does not have a mash, all its water is top-up water, and the `schedule` of its water agent additions should be `add_to_boil`.\n\nEither way, all the water, including top-up water, ends up mixed together, so the final water profile (which is what should be compared with `water_target_id`) does not depend on this field.  What does depend on it is the mash pH, as only water agents in the mash water affect it.  In particular, acid added to the sparge water (eg to stop tannin extraction) does not affect the mash pH.\n\nNB: An addition's `step` refers to its mash step by position (see `step` in AdditionSchedule), so software that lets the user reorder, insert or delete mash steps should update the `step` of any water agent additions accordingly.",
       "x-since": "1.2.0",
       "type": "boolean"
     },
@@ -484,8 +487,14 @@
           "$ref": "#/$defs/AdditionSchedule"
         },
         "cell_count_billions": {
-          // TODO: We don't yet support this in Brewtarget/Brewken!
-          "description": "The number of viable cells pitched, in billions.",
+          //
+          // BeerJSON has the same field (described, from BeerJSON 3.0, as the number of viable cells pitched, in billions),
+          // but there it is an integer.
+          //
+          // Brewtarget/Brewken read and write this field, and use it in the pitch rate calculator, but don't yet have a
+          // way for the user to edit it.
+          //
+          "description": "The total number of viable cells pitched, in billions, by this addition, whether directly from packets or from a starter.  This is not the number of cells per packet, which is `cells_per_packet_billions` on the culture.  Since this is the number of cells that are alive when pitched, it should not be adjusted for the age of the culture.",
           "type": "number",
           "minimum": 0
         },
@@ -636,7 +645,7 @@
     },
     "BrewLog": {
       "type": "object",
-      "description": "Record of a \"brewday\", ie of an individual brew of a recipe.  Note that:<br> • Fields beginning with \"expected_\" are values taken from the Recipe (either directly or by calculation)<br> • Fields beginning with \"measured_\" are supplied by the brewer for this batch -- eg measured OG and FG<br> • Fields beginning with \"computed_\" are derived from values supplied by the brewer -- eg ABV calculated from measured OG and FG<br>Strictly speaking, \"expected_\" and \"computed_\" fields are not needed because they can be derived from other information.  However, we include them because (a) a recipe might have been modified after a brewday and (b) some calculations (eg alcohol by volume) might be done differently by different programs.",
+      "description": "Record of a \"brewday\", ie of an individual brew of a recipe.  Note that:<br> • Fields beginning with \"expected_\" are values taken from the Recipe (either directly or by calculation)<br> • Fields beginning with \"measured_\" are supplied by the brewer for this batch -- eg measured OG and FG<br> • Fields beginning with \"computed_\" are derived from values supplied by the brewer -- eg ABV calculated from measured OG and FG<br> • Fields beginning with \"forecast_\" are interim values, derived from what the brewer has measured so far, until there is a \"measured_\" value -- eg OG forecast at the start of the boil<br>Strictly speaking, \"expected_\", \"computed_\" and \"forecast_\" fields are not needed because they can be derived from other information.  However, we include them because (a) a recipe might have been modified after a brewday and (b) some calculations (eg alcohol by volume) might be done differently by different programs.",
       "properties": {
         "local_id" : {
           "description": "The \"local ID\" that allows other objects in this file (eg stock use instances) to refer to this brew log.",
@@ -660,19 +669,31 @@
           "type": "string"
         },
         "expected_pre_boil_gravity": {
-          "description": "Expected (planned) pre-boil specific gravity",
+          "description": "Expected (planned) pre-boil specific gravity, after adding any top-up water",
           "$ref": "Measurement.beer.schema#/$defs/Gravity"
         },
         "measured_pre_boil_gravity": {
-          "description": "Actual (measured) pre-boil specific gravity",
+          "description": "Actual (measured) pre-boil specific gravity, after adding any top-up water",
           "$ref": "Measurement.beer.schema#/$defs/Gravity"
         },
         "expected_pre_boil_volume": {
-          "description" : "Expected (planned) volume of wort to be collected from mash into boil kettle",
+          "description" : "Expected (planned) volume of wort in the kettle at the start of the boil, including any top-up water",
           "$ref": "Measurement.beer.schema#/$defs/Volume"
         },
         "measured_pre_boil_volume": {
-          "description" : "Actual (measured) volume of wort collected from mash into boil kettle",
+          "description" : "Actual (measured) volume of wort in the kettle at the start of the boil, including any top-up water",
+          "$ref": "Measurement.beer.schema#/$defs/Volume"
+        },
+        // Not in BeerJSON
+        "expected_top_up_pre_boil": {
+          "x-since": "1.3.0",
+          "description": "Expected (planned) volume of water added after the mash (if any) and before the boil.  It is included in the pre-boil volume.  If absent, no top-up water was planned at this stage.",
+          "$ref": "Measurement.beer.schema#/$defs/Volume"
+        },
+        // Not in BeerJSON
+        "measured_top_up_pre_boil": {
+          "x-since": "1.3.0",
+          "description": "Actual (measured) volume of water added after the mash (if any) and before the boil.  It is included in the pre-boil volume.  If absent, it was not recorded whether any water was added at this stage.",
           "$ref": "Measurement.beer.schema#/$defs/Volume"
         },
         "expected_strike_temperature": {
@@ -692,29 +713,41 @@
           "$ref": "Measurement.beer.schema#/$defs/Temperature"
         },
         "expected_original_gravity" : {
-          "description": "Expected (planned) original (post-boil, pre-fermentation) specific gravity",
+          "description": "Expected (planned) original (post-boil, pre-fermentation) specific gravity, after adding any top-up water",
           "$ref": "Measurement.beer.schema#/$defs/Gravity"
         },
         // Not in BeerJSON
-        "projected_original_gravity" : {
+        "forecast_original_gravity" : {
           "x-since": "1.3.0",
-          "description": "The original (post-boil, pre-fermentation) specific gravity to expect given the measured volume and gravity of the wort before the boil.  (Compare `expected_original_gravity`, which is from the recipe, and so does not depend on how the mash went.)",
+          "description": "The original (post-boil, pre-fermentation) specific gravity to expect given the measured volume and gravity of the wort before the boil, and the amount of any top-up water added after it.  (Compare `expected_original_gravity`, which is from the recipe, and so does not depend on how the mash went.)",
           "$ref": "Measurement.beer.schema#/$defs/Gravity"
         },
         "measured_original_gravity" : {
-          "description": "Actual (measured) original (post-boil, pre-fermentation) specific gravity",
+          "description": "Actual (measured) original (post-boil, pre-fermentation) specific gravity, after adding any top-up water",
           "$ref": "Measurement.beer.schema#/$defs/Gravity"
         },
         "measured_post_boil_volume": {
           "description" : "Actual (measured) volume of wort in kettle after boil",
           "$ref": "Measurement.beer.schema#/$defs/Volume"
         },
+        // Not in BeerJSON
+        "expected_top_up_pre_fermentation": {
+          "x-since": "1.3.0",
+          "description": "Expected (planned) volume of water added after the boil and before fermentation.  It is included in the volume into the fermentation vessel, but not in the post-boil volume (which is what is in the kettle).  If absent, no top-up water was planned at this stage.",
+          "$ref": "Measurement.beer.schema#/$defs/Volume"
+        },
+        // Not in BeerJSON
+        "measured_top_up_pre_fermentation": {
+          "x-since": "1.3.0",
+          "description": "Actual (measured) volume of water added after the boil and before fermentation.  It is included in the volume into the fermentation vessel, but not in the post-boil volume (which is what is in the kettle).  If absent, it was not recorded whether any water was added at this stage.",
+          "$ref": "Measurement.beer.schema#/$defs/Volume"
+        },
         "expected_volume_into_fv": {
-          "description" : "Expected (planned) volume of wort into fermentation vessel",
+          "description" : "Expected (planned) volume of wort into fermentation vessel, including any top-up water",
           "$ref": "Measurement.beer.schema#/$defs/Volume"
         },
         "measured_volume_into_fv": {
-          "description" : "Actual (measured) volume of wort into fermentation vessel",
+          "description" : "Actual (measured) volume of wort into fermentation vessel, including any top-up water",
           "$ref": "Measurement.beer.schema#/$defs/Volume"
         },
         "measured_wort_clarity": {
@@ -755,15 +788,15 @@
           "$ref": "Measurement.beer.schema#/$defs/PercentageNoMax"
         },
         "expected_efficiency": {
-          "description" : "Expected brewhouse (ie overall) efficiency from the Recipe, capturing the combined impact of mash conversion, lautering, kettle losses, and transfer",
+          "description" : "Expected brewhouse efficiency from the recipe.  See `efficiency/brewhouse` in the recipe for the definition.",
           "$ref": "Measurement.beer.schema#/$defs/PercentageSimple"
         },
         "computed_efficiency": {
-          "description" : "Actual brewhouse (ie overall) efficiency based on gravity readings.  (This can be more than 100% if, eg, there is an error in measuring gravity or volume.)",
+          "description" : "Actual brewhouse efficiency based on gravity readings.  See `efficiency/brewhouse` in the recipe for the definition.  In particular, sugar from extracts etc is excluded.  (Before version 1.3.0, this was not clear, and it was typically included.)  A value of 0 means that the efficiency is not known, or that it isn't meaningful because most or all of the sugar comes from extracts etc.  (This can be more than 100% if, eg, there is an error in measuring gravity or volume.)",
           "$ref": "Measurement.beer.schema#/$defs/PercentageNoMax"
         },
         "computed_pre_boil_efficiency": {
-          "description" : "Actual pre-boil (aka \"into boil kettle\") efficiency, measuring the percentage of total available sugars that made it into the kettle.  (As with `computed_efficiency`, this can be more than 100%.)",
+          "description" : "Actual grain to kettle efficiency (also often called mash efficiency), ie the percentage of the grain's potential sugar that is in the kettle at the start of the boil.  This is the same as brewhouse efficiency, except that it doesn't include what gets left behind in the kettle.  (As with `computed_efficiency`, sugar from extracts etc is excluded, 0 means \"not known\" or \"not meaningful\", and the value can be more than 100%.)",
           "$ref": "Measurement.beer.schema#/$defs/PercentageNoMax"
         },
         "expected_boil_off": {

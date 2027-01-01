@@ -412,12 +412,12 @@ QString BrewDayScrollWidget::buildTitleTable(bool includeImage) {
    body += QString("<td class=\"value\">%1</td></tr>")
            .arg(QDate::currentDate().toString());
 
-   // second row:  boil time and efficiency.
+   // second row:  boil time and brewhouse efficiency.
    body += QString("<tr><td class=\"left\">%1</td><td class=\"value\">%2</td><td class=\"right\">%3</td><td class=\"value\">%4</td></tr>")
             .arg(tr("Boil Time"))
             .arg(boilTime(m_recObs->boil().get()))
-            .arg(tr("Efficiency"))
-            .arg(Measurement::displayQuantity(m_recObs->efficiency_pct(), 0));
+            .arg(Recipe::localisedName_brewhouseEfficiency_pct())
+            .arg(Measurement::displayQuantity(m_recObs->brewhouseEfficiency_pct(), 0, NonPhysicalQuantity::Percentage));
 
    // third row: pre-Boil Volume and Preboil Gravity
    body += QString("<tr><td class=\"left\">%1</td><td class=\"value\">%2</td><td class=\"right\">%3</td><td class=\"value\">%4</td></tr>")

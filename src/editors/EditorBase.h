@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * editors/EditorBase.h is part of Brewtarget, and is copyright the following authors 2023-2026:
+ * editors/EditorBase.h is part of Brewtarget, and is copyright the following authors 2023-2027:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -33,8 +33,10 @@
 #include <QPlainTextEdit>
 
 #include "BtHorizontalTabs.h"
+#include "database/ObjectStoreTyped.h"
 #include "database/ObjectStoreWrapper.h"
 #include "editors/EditorBaseField.h"
+#include "editors/ItemEditor.h"
 #include "Localization.h"
 #include "model/Folder.h"
 #include "model/LockablePropertyBase.h"
@@ -208,7 +210,7 @@ template <EditorBaseOptions eb> concept HasSharingBar      = has_SharingBar     
 template<class Derived> class EditorPhantom;
 template<class Derived, class NE,
                         EditorBaseOptions editorBaseOptions>
-class EditorBase : public CuriouslyRecurringTemplateBase<EditorPhantom, Derived> {
+class EditorBase : public CuriouslyRecurringTemplateBase<EditorPhantom, Derived>, public ItemEditor {
    friend Derived;
 private:
    /**
@@ -228,7 +230,27 @@ private:
       return;
    }
 public:
-   ~EditorBase() = default;
+   ~EditorBase() override = default;
+
+   //! \name Reimplemented from ItemEditor
+   //! @{
+   bool isEditing(NamedEntity const & item) const override {
+      return this->m_editItem.get() == &item && this->derived().isVisible();
+   }
+   bool hasUnsavedChanges() const override {
+      // If m_newItemForRecipe is set, the item will be deleted unless the user clicks Save
+      return this->m_hasUnsavedChanges || this->m_newItemForRecipe;
+   }
+   void refresh() override {
+      this->readAllFields();
+      return;
+   }
+   void bringToFront() override {
+      this->derived().raise();
+      this->derived().activateWindow();
+      return;
+   }
+   //! @}
 
    /**
     * \brief Editors with tabs (eg \c HopEditor, \c EquipmentEditor) have them down the left-hand side (\c
@@ -371,6 +393,22 @@ public:
          bar->setLockable(false);
          this->derived().connect(bar, &LockAndShareBar::makeCopyClicked, &this->derived(), [this]() { this->makeCopyForRecipe(); return; });
       }
+      //
+      // If the item we are showing gets deleted (eg because the user merged it into another one), close the window.
+      // Otherwise, clicking Save would appear to work, but the changes would be made to something the user can't see.
+      //
+      this->derived().connect(
+         &ObjectStoreTyped<NE>::getInstance(),
+         &ObjectStoreTyped<NE>::signalObjectDeleted,
+         &this->derived(),
+         [this]([[maybe_unused]] int const id, std::shared_ptr<QObject> const object) {
+            if (this->m_editItem && object.get() == this->m_editItem.get() && this->derived().isVisible()) {
+               qInfo() << Q_FUNC_INFO << "Closing editor as" << *this->m_editItem << "was deleted";
+               this->derived().clearAndClose();
+            }
+            return;
+         }
+      );
       //
       this->connectLiveEditSignalsAndSlots();
       //
@@ -523,6 +561,10 @@ public:
          std::shared_ptr<NE> const unsavedItem = this->m_newItemForRecipe;
          this->m_newItemForRecipe.reset();
          qDebug() << Q_FUNC_INFO << "Discarding unsaved new" << NE::staticMetaObject.className() << "#" << unsavedItem->key();
+         // We're about to stop showing this item (see setEditItem), so we don't want to react to it being deleted
+         if (this->m_editItem == unsavedItem) {
+            this->m_editItem.reset();
+         }
          // Note that this also deletes any steps the user added while editing
          ObjectStoreWrapper::hardDelete(unsavedItem);
       }

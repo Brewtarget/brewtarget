@@ -96,14 +96,15 @@ Next, choose a *Style* -- here, Best Bitter.  The style is optional, but it mean
 OG, FG and ABV show the style's range, so you can see at a glance whether the recipe fits it.  The styles supplied
 include the 2021 BJCP guidelines, and you can add your own with menu:View[Styles].
 
-*Efficiency* is the brewhouse efficiency: how much of the potential extract of the grain ends up in the fermenter.  If
+*Brewhouse Efficiency* is the percentage of the grain's potential sugar that ends up in the fermenter.  If
 you don't know yours, 70% is a reasonable guess for most systems; the brew log will tell you the real figure after your
 first brew day.
 
-You can usually leave the two top-up water fields blank.  *Kettle top-up water* is for water you add after the mash,
+You can usually leave the two top-up water fields blank.  *Pre-boil top-up water* is for water you add after the mash,
 before the boil.  (For a recipe with no mash, eg one that only uses extract, {app-name} assumes you add enough water to
-reach the pre-boil volume.)  *Fermenter top-up water* is for water you add after the boil to make up the batch size, eg
-because your kettle is too small to boil the whole batch.
+reach the pre-boil volume.)  *Pre-fermentation top-up water* is for water you add after the boil to make up the batch
+size, eg because your kettle is too small to boil the whole batch.  This means the wort is stronger at the end of the boil than the
+OG, so the *End-of-Boil SG* is shown too.  (See Appendix A for more.)
 
 === Fermentables
 
@@ -194,11 +195,12 @@ thickness, so that, eg, a hotter mash gives a higher FG.  Without it, the FG dep
 You can skip this section if you don't adjust your brewing water.
 
 The *Water* tab works out which brewing salts to add, and how much acid, to turn the water you have into the water you
-want.  It needs the water amounts from the mash, which is why it comes after the mash in this walkthrough.
+want.  It needs the water amounts from the mash, which is why it comes after the mash in this walkthrough.  (It also works
+for recipes without a mash, eg extract recipes, where it uses the top-up water and the salts go in the kettle.)
 
 . Choose the *Base Profile*: your tap water, or whatever water you brew with.  There are profiles for a few cities, but
   you will probably need to create your own from your water supplier's report, with menu:View[Waters].  If you dilute
-  with reverse-osmosis water, set the *% RO* for the mash and the sparge.
+  with reverse-osmosis water, set the *% RO* for the mash, the sparge and any top-up water.
 . Choose the *Target Profile*.  There is one for each broad family of beer styles; for the Best Bitter, choose
   *Amber, Hoppy (Bitter, ESB, Amber Ale)*.
 . If you want acid added to hit a particular mash pH, tick *Adjust acid for mash pH of* and set the pH -- 5.4 is a good
@@ -256,13 +258,21 @@ which opens that recipe and brews it.  This:
 image::screenshots/brewLog.png["A brew log",pdfwidth=100%]
 
 As you brew, fill in the brew log: the volumes and gravities you measure, the mash temperatures, the date fermentation
-finished and so on.  It calculates the efficiency into the kettle, the brewhouse efficiency and the attenuation, and
-shows them next to the figures the recipe predicted.  Use the brewhouse efficiency to correct the efficiency on the
-recipe for next time, and any shortfall in volumes to correct the losses in the equipment profile.
+finished and so on.  It calculates the brewhouse efficiency and the attenuation, and shows you how they compare with what
+the recipe predicted.  Use the brewhouse efficiency to correct the figure on the recipe for next time, and any shortfall
+in volumes to correct the losses in the equipment profile.
 
-Both efficiencies are the share of the fermentables' potential extract that you got.  So the efficiency into the kettle
-tells you how well the mash and sparge went, and the difference between the two is mostly what was left behind in the
-kettle.
+If you add top-up water, record how much.  The pre-boil volume and gravity are for after you add water to the kettle.
+Similarly, the OG and the volume into the fermenter are for after you add water to the fermenter.  (It takes a lot of
+stirring to mix water and wort properly.  If you can't be sure of that, the projected OG, which is worked out from your
+pre-boil measurements and the amount of water you added, might be more accurate than your hydrometer reading.)
+
+The projected OG also tells you, before you start the boil, how well the mash and sparge went.  If it's lower than the
+recipe's OG, you didn't get as much sugar from the grain as expected.
+
+Brewhouse efficiency means the same in the brew log as on the recipe.  It is only about the grain, so any extract, sugar,
+honey and so on is not counted.  If most of the sugar in the recipe comes from these rather than from grain, brewhouse
+efficiency isn't a meaningful measure, so the brew log doesn't show it.
 
 Once you have brewed a recipe, you may want to tick *Recipe Locked* on the Recipe tab, so that it can't be changed by
 accident.  To brew a variation, copy it and change the copy.

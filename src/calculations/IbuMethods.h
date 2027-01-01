@@ -189,7 +189,14 @@ namespace IbuMethods {
     *                            average over many varieties.
     * \param polyphenolRating - (Only used in SMPH)  Decimal polyphenol content of the hops in [0,1].  If not set, we
     *                           use Hosom's suggested 0.04.
-    * \param originalGravity_sg - (Used in Garetz and SMPH)  If not set, we use \c wortGravity_sg.
+    * \param undilutedOg_sg - (Used in Garetz and SMPH)  What the original gravity would be if no water were added after
+    *                         the boil.  This is the same as original gravity, except when there is a partial boil (see
+    *                         \c dilutionAfterBoil).  If not set, we use \c wortGravity_sg.
+    * \param dilutionAfterBoil - (Used in SMPH and, via \c garetzHoppingRateFactor, in Garetz and Daniels)  How many times
+    *                            bigger the volume of the wort is after water is added to it in the fermenter than before.
+    *                            1.0 (the default) means no water is added.  2.0 would be, eg, 10 L wort topped up with
+    *                            10 L water.  (The other formulae don't need this because they work directly from the
+    *                            volume of wort in the fermenter, ie \c postBoilVolume_liters.)
     * \param preBoilVolume_liters - (Only used in Garetz)  Volume at the start of the boil, used for the "concentration
     *                               factor".  If not set, we assume no concentration during the boil.
     * \param kettleVolumeAtFlameout_liters - (Used in Garetz, mIBU and SMPH)  Wort volume in the kettle at the end of
@@ -239,7 +246,8 @@ namespace IbuMethods {
       std::optional<double>            betaAcidRating                = std::nullopt;
       std::optional<double>            sixMonthAlphaLoss             = std::nullopt;
       std::optional<double>            polyphenolRating              = std::nullopt;
-      std::optional<double>            originalGravity_sg            = std::nullopt;
+      std::optional<double>            undilutedOg_sg                = std::nullopt;
+      double                           dilutionAfterBoil             = 1.0;
       std::optional<double>            preBoilVolume_liters          = std::nullopt;
       std::optional<double>            kettleVolumeAtFlameout_liters = std::nullopt;
       std::optional<double>            kettleDissolvedAlphaAcids_ppm = std::nullopt;
@@ -308,7 +316,11 @@ namespace IbuMethods {
       //! Where the range comes from (untranslated, as it's a citation)
       char const * source;
 
-      bool operator==(RangeProblem const & other) const = default;
+      /**
+       * Not defaulted, as we want fuzzy comparison of the \c double members, so that rounding errors don't make us
+       * report the same problem twice.  NB: Needs to be updated if members are added to the struct.
+       */
+      bool operator==(RangeProblem const & other) const;
 
       //! \return One or two sentences, translated, saying what the problem is and where the range comes from
       [[nodiscard]] QString description() const;
@@ -388,7 +400,7 @@ namespace IbuMethods {
     *
     * \param totalIbusBeforeHoppingRateFactor Sum of the IBUs of all hop additions, calculated with a hopping rate
     *                                         factor of 1.0
-    * \param concentrationFactor Final (post-boil) volume divided by pre-boil volume
+    * \param concentrationFactor Final volume (including any water added after the boil) divided by pre-boil volume
     */
    double garetzHoppingRateFactor(double const totalIbusBeforeHoppingRateFactor, double const concentrationFactor);
 

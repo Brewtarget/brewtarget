@@ -17,7 +17,8 @@
 #define WIDGETS_STOCKCHECKWIDGET_H
 #pragma once
 
-#include <QPointer>
+#include <memory>
+
 #include <QTimer>
 #include <QWidget>
 
@@ -94,7 +95,7 @@ private:
    void connectStockSignals();
    void updateSummary();
 
-   QPointer<Recipe>       m_recipeObs;
+   std::weak_ptr<Recipe>  m_recipe;
    StockCheckTableModel * m_model;
    QTimer                 m_refreshTimer;
    bool                   m_needsRefresh = true;

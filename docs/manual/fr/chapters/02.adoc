@@ -59,10 +59,12 @@ Cela a deux conséquences :
 
 Il en va de même pour les styles et les équipements.  Leurs éditeurs indiquent quelles recettes les utilisent.
 
-Si vous vous retrouvez avec plusieurs entrées identiques pour le même ingrédient -- par exemple après avoir importé des
-recettes de sources différentes -- sélectionnez-les dans l'arborescence, cliquez avec le bouton droit et choisissez
-*Fusionner la sélection*.  Toutes les recettes utilisent alors l'une d'entre elles, et les autres sont supprimées.  Cette
-opération ne peut pas être annulée : faites d'abord une sauvegarde.
+Si vous vous retrouvez avec plusieurs entrées pour le même ingrédient -- par exemple après avoir importé des recettes de
+sources différentes -- sélectionnez-les dans l'arborescence, cliquez avec le bouton droit et choisissez *Fusionner la
+sélection*.  {app-name} vous montre alors leurs différences, et vous pouvez choisir la valeur à utiliser pour chaque
+champ, ou modifier le texte de ceux qui en contiennent, comme les notes.  Quand vous validez la fusion, toutes les
+recettes qui utilisaient l'une de ces entrées utilisent l'entrée fusionnée, et les autres sont supprimées.  Cette
+opération ne peut pas être annulée, pas plus que les modifications faites avant elle : faites d'abord une sauvegarde.
 
 ==== Profils d'empâtage, d'ébullition et de fermentation
 

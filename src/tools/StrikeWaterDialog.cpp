@@ -23,6 +23,7 @@
 #include <initializer_list>
 
 #include <QEvent>
+#include <QtNumeric>
 
 #include <limits>
 
@@ -42,7 +43,7 @@ namespace {
     * \brief
     */
    double initialInfusionSi(double const grainTemp, double const targetTemp, double const waterToGrain) {
-      if (waterToGrain == 0.0) {
+      if (qFuzzyIsNull(waterToGrain)) {
          return 0.0;
       }
       return (specificHeatBarley / waterToGrain) * (targetTemp - grainTemp) + targetTemp;
@@ -56,11 +57,17 @@ namespace {
                          double const grainWeight,
                          double const infusionWater,
                          double const mashVolume) {
-      if (infusionWater - targetTemp == 0.0) {
+      //
+      // It's important to do a fuzzy comparison here.  If the user enters the two temperatures in different units, then
+      // rounding in the conversion can mean that identical temperatures (eg 54°C and 129.2°F) differ by about 10⁻¹⁴.
+      // Dividing by that would give an answer of around 10¹⁶ liters!
+      //
+      double const tempDifference = infusionWater - targetTemp;
+      if (qFuzzyIsNull(tempDifference)) {
          return 0.0;
       }
 
-      return ((targetTemp - initialTemp) * (specificHeatBarley * grainWeight + mashVolume)) / (infusionWater - targetTemp);
+      return ((targetTemp - initialTemp) * (specificHeatBarley * grainWeight + mashVolume)) / tempDifference;
    }
 
 }
@@ -127,7 +134,7 @@ double StrikeWaterDialog::computeInitialInfusion() {
    double const waterVolume = this->waterVolumeVal    ->getNonOptCanonicalQty();
    double const grainWeight = this->grainWeightInitVal->getNonOptCanonicalQty();
 
-   if (grainWeight == 0.0) {
+   if (qFuzzyIsNull(grainWeight)) {
       return 0.0;
    }
 

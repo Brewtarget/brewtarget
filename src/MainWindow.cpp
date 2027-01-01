@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * MainWindow.cpp is part of Brewtarget, and is copyright the following authors 2009-2026:
+ * MainWindow.cpp is part of Brewtarget, and is copyright the following authors 2009-2027:
  *   • Aidan Roberts <aidanr67@gmail.com>
  *   • A.J. Drobnich <aj.drobnich@gmail.com>
  *   • Brian Rower <brian.rower@gmail.com>
@@ -171,6 +171,7 @@
 #include "undoRedo/UndoableAddOrRemove.h"
 #include "undoRedo/UndoableAddOrRemoveList.h"
 #include "utils/BtStringConst.h"
+#include "utils/FuzzyCompare.h"
 #include "utils/VeriTable.h"
 #include "utils/OptionalHelpers.h"
 
@@ -836,6 +837,10 @@ public:
     *        them from mainWindow.ui.  (Note that this means the generated retranslateUi will overwrite them.)
     */
    void setTextsReplacingUiFile() {
+      for (QWidget * const widget : {static_cast<QWidget *>(this->m_self.label_brewhouseEfficiency),
+                                     static_cast<QWidget *>(this->m_self.lineEdit_brewhouseEfficiency)}) {
+         widget->setToolTip(Recipe::explanationOfBrewhouseEfficiency());
+      }
       this->m_self.setWindowTitle(QString{"%1 - %2"}.arg(CONFIG_APPLICATION_NAME_UC, CONFIG_VERSION_STRING) );
       this->m_self.actionAbout->setText   (tr("About %1").arg(CONFIG_APPLICATION_NAME_UC));
       this->m_self.actionAbout->setToolTip(tr("About %1").arg(CONFIG_APPLICATION_NAME_UC));
@@ -889,6 +894,23 @@ public:
       setLabelText(*this->m_self.bitternessIBULabel, MainWindow::tr("IBU"), !ibuRangeWarning.isEmpty());
       this->m_self.bitternessIBULabel->setToolTip(ibuRangeWarning);
       this->m_self.bitternessIBULabel->setAccessibleDescription(ibuRangeWarning);
+      return;
+   }
+
+   /**
+    * \brief Most of the time, the gravity at the end of the boil is the same as OG, so we only show it when it's not (eg
+    *        because there is top-up water in the fermenter).
+    */
+   void updateEndOfBoilGravity() {
+      if (!this->m_recipeObs) {
+         return;
+      }
+      double const endOfBoilGravity_sg = this->m_recipeObs->endOfBoilGravity_sg();
+      this->m_self.value_endOfBoilSg->setQuantity(endOfBoilGravity_sg);
+      // Not worth showing if it would look the same as OG
+      bool const differsFromOg = !Utils::FuzzyCompare(endOfBoilGravity_sg, this->m_recipeObs->og());
+      this->m_self.label_endOfBoilSg->setVisible(differsFromOg);
+      this->m_self.value_endOfBoilSg->setVisible(differsFromOg);
       return;
    }
 
@@ -1389,18 +1411,19 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), pimpl{std::make_u
    // TBD: Not sure what original difference was supposed to be between label_targetBatchSize & label_batchSize or
    //      between label_targetBoilSize and label_boilSize.
    //
-   SMART_FIELD_INIT(MainWindow, label_name           , lineEdit_name       , Recipe, PropertyNames::NamedEntity::name        );
-   SMART_FIELD_INIT(MainWindow, label_targetBatchSize, lineEdit_batchSize  , Recipe, PropertyNames::Recipe::batchSize_l   , 2);
-   SMART_FIELD_INIT(MainWindow, label_finalVolume    , value_finalVolume   , Recipe, PropertyNames::Recipe::finalVolume_l , 2);
-   SMART_FIELD_INIT(MainWindow, label_packagedVolume , value_packagedVolume, Recipe, PropertyNames::Recipe::packagedVolume_l, 2);
-   SMART_FIELD_INIT(MainWindow, label_targetBoilSize , value_preBoilSize   , Boil  , PropertyNames::Boil::preBoilSize_l   , 2);
-   SMART_FIELD_INIT(MainWindow, label_efficiency     , lineEdit_efficiency , Recipe, PropertyNames::Recipe::efficiency_pct, 1);
-   SMART_FIELD_INIT(MainWindow, label_topUpFv        , lineEdit_topUpFv    , Recipe, PropertyNames::Recipe::topUpFv_l     , 2);
-   SMART_FIELD_INIT(MainWindow, label_topUpKettle    , lineEdit_topUpKettle, Recipe, PropertyNames::Recipe::topUpKettle_l , 2);
-   SMART_FIELD_INIT(MainWindow, label_boilTime       , value_boilTime      , Boil  , PropertyNames::Boil::boilTime_mins   , 0);
-   SMART_FIELD_INIT(MainWindow, label_boilSg         , value_boilSg        , Recipe, PropertyNames::Recipe::boilGrav      , 3);
+   SMART_FIELD_INIT(MainWindow, label_name             , lineEdit_name          , Recipe, PropertyNames::NamedEntity::name           );
+   SMART_FIELD_INIT(MainWindow, label_targetBatchSize  , lineEdit_batchSize     , Recipe, PropertyNames::Recipe::batchSize_l         , 2);
+   SMART_FIELD_INIT(MainWindow, label_finalVolume      , value_finalVolume      , Recipe, PropertyNames::Recipe::finalVolume_l       , 2);
+   SMART_FIELD_INIT(MainWindow, label_packagedVolume   , value_packagedVolume   , Recipe, PropertyNames::Recipe::packagedVolume_l    , 2);
+   SMART_FIELD_INIT(MainWindow, label_targetBoilSize   , value_preBoilSize      , Boil  , PropertyNames::Boil::preBoilSize_l         , 2);
+   SMART_FIELD_INIT(MainWindow, label_brewhouseEfficiency , lineEdit_brewhouseEfficiency , Recipe, PropertyNames::Recipe::brewhouseEfficiency_pct, 1);
+   SMART_FIELD_INIT(MainWindow, label_topUpPreFermentation, lineEdit_topUpPreFermentation, Recipe, PropertyNames::Recipe::topUpPreFermentation_l, 2);
+   SMART_FIELD_INIT(MainWindow, label_topUpPreBoil        , lineEdit_topUpPreBoil        , Recipe, PropertyNames::Recipe::topUpPreBoil_l        , 2);
+   SMART_FIELD_INIT(MainWindow, label_boilTime         , value_boilTime         , Boil  , PropertyNames::Boil::boilTime_mins         , 0);
+   SMART_FIELD_INIT(MainWindow, label_boilSg           , value_boilSg           , Recipe, PropertyNames::Recipe::boilGrav            , 3);
+   SMART_FIELD_INIT(MainWindow, label_endOfBoilSg      , value_endOfBoilSg      , Recipe, PropertyNames::Recipe::endOfBoilGravity_sg , 3);
    SMART_FIELD_INIT(MainWindow, label_totalFermentables, value_totalFermentables, Recipe, PropertyNames::Recipe::totalFermentables_kg, 2);
-   SMART_FIELD_INIT(MainWindow, label_grainsInMash   , value_grainsInMash  , Recipe, PropertyNames::Recipe::grainsInMash_kg, 2);
+   SMART_FIELD_INIT(MainWindow, label_grainsInMash     , value_grainsInMash     , Recipe, PropertyNames::Recipe::grainsInMash_kg     , 2);
 
    SMART_FIELD_INIT_NO_SF(MainWindow, label_og       , Recipe, PropertyNames::Recipe::og         );
    SMART_FIELD_INIT_NO_SF(MainWindow, label_fg       , Recipe, PropertyNames::Recipe::fg         );
@@ -1528,7 +1551,10 @@ void MainWindow::initialiseAndMakeVisible() {
    // set up the drag/drop parts
    this->setupDrops();
 
-   this->recipeWaterWidget->init();
+   this->recipeWaterWidget->init(*this->pimpl->m_miscEditor,
+                                 *this->pimpl->m_miscCatalog,
+                                 *this->pimpl->m_fermentableEditor,
+                                 *this->pimpl->m_fermentableCatalog);
 
    connect(&ObjectStoreTyped<BrewLog>::getInstance(),
            &ObjectStoreTyped<BrewLog>::signalObjectDeleted,
@@ -2005,9 +2031,9 @@ void MainWindow::setupActivate() {
 void MainWindow::setupTextEdit() {
    connect(this->lineEdit_name      , &QLineEdit::editingFinished,  this, &MainWindow::updateRecipeName);
    connect(this->lineEdit_batchSize , &SmartLineEdit::textModified, this, &MainWindow::updateRecipeBatchSize);
-   connect(this->lineEdit_efficiency, &SmartLineEdit::textModified, this, &MainWindow::updateRecipeEfficiency);
-   connect(this->lineEdit_topUpFv    , &SmartLineEdit::textModified, this, &MainWindow::updateRecipeTopUpFv);
-   connect(this->lineEdit_topUpKettle, &SmartLineEdit::textModified, this, &MainWindow::updateRecipeTopUpKettle);
+   connect(this->lineEdit_brewhouseEfficiency, &SmartLineEdit::textModified, this, &MainWindow::updateRecipeBrewhouseEfficiency);
+   connect(this->lineEdit_topUpPreFermentation, &SmartLineEdit::textModified, this, &MainWindow::updateRecipeTopUpPreFermentation);
+   connect(this->lineEdit_topUpPreBoil        , &SmartLineEdit::textModified, this, &MainWindow::updateRecipeTopUpPreBoil);
    return;
 }
 
@@ -2196,9 +2222,9 @@ void MainWindow::lockRecipe(int const state) {
    qWidget_styleBox->setEnabled(enabled);
    qWidget_equipmentBox->setEnabled(enabled);
    lineEdit_batchSize->setEnabled(enabled);
-   lineEdit_efficiency->setEnabled(enabled);
-   lineEdit_topUpFv->setEnabled(enabled);
-   lineEdit_topUpKettle->setEnabled(enabled);
+   lineEdit_brewhouseEfficiency->setEnabled(enabled);
+   lineEdit_topUpPreFermentation->setEnabled(enabled);
+   lineEdit_topUpPreBoil->setEnabled(enabled);
    checkBox_fgCalcUsesMash->setEnabled(enabled);
 
    // Locking (or unlocking) a recipe changes whether it can be deleted, so the Delete control may need to change too.
@@ -2285,21 +2311,22 @@ void MainWindow::showChanges(QMetaProperty* prop) {
    // May St. Stevens preserve me
    this->lineEdit_name      ->setText    (this->pimpl->m_recipeObs->name          ());
    this->lineEdit_batchSize ->setQuantity(this->pimpl->m_recipeObs->batchSize_l   ());
-   this->lineEdit_efficiency->setQuantity(this->pimpl->m_recipeObs->efficiency_pct());
-   this->lineEdit_topUpFv    ->setQuantity(this->pimpl->m_recipeObs->topUpFv_l    ());
-   this->lineEdit_topUpKettle->setQuantity(this->pimpl->m_recipeObs->topUpKettle_l());
+   this->lineEdit_brewhouseEfficiency->setQuantity(this->pimpl->m_recipeObs->brewhouseEfficiency_pct());
+   this->lineEdit_topUpPreFermentation->setQuantity(this->pimpl->m_recipeObs->topUpPreFermentation_l());
+   this->lineEdit_topUpPreBoil        ->setQuantity(this->pimpl->m_recipeObs->topUpPreBoil_l        ());
    // TODO: One day we'll want to do some work to properly handle no-boil recipes....
    std::optional<double> const boilSize = this->pimpl->m_recipeObs->boil() ? this->pimpl->m_recipeObs->boil()->preBoilSize_l() : std::nullopt;
    this->value_preBoilSize->setQuantity(boilSize);
    this->value_boilTime->setQuantity(this->pimpl->m_recipeObs->boil() ? this->pimpl->m_recipeObs->boil()->boilTime_mins() : 0.0);
    this->value_boilSg  ->setQuantity(this->pimpl->m_recipeObs->boilGrav());
+   this->pimpl->updateEndOfBoilGravity();
    this->value_totalFermentables->setQuantity(this->pimpl->m_recipeObs->totalFermentables_kg());
    this->value_grainsInMash     ->setQuantity(this->pimpl->m_recipeObs->grainsInMash_kg     ());
    this->lineEdit_name      ->setCursorPosition(0);
    this->lineEdit_batchSize ->setCursorPosition(0);
-   this->lineEdit_efficiency->setCursorPosition(0);
-   this->lineEdit_topUpFv    ->setCursorPosition(0);
-   this->lineEdit_topUpKettle->setCursorPosition(0);
+   this->lineEdit_brewhouseEfficiency->setCursorPosition(0);
+   this->lineEdit_topUpPreFermentation->setCursorPosition(0);
+   this->lineEdit_topUpPreBoil        ->setCursorPosition(0);
    this->checkBox_fgCalcUsesMash->setChecked(this->pimpl->m_recipeObs->fgCalcUsesMash());
 /*
    lineEdit_calcBatchSize->setText(this->pimpl->m_recipeObs);
@@ -2810,38 +2837,38 @@ void MainWindow::updateRecipeFgCalcUsesMash(bool const checked) {
    return;
 }
 
-void MainWindow::updateRecipeEfficiency() {
-   qDebug() << Q_FUNC_INFO << lineEdit_efficiency->getNonOptValue<double>();
+void MainWindow::updateRecipeBrewhouseEfficiency() {
+   qDebug() << Q_FUNC_INFO << lineEdit_brewhouseEfficiency->getNonOptValue<double>();
    if (!this->pimpl->m_recipeObs) {
       return;
    }
 
    Undoable::doOrRedoUpdate(*this->pimpl->m_recipeObs,
-                        TYPE_INFO(Recipe, efficiency_pct),
-                        lineEdit_efficiency->getNonOptValue<double>(),
-                        tr("Change Recipe Efficiency"));
+                        TYPE_INFO(Recipe, brewhouseEfficiency_pct),
+                        lineEdit_brewhouseEfficiency->getNonOptValue<double>(),
+                        tr("Change Brewhouse Efficiency"));
    return;
 }
 
-void MainWindow::updateRecipeTopUpFv() {
+void MainWindow::updateRecipeTopUpPreFermentation() {
    if (!this->pimpl->m_recipeObs) {
       return;
    }
    Undoable::doOrRedoUpdate(*this->pimpl->m_recipeObs,
-                            TYPE_INFO(Recipe, topUpFv_l),
-                            lineEdit_topUpFv->getOptCanonicalQty(),
-                            tr("Change Fermenter Top-Up"));
+                            TYPE_INFO(Recipe, topUpPreFermentation_l),
+                            lineEdit_topUpPreFermentation->getOptCanonicalQty(),
+                            tr("Change Pre-Fermentation Top-Up"));
    return;
 }
 
-void MainWindow::updateRecipeTopUpKettle() {
+void MainWindow::updateRecipeTopUpPreBoil() {
    if (!this->pimpl->m_recipeObs) {
       return;
    }
    Undoable::doOrRedoUpdate(*this->pimpl->m_recipeObs,
-                            TYPE_INFO(Recipe, topUpKettle_l),
-                            lineEdit_topUpKettle->getOptCanonicalQty(),
-                            tr("Change Kettle Top-Up"));
+                            TYPE_INFO(Recipe, topUpPreBoil_l),
+                            lineEdit_topUpPreBoil->getOptCanonicalQty(),
+                            tr("Change Pre-Boil Top-Up"));
    return;
 }
 
@@ -3124,7 +3151,7 @@ std::shared_ptr<Recipe> MainWindow::createRecipe(NewRecipeChoices const & choice
    // Set the following stuff so everything appears nice
    // and the calculations don't divide by zero... things like that.
    newRec ->setBatchSize_l   (PersistentSettings::value_ck(PersistentSettings::Names::defaultBatchSize_l   , Recipe::default_batchSize_l).toDouble());
-   newRec ->setEfficiency_pct(PersistentSettings::value_ck(PersistentSettings::Names::defaultEfficiency_pct, Recipe::default_efficiency_pct).toDouble());
+   newRec ->setBrewhouseEfficiency_pct(PersistentSettings::value_ck(PersistentSettings::Names::defaultBrewhouseEfficiency_pct, Recipe::default_brewhouseEfficiency_pct).toDouble());
    if (newBoil) {
       newBoil->setPreBoilSize_l (PersistentSettings::value_ck(PersistentSettings::Names::defaultPreBoilSize_l , Boil::default_preBoilSize_l).toDouble());
       newBoil->setBoilTime_mins (PersistentSettings::value_ck(PersistentSettings::Names::defaultBoilTime_mins , Boil::default_boilTime_mins).toDouble());

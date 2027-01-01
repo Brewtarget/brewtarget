@@ -23,7 +23,7 @@
      <item row="1" column="1" colspan="5">
       <widget class="QLabel" name="label_instructions">
        <property name="text">
-        <string>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG in the boil.</string>
+        <string>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG.</string>
        </property>
        <property name="wordWrap">
         <bool>true</bool>
@@ -36,7 +36,7 @@
         <cstring>infoButton_instructions</cstring>
        </property>
        <property name="text">
-        <string>NB: this tool makes the assumption that you are not going to add any water post boil.</string>
+        <string>Take the gravity and volume after adding any pre-boil top-up water, and after stirring it in well.  The tool allows for what the boil evaporates, for wort left behind in the kettle, and for any extract or sugar in the recipe that you have not added yet.</string>
        </property>
        <property name="wordWrap">
         <bool>true</bool>
@@ -158,7 +158,28 @@
      <item row="11" column="2">
       <widget class="SmartLineEdit" name="lineEdit_preBoilVolume">
        <property name="toolTip">
-        <string>Measured pre-boil volume</string>
+        <string>Measured pre-boil volume (including any pre-boil top-up water)</string>
+       </property>
+      </widget>
+     </item>
+
+     <item row="12" column="1">
+      <widget class="SmartLabel" name="label_topUpPreFermentation">
+       <property name="contextMenuPolicy">
+        <enum>Qt::CustomContextMenu</enum>
+       </property>
+       <property name="text">
+        <string>Pre-fermentation top-up water</string>
+       </property>
+       <property name="buddy">
+        <cstring>lineEdit_topUpPreFermentation</cstring>
+       </property>
+      </widget>
+     </item>
+     <item row="12" column="2">
+      <widget class="SmartLineEdit" name="lineEdit_topUpPreFermentation">
+       <property name="toolTip">
+        <string>Water you are planning to add after the boil and before fermentation.  From current recipe, but you can change it here</string>
        </property>
       </widget>
      </item>
@@ -225,6 +246,30 @@
          </layout>
         </item>
         <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_endOfBoilGravity">
+          <item>
+           <widget class="SmartLabel" name="label_endOfBoilGravity">
+            <property name="contextMenuPolicy">
+             <enum>Qt::CustomContextMenu</enum>
+            </property>
+            <property name="text">
+             <string>End-of-Boil Gravity</string>
+            </property>
+            <property name="buddy">
+             <cstring>value_endOfBoilGravity</cstring>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="SmartValueDisplay" name="value_endOfBoilGravity">
+            <property name="toolTip">
+             <string>What the gravity in the kettle should be at the end of the boil, before adding the pre-fermentation top-up water</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
          <layout class="QHBoxLayout" name="horizontalLayout_changeBoilVolume2">
           <item>
            <widget class="SmartLabel" name="label_finalBatchSize">
@@ -242,7 +287,7 @@
           <item>
            <widget class="SmartValueDisplay" name="value_finalBatchSize">
             <property name="toolTip">
-             <string>Estimated batch size after correction</string>
+             <string>Estimated amount of wort in the fermenter after correction</string>
             </property>
            </widget>
           </item>
@@ -254,7 +299,7 @@
      </item>
 
      <item row="19" column="1" colspan="4">
-      <widget class="QLabel" name="label_remediesSeparator">
+      <widget class="QLabel" name="label_remediesSeparator1">
        <property name="text">
         <string>-- OR --</string>
        </property>
@@ -265,37 +310,155 @@
      </item>
 
      <item row="21" column="1" colspan="4">
+      <widget class="QGroupBox" name="groupBox_changeTopUp">
+       <property name="title">
+        <string>Remedy: Change Pre-Fermentation Top-Up Water</string>
+       </property>
+       <layout class="QVBoxLayout" name="verticalLayout_changeTopUp">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_changeTopUp">
+          <item>
+           <widget class="SmartLabel" name="label_changeTopUp">
+            <property name="contextMenuPolicy">
+             <enum>Qt::CustomContextMenu</enum>
+            </property>
+            <property name="text">
+             <string>Total to Add</string>
+            </property>
+            <property name="buddy">
+             <cstring>value_changeTopUp</cstring>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="SmartValueDisplay" name="value_changeTopUp">
+            <property name="toolTip">
+             <string>Amount of water to add before fermentation, instead of what you had planned</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_changeTopUpBatchSize">
+          <item>
+           <widget class="SmartLabel" name="label_changeTopUpBatchSize">
+            <property name="contextMenuPolicy">
+             <enum>Qt::CustomContextMenu</enum>
+            </property>
+            <property name="text">
+             <string>Final Batch Size</string>
+            </property>
+            <property name="buddy">
+             <cstring>value_changeTopUpBatchSize</cstring>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="SmartValueDisplay" name="value_changeTopUpBatchSize">
+            <property name="toolTip">
+             <string>Estimated amount of wort in the fermenter after correction</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+     </item>
+
+     <item row="23" column="1" colspan="4">
+      <widget class="QLabel" name="label_remediesSeparator2">
+       <property name="text">
+        <string>-- OR --</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignCenter</set>
+       </property>
+      </widget>
+     </item>
+
+     <item row="25" column="1" colspan="4">
       <widget class="QGroupBox" name="groupBox_addSugarOrDme">
        <property name="title">
         <string>Remedy: Add Sugar or DME</string>
        </property>
-       <layout class="QHBoxLayout" name="horizontalLayout_addSugarOrDme1">
+       <layout class="QVBoxLayout" name="verticalLayout_addSugarOrDme">
         <item>
-         <widget class="SmartLabel" name="label_addSugarOrDme">
-          <property name="contextMenuPolicy">
-           <enum>Qt::CustomContextMenu</enum>
-          </property>
-          <property name="text">
-           <string>Amount To Add</string>
-          </property>
-          <property name="buddy">
-           <cstring>value_addSugarOrDme</cstring>
-          </property>
-         </widget>
+         <layout class="QHBoxLayout" name="horizontalLayout_addSugar">
+          <item>
+           <widget class="SmartLabel" name="label_addSugar">
+            <property name="contextMenuPolicy">
+             <enum>Qt::CustomContextMenu</enum>
+            </property>
+            <property name="text">
+             <string>Amount of Sugar</string>
+            </property>
+            <property name="buddy">
+             <cstring>value_addSugar</cstring>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="SmartValueDisplay" name="value_addSugar">
+            <property name="toolTip">
+             <string>Amount of table sugar (sucrose) to add to the boil, if not using DME</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
         </item>
         <item>
-         <widget class="SmartValueDisplay" name="value_addSugarOrDme">
-          <property name="toolTip">
-           <string>Amount of Sugar or DME to add to the boil</string>
-          </property>
-         </widget>
+         <layout class="QHBoxLayout" name="horizontalLayout_addDme">
+          <item>
+           <widget class="SmartLabel" name="label_addDme">
+            <property name="contextMenuPolicy">
+             <enum>Qt::CustomContextMenu</enum>
+            </property>
+            <property name="text">
+             <string>OR Amount of DME</string>
+            </property>
+            <property name="buddy">
+             <cstring>value_addDme</cstring>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="SmartValueDisplay" name="value_addDme">
+            <property name="toolTip">
+             <string>Amount of dry malt extract to add to the boil, if not using sugar</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
         </item>
-
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_addSugarOrDmeBatchSize">
+          <item>
+           <widget class="SmartLabel" name="label_addSugarOrDmeBatchSize">
+            <property name="contextMenuPolicy">
+             <enum>Qt::CustomContextMenu</enum>
+            </property>
+            <property name="text">
+             <string>Final Batch Size</string>
+            </property>
+            <property name="buddy">
+             <cstring>value_addSugarOrDmeBatchSize</cstring>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="SmartValueDisplay" name="value_addSugarOrDmeBatchSize">
+            <property name="toolTip">
+             <string>Estimated amount of wort in the fermenter after correction</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
        </layout>
       </widget>
-
      </item>
-
 
     </layout>
    </item>

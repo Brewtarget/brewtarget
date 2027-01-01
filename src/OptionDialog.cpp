@@ -704,7 +704,13 @@ public:
 
       this->retranslateLanguageComboBox();
       this->retranslateUnitsTab();
+      this->setBrewhouseEfficiencyToolTip();
 
+      return;
+   }
+
+   void setBrewhouseEfficiencyToolTip() {
+      this->m_self.label_defaultBrewhouseEfficiency->setToolTip(Recipe::explanationOfBrewhouseEfficiency());
       return;
    }
 
@@ -858,9 +864,9 @@ public:
          PersistentSettings::value_ck(PersistentSettings::Names::defaultBoilTime_mins,
                                       QVariant::fromValue(Boil::default_boilTime_mins)).toDouble()
       );
-      this->m_self.lineEdit_defaultEfficiency->setQuantity(
-         PersistentSettings::value_ck(PersistentSettings::Names::defaultEfficiency_pct,
-                                      QVariant::fromValue(Recipe::default_efficiency_pct)).toDouble()
+      this->m_self.lineEdit_defaultBrewhouseEfficiency->setQuantity(
+         PersistentSettings::value_ck(PersistentSettings::Names::defaultBrewhouseEfficiency_pct,
+                                      QVariant::fromValue(Recipe::default_brewhouseEfficiency_pct)).toDouble()
       );
       this->m_self.checkBox_defaultFgCalcUsesMash->setChecked(Recipe::defaultFgCalcUsesMash());
 
@@ -879,8 +885,8 @@ public:
                                     this->m_self.lineEdit_defaultPreBoilSize_l->getNonOptCanonicalAmt().quantity);
       PersistentSettings::insert_ck(PersistentSettings::Names::defaultBoilTime_mins,
                                     this->m_self.lineEdit_defaultBoilTime->getNonOptCanonicalAmt().quantity);
-      PersistentSettings::insert_ck(PersistentSettings::Names::defaultEfficiency_pct,
-                                    this->m_self.lineEdit_defaultEfficiency->getNonOptValue<double>());
+      PersistentSettings::insert_ck(PersistentSettings::Names::defaultBrewhouseEfficiency_pct,
+                                    this->m_self.lineEdit_defaultBrewhouseEfficiency->getNonOptValue<double>());
       PersistentSettings::insert_ck(PersistentSettings::Names::defaultFgCalcUsesMash,
                                     this->m_self.checkBox_defaultFgCalcUsesMash->isChecked());
       return;
@@ -975,7 +981,8 @@ OptionDialog::OptionDialog(QWidget * parent) :
    SMART_FIELD_INIT_FS(OptionDialog, label_defaultPreBoilSize_l, lineEdit_defaultPreBoilSize_l, double, Measurement::PhysicalQuantity::Volume, 2);
    SMART_FIELD_INIT_FS(OptionDialog, label_defaultBoilTime     , lineEdit_defaultBoilTime     , double, Measurement::PhysicalQuantity::Time  , 0);
    SMART_FIELD_INIT_FS(OptionDialog, label_boilingPoint        , lineEdit_boilingPoint        , double, Measurement::PhysicalQuantity::Temperature, 1);
-   SMART_FIELD_INIT   (OptionDialog, label_defaultEfficiency   , lineEdit_defaultEfficiency   , Recipe, PropertyNames::Recipe::efficiency_pct, 1);
+   SMART_FIELD_INIT   (OptionDialog, label_defaultBrewhouseEfficiency , lineEdit_defaultBrewhouseEfficiency , Recipe, PropertyNames::Recipe::brewhouseEfficiency_pct, 1);
+   this->pimpl->setBrewhouseEfficiencyToolTip();
 
    // populate the combo boxes on the logging tab
    BT_COMBO_BOX_INIT_FS(OptionDialog, comboBox_loggingLevel, Logging::level);

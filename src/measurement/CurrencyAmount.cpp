@@ -41,11 +41,12 @@ namespace {
       //
       if (!symbolOrCode.isEmpty()) {
          //
-         // If it's 3 characters long, let's see if it's an ISO code
+         // If it's 3 characters long, let's see if it's an ISO code.  We don't mind if the user typed it in lower case.
          //
          if (symbolOrCode.length() == 3) {
-            CurrencyInfo const * returnValue = CurrencyInfo::getFromIsoAlphabeticCode(symbolOrCode);
-            if (returnValue->m_isoAlphabeticCode == symbolOrCode) {
+            QString const isoCode = symbolOrCode.toUpper();
+            CurrencyInfo const * returnValue = CurrencyInfo::getFromIsoAlphabeticCode(isoCode);
+            if (returnValue->m_isoAlphabeticCode == isoCode) {
                // We have a match, so we're done.
                return returnValue;
             }
@@ -320,7 +321,8 @@ CurrencyInfo const * CurrencyInfo::getFromIsoAlphabeticCode(QString const & isoA
                                                        return lhs.m_isoAlphabeticCode < rhs.m_isoAlphabeticCode;
                                                     });
 
-   if (isoAlphabeticCode == lowerBound->m_isoAlphabeticCode) {
+   // We might be searching for something that sorts after everything in the list (eg "eur" or "ZZZ")
+   if (lowerBound != currencyInfos.end() && isoAlphabeticCode == lowerBound->m_isoAlphabeticCode) {
       // Funny syntax here is because we have to convert an iterator to an object and then return its address
       return &(*lowerBound);
    }

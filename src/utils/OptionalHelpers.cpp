@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * utils/OptionalHelpers.cpp is part of Brewtarget, and is copyright the following authors 2023-2026:
+ * utils/OptionalHelpers.cpp is part of Brewtarget, and is copyright the following authors 2023-2027:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -32,6 +32,11 @@ void Optional::removeOptionalWrapper(QVariant & propertyValue, TypeInfo const & 
    if (typeInfo.typeIndex == TypeInfo::Index::UnsignedInt) { removeOptionalWrapper<unsigned int>(propertyValue, hasValue); return; }
    if (typeInfo.typeIndex == TypeInfo::Index::Bool       ) { removeOptionalWrapper<bool        >(propertyValue, hasValue); return; }
    if (typeInfo.typeIndex == TypeInfo::Index::QDate      ) { removeOptionalWrapper<QDate       >(propertyValue, hasValue); return; }
+   if (typeInfo.typeIndex == TypeInfo::Index::MeasurementAmount) {
+      // Eg Yeast::packetSize
+      removeOptionalWrapper<Measurement::Amount>(propertyValue, hasValue);
+      return;
+   }
 
    // If the native type is an enum, then the QVariant should actually contain an int
    if (typeInfo.isEnum() && propertyValue.canConvert<std::optional<int>>()) {

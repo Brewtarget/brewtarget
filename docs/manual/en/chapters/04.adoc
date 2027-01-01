@@ -133,9 +133,9 @@ The options for snapshots, which are described in Chapter 2:
 
 === Default Values
 
-Values to start with when you create a new recipe: *Batch Size*, *Pre-Boil Size*, *Boil Time* and *Efficiency*.  They
-make no difference to existing recipes.  When you choose the equipment for a recipe, {app-name} offers to take the
-batch size and pre-boil size from the equipment instead (see Chapter 1).
+Values to start with when you create a new recipe: *Batch Size*, *Pre-Boil Size*, *Boil Time* and *Brewhouse
+Efficiency*.  They make no difference to existing recipes.  When you choose the equipment for a recipe, {app-name}
+offers to take the batch size and pre-boil size from the equipment instead (see Chapter 1).
 
 The tick box at the bottom says whether new recipes, and recipes you import, use the mash profile when estimating the
 final gravity.  If ticked, a mash at a higher temperature, which leaves more unfermentable sugars, gives a higher FG.

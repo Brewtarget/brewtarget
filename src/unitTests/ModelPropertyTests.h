@@ -1,5 +1,5 @@
 /*======================================================================================================================
- * unitTests/ModelPropertyTests.h is part of Brewtarget, and is copyright the following authors 2026:
+ * unitTests/ModelPropertyTests.h is part of Brewtarget, and is copyright the following authors 2026-2027:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -46,6 +46,12 @@ private slots:
     *        because it is how we detect duplicates on import.)
     */
    void testComparison();
+
+   /**
+    * \brief For each property, check that, when merging two objects that differ only in that property, we notice the
+    *        difference and can use either value
+    */
+   void testMerging();
 
    //! \brief For each property, check that its value is copied by the copy constructor
    void testCopying();

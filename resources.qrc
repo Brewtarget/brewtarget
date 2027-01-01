@@ -1,6 +1,6 @@
 <!DOCTYPE RCC>
 <!--
- * resources.qrc is part of Brewtarget, and is copyright the following authors 2009-2026:
+ * resources.qrc is part of Brewtarget, and is copyright the following authors 2009-2027:
  *   • Aidan Roberts <aidanr67@gmail.com>
  *   • Idar Lund <idarlund@gmail.com>
  *   • Mark de Wever <koraq@xs4all.nl>
@@ -82,6 +82,7 @@
       <file alias="images/help-contents.png"         >images/help-contents.png</file>
       <file alias="images/hydrometer.svg"            >images/hydrometer.svg</file>
       <file alias="images/iconAlcoholPct.svg"        >images/iconAlcoholPct.svg</file>
+      <file alias="images/iconAssumeAlwaysOnHand.svg">images/iconAssumeAlwaysOnHand.svg</file>
       <file alias="images/iconBoil.svg"              >images/iconBoil.svg</file>
       <file alias="images/iconBrewReadyBeers.svg"    >images/iconBrewReadyBeers.svg</file>
       <file alias="images/iconTrafficLightAmber.svg" >images/iconTrafficLightAmber.svg</file>
@@ -92,6 +93,7 @@
       <file alias="images/iconGravityCorrection.svg" >images/iconGravityCorrection.svg</file>
       <file alias="images/iconInventory.svg"         >images/iconInventory.svg</file>
       <file alias="images/iconMash.svg"              >images/iconMash.svg</file>
+      <file alias="images/iconMerge.svg"             >images/iconMerge.svg</file>
       <file alias="images/iconNewStockPurchase.svg"  >images/iconNewStockPurchase.svg</file>
       <file alias="images/iconSalt.svg"              >images/iconSalt.svg</file>
       <file alias="images/iconSearch.svg"            >images/iconSearch.svg</file>
@@ -109,6 +111,7 @@
       <file alias="images/smallHop.svg"              >images/smallHop.svg</file>
       <file alias="images/smallInfo.svg"             >images/smallInfo.svg</file>
       <file alias="images/smallKettle.svg"           >images/smallKettle.svg</file>
+      <file alias="images/smallMerge.svg"            >images/smallMerge.svg</file>
       <file alias="images/smallMinus.svg"            >images/smallMinus.svg</file>
       <file alias="images/smallOutArrow.svg"         >images/smallOutArrow.svg</file>
       <file alias="images/smallPin.svg"              >images/smallPin.svg</file>
