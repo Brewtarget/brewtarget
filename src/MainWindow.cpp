@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * MainWindow.cpp is part of Brewtarget, and is copyright the following authors 2009-2026:
+ * MainWindow.cpp is part of Brewtarget, and is copyright the following authors 2009-2027:
  *   • Aidan Roberts <aidanr67@gmail.com>
  *   • A.J. Drobnich <aj.drobnich@gmail.com>
  *   • Brian Rower <brian.rower@gmail.com>
@@ -1551,7 +1551,10 @@ void MainWindow::initialiseAndMakeVisible() {
    // set up the drag/drop parts
    this->setupDrops();
 
-   this->recipeWaterWidget->init();
+   this->recipeWaterWidget->init(*this->pimpl->m_miscEditor,
+                                 *this->pimpl->m_miscCatalog,
+                                 *this->pimpl->m_fermentableEditor,
+                                 *this->pimpl->m_fermentableCatalog);
 
    connect(&ObjectStoreTyped<BrewLog>::getInstance(),
            &ObjectStoreTyped<BrewLog>::signalObjectDeleted,

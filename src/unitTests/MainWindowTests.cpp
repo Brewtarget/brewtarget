@@ -44,10 +44,14 @@
 #include <QtTest/QtTest>
 
 #include "BrewLogWidget.h"
+#include "catalogs/FermentableCatalog.h"
 #include "catalogs/HopCatalog.h"
+#include "catalogs/MiscCatalog.h"
 #include "config.h"
 #include "database/ObjectStoreWrapper.h"
+#include "editors/FermentableEditor.h"
 #include "editors/HopEditor.h"
+#include "editors/MiscEditor.h"
 #include "editors/WaterEditor.h"
 #include "Localization.h"
 #include "MainWindow.h"
@@ -623,8 +627,13 @@ void MainWindowTests::testMergeOnWaterTab() {
    recipe->setWaterBase  (toRemove);
    recipe->setWaterTarget(target  );
 
+   // We can't use MainWindow's editors etc, as they don't exist until MainWindow::initialiseAndMakeVisible is called
+   MiscEditor         miscEditor;
+   MiscCatalog        miscCatalog{&MainWindow::instance()};
+   FermentableEditor  fermentableEditor;
+   FermentableCatalog fermentableCatalog{&MainWindow::instance()};
    RecipeWaterWidget widget;
-   widget.init();
+   widget.init(miscEditor, miscCatalog, fermentableEditor, fermentableCatalog);
    widget.setRecipe(recipe.get());
    QCOMPARE(widget.combo_waterBase  ->getItem()->key(), toRemove->key());
    QCOMPARE(widget.combo_waterTarget->getItem()->key(), target  ->key());

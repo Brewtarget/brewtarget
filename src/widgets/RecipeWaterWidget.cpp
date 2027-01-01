@@ -32,13 +32,14 @@
 #include <QUndoStack>
 #include <QVector>
 
-#include "MainWindow.h"
 #include "WaterAutoAdjuster.h"
 #include "calculations/ColorMethods.h"
 #include "calculations/Algorithms.h"
 #include "catalogs/FermentableCatalog.h"
 #include "catalogs/MiscCatalog.h"
 #include "database/ObjectStoreWrapper.h"
+#include "editors/FermentableEditor.h"
+#include "editors/MiscEditor.h"
 #include "editors/WaterEditor.h"
 #include "measurement/PhysicalConstants.h"
 #include "measurement/Unit.h"
@@ -335,13 +336,14 @@ RecipeWaterWidget::RecipeWaterWidget(QWidget* parent) :
 
 RecipeWaterWidget::~RecipeWaterWidget() = default;
 
-void RecipeWaterWidget::init() {
-   MainWindow const & mainWindow{MainWindow::instance()};
-
-   this->pimpl->m_miscAdditionsVeriTable.setup(this->tableView_waterAgents, &mainWindow.getEditor<Misc>());
+void RecipeWaterWidget::init(MiscEditor         & miscEditor,
+                             MiscCatalog        & miscCatalog,
+                             FermentableEditor  & fermentableEditor,
+                             FermentableCatalog & fermentableCatalog) {
+   this->pimpl->m_miscAdditionsVeriTable.setup(this->tableView_waterAgents, &miscEditor);
    this->pimpl->m_miscAdditionsVeriTable.setSortColumn(RecipeAdditionMiscTableModel::ColumnIndex::Name);
 
-   this->pimpl->m_fermentableAdditionsVeriTable.setup(this->tableView_acidMalts, &mainWindow.getEditor<Fermentable>());
+   this->pimpl->m_fermentableAdditionsVeriTable.setup(this->tableView_acidMalts, &fermentableEditor);
    this->pimpl->m_fermentableAdditionsVeriTable.setSortColumn(RecipeAdditionFermentableTableModel::ColumnIndex::Name);
 
    this->pimpl->m_miscAdditionsVeriTable.m_sortFilterProxyModel->setAdditionalFilter(
@@ -393,16 +395,16 @@ void RecipeWaterWidget::init() {
            &RecipeAdditionMiscTableModel::newTotals,
            this,
            &RecipeWaterWidget::newTotals   );
-   connect(pushButton_addWaterAgent   , &QAbstractButton::clicked, &mainWindow.getCatalog<Misc>(), &QWidget::show  );
-   connect(pushButton_removeWaterAgent, &QAbstractButton::clicked, this                          , &RecipeWaterWidget::removeSelectedWaterAdjustments );
+   connect(pushButton_addWaterAgent   , &QAbstractButton::clicked, &miscCatalog, &QWidget::show  );
+   connect(pushButton_removeWaterAgent, &QAbstractButton::clicked, this        , &RecipeWaterWidget::removeSelectedWaterAdjustments );
 
 // ¥¥¥¥¥¥ TODO: Make this work!
 //   connect(this->pimpl->m_fermentableAdditionsVeriTable.m_tableModel.get(),
 //           &RecipeAdditionFermentableTableModel::newTotals,
 //           this,
 //           &RecipeWaterWidget::newTotals   );
-   connect(pushButton_addAcidMalt   , &QAbstractButton::clicked, &mainWindow.getCatalog<Fermentable>(), &QWidget::show  );
-   connect(pushButton_removeAcidMalt, &QAbstractButton::clicked, this                                 , &RecipeWaterWidget::removeSelectedAcidMalts );
+   connect(pushButton_addAcidMalt   , &QAbstractButton::clicked, &fermentableCatalog, &QWidget::show  );
+   connect(pushButton_removeAcidMalt, &QAbstractButton::clicked, this               , &RecipeWaterWidget::removeSelectedAcidMalts );
 
    return;
 }
