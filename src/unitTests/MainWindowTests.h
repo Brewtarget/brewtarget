@@ -1,5 +1,5 @@
 /*======================================================================================================================
- * unitTests/MainWindowTests.h is part of Brewtarget, and is copyright the following authors 2026:
+ * unitTests/MainWindowTests.h is part of Brewtarget, and is copyright the following authors 2026-2027:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -58,6 +58,17 @@ private slots:
     *        \c RecipeAdditionYeast::cellCountBillions (total viable cells pitched)
     */
    void testPitchRateCalculator();
+
+   /**
+    * \brief Check that, when we merge items, any editors showing them do something sensible, and it's no longer possible to
+    *        undo earlier changes.  (See \c MergeTests for tests of the merge itself.)
+    */
+   void testMergeWithEditors();
+
+   /**
+    * \brief Check that the water tab is updated if its recipe starts using a different water (eg because of a merge)
+    */
+   void testMergeOnWaterTab();
 };
 
 #endif

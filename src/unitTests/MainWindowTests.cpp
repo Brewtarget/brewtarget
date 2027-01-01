@@ -1,5 +1,5 @@
 /*======================================================================================================================
- * unitTests/MainWindowTests.cpp is part of Brewtarget, and is copyright the following authors 2026:
+ * unitTests/MainWindowTests.cpp is part of Brewtarget, and is copyright the following authors 2026-2027:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -19,41 +19,56 @@
 #include <utility>
 
 #include <QAction>
+#include <QApplication>
+#include <QCheckBox>
 #include <QChar>
 #include <QCoreApplication>
 #include <QDir>
 #include <QEvent>
 #include <QFile>
 #include <QHash>
+#include <QItemSelectionModel>
 #include <QKeySequence>
 #include <QLabel>
 #include <QList>
 #include <QMap>
 #include <QMenu>
 #include <QMenuBar>
+#include <QMessageBox>
 #include <QString>
 #include <QStringList>
+#include <QTableView>
+#include <QTimer>
 #include <QTranslator>
 #include <QXmlStreamReader>
 #include <QtTest/QtTest>
 
 #include "BrewLogWidget.h"
+#include "catalogs/HopCatalog.h"
 #include "config.h"
 #include "database/ObjectStoreWrapper.h"
+#include "editors/HopEditor.h"
+#include "editors/WaterEditor.h"
 #include "Localization.h"
 #include "MainWindow.h"
 #include "measurement/Amount.h"
 #include "measurement/Unit.h"
 #include "model/BrewLog.h"
 #include "model/Fermentable.h"
+#include "model/Hop.h"
 #include "model/Recipe.h"
 #include "model/RecipeAdditionFermentable.h"
 #include "model/RecipeAdditionYeast.h"
+#include "model/Water.h"
 #include "model/Yeast.h"
+#include "tools/MergeDialog.h"
 #include "tools/PitchDialog.h"
+#include "undoRedo/Undoable.h"
 #include "unitTests/TestData.h"
 #include "unitTests/TestRegistry.h"
 #include "utils/FuzzyCompare.h"
+#include "utils/NamedEntityMerge.h"
+#include "widgets/RecipeWaterWidget.h"
 
 REGISTER_TEST_CLASS(MainWindowTests)
 
@@ -500,5 +515,139 @@ void MainWindowTests::testPitchRateCalculator() {
    text = recalculate();
    QVERIFY2(text.contains("that is 4 packet(s)."), qPrintable(text));
    QVERIFY2(text.contains("115 billion cells"), qPrintable(text));
+   return;
+}
+
+void MainWindowTests::testMergeWithEditors() {
+   auto older = std::make_shared<Hop>("Test Merge Editors (1)");
+   auto newer = std::make_shared<Hop>("Test Merge Editors (2)");
+   for (auto hop : {older, newer}) {
+      ObjectStoreWrapper::insert(hop);
+   }
+   older->setAlpha_pct(5.0);
+   older->setNotes("Notes from older");
+
+   HopEditor editorForOlder;
+   HopEditor editorForNewer;
+   editorForOlder.setEditItem(older);
+   editorForNewer.setEditItem(newer);
+   editorForOlder.show();
+   editorForNewer.show();
+
+   Undoable::doOrRedoUpdate(*newer, TYPE_INFO(Hop, alpha_pct), 6.0, "Test change");
+   QVERIFY(Undoable::getStack().canUndo());
+
+   HopCatalog catalog{&MainWindow::instance()};
+   auto * tableView = catalog.findChild<QTableView *>();
+   QVERIFY(tableView);
+   auto const selectHops = [&tableView]() {
+      int numSelected = 0;
+      tableView->clearSelection();
+      for (int row = 0; row < tableView->model()->rowCount(); ++row) {
+         QModelIndex const index = tableView->model()->index(row, static_cast<int>(HopTableModel::ColumnIndex::Name));
+         if (index.data().toString().startsWith("Test Merge Editors")) {
+            tableView->selectionModel()->select(index, QItemSelectionModel::Select | QItemSelectionModel::Rows);
+            ++numSelected;
+         }
+      }
+      return numSelected;
+   };
+   QCOMPARE(selectHops(), 2);
+
+   // The merge shows modal dialogs, so we need something to respond to them
+   int numWarnings     = 0;
+   int numMergeDialogs = 0;
+   QTimer timer;
+   connect(&timer, &QTimer::timeout, &timer, [&]() {
+      for (QWidget * widget : QApplication::topLevelWidgets()) {
+         if (!widget->isVisible()) {
+            continue;
+         }
+         if (auto * messageBox = qobject_cast<QMessageBox *>(widget)) {
+            ++numWarnings;
+            messageBox->accept();
+         } else if (auto * mergeDialog = qobject_cast<MergeDialog *>(widget)) {
+            ++numMergeDialogs;
+            mergeDialog->findChild<QCheckBox *>()->setChecked(true);
+            mergeDialog->accept();
+         }
+      }
+      return;
+   });
+   timer.start(50);
+
+   // If there are unsaved changes, we should not do anything
+   QString const notes = editorForOlder.textEdit_notes->toPlainText();
+   editorForOlder.textEdit_notes->setPlainText("Unsaved");
+   QVERIFY(editorForOlder.hasUnsavedChanges());
+   catalog.mergeSelected();
+   QCOMPARE(numWarnings    , 1);
+   QCOMPARE(numMergeDialogs, 0);
+   QVERIFY(!older->deleted());
+   QVERIFY(!newer->deleted());
+   QVERIFY(Undoable::getStack().canUndo());
+   QCOMPARE(editorForOlder.textEdit_notes->toPlainText(), QString{"Unsaved"});
+
+   // Once they're gone, it should work, and the editor for the hop that was deleted should close
+   editorForOlder.textEdit_notes->setPlainText(notes);
+   editorForOlder.refresh();
+   catalog.mergeSelected();
+   timer.stop();
+   QCOMPARE(numWarnings    , 1);
+   QCOMPARE(numMergeDialogs, 1);
+   QVERIFY( older->deleted());
+   QVERIFY(!newer->deleted());
+   QCOMPARE(selectHops(), 1);
+   QVERIFY(!editorForOlder.isVisible());
+   QVERIFY( editorForNewer.isVisible());
+   QVERIFY(!editorForNewer.hasUnsavedChanges());
+   QCOMPARE(newer->notes(), QString{"Notes from older"});
+   QCOMPARE(editorForNewer.textEdit_notes->toPlainText(), QString{"Notes from older"});
+   QCOMPARE(newer->alpha_pct(), 6.0);
+
+   QVERIFY(!Undoable::getStack().canUndo());
+   QVERIFY(!Undoable::getStack().canRedo());
+   QVERIFY(!MainWindow::instance().actionUndo->isEnabled());
+   return;
+}
+
+void MainWindowTests::testMergeOnWaterTab() {
+   auto toKeep   = std::make_shared<Water>("Test Merge Water Tab - Keep"  );
+   auto toRemove = std::make_shared<Water>("Test Merge Water Tab - Remove");
+   auto target   = std::make_shared<Water>("Test Merge Water Tab - Target");
+   for (auto water : {toKeep, toRemove, target}) {
+      ObjectStoreWrapper::insert(water);
+   }
+   auto recipe = std::make_shared<Recipe>("Test Merge Water Tab");
+   ObjectStoreWrapper::insert(recipe);
+   recipe->setWaterBase  (toRemove);
+   recipe->setWaterTarget(target  );
+
+   RecipeWaterWidget widget;
+   widget.init();
+   widget.setRecipe(recipe.get());
+   QCOMPARE(widget.combo_waterBase  ->getItem()->key(), toRemove->key());
+   QCOMPARE(widget.combo_waterTarget->getItem()->key(), target  ->key());
+
+   QVERIFY(NamedEntityMerge::merge<Water>({toKeep, toRemove}));
+   QCOMPARE(widget.combo_waterBase  ->getItem()->key(), toKeep->key());
+   QCOMPARE(widget.combo_waterTarget->getItem()->key(), target->key());
+
+   // The "Edit" button shows the editor without first telling it which water to edit, so check it has the right one
+   widget.pushButton_editBaseProfile->click();
+   QVERIFY( ItemEditor::findAllEditing(*toKeep  ).size() == 1);
+   QVERIFY( ItemEditor::findAllEditing(*toRemove).isEmpty());
+
+   //
+   // Clearing the undo history, as we do after a merge, should not make us say that an auto-adjust was undone.  (This
+   // recipe doesn't have enough in it to be adjusted, but turning on keep in sync is still something that can be undone.)
+   //
+   Undoable::clearStack();
+   widget.checkBox_keptInSync->click();
+   QVERIFY(Undoable::getStack().canUndo());
+   QString const message = widget.label_autoAdjustInfo->text();
+   QVERIFY(!message.isEmpty());
+   Undoable::clearStack();
+   QCOMPARE(widget.label_autoAdjustInfo->text(), message);
    return;
 }

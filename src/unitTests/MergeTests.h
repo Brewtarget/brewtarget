@@ -1,5 +1,5 @@
 /*======================================================================================================================
- * unitTests/MergeTests.h is part of Brewtarget, and is copyright the following authors 2026:
+ * unitTests/MergeTests.h is part of Brewtarget, and is copyright the following authors 2026-2027:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -38,8 +38,8 @@ private slots:
    void testWater();
 
    /**
-    * \brief Merging two hops should change recipes and stock purchases to use the one we keep, both in memory and in the
-    *        DB, and recipes should then respond to changes to that hop.
+    * \brief Merging two hops should change recipes and stock purchases to use the one we keep, both in memory and in
+    *        the DB, and recipes should then respond to changes to that hop.
     */
    void testIngredient();
 
@@ -52,6 +52,11 @@ private slots:
     * \brief We can't delete something that's locked, so that must be the one we keep
     */
    void testLocked();
+
+   /**
+    * \brief Check how we decide which item to keep and which values to suggest, and that we count recipes correctly
+    */
+   void testWhichToKeep();
 
    /**
     * \brief If a mash that automatically adjusts to its recipe ends up being shared, the automatic adjustment is turned
@@ -68,6 +73,28 @@ private slots:
     * \brief Check we include everything we should in the differences we show to the user before merging
     */
    void testDifferences();
+
+   /**
+    * \brief Fields such as minimum and maximum should be next to each other, and we should suggest using both from the
+    *        same item
+    */
+   void testLinkedFields();
+
+   /**
+    * \brief Merge more than two items, taking different fields from each.  (See also \c
+    *        ModelPropertyTests::testMerging, which checks every field.)
+    */
+   void testChoices();
+
+   /**
+    * \brief Test choosing values, editing text, etc in the table
+    */
+   void testTableModel();
+
+   /**
+    * \brief Test clicking and typing in the dialog
+    */
+   void testDialog();
 };
 
 #endif

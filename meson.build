@@ -1,5 +1,5 @@
-#
-# meson.build is part of Brewtarget, and is copyright the following authors 2022-2026:
+#-----------------------------------------------------------------------------------------------------------------------
+# meson.build is part of Brewtarget, and is copyright the following authors 2022-2027:
 #   • Matt Young <mfsy@yahoo.com>
 #   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
 #
@@ -910,6 +910,7 @@ commonSourceFiles = files([
    'src/editors/FermentationEditor.cpp',
    'src/editors/FermentationStepEditor.cpp',
    'src/editors/HopEditor.cpp',
+   'src/editors/ItemEditor.cpp',
    'src/editors/MashEditor.cpp',
    'src/editors/MashStepEditor.cpp',
    'src/editors/MiscEditor.cpp',
@@ -999,6 +1000,7 @@ commonSourceFiles = files([
    'src/qtModels/tableModels/HopTableModel.cpp',
    'src/qtModels/tableModels/MashStepTableModel.cpp',
    'src/qtModels/tableModels/MashTableModel.cpp',
+   'src/qtModels/tableModels/MergeTableModel.cpp',
    'src/qtModels/tableModels/MiscTableModel.cpp',
    'src/qtModels/tableModels/RecipeAdditionFermentableTableModel.cpp',
    'src/qtModels/tableModels/RecipeAdditionHopTableModel.cpp',
@@ -1040,6 +1042,7 @@ commonSourceFiles = files([
    'src/tools/AlcoholTool.cpp',
    'src/tools/AncestorDialog.cpp',
    'src/tools/HydrometerTool.cpp',
+   'src/tools/MergeDialog.cpp',
    'src/tools/OgCorrectionTool.cpp',
    'src/tools/PitchDialog.cpp',
    'src/tools/PrimingDialog.cpp',
@@ -1282,6 +1285,7 @@ mocHeaders = files([
    'src/qtModels/tableModels/HopTableModel.h',
    'src/qtModels/tableModels/MashStepTableModel.h',
    'src/qtModels/tableModels/MashTableModel.h',
+   'src/qtModels/tableModels/MergeTableModel.h',
    'src/qtModels/tableModels/MiscTableModel.h',
    'src/qtModels/tableModels/RecipeAdditionFermentableTableModel.h',
    'src/qtModels/tableModels/RecipeAdditionHopTableModel.h',
@@ -1301,6 +1305,7 @@ mocHeaders = files([
    'src/tools/AncestorDialog.h',
    'src/tools/UnitConversionTool.h',
    'src/tools/HydrometerTool.h',
+   'src/tools/MergeDialog.h',
    'src/tools/OgCorrectionTool.h',
    'src/tools/PitchDialog.h',
    'src/tools/PrimingDialog.h',
@@ -2146,8 +2151,13 @@ test('Test merge ingredients'                , testRunner, args : ['MergeTests',
 test('Test merge brewed recipe'              , testRunner, args : ['MergeTests', 'testBrewedRecipe'                          ], suite : 'database')
 test('Test merge locked'                     , testRunner, args : ['MergeTests', 'testLocked'                                ], suite : 'database')
 test('Test merge kept-in-sync mash'          , testRunner, args : ['MergeTests', 'testKeptInSyncMash'                        ], suite : 'database')
+test('Test merge which to keep'              , testRunner, args : ['MergeTests', 'testWhichToKeep'                           ], suite : 'database')
 test('Test merge failed DB write'            , testRunner, args : ['MergeTests', 'testFailedWrite'                           ], suite : 'database')
 test('Test merge differences'                , testRunner, args : ['MergeTests', 'testDifferences'                           ], suite : 'database')
+test('Test merge linked fields'              , testRunner, args : ['MergeTests', 'testLinkedFields'                          ], suite : 'database')
+test('Test merge choices'                    , testRunner, args : ['MergeTests', 'testChoices'                               ], suite : 'database')
+test('Test merge table model'                , testRunner, args : ['MergeTests', 'testTableModel'                            ], suite : 'database')
+test('Test merge dialog'                     , testRunner, args : ['MergeTests', 'testDialog'                                ], suite : 'database')
 test('Test mash auto strike water'           , testRunner, args : ['MashAutoAdjusterTests', 'testStrikeWater'                ], suite : 'mash')
 test('Test mash auto fixed values'           , testRunner, args : ['MashAutoAdjusterTests', 'testFixedValues'                ], suite : 'mash')
 test('Test mash auto step infusions'         , testRunner, args : ['MashAutoAdjusterTests', 'testStepInfusions'              ], suite : 'mash')
@@ -2220,6 +2230,7 @@ test('Test percentage decimal places'        , testRunner, args : ['MeasurementT
 test('Test currency amount'                  , testRunner, args : ['MeasurementTests', 'testCurrencyAmount'                  ], suite : 'measurement')
 test('Test dimensionless decimal places'     , testRunner, args : ['MeasurementTests', 'testDimensionlessDecimalPlaces'      ], suite : 'measurement')
 test('Test model comparison'                 , testRunner, args : ['ModelPropertyTests', 'testComparison'                    ], suite : 'model')
+test('Test model merging'                    , testRunner, args : ['ModelPropertyTests', 'testMerging'                       ], suite : 'model')
 test('Test model copying'                    , testRunner, args : ['ModelPropertyTests', 'testCopying'                       ], suite : 'model')
 test('Test model database round trip'        , testRunner, args : ['ModelPropertyTests', 'testDatabase'                      ], suite : 'model')
 test('Test model dotBeer round trip'         , testRunner, args : ['ModelPropertyTests', 'testDotBeerRoundTrip'              ], suite : 'model')
@@ -2235,6 +2246,8 @@ test('Test settings in other locales'        , testRunner, args : ['PersistentSe
 test('Test main window shortcuts'            , testRunner, args : ['MainWindowTests', 'testShortcuts'                        ], suite : 'ui')
 test('Test main window menu letters'         , testRunner, args : ['MainWindowTests', 'testMenuLetters'                      ], suite : 'ui')
 test('Test pitch rate calculator'            , testRunner, args : ['MainWindowTests', 'testPitchRateCalculator'              ], suite : 'ui')
+test('Test merge on water tab'               , testRunner, args : ['MainWindowTests', 'testMergeOnWaterTab'                  ], suite : 'ui')
+test('Test merge with editors open'          , testRunner, args : ['MainWindowTests', 'testMergeWithEditors'                 ], suite : 'ui')
 test('Test colors in brew log'               , testRunner, args : ['MainWindowTests', 'testBrewLogColors'                    ], suite : 'ui')
 test('Test option combo boxes show settings' , testRunner, args : ['OptionDialogTests', 'testComboBoxesShowSettings'         ], suite : 'settings')
 test('Test option combo box choices'         , testRunner, args : ['OptionDialogTests', 'testComboBoxChoices'                ], suite : 'settings')

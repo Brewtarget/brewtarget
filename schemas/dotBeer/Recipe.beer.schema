@@ -488,7 +488,8 @@
         },
         "cell_count_billions": {
           //
-          // BeerJSON has this field, but doesn't say what it means -- eg whether it's per packet.
+          // BeerJSON has the same field (described, from BeerJSON 3.0, as the number of viable cells pitched, in billions),
+          // but there it is an integer.
           //
           // Brewtarget/Brewken read and write this field, and use it in the pitch rate calculator, but don't yet have a
           // way for the user to edit it.

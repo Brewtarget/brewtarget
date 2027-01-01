@@ -53,9 +53,11 @@ This has two consequences:
 
 The same goes for styles and equipment.  Their editors show which recipes use them.
 
-If you end up with several identical entries for the same ingredient -- eg after importing recipes from different
-places -- select them in the tree, right-click and choose *Merge selected*.  This makes every recipe use one of them and
-removes the others.  It can't be undone, so make a backup first.
+If you end up with several entries for the same ingredient -- eg after importing recipes from different places -- select
+them in the tree, right-click and choose *Merge selected*.  You will be shown where they differ, and can choose which
+value to use for each field, or edit the text of ones such as the notes.  Then, when you click btn:[Merge], every recipe
+that used any of them will use the merged one, and the others are removed.  This can't be undone, and nor can anything you
+did before it, so make a backup first.
 
 ==== Mash, Boil and Fermentation Profiles
 

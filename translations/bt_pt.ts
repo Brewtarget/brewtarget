@@ -243,7 +243,7 @@ Clique com o botão direito para escolher as unidades.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Eficiência</translation>
+        <translation type="obsolete">Eficiência</translation>
     </message>
     <message>
         <source>Boil Volume</source>
@@ -366,7 +366,7 @@ Clique com o botão direito para escolher as unidades.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation>Eficiência</translation>
+        <translation type="vanished">Eficiência</translation>
     </message>
     <message>
         <source>Boil Volume</source>
@@ -596,7 +596,7 @@ Clique com o botão direito para escolher as unidades.</translation>
     </message>
     <message>
         <source>Efficiency Into Boil Kettle</source>
-        <translation type="unfinished">Eficiência na Panela de Fervura</translation>
+        <translation type="obsolete">Eficiência na Panela de Fervura</translation>
     </message>
     <message>
         <source>Ferment Date</source>
@@ -636,7 +636,7 @@ Clique com o botão direito para escolher as unidades.</translation>
     </message>
     <message>
         <source>Projected Efficiency</source>
-        <translation type="unfinished">Eficiência Projetada</translation>
+        <translation type="obsolete">Eficiência Projetada</translation>
     </message>
     <message>
         <source>Projected Fermentation Points</source>
@@ -734,6 +734,18 @@ Clique com o botão direito para escolher as unidades.</translation>
         <source>Top-Up Water (Pre-Boil)</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Grain to Kettle Efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected Brewhouse Efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This is an all-extract or predominantly-extract brew, so brewhouse efficiency isn&apos;t a meaningful measure.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>BrewLogWidget</name>
@@ -748,6 +760,10 @@ Clique com o botão direito para escolher as unidades.</translation>
     <message>
         <source>Higher than expected.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>N/A</source>
+        <translation type="unfinished">N/A</translation>
     </message>
 </context>
 <context>
@@ -5095,7 +5111,7 @@ Se você tem um valor em pontos por libra por galão (PPG), divida-o por 1000 e 
     </message>
     <message>
         <source>Change Recipe Efficiency</source>
-        <translation type="unfinished">Alterar Eficiência da Receita</translation>
+        <translation type="obsolete">Alterar Eficiência da Receita</translation>
     </message>
     <message>
         <source>Undo %1</source>
@@ -5402,6 +5418,10 @@ Se precisar de ajuda, abra um chamado em %1</translation>
     </message>
     <message>
         <source>Change Pre-Boil Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Brewhouse Efficiency</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6845,6 +6865,13 @@ There may be more details in the log file, in %3</source>
         <translation type="unfinished">
             <numerusform>(A receita tem %n adição de levedura. Aqui é usada a primeira.)</numerusform>
             <numerusform>(A receita tem %n adições de levedura. Aqui é usada a primeira.)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>With %1, that is %n packet(s).</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
 </context>
@@ -8935,7 +8962,7 @@ O volume final do fermentador primário é %1.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Eficiência</translation>
+        <translation type="obsolete">Eficiência</translation>
     </message>
     <message>
         <source>Equipment</source>
@@ -9282,6 +9309,14 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>Pre-Boil Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brewhouse Efficiency</source>
+        <translation type="unfinished">Eficiência da Brassagem</translation>
+    </message>
+    <message>
+        <source>The percentage of the grain&apos;s potential sugar that ends up in the fermenter.  This allows for everything lost on the way there (eg in the mash tun and the kettle).  Extract, sugar, honey, etc are not included.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9826,7 +9861,7 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>Efficiency</source>
-        <translation>Eficiência</translation>
+        <translation type="vanished">Eficiência</translation>
     </message>
     <message>
         <source>OG</source>
@@ -9974,7 +10009,7 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>Eff into BK</source>
-        <translation>Eficiência da panela de fervura</translation>
+        <translation type="vanished">Eficiência da panela de fervura</translation>
     </message>
     <message>
         <source>Projected OG</source>
@@ -9994,7 +10029,7 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>Brewhouse Eff</source>
-        <translation>Eficiência do Sistema de Brassagem</translation>
+        <translation type="vanished">Eficiência do Sistema de Brassagem</translation>
     </message>
     <message>
         <source>Projected ABV</source>
@@ -10427,7 +10462,7 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>The recipe will be scaled to match the batch size and efficiency of the selected equipment</source>
-        <translation type="unfinished">A receita será escalonada de acordo com o volume do lote e a eficiência do equipamento selecionado</translation>
+        <translation type="obsolete">A receita será escalonada de acordo com o volume do lote e a eficiência do equipamento selecionado</translation>
     </message>
     <message>
         <source>New Equipment</source>
@@ -10435,7 +10470,15 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>New Efficiency (%)</source>
-        <translation type="unfinished">Nova Eficiência (%)</translation>
+        <translation type="obsolete">Nova Eficiência (%)</translation>
+    </message>
+    <message>
+        <source>The recipe will be scaled to match the batch size of the selected equipment and the new brewhouse efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New Brewhouse Efficiency (%)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10446,7 +10489,11 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>This wizard will help you scale a recipe to another size or efficiency.  Select another equipment with the new batch size and/or efficiency and the wizard will scale the recipe ingredients automatically.</source>
-        <translation type="unfinished">Este assistente ajuda você a escalonar uma receita para outro volume ou eficiência.  Selecione outro equipamento com o novo volume do lote e/ou eficiência, e o assistente escalonará os ingredientes da receita automaticamente.</translation>
+        <translation type="obsolete">Este assistente ajuda você a escalonar uma receita para outro volume ou eficiência.  Selecione outro equipamento com o novo volume do lote e/ou eficiência, e o assistente escalonará os ingredientes da receita automaticamente.</translation>
+    </message>
+    <message>
+        <source>This wizard will help you scale a recipe to another batch size and/or brewhouse efficiency.  Select the equipment that has the new batch size, enter the new brewhouse efficiency, and the wizard will scale the recipe ingredients automatically.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10470,6 +10517,14 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     <message>
         <source>The amounts of water in the mash have not been changed, so you will probably need to use Auto-Adjust in the mash editor to work out new ones.</source>
         <translation type="unfinished">As quantidades de água da mostura não foram alteradas, portanto provavelmente será necessário usar o Ajuste Automático no editor de mostura para calcular as novas.</translation>
+    </message>
+    <message>
+        <source>Scale Recipe</source>
+        <translation type="unfinished">Escalonar Receita</translation>
+    </message>
+    <message>
+        <source>Brewhouse efficiency needs to be more than 0% and no more than 100%.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -12222,6 +12277,10 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
         <source>%1 (%2 = %3)</source>
         <translation type="unfinished">%1 (%2 = %3)</translation>
     </message>
+    <message>
+        <source>Cells Per Packet (Billions)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>YeastDialog</name>
@@ -12797,11 +12856,11 @@ Considere uma perda de cerca de %1 entre o fermentador e o envase (o que fica no
     </message>
     <message>
         <source>Percent efficiency into boil kettle</source>
-        <translation type="unfinished">Porcentagem de eficiência na panela de fervura</translation>
+        <translation type="obsolete">Porcentagem de eficiência na panela de fervura</translation>
     </message>
     <message>
         <source>Efficiency into boil kettle</source>
-        <translation type="unfinished">Eficiência na panela de fervura</translation>
+        <translation type="obsolete">Eficiência na panela de fervura</translation>
     </message>
     <message>
         <source>Projected OG</source>
@@ -14866,7 +14925,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>The extraction efficiency you expect</source>
-        <translation>Eficiência de extração esperada</translation>
+        <translation type="vanished">Eficiência de extração esperada</translation>
     </message>
     <message>
         <source>Style</source>
@@ -15482,7 +15541,7 @@ Opcionais</translation>
     </message>
     <message>
         <source>Efficienc&amp;y</source>
-        <translation type="unfinished">Efi&amp;ciência</translation>
+        <translation type="obsolete">Efi&amp;ciência</translation>
     </message>
     <message>
         <source>Target</source>
@@ -15667,6 +15726,10 @@ Opcionais</translation>
     </message>
     <message>
         <source>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brewhouse Efficienc&amp;y</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -17018,11 +17081,11 @@ Opcionais</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Eficiência</translation>
+        <translation type="obsolete">Eficiência</translation>
     </message>
     <message>
         <source>Default efficiency to set on new recipes</source>
-        <translation type="unfinished">Eficiência padrão para novas receitas</translation>
+        <translation type="obsolete">Eficiência padrão para novas receitas</translation>
     </message>
     <message>
         <source>Boil Time</source>
@@ -17114,6 +17177,14 @@ Apenas mIBU e SMPH dão IBUs para lúpulos adicionados após desligar o fogo (po
  • Mosher: separate utilization tables for whole hops and pellets, based on boil time and wort gravity.
  • Burch: 5% below 15 minutes, 10% from 15 to below 45 minutes, then a jump to 29% at 45 minutes; 5% for dry hops.
 Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels, SMPH and Mosher, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brewhouse Efficiency</source>
+        <translation type="unfinished">Eficiência da Brassagem</translation>
+    </message>
+    <message>
+        <source>Default brewhouse efficiency to set on new recipes</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -19046,6 +19117,14 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cells Per Packet (Billions)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How many billion viable cells the producer says are in one packet.  If they only say how many there are per gram or per milliliter, multiply that by the packet size.  The pitch rate calculator uses this to work out how many packets you need.  Leave blank if not known.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

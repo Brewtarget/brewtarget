@@ -1,5 +1,5 @@
 /*======================================================================================================================
- * widgets/CommonContextMenus.h is part of Brewtarget, and is copyright the following authors 2026:
+ * widgets/CommonContextMenus.h is part of Brewtarget, and is copyright the following authors 2026-2027:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -29,11 +29,12 @@
 #include <QMessageBox>
 
 #include "database/ObjectStoreUtils.h"
+#include "editors/ItemEditor.h"
 #include "model/LockablePropertyBase.h" // For IsLockable
 #include "model/Recipe.h"
 #include "serialization/ImportExport.h"
+#include "tools/MergeDialog.h"
 #include "undoRedo/Undoable.h"
-#include "utils/BtStringStream.h"
 #include "utils/NamedEntityMerge.h"
 
 class BrewLog;
@@ -650,131 +651,94 @@ public:
             }
          }
 
-         auto const confirmMerge = QMessageBox::question(
-            &this->m_derived,
-            // It's a bit of a cheat here to use "records" to avoid having to pluralise NE::localisedName()...
-            CommonContextMenusTranslations::tr("Merge %1 records").arg(NE::localisedName()),
-            CommonContextMenusTranslations::tr("Attempt to merge %1 %2 records? (NOTE: <b>This action cannot be undone!</b>  It is intended for "
-                        "use where the records are identical or as near as makes no difference.  "
-                        "Use on non-identical records risks data loss.)"
-                        "<br><br><b>Please make sure you have a backup of your database file before using this "
-                        "function!</b>").arg(
-               selectedItems.size()
-            ).arg(
-               NE::localisedName()
-            ),
-            QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel,
-            QMessageBox::No
-         );
+         //
+         // If the user has one of the items open in an editor, and has made changes there, we don't want to guess what
+         // should happen to them.
+         //
+         for (auto const & item : selectedItems) {
+            for (ItemEditor * editor : ItemEditor::findAllEditing(*item)) {
+               if (editor->hasUnsavedChanges()) {
+                  QMessageBox::warning(
+                     &this->m_derived,
+                     CommonContextMenusTranslations::tr("Unsaved changes"),
+                     CommonContextMenusTranslations::tr(
+                        "You have unsaved changes to \"%1\" in another window.  Please save or cancel them before merging."
+                     ).arg(item->name())
+                  );
+                  editor->bringToFront();
+                  return;
+               }
+            }
+         }
 
-         if (confirmMerge != QMessageBox::Yes) {
+         NamedEntityMerge::chooseWhichToKeep(selectedItems);
+         QList<NamedEntityMerge::Field> const fields = NamedEntityMerge::fieldsThatDiffer(selectedItems);
+
+         // It's a bit of a cheat here to use "records" to avoid having to pluralise NE::localisedName()...
+         QString const title = CommonContextMenusTranslations::tr("Merge %1 records").arg(NE::localisedName());
+         QList<NamedEntityMerge::Choice> choices;
+         if (fields.isEmpty()) {
+            //
+            // This won't happen very often, because, when we have two or more otherwise identical items, there is usually a
+            // number on the end of the name of all but one of them.
+            //
+            auto const confirmMerge = QMessageBox::question(
+               &this->m_derived,
+               title,
+               CommonContextMenusTranslations::tr("The %n selected records are identical.  Do you want to merge them into "
+                                                  "one?  This cannot be undone.", "", selectedItems.size()),
+               QMessageBox::Yes | QMessageBox::No,
+               QMessageBox::No
+            );
+            if (confirmMerge != QMessageBox::Yes) {
+               return;
+            }
+         } else {
+            QStringList itemHeadings;
+            for (auto const & item : selectedItems) {
+               itemHeadings.append(QString{"%1\n#%2\n%3"}.arg(
+                  item->name(),
+                  QString::number(item->key()),
+                  CommonContextMenusTranslations::tr("Used in %n recipe(s)", "", item->numRecipesUsedIn())
+               ));
+            }
+            bool canChoose = true;
+            if constexpr (IsLockable<NE>) {
+               canChoose = !selectedItems.first()->locked();
+            }
+            auto const chosen = MergeDialog::ask({.title             = title,
+                                                  .itemHeadings      = itemHeadings,
+                                                  .fields            = fields,
+                                                  .numFieldsCompared = NamedEntityMerge::numFieldsCompared<NE>(),
+                                                  .numRecipes        = NamedEntityMerge::numRecipesUsingAny(selectedItems),
+                                                  .canChoose         = canChoose},
+                                                 &this->m_derived);
+            if (!chosen) {
+               return;
+            }
+            choices = *chosen;
+         }
+
+         //
+         // If this fails, it's because of a problem writing to the DB, which the user will already have been told about.
+         //
+         if (!NamedEntityMerge::merge(selectedItems, choices)) {
+            qWarning() << Q_FUNC_INFO << "Merge failed";
             return;
          }
 
          //
-         // We're not doing anything clever here, just repeatedly merging the first and last items on the list until either
-         // we hit an error or the list only has one item.
+         // A merge can't be undone.  Moreover, undoing something from before it could make a recipe go back to using one of
+         // the items we just deleted.
          //
-         for (; selectedItems.size() >= 2; selectedItems.pop_back()) {
-            //
-            // The "merge" of two records is simply the replacement of one by the other.  Specifically we will delete one
-            // of the items and replace all references to it with the other one.
-            //
-            // Note that we deliberately want references to shared pointers here, so we can swap the actual elements of the
-            // list if needed.
-            //
-            std::shared_ptr<NE> & firstItem = selectedItems.first();
-            std::shared_ptr<NE> & lastItem  = selectedItems.last ();
-            NamedEntityMerge::chooseWhichToKeep(firstItem, lastItem);
+         Undoable::clearStack();
 
-            //
-            // We are going to delete lastItem and replace all references to it with references to firstItem.
-            //
-            // Before we do that, check whether the items are identical and, if not, give the user a chance to bail.
-            //
-            QList<BtStringConst const *> propertiesThatDiffer =
-               NamedEntityMerge::differencesBetween(*firstItem, *lastItem);
-            if (auto const numDifferences = propertiesThatDiffer.size();
-                numDifferences > 0) {
-               //
-               // Show the user the list of properties that differ, and their values, and ask them if they really really
-               // want to force the merge.  We'll show them how many fields differ in the main message, and then we'll list
-               // each of the differences in the "detailed text" that can be shown by clicking "Show details..."
-               //
-               // Normally this is exactly what we'd use QMessageBox::setDetailedText for.  However, we really want to show
-               // the data in tabular format using HTML, and QMessageBox does not support this for its detailed text field.
-               // So we have to use BtMessageBox instead. TODO Create that class and replace QMessageBox below!
-               //
-               QMessageBox diffsFoundMessageBox;
-               diffsFoundMessageBox.setWindowTitle(CommonContextMenusTranslations::tr("%1 records differ").arg(NE::localisedName()));
-               diffsFoundMessageBox.setText(
-                  CommonContextMenusTranslations::tr("WARNING: %1 records to be merged have %n difference(s).  "
-                              "Do you want to merge anyway?", "0", numDifferences).arg(NE::localisedName())
-               );
-               BtStringStream detailedText;
-               detailedText << "<table>"
-                               "<tr>"
-                                  "<th>Field</th>"
-                                  "<th>" << firstItem->name() << " (#" << firstItem->key() << ")" << "</th>"
-                                  "<th>" <<  lastItem->name() << " (#" <<  lastItem->key() << ")" << "</th>"
-                               "</tr>"
-                               "<tr>"
-                                  "<td>№ Recipes</td>"
-                                  "<td>" << firstItem->numRecipesUsedIn() << "</td>"
-                                  "<td>" <<  lastItem->numRecipesUsedIn() << "</td>"
-                               "</tr>";
-               for (BtStringConst const * propertyName : propertiesThatDiffer) {
-                  //
-                  // Some values, eg notes or a list of steps, can be more than one line
-                  //
-                  auto const valueAsHtml = [propertyName](NE const & item, NE const & other) {
-                     return NamedEntityMerge::valueFor(item, other, *propertyName).toHtmlEscaped().replace("\n", "<br>");
-                  };
-                  detailedText << "<tr>"
-                                  "<td>" << NamedEntityMerge::labelFor<NE>(*propertyName) << "</td>"
-                                  "<td>" << valueAsHtml(*firstItem, * lastItem) << "</td>"
-                                  "<td>" << valueAsHtml(* lastItem, *firstItem) << "</td>"
-                                  "</tr>";
-               }
-               detailedText << "</table>";
-
-               diffsFoundMessageBox.setInformativeText(
-                  CommonContextMenusTranslations::tr(
-                     "%n field(s) differ between %1 #%2 and %1 #%3.  If you continue, %1 #%3 will be deleted "
-                     "and all uses of it will be replaced by %1 #%2.  This <b>cannot</b> be undone.<br><br>%4",
-                     "0",
-                     numDifferences
-                  ).arg(NE::localisedName()).arg(firstItem->key()).arg(lastItem->key()).arg(detailedText.asString())
-               );
-
-               diffsFoundMessageBox.setStandardButtons(QMessageBox::Yes | QMessageBox::No |QMessageBox::Cancel);
-               diffsFoundMessageBox.setDefaultButton(QMessageBox::No);
-
-               int const ret = diffsFoundMessageBox.exec();
-               if (ret == QMessageBox::Cancel) {
-                  //
-                  // Cancel means stop trying to merge further records, so the user will investigate further and then
-                  // reselect the records s/he wants.
-                  //
-                  return;
-               }
-               if (ret == QMessageBox::No) {
-                  //
-                  // No means skip this record pair
-                  //
-                  continue;
-               }
-            }
-
-            //
-            // Replace all the uses of the last item on the list with the first one, and delete the last one.
-            //
-            // If this fails, it's because of a problem writing to the DB, which the user will already have been told about.
-            // There's no point trying to do any more merges until that is fixed.
-            //
-            if (!NamedEntityMerge::merge(firstItem, lastItem)) {
-               return;
-            }
+         //
+         // Any editor showing an item we deleted will have closed itself.  One showing the item we kept will mostly have
+         // updated itself too, but not for things such as how many recipes it is used in.
+         //
+         for (ItemEditor * editor : ItemEditor::findAllEditing(*selectedItems.first())) {
+            editor->refresh();
          }
       }
 

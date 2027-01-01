@@ -214,7 +214,7 @@ Birimleri seçmek için sağ tıklayın.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Verim</translation>
+        <translation type="obsolete">Verim</translation>
     </message>
     <message>
         <source>Boil Volume</source>
@@ -333,7 +333,7 @@ Birimleri seçmek için sağ tıklayın.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Verim</translation>
+        <translation type="obsolete">Verim</translation>
     </message>
     <message>
         <source>Boil Volume</source>
@@ -519,7 +519,7 @@ Birimleri seçmek için sağ tıklayın.</translation>
     </message>
     <message>
         <source>Efficiency Into Boil Kettle</source>
-        <translation type="unfinished">Kaynatma Kazanına Verim</translation>
+        <translation type="obsolete">Kaynatma Kazanına Verim</translation>
     </message>
     <message>
         <source>Ferment Date</source>
@@ -555,7 +555,7 @@ Birimleri seçmek için sağ tıklayın.</translation>
     </message>
     <message>
         <source>Projected Efficiency</source>
-        <translation type="unfinished">Öngörülen Verim</translation>
+        <translation type="obsolete">Öngörülen Verim</translation>
     </message>
     <message>
         <source>Projected Fermentation Points</source>
@@ -653,6 +653,18 @@ Birimleri seçmek için sağ tıklayın.</translation>
         <source>Top-Up Water (Pre-Boil)</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Grain to Kettle Efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected Brewhouse Efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This is an all-extract or predominantly-extract brew, so brewhouse efficiency isn&apos;t a meaningful measure.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>BrewLogWidget</name>
@@ -667,6 +679,10 @@ Birimleri seçmek için sağ tıklayın.</translation>
     <message>
         <source>Higher than expected.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>N/A</source>
+        <translation type="unfinished">Yok</translation>
     </message>
 </context>
 <context>
@@ -3926,7 +3942,7 @@ Elinizde galon başına pound başına puan (PPG) cinsinden bir değer varsa öz
     </message>
     <message>
         <source>Change Recipe Efficiency</source>
-        <translation type="unfinished">Reçete Verimini Değiştir</translation>
+        <translation type="obsolete">Reçete Verimini Değiştir</translation>
     </message>
     <message>
         <source>Undo %1</source>
@@ -4232,6 +4248,10 @@ Yardıma ihtiyacınız varsa lütfen şu adreste bir kayıt açın: %1</translat
     </message>
     <message>
         <source>Change Pre-Boil Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Brewhouse Efficiency</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -5220,6 +5240,12 @@ There may be more details in the log file, in %3</source>
         <source>(The recipe has %n yeast additions.  This uses the first one.)</source>
         <translation type="unfinished">
             <numerusform>(Reçetede %n maya eklemesi var.  Burada ilki kullanılıyor.)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>With %1, that is %n packet(s).</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
         </translation>
     </message>
 </context>
@@ -6984,7 +7010,7 @@ Birincil fermantördeki son hacim: %1.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Verim</translation>
+        <translation type="obsolete">Verim</translation>
     </message>
     <message>
         <source>Equipment</source>
@@ -7324,6 +7350,14 @@ Fermantör ile paketleme arasında yaklaşık %1 kayıp öngörün (kuru şerbet
         <source>Pre-Boil Top-Up Water</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Brewhouse Efficiency</source>
+        <translation type="unfinished">Bira Evi Verimi</translation>
+    </message>
+    <message>
+        <source>The percentage of the grain&apos;s potential sugar that ends up in the fermenter.  This allows for everything lost on the way there (eg in the mash tun and the kettle).  Extract, sugar, honey, etc are not included.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RecipeAddition</name>
@@ -7657,7 +7691,7 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Verim</translation>
+        <translation type="obsolete">Verim</translation>
     </message>
     <message>
         <source>OG</source>
@@ -7789,7 +7823,7 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>Eff into BK</source>
-        <translation type="unfinished">Kaynatma Kazanı Verimi</translation>
+        <translation type="obsolete">Kaynatma Kazanı Verimi</translation>
     </message>
     <message>
         <source>Projected OG</source>
@@ -7801,7 +7835,7 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>Brewhouse Eff</source>
-        <translation type="unfinished">Bira Evi Verimi</translation>
+        <translation type="obsolete">Bira Evi Verimi</translation>
     </message>
     <message>
         <source>Projected ABV</source>
@@ -8088,7 +8122,7 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>The recipe will be scaled to match the batch size and efficiency of the selected equipment</source>
-        <translation type="unfinished">Reçete, seçilen ekipmanın parti boyutuna ve verimine göre ölçeklenecek</translation>
+        <translation type="obsolete">Reçete, seçilen ekipmanın parti boyutuna ve verimine göre ölçeklenecek</translation>
     </message>
     <message>
         <source>New Equipment</source>
@@ -8096,7 +8130,15 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>New Efficiency (%)</source>
-        <translation type="unfinished">Yeni Verim (%)</translation>
+        <translation type="obsolete">Yeni Verim (%)</translation>
+    </message>
+    <message>
+        <source>The recipe will be scaled to match the batch size of the selected equipment and the new brewhouse efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New Brewhouse Efficiency (%)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -8107,7 +8149,11 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>This wizard will help you scale a recipe to another size or efficiency.  Select another equipment with the new batch size and/or efficiency and the wizard will scale the recipe ingredients automatically.</source>
-        <translation type="unfinished">Bu sihirbaz, bir reçeteyi başka bir boyuta veya verime göre ölçeklemenize yardımcı olur.  Yeni parti boyutuna ve/veya verime sahip başka bir ekipman seçin; sihirbaz reçete malzemelerini otomatik olarak ölçekler.</translation>
+        <translation type="obsolete">Bu sihirbaz, bir reçeteyi başka bir boyuta veya verime göre ölçeklemenize yardımcı olur.  Yeni parti boyutuna ve/veya verime sahip başka bir ekipman seçin; sihirbaz reçete malzemelerini otomatik olarak ölçekler.</translation>
+    </message>
+    <message>
+        <source>This wizard will help you scale a recipe to another batch size and/or brewhouse efficiency.  Select the equipment that has the new batch size, enter the new brewhouse efficiency, and the wizard will scale the recipe ingredients automatically.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -8127,6 +8173,14 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     <message>
         <source>The amounts of water in the mash have not been changed, so you will probably need to use Auto-Adjust in the mash editor to work out new ones.</source>
         <translation type="unfinished">Mayşedeki su miktarları değiştirilmedi; yenilerini hesaplamak için büyük olasılıkla mayşe düzenleyicisindeki Otomatik Ayarla özelliğini kullanmanız gerekecek.</translation>
+    </message>
+    <message>
+        <source>Scale Recipe</source>
+        <translation type="unfinished">Reçeteyi Ölçekle</translation>
+    </message>
+    <message>
+        <source>Brewhouse efficiency needs to be more than 0% and no more than 100%.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -9569,6 +9623,10 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
         <source>Wheat</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Cells Per Packet (Billions)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>YeastEditor</name>
@@ -9903,11 +9961,11 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>Percent efficiency into boil kettle</source>
-        <translation type="unfinished">Kaynatma kazanına verim yüzdesi</translation>
+        <translation type="obsolete">Kaynatma kazanına verim yüzdesi</translation>
     </message>
     <message>
         <source>Efficiency into boil kettle</source>
-        <translation type="unfinished">Kaynatma kazanına verim</translation>
+        <translation type="obsolete">Kaynatma kazanına verim</translation>
     </message>
     <message>
         <source>Projected OG</source>
@@ -11224,7 +11282,7 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>The extraction efficiency you expect</source>
-        <translation type="unfinished">Beklediğiniz ekstraksiyon verimi</translation>
+        <translation type="obsolete">Beklediğiniz ekstraksiyon verimi</translation>
     </message>
     <message>
         <source>Style</source>
@@ -11664,7 +11722,7 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Efficienc&amp;y</source>
-        <translation type="unfinished">&amp;Verim</translation>
+        <translation type="obsolete">&amp;Verim</translation>
     </message>
     <message>
         <source>Target</source>
@@ -11841,6 +11899,10 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brewhouse Efficienc&amp;y</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -12615,11 +12677,11 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Verim</translation>
+        <translation type="obsolete">Verim</translation>
     </message>
     <message>
         <source>Default efficiency to set on new recipes</source>
-        <translation type="unfinished">Yeni reçetelerde ayarlanacak varsayılan verim</translation>
+        <translation type="obsolete">Yeni reçetelerde ayarlanacak varsayılan verim</translation>
     </message>
     <message>
         <source>Boil Time</source>
@@ -12711,6 +12773,14 @@ Ateş kapatıldıktan sonra eklenen şerbetçiotları (ör. whirlpool) için yal
  • Mosher: separate utilization tables for whole hops and pellets, based on boil time and wort gravity.
  • Burch: 5% below 15 minutes, 10% from 15 to below 45 minutes, then a jump to 29% at 45 minutes; 5% for dry hops.
 Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels, SMPH and Mosher, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brewhouse Efficiency</source>
+        <translation type="unfinished">Bira Evi Verimi</translation>
+    </message>
+    <message>
+        <source>Default brewhouse efficiency to set on new recipes</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -14075,6 +14145,14 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cells Per Packet (Billions)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How many billion viable cells the producer says are in one packet.  If they only say how many there are per gram or per milliliter, multiply that by the packet size.  The pitch rate calculator uses this to work out how many packets you need.  Leave blank if not known.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

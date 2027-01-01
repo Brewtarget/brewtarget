@@ -255,7 +255,7 @@ Jobb kattintás: mértékegység kiválasztása.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Kihozatali arány</translation>
+        <translation type="obsolete">Kihozatali arány</translation>
     </message>
     <message>
         <source>Boil Volume</source>
@@ -378,7 +378,7 @@ Jobb kattintás: mértékegység kiválasztása.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation>Kihozatali arány</translation>
+        <translation type="vanished">Kihozatali arány</translation>
     </message>
     <message>
         <source>Boil Volume</source>
@@ -608,7 +608,7 @@ Jobb kattintás: mértékegység kiválasztása.</translation>
     </message>
     <message>
         <source>Efficiency Into Boil Kettle</source>
-        <translation type="unfinished">Kihozatal a forralóüstbe</translation>
+        <translation type="obsolete">Kihozatal a forralóüstbe</translation>
     </message>
     <message>
         <source>Ferment Date</source>
@@ -648,7 +648,7 @@ Jobb kattintás: mértékegység kiválasztása.</translation>
     </message>
     <message>
         <source>Projected Efficiency</source>
-        <translation type="unfinished">Tervezett kihozatal</translation>
+        <translation type="obsolete">Tervezett kihozatal</translation>
     </message>
     <message>
         <source>Projected Fermentation Points</source>
@@ -750,6 +750,18 @@ Jobb kattintás: mértékegység kiválasztása.</translation>
         <source>Top-Up Water (Pre-Boil)</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Grain to Kettle Efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected Brewhouse Efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This is an all-extract or predominantly-extract brew, so brewhouse efficiency isn&apos;t a meaningful measure.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>BrewLogWidget</name>
@@ -764,6 +776,10 @@ Jobb kattintás: mértékegység kiválasztása.</translation>
     <message>
         <source>Higher than expected.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>N/A</source>
+        <translation type="unfinished">N/A</translation>
     </message>
 </context>
 <context>
@@ -5182,7 +5198,7 @@ Ha az értéked pont/font/gallonban (PPG) van megadva, oszd el 1000-rel, és adj
     </message>
     <message>
         <source>Change Recipe Efficiency</source>
-        <translation type="unfinished">Recept kihozatalának módosítása</translation>
+        <translation type="obsolete">Recept kihozatalának módosítása</translation>
     </message>
     <message>
         <source>Undo %1</source>
@@ -5488,6 +5504,10 @@ Ha segítségre van szükséged, nyiss egy hibajegyet itt: %1</translation>
     </message>
     <message>
         <source>Change Pre-Boil Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Brewhouse Efficiency</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6904,6 +6924,12 @@ There may be more details in the log file, in %3</source>
         <source>(The recipe has %n yeast additions.  This uses the first one.)</source>
         <translation type="unfinished">
             <numerusform>(A receptben %n élesztőadagolás van.  Itt az első számít.)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>With %1, that is %n packet(s).</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
         </translation>
     </message>
 </context>
@@ -8944,7 +8970,7 @@ Végleges mennyiség az elsődleges erjesztőben: %1</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Kihozatali arány</translation>
+        <translation type="obsolete">Kihozatali arány</translation>
     </message>
     <message>
         <source>Equipment</source>
@@ -9290,6 +9316,14 @@ Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az er
     </message>
     <message>
         <source>Pre-Boil Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brewhouse Efficiency</source>
+        <translation type="unfinished">Főzőházi kihozatal</translation>
+    </message>
+    <message>
+        <source>The percentage of the grain&apos;s potential sugar that ends up in the fermenter.  This allows for everything lost on the way there (eg in the mash tun and the kettle).  Extract, sugar, honey, etc are not included.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9822,7 +9856,7 @@ Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az er
     </message>
     <message>
         <source>Efficiency</source>
-        <translation>Kihozatali arány</translation>
+        <translation type="vanished">Kihozatali arány</translation>
     </message>
     <message>
         <source>OG</source>
@@ -9970,7 +10004,7 @@ Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az er
     </message>
     <message>
         <source>Eff into BK</source>
-        <translation>Forralóbe kerülő színlé kihozatali aránya</translation>
+        <translation type="vanished">Forralóbe kerülő színlé kihozatali aránya</translation>
     </message>
     <message>
         <source>Projected OG</source>
@@ -9990,7 +10024,7 @@ Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az er
     </message>
     <message>
         <source>Brewhouse Eff</source>
-        <translation>Teljes folyamatra vetített kihozatali arány</translation>
+        <translation type="vanished">Teljes folyamatra vetített kihozatali arány</translation>
     </message>
     <message>
         <source>Projected ABV</source>
@@ -10411,7 +10445,7 @@ Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az er
     </message>
     <message>
         <source>The recipe will be scaled to match the batch size and efficiency of the selected equipment</source>
-        <translation type="unfinished">A program a recept mennyiségeit a kiválasztott felszerelés főzetméretéhez és kihozatali arányához igazítja</translation>
+        <translation type="obsolete">A program a recept mennyiségeit a kiválasztott felszerelés főzetméretéhez és kihozatali arányához igazítja</translation>
     </message>
     <message>
         <source>New Equipment</source>
@@ -10419,7 +10453,15 @@ Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az er
     </message>
     <message>
         <source>New Efficiency (%)</source>
-        <translation type="unfinished">Új kihozatali arány (%)</translation>
+        <translation type="obsolete">Új kihozatali arány (%)</translation>
+    </message>
+    <message>
+        <source>The recipe will be scaled to match the batch size of the selected equipment and the new brewhouse efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New Brewhouse Efficiency (%)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10430,7 +10472,11 @@ Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az er
     </message>
     <message>
         <source>This wizard will help you scale a recipe to another size or efficiency.  Select another equipment with the new batch size and/or efficiency and the wizard will scale the recipe ingredients automatically.</source>
-        <translation type="unfinished">Ez a varázsló segít a recept átméretezésében más főzetméretre vagy kihozatali arányra.  Válassz egy másik felszerelést az új főzetmérettel és/vagy kihozatali aránnyal, és a varázsló automatikusan átszámítja a recept összetevőit.</translation>
+        <translation type="obsolete">Ez a varázsló segít a recept átméretezésében más főzetméretre vagy kihozatali arányra.  Válassz egy másik felszerelést az új főzetmérettel és/vagy kihozatali aránnyal, és a varázsló automatikusan átszámítja a recept összetevőit.</translation>
+    </message>
+    <message>
+        <source>This wizard will help you scale a recipe to another batch size and/or brewhouse efficiency.  Select the equipment that has the new batch size, enter the new brewhouse efficiency, and the wizard will scale the recipe ingredients automatically.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10454,6 +10500,14 @@ Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az er
     <message>
         <source>The amounts of water in the mash have not been changed, so you will probably need to use Auto-Adjust in the mash editor to work out new ones.</source>
         <translation type="unfinished">A cefre vízmennyiségei nem változtak, ezért valószínűleg a cefrézés szerkesztő automatikus igazítás funkciójával kell újakat kiszámítanod.</translation>
+    </message>
+    <message>
+        <source>Scale Recipe</source>
+        <translation type="unfinished">Recept arányítása</translation>
+    </message>
+    <message>
+        <source>Brewhouse efficiency needs to be more than 0% and no more than 100%.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -12166,6 +12220,10 @@ Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az er
         <source>%1 (%2 = %3)</source>
         <translation type="unfinished">%1 (%2 = %3)</translation>
     </message>
+    <message>
+        <source>Cells Per Packet (Billions)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>YeastDialog</name>
@@ -12712,11 +12770,11 @@ Számolj kb. %1 veszteséggel az erjesztő és a kiszerelés között (ami az er
     </message>
     <message>
         <source>Percent efficiency into boil kettle</source>
-        <translation type="unfinished">Forralóüstbe kerülő sörlé kihozatali aránya százalékban</translation>
+        <translation type="obsolete">Forralóüstbe kerülő sörlé kihozatali aránya százalékban</translation>
     </message>
     <message>
         <source>Efficiency into boil kettle</source>
-        <translation type="unfinished">Forralóüstbe kerülő sörlé kihozatali aránya</translation>
+        <translation type="obsolete">Forralóüstbe kerülő sörlé kihozatali aránya</translation>
     </message>
     <message>
         <source>Projected OG</source>
@@ -14689,7 +14747,7 @@ edények lapjai</translation>
     </message>
     <message>
         <source>The extraction efficiency you expect</source>
-        <translation>Várható kihozatali hatékonyság</translation>
+        <translation type="vanished">Várható kihozatali hatékonyság</translation>
     </message>
     <message>
         <source>Style</source>
@@ -15293,7 +15351,7 @@ edények lapjai</translation>
     </message>
     <message>
         <source>Efficienc&amp;y</source>
-        <translation type="unfinished">&amp;Kihozatal</translation>
+        <translation type="obsolete">&amp;Kihozatal</translation>
     </message>
     <message>
         <source>Target</source>
@@ -15474,6 +15532,10 @@ edények lapjai</translation>
     </message>
     <message>
         <source>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brewhouse Efficienc&amp;y</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -16526,11 +16588,11 @@ edények lapjai</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Kihozatali arány</translation>
+        <translation type="obsolete">Kihozatali arány</translation>
     </message>
     <message>
         <source>Default efficiency to set on new recipes</source>
-        <translation type="unfinished">Az új receptek alapértelmezett kihozatali aránya</translation>
+        <translation type="obsolete">Az új receptek alapértelmezett kihozatali aránya</translation>
     </message>
     <message>
         <source>Boil Time</source>
@@ -16622,6 +16684,14 @@ Csak az mIBU és az SMPH ad IBU-t a forralás befejezése után adagolt komlóra
  • Mosher: separate utilization tables for whole hops and pellets, based on boil time and wort gravity.
  • Burch: 5% below 15 minutes, 10% from 15 to below 45 minutes, then a jump to 29% at 45 minutes; 5% for dry hops.
 Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels, SMPH and Mosher, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brewhouse Efficiency</source>
+        <translation type="unfinished">Főzőházi kihozatal</translation>
+    </message>
+    <message>
+        <source>Default brewhouse efficiency to set on new recipes</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -18302,6 +18372,14 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cells Per Packet (Billions)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How many billion viable cells the producer says are in one packet.  If they only say how many there are per gram or per milliliter, multiply that by the packet size.  The pitch rate calculator uses this to work out how many packets you need.  Leave blank if not known.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

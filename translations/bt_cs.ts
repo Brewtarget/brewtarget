@@ -255,7 +255,7 @@ Kliknutím pravým tlačítkem zvolíte jednotky.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Výtěžnost</translation>
+        <translation type="obsolete">Výtěžnost</translation>
     </message>
     <message>
         <source>Boil Volume</source>
@@ -374,7 +374,7 @@ Kliknutím pravým tlačítkem zvolíte jednotky.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation>Výtěžnost</translation>
+        <translation type="vanished">Výtěžnost</translation>
     </message>
     <message>
         <source>Boil Volume</source>
@@ -604,7 +604,7 @@ Kliknutím pravým tlačítkem zvolíte jednotky.</translation>
     </message>
     <message>
         <source>Efficiency Into Boil Kettle</source>
-        <translation type="unfinished">Výtěžnost do mladinové pánve</translation>
+        <translation type="obsolete">Výtěžnost do mladinové pánve</translation>
     </message>
     <message>
         <source>Ferment Date</source>
@@ -644,7 +644,7 @@ Kliknutím pravým tlačítkem zvolíte jednotky.</translation>
     </message>
     <message>
         <source>Projected Efficiency</source>
-        <translation type="unfinished">Předpokládaná výtěžnost</translation>
+        <translation type="obsolete">Předpokládaná výtěžnost</translation>
     </message>
     <message>
         <source>Projected Fermentation Points</source>
@@ -742,6 +742,18 @@ Kliknutím pravým tlačítkem zvolíte jednotky.</translation>
         <source>Top-Up Water (Pre-Boil)</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Grain to Kettle Efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected Brewhouse Efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This is an all-extract or predominantly-extract brew, so brewhouse efficiency isn&apos;t a meaningful measure.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>BrewLogWidget</name>
@@ -756,6 +768,10 @@ Kliknutím pravým tlačítkem zvolíte jednotky.</translation>
     <message>
         <source>Higher than expected.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>N/A</source>
+        <translation type="unfinished">Není známo</translation>
     </message>
 </context>
 <context>
@@ -5064,7 +5080,7 @@ Pokud máte údaj v bodech na libru na galon (PPG), vydělte ho 1000 a přičtě
     </message>
     <message>
         <source>Change Recipe Efficiency</source>
-        <translation type="unfinished">Změnit výtěžnost receptu</translation>
+        <translation type="obsolete">Změnit výtěžnost receptu</translation>
     </message>
     <message>
         <source>Undo %1</source>
@@ -5372,6 +5388,10 @@ Pokud potřebujete pomoc, založte prosím issue na %1</translation>
     </message>
     <message>
         <source>Change Pre-Boil Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Brewhouse Efficiency</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6818,6 +6838,14 @@ There may be more details in the log file, in %3</source>
             <numerusform>(Recept má %n přídavek kvasnic. Použije se první z nich.)</numerusform>
             <numerusform>(Recept má %n přídavky kvasnic. Použije se první z nich.)</numerusform>
             <numerusform>(Recept má %n přídavků kvasnic. Použije se první z nich.)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>With %1, that is %n packet(s).</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
 </context>
@@ -8906,7 +8934,7 @@ Celkový objem pro hlavní kvašení je %1.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Výtěžnost</translation>
+        <translation type="obsolete">Výtěžnost</translation>
     </message>
     <message>
         <source>Equipment</source>
@@ -9254,6 +9282,14 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>Pre-Boil Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brewhouse Efficiency</source>
+        <translation type="unfinished">Varní výtěžnost</translation>
+    </message>
+    <message>
+        <source>The percentage of the grain&apos;s potential sugar that ends up in the fermenter.  This allows for everything lost on the way there (eg in the mash tun and the kettle).  Extract, sugar, honey, etc are not included.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9784,7 +9820,7 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>Efficiency</source>
-        <translation>Výtěžnost</translation>
+        <translation type="vanished">Výtěžnost</translation>
     </message>
     <message>
         <source>OG</source>
@@ -9932,7 +9968,7 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>Eff into BK</source>
-        <translation>Výtěžnost varné nádoby</translation>
+        <translation type="vanished">Výtěžnost varné nádoby</translation>
     </message>
     <message>
         <source>Projected OG</source>
@@ -9952,7 +9988,7 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>Brewhouse Eff</source>
-        <translation>Varní výtěžnost pivovaru</translation>
+        <translation type="vanished">Varní výtěžnost pivovaru</translation>
     </message>
     <message>
         <source>Projected ABV</source>
@@ -10378,7 +10414,7 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>The recipe will be scaled to match the batch size and efficiency of the selected equipment</source>
-        <translation type="unfinished">Recept bude přepočítán podle objemu várky a výtěžnosti vybraného vybavení</translation>
+        <translation type="obsolete">Recept bude přepočítán podle objemu várky a výtěžnosti vybraného vybavení</translation>
     </message>
     <message>
         <source>New Equipment</source>
@@ -10386,7 +10422,15 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>New Efficiency (%)</source>
-        <translation type="unfinished">Nová výtěžnost (%)</translation>
+        <translation type="obsolete">Nová výtěžnost (%)</translation>
+    </message>
+    <message>
+        <source>The recipe will be scaled to match the batch size of the selected equipment and the new brewhouse efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New Brewhouse Efficiency (%)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10397,7 +10441,11 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>This wizard will help you scale a recipe to another size or efficiency.  Select another equipment with the new batch size and/or efficiency and the wizard will scale the recipe ingredients automatically.</source>
-        <translation type="unfinished">Tento průvodce vám pomůže přepočítat recept na jiný objem nebo výtěžnost.  Vyberte jiné vybavení s novým objemem várky a/nebo výtěžností a průvodce automaticky přepočítá přísady receptu.</translation>
+        <translation type="obsolete">Tento průvodce vám pomůže přepočítat recept na jiný objem nebo výtěžnost.  Vyberte jiné vybavení s novým objemem várky a/nebo výtěžností a průvodce automaticky přepočítá přísady receptu.</translation>
+    </message>
+    <message>
+        <source>This wizard will help you scale a recipe to another batch size and/or brewhouse efficiency.  Select the equipment that has the new batch size, enter the new brewhouse efficiency, and the wizard will scale the recipe ingredients automatically.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10421,6 +10469,14 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     <message>
         <source>The amounts of water in the mash have not been changed, so you will probably need to use Auto-Adjust in the mash editor to work out new ones.</source>
         <translation type="unfinished">Množství vody ve rmutu se nezměnila, takže bude pravděpodobně nutné vypočítat nová pomocí tlačítka Automaticky upravit v editoru rmutů.</translation>
+    </message>
+    <message>
+        <source>Scale Recipe</source>
+        <translation type="unfinished">Změnit objem receptu</translation>
+    </message>
+    <message>
+        <source>Brewhouse efficiency needs to be more than 0% and no more than 100%.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -12163,6 +12219,10 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
         <source>%1 (%2 = %3)</source>
         <translation type="unfinished">%1 (%2 = %3)</translation>
     </message>
+    <message>
+        <source>Cells Per Packet (Billions)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>YeastDialog</name>
@@ -12731,11 +12791,11 @@ Mezi kvasnou nádobou a stočením počítejte se ztrátou přibližně %1 (co z
     </message>
     <message>
         <source>Percent efficiency into boil kettle</source>
-        <translation type="unfinished">Procentuální výtěžnost do mladinové pánve</translation>
+        <translation type="obsolete">Procentuální výtěžnost do mladinové pánve</translation>
     </message>
     <message>
         <source>Efficiency into boil kettle</source>
-        <translation type="unfinished">Výtěžnost do mladinové pánve</translation>
+        <translation type="obsolete">Výtěžnost do mladinové pánve</translation>
     </message>
     <message>
         <source>Projected OG</source>
@@ -14802,7 +14862,7 @@ nádob</translation>
     </message>
     <message>
         <source>The extraction efficiency you expect</source>
-        <translation>Očekávaná varní výtěžnost</translation>
+        <translation type="vanished">Očekávaná varní výtěžnost</translation>
     </message>
     <message>
         <source>Style</source>
@@ -16938,11 +16998,11 @@ nádob</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Výtěžnost</translation>
+        <translation type="obsolete">Výtěžnost</translation>
     </message>
     <message>
         <source>Default efficiency to set on new recipes</source>
-        <translation type="unfinished">Výchozí výtěžnost pro nové recepty</translation>
+        <translation type="obsolete">Výchozí výtěžnost pro nové recepty</translation>
     </message>
     <message>
         <source>Boil Time</source>
@@ -17034,6 +17094,14 @@ Pouze mIBU a SMPH dávají IBU pro chmel přidaný po vypnutí plamene (např. w
  • Mosher: separate utilization tables for whole hops and pellets, based on boil time and wort gravity.
  • Burch: 5% below 15 minutes, 10% from 15 to below 45 minutes, then a jump to 29% at 45 minutes; 5% for dry hops.
 Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels, SMPH and Mosher, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brewhouse Efficiency</source>
+        <translation type="unfinished">Varní výtěžnost</translation>
+    </message>
+    <message>
+        <source>Default brewhouse efficiency to set on new recipes</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -18958,6 +19026,14 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cells Per Packet (Billions)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How many billion viable cells the producer says are in one packet.  If they only say how many there are per gram or per milliliter, multiply that by the packet size.  The pitch rate calculator uses this to work out how many packets you need.  Leave blank if not known.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

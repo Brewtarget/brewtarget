@@ -1,5 +1,5 @@
 #----------------------------------------------------------------------------------------------------------------------
-# src/CMakeLists.txt is part of Brewtarget, and is copyright the following authors 2009-2026:
+# src/CMakeLists.txt is part of Brewtarget, and is copyright the following authors 2009-2027:
 #   • Aidan Roberts <aidanr67@gmail.com>
 #   • Daniel Moreno <danielm5@users.noreply.github.com>
 #   • Mark de Wever <koraq@xs4all.nl>
@@ -108,6 +108,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/editors/FermentationEditor.cpp
     ${repoDir}/src/editors/FermentationStepEditor.cpp
     ${repoDir}/src/editors/HopEditor.cpp
+    ${repoDir}/src/editors/ItemEditor.cpp
     ${repoDir}/src/editors/MashEditor.cpp
     ${repoDir}/src/editors/MashStepEditor.cpp
     ${repoDir}/src/editors/MiscEditor.cpp
@@ -197,6 +198,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/qtModels/tableModels/HopTableModel.cpp
     ${repoDir}/src/qtModels/tableModels/MashStepTableModel.cpp
     ${repoDir}/src/qtModels/tableModels/MashTableModel.cpp
+    ${repoDir}/src/qtModels/tableModels/MergeTableModel.cpp
     ${repoDir}/src/qtModels/tableModels/MiscTableModel.cpp
     ${repoDir}/src/qtModels/tableModels/RecipeAdditionFermentableTableModel.cpp
     ${repoDir}/src/qtModels/tableModels/RecipeAdditionHopTableModel.cpp
@@ -238,6 +240,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/tools/AlcoholTool.cpp
     ${repoDir}/src/tools/AncestorDialog.cpp
     ${repoDir}/src/tools/HydrometerTool.cpp
+    ${repoDir}/src/tools/MergeDialog.cpp
     ${repoDir}/src/tools/OgCorrectionTool.cpp
     ${repoDir}/src/tools/PitchDialog.cpp
     ${repoDir}/src/tools/PrimingDialog.cpp

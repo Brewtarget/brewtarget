@@ -38,6 +38,7 @@ NOTE: When you upgrade, some figures on your existing recipes will change.  In p
   * If the units aren't recognised, the amount is no longer accepted.  Previously the units were ignored, so "10 grams" could be treated as 10 kg.
   * "gal", "pt", "fl oz", etc now mean US measures unless your settings are for Imperial.  Previously, if you used metric, they usually meant Imperial.
 * **Units & Precision options:** now has a simple mode, where you set everything to Metric or US Customary in one go, as well as the detailed choices in advanced mode.
+* **Merge selected:** when you merge duplicate ingredients, styles, etc, you can now choose which value to keep for each thing that differs (eg numbers from one and notes from another), and merge more than two at once.  Locked items are no longer deleted. [1260](https://github.com/Brewtarget/brewtarget/issues/1260)
 * **Creating a recipe:** you can now choose its mash, boil and fermentation when you name it.
 * **Past Brews:** new sub-menu on the Recipe menu, listing all the brew logs for the current recipe.
 * **Wheat** is once again a type of yeast, as it was in older versions. [1170](https://github.com/Brewtarget/brewtarget/issues/1170)
@@ -72,8 +73,7 @@ NOTE: When you upgrade, some figures on your existing recipes will change.  In p
   * If there's a problem part-way through importing a file, nothing is imported from it.
   * Liquid yeast in BeerXML files from other programs was read in as a weight (eg 125 ml became 125 g), and an imported recipe could be given the boil or fermentation of another one with the same name.  You might want to check recipes you imported with an earlier version.
 * **Deleting:** we now warn you if deleting a recipe or folder will also delete snapshots and brew logs.  A folder can no longer be deleted if it contains something that is locked, or an ingredient, style, etc that is used in a recipe.
-* **Merge selected:** you are now shown more of what is different before you merge two items (eg the details of mash steps), and locked items are no longer deleted. [1260](https://github.com/Brewtarget/brewtarget/issues/1260)
-  * Merging water profiles could change the wrong one in a recipe.  If you have merged any, please check the base and target water of the recipes that used them.
+* **Merging water profiles** could change the wrong one in a recipe.  If you have merged any, please check the base and target water of the recipes that used them.
 * **Recipe snapshots:** older snapshots could lose their connection to the recipe when you restarted the program.
 * **Keyboard shortcuts:** corrected ones that clashed or were mistranslated. [1246](https://github.com/Brewtarget/brewtarget/issues/1246)
   * The shortcut for the Yeasts window is now Ctrl+Shift+Y, as Ctrl+Y is Redo on Windows.

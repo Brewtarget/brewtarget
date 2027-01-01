@@ -228,7 +228,7 @@ Ar labo peles pogu varat izvēlēties mērvienības.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Efektivitāte</translation>
+        <translation type="obsolete">Efektivitāte</translation>
     </message>
     <message>
         <source>Boil Volume</source>
@@ -347,7 +347,7 @@ Ar labo peles pogu varat izvēlēties mērvienības.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Efektivitāte</translation>
+        <translation type="obsolete">Efektivitāte</translation>
     </message>
     <message>
         <source>Boil Volume</source>
@@ -517,7 +517,7 @@ Ar labo peles pogu varat izvēlēties mērvienības.</translation>
     </message>
     <message>
         <source>Efficiency Into Boil Kettle</source>
-        <translation type="unfinished">Efektivitāte līdz vārīšanas katlam</translation>
+        <translation type="obsolete">Efektivitāte līdz vārīšanas katlam</translation>
     </message>
     <message>
         <source>Ferment Date</source>
@@ -553,7 +553,7 @@ Ar labo peles pogu varat izvēlēties mērvienības.</translation>
     </message>
     <message>
         <source>Projected Efficiency</source>
-        <translation type="unfinished">Prognozētā efektivitāte</translation>
+        <translation type="obsolete">Prognozētā efektivitāte</translation>
     </message>
     <message>
         <source>Projected Fermentation Points</source>
@@ -651,6 +651,18 @@ Ar labo peles pogu varat izvēlēties mērvienības.</translation>
         <source>Top-Up Water (Pre-Boil)</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Grain to Kettle Efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected Brewhouse Efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This is an all-extract or predominantly-extract brew, so brewhouse efficiency isn&apos;t a meaningful measure.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>BrewLogWidget</name>
@@ -665,6 +677,10 @@ Ar labo peles pogu varat izvēlēties mērvienības.</translation>
     <message>
         <source>Higher than expected.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>N/A</source>
+        <translation type="unfinished">Nav</translation>
     </message>
 </context>
 <context>
@@ -4125,7 +4141,7 @@ Ja vērtība ir norādīta punktos uz mārciņu galonā (PPG), daliet to ar 1000
     </message>
     <message>
         <source>Change Recipe Efficiency</source>
-        <translation type="unfinished">Mainīt receptes efektivitāti</translation>
+        <translation type="obsolete">Mainīt receptes efektivitāti</translation>
     </message>
     <message>
         <source>Undo %1</source>
@@ -4429,6 +4445,10 @@ Ja nepieciešama palīdzība, izveidojiet pieteikumu šeit: %1</translation>
     </message>
     <message>
         <source>Change Pre-Boil Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Brewhouse Efficiency</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -5432,6 +5452,14 @@ There may be more details in the log file, in %3</source>
             <numerusform>(Receptē ir %n rauga pievienojums. Šeit tiek izmantots pirmais.)</numerusform>
             <numerusform>(Receptē ir %n rauga pievienojumi. Šeit tiek izmantots pirmais.)</numerusform>
             <numerusform>(Receptē ir %n rauga pievienojumu. Šeit tiek izmantots pirmais.)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>With %1, that is %n packet(s).</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
 </context>
@@ -7180,7 +7208,7 @@ Beigu tilpums primārajā raudzēšanas traukā ir %1.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Efektivitāte</translation>
+        <translation type="obsolete">Efektivitāte</translation>
     </message>
     <message>
         <source>Equipment</source>
@@ -7520,6 +7548,14 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Pre-Boil Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brewhouse Efficiency</source>
+        <translation type="unfinished">Brūvētavas efektivitāte</translation>
+    </message>
+    <message>
+        <source>The percentage of the grain&apos;s potential sugar that ends up in the fermenter.  This allows for everything lost on the way there (eg in the mash tun and the kettle).  Extract, sugar, honey, etc are not included.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7902,7 +7938,7 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Efektivitāte</translation>
+        <translation type="obsolete">Efektivitāte</translation>
     </message>
     <message>
         <source>OG</source>
@@ -8034,7 +8070,7 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Eff into BK</source>
-        <translation type="unfinished">Efekt. līdz katlam</translation>
+        <translation type="obsolete">Efekt. līdz katlam</translation>
     </message>
     <message>
         <source>Projected OG</source>
@@ -8046,7 +8082,7 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Brewhouse Eff</source>
-        <translation type="unfinished">Brūvētavas efekt.</translation>
+        <translation type="obsolete">Brūvētavas efekt.</translation>
     </message>
     <message>
         <source>Projected ABV</source>
@@ -8401,7 +8437,7 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>The recipe will be scaled to match the batch size and efficiency of the selected equipment</source>
-        <translation type="unfinished">Recepte tiks mērogota atbilstoši izvēlēto iekārtu partijas apjomam un efektivitātei</translation>
+        <translation type="obsolete">Recepte tiks mērogota atbilstoši izvēlēto iekārtu partijas apjomam un efektivitātei</translation>
     </message>
     <message>
         <source>New Equipment</source>
@@ -8409,7 +8445,15 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>New Efficiency (%)</source>
-        <translation type="unfinished">Jaunā efektivitāte (%)</translation>
+        <translation type="obsolete">Jaunā efektivitāte (%)</translation>
+    </message>
+    <message>
+        <source>The recipe will be scaled to match the batch size of the selected equipment and the new brewhouse efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New Brewhouse Efficiency (%)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -8420,7 +8464,11 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>This wizard will help you scale a recipe to another size or efficiency.  Select another equipment with the new batch size and/or efficiency and the wizard will scale the recipe ingredients automatically.</source>
-        <translation type="unfinished">Šis vednis palīdzēs mērogot recepti citam apjomam vai efektivitātei. Izvēlieties citas iekārtas ar jauno partijas apjomu un/vai efektivitāti, un vednis automātiski mērogos receptes sastāvdaļas.</translation>
+        <translation type="obsolete">Šis vednis palīdzēs mērogot recepti citam apjomam vai efektivitātei. Izvēlieties citas iekārtas ar jauno partijas apjomu un/vai efektivitāti, un vednis automātiski mērogos receptes sastāvdaļas.</translation>
+    </message>
+    <message>
+        <source>This wizard will help you scale a recipe to another batch size and/or brewhouse efficiency.  Select the equipment that has the new batch size, enter the new brewhouse efficiency, and the wizard will scale the recipe ingredients automatically.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -8440,6 +8488,14 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     <message>
         <source>The amounts of water in the mash have not been changed, so you will probably need to use Auto-Adjust in the mash editor to work out new ones.</source>
         <translation type="unfinished">Ūdens daudzumi iejavošanā nav mainīti, tāpēc, visticamāk, iejavošanas redaktorā būs jāizmanto automātiskā pielāgošana, lai aprēķinātu jaunus.</translation>
+    </message>
+    <message>
+        <source>Scale Recipe</source>
+        <translation type="unfinished">Mērogot recepti</translation>
+    </message>
+    <message>
+        <source>Brewhouse efficiency needs to be more than 0% and no more than 100%.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -9988,6 +10044,10 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
         <source>Wheat</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Cells Per Packet (Billions)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>YeastDialog</name>
@@ -10353,11 +10413,11 @@ Rēķinieties, ka starp raudzēšanu un iepildīšanu tiks zaudēts aptuveni %1 
     </message>
     <message>
         <source>Percent efficiency into boil kettle</source>
-        <translation type="unfinished">Efektivitāte procentos līdz vārīšanas katlam</translation>
+        <translation type="obsolete">Efektivitāte procentos līdz vārīšanas katlam</translation>
     </message>
     <message>
         <source>Efficiency into boil kettle</source>
-        <translation type="unfinished">Efektivitāte līdz vārīšanas katlam</translation>
+        <translation type="obsolete">Efektivitāte līdz vārīšanas katlam</translation>
     </message>
     <message>
         <source>Projected OG</source>
@@ -11789,7 +11849,7 @@ cilnes</translation>
     </message>
     <message>
         <source>The extraction efficiency you expect</source>
-        <translation type="unfinished">Paredzamā ekstrakcijas efektivitāte</translation>
+        <translation type="obsolete">Paredzamā ekstrakcijas efektivitāte</translation>
     </message>
     <message>
         <source>Target batch size</source>
@@ -12225,7 +12285,7 @@ cilnes</translation>
     </message>
     <message>
         <source>Efficienc&amp;y</source>
-        <translation type="unfinished">Efekti&amp;vitāte</translation>
+        <translation type="obsolete">Efekti&amp;vitāte</translation>
     </message>
     <message>
         <source>Target</source>
@@ -12402,6 +12462,10 @@ cilnes</translation>
     </message>
     <message>
         <source>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brewhouse Efficienc&amp;y</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -13219,11 +13283,11 @@ cilnes</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Efektivitāte</translation>
+        <translation type="obsolete">Efektivitāte</translation>
     </message>
     <message>
         <source>Default efficiency to set on new recipes</source>
-        <translation type="unfinished">Noklusējuma efektivitāte jaunām receptēm</translation>
+        <translation type="obsolete">Noklusējuma efektivitāte jaunām receptēm</translation>
     </message>
     <message>
         <source>Boil Time</source>
@@ -13315,6 +13379,14 @@ Tikai mIBU un SMPH dod IBU apiņiem, kas pievienoti pēc karsēšanas izslēgša
  • Mosher: separate utilization tables for whole hops and pellets, based on boil time and wort gravity.
  • Burch: 5% below 15 minutes, 10% from 15 to below 45 minutes, then a jump to 29% at 45 minutes; 5% for dry hops.
 Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels, SMPH and Mosher, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brewhouse Efficiency</source>
+        <translation type="unfinished">Brūvētavas efektivitāte</translation>
+    </message>
+    <message>
+        <source>Default brewhouse efficiency to set on new recipes</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -14791,6 +14863,14 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cells Per Packet (Billions)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How many billion viable cells the producer says are in one packet.  If they only say how many there are per gram or per milliliter, multiply that by the packet size.  The pitch rate calculator uses this to work out how many packets you need.  Leave blank if not known.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

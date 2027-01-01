@@ -1,5 +1,5 @@
 /*======================================================================================================================
- * unitTests/ModelPropertyTests.cpp is part of Brewtarget, and is copyright the following authors 2026:
+ * unitTests/ModelPropertyTests.cpp is part of Brewtarget, and is copyright the following authors 2026-2027:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -69,6 +69,7 @@
 #include "unitTests/TestEnvironment.h"
 #include "unitTests/TestRegistry.h"
 #include "utils/FuzzyCompare.h"
+#include "utils/NamedEntityMerge.h"
 
 REGISTER_TEST_CLASS(ModelPropertyTests)
 
@@ -465,6 +466,54 @@ namespace {
       return;
    }
 
+   /**
+    * \brief For each property, if we merge two objects that differ only in that property, the user should be offered the
+    *        choice of which value to use, and choosing the value from the object we are not keeping should work.
+    */
+   template<class NE> void checkMerging(Problems & problems) {
+      // By the end, this should have everything that could be shown to the user as a field that differs.  We don't change
+      // the name, folder or steps below, so they are here from the start.
+      QSet<QString> fieldNames{"name", "containedInFolderPath"};
+      if constexpr (requires (NE const & ne) { ne.steps(); }) {
+         fieldNames.insert("steps");
+      }
+      forEachProperty<NE>([&](QMetaProperty const & property) {
+         auto toKeep   = makeObject<NE>("Merging Test");
+         auto toRemove = makeObject<NE>("Merging Test");
+         ObjectStoreWrapper::insert(toKeep  );
+         ObjectStoreWrapper::insert(toRemove);
+         if (!change(*toRemove, property)) {
+            return;
+         }
+         problems.addTested();
+         QList<std::shared_ptr<NE>> const items{toKeep, toRemove};
+         QList<NamedEntityMerge::Choice> choices;
+         for (NamedEntityMerge::Field const & field : NamedEntityMerge::fieldsThatDiffer(items)) {
+            choices.append({.propertyName = field.propertyName, .item = 1});
+            fieldNames.insert(**field.propertyName);
+         }
+         if (choices.isEmpty()) {
+            problems.add(fullName<NE>(property), "difference would not be shown to the user when merging");
+            return;
+         }
+         if (!NamedEntityMerge::merge(items, choices)) {
+            problems.add(fullName<NE>(property), "merge failed");
+            return;
+         }
+         checkSameProperties(*toRemove, *toKeep, property, problems);
+         return;
+      });
+      if (fieldNames.size() != NamedEntityMerge::numFieldsCompared<NE>()) {
+         problems.add(
+            NE::staticMetaObject.className(),
+            QString{"numFieldsCompared is %1, but should be %2: %3"}.arg(NamedEntityMerge::numFieldsCompared<NE>()).arg(
+               fieldNames.size()
+            ).arg(QStringList{fieldNames.cbegin(), fieldNames.cend()}.join(", "))
+         );
+      }
+      return;
+   }
+
    template<class NE> void checkCopying(Problems & problems) {
       forEachProperty<NE>([&](QMetaProperty const & property) {
          auto original = makeObject<NE>("Copying Test");
@@ -770,6 +819,22 @@ void ModelPropertyTests::testComparison() {
    ObjectStoreWrapper::insert(fermentation);
    differentFermentation->setFermentation(fermentation);
    QVERIFY2(!(*recipe == *differentFermentation), "Recipes with different fermentations should not be equal");
+   return;
+}
+
+void ModelPropertyTests::testMerging() {
+   Problems problems{{}};
+   checkMerging<Boil        >(problems);
+   checkMerging<Equipment   >(problems);
+   checkMerging<Fermentable >(problems);
+   checkMerging<Fermentation>(problems);
+   checkMerging<Hop         >(problems);
+   checkMerging<Mash        >(problems);
+   checkMerging<Misc        >(problems);
+   checkMerging<Style       >(problems);
+   checkMerging<Water       >(problems);
+   checkMerging<Yeast       >(problems);
+   QVERIFY(UnitTests::noProblems(problems.descriptions()));
    return;
 }
 

@@ -1,5 +1,5 @@
 /*======================================================================================================================
- * widgets/RecipeWaterWidget.cpp is part of Brewtarget, and is copyright the following authors 2009-2026:
+ * widgets/RecipeWaterWidget.cpp is part of Brewtarget, and is copyright the following authors 2009-2027:
  *   • Mattias Måhl <mattias@kejsarsten.com>
  *   • Matt Young <mfsy@yahoo.com>
  *   • Maxime Lavigne <duguigne@gmail.com>
@@ -374,6 +374,10 @@ void RecipeWaterWidget::init() {
    // undone, the message about it no longer applies.
    //
    connect(&Undoable::getStack(), &QUndoStack::indexChanged, this, [this](int const index) {
+      if (Undoable::getStack().count() == 0) {
+         // Stack was cleared (see Undoable::clearStack), so our last auto-adjust can't be undone, but hasn't been undone
+         this->pimpl->m_autoAdjustUndoIndex = -1;
+      }
       if (this->pimpl->m_autoAdjustUndoIndex >= 0 && index < this->pimpl->m_autoAdjustUndoIndex) {
          this->showAutoAdjustMessage(tr("Auto-Adjust undone."));
          this->pimpl->m_autoAdjustUndoIndex = -1;
@@ -578,6 +582,18 @@ void RecipeWaterWidget::recipeChanged(QMetaProperty prop, [[maybe_unused]] QVari
        propName == *PropertyNames::Recipe::waterTreatedSeparately ||
        propName == *PropertyNames::Recipe::targetMashAcidity_pH) {
       this->refreshAutoAdjustControls();
+   } else if (propName == *PropertyNames::Recipe::waterBaseId) {
+      //
+      // Usually, it was the user changing the drop-down here that made the recipe use a different water, but not always.
+      // Eg if the user merges two waters, all recipes using one of them will change to using the other.
+      //
+      auto const waterBase = this->pimpl->m_rec->waterBase();
+      this->combo_waterBase->setItem(waterBase);
+      this->pimpl->setWaterBase(waterBase);
+   } else if (propName == *PropertyNames::Recipe::waterTargetId) {
+      auto const waterTarget = this->pimpl->m_rec->waterTarget();
+      this->combo_waterTarget->setItem(waterTarget);
+      this->pimpl->setWaterTarget(waterTarget);
    }
    this->newTotals();
    return;

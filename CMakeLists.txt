@@ -1,5 +1,5 @@
 #----------------------------------------------------------------------------------------------------------------------
-# CMakeLists.txt is part of Brewtarget, and is copyright the following authors 2009-2026:
+# CMakeLists.txt is part of Brewtarget, and is copyright the following authors 2009-2027:
 #   • Chris Pavetto <chrispavetto@gmail.com>
 #   • Dan Cavanagh <dan@dancavanagh.com>
 #   • Daniel Moreno <danielm5@users.noreply.github.com>
@@ -1197,6 +1197,8 @@ add_test(NAME LargeFileImportTests.testBeerJsonYeasts                 COMMAND ./
 add_test(NAME LargeFileImportTests.testBeerXml                        COMMAND ./${fileName_unitTestRunner} LargeFileImportTests testBeerXml                       )
 add_test(NAME MainWindowTests.testBrewLogColors                       COMMAND ./${fileName_unitTestRunner} MainWindowTests testBrewLogColors                      )
 add_test(NAME MainWindowTests.testMenuLetters                         COMMAND ./${fileName_unitTestRunner} MainWindowTests testMenuLetters                        )
+add_test(NAME MainWindowTests.testMergeOnWaterTab                     COMMAND ./${fileName_unitTestRunner} MainWindowTests testMergeOnWaterTab                    )
+add_test(NAME MainWindowTests.testMergeWithEditors                    COMMAND ./${fileName_unitTestRunner} MainWindowTests testMergeWithEditors                   )
 add_test(NAME MainWindowTests.testPitchRateCalculator                 COMMAND ./${fileName_unitTestRunner} MainWindowTests testPitchRateCalculator                )
 add_test(NAME MainWindowTests.testShortcuts                           COMMAND ./${fileName_unitTestRunner} MainWindowTests testShortcuts                          )
 add_test(NAME MashAutoAdjusterTests.testAffectsAdjustment             COMMAND ./${fileName_unitTestRunner} MashAutoAdjusterTests testAffectsAdjustment            )
@@ -1253,17 +1255,23 @@ add_test(NAME MeasurementTests.testVolumePerMassDisplay               COMMAND ./
 add_test(NAME MeasurementTests.testWaterDensity                       COMMAND ./${fileName_unitTestRunner} MeasurementTests testWaterDensity                      )
 add_test(NAME MeasurementTests.testWortComposition                    COMMAND ./${fileName_unitTestRunner} MeasurementTests testWortComposition                   )
 add_test(NAME MergeTests.testBrewedRecipe                             COMMAND ./${fileName_unitTestRunner} MergeTests testBrewedRecipe                            )
+add_test(NAME MergeTests.testChoices                                  COMMAND ./${fileName_unitTestRunner} MergeTests testChoices                                 )
+add_test(NAME MergeTests.testDialog                                   COMMAND ./${fileName_unitTestRunner} MergeTests testDialog                                  )
 add_test(NAME MergeTests.testDifferences                              COMMAND ./${fileName_unitTestRunner} MergeTests testDifferences                             )
 add_test(NAME MergeTests.testFailedWrite                              COMMAND ./${fileName_unitTestRunner} MergeTests testFailedWrite                             )
 add_test(NAME MergeTests.testIngredient                               COMMAND ./${fileName_unitTestRunner} MergeTests testIngredient                              )
 add_test(NAME MergeTests.testKeptInSyncMash                           COMMAND ./${fileName_unitTestRunner} MergeTests testKeptInSyncMash                          )
+add_test(NAME MergeTests.testLinkedFields                             COMMAND ./${fileName_unitTestRunner} MergeTests testLinkedFields                            )
 add_test(NAME MergeTests.testLocked                                   COMMAND ./${fileName_unitTestRunner} MergeTests testLocked                                  )
+add_test(NAME MergeTests.testTableModel                               COMMAND ./${fileName_unitTestRunner} MergeTests testTableModel                              )
 add_test(NAME MergeTests.testWater                                    COMMAND ./${fileName_unitTestRunner} MergeTests testWater                                   )
+add_test(NAME MergeTests.testWhichToKeep                              COMMAND ./${fileName_unitTestRunner} MergeTests testWhichToKeep                             )
 add_test(NAME ModelPropertyTests.testBeerJsonRoundTrip                COMMAND ./${fileName_unitTestRunner} ModelPropertyTests testBeerJsonRoundTrip               )
 add_test(NAME ModelPropertyTests.testComparison                       COMMAND ./${fileName_unitTestRunner} ModelPropertyTests testComparison                      )
 add_test(NAME ModelPropertyTests.testCopying                          COMMAND ./${fileName_unitTestRunner} ModelPropertyTests testCopying                         )
 add_test(NAME ModelPropertyTests.testDatabase                         COMMAND ./${fileName_unitTestRunner} ModelPropertyTests testDatabase                        )
 add_test(NAME ModelPropertyTests.testDotBeerRoundTrip                 COMMAND ./${fileName_unitTestRunner} ModelPropertyTests testDotBeerRoundTrip                )
+add_test(NAME ModelPropertyTests.testMerging                          COMMAND ./${fileName_unitTestRunner} ModelPropertyTests testMerging                         )
 add_test(NAME OptionDialogTests.testComboBoxChoices                   COMMAND ./${fileName_unitTestRunner} OptionDialogTests testComboBoxChoices                  )
 add_test(NAME OptionDialogTests.testComboBoxesShowSettings            COMMAND ./${fileName_unitTestRunner} OptionDialogTests testComboBoxesShowSettings           )
 add_test(NAME OptionDialogTests.testLanguage                          COMMAND ./${fileName_unitTestRunner} OptionDialogTests testLanguage                         )

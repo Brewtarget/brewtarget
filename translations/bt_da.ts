@@ -264,7 +264,7 @@ Højreklik for at vælge enheder.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation>Effektivitet</translation>
+        <translation type="vanished">Effektivitet</translation>
     </message>
     <message>
         <source>Boil Volume</source>
@@ -387,7 +387,7 @@ Højreklik for at vælge enheder.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation>Effektivitet</translation>
+        <translation type="vanished">Effektivitet</translation>
     </message>
     <message>
         <source>Boil Volume</source>
@@ -621,7 +621,7 @@ Højreklik for at vælge enheder.</translation>
     </message>
     <message>
         <source>Efficiency Into Boil Kettle</source>
-        <translation type="unfinished">Effektivitet til kogekar</translation>
+        <translation type="obsolete">Effektivitet til kogekar</translation>
     </message>
     <message>
         <source>Ferment Date</source>
@@ -661,7 +661,7 @@ Højreklik for at vælge enheder.</translation>
     </message>
     <message>
         <source>Projected Efficiency</source>
-        <translation type="unfinished">Planlagt effektivitet</translation>
+        <translation type="obsolete">Planlagt effektivitet</translation>
     </message>
     <message>
         <source>Projected Fermentation Points</source>
@@ -763,6 +763,18 @@ Højreklik for at vælge enheder.</translation>
         <source>Top-Up Water (Pre-Boil)</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Grain to Kettle Efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected Brewhouse Efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This is an all-extract or predominantly-extract brew, so brewhouse efficiency isn&apos;t a meaningful measure.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>BrewLogWidget</name>
@@ -777,6 +789,10 @@ Højreklik for at vælge enheder.</translation>
     <message>
         <source>Higher than expected.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>N/A</source>
+        <translation type="unfinished">Ikke tilgængelig</translation>
     </message>
 </context>
 <context>
@@ -4937,7 +4953,7 @@ Hvis du har brug for hjælp, bedes du åbne en sag (issue) på %1</translation>
     </message>
     <message>
         <source>Change Recipe Efficiency</source>
-        <translation>Ændr effektivitet for opskrift</translation>
+        <translation type="vanished">Ændr effektivitet for opskrift</translation>
     </message>
     <message>
         <source>Undo %1</source>
@@ -5212,6 +5228,10 @@ Hvis du har brug for hjælp, bedes du åbne en sag (issue) på %1</translation>
     </message>
     <message>
         <source>Change Pre-Boil Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Brewhouse Efficiency</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6741,6 +6761,13 @@ There may be more details in the log file, in %3</source>
         <translation type="unfinished">
             <numerusform>(Opskriften har %n gærtilsætning.  Her bruges den første.)</numerusform>
             <numerusform>(Opskriften har %n gærtilsætninger.  Her bruges den første.)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>With %1, that is %n packet(s).</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
 </context>
@@ -8758,7 +8785,7 @@ The final volume in the primary is %1.</source>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation>Effektivitet</translation>
+        <translation type="vanished">Effektivitet</translation>
     </message>
     <message>
         <source>Equipment</source>
@@ -9097,6 +9124,14 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Pre-Boil Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brewhouse Efficiency</source>
+        <translation type="unfinished">Bryghuseffektivitet</translation>
+    </message>
+    <message>
+        <source>The percentage of the grain&apos;s potential sugar that ends up in the fermenter.  This allows for everything lost on the way there (eg in the mash tun and the kettle).  Extract, sugar, honey, etc are not included.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9697,7 +9732,7 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Efficiency</source>
-        <translation>Effektivitet</translation>
+        <translation type="vanished">Effektivitet</translation>
     </message>
     <message>
         <source>OG</source>
@@ -9845,7 +9880,7 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Eff into BK</source>
-        <translation>Effekt i kogekar</translation>
+        <translation type="vanished">Effekt i kogekar</translation>
     </message>
     <message>
         <source>Projected OG</source>
@@ -9865,7 +9900,7 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Brewhouse Eff</source>
-        <translation>Bryggeri effektivitet</translation>
+        <translation type="vanished">Bryggeri effektivitet</translation>
     </message>
     <message>
         <source>Projected ABV</source>
@@ -10364,7 +10399,7 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>The recipe will be scaled to match the batch size and efficiency of the selected equipment</source>
-        <translation>Opskriften skaleres til at passe til udstyrets volumen for portion og effektivitet</translation>
+        <translation type="vanished">Opskriften skaleres til at passe til udstyrets volumen for portion og effektivitet</translation>
     </message>
     <message>
         <source>New Equipment</source>
@@ -10372,7 +10407,15 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>New Efficiency (%)</source>
-        <translation>Ny effektivitet (%)</translation>
+        <translation type="vanished">Ny effektivitet (%)</translation>
+    </message>
+    <message>
+        <source>The recipe will be scaled to match the batch size of the selected equipment and the new brewhouse efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New Brewhouse Efficiency (%)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10387,7 +10430,11 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>This wizard will help you scale a recipe to another size or efficiency.  Select another equipment with the new batch size and/or efficiency and the wizard will scale the recipe ingredients automatically.</source>
-        <translation type="unfinished">Denne guide hjælper dig med at skalere en opskrift til en anden størrelse eller effektivitet.  Vælg et andet udstyr med den nye batchstørrelse og/eller effektivitet, så skalerer guiden opskriftens ingredienser automatisk.</translation>
+        <translation type="obsolete">Denne guide hjælper dig med at skalere en opskrift til en anden størrelse eller effektivitet.  Vælg et andet udstyr med den nye batchstørrelse og/eller effektivitet, så skalerer guiden opskriftens ingredienser automatisk.</translation>
+    </message>
+    <message>
+        <source>This wizard will help you scale a recipe to another batch size and/or brewhouse efficiency.  Select the equipment that has the new batch size, enter the new brewhouse efficiency, and the wizard will scale the recipe ingredients automatically.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10411,6 +10458,14 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     <message>
         <source>The amounts of water in the mash have not been changed, so you will probably need to use Auto-Adjust in the mash editor to work out new ones.</source>
         <translation type="unfinished">Vandmængderne i mæskningen er ikke ændret, så du skal sandsynligvis bruge Autojuster i mæskningseditoren til at beregne nye.</translation>
+    </message>
+    <message>
+        <source>Scale Recipe</source>
+        <translation type="unfinished">Skaler opskrift</translation>
+    </message>
+    <message>
+        <source>Brewhouse efficiency needs to be more than 0% and no more than 100%.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -12337,6 +12392,10 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
         <source>Wheat</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Cells Per Packet (Billions)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>YeastEditor</name>
@@ -12754,11 +12813,11 @@ Regn med at tabe ca. %1 mellem gæringsbeholder og aftapning (det, der bliver ti
     </message>
     <message>
         <source>Percent efficiency into boil kettle</source>
-        <translation type="unfinished">Effektivitet i procent i kogekar</translation>
+        <translation type="obsolete">Effektivitet i procent i kogekar</translation>
     </message>
     <message>
         <source>Efficiency into boil kettle</source>
-        <translation type="unfinished">Effektivitet i kogekar</translation>
+        <translation type="obsolete">Effektivitet i kogekar</translation>
     </message>
     <message>
         <source>Expected OG, based on measured FG</source>
@@ -14895,7 +14954,7 @@ faner</translation>
     </message>
     <message>
         <source>The extraction efficiency you expect</source>
-        <translation>Forventet effektivitet af ekstraktion</translation>
+        <translation type="vanished">Forventet effektivitet af ekstraktion</translation>
     </message>
     <message>
         <source>Style</source>
@@ -15535,7 +15594,7 @@ faner</translation>
     </message>
     <message>
         <source>Efficienc&amp;y</source>
-        <translation type="unfinished">&amp;Effektivitet</translation>
+        <translation type="obsolete">&amp;Effektivitet</translation>
     </message>
     <message>
         <source>Target</source>
@@ -15716,6 +15775,10 @@ faner</translation>
     </message>
     <message>
         <source>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brewhouse Efficienc&amp;y</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -16923,11 +16986,11 @@ faner</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation>Effektivitet</translation>
+        <translation type="vanished">Effektivitet</translation>
     </message>
     <message>
         <source>Default efficiency to set on new recipes</source>
-        <translation>Standardeffektivitet til nye opskrifter</translation>
+        <translation type="vanished">Standardeffektivitet til nye opskrifter</translation>
     </message>
     <message>
         <source>Boil Time</source>
@@ -17019,6 +17082,14 @@ Kun mIBU og SMPH giver IBU for humle tilsat efter slukning af varmen (fx whirlpo
  • Mosher: separate utilization tables for whole hops and pellets, based on boil time and wort gravity.
  • Burch: 5% below 15 minutes, 10% from 15 to below 45 minutes, then a jump to 29% at 45 minutes; 5% for dry hops.
 Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels, SMPH and Mosher, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brewhouse Efficiency</source>
+        <translation type="unfinished">Bryghuseffektivitet</translation>
+    </message>
+    <message>
+        <source>Default brewhouse efficiency to set on new recipes</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -19169,6 +19240,14 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cells Per Packet (Billions)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How many billion viable cells the producer says are in one packet.  If they only say how many there are per gram or per milliliter, multiply that by the packet size.  The pitch rate calculator uses this to work out how many packets you need.  Leave blank if not known.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

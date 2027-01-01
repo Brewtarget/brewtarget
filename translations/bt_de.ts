@@ -247,7 +247,7 @@ Rechtsklick zum Auswählen der Einheiten.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Effizienz</translation>
+        <translation type="obsolete">Effizienz</translation>
     </message>
     <message>
         <source>Boil Volume</source>
@@ -370,7 +370,7 @@ Rechtsklick zum Auswählen der Einheiten.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation>Malzausbeute</translation>
+        <translation type="vanished">Malzausbeute</translation>
     </message>
     <message>
         <source>Boil Volume</source>
@@ -604,7 +604,7 @@ Rechtsklick zum Auswählen der Einheiten.</translation>
     </message>
     <message>
         <source>Efficiency Into Boil Kettle</source>
-        <translation type="unfinished">Ausbeute in die Sudpfanne</translation>
+        <translation type="obsolete">Ausbeute in die Sudpfanne</translation>
     </message>
     <message>
         <source>Ferment Date</source>
@@ -644,7 +644,7 @@ Rechtsklick zum Auswählen der Einheiten.</translation>
     </message>
     <message>
         <source>Projected Efficiency</source>
-        <translation type="unfinished">Geplante Ausbeute</translation>
+        <translation type="obsolete">Geplante Ausbeute</translation>
     </message>
     <message>
         <source>Projected Fermentation Points</source>
@@ -746,6 +746,18 @@ Rechtsklick zum Auswählen der Einheiten.</translation>
         <source>Top-Up Water (Pre-Boil)</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Grain to Kettle Efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Projected Brewhouse Efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This is an all-extract or predominantly-extract brew, so brewhouse efficiency isn&apos;t a meaningful measure.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>BrewLogWidget</name>
@@ -759,6 +771,10 @@ Rechtsklick zum Auswählen der Einheiten.</translation>
     </message>
     <message>
         <source>Higher than expected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>N/A</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -5131,7 +5147,7 @@ Wenn Sie einen Wert in Punkten pro Pfund pro Gallone (PPG) haben, teilen Sie ihn
     </message>
     <message>
         <source>Change Recipe Efficiency</source>
-        <translation type="unfinished">Rezepteffizienz ändern</translation>
+        <translation type="obsolete">Rezepteffizienz ändern</translation>
     </message>
     <message>
         <source>Undo %1</source>
@@ -5438,6 +5454,10 @@ Wenn Sie Hilfe benötigen, melden Sie bitte ein Issue unter %1</translation>
     </message>
     <message>
         <source>Change Pre-Boil Top-Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change Brewhouse Efficiency</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6885,6 +6905,13 @@ There may be more details in the log file, in %3</source>
         <translation type="unfinished">
             <numerusform>(Das Rezept hat %n Hefegabe. Diese wird hier verwendet.)</numerusform>
             <numerusform>(Das Rezept hat %n Hefegaben. Hier wird die erste verwendet.)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>With %1, that is %n packet(s).</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
 </context>
@@ -8967,7 +8994,7 @@ Das endgültige Volumen in der Hauptgärung beträgt %1.</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Effizienz</translation>
+        <translation type="obsolete">Effizienz</translation>
     </message>
     <message>
         <source>Equipment</source>
@@ -9314,6 +9341,14 @@ Rechnen Sie mit einem Verlust von etwa %1 zwischen Gärbehälter und Abfüllung 
     </message>
     <message>
         <source>Pre-Boil Top-Up Water</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brewhouse Efficiency</source>
+        <translation type="unfinished">Sudhausausbeute</translation>
+    </message>
+    <message>
+        <source>The percentage of the grain&apos;s potential sugar that ends up in the fermenter.  This allows for everything lost on the way there (eg in the mash tun and the kettle).  Extract, sugar, honey, etc are not included.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9858,7 +9893,7 @@ Rechnen Sie mit einem Verlust von etwa %1 zwischen Gärbehälter und Abfüllung 
     </message>
     <message>
         <source>Efficiency</source>
-        <translation>Effizienz</translation>
+        <translation type="vanished">Effizienz</translation>
     </message>
     <message>
         <source>OG</source>
@@ -10006,7 +10041,7 @@ Rechnen Sie mit einem Verlust von etwa %1 zwischen Gärbehälter und Abfüllung 
     </message>
     <message>
         <source>Eff into BK</source>
-        <translation type="unfinished">Ausb. in Sudpfanne</translation>
+        <translation type="obsolete">Ausb. in Sudpfanne</translation>
     </message>
     <message>
         <source>Projected OG</source>
@@ -10026,7 +10061,7 @@ Rechnen Sie mit einem Verlust von etwa %1 zwischen Gärbehälter und Abfüllung 
     </message>
     <message>
         <source>Brewhouse Eff</source>
-        <translation>Sudhausausbeute</translation>
+        <translation type="vanished">Sudhausausbeute</translation>
     </message>
     <message>
         <source>Projected ABV</source>
@@ -10463,7 +10498,7 @@ Rechnen Sie mit einem Verlust von etwa %1 zwischen Gärbehälter und Abfüllung 
     </message>
     <message>
         <source>The recipe will be scaled to match the batch size and efficiency of the selected equipment</source>
-        <translation type="unfinished">Das Rezept wird an Ausschlagmenge und Effizienz der ausgewählten Ausstattung angepasst</translation>
+        <translation type="obsolete">Das Rezept wird an Ausschlagmenge und Effizienz der ausgewählten Ausstattung angepasst</translation>
     </message>
     <message>
         <source>New Equipment</source>
@@ -10471,7 +10506,15 @@ Rechnen Sie mit einem Verlust von etwa %1 zwischen Gärbehälter und Abfüllung 
     </message>
     <message>
         <source>New Efficiency (%)</source>
-        <translation>Neue Effizienz (%)</translation>
+        <translation type="vanished">Neue Effizienz (%)</translation>
+    </message>
+    <message>
+        <source>The recipe will be scaled to match the batch size of the selected equipment and the new brewhouse efficiency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New Brewhouse Efficiency (%)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10482,7 +10525,11 @@ Rechnen Sie mit einem Verlust von etwa %1 zwischen Gärbehälter und Abfüllung 
     </message>
     <message>
         <source>This wizard will help you scale a recipe to another size or efficiency.  Select another equipment with the new batch size and/or efficiency and the wizard will scale the recipe ingredients automatically.</source>
-        <translation type="unfinished">Dieser Assistent hilft Ihnen, ein Rezept auf eine andere Menge oder Effizienz zu skalieren.  Wählen Sie eine andere Ausstattung mit der neuen Ausschlagmenge und/oder Effizienz, und der Assistent skaliert die Zutaten des Rezepts automatisch.</translation>
+        <translation type="obsolete">Dieser Assistent hilft Ihnen, ein Rezept auf eine andere Menge oder Effizienz zu skalieren.  Wählen Sie eine andere Ausstattung mit der neuen Ausschlagmenge und/oder Effizienz, und der Assistent skaliert die Zutaten des Rezepts automatisch.</translation>
+    </message>
+    <message>
+        <source>This wizard will help you scale a recipe to another batch size and/or brewhouse efficiency.  Select the equipment that has the new batch size, enter the new brewhouse efficiency, and the wizard will scale the recipe ingredients automatically.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10506,6 +10553,14 @@ Rechnen Sie mit einem Verlust von etwa %1 zwischen Gärbehälter und Abfüllung 
     <message>
         <source>The amounts of water in the mash have not been changed, so you will probably need to use Auto-Adjust in the mash editor to work out new ones.</source>
         <translation type="unfinished">Die Wassermengen der Maische wurden nicht geändert, daher müssen Sie sie wahrscheinlich mit „Automatisch anpassen“ im Maisch-Editor neu berechnen lassen.</translation>
+    </message>
+    <message>
+        <source>Scale Recipe</source>
+        <translation type="unfinished">Rezept skalieren</translation>
+    </message>
+    <message>
+        <source>Brewhouse efficiency needs to be more than 0% and no more than 100%.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -12239,6 +12294,10 @@ Rechnen Sie mit einem Verlust von etwa %1 zwischen Gärbehälter und Abfüllung 
         <source>Wheat</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Cells Per Packet (Billions)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>YeastDialog</name>
@@ -12806,11 +12865,11 @@ Rechnen Sie mit einem Verlust von etwa %1 zwischen Gärbehälter und Abfüllung 
     </message>
     <message>
         <source>Percent efficiency into boil kettle</source>
-        <translation type="unfinished">Ausbeute in die Sudpfanne in Prozent</translation>
+        <translation type="obsolete">Ausbeute in die Sudpfanne in Prozent</translation>
     </message>
     <message>
         <source>Efficiency into boil kettle</source>
-        <translation type="unfinished">Ausbeute in die Sudpfanne</translation>
+        <translation type="obsolete">Ausbeute in die Sudpfanne</translation>
     </message>
     <message>
         <source>Projected OG</source>
@@ -14851,7 +14910,7 @@ Behälter</translation>
     </message>
     <message>
         <source>The extraction efficiency you expect</source>
-        <translation>Die erwartete Effizient beim extrahieren</translation>
+        <translation type="vanished">Die erwartete Effizient beim extrahieren</translation>
     </message>
     <message>
         <source>Style</source>
@@ -15467,7 +15526,7 @@ Behälter</translation>
     </message>
     <message>
         <source>Efficienc&amp;y</source>
-        <translation type="unfinished">&amp;Effizienz</translation>
+        <translation type="obsolete">&amp;Effizienz</translation>
     </message>
     <message>
         <source>Target</source>
@@ -15648,6 +15707,10 @@ Behälter</translation>
     </message>
     <message>
         <source>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brewhouse Efficienc&amp;y</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -16967,11 +17030,11 @@ Behälter</translation>
     </message>
     <message>
         <source>Efficiency</source>
-        <translation type="unfinished">Effizienz</translation>
+        <translation type="obsolete">Effizienz</translation>
     </message>
     <message>
         <source>Default efficiency to set on new recipes</source>
-        <translation type="unfinished">Standard-Effizienz für neue Rezepte</translation>
+        <translation type="obsolete">Standard-Effizienz für neue Rezepte</translation>
     </message>
     <message>
         <source>Boil Time</source>
@@ -17063,6 +17126,14 @@ Nur mIBU und SMPH ergeben IBU für Hopfen, der nach Kochende zugegeben wird (z. 
  • Mosher: separate utilization tables for whole hops and pellets, based on boil time and wort gravity.
  • Burch: 5% below 15 minutes, 10% from 15 to below 45 minutes, then a jump to 29% at 45 minutes; 5% for dry hops.
 Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels, SMPH and Mosher, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brewhouse Efficiency</source>
+        <translation type="unfinished">Sudhausausbeute</translation>
+    </message>
+    <message>
+        <source>Default brewhouse efficiency to set on new recipes</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -18991,6 +19062,14 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cells Per Packet (Billions)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How many billion viable cells the producer says are in one packet.  If they only say how many there are per gram or per milliliter, multiply that by the packet size.  The pitch rate calculator uses this to work out how many packets you need.  Leave blank if not known.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

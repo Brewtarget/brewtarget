@@ -1,5 +1,5 @@
 /*======================================================================================================================
- * utils/NamedEntityMerge.h is part of Brewtarget, and is copyright the following authors 2026:
+ * utils/NamedEntityMerge.h is part of Brewtarget, and is copyright the following authors 2026-2027:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -18,74 +18,135 @@
 #pragma once
 
 #include <memory>
+#include <optional>
 
 #include <QList>
 #include <QString>
+#include <QStringList>
 
 #include "utils/BtStringConst.h"
 
 /**
- * \brief Functions for merging two records (eg because they are the same hop from two different sources).
+ * \brief Functions for merging two or more records (eg because they are the same hop from two different sources).
  *
- *        These are separate from the UI code (see \c CommonContextMenus::mergeItems) so that we can unit test them.
+ *        These are separate from the UI code (see \c CommonContextMenus::mergeItems and \c MergeDialog) so that we can
+ *        unit test them.
+ *
+ *        The sequence is:
+ *           - Call \c chooseWhichToKeep, which puts the item that we will keep at the start of the list
+ *           - Call \c fieldsThatDiffer to find out what choices the user has
+ *           - Call \c merge with what the user chose
  *
  *        Implementations are in the .cpp file, with explicit instantiations for all the classes we allow to be merged:
- *        \c Boil, \c Equipment, \c Fermentable, \c Fermentation, \c Hop, \c Mash, \c Misc, \c Style, \c Water, \c Yeast.
+ *        \c Boil, \c Equipment, \c Fermentable, \c Fermentation, \c Hop, \c Mash, \c Misc, \c Style, \c Water, \c
+ *        Yeast.
  */
 namespace NamedEntityMerge {
 
    /**
-    * \brief Decide which of two items to keep when we merge them, swapping the two parameters if necessary.
-    *
-    *        A locked item can't be deleted, so we have to keep it.  Otherwise, we prefer to keep whichever item is used in
-    *        more recipes.  In either case, if there is nothing to choose between the two, we leave them as they are.
+    * \brief Something that is not the same on all the items to be merged, along with what we need to know to show it to
+    *        the user.  (Deliberately not templated on the type of item, so that the UI code doesn't have to be.)
     */
-   template<class NE> void chooseWhichToKeep(std::shared_ptr<NE> & toKeep, std::shared_ptr<NE> & toRemove);
+   struct Field {
+      BtStringConst const * propertyName;
+
+      //! What to call this field when we show it to the user
+      QString label;
+
+      /**
+       * What to show the user as the value of this field on each item (in the same order as the items).  This is plain
+       * text, but can be more than one line.
+       */
+      QStringList values;
+
+      //! Index of the item whose value we suggest using
+      qsizetype suggested;
+
+      //! \c true if this is a text field, and thus the user can supply some other value for it
+      bool isText = false;
+
+      /**
+       * Some fields only make sense together, eg the minimum and maximum of a range.  We should not allow the user to
+       * take one of these from one item and the other from another.  Fields with the same (non-zero) value here have to
+       * be taken from the same item.  Such fields are always next to each other in the list we return.
+       */
+      int linkedGroup = 0;
+   };
 
    /**
-    * \brief Merge two items by making everything that uses \c toRemove use \c toKeep instead, and then (soft) deleting
-    *        \c toRemove.  This does not change any of the fields of \c toKeep, except that we turn off
-    *        \c Mash::keptInSync if the mash ends up being used by more than one recipe.
-    *
-    *        Everything is done in one DB transaction.  If there is a problem writing to the DB, then we'll tell the user
-    *        about it in the usual way (see \c Database::tellUserAboutWriteFailure).
-    *
-    *        This never creates new versions of recipes, even if they have been brewed.  What we are changing is our record
-    *        of an ingredient (etc), not which ingredient the recipe uses.  Moreover, a new version would be a copy of the
-    *        recipe from before the change, and would thus still be using the item we are about to delete.
-    *
-    * \return \c true if the merge succeeded.  \c false if it did not, in which case nothing in the DB is changed.  (This
-    *         is either because there was a problem writing to the DB or because \c toRemove is locked.)
+    * \brief What to use for one of the fields that differ
     */
-   template<class NE> [[nodiscard]] bool merge(std::shared_ptr<NE> toKeep, std::shared_ptr<NE> toRemove);
+   struct Choice {
+      BtStringConst const * propertyName;
+
+      //! Index of the item whose value we should use.  Ignored if \c text is set.
+      qsizetype item = 0;
+
+      //! For a text field only, the value to use if it's not the one from any of the items
+      std::optional<QString> text = std::nullopt;
+   };
 
    /**
-    * \brief The properties that differ between two items, and that the user should thus know about before we merge them.
+    * \brief Decide which item to keep when we merge them, by sorting the list so that the one to keep is first.
+    *
+    *        A locked item can't be deleted, so we have to keep it.  Otherwise, we keep whichever item is used in the
+    *        most recipes.  If two items are used in the same number of recipes, we prefer the newer one (ie the one with
+    *        the higher ID).
+    *
+    *        The order of the other items matters too, as we use it in \c fieldsThatDiffer to decide which value to suggest.
+    *
+    *        This is mostly invisible to the user, as we can take each field from whichever item they like.
+    */
+   template<class NE> void chooseWhichToKeep(QList<std::shared_ptr<NE>> & items);
+
+   /**
+    * \brief The fields that differ between items, and that the user should thus know about before we merge them.
     *
     *        This is what \c NamedEntity::getPropertiesThatDiffer gives us, plus some things which that function
     *        deliberately ignores, because they should not stop two items from being treated as the same when we are
-    *        importing (see \c ModelPropertyTests for details), but which would nonetheless be lost in a merge.
+    *        importing (see \c ModelPropertyTests for details), but which would nonetheless be lost in a merge.  We
+    *        leave out anything where the difference is too small to show up in what we would display.
+    *
+    *        For each field, we suggest using the value from the first item where it is not blank.
+    *
+    * \param items Should already have been sorted by \c chooseWhichToKeep
     */
-   template<class NE> QList<BtStringConst const *> differencesBetween(NE const & lhs, NE const & rhs);
+   template<class NE> [[nodiscard]] QList<Field> fieldsThatDiffer(QList<std::shared_ptr<NE>> const & items);
 
    /**
-    * \brief What to call a property when we are showing the user the differences between two items
-    *
-    * \param propertyName One of the ones returned by \c differencesBetween
+    * \return The total number of fields we compare in \c fieldsThatDiffer, ie the most that it could return
     */
-   template<class NE> QString labelFor(BtStringConst const & propertyName);
+   template<class NE> [[nodiscard]] qsizetype numFieldsCompared();
 
    /**
-    * \brief The value of a property, as text to show to the user when we are showing the differences between two items.
-    *        This is plain text, but can be more than one line.
-    *
-    * \param item
-    * \param other        What \c item is being compared with.  For most properties, this makes no difference.  However,
-    *                     for the steps of a \c Mash, \c Boil or \c Fermentation, we don't want to list every field of
-    *                     every step, so we show the main ones plus any others that differ.
-    * \param propertyName One of the ones returned by \c differencesBetween
+    * \return The number of recipes that use at least one of the items, and so will use the merged one.  (This can be less
+    *         than the sum of \c numRecipesUsedIn for each item, as a recipe might use more than one of them.)
     */
-   template<class NE> QString valueFor(NE const & item, NE const & other, BtStringConst const & propertyName);
+   template<class NE> [[nodiscard]] qsizetype numRecipesUsingAny(QList<std::shared_ptr<NE>> const & items);
+
+   /**
+    * \brief Merge items by updating the first one with the values that have been chosen, making everything that uses
+    *        any of the others use the first one instead, and then (soft) deleting the others.
+    *
+    *        If the items are mashes, and the one we keep ends up being used by more than one recipe, then we turn off
+    *        \c Mash::keptInSync on it.
+    *
+    *        Everything is done in one DB transaction.  If there is a problem writing to the DB, then we'll tell the
+    *        user about it in the usual way (see \c Database::tellUserAboutWriteFailure).
+    *
+    *        This never creates new versions of recipes, even if they have been brewed.  What we are changing is our
+    *        record of an ingredient (etc), not which ingredient the recipe uses.  Moreover, a new version would be a
+    *        copy of the recipe from before the change, and would thus still be using an item we are about to delete.
+    *
+    * \param items   The first of these is the one we'll keep
+    * \param choices Any field that differs but is not in this list will be left as it is on the first item.  If the
+    *                first item is locked then we can't change it, so this list needs to be empty.
+    *
+    * \return \c true if the merge succeeded.  \c false if it did not, in which case nothing in the DB is changed.
+    *         (This is either because there was a problem writing to the DB or because of something being locked.)
+    */
+   template<class NE> [[nodiscard]] bool merge(QList<std::shared_ptr<NE>> const & items,
+                                               QList<Choice> const & choices = {});
 }
 
 #endif
