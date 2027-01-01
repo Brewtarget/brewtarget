@@ -106,29 +106,29 @@ Feu clic amb el botó dret per triar les unitats.</translation>
     <message>
         <source>line %1, %2: %3</source>
         <extracomment>%1 is a line number. %2 and %3 are the names of XML tags.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">línia %1, %2: %3</translation>
     </message>
     <message>
         <source>line %1, %2 “%3”: %4</source>
         <extracomment>%1 is a line number. %2 and %4 are the names of XML tags. %3 is, eg, the name of a hop.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">línia %1, %2 «%3»: %4</translation>
     </message>
     <message>
         <source>Some values in the file do not look right, so have been changed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alguns valors del fitxer no semblen correctes, de manera que s&apos;han canviat</translation>
     </message>
     <message>
         <source>Some values in the file are not valid, so have been ignored</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alguns valors del fitxer no són vàlids, de manera que s&apos;han ignorat</translation>
     </message>
     <message>
         <source>Unnamed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sense nom</translation>
     </message>
     <message>
         <source>%1 packet(s)</source>
         <extracomment>Eg &quot;1 → 1 packet(s)&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 paquet(s)</translation>
     </message>
 </context>
 <context>
@@ -347,15 +347,15 @@ Feu clic amb el botó dret per triar les unitats.</translation>
     </message>
     <message>
         <source>Total Grain Bill</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Total de gra</translation>
     </message>
     <message>
         <source>Grain in Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gra a la maceració</translation>
     </message>
     <message>
         <source>Total Hops</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Total de llúpols</translation>
     </message>
     <message>
         <source>Total Mash Water</source>
@@ -732,50 +732,50 @@ Feu clic amb el botó dret per triar les unitats.</translation>
     </message>
     <message>
         <source>Planned ABV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ABV planificat</translation>
     </message>
     <message>
         <source>Projected Top-Up Water (Pre-Fermentation)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aigua addicional prevista (abans de fermentar)</translation>
     </message>
     <message>
         <source>Projected Top-Up Water (Pre-Boil)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aigua addicional prevista (abans de bullir)</translation>
     </message>
     <message>
         <source>Top-Up Water (Pre-Fermentation)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aigua addicional (abans de fermentar)</translation>
     </message>
     <message>
         <source>Top-Up Water (Pre-Boil)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aigua addicional (abans de bullir)</translation>
     </message>
     <message>
         <source>Grain to Kettle Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eficiència del gra a l&apos;olla</translation>
     </message>
     <message>
         <source>Projected Brewhouse Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eficiència de la sala de cocció prevista</translation>
     </message>
     <message>
         <source>This is an all-extract or predominantly-extract brew, so brewhouse efficiency isn&apos;t a meaningful measure.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aquesta elaboració és totalment o majoritàriament amb extracte, de manera que l&apos;eficiència de la sala de cocció no és una mesura significativa.</translation>
     </message>
 </context>
 <context>
     <name>BrewLogWidget</name>
     <message>
         <source>Lower than expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Inferior a l&apos;esperat.</translation>
     </message>
     <message>
         <source>As expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Segons l&apos;esperat.</translation>
     </message>
     <message>
         <source>Higher than expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Superior a l&apos;esperat.</translation>
     </message>
     <message>
         <source>N/A</source>
@@ -817,31 +817,31 @@ Feu clic amb el botó dret per triar les unitats.</translation>
     <name>BrewReadyBeersTableModel</name>
     <message>
         <source>Can&apos;t tell</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">No se sap</translation>
     </message>
     <message>
         <source>Missing ingredients</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Falten ingredients</translation>
     </message>
     <message>
         <source>Uses stock past best before date: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Utilitza existències amb la data de consum preferent superada: %1</translation>
     </message>
     <message>
         <source>Waiting for orders: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A l&apos;espera de comandes: %1</translation>
     </message>
     <message>
         <source>Stock measured differently from recipe: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Existències mesurades de manera diferent que a la recepta: %1</translation>
     </message>
     <message>
         <source>%1: buy %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1: compreu %2</translation>
     </message>
     <message>
         <source>Some of the stock needed is past its best before date.  If you don&apos;t want to use it, you can mark it as disposed of in the inventory.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Una part de les existències necessàries ha superat la data de consum preferent. Si no les voleu utilitzar, podeu marcar-les com a llençades a l&apos;inventari.</translation>
     </message>
     <message>
         <source>Recipe</source>
@@ -853,7 +853,7 @@ Feu clic amb el botó dret per triar les unitats.</translation>
     </message>
     <message>
         <source>Missing Ingredients</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ingredients que falten</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -867,12 +867,12 @@ Feu clic amb el botó dret per triar les unitats.</translation>
     <message>
         <source>When orders arrive</source>
         <extracomment>Answer to &quot;Brew-Ready?&quot; when there will be enough of everything in stock once orders arrive</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Quan arribin les comandes</translation>
     </message>
     <message>
         <source>?</source>
         <extracomment>Answer to &quot;Brew-Ready?&quot; when we can&apos;t tell if there&apos;s enough because stock is measured differently</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">?</translation>
     </message>
     <message>
         <source>No</source>
@@ -881,36 +881,36 @@ Feu clic amb el botó dret per triar les unitats.</translation>
     </message>
     <message>
         <source>Brew-ready</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A punt per elaborar</translation>
     </message>
     <message>
         <source>Brew-ready once orders arrive</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A punt per elaborar quan arribin les comandes</translation>
     </message>
     <message>
         <source>There is enough of every ingredient in stock.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hi ha prou existències de cada ingredient.</translation>
     </message>
     <message>
         <source>There will be enough of every ingredient in stock once the orders you have placed arrive.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hi haurà prou existències de cada ingredient quan arribin les comandes que heu fet.</translation>
     </message>
     <message>
         <source>Can&apos;t tell, because stock of some ingredients is measured differently from the recipe (eg by volume rather than by weight).  See Notes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">No se sap, perquè les existències d&apos;alguns ingredients es mesuren de manera diferent que a la recepta (p. ex. per volum en lloc de per pes). Vegeu les Notes.</translation>
     </message>
     <message>
         <source>Some ingredients need to be bought.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cal comprar alguns ingredients.</translation>
     </message>
     <message>
         <source>Brew-Ready?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A punt per elaborar?</translation>
     </message>
     <message>
         <source># Missing</source>
         <extracomment>Column heading for the number of ingredients missing. &quot;#&quot; is short for &quot;Number&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Núm. que falten</translation>
     </message>
 </context>
 <context>
@@ -1422,24 +1422,24 @@ Feu clic amb el botó dret per triar les unitats.</translation>
     </message>
     <message>
         <source>%1 records differ</source>
-        <translation type="unfinished">Els registres de %1 són diferents</translation>
+        <translation type="obsolete">Els registres de %1 són diferents</translation>
     </message>
     <message numerus="yes">
         <source>WARNING: %1 records to be merged have %n difference(s).  Do you want to merge anyway?</source>
         <comment>0</comment>
-        <translation type="unfinished">
+        <translation type="obsolete">
             <numerusform>AVÍS: els registres de %1 que s&apos;han de fusionar tenen %n diferència. Voleu fusionar-los igualment?</numerusform>
             <numerusform>AVÍS: els registres de %1 que s&apos;han de fusionar tenen %n diferències. Voleu fusionar-los igualment?</numerusform>
         </translation>
     </message>
     <message>
         <source>Attempt to merge %1 %2 records? (NOTE: &lt;b&gt;This action cannot be undone!&lt;/b&gt;  It is intended for use where the records are identical or as near as makes no difference.  Use on non-identical records risks data loss.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Please make sure you have a backup of your database file before using this function!&lt;/b&gt;</source>
-        <translation type="unfinished">Voleu intentar fusionar %1 registres de %2? (NOTA: &lt;b&gt;Aquesta acció no es pot desfer!&lt;/b&gt;  Està pensada per a registres idèntics o pràcticament idèntics. Fer-la servir amb registres no idèntics comporta risc de pèrdua de dades.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Assegureu-vos que teniu una còpia de seguretat del fitxer de la base de dades abans d&apos;utilitzar aquesta funció!&lt;/b&gt;</translation>
+        <translation type="obsolete">Voleu intentar fusionar %1 registres de %2? (NOTA: &lt;b&gt;Aquesta acció no es pot desfer!&lt;/b&gt;  Està pensada per a registres idèntics o pràcticament idèntics. Fer-la servir amb registres no idèntics comporta risc de pèrdua de dades.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Assegureu-vos que teniu una còpia de seguretat del fitxer de la base de dades abans d&apos;utilitzar aquesta funció!&lt;/b&gt;</translation>
     </message>
     <message numerus="yes">
         <source>%n field(s) differ between %1 #%2 and %1 #%3.  If you continue, %1 #%3 will be deleted and all uses of it will be replaced by %1 #%2.  This &lt;b&gt;cannot&lt;/b&gt; be undone.&lt;br&gt;&lt;br&gt;%4</source>
         <comment>0</comment>
-        <translation type="unfinished">
+        <translation type="obsolete">
             <numerusform>Hi ha %n camp diferent entre %1 núm. %2 i %1 núm. %3. Si continueu, se suprimirà %1 núm. %3 i tots els seus usos se substituiran per %1 núm. %2. Això &lt;b&gt;no&lt;/b&gt; es pot desfer.&lt;br&gt;&lt;br&gt;%4</numerusform>
             <numerusform>Hi ha %n camps diferents entre %1 núm. %2 i %1 núm. %3. Si continueu, se suprimirà %1 núm. %3 i tots els seus usos se substituiran per %1 núm. %2. Això &lt;b&gt;no&lt;/b&gt; es pot desfer.&lt;br&gt;&lt;br&gt;%4</numerusform>
         </translation>
@@ -1538,14 +1538,39 @@ Feu clic amb el botó dret per triar les unitats.</translation>
     </message>
     <message>
         <source>Cannot merge locked records</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">No es poden fusionar registres bloquejats</translation>
     </message>
     <message>
         <source>Merging deletes all but one of the selected records, and locked records cannot be deleted.  So, no more than one of the records can be locked.
 
 The following are locked:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">En fusionar se suprimeixen tots els registres seleccionats menys un, i els registres bloquejats no es poden suprimir. Per tant, només hi pot haver un registre bloquejat com a màxim.
+
+Estan bloquejats els següents:
+%1</translation>
+    </message>
+    <message>
+        <source>Unsaved changes</source>
+        <translation type="unfinished">Canvis sense desar</translation>
+    </message>
+    <message>
+        <source>You have unsaved changes to &quot;%1&quot; in another window.  Please save or cancel them before merging.</source>
+        <translation type="unfinished">Teniu canvis sense desar a «%1» en una altra finestra. Deseu-los o cancel·leu-los abans de fusionar.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The %n selected %1 records are identical.  Merge into one record?  NB: This cannot be undone, and will clear the undo history.</source>
+        <translation type="unfinished">
+            <numerusform>El registre de %1 seleccionat (%n) és idèntic. Voleu fusionar-lo en un sol registre? Nota: Això no es pot desfer i esborrarà l&apos;historial de desfer.</numerusform>
+            <numerusform>Els %n registres de %1 seleccionats són idèntics. Voleu fusionar-los en un sol registre? Nota: Això no es pot desfer i esborrarà l&apos;historial de desfer.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform>Utilitzat en %n recepta</numerusform>
+            <numerusform>Utilitzat en %n receptes</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -2974,7 +2999,12 @@ Please:
    1. Close %1
    2. Fix the problem with the database (eg the disk might be full, or the database server might not be reachable)
    3. Restart %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 no ha pogut desar alguna cosa a la base de dades. Això vol dir que el que veieu a la pantalla pot no coincidir amb el que hi ha desat a la base de dades, i que els canvis que feu a partir d&apos;ara potser no es desaran.
+
+Feu el següent:
+   1. Tanqueu %1
+   2. Solucioneu el problema de la base de dades (p. ex. el disc pot estar ple o el servidor de la base de dades pot no ser accessible)
+   3. Reinicieu %1</translation>
     </message>
     <message>
         <source>Database Failure</source>
@@ -2982,13 +3012,15 @@ Please:
     </message>
     <message>
         <source>Log file may contain more details.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">El fitxer de registre pot contenir més detalls.</translation>
     </message>
     <message>
         <source>Connected to database &quot;%1&quot; OK, but user &quot;%2&quot; does not have permission to create tables in it.
 
 The simplest way to fix this is usually to make &quot;%2&quot; the owner of the database.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La connexió a la base de dades «%1» és correcta, però l&apos;usuari «%2» no té permís per crear-hi taules.
+
+La manera més senzilla de solucionar-ho sol ser fer que «%2» sigui el propietari de la base de dades.</translation>
     </message>
 </context>
 <context>
@@ -4805,7 +4837,7 @@ Si teniu un valor en punts per lliura per galó (PPG), dividiu-lo per 1000 i sum
     </message>
     <message>
         <source>original gravity (before any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">densitat inicial (abans d&apos;afegir aigua addicional)</translation>
     </message>
 </context>
 <context>
@@ -4857,7 +4889,7 @@ Si teniu un valor en punts per lliura per galó (PPG), dividiu-lo per 1000 i sum
     <name>IndicateAlwaysOnHand</name>
     <message>
         <source>Assumed always on-hand (ie ignore inventory)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Se suposa sempre disponible (és a dir, ignora l&apos;inventari)</translation>
     </message>
 </context>
 <context>
@@ -4891,7 +4923,7 @@ Si teniu un valor en punts per lliura per galó (PPG), dividiu-lo per 1000 i sum
     </message>
     <message>
         <source>Assume Always On Hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Suposa sempre disponible</translation>
     </message>
 </context>
 <context>
@@ -5477,63 +5509,63 @@ Si necessiteu ajuda, obriu una incidència a %1</translation>
     </message>
     <message>
         <source>Calculated volume into fermenter: from mash water, top-up water, boil-off and kettle losses.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Volum calculat al fermentador: a partir de l&apos;aigua de maceració, l&apos;aigua addicional, l&apos;evaporació i les pèrdues a l&apos;olla.</translation>
     </message>
     <message>
         <source>⚠ Less than the stated target for the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">⚠ Inferior a l&apos;objectiu indicat per a la recepta.</translation>
     </message>
     <message>
         <source>⚠ More than the stated target for the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">⚠ Superior a l&apos;objectiu indicat per a la recepta.</translation>
     </message>
     <message>
         <source>Check pre-boil volume, top-up water and mash water.  (Auto-Adjust in Mash Editor sets mash water to give pre-boil volume.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Reviseu el volum abans de bullir, l&apos;aigua addicional i l&apos;aigua de maceració. (Ajust automàtic, a l&apos;Editor de maceració, estableix l&apos;aigua de maceració per obtenir el volum abans de bullir.)</translation>
     </message>
     <message>
         <source>Check pre-boil volume and top-up water.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Reviseu el volum abans de bullir i l&apos;aigua addicional.</translation>
     </message>
     <message>
         <source>%1 at %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 a %2</translation>
     </message>
     <message>
         <source>Strike water: %1 (suggested: %2)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aigua d&apos;empastament: %1 (suggerida: %2)</translation>
     </message>
     <message>
         <source>Strike water: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aigua d&apos;empastament: %1</translation>
     </message>
     <message>
         <source>Suggested strike water: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aigua d&apos;empastament suggerida: %1</translation>
     </message>
     <message>
         <source>The water for the first step of the mash.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">L&apos;aigua per al primer pas de la maceració.</translation>
     </message>
     <message>
         <source>The suggestion is based on the grain, equipment and mash thickness.  To use it, click Auto-Adjust in the Mash Editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">El suggeriment es basa en el gra, l&apos;equip i el gruix de la maceració. Per utilitzar-lo, feu clic a Ajust automàtic a l&apos;Editor de maceració.</translation>
     </message>
     <message>
         <source>Total: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Total: %1</translation>
     </message>
     <message>
         <source>Change Pre-Fermentation Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Canvia l&apos;aigua addicional abans de fermentar</translation>
     </message>
     <message>
         <source>Change Pre-Boil Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Canvia l&apos;aigua addicional abans de bullir</translation>
     </message>
     <message>
         <source>Change Brewhouse Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Canvia l&apos;eficiència de la sala de cocció</translation>
     </message>
 </context>
 <context>
@@ -6177,6 +6209,70 @@ Voleu fer una còpia d&apos;aquesta maceració per a aquesta recepta, de manera 
     </message>
 </context>
 <context>
+    <name>MergeDialog</name>
+    <message>
+        <source>Merged</source>
+        <translation type="unfinished">Fusionat</translation>
+    </message>
+    <message numerus="yes">
+        <source>Will be used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform>S&apos;utilitzarà en %n recepta</numerusform>
+            <numerusform>S&apos;utilitzarà en %n receptes</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>
+Double-click to edit text fields</source>
+        <translation type="unfinished">
+Feu doble clic per editar els camps de text</translation>
+    </message>
+    <message>
+        <source>I am sure I want to do this</source>
+        <translation type="unfinished">Estic segur que vull fer això</translation>
+    </message>
+    <message>
+        <source>%1 of %2 fields differ between the two %3 records below.</source>
+        <translation type="unfinished">%1 de %2 camps són diferents entre els dos registres de %3 de sota.</translation>
+    </message>
+    <message>
+        <source>%1 of %2 fields differ between the %3 %4 records below.</source>
+        <translation type="unfinished">%1 de %2 camps són diferents entre els %3 registres de %4 de sota.</translation>
+    </message>
+    <message>
+        <source>In each row, choose which value to use.</source>
+        <translation type="unfinished">A cada fila, trieu quin valor voleu utilitzar.</translation>
+    </message>
+    <message>
+        <source>As the first record is locked, its values will be used.</source>
+        <translation type="unfinished">Com que el primer registre està bloquejat, se n&apos;utilitzaran els valors.</translation>
+    </message>
+    <message>
+        <source>NB: &lt;b&gt;Once done, this merge cannot be undone&lt;/b&gt;, and nor can any prior changes.  Please make sure you have a backup of your database first.</source>
+        <translation type="unfinished">Nota: &lt;b&gt;Un cop feta, aquesta fusió no es pot desfer&lt;/b&gt;, ni tampoc cap canvi anterior. Assegureu-vos primer de tenir una còpia de seguretat de la base de dades.</translation>
+    </message>
+    <message>
+        <source>Choose All</source>
+        <translation type="unfinished">Tria-ho tot</translation>
+    </message>
+    <message>
+        <source>Use Both</source>
+        <translation type="unfinished">Utilitza tots dos</translation>
+    </message>
+    <message>
+        <source>Use All</source>
+        <translation type="unfinished">Utilitza&apos;ls tots</translation>
+    </message>
+    <message>
+        <source>Join together the text from all the records</source>
+        <translation type="unfinished">Uneix el text de tots els registres</translation>
+    </message>
+    <message>
+        <source>Merge</source>
+        <translation type="unfinished">Fusiona</translation>
+    </message>
+</context>
+<context>
     <name>Misc</name>
     <message>
         <source>Spice</source>
@@ -6663,7 +6759,7 @@ Voleu fer una còpia d&apos;aquesta maceració per a aquesta recepta, de manera 
     </message>
     <message>
         <source>With this volume, there would not be any wort left to go into the fermenter after the boil.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Amb aquest volum, després de bullir no quedaria most per passar al fermentador.</translation>
     </message>
 </context>
 <context>
@@ -6885,15 +6981,15 @@ Voleu fer una còpia d&apos;aquesta maceració per a aquesta recepta, de manera 
     </message>
     <message>
         <source>Boiling Point of Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Punt d&apos;ebullició de l&apos;aigua</translation>
     </message>
     <message>
         <source>The boiling point of water should be between %1 and %2, so has not been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">El punt d&apos;ebullició de l&apos;aigua ha d&apos;estar entre %1 i %2, de manera que no s&apos;ha canviat.</translation>
     </message>
     <message>
         <source>Please test the database connection before saving, or click Cancel to discard your changes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Proveu la connexió a la base de dades abans de desar, o feu clic a Cancel·la per descartar els canvis.</translation>
     </message>
     <message>
         <source>Data transfer failed.
@@ -6903,7 +6999,13 @@ Voleu fer una còpia d&apos;aquesta maceració per a aquesta recepta, de manera 
 %2 will carry on using your current database, and your settings have not been changed.  You can either fix the problem and try again, or click Cancel.
 
 There may be more details in the log file, in %3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La transferència de dades ha fallat.
+
+%1
+
+%2 continuarà utilitzant la base de dades actual, i la configuració no s&apos;ha canviat. Podeu solucionar el problema i tornar-ho a provar, o fer clic a Cancel·la.
+
+Pot ser que hi hagi més detalls al fitxer de registre, a %3</translation>
     </message>
     <message>
         <source>No Database</source>
@@ -6985,8 +7087,8 @@ There may be more details in the log file, in %3</source>
     <message numerus="yes">
         <source>With %1, that is %n packet(s).</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Amb %1, això equival a %n paquet.</numerusform>
+            <numerusform>Amb %1, això equival a %n paquets.</numerusform>
         </translation>
     </message>
 </context>
@@ -8647,40 +8749,44 @@ El programa es tancarà ara.</translation>
         <source>There is already a database in %1.
 
 If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please move or rename that file first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ja hi ha una base de dades a %1.
+
+Si voleu utilitzar les dades que ja hi ha, torneu-ho a provar i responeu No a la transferència de les dades. Altrament, moveu aquest fitxer o canvieu-ne el nom primer.</translation>
     </message>
     <message>
         <source>Database &quot;%1&quot; already contains %2 tables (perhaps from an earlier attempt to transfer your data).
 
 If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please use an empty database.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La base de dades «%1» ja conté %2 taules (potser d&apos;un intent anterior de transferir les dades).
+
+Si voleu utilitzar les dades que ja hi ha, torneu-ho a provar i responeu No a la transferència de les dades. Altrament, utilitzeu una base de dades buida.</translation>
     </message>
     <message>
         <source>Could not open file %1 for reading: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">No s&apos;ha pogut obrir el fitxer %1 per llegir-lo: %2</translation>
     </message>
     <message>
         <source>This is not a BeerXML file.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aquest no és un fitxer BeerXML.</translation>
     </message>
     <message>
         <source>The value %1 for &quot;%2&quot; in %3 cannot be read in.  It should be a whole number between %4 and %5.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">No es pot llegir el valor %1 de «%2» a %3. Ha de ser un nombre enter entre %4 i %5.</translation>
     </message>
     <message numerus="yes">
         <source>and %n more error(s) (see log file)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>i %n error més (vegeu el fitxer de registre)</numerusform>
+            <numerusform>i %n errors més (vegeu el fitxer de registre)</numerusform>
         </translation>
     </message>
     <message>
         <source>Flag</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Booleà</translation>
     </message>
     <message>
         <source>Burch&apos;s approximation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aproximació de Burch</translation>
     </message>
 </context>
 <context>
@@ -9404,35 +9510,35 @@ Compteu que es perdran aproximadament %1 entre el fermentador i l&apos;envasamen
     </message>
     <message>
         <source>Total Fermentables</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Total de fermentables</translation>
     </message>
     <message>
         <source>At the end of the boil, you should have %1 wort, with a gravity of %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Al final de l&apos;ebullició hauríeu de tenir %1 de most, amb una densitat de %2.</translation>
     </message>
     <message>
         <source>You should now have %1 wort, with a gravity of %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ara hauríeu de tenir %1 de most, amb una densitat de %2.</translation>
     </message>
     <message>
         <source> (This will be %1 once extract and/or sugar is added.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"> (Serà %1 quan s&apos;hi afegeixi l&apos;extracte i/o el sucre.)</translation>
     </message>
     <message>
         <source>End-of-Boil Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Densitat al final de l&apos;ebullició</translation>
     </message>
     <message>
         <source>Percentage reverse-osmosis water in top-up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Percentatge d&apos;aigua d&apos;osmosi inversa a l&apos;aigua addicional</translation>
     </message>
     <message>
         <source>Pre-Fermentation Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aigua addicional abans de fermentar</translation>
     </message>
     <message>
         <source>Pre-Boil Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aigua addicional abans de bullir</translation>
     </message>
     <message>
         <source>Brewhouse Efficiency</source>
@@ -9440,7 +9546,7 @@ Compteu que es perdran aproximadament %1 entre el fermentador i l&apos;envasamen
     </message>
     <message>
         <source>The percentage of the grain&apos;s potential sugar that ends up in the fermenter.  This allows for everything lost on the way there (eg in the mash tun and the kettle).  Extract, sugar, honey, etc are not included.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">El percentatge del sucre potencial del gra que arriba al fermentador. Té en compte tot el que es perd pel camí (p. ex. al macerador i a l&apos;olla). No inclou l&apos;extracte, el sucre, la mel, etc.</translation>
     </message>
 </context>
 <context>
@@ -10268,23 +10374,23 @@ Compteu que es perdran aproximadament %1 entre el fermentador i l&apos;envasamen
     </message>
     <message>
         <source>Grain in mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gra a la maceració</translation>
     </message>
     <message>
         <source>Total:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Total:</translation>
     </message>
     <message>
         <source>Grain in mash:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gra a la maceració:</translation>
     </message>
     <message>
         <source>Total water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aigua total</translation>
     </message>
     <message>
         <source>Total water:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aigua total:</translation>
     </message>
 </context>
 <context>
@@ -10392,43 +10498,43 @@ Compteu que es perdran aproximadament %1 entre el fermentador i l&apos;envasamen
     <message numerus="yes">
         <source>%n recipe(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n recepta</numerusform>
+            <numerusform>%n receptes</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n snapshot(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n instantània</numerusform>
+            <numerusform>%n instantànies</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n brew log(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n registre d&apos;elaboració</numerusform>
+            <numerusform>%n registres d&apos;elaboració</numerusform>
         </translation>
     </message>
     <message>
         <source>%1 and %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 i %2</translation>
     </message>
     <message>
         <source>%1, %2 and %3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1, %2 i %3</translation>
     </message>
     <message>
         <source>Deleting this recipe also deletes %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">En suprimir aquesta recepta també se suprimeix: %1.</translation>
     </message>
     <message>
         <source>Deleting this folder also deletes %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">En suprimir aquesta carpeta també se suprimeix: %1.</translation>
     </message>
     <message>
         <source>%1 (%2 dry hop)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 (%2 en «dry hop»)</translation>
     </message>
 </context>
 <context>
@@ -10617,11 +10723,11 @@ Compteu que es perdran aproximadament %1 entre el fermentador i l&apos;envasamen
     </message>
     <message>
         <source>The recipe will be scaled to match the batch size of the selected equipment and the new brewhouse efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La recepta s&apos;escalarà a la mida del lot de l&apos;equip seleccionat i a la nova eficiència de la sala de cocció</translation>
     </message>
     <message>
         <source>New Brewhouse Efficiency (%)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nova eficiència de la sala de cocció (%)</translation>
     </message>
 </context>
 <context>
@@ -10640,7 +10746,7 @@ Compteu que es perdran aproximadament %1 entre el fermentador i l&apos;envasamen
     </message>
     <message>
         <source>This wizard will help you scale a recipe to another batch size and/or brewhouse efficiency.  Select the equipment that has the new batch size, enter the new brewhouse efficiency, and the wizard will scale the recipe ingredients automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aquest assistent us ajudarà a escalar una recepta a una altra mida de lot i/o eficiència de la sala de cocció. Seleccioneu l&apos;equip que té la nova mida de lot, introduïu la nova eficiència de la sala de cocció i l&apos;assistent escalarà automàticament els ingredients de la recepta.</translation>
     </message>
 </context>
 <context>
@@ -10671,7 +10777,7 @@ Compteu que es perdran aproximadament %1 entre el fermentador i l&apos;envasamen
     </message>
     <message>
         <source>Brewhouse efficiency needs to be more than 0% and no more than 100%.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">L&apos;eficiència de la sala de cocció ha de ser superior al 0% i no pot passar del 100%.</translation>
     </message>
 </context>
 <context>
@@ -10854,19 +10960,19 @@ Compteu que es perdran aproximadament %1 entre el fermentador i l&apos;envasamen
     </message>
     <message>
         <source>Includes stock of %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Inclou existències de %1</translation>
     </message>
     <message>
         <source>Always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sempre disponible</translation>
     </message>
     <message>
         <source>This ingredient is set to &quot;Assume always on hand&quot;, so we don&apos;t track stock of it and assume you always have enough.  You can change this in the ingredient editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aquest ingredient està configurat com a «Suposa sempre disponible», de manera que no en controlem les existències i suposem que sempre en teniu prou. Podeu canviar-ho a l&apos;editor de l&apos;ingredient.</translation>
     </message>
     <message>
         <source>Matching ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">S&apos;estan fent coincidir els ingredients pel nom</translation>
     </message>
 </context>
 <context>
@@ -11704,26 +11810,26 @@ Compteu que es perdran aproximadament %1 entre el fermentador i l&apos;envasamen
     </message>
     <message>
         <source>Locked: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bloquejat: %1</translation>
     </message>
     <message>
         <source>Used in recipes: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Utilitzat en receptes: %1</translation>
     </message>
     <message>
         <source>Cannot delete this folder, as the following cannot be deleted:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">No es pot suprimir aquesta carpeta, perquè no es pot suprimir el següent:</translation>
     </message>
     <message numerus="yes">
         <source>%1 and %n other(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%1 i %n més</numerusform>
+            <numerusform>%1 i %n més</numerusform>
         </translation>
     </message>
     <message>
         <source>Cannot delete folder</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">No es pot suprimir la carpeta</translation>
     </message>
 </context>
 <context>
@@ -12087,11 +12193,11 @@ Compteu que es perdran aproximadament %1 entre el fermentador i l&apos;envasamen
     </message>
     <message>
         <source>The recipe has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor) or, if there isn&apos;t one, set the pre-boil volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La recepta no té aigua, de manera que no hi ha on afegir sals. Configureu primer la maceració (p. ex. amb Ajust automàtic a l&apos;editor de maceració) o, si no n&apos;hi ha, indiqueu el volum abans de bullir.</translation>
     </message>
     <message>
         <source>There is no mash, so the salts go in the kettle.  Any minerals already in malt extract are not included, as manufacturers don&apos;t usually say what they are.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">No hi ha maceració, de manera que les sals van a l&apos;olla. No s&apos;hi inclouen els minerals que ja conté l&apos;extracte de malt, perquè els fabricants no solen indicar quins són.</translation>
     </message>
 </context>
 <context>
@@ -12442,7 +12548,7 @@ Compteu que es perdran aproximadament %1 entre el fermentador i l&apos;envasamen
     </message>
     <message>
         <source>Cells Per Packet (Billions)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cèl·lules per paquet (milers de milions)</translation>
     </message>
 </context>
 <context>
@@ -13103,51 +13209,51 @@ Compteu que es perdran aproximadament %1 entre el fermentador i l&apos;envasamen
     </message>
     <message>
         <source>Gravity of the wort in the kettle before the boil (after adding any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Densitat del most a l&apos;olla abans de bullir (després d&apos;afegir l&apos;aigua addicional, si n&apos;hi ha)</translation>
     </message>
     <message>
         <source>Volume of wort in the kettle before the boil (including any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Volum de most a l&apos;olla abans de bullir (inclosa l&apos;aigua addicional, si n&apos;hi ha)</translation>
     </message>
     <message>
         <source>Pre-boil top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aigua addicional abans de bullir</translation>
     </message>
     <message>
         <source>Water added after the mash and before the boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aigua afegida després de la maceració i abans de l&apos;ebullició</translation>
     </message>
     <message>
         <source>Gravity of the wort in the fermenter (after adding any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Densitat del most al fermentador (després d&apos;afegir l&apos;aigua addicional, si n&apos;hi ha)</translation>
     </message>
     <message>
         <source>Volume of wort in the kettle after the boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Volum de most a l&apos;olla després de bullir</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aigua addicional abans de fermentar</translation>
     </message>
     <message>
         <source>Water added after the boil and before fermentation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aigua afegida després de l&apos;ebullició i abans de la fermentació</translation>
     </message>
     <message>
         <source>Volume of wort in the fermenter (including any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Volum de most al fermentador (inclosa l&apos;aigua addicional, si n&apos;hi ha)</translation>
     </message>
     <message>
         <source>Expected ABV, based on recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ABV esperat, segons la recepta</translation>
     </message>
     <message>
         <source>Recipe ABV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ABV de la recepta</translation>
     </message>
     <message>
         <source>Projected ABV, based on measured OG and the attenuation expected from the recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ABV previst, segons la DI mesurada i l&apos;atenuació esperada de la recepta</translation>
     </message>
 </context>
 <context>
@@ -13289,27 +13395,27 @@ Compteu que es perdran aproximadament %1 entre el fermentador i l&apos;envasamen
     <name>brewReadyBeersWindow</name>
     <message>
         <source>Brew-Ready Beers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cerveses a punt per elaborar</translation>
     </message>
     <message>
         <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Compta les existències d&apos;altres ingredients amb el mateix nom (p. ex. les existències de «Cascade (2)» compten per a «Cascade»). És útil quan les receptes importades de fitxers utilitzen les seves pròpies còpies dels ingredients.</translation>
     </message>
     <message>
         <source>Match ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fes coincidir els ingredients pel nom</translation>
     </message>
     <message>
         <source>Double-click a recipe to open it on its Stock Check tab.  To have an ingredient always treated as in stock, tick &quot;Assume always on hand&quot; in its editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Feu doble clic en una recepta per obrir-la a la pestanya Control d&apos;existències. Perquè un ingredient es consideri sempre en existències, marqueu «Suposa sempre disponible» al seu editor.</translation>
     </message>
     <message>
         <source>Brew-Ready = recipes that can be brewed with stock on hand.  Other recipes show how many ingredients are missing.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A punt per elaborar = receptes que es poden elaborar amb les existències disponibles. A les altres receptes s&apos;indica quants ingredients falten.</translation>
     </message>
     <message>
         <source>Double-click a recipe to open it on its Stock Check tab.  Click a column heading to sort by that column.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Feu doble clic en una recepta per obrir-la a la pestanya Control d&apos;existències. Feu clic a la capçalera d&apos;una columna per ordenar per aquesta columna.</translation>
     </message>
 </context>
 <context>
@@ -13745,7 +13851,7 @@ recipients opcionals</translation>
     </message>
     <message>
         <source>How much bitterness you get from hops with this equipment, as a percentage of what the IBU formula predicts.  This should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.  You can also use it to fine-tune the calculated IBUs if you know (eg from lab measurements) that they are too high or too low for your brewery.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Quanta amargor obteniu dels llúpols amb aquest equip, com a percentatge del que prediu la fórmula d&apos;IBU. Hauria de ser 100% per a lots de menys de 20 galons, però pot ser més alt (200% o més) per a equips de lots molt grans. També podeu utilitzar-lo per afinar els IBU calculats si sabeu (p. ex. per mesures de laboratori) que són massa alts o massa baixos per a la vostra cerveseria.</translation>
     </message>
 </context>
 <context>
@@ -14120,11 +14226,11 @@ recipients opcionals</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Suposa sempre disponible</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Marqueu-ho si sempre teniu prou d&apos;aquest ingredient, de manera que no calgui controlar-ne les existències (p. ex. sals per a l&apos;aigua de l&apos;aixeta que no us falten mai). Així, la pestanya Control d&apos;existències i la finestra «Cerveses a punt per elaborar» no diran mai que l&apos;heu de comprar.</translation>
     </message>
 </context>
 <context>
@@ -14705,11 +14811,11 @@ recipients opcionals</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Suposa sempre disponible</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Marqueu-ho si sempre teniu prou d&apos;aquest ingredient, de manera que no calgui controlar-ne les existències (p. ex. sals per a l&apos;aigua de l&apos;aixeta que no us falten mai). Així, la pestanya Control d&apos;existències i la finestra «Cerveses a punt per elaborar» no diran mai que l&apos;heu de comprar.</translation>
     </message>
 </context>
 <context>
@@ -15812,15 +15918,15 @@ recipients opcionals</translation>
     </message>
     <message>
         <source>Into fermenter:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Al fermentador:</translation>
     </message>
     <message>
         <source>The beer you can expect to package: the target volume, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La cervesa que podeu esperar envasar: el volum objectiu, menys el que queda al fermentador (inclòs el que reté el «dry hop») i als recipients de maduració o d&apos;envasament, si n&apos;hi ha</translation>
     </message>
     <message>
         <source>Into bottles/kegs:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A ampolles/barrils:</translation>
     </message>
     <message>
         <source>Kettle top-up water</source>
@@ -15828,68 +15934,69 @@ recipients opcionals</translation>
     </message>
     <message>
         <source>Volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Volum que voleu al fermentador. La DI, els IBU i el color es calculen a partir d&apos;aquest valor</translation>
     </message>
     <message>
         <source>How much beer you can expect to package.
 (Target volume minus what&apos;s left in the fermenter and in any aging/packaging vessels.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Quanta cervesa podeu esperar envasar.
+(Volum objectiu menys el que queda al fermentador i als recipients de maduració/envasament, si n&apos;hi ha.)</translation>
     </message>
     <message>
         <source>Brew-Ready Beers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cerveses a punt per elaborar</translation>
     </message>
     <message>
         <source>Brew-Ready Beers: recipes for the ingredients you have on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cerveses a punt per elaborar: receptes per als ingredients que teniu disponibles</translation>
     </message>
     <message>
         <source>Total Grain Bill</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Total de gra</translation>
     </message>
     <message>
         <source>Total weight of everything on the Fermentables tab below, including any sugars and extracts</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pes total de tot el que hi ha a la pestanya Fermentables de sota, inclosos els sucres i els extractes</translation>
     </message>
     <message>
         <source>Grain in Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gra a la maceració</translation>
     </message>
     <message>
         <source>Weight of grain in the mash, including flaked cereals, rice hulls, etc, but not sugars and extracts.  This is what the mash water is worked out from</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pes del gra a la maceració, inclosos els cereals en flocs, la clofolla d&apos;arròs, etc., però no els sucres ni els extractes. L&apos;aigua de maceració es calcula a partir d&apos;aquest valor</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aigua addicional abans de fermentar</translation>
     </message>
     <message>
         <source>Water added between boil and fermentation to make up the batch size.  Blank means none.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aigua afegida entre l&apos;ebullició i la fermentació per completar la mida del lot. En blanc vol dir cap.</translation>
     </message>
     <message>
         <source>Pre-boil top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aigua addicional abans de bullir</translation>
     </message>
     <message>
         <source>Water added between mash (if any) and boil.  Blank means none (or enough to give the pre-boil volume for a recipe without a mash).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aigua afegida entre la maceració (si n&apos;hi ha) i l&apos;ebullició. En blanc vol dir cap (o la suficient per arribar al volum abans de bullir en una recepta sense maceració).</translation>
     </message>
     <message>
         <source>Pre-Boil SG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SG abans de bullir</translation>
     </message>
     <message>
         <source>End-of-Boil SG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SG al final de l&apos;ebullició</translation>
     </message>
     <message>
         <source>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Densitat del most a l&apos;olla al final de l&apos;ebullició. No és igual que la DI a causa de l&apos;aigua i/o el sucre que s&apos;afegeixen més tard</translation>
     </message>
     <message>
         <source>Brewhouse Efficienc&amp;y</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">E&amp;ficiència de la sala de cocció</translation>
     </message>
 </context>
 <context>
@@ -16147,7 +16254,7 @@ recipients opcionals</translation>
     </message>
     <message>
         <source>This is an old setting that still works, but might be retired in a future version of the software.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aquest és un paràmetre antic que encara funciona, però que es podria retirar en una versió futura del programari.</translation>
     </message>
 </context>
 <context>
@@ -16500,11 +16607,11 @@ recipients opcionals</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Suposa sempre disponible</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Marqueu-ho si sempre teniu prou d&apos;aquest ingredient, de manera que no calgui controlar-ne les existències (p. ex. sals per a l&apos;aigua de l&apos;aixeta que no us falten mai). Així, la pestanya Control d&apos;existències i la finestra «Cerveses a punt per elaborar» no diran mai que l&apos;heu de comprar.</translation>
     </message>
 </context>
 <context>
@@ -16817,63 +16924,63 @@ recipients opcionals</translation>
     </message>
     <message>
         <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Si supereu o no arribeu a l&apos;eficiència prevista, aquesta eina us ajuda a corregir la DI.</translation>
     </message>
     <message>
         <source>Take the gravity and volume after adding any pre-boil top-up water, and after stirring it in well.  The tool allows for what the boil evaporates, for wort left behind in the kettle, and for any extract or sugar in the recipe that you have not added yet.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mesureu la densitat i el volum després d&apos;afegir l&apos;aigua addicional abans de bullir, si n&apos;hi ha, i de barrejar-la bé. L&apos;eina té en compte el que s&apos;evapora durant l&apos;ebullició, el most que queda a l&apos;olla i l&apos;extracte o sucre de la recepta que encara no heu afegit.</translation>
     </message>
     <message>
         <source>Measured pre-boil volume (including any pre-boil top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Volum mesurat abans de bullir (inclosa l&apos;aigua addicional abans de bullir, si n&apos;hi ha)</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aigua addicional abans de fermentar</translation>
     </message>
     <message>
         <source>Water you are planning to add after the boil and before fermentation.  From current recipe, but you can change it here</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aigua que teniu previst afegir després de l&apos;ebullició i abans de la fermentació. S&apos;agafa de la recepta actual, però la podeu canviar aquí</translation>
     </message>
     <message>
         <source>End-of-Boil Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Densitat al final de l&apos;ebullició</translation>
     </message>
     <message>
         <source>What the gravity in the kettle should be at the end of the boil, before adding the pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La densitat que hi hauria d&apos;haver a l&apos;olla al final de l&apos;ebullició, abans d&apos;afegir l&apos;aigua addicional abans de fermentar</translation>
     </message>
     <message>
         <source>Estimated amount of wort in the fermenter after correction</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Quantitat estimada de most al fermentador després de la correcció</translation>
     </message>
     <message>
         <source>Remedy: Change Pre-Fermentation Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Solució: canviar l&apos;aigua addicional abans de fermentar</translation>
     </message>
     <message>
         <source>Total to Add</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Total a afegir</translation>
     </message>
     <message>
         <source>Amount of water to add before fermentation, instead of what you had planned</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Quantitat d&apos;aigua a afegir abans de la fermentació, en lloc de la que teníeu prevista</translation>
     </message>
     <message>
         <source>Amount of Sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Quantitat de sucre</translation>
     </message>
     <message>
         <source>Amount of table sugar (sucrose) to add to the boil, if not using DME</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Quantitat de sucre de taula (sacarosa) a afegir a l&apos;ebullició, si no utilitzeu extracte sec</translation>
     </message>
     <message>
         <source>OR Amount of DME</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">O quantitat d&apos;extracte sec</translation>
     </message>
     <message>
         <source>Amount of dry malt extract to add to the boil, if not using sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Quantitat d&apos;extracte de malt sec a afegir a l&apos;ebullició, si no utilitzeu sucre</translation>
     </message>
 </context>
 <context>
@@ -17300,15 +17407,15 @@ Només mIBU i SMPH donen IBU per als llúpols afegits després d&apos;apagar el 
     </message>
     <message>
         <source>Location</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ubicació</translation>
     </message>
     <message>
         <source>Boiling Point of Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Punt d&apos;ebullició de l&apos;aigua</translation>
     </message>
     <message>
         <source>The temperature at which water boils where you brew.  This is 100°C (212°F) at sea level, but is about 1°C (1.8°F) lower for every 300 m (1,000 ft) above that.  It limits how hot your mash water can be, and, in the SMPH formula, affects how much bitterness you get from hops in the boil.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La temperatura a què bull l&apos;aigua on elaboreu. És de 100°C (212°F) al nivell del mar, però baixa aproximadament 1°C (1,8°F) per cada 300 m (1.000 peus) d&apos;altitud. Limita com de calenta pot estar l&apos;aigua de maceració i, a la fórmula SMPH, influeix en quanta amargor obteniu dels llúpols durant l&apos;ebullició.</translation>
     </message>
     <message>
         <source>&lt;qt&gt;
@@ -17318,7 +17425,13 @@ Només mIBU i SMPH donen IBU per als llúpols afegits després d&apos;apagar el 
   &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
   provide a translation&lt;/a&gt; so that your friends can use Brewken!
 &lt;/qt&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&lt;qt&gt;
+   &lt;b&gt;Coneixeu un altre idioma?&lt;/b&gt;
+   &lt;br&gt;&lt;br&gt;
+   O voleu millorar una traducció? Ajudeu-nos i
+  &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
+  aporteu una traducció&lt;/a&gt; perquè els vostres amics puguin utilitzar Brewken!
+&lt;/qt&gt;</translation>
     </message>
     <message>
         <source>How bitterness (IBUs) is estimated from the recipe&apos;s hop additions.
@@ -17332,7 +17445,17 @@ Només mIBU i SMPH donen IBU per als llúpols afegits després d&apos;apagar el 
  • Mosher: separate utilization tables for whole hops and pellets, based on boil time and wort gravity.
  • Burch: 5% below 15 minutes, 10% from 15 to below 45 minutes, then a jump to 29% at 45 minutes; 5% for dry hops.
 Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels, SMPH and Mosher, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Com s&apos;estima l&apos;amargor (IBU) a partir de les addicions de llúpol de la recepta.
+ • Tinseth: la fórmula més utilitzada. Té en compte el temps d&apos;ebullició i la densitat del most.
+ • Rager: més antiga; en general dona més IBU que Tinseth.
+ • Noonan: del llibre «New Brewing Lager Beer» de Greg Noonan.
+ • Garetz: del llibre «Using Hops» de Mark Garetz. En general dona menys IBU, cap per a ebullicions de 10 minuts o menys, i té en compte les dosis altes de llúpol.
+ • Daniels: del llibre «Designing Great Beers» de Ray Daniels. Valors separats per a pèl·lets i flor sencera.
+ • mIBU: extensió de Tinseth de John-Paul Hosom, que afegeix l&apos;amargor dels llúpols en el most calent després d&apos;apagar el foc.
+ • SMPH: model detallat de Hosom, que també té en compte els alfa-àcids oxidats, els polifenols, la dosi de llúpol, el pH del most i la floculació del llevat.
+ • Mosher: taules d&apos;aprofitament separades per a flor sencera i pèl·lets, segons el temps d&apos;ebullició i la densitat del most.
+ • Burch: 5% per sota de 15 minuts, 10% de 15 a menys de 45 minuts i després un salt al 29% als 45 minuts; 5% per al «dry hop».
+Només mIBU i SMPH donen IBU per a les addicions en whirlpool i hop stand, a partir dels passos de post-ebullició del perfil d&apos;ebullició. Per a les fórmules diferents de Garetz, Daniels, SMPH i Mosher, se suposa que els pèl·lets donen un 10% més d&apos;IBU que la flor sencera (els plugs, un 2%).</translation>
     </message>
     <message>
         <source>Brewhouse Efficiency</source>
@@ -17340,7 +17463,7 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Default brewhouse efficiency to set on new recipes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eficiència de la sala de cocció per defecte per a les receptes noves</translation>
     </message>
 </context>
 <context>
@@ -17915,15 +18038,15 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>% RO in Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">% d&apos;OI a l&apos;addicional</translation>
     </message>
     <message>
         <source>How much of the top-up water (pre-boil and pre-fermentation) is reverse osmosis water.  The rest is the base profile.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Quina part de l&apos;aigua addicional (abans de bullir i abans de fermentar) és aigua d&apos;osmosi inversa. La resta és el perfil base.</translation>
     </message>
     <message>
         <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.  Top-up water is assumed not to be treated before it is added.  In a recipe without a mash, water agents go in the kettle.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Com afegiu les sals i l&apos;àcid a l&apos;aigua d&apos;elaboració. Si tracteu tota l&apos;aigua (de maceració i de rentat) junta al començament de l&apos;elaboració, cada agent per a l&apos;aigua s&apos;afegeix a tota. Si tracteu per separat l&apos;aigua de maceració i la de rentat, cada agent per a l&apos;aigua va on indica la seva addició: Maceració sense cap pas (o amb un pas que no és de rentat) és l&apos;aigua de maceració, Maceració amb un pas de rentat és l&apos;aigua de rentat, i Ebullició és l&apos;olla. El perfil final de l&apos;aigua és el mateix en tots dos casos, però només el que hi ha a l&apos;aigua de maceració afecta el pH de la maceració. Quan es tracta l&apos;aigua per separat, Ajust automàtic reparteix cada sal entre l&apos;aigua de maceració i la de rentat segons la quantitat que hi ha de cadascuna. Se suposa que l&apos;aigua addicional no es tracta abans d&apos;afegir-la. En una recepta sense maceració, els agents per a l&apos;aigua van a l&apos;olla.</translation>
     </message>
 </context>
 <context>
@@ -18100,11 +18223,11 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Compta les existències d&apos;altres ingredients amb el mateix nom (p. ex. les existències de «Cascade (2)» compten per a «Cascade»). És útil quan les receptes importades de fitxers utilitzen les seves pròpies còpies dels ingredients.</translation>
     </message>
     <message>
         <source>Match ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fes coincidir els ingredients pel nom</translation>
     </message>
 </context>
 <context>
@@ -19268,19 +19391,19 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Suposa sempre disponible</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Marqueu-ho si sempre teniu prou d&apos;aquest ingredient, de manera que no calgui controlar-ne les existències (p. ex. sals per a l&apos;aigua de l&apos;aixeta que no us falten mai). Així, la pestanya Control d&apos;existències i la finestra «Cerveses a punt per elaborar» no diran mai que l&apos;heu de comprar.</translation>
     </message>
     <message>
         <source>Cells Per Packet (Billions)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cèl·lules per paquet (milers de milions)</translation>
     </message>
     <message>
         <source>How many billion viable cells the producer says are in one packet.  If they only say how many there are per gram or per milliliter, multiply that by the packet size.  The pitch rate calculator uses this to work out how many packets you need.  Leave blank if not known.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Quants milers de milions de cèl·lules viables diu el productor que hi ha en un paquet. Si només indica quantes n&apos;hi ha per gram o per mil·lilitre, multipliqueu-ho per la mida del paquet. La calculadora de llevat ho utilitza per determinar quants paquets necessiteu. Deixeu-ho en blanc si no ho sabeu.</translation>
     </message>
 </context>
 </TS>

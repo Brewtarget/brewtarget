@@ -1352,24 +1352,24 @@ Højreklik for at vælge enheder.</translation>
     </message>
     <message>
         <source>%1 records differ</source>
-        <translation type="unfinished">%1-poster er forskellige</translation>
+        <translation type="obsolete">%1-poster er forskellige</translation>
     </message>
     <message numerus="yes">
         <source>WARNING: %1 records to be merged have %n difference(s).  Do you want to merge anyway?</source>
         <comment>0</comment>
-        <translation type="unfinished">
+        <translation type="obsolete">
             <numerusform>ADVARSEL: %1-posterne, der skal kombineres, har %n forskel.  Vil du kombinere alligevel?</numerusform>
             <numerusform>ADVARSEL: %1-posterne, der skal kombineres, har %n forskelle.  Vil du kombinere alligevel?</numerusform>
         </translation>
     </message>
     <message>
         <source>Attempt to merge %1 %2 records? (NOTE: &lt;b&gt;This action cannot be undone!&lt;/b&gt;  It is intended for use where the records are identical or as near as makes no difference.  Use on non-identical records risks data loss.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Please make sure you have a backup of your database file before using this function!&lt;/b&gt;</source>
-        <translation type="unfinished">Forsøg at kombinere %1 %2-poster? (BEMÆRK: &lt;b&gt;Denne handling kan ikke fortrydes!&lt;/b&gt;  Den er beregnet til brug, hvor posterne er identiske eller så godt som identiske.  Brug på ikke-identiske poster kan medføre tab af data.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Sørg for, at du har en sikkerhedskopi af din databasefil, før du bruger denne funktion!&lt;/b&gt;</translation>
+        <translation type="obsolete">Forsøg at kombinere %1 %2-poster? (BEMÆRK: &lt;b&gt;Denne handling kan ikke fortrydes!&lt;/b&gt;  Den er beregnet til brug, hvor posterne er identiske eller så godt som identiske.  Brug på ikke-identiske poster kan medføre tab af data.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Sørg for, at du har en sikkerhedskopi af din databasefil, før du bruger denne funktion!&lt;/b&gt;</translation>
     </message>
     <message numerus="yes">
         <source>%n field(s) differ between %1 #%2 and %1 #%3.  If you continue, %1 #%3 will be deleted and all uses of it will be replaced by %1 #%2.  This &lt;b&gt;cannot&lt;/b&gt; be undone.&lt;br&gt;&lt;br&gt;%4</source>
         <comment>0</comment>
-        <translation type="unfinished">
+        <translation type="obsolete">
             <numerusform>%n felt er forskelligt mellem %1 nr. %2 og %1 nr. %3.  Hvis du fortsætter, slettes %1 nr. %3, og al brug af den erstattes af %1 nr. %2.  Dette kan &lt;b&gt;ikke&lt;/b&gt; fortrydes.&lt;br&gt;&lt;br&gt;%4</numerusform>
             <numerusform>%n felter er forskellige mellem %1 nr. %2 og %1 nr. %3.  Hvis du fortsætter, slettes %1 nr. %3, og al brug af den erstattes af %1 nr. %2.  Dette kan &lt;b&gt;ikke&lt;/b&gt; fortrydes.&lt;br&gt;&lt;br&gt;%4</numerusform>
         </translation>
@@ -1476,6 +1476,28 @@ Højreklik for at vælge enheder.</translation>
 The following are locked:
 %1</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unsaved changes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>You have unsaved changes to &quot;%1&quot; in another window.  Please save or cancel them before merging.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>The %n selected %1 records are identical.  Merge into one record?  NB: This cannot be undone, and will clear the undo history.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform>Bruges i %n opskrift</numerusform>
+            <numerusform>Bruges i %n opskrifter</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -5893,6 +5915,69 @@ Vil du lave en kopi af denne mæskning til den opskrift, så du kan gøre dette 
     <message>
         <source>In order to hit your target temp on the final step, the infusion water must be above boiling. Lower your initial infusion volume.</source>
         <translation type="vanished">For at ramme din sluttemperatur i sluttrinnet, skal infusionsvandet være over kogepunktet. Nedsæt dit startvolumen for infusionen.</translation>
+    </message>
+</context>
+<context>
+    <name>MergeDialog</name>
+    <message>
+        <source>Merged</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>Will be used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>
+Double-click to edit text fields</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>I am sure I want to do this</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 of %2 fields differ between the two %3 records below.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 of %2 fields differ between the %3 %4 records below.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In each row, choose which value to use.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>As the first record is locked, its values will be used.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>NB: &lt;b&gt;Once done, this merge cannot be undone&lt;/b&gt;, and nor can any prior changes.  Please make sure you have a backup of your database first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use Both</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Join together the text from all the records</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Merge</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

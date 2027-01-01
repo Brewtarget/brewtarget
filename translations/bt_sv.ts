@@ -1450,24 +1450,24 @@ Högerklicka för att välja enhet.</translation>
     </message>
     <message>
         <source>%1 records differ</source>
-        <translation>Posterna av typen %1 skiljer sig åt</translation>
+        <translation type="vanished">Posterna av typen %1 skiljer sig åt</translation>
     </message>
     <message numerus="yes">
         <source>WARNING: %1 records to be merged have %n difference(s).  Do you want to merge anyway?</source>
         <comment>0</comment>
-        <translation>
+        <translation type="vanished">
             <numerusform>Varning! Det finns %n skillnad mellan de poster av typen %1 som ska slås samman. Vill du slå samman dem ändå?</numerusform>
             <numerusform>Varning! Det finns %n skillnader mellan de poster av typen %1 som ska slås samman. Vill du slå samman dem ändå?</numerusform>
         </translation>
     </message>
     <message>
         <source>Attempt to merge %1 %2 records? (NOTE: &lt;b&gt;This action cannot be undone!&lt;/b&gt;  It is intended for use where the records are identical or as near as makes no difference.  Use on non-identical records risks data loss.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Please make sure you have a backup of your database file before using this function!&lt;/b&gt;</source>
-        <translation>Vill du försöka slå samman %1 poster av typen %2? &lt;b&gt;Det går inte att ångra!&lt;/b&gt; Funktionen är avsedd för poster som är identiska eller nästan identiska. Om du slår samman poster som skiljer sig åt kan data gå förlorade.&lt;br&gt;&lt;br&gt;&lt;b&gt;Se till att du har en säkerhetskopia av databasfilen innan du använder funktionen!&lt;/b&gt;</translation>
+        <translation type="vanished">Vill du försöka slå samman %1 poster av typen %2? &lt;b&gt;Det går inte att ångra!&lt;/b&gt; Funktionen är avsedd för poster som är identiska eller nästan identiska. Om du slår samman poster som skiljer sig åt kan data gå förlorade.&lt;br&gt;&lt;br&gt;&lt;b&gt;Se till att du har en säkerhetskopia av databasfilen innan du använder funktionen!&lt;/b&gt;</translation>
     </message>
     <message numerus="yes">
         <source>%n field(s) differ between %1 #%2 and %1 #%3.  If you continue, %1 #%3 will be deleted and all uses of it will be replaced by %1 #%2.  This &lt;b&gt;cannot&lt;/b&gt; be undone.&lt;br&gt;&lt;br&gt;%4</source>
         <comment>0</comment>
-        <translation>
+        <translation type="vanished">
             <numerusform>%n fält skiljer sig mellan %1 nr %2 och %1 nr %3. Om du fortsätter tas %1 nr %3 bort och ersätts av %1 nr %2 överallt där den används. Det går &lt;b&gt;inte&lt;/b&gt; att ångra.&lt;br&gt;&lt;br&gt;%4</numerusform>
             <numerusform>%n fält skiljer sig mellan %1 nr %2 och %1 nr %3. Om du fortsätter tas %1 nr %3 bort och ersätts av %1 nr %2 överallt där den används. Det går &lt;b&gt;inte&lt;/b&gt; att ångra.&lt;br&gt;&lt;br&gt;%4</numerusform>
         </translation>
@@ -1574,6 +1574,28 @@ Högerklicka för att välja enhet.</translation>
 The following are locked:
 %1</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unsaved changes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>You have unsaved changes to &quot;%1&quot; in another window.  Please save or cancel them before merging.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>The %n selected %1 records are identical.  Merge into one record?  NB: This cannot be undone, and will clear the undo history.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform>Används i %n recept</numerusform>
+            <numerusform>Används i %n recept</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -6189,6 +6211,69 @@ Vill du göra en kopia av mäskprofilen för det här receptet så att du kan ju
     <message>
         <source>Fly Sparge</source>
         <translation type="vanished">Löpande vattning</translation>
+    </message>
+</context>
+<context>
+    <name>MergeDialog</name>
+    <message>
+        <source>Merged</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>Will be used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>
+Double-click to edit text fields</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>I am sure I want to do this</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 of %2 fields differ between the two %3 records below.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 of %2 fields differ between the %3 %4 records below.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In each row, choose which value to use.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>As the first record is locked, its values will be used.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>NB: &lt;b&gt;Once done, this merge cannot be undone&lt;/b&gt;, and nor can any prior changes.  Please make sure you have a backup of your database first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use Both</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Join together the text from all the records</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Merge</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

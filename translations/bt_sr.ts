@@ -1344,12 +1344,12 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>%1 records differ</source>
-        <translation type="unfinished">Записи %1 се разликују</translation>
+        <translation type="obsolete">Записи %1 се разликују</translation>
     </message>
     <message numerus="yes">
         <source>WARNING: %1 records to be merged have %n difference(s).  Do you want to merge anyway?</source>
         <comment>0</comment>
-        <translation type="unfinished">
+        <translation type="obsolete">
             <numerusform>УПОЗОРЕЊЕ: %1 записи које треба спојити имају %n разлику.  Да ли ипак желите да их спојите?</numerusform>
             <numerusform>УПОЗОРЕЊЕ: %1 записи које треба спојити имају %n разлике.  Да ли ипак желите да их спојите?</numerusform>
             <numerusform>УПОЗОРЕЊЕ: %1 записи које треба спојити имају %n разлика.  Да ли ипак желите да их спојите?</numerusform>
@@ -1357,12 +1357,12 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Attempt to merge %1 %2 records? (NOTE: &lt;b&gt;This action cannot be undone!&lt;/b&gt;  It is intended for use where the records are identical or as near as makes no difference.  Use on non-identical records risks data loss.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Please make sure you have a backup of your database file before using this function!&lt;/b&gt;</source>
-        <translation type="unfinished">Покушати спајање %1 %2 записа? (НАПОМЕНА: &lt;b&gt;Ова радња се не може поништити!&lt;/b&gt;  Намењена је за случајеве када су записи идентични или практично исти.  Употреба на записима који нису идентични може довести до губитка података.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Пре употребе ове функције обавезно направите сигурносну копију датотеке базе података!&lt;/b&gt;</translation>
+        <translation type="obsolete">Покушати спајање %1 %2 записа? (НАПОМЕНА: &lt;b&gt;Ова радња се не може поништити!&lt;/b&gt;  Намењена је за случајеве када су записи идентични или практично исти.  Употреба на записима који нису идентични може довести до губитка података.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Пре употребе ове функције обавезно направите сигурносну копију датотеке базе података!&lt;/b&gt;</translation>
     </message>
     <message numerus="yes">
         <source>%n field(s) differ between %1 #%2 and %1 #%3.  If you continue, %1 #%3 will be deleted and all uses of it will be replaced by %1 #%2.  This &lt;b&gt;cannot&lt;/b&gt; be undone.&lt;br&gt;&lt;br&gt;%4</source>
         <comment>0</comment>
-        <translation type="unfinished">
+        <translation type="obsolete">
             <numerusform>%n поље се разликује између %1 бр. %2 и %1 бр. %3.  Ако наставите, %1 бр. %3 биће обрисан и сва његова употреба биће замењена са %1 бр. %2.  Ово се &lt;b&gt;не може&lt;/b&gt; поништити.&lt;br&gt;&lt;br&gt;%4</numerusform>
             <numerusform>%n поља се разликују између %1 бр. %2 и %1 бр. %3.  Ако наставите, %1 бр. %3 биће обрисан и сва његова употреба биће замењена са %1 бр. %2.  Ово се &lt;b&gt;не може&lt;/b&gt; поништити.&lt;br&gt;&lt;br&gt;%4</numerusform>
             <numerusform>%n поља се разликује између %1 бр. %2 и %1 бр. %3.  Ако наставите, %1 бр. %3 биће обрисан и сва његова употреба биће замењена са %1 бр. %2.  Ово се &lt;b&gt;не може&lt;/b&gt; поништити.&lt;br&gt;&lt;br&gt;%4</numerusform>
@@ -1470,6 +1470,30 @@ Right-click to choose units.</source>
 The following are locked:
 %1</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unsaved changes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>You have unsaved changes to &quot;%1&quot; in another window.  Please save or cancel them before merging.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>The %n selected %1 records are identical.  Merge into one record?  NB: This cannot be undone, and will clear the undo history.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform>Користи се у %n рецепту</numerusform>
+            <numerusform>Користи се у %n рецепта</numerusform>
+            <numerusform>Користи се у %n рецепата</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -5845,6 +5869,70 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     <message>
         <source>You have too much wort from the mash for your boil size. I suggest increasing the boil size by increasing the boil time, or reducing your mash thickness.</source>
         <translation type="vanished">Имате превише сладовине за корак кључања. Или повећајте запремину кључања, или продужите време кључања или смањите густину сладовине.</translation>
+    </message>
+</context>
+<context>
+    <name>MergeDialog</name>
+    <message>
+        <source>Merged</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>Will be used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>
+Double-click to edit text fields</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>I am sure I want to do this</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 of %2 fields differ between the two %3 records below.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 of %2 fields differ between the %3 %4 records below.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In each row, choose which value to use.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>As the first record is locked, its values will be used.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>NB: &lt;b&gt;Once done, this merge cannot be undone&lt;/b&gt;, and nor can any prior changes.  Please make sure you have a backup of your database first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use Both</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Join together the text from all the records</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Merge</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
