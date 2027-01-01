@@ -382,12 +382,12 @@ public:
 
          if constexpr (std::derived_from<NE, Ingredient>) {
             //
-            // Doesn't make sense to offer option to show stock purchases unless we have exactly one item selected.  (This
-            // is because we just do a text filtering based on the selected item's name.  We'd need a different approach if
-            // we wanted to, eg, show the stock purchases for N selected items.)
+            // It doesn't make sense to offer option to show stock purchases unless we have exactly one item selected.
+            // (This is because we just do a text filtering based on the selected item's name.  We'd need a different
+            // approach if we wanted to, eg, show the stock purchases for N selected items.)
             //
-            // We deliberately do not try to disable this option just because there are no stock purchases, as it will not
-            // be obvious to the user -- eg an item could have stock purchases and current zero inventory.
+            // We deliberately do not try to disable this option just because there are no stock purchases, as it will
+            // not be obvious to the user -- eg an item could have stock purchases and current zero inventory.
             //
             this->m_action_showStockPurchases.setEnabled(selected.numPrimary == 1);
          }
@@ -422,8 +422,12 @@ public:
    std::optional<QString> askCopyConfirmation(QString currentItemName) {
       QInputDialog copyConfirmationDialog;
       copyConfirmationDialog.setWindowTitle(CommonContextMenusTranslations::tr("Copy %1").arg(NE::localisedName()));
-      copyConfirmationDialog.setLabelText(CommonContextMenusTranslations::tr("Enter a unique name for the copy of %1.").arg(currentItemName));
-      copyConfirmationDialog.setToolTip(CommonContextMenusTranslations::tr("An empty name will skip copying this %1.").arg(NE::localisedName()));
+      copyConfirmationDialog.setLabelText(
+         CommonContextMenusTranslations::tr("Enter a unique name for the copy of %1.").arg(currentItemName)
+      );
+      copyConfirmationDialog.setToolTip(
+         CommonContextMenusTranslations::tr("An empty name will skip copying this %1.").arg(NE::localisedName())
+      );
       copyConfirmationDialog.setCancelButtonText(CommonContextMenusTranslations::tr("Cancel All"));
 
       //
@@ -499,7 +503,9 @@ public:
          QMessageBox nothingSelectedMessageBox;
          nothingSelectedMessageBox.setIcon(QMessageBox::Warning);
          nothingSelectedMessageBox.setWindowTitle(CommonContextMenusTranslations::tr("Nothing to Export"));
-         nothingSelectedMessageBox.setText(CommonContextMenusTranslations::tr("Nothing is selected or none of the selected things can be exported"));
+         nothingSelectedMessageBox.setText(
+            CommonContextMenusTranslations::tr("Nothing is selected or none of the selected things can be exported")
+         );
          nothingSelectedMessageBox.exec();
          return;
       }
@@ -553,12 +559,14 @@ public:
          if constexpr (!std::is_same_v<NE, Recipe> && !std::is_base_of_v<StockPurchase, NE>) {
             int const numRecipesUsedIn = item->numRecipesUsedIn();
             if (numRecipesUsedIn > 0) {
-               QMessageBox::warning(&this->m_derived,
-                                    CommonContextMenusTranslations::tr("%1 in use").arg(NE::localisedName()),
-                                    CommonContextMenusTranslations::tr("Cannot delete this %1, as it is used in %n recipe(s)",
-                                                "",
-                                                numRecipesUsedIn).arg(NE::localisedName()),
-                                    QMessageBox::Ok);
+               QMessageBox::warning(
+                  &this->m_derived,
+                  CommonContextMenusTranslations::tr("%1 in use").arg(NE::localisedName()),
+                  CommonContextMenusTranslations::tr("Cannot delete this %1, as it is used in %n recipe(s)",
+                                                     "",
+                                                     numRecipesUsedIn).arg(NE::localisedName()),
+                  QMessageBox::Ok
+               );
                // Skip the current item
                continue;
             }
@@ -642,8 +650,8 @@ public:
                   &this->m_derived,
                   CommonContextMenusTranslations::tr("Cannot merge locked records"),
                   CommonContextMenusTranslations::tr(
-                     "Merging deletes all but one of the selected records, and locked records cannot be deleted.  So, no "
-                     "more than one of the records can be locked.\n\n"
+                     "Merging deletes all but one of the selected records, and locked records cannot be deleted.  So, "
+                     "no more than one of the records can be locked.\n\n"
                      "The following are locked:\n%1"
                   ).arg(lockedItems.join("\n"))
                );
@@ -662,7 +670,8 @@ public:
                      &this->m_derived,
                      CommonContextMenusTranslations::tr("Unsaved changes"),
                      CommonContextMenusTranslations::tr(
-                        "You have unsaved changes to \"%1\" in another window.  Please save or cancel them before merging."
+                        "You have unsaved changes to \"%1\" in another window.  Please save or cancel them before "
+                        "merging."
                      ).arg(item->name())
                   );
                   editor->bringToFront();
@@ -679,14 +688,16 @@ public:
          QList<NamedEntityMerge::Choice> choices;
          if (fields.isEmpty()) {
             //
-            // This won't happen very often, because, when we have two or more otherwise identical items, there is usually a
-            // number on the end of the name of all but one of them.
+            // This won't happen very often, because, when we have two or more otherwise identical items, there is
+            // usually a number on the end of the name of all but one of them.
             //
             auto const confirmMerge = QMessageBox::question(
                &this->m_derived,
                title,
-               CommonContextMenusTranslations::tr("The %n selected records are identical.  Do you want to merge them into "
-                                                  "one?  This cannot be undone.", "", selectedItems.size()),
+               CommonContextMenusTranslations::tr("The %n selected %1 records are identical.  Merge into one record?  "
+                                                  "NB: This cannot be undone, and will clear the undo history.",
+                                                  "",
+                                                  selectedItems.size()).arg(NE::localisedName()),
                QMessageBox::Yes | QMessageBox::No,
                QMessageBox::No
             );
@@ -720,7 +731,8 @@ public:
          }
 
          //
-         // If this fails, it's because of a problem writing to the DB, which the user will already have been told about.
+         // If this fails, it's because of a problem writing to the DB, which the user will already have been told
+         // about.
          //
          if (!NamedEntityMerge::merge(selectedItems, choices)) {
             qWarning() << Q_FUNC_INFO << "Merge failed";
@@ -728,14 +740,14 @@ public:
          }
 
          //
-         // A merge can't be undone.  Moreover, undoing something from before it could make a recipe go back to using one of
-         // the items we just deleted.
+         // A merge can't be undone.  Moreover, undoing something from before it could make a recipe go back to using
+         // one of the items we just deleted.
          //
          Undoable::clearStack();
 
          //
-         // Any editor showing an item we deleted will have closed itself.  One showing the item we kept will mostly have
-         // updated itself too, but not for things such as how many recipes it is used in.
+         // Any editor showing an item we deleted will have closed itself.  One showing the item we kept will mostly
+         // have updated itself too, but not for things such as how many recipes it is used in.
          //
          for (ItemEditor * editor : ItemEditor::findAllEditing(*selectedItems.first())) {
             editor->refresh();
