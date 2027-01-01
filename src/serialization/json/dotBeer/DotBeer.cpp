@@ -459,6 +459,7 @@ namespace {
       {JsonRecordDefinition::FieldType::String                    , "producer"                   , PropertyNames::Yeast::laboratory               },
       {JsonRecordDefinition::FieldType::String                    , "product_id"                 , PropertyNames::Yeast::productId                },
       {JsonRecordDefinition::FieldType::OneOfMeasurementsWithUnits, "packet_size"                , PropertyNames::Yeast::packetSize               , &DOT_BEER_MASS_OR_VOLUME_UNIT_MAPPER}, // Added in dotBeer 1.3.0
+      {JsonRecordDefinition::FieldType::Double                    , "cells_per_packet_billions"  , PropertyNames::Yeast::cellsPerPacket_billions  },
       {JsonRecordDefinition::FieldType::MeasurementWithUnits      , "temperature_range/minimum"  , PropertyNames::Yeast::minTemperature_c         , &DOT_BEER_TEMPERATURE_UNIT_MAPPER},
       {JsonRecordDefinition::FieldType::MeasurementWithUnits      , "temperature_range/maximum"  , PropertyNames::Yeast::maxTemperature_c         , &DOT_BEER_TEMPERATURE_UNIT_MAPPER},
       {JsonRecordDefinition::FieldType::SingleUnitValue           , "alcohol_tolerance"          , PropertyNames::Yeast::alcoholTolerance_pct     , &DOT_BEER_PERCENT_UNIT           },

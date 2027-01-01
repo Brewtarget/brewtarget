@@ -62,6 +62,7 @@ QString Yeast::localisedName_maxReuse                 () { return tr("Max Reuse"
 QString Yeast::localisedName_maxTemperature_c         () { return tr("Max Temperature"             ); }
 QString Yeast::localisedName_minTemperature_c         () { return tr("Min Temperature"             ); }
 QString Yeast::localisedName_notes                    () { return tr("Notes"                       ); }
+QString Yeast::localisedName_cellsPerPacket_billions  () { return tr("Cells Per Packet (Billions)" ); }
 QString Yeast::localisedName_packetSize               () { return tr("Packet Size"                 ); }
 QString Yeast::localisedName_packetSizeQuantity       () { return tr("Packet Size Quantity"        ); }
 QString Yeast::localisedName_packetSizeUnit           () { return tr("Packet Size Unit"            ); }
@@ -177,8 +178,10 @@ bool Yeast::compareWith(NamedEntity const & other, QList<BtStringConst const *> 
       AUTO_PROPERTY_COMPARE(this, rhs, m_killerProducingK28Toxin  , PropertyNames::Yeast::killerProducingK28Toxin  , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE(this, rhs, m_killerProducingKlusToxin , PropertyNames::Yeast::killerProducingKlusToxin , propertiesThatDiffer) &&
       AUTO_PROPERTY_COMPARE(this, rhs, m_killerNeutral            , PropertyNames::Yeast::killerNeutral            , propertiesThatDiffer) &&
-      // Our own extensions.  NB: We compare packetSize rather than packetSizeQuantity and packetSizeUnit, because the
-      // latter is meaningless when the former is not set.
+      // Our own extensions
+      AUTO_PROPERTY_COMPARE(this, rhs, m_cellsPerPacket_billions  , PropertyNames::Yeast::cellsPerPacket_billions  , propertiesThatDiffer) &&
+      // NB: We compare packetSize rather than packetSizeQuantity and packetSizeUnit, because the latter is meaningless
+      // when the former is not set.
       AUTO_PROPERTY_COMPARE_FN(this, rhs, packetSize              , PropertyNames::Yeast::packetSize               , propertiesThatDiffer)
    );
 }
@@ -212,6 +215,7 @@ TypeLookup const Yeast::typeLookup {
       PROPERTY_TYPE_LOOKUP_ENTRY(Yeast, killerProducingKlusToxin , m_killerProducingKlusToxin , BOOL_INFO_NO_YES                             ),
       PROPERTY_TYPE_LOOKUP_ENTRY(Yeast, killerNeutral            , m_killerNeutral            , BOOL_INFO_NO_YES                             ),
       // ⮜⮜⮜ All below are our own extensions -- ie not in BeerXML or BeerJSON ⮞⮞⮞
+      PROPERTY_TYPE_LOOKUP_ENTRY(Yeast, cellsPerPacket_billions  , m_cellsPerPacket_billions  ,           NonPhysicalQuantity::Dimensionless , DisplayInfo::Precision{1}),
       PROPERTY_TYPE_LOOKUP_NO_MV(Yeast, packetSize               , packetSize                 , Yeast::validPacketSizeMeasures, DisplayInfo::Precision{1}),
       PROPERTY_TYPE_LOOKUP_ENTRY(Yeast, packetSizeQuantity       , m_packetSizeQuantity       , Yeast::validPacketSizeMeasures),
       PROPERTY_TYPE_LOOKUP_ENTRY(Yeast, packetSizeUnit           , m_packetSizeUnit                                                          ),
@@ -252,6 +256,7 @@ Yeast::Yeast(QString const & name) :
    m_killerProducingK28Toxin  {std::nullopt},
    m_killerProducingKlusToxin {std::nullopt},
    m_killerNeutral            {std::nullopt},
+   m_cellsPerPacket_billions  {std::nullopt},
    m_packetSizeQuantity       {std::nullopt},
    m_packetSizeUnit           {&Measurement::Units::kilograms} {
 
@@ -283,6 +288,7 @@ Yeast::Yeast(NamedParameterBundle const & namedParameterBundle) :
    SET_REGULAR_FROM_NPB (m_killerProducingK28Toxin          , namedParameterBundle, PropertyNames::Yeast::killerProducingK28Toxin  , std::nullopt),
    SET_REGULAR_FROM_NPB (m_killerProducingKlusToxin         , namedParameterBundle, PropertyNames::Yeast::killerProducingKlusToxin , std::nullopt),
    SET_REGULAR_FROM_NPB (m_killerNeutral                    , namedParameterBundle, PropertyNames::Yeast::killerNeutral            , std::nullopt),
+   SET_REGULAR_FROM_NPB (m_cellsPerPacket_billions          , namedParameterBundle, PropertyNames::Yeast::cellsPerPacket_billions  , std::nullopt),
    m_packetSizeQuantity       {std::nullopt},
    m_packetSizeUnit           {&Measurement::Units::kilograms} {
    //
@@ -334,6 +340,7 @@ Yeast::Yeast(Yeast const & other) :
    m_killerProducingK28Toxin  {other.m_killerProducingK28Toxin  },
    m_killerProducingKlusToxin {other.m_killerProducingKlusToxin },
    m_killerNeutral            {other.m_killerNeutral            },
+   m_cellsPerPacket_billions  {other.m_cellsPerPacket_billions  },
    m_packetSizeQuantity       {other.m_packetSizeQuantity       },
    m_packetSizeUnit           {other.m_packetSizeUnit           } {
 
@@ -367,6 +374,7 @@ std::optional<bool>                Yeast::killerProducingK28Toxin  () const { re
 std::optional<bool>                Yeast::killerProducingKlusToxin () const { return                    m_killerProducingKlusToxin ; }
 std::optional<bool>                Yeast::killerNeutral            () const { return                    m_killerNeutral            ; }
 // ⮜⮜⮜ All below are our own extensions -- ie not in BeerXML or BeerJSON ⮞⮞⮞
+std::optional<double>              Yeast::cellsPerPacket_billions  () const { return                    m_cellsPerPacket_billions  ; }
 std::optional<double>              Yeast::packetSizeQuantity       () const { return                    m_packetSizeQuantity       ; }
 Measurement::Unit const *          Yeast::packetSizeUnit           () const { return                    m_packetSizeUnit           ; }
 
@@ -403,6 +411,7 @@ void Yeast::setKillerProducingK28Toxin  (std::optional<bool>         const   val
 void Yeast::setKillerProducingKlusToxin (std::optional<bool>         const   val) { SET_AND_NOTIFY(PropertyNames::Yeast::killerProducingKlusToxin , m_killerProducingKlusToxin , val); return; }
 void Yeast::setKillerNeutral            (std::optional<bool>         const   val) { SET_AND_NOTIFY(PropertyNames::Yeast::killerNeutral            , m_killerNeutral            , val); return; }
 // ⮜⮜⮜ All below are our own extensions -- ie not in BeerXML or BeerJSON ⮞⮞⮞
+void Yeast::setCellsPerPacket_billions  (std::optional<double>       const   val) { SET_AND_NOTIFY(PropertyNames::Yeast::cellsPerPacket_billions  , m_cellsPerPacket_billions  , this->enforceMin(val, "cells per packet")); return; }
 void Yeast::setPacketSizeQuantity       (std::optional<double>       const   val) { SET_AND_NOTIFY(PropertyNames::Yeast::packetSizeQuantity       , m_packetSizeQuantity       , this->enforceMin(val, "packet size")); return; }
 
 void Yeast::setPacketSizeUnit(Measurement::Unit const * const val) {

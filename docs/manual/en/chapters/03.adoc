@@ -44,8 +44,9 @@ Works out how much yeast you need.  It starts with the OG and volume of the curr
 image::screenshots/pitchRateCalculator.png["The Pitch Rate Calculator",pdfwidth=75%]
 
 Set the *Pitch Rate* with the slider: 0.75 to 1 million cells per millilitre per degree Plato is typical for ales, and
-1.5 to 2 for lagers.  For liquid yeast, set the *Yeast Viability*, or tick *Calculate Viability From Date* and enter
-the date the yeast was produced.  The tool then tells you:
+1.5 to 2 for lagers.  For liquid yeast, set the *Yeast Viability* (what percentage of the cells that were alive when the
+yeast was packaged still are), or tick *Calculate Viability From Date* and enter the date the yeast was produced.  The
+tool then tells you:
 
 * the number of yeast cells you need;
 * how many vials or smack packs that is without a starter;
@@ -53,10 +54,13 @@ the date the yeast was produced.  The tool then tells you:
 * or, if you are making a starter, how big it needs to be, given the number of vials or packs you put into it and how
   you aerate it.
 
-It also uses the current recipe's yeast (the first one, if there is more than one).  If the yeast has a packet size,
-the tool tells you how many of its packets you need.  For liquid yeast, if the recipe's yeast addition has a cell count,
-the tool uses that as the number of cells in a pack, rather than assuming 100 billion.  And, where it can work it out,
-it shows how many cells the recipe currently pitches, as a percentage of what you need.
+It also uses the current recipe's yeast (the first one, if there is more than one) to tell you how many packets of that
+yeast you need, and how many cells the recipe currently pitches, as a percentage of what you need.
+
+The number of cells in a packet varies a lot between producers, so it's worth setting *Cells Per Packet (Billions)* in
+the yeast editor.  If the producer only tells you how many cells there are per gram or per millilitre, multiply that by
+the size of the packet.  Eg an 11.5 g sachet with 10 billion cells per gram has 115 billion.  If you leave it blank,
+the tool assumes 100 billion cells per pack of liquid yeast, and 10 billion per gram of dry yeast.
 
 === Priming Calculator
 

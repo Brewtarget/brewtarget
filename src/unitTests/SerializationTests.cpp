@@ -2619,6 +2619,7 @@ void SerializationTests::testYeastPacketSize() {
    auto liquidYeast = std::make_shared<Yeast>(liquidName);
    liquidYeast->setForm(Yeast::Form::Liquid);
    liquidYeast->setPacketSize(Measurement::Amount{125.0, Measurement::Units::milliliters});
+   liquidYeast->setCellsPerPacket_billions(187.5);
    auto unknownYeast = std::make_shared<Yeast>(unknownName);
    ObjectStoreWrapper::insert(dryYeast);
    ObjectStoreWrapper::insert(liquidYeast);
@@ -2640,6 +2641,8 @@ void SerializationTests::testYeastPacketSize() {
       QVERIFY2(!(otherPacketSize == *dryYeast), "Yeasts with different packet sizes treated as the same");
       otherPacketSize.setPacketSize(dryYeast->packetSize());
       QVERIFY2(otherPacketSize == *dryYeast, "Yeasts with the same packet size treated as different");
+      otherPacketSize.setCellsPerPacket_billions(115.0);
+      QVERIFY2(!(otherPacketSize == *dryYeast), "Yeasts with different cells per packet treated as the same");
    }
 
    //
@@ -2694,6 +2697,9 @@ void SerializationTests::testYeastPacketSize() {
       QVERIFY2(liquid->contains("packet_size"), "Packet size not written for liquid yeast");
       QVERIFY(liquid->at("packet_size").at("unit").as_string() == "l");
       QVERIFY(fuzzyComp(liquid->at("packet_size").at("value").to_number<double>(), 0.125, 0.000001));
+      QVERIFY2(!dry->contains("cells_per_packet_billions"), "Unset cells per packet written");
+      QVERIFY2(liquid->contains("cells_per_packet_billions"), "Cells per packet not written");
+      QVERIFY(fuzzyComp(liquid->at("cells_per_packet_billions").to_number<double>(), 187.5, 0.000001));
       auto const * const unknown = findExported(root, "cultures", unknownName);
       QVERIFY2(unknown, "Yeast with no packet size not exported");
       QVERIFY2(!unknown->contains("packet_size"), "Unset packet size written");
@@ -2709,6 +2715,8 @@ void SerializationTests::testYeastPacketSize() {
       QVERIFY(dryReread   ->packetSize() == dryYeast   ->packetSize());
       QVERIFY(liquidReread->packetSize() == liquidYeast->packetSize());
       QVERIFY(!unknownReread->packetSize());
+      QVERIFY(liquidReread->cellsPerPacket_billions() == liquidYeast->cellsPerPacket_billions());
+      QVERIFY(!dryReread->cellsPerPacket_billions());
    }
 
    //

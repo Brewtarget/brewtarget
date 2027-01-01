@@ -176,6 +176,8 @@
         "product_id": "US-05",
         // The recipe below adds 1 packet (ie `count` 1) of this culture, which this says is 11.5 g
         "packet_size": { "unit": "g", "value": 11.5 },
+        // Producer says at least 10 billion viable cells per gram
+        "cells_per_packet_billions": 115,
         "temperature_range": {
           "minimum": { "unit": "C", "value": 15.0 },
           "maximum": { "unit": "C", "value": 22.0 }
@@ -571,7 +573,7 @@
               "culture_id": "culture_us05",
               "attenuation": { "unit": "%", "value": 78.0 },
               "times_cultured": 0,
-              "cell_count_billions": 66,
+              "cell_count_billions": 115,
               "schedule": { "stage": "add_to_fermentation", "step": 1 },
               "amount": { "unit": "g", "value": 11.5 }
             }

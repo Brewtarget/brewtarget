@@ -1197,6 +1197,7 @@ add_test(NAME LargeFileImportTests.testBeerJsonYeasts                 COMMAND ./
 add_test(NAME LargeFileImportTests.testBeerXml                        COMMAND ./${fileName_unitTestRunner} LargeFileImportTests testBeerXml                       )
 add_test(NAME MainWindowTests.testBrewLogColors                       COMMAND ./${fileName_unitTestRunner} MainWindowTests testBrewLogColors                      )
 add_test(NAME MainWindowTests.testMenuLetters                         COMMAND ./${fileName_unitTestRunner} MainWindowTests testMenuLetters                        )
+add_test(NAME MainWindowTests.testPitchRateCalculator                 COMMAND ./${fileName_unitTestRunner} MainWindowTests testPitchRateCalculator                )
 add_test(NAME MainWindowTests.testShortcuts                           COMMAND ./${fileName_unitTestRunner} MainWindowTests testShortcuts                          )
 add_test(NAME MashAutoAdjusterTests.testAffectsAdjustment             COMMAND ./${fileName_unitTestRunner} MashAutoAdjusterTests testAffectsAdjustment            )
 add_test(NAME MashAutoAdjusterTests.testAutoAdjust                    COMMAND ./${fileName_unitTestRunner} MashAutoAdjusterTests testAutoAdjust                   )

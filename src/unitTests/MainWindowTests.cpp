@@ -42,11 +42,18 @@
 #include "database/ObjectStoreWrapper.h"
 #include "Localization.h"
 #include "MainWindow.h"
+#include "measurement/Amount.h"
+#include "measurement/Unit.h"
 #include "model/BrewLog.h"
 #include "model/Fermentable.h"
 #include "model/Recipe.h"
 #include "model/RecipeAdditionFermentable.h"
+#include "model/RecipeAdditionYeast.h"
+#include "model/Yeast.h"
+#include "tools/PitchDialog.h"
+#include "unitTests/TestData.h"
 #include "unitTests/TestRegistry.h"
+#include "utils/FuzzyCompare.h"
 
 REGISTER_TEST_CLASS(MainWindowTests)
 
@@ -402,5 +409,96 @@ void MainWindowTests::testBrewLogColors() {
    QCOMPARE(widget.lcdnumber_computedBrewhouseEfficiency->toolTip(), good);
 
    widget.setBrewLog(nullptr);
+   return;
+}
+
+void MainWindowTests::testPitchRateCalculator() {
+   using UnitTests::fuzzyComp;
+   auto yeast = std::make_shared<Yeast>("Pitch Rate Test Yeast");
+   yeast->setForm(Yeast::Form::Liquid);
+   ObjectStoreWrapper::insert(yeast);
+   auto addition = std::make_shared<RecipeAdditionYeast>("Pitch Rate Test Yeast Addition");
+   addition->setYeast(yeast.get());
+   addition->setMeasure(Measurement::PhysicalQuantity::Count);
+   addition->setQuantity(2.0);
+
+   PitchDialog dialog;
+   dialog.setWortVolume_l(20.0);
+   dialog.setWortDensity(1.050);
+
+   auto recalculate = [&dialog, &addition]() {
+      dialog.setRecipeYeast(addition.get(), 1);
+      dialog.calculate();
+      return dialog.label_recipeYeast->text();
+   };
+
+   //
+   // Liquid yeast produced today is 100% viable, and we assume 100 billion cells per pack unless the yeast says otherwise.
+   // Default pitch rate is 0.75 million cells per milliliter per degree Plato, so, at 12.4°P, we need ~186 billion.
+   //
+   QCOMPARE(dialog.spinBox_Viability->value(), 100);
+   QString text = recalculate();
+   double const billionsNeeded = dialog.lineEdit_cells->getNonOptValue<double>();
+   QVERIFY2(fuzzyComp(billionsNeeded, 186.0, 1.0), qPrintable(QString::number(billionsNeeded)));
+   QVERIFY2(text.contains("that is 2 pack(s)"), qPrintable(text));
+   QVERIFY2(text.contains("200 billion cells" ), qPrintable(text));
+
+   // If we need 2.5 packs' worth of cells, that's 3 packs if they are fresh, but 4 if only 80% of the cells are alive
+   yeast->setCellsPerPacket_billions(billionsNeeded / 2.5);
+   text = recalculate();
+   QVERIFY2(text.contains("that is 3 pack(s)"), qPrintable(text));
+   QVERIFY2(text.contains("(80% of what is needed)"), qPrintable(text));
+   QVERIFY(fuzzyComp(dialog.lineEdit_vials->getNonOptValue<double>(), 2.5, 0.01));
+   dialog.spinBox_Viability->setValue(80);
+   text = recalculate();
+   QVERIFY2(text.contains("that is 4 pack(s)"), qPrintable(text));
+   QVERIFY2(text.contains("(64% of what is needed)"), qPrintable(text));
+
+   // If the recipe says how many viable cells it pitches, that's the total, so it doesn't change the number of packs we
+   // need, and we shouldn't multiply it by the number of packs or by the viability.
+   addition->setCellCountBillions(billionsNeeded * 1.5);
+   text = recalculate();
+   QVERIFY2(text.contains("that is 4 pack(s)"), qPrintable(text));
+   QVERIFY2(text.contains("(150% of what is needed)"), qPrintable(text));
+   addition->setCellCountBillions(std::nullopt);
+
+   // If a fresh pack has just enough cells, we should only need one
+   dialog.spinBox_Viability->setValue(100);
+   yeast->setCellsPerPacket_billions(billionsNeeded + 0.1);
+   text = recalculate();
+   QVERIFY2(text.contains("that is 1 pack(s)"), qPrintable(text));
+
+   //
+   // For dry yeast, without any information about the packets, we assume 10 billion cells per gram, and can't say how many
+   // packets are needed.  Viability is only for liquid yeast.
+   //
+   dialog.spinBox_Viability->setValue(50);
+   yeast->setForm(Yeast::Form::Dry);
+   yeast->setCellsPerPacket_billions(std::nullopt);
+   text = recalculate();
+   QVERIFY2(!text.contains("that is"), qPrintable(text));
+   QVERIFY2(!text.contains("billion"), qPrintable(text));
+   double const defaultGrams = dialog.lineEdit_yeast->getNonOptCanonicalQty() * 1000.0;
+   QVERIFY2(fuzzyComp(defaultGrams, billionsNeeded / 10.0, 0.1), qPrintable(QString::number(defaultGrams)));
+
+   // With just the size of the packet, we use the default number of cells per gram
+   yeast->setPacketSize(Measurement::Amount{11.5, Measurement::Units::grams});
+   text = recalculate();
+   QVERIFY2(text.contains("that is 2 packet(s)"), qPrintable(text));
+   QVERIFY2(text.contains("230 billion cells"), qPrintable(text));
+
+   // With the number of cells too, we use that (here 5 billion per gram)
+   yeast->setCellsPerPacket_billions(57.5);
+   text = recalculate();
+   QVERIFY2(text.contains("that is 4 packet(s)"), qPrintable(text));
+   QVERIFY2(text.contains("115 billion cells"), qPrintable(text));
+   double const grams = dialog.lineEdit_yeast->getNonOptCanonicalQty() * 1000.0;
+   QVERIFY2(fuzzyComp(grams, billionsNeeded / 5.0, 0.1), qPrintable(QString::number(grams)));
+
+   // With only the number of cells, we can still work out the number of packets
+   yeast->setPacketSize(std::nullopt);
+   text = recalculate();
+   QVERIFY2(text.contains("that is 4 packet(s)."), qPrintable(text));
+   QVERIFY2(text.contains("115 billion cells"), qPrintable(text));
    return;
 }

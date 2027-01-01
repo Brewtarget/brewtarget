@@ -1537,11 +1537,12 @@ void DatabaseTests::testUpgradeBrewtarget231Database() {
    QSqlQuery packetSizeCheck{connection};
    QVERIFY(packetSizeCheck.exec(
       "SELECT COUNT(*) FROM yeast "
-      "WHERE packet_size_quantity IS NOT NULL OR packet_size_unit IS NULL OR packet_size_unit <> 'kilograms'"
+      "WHERE packet_size_quantity IS NOT NULL OR packet_size_unit IS NULL OR packet_size_unit <> 'kilograms' "
+      "OR cells_per_packet_billions IS NOT NULL"
    ));
    QVERIFY(packetSizeCheck.next());
    QVERIFY2(packetSizeCheck.value(0).toInt() == 0,
-            "Upgraded yeasts should have no packet size and a packet size unit of kilograms");
+            "Upgraded yeasts should have no packet size or cells per packet, and a packet size unit of kilograms");
 
    //
    // The yeasts that were of type 'Wheat' in the old database should be 'wheat' again, and other yeasts should not have

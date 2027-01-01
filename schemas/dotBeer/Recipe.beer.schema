@@ -487,8 +487,13 @@
           "$ref": "#/$defs/AdditionSchedule"
         },
         "cell_count_billions": {
-          // TODO: We don't yet support this in Brewtarget/Brewken!
-          "description": "The number of viable cells pitched, in billions.",
+          //
+          // BeerJSON has this field, but doesn't say what it means -- eg whether it's per packet.
+          //
+          // Brewtarget/Brewken read and write this field, and use it in the pitch rate calculator, but don't yet have a
+          // way for the user to edit it.
+          //
+          "description": "The total number of viable cells pitched, in billions, by this addition, whether directly from packets or from a starter.  This is not the number of cells per packet, which is `cells_per_packet_billions` on the culture.  Since this is the number of cells that are alive when pitched, it should not be adjusted for the age of the culture.",
           "type": "number",
           "minimum": 0
         },

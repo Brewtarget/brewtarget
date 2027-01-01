@@ -182,7 +182,7 @@ namespace {
       "Recipe::targetMashAcidity_pH", "Recipe::topUpPreFermentation_l", "Recipe::topUpPreBoil_l", "Recipe::waterTreatedSeparately",
       "Recipe::wortClarity",
       "Water::alkalinityAsHCO3", "Water::alkalinity_ppm",
-      "Yeast::packetSizeQuantity",
+      "Yeast::cellsPerPacket_billions", "Yeast::packetSizeQuantity",
       // Our own extension (in dotBeer but not BeerJSON) -- see comment in Ingredient.h
       "Fermentable::assumeAlwaysOnHand", "Hop::assumeAlwaysOnHand", "Misc::assumeAlwaysOnHand",
       "Yeast::assumeAlwaysOnHand",

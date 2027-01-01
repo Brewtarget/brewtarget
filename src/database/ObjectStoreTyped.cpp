@@ -551,6 +551,7 @@ namespace {
          {ObjectStore::FieldType::Bool  , {"killer_neutral"              }, PropertyNames::Yeast::killerNeutral                   },
          {ObjectStore::FieldType::Double, {"packet_size_quantity"        }, PropertyNames::Yeast::packetSizeQuantity              },
          {ObjectStore::FieldType::Unit  , {"packet_size_unit"            }, PropertyNames::Yeast::packetSizeUnit                  , &Measurement::Units::unitStringMapping},
+         {ObjectStore::FieldType::Double, {"cells_per_packet_billions"   }, PropertyNames::Yeast::cellsPerPacket_billions         },
          {ObjectStore::FieldType::Bool  , {"assume_always_on_hand"       }, PropertyNames::Ingredient::assumeAlwaysOnHand         },
       },
       {&NAMED_ENTITY_COMMON_FIELDS}

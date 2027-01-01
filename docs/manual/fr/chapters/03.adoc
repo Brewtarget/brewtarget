@@ -48,7 +48,8 @@ image::screenshots/pitchRateCalculator.png["Le calculateur d'ensemencement",pdfw
 
 Réglez le *Taux d'ensemencement* avec le curseur : de 0,75 à 1 million de cellules par millilitre et par degré Plato
 est courant pour les ales, et de 1,5 à 2 pour les lagers.  Pour une levure liquide, indiquez la *Viabilité de la
-levure*, ou cochez *Calculer la viabilité en fonction de la date* et saisissez la date de production de la levure.
+levure* (le pourcentage des cellules vivantes au moment du conditionnement qui le sont encore), ou cochez *Calculer la
+viabilité en fonction de la date* et saisissez la date de production de la levure.
 L'outil vous indique alors :
 
 * le nombre de cellules de levure nécessaires ;
@@ -56,6 +57,16 @@ L'outil vous indique alors :
 * la quantité de levure sèche correspondante ;
 * ou, si vous faites un starter, son volume, compte tenu du nombre de fioles ou de packs que vous y mettez et de la façon
   dont vous l'aérez.
+
+Il se sert aussi de la levure de la recette en cours (la première, s'il y en a plusieurs) pour vous indiquer combien de
+sachets de cette levure il vous faut, et combien de cellules la recette ensemence actuellement, en pourcentage de la
+quantité nécessaire.
+
+Le nombre de cellules par sachet varie beaucoup d'un producteur à l'autre : il vaut donc la peine d'indiquer les
+*Cellules par sachet (milliards)* dans l'éditeur de levure.  Si le producteur n'indique que le nombre de cellules par
+gramme ou par millilitre, multipliez-le par la taille du sachet.  Par exemple, un sachet de 11,5 g à 10 milliards de
+cellules par gramme en contient 115 milliards.  Si vous laissez ce champ vide, l'outil suppose 100 milliards de cellules
+par sachet de levure liquide, et 10 milliards par gramme de levure sèche.
 
 === Calculateur de sucrage
 

@@ -4746,7 +4746,8 @@ namespace {
     *        Drop the unused has_timer, timer_value and completed columns from instruction, and the
     *        ibu_gal_per_lb column (bitterness of pre-hopped extracts, which we no longer support) from fermentable.
     *
-    *        Add Yeast::packetSize (stored as packet_size_quantity and packet_size_unit).
+    *        Add Yeast::packetSize (stored as packet_size_quantity and packet_size_unit) and
+    *        Yeast::cellsPerPacket_billions.
     *
     *        Add Ingredient::assumeAlwaysOnHand (stored as assume_always_on_hand on fermentable, hop, misc and yeast).
     *
@@ -4872,6 +4873,10 @@ namespace {
          {QString("ALTER TABLE yeast ADD COLUMN packet_size_quantity %1").arg(db.getDbNativeTypeName<double>())},
          {QString("ALTER TABLE yeast ADD COLUMN packet_size_unit     %1").arg(db.getDbNativeTypeName<QString>())},
          {QString("UPDATE yeast SET packet_size_unit = ?"), {QVariant{QString{"kilograms"}}}},
+         //
+         // Similarly, add the number of cells in a packet, which isn't known (so is NULL) for existing yeasts
+         //
+         {QString("ALTER TABLE yeast ADD COLUMN cells_per_packet_billions %1").arg(db.getDbNativeTypeName<double>())},
 
          //
          // Add "ignore for inventory" flag to ingredients (see Ingredient::assumeAlwaysOnHand).  It defaults to false,

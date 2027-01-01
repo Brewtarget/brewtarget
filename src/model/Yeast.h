@@ -63,6 +63,7 @@ AddPropertyName(maxReuse                 )
 AddPropertyName(maxTemperature_c         )
 AddPropertyName(minTemperature_c         )
 AddPropertyName(notes                    )
+AddPropertyName(cellsPerPacket_billions  )
 AddPropertyName(packetSize               )
 AddPropertyName(packetSizeQuantity       ) // Only used for DB
 AddPropertyName(packetSizeUnit           ) // Only used for DB
@@ -115,6 +116,7 @@ public:
    static QString localisedName_maxTemperature_c         ();
    static QString localisedName_minTemperature_c         ();
    static QString localisedName_notes                    ();
+   static QString localisedName_cellsPerPacket_billions  ();
    static QString localisedName_packetSize               ();
    static QString localisedName_packetSizeQuantity       ();
    static QString localisedName_packetSizeUnit           ();
@@ -361,6 +363,23 @@ public:
    Q_PROPERTY(std::optional<double>              packetSizeQuantity READ packetSizeQuantity WRITE setPacketSizeQuantity)
    //! \brief See \c packetSize.  Always canonical units of mass or volume (ie kilograms or liters).
    Q_PROPERTY(Measurement::Unit const *          packetSizeUnit     READ packetSizeUnit     WRITE setPacketSizeUnit    )
+   /**
+    * \brief The number of viable cells, in billions, in one packet of this yeast as supplied by the producer -- ie when it
+    *        was packaged, before any of them have died off.  Not set if not known.
+    *
+    *        This is independent of \c packetSize.  Either can be set without the other, as some producers only say how
+    *        many cells there are in a packet, and others only say how much it weighs.
+    *
+    *        Do not confuse this with \c RecipeAdditionYeast::cellCountBillions, which is the total number of viable cells
+    *        pitched in a recipe -- eg from several packets, or from a starter.
+    *
+    *        We only store what the producer tells us.  Working out how many packets are needed, which also depends on the
+    *        age of the yeast, is done in \c PitchDialog.
+    *
+    *        In dotBeer, this is \c cells_per_packet_billions (added in dotBeer 1.3.0).  There is no equivalent in BeerJSON
+    *        or BeerXML, and we don't store it there, for the same reasons as \c packetSize.
+    */
+   Q_PROPERTY(std::optional<double> cellsPerPacket_billions READ cellsPerPacket_billions WRITE setCellsPerPacket_billions)
 
    SUPPORT_NUM_RECIPES_USED_IN
 
@@ -388,6 +407,7 @@ public:
    std::optional<bool>         killerProducingKlusToxin () const;
    std::optional<bool>         killerNeutral            () const;
    // ⮜⮜⮜ All below are our own extensions -- ie not in BeerXML or BeerJSON ⮞⮞⮞
+   std::optional<double>       cellsPerPacket_billions  () const;
    std::optional<Measurement::Amount> packetSize        () const;
    std::optional<double>       packetSizeQuantity       () const;
    Measurement::Unit const *   packetSizeUnit           () const;
@@ -416,6 +436,7 @@ public:
    void setKillerProducingKlusToxin (std::optional<bool>         const   val);
    void setKillerNeutral            (std::optional<bool>         const   val);
    // ⮜⮜⮜ All below are our own extensions -- ie not in BeerXML or BeerJSON ⮞⮞⮞
+   void setCellsPerPacket_billions  (std::optional<double>       const   val);
    void setPacketSize               (std::optional<Measurement::Amount> const & val);
    void setPacketSizeQuantity       (std::optional<double>       const   val);
    void setPacketSizeUnit           (Measurement::Unit const *   const   val);
@@ -492,6 +513,7 @@ private:
    std::optional<bool>         m_killerProducingKlusToxin ;
    std::optional<bool>         m_killerNeutral            ;
    // ⮜⮜⮜ All below are our own extensions -- ie not in BeerXML or BeerJSON ⮞⮞⮞
+   std::optional<double>       m_cellsPerPacket_billions  ;
    // See comment on packetSize property for why we store this as two separate fields
    std::optional<double>       m_packetSizeQuantity       ;
    Measurement::Unit const *   m_packetSizeUnit           ;

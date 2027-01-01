@@ -51,6 +51,13 @@ private slots:
     * \brief Check that results in the brew log are shown in the right color for how they compare with what was expected
     */
    void testBrewLogColors();
+
+   /**
+    * \brief Check that the pitch rate calculator works out the right number of packets for the recipe's yeast, and, in
+    *        particular, that it doesn't mix up \c Yeast::cellsPerPacket_billions (viable cells in one new packet) with
+    *        \c RecipeAdditionYeast::cellCountBillions (total viable cells pitched)
+    */
+   void testPitchRateCalculator();
 };
 
 #endif
