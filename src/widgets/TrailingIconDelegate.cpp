@@ -33,7 +33,7 @@ namespace {
     *
     *        Icons usually have a little empty space round the edge (eg the disc in iconAssumeAlwaysOnHand.svg has a radius
     *        of 30 in a 64 x 64 box), so we draw into a square that is one pixel bigger all round than the capital
-    *        letters.  See also \c capCentreFor.
+    *        letters.  See also \c iconTopFor.
     */
    int iconSizeFor(QStyleOptionViewItem const & option) {
       return std::max(1, option.fontMetrics.capHeight()) + 2;
@@ -43,25 +43,30 @@ namespace {
     * \brief Where the baseline of the text is, given the rectangle the style lays the text out in.  This mirrors how the
     *        text is positioned vertically in QCommonStylePrivate::viewItemDrawText (ie one line of text, aligned within
     *        the rectangle according to the vertical part of \c displayAlignment).
+    *
+    *        NB: If \c displayAlignment has no vertical part, Qt puts the text at the top of the rectangle, not in the
+    *            middle (see QStyle::alignedRect).  This is the usual case for our tables and trees, because
+    *            \c PropertyHelper::getAlignment only gives a horizontal alignment.
     */
    int baselineFor(QStyleOptionViewItem const & option, QRect const & textRect) {
       int const lineHeight = option.fontMetrics.height();
-      int lineTop;
-      if (option.displayAlignment & Qt::AlignTop) {
-         lineTop = textRect.top();
+      int lineTop = textRect.top();
+      if (option.displayAlignment & Qt::AlignVCenter) {
+         lineTop += (textRect.height() - lineHeight) / 2;
       } else if (option.displayAlignment & Qt::AlignBottom) {
-         lineTop = textRect.bottom() + 1 - lineHeight;
-      } else {
-         lineTop = textRect.top() + (textRect.height() - lineHeight) / 2;
+         lineTop += textRect.height() - lineHeight;
       }
       return lineTop + option.fontMetrics.ascent();
    }
 
    /**
-    * \brief Vertical middle of the capital letters of the text -- which is where we centre the icon
+    * \brief Where the top of the icon should be, so that it lines up with the capital letters of the text.  Per the
+    *        comment on \c iconSizeFor, the icon goes from one pixel above the top of the capital letters to one pixel
+    *        below the baseline.  (We work from the baseline, rather than from the middle of the letters, to avoid
+    *        rounding errors from halving odd numbers.)
     */
-   int capCentreFor(QStyleOptionViewItem const & option, QRect const & textRect) {
-      return baselineFor(option, textRect) - option.fontMetrics.capHeight() / 2;
+   int iconTopFor(QStyleOptionViewItem const & option, QRect const & textRect) {
+      return baselineFor(option, textRect) + 1 - iconSizeFor(option);
    }
 
    //! \brief Gap between the end of the text and the icon -- the width of a space, as for the IBU warning sign
@@ -117,7 +122,7 @@ void TrailingIcon::paint(QPainter * painter, QStyleOptionViewItem & option, QIco
    );
    int const iconLeft = (option.direction == Qt::RightToLeft) ? blockRect.left() : blockRect.right() + 1 - iconSize;
    // Line the icon up with the capital letters of the text
-   QRect const iconRect{iconLeft, capCentreFor(option, textRect) - iconSize / 2, iconSize, iconSize};
+   QRect const iconRect{iconLeft, iconTopFor(option, textRect), iconSize, iconSize};
    QIcon::Mode const mode = (option.state & QStyle::State_Enabled) ? QIcon::Normal : QIcon::Disabled;
    icon.paint(painter, iconRect, Qt::AlignCenter, mode);
    return;
