@@ -70,25 +70,66 @@ par sachet de levure liquide, et 10 milliards par gramme de levure sèche.
 
 === Calculateur de sucrage
 
-Calcule la quantité de sucre à ajouter à la mise en bouteille pour obtenir la carbonatation voulue.  Il part du volume
-conditionné de la recette en cours.
+Calcule la quantité à ajouter à la mise en bouteilles ou en fûts pour obtenir la carbonatation voulue.  Il part du
+volume conditionné, de la carbonatation, de la DI et de la DF de la recette en cours, que vous pouvez tous modifier.
 
-Saisissez le volume de bière, sa température (qui influe sur la quantité de CO~2~ qu'elle contient déjà) et la
-carbonatation voulue, en volumes de CO~2~.  Choisissez ensuite ce avec quoi vous sucrez : sucre de maïs (glucose
-monohydrate), glucose anhydre, sucre de table (saccharose) ou extrait de malt sec.
+Saisissez le volume de bière, la carbonatation voulue (en volumes de CO~2~) et la température la plus élevée que la
+bière a atteinte depuis la fin de la fermentation.  La bière est saturée en CO~2~ à la fin de la fermentation, mais, si
+elle se réchauffe, une partie s'échappe : cette température indique donc à l'outil combien de CO~2~ la bière contient
+déjà.  (Il utilise la formule d'A.J. deLange, ajustée sur les tables de l'ASBC du CO~2~ dissous dans la bière.)
+L'outil affiche cette valeur sous *CO~2~ résiduel*.
+
+Choisissez ensuite ce que vous ajoutez :
+
+* *Glucose monohydrate (sucre de maïs)*, *Glucose anhydre* ou *Saccharose (sucre de table)*.  L'outil donne le poids à
+  ajouter.
+* *Extrait de malt en poudre*.  L'extrait de malt n'est pas entièrement fermentescible : il fermente à peu près autant
+  que la bière.  L'outil a donc aussi besoin de la DI et de la DF de la bière, et donne le poids à ajouter.
+* *Speise / Gyle (moût non fermenté)* : du moût, en général mis de côté le jour du brassage et gardé au froid ou
+  congelé jusqu'à son utilisation.  Saisissez sa densité (pour du moût du même brassin, la DI de la recette) et la
+  densité à laquelle il finira de fermenter (normalement la DF de la bière).  L'outil donne le volume à ajouter.  Comme
+  vous pouvez faire ce calcul à partir de la recette avant de brasser, il vous dit aussi combien de moût mettre de
+  côté.
+* *Krausen (bière en fermentation)* : de la bière en pleine fermentation, en général d'un brassin plus récent, ajoutée
+  à la bière finie.  Saisissez sa densité actuelle et la densité à laquelle elle finira de fermenter.  L'outil donne le
+  volume à ajouter.  Si vous mesurez le krausen au réfractomètre, corrigez d'abord la lecture avec l'outil pour
+  réfractomètre, car le krausen contient déjà de l'alcool.
+
+Pour la speise et le krausen, l'outil tient compte du fait que le liquide ajouté doit lui aussi être carbonaté, et
+affiche, à titre de comparaison, la quantité de sucre de table qui donnerait la même carbonatation.  Si le résultat
+dépasse un quart du volume de bière, il vous avertit : de petites erreurs de mesure des densités font alors une grande
+différence.  Si la speise ou le krausen est trop faible pour atteindre la carbonatation voulue, il vous le dit.
 
 === Outil pour réfractomètre
 
 Une fois la fermentation commencée, l'alcool fausse les lectures du réfractomètre.  Cet outil corrige cela.  Saisissez
-la densité initiale -- soit en degrés Plato, telle que lue au réfractomètre avant la fermentation, soit en densité -- et
-la lecture actuelle en degrés Plato.  Vous obtenez :
+la densité initiale -- soit telle que lue au réfractomètre (en Brix) avant la fermentation, soit en densité mesurée au
+densimètre -- et la lecture actuelle du réfractomètre.  Vous obtenez :
 
-* la densité actuelle réelle ;
-* l'ABV et l'ABW (alcool en poids) ;
+* la densité actuelle réelle ;
+* l'ABV et l'ABW (alcool en poids) ;
 * l'indice de réfraction et l'extrait réel.
 
-L'outil n'applique pas de facteur de correction du moût.  Si votre réfractomètre en a besoin d'un, appliquez-le aux
-lectures avant de les saisir.
+Saisissez les lectures exactement comme vous les lisez sur le réfractomètre : l'outil applique lui-même le *Facteur de
+correction du moût* (WCF, de l'anglais _wort correction factor_).  Un réfractomètre est étalonné pour des solutions de
+sucre pur : sa lecture en Brix d'un moût est donc en général supérieure de quelques pour cent à la vraie valeur, celle
+que donnerait un densimètre.  Le facteur est le rapport entre les deux.  Il varie d'un réfractomètre à l'autre ; 1,04
+est courant, et c'est la valeur par défaut.  Pour mesurer le vôtre, faites une lecture au réfractomètre et une autre au
+densimètre du même moût non fermenté, et saisissez les deux comme densité initiale.  L'outil affiche le facteur qui en
+découle, avec un bouton pour l'utiliser.  (Quand vous donnez les deux, les calculs utilisent la lecture du densimètre.)
+Le facteur et la formule sont conservés pour la fois suivante.
+
+Il existe plusieurs formules pour corriger l'effet de l'alcool sur la lecture d'un réfractomètre, et les brasseurs ne
+s'accordent pas sur la meilleure.  Vous avez le choix entre :
+
+* *Novotný (quadratique)* et *Novotný (linéaire)*, tirées de l'article de Petr Novotný paru en 2017 dans Zymurgy.
+  Elles sont conçues pour fonctionner à n'importe quel moment de la fermentation.  La version quadratique, utilisée par
+  défaut, est réputée un peu plus précise.
+* *Terrill (cubique)* et *Terrill (linéaire)*, tirées des travaux de Sean Terrill de 2011.  Elles ont été ajustées sur
+  des bières bien fermentées, et sont donc moins fiables en début de fermentation.
+
+Si vous avez un densimètre, le meilleur moyen de savoir quelle formule convient à vos bières et à votre réfractomètre
+est de comparer sa lecture aux résultats de l'outil à la fin de quelques fermentations.
 
 === Adapter la recette
 
@@ -110,7 +151,8 @@ température du moût et la température d'étalonnage.
 === Outil de taux d'alcool
 
 Calcule l'ABV à partir de la DI et de la DF, avec la formule du Laboratory of the Government Chemist britannique.
-Cochez *Mode avancé* pour corriger aussi les deux lectures en fonction de la température, comme dans l'outil densimètre.
+Cochez *Mode avancé* pour corriger aussi les deux lectures en fonction de la température, comme dans l'outil de
+correction de température du densimètre.
 
 === Calculateur d'eau d'empâtage
 
@@ -122,7 +164,7 @@ l'empâtage, de la quantité de grain, des températures d'empâtage actuelle et
 vous ajoutez, elle calcule la quantité d'eau à ajouter.
 
 Les deux supposent que votre cuve matière a été préchauffée.  Pour un empâtage complet, il est plus simple d'utiliser
-btn:[Ajuster auto.] dans l'éditeur d'empâtage (voir le chapitre 1), qui fait ces calculs pour chaque étape.
+btn:[Ajuster auto.] dans l'éditeur d'empâtage (voir le chapitre 1), qui fait ces calculs pour chaque palier.
 
 === Ancêtres
 
@@ -138,3 +180,8 @@ btn:[Masquer les minuteries] met les minuteries de côté sans les arrêter.
 
 Les minuteries comptent à rebours jusqu'à la fin de l'ébullition : les houblons de premier moût et les houblons ajoutés
 après l'ébullition (par exemple dans un whirlpool) n'ont donc pas de minuterie.
+
+=== Bières prêtes à brasser
+
+Liste celles de vos recettes que vous pouvez brasser avec les ingrédients que vous avez en stock, et ce qui manque pour
+les autres.  Voir *Inventaire* au chapitre 2.

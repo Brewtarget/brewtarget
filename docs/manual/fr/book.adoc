@@ -17,6 +17,7 @@
 // Needed for the menu:, btn: and kbd: macros
 :experimental:
 :imagesdir: ./assets
+:pdf-theme: default-with-font-fallbacks
 :title-logo-image: image:{app-logo}[pdfwidth=40%,align=center]
 :revnumber: {app-version}
 // French versions of the text that Asciidoctor generates itself
