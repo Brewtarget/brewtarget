@@ -1,0 +1,257 @@
+== Capítulo 5: Ingredientes e perfis
+
+O capítulo 1 mostrou como usar ingredientes e perfis em uma receita.  Este capítulo percorre os editores deles e diz
+quais campos o {app-name} realmente usa nos cálculos.  Muitos campos estão lá para a sua informação, ou porque fazem
+parte dos formatos BeerXML ou BeerJSON, e não alteram os números.  (O apêndice A descreve os cálculos em si.)
+
+Cada tipo de ingrediente e de perfil tem uma lista no menu menu:Visualizar[], por exemplo
+menu:Visualizar[Fermentáveis] ou menu:Visualizar[Perfis de Mostura], a partir da qual você pode criá-los, editá-los,
+copiá-los e excluí-los.  Você também pode abrir um editor dando um duplo clique em um item na árvore à esquerda da
+janela principal.
+
+Os editores funcionam de forma bem parecida:
+
+* A maioria tem várias abas: os campos de que você mais precisa na primeira aba (que leva o nome do item), depois os
+  menos comuns, depois as notas.
+* Alguns campos, como o nome, precisam ser preenchidos.  A maior parte dos outros pode ficar vazia, o que não é o
+  mesmo que zero: quando o {app-name} precisa de um valor para um campo vazio, usa um padrão razoável.
+* *Inventário Total* mostra quanto você tem em estoque, e btn:[Adicionar Compra] registra uma compra nova (veja
+  *Inventário* no capítulo 2).
+* *ID no banco de dados* só interessa se você estiver relatando um problema.
+* btn:[Salvar] guarda as alterações e btn:[Cancelar] as descarta.
+
+Lembre-se de que ingredientes e perfis são compartilhados entre receitas (veja *Ingredientes, receitas e o que é
+compartilhado* no capítulo 2).  Se você alterar, por exemplo, o alfa-ácido de um lúpulo, todas as receitas que usam
+esse lúpulo também mudam.
+
+=== Fermentáveis
+
+image::screenshots/fermentableEditor.png["O editor de Fermentável",pdfwidth=75%]
+
+Os campos que mais importam são:
+
+*Tipo*::
+Se o fermentável é um *Grão* (o que inclui grão maltado e adjuntos não maltados como aveia em flocos), um
+*Outro Adjunto*, ou algo que já é açúcar: *Açúcar*, *Extrato*, *Extrato Seco*, *Fruta*, *Suco* ou *Mel*.  A diferença
+importa porque a eficiência da mostura só se aplica a grãos e outros adjuntos, cujo amido precisa ser transformado em
+açúcar na mostura.  Açúcares, extratos e semelhantes dão todo o seu açúcar qualquer que seja a sua eficiência.  Um
+grão infundido em vez de mosturado, isto é, acrescentado à receita em uma etapa que não a mostura, é contado como
+dando só 60% do extrato habitual.
+
+*Cor*::
+A cor do fermentável, como informada pelo maltador.  Maltadores na Europa em geral citam EBC, e na América do Norte
+°Lovibond.  Você pode informar qualquer uma: clique com o botão direito no rótulo *Cor* para escolher as unidades
+(veja *Unidades e precisão* no capítulo 2).
+
+*Rendimento de Extrato Base Seca Moagem Fina*::
+Quanto extrato o fermentável dá, como porcentagem do peso seco.  As fichas técnicas dos maltadores trazem isso como
+"extrato, moagem fina, base seca" ou semelhante, muitas vezes abreviado como DBFG; valores típicos ficam em torno de
+80% para malte claro e 100% para açúcar.  Se você só tiver o valor de moagem grossa, informe-o e também a
+*Diferença Grossa/Fina*.  Se só tiver um *Rendimento potencial* (a densidade de uma libra em um galão americano, por
+exemplo 1,037), informe-o.  O {app-name} usa o primeiro desses que encontrar, nessa ordem.
++
+Você precisa informar pelo menos um deles, senão o {app-name} não consegue calcular a densidade de uma receita que
+usa o fermentável.  Se um fermentável não acrescenta extrato, por exemplo casca de arroz, informe 0.
+
+*Umidade (%)*::
+Reduz o rendimento, pois o rendimento é por peso seco.  Em geral 2--5% para malte.
+
+*Poder diastático*::
+Quanta enzima de conversão de amido o fermentável tem.  Isso só é usado se a receita usar o perfil de mostura para
+estimar a FG (veja o apêndice A).  Se algum grão da mostura não tiver valor, o {app-name} assume que a mostura tem
+tanta enzima quanto uma feita só de um malte claro típico.
+
+*% Fermentável pela levedura* (na aba *Extras*)::
+A parcela do extrato que a levedura consegue fermentar.  Deixe vazio para quase tudo, o que significa 100%.  Defina
+como 0 para lactose, e cerca de 10 para maltodextrina.  A parcela não fermentável soma-se tanto à OG quanto à FG.
+
+*% de Ácido Lático (em peso)* (na aba *Extras*)::
+Para malte acidificado.  A aba Água conta o ácido que ele traz ao calcular o pH da mostura.
+
+Os outros campos são para a sua informação.  Em particular, *Grupo de Grãos*, *Máx. no Lote* e *Mostura
+Recomendada* não afetam os cálculos, e o fato de um fermentável ser mosturado, infundido ou acrescentado depois da
+fervura depende da etapa em que você o acrescenta na receita.
+
+=== Lúpulos
+
+image::screenshots/hopEditor.png["A aba Geral do editor de Lúpulo",pdfwidth=75%]
+
+*Alfa-ácido*::
+O valor *Real* é o que conta, e deve ser o do pacote, pois varia de uma safra para outra.  A *Faixa Típica* é
+informativa.
+
+*Forma*::
+Folha, pellet e assim por diante.  A forma faz diferença em dois pontos:
++
+* Amargor: pellets dão cerca de 10% mais amargor do que lúpulo em folha, e plugs cerca de 2% a mais.  Algumas
+  fórmulas de IBU têm o próprio jeito de levar isso em conta; para as outras, o {app-name} acrescenta essas
+  porcentagens.
+* Volumes: os lúpulos absorvem mosto, e pellets e folhas absorvem quantidades diferentes.  Quanto cada um absorve se
+  define na aba *Geral* do editor de equipamento.
+
+*Beta-ácido*, *Perda de Alfa em 6 Meses*, *% Polifenóis* (na aba *Extras*)::
+Usados só pela fórmula de IBU SMPH.  A perda de alfa é a porcentagem dos alfa-ácidos que um lúpulo perde quando
+guardado por seis meses em temperatura ambiente.
+
+O resto -- tipo, ano, origem, os óleos da aba *Extras* e a aba *Substitutos* -- é para a sua informação.
+
+=== Leveduras
+
+*Atenuação Mín. (%)* e *Atenuação Máx. (%)*::
+Quanto do açúcar se espera que a levedura fermente, como informado pelo laboratório.  O {app-name} toma a média dos
+dois para estimar a FG.  Se uma levedura não tiver valores de atenuação, o {app-name} assume 75%.  Você pode
+substituir o valor em uma receita específica na coluna *Atenuação* da aba *Levedura* da receita, por exemplo se
+souber por experiência que uma levedura fermenta as suas cervejas além do que o laboratório diz.
+
+*Floculação*::
+O quanto a levedura se deposita depois que a fermentação termina.  Usada só pela fórmula de IBU SMPH, pois a
+levedura que fica em suspensão leva um pouco de amargor consigo quando enfim se deposita.
+
+Todo o resto -- tipo, forma, laboratório, a faixa de temperatura, a tolerância ao álcool e as propriedades sim/não da
+aba *Extras*, e a aba *Ideal Para* -- é para a sua informação.
+
+=== Adjuntos
+
+Os adjuntos são tudo o que não é fermentável, lúpulo ou levedura: especiarias, ervas, clarificantes,
+madeira e assim por diante.  O *Tipo* deles é sobretudo informativo, mas um tipo é especial: *Corretor de água*.
+
+Os corretores de água são os sais e ácidos que a aba Água usa para ajustar a água de brassagem.  Para eles, defina
+também o *Tipo* do corretor em *Propriedades do Corretor de Água*, para o {app-name} saber de que sal ou ácido se
+trata e, portanto, o que ele faz com a água.  Para ácidos, defina também a *Porcentagem de Ácido*, a concentração da
+solução, por exemplo 80% para a maior parte do ácido lático vendido para brassagem.  Os sais e ácidos comuns estão
+nos ingredientes padrão, então você só precisa criar um se, por exemplo, o seu ácido tiver outra concentração.
+
+Você não precisa acrescentar corretores de água a uma receita por conta própria.  Se uma receita não tiver nenhum, o
+Ajuste Automático da aba Água escolhe entre os comuns.  Se quiser que ele use alguns em particular, por exemplo
+porque são os que você tem, acrescente-os à receita primeiro.
+
+A aba *Usar para* serve para as suas notas sobre para que o ingrediente é usado.
+
+=== Estilos
+
+Um estilo está lá sobretudo como referência.  A aba *Faixas* dá as faixas de OG, FG, amargor, cor, carbonatação e
+ABV, que são o que as barras da aba Receita comparam com a receita.  As outras abas guardam as descrições do guia de
+estilos.
+
+Os estilos fornecidos incluem as diretrizes BJCP 2021.  Se você brassa segundo outro guia de estilos, ou quer
+acrescentar, por exemplo, um estilo histórico, crie um novo.
+
+=== Águas
+
+Um perfil de água descreve uma fonte de água (por exemplo a água da torneira) ou um alvo (por exemplo a água com que
+um estilo é tradicionalmente brassado).  Os números principais são os seis íons que interessam aos cervejeiros:
+cálcio, magnésio, sódio, cloreto, sulfato e bicarbonato, em ppm (o mesmo que mg/L).  Você pode obtê-los no laudo da
+concessionária, ou com um kit de análise de água.
+
+A *Alcalinidade* é necessária para calcular o pH da mostura.  Os laudos em geral a dão como bicarbonato (HCO~3~) ou
+como carbonato de cálcio (CaCO~3~), então defina *Alcalinidade medida como* de acordo.
+
+Os outros números (pH, potássio, ferro, nitrato e assim por diante) são para a sua informação.
+
+=== Perfis de Mostura
+
+O capítulo 1 explica como usar o editor de mostura e o btn:[Ajuste Automático] em uma mostura de infusão simples.
+Esta seção cobre as etapas com um pouco mais de detalhe.
+
+As etapas aparecem na aba *Mostura* da receita, onde você pode acrescentá-las, removê-las, reordená-las e editá-las.
+Cada etapa tem um *Tipo*:
+
+*Infusão*::
+Água quente acrescentada à mostura.  A primeira etapa de uma mostura precisa ser uma infusão: a água de mostura.
+
+*Temperatura*::
+A mostura aquecida diretamente, por exemplo em um sistema tudo-em-um.
+
+*Decocção*::
+Parte da mostura retirada, fervida e devolvida, para elevar a temperatura do restante.
+
+*Lavagem Normal (Contínua)* e *Lavagem em Lote (Drenar a Tina de Mostura)*::
+A lavagem do grão.  Essas etapas em geral são acrescentadas pelo Ajuste Automático, conforme o método de *Lavagem*
+que você escolhe no editor de mostura.  Uma mostura sem etapas de lavagem é uma mostura sem lavagem (ou de volume
+completo): toda a água entra como infusões.
+
+*Acidificação da Mostura* e *Acidificação do Mosto*::
+Para cervejas ácidas.  Uma etapa de *Acidificação da Mostura* acidifica a mostura inteira, então vem antes de
+qualquer etapa de lavagem.  Uma etapa de *Acidificação do Mosto* é a kettle sour: o mosto é escoado, resfriado e
+acidificado (em geral com _Lactobacillus_) antes da fervura principal.  Por isso ela vem depois de todas as outras
+etapas, inclusive a lavagem.  Defina o tempo como a duração esperada da acidificação e, se quiser, a *Acidez
+Inicial* e a *Acidez Final* como o pH de partida e o pH desejado.  Isso aparece nas instruções de brassagem.  As
+etapas de acidificação não entram no tempo total da mostura, pois em geral levam um dia ou mais.
++
+Para incluir a cultura de acidificação na receita, acrescente-a como levedura na etapa *Mostura*, na etapa de
+acidificação.  As instruções de brassagem então a nomeiam, e ela não entra no cálculo da densidade final (como é
+morta na fervura, não fermenta a cerveja).  Se nenhuma etapa de fervura tiver pH final, o cálculo de IBU SMPH
+obtém o pH pós-fervura a partir da *Acidez Final* de uma etapa de *Acidificação do Mosto* (assumindo, como o SMPH,
+que a fervura baixa o pH em 0,1 por hora).  O pH baixo do mosto acidificado reduz de forma perceptível a utilização
+do lúpulo, embora fique fora da faixa de pH em que os ajustes de pH do SMPH foram medidos, então trate o resultado
+como uma estimativa grosseira.  (Um símbolo de aviso depois do rótulo *IBU* na aba Receita mostra isso.)  Ácido
+acrescentado em uma etapa de *Acidificação do Mosto* não entra no pH da mostura.
+
+Os campos principais de uma etapa são:
+
+*Temperatura Alvo*, *Tempo* e *Temperatura Final*::
+A temperatura em que manter a mostura, e por quanto tempo.  Defina a *Temperatura Final* se a mostura esfriar de
+forma perceptível durante a etapa; senão, deixe-a vazia.
+
+*Tempo de rampa*::
+Quanto tempo leva para chegar à temperatura alvo, por exemplo ao aquecer a mostura para uma etapa de temperatura.
+Ele é levado em conta ao estimar a FG a partir do perfil de mostura.
+
+*Quantidade* e *Temperatura de Infusão*::
+Para infusões e lavagens, a quantidade de água e a temperatura.  Para uma decocção, a quantidade é quanto da mostura
+ferver.
+
+*Fixado*::
+O Ajuste Automático calcula quantidades e temperaturas para você, mas nunca altera uma que você tenha fixado.  Em
+vez disso, calcula as outras em torno dela.  Assim, por exemplo, se você sabe que sempre usa 15 litros de água de
+mostura, fixe a quantidade, e o Ajuste Automático calcula o quão quente ela precisa estar.  Se a mostura estiver
+sincronizada com a receita, um valor que você digita é fixado automaticamente, para não ser sobrescrito.
+
+Para cada infusão, se nem a quantidade nem a temperatura estiverem fixadas, o Ajuste Automático usa a *Espessura alvo
+da mostura* para a água de mostura.  Para as infusões seguintes, usa água fervente, que pede o mínimo de água.
+Depois reparte o restante da água necessária entre as etapas de lavagem.
+
+A *Temperatura inicial dos grãos*, na primeira aba do editor de mostura, é a temperatura do grão antes de você
+mosturar, isto é, em geral a temperatura ambiente.  Ela faz diferença perceptível na temperatura da água de mostura.
+Se você pré-aquece a tina de mostura, pode definir a temperatura dela em *Temperatura inicial da tina* na aba
+*Legado*.  Senão, deixe em branco, pois a tina é então assumida como estando na mesma temperatura do grão.
+
+=== Perfis de Fervura
+
+Um perfil de fervura é uma lista de etapas, mostrada na aba *Fervura* da receita.  Cada etapa é classificada, pelas
+temperaturas, como uma destas:
+
+* uma etapa de pré-fervura, por exemplo o aquecimento do mosto até a fervura;
+* a fervura propriamente dita, isto é, etapas em que o mosto está fervendo;
+* uma etapa pós-fervura, por exemplo um whirlpool ou hop stand, ou o resfriamento do mosto.
+
+Uma etapa sem temperatura inicial ou final é assumida como estando no ponto de ebulição.  O tempo de fervura é o
+tempo total da fervura propriamente dita.
+
+As etapas pós-fervura importam para o amargor.  Lúpulos no mosto quente depois do fim da fervura continuam
+acrescentando amargor, mais devagar à medida que o mosto esfria, mas só as fórmulas mIBU e SMPH levam isso em conta.
+Para elas, as temperaturas e os tempos das etapas pós-fervura dizem o quão quente está o mosto, e por quanto tempo:
+
+* Uma etapa que começa na fervura e termina abaixo dela é tomada como o mosto esfriando naturalmente, por exemplo
+  enquanto você faz o whirlpool.  A taxa depende do volume de mosto e do diâmetro e da abertura da panela, definidos
+  no editor de equipamento.
+* Qualquer outra etapa pós-fervura vai em linha reta da temperatura inicial à final.  Para um hop stand a 80°C,
+  defina as duas temperaturas em 80°C e use o *Tempo de rampa* para o tempo que leva para resfriar o mosto até 80°C.
+
+Lúpulos acrescentados a uma etapa pós-fervura sem tempo são acrescentados no início da etapa (depois de eventual
+tempo de rampa) e ficam no mosto até o fim das etapas pós-fervura.
+
+O *Volume de Pré-fervura*, no editor de fervura, é o volume de pré-fervura mostrado na aba Receita.
+
+=== Perfis de Fermentação
+
+Um perfil de fermentação é uma lista de etapas, por exemplo a fermentação primária, um descanso de diacetil e um
+cold crash, mostrada na aba *Fermentação* da receita.  Para cada uma, defina a *Temperatura Alvo* e o *Tempo*, mais
+a *Temperatura Final* se a temperatura mudar durante a etapa, e marque *Elevação livre* se você deixa a temperatura
+subir sozinha.  O perfil de fermentação é um registro do que você planeja fazer, e o {app-name} não o usa nos
+cálculos.  (Os dry hops, por exemplo, são cronometrados a partir do início da fermentação, independentemente das
+etapas.)
+
+A única exceção é o *Krausen*, no editor de fermentação, que diz o que acontece com a espuma no topo da cerveja em
+fermentação.  O krausen leva embora um pouco de amargor, e isso é levado em conta pela fórmula de IBU SMPH.  Se você
+o retira, escolha uma das opções *Expelido*.

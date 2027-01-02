@@ -29,6 +29,7 @@ The {app-name} Team
 ifdef::backend-html5+manual-pdf-name[]
 TIP: This manual for {app-name} {app-version} is also available as a link:{manual-pdf-name}[PDF].
 Ce manuel est aussi disponible link:fr/[en français].
+Este manual também está disponível link:pt-BR/[em português do Brasil].
 endif::[]
 
 include::README.adoc[]

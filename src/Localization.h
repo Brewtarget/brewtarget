@@ -4,6 +4,7 @@
  *   • Matt Young <mfsy@yahoo.com>
  *   • Mik Firestone <mikfire@gmail.com>
  *   • Philip Greggory Lee <rocketman768@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -36,8 +37,9 @@ class NamedEntity;
 namespace Localization {
    struct LanguageInfo {
       int          qtLanguageCode;     // From enum QLocale::Language
-      QString      iso639_1Code;       // The two-letter language code used by Localization::setLanguage()
-      QIcon        countryFlag;        // Yes, we know some languages are spoken in more than one country...
+      int          qtTerritory;        // From enum QLocale::Territory; QLocale::AnyTerritory when the language has one UI
+      QString      languageCode;       // Code used by Localization::setLanguage(), eg "fr" or "pt-BR"
+      QIcon        countryFlag;
       char const * nameInEnglish;
       QString      nameInDefaultLang;  // Don't strictly need to store this, but having the hard-coded tr() calls
                                        // in the initialisation flag up what language names need translating
@@ -102,30 +104,50 @@ namespace Localization {
 
    /**
     * \return \c true if the supplied language code is one we support, \c false otherwise
+    *
+    *         Accepts the stored codes such as \c "fr" and \c "pt-BR", and also older aliases such as \c "pt" and
+    *         \c "pt_BR".
     */
-   [[nodiscard]] bool isSupportedLanguage(QString const & twoLetterLanguage);
+   [[nodiscard]] bool isSupportedLanguage(QString const & languageCode);
+
+   /**
+    * \brief Convert a language or locale code to the form we store and display.
+    *
+    *        Eg \c "pt", \c "pt_BR" and \c "pt-BR" all become \c "pt-BR".  Codes we do not support are returned in a
+    *        normalised spelling, or empty if \c languageCode is empty.
+    */
+   [[nodiscard]] QString canonicalLanguageCode(QString const & languageCode);
+
+   /**
+    * \brief Choose Brazilian or European Portuguese for a locale.
+    *
+    *        Returns \c "pt-BR" for Brazil, and for a bare Portuguese locale.  Other Portuguese territories become
+    *        \c "pt-PT".  Returns an empty string when \c locale is not Portuguese.  This does not call
+    *        \c languageInfo(), so it can be used before translations are loaded.
+    */
+   [[nodiscard]] QString portugueseLanguageCode(QLocale const & locale);
 
    void setLanguage(QLocale const & newLanguageLocale);
 
    /**
-    * \brief Loads the translator with two letter ISO 639-1 code.
+    * \brief Loads the translator for a language code.
     *
-    *        For example, for Spanish, it would be 'es'. Currently, this does NO checking to make sure the locale code
-    *        is acceptable.
+    *        For example, for Spanish, it would be \c "es", and for Brazilian Portuguese \c "pt-BR".  Unsupported
+    *        language codes are ignored.
     *
-    * \param twoLetterLanguage two letter ISO 639-1 code
+    * \param languageCode language code such as \c "es" or \c "pt-BR"
     */
-   void setLanguage(QString const & twoLetterLanguage);
+   void setLanguage(QString const & languageCode);
 
    /**
-    * \brief Gets the 2-letter ISO 639-1 language code we are currently using.
-    * \returns current 2-letter ISO 639-1 language code.
+    * \brief Gets the language code we are currently using.
+    * \returns current language code, eg \c "fr" or \c "pt-BR"
     */
    QString getCurrentLanguage();
 
    /**
-    * \brief Gets the ISO 639-1 language code for the system.
-    * \returns current 2-letter ISO 639-1 system language code
+    * \brief Gets the language code for the system locale.
+    * \returns language code for the system locale, eg \c "fr" or \c "pt-BR"
     */
    QString getSystemLanguage();
 
@@ -137,11 +159,11 @@ namespace Localization {
     *        capital letter, so we need to leave the name as it is.
     *
     * \param name
-    * \param twoLetterLanguage ISO 639-1 language code.  This is a parameter mainly so that we can unit test different
-    *                          languages.
+    * \param languageCode language code such as \c "en" or \c "pt-BR".  This is a parameter mainly so that we can unit
+    *                     test different languages.
     */
    QString nameForMidSentence(QString const & name,
-                              QString const & twoLetterLanguage = Localization::getCurrentLanguage());
+                              QString const & languageCode = Localization::getCurrentLanguage());
 
    /**
     * \brief Convert a \c QString to a \c double, if possible using the default locale and if not using the C locale.

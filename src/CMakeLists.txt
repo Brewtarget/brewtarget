@@ -8,6 +8,7 @@
 #   • Maxime Lavigne <duguigne@gmail.com>
 #   • Mik Firestone <mikfire@gmail.com>
 #   • Philip Greggory Lee <rocketman768@gmail.com>
+#   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
 #   • Ryan Hoobler <rhoob@yahoo.com>
 #   • Théophane Martin <theophane.m@gmail.com>
 #
@@ -320,6 +321,7 @@ set(unitTestFiles_cpp
     ${repoDir}/src/unitTests/CoreTests.cpp
     ${repoDir}/src/unitTests/DatabaseTests.cpp
     ${repoDir}/src/unitTests/LargeFileImportTests.cpp
+    ${repoDir}/src/unitTests/LocalizationTests.cpp
     ${repoDir}/src/unitTests/MainWindowTests.cpp
     ${repoDir}/src/unitTests/MashAutoAdjusterTests.cpp
     ${repoDir}/src/unitTests/MashFermentabilityTests.cpp

@@ -6,6 +6,7 @@
  *   • Maxime Lavigne <duguigne@gmail.com>
  *   • Mik Firestone <mikfire@gmail.com>
  *   • Philip Greggory Lee <rocketman768@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -154,14 +155,14 @@ int main(int argc, char **argv) {
    parser.addOption(screenshotsOption);
    /*!
     * \brief Used with --screenshots, to take the screenshots in a particular language (eg for a translation of the
-    *        manual).  <language> is a two-letter language code, eg fr for French.  This sets both the language of the
-    *        UI and the locale (eg so that French screenshots have French number and date formats).  Without it, the
-    *        screenshots are in English, with whatever locale the program is run in (which scripts/takeScreenshots.py
-    *        sets to C.UTF-8).
+    *        manual).  <language> is a language code, eg fr for French or pt-BR for Brazilian Portuguese.  This sets
+    *        both the language of the UI and the locale (eg so that French screenshots have French number and date
+    *        formats).  Without it, the screenshots are in English, with whatever locale the program is run in (which
+    *        scripts/takeScreenshots.py sets to C.UTF-8).
     */
    QCommandLineOption const screenshotsLanguageOption{
       "screenshots-language",
-      "With --screenshots, take the screenshots in <language> (a two-letter code, eg fr)",
+      "With --screenshots, take the screenshots in <language> (eg fr or pt-BR)",
       "language",
       QString()
    };
@@ -189,10 +190,20 @@ int main(int argc, char **argv) {
       // We can only do a basic check here.  (We don't call Localization::languageInfo() as it should not be called
       // before translations are loaded.)  ScreenshotTaker checks that the translation was actually loaded.
       //
-      if (screenshotsLanguage.length() != 2 || QLocale{screenshotsLanguage}.language() == QLocale::C) {
+      bool const twoLetter = screenshotsLanguage.length() == 2;
+      bool const localeCode =
+         screenshotsLanguage.length() == 5 &&
+         (screenshotsLanguage.at(2) == '-' || screenshotsLanguage.at(2) == '_');
+      if ((!twoLetter && !localeCode) || QLocale{screenshotsLanguage}.language() == QLocale::C) {
          qCritical().noquote() <<
-            screenshotsLanguage << "is not a two-letter language code (eg fr) for --screenshots-language";
+            screenshotsLanguage << "is not a language code (eg fr or pt-BR) for --screenshots-language";
          return 1;
+      }
+      // Keep this independent of Localization::languageInfo(), which should not be called before translations load.
+      screenshotsLanguage.replace('_', '-');
+      if (QString const portugueseCode = Localization::portugueseLanguageCode(QLocale{screenshotsLanguage});
+          !portugueseCode.isEmpty()) {
+         screenshotsLanguage = portugueseCode;
       }
    }
 

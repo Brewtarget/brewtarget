@@ -1,6 +1,7 @@
 #-----------------------------------------------------------------------------------------------------------------------
 # .github/workflows/manual.yml is part of Brewtarget, and is copyright the following authors 2026:
 #   • Matt Young <mfsy@yahoo.com>
+#   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
 #
 # Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
 # as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -18,8 +19,9 @@
 #
 # We only publish one manual online: the one for the latest release.  (The PDF shipped with each release covers that
 # release.)  So each run replaces the whole site with index.html, the images it needs, and the PDF -- for English at the
-# top level, and for French in fr/.  This is the URL the program opens from About > Manual if it doesn't have a local
-# PDF -- see CONFIG_MANUAL_URL in meson.build and MainWindow::openOnlineManual().
+# top level, and for other languages in subdirectories (eg fr/ and pt-BR/).  This is the URL the program opens from
+# About > Manual if it doesn't have a local PDF -- see CONFIG_MANUAL_URL in meson.build and
+# MainWindow::openOnlineManual().
 #
 # The workflow runs automatically when a release is published.  You can also run it by hand ("Run workflow" on the
 # Actions tab), eg to republish after fixing a mistake in the manual.  If you do, choose the release tag (or a branch
@@ -85,6 +87,7 @@ jobs:
             echo "appVersion=${appVersion}"
             echo "pdfName=${appName}-manual.pdf"
             echo "pdfNameFr=${appName}-manuel.pdf"
+            echo "pdfNamePtBr=${appName}-manual-pt-BR.pdf"
           } >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
 
@@ -99,10 +102,10 @@ jobs:
             --attribute "app-logo=${GITHUB_WORKSPACE}/images/${{ steps.names.outputs.projectName }}.svg"
           )
           #
-          # English is at the top level of the site, and other languages are in subdirectories (eg fr/).  The HTML
+          # English is at the top level of the site, and other languages are in subdirectories (eg fr/ and pt-BR/).  The HTML
           # version of each manual links to its PDF and to the other language(s) -- see the top of each book.adoc.
           #
-          mkdir -p out/fr
+          mkdir -p out/fr out/pt-BR
           asciidoctor     "${attributes[@]}" --attribute "manual-pdf-name=${{ steps.names.outputs.pdfName }}" \
                           --failure-level WARN --destination-dir out --out-file index.html docs/manual/en/book.adoc
           cp -r docs/manual/en/assets out/
@@ -113,6 +116,11 @@ jobs:
           cp -r docs/manual/fr/assets out/fr/
           asciidoctor-pdf "${attributes[@]}" --failure-level WARN --out-file "out/fr/${{ steps.names.outputs.pdfNameFr }}" \
                           docs/manual/fr/book.adoc
+          asciidoctor     "${attributes[@]}" --attribute "manual-pdf-name=${{ steps.names.outputs.pdfNamePtBr }}" \
+                          --failure-level WARN --destination-dir out/pt-BR --out-file index.html docs/manual/pt-BR/book.adoc
+          cp -r docs/manual/pt-BR/assets out/pt-BR/
+          asciidoctor-pdf "${attributes[@]}" --failure-level WARN --out-file "out/pt-BR/${{ steps.names.outputs.pdfNamePtBr }}" \
+                          docs/manual/pt-BR/book.adoc
           ls -lR out
 
       - name: Publish

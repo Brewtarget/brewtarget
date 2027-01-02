@@ -47,6 +47,8 @@ NOTE: When you upgrade, some figures on your existing recipes will change.  In p
   * Sparge temperature and pH are now only on the sparge step, not on the mash as well.
   * Fermentables have a producer, but no longer a supplier.  If you want to record where you bought something, put it on the stock purchase.
   * We've dropped the "Bitterness of pre-hopped extracts" field, as it was more confusing than helpful.
+* **Brazilian Portuguese manual:** the user manual is now available in Brazilian Portuguese, as well as English and French. [1257](https://github.com/Brewtarget/brewtarget/issues/1257)
+* **Portuguese languages:** Brazilian Portuguese and European Portuguese are now separate interface languages.  If your computer uses Portuguese in Brazil, or a bare Portuguese setting, the program uses Portuguese (Brazil).  Portugal and the other Portuguese-speaking countries use Portuguese (Portugal).
 
 ### Bug Fixes
 * **Efficiency:** various corrections to how efficiency is defined and calculated.  We now consistently use brewhouse efficiency, ie the percentage of the grain's potential sugar that ends up in the fermenter.  Previously, a recipe's efficiency was sometimes treated as being into the kettle, and extract and sugar were counted in brew logs but not in recipes.
