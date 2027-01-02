@@ -4,6 +4,7 @@
  *   • Matt Young <mfsy@yahoo.com>
  *   • Mik Firestone <mikfire@gmail.com>
  *   • Philip Greggory Lee <rocketman768@gmail.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -27,9 +28,11 @@
 #include <QLibraryInfo>
 #include <QLocale>
 #include <QRegularExpression>
+#include <QStringList>
 #include <QTranslator>
 
 #include "Application.h"
+#include "Logging.h"
 #include "config/PersistentSettings.h"
 #include "model/NamedEntity.h"
 #include "utils/BtStringConst.h"
@@ -41,7 +44,7 @@ namespace {
 
    Localization::NumericDateFormat dateFormat = Localization::YearMonthDay;
 
-   QString currentTwoLetterLanguageCode{""};
+   QString currentLanguageCode{""};
    QLocale currentLanguageLocale{};
 
    //
@@ -116,17 +119,17 @@ namespace {
       // to hard-code something and recompile).  Potentially in future we'll allow this to be set via the UI.
       //
       // Per the Qt doco, the meaningful part of the specifier for a locale has the format
-      // "language[_script][_country]" or "C", where:
+      // "language[_script][_territory]" or "C", where:
       //
       //    - language is a lowercase, two-letter, ISO 639 language code (also some three-letter codes),
       //    - script is a titlecase, four-letter, ISO 15924 script code (eg Latn, Cyrl, Hebr)
-      //    - country is an uppercase, two-letter, ISO 3166 country code (also "419" as defined by United Nations),
+      //    - territory is an uppercase, two-letter, ISO 3166 territory code (also "419" as defined by United Nations),
       //
       // The separator can be either underscore (the standard) or a minus sign (as used in Java).
       //
       // If the string violates the locale format, or language is not a valid ISO 639 code, the "C" locale is used
-      // instead.  If country is not present, or is not a valid ISO 3166 code, the most appropriate country is chosen
-      // for the specified language.
+      // instead.  If territory is not present, or is not a valid ISO 3166 code, the most appropriate territory is
+      // chosen for the specified language.
       //
       // So, eg, to force French/France locale, add the following line to the [General] section of the
       // xxxPersistentSettings.conf file:
@@ -158,6 +161,9 @@ namespace {
 //    - Add a file alias for the new flag in ../resources.qrc
 //    - Add the name of the new bt_*.ts file to both ../CMakeLists.txt and ../meson.build
 //
+// For a language with more than one UI variant, such as Portuguese, give each variant its own language code
+// (eg "pt-BR" and "pt-PT") and its own bt_*.ts file.
+//
 QVector<Localization::LanguageInfo> const & Localization::languageInfo() {
    //
    // We can't safely construct this object until the Qt resource system has started up, so we use a Meyers Singleton
@@ -171,31 +177,33 @@ QVector<Localization::LanguageInfo> const & Localization::languageInfo() {
       // TODO: one day it would be nice to sort this at run-time by the name in whatever the currently-set language is.
       //
       // For languages spoken in more than one country, we usually choose the flag for the country where that language has
-      // been spoken the longest (eg France for French)
+      // been spoken the longest (eg France for French).  Portuguese is the exception: Brazilian and European Portuguese
+      // have separate UI translations, so each has its own entry.
       //
-      {QLocale::Basque         , "eu", QIcon{":/images/flagBasque.svg"     }, "Basque"          , QObject::tr("Basque"          )},
-      {QLocale::Catalan        , "ca", QIcon{":/images/flagCatalonia.svg"  }, "Catalan"         , QObject::tr("Catalan"         )},
-      {QLocale::Chinese        , "zh", QIcon{":/images/flagChina.svg"      }, "Chinese"         , QObject::tr("Chinese"         )},
-      {QLocale::Czech          , "cs", QIcon{":/images/flagCzech.svg"      }, "Czech"           , QObject::tr("Czech"           )},
-      {QLocale::Danish         , "da", QIcon{":/images/flagDenmark.svg"    }, "Danish"          , QObject::tr("Danish"          )},
-      {QLocale::Dutch          , "nl", QIcon{":/images/flagNetherlands.svg"}, "Dutch"           , QObject::tr("Dutch"           )},
-      {QLocale::English        , "en", QIcon{":/images/flagUK.svg"         }, "English"         , QObject::tr("English"         )},
-      {QLocale::Estonian       , "et", QIcon{":/images/flagEstonia.svg"    }, "Estonian"        , QObject::tr("Estonian"        )},
-      {QLocale::French         , "fr", QIcon{":/images/flagFrance.svg"     }, "French"          , QObject::tr("French"          )},
-      {QLocale::Galician       , "gl", QIcon{":/images/flagGalicia.svg"    }, "Galician"        , QObject::tr("Galician"        )},
-      {QLocale::German         , "de", QIcon{":/images/flagGermany.svg"    }, "German"          , QObject::tr("German"          )},
-      {QLocale::Greek          , "el", QIcon{":/images/flagGreece.svg"     }, "Greek"           , QObject::tr("Greek"           )},
-      {QLocale::Hungarian      , "hu", QIcon{":/images/flagHungary.svg"    }, "Hungarian"       , QObject::tr("Hungarian"       )},
-      {QLocale::Italian        , "it", QIcon{":/images/flagItaly.svg"      }, "Italian"         , QObject::tr("Italian"         )},
-      {QLocale::Latvian        , "lv", QIcon{":/images/flagLatvia.svg"     }, "Latvian"         , QObject::tr("Latvian"         )},
-      {QLocale::NorwegianBokmal, "nb", QIcon{":/images/flagNorway.svg"     }, "Norwegian Bokmål", QObject::tr("Norwegian Bokmål")},
-      {QLocale::Polish         , "pl", QIcon{":/images/flagPoland.svg"     }, "Polish"          , QObject::tr("Polish"          )},
-      {QLocale::Portuguese     , "pt", QIcon{":/images/flagBrazil.svg"     }, "Portuguese"      , QObject::tr("Portuguese"      )},
-      {QLocale::Russian        , "ru", QIcon{":/images/flagRussia.svg"     }, "Russian"         , QObject::tr("Russian"         )},
-      {QLocale::Serbian        , "sr", QIcon{":/images/flagSerbia.svg"     }, "Serbian"         , QObject::tr("Serbian"         )},
-      {QLocale::Spanish        , "es", QIcon{":/images/flagSpain.svg"      }, "Spanish"         , QObject::tr("Spanish"         )},
-      {QLocale::Swedish        , "sv", QIcon{":/images/flagSweden.svg"     }, "Swedish"         , QObject::tr("Swedish"         )},
-      {QLocale::Turkish        , "tr", QIcon{":/images/flagTurkey.svg"     }, "Turkish"         , QObject::tr("Turkish"         )},
+      {QLocale::Basque         , QLocale::AnyTerritory, "eu"   , QIcon{":/images/flagBasque.svg"     }, "Basque"                 , QObject::tr("Basque"                 )},
+      {QLocale::Catalan        , QLocale::AnyTerritory, "ca"   , QIcon{":/images/flagCatalonia.svg"  }, "Catalan"                , QObject::tr("Catalan"                )},
+      {QLocale::Chinese        , QLocale::AnyTerritory, "zh"   , QIcon{":/images/flagChina.svg"      }, "Chinese"                , QObject::tr("Chinese"                )},
+      {QLocale::Czech          , QLocale::AnyTerritory, "cs"   , QIcon{":/images/flagCzech.svg"      }, "Czech"                  , QObject::tr("Czech"                  )},
+      {QLocale::Danish         , QLocale::AnyTerritory, "da"   , QIcon{":/images/flagDenmark.svg"    }, "Danish"                 , QObject::tr("Danish"                 )},
+      {QLocale::Dutch          , QLocale::AnyTerritory, "nl"   , QIcon{":/images/flagNetherlands.svg"}, "Dutch"                  , QObject::tr("Dutch"                  )},
+      {QLocale::English        , QLocale::AnyTerritory, "en"   , QIcon{":/images/flagUK.svg"         }, "English"                , QObject::tr("English"                )},
+      {QLocale::Estonian       , QLocale::AnyTerritory, "et"   , QIcon{":/images/flagEstonia.svg"    }, "Estonian"               , QObject::tr("Estonian"               )},
+      {QLocale::French         , QLocale::AnyTerritory, "fr"   , QIcon{":/images/flagFrance.svg"     }, "French"                 , QObject::tr("French"                 )},
+      {QLocale::Galician       , QLocale::AnyTerritory, "gl"   , QIcon{":/images/flagGalicia.svg"    }, "Galician"               , QObject::tr("Galician"               )},
+      {QLocale::German         , QLocale::AnyTerritory, "de"   , QIcon{":/images/flagGermany.svg"    }, "German"                 , QObject::tr("German"                 )},
+      {QLocale::Greek          , QLocale::AnyTerritory, "el"   , QIcon{":/images/flagGreece.svg"     }, "Greek"                  , QObject::tr("Greek"                  )},
+      {QLocale::Hungarian      , QLocale::AnyTerritory, "hu"   , QIcon{":/images/flagHungary.svg"    }, "Hungarian"              , QObject::tr("Hungarian"              )},
+      {QLocale::Italian        , QLocale::AnyTerritory, "it"   , QIcon{":/images/flagItaly.svg"      }, "Italian"                , QObject::tr("Italian"                )},
+      {QLocale::Latvian        , QLocale::AnyTerritory, "lv"   , QIcon{":/images/flagLatvia.svg"     }, "Latvian"                , QObject::tr("Latvian"                )},
+      {QLocale::NorwegianBokmal, QLocale::AnyTerritory, "nb"   , QIcon{":/images/flagNorway.svg"     }, "Norwegian Bokmål"       , QObject::tr("Norwegian Bokmål"       )},
+      {QLocale::Polish         , QLocale::AnyTerritory, "pl"   , QIcon{":/images/flagPoland.svg"     }, "Polish"                 , QObject::tr("Polish"                 )},
+      {QLocale::Portuguese     , QLocale::Brazil    , "pt-BR", QIcon{":/images/flagBrazil.svg"     }, "Portuguese (Brazil)"    , QObject::tr("Portuguese (Brazil)"    )},
+      {QLocale::Portuguese     , QLocale::Portugal  , "pt-PT", QIcon{":/images/flagPortugal.svg"   }, "Portuguese (Portugal)"  , QObject::tr("Portuguese (Portugal)"  )},
+      {QLocale::Russian        , QLocale::AnyTerritory, "ru"   , QIcon{":/images/flagRussia.svg"     }, "Russian"                , QObject::tr("Russian"                )},
+      {QLocale::Serbian        , QLocale::AnyTerritory, "sr"   , QIcon{":/images/flagSerbia.svg"     }, "Serbian"                , QObject::tr("Serbian"                )},
+      {QLocale::Spanish        , QLocale::AnyTerritory, "es"   , QIcon{":/images/flagSpain.svg"      }, "Spanish"                , QObject::tr("Spanish"                )},
+      {QLocale::Swedish        , QLocale::AnyTerritory, "sv"   , QIcon{":/images/flagSweden.svg"     }, "Swedish"                , QObject::tr("Swedish"                )},
+      {QLocale::Turkish        , QLocale::AnyTerritory, "tr"   , QIcon{":/images/flagTurkey.svg"     }, "Turkish"                , QObject::tr("Turkish"                )},
    };
    return languageInfos;
 };
@@ -267,14 +275,108 @@ QString Localization::displayDateUserFormated(std::optional<QDate> const & date)
 }
 
 
-[[nodiscard]] bool Localization::isSupportedLanguage(QString const & twoLetterLanguage) {
-   QVector<Localization::LanguageInfo> const & languageInfos {Localization::languageInfo()};
-   auto const match = std::find_if(
-      languageInfos.begin(),
-      languageInfos.end(),
-      [& twoLetterLanguage](auto const & record) { return twoLetterLanguage == record.iso639_1Code; }
-   );
-   return match != languageInfos.end();
+namespace {
+   Localization::LanguageInfo const * languageInfoForCode(QString const & languageCode) {
+      QVector<Localization::LanguageInfo> const & languageInfos {Localization::languageInfo()};
+      auto const match = std::find_if(
+         languageInfos.begin(),
+         languageInfos.end(),
+         [& languageCode](auto const & record) { return languageCode == record.languageCode; }
+      );
+      if (match == languageInfos.end()) {
+         return nullptr;
+      }
+      return &(*match);
+   }
+
+   QLocale localeForLanguageCode(QString const & languageCode) {
+      if (auto const * info = languageInfoForCode(languageCode)) {
+         if (info->qtTerritory == QLocale::AnyTerritory) {
+            return QLocale{static_cast<QLocale::Language>(info->qtLanguageCode)};
+         }
+         return QLocale{static_cast<QLocale::Language>(info->qtLanguageCode),
+                        static_cast<QLocale::Territory>(info->qtTerritory)};
+      }
+      return QLocale{languageCode};
+   }
+
+   QString languageCodeForLocale(QLocale const & locale) {
+      if (QString const portugueseCode = Localization::portugueseLanguageCode(locale); !portugueseCode.isEmpty()) {
+         return portugueseCode;
+      }
+
+      QVector<Localization::LanguageInfo> const & languageInfos {Localization::languageInfo()};
+      auto const match = std::find_if(
+         languageInfos.begin(),
+         languageInfos.end(),
+         [& locale](auto const & record) { return locale.language() == record.qtLanguageCode; }
+      );
+      if (match == languageInfos.end()) {
+         return QString{};
+      }
+      return match->languageCode;
+   }
+
+   QLocale applicationLocale(QLocale const & locale, QDir const & directory) {
+      // Qt cannot infer that e.g. pt-AO should use bt_pt_PT.qm. Only substitute a Portuguese
+      // variant if it is the first available preference, preserving Qt's normal lookup otherwise.
+      for (QString const & tag : locale.uiLanguages()) {
+         QLocale const preference{tag};
+         QString catalogCode = languageCodeForLocale(preference);
+         catalogCode.replace('-', '_');
+         if (catalogCode.isEmpty() || !directory.exists(QString{"bt_%1.qm"}.arg(catalogCode))) {
+            continue;
+         }
+         if (preference.language() == QLocale::Portuguese) {
+            return QLocale{catalogCode};
+         }
+         break;
+      }
+      return locale;
+   }
+}
+
+[[nodiscard]] QString Localization::portugueseLanguageCode(QLocale const & locale) {
+   if (locale.language() != QLocale::Portuguese) {
+      return QString{};
+   }
+   // QLocale gives a bare Portuguese locale the Brazil territory.  Portugal and the other Portuguese-speaking
+   // territories use European Portuguese.
+   if (locale.territory() == QLocale::Brazil) {
+      return QString{"pt-BR"};
+   }
+   return QString{"pt-PT"};
+}
+
+[[nodiscard]] QString Localization::canonicalLanguageCode(QString const & languageCode) {
+   if (languageCode.isEmpty()) {
+      return QString{};
+   }
+
+   // QLocale understands script and encoding suffixes, so "pt_Latn_BR" and "pt_BR.UTF-8" both become pt-BR.
+   if (QString const portugueseCode = Localization::portugueseLanguageCode(QLocale{languageCode});
+       !portugueseCode.isEmpty()) {
+      return portugueseCode;
+   }
+
+   QString normalised = languageCode;
+   normalised.replace('_', '-');
+   QStringList const parts = normalised.split('-');
+   QString const language = parts.at(0).toLower();
+   QString const region = parts.size() > 1 ? parts.at(1).toUpper() : QString{};
+
+   QString const candidate = region.isEmpty() ? language : language + '-' + region;
+   if (languageInfoForCode(candidate)) {
+      return candidate;
+   }
+   if (languageInfoForCode(language)) {
+      return language;
+   }
+   return candidate;
+}
+
+[[nodiscard]] bool Localization::isSupportedLanguage(QString const & languageCode) {
+   return languageInfoForCode(Localization::canonicalLanguageCode(languageCode)) != nullptr;
 }
 
 
@@ -285,6 +387,7 @@ void Localization::setLanguage(QLocale const & newLanguageLocale) {
    qInfo() <<
       Q_FUNC_INFO << "Changing language from that for locale" << currentLanguageLocale << "to that for locale" <<
       newLanguageLocale;
+
    //
    // On Linux, because there is a built-in package manager, we don't ship the Qt framework translation files.  Provided
    // qt6-translations-l10n is installed, the Qt translation files will be in a standard location (eg
@@ -298,96 +401,81 @@ void Localization::setLanguage(QLocale const & newLanguageLocale) {
    //
    static const QDir qtFrameworkTranslationsDir{QLibraryInfo::path(QLibraryInfo::TranslationsPath)};
    static const QDir applicationTranslationsDir{Application::getResourceDir().canonicalPath() + "/translations_qm"};
-   loadTranslator(qtFrameworkTranslator, newLanguageLocale, "qt_", qtFrameworkTranslationsDir);
-   loadTranslator(applicationTranslator, newLanguageLocale, "bt_", applicationTranslationsDir);
+   // Keep the system locale's ordered UI languages, which can differ from its regional language.  Use the same catalog
+   // locale for Qt's translations, so eg pt-AO can load qt_pt_PT.qm where that file is installed.
+   QLocale const catalogLocale = applicationLocale(newLanguageLocale, applicationTranslationsDir);
+   loadTranslator(qtFrameworkTranslator, catalogLocale, "qt_", qtFrameworkTranslationsDir);
+   loadTranslator(applicationTranslator, catalogLocale, "bt_", applicationTranslationsDir);
    currentLanguageLocale = newLanguageLocale;
-   //
-   // QTranslator::language() returns "the target language as stored in the translation file", so this _should_ give us
-   // back the value of language in the opening TS tag of the XML in our own bt_*.ts files, and this _should_ already be
-   // a two-letter language code.
-   //
-   // However, for reasons I didn't get to the bottom of, it can be that we actually get back empty string from
-   // QTranslator::language().  In which case, our best guess at the language that has just been set comes from the
-   // name of the locale.
-   //
-   currentTwoLetterLanguageCode = applicationTranslator.language();
-   qDebug() << Q_FUNC_INFO << "QTranslator::language() returned" << currentTwoLetterLanguageCode;
-   if (currentTwoLetterLanguageCode.isEmpty()) {
-      auto const qtLanguageCode = newLanguageLocale.language();
-      qDebug() << Q_FUNC_INFO << "QLocale::language() returned" << qtLanguageCode;
-      QVector<Localization::LanguageInfo> const & languageInfos {Localization::languageInfo()};
-      auto const match = std::find_if(
-         languageInfos.begin(),
-         languageInfos.end(),
-         [& qtLanguageCode](auto const & record) { return qtLanguageCode == record.qtLanguageCode; }
-      );
-      if (match != languageInfos.end()) {
-         currentTwoLetterLanguageCode = match->iso639_1Code;
-      } else {
-         //
-         // If we get here, we're out of ideas for how to deduce the language that was set
-         //
+
+   currentLanguageCode = Localization::canonicalLanguageCode(applicationTranslator.language());
+   if (!Localization::isSupportedLanguage(currentLanguageCode)) {
+      // A catalog may be missing or have no target language metadata.
+      currentLanguageCode = languageCodeForLocale(catalogLocale);
+      if (currentLanguageCode.isEmpty()) {
          qWarning() <<
             Q_FUNC_INFO << "Could not deduce language from locale" << newLanguageLocale << ".  This may be a bug!";
          qDebug().noquote() << Q_FUNC_INFO << Logging::getStackTrace();
       }
-   } else {
-      // Doesn't hurt to force the length to be <=2
-      currentTwoLetterLanguageCode.truncate(2);
    }
-   qDebug() << Q_FUNC_INFO << "currentTwoLetterLanguageCode" << currentTwoLetterLanguageCode;
+   qDebug() << Q_FUNC_INFO << "currentLanguageCode" << currentLanguageCode;
    return;
 }
 
-void Localization::setLanguage(QString const & twoLetterLanguage) {
-   if (!Localization::isSupportedLanguage(twoLetterLanguage)) {
+void Localization::setLanguage(QString const & languageCode) {
+   QString const canonicalCode = Localization::canonicalLanguageCode(languageCode);
+   if (!Localization::isSupportedLanguage(canonicalCode)) {
       //
       // This could be a coding error or could be bad data in a config file.  Either way, we can safely continue.
       // If it's a coding error then it's useful to have the stack trace.
       //
       qWarning() <<
-         Q_FUNC_INFO << "Ignoring request to set language to" << twoLetterLanguage << "as not in translations list";
+         Q_FUNC_INFO << "Ignoring request to set language to" << languageCode << "as not in translations list";
       qDebug().noquote() << Q_FUNC_INFO << Logging::getStackTrace();
       return;
    }
 
-   qInfo() << Q_FUNC_INFO << "Changing language from" << currentTwoLetterLanguageCode << "to" << twoLetterLanguage;
-   Localization::setLanguage(QLocale{twoLetterLanguage});
+   qInfo() << Q_FUNC_INFO << "Changing language from" << currentLanguageCode << "to" << canonicalCode;
+   Localization::setLanguage(localeForLanguageCode(canonicalCode));
    // Normally the QLocale overload of Localization::setLanguage should be able to work out what language was set, but,
    // if not, we can say at least what we are trying to set!
-   if (currentTwoLetterLanguageCode.isEmpty()) {
-      currentTwoLetterLanguageCode = twoLetterLanguage;
+   if (currentLanguageCode.isEmpty()) {
+      currentLanguageCode = canonicalCode;
    }
 
-   if (currentTwoLetterLanguageCode != twoLetterLanguage) {
+   if (currentLanguageCode != canonicalCode) {
       qWarning() <<
-         Q_FUNC_INFO << "Attempt to set language to" << twoLetterLanguage << "actually resulted in setting it to" <<
-         currentTwoLetterLanguageCode;
+         Q_FUNC_INFO << "Attempt to set language to" << canonicalCode << "actually resulted in setting it to" <<
+         currentLanguageCode;
    }
 
    return;
 }
 
 QString Localization::getCurrentLanguage() {
-   return currentTwoLetterLanguageCode;
+   return currentLanguageCode;
 }
 
 QString Localization::getSystemLanguage() {
-   // QLocale::name() is of the form language_country,
+   QLocale const & locale {Localization::getLocale()};
+   qDebug() << Q_FUNC_INFO << "Locale:" << locale;
+   if (QString const languageCode = languageCodeForLocale(locale); !languageCode.isEmpty()) {
+      return languageCode;
+   }
+   // QLocale::name() is of the form language_territory,
    // where 'language' is a lowercase 2-letter ISO 639-1 language code,
-   // and 'country' is an uppercase 2-letter ISO 3166 country code.
-   QString localeName {Localization::getLocale().name()};
-   qDebug() << Q_FUNC_INFO << "Locale name:" << localeName;
-   return localeName.split("_")[0];
+   // and 'territory' is an uppercase 2-letter ISO 3166 territory code.
+   return locale.name().split("_")[0];
 }
 
-QString Localization::nameForMidSentence(QString const & name, QString const & twoLetterLanguage) {
-   if (twoLetterLanguage == "de") {
+QString Localization::nameForMidSentence(QString const & name, QString const & languageCode) {
+   QString const canonicalCode = Localization::canonicalLanguageCode(languageCode);
+   if (canonicalCode == "de") {
       return name;
    }
    // We use QLocale::toLower rather than QString::toLower because the rules are different in some languages.  In
    // particular, in Turkish, the lower case version of "I" is "ı", and "i" is the lower case version of "İ".
-   return QLocale{twoLetterLanguage}.toLower(name);
+   return localeForLanguageCode(canonicalCode.isEmpty() ? languageCode : canonicalCode).toLower(name);
 }
 
 bool Localization::hasUnits(QString qstr) {
@@ -588,12 +676,12 @@ void Localization::loadTranslations() {
 
    // If Localization::loadSettings() has already set the language, then we don't need to do anything here.  Otherwise,
    // by default, we'll try to use the language of the system locale.
-   if (currentTwoLetterLanguageCode.isEmpty()) {
+   if (currentLanguageCode.isEmpty()) {
       QLocale systemLocale = Localization::getLocale();
       qInfo() << Q_FUNC_INFO << "Setting language based on system locale:" << systemLocale;
       Localization::setLanguage(systemLocale);
       // If that didn't work then we'll try getting the system language directly.
-      if (currentTwoLetterLanguageCode.isEmpty()) {
+      if (currentLanguageCode.isEmpty()) {
          Localization::setLanguage(Localization::getSystemLanguage());
       }
    }
@@ -621,7 +709,7 @@ void Localization::loadSettings() {
 }
 
 void Localization::saveSettings() {
-   PersistentSettings::insert_ck(PersistentSettings::Names::language   , currentTwoLetterLanguageCode);
+   PersistentSettings::insert_ck(PersistentSettings::Names::language   , currentLanguageCode);
    PersistentSettings::insert_ck(PersistentSettings::Names::date_format, Localization::numericDateFormatStringMapping[dateFormat]);
    return;
 }

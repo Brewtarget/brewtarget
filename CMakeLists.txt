@@ -859,7 +859,8 @@ set(translationSourceFiles ${repoDir}/translations/bt_ca.ts # Catalan
                            ${repoDir}/translations/bt_lv.ts # Latvian
                            ${repoDir}/translations/bt_nl.ts # Dutch
                            ${repoDir}/translations/bt_pl.ts # Polish
-                           ${repoDir}/translations/bt_pt.ts # Portuguese
+                           ${repoDir}/translations/bt_pt_BR.ts # Portuguese (Brazil)
+                           ${repoDir}/translations/bt_pt_PT.ts # Portuguese (Portugal)
                            ${repoDir}/translations/bt_hu.ts # Hungarian
                            ${repoDir}/translations/bt_ru.ts # Russian
                            ${repoDir}/translations/bt_sr.ts # Serbian
@@ -1195,6 +1196,8 @@ add_test(NAME LargeFileImportTests.testBeerJsonHopsAndYeasts          COMMAND ./
 add_test(NAME LargeFileImportTests.testBeerJsonStyles                 COMMAND ./${fileName_unitTestRunner} LargeFileImportTests testBeerJsonStyles                )
 add_test(NAME LargeFileImportTests.testBeerJsonYeasts                 COMMAND ./${fileName_unitTestRunner} LargeFileImportTests testBeerJsonYeasts                )
 add_test(NAME LargeFileImportTests.testBeerXml                        COMMAND ./${fileName_unitTestRunner} LargeFileImportTests testBeerXml                       )
+add_test(NAME LocalizationTests.testCanonicalPortugueseCodes          COMMAND ./${fileName_unitTestRunner} LocalizationTests testCanonicalPortugueseCodes         )
+add_test(NAME LocalizationTests.testPortugueseLanguageSelection       COMMAND ./${fileName_unitTestRunner} LocalizationTests testPortugueseLanguageSelection      )
 add_test(NAME MainWindowTests.testBrewLogColors                       COMMAND ./${fileName_unitTestRunner} MainWindowTests testBrewLogColors                      )
 add_test(NAME MainWindowTests.testMenuLetters                         COMMAND ./${fileName_unitTestRunner} MainWindowTests testMenuLetters                        )
 add_test(NAME MainWindowTests.testMergeOnWaterTab                     COMMAND ./${fileName_unitTestRunner} MainWindowTests testMergeOnWaterTab                    )

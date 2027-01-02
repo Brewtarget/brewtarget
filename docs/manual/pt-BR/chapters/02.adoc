@@ -1,0 +1,244 @@
+== Capítulo 2: Conceitos gerais
+
+O capítulo 1 mostrou como montar uma receita.  Este capítulo explica como o {app-name} organiza o que você coloca
+nele -- onde as coisas ficam guardadas, o que é compartilhado entre receitas e o que não é, e como acompanhar o seu
+estoque -- e como fazer receitas entrarem e saírem do programa.
+
+=== O banco de dados
+
+Tudo o que o {app-name} conhece -- receitas, ingredientes, perfis, registros de brassagem, inventário -- fica em um
+único banco de dados.  Por padrão, é um arquivo SQLite chamado `database.sqlite`.  Para ver onde ele está, ou
+movê-lo, vá à aba *Bancos de Dados* de menu:Editar[Opções] e olhe o *Diretório de Dados*.
+
+==== Cópias de segurança
+
+O {app-name} faz cópias de segurança automáticas do arquivo do banco de dados quando você o fecha: por padrão, a cada
+quatro vezes, guardando as dez últimas.  Você pode alterar isso na aba *Bancos de Dados*: a *Frequência das Cópias de
+Segurança* é quantas vezes o programa precisa ser fechado para outra cópia (1 significa todas as vezes), e o *Número
+de Cópias de Segurança* é quantas guardar (0 significa não fazer nenhuma, e -1 significa nunca apagar as antigas).
+As cópias vão para o *Diretório de Cópias de Segurança*.
+
+Para fazer uma cópia à mão, use menu:Arquivo[Base de dados > Cópia de Segurança].
+menu:Arquivo[Base de dados > Restaurar] substitui o banco de dados atual por uma cópia, então tudo o que você alterou
+desde essa cópia se perde.  Depois disso, é preciso reiniciar o {app-name}.
+
+==== PostgreSQL
+
+Se você quiser compartilhar um mesmo conjunto de receitas entre vários computadores, ou simplesmente preferir um
+servidor de banco de dados, pode usar PostgreSQL em vez de SQLite.  Na aba *Bancos de Dados*, defina o *Motor de SGBD*
+como PostgreSQL, preencha os dados de conexão e clique em btn:[Testar Conexão].  Ao salvar, o {app-name} oferece
+copiar os dados existentes para o novo banco e, em seguida, precisa ser reiniciado.
+
+As cópias automáticas e manuais descritas acima só funcionam com SQLite.  Para PostgreSQL, use as ferramentas de
+cópia do próprio banco de dados.
+
+==== Novo conteúdo padrão
+
+Cada versão do {app-name} vem com um conjunto de ingredientes, estilos, perfis e receitas de exemplo.  Quando uma
+versão nova acrescenta itens a esse conjunto, ela pergunta se você quer adicioná-los ao seu banco de dados.
+Responder que sim não altera nem remove nada do que você já tem.
+
+=== Ingredientes, receitas e o que é compartilhado
+
+Fermentáveis, lúpulos, adjuntos, leveduras, estilos, equipamentos e perfis de água são guardados cada um
+uma única vez, e as receitas fazem referência a eles.  Assim, quando você acrescenta Maris Otter a uma receita, a
+receita não ganha uma cópia própria do Maris Otter: ela ganha um *acréscimo* dele.  O acréscimo guarda o que é
+específico da receita -- a quantidade e o momento em que entra -- enquanto todo o resto (rendimento, cor, alfa-ácido
+e assim por diante) pertence ao ingrediente.
+
+Isso tem duas consequências:
+
+* Se você altera um ingrediente, a alteração vale para todas as receitas que o usam.  Para manter os números antigos
+  nas receitas mais antigas, selecione o ingrediente na árvore e use menu:Editar[Copiar Item(ns) Selecionado(s)],
+  depois altere a cópia e use-a no lugar.  (Será pedido um nome para a cópia.)
+* Você não pode excluir um ingrediente que uma receita usa.  O {app-name} diz quantas receitas o estão usando.
+
+O mesmo vale para estilos e equipamentos.  Os editores deles mostram quais receitas os usam.
+
+Se você acabar com várias entradas idênticas para o mesmo ingrediente -- por exemplo depois de importar receitas de
+lugares diferentes -- selecione-as na árvore, clique com o botão direito e escolha *Mesclar selecionados*.  Isso faz
+todas as receitas usarem uma delas e remove as outras.  Não dá para desfazer, então faça uma cópia de segurança
+antes.
+
+==== Perfis de mostura, fervura e fermentação
+
+Os perfis de mostura, fervura e fermentação também são guardados uma única vez e podem ser compartilhados entre
+receitas, pois muitos cervejeiros usam o mesmo esquema de mostura ou fermentação em várias receitas.  Ao criar uma
+receita, você pode escolher perfis existentes para ela ou mandar criar novos (veja o capítulo 1).  Quando você copia
+uma receita, a cópia compartilha os perfis da original.
+
+A linha ao lado da lista, nas abas Mostura, Fervura e Fermentação, diz quantas receitas usam o perfil.  Se quiser
+alterar um perfil para uma receita sem afetar as outras, abra-o no editor e clique em
+btn:[Fazer uma cópia para esta receita].
+
+Um perfil também pode ser *bloqueado*, para não ser alterado por acidente.  Os perfis de exemplo fornecidos com o
+{app-name} estão bloqueados, para continuarem disponíveis para qualquer receita.  Você ainda pode usar um perfil
+bloqueado em uma receita, ou copiá-lo, e pode bloquear ou desbloquear os seus próprios perfis com os botões
+btn:[Bloquear] e btn:[Desbloquear…] dos editores.
+
+Os recursos que alteram um perfil automaticamente -- por exemplo manter uma mostura sincronizada com a receita -- só
+funcionam em um perfil usado por uma única receita, senão alterar uma receita alteraria as outras sem você saber.
+
+==== Receitas bloqueadas
+
+Marcar *Receita Bloqueada* na aba Receita impede alterar o estilo, o equipamento, o volume do lote e a eficiência da
+receita, e impede excluí-la.  Os perfis de mostura, fervura e fermentação também não podem ser alterados, mesmo que
+outras receitas os compartilhem.
+
+=== Árvores e pastas
+
+Cada árvore à esquerda da janela principal pode conter pastas, e as pastas podem conter outras pastas.  Clique com o
+botão direito em uma árvore para ver um menu do que você pode fazer ali:
+
+* menu:Novo[Pasta] cria uma pasta nova.  Você também pode criar um item novo do tipo que está naquela árvore.
+* *Renomear* e *Excluir* funcionam em pastas e em itens.  Excluir uma pasta exclui tudo o que há nela, depois de
+  pedir confirmação.
+* *Copiar* faz uma cópia dos itens selecionados (o mesmo que menu:Editar[Copiar Item(ns) Selecionado(s)]).
+* *Exportar* e *Importar* são descritos em <<Importando e exportando>> abaixo.  Importar pelo menu de contexto de uma
+  pasta coloca o que você importa nessa pasta.
+
+Para mover coisas entre pastas, arraste-as.  Você pode selecionar vários itens com kbd:[Ctrl] ou kbd:[Shift], como de
+costume.
+
+=== Registros de brassagem
+
+Cada vez que você brassa uma receita (veja o capítulo 1), o {app-name} cria um registro de brassagem, que aparece sob
+a receita na árvore de receitas.  Para abrir um registro, dê um duplo clique nele na árvore, ou escolha-o em
+menu:Receita[Brassagens Anteriores], que lista todos os registros da receita atual, do mais recente para o mais
+antigo.  Se o registro for de uma receita diferente da que está aberta, ou de um instantâneo dela (veja abaixo), o
+{app-name} também abre essa receita ou instantâneo, para você ver o que brassou.
+
+Clique com o botão direito em um registro de brassagem na árvore para estas opções:
+
+* *Brassar novamente* cria um registro novo para hoje, copiado do selecionado, e retira de novo os ingredientes do
+  inventário.  Isso é mais rápido do que Brassar! quando você brassa a mesma receita do mesmo jeito.
+* *Alterar a data* muda a data do registro de brassagem.
+* *Excluir* exclui o registro de brassagem.
+
+=== Instantâneos
+
+Depois que você brassa uma receita, os registros de brassagem só fazem sentido se você souber como a receita estava
+naquele dia.  Se depois você alterar a receita -- por exemplo para ajustar os lúpulos da próxima vez -- perderia essa
+informação.  Os *instantâneos* resolvem isso.
+
+Os instantâneos vêm desligados por padrão.  Para ligá-los, vá à aba *Instantâneos de Receitas* de
+menu:Editar[Opções] e marque *Ativar Instantâneos Automáticos*.  Então, na primeira vez que você alterar uma receita
+depois de brassá-la, o {app-name} primeiro tira um instantâneo da receita como ela estava e move os registros de
+brassagem para o instantâneo.  A receita que você está editando segue como antes.  Os instantâneos ficam bloqueados,
+para permanecerem como foram brassados.  Você ainda pode brassar um instantâneo, mas o {app-name} pede confirmação,
+caso você quisesse brassar a versão mais recente da receita.
+
+image::screenshots/recipeTree.png["A árvore de receitas, mostrando um instantâneo de uma receita com o seu registro de brassagem",pdfwidth=40%]
+
+Os instantâneos ficam ocultos na árvore, a menos que você escolha vê-los: clique com o botão direito em uma receita e
+escolha menu:Instantâneos[Mostrar Instantâneos], ou marque *Mostrar instantâneos por padrão* nas opções.  O mesmo
+menu também tem:
+
+* *Criar Instantâneo da Receita*, para você mesmo tirar um instantâneo, tenha brassado a receita ou não;
+* *Desvincular Receita*, para separar uma receita do seu instantâneo mais recente, que então se torna uma receita por
+  conta própria (com eventuais instantâneos mais antigos ainda ligados a ela).
+
+Você também pode ligar receitas existentes, uma como instantâneo da outra, com menu:Ferramentas[Antecessores].
+
+Quando você exclui uma receita, os instantâneos dela, e todos os registros de brassagem deles, também são excluídos.
+O {app-name} diz quantos há antes de você confirmar.  Se quiser mantê-los, use *Desvincular Receita* primeiro.  Da
+mesma forma, quando você exclui uma pasta, tudo o que há nela também é excluído -- a menos que ela contenha algo que
+não pode ser excluído sozinho, como um item bloqueado ou um ingrediente usado em uma receita, caso em que a pasta
+fica como está e o {app-name} diz o que está impedindo.
+
+Quando algo não pode ser excluído sozinho, o botão Excluir, o item de menu e o item do menu de contexto ficam
+acinzentados enquanto ele estiver selecionado, para você ver de imediato que ele não vai sair dali.
+
+=== Inventário
+
+O {app-name} pode acompanhar o seu estoque de ingredientes, para você saber o que tem, o que precisa comprar e o que
+precisa gastar.  Você não é obrigado a usar isso: se nunca lançar estoque, nada mais é afetado.
+
+O estoque é registrado como *compras de estoque*.  Cada compra é de um ingrediente e tem a quantidade, as datas em
+que foi pedida e recebida, uma data de validade, o fornecedor, o preço e assim por diante.  (A maior parte disso é
+opcional, mas uma compra precisa de pelo menos uma das datas, a do pedido ou a do recebimento.)  Para acrescentar uma
+compra, clique com o botão direito no ingrediente na árvore e escolha menu:Novo[Compra de Estoque], ou use a janela
+de inventário, menu:Visualizar[Inventário].
+
+Você pode registrar um pedido antes de o estoque chegar: preencha a quantidade pedida e a data do pedido, e deixe a
+quantidade recebida em zero.  Até chegar, a compra conta como *encomendada*, e não como estoque que você tem.  Quando
+chegar, defina a data de recebimento, e o {app-name} preenche a quantidade recebida a partir da quantidade pedida (que
+você pode alterar se o que chegou for diferente).
+
+image::screenshots/stockWindow.png["A janela Inventário",pdfwidth=100%]
+
+Quando você clica em Brassar!, o {app-name} retira do estoque os ingredientes que a receita usa, começando pela
+compra que deve ser usada primeiro -- pela data de validade, se houver, senão pela data de recebimento, senão pela
+data do pedido.  Cada vez que o estoque é retirado de uma compra, isso fica registrado nela como um *uso*, junto com
+o registro de brassagem correspondente.  Os usos aparecem no editor da compra, onde você também pode acrescentar os
+seus, por exemplo por derramamento ou por estoque que você joga fora.
+
+A coluna *Inventário Total* das tabelas de ingredientes mostra quanto ainda resta de cada ingrediente.
+
+Estoque medido em peso não pode ser usado em um acréscimo medido em volume, nem o contrário, pois o {app-name} não
+tem como converter um no outro.  Se isso impedir o Brassar! de retirar do estoque tudo o que precisa, ele avisa.  A
+exceção é a levedura com tamanho de pacote (definido no editor da levedura): o {app-name} consegue então converter
+entre pacotes e peso (ou volume), de modo que, por exemplo, uma receita que usa um pacote de levedura seca pode
+retirar 11,5 g de um estoque comprado por peso.
+
+=== Unidades e precisão
+
+Como descrito no capítulo 1, você pode escolher as unidades que o {app-name} mostra na aba *Unidades & Precisão* de
+menu:Editar[Opções], ou para um único campo clicando com o botão direito no rótulo.  O menu de contexto também
+permite escolher a *Escala* (por exemplo gramas ou quilogramas) e o número de *Casas Decimais* daquele campo.
+
+Tudo é guardado em unidades métricas, qualquer que seja a forma de exibição, então mudar de unidades nunca altera os
+seus dados.
+
+=== Desfazer e refazer
+
+menu:Editar[Desfazer] e menu:Editar[Refazer] cobrem as alterações feitas na janela principal, enquanto o {app-name}
+estiver aberto.  Alterações feitas em um editor (por exemplo o editor de lúpulo) só são mantidas quando você clica em
+btn:[Salvar] no editor.
+
+=== Importando e exportando
+
+O {app-name} consegue ler e gravar três formatos de arquivo:
+
+dotBeer (`.beer`)::
+O formato próprio do {app-name}, que guarda tudo o que o {app-name} sabe sobre uma receita ou um ingrediente.  Use-o
+para levar coisas de uma instalação do {app-name} para outra.  (Brewken e Brewtarget usam o mesmo formato, então você
+também pode usá-lo para passar de um para o outro.)
+
+BeerJSON (`.json`)::
+Um formato padrão mais novo, suportado por um número crescente de programas de brassagem.
+
+BeerXML (`.xml`)::
+O padrão mais antigo, suportado pela maioria dos programas de brassagem.  Ele não consegue guardar parte do que o
+{app-name} registra -- por exemplo perfis de fervura e fermentação -- então use-o só para programas que não leem os
+outros dois.
+
+Para importar, use menu:Arquivo[Importar de Arquivo], ou clique com o botão direito em uma pasta de uma árvore e
+escolha *Importar* para importar nessa pasta.  Se algo no arquivo for igual a algo que já está no seu banco de
+dados, o {app-name} usa o que você já tem em vez de importar de novo.  Se algo tiver o mesmo nome de algo que você já
+tem, mas for diferente, é importado com um número acrescentado ao nome -- por exemplo "Oatmeal Stout (1)".
+
+Alguns programas de brassagem gravam arquivos BeerXML que não seguem exatamente o padrão.  O {app-name} corrige o que
+pode -- por exemplo se uma densidade original vier em graus Plato em vez de densidade -- e ignora o que não consegue
+entender.  Se precisou chutar algo, ou deixou algo de fora, você verá uma lista no fim da importação, então vale a
+pena conferir esses pontos na receita importada.
+
+Para exportar, selecione o que quiser em uma árvore (receitas, ingredientes, perfis ou pastas) e use
+menu:Arquivo[Exportar Selecionados para Arquivo] ou clique com o botão direito e escolha *Exportar*.  Exportar uma
+receita também exporta tudo o que ela usa.  Para exportar a receita que você está vendo, sem precisar encontrá-la na
+árvore, use menu:Arquivo[Exportar Receita Atual para Arquivo].  Para exportar o banco de dados inteiro (por exemplo
+como uma cópia que você pode ler em outra instalação do {app-name}), use
+menu:Arquivo[Exportar Tudo para Arquivo].
+
+Compras de estoque, e o que foi feito com o estoque, só podem ser exportadas para dotBeer.  Para exportar compras
+específicas, selecione-as na janela de inventário, clique com o botão direito e escolha *Exportar*.  (Os ingredientes
+a que elas se referem são exportados junto.)  menu:Arquivo[Exportar Tudo para Arquivo] inclui todas as compras de
+estoque se você exportar para dotBeer, e as deixa de fora se exportar para BeerJSON ou BeerXML.
+
+=== Compartilhando e imprimindo uma receita
+
+menu:Editar[Receita para Área de Transferência como Texto] copia a receita atual como texto simples, pronta para
+colar em um e-mail ou em um post de fórum.
+
+menu:Arquivo[Imprimir e visualizar] imprime a receita, as instruções do dia de brassagem ou o seu inventário, ou
+salva-os como arquivo PDF ou HTML.

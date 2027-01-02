@@ -1,0 +1,151 @@
+== Capítulo 4: Opções
+
+Este capítulo percorre a caixa de diálogo de opções, menu:Editar[Opções], aba por aba.  Nada do que você altera entra
+em vigor até você clicar em btn:[OK]; btn:[Cancelar] descarta as alterações.
+
+=== Unidades & Precisão
+
+image::screenshots/optionsUnits.png["A aba Unidades & Precisão das opções",pdfwidth=60%]
+
+Há uma linha para cada tipo de grandeza -- peso, volume, temperatura, cor, densidade e assim por diante.  Para cada
+uma, você escolhe:
+
+* as *Unidades*, isto é, em que sistema de medida mostrar as quantidades -- por exemplo Métrico, Imperial Britânico
+  ou Unidades Usuais dos EUA para volume; SRM, EBC ou Lovibond para cor; densidade, Plato ou Brix para densidade.
+  Quando só existe um sistema (por exemplo para o tempo), a caixa fica acinzentada.
+* o número de *Casas decimais* a mostrar.  *Padrão* deixa a cargo do {app-name}, que usa um número adequado a cada
+  campo, então isso pode variar de um campo para outro.
+
+Essas escolhas valem em todo o programa, a menos que você tenha escolhido outra coisa para um campo específico
+clicando com o botão direito no rótulo (veja *Unidades e precisão* no capítulo 2).  A escolha de um campo prevalece
+sobre a escolha feita aqui.
+
+Mudar de unidades só altera como as quantidades são mostradas.  O {app-name} guarda tudo em um único conjunto de
+unidades internamente, então você pode ir e voltar quantas vezes quiser sem que nada seja de fato arredondado ou
+convertido.
+
+A última linha, *Data*, define a ordem de dia, mês e ano quando as datas são mostradas como números.
+
+=== Fórmulas
+
+image::screenshots/optionsFormulas.png["A aba Fórmulas das opções",pdfwidth=60%]
+
+Estimar amargor e cor não é uma ciência exata, e várias pessoas propuseram fórmulas para cada um.  Nenhuma é "a
+certa"; o que mais importa é escolher uma e se ater a ela, para poder comparar uma receita com outra e com o que
+saiu do fermentador.
+
+*IBU* é a fórmula de amargor.  Clique no pequeno botão redondo *i* ao lado para ver um resumo de cada fórmula.  Se
+você não tiver certeza, Tinseth é a mais usada.  Se você acrescenta lúpulos depois de apagar o fogo (por exemplo no
+whirlpool), só mIBU e SMPH atribuem amargor a eles, e para isso precisam das etapas pós-fervura do perfil de fervura
+da receita.  Para dry hops acrescentados durante a fermentação ou o envase, só Burch estima o amargor.  Se uma
+receita estiver fora das condições para as quais a fórmula escolhida foi pensada (por exemplo uma kettle sour, cujo
+pH fica bem abaixo do mosto comum), o rótulo *IBU* da aba Receita ganha um símbolo de aviso (⚠) depois dele -- veja
+*Amargor* no apêndice sobre os cálculos.
+
+*Cor* é a fórmula que converte a cor dos grãos e dos outros fermentáveis na cor da cerveja.  As três partem do mesmo
+número (unidades de cor do malte, isto é, a cor de cada fermentável vezes o seu peso, dividido pelo volume do lote):
+
+* a *Aproximação de Morey* é a mais usada, e a que escolher se você não tiver certeza;
+* a *Aproximação de Daniel* e a *Aproximação de Mosher* são fórmulas lineares simples, do "How to Brew" de John
+  Palmer.  Elas nunca dão menos de cerca de 8 SRM (Daniel) ou 5 SRM (Mosher), então não servem para cervejas claras.
+
+*Ajustes de IBU* permite dizer quanto amargor os lúpulos dão quando não são fervidos da forma habitual, como
+porcentagem do que dariam se fossem acrescentados no início da fervura:
+
+* *Lúpulo na mostura (%)* para lúpulos acrescentados à mostura.  O padrão é 0%, isto é, nenhum amargor.
+* *Primeiro mosto (%)* para lúpulos acrescentados à panela enquanto o mosto escoa, antes da fervura.  O padrão é
+  110%.
+
+Esses ajustes valem qualquer que seja a fórmula de IBU escolhida.
+
+O *Ponto de Ebulição da Água* é 100°C (212°F) ao nível do mar, mas cerca de 1°C (1,8°F) mais baixo a cada 300 m
+(1.000 pés) acima disso, então altere-o se você mora em altitude.  Ele limita o quão quente a água de mostura pode
+ficar e, na fórmula SMPH, afeta quanto amargor os lúpulos dão na fervura.
+
+=== Línguas
+
+Escolha o idioma dos menus, botões e mensagens do {app-name}, incluindo português do Brasil e português de Portugal.
+A maior parte da janela muda assim que você clica em btn:[OK]; se algo ainda estiver no idioma antigo, reinicie o
+{app-name}.
+
+Algumas traduções estão incompletas, ou foram feitas por máquina.  Se você puder ajudar a melhorar uma, ou
+acrescentar uma nova, veja o link nesta aba.
+
+=== Bancos de Dados
+
+Como explicado no capítulo 2, tudo o que você cria no {app-name} fica em um banco de dados.  Esta aba diz qual banco,
+e como cuidar dele.
+
+O *Motor de SGBD* é o tipo de banco de dados:
+
+* *SQLite (padrão)*: um único arquivo no seu próprio computador.  É o que a maioria das pessoas quer.
+* *PostgreSQL*: um servidor de banco de dados, que você precisa instalar por conta própria.  Interessa sobretudo se
+  você quiser compartilhar um banco entre vários computadores.
+
+==== SQLite
+
+O *Diretório de Dados* é a pasta que guarda o seu banco de dados (um arquivo chamado `database.sqlite`).  Você pode
+alterá-lo para manter os dados em uma pasta com cópia de segurança, ou sincronizada entre computadores.  Se a pasta
+nova não tiver um banco, o {app-name} copia o atual para lá.  Se já tiver um, o {app-name} usa esse e deixa o atual
+onde está.  Nos dois casos, é preciso reiniciar o {app-name} depois.
+
+O {app-name} também faz as próprias cópias de segurança do banco, no *Diretório de Cópias de Segurança*.  Uma cópia
+é feita quando você sai do programa, mas não todas as vezes: a *Frequência das Cópias de Segurança* diz com que
+frequência, por exemplo 4 significa a cada quatro vezes.  O *Número de Cópias de Segurança* é quantas guardar antes
+de a mais antiga ser apagada; -1 significa guardar todas, e 0 significa não fazer nenhuma.
+
+Você também pode fazer uma cópia quando quiser, ou restaurar uma, com menu:Arquivo[Base de dados > Cópia de Segurança]
+e menu:Arquivo[Base de dados > Restaurar].
+
+==== PostgreSQL
+
+Informe o *Nome do host*, a *Porta*, o *Banco de Dados*, o *Esquema*, o *Nome de usuário* e a *Senha* do seu servidor
+PostgreSQL e clique em btn:[Testar Conexão].  Sempre que você alterar o motor ou esses dados, precisa testar a
+conexão antes de clicar em btn:[OK].  Se marcar *Salvar senha*, note que ela fica gravada em texto simples no
+arquivo de configurações do {app-name}.
+
+O usuário precisa ter permissão para criar tabelas no banco.  O jeito mais simples é torná-lo dono do banco.  Nenhuma
+outra permissão especial é necessária.
+
+Quando você clica em btn:[OK] depois de passar de um motor para o outro, o {app-name} oferece copiar todos os seus
+dados para o novo banco.  Responda que sim, a menos que o banco novo já tenha os seus dados.  Depois reinicie o
+{app-name}.
+
+Se houver um problema ao copiar os dados, o {app-name} diz qual é, deixa o banco novo como estava e continua usando
+o atual.  Você pode então corrigir o problema e clicar de novo em btn:[OK], ou clicar em btn:[Cancelar].  Em
+particular, o {app-name} não copia para um banco que já tenha dados do {app-name}.  Então, se você voltar ao SQLite,
+precisa primeiro mover ou renomear o arquivo `database.sqlite` antigo (ou responder que não, se quiser voltar a usar
+os dados que estão nele).
+
+btn:[Restaurar padrões] devolve as configurações padrão do motor selecionado.
+
+=== Registro de Log
+
+O {app-name} grava um arquivo de log enquanto funciona.  Em geral você não vai precisar dele, mas é a primeira coisa
+que pediremos se você relatar um problema.
+
+O *Nível de Log* diz quanto detalhe vai para o log.  *Normal* serve na maior parte do tempo.  Se estivermos tentando
+localizar um problema, podemos pedir que você mude para *Detalhado (para depuração)*, faça o que causou o problema e
+nos envie o log.
+
+*Localização do arquivo de log*: por padrão, os arquivos de log ficam na mesma pasta das configurações do
+{app-name}.  Desmarque *Usar localização padrão* para escolher outra pasta.  Você também pode ver onde o arquivo de
+log está gravado clicando em menu:Sobre[Ajuda].
+
+=== Instantâneos de Receitas
+
+As opções dos instantâneos, descritos no capítulo 2:
+
+* *Ativar Instantâneos Automáticos*: se deve tirar um instantâneo de uma receita na primeira vez que você a altera
+  depois de brassá-la;
+* *Mostrar instantâneos por padrão*: se deve mostrar os instantâneos na árvore de receitas sem precisar pedir.
+
+=== Valores Padrão
+
+Valores iniciais ao criar uma receita nova: *Volume do Lote*, *Volume de Pré-fervura*, *Tempo de Fervura* e
+*Eficiência*.  Eles não afetam receitas existentes.  Quando você escolhe o equipamento de uma receita, o {app-name}
+oferece tomar o volume do lote e o volume de pré-fervura do equipamento (veja o capítulo 1).
+
+A caixa de seleção na parte de baixo diz se as receitas novas, e as que você importa, usam o perfil de mostura ao
+estimar a densidade final.  Se estiver marcada, uma mostura em temperatura mais alta, que deixa mais açúcares não
+fermentáveis, dá uma FG mais alta.  Você pode alterar isso em cada receita, na aba *Mostura*.

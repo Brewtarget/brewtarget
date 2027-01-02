@@ -1,0 +1,282 @@
+== Capítulo 1: Um passeio pelo programa
+
+Este capítulo acompanha você no desenho de uma receita do início ao fim e, depois, na brassagem.  O exemplo é uma
+Best Bitter inglesa brassada em um Grainfather G30, mas os passos são os mesmos qualquer que seja a cerveja e o
+equipamento.  Nada aqui depende de acertar os detalhes na primeira vez: cada alteração pode ser desfeita, e você pode
+voltar a qualquer passo mais tarde.
+
+image::screenshots/mainWindow.png["A janela principal com a receita de exemplo aberta",pdfwidth=100%]
+
+=== A janela principal
+
+A janela principal tem três partes.
+
+* À esquerda há um conjunto de *árvores*, uma para cada tipo de coisa que o {app-name} guarda: receitas, estilos,
+  equipamentos, perfis de mostura, fervura e fermentação, fermentáveis, lúpulos, adjuntos, leveduras e
+  perfis de água.  Os ícones na lateral alternam entre elas (passe o mouse sobre um ícone para ver qual é qual).
+  Dê um duplo clique em uma receita para abri-la, ou em qualquer outro item para editá-lo.  Você também pode arrastar
+  itens para a receita (à direita) para usá-los nela.
+* No canto superior direito ficam as abas sobre a receita como um todo: *Receita* (os números principais), *Extras*,
+  *Notas*, *Água* e *Dia de Brassagem*.  Depois que você brassar uma receita, há também uma aba para cada registro de
+  brassagem.
+* No canto inferior direito ficam as abas das partes da receita: *Fermentáveis*, *Lúpulos*, *Adjuntos*, *Levedura*,
+  *Mostura*, *Fervura* e *Fermentação*.
+
+A janela principal não tem botão Salvar.  As alterações de uma receita são gravadas à medida que você as faz, e
+menu:Editar[Desfazer] e menu:Editar[Refazer] levam você para trás e para a frente nelas.  Os editores que abrem em
+janela própria (de equipamentos, lúpulos, perfis de mostura e assim por diante) são diferentes: eles têm os botões
+btn:[Salvar] e btn:[Cancelar], e nada do que você altera neles é mantido até você clicar em btn:[Salvar].
+
+=== Unidades
+
+O {app-name} trabalha internamente em unidades métricas, mas você pode mostrar a maior parte das coisas nas unidades
+que preferir.  Vá a menu:Editar[Opções] e escolha suas unidades na aba *Unidades & Precisão* -- por exemplo litros ou
+galões americanos para volume, Celsius ou Fahrenheit para temperatura, densidade ou Plato para a densidade do mosto.
+
+Para mudar as unidades de um único campo, clique com o botão direito no rótulo.  Você também pode digitar uma unidade
+depois de um número, e ela será convertida -- por exemplo, digitar `5 gal` em um campo de volume que mostra litros
+converte o valor para litros.  Quantidades como `1 lb 4 oz` e `1h30` também funcionam.  Se o {app-name} não reconhecer
+a unidade, ele não aceita a quantidade: o campo fica em branco ou, se não puder ficar em branco, vai a zero.
+
+Unidades como galões e pints são tomadas como as americanas, a menos que você tenha escolhido unidades imperiais para
+volume.
+
+Há alguns atalhos ao digitar números.  Para uma densidade de 1,018, você pode digitar `1018` ou só `18`; para um pH
+de 5,2, pode digitar `52`; e, para uma eficiência, rendimento ou atenuação de 75%, pode digitar `0,75`.
+
+=== Equipamento
+
+Boa parte do que o {app-name} calcula -- quanta água você precisa, quanto mosto chega ao fermentador, quanta cerveja
+você consegue envasar -- depende do seu equipamento, então vale a pena configurá-lo antes de qualquer outra coisa.
+
+Abra menu:Visualizar[Equipamentos].  A lista mostra os perfis de equipamento do seu banco de dados, inclusive perfis
+prontos para vários sistemas tudo-em-um (Grainfather, BrewZilla, Braumeister e outros) e para uma montagem básica com
+caixa térmica como tina de mostura.  Se o seu estiver lá, selecione-o e clique no botão de edição; senão, crie um novo
+com o botão ao lado.
+
+image::screenshots/equipmentEditor.png["A aba Geral do editor de Equipamento",pdfwidth=75%]
+
+O editor tem uma aba para cada recipiente, mais uma aba *Geral* e uma aba *Mostura*.  A maioria dos campos tem uma
+explicação logo abaixo, então esta seção cobre só os que mais importam.
+
+Aba Geral::
+O *Volume Padrão do Lote* é o volume que vai para o fermentador, e o *Volume Padrão de Pré-fervura* é o que você espera
+ter na panela antes da fervura.  Uma receita nova começa com esses valores, e você pode alterá-los receita a receita.
+(Eles não são as capacidades do fermentador e da panela, que se definem nas abas desses recipientes.)  As caixas de
+seleção no topo controlam quais abas de recipientes opcionais são mostradas.  Se você não tem uma tina de mostura
+separada, desmarque *Tina de Mostura*: o {app-name} passa a assumir que a mostura acontece na panela, como em um
+sistema tudo-em-um ou no BIAB.
+
+Aba Mostura::
+A *Absorção dos grãos* é a água que o bagaço retém.  A *Água de fundo* é a água que precisa estar abaixo do fundo
+falso (ou do cesto de malte) antes de o grão ficar coberto, mas que escoa com o mosto -- cerca de 3,5 litros em um
+Grainfather G30.
+
+Aba Panela de fervura::
+A *Taxa de evaporação por hora* e a *Perda da Panela ao Fermentador* (o trub e o que fica no resfriador e na
+tubulação) são o que mais afeta os seus volumes.
+
+Aba Fermentador::
+As *Perdas por Volume Morto* são o que fica com a levedura quando você transfere ou envasa a cerveja.
+
+Os números dos perfis prontos são os dos próprios fabricantes, o que é um ponto de partida razoável.  Depois de
+algumas brassagens, os registros de brassagem dirão o quanto os seus próprios números diferem.
+
+Marque *Configurar como Padrão* se este for o equipamento que você usa normalmente, para que as receitas novas o
+adotem automaticamente, e então clique em btn:[Salvar].
+
+=== Criando a receita
+
+Escolha menu:Arquivo[Nova Receita] (ou pressione kbd:[Ctrl+N]) e dê um nome à receita.  Na mesma caixa de diálogo,
+você também pode escolher um perfil existente de mostura, fervura e fermentação para a receita, ou deixar os padrões:
+sem mostura, e um perfil novo de fervura e de fermentação.  (Se você escolher *Nova mostura*, o editor de mostura abre
+depois que a receita é criada, para você acrescentar as etapas.)  A receita aparece na árvore de receitas e abre na
+aba Receita.
+
+image::screenshots/recipeTab.png["A aba Receita da receita nova, antes de acrescentar ingredientes",pdfwidth=100%]
+
+Se você não definiu um equipamento padrão, escolha-o na lista *Equipamento*.  O {app-name} pergunta se deve usar o
+volume do lote e o volume de pré-fervura do equipamento; responda que sim, a menos que esteja brassando um volume
+incomum.
+
+Em seguida, escolha um *Estilo* -- aqui, Best Bitter.  O estilo é opcional, mas faz as barras de cor, amargor, OG, FG
+e ABV mostrarem a faixa do estilo, para você ver de relance se a receita se encaixa.  Os estilos fornecidos incluem
+as diretrizes BJCP 2021, e você pode acrescentar os seus com menu:Visualizar[Estilos].
+
+A *Eficiência* é a eficiência da brassagem: quanto do extrato potencial do grão acaba no fermentador.  Se você não
+conhece a sua, 70% é um palpite razoável para a maioria dos sistemas; o registro de brassagem dirá o número real
+depois do seu primeiro dia de brassagem.
+
+Em geral você pode deixar em branco os dois campos de água de complemento.  A *Água de complemento da panela* é a água
+que você acrescenta depois da mostura, antes da fervura.  (Para uma receita sem mostura, por exemplo uma que usa só
+extrato, o {app-name} assume que você acrescenta água suficiente para chegar ao volume de pré-fervura.)  A *Água de
+complemento do fermentador* é a água que você acrescenta depois da fervura para completar o volume do lote, por
+exemplo porque a panela é pequena demais para ferver o lote inteiro.
+
+=== Fermentáveis
+
+Clique no botão de mais da aba *Fermentáveis* para abrir o catálogo de fermentáveis.  Digite na caixa de filtro para
+reduzir a lista, selecione o que quiser e clique em btn:[Adicionar à receita].  Você pode acrescentar várias coisas
+antes de fechar o catálogo.  (Como alternativa, arraste fermentáveis da árvore à esquerda para a receita.)
+
+Para a Best Bitter, acrescente Maris Otter e um malte cristal médio, por exemplo *Caramel/Crystal Malt – 60L*.  Os
+novos acréscimos começam sem quantidade, então dê um duplo clique na coluna *Quantidade* para definir uma.  À medida
+que você faz isso, a OG, a cor e o ABV da aba Receita se atualizam.  Mire em algo como 92% de malte claro e 8% de
+cristal em peso, e ajuste o total para colocar a OG no meio da faixa do estilo.  *Total de Fermentáveis*, na aba
+Receita, é o peso total de todos os fermentáveis, e *Grãos na Mostura* é a parte disso que vai para a tina de mostura
+(portanto não açúcares e extratos).
+
+image::screenshots/fermentablesTab.png["A aba Fermentáveis",pdfwidth=100%]
+
+Se algo não estiver no catálogo, crie-o com o botão de novo item na parte de baixo do catálogo.  Os campos mais
+importantes são o rendimento e a cor, que você em geral obtém na ficha técnica do maltador.
+
+=== Lúpulos
+
+Os lúpulos funcionam da mesma forma: clique no botão de mais da aba *Lúpulos*, escolha os lúpulos e acrescente-os à
+receita.  Para cada acréscimo, defina:
+
+* a *Quantidade*;
+* a *Etapa* -- Mostura, Fervura, Fermentação (para dry hop) ou Envase;
+* o *Tempo*.  Na fervura, ele conta regressivamente até o fim da fervura, como na maioria das receitas, então um
+  acréscimo de 60 minutos entra 60 minutos antes do fim.  Nas outras etapas, ele conta a partir do início, então um
+  dry hop aos 3 dias entra três dias depois do começo da fermentação.
+
+Para a Best Bitter, acrescente Challenger aos 60 minutos para o amargor e East Kent Goldings aos 15 minutos para o
+sabor e o aroma, e ajuste as quantidades para obter cerca de 35 IBU.  A escala *IBU/GU* da aba Receita mostra o quão
+amarga a cerveja vai parecer em relação à sua força.  A quantidade total de lúpulos aparece abaixo da tabela.
+
+Confira a coluna *Alfa %* com o pacote, pois ela varia de safra para safra.  O alfa-ácido pertence ao lúpulo, e não à
+receita, então alterá-lo -- aqui ou no editor do lúpulo -- altera-o para todas as receitas que usam aquele lúpulo.
+Se quiser manter o valor antigo nas receitas mais antigas, copie o lúpulo primeiro (selecione-o na árvore e depois
+menu:Editar[Copiar Item(ns) Selecionado(s)]) e use a cópia.
+
+Os números de IBU dependem da fórmula usada.  O padrão é Tinseth, e você pode escolher outra na aba *Fórmulas* de
+menu:Editar[Opções].
+
+=== Levedura e outros ingredientes
+
+Acrescente uma levedura na aba *Levedura* -- para uma Best Bitter, uma levedura ale inglesa como a SafAle S-04.  A
+atenuação da levedura é o que o {app-name} usa para estimar a FG.
+
+A aba *Adjuntos* serve para todo o resto: clarificantes, especiarias, frutas e assim por diante.  O tratamento da
+água (sais e ácidos) também acaba aqui, mas é mais fácil deixar a aba Água calcular isso para você, como descrito
+abaixo.
+
+=== A mostura
+
+O perfil de mostura diz como a mostura é feita: os descansos e suas temperaturas, quanta água entra em cada etapa e
+como o grão é lavado.
+
+Na aba *Mostura*, escolha um perfil na lista.  Os fornecidos cobrem os casos comuns -- mosturas de infusão simples
+para corpo leve, médio e encorpado, mosturas em etapas e uma mostura por decocção -- e os nomes dizem o que são.
+Para o Grainfather, escolha *Single Infusion, Medium Body, Fly Sparge*.  (Os nomes dos perfis fornecidos estão em
+inglês.)
+
+Os perfis fornecidos não têm quantidades de água nem temperaturas, porque isso depende da receita.  Para preenchê-los,
+clique no botão de edição ao lado da lista para abrir o editor de mostura e então:
+
+. Confira o método de *Lavagem*.
+. Defina a *Espessura alvo da mostura* (o volume de água de mostura por peso de grão).  A Grainfather sugere 2,7 L/kg;
+  cerca de 2,5--3 L/kg é típico na maioria dos sistemas.
+. Clique em btn:[Ajuste Automático].
+
+image::screenshots/mashEditor.png["O editor de mostura depois do Ajuste Automático",pdfwidth=75%]
+
+Os perfis fornecidos estão bloqueados, para continuarem disponíveis para outras receitas.  O {app-name} pergunta se
+deve fazer uma cópia para esta receita; responda que sim, e ele ajusta a cópia.  Ele calcula a água de mostura, a
+água de lavagem e as temperaturas a partir da sua lista de grãos e do equipamento, de modo que você chegue ao volume
+de pré-fervura da receita.  Se algo não fechar -- por exemplo, se a mostura não couber no recipiente -- ele avisa.
+
+Se você marcar *Manter a mostura sincronizada com as alterações da receita*, a mostura é ajustada de novo sempre que
+algo de que ela depende muda, por exemplo se você acrescentar mais grão ou mudar o volume do lote.  Isso só é possível
+para uma mostura usada por uma única receita.
+
+Clique em btn:[Salvar] para fechar o editor de mostura.  De volta à aba Mostura, a linha ao lado da lista diz se a
+mostura é compartilhada com outras receitas e se está bloqueada.  Mais adiante na mesma linha ficam a quantidade e a
+temperatura da água inicial.  Se esses valores faltarem, ou não servirem para a sua receita (por exemplo porque você
+alterou a lista de grãos, ou a mostura foi montada para outra receita), o {app-name} sugere quais deveriam ser.
+
+*Usar o perfil de mostura no cálculo da FG*, na aba Mostura, faz a estimativa da FG levar em conta as temperaturas e
+a espessura da mostura, de modo que, por exemplo, uma mostura mais quente dê uma FG mais alta.  Sem isso, a FG depende
+só da atenuação da levedura.
+
+=== Água
+
+Você pode pular esta seção se não ajusta a água de brassagem.
+
+A aba *Água* calcula quais sais de brassagem acrescentar, e quanto ácido, para transformar a água que você tem na
+água que você quer.  Ela precisa das quantidades de água da mostura, e por isso vem depois da mostura neste passeio.
+
+. Escolha o *Perfil Base*: a água da torneira, ou qualquer água com que você brasse.  Há perfis para algumas cidades,
+  mas você provavelmente precisará criar o seu a partir do laudo da concessionária, com menu:Visualizar[Águas].  Se
+  você dilui com água de osmose reversa, defina o *% RO* da mostura e da lavagem.
+. Escolha o *Perfil Alvo*.  Há um para cada grande família de estilos de cerveja; para a Best Bitter, escolha
+  *Amber, Hoppy (Bitter, ESB, Amber Ale)*.
+. Se quiser acrescentar ácido para chegar a um pH de mostura específico, marque *Ajustar ácido para pH de mostura de*
+  e defina o pH -- 5,4 é um bom padrão.
+. Clique em btn:[Ajuste Automático].
+
+image::screenshots/waterTab.png["A aba Água depois do Ajuste Automático",pdfwidth=100%]
+
+Os sais e o ácido escolhidos aparecem na tabela *Corretores de Água* e na aba Adjuntos.  Os números em *Real* mostram
+o que você vai obter, e o gráfico compara isso com os perfis base e alvo.  Raramente é possível igualar um alvo com
+exatidão, então a aba *Notas do Ajuste Automático* explica os compromissos.
+
+Como na mostura, você pode marcar a caixa para manter os corretores de água sincronizados com o resto da receita.
+
+=== Fervura e fermentação
+
+Uma receita nova começa com um perfil de fervura padrão: o aquecimento até a fervura, a fervura em si e o
+resfriamento.  Defina a duração da fervura na etapa de fervura da aba *Fervura*.  Se você faz hop stand ou whirlpool,
+acrescente uma etapa para isso depois da fervura.  Só mIBU e SMPH estimam o amargor de acréscimos em hop stand ou
+whirlpool.  Para dry hops durante a fermentação ou o envase, só Burch estima o amargor.
+
+Da mesma forma, uma receita nova começa com uma única etapa de fermentação primária.  Na aba *Fermentação*, defina a
+temperatura e a duração -- por exemplo 19°C por dez dias -- e acrescente mais etapas se você fizer, por exemplo, um
+descanso de diacetil ou um cold crash.
+
+=== Conferindo a receita
+
+Volte à aba *Receita* e confira os números em relação ao estilo.  As barras mostram a faixa do estilo, com um
+marcador para o valor da receita; se um valor estiver fora da faixa, ajuste os ingredientes.
+
+image::screenshots/recipeTabDone.png["A aba Receita da receita pronta",pdfwidth=100%]
+
+Em *Volume do Lote*, há dois números para o volume *No fermentador*: *Alvo* é o que você pretende, e *Calculado* é o
+que o equipamento e a receita realmente dariam.  Se eles diferirem em mais de 5%, aparece um sinal de aviso ao lado
+de *Calculado*: ajuste o volume de pré-fervura, a água de mostura ou a água de complemento.  *Nas garrafas/barris* é o
+que você pode esperar envasar: o volume alvo, menos o que fica no fermentador (inclusive com eventuais dry hops) e em
+qualquer recipiente de maturação ou envase.
+
+=== Dia de brassagem
+
+Na aba *Dia de Brassagem*, clique em btn:[Gerar Instruções] para obter a lista, passo a passo, do que fazer no dia,
+calculada a partir da receita.  Você pode editar, acrescentar, remover e reordenar as etapas.
+
+Para imprimir a receita ou as instruções do dia de brassagem, ou salvá-las em PDF ou HTML, use
+menu:Arquivo[Imprimir e visualizar].
+
+Quando for brassar, clique em *Brassar!* na extremidade direita da barra de ferramentas ou escolha
+menu:Receita[Brassar!].  Os dois brassam a receita que está aberta na janela principal.  Ou você pode clicar com o
+botão direito em qualquer receita da árvore e escolher *Brassar!*, o que abre essa receita e a brassa.  Isso:
+
+* cria um registro de brassagem para hoje, que abre como uma nova aba ao lado da aba Receita e também aparece sob a
+  receita na árvore;
+* retira os ingredientes do seu inventário, se você o controla;
+* avisa se a água de mostura não corresponde à receita -- por exemplo porque você alterou a lista de grãos depois de
+  ajustar a mostura e não a manteve sincronizada.
+
+image::screenshots/brewLog.png["Um registro de brassagem",pdfwidth=100%]
+
+Enquanto brassa, preencha o registro de brassagem: os volumes e densidades que você mede, as temperaturas de mostura,
+a data em que a fermentação terminou e assim por diante.  Ele calcula a eficiência até a panela, a eficiência da
+brassagem e a atenuação, e as mostra ao lado dos números que a receita previa.  Use a eficiência da brassagem para
+corrigir a eficiência da receita da próxima vez, e qualquer falta de volume para corrigir as perdas no perfil de
+equipamento.
+
+As duas eficiências são a parcela do extrato potencial dos fermentáveis que você obteve.  Assim, a eficiência até a
+panela diz como foram a mostura e a lavagem, e a diferença entre as duas é sobretudo o que ficou na panela.
+
+Depois de brassar uma receita, você pode querer marcar *Receita Bloqueada* na aba Receita, para que ela não seja
+alterada por acidente.  Para brassar uma variação, copie-a e altere a cópia.

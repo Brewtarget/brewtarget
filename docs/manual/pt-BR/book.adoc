@@ -1,0 +1,63 @@
+//
+// Top-level file for the Brazilian Portuguese user manual.
+//
+// This is a translation of the English manual (docs/manual/en), and has the same structure, so that the two are easy to
+// keep in step.  See the comments in docs/manual/en/book.adoc about the attributes.
+//
+:app-name: Brewtarget
+:app-version: 0.0.0
+:app-github-url: https://github.com/Brewtarget/brewtarget
+:app-logo: cover.jpg
+// manual-pdf-name is set only by the GitHub Pages build, to add a link to the PDF in the HTML version
+:doctype: book
+:lang: pt-BR
+:toc: left
+:toclevels: 3
+:sectanchors:
+// Needed for the menu:, btn: and kbd: macros
+:experimental:
+:imagesdir: ./assets
+:title-logo-image: image:{app-logo}[pdfwidth=40%,align=center]
+:revnumber: {app-version}
+// Brazilian Portuguese versions of the text that Asciidoctor generates itself
+:appendix-caption: Apêndice
+:appendix-refsig: Apêndice
+:caution-caption: Cuidado
+:chapter-signifier: Capítulo
+:example-caption: Exemplo
+:figure-caption: Figura
+:important-caption: Importante
+:last-update-label: Última atualização
+:note-caption: Nota
+:part-signifier: Parte
+:section-refsig: Seção
+:table-caption: Tabela
+:tip-caption: Dica
+:toc-title: Sumário
+:untitled-label: Sem título
+:version-label: Versão
+:warning-caption: Aviso
+
+= Manual do usuário do {app-name}
+A equipe {app-name}
+
+ifdef::backend-html5+manual-pdf-name[]
+TIP: Este manual do {app-name} {app-version} também está disponível em link:{manual-pdf-name}[PDF].
+This manual is also available link:../[in English] and link:../fr/[en français].
+endif::[]
+
+include::README.adoc[]
+
+include::chapters/01.adoc[]
+
+include::chapters/02.adoc[]
+
+include::chapters/03.adoc[]
+
+include::chapters/04.adoc[]
+
+include::chapters/05.adoc[]
+
+include::chapters/appendix-calculations.adoc[]
+
+include::license.adoc[]

@@ -1,6 +1,7 @@
 /*======================================================================================================================
  * unitTests/OptionDialogTests.cpp is part of Brewtarget, and is copyright the following authors 2026:
  *   • Matt Young <mfsy@yahoo.com>
+ *   • Rodrigo F Andreoli <rodrigoandriollo@gmail.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
@@ -128,11 +129,17 @@ void OptionDialogTests::testLanguage() {
    OptionDialog dialog;
    QString const savedLanguage = Localization::getCurrentLanguage();
 
-   for (auto const language : {"de", "en", "eu"}) {
+   for (auto const language : {"de", "en", "eu", "pt-BR", "pt-PT"}) {
       Localization::setLanguage(QString{language});
       dialog.display();
       QCOMPARE(dialog.comboBox_language->currentData().toString(), language);
    }
+
+   // Older configs stored Portuguese as "pt".  That is the Brazilian UI.
+   Localization::setLanguage(QString{"pt"});
+   dialog.display();
+   QCOMPARE(Localization::getCurrentLanguage(), "pt-BR");
+   QCOMPARE(dialog.comboBox_language->currentData().toString(), "pt-BR");
 
    // This is what happens at start-up if the system language is one for which we don't have translations.  We used to show
    // Basque in this case, simply because it is the first in the list.
