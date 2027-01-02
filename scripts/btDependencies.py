@@ -1268,37 +1268,49 @@ def installDependencies():
    btExecute.abortOnRunFail(subprocess.run(sudoIfNeeded + ['cmake', '--install', './build', '--config', 'Release', '--verbose', '--component', 'sourcemeta_blaze'    ]))
    btExecute.abortOnRunFail(subprocess.run(sudoIfNeeded + ['cmake', '--install', './build', '--config', 'Release', '--verbose', '--component', 'sourcemeta_blaze_dev']))
 
-   installAsciidoctorPdf()
+   installAsciidoctor()
 
    btLogger.log.info('*** Finished checking / installing dependencies ***')
    return
 
 #-----------------------------------------------------------------------------------------------------------------------
-# Try to install Asciidoctor PDF, which we use to generate the PDF user manual from docs/manual.  This is optional: if
-# it's not installed, Meson builds without the PDF manual (and About > Manual opens the online version instead).  So we
-# only log a warning, rather than stopping, if something goes wrong here.
+# Install Asciidoctor and Asciidoctor PDF, which we use to generate, respectively, the HTML and PDF versions of the user
+# manual from docs/manual.
+#
+# For `bt setup all`, this is optional: if Asciidoctor PDF is not installed, Meson builds without the PDF manual (and
+# About > Manual opens the online version instead).  So we only log a warning, rather than stopping, if something goes
+# wrong here.  For `bt setup manuals`, there's no point carrying on without it, so the required parameter is set to True.
 #-----------------------------------------------------------------------------------------------------------------------
-def installAsciidoctorPdf():
-   if shutil.which('asciidoctor-pdf') is not None:
-      btLogger.log.debug('asciidoctor-pdf already installed')
+def installAsciidoctor(required = False):
+   asciidoctorCommands = ['asciidoctor', 'asciidoctor-pdf']
+   if all(shutil.which(command) is not None for command in asciidoctorCommands):
+      btLogger.log.info('Asciidoctor and Asciidoctor PDF already installed')
       return
 
    match platform.system():
       case 'Linux':
+         #
+         # If we were called from installDependencies(), the package lists are already up-to-date, but it doesn't hurt to
+         # do it again.  We need to do it before looking for the asciidoctor-pdf package below.
+         #
+         subprocess.run(['sudo', 'apt-get', 'update'])
          #
          # From Ubuntu 26.04, the asciidoctor-pdf command is in its own package (asciidoctor-pdf), and the
          # ruby-asciidoctor-pdf package only has the Ruby library, so installing it on its own gives you no
          # asciidoctor-pdf command.  On earlier releases, there is no asciidoctor-pdf package, and ruby-asciidoctor-pdf
          # has both.  So we install asciidoctor-pdf if it exists, otherwise ruby-asciidoctor-pdf.
          #
-         package = 'ruby-asciidoctor-pdf'
+         # The asciidoctor command is always in the asciidoctor package, which the PDF packages don't depend on.
+         #
+         pdfPackage = 'ruby-asciidoctor-pdf'
          try:
             if subprocess.run(['apt-cache', 'show', 'asciidoctor-pdf'], capture_output = True).returncode == 0:
-               package = 'asciidoctor-pdf'
+               pdfPackage = 'asciidoctor-pdf'
          except OSError as exception:
             btLogger.log.debug('Could not run apt-cache: ' + str(exception))
-         commands = [['sudo', 'apt', 'install', '-y', package]]
+         commands = [['sudo', 'apt', 'install', '-y', 'asciidoctor', pdfPackage]]
       case 'Windows':
+         # The asciidoctor-pdf gem depends on the asciidoctor one, so this installs both commands
          commands = [
             ['pacman', '-S', '--needed', '--noconfirm', '--disable-download-timeout', 'mingw-w64-ucrt-x86_64-ruby'],
             ['gem', 'install', '--no-document', 'asciidoctor-pdf'],
@@ -1307,13 +1319,15 @@ def installAsciidoctorPdf():
          #
          # On the GitHub runners, the Ruby on the PATH is a user-writable one, so gem install works without sudo.  On a
          # Mac where the only Ruby is the system one, this will fail (and you would need to install Ruby from Homebrew
-         # first) but, as noted above, the PDF manual is optional.
+         # first) but, as noted above, the manual is optional for most purposes.
+         #
+         # As on Windows, this installs both commands.
          #
          commands = [['gem', 'install', '--no-document', 'asciidoctor-pdf']]
       case _:
          commands = []
 
-   btLogger.log.info('Installing asciidoctor-pdf (optional -- for PDF user manual)')
+   btLogger.log.info('Installing Asciidoctor and Asciidoctor PDF (for user manual)')
    commandsSucceeded = True
    for command in commands:
       try:
@@ -1327,12 +1341,18 @@ def installAsciidoctorPdf():
          commandsSucceeded = False
          break
 
-   if shutil.which('asciidoctor-pdf') is None:
+   missingCommands = [command for command in asciidoctorCommands if shutil.which(command) is None]
+   if missingCommands:
       if commandsSucceeded and commands:
-         # The install "worked" but didn't give us the command -- eg because the package that has it has changed name
+         # The install "worked" but didn't give us the command(s) -- eg because a package has changed name
          btLogger.log.warning(
-            'Installed with ' + ' / '.join(' '.join(command) for command in commands) + ' but asciidoctor-pdf is ' +
-            'still not on the PATH'
+            'Installed with ' + ' / '.join(' '.join(command) for command in commands) + ' but still not on the PATH: ' +
+            ', '.join(missingCommands)
          )
-      btLogger.log.warning('asciidoctor-pdf not available, so builds will not include the PDF user manual')
+      if required:
+         btLogger.log.critical('Could not install: ' + ', '.join(missingCommands))
+         sys.exit(1)
+      if 'asciidoctor-pdf' in missingCommands:
+         btLogger.log.warning('asciidoctor-pdf not available, so builds will not include the PDF user manual')
+      btLogger.log.warning('"bt manuals" will not work without: ' + ', '.join(missingCommands))
    return

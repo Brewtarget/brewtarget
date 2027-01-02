@@ -59,6 +59,7 @@ import btExecute
 import btFileSystem
 import btContainerApps
 import btMacBundle
+import btManuals
 
 #-----------------------------------------------------------------------------------------------------------------------
 # Global constants
@@ -120,9 +121,16 @@ parser_setup_all = subparsers_setup.add_parser(
    'all',
    help = 'Specifying this will also automatically install libraries and frameworks we depend on'
 )
+parser_setup_manuals = subparsers_setup.add_parser(
+   'manuals',
+   help = 'Specifying this will ONLY install the tools needed to generate the user manuals'
+)
 
 # Parser for 'package'
 parser_package = subparsers.add_parser('package', help='Build a distributable installer')
+
+# Parser for 'manuals'
+parser_manuals = subparsers.add_parser('manuals', help='Generate HTML and PDF user manuals in all languages')
 
 # Parsers for Containerized Application Packagess
 parser_appimage = subparsers.add_parser('appimage', help='Build AppImage for Linux')
@@ -200,6 +208,14 @@ def copyWithoutCommentsOrFolds(inputPath, outputPath):
 # ./bt setup
 #-----------------------------------------------------------------------------------------------------------------------
 def doSetup(setupOption):
+   if (setupOption == 'manuals'):
+      # Generating the manuals doesn't need any of the rest of the set-up (or any of our other dependencies)
+      btDependencies.installAsciidoctor(required = True)
+      print()
+      print('You can now generate the user manuals with the following command:')
+      print('   ./bt manuals')
+      return
+
    if (setupOption == 'all'):
       btDependencies.installDependencies()
 
@@ -1961,6 +1977,9 @@ match args.subCommand:
 
    case 'package':
       doPackage()
+
+   case 'manuals':
+      btManuals.doManuals(projectName, capitalisedProjectName, projectUrl)
 
    case 'appimage':
       btContainerApps.doAppImage()

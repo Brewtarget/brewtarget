@@ -1945,7 +1945,7 @@ endif
 #=======================================================================================================================
 #
 # The user manual is written in AsciiDoc (in docs/manual) and we use Asciidoctor PDF to turn it into a PDF that we ship
-# with the software.  (The HTML version for the web is built separately, by .github/workflows/manual.yml.)
+# with the software.  (The HTML version for the web is built separately, by `bt manuals`.)
 #
 # Asciidoctor PDF is a Ruby program, so not every build environment will have it.  If it is not found, we just build
 # without the PDF manual, and About > Manual in the program falls back to opening the online version.

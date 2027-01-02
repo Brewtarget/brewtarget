@@ -3481,7 +3481,7 @@ void MainWindow::openManual() {
 void MainWindow::openOnlineManual() {
    //
    // The English manual is at the top level of the site, and translations are in subdirectories -- see
-   // .github/workflows/manual.yml.  If you add a translation there, add its language code here.  Portuguese (Portugal)
+   // scripts/btManuals.py.  If you add a translation of the manual, add its language code here.  Portuguese (Portugal)
    // currently opens the Brazilian Portuguese manual; when a Portugal edition is published, open that instead.
    //
    static QStringList const onlineTranslations{"fr", "pt-BR"};

@@ -84,6 +84,8 @@ def setGlobalDirVars():
    global dir_packages
    global dir_packages_platform
    global dir_packages_source
+   global dir_manualSource
+   global dir_manuals
    global dir_contAppPkgs
    global dir_appImage
    global dir_flatpak
@@ -101,6 +103,9 @@ def setGlobalDirVars():
    dir_packages          = dir_build.joinpath('packages')
    dir_packages_platform = dir_packages.joinpath(platform.system().lower())   # Platform-specific packaging directory
    dir_packages_source   = dir_packages.joinpath('source')
+   # User manual: source (one subdirectory per language) and where `bt manuals` puts the HTML and PDF versions
+   dir_manualSource = dir_base.joinpath('docs', 'manual')
+   dir_manuals      = dir_build.joinpath('manuals')
    #
    # App Image has to live somewhere too.  It's morally equivalent to a Linux package, but we create it separately (for
    # reasons explained in the `bt` script).
