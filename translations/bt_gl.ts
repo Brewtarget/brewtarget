@@ -12863,7 +12863,7 @@ opcionais</translation>
     </message>
     <message>
         <source>Brewhouse Efficienc&amp;y</source>
-        <translation type="unfinished">E&amp;ficiencia da sala de cocción</translation>
+        <translation type="unfinished">Efi&amp;ciencia da sala de cocción</translation>
     </message>
 </context>
 <context>

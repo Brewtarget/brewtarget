@@ -2238,10 +2238,7 @@ void RecipeCalcTests::testYeastPacketStock() {
    // How amounts are shown (eg in the recipe printout).  Packet size is 11.5 g.
    //
    QString const twoPacketsText = yeast->displayAmount(Measurement::Amount{2.0, Measurement::Units::numberOf});
-   // NB: Until bt_en.ts has the English plural forms for the new "%n packet(s)" message, we'll get "2 packet(s)"
-   //     rather than "2 packets", so we only check the start of the text
-   QVERIFY2(twoPacketsText.startsWith("2 packet"), qPrintable(twoPacketsText));
-   QVERIFY2(twoPacketsText.contains(" ("), qPrintable(twoPacketsText));
+   QVERIFY2(twoPacketsText.startsWith("2 packets ("), qPrintable(twoPacketsText));
    // 23 g is exactly 2 packets
    QString const exactMass = yeast->displayAmount(Measurement::Amount{0.023, Measurement::Units::kilograms});
    QVERIFY2(exactMass.contains("(2 packet") && !exactMass.contains("="), qPrintable(exactMass));
@@ -2264,7 +2261,9 @@ void RecipeCalcTests::testStockCheck() {
    QDate const intendedUseDate{2026, 6, 1};
    QDate const longAgo{2025, 1, 1};
    QDate const expiredDate{2026, 1, 1};
-   QDate const futureDate{2027, 1, 1};
+   // NB: StockCheckTableModel uses the current date, rather than intendedUseDate, so this has to be far enough in the
+   //     future that we never reach it
+   QDate const futureDate{2100, 1, 1};
 
    auto marisOtter = std::make_shared<Fermentable>("Stock Check Maris Otter");
    auto fuggles    = std::make_shared<Hop        >("Stock Check Fuggles"    );
@@ -2592,7 +2591,7 @@ void RecipeCalcTests::testBrewReadyBeers() {
    QDate const intendedUseDate{2026, 6, 1};
    QDate const longAgo{2025, 1, 1};
    QDate const expiredDate{2026, 1, 1};
-   QDate const futureDate{2027, 1, 1};
+   QDate const futureDate{2100, 1, 1};
    double const tolerance = 0.0000001;
 
    //
@@ -4715,7 +4714,7 @@ void RecipeCalcTests::testRecipeSnapshot() {
    QCOMPARE(snapshot->ancestors().size(), 1);
    QCOMPARE(snapshot->ancestors().first()->key(), recipe->key());
    QCOMPARE(RecipeUtils::deletionWarning(*recipe  ), "");
-   QCOMPARE(RecipeUtils::deletionWarning(*snapshot), "Deleting this recipe also deletes 1 snapshot(s).");
+   QCOMPARE(RecipeUtils::deletionWarning(*snapshot), "Deleting this recipe also deletes 1 snapshot.");
 
    //
    // Changing the copy (ie the new version) should not affect the original (ie the snapshot of how it was)
@@ -4768,13 +4767,13 @@ void RecipeCalcTests::testRecipeSnapshot() {
    QCOMPARE(autoVersion->brewLogs().first()->key(), brewLog->key());
    // Whether or not a brew log belongs to a snapshot, the user should know that it will be deleted
    QCOMPARE(RecipeUtils::deletionWarning(*recipe     ), "");
-   QCOMPARE(RecipeUtils::deletionWarning(*autoVersion), "Deleting this recipe also deletes 1 snapshot(s) and 1 brew log(s).");
-   QCOMPARE(RecipeUtils::deletionWarning(*snapshot   ), "Deleting this recipe also deletes 2 snapshot(s) and 1 brew log(s).");
+   QCOMPARE(RecipeUtils::deletionWarning(*autoVersion), "Deleting this recipe also deletes 1 snapshot and 1 brew log.");
+   QCOMPARE(RecipeUtils::deletionWarning(*snapshot   ), "Deleting this recipe also deletes 2 snapshots and 1 brew log.");
    auto const otherRecipe = std::make_shared<Recipe>("Without snapshots");
    QCOMPARE(RecipeUtils::folderDeletionWarning({}), "");
-   QCOMPARE(RecipeUtils::folderDeletionWarning({otherRecipe}), "Deleting this folder also deletes 1 recipe(s).");
+   QCOMPARE(RecipeUtils::folderDeletionWarning({otherRecipe}), "Deleting this folder also deletes 1 recipe.");
    QCOMPARE(RecipeUtils::folderDeletionWarning({otherRecipe, snapshot}),
-            "Deleting this folder also deletes 2 recipe(s), 2 snapshot(s) and 1 brew log(s).");
+            "Deleting this folder also deletes 2 recipes, 2 snapshots and 1 brew log.");
 
    //
    // CommonContextMenuHelper::isDeletable is where we decide whether something can be deleted on its own.  Both the

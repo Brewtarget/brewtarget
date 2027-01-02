@@ -15996,7 +15996,7 @@ recipients opcionals</translation>
     </message>
     <message>
         <source>Brewhouse Efficienc&amp;y</source>
-        <translation type="unfinished">E&amp;ficiència de la sala de cocció</translation>
+        <translation type="unfinished">Efi&amp;ciència de la sala de cocció</translation>
     </message>
 </context>
 <context>

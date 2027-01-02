@@ -12159,7 +12159,7 @@ fitxak</translation>
     </message>
     <message>
         <source>Brewhouse Efficienc&amp;y</source>
-        <translation type="unfinished">&amp;Ekoizpen-eraginkortasuna</translation>
+        <translation type="unfinished">Ek&amp;oizpen-eraginkortasuna</translation>
     </message>
 </context>
 <context>

@@ -15491,7 +15491,7 @@ naczyń</translation>
     </message>
     <message>
         <source>Brewhouse Efficienc&amp;y</source>
-        <translation type="unfinished">&amp;Wydajność warzelni</translation>
+        <translation type="unfinished">Wy&amp;dajność warzelni</translation>
     </message>
 </context>
 <context>
