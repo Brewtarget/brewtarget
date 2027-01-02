@@ -171,14 +171,25 @@ QVector<Localization::LanguageInfo> const & Localization::languageInfo() {
    //
    static const QVector<Localization::LanguageInfo> languageInfos {
       //
-      // The order here is alphabetical by language name in English (eg "German" rather then "Deutsch").  This is the same
-      // as the order of the QLocale::Language enum values (see https://doc.qt.io/qt-6/qlocale.html#Language-enum).
+      // The order here is alphabetical by language name in English (eg "German" rather then "Deutsch").  This is the
+      // same as the order of the QLocale::Language enum values (see https://doc.qt.io/qt-6/qlocale.html#Language-enum).
       //
       // TODO: one day it would be nice to sort this at run-time by the name in whatever the currently-set language is.
       //
-      // For languages spoken in more than one country, we usually choose the flag for the country where that language has
-      // been spoken the longest (eg France for French).  Portuguese is the exception: Brazilian and European Portuguese
-      // have separate UI translations, so each has its own entry.
+      // Some languages are spoken in more than one country.  Often, eg as with English and French, the regional
+      // variations are small enough that do not bother with multiple variants.  Eg, although British English has
+      // "colour" where American English would have "color", we do not bother with multiple English translations.
+      // Similarly although a Canadian French speaker would say "la fin de semaine" instead of "le week-end" used by
+      // European French speakers, each would easily understand the other.
+      //
+      // However, in some cases the differences are large enough to warrant separate translations -- eg Portuguese
+      // differs between Brazil and Portugal not only in vocabulary but also in certain grammatical constructions.  So
+      // we offer two variants of Portuguese.
+      //
+      // For languages, or language variants, that are spoken in more than one country, we usually choose the flag for
+      // the country where that language has been spoken the longest (eg France for French).  Thus although we favour
+      // US spellings in English (because it's the most widely used variant of the language), we show the British flag
+      // here (because that's where the language has been spoken the longest).
       //
       {QLocale::Basque         , QLocale::AnyTerritory, "eu"   , QIcon{":/images/flagBasque.svg"     }, "Basque"                 , QObject::tr("Basque"                 )},
       {QLocale::Catalan        , QLocale::AnyTerritory, "ca"   , QIcon{":/images/flagCatalonia.svg"  }, "Catalan"                , QObject::tr("Catalan"                )},
@@ -197,8 +208,8 @@ QVector<Localization::LanguageInfo> const & Localization::languageInfo() {
       {QLocale::Latvian        , QLocale::AnyTerritory, "lv"   , QIcon{":/images/flagLatvia.svg"     }, "Latvian"                , QObject::tr("Latvian"                )},
       {QLocale::NorwegianBokmal, QLocale::AnyTerritory, "nb"   , QIcon{":/images/flagNorway.svg"     }, "Norwegian Bokmål"       , QObject::tr("Norwegian Bokmål"       )},
       {QLocale::Polish         , QLocale::AnyTerritory, "pl"   , QIcon{":/images/flagPoland.svg"     }, "Polish"                 , QObject::tr("Polish"                 )},
-      {QLocale::Portuguese     , QLocale::Brazil    , "pt-BR", QIcon{":/images/flagBrazil.svg"     }, "Portuguese (Brazil)"    , QObject::tr("Portuguese (Brazil)"    )},
-      {QLocale::Portuguese     , QLocale::Portugal  , "pt-PT", QIcon{":/images/flagPortugal.svg"   }, "Portuguese (Portugal)"  , QObject::tr("Portuguese (Portugal)"  )},
+      {QLocale::Portuguese     , QLocale::Brazil      , "pt-BR", QIcon{":/images/flagBrazil.svg"     }, "Portuguese (Brazil)"    , QObject::tr("Portuguese (Brazil)"    )},
+      {QLocale::Portuguese     , QLocale::Portugal    , "pt-PT", QIcon{":/images/flagPortugal.svg"   }, "Portuguese (Portugal)"  , QObject::tr("Portuguese (Portugal)"  )},
       {QLocale::Russian        , QLocale::AnyTerritory, "ru"   , QIcon{":/images/flagRussia.svg"     }, "Russian"                , QObject::tr("Russian"                )},
       {QLocale::Serbian        , QLocale::AnyTerritory, "sr"   , QIcon{":/images/flagSerbia.svg"     }, "Serbian"                , QObject::tr("Serbian"                )},
       {QLocale::Spanish        , QLocale::AnyTerritory, "es"   , QIcon{":/images/flagSpain.svg"      }, "Spanish"                , QObject::tr("Spanish"                )},

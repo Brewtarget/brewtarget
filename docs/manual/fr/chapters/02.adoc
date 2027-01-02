@@ -59,20 +59,26 @@ Cela a deux conséquences :
 
 Il en va de même pour les styles et les équipements.  Leurs éditeurs indiquent quelles recettes les utilisent.
 
-Si vous vous retrouvez avec plusieurs entrées pour le même ingrédient -- par exemple après avoir importé des recettes de
-sources différentes -- sélectionnez-les dans l'arborescence, cliquez avec le bouton droit et choisissez *Fusionner la
-sélection*.  {app-name} vous montre alors leurs différences, et vous pouvez choisir la valeur à utiliser pour chaque
-champ, ou modifier le texte de ceux qui en contiennent, comme les notes.  Quand vous validez la fusion, toutes les
-recettes qui utilisaient l'une de ces entrées utilisent l'entrée fusionnée, et les autres sont supprimées.  Cette
-opération ne peut pas être annulée, pas plus que les modifications faites avant elle : faites d'abord une sauvegarde.
+Si vous vous retrouvez avec plusieurs entrées pour le même ingrédient -- par exemple après avoir importé des recettes
+de sources différentes -- sélectionnez-les dans l'arborescence, cliquez avec le bouton droit et choisissez *Fusionner
+la sélection*.  {app-name} vous montre alors leurs différences, et vous pouvez choisir la valeur à utiliser pour chaque
+champ.  Pour les textes, comme les notes, vous pouvez aussi double-cliquer dans la colonne *Fusionné* pour les
+modifier, ou cliquer sur btn:[Utiliser les deux] (btn:[Tout utiliser] s'il y en a plus de deux) pour réunir les textes.
+Cochez ensuite *Je suis sûr de vouloir faire cela* et cliquez sur btn:[Fusionner].  Toutes les recettes et tous les
+achats de stock qui utilisaient l'une de ces entrées utilisent alors l'entrée fusionnée, et les autres sont supprimées.
+Cette opération ne peut pas être annulée, pas plus que les modifications faites avant elle : faites d'abord une
+sauvegarde.
+
+Vous pouvez fusionner de la même façon des styles, des équipements, des profils d'eau, etc.  Si l'un des éléments à
+fusionner est verrouillé, c'est lui qui est conservé, et ce sont ses valeurs qui sont utilisées partout.  Vous ne
+pouvez pas fusionner deux éléments verrouillés sans déverrouiller d'abord l'un des deux.
 
 ==== Profils d'empâtage, d'ébullition et de fermentation
 
 Les profils d'empâtage, d'ébullition et de fermentation sont eux aussi enregistrés une seule fois et peuvent être
 partagés entre recettes, car beaucoup de brasseurs utilisent le même schéma d'empâtage ou de fermentation pour
-plusieurs recettes.  Une nouvelle recette reçoit son propre profil d'ébullition et de fermentation, et vous lui
-choisissez un profil d'empâtage (voir le chapitre 1).  Quand vous copiez une recette, la copie partage les profils de
-l'originale.
+plusieurs recettes.  Quand vous créez une recette, vous pouvez lui choisir des profils existants ou en faire créer de
+nouveaux (voir le chapitre 1).  Quand vous copiez une recette, la copie partage les profils de l'originale.
 
 La ligne à côté de la liste déroulante, dans les onglets Empâtage, Ébullition et Fermentation, indique combien de
 recettes utilisent le profil.  Si vous voulez modifier un profil pour une recette sans toucher aux autres, ouvrez-le
@@ -113,9 +119,14 @@ kbd:[Ctrl] ou kbd:[Maj], comme d'habitude.
 
 === Journaux de brassage
 
-Chaque fois que vous brassez une recette (voir le chapitre 1), {app-name} crée un journal de brassage, qui apparaît sous
-la recette dans l'arborescence des recettes.  Cliquez avec le bouton droit sur un journal de brassage pour obtenir ces
-options :
+Chaque fois que vous brassez une recette (voir le chapitre 1), {app-name} crée un journal de brassage, qui apparaît
+sous la recette dans l'arborescence des recettes.  Pour ouvrir un journal de brassage, double-cliquez dessus dans
+l'arborescence, ou choisissez-le dans menu:Recette[Brassins passés], qui liste tous les journaux de brassage de la
+recette en cours, du plus récent au plus ancien.  Si le journal de brassage concerne une autre recette que celle qui
+est ouverte, ou un instantané de celle-ci (voir plus loin), {app-name} ouvre aussi cette recette ou cet instantané,
+pour que vous voyiez ce que vous avez brassé.
+
+Cliquez avec le bouton droit sur un journal de brassage dans l'arborescence pour obtenir ces options :
 
 * *Brasser à nouveau* crée un nouveau journal de brassage pour aujourd'hui, copié de celui qui est sélectionné, et
   retire à nouveau les ingrédients de votre inventaire.  C'est plus rapide que Brassons ! quand vous brassez la même
@@ -130,10 +141,11 @@ jour-là.  Si vous modifiez ensuite la recette -- par exemple pour ajuster les h
 cette information.  Les *instantanés* règlent ce problème.
 
 Les instantanés sont désactivés par défaut.  Pour les activer, allez dans l'onglet *Instantanés de recette* de
-menu:Édition[Options] et cochez *Activer les instantanés automatiques*.  Ensuite, la première fois que vous modifiez une
-recette après l'avoir brassée, {app-name} prend d'abord un instantané de la recette telle qu'elle était, et déplace les
-journaux de brassage vers l'instantané.  La recette que vous modifiez continue ensuite comme avant.  Les instantanés
-sont verrouillés, pour rester tels qu'ils ont été brassés.
+menu:Édition[Options] et cochez *Activer les instantanés automatiques*.  Ensuite, la première fois que vous modifiez
+une recette après l'avoir brassée, {app-name} prend d'abord un instantané de la recette telle qu'elle était, et déplace
+les journaux de brassage vers l'instantané.  La recette que vous modifiez continue ensuite comme avant.  Les
+instantanés sont verrouillés, pour rester tels qu'ils ont été brassés.  Vous pouvez quand même brasser un instantané,
+mais {app-name} vous demande de confirmer, au cas où vous auriez voulu brasser la dernière version de la recette.
 
 image::screenshots/recipeTree.png["L'arborescence des recettes, avec l'instantané d'une recette et son journal de brassage",pdfwidth=40%]
 
@@ -165,8 +177,14 @@ affecté.
 
 Le stock est enregistré sous forme d'*achats de stock*.  Chaque achat porte sur un seul ingrédient, et comporte la
 quantité, les dates de commande et de réception, une date limite d'utilisation, le fournisseur, le prix, etc.  (La
-plupart sont facultatifs.)  Pour ajouter un achat, cliquez avec le bouton droit sur l'ingrédient dans son arborescence
-et choisissez menu:Nouveau[Achat de stock], ou utilisez la fenêtre d'inventaire, menu:Affichage[Inventaire].
+plupart sont facultatifs, mais un achat doit avoir au moins une date de commande ou une date de réception.)  Pour
+ajouter un achat, cliquez avec le bouton droit sur l'ingrédient dans son arborescence et choisissez
+menu:Nouveau[Achat de stock], ou utilisez la fenêtre d'inventaire, menu:Affichage[Inventaire].
+
+Vous pouvez enregistrer une commande avant que le stock arrive : indiquez la quantité commandée et la date de commande,
+et laissez la quantité reçue à zéro.  Jusqu'à son arrivée, l'achat compte comme étant *en commande*, et non comme du
+stock que vous avez.  Quand il arrive, indiquez la date de réception, et {app-name} reprend la quantité commandée comme
+quantité reçue (que vous pouvez ensuite modifier si ce qui est arrivé est différent).
 
 image::screenshots/stockWindow.png["La fenêtre Inventaire",pdfwidth=100%]
 
@@ -180,13 +198,83 @@ La colonne *Stock total* des tableaux d'ingrédients indique combien il vous res
 
 Un stock mesuré en poids ne peut pas servir pour un ajout mesuré en volume, ni l'inverse, car {app-name} n'a aucun
 moyen de convertir l'un en l'autre.  Si, de ce fait, Brassons ! ne peut pas prendre dans le stock tout ce dont il a
-besoin, il vous le signale.
+besoin, il vous le signale.  L'exception est une levure dont la taille du sachet est indiquée (dans l'éditeur de
+levure) : {app-name} peut alors convertir entre sachets et poids (ou volume).  Par exemple, une recette qui utilise un
+sachet d'une levure sèche peut prendre 11,5 g dans un stock acheté au poids.
+
+==== Vérifier le stock pour une recette
+
+L'onglet *Vérification du stock* de la recette liste tout ce dont la recette a besoin, avec ce que vous avez en stock
+et ce que vous devez acheter.  Si une recette utilise plusieurs fois le même ingrédient, par exemple plusieurs ajouts
+du même houblon, ils sont additionnés.  (Le tableau est seulement là pour information : pour changer la quantité
+qu'utilise une recette, allez dans l'onglet Fermentescibles, Houblons, Divers ou Levures.)
+
+Au-dessus du tableau, vous pouvez régler :
+
+* *Nombre de brassins*, par exemple 2 si vous voulez brasser la recette deux fois, ou 0,5 pour un demi-brassin.  Il
+  revient à 1 quand vous ouvrez une autre recette.
+* *Faire correspondre les ingrédients par nom*.  Normalement, seul le stock de l'ingrédient exact de la recette est
+  compté.  Si vous importez une recette, elle peut avoir sa propre version d'un ingrédient, par exemple « Cascade
+  (1) », alors que votre stock est du « Cascade ».  Cochez cette case pour compter le stock de tout ce qui porte le
+  même nom, sans tenir compte d'un éventuel numéro entre parenthèses à la fin.
+* *Afficher uniquement ce que je dois acheter*, qui masque ce que vous avez déjà en quantité suffisante.
+
+La colonne *Notes* vous signale :
+
+* le stock dont la date limite d'utilisation est dépassée.  Il est compté comme étant en stock, car c'est à vous de
+  décider de l'utiliser ou non.  Si vous ne comptez pas l'utiliser, modifiez l'achat et ajoutez une utilisation, avec
+  *Jeté* comme motif, pour qu'il ne soit plus compté.
+* le stock en commande.  Il n'est _pas_ compté comme étant en stock : regardez donc les notes avant d'en acheter
+  davantage.
+* le stock mesuré autrement que dans la recette, par exemple en volume plutôt qu'en poids.  Si vous n'en avez pas assez
+  sans lui, {app-name} ne peut pas savoir combien il vous en faut, et la colonne *À acheter* indique donc « Comparaison
+  impossible ».
+
+Pour une levure mesurée en sachets, *À acheter* est arrondi au nombre entier de sachets supérieur.  Pour tout le reste,
+c'est exactement ce qui vous manque : vous devrez donc en général l'arrondir à ce que vend le magasin.
+
+Pour imprimer ce tableau, ou l'enregistrer en PDF, cochez *Vérification du stock* dans
+menu:Fichier[Imprimer et aperçu].  Les réglages choisis dans l'onglet Vérification du stock y sont repris.
+
+==== Bières prêtes à brasser
+
+Pour savoir lesquelles de vos recettes vous pourriez brasser avec ce que vous avez en stock, choisissez
+menu:Outils[Bières prêtes à brasser].  Chaque recette a un feu tricolore :
+
+* vert si vous avez assez de tout ;
+* orange si vous aurez assez de tout une fois vos commandes arrivées ;
+* rouge si vous devez acheter quelque chose ;
+* éteint si {app-name} ne peut pas le savoir, parce qu'une partie de votre stock est mesurée autrement que dans la
+  recette.
+
+Les recettes prêtes à brasser sont en tête de liste, et celles auxquelles il manque le plus d'ingrédients sont à la
+fin.  Cliquez sur un en-tête de colonne pour trier autrement.  Survolez *Ingrédients manquants* pour voir combien de
+chacun vous devez acheter.  Si une recette dépend d'un stock dont la date limite d'utilisation est dépassée, un
+avertissement figure dans la colonne *Notes*.
+
+Double-cliquez sur une recette pour l'ouvrir à l'onglet Vérification du stock.  *Faire correspondre les ingrédients par
+nom* fonctionne de la même façon que dans cet onglet.
+
+Chaque recette est vérifiée séparément, pour un seul brassin.  Si deux recettes ont un feu vert, cela ne veut donc pas
+dire que vous avez de quoi brasser les deux.  Les instantanés, et les recettes sans ingrédients, ne sont pas affichés.
+
+==== Les ingrédients que vous avez toujours
+
+Il y a sans doute des choses que vous avez toujours en quantité et dont vous ne voulez pas suivre le stock, par exemple
+les sels de brassage.  Ouvrez l'ingrédient dans son éditeur et cochez *Supposer toujours disponible*.  Vérification du
+stock et Bières prêtes à brasser le considèrent alors comme étant en stock, quelle que soit la quantité demandée par la
+recette.  Dans les arborescences et les catalogues, le nom de ces ingrédients est suivi d'un disque vert avec un
+symbole infini (∞).
+
+Si vous saisissez quand même des achats de stock pour l'ingrédient, ils sont conservés, et Brassons ! continue d'y
+prendre ce qu'il utilise.
 
 === Unités et précision
 
 Comme décrit au chapitre 1, vous pouvez choisir les unités qu'affiche {app-name} dans l'onglet *Unités & précision* de
-menu:Édition[Options], ou pour un seul champ en cliquant avec le bouton droit sur son libellé.  Le menu contextuel permet
-aussi de choisir l'*Échelle* (par exemple grammes ou kilogrammes) et le nombre de *Décimales* pour ce champ.
+menu:Édition[Options], ou pour un seul champ en cliquant avec le bouton droit sur son libellé.  (Le chapitre 4 explique
+les modes simple et avancé de cet onglet.)  Le menu contextuel permet aussi de choisir l'*Échelle* (par exemple grammes
+ou kilogrammes) et le nombre de *Décimales* pour ce champ.
 
 Tout est enregistré en unités métriques, quoi que vous choisissiez d'afficher : changer d'unités ne modifie donc jamais
 vos données.
@@ -211,7 +299,7 @@ Un format standard plus récent, pris en charge par un nombre croissant de logic
 
 BeerXML (`.xml`)::
 L'ancien format standard, pris en charge par la plupart des logiciels de brassage.  Il ne peut pas contenir une partie
-de ce qu'enregistre {app-name} -- par exemple les profils d'ébullition et de fermentation -- : ne l'utilisez donc que
+de ce qu'enregistre {app-name} (par exemple les profils d'ébullition et de fermentation) : ne l'utilisez donc que
 pour les logiciels qui ne lisent pas les deux autres.
 
 Pour importer, utilisez menu:Fichier[Importer depuis un fichier], ou cliquez avec le bouton droit sur un dossier dans une
@@ -220,14 +308,29 @@ arborescence et choisissez *Importer (depuis dotBeer, BeerXML ou BeerJSON)* pour
 avez déjà plutôt que de l'importer à nouveau.  Si un élément porte le même nom qu'un élément que vous avez déjà mais
 qu'il est différent, il est importé avec un numéro ajouté à son nom -- par exemple « Oatmeal Stout (1) ».
 
+Certains logiciels de brassage écrivent des fichiers BeerXML qui ne respectent pas tout à fait le standard.  {app-name}
+corrige ce qu'il peut -- par exemple si une densité initiale est donnée en degrés Plato et non en densité spécifique --
+et ignore ce qu'il ne comprend pas.  S'il a dû deviner une valeur, ou laisser quelque chose de côté, une liste
+s'affiche à la fin de l'importation : il vaut donc la peine de vérifier ces points dans la recette importée.
+
 Pour exporter, sélectionnez ce que vous voulez dans une arborescence (recettes, ingrédients, profils ou dossiers), puis
-utilisez menu:Fichier[Exporter vers un fichier], ou cliquez avec le bouton droit et choisissez
-*Exporter (vers dotBeer, BeerXML ou BeerJSON)*.  Exporter une recette exporte aussi tout ce qu'elle utilise.
+utilisez menu:Fichier[Exporter la sélection vers un fichier], ou cliquez avec le bouton droit et choisissez *Exporter
+(vers dotBeer, BeerXML ou BeerJSON)*.  Exporter une recette exporte aussi tout ce qu'elle utilise.  Pour exporter la
+recette affichée, sans avoir à la retrouver dans l'arborescence, utilisez
+menu:Fichier[Exporter la recette en cours vers un fichier].  Pour exporter toute votre base de données (par exemple
+comme sauvegarde à importer dans une autre installation de {app-name}), utilisez
+menu:Fichier[Tout exporter vers un fichier].
+
+Les achats de stock, et ce qui a été fait du stock, ne peuvent être exportés que vers dotBeer.  Pour exporter certains
+achats, sélectionnez-les dans la fenêtre d'inventaire, cliquez avec le bouton droit et choisissez *Exporter (vers
+dotBeer)*.  (Les ingrédients concernés sont exportés avec eux.)  menu:Fichier[Tout exporter vers un fichier] inclut
+tous vos achats de stock si vous exportez vers dotBeer, et les laisse de côté si vous exportez vers BeerJSON ou
+BeerXML.
 
 === Partager et imprimer une recette
 
 menu:Édition[Copier la recette dans le presse papier en texte] copie la recette en cours sous forme de texte brut, prête
 à être collée dans un e-mail ou un message de forum.
 
-menu:Fichier[Imprimer et aperçu] imprime la recette, les instructions du jour de brassage ou votre inventaire, ou les
-enregistre dans un fichier PDF ou HTML.
+menu:Fichier[Imprimer et aperçu] imprime la recette, les instructions du jour de brassage, la vérification du stock ou
+votre inventaire, ou les enregistre dans un fichier PDF ou HTML.

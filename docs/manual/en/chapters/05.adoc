@@ -11,12 +11,12 @@ double-clicking an item in the tree on the left of the main window.
 
 The editors work in much the same way:
 
-* Most of them have several tabs: the fields you need most often on the first tab (which is labelled with the item's
-  name), then the less common ones, then notes.
+* Most of them have several tabs: the fields you need most often on the *General* tab, then the less common ones, then
+  notes.
 * A few fields, such as the name, must be filled in.  Most of the others can be left empty, which is not the same as
   zero: where {app-name} needs a value for an empty field, it uses a sensible default.
 * *Total Inventory* shows how much you have in stock, and btn:[Add Purchase] records a new purchase (see *Inventory*
-  in Chapter 2).
+  in Chapter 2).  For something you always have plenty of, tick *Assume always on hand* instead.
 * *ID in database* is only of interest if you are reporting a problem.
 * btn:[Save] keeps your changes and btn:[Cancel] throws them away.
 
@@ -105,7 +105,20 @@ yeast ferments your beers further than the lab says.
 How well the yeast drops out once fermentation is over.  Only used by the SMPH IBU formula, as yeast that stays in
 suspension takes some bitterness with it when it does finally drop out.
 
-Everything else -- type, form, lab, the temperature range, alcohol tolerance and the yes/no properties on the *Extras*
+*Packet Size*::
+How much yeast is in a packet, eg 11.5 g for many dry yeasts.  {app-name} can then convert between packets and weight
+(or volume, for liquid yeast), so your recipes and your stock can use different ones.  *Packet Size Type* says whether the
+size is a weight or a volume.  If you change the packet size of a yeast that recipes measure in packets,
+the amount of yeast in those recipes changes too, so {app-name} warns you.
+
+*Cells Per Packet (Billions)*::
+How many yeast cells are in a new packet, if the producer tells you.  This is used by the Pitch Rate Calculator, which
+makes an assumption if you leave it blank (see Chapter 3).
+
+*Form*::
+Dry, liquid and so on.  Also used by the Pitch Rate Calculator.
+
+Everything else -- type, lab, the temperature range, alcohol tolerance and the yes/no properties on the *Extras*
 tab, and the *Best For* tab -- is for your information.
 
 === Miscellaneous
@@ -207,7 +220,7 @@ For each infusion, if neither the amount nor the temperature is pinned, Auto-Adj
 for the strike water.  For later infusions, it uses boiling water, which needs the least water.  It then splits the
 rest of the water needed between the sparge steps.
 
-*Initial grain temp*, on the first tab of the mash editor, is the temperature of the grain before you mash in, ie
+*Initial grain temp*, on the *General* tab of the mash editor, is the temperature of the grain before you mash in, ie
 usually room temperature.  It makes a noticeable difference to the strike water temperature.  If you preheat
 your mash tun, you can set its temperature in *Initial tun temp* on the *Legacy* tab.  Otherwise, leave it blank, as the
 mash tun is then assumed to be at the same temperature as the grain.

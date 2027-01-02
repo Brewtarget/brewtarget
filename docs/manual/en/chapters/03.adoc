@@ -165,3 +165,8 @@ alarms ring.  btn:[Hide Timers] puts the timers out of the way without stopping 
 
 Timers count down to the end of the boil, so first wort hops and hops added after the boil (eg in a whirlpool) don't get
 timers.
+
+=== Brew-Ready Beers
+
+Lists which of your recipes you can brew with the ingredients you have in stock, and what is missing for the others.  See
+*Inventory* in Chapter 2.

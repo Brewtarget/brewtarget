@@ -12,13 +12,14 @@ l'arborescence, à gauche de la fenêtre principale.
 
 Les éditeurs fonctionnent à peu près tous de la même façon :
 
-* La plupart comportent plusieurs onglets : les champs dont vous avez le plus souvent besoin dans le premier onglet (qui
-  porte le nom de l'élément), puis les moins courants, puis les notes.
+* La plupart comportent plusieurs onglets : les champs dont vous avez le plus souvent besoin dans l'onglet *Général*,
+  puis les moins courants, puis les notes.
 * Quelques champs, comme le nom, doivent être remplis.  La plupart des autres peuvent rester vides, ce qui n'est pas la
   même chose que zéro : quand {app-name} a besoin d'une valeur pour un champ vide, il utilise une valeur par défaut
   raisonnable.
 * *Stock total* indique combien vous en avez en stock, et btn:[Ajouter un achat] enregistre un nouvel achat (voir
-  *Inventaire* au chapitre 2).
+  *Inventaire* au chapitre 2).  Pour quelque chose que vous avez toujours en quantité, cochez plutôt *Supposer toujours
+  disponible*.
 * *ID dans la base de données* ne vous intéresse que si vous signalez un problème.
 * btn:[Sauvegarder] conserve vos modifications et btn:[Annuler] les abandonne.
 
@@ -47,10 +48,11 @@ sur le libellé *Couleur* pour choisir les unités (voir *Unités et précision*
 
 *Rendement d'extrait sur sec, mouture fine*::
 La quantité d'extrait que donne le fermentescible, en pourcentage de son poids sec.  Les fiches techniques des malteurs
-l'indiquent sous la forme « extrait sur sec, mouture fine » ou approchant ; les valeurs typiques sont d'environ 80 %
-pour un malt pâle et de 100 % pour le sucre.  Si vous n'avez que la valeur en mouture grossière, saisissez-la, ainsi
-que la *Diff. Grossier/Fin (%)*.  Si vous n'avez qu'un *Rendement potentiel* (la densité d'une livre dans un gallon US,
-par exemple 1,037), saisissez-le.  {app-name} utilise la première de ces valeurs qu'il trouve, dans cet ordre.
+l'indiquent sous la forme « extrait sur sec, mouture fine » ou approchant, souvent abrégée en DBFG (de l'anglais _dry
+basis, fine grind_) ; les valeurs typiques sont d'environ 80 % pour un malt pâle et de 100 % pour le sucre.  Si vous
+n'avez que la valeur en mouture grossière, saisissez-la, ainsi que la *Diff. Grossier/Fin (%)*.  Si vous n'avez qu'un
+*Rendement potentiel* (la densité d'une livre dans un gallon US, par exemple 1,037), saisissez-le.  {app-name} utilise
+la première de ces valeurs qu'il trouve, dans cet ordre.
 +
 Vous devez saisir au moins une de ces valeurs, sans quoi {app-name} ne peut pas calculer la densité d'une recette qui
 utilise ce fermentescible.  Si un fermentescible n'apporte aucun extrait, par exemple les balles de riz, saisissez 0.
@@ -77,7 +79,7 @@ après l'ébullition dépend de la phase à laquelle vous l'ajoutez dans la rece
 
 === Houblons
 
-image::screenshots/hopEditor.png["L'onglet principal de l'éditeur de houblon",pdfwidth=75%]
+image::screenshots/hopEditor.png["L'onglet Général de l'éditeur de houblon",pdfwidth=75%]
 
 *Acides alpha*::
 La valeur *Réel* est celle qui compte, et doit correspondre à ce qui est indiqué sur le sachet, car elle varie d'une
@@ -110,7 +112,21 @@ exemple si vous savez d'expérience qu'une levure fermente vos bières plus loin
 La facilité avec laquelle la levure se dépose une fois la fermentation terminée.  Utilisée uniquement par la formule
 d'IBU SMPH, car la levure qui reste en suspension emporte une partie de l'amertume quand elle finit par se déposer.
 
-Tout le reste -- type, format, laboratoire, plage de températures, tolérance à l'alcool, les propriétés oui/non de
+*Taille du sachet*::
+La quantité de levure contenue dans un sachet, par exemple 11,5 g pour beaucoup de levures sèches.  {app-name} peut
+alors convertir entre sachets et poids (ou volume, pour une levure liquide) : vos recettes et votre stock peuvent donc
+utiliser des mesures différentes.  *Type de taille du sachet* indique si la taille est un poids ou un volume.  Si vous
+changez la taille du sachet d'une levure que des recettes mesurent en sachets, la quantité de levure de ces recettes
+change aussi, et {app-name} vous en avertit.
+
+*Cellules par sachet (milliards)*::
+Le nombre de cellules de levure dans un sachet neuf, si le producteur l'indique.  Il est utilisé par le calculateur
+d'ensemencement, qui fait une supposition si vous laissez ce champ vide (voir le chapitre 3).
+
+*Format*::
+Sèche, liquide, etc.  Le calculateur d'ensemencement s'en sert aussi.
+
+Tout le reste -- type, laboratoire, plage de températures, tolérance à l'alcool, les propriétés oui/non de
 l'onglet *Extras* et l'onglet *Idéale pour* -- est là pour votre information.
 
 === Divers
@@ -155,13 +171,14 @@ Les autres valeurs (pH, potassium, fer, nitrate, etc.) sont là pour votre infor
 === Profils d'empâtage
 
 Le chapitre 1 explique comment utiliser l'éditeur d'empâtage et btn:[Ajuster auto.] pour un empâtage par infusion
-simple.  Cette section détaille un peu plus les étapes.
+simple.  Cette section détaille un peu plus les paliers.
 
-Les étapes sont listées dans l'onglet *Empâtage* de la recette, où vous pouvez les ajouter, les supprimer, les
-réordonner et les modifier.  Chaque étape a un *Type* :
+Les paliers sont listés dans l'onglet *Empâtage* de la recette, où vous pouvez les ajouter, les supprimer, les
+réordonner et les modifier.  Chaque palier a un *Type* :
 
 *Infusion*::
-De l'eau chaude ajoutée à l'empâtage.  La première étape d'un empâtage doit être une infusion : l'eau d'empâtage.
+De l'eau chaude ajoutée à l'empâtage.  Le premier palier d'un empâtage doit être une infusion : la première eau
+d'empâtage.
 
 *Température*::
 L'empâtage chauffé directement, par exemple sur un système tout-en-un.
@@ -170,22 +187,38 @@ L'empâtage chauffé directement, par exemple sur un système tout-en-un.
 Une partie de l'empâtage prélevée, portée à ébullition puis remise, pour faire monter la température du reste.
 
 *Rinçage normal (continu)* et *Rinçage par lots (vidange de la cuve matière)*::
-Le rinçage des drêches.  Ces étapes sont normalement ajoutées par Ajuster auto., selon la méthode de *Rinçage* choisie
-dans l'éditeur d'empâtage.  Un empâtage sans étape de rinçage est un empâtage sans rinçage (ou « full volume ») : toute
-l'eau est ajoutée par infusions.
+Le rinçage des drêches.  Ces paliers sont normalement ajoutés par Ajuster auto., selon la méthode de *Rinçage* choisie
+dans l'éditeur d'empâtage.  Un empâtage sans palier de rinçage est un empâtage sans rinçage (ou « full volume ») :
+toute l'eau est ajoutée par infusions.
 
 *Empâtage acide* et *Acidification du moût*::
-Pour les bières acides.  {app-name} les enregistre, mais ne s'en sert pas dans ses calculs.
+Pour les bières acides.  Un palier *Empâtage acide* acidifie tout l'empâtage : il vient donc avant les éventuels
+paliers de rinçage.  Un palier *Acidification du moût* est une acidification en chaudière (« kettle souring ») : le
+moût est soutiré, refroidi et acidifié (en général avec des _Lactobacillus_) avant l'ébullition principale.  Il vient
+donc après tous les autres paliers, y compris le rinçage.  Réglez la durée sur le temps que devrait prendre
+l'acidification et, si vous le voulez, l'*Acidité initiale* et l'*Acidité finale* sur le pH de départ et le pH visé.
+Ils figurent dans les instructions de brassage.  Les paliers d'acidification ne sont pas comptés dans la durée totale
+de l'empâtage, car ils prennent en général un jour ou plus.
++
+Pour inclure la culture d'acidification dans la recette, ajoutez-la comme levure à la phase *Empâtage*, au palier
+d'acidification.  Les instructions de brassage la mentionnent alors, et elle n'est pas prise en compte dans le calcul
+de la densité finale (elle est tuée par l'ébullition et ne fermente donc pas la bière).  Si aucune étape d'ébullition
+n'a de pH final, le calcul d'IBU SMPH déduit le pH post-ébullition de l'*Acidité finale* d'un palier *Acidification du
+moût* (en supposant, comme le fait SMPH, que l'ébullition fait baisser le pH de 0,1 par heure).  Le pH bas d'un moût
+acidifié réduit nettement l'utilisation du houblon.  Comme il sort toutefois de la plage de pH sur laquelle les
+corrections de pH de SMPH ont été mesurées, considérez le résultat comme une estimation approximative.  (Un symbole
+d'avertissement après le libellé *IBU* de l'onglet Recette le signale.)  L'acide ajouté à un palier *Acidification du
+moût* ne compte pas dans le pH de l'empâtage.
 
-Les principaux champs d'une étape sont :
+Les principaux champs d'un palier sont :
 
 *Température cible*, *Durée* et *Température finale*::
 La température à laquelle maintenir l'empâtage, et pendant combien de temps.  Indiquez la *Température finale* si
-l'empâtage refroidit sensiblement pendant l'étape ; sinon, laissez-la vide.
+l'empâtage refroidit sensiblement pendant le palier ; sinon, laissez-la vide.
 
 *Temps de latence de la chauffe*::
-Le temps qu'il faut pour atteindre la température cible, par exemple quand on chauffe l'empâtage pour une étape de
-type Température.  Il est pris en compte pour estimer la DF à partir du profil d'empâtage.
+Le temps qu'il faut pour atteindre la température cible, par exemple quand on chauffe l'empâtage pour un palier de type
+Température.  Il est pris en compte pour estimer la DF à partir du profil d'empâtage.
 
 *Quantité* et *Température d'infusion*::
 Pour les infusions et les rinçages, la quantité d'eau et sa température.  Pour une décoction, la quantité est la part
@@ -194,19 +227,19 @@ de l'empâtage à porter à ébullition.
 *Fixé*::
 Ajuster auto. calcule les quantités et les températures pour vous, mais ne modifie jamais une valeur que vous avez
 fixée : il calcule plutôt les autres en fonction de celle-ci.  Ainsi, par exemple, si vous savez que vous utilisez
-toujours 15 litres d'eau d'empâtage, fixez la quantité, et Ajuster auto. calcule à quelle température elle doit être.
-Si l'empâtage est synchronisé avec la recette, une valeur que vous saisissez est fixée automatiquement, pour ne pas être
-écrasée.
+toujours 15 litres pour la première eau d'empâtage, fixez la quantité, et Ajuster auto. calcule à quelle température
+elle doit être.  Si l'empâtage est synchronisé avec la recette, une valeur que vous saisissez est fixée
+automatiquement, pour ne pas être écrasée.
 
-Pour chaque infusion, si ni la quantité ni la température ne sont fixées, Ajuster auto. utilise le
-*Ratio eau/grain cible* pour l'eau d'empâtage.  Pour les infusions suivantes, il utilise de l'eau bouillante, ce qui
-demande le moins d'eau.  Il répartit ensuite le reste de l'eau nécessaire entre les étapes de rinçage.
+Pour chaque infusion, si ni la quantité ni la température ne sont fixées, Ajuster auto. utilise le *Ratio eau/grain
+cible* pour la première eau d'empâtage.  Pour les infusions suivantes, il utilise de l'eau bouillante, ce qui demande
+le moins d'eau.  Il répartit ensuite le reste de l'eau nécessaire entre les paliers de rinçage.
 
-La *Temp. initiale du grain*, dans le premier onglet de l'éditeur d'empâtage, est la température du grain avant
-l'empâtage, c'est-à-dire en général la température ambiante.  Elle a un effet sensible sur la température de l'eau
-d'empâtage.  Si vous préchauffez votre cuve matière, vous pouvez indiquer sa température dans *Température
-initiale*, dans l'onglet *Hérité*.  Sinon, laissez ce champ vide : la cuve matière est alors considérée comme étant à la
-même température que le grain.
+La *Temp. initiale du grain*, dans l'onglet *Général* de l'éditeur d'empâtage, est la température du grain avant
+l'empâtage, c'est-à-dire en général la température ambiante.  Elle a un effet sensible sur la température de la
+première eau d'empâtage.  Si vous préchauffez votre cuve matière, vous pouvez indiquer sa température dans *Température
+initiale*, dans l'onglet *Hérité*.  Sinon, laissez ce champ vide : la cuve matière est alors considérée comme étant à
+la même température que le grain.
 
 === Profils d'ébullition
 

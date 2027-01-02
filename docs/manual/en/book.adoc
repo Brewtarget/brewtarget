@@ -2,7 +2,7 @@
 // Top-level file for the English user manual.
 //
 // The attributes below are defaults so that the manual can be built standalone (eg `asciidoctor en/book.adoc`).  The
-// build system (meson.build and .github/workflows/manual.yml) overrides them with -a on the command line, so the same
+// build system (meson.build and scripts/btManuals.py) overrides them with -a on the command line, so the same
 // source gives a Brewken or a Brewtarget manual for the right version.  (app-logo is
 // relative to imagesdir unless given as an absolute path.)
 //
@@ -10,7 +10,7 @@
 :app-version: 0.0.0
 :app-github-url: https://github.com/Brewtarget/brewtarget
 :app-logo: cover.jpg
-// manual-pdf-name is set only by the GitHub Pages build, to add a link to the PDF in the HTML version
+// manual-pdf-name is set only by `bt manuals`, to add a link to the PDF in the HTML version
 :doctype: book
 :toc: left
 :toclevels: 3
@@ -18,6 +18,8 @@
 // Needed for the menu:, btn: and kbd: macros
 :experimental:
 :imagesdir: ./assets
+// Otherwise, characters that aren't in the default PDF font (eg ⚠) come out as empty boxes
+:pdf-theme: default-with-font-fallbacks
 :title-logo-image: image:{app-logo}[pdfwidth=40%,align=center]
 :revnumber: {app-version}
 

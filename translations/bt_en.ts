@@ -896,26 +896,18 @@ Right-click to choose units.</source>
         <source>Merge %1 records</source>
         <translation type="unfinished"></translation>
     </message>
-    <message>
-        <source>%1 records differ</source>
-        <translation type="unfinished"></translation>
-    </message>
     <message numerus="yes">
         <source>WARNING: %1 records to be merged have %n difference(s).  Do you want to merge anyway?</source>
         <comment>0</comment>
-        <translation>
+        <translation type="vanished">
             <numerusform>WARNING: %1 records to be merged have %n difference.  Do you want to merge anyway?</numerusform>
             <numerusform>WARNING: %1 records to be merged have %n differences.  Do you want to merge anyway?</numerusform>
         </translation>
     </message>
-    <message>
-        <source>Attempt to merge %1 %2 records? (NOTE: &lt;b&gt;This action cannot be undone!&lt;/b&gt;  It is intended for use where the records are identical or as near as makes no difference.  Use on non-identical records risks data loss.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Please make sure you have a backup of your database file before using this function!&lt;/b&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
     <message numerus="yes">
         <source>%n field(s) differ between %1 #%2 and %1 #%3.  If you continue, %1 #%3 will be deleted and all uses of it will be replaced by %1 #%2.  This &lt;b&gt;cannot&lt;/b&gt; be undone.&lt;br&gt;&lt;br&gt;%4</source>
         <comment>0</comment>
-        <translation>
+        <translation type="vanished">
             <numerusform>%n field differs between %1 #%2 and %1 #%3.  If you continue, %1 #%3 will be deleted and all uses of it will be replaced by %1 #%2.  This &lt;b&gt;cannot&lt;/b&gt; be undone.&lt;br&gt;&lt;br&gt;%4</numerusform>
             <numerusform>%n fields differ between %1 #%2 and %1 #%3.  If you continue, %1 #%3 will be deleted and all uses of it will be replaced by %1 #%2.  This &lt;b&gt;cannot&lt;/b&gt; be undone.&lt;br&gt;&lt;br&gt;%4</numerusform>
         </translation>
@@ -1022,6 +1014,28 @@ Right-click to choose units.</source>
 The following are locked:
 %1</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unsaved changes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>You have unsaved changes to &quot;%1&quot; in another window.  Please save or cancel them before merging.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>The %n selected %1 records are identical.  Merge into one record?  NB: This cannot be undone, and will clear the undo history.</source>
+        <translation>
+            <numerusform>The %n selected %1 record is identical.  Merge into one record?  NB: This cannot be undone, and will clear the undo history.</numerusform>
+            <numerusform>The %n selected %1 records are identical.  Merge into one record?  NB: This cannot be undone, and will clear the undo history.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Used in %n recipe(s)</source>
+        <translation>
+            <numerusform>Used in %n recipe</numerusform>
+            <numerusform>Used in %n recipes</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -3536,9 +3550,9 @@ If you have a figure in points per pound per gallon (PPG), divide it by 1000 and
     </message>
     <message numerus="yes">
         <source>and %n more (see log file)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>and %n more (see log file)</numerusform>
+            <numerusform>and %n more (see log file)</numerusform>
         </translation>
     </message>
 </context>
@@ -4483,6 +4497,69 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     </message>
 </context>
 <context>
+    <name>MergeDialog</name>
+    <message>
+        <source>Merged</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>Will be used in %n recipe(s)</source>
+        <translation>
+            <numerusform>Will be used in %n recipe</numerusform>
+            <numerusform>Will be used in %n recipes</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>
+Double-click to edit text fields</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>I am sure I want to do this</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 of %2 fields differ between the two %3 records below.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 of %2 fields differ between the %3 %4 records below.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In each row, choose which value to use.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>As the first record is locked, its values will be used.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>NB: &lt;b&gt;Once done, this merge cannot be undone&lt;/b&gt;, and nor can any prior changes.  Please make sure you have a backup of your database first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use Both</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Join together the text from all the records</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Merge</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Misc</name>
     <message>
         <source>Spice</source>
@@ -4911,16 +4988,16 @@ There may be more details in the log file, in %3</source>
     <name>PitchDialog</name>
     <message numerus="yes">
         <source>With %1, that is %n packet(s) (%2).</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>With %1, that is %n packet (%2).</numerusform>
+            <numerusform>With %1, that is %n packets (%2).</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>With %1, that is %n pack(s) without a starter.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>With %1, that is %n pack without a starter.</numerusform>
+            <numerusform>With %1, that is %n packs without a starter.</numerusform>
         </translation>
     </message>
     <message>
@@ -4933,16 +5010,16 @@ There may be more details in the log file, in %3</source>
     </message>
     <message numerus="yes">
         <source>(The recipe has %n yeast additions.  This uses the first one.)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>(The recipe has %n yeast addition.  This uses the first one.)</numerusform>
+            <numerusform>(The recipe has %n yeast additions.  This uses the first one.)</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>With %1, that is %n packet(s).</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>With %1, that is %n packet.</numerusform>
+            <numerusform>With %1, that is %n packets.</numerusform>
         </translation>
     </message>
 </context>
@@ -6134,9 +6211,9 @@ Program will now exit.</source>
     </message>
     <message numerus="yes">
         <source>%n stock use(s) referred to a brew log of a recipe that was not exported with them, so those references to brew logs were not written.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n stock use referred to a brew log of a recipe that was not exported with it, so that reference to a brew log was not written.</numerusform>
+            <numerusform>%n stock uses referred to a brew log of a recipe that was not exported with them, so those references to brew logs were not written.</numerusform>
         </translation>
     </message>
     <message>
@@ -6333,9 +6410,9 @@ If you want to use the data that is already there, try again and say No to trans
     </message>
     <message numerus="yes">
         <source>and %n more error(s) (see log file)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>and %n more error (see log file)</numerusform>
+            <numerusform>and %n more errors (see log file)</numerusform>
         </translation>
     </message>
     <message>
@@ -7551,23 +7628,23 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message numerus="yes">
         <source>%n recipe(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n recipe</numerusform>
+            <numerusform>%n recipes</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n snapshot(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n snapshot</numerusform>
+            <numerusform>%n snapshots</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n brew log(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n brew log</numerusform>
+            <numerusform>%n brew logs</numerusform>
         </translation>
     </message>
     <message>
@@ -8564,9 +8641,9 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message numerus="yes">
         <source>%1 and %n other(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%1 and %n other</numerusform>
+            <numerusform>%1 and %n others</numerusform>
         </translation>
     </message>
     <message>
@@ -9147,9 +9224,9 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message numerus="yes">
         <source>%n packet(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n packet</numerusform>
+            <numerusform>%n packets</numerusform>
         </translation>
     </message>
     <message>
@@ -9185,9 +9262,9 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message numerus="yes">
         <source>%n recipe(s) measure %1 in packets.  Changing its packet size from %2 to %3 will change the amount of yeast in those recipes.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n recipe measures %1 in packets.  Changing its packet size from %2 to %3 will change the amount of yeast in that recipe.</numerusform>
+            <numerusform>%n recipes measure %1 in packets.  Changing its packet size from %2 to %3 will change the amount of yeast in those recipes.</numerusform>
         </translation>
     </message>
     <message>

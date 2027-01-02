@@ -106,29 +106,29 @@ Right-click to choose units.</source>
     <message>
         <source>line %1, %2: %3</source>
         <extracomment>%1 is a line number. %2 and %3 are the names of XML tags.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">γραμμή %1, %2: %3</translation>
     </message>
     <message>
         <source>line %1, %2 “%3”: %4</source>
         <extracomment>%1 is a line number. %2 and %4 are the names of XML tags. %3 is, eg, the name of a hop.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">γραμμή %1, %2 «%3»: %4</translation>
     </message>
     <message>
         <source>Some values in the file do not look right, so have been changed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ορισμένες τιμές στο αρχείο δεν φαίνονται σωστές, οπότε άλλαξαν</translation>
     </message>
     <message>
         <source>Some values in the file are not valid, so have been ignored</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ορισμένες τιμές στο αρχείο δεν είναι έγκυρες, οπότε αγνοήθηκαν</translation>
     </message>
     <message>
         <source>Unnamed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Χωρίς όνομα</translation>
     </message>
     <message>
         <source>%1 packet(s)</source>
         <extracomment>Eg &quot;1 → 1 packet(s)&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 πακέτο(α)</translation>
     </message>
 </context>
 <context>
@@ -329,15 +329,15 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Total Grain Bill</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Σύνολο σιτηρών</translation>
     </message>
     <message>
         <source>Grain in Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Σιτηρά στη σακχαροποίηση</translation>
     </message>
     <message>
         <source>Total Hops</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Σύνολο λυκίσκου</translation>
     </message>
     <message>
         <source>Total Mash Water</source>
@@ -714,50 +714,50 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Planned ABV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Προγραμματισμένο ABV</translation>
     </message>
     <message>
         <source>Projected Top-Up Water (Pre-Fermentation)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Προβλεπόμενο νερό συμπλήρωσης (πριν τη ζύμωση)</translation>
     </message>
     <message>
         <source>Projected Top-Up Water (Pre-Boil)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Προβλεπόμενο νερό συμπλήρωσης (πριν τον βρασμό)</translation>
     </message>
     <message>
         <source>Top-Up Water (Pre-Fermentation)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Νερό συμπλήρωσης (πριν τη ζύμωση)</translation>
     </message>
     <message>
         <source>Top-Up Water (Pre-Boil)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Νερό συμπλήρωσης (πριν τον βρασμό)</translation>
     </message>
     <message>
         <source>Grain to Kettle Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Απόδοση από τα σιτηρά στη χύτρα</translation>
     </message>
     <message>
         <source>Projected Brewhouse Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Προβλεπόμενη απόδοση εξοπλισμού</translation>
     </message>
     <message>
         <source>This is an all-extract or predominantly-extract brew, so brewhouse efficiency isn&apos;t a meaningful measure.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Πρόκειται για παρασκευή εξ ολοκλήρου ή κυρίως με εκχύλισμα, οπότε η απόδοση εξοπλισμού δεν έχει ουσιαστική σημασία.</translation>
     </message>
 </context>
 <context>
     <name>BrewLogWidget</name>
     <message>
         <source>Lower than expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Χαμηλότερο από το αναμενόμενο.</translation>
     </message>
     <message>
         <source>As expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Όπως αναμενόταν.</translation>
     </message>
     <message>
         <source>Higher than expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Υψηλότερο από το αναμενόμενο.</translation>
     </message>
     <message>
         <source>N/A</source>
@@ -811,31 +811,31 @@ Right-click to choose units.</source>
     <name>BrewReadyBeersTableModel</name>
     <message>
         <source>Can&apos;t tell</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Δεν προσδιορίζεται</translation>
     </message>
     <message>
         <source>Missing ingredients</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Λείπουν συστατικά</translation>
     </message>
     <message>
         <source>Uses stock past best before date: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Χρησιμοποιεί απόθεμα με περασμένη ημερομηνία ανάλωσης κατά προτίμηση: %1</translation>
     </message>
     <message>
         <source>Waiting for orders: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Αναμονή παραγγελιών: %1</translation>
     </message>
     <message>
         <source>Stock measured differently from recipe: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Απόθεμα που μετριέται διαφορετικά από ό,τι στη συνταγή: %1</translation>
     </message>
     <message>
         <source>%1: buy %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1: αγορά %2</translation>
     </message>
     <message>
         <source>Some of the stock needed is past its best before date.  If you don&apos;t want to use it, you can mark it as disposed of in the inventory.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Μέρος του αποθέματος που χρειάζεται έχει περασμένη ημερομηνία ανάλωσης κατά προτίμηση.  Αν δεν θέλετε να το χρησιμοποιήσετε, μπορείτε να το σημειώσετε στο απόθεμα ως απορριφθέν.</translation>
     </message>
     <message>
         <source>Recipe</source>
@@ -847,7 +847,7 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Missing Ingredients</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Συστατικά που λείπουν</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -861,12 +861,12 @@ Right-click to choose units.</source>
     <message>
         <source>When orders arrive</source>
         <extracomment>Answer to &quot;Brew-Ready?&quot; when there will be enough of everything in stock once orders arrive</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Όταν φτάσουν οι παραγγελίες</translation>
     </message>
     <message>
         <source>?</source>
         <extracomment>Answer to &quot;Brew-Ready?&quot; when we can&apos;t tell if there&apos;s enough because stock is measured differently</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">?</translation>
     </message>
     <message>
         <source>No</source>
@@ -875,36 +875,36 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Brew-ready</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Έτοιμη για ζυθοποίηση</translation>
     </message>
     <message>
         <source>Brew-ready once orders arrive</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Έτοιμη για ζυθοποίηση όταν φτάσουν οι παραγγελίες</translation>
     </message>
     <message>
         <source>There is enough of every ingredient in stock.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Υπάρχει αρκετό απόθεμα από κάθε συστατικό.</translation>
     </message>
     <message>
         <source>There will be enough of every ingredient in stock once the orders you have placed arrive.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Όταν φτάσουν οι παραγγελίες που έχετε κάνει, θα υπάρχει αρκετό απόθεμα από κάθε συστατικό.</translation>
     </message>
     <message>
         <source>Can&apos;t tell, because stock of some ingredients is measured differently from the recipe (eg by volume rather than by weight).  See Notes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Δεν προσδιορίζεται, επειδή το απόθεμα ορισμένων συστατικών μετριέται διαφορετικά από ό,τι στη συνταγή (π.χ. κατ&apos; όγκο αντί κατά βάρος).  Δείτε τις Σημειώσεις.</translation>
     </message>
     <message>
         <source>Some ingredients need to be bought.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ορισμένα συστατικά πρέπει να αγοραστούν.</translation>
     </message>
     <message>
         <source>Brew-Ready?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Έτοιμη για ζυθοποίηση;</translation>
     </message>
     <message>
         <source># Missing</source>
         <extracomment>Column heading for the number of ingredients missing. &quot;#&quot; is short for &quot;Number&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Αρ. που λείπουν</translation>
     </message>
 </context>
 <context>
@@ -1365,24 +1365,24 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>%1 records differ</source>
-        <translation type="unfinished">Οι εγγραφές %1 διαφέρουν</translation>
+        <translation type="obsolete">Οι εγγραφές %1 διαφέρουν</translation>
     </message>
     <message numerus="yes">
         <source>WARNING: %1 records to be merged have %n difference(s).  Do you want to merge anyway?</source>
         <comment>0</comment>
-        <translation type="unfinished">
+        <translation type="obsolete">
             <numerusform>ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Οι εγγραφές %1 προς συγχώνευση έχουν %n διαφορά.  Θέλετε να γίνει η συγχώνευση παρ&apos; όλα αυτά;</numerusform>
             <numerusform>ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Οι εγγραφές %1 προς συγχώνευση έχουν %n διαφορές.  Θέλετε να γίνει η συγχώνευση παρ&apos; όλα αυτά;</numerusform>
         </translation>
     </message>
     <message>
         <source>Attempt to merge %1 %2 records? (NOTE: &lt;b&gt;This action cannot be undone!&lt;/b&gt;  It is intended for use where the records are identical or as near as makes no difference.  Use on non-identical records risks data loss.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Please make sure you have a backup of your database file before using this function!&lt;/b&gt;</source>
-        <translation type="unfinished">Να γίνει απόπειρα συγχώνευσης %1 εγγραφών %2; (ΣΗΜΕΙΩΣΗ: &lt;b&gt;Αυτή η ενέργεια δεν μπορεί να αναιρεθεί!&lt;/b&gt;  Προορίζεται για περιπτώσεις όπου οι εγγραφές είναι ίδιες ή σχεδόν ίδιες.  Η χρήση σε μη ίδιες εγγραφές ενέχει κίνδυνο απώλειας δεδομένων.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Βεβαιωθείτε ότι έχετε αντίγραφο ασφαλείας του αρχείου της βάσης δεδομένων πριν χρησιμοποιήσετε αυτή τη λειτουργία!&lt;/b&gt;</translation>
+        <translation type="obsolete">Να γίνει απόπειρα συγχώνευσης %1 εγγραφών %2; (ΣΗΜΕΙΩΣΗ: &lt;b&gt;Αυτή η ενέργεια δεν μπορεί να αναιρεθεί!&lt;/b&gt;  Προορίζεται για περιπτώσεις όπου οι εγγραφές είναι ίδιες ή σχεδόν ίδιες.  Η χρήση σε μη ίδιες εγγραφές ενέχει κίνδυνο απώλειας δεδομένων.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Βεβαιωθείτε ότι έχετε αντίγραφο ασφαλείας του αρχείου της βάσης δεδομένων πριν χρησιμοποιήσετε αυτή τη λειτουργία!&lt;/b&gt;</translation>
     </message>
     <message numerus="yes">
         <source>%n field(s) differ between %1 #%2 and %1 #%3.  If you continue, %1 #%3 will be deleted and all uses of it will be replaced by %1 #%2.  This &lt;b&gt;cannot&lt;/b&gt; be undone.&lt;br&gt;&lt;br&gt;%4</source>
         <comment>0</comment>
-        <translation type="unfinished">
+        <translation type="obsolete">
             <numerusform>%n πεδίο διαφέρει μεταξύ %1 #%2 και %1 #%3.  Αν συνεχίσετε, το %1 #%3 θα διαγραφεί και όλες οι χρήσεις του θα αντικατασταθούν από το %1 #%2.  Αυτό &lt;b&gt;δεν&lt;/b&gt; μπορεί να αναιρεθεί.&lt;br&gt;&lt;br&gt;%4</numerusform>
             <numerusform>%n πεδία διαφέρουν μεταξύ %1 #%2 και %1 #%3.  Αν συνεχίσετε, το %1 #%3 θα διαγραφεί και όλες οι χρήσεις του θα αντικατασταθούν από το %1 #%2.  Αυτό &lt;b&gt;δεν&lt;/b&gt; μπορεί να αναιρεθεί.&lt;br&gt;&lt;br&gt;%4</numerusform>
         </translation>
@@ -1481,14 +1481,39 @@ Right-click to choose units.</source>
     </message>
     <message>
         <source>Cannot merge locked records</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Δεν είναι δυνατή η συγχώνευση κλειδωμένων εγγραφών</translation>
     </message>
     <message>
         <source>Merging deletes all but one of the selected records, and locked records cannot be deleted.  So, no more than one of the records can be locked.
 
 The following are locked:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Η συγχώνευση διαγράφει όλες τις επιλεγμένες εγγραφές εκτός από μία, και οι κλειδωμένες εγγραφές δεν μπορούν να διαγραφούν.  Επομένως, το πολύ μία από τις εγγραφές μπορεί να είναι κλειδωμένη.
+
+Είναι κλειδωμένες οι εξής:
+%1</translation>
+    </message>
+    <message>
+        <source>Unsaved changes</source>
+        <translation type="unfinished">Μη αποθηκευμένες αλλαγές</translation>
+    </message>
+    <message>
+        <source>You have unsaved changes to &quot;%1&quot; in another window.  Please save or cancel them before merging.</source>
+        <translation type="unfinished">Έχετε μη αποθηκευμένες αλλαγές στο «%1» σε άλλο παράθυρο.  Αποθηκεύστε ή ακυρώστε τις πριν από τη συγχώνευση.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The %n selected %1 records are identical.  Merge into one record?  NB: This cannot be undone, and will clear the undo history.</source>
+        <translation type="unfinished">
+            <numerusform>Η %n επιλεγμένη εγγραφή %1 είναι πανομοιότυπη.  Συγχώνευση σε μία εγγραφή;  Σημείωση: Αυτό δεν μπορεί να αναιρεθεί και θα διαγράψει το ιστορικό αναιρέσεων.</numerusform>
+            <numerusform>Οι %n επιλεγμένες εγγραφές %1 είναι πανομοιότυπες.  Συγχώνευσή τους σε μία εγγραφή;  Σημείωση: Αυτό δεν μπορεί να αναιρεθεί και θα διαγράψει το ιστορικό αναιρέσεων.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform>Χρησιμοποιείται σε %n συνταγή</numerusform>
+            <numerusform>Χρησιμοποιείται σε %n συνταγές</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -2917,7 +2942,12 @@ Please:
    1. Close %1
    2. Fix the problem with the database (eg the disk might be full, or the database server might not be reachable)
    3. Restart %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Το %1 δεν μπόρεσε να αποθηκεύσει κάτι στη βάση δεδομένων του.  Αυτό σημαίνει ότι όσα βλέπετε στην οθόνη ίσως δεν αντιστοιχούν σε όσα είναι αποθηκευμένα στη βάση δεδομένων και ότι τυχόν νέες αλλαγές ίσως δεν αποθηκευτούν.
+
+Κάντε τα εξής:
+   1. Κλείστε το %1
+   2. Διορθώστε το πρόβλημα με τη βάση δεδομένων (π.χ. ο δίσκος μπορεί να είναι γεμάτος ή ο διακομιστής της βάσης δεδομένων μη προσβάσιμος)
+   3. Επανεκκινήστε το %1</translation>
     </message>
     <message>
         <source>Database Failure</source>
@@ -2925,13 +2955,15 @@ Please:
     </message>
     <message>
         <source>Log file may contain more details.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Το αρχείο καταγραφής ίσως περιέχει περισσότερες λεπτομέρειες.</translation>
     </message>
     <message>
         <source>Connected to database &quot;%1&quot; OK, but user &quot;%2&quot; does not have permission to create tables in it.
 
 The simplest way to fix this is usually to make &quot;%2&quot; the owner of the database.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Η σύνδεση με τη βάση δεδομένων «%1» έγινε κανονικά, αλλά ο χρήστης «%2» δεν έχει άδεια να δημιουργεί πίνακες σε αυτήν.
+
+Η απλούστερη λύση είναι συνήθως να οριστεί ο «%2» ως κάτοχος της βάσης δεδομένων.</translation>
     </message>
 </context>
 <context>
@@ -4670,7 +4702,7 @@ If you have a figure in points per pound per gallon (PPG), divide it by 1000 and
     </message>
     <message>
         <source>original gravity (before any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">αρχική πυκνότητα (πριν από τυχόν νερό συμπλήρωσης)</translation>
     </message>
 </context>
 <context>
@@ -4722,7 +4754,7 @@ If you have a figure in points per pound per gallon (PPG), divide it by 1000 and
     <name>IndicateAlwaysOnHand</name>
     <message>
         <source>Assumed always on-hand (ie ignore inventory)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Θεωρείται πάντα διαθέσιμο (δηλ. αγνοείται το απόθεμα)</translation>
     </message>
 </context>
 <context>
@@ -4756,7 +4788,7 @@ If you have a figure in points per pound per gallon (PPG), divide it by 1000 and
     </message>
     <message>
         <source>Assume Always On Hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Να θεωρείται πάντα διαθέσιμο</translation>
     </message>
 </context>
 <context>
@@ -5330,63 +5362,63 @@ If you need help, please open an issue at %1</source>
     </message>
     <message>
         <source>Calculated volume into fermenter: from mash water, top-up water, boil-off and kettle losses.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Υπολογισμένος όγκος στον κάδο ζύμωσης: από το νερό σακχαροποίησης, το νερό συμπλήρωσης, την εξάτμιση και τις απώλειες στη χύτρα.</translation>
     </message>
     <message>
         <source>⚠ Less than the stated target for the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">⚠ Λιγότερο από τον δηλωμένο στόχο της συνταγής.</translation>
     </message>
     <message>
         <source>⚠ More than the stated target for the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">⚠ Περισσότερο από τον δηλωμένο στόχο της συνταγής.</translation>
     </message>
     <message>
         <source>Check pre-boil volume, top-up water and mash water.  (Auto-Adjust in Mash Editor sets mash water to give pre-boil volume.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ελέγξτε τον όγκο πριν τον βρασμό, το νερό συμπλήρωσης και το νερό σακχαροποίησης.  (Η Αυτόματη προσαρμογή στην επεξεργασία σακχαροποίησης ρυθμίζει το νερό σακχαροποίησης ώστε να προκύπτει ο όγκος πριν τον βρασμό.)</translation>
     </message>
     <message>
         <source>Check pre-boil volume and top-up water.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ελέγξτε τον όγκο πριν τον βρασμό και το νερό συμπλήρωσης.</translation>
     </message>
     <message>
         <source>%1 at %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 στους %2</translation>
     </message>
     <message>
         <source>Strike water: %1 (suggested: %2)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Νερό έναρξης: %1 (προτεινόμενο: %2)</translation>
     </message>
     <message>
         <source>Strike water: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Νερό έναρξης: %1</translation>
     </message>
     <message>
         <source>Suggested strike water: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Προτεινόμενο νερό έναρξης: %1</translation>
     </message>
     <message>
         <source>The water for the first step of the mash.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Το νερό για το πρώτο βήμα της σακχαροποίησης.</translation>
     </message>
     <message>
         <source>The suggestion is based on the grain, equipment and mash thickness.  To use it, click Auto-Adjust in the Mash Editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Η πρόταση βασίζεται στα σιτηρά, τον εξοπλισμό και την πυκνότητα του χυλού.  Για να τη χρησιμοποιήσετε, κάντε κλικ στην Αυτόματη προσαρμογή στην επεξεργασία σακχαροποίησης.</translation>
     </message>
     <message>
         <source>Total: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Σύνολο: %1</translation>
     </message>
     <message>
         <source>Change Pre-Fermentation Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Αλλαγή συμπλήρωσης πριν τη ζύμωση</translation>
     </message>
     <message>
         <source>Change Pre-Boil Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Αλλαγή συμπλήρωσης πριν τον βρασμό</translation>
     </message>
     <message>
         <source>Change Brewhouse Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Αλλαγή απόδοσης εξοπλισμού</translation>
     </message>
 </context>
 <context>
@@ -6019,6 +6051,70 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     </message>
 </context>
 <context>
+    <name>MergeDialog</name>
+    <message>
+        <source>Merged</source>
+        <translation type="unfinished">Συγχωνευμένη</translation>
+    </message>
+    <message numerus="yes">
+        <source>Will be used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform>Θα χρησιμοποιείται σε %n συνταγή</numerusform>
+            <numerusform>Θα χρησιμοποιείται σε %n συνταγές</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>
+Double-click to edit text fields</source>
+        <translation type="unfinished">
+Διπλό κλικ για επεξεργασία των πεδίων κειμένου</translation>
+    </message>
+    <message>
+        <source>I am sure I want to do this</source>
+        <translation type="unfinished">Είμαι βέβαιος ότι θέλω να το κάνω</translation>
+    </message>
+    <message>
+        <source>%1 of %2 fields differ between the two %3 records below.</source>
+        <translation type="unfinished">%1 από %2 πεδία διαφέρουν μεταξύ των δύο εγγραφών %3 παρακάτω.</translation>
+    </message>
+    <message>
+        <source>%1 of %2 fields differ between the %3 %4 records below.</source>
+        <translation type="unfinished">%1 από %2 πεδία διαφέρουν μεταξύ των %3 εγγραφών %4 παρακάτω.</translation>
+    </message>
+    <message>
+        <source>In each row, choose which value to use.</source>
+        <translation type="unfinished">Σε κάθε γραμμή, επιλέξτε ποια τιμή θα χρησιμοποιηθεί.</translation>
+    </message>
+    <message>
+        <source>As the first record is locked, its values will be used.</source>
+        <translation type="unfinished">Επειδή η πρώτη εγγραφή είναι κλειδωμένη, θα χρησιμοποιηθούν οι τιμές της.</translation>
+    </message>
+    <message>
+        <source>NB: &lt;b&gt;Once done, this merge cannot be undone&lt;/b&gt;, and nor can any prior changes.  Please make sure you have a backup of your database first.</source>
+        <translation type="unfinished">Σημείωση: &lt;b&gt;Μόλις ολοκληρωθεί, αυτή η συγχώνευση δεν μπορεί να αναιρεθεί&lt;/b&gt;, όπως ούτε και τυχόν προηγούμενες αλλαγές.  Βεβαιωθείτε πρώτα ότι έχετε αντίγραφο ασφαλείας της βάσης δεδομένων σας.</translation>
+    </message>
+    <message>
+        <source>Choose All</source>
+        <translation type="unfinished">Επιλογή όλων</translation>
+    </message>
+    <message>
+        <source>Use Both</source>
+        <translation type="unfinished">Χρήση και των δύο</translation>
+    </message>
+    <message>
+        <source>Use All</source>
+        <translation type="unfinished">Χρήση όλων</translation>
+    </message>
+    <message>
+        <source>Join together the text from all the records</source>
+        <translation type="unfinished">Ένωση του κειμένου από όλες τις εγγραφές</translation>
+    </message>
+    <message>
+        <source>Merge</source>
+        <translation type="unfinished">Συγχώνευση</translation>
+    </message>
+</context>
+<context>
     <name>Misc</name>
     <message>
         <source>Spice</source>
@@ -6490,7 +6586,7 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     </message>
     <message>
         <source>With this volume, there would not be any wort left to go into the fermenter after the boil.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Με αυτόν τον όγκο, δεν θα έμενε γλεύκος για τον κάδο ζύμωσης μετά τον βρασμό.</translation>
     </message>
 </context>
 <context>
@@ -6716,11 +6812,11 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
     </message>
     <message>
         <source>The boiling point of water should be between %1 and %2, so has not been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Το σημείο βρασμού του νερού πρέπει να είναι μεταξύ %1 και %2, οπότε δεν άλλαξε.</translation>
     </message>
     <message>
         <source>Please test the database connection before saving, or click Cancel to discard your changes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Δοκιμάστε τη σύνδεση με τη βάση δεδομένων πριν από την αποθήκευση ή κάντε κλικ στην Ακύρωση για να απορρίψετε τις αλλαγές σας.</translation>
     </message>
     <message>
         <source>Data transfer failed.
@@ -6730,7 +6826,13 @@ Do you want to make a copy of this mash for that recipe, so that you can do this
 %2 will carry on using your current database, and your settings have not been changed.  You can either fix the problem and try again, or click Cancel.
 
 There may be more details in the log file, in %3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Η μεταφορά δεδομένων απέτυχε.
+
+%1
+
+Το %2 θα συνεχίσει να χρησιμοποιεί την τρέχουσα βάση δεδομένων σας και οι ρυθμίσεις σας δεν άλλαξαν.  Μπορείτε να διορθώσετε το πρόβλημα και να προσπαθήσετε ξανά ή να κάνετε κλικ στην Ακύρωση.
+
+Ίσως υπάρχουν περισσότερες λεπτομέρειες στο αρχείο καταγραφής, στο %3</translation>
     </message>
     <message>
         <source>No Database</source>
@@ -6812,8 +6914,8 @@ There may be more details in the log file, in %3</source>
     <message numerus="yes">
         <source>With %1, that is %n packet(s).</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Με %1, αυτό είναι %n πακέτο.</numerusform>
+            <numerusform>Με %1, αυτό είναι %n πακέτα.</numerusform>
         </translation>
     </message>
 </context>
@@ -8458,40 +8560,44 @@ Program will now exit.</source>
         <source>There is already a database in %1.
 
 If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please move or rename that file first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Υπάρχει ήδη βάση δεδομένων στο %1.
+
+Αν θέλετε να χρησιμοποιήσετε τα δεδομένα που υπάρχουν ήδη εκεί, προσπαθήστε ξανά και απαντήστε Όχι στη μεταφορά των δεδομένων σας.  Διαφορετικά, μετακινήστε ή μετονομάστε πρώτα αυτό το αρχείο.</translation>
     </message>
     <message>
         <source>Database &quot;%1&quot; already contains %2 tables (perhaps from an earlier attempt to transfer your data).
 
 If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please use an empty database.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Η βάση δεδομένων «%1» περιέχει ήδη %2 πίνακες (ίσως από προηγούμενη προσπάθεια μεταφοράς των δεδομένων σας).
+
+Αν θέλετε να χρησιμοποιήσετε τα δεδομένα που υπάρχουν ήδη εκεί, προσπαθήστε ξανά και απαντήστε Όχι στη μεταφορά των δεδομένων σας.  Διαφορετικά, χρησιμοποιήστε μια κενή βάση δεδομένων.</translation>
     </message>
     <message>
         <source>Could not open file %1 for reading: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Αδυναμία ανοίγματος του αρχείου %1 για ανάγνωση: %2</translation>
     </message>
     <message>
         <source>This is not a BeerXML file.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Αυτό δεν είναι αρχείο BeerXML.</translation>
     </message>
     <message>
         <source>The value %1 for &quot;%2&quot; in %3 cannot be read in.  It should be a whole number between %4 and %5.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Δεν είναι δυνατή η ανάγνωση της τιμής %1 για το «%2» στο %3.  Πρέπει να είναι ακέραιος αριθμός μεταξύ %4 και %5.</translation>
     </message>
     <message numerus="yes">
         <source>and %n more error(s) (see log file)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>και %n ακόμα σφάλμα (δείτε το αρχείο καταγραφής)</numerusform>
+            <numerusform>και %n ακόμα σφάλματα (δείτε το αρχείο καταγραφής)</numerusform>
         </translation>
     </message>
     <message>
         <source>Flag</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Λογική τιμή</translation>
     </message>
     <message>
         <source>Burch&apos;s approximation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Προσέγγιση κατά Burch</translation>
     </message>
 </context>
 <context>
@@ -9211,35 +9317,35 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Total Fermentables</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Σύνολο ζυμώσιμων</translation>
     </message>
     <message>
         <source>At the end of the boil, you should have %1 wort, with a gravity of %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Στο τέλος του βρασμού θα πρέπει να έχετε %1 γλεύκους, με πυκνότητα %2.</translation>
     </message>
     <message>
         <source>You should now have %1 wort, with a gravity of %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Τώρα θα πρέπει να έχετε %1 γλεύκους, με πυκνότητα %2.</translation>
     </message>
     <message>
         <source> (This will be %1 once extract and/or sugar is added.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"> (Θα γίνει %1 μόλις προστεθεί το εκχύλισμα ή/και η ζάχαρη.)</translation>
     </message>
     <message>
         <source>End-of-Boil Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Πυκνότητα στο τέλος του βρασμού</translation>
     </message>
     <message>
         <source>Percentage reverse-osmosis water in top-up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ποσοστό νερού αντίστροφης όσμωσης στη συμπλήρωση</translation>
     </message>
     <message>
         <source>Pre-Fermentation Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Νερό συμπλήρωσης πριν τη ζύμωση</translation>
     </message>
     <message>
         <source>Pre-Boil Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Νερό συμπλήρωσης πριν τον βρασμό</translation>
     </message>
     <message>
         <source>Brewhouse Efficiency</source>
@@ -9247,7 +9353,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>The percentage of the grain&apos;s potential sugar that ends up in the fermenter.  This allows for everything lost on the way there (eg in the mash tun and the kettle).  Extract, sugar, honey, etc are not included.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Το ποσοστό των δυνητικών σακχάρων των σιτηρών που καταλήγει στον κάδο ζύμωσης.  Λαμβάνει υπόψη ό,τι χάνεται στη διαδρομή (π.χ. στον κάδο σακχαροποίησης και στη χύτρα).  Δεν περιλαμβάνονται εκχύλισμα, ζάχαρη, μέλι κ.λπ.</translation>
     </message>
 </context>
 <context>
@@ -10033,23 +10139,23 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Grain in mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Σιτηρά στη σακχαροποίηση</translation>
     </message>
     <message>
         <source>Total:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Σύνολο:</translation>
     </message>
     <message>
         <source>Grain in mash:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Σιτηρά στη σακχαροποίηση:</translation>
     </message>
     <message>
         <source>Total water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Συνολικό νερό</translation>
     </message>
     <message>
         <source>Total water:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Συνολικό νερό:</translation>
     </message>
 </context>
 <context>
@@ -10150,43 +10256,43 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <message numerus="yes">
         <source>%n recipe(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n συνταγή</numerusform>
+            <numerusform>%n συνταγές</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n snapshot(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n στιγμιότυπο</numerusform>
+            <numerusform>%n στιγμιότυπα</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n brew log(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n ημερολόγιο ζυθοποίησης</numerusform>
+            <numerusform>%n ημερολόγια ζυθοποίησης</numerusform>
         </translation>
     </message>
     <message>
         <source>%1 and %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 και %2</translation>
     </message>
     <message>
         <source>%1, %2 and %3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1, %2 και %3</translation>
     </message>
     <message>
         <source>Deleting this recipe also deletes %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Με τη διαγραφή αυτής της συνταγής διαγράφονται επίσης: %1.</translation>
     </message>
     <message>
         <source>Deleting this folder also deletes %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Με τη διαγραφή αυτού του φακέλου διαγράφονται επίσης: %1.</translation>
     </message>
     <message>
         <source>%1 (%2 dry hop)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 (%2 για dry hop)</translation>
     </message>
 </context>
 <context>
@@ -10348,11 +10454,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>The recipe will be scaled to match the batch size of the selected equipment and the new brewhouse efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Η συνταγή θα προσαρμοστεί στον όγκο παρτίδας του επιλεγμένου εξοπλισμού και στη νέα απόδοση εξοπλισμού</translation>
     </message>
     <message>
         <source>New Brewhouse Efficiency (%)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Νέα απόδοση εξοπλισμού (%)</translation>
     </message>
 </context>
 <context>
@@ -10367,7 +10473,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>This wizard will help you scale a recipe to another batch size and/or brewhouse efficiency.  Select the equipment that has the new batch size, enter the new brewhouse efficiency, and the wizard will scale the recipe ingredients automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Αυτός ο οδηγός θα σας βοηθήσει να μετατρέψετε μια συνταγή σε άλλον όγκο παρτίδας ή/και απόδοση εξοπλισμού.  Επιλέξτε τον εξοπλισμό που έχει τον νέο όγκο παρτίδας, εισαγάγετε τη νέα απόδοση εξοπλισμού και ο οδηγός θα προσαρμόσει αυτόματα τα συστατικά της συνταγής.</translation>
     </message>
 </context>
 <context>
@@ -10398,7 +10504,7 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Brewhouse efficiency needs to be more than 0% and no more than 100%.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Η απόδοση εξοπλισμού πρέπει να είναι μεγαλύτερη από 0% και όχι μεγαλύτερη από 100%.</translation>
     </message>
 </context>
 <context>
@@ -10574,19 +10680,19 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Includes stock of %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Περιλαμβάνει απόθεμα από %1</translation>
     </message>
     <message>
         <source>Always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Πάντα διαθέσιμο</translation>
     </message>
     <message>
         <source>This ingredient is set to &quot;Assume always on hand&quot;, so we don&apos;t track stock of it and assume you always have enough.  You can change this in the ingredient editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Αυτό το συστατικό έχει οριστεί σε «Να θεωρείται πάντα διαθέσιμο», οπότε δεν παρακολουθούμε το απόθεμά του και θεωρούμε ότι έχετε πάντα αρκετό.  Μπορείτε να το αλλάξετε στην επεξεργασία του συστατικού.</translation>
     </message>
     <message>
         <source>Matching ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Αντιστοίχιση συστατικών κατά όνομα</translation>
     </message>
 </context>
 <context>
@@ -11400,26 +11506,26 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Locked: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Κλειδωμένα: %1</translation>
     </message>
     <message>
         <source>Used in recipes: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Χρησιμοποιούνται σε συνταγές: %1</translation>
     </message>
     <message>
         <source>Cannot delete this folder, as the following cannot be deleted:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Δεν είναι δυνατή η διαγραφή αυτού του φακέλου, καθώς δεν μπορούν να διαγραφούν τα εξής:</translation>
     </message>
     <message numerus="yes">
         <source>%1 and %n other(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%1 και %n ακόμα</numerusform>
+            <numerusform>%1 και %n ακόμα</numerusform>
         </translation>
     </message>
     <message>
         <source>Cannot delete folder</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Δεν είναι δυνατή η διαγραφή του φακέλου</translation>
     </message>
 </context>
 <context>
@@ -11760,11 +11866,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>The recipe has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor) or, if there isn&apos;t one, set the pre-boil volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Η συνταγή δεν περιέχει νερό, οπότε δεν υπάρχει πού να προστεθούν άλατα.  Ρυθμίστε πρώτα τη σακχαροποίηση (π.χ. με την Αυτόματη προσαρμογή στην επεξεργασία σακχαροποίησης) ή, αν δεν υπάρχει, ορίστε τον όγκο πριν τον βρασμό.</translation>
     </message>
     <message>
         <source>There is no mash, so the salts go in the kettle.  Any minerals already in malt extract are not included, as manufacturers don&apos;t usually say what they are.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Δεν υπάρχει σακχαροποίηση, οπότε τα άλατα μπαίνουν στη χύτρα.  Τα μεταλλικά στοιχεία που υπάρχουν ήδη στο εκχύλισμα βύνης δεν περιλαμβάνονται, καθώς οι κατασκευαστές συνήθως δεν αναφέρουν ποια είναι.</translation>
     </message>
 </context>
 <context>
@@ -12107,11 +12213,11 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Wheat</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Σιτάρι</translation>
     </message>
     <message>
         <source>Cells Per Packet (Billions)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Κύτταρα ανά πακέτο (δισεκατομμύρια)</translation>
     </message>
 </context>
 <context>
@@ -12768,51 +12874,51 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     </message>
     <message>
         <source>Gravity of the wort in the kettle before the boil (after adding any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Πυκνότητα του γλεύκους στη χύτρα πριν τον βρασμό (μετά την προσθήκη τυχόν νερού συμπλήρωσης)</translation>
     </message>
     <message>
         <source>Volume of wort in the kettle before the boil (including any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Όγκος γλεύκους στη χύτρα πριν τον βρασμό (μαζί με τυχόν νερό συμπλήρωσης)</translation>
     </message>
     <message>
         <source>Pre-boil top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Νερό συμπλήρωσης πριν τον βρασμό</translation>
     </message>
     <message>
         <source>Water added after the mash and before the boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Νερό που προστίθεται μετά τη σακχαροποίηση και πριν τον βρασμό</translation>
     </message>
     <message>
         <source>Gravity of the wort in the fermenter (after adding any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Πυκνότητα του γλεύκους στον κάδο ζύμωσης (μετά την προσθήκη τυχόν νερού συμπλήρωσης)</translation>
     </message>
     <message>
         <source>Volume of wort in the kettle after the boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Όγκος γλεύκους στη χύτρα μετά τον βρασμό</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Νερό συμπλήρωσης πριν τη ζύμωση</translation>
     </message>
     <message>
         <source>Water added after the boil and before fermentation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Νερό που προστίθεται μετά τον βρασμό και πριν τη ζύμωση</translation>
     </message>
     <message>
         <source>Volume of wort in the fermenter (including any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Όγκος γλεύκους στον κάδο ζύμωσης (μαζί με τυχόν νερό συμπλήρωσης)</translation>
     </message>
     <message>
         <source>Expected ABV, based on recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Αναμενόμενο ABV, με βάση τη συνταγή</translation>
     </message>
     <message>
         <source>Recipe ABV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ABV συνταγής</translation>
     </message>
     <message>
         <source>Projected ABV, based on measured OG and the attenuation expected from the recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Προβλεπόμενο ABV, με βάση τη μετρημένη OG και την εξασθένηση που αναμένεται από τη συνταγή</translation>
     </message>
 </context>
 <context>
@@ -12950,27 +13056,27 @@ Allow for losing about %1 between the fermenter and packaging (what is left in t
     <name>brewReadyBeersWindow</name>
     <message>
         <source>Brew-Ready Beers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Μπύρες έτοιμες για ζυθοποίηση</translation>
     </message>
     <message>
         <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Να υπολογίζεται το απόθεμα άλλων συστατικών με το ίδιο όνομα (π.χ. το απόθεμα του «Cascade (2)» μετράει για το «Cascade»).  Είναι χρήσιμο όταν συνταγές που εισήχθησαν από αρχεία χρησιμοποιούν δικά τους αντίγραφα των συστατικών.</translation>
     </message>
     <message>
         <source>Match ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Αντιστοίχιση συστατικών κατά όνομα</translation>
     </message>
     <message>
         <source>Double-click a recipe to open it on its Stock Check tab.  To have an ingredient always treated as in stock, tick &quot;Assume always on hand&quot; in its editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Κάντε διπλό κλικ σε μια συνταγή για να την ανοίξετε στην καρτέλα Έλεγχος αποθέματος.  Για να θεωρείται ένα συστατικό πάντα σε απόθεμα, επιλέξτε «Να θεωρείται πάντα διαθέσιμο» στην επεξεργασία του.</translation>
     </message>
     <message>
         <source>Brew-Ready = recipes that can be brewed with stock on hand.  Other recipes show how many ingredients are missing.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Έτοιμες για ζυθοποίηση = συνταγές που μπορούν να ζυθοποιηθούν με το διαθέσιμο απόθεμα.  Στις υπόλοιπες συνταγές φαίνεται πόσα συστατικά λείπουν.</translation>
     </message>
     <message>
         <source>Double-click a recipe to open it on its Stock Check tab.  Click a column heading to sort by that column.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Κάντε διπλό κλικ σε μια συνταγή για να την ανοίξετε στην καρτέλα Έλεγχος αποθέματος.  Κάντε κλικ σε μια επικεφαλίδα στήλης για ταξινόμηση με βάση αυτήν.</translation>
     </message>
 </context>
 <context>
@@ -13410,7 +13516,7 @@ Tabs</source>
     </message>
     <message>
         <source>How much bitterness you get from hops with this equipment, as a percentage of what the IBU formula predicts.  This should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.  You can also use it to fine-tune the calculated IBUs if you know (eg from lab measurements) that they are too high or too low for your brewery.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Πόση πικράδα παίρνετε από τον λυκίσκο με αυτόν τον εξοπλισμό, ως ποσοστό αυτής που προβλέπει ο τύπος IBU.  Πρέπει να είναι 100% για παρτίδες κάτω από 20 γαλόνια, αλλά μπορεί να είναι μεγαλύτερο (200% ή περισσότερο) για εξοπλισμό πολύ μεγάλων παρτίδων.  Μπορείτε επίσης να το χρησιμοποιήσετε για να ρυθμίσετε με ακρίβεια τα υπολογισμένα IBU, αν γνωρίζετε (π.χ. από εργαστηριακές μετρήσεις) ότι είναι πολύ υψηλά ή πολύ χαμηλά για το ζυθοποιείο σας.</translation>
     </message>
 </context>
 <context>
@@ -13789,11 +13895,11 @@ Tabs</source>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Να θεωρείται πάντα διαθέσιμο</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Επιλέξτε το αν έχετε πάντα αρκετή ποσότητα από αυτό το συστατικό, ώστε να μη χρειάζεται να παρακολουθείτε το απόθεμά του (π.χ. άλατα νερού που έχετε πάντα σε αφθονία).  Τότε η καρτέλα Έλεγχος αποθέματος και το παράθυρο «Μπύρες έτοιμες για ζυθοποίηση» δεν θα λένε ποτέ ότι πρέπει να το αγοράσετε.</translation>
     </message>
 </context>
 <context>
@@ -14374,11 +14480,11 @@ Tabs</source>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Να θεωρείται πάντα διαθέσιμο</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Επιλέξτε το αν έχετε πάντα αρκετή ποσότητα από αυτό το συστατικό, ώστε να μη χρειάζεται να παρακολουθείτε το απόθεμά του (π.χ. άλατα νερού που έχετε πάντα σε αφθονία).  Τότε η καρτέλα Έλεγχος αποθέματος και το παράθυρο «Μπύρες έτοιμες για ζυθοποίηση» δεν θα λένε ποτέ ότι πρέπει να το αγοράσετε.</translation>
     </message>
 </context>
 <context>
@@ -15413,15 +15519,15 @@ Tabs</source>
     </message>
     <message>
         <source>Into fermenter:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Στον κάδο ζύμωσης:</translation>
     </message>
     <message>
         <source>The beer you can expect to package: the target volume, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Η μπύρα που μπορείτε να περιμένετε να συσκευάσετε: ο επιθυμητός όγκος μείον ό,τι μένει στον κάδο ζύμωσης (μαζί με τον λυκίσκο dry hop) και σε τυχόν δοχείο ωρίμανσης ή συσκευασίας</translation>
     </message>
     <message>
         <source>Into bottles/kegs:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Σε μπουκάλια/βαρέλια:</translation>
     </message>
     <message>
         <source>Kettle top-up water</source>
@@ -15429,68 +15535,69 @@ Tabs</source>
     </message>
     <message>
         <source>Volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ο όγκος που θέλετε στον κάδο ζύμωσης.  Από αυτόν υπολογίζονται η OG, τα IBU και το χρώμα</translation>
     </message>
     <message>
         <source>How much beer you can expect to package.
 (Target volume minus what&apos;s left in the fermenter and in any aging/packaging vessels.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Πόση μπύρα μπορείτε να περιμένετε να συσκευάσετε.
+(Ο επιθυμητός όγκος μείον ό,τι μένει στον κάδο ζύμωσης και σε τυχόν δοχεία ωρίμανσης/συσκευασίας.)</translation>
     </message>
     <message>
         <source>Brew-Ready Beers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Μπύρες έτοιμες για ζυθοποίηση</translation>
     </message>
     <message>
         <source>Brew-Ready Beers: recipes for the ingredients you have on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Μπύρες έτοιμες για ζυθοποίηση: συνταγές για τα συστατικά που έχετε διαθέσιμα</translation>
     </message>
     <message>
         <source>Total Grain Bill</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Σύνολο σιτηρών</translation>
     </message>
     <message>
         <source>Total weight of everything on the Fermentables tab below, including any sugars and extracts</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Συνολικό βάρος όλων όσων υπάρχουν στην καρτέλα Ζυμώσιμα παρακάτω, μαζί με τα σάκχαρα και τα εκχυλίσματα</translation>
     </message>
     <message>
         <source>Grain in Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Σιτηρά στη σακχαροποίηση</translation>
     </message>
     <message>
         <source>Weight of grain in the mash, including flaked cereals, rice hulls, etc, but not sugars and extracts.  This is what the mash water is worked out from</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Βάρος των σιτηρών στη σακχαροποίηση, μαζί με νιφάδες δημητριακών, φλοιούς ρυζιού κ.λπ., αλλά χωρίς σάκχαρα και εκχυλίσματα.  Από αυτό υπολογίζεται το νερό σακχαροποίησης</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Νερό συμπλήρωσης πριν τη ζύμωση</translation>
     </message>
     <message>
         <source>Water added between boil and fermentation to make up the batch size.  Blank means none.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Νερό που προστίθεται μεταξύ βρασμού και ζύμωσης για να συμπληρωθεί ο όγκος παρτίδας.  Το κενό σημαίνει καθόλου.</translation>
     </message>
     <message>
         <source>Pre-boil top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Νερό συμπλήρωσης πριν τον βρασμό</translation>
     </message>
     <message>
         <source>Water added between mash (if any) and boil.  Blank means none (or enough to give the pre-boil volume for a recipe without a mash).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Νερό που προστίθεται μεταξύ σακχαροποίησης (αν υπάρχει) και βρασμού.  Το κενό σημαίνει καθόλου (ή όσο χρειάζεται για τον όγκο πριν τον βρασμό, σε συνταγή χωρίς σακχαροποίηση).</translation>
     </message>
     <message>
         <source>Pre-Boil SG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SG πριν τον βρασμό</translation>
     </message>
     <message>
         <source>End-of-Boil SG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SG στο τέλος του βρασμού</translation>
     </message>
     <message>
         <source>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Πυκνότητα του γλεύκους στη χύτρα στο τέλος του βρασμού.  Δεν είναι ίδια με την OG λόγω του νερού ή/και της ζάχαρης που προστίθενται αργότερα</translation>
     </message>
     <message>
         <source>Brewhouse Efficienc&amp;y</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Από&amp;δοση εξοπλισμού</translation>
     </message>
 </context>
 <context>
@@ -15752,7 +15859,7 @@ Tabs</source>
     </message>
     <message>
         <source>This is an old setting that still works, but might be retired in a future version of the software.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Πρόκειται για παλαιά ρύθμιση που εξακολουθεί να λειτουργεί, αλλά ενδέχεται να καταργηθεί σε μελλοντική έκδοση του λογισμικού.</translation>
     </message>
 </context>
 <context>
@@ -16105,11 +16212,11 @@ Tabs</source>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Να θεωρείται πάντα διαθέσιμο</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Επιλέξτε το αν έχετε πάντα αρκετή ποσότητα από αυτό το συστατικό, ώστε να μη χρειάζεται να παρακολουθείτε το απόθεμά του (π.χ. άλατα νερού που έχετε πάντα σε αφθονία).  Τότε η καρτέλα Έλεγχος αποθέματος και το παράθυρο «Μπύρες έτοιμες για ζυθοποίηση» δεν θα λένε ποτέ ότι πρέπει να το αγοράσετε.</translation>
     </message>
 </context>
 <context>
@@ -16422,63 +16529,63 @@ Tabs</source>
     </message>
     <message>
         <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Αν ξεπεράσετε ή δεν φτάσετε την αναμενόμενη απόδοση, αυτό το εργαλείο σας βοηθά να διορθώσετε την OG.</translation>
     </message>
     <message>
         <source>Take the gravity and volume after adding any pre-boil top-up water, and after stirring it in well.  The tool allows for what the boil evaporates, for wort left behind in the kettle, and for any extract or sugar in the recipe that you have not added yet.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Μετρήστε την πυκνότητα και τον όγκο αφού προσθέσετε τυχόν νερό συμπλήρωσης πριν τον βρασμό και το ανακατέψετε καλά.  Το εργαλείο λαμβάνει υπόψη ό,τι εξατμίζεται στον βρασμό, το γλεύκος που μένει στη χύτρα και τυχόν εκχύλισμα ή ζάχαρη της συνταγής που δεν έχετε προσθέσει ακόμα.</translation>
     </message>
     <message>
         <source>Measured pre-boil volume (including any pre-boil top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Μετρημένος όγκος πριν τον βρασμό (μαζί με τυχόν νερό συμπλήρωσης πριν τον βρασμό)</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Νερό συμπλήρωσης πριν τη ζύμωση</translation>
     </message>
     <message>
         <source>Water you are planning to add after the boil and before fermentation.  From current recipe, but you can change it here</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Νερό που σκοπεύετε να προσθέσετε μετά τον βρασμό και πριν τη ζύμωση.  Προέρχεται από την τρέχουσα συνταγή, αλλά μπορείτε να το αλλάξετε εδώ</translation>
     </message>
     <message>
         <source>End-of-Boil Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Πυκνότητα στο τέλος του βρασμού</translation>
     </message>
     <message>
         <source>What the gravity in the kettle should be at the end of the boil, before adding the pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ποια θα πρέπει να είναι η πυκνότητα στη χύτρα στο τέλος του βρασμού, πριν προστεθεί το νερό συμπλήρωσης πριν τη ζύμωση</translation>
     </message>
     <message>
         <source>Estimated amount of wort in the fermenter after correction</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Εκτιμώμενη ποσότητα γλεύκους στον κάδο ζύμωσης μετά τη διόρθωση</translation>
     </message>
     <message>
         <source>Remedy: Change Pre-Fermentation Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Λύση: Αλλαγή του νερού συμπλήρωσης πριν τη ζύμωση</translation>
     </message>
     <message>
         <source>Total to Add</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Σύνολο για προσθήκη</translation>
     </message>
     <message>
         <source>Amount of water to add before fermentation, instead of what you had planned</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ποσότητα νερού που πρέπει να προστεθεί πριν τη ζύμωση, αντί για αυτήν που είχατε προγραμματίσει</translation>
     </message>
     <message>
         <source>Amount of Sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ποσότητα ζάχαρης</translation>
     </message>
     <message>
         <source>Amount of table sugar (sucrose) to add to the boil, if not using DME</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ποσότητα επιτραπέζιας ζάχαρης (σακχαρόζης) για προσθήκη στον βρασμό, αν δεν χρησιμοποιείτε DME</translation>
     </message>
     <message>
         <source>OR Amount of DME</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ή ποσότητα DME</translation>
     </message>
     <message>
         <source>Amount of dry malt extract to add to the boil, if not using sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ποσότητα ξηρού εκχυλίσματος βύνης (DME) για προσθήκη στον βρασμό, αν δεν χρησιμοποιείτε ζάχαρη</translation>
     </message>
 </context>
 <context>
@@ -16889,7 +16996,7 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>Location</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Τοποθεσία</translation>
     </message>
     <message>
         <source>Boiling Point of Water</source>
@@ -16897,7 +17004,7 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
     </message>
     <message>
         <source>The temperature at which water boils where you brew.  This is 100°C (212°F) at sea level, but is about 1°C (1.8°F) lower for every 300 m (1,000 ft) above that.  It limits how hot your mash water can be, and, in the SMPH formula, affects how much bitterness you get from hops in the boil.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Η θερμοκρασία στην οποία βράζει το νερό εκεί όπου ζυθοποιείτε.  Είναι 100°C (212°F) στο επίπεδο της θάλασσας, αλλά περίπου 1°C (1,8°F) χαμηλότερη για κάθε 300 m (1.000 πόδια) πάνω από αυτό.  Περιορίζει το πόσο ζεστό μπορεί να είναι το νερό σακχαροποίησης και, στον τύπο SMPH, επηρεάζει πόση πικράδα παίρνετε από τον λυκίσκο στον βρασμό.</translation>
     </message>
     <message>
         <source>&lt;qt&gt;
@@ -16907,7 +17014,13 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
   &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
   provide a translation&lt;/a&gt; so that your friends can use Brewken!
 &lt;/qt&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&lt;qt&gt;
+   &lt;b&gt;Γνωρίζετε άλλη γλώσσα;&lt;/b&gt;
+   &lt;br&gt;&lt;br&gt;
+   Ή θέλετε να βελτιώσετε μια μετάφραση; Βοηθήστε μας και
+  &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
+  προσφέρετε μια μετάφραση&lt;/a&gt; ώστε να μπορούν οι φίλοι σας να χρησιμοποιούν το Brewken!
+&lt;/qt&gt;</translation>
     </message>
     <message>
         <source>How bitterness (IBUs) is estimated from the recipe&apos;s hop additions.
@@ -16921,7 +17034,17 @@ Only mIBU and SMPH give IBUs for hops added after flameout (eg whirlpool), using
  • Mosher: separate utilization tables for whole hops and pellets, based on boil time and wort gravity.
  • Burch: 5% below 15 minutes, 10% from 15 to below 45 minutes, then a jump to 29% at 45 minutes; 5% for dry hops.
 Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels, SMPH and Mosher, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Πώς εκτιμάται η πικράδα (IBU) από τις προσθήκες λυκίσκου της συνταγής.
+ • Tinseth: ο πιο διαδεδομένος τύπος.  Λαμβάνει υπόψη τον χρόνο βρασμού και την πυκνότητα του γλεύκους.
+ • Rager: παλαιότερος· γενικά δίνει περισσότερα IBU από τον Tinseth.
+ • Noonan: από το &quot;New Brewing Lager Beer&quot; του Greg Noonan.
+ • Garetz: από το &quot;Using Hops&quot; του Mark Garetz.  Γενικά λιγότερα IBU, κανένα για βρασμό 10 λεπτών ή λιγότερο, και λαμβάνει υπόψη μεγάλες ποσότητες λυκίσκου.
+ • Daniels: από το &quot;Designing Great Beers&quot; του Ray Daniels.  Ξεχωριστές τιμές για σφαιρίδια και ολόκληρους λυκίσκους.
+ • mIBU: επέκταση του Tinseth από τον John-Paul Hosom, που προσθέτει την πικράδα από λυκίσκο σε ζεστό γλεύκος μετά το τέλος του βρασμού.
+ • SMPH: το λεπτομερές μοντέλο του Hosom, που λαμβάνει υπόψη επίσης τα οξειδωμένα άλφα οξέα, τις πολυφαινόλες, την ποσότητα λυκίσκου, το pH του γλεύκους και την κροκίδωση της μαγιάς.
+ • Mosher: ξεχωριστοί πίνακες αξιοποίησης για ολόκληρους λυκίσκους και σφαιρίδια, με βάση τον χρόνο βρασμού και την πυκνότητα του γλεύκους.
+ • Burch: 5% κάτω από 15 λεπτά, 10% από 15 έως κάτω από 45 λεπτά και μετά άλμα στο 29% στα 45 λεπτά· 5% για dry hop.
+Μόνο οι mIBU και SMPH δίνουν IBU για προσθήκες whirlpool και hop stand, χρησιμοποιώντας τα βήματα μετά τον βρασμό του προφίλ βρασμού.  Για τους τύπους εκτός των Garetz, Daniels, SMPH και Mosher, τα σφαιρίδια θεωρείται ότι δίνουν 10% περισσότερα IBU από τους ολόκληρους λυκίσκους (οι ανθοί 2%).</translation>
     </message>
     <message>
         <source>Brewhouse Efficiency</source>
@@ -16929,14 +17052,14 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Default brewhouse efficiency to set on new recipes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Προεπιλεγμένη απόδοση εξοπλισμού για νέες συνταγές</translation>
     </message>
 </context>
 <context>
     <name>pitchDialog</name>
     <message>
         <source>Pitch Rate Calculator</source>
-        <translation>Pitch Rate Calculator</translation>
+        <translation type="unfinished">Υπολογισμός ποσότητας μαγιάς</translation>
     </message>
     <message>
         <source>Input</source>
@@ -17504,15 +17627,15 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>% RO in Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">% RO στη συμπλήρωση</translation>
     </message>
     <message>
         <source>How much of the top-up water (pre-boil and pre-fermentation) is reverse osmosis water.  The rest is the base profile.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Πόσο από το νερό συμπλήρωσης (πριν τον βρασμό και πριν τη ζύμωση) είναι νερό αντίστροφης όσμωσης.  Το υπόλοιπο είναι το βασικό προφίλ.</translation>
     </message>
     <message>
         <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.  Top-up water is assumed not to be treated before it is added.  In a recipe without a mash, water agents go in the kettle.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Πώς προσθέτετε άλατα και οξύ στο νερό ζυθοποίησης. Αν επεξεργάζεστε όλο το νερό (σακχαροποίησης και ψεκασμού) μαζί στην αρχή της ζυθοποίησης, κάθε ρυθμιστής νερού προστίθεται σε όλο το νερό. Αν επεξεργάζεστε ξεχωριστά το νερό σακχαροποίησης και ψεκασμού, κάθε ρυθμιστής νερού πηγαίνει εκεί που ορίζει η προσθήκη του: Σακχαροποίηση χωρίς βήμα (ή με βήμα που δεν είναι βήμα ψεκασμού) είναι το νερό σακχαροποίησης, Σακχαροποίηση με βήμα ψεκασμού είναι το νερό ψεκασμού και Βρασμός είναι η χύτρα. Το τελικό προφίλ νερού είναι το ίδιο και στις δύο περιπτώσεις, αλλά μόνο ό,τι υπάρχει στο νερό σακχαροποίησης επηρεάζει το pH του χυλού. Όταν το νερό επεξεργάζεται ξεχωριστά, η Αυτόματη προσαρμογή μοιράζει κάθε άλας μεταξύ του νερού σακχαροποίησης και του νερού ψεκασμού ανάλογα με την ποσότητα του καθενός. Το νερό συμπλήρωσης θεωρείται ότι δεν επεξεργάζεται πριν προστεθεί. Σε συνταγή χωρίς σακχαροποίηση, οι ρυθμιστές νερού μπαίνουν στη χύτρα.</translation>
     </message>
 </context>
 <context>
@@ -17677,11 +17800,11 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Να υπολογίζεται το απόθεμα άλλων συστατικών με το ίδιο όνομα (π.χ. το απόθεμα του «Cascade (2)» μετράει για το «Cascade»).  Είναι χρήσιμο όταν συνταγές που εισήχθησαν από αρχεία χρησιμοποιούν δικά τους αντίγραφα των συστατικών.</translation>
     </message>
     <message>
         <source>Match ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Αντιστοίχιση συστατικών κατά όνομα</translation>
     </message>
 </context>
 <context>
@@ -18777,19 +18900,19 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Να θεωρείται πάντα διαθέσιμο</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Επιλέξτε το αν έχετε πάντα αρκετή ποσότητα από αυτό το συστατικό, ώστε να μη χρειάζεται να παρακολουθείτε το απόθεμά του (π.χ. άλατα νερού που έχετε πάντα σε αφθονία).  Τότε η καρτέλα Έλεγχος αποθέματος και το παράθυρο «Μπύρες έτοιμες για ζυθοποίηση» δεν θα λένε ποτέ ότι πρέπει να το αγοράσετε.</translation>
     </message>
     <message>
         <source>Cells Per Packet (Billions)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Κύτταρα ανά πακέτο (δισεκατομμύρια)</translation>
     </message>
     <message>
         <source>How many billion viable cells the producer says are in one packet.  If they only say how many there are per gram or per milliliter, multiply that by the packet size.  The pitch rate calculator uses this to work out how many packets you need.  Leave blank if not known.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Πόσα δισεκατομμύρια βιώσιμα κύτταρα υπάρχουν σε ένα πακέτο σύμφωνα με τον παραγωγό.  Αν αναφέρεται μόνο ο αριθμός ανά γραμμάριο ή χιλιοστόλιτρο, πολλαπλασιάστε τον με το μέγεθος του πακέτου.  Ο υπολογισμός ποσότητας μαγιάς το χρησιμοποιεί για να βρει πόσα πακέτα χρειάζεστε.  Αφήστε το κενό αν δεν είναι γνωστό.</translation>
     </message>
 </context>
 </TS>

@@ -83,29 +83,29 @@ Birimleri seçmek için sağ tıklayın.</translation>
     <message>
         <source>line %1, %2: %3</source>
         <extracomment>%1 is a line number. %2 and %3 are the names of XML tags.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">satır %1, %2: %3</translation>
     </message>
     <message>
         <source>line %1, %2 “%3”: %4</source>
         <extracomment>%1 is a line number. %2 and %4 are the names of XML tags. %3 is, eg, the name of a hop.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">satır %1, %2 “%3”: %4</translation>
     </message>
     <message>
         <source>Some values in the file do not look right, so have been changed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dosyadaki bazı değerler doğru görünmediğinden değiştirildi</translation>
     </message>
     <message>
         <source>Some values in the file are not valid, so have been ignored</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dosyadaki bazı değerler geçerli olmadığından yok sayıldı</translation>
     </message>
     <message>
         <source>Unnamed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Adsız</translation>
     </message>
     <message>
         <source>%1 packet(s)</source>
         <extracomment>Eg &quot;1 → 1 packet(s)&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 paket</translation>
     </message>
 </context>
 <context>
@@ -302,15 +302,15 @@ Birimleri seçmek için sağ tıklayın.</translation>
     </message>
     <message>
         <source>Total Grain Bill</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Toplam Tahıl</translation>
     </message>
     <message>
         <source>Grain in Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mayşedeki Tahıl</translation>
     </message>
     <message>
         <source>Total Hops</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Toplam Şerbetçiotu</translation>
     </message>
     <message>
         <source>Total Mash Water</source>
@@ -635,50 +635,50 @@ Birimleri seçmek için sağ tıklayın.</translation>
     </message>
     <message>
         <source>Planned ABV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Planlanan ABV</translation>
     </message>
     <message>
         <source>Projected Top-Up Water (Pre-Fermentation)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Öngörülen Takviye Su (Fermantasyon Öncesi)</translation>
     </message>
     <message>
         <source>Projected Top-Up Water (Pre-Boil)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Öngörülen Takviye Su (Kaynatma Öncesi)</translation>
     </message>
     <message>
         <source>Top-Up Water (Pre-Fermentation)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Takviye Su (Fermantasyon Öncesi)</translation>
     </message>
     <message>
         <source>Top-Up Water (Pre-Boil)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Takviye Su (Kaynatma Öncesi)</translation>
     </message>
     <message>
         <source>Grain to Kettle Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tahıldan Kazana Verim</translation>
     </message>
     <message>
         <source>Projected Brewhouse Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Öngörülen Bira Evi Verimi</translation>
     </message>
     <message>
         <source>This is an all-extract or predominantly-extract brew, so brewhouse efficiency isn&apos;t a meaningful measure.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bu, tamamen veya ağırlıklı olarak ekstrakt ile yapılan bir demleme olduğundan bira evi verimi anlamlı bir ölçü değildir.</translation>
     </message>
 </context>
 <context>
     <name>BrewLogWidget</name>
     <message>
         <source>Lower than expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beklenenden düşük.</translation>
     </message>
     <message>
         <source>As expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beklendiği gibi.</translation>
     </message>
     <message>
         <source>Higher than expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beklenenden yüksek.</translation>
     </message>
     <message>
         <source>N/A</source>
@@ -696,31 +696,31 @@ Birimleri seçmek için sağ tıklayın.</translation>
     <name>BrewReadyBeersTableModel</name>
     <message>
         <source>Can&apos;t tell</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Belirlenemiyor</translation>
     </message>
     <message>
         <source>Missing ingredients</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eksik malzemeler</translation>
     </message>
     <message>
         <source>Uses stock past best before date: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Son kullanma tarihi geçmiş stok kullanıyor: %1</translation>
     </message>
     <message>
         <source>Waiting for orders: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sipariş bekleniyor: %1</translation>
     </message>
     <message>
         <source>Stock measured differently from recipe: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Stok, reçetedekinden farklı şekilde ölçülüyor: %1</translation>
     </message>
     <message>
         <source>%1: buy %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1: %2 satın alın</translation>
     </message>
     <message>
         <source>Some of the stock needed is past its best before date.  If you don&apos;t want to use it, you can mark it as disposed of in the inventory.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gereken stokun bir kısmının son kullanma tarihi geçmiş.  Kullanmak istemiyorsanız stokta atıldı olarak işaretleyebilirsiniz.</translation>
     </message>
     <message>
         <source>Recipe</source>
@@ -728,11 +728,11 @@ Birimleri seçmek için sağ tıklayın.</translation>
     </message>
     <message>
         <source>Style</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Stil</translation>
     </message>
     <message>
         <source>Missing Ingredients</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eksik Malzemeler</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -746,12 +746,12 @@ Birimleri seçmek için sağ tıklayın.</translation>
     <message>
         <source>When orders arrive</source>
         <extracomment>Answer to &quot;Brew-Ready?&quot; when there will be enough of everything in stock once orders arrive</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Siparişler gelince</translation>
     </message>
     <message>
         <source>?</source>
         <extracomment>Answer to &quot;Brew-Ready?&quot; when we can&apos;t tell if there&apos;s enough because stock is measured differently</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">?</translation>
     </message>
     <message>
         <source>No</source>
@@ -760,36 +760,36 @@ Birimleri seçmek için sağ tıklayın.</translation>
     </message>
     <message>
         <source>Brew-ready</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Demlenmeye hazır</translation>
     </message>
     <message>
         <source>Brew-ready once orders arrive</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Siparişler gelince demlenmeye hazır</translation>
     </message>
     <message>
         <source>There is enough of every ingredient in stock.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Stokta her malzemeden yeterince var.</translation>
     </message>
     <message>
         <source>There will be enough of every ingredient in stock once the orders you have placed arrive.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Verdiğiniz siparişler geldiğinde stokta her malzemeden yeterince olacak.</translation>
     </message>
     <message>
         <source>Can&apos;t tell, because stock of some ingredients is measured differently from the recipe (eg by volume rather than by weight).  See Notes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bazı malzemelerin stoku reçetedekinden farklı şekilde ölçüldüğü için (ör. ağırlık yerine hacimle) belirlenemiyor.  Notlar bölümüne bakın.</translation>
     </message>
     <message>
         <source>Some ingredients need to be bought.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bazı malzemelerin satın alınması gerekiyor.</translation>
     </message>
     <message>
         <source>Brew-Ready?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Demlenmeye Hazır mı?</translation>
     </message>
     <message>
         <source># Missing</source>
         <extracomment>Column heading for the number of ingredients missing. &quot;#&quot; is short for &quot;Number&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eksik Sayısı</translation>
     </message>
 </context>
 <context>
@@ -1003,23 +1003,23 @@ Birimleri seçmek için sağ tıklayın.</translation>
     </message>
     <message>
         <source>%1 records differ</source>
-        <translation type="unfinished">%1 kayıtları farklı</translation>
+        <translation type="obsolete">%1 kayıtları farklı</translation>
     </message>
     <message numerus="yes">
         <source>WARNING: %1 records to be merged have %n difference(s).  Do you want to merge anyway?</source>
         <comment>0</comment>
-        <translation type="unfinished">
+        <translation type="obsolete">
             <numerusform>UYARI: Birleştirilecek %1 kayıtları arasında %n fark var.  Yine de birleştirmek istiyor musunuz?</numerusform>
         </translation>
     </message>
     <message>
         <source>Attempt to merge %1 %2 records? (NOTE: &lt;b&gt;This action cannot be undone!&lt;/b&gt;  It is intended for use where the records are identical or as near as makes no difference.  Use on non-identical records risks data loss.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Please make sure you have a backup of your database file before using this function!&lt;/b&gt;</source>
-        <translation type="unfinished">%1 %2 kayıt birleştirilmeye çalışılsın mı? (NOT: &lt;b&gt;Bu işlem geri alınamaz!&lt;/b&gt;  Kayıtların aynı ya da neredeyse aynı olduğu durumlarda kullanılmak içindir.  Aynı olmayan kayıtlarda kullanılması veri kaybı riski taşır.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Lütfen bu işlevi kullanmadan önce veritabanı dosyanızın yedeğini aldığınızdan emin olun!&lt;/b&gt;</translation>
+        <translation type="obsolete">%1 %2 kayıt birleştirilmeye çalışılsın mı? (NOT: &lt;b&gt;Bu işlem geri alınamaz!&lt;/b&gt;  Kayıtların aynı ya da neredeyse aynı olduğu durumlarda kullanılmak içindir.  Aynı olmayan kayıtlarda kullanılması veri kaybı riski taşır.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Lütfen bu işlevi kullanmadan önce veritabanı dosyanızın yedeğini aldığınızdan emin olun!&lt;/b&gt;</translation>
     </message>
     <message numerus="yes">
         <source>%n field(s) differ between %1 #%2 and %1 #%3.  If you continue, %1 #%3 will be deleted and all uses of it will be replaced by %1 #%2.  This &lt;b&gt;cannot&lt;/b&gt; be undone.&lt;br&gt;&lt;br&gt;%4</source>
         <comment>0</comment>
-        <translation type="unfinished">
+        <translation type="obsolete">
             <numerusform>%1 #%2 ile %1 #%3 arasında %n alan farklı.  Devam ederseniz %1 #%3 silinecek ve tüm kullanımları %1 #%2 ile değiştirilecektir.  Bu işlem &lt;b&gt;geri alınamaz&lt;/b&gt;.&lt;br&gt;&lt;br&gt;%4</numerusform>
         </translation>
     </message>
@@ -1117,14 +1117,37 @@ Birimleri seçmek için sağ tıklayın.</translation>
     </message>
     <message>
         <source>Cannot merge locked records</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kilitli kayıtlar birleştirilemez</translation>
     </message>
     <message>
         <source>Merging deletes all but one of the selected records, and locked records cannot be deleted.  So, no more than one of the records can be locked.
 
 The following are locked:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Birleştirme, seçilen kayıtların biri dışında tümünü siler ve kilitli kayıtlar silinemez.  Bu nedenle kayıtlardan en fazla biri kilitli olabilir.
+
+Şunlar kilitli:
+%1</translation>
+    </message>
+    <message>
+        <source>Unsaved changes</source>
+        <translation type="unfinished">Kaydedilmemiş değişiklikler</translation>
+    </message>
+    <message>
+        <source>You have unsaved changes to &quot;%1&quot; in another window.  Please save or cancel them before merging.</source>
+        <translation type="unfinished">Başka bir pencerede &quot;%1&quot; üzerinde kaydedilmemiş değişiklikleriniz var.  Birleştirmeden önce bunları kaydedin veya iptal edin.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The %n selected %1 records are identical.  Merge into one record?  NB: This cannot be undone, and will clear the undo history.</source>
+        <translation type="unfinished">
+            <numerusform>Seçilen %n %1 kaydı birbirinin aynı.  Tek kayıtta birleştirilsin mi?  Not: Bu işlem geri alınamaz ve geri alma geçmişini temizler.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform>%n reçetede kullanılıyor</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -2510,7 +2533,12 @@ Please:
    1. Close %1
    2. Fix the problem with the database (eg the disk might be full, or the database server might not be reachable)
    3. Restart %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 veritabanına bir şey kaydedemedi.  Bu, ekranda gördüklerinizin veritabanında kayıtlı olanlarla eşleşmeyebileceği ve yapacağınız diğer değişikliklerin kaydedilmeyebileceği anlamına gelir.
+
+Lütfen:
+   1. %1 uygulamasını kapatın
+   2. Veritabanı sorununu giderin (ör. disk dolu olabilir veya veritabanı sunucusuna erişilemiyor olabilir)
+   3. %1 uygulamasını yeniden başlatın</translation>
     </message>
     <message>
         <source>Database Failure</source>
@@ -2518,13 +2546,15 @@ Please:
     </message>
     <message>
         <source>Log file may contain more details.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Günlük dosyasında daha fazla ayrıntı olabilir.</translation>
     </message>
     <message>
         <source>Connected to database &quot;%1&quot; OK, but user &quot;%2&quot; does not have permission to create tables in it.
 
 The simplest way to fix this is usually to make &quot;%2&quot; the owner of the database.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&quot;%1&quot; veritabanına bağlanıldı, ancak &quot;%2&quot; kullanıcısının burada tablo oluşturma izni yok.
+
+Bunu düzeltmenin en basit yolu genellikle &quot;%2&quot; kullanıcısını veritabanının sahibi yapmaktır.</translation>
     </message>
 </context>
 <context>
@@ -3694,7 +3724,7 @@ Elinizde galon başına pound başına puan (PPG) cinsinden bir değer varsa öz
     </message>
     <message>
         <source>original gravity (before any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">başlangıç yoğunluğu (takviye su eklenmeden önce)</translation>
     </message>
 </context>
 <context>
@@ -3738,7 +3768,7 @@ Elinizde galon başına pound başına puan (PPG) cinsinden bir değer varsa öz
     <name>IndicateAlwaysOnHand</name>
     <message>
         <source>Assumed always on-hand (ie ignore inventory)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Her zaman elde var sayılır (yani stoku yok say)</translation>
     </message>
 </context>
 <context>
@@ -3764,7 +3794,7 @@ Elinizde galon başına pound başına puan (PPG) cinsinden bir değer varsa öz
     </message>
     <message>
         <source>Assume Always On Hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Her Zaman Elde Var Say</translation>
     </message>
 </context>
 <context>
@@ -4196,63 +4226,63 @@ Yardıma ihtiyacınız varsa lütfen şu adreste bir kayıt açın: %1</translat
     </message>
     <message>
         <source>Calculated volume into fermenter: from mash water, top-up water, boil-off and kettle losses.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fermantöre aktarılan hesaplanan hacim: mayşe suyu, takviye su, buharlaşma ve kazan kayıplarından.</translation>
     </message>
     <message>
         <source>⚠ Less than the stated target for the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">⚠ Reçete için belirtilen hedeften az.</translation>
     </message>
     <message>
         <source>⚠ More than the stated target for the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">⚠ Reçete için belirtilen hedeften fazla.</translation>
     </message>
     <message>
         <source>Check pre-boil volume, top-up water and mash water.  (Auto-Adjust in Mash Editor sets mash water to give pre-boil volume.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kaynatma öncesi hacmi, takviye suyu ve mayşe suyunu kontrol edin.  (Mayşe Düzenleyicisindeki Otomatik Ayarla, mayşe suyunu kaynatma öncesi hacmi verecek şekilde ayarlar.)</translation>
     </message>
     <message>
         <source>Check pre-boil volume and top-up water.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kaynatma öncesi hacmi ve takviye suyu kontrol edin.</translation>
     </message>
     <message>
         <source>%1 at %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1, %2</translation>
     </message>
     <message>
         <source>Strike water: %1 (suggested: %2)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">İlk mayşe suyu: %1 (önerilen: %2)</translation>
     </message>
     <message>
         <source>Strike water: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">İlk mayşe suyu: %1</translation>
     </message>
     <message>
         <source>Suggested strike water: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Önerilen ilk mayşe suyu: %1</translation>
     </message>
     <message>
         <source>The water for the first step of the mash.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mayşenin ilk adımı için kullanılan su.</translation>
     </message>
     <message>
         <source>The suggestion is based on the grain, equipment and mash thickness.  To use it, click Auto-Adjust in the Mash Editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Öneri; tahıla, ekipmana ve mayşe kıvamına dayanır.  Kullanmak için Mayşe Düzenleyicisinde Otomatik Ayarla düğmesine tıklayın.</translation>
     </message>
     <message>
         <source>Total: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Toplam: %1</translation>
     </message>
     <message>
         <source>Change Pre-Fermentation Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fermantasyon Öncesi Takviyeyi Değiştir</translation>
     </message>
     <message>
         <source>Change Pre-Boil Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kaynatma Öncesi Takviyeyi Değiştir</translation>
     </message>
     <message>
         <source>Change Brewhouse Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bira Evi Verimini Değiştir</translation>
     </message>
 </context>
 <context>
@@ -4739,6 +4769,69 @@ Başka hiçbir şeyi etkilemeden bunu yapabilmek için bu mayşenin o reçeteye 
     </message>
 </context>
 <context>
+    <name>MergeDialog</name>
+    <message>
+        <source>Merged</source>
+        <translation type="unfinished">Birleştirilmiş</translation>
+    </message>
+    <message numerus="yes">
+        <source>Will be used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform>%n reçetede kullanılacak</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>
+Double-click to edit text fields</source>
+        <translation type="unfinished">
+Metin alanlarını düzenlemek için çift tıklayın</translation>
+    </message>
+    <message>
+        <source>I am sure I want to do this</source>
+        <translation type="unfinished">Bunu yapmak istediğimden eminim</translation>
+    </message>
+    <message>
+        <source>%1 of %2 fields differ between the two %3 records below.</source>
+        <translation type="unfinished">Aşağıdaki iki %3 kaydı arasında %2 alandan %1 tanesi farklı.</translation>
+    </message>
+    <message>
+        <source>%1 of %2 fields differ between the %3 %4 records below.</source>
+        <translation type="unfinished">Aşağıdaki %3 %4 kaydı arasında %2 alandan %1 tanesi farklı.</translation>
+    </message>
+    <message>
+        <source>In each row, choose which value to use.</source>
+        <translation type="unfinished">Her satırda hangi değerin kullanılacağını seçin.</translation>
+    </message>
+    <message>
+        <source>As the first record is locked, its values will be used.</source>
+        <translation type="unfinished">İlk kayıt kilitli olduğundan onun değerleri kullanılacak.</translation>
+    </message>
+    <message>
+        <source>NB: &lt;b&gt;Once done, this merge cannot be undone&lt;/b&gt;, and nor can any prior changes.  Please make sure you have a backup of your database first.</source>
+        <translation type="unfinished">Not: &lt;b&gt;Bu birleştirme yapıldıktan sonra geri alınamaz&lt;/b&gt;; önceki değişiklikler de geri alınamaz.  Lütfen önce veritabanınızın yedeği olduğundan emin olun.</translation>
+    </message>
+    <message>
+        <source>Choose All</source>
+        <translation type="unfinished">Tümünü Seç</translation>
+    </message>
+    <message>
+        <source>Use Both</source>
+        <translation type="unfinished">İkisini de Kullan</translation>
+    </message>
+    <message>
+        <source>Use All</source>
+        <translation type="unfinished">Tümünü Kullan</translation>
+    </message>
+    <message>
+        <source>Join together the text from all the records</source>
+        <translation type="unfinished">Tüm kayıtlardaki metni birleştir</translation>
+    </message>
+    <message>
+        <source>Merge</source>
+        <translation type="unfinished">Birleştir</translation>
+    </message>
+</context>
+<context>
     <name>Misc</name>
     <message>
         <source>Spice</source>
@@ -5041,7 +5134,7 @@ Başka hiçbir şeyi etkilemeden bunu yapabilmek için bu mayşenin o reçeteye 
     </message>
     <message>
         <source>With this volume, there would not be any wort left to go into the fermenter after the boil.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bu hacimle, kaynatmadan sonra fermantöre aktarılacak şıra kalmaz.</translation>
     </message>
 </context>
 <context>
@@ -5160,11 +5253,11 @@ Başka hiçbir şeyi etkilemeden bunu yapabilmek için bu mayşenin o reçeteye 
     </message>
     <message>
         <source>The boiling point of water should be between %1 and %2, so has not been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Suyun kaynama noktası %1 ile %2 arasında olmalıdır, bu nedenle değiştirilmedi.</translation>
     </message>
     <message>
         <source>Please test the database connection before saving, or click Cancel to discard your changes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lütfen kaydetmeden önce veritabanı bağlantısını test edin veya değişikliklerinizden vazgeçmek için İptal düğmesine tıklayın.</translation>
     </message>
     <message>
         <source>Data transfer failed.
@@ -5174,7 +5267,13 @@ Başka hiçbir şeyi etkilemeden bunu yapabilmek için bu mayşenin o reçeteye 
 %2 will carry on using your current database, and your settings have not been changed.  You can either fix the problem and try again, or click Cancel.
 
 There may be more details in the log file, in %3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Veri aktarımı başarısız oldu.
+
+%1
+
+%2 mevcut veritabanınızı kullanmaya devam edecek ve ayarlarınız değiştirilmedi.  Sorunu giderip yeniden deneyebilir veya İptal düğmesine tıklayabilirsiniz.
+
+Günlük dosyasında daha fazla ayrıntı olabilir: %3</translation>
     </message>
     <message>
         <source>No Database</source>
@@ -5245,7 +5344,7 @@ There may be more details in the log file, in %3</source>
     <message numerus="yes">
         <source>With %1, that is %n packet(s).</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>%1 ile bu, %n paket eder.</numerusform>
         </translation>
     </message>
 </context>
@@ -6677,39 +6776,43 @@ Program şimdi kapanacak.</translation>
         <source>There is already a database in %1.
 
 If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please move or rename that file first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 konumunda zaten bir veritabanı var.
+
+Oradaki verileri kullanmak istiyorsanız yeniden deneyin ve verilerinizi aktarma sorusuna Hayır deyin.  Aksi takdirde lütfen önce o dosyayı taşıyın veya yeniden adlandırın.</translation>
     </message>
     <message>
         <source>Database &quot;%1&quot; already contains %2 tables (perhaps from an earlier attempt to transfer your data).
 
 If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please use an empty database.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&quot;%1&quot; veritabanında zaten %2 tablo var (belki de verilerinizi aktarmaya yönelik önceki bir denemeden).
+
+Oradaki verileri kullanmak istiyorsanız yeniden deneyin ve verilerinizi aktarma sorusuna Hayır deyin.  Aksi takdirde lütfen boş bir veritabanı kullanın.</translation>
     </message>
     <message>
         <source>Could not open file %1 for reading: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 dosyası okumak için açılamadı: %2</translation>
     </message>
     <message>
         <source>This is not a BeerXML file.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bu bir BeerXML dosyası değil.</translation>
     </message>
     <message>
         <source>The value %1 for &quot;%2&quot; in %3 cannot be read in.  It should be a whole number between %4 and %5.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%3 içindeki &quot;%2&quot; için %1 değeri okunamıyor.  %4 ile %5 arasında bir tam sayı olmalıdır.</translation>
     </message>
     <message numerus="yes">
         <source>and %n more error(s) (see log file)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>ve %n hata daha (günlük dosyasına bakın)</numerusform>
         </translation>
     </message>
     <message>
         <source>Flag</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mantıksal değer</translation>
     </message>
     <message>
         <source>Burch&apos;s approximation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Burch yaklaşımı</translation>
     </message>
 </context>
 <context>
@@ -7320,35 +7423,35 @@ Fermantör ile paketleme arasında yaklaşık %1 kayıp öngörün (kuru şerbet
     </message>
     <message>
         <source>Total Fermentables</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Toplam Fermente Edilebilir</translation>
     </message>
     <message>
         <source>At the end of the boil, you should have %1 wort, with a gravity of %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kaynatmanın sonunda %2 yoğunluğunda %1 şıranız olmalı.</translation>
     </message>
     <message>
         <source>You should now have %1 wort, with a gravity of %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Şimdi %2 yoğunluğunda %1 şıranız olmalı.</translation>
     </message>
     <message>
         <source> (This will be %1 once extract and/or sugar is added.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"> (Ekstrakt ve/veya şeker eklendiğinde %1 olacaktır.)</translation>
     </message>
     <message>
         <source>End-of-Boil Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kaynatma Sonu Yoğunluğu</translation>
     </message>
     <message>
         <source>Percentage reverse-osmosis water in top-up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Takviye sudaki ters ozmoz suyu yüzdesi</translation>
     </message>
     <message>
         <source>Pre-Fermentation Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fermantasyon Öncesi Takviye Su</translation>
     </message>
     <message>
         <source>Pre-Boil Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kaynatma Öncesi Takviye Su</translation>
     </message>
     <message>
         <source>Brewhouse Efficiency</source>
@@ -7356,7 +7459,7 @@ Fermantör ile paketleme arasında yaklaşık %1 kayıp öngörün (kuru şerbet
     </message>
     <message>
         <source>The percentage of the grain&apos;s potential sugar that ends up in the fermenter.  This allows for everything lost on the way there (eg in the mash tun and the kettle).  Extract, sugar, honey, etc are not included.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tahıldaki potansiyel şekerin fermantöre ulaşan yüzdesi.  Yol boyunca kaybedilen her şeyi (ör. mayşe kazanında ve kaynatma kazanında) hesaba katar.  Ekstrakt, şeker, bal vb. dahil değildir.</translation>
     </message>
 </context>
 <context>
@@ -7895,23 +7998,23 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>Grain in mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mayşedeki tahıl</translation>
     </message>
     <message>
         <source>Total:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Toplam:</translation>
     </message>
     <message>
         <source>Grain in mash:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mayşedeki tahıl:</translation>
     </message>
     <message>
         <source>Total water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Toplam su</translation>
     </message>
     <message>
         <source>Total water:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Toplam su:</translation>
     </message>
 </context>
 <context>
@@ -7978,40 +8081,40 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     <message numerus="yes">
         <source>%n recipe(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>%n reçete</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n snapshot(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>%n anlık görüntü</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n brew log(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>%n demleme kaydı</numerusform>
         </translation>
     </message>
     <message>
         <source>%1 and %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ve %2</translation>
     </message>
     <message>
         <source>%1, %2 and %3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1, %2 ve %3</translation>
     </message>
     <message>
         <source>Deleting this recipe also deletes %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bu reçete silindiğinde şunlar da silinir: %1.</translation>
     </message>
     <message>
         <source>Deleting this folder also deletes %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bu klasör silindiğinde şunlar da silinir: %1.</translation>
     </message>
     <message>
         <source>%1 (%2 dry hop)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 (%2 kuru şerbetçiotu)</translation>
     </message>
 </context>
 <context>
@@ -8134,11 +8237,11 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>The recipe will be scaled to match the batch size of the selected equipment and the new brewhouse efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Reçete, seçilen ekipmanın parti boyutuna ve yeni bira evi verimine göre ölçeklenecek</translation>
     </message>
     <message>
         <source>New Brewhouse Efficiency (%)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Yeni Bira Evi Verimi (%)</translation>
     </message>
 </context>
 <context>
@@ -8153,7 +8256,7 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>This wizard will help you scale a recipe to another batch size and/or brewhouse efficiency.  Select the equipment that has the new batch size, enter the new brewhouse efficiency, and the wizard will scale the recipe ingredients automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bu sihirbaz, bir reçeteyi başka bir parti boyutuna ve/veya bira evi verimine göre ölçeklemenize yardımcı olur.  Yeni parti boyutuna sahip ekipmanı seçin ve yeni bira evi verimini girin; sihirbaz reçete malzemelerini otomatik olarak ölçekler.</translation>
     </message>
 </context>
 <context>
@@ -8180,7 +8283,7 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>Brewhouse efficiency needs to be more than 0% and no more than 100%.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bira evi verimi yüzde 0&apos;dan büyük ve en fazla yüzde 100 olmalıdır.</translation>
     </message>
 </context>
 <context>
@@ -8354,19 +8457,19 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>Includes stock of %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Şunun stokunu içerir: %1</translation>
     </message>
     <message>
         <source>Always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Her zaman elde var</translation>
     </message>
     <message>
         <source>This ingredient is set to &quot;Assume always on hand&quot;, so we don&apos;t track stock of it and assume you always have enough.  You can change this in the ingredient editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bu malzeme &quot;Her zaman elde var say&quot; olarak ayarlandığından stokunu takip etmiyor ve her zaman yeterince olduğunu varsayıyoruz.  Bunu malzeme düzenleyicisinde değiştirebilirsiniz.</translation>
     </message>
     <message>
         <source>Matching ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Malzemeler ada göre eşleştiriliyor</translation>
     </message>
 </context>
 <context>
@@ -9001,25 +9104,25 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>Locked: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kilitli: %1</translation>
     </message>
     <message>
         <source>Used in recipes: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Reçetelerde kullanılıyor: %1</translation>
     </message>
     <message>
         <source>Cannot delete this folder, as the following cannot be deleted:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bu klasör silinemez, çünkü aşağıdakiler silinemez:</translation>
     </message>
     <message numerus="yes">
         <source>%1 and %n other(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>%1 ve %n tane daha</numerusform>
         </translation>
     </message>
     <message>
         <source>Cannot delete folder</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Klasör silinemez</translation>
     </message>
 </context>
 <context>
@@ -9326,11 +9429,11 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>The recipe has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor) or, if there isn&apos;t one, set the pre-boil volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Reçetede su yok, bu nedenle tuz eklenecek bir şey de yok.  Önce mayşeyi ayarlayın (ör. mayşe düzenleyicisindeki Otomatik Ayarla ile) veya mayşe yoksa kaynatma öncesi hacmi girin.</translation>
     </message>
     <message>
         <source>There is no mash, so the salts go in the kettle.  Any minerals already in malt extract are not included, as manufacturers don&apos;t usually say what they are.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mayşe olmadığından tuzlar kazana eklenir.  Üreticiler genellikle belirtmediği için malt ekstraktında zaten bulunan mineraller dahil değildir.</translation>
     </message>
 </context>
 <context>
@@ -9621,11 +9724,11 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>Wheat</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Buğday</translation>
     </message>
     <message>
         <source>Cells Per Packet (Billions)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Paket Başına Hücre (Milyar)</translation>
     </message>
 </context>
 <context>
@@ -10049,78 +10152,78 @@ Diğer acılık bileşiklerinden (çoğunlukla okside alfa asitler) %L1 IBU</tra
     </message>
     <message>
         <source>Gravity of the wort in the kettle before the boil (after adding any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kaynatmadan önce kazandaki şıranın yoğunluğu (varsa takviye su eklendikten sonra)</translation>
     </message>
     <message>
         <source>Volume of wort in the kettle before the boil (including any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kaynatmadan önce kazandaki şıra hacmi (varsa takviye su dahil)</translation>
     </message>
     <message>
         <source>Pre-boil top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kaynatma öncesi takviye su</translation>
     </message>
     <message>
         <source>Water added after the mash and before the boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mayşeden sonra ve kaynatmadan önce eklenen su</translation>
     </message>
     <message>
         <source>Gravity of the wort in the fermenter (after adding any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fermantördeki şıranın yoğunluğu (varsa takviye su eklendikten sonra)</translation>
     </message>
     <message>
         <source>Volume of wort in the kettle after the boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kaynatmadan sonra kazandaki şıra hacmi</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fermantasyon öncesi takviye su</translation>
     </message>
     <message>
         <source>Water added after the boil and before fermentation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kaynatmadan sonra ve fermantasyondan önce eklenen su</translation>
     </message>
     <message>
         <source>Volume of wort in the fermenter (including any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fermantördeki şıra hacmi (varsa takviye su dahil)</translation>
     </message>
     <message>
         <source>Expected ABV, based on recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Reçeteye göre beklenen ABV</translation>
     </message>
     <message>
         <source>Recipe ABV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Reçete ABV&apos;si</translation>
     </message>
     <message>
         <source>Projected ABV, based on measured OG and the attenuation expected from the recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ölçülen OG ve reçeteden beklenen attenüasyona göre öngörülen ABV</translation>
     </message>
 </context>
 <context>
     <name>brewReadyBeersWindow</name>
     <message>
         <source>Brew-Ready Beers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Demlenmeye Hazır Biralar</translation>
     </message>
     <message>
         <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aynı ada sahip diğer malzemelerin stokunu say (ör. &quot;Cascade (2)&quot; stoku &quot;Cascade&quot; için sayılır).  Dosyalardan içe aktarılan reçeteler malzemelerin kendi kopyalarını kullandığında işe yarar.</translation>
     </message>
     <message>
         <source>Match ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Malzemeleri ada göre eşleştir</translation>
     </message>
     <message>
         <source>Double-click a recipe to open it on its Stock Check tab.  To have an ingredient always treated as in stock, tick &quot;Assume always on hand&quot; in its editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bir reçeteyi Stok Kontrolü sekmesinde açmak için çift tıklayın.  Bir malzemenin her zaman stokta sayılması için düzenleyicisinde &quot;Her zaman elde var say&quot; seçeneğini işaretleyin.</translation>
     </message>
     <message>
         <source>Brew-Ready = recipes that can be brewed with stock on hand.  Other recipes show how many ingredients are missing.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Demlenmeye Hazır = eldeki stokla demlenebilecek reçeteler.  Diğer reçetelerde kaç malzemenin eksik olduğu gösterilir.</translation>
     </message>
     <message>
         <source>Double-click a recipe to open it on its Stock Check tab.  Click a column heading to sort by that column.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bir reçeteyi Stok Kontrolü sekmesinde açmak için çift tıklayın.  Bir sütuna göre sıralamak için sütun başlığına tıklayın.</translation>
     </message>
 </context>
 <context>
@@ -10501,7 +10604,7 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>How much bitterness you get from hops with this equipment, as a percentage of what the IBU formula predicts.  This should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.  You can also use it to fine-tune the calculated IBUs if you know (eg from lab measurements) that they are too high or too low for your brewery.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bu ekipmanla şerbetçiotundan elde ettiğiniz acılığın, IBU formülünün öngördüğü değere oranı (yüzde).  20 galondan küçük partiler için yüzde 100 olmalıdır, ancak çok büyük parti ekipmanlarında daha yüksek (yüzde 200 veya üzeri) olabilir.  Hesaplanan IBU değerlerinin bira eviniz için çok yüksek veya çok düşük olduğunu biliyorsanız (ör. laboratuvar ölçümlerinden) bunları ince ayarlamak için de kullanabilirsiniz.</translation>
     </message>
 </context>
 <context>
@@ -10764,11 +10867,11 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Her zaman elde var say</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elinizde bu malzemeden her zaman yeterince varsa ve stokunu takip etmeye gerek yoksa işaretleyin (ör. her zaman bolca bulunan su tuzları).  O zaman Stok Kontrolü sekmesi ve &quot;Demlenmeye Hazır Biralar&quot; penceresi bunu satın almanız gerektiğini hiçbir zaman söylemez.</translation>
     </message>
 </context>
 <context>
@@ -11197,11 +11300,11 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Her zaman elde var say</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elinizde bu malzemeden her zaman yeterince varsa ve stokunu takip etmeye gerek yoksa işaretleyin (ör. her zaman bolca bulunan su tuzları).  O zaman Stok Kontrolü sekmesi ve &quot;Demlenmeye Hazır Biralar&quot; penceresi bunu satın almanız gerektiğini hiçbir zaman söylemez.</translation>
     </message>
 </context>
 <context>
@@ -11830,80 +11933,81 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Into fermenter:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fermantöre:</translation>
     </message>
     <message>
         <source>The beer you can expect to package: the target volume, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Paketlemeyi bekleyebileceğiniz bira: hedef hacimden, fermantörde (kuru şerbetçiotlarında kalanlar dahil) ve varsa olgunlaştırma veya paketleme kabında kalanlar çıkarıldığında kalan miktar</translation>
     </message>
     <message>
         <source>Into bottles/kegs:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Şişelere/fıçılara:</translation>
     </message>
     <message>
         <source>Volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fermantörde olmasını istediğiniz hacim.  OG, IBU ve renk buna göre hesaplanır</translation>
     </message>
     <message>
         <source>How much beer you can expect to package.
 (Target volume minus what&apos;s left in the fermenter and in any aging/packaging vessels.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ne kadar bira paketlemeyi bekleyebileceğiniz.
+(Hedef hacimden, fermantörde ve varsa olgunlaştırma/paketleme kaplarında kalanlar çıkarılır.)</translation>
     </message>
     <message>
         <source>Brew-Ready Beers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Demlenmeye Hazır Biralar</translation>
     </message>
     <message>
         <source>Brew-Ready Beers: recipes for the ingredients you have on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Demlenmeye Hazır Biralar: elinizdeki malzemelere uygun reçeteler</translation>
     </message>
     <message>
         <source>Total Grain Bill</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Toplam Tahıl</translation>
     </message>
     <message>
         <source>Total weight of everything on the Fermentables tab below, including any sugars and extracts</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Şekerler ve ekstraktlar dahil, aşağıdaki Fermente Edilebilirler sekmesindeki her şeyin toplam ağırlığı</translation>
     </message>
     <message>
         <source>Grain in Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mayşedeki Tahıl</translation>
     </message>
     <message>
         <source>Weight of grain in the mash, including flaked cereals, rice hulls, etc, but not sugars and extracts.  This is what the mash water is worked out from</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mayşedeki tahılın ağırlığı; tahıl gevrekleri, pirinç kabuğu vb. dahil, şekerler ve ekstraktlar hariç.  Mayşe suyu buna göre hesaplanır</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fermantasyon öncesi takviye su</translation>
     </message>
     <message>
         <source>Water added between boil and fermentation to make up the batch size.  Blank means none.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Parti boyutuna ulaşmak için kaynatma ile fermantasyon arasında eklenen su.  Boş bırakılırsa su eklenmez.</translation>
     </message>
     <message>
         <source>Pre-boil top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kaynatma öncesi takviye su</translation>
     </message>
     <message>
         <source>Water added between mash (if any) and boil.  Blank means none (or enough to give the pre-boil volume for a recipe without a mash).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mayşe (varsa) ile kaynatma arasında eklenen su.  Boş bırakılırsa su eklenmez (veya mayşesiz bir reçetede kaynatma öncesi hacme ulaşacak kadar eklenir).</translation>
     </message>
     <message>
         <source>Pre-Boil SG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kaynatma Öncesi SG</translation>
     </message>
     <message>
         <source>End-of-Boil SG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kaynatma Sonu SG</translation>
     </message>
     <message>
         <source>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kaynatmanın sonunda kazandaki şıranın yoğunluğu.  Daha sonra eklenen su ve/veya şeker nedeniyle OG ile aynı değildir</translation>
     </message>
     <message>
         <source>Brewhouse Efficienc&amp;y</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bira Evi &amp;Verimi</translation>
     </message>
 </context>
 <context>
@@ -12057,7 +12161,7 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>This is an old setting that still works, but might be retired in a future version of the software.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bu, hâlâ çalışan eski bir ayardır, ancak yazılımın gelecekteki bir sürümünde kaldırılabilir.</translation>
     </message>
 </context>
 <context>
@@ -12275,11 +12379,11 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Her zaman elde var say</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elinizde bu malzemeden her zaman yeterince varsa ve stokunu takip etmeye gerek yoksa işaretleyin (ör. her zaman bolca bulunan su tuzları).  O zaman Stok Kontrolü sekmesi ve &quot;Demlenmeye Hazır Biralar&quot; penceresi bunu satın almanız gerektiğini hiçbir zaman söylemez.</translation>
     </message>
 </context>
 <context>
@@ -12390,63 +12494,63 @@ Sekmeleri</translation>
     </message>
     <message>
         <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beklediğiniz verimin üstüne çıkar veya altında kalırsanız bu araç, OG değerini düzeltmenize yardımcı olur.</translation>
     </message>
     <message>
         <source>Take the gravity and volume after adding any pre-boil top-up water, and after stirring it in well.  The tool allows for what the boil evaporates, for wort left behind in the kettle, and for any extract or sugar in the recipe that you have not added yet.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Yoğunluğu ve hacmi, varsa kaynatma öncesi takviye suyu ekleyip iyice karıştırdıktan sonra ölçün.  Araç; kaynatma sırasındaki buharlaşmayı, kazanda kalan şırayı ve reçetede olup henüz eklemediğiniz ekstrakt veya şekeri hesaba katar.</translation>
     </message>
     <message>
         <source>Measured pre-boil volume (including any pre-boil top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ölçülen kaynatma öncesi hacim (varsa kaynatma öncesi takviye su dahil)</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fermantasyon öncesi takviye su</translation>
     </message>
     <message>
         <source>Water you are planning to add after the boil and before fermentation.  From current recipe, but you can change it here</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kaynatmadan sonra ve fermantasyondan önce eklemeyi planladığınız su.  Geçerli reçeteden alınır, ancak burada değiştirebilirsiniz</translation>
     </message>
     <message>
         <source>End-of-Boil Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kaynatma Sonu Yoğunluğu</translation>
     </message>
     <message>
         <source>What the gravity in the kettle should be at the end of the boil, before adding the pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fermantasyon öncesi takviye su eklenmeden önce, kaynatmanın sonunda kazandaki yoğunluğun olması gereken değeri</translation>
     </message>
     <message>
         <source>Estimated amount of wort in the fermenter after correction</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Düzeltmeden sonra fermantördeki tahmini şıra miktarı</translation>
     </message>
     <message>
         <source>Remedy: Change Pre-Fermentation Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Çözüm: Fermantasyon Öncesi Takviye Suyu Değiştirin</translation>
     </message>
     <message>
         <source>Total to Add</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eklenecek Toplam</translation>
     </message>
     <message>
         <source>Amount of water to add before fermentation, instead of what you had planned</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Planladığınız miktar yerine fermantasyondan önce eklenecek su miktarı</translation>
     </message>
     <message>
         <source>Amount of Sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Şeker Miktarı</translation>
     </message>
     <message>
         <source>Amount of table sugar (sucrose) to add to the boil, if not using DME</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">DME kullanmıyorsanız kaynatmaya eklenecek sofra şekeri (sükroz) miktarı</translation>
     </message>
     <message>
         <source>OR Amount of DME</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">VEYA DME Miktarı</translation>
     </message>
     <message>
         <source>Amount of dry malt extract to add to the boil, if not using sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Şeker kullanmıyorsanız kaynatmaya eklenecek kuru malt ekstraktı (DME) miktarı</translation>
     </message>
 </context>
 <context>
@@ -12741,7 +12845,7 @@ Ateş kapatıldıktan sonra eklenen şerbetçiotları (ör. whirlpool) için yal
     </message>
     <message>
         <source>Location</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Konum</translation>
     </message>
     <message>
         <source>Boiling Point of Water</source>
@@ -12749,7 +12853,7 @@ Ateş kapatıldıktan sonra eklenen şerbetçiotları (ör. whirlpool) için yal
     </message>
     <message>
         <source>The temperature at which water boils where you brew.  This is 100°C (212°F) at sea level, but is about 1°C (1.8°F) lower for every 300 m (1,000 ft) above that.  It limits how hot your mash water can be, and, in the SMPH formula, affects how much bitterness you get from hops in the boil.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Demleme yaptığınız yerde suyun kaynadığı sıcaklık.  Deniz seviyesinde 100°C&apos;dir (212°F), ancak her 300 m (1.000 ft) yükseklikte yaklaşık 1°C (1,8°F) düşer.  Mayşe suyunuzun ne kadar sıcak olabileceğini sınırlar ve SMPH formülünde, kaynatma sırasında şerbetçiotundan ne kadar acılık elde ettiğinizi etkiler.</translation>
     </message>
     <message>
         <source>&lt;qt&gt;
@@ -12759,7 +12863,13 @@ Ateş kapatıldıktan sonra eklenen şerbetçiotları (ör. whirlpool) için yal
   &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
   provide a translation&lt;/a&gt; so that your friends can use Brewken!
 &lt;/qt&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&lt;qt&gt;
+   &lt;b&gt;Başka bir dil biliyor musunuz?&lt;/b&gt;
+   &lt;br&gt;&lt;br&gt;
+   Ya da bir çeviriyi geliştirmek ister misiniz? Bize yardımcı olun ve
+  &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
+  bir çeviri sağlayın&lt;/a&gt;; böylece arkadaşlarınız da Brewken kullanabilsin!
+&lt;/qt&gt;</translation>
     </message>
     <message>
         <source>How bitterness (IBUs) is estimated from the recipe&apos;s hop additions.
@@ -12773,7 +12883,17 @@ Ateş kapatıldıktan sonra eklenen şerbetçiotları (ör. whirlpool) için yal
  • Mosher: separate utilization tables for whole hops and pellets, based on boil time and wort gravity.
  • Burch: 5% below 15 minutes, 10% from 15 to below 45 minutes, then a jump to 29% at 45 minutes; 5% for dry hops.
 Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels, SMPH and Mosher, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Reçetedeki şerbetçiotu eklemelerinden acılığın (IBU) nasıl tahmin edildiği.
+ • Tinseth: en yaygın kullanılan formül.  Kaynatma süresini ve şıra yoğunluğunu hesaba katar.
+ • Rager: daha eski; genellikle Tinseth&apos;ten daha yüksek IBU verir.
+ • Noonan: Greg Noonan&apos;ın &quot;New Brewing Lager Beer&quot; kitabından.
+ • Garetz: Mark Garetz&apos;in &quot;Using Hops&quot; kitabından.  Genellikle daha düşük IBU verir, 10 dakika veya daha kısa kaynatmalarda hiç vermez ve yüksek şerbetçiotu oranlarını hesaba katar.
+ • Daniels: Ray Daniels&apos;ın &quot;Designing Great Beers&quot; kitabından.  Pelet ve bütün şerbetçiotları için ayrı değerler kullanır.
+ • mIBU: John-Paul Hosom&apos;un Tinseth formülünü genişletmesi; ateş kapatıldıktan sonra sıcak şırada kalan şerbetçiotlarından gelen acılığı ekler.
+ • SMPH: Hosom&apos;un ayrıntılı modeli; okside alfa asitleri, polifenolleri, şerbetçiotu oranını, şıra pH&apos;ını ve maya flokülasyonunu da hesaba katar.
+ • Mosher: kaynatma süresi ve şıra yoğunluğuna göre, bütün şerbetçiotu ve peletler için ayrı kullanım tabloları.
+ • Burch: 15 dakikanın altında yüzde 5, 15 dakikadan 45 dakikanın altına kadar yüzde 10, ardından 45 dakikada yüzde 29&apos;a sıçrama; kuru şerbetçiotu için yüzde 5.
+Whirlpool ve hop stand eklemeleri için yalnızca mIBU ve SMPH, kaynatma profilinin kaynatma sonrası adımlarını kullanarak IBU verir.  Garetz, Daniels, SMPH ve Mosher dışındaki formüllerde peletlerin bütün şerbetçiotlarından yüzde 10 (tıkaçların yüzde 2) daha fazla IBU verdiği varsayılır.</translation>
     </message>
     <message>
         <source>Brewhouse Efficiency</source>
@@ -12781,7 +12901,7 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Default brewhouse efficiency to set on new recipes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Yeni reçetelerde ayarlanacak varsayılan bira evi verimi</translation>
     </message>
 </context>
 <context>
@@ -13292,15 +13412,15 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>% RO in Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Takviyede % Ters Ozmoz</translation>
     </message>
     <message>
         <source>How much of the top-up water (pre-boil and pre-fermentation) is reverse osmosis water.  The rest is the base profile.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Takviye suyun (kaynatma öncesi ve fermantasyon öncesi) ne kadarının ters ozmoz suyu olduğu.  Geri kalanı baz profildir.</translation>
     </message>
     <message>
         <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.  Top-up water is assumed not to be treated before it is added.  In a recipe without a mash, water agents go in the kettle.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Demleme suyunuza tuz ve asidi nasıl eklediğiniz.  Demlemenin başında tüm suyu (mayşe ve yıkama) birlikte işlerseniz her su katkısı suyun tamamına eklenir.  Mayşe ve yıkama suyunu ayrı ayrı işlerseniz her su katkısı, eklemesinde belirtilen yere gider: adımsız Mayşe (veya yıkama adımı olmayan bir adım) mayşe suyunu, yıkama adımlı Mayşe yıkama suyunu, Kaynatma ise kazanı belirtir.  Son su profili her iki durumda da aynıdır, ancak mayşe pH&apos;ını yalnızca mayşe suyundakiler etkiler.  Su ayrı ayrı işlenirken Otomatik Ayarla, her tuzu mayşe ve yıkama suyunun miktarlarına göre ikisi arasında paylaştırır.  Takviye suyun eklenmeden önce işlenmediği varsayılır.  Mayşesiz bir reçetede su katkıları kazana eklenir.</translation>
     </message>
 </context>
 <context>
@@ -13414,11 +13534,11 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aynı ada sahip diğer malzemelerin stokunu say (ör. &quot;Cascade (2)&quot; stoku &quot;Cascade&quot; için sayılır).  Dosyalardan içe aktarılan reçeteler malzemelerin kendi kopyalarını kullandığında işe yarar.</translation>
     </message>
     <message>
         <source>Match ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Malzemeleri ada göre eşleştir</translation>
     </message>
 </context>
 <context>
@@ -14141,19 +14261,19 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Her zaman elde var say</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elinizde bu malzemeden her zaman yeterince varsa ve stokunu takip etmeye gerek yoksa işaretleyin (ör. her zaman bolca bulunan su tuzları).  O zaman Stok Kontrolü sekmesi ve &quot;Demlenmeye Hazır Biralar&quot; penceresi bunu satın almanız gerektiğini hiçbir zaman söylemez.</translation>
     </message>
     <message>
         <source>Cells Per Packet (Billions)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Paket Başına Hücre (Milyar)</translation>
     </message>
     <message>
         <source>How many billion viable cells the producer says are in one packet.  If they only say how many there are per gram or per milliliter, multiply that by the packet size.  The pitch rate calculator uses this to work out how many packets you need.  Leave blank if not known.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Üreticinin bir pakette kaç milyar canlı hücre olduğunu belirttiği.  Yalnızca gram veya mililitre başına sayı veriliyorsa bunu paket boyutuyla çarpın.  Maya ekleme oranı hesaplayıcısı, kaç pakete ihtiyacınız olduğunu bulmak için bunu kullanır.  Bilinmiyorsa boş bırakın.</translation>
     </message>
 </context>
 </TS>

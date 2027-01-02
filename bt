@@ -32,6 +32,13 @@
 #                                need to be for a local install).  Then creates a distributable package, making use
 #                                of various build variables passed back from Meson.
 #
+#    ./bt manuals                Generates the HTML and PDF versions of the user manual, in all languages, in
+#                                mbuild/manuals.  (The PDFs that ship with the software are generated separately, as
+#                                part of the normal Meson build.)
+#
+#    ./bt setup manuals          Installs the tools needed for './bt manuals', and nothing else.  You don't need to run
+#                                this if you've already run './bt setup all'.
+#
 #    ./bt appimage               Creates a Linux AppImage.  NOTE that this involves downloading and running an
 #                                executable tool from https://github.com/AppImage/appimagetool/releases/tag/continuous.
 #                                This is potentially less secure than installing from your distro's standard

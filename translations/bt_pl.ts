@@ -106,29 +106,29 @@ Kliknij prawym przyciskiem, aby wybrać jednostki.</translation>
     <message>
         <source>line %1, %2: %3</source>
         <extracomment>%1 is a line number. %2 and %3 are the names of XML tags.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">wiersz %1, %2: %3</translation>
     </message>
     <message>
         <source>line %1, %2 “%3”: %4</source>
         <extracomment>%1 is a line number. %2 and %4 are the names of XML tags. %3 is, eg, the name of a hop.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">wiersz %1, %2 „%3”: %4</translation>
     </message>
     <message>
         <source>Some values in the file do not look right, so have been changed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Niektóre wartości w pliku wyglądają na nieprawidłowe, więc zostały zmienione</translation>
     </message>
     <message>
         <source>Some values in the file are not valid, so have been ignored</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Niektóre wartości w pliku są nieprawidłowe, więc zostały zignorowane</translation>
     </message>
     <message>
         <source>Unnamed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bez nazwy</translation>
     </message>
     <message>
         <source>%1 packet(s)</source>
         <extracomment>Eg &quot;1 → 1 packet(s)&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 opak.</translation>
     </message>
 </context>
 <context>
@@ -325,15 +325,15 @@ Kliknij prawym przyciskiem, aby wybrać jednostki.</translation>
     </message>
     <message>
         <source>Total Grain Bill</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Łączny zasyp</translation>
     </message>
     <message>
         <source>Grain in Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Słody w zacierze</translation>
     </message>
     <message>
         <source>Total Hops</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Chmiel razem</translation>
     </message>
     <message>
         <source>Total Mash Water</source>
@@ -702,50 +702,50 @@ Kliknij prawym przyciskiem, aby wybrać jednostki.</translation>
     </message>
     <message>
         <source>Planned ABV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Planowany ABV</translation>
     </message>
     <message>
         <source>Projected Top-Up Water (Pre-Fermentation)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Przewidywana woda uzupełniająca (przed fermentacją)</translation>
     </message>
     <message>
         <source>Projected Top-Up Water (Pre-Boil)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Przewidywana woda uzupełniająca (przed gotowaniem)</translation>
     </message>
     <message>
         <source>Top-Up Water (Pre-Fermentation)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Woda uzupełniająca (przed fermentacją)</translation>
     </message>
     <message>
         <source>Top-Up Water (Pre-Boil)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Woda uzupełniająca (przed gotowaniem)</translation>
     </message>
     <message>
         <source>Grain to Kettle Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Wydajność od słodu do kotła</translation>
     </message>
     <message>
         <source>Projected Brewhouse Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Przewidywana wydajność warzelni</translation>
     </message>
     <message>
         <source>This is an all-extract or predominantly-extract brew, so brewhouse efficiency isn&apos;t a meaningful measure.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">To warka w całości lub w większości z ekstraktu, więc wydajność warzelni nie jest miarodajna.</translation>
     </message>
 </context>
 <context>
     <name>BrewLogWidget</name>
     <message>
         <source>Lower than expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Niższa niż oczekiwano.</translation>
     </message>
     <message>
         <source>As expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zgodnie z oczekiwaniami.</translation>
     </message>
     <message>
         <source>Higher than expected.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Wyższa niż oczekiwano.</translation>
     </message>
     <message>
         <source>N/A</source>
@@ -775,35 +775,35 @@ Kliknij prawym przyciskiem, aby wybrać jednostki.</translation>
     <name>BrewReadyBeersTableModel</name>
     <message>
         <source>Can&apos;t tell</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nie można określić</translation>
     </message>
     <message>
         <source>Missing ingredients</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Brakujące składniki</translation>
     </message>
     <message>
         <source>Uses stock past best before date: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Wykorzystuje zapasy po terminie przydatności: %1</translation>
     </message>
     <message>
         <source>Waiting for orders: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Oczekiwanie na zamówienia: %1</translation>
     </message>
     <message>
         <source>Stock measured differently from recipe: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zapasy mierzone inaczej niż w recepturze: %1</translation>
     </message>
     <message>
         <source>%1: buy %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1: kup %2</translation>
     </message>
     <message>
         <source>Some of the stock needed is past its best before date.  If you don&apos;t want to use it, you can mark it as disposed of in the inventory.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Część potrzebnych zapasów jest po terminie przydatności.  Jeśli nie chcesz ich użyć, możesz oznaczyć je w magazynie jako wyrzucone.</translation>
     </message>
     <message>
         <source>Recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Receptura</translation>
     </message>
     <message>
         <source>Style</source>
@@ -811,7 +811,7 @@ Kliknij prawym przyciskiem, aby wybrać jednostki.</translation>
     </message>
     <message>
         <source>Missing Ingredients</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Brakujące składniki</translation>
     </message>
     <message>
         <source>Notes</source>
@@ -825,12 +825,12 @@ Kliknij prawym przyciskiem, aby wybrać jednostki.</translation>
     <message>
         <source>When orders arrive</source>
         <extracomment>Answer to &quot;Brew-Ready?&quot; when there will be enough of everything in stock once orders arrive</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Po dostarczeniu zamówień</translation>
     </message>
     <message>
         <source>?</source>
         <extracomment>Answer to &quot;Brew-Ready?&quot; when we can&apos;t tell if there&apos;s enough because stock is measured differently</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">?</translation>
     </message>
     <message>
         <source>No</source>
@@ -839,36 +839,36 @@ Kliknij prawym przyciskiem, aby wybrać jednostki.</translation>
     </message>
     <message>
         <source>Brew-ready</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gotowa do warzenia</translation>
     </message>
     <message>
         <source>Brew-ready once orders arrive</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gotowa do warzenia po dostarczeniu zamówień</translation>
     </message>
     <message>
         <source>There is enough of every ingredient in stock.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Wszystkich składników jest wystarczająco dużo w magazynie.</translation>
     </message>
     <message>
         <source>There will be enough of every ingredient in stock once the orders you have placed arrive.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Po dostarczeniu złożonych zamówień wszystkich składników będzie wystarczająco dużo w magazynie.</translation>
     </message>
     <message>
         <source>Can&apos;t tell, because stock of some ingredients is measured differently from the recipe (eg by volume rather than by weight).  See Notes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nie można określić, ponieważ zapasy niektórych składników są mierzone inaczej niż w recepturze (np. objętościowo, a nie wagowo).  Zobacz Notatki.</translation>
     </message>
     <message>
         <source>Some ingredients need to be bought.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Trzeba kupić niektóre składniki.</translation>
     </message>
     <message>
         <source>Brew-Ready?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gotowa do warzenia?</translation>
     </message>
     <message>
         <source># Missing</source>
         <extracomment>Column heading for the number of ingredients missing. &quot;#&quot; is short for &quot;Number&quot;</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Liczba brakujących</translation>
     </message>
 </context>
 <context>
@@ -1326,12 +1326,12 @@ Kliknij prawym przyciskiem, aby wybrać jednostki.</translation>
     </message>
     <message>
         <source>%1 records differ</source>
-        <translation type="unfinished">Rekordy %1 różnią się</translation>
+        <translation type="obsolete">Rekordy %1 różnią się</translation>
     </message>
     <message numerus="yes">
         <source>WARNING: %1 records to be merged have %n difference(s).  Do you want to merge anyway?</source>
         <comment>0</comment>
-        <translation type="unfinished">
+        <translation type="obsolete">
             <numerusform>OSTRZEŻENIE: scalane rekordy (%1) mają %n różnicę.  Czy mimo to chcesz je scalić?</numerusform>
             <numerusform>OSTRZEŻENIE: scalane rekordy (%1) mają %n różnice.  Czy mimo to chcesz je scalić?</numerusform>
             <numerusform>OSTRZEŻENIE: scalane rekordy (%1) mają %n różnic.  Czy mimo to chcesz je scalić?</numerusform>
@@ -1339,12 +1339,12 @@ Kliknij prawym przyciskiem, aby wybrać jednostki.</translation>
     </message>
     <message>
         <source>Attempt to merge %1 %2 records? (NOTE: &lt;b&gt;This action cannot be undone!&lt;/b&gt;  It is intended for use where the records are identical or as near as makes no difference.  Use on non-identical records risks data loss.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Please make sure you have a backup of your database file before using this function!&lt;/b&gt;</source>
-        <translation type="unfinished">Spróbować scalić %1 rekordy (%2)? (UWAGA: &lt;b&gt;Tej operacji nie można cofnąć!&lt;/b&gt;  Jest przeznaczona dla rekordów identycznych lub niemal identycznych.  Użycie jej dla różnych rekordów grozi utratą danych.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Przed użyciem tej funkcji upewnij się, że masz kopię zapasową pliku bazy danych!&lt;/b&gt;</translation>
+        <translation type="obsolete">Spróbować scalić %1 rekordy (%2)? (UWAGA: &lt;b&gt;Tej operacji nie można cofnąć!&lt;/b&gt;  Jest przeznaczona dla rekordów identycznych lub niemal identycznych.  Użycie jej dla różnych rekordów grozi utratą danych.)&lt;br&gt;&lt;br&gt;&lt;b&gt;Przed użyciem tej funkcji upewnij się, że masz kopię zapasową pliku bazy danych!&lt;/b&gt;</translation>
     </message>
     <message numerus="yes">
         <source>%n field(s) differ between %1 #%2 and %1 #%3.  If you continue, %1 #%3 will be deleted and all uses of it will be replaced by %1 #%2.  This &lt;b&gt;cannot&lt;/b&gt; be undone.&lt;br&gt;&lt;br&gt;%4</source>
         <comment>0</comment>
-        <translation type="unfinished">
+        <translation type="obsolete">
             <numerusform>%n pole różni się między %1 nr %2 a %1 nr %3.  Jeśli będziesz kontynuować, %1 nr %3 zostanie usunięty, a wszystkie jego użycia zostaną zastąpione przez %1 nr %2.  Tej operacji &lt;b&gt;nie można&lt;/b&gt; cofnąć.&lt;br&gt;&lt;br&gt;%4</numerusform>
             <numerusform>%n pola różnią się między %1 nr %2 a %1 nr %3.  Jeśli będziesz kontynuować, %1 nr %3 zostanie usunięty, a wszystkie jego użycia zostaną zastąpione przez %1 nr %2.  Tej operacji &lt;b&gt;nie można&lt;/b&gt; cofnąć.&lt;br&gt;&lt;br&gt;%4</numerusform>
             <numerusform>%n pól różni się między %1 nr %2 a %1 nr %3.  Jeśli będziesz kontynuować, %1 nr %3 zostanie usunięty, a wszystkie jego użycia zostaną zastąpione przez %1 nr %2.  Tej operacji &lt;b&gt;nie można&lt;/b&gt; cofnąć.&lt;br&gt;&lt;br&gt;%4</numerusform>
@@ -1444,14 +1444,41 @@ Kliknij prawym przyciskiem, aby wybrać jednostki.</translation>
     </message>
     <message>
         <source>Cannot merge locked records</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nie można scalić zablokowanych rekordów</translation>
     </message>
     <message>
         <source>Merging deletes all but one of the selected records, and locked records cannot be deleted.  So, no more than one of the records can be locked.
 
 The following are locked:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Scalanie usuwa wszystkie zaznaczone rekordy oprócz jednego, a zablokowanych rekordów nie można usunąć.  Dlatego zablokowany może być co najwyżej jeden z nich.
+
+Zablokowane są:
+%1</translation>
+    </message>
+    <message>
+        <source>Unsaved changes</source>
+        <translation type="unfinished">Niezapisane zmiany</translation>
+    </message>
+    <message>
+        <source>You have unsaved changes to &quot;%1&quot; in another window.  Please save or cancel them before merging.</source>
+        <translation type="unfinished">W innym oknie masz niezapisane zmiany w „%1”.  Zapisz je lub anuluj przed scaleniem.</translation>
+    </message>
+    <message numerus="yes">
+        <source>The %n selected %1 records are identical.  Merge into one record?  NB: This cannot be undone, and will clear the undo history.</source>
+        <translation type="unfinished">
+            <numerusform>Zaznaczony rekord typu %1 (%n) jest identyczny.  Scalić w jeden rekord?  Uwaga: Tej operacji nie można cofnąć, a historia cofania zostanie wyczyszczona.</numerusform>
+            <numerusform>%n zaznaczone rekordy typu %1 są identyczne.  Scalić je w jeden rekord?  Uwaga: Tej operacji nie można cofnąć, a historia cofania zostanie wyczyszczona.</numerusform>
+            <numerusform>%n zaznaczonych rekordów typu %1 jest identycznych.  Scalić je w jeden rekord?  Uwaga: Tej operacji nie można cofnąć, a historia cofania zostanie wyczyszczona.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform>Używane w %n recepturze</numerusform>
+            <numerusform>Używane w %n recepturach</numerusform>
+            <numerusform>Używane w %n recepturach</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -2880,7 +2907,12 @@ Please:
    1. Close %1
    2. Fix the problem with the database (eg the disk might be full, or the database server might not be reachable)
    3. Restart %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Program %1 nie mógł zapisać czegoś w swojej bazie danych.  Oznacza to, że to, co widzisz na ekranie, może nie odpowiadać zawartości bazy danych, a dalsze zmiany mogą nie zostać zapisane.
+
+Wykonaj następujące czynności:
+   1. Zamknij %1
+   2. Usuń problem z bazą danych (np. dysk może być pełny lub serwer bazy danych może być nieosiągalny)
+   3. Uruchom ponownie %1</translation>
     </message>
     <message>
         <source>Database Failure</source>
@@ -2888,13 +2920,15 @@ Please:
     </message>
     <message>
         <source>Log file may contain more details.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Plik logu może zawierać więcej szczegółów.</translation>
     </message>
     <message>
         <source>Connected to database &quot;%1&quot; OK, but user &quot;%2&quot; does not have permission to create tables in it.
 
 The simplest way to fix this is usually to make &quot;%2&quot; the owner of the database.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Połączenie z bazą danych „%1” działa, ale użytkownik „%2” nie ma uprawnień do tworzenia w niej tabel.
+
+Najprostszym rozwiązaniem jest zwykle ustawienie użytkownika „%2” jako właściciela bazy danych.</translation>
     </message>
 </context>
 <context>
@@ -4601,7 +4635,7 @@ Jeśli znasz wartość w punktach na funt na galon (PPG), podziel ją przez 1000
     </message>
     <message>
         <source>original gravity (before any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gęstość początkowa (przed dodaniem wody uzupełniającej)</translation>
     </message>
 </context>
 <context>
@@ -4654,7 +4688,7 @@ Jeśli znasz wartość w punktach na funt na galon (PPG), podziel ją przez 1000
     <name>IndicateAlwaysOnHand</name>
     <message>
         <source>Assumed always on-hand (ie ignore inventory)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Uznawane za zawsze dostępne (tzn. ignoruj magazyn)</translation>
     </message>
 </context>
 <context>
@@ -4688,7 +4722,7 @@ Jeśli znasz wartość w punktach na funt na galon (PPG), podziel ją przez 1000
     </message>
     <message>
         <source>Assume Always On Hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Uznawaj za zawsze dostępne</translation>
     </message>
 </context>
 <context>
@@ -5245,63 +5279,63 @@ Jeśli potrzebujesz pomocy, zgłoś problem na %1</translation>
     </message>
     <message>
         <source>Calculated volume into fermenter: from mash water, top-up water, boil-off and kettle losses.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Obliczona objętość do fermentora: na podstawie wody do zacierania, wody uzupełniającej, odparowania i strat w kotle.</translation>
     </message>
     <message>
         <source>⚠ Less than the stated target for the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">⚠ Mniej niż podany cel receptury.</translation>
     </message>
     <message>
         <source>⚠ More than the stated target for the recipe.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">⚠ Więcej niż podany cel receptury.</translation>
     </message>
     <message>
         <source>Check pre-boil volume, top-up water and mash water.  (Auto-Adjust in Mash Editor sets mash water to give pre-boil volume.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sprawdź objętość przed gotowaniem, wodę uzupełniającą i wodę do zacierania.  (Funkcja Dostosuj automatycznie w edytorze zacierania ustawia wodę do zacierania tak, aby uzyskać objętość przed gotowaniem.)</translation>
     </message>
     <message>
         <source>Check pre-boil volume and top-up water.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sprawdź objętość przed gotowaniem i wodę uzupełniającą.</translation>
     </message>
     <message>
         <source>%1 at %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 w %2</translation>
     </message>
     <message>
         <source>Strike water: %1 (suggested: %2)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Woda zacierna: %1 (sugerowana: %2)</translation>
     </message>
     <message>
         <source>Strike water: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Woda zacierna: %1</translation>
     </message>
     <message>
         <source>Suggested strike water: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sugerowana woda zacierna: %1</translation>
     </message>
     <message>
         <source>The water for the first step of the mash.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Woda do pierwszego kroku zacierania.</translation>
     </message>
     <message>
         <source>The suggestion is based on the grain, equipment and mash thickness.  To use it, click Auto-Adjust in the Mash Editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sugestia opiera się na zasypie, sprzęcie i gęstości zacieru.  Aby jej użyć, kliknij Dostosuj automatycznie w edytorze zacierania.</translation>
     </message>
     <message>
         <source>Total: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Razem: %1</translation>
     </message>
     <message>
         <source>Change Pre-Fermentation Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zmień uzupełnienie przed fermentacją</translation>
     </message>
     <message>
         <source>Change Pre-Boil Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zmień uzupełnienie przed gotowaniem</translation>
     </message>
     <message>
         <source>Change Brewhouse Efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zmień wydajność warzelni</translation>
     </message>
 </context>
 <context>
@@ -5934,6 +5968,71 @@ Czy chcesz utworzyć kopię tego zacierania dla tej receptury, aby nie wpływać
     </message>
 </context>
 <context>
+    <name>MergeDialog</name>
+    <message>
+        <source>Merged</source>
+        <translation type="unfinished">Scalone</translation>
+    </message>
+    <message numerus="yes">
+        <source>Will be used in %n recipe(s)</source>
+        <translation type="unfinished">
+            <numerusform>Będzie używane w %n recepturze</numerusform>
+            <numerusform>Będzie używane w %n recepturach</numerusform>
+            <numerusform>Będzie używane w %n recepturach</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>
+Double-click to edit text fields</source>
+        <translation type="unfinished">
+Kliknij dwukrotnie, aby edytować pola tekstowe</translation>
+    </message>
+    <message>
+        <source>I am sure I want to do this</source>
+        <translation type="unfinished">Na pewno chcę to zrobić</translation>
+    </message>
+    <message>
+        <source>%1 of %2 fields differ between the two %3 records below.</source>
+        <translation type="unfinished">Liczba pól różniących się między dwoma poniższymi rekordami typu %3: %1 z %2.</translation>
+    </message>
+    <message>
+        <source>%1 of %2 fields differ between the %3 %4 records below.</source>
+        <translation type="unfinished">Liczba pól różniących się między poniższymi rekordami typu %4 (łącznie %3): %1 z %2.</translation>
+    </message>
+    <message>
+        <source>In each row, choose which value to use.</source>
+        <translation type="unfinished">W każdym wierszu wybierz, której wartości użyć.</translation>
+    </message>
+    <message>
+        <source>As the first record is locked, its values will be used.</source>
+        <translation type="unfinished">Ponieważ pierwszy rekord jest zablokowany, zostaną użyte jego wartości.</translation>
+    </message>
+    <message>
+        <source>NB: &lt;b&gt;Once done, this merge cannot be undone&lt;/b&gt;, and nor can any prior changes.  Please make sure you have a backup of your database first.</source>
+        <translation type="unfinished">Uwaga: &lt;b&gt;Wykonanego scalenia nie można cofnąć&lt;/b&gt;, podobnie jak żadnych wcześniejszych zmian.  Najpierw upewnij się, że masz kopię zapasową bazy danych.</translation>
+    </message>
+    <message>
+        <source>Choose All</source>
+        <translation type="unfinished">Wybierz wszystkie</translation>
+    </message>
+    <message>
+        <source>Use Both</source>
+        <translation type="unfinished">Użyj obu</translation>
+    </message>
+    <message>
+        <source>Use All</source>
+        <translation type="unfinished">Użyj wszystkich</translation>
+    </message>
+    <message>
+        <source>Join together the text from all the records</source>
+        <translation type="unfinished">Połącz tekst ze wszystkich rekordów</translation>
+    </message>
+    <message>
+        <source>Merge</source>
+        <translation type="unfinished">Scal</translation>
+    </message>
+</context>
+<context>
     <name>Misc</name>
     <message>
         <source>Spice</source>
@@ -6381,7 +6480,7 @@ Czy chcesz utworzyć kopię tego zacierania dla tej receptury, aby nie wpływać
     </message>
     <message>
         <source>With this volume, there would not be any wort left to go into the fermenter after the boil.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Przy tej objętości po gotowaniu nie zostałoby już brzeczki do fermentora.</translation>
     </message>
 </context>
 <context>
@@ -6607,11 +6706,11 @@ Czy chcesz utworzyć kopię tego zacierania dla tej receptury, aby nie wpływać
     </message>
     <message>
         <source>The boiling point of water should be between %1 and %2, so has not been changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Temperatura wrzenia wody powinna mieścić się między %1 a %2, więc nie została zmieniona.</translation>
     </message>
     <message>
         <source>Please test the database connection before saving, or click Cancel to discard your changes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Przed zapisaniem przetestuj połączenie z bazą danych albo kliknij Anuluj, aby odrzucić zmiany.</translation>
     </message>
     <message>
         <source>Data transfer failed.
@@ -6621,7 +6720,13 @@ Czy chcesz utworzyć kopię tego zacierania dla tej receptury, aby nie wpływać
 %2 will carry on using your current database, and your settings have not been changed.  You can either fix the problem and try again, or click Cancel.
 
 There may be more details in the log file, in %3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Przeniesienie danych nie powiodło się.
+
+%1
+
+%2 będzie nadal używać bieżącej bazy danych, a ustawienia nie zostały zmienione.  Możesz usunąć problem i spróbować ponownie albo kliknąć Anuluj.
+
+Więcej szczegółów może być w pliku logu w %3</translation>
     </message>
     <message>
         <source>No Database</source>
@@ -6706,9 +6811,9 @@ There may be more details in the log file, in %3</source>
     <message numerus="yes">
         <source>With %1, that is %n packet(s).</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>W przypadku %1 jest to %n opakowanie.</numerusform>
+            <numerusform>W przypadku %1 są to %n opakowania.</numerusform>
+            <numerusform>W przypadku %1 jest to %n opakowań.</numerusform>
         </translation>
     </message>
 </context>
@@ -8346,41 +8451,45 @@ Program zostanie teraz zamknięty.</translation>
         <source>There is already a database in %1.
 
 If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please move or rename that file first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">W %1 istnieje już baza danych.
+
+Jeśli chcesz użyć danych, które już tam są, spróbuj ponownie i odpowiedz Nie na pytanie o przeniesienie danych.  W przeciwnym razie najpierw przenieś ten plik lub zmień jego nazwę.</translation>
     </message>
     <message>
         <source>Database &quot;%1&quot; already contains %2 tables (perhaps from an earlier attempt to transfer your data).
 
 If you want to use the data that is already there, try again and say No to transferring your data.  Otherwise, please use an empty database.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Baza danych „%1” zawiera już tabele (liczba: %2), być może z wcześniejszej próby przeniesienia danych.
+
+Jeśli chcesz użyć danych, które już tam są, spróbuj ponownie i odpowiedz Nie na pytanie o przeniesienie danych.  W przeciwnym razie użyj pustej bazy danych.</translation>
     </message>
     <message>
         <source>Could not open file %1 for reading: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nie można otworzyć pliku %1 do odczytu: %2</translation>
     </message>
     <message>
         <source>This is not a BeerXML file.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">To nie jest plik BeerXML.</translation>
     </message>
     <message>
         <source>The value %1 for &quot;%2&quot; in %3 cannot be read in.  It should be a whole number between %4 and %5.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nie można odczytać wartości %1 dla „%2” w %3.  Powinna to być liczba całkowita od %4 do %5.</translation>
     </message>
     <message numerus="yes">
         <source>and %n more error(s) (see log file)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>i jeszcze %n błąd (zobacz plik logu)</numerusform>
+            <numerusform>i jeszcze %n błędy (zobacz plik logu)</numerusform>
+            <numerusform>i jeszcze %n błędów (zobacz plik logu)</numerusform>
         </translation>
     </message>
     <message>
         <source>Flag</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Wartość logiczna</translation>
     </message>
     <message>
         <source>Burch&apos;s approximation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Przybliżenie Burcha</translation>
     </message>
 </context>
 <context>
@@ -9101,35 +9210,35 @@ Uwzględnij stratę około %1 między fermentorem a rozlewem (to, co zostanie w 
     </message>
     <message>
         <source>Total Fermentables</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Składniki fermentacji razem</translation>
     </message>
     <message>
         <source>At the end of the boil, you should have %1 wort, with a gravity of %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pod koniec gotowania powinno być %1 brzeczki o gęstości %2.</translation>
     </message>
     <message>
         <source>You should now have %1 wort, with a gravity of %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Teraz powinno być %1 brzeczki o gęstości %2.</translation>
     </message>
     <message>
         <source> (This will be %1 once extract and/or sugar is added.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished"> (Po dodaniu ekstraktu i/lub cukru będzie to %1.)</translation>
     </message>
     <message>
         <source>End-of-Boil Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gęstość na koniec gotowania</translation>
     </message>
     <message>
         <source>Percentage reverse-osmosis water in top-up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Procent wody RO w wodzie uzupełniającej</translation>
     </message>
     <message>
         <source>Pre-Fermentation Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Woda uzupełniająca przed fermentacją</translation>
     </message>
     <message>
         <source>Pre-Boil Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Woda uzupełniająca przed gotowaniem</translation>
     </message>
     <message>
         <source>Brewhouse Efficiency</source>
@@ -9137,7 +9246,7 @@ Uwzględnij stratę około %1 między fermentorem a rozlewem (to, co zostanie w 
     </message>
     <message>
         <source>The percentage of the grain&apos;s potential sugar that ends up in the fermenter.  This allows for everything lost on the way there (eg in the mash tun and the kettle).  Extract, sugar, honey, etc are not included.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Procent potencjalnego cukru ze słodu, który trafia do fermentora.  Uwzględnia wszystko, co jest tracone po drodze (np. w kadzi zaciernej i kotle).  Ekstrakt, cukier, miód itp. nie są wliczane.</translation>
     </message>
 </context>
 <context>
@@ -9895,23 +10004,23 @@ Uwzględnij stratę około %1 między fermentorem a rozlewem (to, co zostanie w 
     </message>
     <message>
         <source>Grain in mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Słody w zacierze</translation>
     </message>
     <message>
         <source>Total:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Razem:</translation>
     </message>
     <message>
         <source>Grain in mash:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Słody w zacierze:</translation>
     </message>
     <message>
         <source>Total water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Woda razem</translation>
     </message>
     <message>
         <source>Total water:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Woda razem:</translation>
     </message>
 </context>
 <context>
@@ -10016,46 +10125,46 @@ Uwzględnij stratę około %1 między fermentorem a rozlewem (to, co zostanie w 
     <message numerus="yes">
         <source>%n recipe(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n receptura</numerusform>
+            <numerusform>%n receptury</numerusform>
+            <numerusform>%n receptur</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n snapshot(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n migawka</numerusform>
+            <numerusform>%n migawki</numerusform>
+            <numerusform>%n migawek</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n brew log(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n dziennik warzenia</numerusform>
+            <numerusform>%n dzienniki warzenia</numerusform>
+            <numerusform>%n dzienników warzenia</numerusform>
         </translation>
     </message>
     <message>
         <source>%1 and %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 i %2</translation>
     </message>
     <message>
         <source>%1, %2 and %3</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1, %2 i %3</translation>
     </message>
     <message>
         <source>Deleting this recipe also deletes %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Usunięcie tej receptury spowoduje też usunięcie: %1.</translation>
     </message>
     <message>
         <source>Deleting this folder also deletes %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Usunięcie tego folderu spowoduje też usunięcie: %1.</translation>
     </message>
     <message>
         <source>%1 (%2 dry hop)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 (w tym %2 na zimno)</translation>
     </message>
 </context>
 <context>
@@ -10214,11 +10323,11 @@ Uwzględnij stratę około %1 między fermentorem a rozlewem (to, co zostanie w 
     </message>
     <message>
         <source>The recipe will be scaled to match the batch size of the selected equipment and the new brewhouse efficiency</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Receptura zostanie przeskalowana do wielkości warki wybranego sprzętu i nowej wydajności warzelni</translation>
     </message>
     <message>
         <source>New Brewhouse Efficiency (%)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nowa wydajność warzelni (%)</translation>
     </message>
 </context>
 <context>
@@ -10233,7 +10342,7 @@ Uwzględnij stratę około %1 między fermentorem a rozlewem (to, co zostanie w 
     </message>
     <message>
         <source>This wizard will help you scale a recipe to another batch size and/or brewhouse efficiency.  Select the equipment that has the new batch size, enter the new brewhouse efficiency, and the wizard will scale the recipe ingredients automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ten kreator pomoże przeskalować recepturę do innej wielkości warki i/lub wydajności warzelni.  Wybierz sprzęt z nową wielkością warki, wpisz nową wydajność warzelni, a kreator automatycznie przeskaluje składniki receptury.</translation>
     </message>
 </context>
 <context>
@@ -10264,7 +10373,7 @@ Uwzględnij stratę około %1 między fermentorem a rozlewem (to, co zostanie w 
     </message>
     <message>
         <source>Brewhouse efficiency needs to be more than 0% and no more than 100%.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Wydajność warzelni musi być większa niż 0% i nie większa niż 100%.</translation>
     </message>
 </context>
 <context>
@@ -10442,19 +10551,19 @@ Uwzględnij stratę około %1 między fermentorem a rozlewem (to, co zostanie w 
     </message>
     <message>
         <source>Includes stock of %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Obejmuje zapasy: %1</translation>
     </message>
     <message>
         <source>Always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zawsze dostępne</translation>
     </message>
     <message>
         <source>This ingredient is set to &quot;Assume always on hand&quot;, so we don&apos;t track stock of it and assume you always have enough.  You can change this in the ingredient editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dla tego składnika ustawiono „Uznawaj za zawsze dostępne”, więc jego zapasy nie są śledzone i przyjmuje się, że zawsze masz go wystarczająco dużo.  Możesz to zmienić w edytorze składnika.</translation>
     </message>
     <message>
         <source>Matching ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dopasowywanie składników według nazwy</translation>
     </message>
 </context>
 <context>
@@ -11245,27 +11354,27 @@ Uwzględnij stratę około %1 między fermentorem a rozlewem (to, co zostanie w 
     </message>
     <message>
         <source>Locked: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zablokowane: %1</translation>
     </message>
     <message>
         <source>Used in recipes: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Używane w recepturach: %1</translation>
     </message>
     <message>
         <source>Cannot delete this folder, as the following cannot be deleted:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nie można usunąć tego folderu, ponieważ nie można usunąć następujących elementów:</translation>
     </message>
     <message numerus="yes">
         <source>%1 and %n other(s)</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%1 i jeszcze %n</numerusform>
+            <numerusform>%1 i jeszcze %n</numerusform>
+            <numerusform>%1 i jeszcze %n</numerusform>
         </translation>
     </message>
     <message>
         <source>Cannot delete folder</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nie można usunąć folderu</translation>
     </message>
 </context>
 <context>
@@ -11613,11 +11722,11 @@ Uwzględnij stratę około %1 między fermentorem a rozlewem (to, co zostanie w 
     </message>
     <message>
         <source>The recipe has no water in it, so there is nothing to add salts to.  Set up the mash first (eg with Auto-Adjust in the mash editor) or, if there isn&apos;t one, set the pre-boil volume.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Receptura nie zawiera wody, więc nie ma do czego dodać soli.  Najpierw skonfiguruj zacieranie (np. za pomocą funkcji Dostosuj automatycznie w edytorze zacierania), a jeśli go nie ma, ustaw objętość przed gotowaniem.</translation>
     </message>
     <message>
         <source>There is no mash, so the salts go in the kettle.  Any minerals already in malt extract are not included, as manufacturers don&apos;t usually say what they are.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nie ma zacierania, więc sole trafiają do kotła.  Minerały zawarte już w ekstrakcie słodowym nie są uwzględniane, ponieważ producenci zwykle nie podają, jakie to minerały.</translation>
     </message>
 </context>
 <context>
@@ -11961,11 +12070,11 @@ Uwzględnij stratę około %1 między fermentorem a rozlewem (to, co zostanie w 
     </message>
     <message>
         <source>Wheat</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pszeniczne</translation>
     </message>
     <message>
         <source>Cells Per Packet (Billions)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Komórki w opakowaniu (miliardy)</translation>
     </message>
 </context>
 <context>
@@ -12611,51 +12720,51 @@ Uwzględnij stratę około %1 między fermentorem a rozlewem (to, co zostanie w 
     </message>
     <message>
         <source>Gravity of the wort in the kettle before the boil (after adding any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gęstość brzeczki w kotle przed gotowaniem (po dodaniu ewentualnej wody uzupełniającej)</translation>
     </message>
     <message>
         <source>Volume of wort in the kettle before the boil (including any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Objętość brzeczki w kotle przed gotowaniem (łącznie z ewentualną wodą uzupełniającą)</translation>
     </message>
     <message>
         <source>Pre-boil top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Woda uzupełniająca przed gotowaniem</translation>
     </message>
     <message>
         <source>Water added after the mash and before the boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Woda dodana po zacieraniu, a przed gotowaniem</translation>
     </message>
     <message>
         <source>Gravity of the wort in the fermenter (after adding any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gęstość brzeczki w fermentorze (po dodaniu ewentualnej wody uzupełniającej)</translation>
     </message>
     <message>
         <source>Volume of wort in the kettle after the boil</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Objętość brzeczki w kotle po gotowaniu</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Woda uzupełniająca przed fermentacją</translation>
     </message>
     <message>
         <source>Water added after the boil and before fermentation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Woda dodana po gotowaniu, a przed fermentacją</translation>
     </message>
     <message>
         <source>Volume of wort in the fermenter (including any top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Objętość brzeczki w fermentorze (łącznie z ewentualną wodą uzupełniającą)</translation>
     </message>
     <message>
         <source>Expected ABV, based on recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Oczekiwany ABV na podstawie receptury</translation>
     </message>
     <message>
         <source>Recipe ABV</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ABV receptury</translation>
     </message>
     <message>
         <source>Projected ABV, based on measured OG and the attenuation expected from the recipe</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Przewidywany ABV na podstawie zmierzonego OG i odfermentowania oczekiwanego w recepturze</translation>
     </message>
 </context>
 <context>
@@ -12793,27 +12902,27 @@ Uwzględnij stratę około %1 między fermentorem a rozlewem (to, co zostanie w 
     <name>brewReadyBeersWindow</name>
     <message>
         <source>Brew-Ready Beers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Piwa gotowe do warzenia</translation>
     </message>
     <message>
         <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Uwzględniaj zapasy innych składników o tej samej nazwie (np. zapas „Cascade (2)” liczy się jako „Cascade”).  Przydaje się to, gdy receptury zaimportowane z plików używają własnych kopii składników.</translation>
     </message>
     <message>
         <source>Match ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dopasuj składniki według nazwy</translation>
     </message>
     <message>
         <source>Double-click a recipe to open it on its Stock Check tab.  To have an ingredient always treated as in stock, tick &quot;Assume always on hand&quot; in its editor.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kliknij recepturę dwukrotnie, aby otworzyć ją na karcie Kontrola zapasów.  Aby składnik był zawsze traktowany jako dostępny w magazynie, zaznacz w jego edytorze „Uznawaj za zawsze dostępne”.</translation>
     </message>
     <message>
         <source>Brew-Ready = recipes that can be brewed with stock on hand.  Other recipes show how many ingredients are missing.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gotowe do warzenia = receptury, które można uwarzyć z dostępnych zapasów.  Przy pozostałych recepturach podano, ilu składników brakuje.</translation>
     </message>
     <message>
         <source>Double-click a recipe to open it on its Stock Check tab.  Click a column heading to sort by that column.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kliknij recepturę dwukrotnie, aby otworzyć ją na karcie Kontrola zapasów.  Kliknij nagłówek kolumny, aby według niej posortować.</translation>
     </message>
 </context>
 <context>
@@ -13249,7 +13358,7 @@ naczyń</translation>
     </message>
     <message>
         <source>How much bitterness you get from hops with this equipment, as a percentage of what the IBU formula predicts.  This should be 100% for batches less than 20 gallons, but may be higher (200% or more) for very large batch equipment.  You can also use it to fine-tune the calculated IBUs if you know (eg from lab measurements) that they are too high or too low for your brewery.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ile goryczki uzyskujesz z chmielu na tym sprzęcie, jako procent wartości przewidywanej przez wzór IBU.  Wartość powinna wynosić 100% dla warek mniejszych niż 20 galonów, ale może być wyższa (200% lub więcej) dla sprzętu do bardzo dużych warek.  Możesz jej też użyć do dostrojenia obliczonych IBU, jeśli wiesz (np. z pomiarów laboratoryjnych), że są dla Twojego browaru zbyt wysokie lub zbyt niskie.</translation>
     </message>
 </context>
 <context>
@@ -13632,11 +13741,11 @@ naczyń</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Uznawaj za zawsze dostępne</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zaznacz, jeśli zawsze masz wystarczająco dużo tego składnika, więc nie trzeba śledzić jego zapasów (np. sole do wody, których zawsze masz pod dostatkiem).  Karta Kontrola zapasów i okno „Piwa gotowe do warzenia” nigdy nie wskażą wtedy, że trzeba go kupić.</translation>
     </message>
 </context>
 <context>
@@ -14221,11 +14330,11 @@ naczyń</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Uznawaj za zawsze dostępne</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zaznacz, jeśli zawsze masz wystarczająco dużo tego składnika, więc nie trzeba śledzić jego zapasów (np. sole do wody, których zawsze masz pod dostatkiem).  Karta Kontrola zapasów i okno „Piwa gotowe do warzenia” nigdy nie wskażą wtedy, że trzeba go kupić.</translation>
     </message>
 </context>
 <context>
@@ -15304,15 +15413,15 @@ naczyń</translation>
     </message>
     <message>
         <source>Into fermenter:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Do fermentora:</translation>
     </message>
     <message>
         <source>The beer you can expect to package: the target volume, less what is left in the fermenter (including with dry hops) and in any aging or packaging vessel</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ilość piwa, jakiej możesz się spodziewać przy rozlewie: docelowa objętość pomniejszona o to, co zostanie w fermentorze (także z chmielem dodanym na zimno) oraz w zbiorniku do leżakowania lub do rozlewu</translation>
     </message>
     <message>
         <source>Into bottles/kegs:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Do butelek/kegów:</translation>
     </message>
     <message>
         <source>Kettle top-up water</source>
@@ -15320,68 +15429,69 @@ naczyń</translation>
     </message>
     <message>
         <source>Volume you want in the fermenter.  OG, IBU and color are worked out from this</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Objętość, jaką chcesz uzyskać w fermentorze.  Na jej podstawie obliczane są OG, IBU i barwa</translation>
     </message>
     <message>
         <source>How much beer you can expect to package.
 (Target volume minus what&apos;s left in the fermenter and in any aging/packaging vessels.)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ile piwa możesz się spodziewać przy rozlewie.
+(Docelowa objętość pomniejszona o to, co zostanie w fermentorze oraz w zbiornikach do leżakowania/rozlewu.)</translation>
     </message>
     <message>
         <source>Brew-Ready Beers</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Piwa gotowe do warzenia</translation>
     </message>
     <message>
         <source>Brew-Ready Beers: recipes for the ingredients you have on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Piwa gotowe do warzenia: receptury dla składników, które masz pod ręką</translation>
     </message>
     <message>
         <source>Total Grain Bill</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Łączny zasyp</translation>
     </message>
     <message>
         <source>Total weight of everything on the Fermentables tab below, including any sugars and extracts</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Łączna waga wszystkiego na karcie Składniki fermentacji poniżej, w tym cukrów i ekstraktów</translation>
     </message>
     <message>
         <source>Grain in Mash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Słody w zacierze</translation>
     </message>
     <message>
         <source>Weight of grain in the mash, including flaked cereals, rice hulls, etc, but not sugars and extracts.  This is what the mash water is worked out from</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Waga słodów w zacierze, w tym płatków zbożowych, łuski ryżowej itp., ale bez cukrów i ekstraktów.  Na jej podstawie obliczana jest woda do zacierania</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Woda uzupełniająca przed fermentacją</translation>
     </message>
     <message>
         <source>Water added between boil and fermentation to make up the batch size.  Blank means none.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Woda dodawana między gotowaniem a fermentacją, aby uzyskać wielkość warki.  Puste pole oznacza brak.</translation>
     </message>
     <message>
         <source>Pre-boil top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Woda uzupełniająca przed gotowaniem</translation>
     </message>
     <message>
         <source>Water added between mash (if any) and boil.  Blank means none (or enough to give the pre-boil volume for a recipe without a mash).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Woda dodawana między zacieraniem (jeśli występuje) a gotowaniem.  Puste pole oznacza brak (lub, w recepturze bez zacierania, tyle, aby uzyskać objętość przed gotowaniem).</translation>
     </message>
     <message>
         <source>Pre-Boil SG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SG przed gotowaniem</translation>
     </message>
     <message>
         <source>End-of-Boil SG</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">SG na koniec gotowania</translation>
     </message>
     <message>
         <source>Gravity of the wort in the kettle at the end of the boil.  It is not the same as OG because of water and/or sugar added later</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gęstość brzeczki w kotle na koniec gotowania.  Różni się od OG z powodu wody i/lub cukru dodawanych później</translation>
     </message>
     <message>
         <source>Brewhouse Efficienc&amp;y</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Wy&amp;dajność warzelni</translation>
     </message>
 </context>
 <context>
@@ -15639,7 +15749,7 @@ naczyń</translation>
     </message>
     <message>
         <source>This is an old setting that still works, but might be retired in a future version of the software.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">To stare ustawienie, które nadal działa, ale może zostać usunięte w przyszłej wersji programu.</translation>
     </message>
 </context>
 <context>
@@ -15992,11 +16102,11 @@ naczyń</translation>
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Uznawaj za zawsze dostępne</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zaznacz, jeśli zawsze masz wystarczająco dużo tego składnika, więc nie trzeba śledzić jego zapasów (np. sole do wody, których zawsze masz pod dostatkiem).  Karta Kontrola zapasów i okno „Piwa gotowe do warzenia” nigdy nie wskażą wtedy, że trzeba go kupić.</translation>
     </message>
 </context>
 <context>
@@ -16309,63 +16419,63 @@ naczyń</translation>
     </message>
     <message>
         <source>If you overshoot or undershoot your anticipated efficiency, this tool helps you to correct the OG.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jeśli przekroczysz lub nie osiągniesz zakładanej wydajności, to narzędzie pomoże skorygować OG.</translation>
     </message>
     <message>
         <source>Take the gravity and volume after adding any pre-boil top-up water, and after stirring it in well.  The tool allows for what the boil evaporates, for wort left behind in the kettle, and for any extract or sugar in the recipe that you have not added yet.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zmierz gęstość i objętość po dodaniu ewentualnej wody uzupełniającej przed gotowaniem i dokładnym jej wymieszaniu.  Narzędzie uwzględnia odparowanie podczas gotowania, brzeczkę pozostającą w kotle oraz ekstrakt lub cukier z receptury, których jeszcze nie dodano.</translation>
     </message>
     <message>
         <source>Measured pre-boil volume (including any pre-boil top-up water)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zmierzona objętość przed gotowaniem (łącznie z ewentualną wodą uzupełniającą przed gotowaniem)</translation>
     </message>
     <message>
         <source>Pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Woda uzupełniająca przed fermentacją</translation>
     </message>
     <message>
         <source>Water you are planning to add after the boil and before fermentation.  From current recipe, but you can change it here</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Woda, którą planujesz dodać po gotowaniu, a przed fermentacją.  Wartość z bieżącej receptury, ale możesz ją tutaj zmienić</translation>
     </message>
     <message>
         <source>End-of-Boil Gravity</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gęstość na koniec gotowania</translation>
     </message>
     <message>
         <source>What the gravity in the kettle should be at the end of the boil, before adding the pre-fermentation top-up water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jaka powinna być gęstość w kotle na koniec gotowania, przed dodaniem wody uzupełniającej przed fermentacją</translation>
     </message>
     <message>
         <source>Estimated amount of wort in the fermenter after correction</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szacowana ilość brzeczki w fermentorze po korekcie</translation>
     </message>
     <message>
         <source>Remedy: Change Pre-Fermentation Top-Up Water</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Rozwiązanie: Zmień wodę uzupełniającą przed fermentacją</translation>
     </message>
     <message>
         <source>Total to Add</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Łącznie do dodania</translation>
     </message>
     <message>
         <source>Amount of water to add before fermentation, instead of what you had planned</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ilość wody do dodania przed fermentacją zamiast planowanej ilości</translation>
     </message>
     <message>
         <source>Amount of Sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ilość cukru</translation>
     </message>
     <message>
         <source>Amount of table sugar (sucrose) to add to the boil, if not using DME</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ilość cukru stołowego (sacharozy) do dodania podczas gotowania, jeśli nie używasz suchego ekstraktu (DME)</translation>
     </message>
     <message>
         <source>OR Amount of DME</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">LUB ilość DME</translation>
     </message>
     <message>
         <source>Amount of dry malt extract to add to the boil, if not using sugar</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ilość suchego ekstraktu słodowego (DME) do dodania podczas gotowania, jeśli nie używasz cukru</translation>
     </message>
 </context>
 <context>
@@ -16776,7 +16886,7 @@ Tylko mIBU i SMPH dają IBU dla chmielu dodanego po wyłączeniu grzania (np. wh
     </message>
     <message>
         <source>Location</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lokalizacja</translation>
     </message>
     <message>
         <source>Boiling Point of Water</source>
@@ -16784,7 +16894,7 @@ Tylko mIBU i SMPH dają IBU dla chmielu dodanego po wyłączeniu grzania (np. wh
     </message>
     <message>
         <source>The temperature at which water boils where you brew.  This is 100°C (212°F) at sea level, but is about 1°C (1.8°F) lower for every 300 m (1,000 ft) above that.  It limits how hot your mash water can be, and, in the SMPH formula, affects how much bitterness you get from hops in the boil.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Temperatura, w której wrze woda w miejscu, gdzie warzysz.  Na poziomie morza wynosi 100°C (212°F), ale na każde 300 m (1000 stóp) wysokości spada o około 1°C (1,8°F).  Ogranicza to, jak gorąca może być woda do zacierania, a we wzorze SMPH wpływa na to, ile goryczki uzyskasz z chmielu podczas gotowania.</translation>
     </message>
     <message>
         <source>&lt;qt&gt;
@@ -16794,7 +16904,13 @@ Tylko mIBU i SMPH dają IBU dla chmielu dodanego po wyłączeniu grzania (np. wh
   &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
   provide a translation&lt;/a&gt; so that your friends can use Brewken!
 &lt;/qt&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&lt;qt&gt;
+   &lt;b&gt;Znasz inny język?&lt;/b&gt;
+   &lt;br&gt;&lt;br&gt;
+   A może chcesz poprawić tłumaczenie? Pomóż nam i
+  &lt;a href=&quot;https://github.com/Brewken/brewken/wiki/Translations&quot;&gt;
+  przygotuj tłumaczenie&lt;/a&gt;, aby Twoi znajomi mogli korzystać z Brewken!
+&lt;/qt&gt;</translation>
     </message>
     <message>
         <source>How bitterness (IBUs) is estimated from the recipe&apos;s hop additions.
@@ -16808,7 +16924,17 @@ Tylko mIBU i SMPH dają IBU dla chmielu dodanego po wyłączeniu grzania (np. wh
  • Mosher: separate utilization tables for whole hops and pellets, based on boil time and wort gravity.
  • Burch: 5% below 15 minutes, 10% from 15 to below 45 minutes, then a jump to 29% at 45 minutes; 5% for dry hops.
 Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the post-boil steps of the boil profile.  For formulas other than Garetz, Daniels, SMPH and Mosher, pellets are assumed to give 10% more IBUs than whole hops (plugs 2%).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sposób szacowania goryczki (IBU) na podstawie dodatków chmielu w recepturze.
+ • Tinseth: najpowszechniej używany wzór.  Uwzględnia czas gotowania i gęstość brzeczki.
+ • Rager: starszy; zwykle daje wyższe IBU niż Tinseth.
+ • Noonan: z książki Grega Noonana &quot;New Brewing Lager Beer&quot;.
+ • Garetz: z książki Marka Garetza &quot;Using Hops&quot;.  Zwykle niższe IBU, brak IBU przy gotowaniu 10 minut lub krócej; uwzględnia duże dawki chmielu.
+ • Daniels: z książki Raya Danielsa &quot;Designing Great Beers&quot;.  Osobne wartości dla granulatu i szyszek.
+ • mIBU: rozszerzenie wzoru Tinsetha autorstwa Johna-Paula Hosoma, dodające goryczkę z chmielu w gorącej brzeczce po wyłączeniu grzania.
+ • SMPH: szczegółowy model Hosoma, uwzględniający też utlenione alfa-kwasy, polifenole, dawkę chmielu, pH brzeczki i flokulację drożdży.
+ • Mosher: osobne tabele wykorzystania dla szyszek i granulatu, na podstawie czasu gotowania i gęstości brzeczki.
+ • Burch: 5% poniżej 15 minut, 10% od 15 do poniżej 45 minut, a następnie skok do 29% przy 45 minutach; 5% dla chmielenia na zimno.
+Tylko mIBU i SMPH dają IBU dla chmielu dodawanego do whirlpoola i podczas hop standu, korzystając z kroków po gotowaniu w profilu gotowania.  Dla wzorów innych niż Garetz, Daniels, SMPH i Mosher przyjmuje się, że granulat daje o 10% więcej IBU niż szyszki (tabletki o 2%).</translation>
     </message>
     <message>
         <source>Brewhouse Efficiency</source>
@@ -16816,14 +16942,14 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Default brewhouse efficiency to set on new recipes</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Domyślna wydajność warzelni dla nowych receptur</translation>
     </message>
 </context>
 <context>
     <name>pitchDialog</name>
     <message>
         <source>Pitch Rate Calculator</source>
-        <translation>Kalkilator ilości drożdży</translation>
+        <translation type="unfinished">Kalkulator ilości drożdży</translation>
     </message>
     <message>
         <source>Input</source>
@@ -17391,15 +17517,15 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>% RO in Top-Up</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">% RO w uzupełnieniu</translation>
     </message>
     <message>
         <source>How much of the top-up water (pre-boil and pre-fermentation) is reverse osmosis water.  The rest is the base profile.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jaka część wody uzupełniającej (przed gotowaniem i przed fermentacją) to woda z odwróconej osmozy.  Reszta to profil bazowy.</translation>
     </message>
     <message>
         <source>How you add salts and acid to your brewing water.  If you treat all the water (mash and sparge) together at the start of the brew, each water agent goes into all of it.  If you treat the mash and sparge water separately, each water agent goes where its addition says: Mash with no step (or a step that isn&apos;t a sparge step) is the mash water, Mash with a sparge step is the sparge water, and Boil is the kettle.  The final water profile is the same either way, but only what&apos;s in the mash water affects the mash pH.  When treating the water separately, Auto-Adjust splits each salt between the mash and sparge water according to how much of each there is.  Top-up water is assumed not to be treated before it is added.  In a recipe without a mash, water agents go in the kettle.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sposób dodawania soli i kwasu do wody. Jeśli uzdatniasz całą wodę (do zacierania i wysładzania) razem na początku warzenia, każdy środek trafia do całości. Jeśli uzdatniasz wodę do zacierania i wysładzania osobno, każdy środek trafia tam, gdzie wskazuje jego dodatek: Zacieranie bez kroku (lub z krokiem innym niż wysładzanie) to woda do zacierania, Zacieranie z krokiem wysładzania to woda do wysładzania, a Gotowanie to kocioł. Końcowy profil wody jest w obu przypadkach taki sam, ale na pH zacieru wpływa tylko to, co jest w wodzie do zacierania. Przy osobnym uzdatnianiu wody funkcja Dostosuj automatycznie dzieli każdą sól między wodę do zacierania i do wysładzania proporcjonalnie do ich ilości. Przyjmuje się, że woda uzupełniająca nie jest uzdatniana przed dodaniem. W recepturze bez zacierania środki do uzdatniania wody trafiają do kotła.</translation>
     </message>
 </context>
 <context>
@@ -17568,11 +17694,11 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Count stock of other ingredients with the same name (eg stock of &quot;Cascade (2)&quot; counts towards &quot;Cascade&quot;).  This is useful when recipes imported from files use their own copies of ingredients.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Uwzględniaj zapasy innych składników o tej samej nazwie (np. zapas „Cascade (2)” liczy się jako „Cascade”).  Przydaje się to, gdy receptury zaimportowane z plików używają własnych kopii składników.</translation>
     </message>
     <message>
         <source>Match ingredients by name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dopasuj składniki według nazwy</translation>
     </message>
 </context>
 <context>
@@ -18705,19 +18831,19 @@ Only mIBU and SMPH give IBUs for whirlpool and hop-stand additions, using the po
     </message>
     <message>
         <source>Assume always on hand</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Uznawaj za zawsze dostępne</translation>
     </message>
     <message>
         <source>Tick if you always have enough of this ingredient on hand, so there is no need to track stock of it (eg tap water salts you always have plenty of).  The Stock Check tab and the &quot;Brew-Ready Beers&quot; window will then never say you need to buy it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Zaznacz, jeśli zawsze masz wystarczająco dużo tego składnika, więc nie trzeba śledzić jego zapasów (np. sole do wody, których zawsze masz pod dostatkiem).  Karta Kontrola zapasów i okno „Piwa gotowe do warzenia” nigdy nie wskażą wtedy, że trzeba go kupić.</translation>
     </message>
     <message>
         <source>Cells Per Packet (Billions)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Komórki w opakowaniu (miliardy)</translation>
     </message>
     <message>
         <source>How many billion viable cells the producer says are in one packet.  If they only say how many there are per gram or per milliliter, multiply that by the packet size.  The pitch rate calculator uses this to work out how many packets you need.  Leave blank if not known.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ile miliardów żywych komórek jest według producenta w jednym opakowaniu.  Jeśli podano tylko liczbę na gram lub mililitr, pomnóż ją przez wielkość opakowania.  Kalkulator ilości drożdży oblicza na tej podstawie, ile opakowań potrzebujesz.  Pozostaw puste, jeśli nie wiadomo.</translation>
     </message>
 </context>
 </TS>

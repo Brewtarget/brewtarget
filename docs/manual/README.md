@@ -17,7 +17,7 @@ docs/manual/
     chapters/         One file per chapter
     assets/           Screenshots and other images
     license.adoc      Text of the GFDL
-  fr/                 French translation
+  fr/                 French translation, with the same structure
   pt-BR/              Brazilian Portuguese translation
 ```
 
@@ -28,7 +28,10 @@ Write `{app-name}` rather than "Brewken" or "Brewtarget" in the text, so that th
 other attributes you can use are `{app-version}` and `{app-github-url}`.  Defaults are set at the top of
 `en/book.adoc`; the builds below override them.
 
-If you add a chapter, include it from `en/book.adoc` **and** add it to `manualSources` in `meson.build`.
+If you add a chapter, include it from `en/book.adoc` **and** add it to `manualFiles` in `meson.build`.
+
+If you add a language, add it to the list of languages just below `manualFiles` in `meson.build`, to the links at the
+top of each `book.adoc`, and to `MainWindow::openOnlineManual()`.  `bt manuals` will find it automatically.
 
 ## Screenshots
 
@@ -62,32 +65,37 @@ dialog, it says so in its output and exits with an error.
 
 ## Building
 
-### PDF (shipped with the software)
+Both versions of the manual need [Asciidoctor](https://docs.asciidoctor.org/asciidoctor/latest/) and
+[Asciidoctor PDF](https://docs.asciidoctor.org/pdf-converter/latest/).  `./bt setup all` tries to install them along
+with everything else, but carries on without them if it can't.  If you only want to work on the manual,
+`./bt setup manuals` installs just these two.
 
-If [Asciidoctor PDF](https://docs.asciidoctor.org/pdf-converter/latest/) is installed, the normal Meson build creates
-`manual-en.pdf` in the build directory, and `meson install` / `bt package` installs it with the program's data files.
-About > Manual opens this PDF, or, if it's not there, the online manual.
+### HTML and PDF (online)
 
-`bt setup all` tries to install Asciidoctor PDF but carries on without it if it can't.  On Ubuntu you can install it
-with `sudo apt install ruby-asciidoctor-pdf`; elsewhere, `gem install asciidoctor-pdf`.
+To generate the HTML and PDF versions in all languages, run (from the top of the repository):
 
-To rebuild just the manual: `meson compile -C mbuild manual`
+```bash
+./bt manuals
+```
 
-### HTML (online)
+This puts them in `mbuild/manuals`, laid out as they are online.  Open `mbuild/manuals/index.html` in your browser to
+see the English version, from which there are links to the others.  Any warnings (eg for a missing image) are treated
+as errors.
 
-`.github/workflows/manual.yml` builds the HTML and PDF and publishes them to GitHub Pages when a release is published.
+`.github/workflows/manual.yml` does the same thing and publishes the result to GitHub Pages when a release is published.
 There is only one online manual, for the latest release -- older releases have their own manual in the PDF they ship
 with.  You can also run the workflow by hand to republish (eg after fixing a mistake), but choose the release tag when
 you do, otherwise the online manual may describe features that haven't been released yet.  See the comments at the top
 of that file for the one-off repository setup.
 
-To preview the HTML locally:
+### PDF (shipped with the software)
 
-```bash
-asciidoctor --attribute app-name=Brewken --destination-dir /tmp/manual --out-file index.html docs/manual/en/book.adoc
-cp -r docs/manual/en/assets /tmp/manual/
-xdg-open /tmp/manual/index.html
-```
+If Asciidoctor PDF is installed, the normal Meson build creates `manual-en.pdf`, `manual-fr.pdf`, etc in the build
+directory, and `meson install` / `bt package` installs them with the program's data files.  About > Manual opens the PDF
+for the current language or, if there isn't one, the English one.  If that's not there either, it opens the online
+manual.
+
+To rebuild just one of these: `meson compile -C mbuild manual-en`
 
 ## Contributing
 

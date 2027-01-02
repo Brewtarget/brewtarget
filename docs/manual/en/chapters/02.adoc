@@ -53,11 +53,17 @@ This has two consequences:
 
 The same goes for styles and equipment.  Their editors show which recipes use them.
 
-If you end up with several entries for the same ingredient -- eg after importing recipes from different places -- select
-them in the tree, right-click and choose *Merge selected*.  You will be shown where they differ, and can choose which
-value to use for each field, or edit the text of ones such as the notes.  Then, when you click btn:[Merge], every recipe
-that used any of them will use the merged one, and the others are removed.  This can't be undone, and nor can anything you
-did before it, so make a backup first.
+If you end up with several entries for the same ingredient -- eg after importing recipes from different places --
+select them in the tree, right-click and choose *Merge selected*.  You will be shown where they differ, and can choose
+which value to use for each field.  For text, such as the notes, you can also double-click in the *Merged* column to
+edit it, or click btn:[Use Both] (btn:[Use All] if there are more than two) to join the texts together.  Then tick *I
+am sure I want to do this* and click btn:[Merge].  Every recipe and stock purchase that used any of them will use the
+merged one, and the others are removed.  This can't be undone, and nor can anything you did before it, so make a backup
+first.
+
+You can merge styles, equipment, water profiles and so on in the same way.  If one of the things you are merging is
+locked, it is the one that is kept, and its values are used for everything.  You can't merge two locked ones without
+unlocking one of them first.
 
 ==== Mash, Boil and Fermentation Profiles
 
@@ -171,11 +177,71 @@ convert between them.  If this means Brew It! can't take everything it needs fro
 is yeast with a packet size (set in the yeast editor): {app-name} can then convert between packets and weight (or
 volume), so, eg, a recipe that uses one packet of a dry yeast can take 11.5 g from stock bought by weight.
 
+==== Checking Stock for a Recipe
+
+The recipe's *Stock Check* tab lists everything the recipe needs, with how much of it you have in stock and how much
+you need to buy.  If a recipe uses the same ingredient more than once, eg several additions of the same hop, they are
+added together.  (The table is only for information: to change how much a recipe uses, go to the Fermentables, Hops,
+Miscellaneous or Yeast tab.)
+
+Above the table, you can set:
+
+* *Number of batches*, eg 2 if you want to brew the recipe twice, or 0.5 for a half batch.  This goes back to 1 when you
+  open another recipe.
+* *Match ingredients by name*.  Normally, only stock of the exact ingredient in the recipe is counted.  If you import a
+  recipe, it might have its own version of an ingredient, eg "Cascade (1)", when your stock is of "Cascade".  Tick this
+  box to count stock of anything with the same name, ignoring any number in brackets at the end.
+* *Only show what I need to buy*, which hides what you already have enough of.
+
+The *Notes* column tells you about:
+
+* stock that is past its best-before date.  This is counted as being in stock, as it's up to you whether to use it.  If
+  you aren't going to, edit the purchase and add a use, with *Disposed* as the reason, so that it's no longer counted.
+* stock that is on order.  This is _not_ counted as being in stock, so check the notes before you buy any more.
+* stock that is measured differently from the recipe, eg by volume rather than by weight.  If you don't have enough
+  without it, {app-name} can't tell how much you need, so *To Buy* says "Can't compare".
+
+For yeast measured in packets, *To Buy* is rounded up to a whole number of packets.  For everything else, it is exactly
+what you're short of, so you will usually need to round it up to what the shop sells.
+
+To print this, or save it as a PDF, tick *Stock Check* in menu:File[Print and preview].  It uses the settings you have
+chosen on the Stock Check tab.
+
+==== Brew-Ready Beers
+
+To see which of your recipes you could brew with what you have in stock, choose menu:Tools[Brew-Ready Beers].  Each
+recipe has a traffic light:
+
+* green if you have enough of everything;
+* amber if you will have enough of everything once your orders arrive;
+* red if you need to buy something;
+* not lit if {app-name} can't tell, because some of your stock is measured differently from the recipe.
+
+Recipes that are ready to brew are listed first, and the ones with the most ingredients missing are last.  Click on a
+column heading to sort by something else.  Hover over *Missing Ingredients* to see how much of each you need to buy.
+If a recipe relies on stock that is past its best-before date, there is a warning in the *Notes* column.
+
+Double-click a recipe to open it on its Stock Check tab.  *Match ingredients by name* works the same way as it does
+there.
+
+Each recipe is checked by itself, for one batch.  So, if two recipes both show green, it doesn't mean you have enough to
+brew both of them.  Snapshots, and recipes with no ingredients, are left out.
+
+==== Ingredients You Always Have
+
+There are probably some things you always have plenty of, and don't want to keep track of, eg brewing salts.  Open the
+ingredient in its editor and tick *Assume always on hand*.  Stock Check and Brew-Ready Beers then treat it as being in
+stock, however much a recipe needs.  In the trees and catalogues, these ingredients have a green disc with an infinity
+symbol (∞) after the name.
+
+If you do enter stock purchases for the ingredient, they are kept, and Brew It! still takes what it uses from them.
+
 === Units and Precision
 
 As described in Chapter 1, you can choose the units {app-name} shows on the *Units & Precision* tab of
-menu:Edit[Options], or for one field by right-clicking its label.  The right-click menu also lets you choose the
-*Scale* (eg grams or kilograms) and the number of *Decimal Places* for that field.
+menu:Edit[Options], or for one field by right-clicking its label.  (Chapter 4 explains the simple and advanced modes of
+the options tab.)  The right-click menu also lets you choose the *Scale* (eg grams or kilograms) and the number of
+*Decimal Places* for that field.
 
 Everything is stored in metric units, whatever you choose to see, so changing units never changes any of your data.
 
@@ -226,5 +292,5 @@ out if you export to BeerJSON or BeerXML.
 menu:Edit[Recipe to Clipboard as Text] copies the current recipe as plain text, ready to paste into an email or a forum
 post.
 
-menu:File[Print and preview] prints the recipe, the brew day instructions or your inventory, or saves them as a PDF or
-HTML file.
+menu:File[Print and preview] prints the recipe, the brew day instructions, the stock check or your inventory, or saves
+them as a PDF or HTML file.

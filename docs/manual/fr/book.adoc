@@ -8,7 +8,7 @@
 :app-version: 0.0.0
 :app-github-url: https://github.com/Brewtarget/brewtarget
 :app-logo: cover.jpg
-// manual-pdf-name is set only by the GitHub Pages build, to add a link to the PDF in the HTML version
+// manual-pdf-name is set only by `bt manuals`, to add a link to the PDF in the HTML version
 :doctype: book
 :lang: fr
 :toc: left
@@ -17,6 +17,7 @@
 // Needed for the menu:, btn: and kbd: macros
 :experimental:
 :imagesdir: ./assets
+:pdf-theme: default-with-font-fallbacks
 :title-logo-image: image:{app-logo}[pdfwidth=40%,align=center]
 :revnumber: {app-version}
 // French versions of the text that Asciidoctor generates itself
